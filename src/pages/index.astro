@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const [organizations, resorts, parks, attractions, relationships] = await Promise.all([
+  getCollection("organizations"),
+  getCollection("resorts"),
+  getCollection("parks"),
+  getCollection("attractions"),
+  getCollection("relationships"),
+]);
+---
+
+<BaseLayout title="Home">
+  <h1>Open Amusement Database</h1>
+  <p>
+    OADB tracks organizations, resorts, parks, attractions, and explicit ownership/operation
+    relationships.
+  </p>
+
+  <section aria-labelledby="overview-heading">
+    <h2 id="overview-heading">Current data overview</h2>
+    <ul>
+      <li>Organizations: {organizations.length}</li>
+      <li>Resorts: {resorts.length}</li>
+      <li>Parks: {parks.length}</li>
+      <li>Attractions: {attractions.length}</li>
+      <li>Relationships: {relationships.length}</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="quick-links-heading">
+    <h2 id="quick-links-heading">Quick links</h2>
+    <ul>
+      <li><a href="/parks">Browse parks</a></li>
+      <li><a href="/admin">Open content admin</a></li>
+      <li><a href="/admin/api/wikidata?q=efteling&type=park">Try Wikidata lookup endpoint</a></li>
+    </ul>
+  </section>
+</BaseLayout>

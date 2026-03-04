@@ -1,0 +1,524 @@
+import { defineCollection, z } from "astro:content";
+
+const zIsoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date YYYY-MM-DD");
+
+const zUrl = z.string().url();
+const zLatitude = z.number().min(-90).max(90);
+const zLongitude = z.number().min(-180).max(180);
+
+const zSlugLike = z
+  .string()
+  .min(1)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Expected kebab-case");
+
+const zEntityId = zSlugLike;
+const zEntitySlug = zSlugLike;
+const zWikidataId = z.string().regex(/^Q\d+$/, "Expected Wikidata QID (Q123)");
+
+const zOptionalNonEmpty = <T extends z.ZodTypeAny>(schema: T) => schema.optional();
+
+const zSocialAccounts = z
+  .object({
+    instagram: zOptionalNonEmpty(z.string()),
+    tiktok: zOptionalNonEmpty(z.string()),
+    x: zOptionalNonEmpty(z.string()),
+    facebook: zOptionalNonEmpty(z.string()),
+    youtube: zOptionalNonEmpty(z.string()),
+    threads: zOptionalNonEmpty(z.string()),
+    linkedin: zOptionalNonEmpty(z.string()),
+    mastodon: zOptionalNonEmpty(z.string()),
+    bluesky: zOptionalNonEmpty(z.string()),
+    github: zOptionalNonEmpty(z.string()),
+    other: zOptionalNonEmpty(
+      z.array(
+        z.object({
+          label: z.string().min(1),
+          value: z.string().min(1),
+        }),
+      ),
+    ),
+  })
+  .strict();
+
+const zSourceRef = z
+  .object({
+    label: z.string().min(1),
+    url: zUrl,
+    accessedDate: zIsoDate.optional(),
+    quote: z.string().max(400).optional(),
+    confidence: z.enum(["high", "medium", "low"]).optional(),
+    notes: z.string().max(600).optional(),
+  })
+  .strict();
+
+const zLocalizedString = z
+  .record(
+    z
+      .string()
+      .regex(/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/, "Expected locale-like key"),
+    z.string().min(1),
+  )
+  .refine((obj) => Object.keys(obj).length > 0, "Must have at least one locale");
+
+const zAddress = z
+  .object({
+    streetAddress: z.string().min(1).optional(),
+    postalCode: z.string().min(1).optional(),
+    locality: z.string().min(1).optional(),
+    region: z.string().min(1).optional(),
+    countryCode: z
+      .string()
+      .regex(/^[A-Z]{2}$/, "Expected ISO 3166-1 alpha-2 country code"),
+    full: z.string().min(1).optional(),
+  })
+  .strict()
+  .refine(
+    (a) => !!a.full || !!a.locality || !!a.streetAddress,
+    "Address should have at least full, locality, or streetAddress",
+  );
+
+const zGeo = z
+  .object({
+    lat: zLatitude,
+    lng: zLongitude,
+  })
+  .strict();
+
+const zTagList = z.array(z.string().min(1)).max(50).optional();
+
+const zTaxonomyKind = z.enum([
+  "attractionType",
+  "coasterElement",
+  "liftMechanism",
+  "launchType",
+  "trackMaterial",
+  "supportMaterial",
+  "coasterType",
+  "relationshipType",
+  "orgType",
+  "parkStatus",
+  "attractionStatus",
+  "throughputMethod",
+]);
+
+const zTaxonomyEntry = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    kind: zTaxonomyKind,
+    name: zLocalizedString,
+    description: z.string().max(1000).optional(),
+    aliases: z.array(z.string().min(1)).max(20).optional(),
+    tags: zTagList,
+    sources: z.array(zSourceRef).max(25).optional(),
+  })
+  .strict();
+
+const zOrgType = z.enum([
+  "company",
+  "foundation",
+  "government",
+  "nonprofit",
+  "jointVenture",
+  "brand",
+  "operator",
+  "holdingCompany",
+  "other",
+]);
+
+const zOrganization = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    wikidataId: zWikidataId.optional(),
+    name: z.string().min(1),
+    legalName: z.string().min(1).optional(),
+    orgType: zOrgType,
+    countryCode: z.string().regex(/^[A-Z]{2}$/),
+    hqAddress: zAddress.optional(),
+    website: zUrl.optional(),
+    socials: zSocialAccounts.optional(),
+    foundedDate: zIsoDate.optional(),
+    dissolvedDate: zIsoDate.optional(),
+    identifiers: z
+      .object({
+        wikidataQid: zWikidataId.optional(),
+        openCorporates: zUrl.optional(),
+        lei: z.string().regex(/^[A-Z0-9]{20}$/, "Expected 20-char LEI").optional(),
+        vatId: z.string().min(4).optional(),
+        other: z
+          .array(
+            z.object({
+              scheme: z.string().min(1),
+              value: z.string().min(1),
+              url: zUrl.optional(),
+            }),
+          )
+          .max(20)
+          .optional(),
+      })
+      .strict()
+      .optional(),
+    notes: z.string().max(4000).optional(),
+    sources: z.array(zSourceRef).max(50).optional(),
+  })
+  .strict()
+  .refine(
+    (o) => !o.dissolvedDate || !o.foundedDate || o.dissolvedDate >= o.foundedDate,
+    "dissolvedDate must be >= foundedDate",
+  );
+
+const zResort = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    wikidataId: zWikidataId.optional(),
+    name: z.string().min(1),
+    address: zAddress.optional(),
+    geo: zGeo.optional(),
+    timezone: z.string().min(1).optional(),
+    website: zUrl.optional(),
+    socials: zSocialAccounts.optional(),
+    openedDate: zIsoDate.optional(),
+    parkIds: z.array(zEntityId).min(1).max(50).optional(),
+    operatorOrgIds: z.array(zEntityId).max(20).optional(),
+    ownerOrgIds: z.array(zEntityId).max(20).optional(),
+    notes: z.string().max(4000).optional(),
+    sources: z.array(zSourceRef).max(50).optional(),
+  })
+  .strict();
+
+const zParkStatus = z.enum(["operating", "seasonal", "closed", "defunct", "planned"]);
+
+const zPark = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    wikidataId: zWikidataId.optional(),
+    name: z.string().min(1),
+    resortId: zEntityId.optional(),
+    status: zParkStatus,
+    address: zAddress,
+    geo: zGeo.optional(),
+    timezone: z.string().min(1).optional(),
+    website: zUrl.optional(),
+    socials: zSocialAccounts.optional(),
+    foundedDate: zIsoDate.optional(),
+    openedDate: zIsoDate.optional(),
+    closedDate: zIsoDate.optional(),
+    operatorOrgIds: z.array(zEntityId).max(20).optional(),
+    ownerOrgIds: z.array(zEntityId).max(20).optional(),
+    parkType: z
+      .enum(["amusementPark", "themePark", "waterPark", "zooPark", "mixed", "other"])
+      .optional(),
+    areaHectares: z.number().positive().optional(),
+    annualAttendance: z
+      .array(
+        z.object({
+          year: z.number().int().min(1800).max(2500),
+          visitors: z.number().int().nonnegative(),
+          method: z.enum(["reported", "estimated"]).optional(),
+          sources: z.array(zSourceRef).max(10).optional(),
+        }),
+      )
+      .max(100)
+      .optional(),
+    notes: z.string().max(6000).optional(),
+    tags: zTagList,
+    sources: z.array(zSourceRef).max(80).optional(),
+  })
+  .strict()
+  .refine(
+    (p) => !p.closedDate || p.closedDate >= (p.openedDate ?? "0000-00-00"),
+    "closedDate must be >= openedDate",
+  );
+
+const zAttractionStatus = z.enum([
+  "operating",
+  "seasonal",
+  "sbno",
+  "removed",
+  "defunct",
+  "planned",
+  "underConstruction",
+]);
+
+const zThroughputMethod = z.enum(["estimated", "measured", "claimed", "unknown"]);
+
+const zCapacity = z
+  .object({
+    simultaneousRiders: z.number().int().positive().optional(),
+    trainsOrVehicles: z.number().int().positive().optional(),
+    seatsPerVehicle: z.number().int().positive().optional(),
+    ridersPerCycle: z.number().int().positive().optional(),
+    cycleTimeSeconds: z.number().int().positive().optional(),
+    ridersPerHour: z.number().int().positive().optional(),
+    ridersPerHourMethod: zThroughputMethod.optional(),
+    notes: z.string().max(400).optional(),
+  })
+  .strict();
+
+const zCompanyRole = z
+  .object({
+    orgId: zEntityId,
+    role: z.enum([
+      "manufacturer",
+      "designer",
+      "builder",
+      "supplier",
+      "ipOwner",
+      "licensee",
+      "sponsor",
+      "operator",
+      "other",
+    ]),
+    notes: z.string().max(500).optional(),
+  })
+  .strict();
+
+const zBaseAttraction = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    wikidataId: zWikidataId.optional(),
+    parkId: zEntityId,
+    name: z.string().min(1),
+    type: z.enum([
+      "rollerCoaster",
+      "darkRide",
+      "flatRide",
+      "waterRide",
+      "show",
+      "walkthrough",
+      "transport",
+      "observation",
+      "other",
+    ]),
+    status: zAttractionStatus,
+    openedDate: zIsoDate.optional(),
+    closedDate: zIsoDate.optional(),
+    description: z.string().max(5000).optional(),
+    manufacturerIds: z.array(zEntityId).max(10).optional(),
+    companiesInvolved: z.array(zCompanyRole).max(30).optional(),
+    manufacturerModel: z.string().max(200).optional(),
+    heightRestrictionCm: z
+      .object({
+        min: z.number().int().positive().optional(),
+        max: z.number().int().positive().optional(),
+      })
+      .strict()
+      .optional(),
+    capacity: zCapacity.optional(),
+    tags: zTagList,
+    sources: z.array(zSourceRef).max(80).optional(),
+  })
+  .strict();
+
+const zMaterial = z.enum(["steel", "wood", "mixed", "unknown"]);
+const zCoasterType = z.enum([
+  "steel",
+  "wood",
+  "hybrid",
+  "powered",
+  "bobsled",
+  "alpine",
+  "mineTrain",
+  "spinning",
+  "inverted",
+  "wing",
+  "floorless",
+  "standUp",
+  "flying",
+  "pipeline",
+  "singleRail",
+  "other",
+]);
+
+const zCoasterElementRef = z
+  .object({
+    elementId: zEntityId,
+    count: z.number().int().positive().optional(),
+    notes: z.string().max(200).optional(),
+  })
+  .strict();
+
+const zLaunch = z
+  .object({
+    launchTypeId: zEntityId,
+    count: z.number().int().positive().optional(),
+    maxAccelMps2: z.number().positive().optional(),
+    notes: z.string().max(300).optional(),
+  })
+  .strict();
+
+const zTrainConfig = z
+  .object({
+    trains: z.number().int().positive().optional(),
+    carsPerTrain: z.number().int().positive().optional(),
+    rowsPerCar: z.number().int().positive().optional(),
+    seatsPerRow: z.number().int().positive().optional(),
+    notes: z.string().max(400).optional(),
+  })
+  .strict();
+
+const zCoasterMetrics = z
+  .object({
+    trackLengthM: z.number().positive().optional(),
+    heightM: z.number().positive().optional(),
+    dropM: z.number().positive().optional(),
+    maxSpeedKmh: z.number().positive().optional(),
+    steepestDropDeg: z.number().positive().max(180).optional(),
+    inversionsCount: z.number().int().nonnegative().optional(),
+  })
+  .strict();
+
+const zCoasterDetails = z
+  .object({
+    coasterType: zCoasterType.optional(),
+    trackMaterial: zMaterial.optional(),
+    supportMaterial: zMaterial.optional(),
+    metrics: zCoasterMetrics.optional(),
+    liftMechanismId: zEntityId.optional(),
+    launch: zLaunch.optional(),
+    elements: z.array(zCoasterElementRef).max(200).optional(),
+    trackGaugeMm: z.number().positive().optional(),
+    manufacturerSerialOrProject: z.string().max(120).optional(),
+    trainConfig: zTrainConfig.optional(),
+    minHeightToRideCm: z.number().int().positive().optional(),
+    maxGForce: z.number().positive().optional(),
+  })
+  .strict();
+
+const zAttraction = z
+  .discriminatedUnion("type", [
+    zBaseAttraction.extend({
+      type: z.literal("rollerCoaster"),
+      coaster: zCoasterDetails,
+    }),
+    zBaseAttraction.extend({ type: z.literal("darkRide") }),
+    zBaseAttraction.extend({ type: z.literal("flatRide") }),
+    zBaseAttraction.extend({ type: z.literal("waterRide") }),
+    zBaseAttraction.extend({ type: z.literal("show") }),
+    zBaseAttraction.extend({ type: z.literal("walkthrough") }),
+    zBaseAttraction.extend({ type: z.literal("transport") }),
+    zBaseAttraction.extend({ type: z.literal("observation") }),
+    zBaseAttraction.extend({ type: z.literal("other") }),
+  ])
+  .refine(
+    (a) => !a.closedDate || !a.openedDate || a.closedDate >= a.openedDate,
+    "closedDate must be >= openedDate",
+  );
+
+const zRelationshipType = z.enum([
+  "owns",
+  "operates",
+  "manages",
+  "licensesIpTo",
+  "licensedFrom",
+  "jointVenturePartner",
+  "brandAffiliation",
+  "landOwner",
+  "finances",
+  "sponsors",
+  "parentCompanyOf",
+  "subsidiaryOf",
+  "acquired",
+  "mergedInto",
+  "other",
+]);
+
+const zRelationshipBase = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    relationType: zRelationshipType,
+    stakePercent: z.number().min(0).max(100).optional(),
+    effectiveFrom: zIsoDate.optional(),
+    effectiveTo: zIsoDate.optional(),
+    notes: z.string().max(4000).optional(),
+    sources: z.array(zSourceRef).max(80).optional(),
+  })
+  .strict();
+
+const zOrgToOrgRelationship = zRelationshipBase.extend({
+  fromOrgId: zEntityId,
+  toOrgId: zEntityId,
+  toParkId: z.undefined().optional(),
+  toResortId: z.undefined().optional(),
+});
+
+const zOrgToParkRelationship = zRelationshipBase.extend({
+  fromOrgId: zEntityId,
+  toParkId: zEntityId,
+  toOrgId: z.undefined().optional(),
+  toResortId: z.undefined().optional(),
+});
+
+const zOrgToResortRelationship = zRelationshipBase.extend({
+  fromOrgId: zEntityId,
+  toResortId: zEntityId,
+  toOrgId: z.undefined().optional(),
+  toParkId: z.undefined().optional(),
+});
+
+const zRelationship = z
+  .union([zOrgToOrgRelationship, zOrgToParkRelationship, zOrgToResortRelationship])
+  .refine(
+    (r) => !r.effectiveFrom || !r.effectiveTo || r.effectiveTo >= r.effectiveFrom,
+    "effectiveTo must be >= effectiveFrom",
+  );
+
+export const organizationsSchema = zOrganization;
+export const resortsSchema = zResort;
+export const parksSchema = zPark;
+export const attractionsSchema = zAttraction;
+export const relationshipsSchema = zRelationship;
+export const taxonomySchema = zTaxonomyEntry;
+
+const organizations = defineCollection({
+  type: "data",
+  schema: organizationsSchema,
+});
+
+const resorts = defineCollection({
+  type: "data",
+  schema: resortsSchema,
+});
+
+const parks = defineCollection({
+  type: "data",
+  schema: parksSchema,
+});
+
+const attractions = defineCollection({
+  type: "data",
+  schema: attractionsSchema,
+});
+
+const relationships = defineCollection({
+  type: "data",
+  schema: relationshipsSchema,
+});
+
+const taxonomy = defineCollection({
+  type: "data",
+  schema: taxonomySchema,
+});
+
+export const collections = {
+  organizations,
+  resorts,
+  parks,
+  attractions,
+  relationships,
+  taxonomy,
+};
+
+export type Organization = z.infer<typeof organizationsSchema>;
+export type Resort = z.infer<typeof resortsSchema>;
+export type Park = z.infer<typeof parksSchema>;
+export type Attraction = z.infer<typeof attractionsSchema>;
+export type Relationship = z.infer<typeof relationshipsSchema>;
+export type TaxonomyEntry = z.infer<typeof taxonomySchema>;

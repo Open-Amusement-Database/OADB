@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const parks = await getCollection("parks");
+  return parks.map((park) => ({
+    params: { slug: park.data.slug },
+    props: { park },
+  }));
+}
+
+const { park } = Astro.props;
+
+const [organizations, attractions, relationships] = await Promise.all([
+  getCollection("organizations"),
+  getCollection("attractions"),
+  getCollection("relationships"),
+]);
+
+const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
+const groupedAttractions = attractionsForPark.reduce<Record<string, typeof attractionsForPark>>(
+  (accumulator, attraction) => {
+    const key = attraction.data.type;
+    if (!accumulator[key]) {
+      accumulator[key] = [];
+    }
+    accumulator[key].push(attraction);
+    return accumulator;
+  },
+  {},
+);
+
+const orgById = new Map(organizations.map((org) => [org.data.id, org]));
+
+const ownerRelations = relationships.filter(
+  (relationship) => relationship.data.toParkId === park.data.id && relationship.data.relationType === "owns",
+);
+const operatorRelations = relationships.filter(
+  (relationship) =>
+    relationship.data.toParkId === park.data.id && relationship.data.relationType === "operates",
+);
+
+const owners = ownerRelations
+  .map((relationship) => orgById.get(relationship.data.fromOrgId))
+  .filter((org): org is NonNullable<typeof org> => Boolean(org));
+const operators = operatorRelations
+  .map((relationship) => orgById.get(relationship.data.fromOrgId))
+  .filter((org): org is NonNullable<typeof org> => Boolean(org));
+---
+
+<BaseLayout title={park.data.name}>
+  <h1>{park.data.name}</h1>
+  <p class="meta">
+    Status: {park.data.status} · Country: {park.data.address.countryCode}
+  </p>
+
+  <section aria-labelledby="address-heading" class="card">
+    <h2 id="address-heading">Address and links</h2>
+    {park.data.address.full ? <p>{park.data.address.full}</p> : <p>{park.data.address.locality}</p>}
+    {park.data.website && (
+      <p>
+        Website: <a href={park.data.website}>Official park website</a>
+      </p>
+    )}
+    {park.data.wikidataId && (
+      <p>
+        Wikidata:{" "}
+        <a href={`https://www.wikidata.org/wiki/${park.data.wikidataId}`}>
+          {park.data.wikidataId}
+        </a>
+      </p>
+    )}
+  </section>
+
+  <section aria-labelledby="operators-heading" class="card">
+    <h2 id="operators-heading">Ownership and operation</h2>
+    <h3>Owners</h3>
+    {owners.length > 0 ? (
+      <ul>
+        {owners.map((org) => (
+          <li>
+            <a href={`/organizations/${org.data.slug}`}>{org.data.name}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="meta">No owner relationship records yet.</p>
+    )}
+
+    <h3>Operators</h3>
+    {operators.length > 0 ? (
+      <ul>
+        {operators.map((org) => (
+          <li>
+            <a href={`/organizations/${org.data.slug}`}>{org.data.name}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="meta">No operator relationship records yet.</p>
+    )}
+  </section>
+
+  <section aria-labelledby="attractions-heading" class="card">
+    <h2 id="attractions-heading">Attractions</h2>
+    {attractionsForPark.length === 0 ? (
+      <p class="meta">No attractions recorded for this park yet.</p>
+    ) : (
+      Object.entries(groupedAttractions).map(([type, entries]) => (
+        <section>
+          <h3>{type}</h3>
+          <ul>
+            {entries?.map((attraction) => (
+              <li>
+                <a href={`/attractions/${attraction.data.slug}`}>{attraction.data.name}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    )}
+  </section>
+</BaseLayout>

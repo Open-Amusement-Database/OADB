@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { getOrgGraph, renderOrgRelationshipTree } from "../../lib/graph";
+
+export async function getStaticPaths() {
+  const organizations = await getCollection("organizations");
+  return organizations.map((organization) => ({
+    params: { slug: organization.data.slug },
+    props: { organization },
+  }));
+}
+
+const { organization } = Astro.props;
+const [organizations, relationships] = await Promise.all([
+  getCollection("organizations"),
+  getCollection("relationships"),
+]);
+
+const graph = getOrgGraph(organization.data.id, organizations, relationships);
+const treeLines = renderOrgRelationshipTree(organization.data.id, organizations, relationships);
+---
+
+<BaseLayout title={organization.data.name}>
+  <h1>{organization.data.name}</h1>
+  <p class="meta">
+    {organization.data.orgType} · {organization.data.countryCode}
+  </p>
+
+  <section class="card" aria-labelledby="org-details-heading">
+    <h2 id="org-details-heading">Details</h2>
+    {organization.data.website && (
+      <p>
+        Website: <a href={organization.data.website}>Official organization website</a>
+      </p>
+    )}
+    {organization.data.wikidataId && (
+      <p>
+        Wikidata:{" "}
+        <a href={`https://www.wikidata.org/wiki/${organization.data.wikidataId}`}>
+          {organization.data.wikidataId}
+        </a>
+      </p>
+    )}
+  </section>
+
+  <section class="card" aria-labelledby="org-graph-heading">
+    <h2 id="org-graph-heading">Relationship graph (text tree)</h2>
+    <pre>{treeLines.join("\n")}</pre>
+    <p class="meta">
+      Incoming edges: {graph.incoming.length} · Outgoing edges: {graph.outgoing.length}
+    </p>
+  </section>
+</BaseLayout>

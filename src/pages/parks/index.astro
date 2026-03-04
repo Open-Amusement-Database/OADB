@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const parks = await getCollection("parks");
+const uniqueCountries = Array.from(new Set(parks.map((park) => park.data.address.countryCode))).sort();
+const uniqueStatuses = Array.from(new Set(parks.map((park) => park.data.status))).sort();
+---
+
+<BaseLayout title="Parks">
+  <h1>Parks</h1>
+  <p class="meta">Filter by country and status, then search by park name.</p>
+
+  <form aria-label="Park filters" class="card">
+    <div>
+      <label for="park-search">Search by name</label>
+      <input id="park-search" name="park-search" type="search" />
+    </div>
+    <div>
+      <label for="country-filter">Country</label>
+      <select id="country-filter" name="country-filter">
+        <option value="">All countries</option>
+        {uniqueCountries.map((countryCode) => <option value={countryCode}>{countryCode}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="status-filter">Status</label>
+      <select id="status-filter" name="status-filter">
+        <option value="">All statuses</option>
+        {uniqueStatuses.map((status) => <option value={status}>{status}</option>)}
+      </select>
+    </div>
+  </form>
+
+  <p id="result-count" class="meta">{parks.length} parks found.</p>
+
+  <ul id="parks-list">
+    {parks.map((park) => (
+      <li
+        class="card"
+        data-name={park.data.name.toLowerCase()}
+        data-country={park.data.address.countryCode}
+        data-status={park.data.status}
+      >
+        <h2>
+          <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
+        </h2>
+        <p class="meta">
+          {park.data.address.countryCode} · {park.data.status}
+        </p>
+      </li>
+    ))}
+  </ul>
+
+  <script>
+    const list = document.querySelector("#parks-list");
+    const search = document.querySelector("#park-search");
+    const country = document.querySelector("#country-filter");
+    const status = document.querySelector("#status-filter");
+    const resultCount = document.querySelector("#result-count");
+
+    const applyFilters = () => {
+      if (!list || !(search instanceof HTMLInputElement) || !(country instanceof HTMLSelectElement) || !(status instanceof HTMLSelectElement) || !resultCount) {
+        return;
+      }
+
+      const query = search.value.trim().toLowerCase();
+      const selectedCountry = country.value;
+      const selectedStatus = status.value;
+      const items = Array.from(list.querySelectorAll("li"));
+      let visible = 0;
+
+      for (const item of items) {
+        const name = item.getAttribute("data-name") ?? "";
+        const countryValue = item.getAttribute("data-country") ?? "";
+        const statusValue = item.getAttribute("data-status") ?? "";
+        const matches =
+          (!query || name.includes(query)) &&
+          (!selectedCountry || countryValue === selectedCountry) &&
+          (!selectedStatus || statusValue === selectedStatus);
+        item.toggleAttribute("hidden", !matches);
+        if (matches) {
+          visible += 1;
+        }
+      }
+
+      resultCount.textContent = `${visible} parks found.`;
+    };
+
+    search?.addEventListener("input", applyFilters);
+    country?.addEventListener("change", applyFilters);
+    status?.addEventListener("change", applyFilters);
+  </script>
+</BaseLayout>

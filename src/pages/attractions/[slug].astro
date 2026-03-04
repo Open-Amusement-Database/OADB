@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { getTaxonomyLabelMap } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const attractions = await getCollection("attractions");
+  return attractions.map((attraction) => ({
+    params: { slug: attraction.data.slug },
+    props: { attraction },
+  }));
+}
+
+const { attraction } = Astro.props;
+const [parks, taxonomyLabelMap] = await Promise.all([getCollection("parks"), getTaxonomyLabelMap()]);
+const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.parkId);
+---
+
+<BaseLayout title={attraction.data.name}>
+  <h1>{attraction.data.name}</h1>
+  <p class="meta">
+    {attraction.data.type} · {attraction.data.status}
+  </p>
+
+  <section class="card" aria-labelledby="attraction-core-heading">
+    <h2 id="attraction-core-heading">Core details</h2>
+    {park && (
+      <p>
+        Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
+      </p>
+    )}
+    {attraction.data.description && <p>{attraction.data.description}</p>}
+    {attraction.data.wikidataId && (
+      <p>
+        Wikidata:{" "}
+        <a href={`https://www.wikidata.org/wiki/${attraction.data.wikidataId}`}>
+          {attraction.data.wikidataId}
+        </a>
+      </p>
+    )}
+  </section>
+
+  {attraction.data.type === "rollerCoaster" && (
+    <section class="card" aria-labelledby="coaster-spec-heading">
+      <h2 id="coaster-spec-heading">Roller coaster specs</h2>
+      <ul>
+        <li>coasterType: {attraction.data.coaster.coasterType ?? "unknown"}</li>
+        <li>trackMaterial: {attraction.data.coaster.trackMaterial ?? "unknown"}</li>
+        <li>supportMaterial: {attraction.data.coaster.supportMaterial ?? "unknown"}</li>
+        <li>trackLengthM: {attraction.data.coaster.metrics?.trackLengthM ?? "n/a"}</li>
+        <li>heightM: {attraction.data.coaster.metrics?.heightM ?? "n/a"}</li>
+        <li>dropM: {attraction.data.coaster.metrics?.dropM ?? "n/a"}</li>
+        <li>steepestDropDeg: {attraction.data.coaster.metrics?.steepestDropDeg ?? "n/a"}</li>
+        <li>inversionsCount: {attraction.data.coaster.metrics?.inversionsCount ?? 0}</li>
+        <li>
+          liftMechanism:{" "}
+          {attraction.data.coaster.liftMechanismId
+            ? (taxonomyLabelMap.get(attraction.data.coaster.liftMechanismId) ??
+              attraction.data.coaster.liftMechanismId)
+            : "n/a"}
+        </li>
+        <li>
+          launch:{" "}
+          {attraction.data.coaster.launch
+            ? `${taxonomyLabelMap.get(attraction.data.coaster.launch.launchTypeId) ?? attraction.data.coaster.launch.launchTypeId} (${attraction.data.coaster.launch.count ?? 1})`
+            : "none"}
+        </li>
+      </ul>
+      <h3>Elements</h3>
+      {attraction.data.coaster.elements?.length ? (
+        <ul>
+          {attraction.data.coaster.elements.map((element) => (
+            <li>
+              {(taxonomyLabelMap.get(element.elementId) ?? element.elementId) +
+                ` (${element.count ?? 1})`}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="meta">No coaster elements recorded.</p>
+      )}
+      {attraction.data.capacity?.ridersPerHour && (
+        <p>
+          Riders per hour: {attraction.data.capacity.ridersPerHour}
+          {attraction.data.capacity.ridersPerHourMethod
+            ? ` (${attraction.data.capacity.ridersPerHourMethod})`
+            : ""}
+        </p>
+      )}
+    </section>
+  )}
+</BaseLayout>

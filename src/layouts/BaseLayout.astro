@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+
+type Props = {
+  title: string;
+  description?: string;
+};
+
+const { title, description = "Open Amusement Database" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | OADB</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <a href="#main-content" class="container">Skip to main content</a>
+    <header>
+      <div class="container">
+        <p class="meta">Open Amusement Database</p>
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/parks">Parks</a></li>
+            <li><a href="/admin">Admin</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="container">
+      <slot />
+    </main>
+    <footer class="container">
+      <p class="meta">OADB data lives in versioned JSON files.</p>
+    </footer>
+  </body>
+</html>
