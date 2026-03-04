@@ -1,0 +1,230 @@
+local_backend: true
+
+backend:
+  name: github
+  repo: your-org/oadb
+  branch: main
+  base_url: /oauth
+  auth_endpoint: /start
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+publish_mode: editorial_workflow
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: organizations
+    label: Organizations
+    folder: src/content/organizations
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    fields:
+      - { label: ID, name: id, widget: string, hint: "Use kebab-case, usually matching slug." }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+      - { label: Name, name: name, widget: string }
+      - label: Org Type
+        name: orgType
+        widget: select
+        options: [company, foundation, government, nonprofit, jointVenture, brand, operator, holdingCompany, other]
+      - { label: Country Code, name: countryCode, widget: string, pattern: ["^[A-Z]{2}$", "Use ISO alpha-2"] }
+      - { label: Legal Name, name: legalName, widget: string, required: false }
+      - { label: Website, name: website, widget: string, required: false }
+      - { label: Founded Date, name: foundedDate, widget: string, required: false }
+      - { label: Dissolved Date, name: dissolvedDate, widget: string, required: false }
+      - { label: Notes, name: notes, widget: text, required: false }
+
+  - name: resorts
+    label: Resorts
+    folder: src/content/resorts
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    fields:
+      - { label: ID, name: id, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+      - { label: Name, name: name, widget: string }
+      - { label: Opened Date, name: openedDate, widget: string, required: false }
+      - { label: Timezone, name: timezone, widget: string, required: false }
+      - { label: Website, name: website, widget: string, required: false }
+      - { label: Notes, name: notes, widget: text, required: false }
+
+  - name: parks
+    label: Parks
+    folder: src/content/parks
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    fields:
+      - { label: ID, name: id, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+      - { label: Name, name: name, widget: string }
+      - { label: Resort ID, name: resortId, widget: string, required: false }
+      - label: Status
+        name: status
+        widget: select
+        options: [operating, seasonal, closed, defunct, planned]
+      - label: Address
+        name: address
+        widget: object
+        fields:
+          - { label: Country Code, name: countryCode, widget: string, pattern: ["^[A-Z]{2}$", "Use ISO alpha-2"] }
+          - { label: Street Address, name: streetAddress, widget: string, required: false }
+          - { label: Locality, name: locality, widget: string, required: false }
+          - { label: Region, name: region, widget: string, required: false }
+          - { label: Postal Code, name: postalCode, widget: string, required: false }
+          - { label: Full, name: full, widget: string, required: false }
+      - label: Owner Org IDs
+        name: ownerOrgIds
+        widget: list
+        required: false
+        field: { label: Org ID, name: value, widget: string }
+      - label: Operator Org IDs
+        name: operatorOrgIds
+        widget: list
+        required: false
+        field: { label: Org ID, name: value, widget: string }
+      - { label: Website, name: website, widget: string, required: false }
+      - { label: Notes, name: notes, widget: text, required: false }
+
+  - name: attractions
+    label: Attractions
+    folder: src/content/attractions
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    fields:
+      - { label: ID, name: id, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+      - { label: Park ID, name: parkId, widget: string }
+      - { label: Name, name: name, widget: string }
+      - label: Type
+        name: type
+        widget: select
+        options: [rollerCoaster, darkRide, flatRide, waterRide, show, walkthrough, transport, observation, other]
+      - label: Status
+        name: status
+        widget: select
+        options: [operating, seasonal, sbno, removed, defunct, planned, underConstruction]
+      - { label: Description, name: description, widget: text, required: false }
+      - label: Coaster Details
+        name: coaster
+        required: false
+        widget: object
+        fields:
+          - label: Coaster Type
+            name: coasterType
+            widget: select
+            required: false
+            options: [steel, wood, hybrid, powered, bobsled, alpine, mineTrain, spinning, inverted, wing, floorless, standUp, flying, pipeline, singleRail, other]
+          - label: Track Material
+            name: trackMaterial
+            widget: select
+            required: false
+            options: [steel, wood, mixed, unknown]
+          - label: Support Material
+            name: supportMaterial
+            widget: select
+            required: false
+            options: [steel, wood, mixed, unknown]
+          - label: Lift Mechanism Taxonomy ID
+            name: liftMechanismId
+            widget: string
+            required: false
+          - label: Launch
+            name: launch
+            widget: object
+            required: false
+            fields:
+              - { label: Launch Type Taxonomy ID, name: launchTypeId, widget: string }
+              - { label: Count, name: count, widget: number, required: false, value_type: int, min: 1 }
+          - label: Metrics
+            name: metrics
+            required: false
+            widget: object
+            fields:
+              - { label: Track Length (m), name: trackLengthM, widget: number, required: false }
+              - { label: Height (m), name: heightM, widget: number, required: false }
+              - { label: Drop (m), name: dropM, widget: number, required: false }
+              - { label: Steepest Drop (deg), name: steepestDropDeg, widget: number, required: false }
+              - { label: Inversions, name: inversionsCount, widget: number, required: false, value_type: int, min: 0 }
+          - label: Elements
+            name: elements
+            widget: list
+            required: false
+            fields:
+              - { label: Element Taxonomy ID, name: elementId, widget: string }
+              - { label: Count, name: count, widget: number, required: false, value_type: int, min: 1 }
+      - label: Capacity
+        name: capacity
+        required: false
+        widget: object
+        fields:
+          - { label: Riders Per Hour, name: ridersPerHour, widget: number, required: false, value_type: int, min: 1 }
+          - label: Riders Per Hour Method
+            name: ridersPerHourMethod
+            widget: select
+            required: false
+            options: [estimated, measured, claimed, unknown]
+
+  - name: relationships
+    label: Relationships
+    folder: src/content/relationships
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    fields:
+      - { label: ID, name: id, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - label: Relation Type
+        name: relationType
+        widget: select
+        options: [owns, operates, manages, licensesIpTo, licensedFrom, jointVenturePartner, brandAffiliation, landOwner, finances, sponsors, parentCompanyOf, subsidiaryOf, acquired, mergedInto, other]
+      - { label: From Org ID, name: fromOrgId, widget: string }
+      - { label: To Org ID, name: toOrgId, widget: string, required: false }
+      - { label: To Park ID, name: toParkId, widget: string, required: false }
+      - { label: To Resort ID, name: toResortId, widget: string, required: false }
+      - { label: Stake Percent, name: stakePercent, widget: number, required: false }
+      - { label: Effective From, name: effectiveFrom, widget: string, required: false }
+      - { label: Effective To, name: effectiveTo, widget: string, required: false }
+      - { label: Notes, name: notes, widget: text, required: false }
+
+  - name: taxonomy
+    label: Taxonomy
+    folder: src/content/taxonomy
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    fields:
+      - { label: ID, name: id, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - label: Kind
+        name: kind
+        widget: select
+        options: [attractionType, coasterElement, liftMechanism, launchType, trackMaterial, supportMaterial, coasterType, relationshipType, orgType, parkStatus, attractionStatus, throughputMethod]
+      - label: Name (localized)
+        name: name
+        widget: object
+        fields:
+          - { label: English, name: en, widget: string }
+      - { label: Description, name: description, widget: text, required: false }

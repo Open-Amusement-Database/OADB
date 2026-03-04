@@ -1,0 +1,75 @@
+# OADB (Open Amusement Database)
+
+OADB is an Astro site where all structured data is stored as versioned JSON files in this repository.
+
+## Data structure
+
+Content collections live in `src/content/*` and are validated by Zod in `src/content/config.ts`.
+
+- `organizations`: legal and operating entities
+- `resorts`: resort-level entities that can group parks
+- `parks`: parks with location, status, and convenience owner/operator lists
+- `attractions`: park-linked attractions, including roller coaster-specific fields
+- `relationships`: explicit edges (ownership/operation/etc.) between entities
+- `taxonomy`: normalized lookup entries (elements, lift mechanisms, relation types, etc.)
+
+Key model rules:
+
+- `id` is an internal immutable key used for references.
+- `slug` is the clean URL key.
+- `wikidataId` (optional, `Q...`) can be stored on core entities.
+- relationship records are source of truth for ownership/operation.
+
+## Add new parks and attractions
+
+1. Add or update JSON files under `src/content/*`.
+2. Keep `id` stable and set a unique `slug`.
+3. For a new park:
+   - create file in `src/content/parks`
+   - set required `address` and `status`
+   - set `ownerOrgIds` / `operatorOrgIds` convenience arrays if known
+   - add matching `relationships` edges for actual ownership/operation truth
+4. For a new attraction:
+   - create file in `src/content/attractions`
+   - set `parkId` to a valid park `id`
+   - if `type = rollerCoaster`, fill `coaster` details as available
+5. Run validation:
+   - `pnpm validate:data`
+
+## Run locally
+
+- Install deps: `pnpm install`
+- Start site: `pnpm dev`
+- Run checks: `pnpm check`
+
+## CMS (`/admin`)
+
+Sveltia CMS (Decap-compatible) lives at `/admin`.
+
+### Local no-auth mode
+
+Local editing is enabled without OAuth.
+
+1. Terminal A: `pnpm cms:proxy`
+2. Terminal B: `pnpm dev`
+3. Open [http://localhost:4321/admin](http://localhost:4321/admin)
+
+With `local_backend: true`, saves write directly to local JSON files in this repo.
+
+### Wikidata lookup endpoint
+
+Admin-side lookup endpoint:
+
+- `GET /admin/api/wikidata?q=<search>&type=<organization|resort|park|attraction>&limit=<1-25>`
+
+Example:
+
+- `/admin/api/wikidata?q=efteling&type=park`
+
+## OAuth in production
+
+Production deployments should use a GitHub OAuth backend compatible with Decap/Sveltia.
+
+- CMS config: `public/admin/config.yml`
+- OAuth notes: `oauth/README.md`
+- Cloudflare Worker starter: `oauth/cloudflare-worker-example.ts`
