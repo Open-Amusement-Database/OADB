@@ -94,6 +94,8 @@ Notes:
 - parks/resorts are now queried by country partitions to reduce large global-query timeouts.
 - parks also run a dedicated per-park query to infer `administrativeRegionLevel1` from Wikidata administrative hierarchy.
 - attractions are fetched per park with bounded concurrency.
+- imported Wikidata IDs/files are no longer prefixed with `wd-`.
+- when a matching record already exists (`wikidataId`, `id`, or slug match), the importer merges new data into the existing file instead of deleting/recreating generated files.
 
 ## OAuth in production
 

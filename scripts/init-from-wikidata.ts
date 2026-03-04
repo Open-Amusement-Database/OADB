@@ -1,4 +1,4 @@
-import { mkdir, readdir, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const CONTENT_ROOT = path.join(process.cwd(), "src/content");
@@ -42,6 +42,19 @@ type EntityDetails = {
   localityQid?: string;
 };
 type CountryRow = { qid: string; countryCode?: string; label?: string };
+
+type JsonRecord = Record<string, unknown>;
+type CollectionName = "parks" | "resorts" | "attractions";
+type CollectionRecord = {
+  fileStem: string;
+  data: JsonRecord;
+};
+type CollectionState = {
+  collection: CollectionName;
+  byFileStem: Map<string, CollectionRecord>;
+  byId: Map<string, CollectionRecord>;
+  byWikidataId: Map<string, CollectionRecord>;
+};
 type AdministrativeRegionLevel1 = { name: string; wikidataId?: string };
 
 const taxonomyRecords = [
@@ -122,7 +135,7 @@ function getErrorReason(error: unknown): string {
 }
 
 function toEntityId(qid: string): string {
-  return `wd-${qid.toLowerCase()}`;
+  return qid.toLowerCase();
 }
 
 function getCursorFilterClause(variableName: string, cursorQid?: string): string {
@@ -318,15 +331,127 @@ async function writeCollectionRecord(collection: string, filename: string, data:
   await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
-async function clearGeneratedCollectionFiles(collection: "parks" | "resorts" | "attractions") {
-  const folder = path.join(CONTENT_ROOT, collection);
+function isPlainObject(value: unknown): value is JsonRecord {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+function deepMerge(base: unknown, incoming: unknown): unknown {
+  if (incoming === undefined) {
+    return base;
+  }
+  if (Array.isArray(incoming)) {
+    return incoming;
+  }
+  if (isPlainObject(base) && isPlainObject(incoming)) {
+    const merged: JsonRecord = { ...base };
+    for (const [key, value] of Object.entries(incoming)) {
+      merged[key] = deepMerge(base[key], value);
+    }
+    return merged;
+  }
+  return incoming;
+}
+
+function registerRecordInState(state: CollectionState, record: CollectionRecord) {
+  state.byFileStem.set(record.fileStem, record);
+  if (typeof record.data.id === "string") {
+    state.byId.set(record.data.id, record);
+  }
+  if (typeof record.data.wikidataId === "string") {
+    state.byWikidataId.set(record.data.wikidataId, record);
+  }
+}
+
+function unregisterRecordInState(state: CollectionState, record: CollectionRecord) {
+  state.byFileStem.delete(record.fileStem);
+  if (typeof record.data.id === "string") {
+    state.byId.delete(record.data.id);
+  }
+  if (typeof record.data.wikidataId === "string") {
+    state.byWikidataId.delete(record.data.wikidataId);
+  }
+}
+
+async function loadCollectionState(collection: CollectionName): Promise<CollectionState> {
   await ensureDir(collection);
+  const folder = path.join(CONTENT_ROOT, collection);
   const files = await readdir(folder);
+  const state: CollectionState = {
+    collection,
+    byFileStem: new Map(),
+    byId: new Map(),
+    byWikidataId: new Map(),
+  };
+
   for (const file of files) {
-    if (file.startsWith("wd-") && file.endsWith(".json")) {
-      await unlink(path.join(folder, file));
+    if (!file.endsWith(".json")) {
+      continue;
+    }
+    const fileStem = file.slice(0, -".json".length);
+    const filePath = path.join(folder, file);
+    try {
+      const raw = await readFile(filePath, "utf8");
+      const data = JSON.parse(raw) as JsonRecord;
+      registerRecordInState(state, { fileStem, data });
+    } catch {
+      // Ignore malformed JSON here; validation step reports issues later.
     }
   }
+  return state;
+}
+
+async function upsertCollectionRecord(
+  state: CollectionState,
+  incomingData: JsonRecord,
+): Promise<{ id: string; slug: string }> {
+  const incomingWikidataId =
+    typeof incomingData.wikidataId === "string" ? incomingData.wikidataId : undefined;
+  const incomingId = typeof incomingData.id === "string" ? incomingData.id : undefined;
+  const incomingSlug = typeof incomingData.slug === "string" ? incomingData.slug : undefined;
+
+  const existingRecord =
+    (incomingWikidataId ? state.byWikidataId.get(incomingWikidataId) : undefined) ??
+    (incomingId ? state.byId.get(incomingId) : undefined) ??
+    (incomingSlug ? state.byFileStem.get(incomingSlug) : undefined);
+
+  const mergedData = deepMerge(existingRecord?.data ?? {}, incomingData) as JsonRecord;
+
+  if (existingRecord && typeof existingRecord.data.id === "string") {
+    mergedData.id = existingRecord.data.id;
+  }
+  if (existingRecord && typeof existingRecord.data.slug === "string") {
+    mergedData.slug = existingRecord.data.slug;
+  }
+
+  if (typeof mergedData.id !== "string" || !mergedData.id) {
+    throw new Error(`Cannot upsert ${state.collection}: missing id`);
+  }
+  if (typeof mergedData.slug !== "string" || !mergedData.slug) {
+    mergedData.slug = mergedData.id;
+  }
+
+  const finalId = mergedData.id as string;
+  const finalSlug = mergedData.slug as string;
+  const finalFileStem = finalSlug;
+  await writeCollectionRecord(state.collection, finalFileStem, mergedData);
+
+  if (existingRecord && existingRecord.fileStem !== finalFileStem) {
+    await unlink(path.join(CONTENT_ROOT, state.collection, `${existingRecord.fileStem}.json`));
+    unregisterRecordInState(state, existingRecord);
+  } else if (existingRecord) {
+    unregisterRecordInState(state, existingRecord);
+  }
+
+  const nextRecord: CollectionRecord = {
+    fileStem: finalFileStem,
+    data: mergedData,
+  };
+  registerRecordInState(state, nextRecord);
+
+  return {
+    id: finalId,
+    slug: finalSlug,
+  };
 }
 
 async function fetchEntityDetailsInBatches(
@@ -416,9 +541,9 @@ async function run() {
   const parentQidToEntityId = new Map<string, string>();
   const administrativeRegionCache = new Map<string, AdministrativeRegionLevel1 | undefined>();
 
-  await clearGeneratedCollectionFiles("parks");
-  await clearGeneratedCollectionFiles("resorts");
-  await clearGeneratedCollectionFiles("attractions");
+  const parkState = await loadCollectionState("parks");
+  const resortState = await loadCollectionState("resorts");
+  const attractionState = await loadCollectionState("attractions");
 
   console.log("[ingest] phase 1: country-partitioned parks/resorts index + detail batches");
   let rawEntityCount = 0;
@@ -523,7 +648,6 @@ async function run() {
             ? details.countryCode
             : "ZZ";
         const localityLabel = details?.localityLabel ?? "Unknown";
-        parentQidToEntityId.set(row.qid, entityId);
 
         try {
           if (row.entityType === "park") {
@@ -539,7 +663,7 @@ async function run() {
               administrativeRegionCache.set(row.qid, administrativeRegionLevel1);
             }
             parkQids.push(row.qid);
-            await writeCollectionRecord("parks", entityId, {
+            const upsertedPark = await upsertCollectionRecord(parkState, {
               id: entityId,
               slug,
               wikidataId: row.qid,
@@ -552,9 +676,10 @@ async function run() {
               administrativeRegionLevel1,
               notes: details?.description,
             });
+            parentQidToEntityId.set(row.qid, upsertedPark.id);
             ingestedParkCount += 1;
           } else {
-            await writeCollectionRecord("resorts", entityId, {
+            const upsertedResort = await upsertCollectionRecord(resortState, {
               id: entityId,
               slug,
               wikidataId: row.qid,
@@ -565,6 +690,7 @@ async function run() {
               },
               notes: details?.description,
             });
+            parentQidToEntityId.set(row.qid, upsertedResort.id);
             ingestedResortCount += 1;
           }
         } catch (error) {
@@ -685,7 +811,7 @@ async function run() {
             const slug = `${toKebabCase(attractionLabel || attractionQid)}-${attractionQid.toLowerCase()}`;
 
             try {
-              await writeCollectionRecord("attractions", attractionId, {
+              await upsertCollectionRecord(attractionState, {
                 id: attractionId,
                 slug,
                 wikidataId: attractionQid,
