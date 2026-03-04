@@ -1,116 +1,86 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import {
+  getContinentForCountry,
+  getContinentLabel,
+  getCountryName,
+  sortContinents,
+  type ContinentName,
+} from "../../lib/countries";
 
 const parks = await getCollection("parks");
-const uniqueCountries = Array.from(new Set(parks.map((park) => park.data.address.countryCode))).sort();
-const uniqueStatuses = Array.from(new Set(parks.map((park) => park.data.status))).sort();
+const parkCountByCountry = new Map<string, number>();
 
-const getPrimaryImage = (park: (typeof parks)[number]) => {
-  if (!park.data.images?.length) {
-    return undefined;
-  }
-  if (park.data.primaryImageId) {
-    return park.data.images.find((image) => image.id === park.data.primaryImageId) ?? park.data.images[0];
-  }
-  return park.data.images[0];
-};
+for (const park of parks) {
+  const countryCode = park.data.address.countryCode.toUpperCase();
+  parkCountByCountry.set(countryCode, (parkCountByCountry.get(countryCode) ?? 0) + 1);
+}
+
+const countriesByContinent = new Map<
+  ContinentName,
+  Array<{
+    countryCode: string;
+    countryName: string;
+    parkCount: number;
+  }>
+>();
+
+for (const [countryCode, parkCount] of parkCountByCountry.entries()) {
+  const continent = getContinentForCountry(countryCode);
+  const countriesInContinent = countriesByContinent.get(continent) ?? [];
+  countriesInContinent.push({
+    countryCode,
+    countryName: getCountryName(countryCode),
+    parkCount,
+  });
+  countriesByContinent.set(continent, countriesInContinent);
+}
+
+const continentSections = Array.from(countriesByContinent.entries())
+  .map(([continent, countries]) => ({
+    continent,
+    continentLabel: getContinentLabel(continent),
+    countries: countries.sort((left, right) => left.countryName.localeCompare(right.countryName, "en")),
+  }))
+  .sort((left, right) => {
+    const leftOrder = sortContinents(left.continent);
+    const rightOrder = sortContinents(right.continent);
+    if (leftOrder !== rightOrder) {
+      return leftOrder - rightOrder;
+    }
+    return left.continentLabel.localeCompare(right.continentLabel, "en");
+  });
+
+const toAnchorId = (value: string) =>
+  `continent-${value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "unknown"}`;
 ---
 
 <BaseLayout title="Parks">
   <h1 class="text-3xl font-bold sm:text-4xl">Parks</h1>
-  <p class="meta-text mt-2">Filter by country and status, then search by park name.</p>
+  <p class="meta-text mt-2">
+    Browse by continent, then select a country to see all parks in that country.
+  </p>
 
-  <form aria-label="Park filters" class="glass-card mt-6 grid gap-4 sm:grid-cols-3">
-    <div>
-      <label for="park-search" class="mb-2 block text-sm font-semibold text-slate-100">Search by name</label>
-      <input id="park-search" name="park-search" type="search" class="input-field" />
-    </div>
-    <div>
-      <label for="country-filter" class="mb-2 block text-sm font-semibold text-slate-100">Country</label>
-      <select id="country-filter" name="country-filter" class="input-field">
-        <option value="">All countries</option>
-        {uniqueCountries.map((countryCode) => <option value={countryCode}>{countryCode}</option>)}
-      </select>
-    </div>
-    <div>
-      <label for="status-filter" class="mb-2 block text-sm font-semibold text-slate-100">Status</label>
-      <select id="status-filter" name="status-filter" class="input-field">
-        <option value="">All statuses</option>
-        {uniqueStatuses.map((status) => <option value={status}>{status}</option>)}
-      </select>
-    </div>
-  </form>
+  <p class="meta-text mt-4">{parks.length} parks across {parkCountByCountry.size} countries.</p>
 
-  <p id="result-count" class="meta-text mt-4">{parks.length} parks found.</p>
-
-  <ul id="parks-list" class="mt-4 grid gap-4">
-    {parks.map((park) => (
-      <li
-        class="glass-card"
-        data-name={park.data.name.toLowerCase()}
-        data-country={park.data.address.countryCode}
-        data-status={park.data.status}
-      >
-        {getPrimaryImage(park) && (
-          <figure class="mb-3">
-            <img
-              src={getPrimaryImage(park)?.url}
-              alt={getPrimaryImage(park)?.description}
-              title={getPrimaryImage(park)?.description}
-              class="h-44 w-full rounded-xl object-cover"
-              loading="lazy"
-            />
-            <figcaption class="meta-text mt-2">Image attribution: {getPrimaryImage(park)?.attribution}</figcaption>
-          </figure>
-        )}
-        <h2 class="text-xl font-semibold">
-          <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {continentSections.map((section) => (
+      <section class="glass-card" aria-labelledby={toAnchorId(section.continent)}>
+        <h2 id={toAnchorId(section.continent)} class="text-xl font-semibold">
+          {section.continentLabel}
         </h2>
-        <p class="meta-text mt-2">
-          {park.data.address.countryCode} · {park.data.status}
-        </p>
-      </li>
+        <ul class="mt-3 space-y-1">
+          {section.countries.map((country) => (
+            <li>
+              <a href={`/parks/countries/${country.countryCode.toLowerCase()}`}>
+                {country.countryName}
+              </a>{" "}
+              <span class="meta-text">({country.parkCount})</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     ))}
-  </ul>
-
-  <script>
-    const list = document.querySelector("#parks-list");
-    const search = document.querySelector("#park-search");
-    const country = document.querySelector("#country-filter");
-    const status = document.querySelector("#status-filter");
-    const resultCount = document.querySelector("#result-count");
-
-    const applyFilters = () => {
-      if (!list || !(search instanceof HTMLInputElement) || !(country instanceof HTMLSelectElement) || !(status instanceof HTMLSelectElement) || !resultCount) {
-        return;
-      }
-
-      const query = search.value.trim().toLowerCase();
-      const selectedCountry = country.value;
-      const selectedStatus = status.value;
-      const items = Array.from(list.querySelectorAll("li"));
-      let visible = 0;
-
-      for (const item of items) {
-        const name = item.getAttribute("data-name") ?? "";
-        const countryValue = item.getAttribute("data-country") ?? "";
-        const statusValue = item.getAttribute("data-status") ?? "";
-        const matches =
-          (!query || name.includes(query)) &&
-          (!selectedCountry || countryValue === selectedCountry) &&
-          (!selectedStatus || statusValue === selectedStatus);
-        item.toggleAttribute("hidden", !matches);
-        if (matches) {
-          visible += 1;
-        }
-      }
-
-      resultCount.textContent = `${visible} parks found.`;
-    };
-
-    search?.addEventListener("input", applyFilters);
-    country?.addEventListener("change", applyFilters);
-    status?.addEventListener("change", applyFilters);
-  </script>
+  </div>
 </BaseLayout>

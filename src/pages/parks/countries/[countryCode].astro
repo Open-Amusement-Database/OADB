@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { getCountryName } from "../../../lib/countries";
+
+export async function getStaticPaths() {
+  const parks = await getCollection("parks");
+  const countryCodes = Array.from(
+    new Set(parks.map((park) => park.data.address.countryCode.toLowerCase())),
+  ).sort();
+
+  return countryCodes.map((countryCode) => ({
+    params: { countryCode },
+  }));
+}
+
+const parks = await getCollection("parks");
+const countryCodeParam = Astro.params.countryCode?.toUpperCase() ?? "";
+const countryName = getCountryName(countryCodeParam);
+
+const parksInCountry = parks
+  .filter((park) => park.data.address.countryCode.toUpperCase() === countryCodeParam)
+  .sort((left, right) => left.data.name.localeCompare(right.data.name, "en"));
+
+const hasAnySubdivision = parksInCountry.some((park) => !!park.data.address.region?.trim());
+
+const parksBySubdivision = new Map<string, typeof parksInCountry>();
+for (const park of parksInCountry) {
+  const subdivisionName = park.data.address.region?.trim() || "Unspecified";
+  const subdivisionParks = parksBySubdivision.get(subdivisionName) ?? [];
+  subdivisionParks.push(park);
+  parksBySubdivision.set(subdivisionName, subdivisionParks);
+}
+
+const subdivisionSections = Array.from(parksBySubdivision.entries()).sort(([left], [right]) =>
+  left.localeCompare(right, "en"),
+);
+
+const toAnchorId = (value: string) =>
+  `subdivision-${value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "unspecified"}`;
+---
+
+<BaseLayout title={`${countryName} Parks`}>
+  <p class="meta-text">
+    <a href="/parks">Parks</a> / {countryName}
+  </p>
+  <h1 class="mt-2 text-3xl font-bold sm:text-4xl">{countryName}</h1>
+  <p class="meta-text mt-2">
+    {countryCodeParam} · {parksInCountry.length} {parksInCountry.length === 1 ? "park" : "parks"}
+  </p>
+
+  {parksInCountry.length === 0 ? (
+    <section class="glass-card mt-6">
+      <p class="meta-text">No parks found for this country.</p>
+    </section>
+  ) : hasAnySubdivision ? (
+    <div class="mt-6 grid gap-4">
+      {subdivisionSections.map(([subdivisionName, subdivisionParks]) => (
+        <section class="glass-card" aria-labelledby={toAnchorId(subdivisionName)}>
+          <h2 id={toAnchorId(subdivisionName)} class="text-xl font-semibold">
+            {subdivisionName}
+          </h2>
+          <ul class="mt-3 space-y-1">
+            {subdivisionParks.map((park) => (
+              <li>
+                <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
+                <span class="meta-text"> · {park.data.status}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  ) : (
+    <section class="glass-card mt-6">
+      <h2 class="text-xl font-semibold">All parks</h2>
+      <ul class="mt-3 space-y-1">
+        {parksInCountry.map((park) => (
+          <li>
+            <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
+            <span class="meta-text"> · {park.data.address.locality ?? park.data.status}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>
