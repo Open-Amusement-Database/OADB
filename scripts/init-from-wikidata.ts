@@ -18,6 +18,8 @@ type ParsedArgs = {
   maxParkPages?: number;
   maxAttractionPages?: number;
   skipAttractions: boolean;
+  detailBatchSize: number;
+  attractionConcurrency: number;
 };
 
 type SparqlBindingValue = { type: string; value: string };
@@ -27,6 +29,17 @@ type SparqlResponse = {
     bindings?: SparqlBinding[];
   };
 };
+
+type ParkOrResortType = "park" | "resort";
+type EntityIndexRow = { qid: string; entityType: ParkOrResortType };
+type EntityDetails = {
+  qid: string;
+  label?: string;
+  description?: string;
+  countryCode?: string;
+  localityLabel?: string;
+};
+type CountryRow = { qid: string; countryCode?: string; label?: string };
 
 const taxonomyRecords = [
   {
@@ -62,31 +75,29 @@ const taxonomyRecords = [
 
 function parseArgs(argv: string[]): ParsedArgs {
   const args: ParsedArgs = {
-    pageSize: 250,
+    pageSize: 100,
     skipAttractions: false,
+    detailBatchSize: 40,
+    attractionConcurrency: 4,
   };
 
   for (const arg of argv) {
     if (arg.startsWith("--page-size=")) {
-      args.pageSize = Math.max(1, Number(arg.split("=")[1] ?? "250"));
+      args.pageSize = Math.max(1, Number(arg.split("=")[1] ?? "100"));
     } else if (arg.startsWith("--max-park-pages=")) {
       args.maxParkPages = Math.max(1, Number(arg.split("=")[1] ?? "1"));
     } else if (arg.startsWith("--max-attraction-pages=")) {
       args.maxAttractionPages = Math.max(1, Number(arg.split("=")[1] ?? "1"));
+    } else if (arg.startsWith("--detail-batch-size=")) {
+      args.detailBatchSize = Math.max(1, Number(arg.split("=")[1] ?? "40"));
+    } else if (arg.startsWith("--attraction-concurrency=")) {
+      args.attractionConcurrency = Math.max(1, Number(arg.split("=")[1] ?? "4"));
     } else if (arg === "--skip-attractions") {
       args.skipAttractions = true;
     }
   }
 
   return args;
-}
-
-function extractQid(uri: string): string | undefined {
-  const qid = uri.split("/").pop();
-  if (!qid || !/^Q\d+$/.test(qid)) {
-    return undefined;
-  }
-  return qid;
 }
 
 function toKebabCase(value: string): string {
@@ -100,16 +111,42 @@ function toKebabCase(value: string): string {
   return cleaned || "unknown";
 }
 
+function getErrorReason(error: unknown): string {
+  if (error instanceof Error) {
+    return `${error.name}: ${error.message}`;
+  }
+  return String(error);
+}
+
+function toEntityId(qid: string): string {
+  return `wd-${qid.toLowerCase()}`;
+}
+
+function getCursorFilterClause(variableName: string, cursorQid?: string): string {
+  if (!cursorQid) {
+    return "";
+  }
+  return `FILTER(${variableName} > "${cursorQid}")`;
+}
+
+function chunkArray<T>(items: T[], size: number): T[][] {
+  const chunks: T[][] = [];
+  for (let index = 0; index < items.length; index += size) {
+    chunks.push(items.slice(index, index + size));
+  }
+  return chunks;
+}
+
 async function runSparqlQuery(query: string, retries = 3): Promise<SparqlBinding[]> {
   const url = `${WIKIDATA_SPARQL_ENDPOINT}?format=json&query=${encodeURIComponent(query)}`;
   for (let attempt = 1; attempt <= retries; attempt += 1) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), 5 * 60 * 1000);
     try {
       const response = await fetch(url, {
         headers: {
           accept: "application/sparql-results+json",
-          "user-agent": "oadb-wikidata-ingest/0.2",
+          "user-agent": "oadb-wikidata-ingest/0.4",
         },
         signal: controller.signal,
       });
@@ -119,10 +156,12 @@ async function runSparqlQuery(query: string, retries = 3): Promise<SparqlBinding
       const payload = (await response.json()) as SparqlResponse;
       return payload.results?.bindings ?? [];
     } catch (error) {
+      const reason = getErrorReason(error);
       if (attempt === retries) {
+        console.error(`[sparql] attempt ${attempt} failed: ${reason}`);
         throw error;
       }
-      console.warn(`[sparql] attempt ${attempt} failed, retrying...`);
+      console.warn(`[sparql] attempt ${attempt} failed: ${reason}. Retrying...`);
       await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
     } finally {
       clearTimeout(timeout);
@@ -131,15 +170,63 @@ async function runSparqlQuery(query: string, retries = 3): Promise<SparqlBinding
   return [];
 }
 
-function parksAndResortsQuery(offset: number, limit: number) {
+function countriesQuery() {
   return `
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT DISTINCT ?entity ?entityLabel ?entityDescription ?entityType ?countryCode ?localityLabel WHERE {
+SELECT DISTINCT ?countryQid ?countryCode ?countryLabel WHERE {
+  ?country wdt:P31 wd:Q6256 .
+  BIND(STRAFTER(STR(?country), "http://www.wikidata.org/entity/") AS ?countryQid)
+  OPTIONAL { ?country wdt:P297 ?countryCode . }
+  OPTIONAL {
+    ?country rdfs:label ?countryLabel .
+    FILTER(LANG(?countryLabel) = "en")
+  }
+}
+ORDER BY ?countryQid
+`;
+}
+
+function parksResortsIndexByCountryQuery(countryQid: string, limit: number, cursorQid?: string) {
+  const cursorFilter = getCursorFilterClause("?qid", cursorQid);
+  return `
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT ?qid ?entityType WHERE {
   VALUES ?entityType { wd:Q194195 wd:Q1207283 }
+  ?entity wdt:P17 wd:${countryQid} .
   ?entity wdt:P31/wdt:P279* ?entityType .
+  BIND(STRAFTER(STR(?entity), "http://www.wikidata.org/entity/") AS ?qid)
+  ${cursorFilter}
+}
+ORDER BY ?qid
+LIMIT ${limit}
+`;
+}
+
+function entityDetailsQuery(qids: string[]) {
+  const values = qids.map((qid) => `wd:${qid}`).join(" ");
+  return `
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+SELECT DISTINCT ?entity ?qid ?label ?description ?countryCode ?localityLabel WHERE {
+  VALUES ?entity { ${values} }
+  BIND(STRAFTER(STR(?entity), "http://www.wikidata.org/entity/") AS ?qid)
+
+  OPTIONAL {
+    ?entity rdfs:label ?label .
+    FILTER(LANG(?label) = "en")
+  }
+  OPTIONAL {
+    ?entity schema:description ?description .
+    FILTER(LANG(?description) = "en")
+  }
   OPTIONAL {
     ?entity wdt:P17 ?country .
     ?country wdt:P297 ?countryCode .
@@ -149,32 +236,41 @@ SELECT DISTINCT ?entity ?entityLabel ?entityDescription ?entityType ?countryCode
     ?locality rdfs:label ?localityLabel .
     FILTER(LANG(?localityLabel) = "en")
   }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
-LIMIT ${limit}
-OFFSET ${offset}
 `;
 }
 
-function attractionsQuery(offset: number, limit: number) {
+function attractionsForParentQuery(parentQid: string, limit: number, cursorQid?: string) {
+  const cursorFilter = getCursorFilterClause("?attractionQid", cursorQid);
   return `
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
 
-SELECT DISTINCT ?attraction ?attractionLabel ?attractionDescription ?parent ?isCoaster WHERE {
-  VALUES ?parentType { wd:Q194195 wd:Q1207283 }
-  ?parent wdt:P31/wdt:P279* ?parentType .
+SELECT DISTINCT ?attractionQid ?attractionLabel ?attractionDescription ?isCoaster WHERE {
+  VALUES ?parent { wd:${parentQid} }
   {
     ?attraction wdt:P131 ?parent .
   } UNION {
     ?attraction wdt:P361 ?parent .
   }
   ?attraction wdt:P31/wdt:P279* wd:Q570116 .
+  BIND(STRAFTER(STR(?attraction), "http://www.wikidata.org/entity/") AS ?attractionQid)
+  ${cursorFilter}
+
+  OPTIONAL {
+    ?attraction rdfs:label ?attractionLabel .
+    FILTER(LANG(?attractionLabel) = "en")
+  }
+  OPTIONAL {
+    ?attraction schema:description ?attractionDescription .
+    FILTER(LANG(?attractionDescription) = "en")
+  }
   BIND(EXISTS { ?attraction wdt:P31/wdt:P279* wd:Q11446 } AS ?isCoaster)
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
+ORDER BY ?attractionQid
 LIMIT ${limit}
-OFFSET ${offset}
 `;
 }
 
@@ -199,251 +295,365 @@ async function clearGeneratedCollectionFiles(collection: "parks" | "resorts" | "
   }
 }
 
+async function fetchEntityDetailsInBatches(
+  qids: string[],
+  detailBatchSize: number,
+  failures: IngestFailure[],
+) {
+  const detailsByQid = new Map<string, EntityDetails>();
+  const chunks = chunkArray(qids, detailBatchSize);
+  let chunkIndex = 0;
+
+  for (const chunk of chunks) {
+    chunkIndex += 1;
+    try {
+      const rows = await runSparqlQuery(entityDetailsQuery(chunk));
+      for (const row of rows) {
+        const qid = row.qid?.value;
+        if (!qid || !/^Q\d+$/.test(qid)) {
+          continue;
+        }
+        detailsByQid.set(qid, {
+          qid,
+          label: row.label?.value,
+          description: row.description?.value,
+          countryCode: row.countryCode?.value,
+          localityLabel: row.localityLabel?.value,
+        });
+      }
+      console.log(
+        `[details] batch ${chunkIndex}/${chunks.length} processed (${chunk.length} entities, got ${rows.length} rows)`,
+      );
+    } catch (error) {
+      const reason = getErrorReason(error);
+      failures.push({
+        entityType: "park",
+        reason: `entity details batch ${chunkIndex} failed: ${reason}`,
+        source: "query",
+      });
+      console.warn(`[details] batch ${chunkIndex} failed: ${reason}`);
+    }
+  }
+
+  return detailsByQid;
+}
+
 async function run() {
   const args = parseArgs(process.argv.slice(2));
   const failures: IngestFailure[] = [];
-  const parentQidToEntityId = new Map<string, string>();
+
   const seenEntityQids = new Set<string>();
   const seenAttractionQids = new Set<string>();
+  const parkQids: string[] = [];
+  const parentQidToEntityId = new Map<string, string>();
 
   await clearGeneratedCollectionFiles("parks");
   await clearGeneratedCollectionFiles("resorts");
   await clearGeneratedCollectionFiles("attractions");
 
-  console.log("[ingest] starting parks/resorts import");
-  let parkPageIndex = 0;
+  console.log("[ingest] phase 1: country-partitioned parks/resorts index + detail batches");
   let rawEntityCount = 0;
   let ingestedParkCount = 0;
   let ingestedResortCount = 0;
+  let globalParkPageIndex = 0;
 
-  while (true) {
-    parkPageIndex += 1;
-    if (args.maxParkPages && parkPageIndex > args.maxParkPages) {
-      console.log(`[parks/resorts] reached max pages (${args.maxParkPages}), stopping page loop`);
-      break;
-    }
-
-    const offset = (parkPageIndex - 1) * args.pageSize;
-    let bindings: SparqlBinding[] = [];
-    try {
-      bindings = await runSparqlQuery(parksAndResortsQuery(offset, args.pageSize));
-    } catch (error) {
-      failures.push({
-        entityType: "park",
-        reason: `query failed for page ${parkPageIndex}: ${String(error)}`,
-        source: "query",
-      });
-      break;
-    }
-
-    rawEntityCount += bindings.length;
-    console.log(
-      `[parks/resorts] page ${parkPageIndex} fetched ${bindings.length} rows (raw total ${rawEntityCount})`,
-    );
-
-    if (bindings.length === 0) {
-      break;
-    }
-
-    for (const binding of bindings) {
-      const entityUri = binding.entity?.value;
-      const entityType = binding.entityType?.value;
-      const label = binding.entityLabel?.value ?? "";
-      const description = binding.entityDescription?.value;
-      const countryCode = (binding.countryCode?.value ?? "ZZ").toUpperCase();
-      const locality = binding.localityLabel?.value ?? "Unknown";
-
-      if (!entityUri || !entityType) {
-        failures.push({
-          entityType: "park",
-          label,
-          reason: "missing entity uri or entity type",
-          source: "ingest",
-        });
-        continue;
-      }
-
-      const qid = extractQid(entityUri);
-      if (!qid) {
-        failures.push({
-          entityType: "park",
-          label,
-          reason: "entity uri did not map to QID",
-          source: "ingest",
-        });
-        continue;
-      }
-
-      if (seenEntityQids.has(qid)) {
-        continue;
-      }
-      seenEntityQids.add(qid);
-
-      const isPark = entityType.endsWith("/Q194195");
-      const collection = isPark ? "parks" : "resorts";
-      const entityId = `wd-${qid.toLowerCase()}`;
-      const slug = `${toKebabCase(label || qid)}-${qid.toLowerCase()}`;
-      parentQidToEntityId.set(qid, entityId);
-
-      try {
-        if (isPark) {
-          await writeCollectionRecord(collection, entityId, {
-            id: entityId,
-            slug,
-            wikidataId: qid,
-            name: label || qid,
-            status: "operating",
-            address: {
-              locality,
-              countryCode: /^[A-Z]{2}$/.test(countryCode) ? countryCode : "ZZ",
-            },
-            notes: description,
-          });
-          ingestedParkCount += 1;
-        } else {
-          await writeCollectionRecord(collection, entityId, {
-            id: entityId,
-            slug,
-            wikidataId: qid,
-            name: label || qid,
-            address: {
-              locality,
-              countryCode: /^[A-Z]{2}$/.test(countryCode) ? countryCode : "ZZ",
-            },
-            notes: description,
-          });
-          ingestedResortCount += 1;
-        }
-      } catch (error) {
-        failures.push({
-          entityType: isPark ? "park" : "resort",
-          qid,
-          label,
-          reason: `write failed: ${String(error)}`,
-          source: "ingest",
-        });
-      }
-    }
-
-    if (bindings.length < args.pageSize) {
-      break;
-    }
+  let countryRowsRaw: SparqlBinding[] = [];
+  try {
+    countryRowsRaw = await runSparqlQuery(countriesQuery());
+  } catch (error) {
+    failures.push({
+      entityType: "park",
+      reason: `countries query failed: ${getErrorReason(error)}`,
+      source: "query",
+    });
+    countryRowsRaw = [];
   }
 
-  let rawAttractionCount = 0;
-  let ingestedAttractionCount = 0;
-  if (!args.skipAttractions) {
-    console.log("[ingest] starting attractions import");
-    let attractionPageIndex = 0;
+  const countries: CountryRow[] = countryRowsRaw
+    .map((row) => ({
+      qid: row.countryQid?.value ?? "",
+      countryCode: row.countryCode?.value,
+      label: row.countryLabel?.value,
+    }))
+    .filter((country) => /^Q\d+$/.test(country.qid));
+
+  console.log(`[parks/resorts] countries loaded: ${countries.length}`);
+
+  for (const country of countries) {
+    let parkCursorQid: string | undefined;
+    let countryPage = 0;
 
     while (true) {
-      attractionPageIndex += 1;
-      if (args.maxAttractionPages && attractionPageIndex > args.maxAttractionPages) {
+      countryPage += 1;
+      globalParkPageIndex += 1;
+      if (args.maxParkPages && globalParkPageIndex > args.maxParkPages) {
         console.log(
-          `[attractions] reached max pages (${args.maxAttractionPages}), stopping page loop`,
+          `[parks/resorts] reached max pages (${args.maxParkPages}), stopping country loop`,
         );
         break;
       }
 
-      const offset = (attractionPageIndex - 1) * args.pageSize;
-      let bindings: SparqlBinding[] = [];
+      let indexRowsRaw: SparqlBinding[] = [];
       try {
-        bindings = await runSparqlQuery(attractionsQuery(offset, args.pageSize));
+        indexRowsRaw = await runSparqlQuery(
+          parksResortsIndexByCountryQuery(country.qid, args.pageSize, parkCursorQid),
+        );
       } catch (error) {
         failures.push({
-          entityType: "attraction",
-          reason: `query failed for page ${attractionPageIndex}: ${String(error)}`,
+          entityType: "park",
+          reason: `index query failed for country ${country.qid} (${country.label ?? "unknown"}) page ${countryPage} (cursor=${parkCursorQid ?? "start"}): ${getErrorReason(error)}`,
           source: "query",
         });
         break;
       }
 
-      rawAttractionCount += bindings.length;
+      rawEntityCount += indexRowsRaw.length;
       console.log(
-        `[attractions] page ${attractionPageIndex} fetched ${bindings.length} rows (raw total ${rawAttractionCount})`,
+        `[parks/resorts] country=${country.countryCode ?? country.qid} page=${countryPage} rows=${indexRowsRaw.length} (raw total ${rawEntityCount}, cursor=${parkCursorQid ?? "start"})`,
       );
 
-      if (bindings.length === 0) {
+      if (indexRowsRaw.length === 0) {
         break;
       }
 
-      for (const binding of bindings) {
-        const attractionUri = binding.attraction?.value;
-        const label = binding.attractionLabel?.value ?? "";
-        const description = binding.attractionDescription?.value;
-        const parentUri = binding.parent?.value;
-        const isCoaster = binding.isCoaster?.value === "true";
-
-        if (!attractionUri || !parentUri) {
+      const indexRows: EntityIndexRow[] = [];
+      for (const row of indexRowsRaw) {
+        const qid = row.qid?.value;
+        const entityTypeUri = row.entityType?.value;
+        if (!qid || !/^Q\d+$/.test(qid) || !entityTypeUri) {
           failures.push({
-            entityType: "attraction",
-            label,
-            reason: "missing attraction uri or parent uri",
+            entityType: "park",
+            reason: "invalid row in index query",
             source: "ingest",
           });
           continue;
         }
-
-        const attractionQid = extractQid(attractionUri);
-        const parentQid = extractQid(parentUri);
-        if (!attractionQid || !parentQid) {
-          failures.push({
-            entityType: "attraction",
-            label,
-            reason: "uri did not map to QID",
-            source: "ingest",
-          });
+        if (seenEntityQids.has(qid)) {
           continue;
         }
+        seenEntityQids.add(qid);
+        indexRows.push({
+          qid,
+          entityType: entityTypeUri.endsWith("/Q194195") ? "park" : "resort",
+        });
+      }
 
-        if (seenAttractionQids.has(attractionQid)) {
-          continue;
-        }
-        seenAttractionQids.add(attractionQid);
+      const detailsByQid = await fetchEntityDetailsInBatches(
+        indexRows.map((row) => row.qid),
+        args.detailBatchSize,
+        failures,
+      );
 
-        const parentId = parentQidToEntityId.get(parentQid);
-        if (!parentId) {
-          failures.push({
-            entityType: "attraction",
-            qid: attractionQid,
-            label,
-            reason: `parent ${parentQid} was not ingested as park/resort`,
-            source: "ingest",
-          });
-          continue;
-        }
-
-        const entityId = `wd-${attractionQid.toLowerCase()}`;
-        const slug = `${toKebabCase(label || attractionQid)}-${attractionQid.toLowerCase()}`;
+      for (const row of indexRows) {
+        const details = detailsByQid.get(row.qid);
+        const label = details?.label ?? row.qid;
+        const entityId = toEntityId(row.qid);
+        const slug = `${toKebabCase(label)}-${row.qid.toLowerCase()}`;
+        const countryCode =
+          details?.countryCode && /^[A-Z]{2}$/.test(details.countryCode)
+            ? details.countryCode
+            : "ZZ";
+        const localityLabel = details?.localityLabel ?? "Unknown";
+        parentQidToEntityId.set(row.qid, entityId);
 
         try {
-          await writeCollectionRecord("attractions", entityId, {
-            id: entityId,
-            slug,
-            wikidataId: attractionQid,
-            parkId: parentId,
-            name: label || attractionQid,
-            type: isCoaster ? "rollerCoaster" : "other",
-            status: "operating",
-            description,
-            ...(isCoaster ? { coaster: {} } : {}),
-          });
-          ingestedAttractionCount += 1;
+          if (row.entityType === "park") {
+            parkQids.push(row.qid);
+            await writeCollectionRecord("parks", entityId, {
+              id: entityId,
+              slug,
+              wikidataId: row.qid,
+              name: label,
+              status: "operating",
+              address: {
+                locality: localityLabel,
+                countryCode,
+              },
+              notes: details?.description,
+            });
+            ingestedParkCount += 1;
+          } else {
+            await writeCollectionRecord("resorts", entityId, {
+              id: entityId,
+              slug,
+              wikidataId: row.qid,
+              name: label,
+              address: {
+                locality: localityLabel,
+                countryCode,
+              },
+              notes: details?.description,
+            });
+            ingestedResortCount += 1;
+          }
         } catch (error) {
           failures.push({
-            entityType: "attraction",
-            qid: attractionQid,
+            entityType: row.entityType,
+            qid: row.qid,
             label,
-            reason: `write failed: ${String(error)}`,
+            reason: `write failed: ${getErrorReason(error)}`,
             source: "ingest",
           });
         }
       }
 
-      if (bindings.length < args.pageSize) {
+      const lastQid = indexRowsRaw.at(-1)?.qid?.value;
+      if (!lastQid || !/^Q\d+$/.test(lastQid)) {
+        failures.push({
+          entityType: "park",
+          reason: `missing or invalid index cursor qid at end of country ${country.qid} page ${countryPage}`,
+          source: "ingest",
+        });
+        break;
+      }
+      parkCursorQid = lastQid;
+
+      if (indexRowsRaw.length < args.pageSize) {
         break;
       }
     }
+
+    if (args.maxParkPages && globalParkPageIndex >= args.maxParkPages) {
+      break;
+    }
+  }
+
+  if (countries.length === 0) {
+    console.warn("[parks/resorts] no countries loaded; skipping park/resort ingestion.");
+  }
+
+  let rawAttractionCount = 0;
+  let ingestedAttractionCount = 0;
+
+  if (!args.skipAttractions) {
+    console.log(
+      `[ingest] phase 2: attractions per park (${parkQids.length} parks, concurrency=${args.attractionConcurrency})`,
+    );
+    let nextParkIndex = 0;
+    let processedParks = 0;
+
+    const worker = async () => {
+      while (true) {
+        const currentIndex = nextParkIndex;
+        nextParkIndex += 1;
+        if (currentIndex >= parkQids.length) {
+          return;
+        }
+
+        const parkQid = parkQids[currentIndex];
+        const parkEntityId = parentQidToEntityId.get(parkQid);
+        if (!parkEntityId) {
+          failures.push({
+            entityType: "attraction",
+            qid: parkQid,
+            reason: "park entity id missing for attraction phase",
+            source: "ingest",
+          });
+          continue;
+        }
+
+        let page = 0;
+        let cursorQid: string | undefined;
+        while (true) {
+          page += 1;
+          if (args.maxAttractionPages && page > args.maxAttractionPages) {
+            break;
+          }
+
+          let rows: SparqlBinding[] = [];
+          try {
+            rows = await runSparqlQuery(
+              attractionsForParentQuery(parkQid, args.pageSize, cursorQid),
+            );
+          } catch (error) {
+            failures.push({
+              entityType: "attraction",
+              qid: parkQid,
+              reason: `attractions query failed for park ${parkQid} page ${page} (cursor=${cursorQid ?? "start"}): ${getErrorReason(error)}`,
+              source: "query",
+            });
+            break;
+          }
+
+          rawAttractionCount += rows.length;
+          if (rows.length === 0) {
+            break;
+          }
+
+          for (const row of rows) {
+            const attractionQid = row.attractionQid?.value;
+            const attractionLabel = row.attractionLabel?.value ?? attractionQid ?? "";
+            const attractionDescription = row.attractionDescription?.value;
+            const isCoaster = row.isCoaster?.value === "true";
+
+            if (!attractionQid || !/^Q\d+$/.test(attractionQid)) {
+              failures.push({
+                entityType: "attraction",
+                qid: parkQid,
+                reason: "missing/invalid attraction qid",
+                source: "ingest",
+              });
+              continue;
+            }
+            if (seenAttractionQids.has(attractionQid)) {
+              continue;
+            }
+            seenAttractionQids.add(attractionQid);
+
+            const attractionId = toEntityId(attractionQid);
+            const slug = `${toKebabCase(attractionLabel || attractionQid)}-${attractionQid.toLowerCase()}`;
+
+            try {
+              await writeCollectionRecord("attractions", attractionId, {
+                id: attractionId,
+                slug,
+                wikidataId: attractionQid,
+                parkId: parkEntityId,
+                name: attractionLabel || attractionQid,
+                type: isCoaster ? "rollerCoaster" : "other",
+                status: "operating",
+                description: attractionDescription,
+                ...(isCoaster ? { coaster: {} } : {}),
+              });
+              ingestedAttractionCount += 1;
+            } catch (error) {
+              failures.push({
+                entityType: "attraction",
+                qid: attractionQid,
+                label: attractionLabel,
+                reason: `write failed: ${getErrorReason(error)}`,
+                source: "ingest",
+              });
+            }
+          }
+
+          const lastAttractionQid = rows.at(-1)?.attractionQid?.value;
+          if (!lastAttractionQid || !/^Q\d+$/.test(lastAttractionQid)) {
+            failures.push({
+              entityType: "attraction",
+              qid: parkQid,
+              reason: "missing/invalid attraction cursor qid",
+              source: "ingest",
+            });
+            break;
+          }
+          cursorQid = lastAttractionQid;
+
+          if (rows.length < args.pageSize) {
+            break;
+          }
+        }
+
+        processedParks += 1;
+        if (processedParks % 10 === 0 || processedParks === parkQids.length) {
+          console.log(
+            `[attractions] processed parks ${processedParks}/${parkQids.length} (attractions ingested=${ingestedAttractionCount}, raw rows=${rawAttractionCount})`,
+          );
+        }
+      }
+    };
+
+    await Promise.all(Array.from({ length: args.attractionConcurrency }, () => worker()));
   }
 
   for (const tax of taxonomyRecords) {

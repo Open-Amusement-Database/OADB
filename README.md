@@ -78,13 +78,20 @@ Example:
 - It prints progress per fetched page.
 - It keeps going when individual entities fail to ingest.
 - It writes a failure report to `reports/wikidata-ingest-report.json`.
+- It uses cursor-style pagination by ordered Wikidata QID (instead of deep `OFFSET` scans).
 
 Optional flags:
 
 - `--page-size=250`
 - `--max-park-pages=10`
 - `--max-attraction-pages=50`
+- `--detail-batch-size=40`
+- `--attraction-concurrency=4`
 - `--skip-attractions`
+
+Notes:
+- parks/resorts are now queried by country partitions to reduce large global-query timeouts.
+- attractions are fetched per park with bounded concurrency.
 
 ## OAuth in production
 
