@@ -71,6 +71,21 @@ Example:
 
 - `/admin/api/wikidata?q=efteling&type=park`
 
+### Bulk Wikidata import
+
+`pnpm init:wikidata` now tries to ingest a global list of parks/resorts and linked attractions from Wikidata SPARQL.
+
+- It prints progress per fetched page.
+- It keeps going when individual entities fail to ingest.
+- It writes a failure report to `reports/wikidata-ingest-report.json`.
+
+Optional flags:
+
+- `--page-size=250`
+- `--max-park-pages=10`
+- `--max-attraction-pages=50`
+- `--skip-attractions`
+
 ## OAuth in production
 
 Production deployments should use a GitHub OAuth backend compatible with Decap/Sveltia.
