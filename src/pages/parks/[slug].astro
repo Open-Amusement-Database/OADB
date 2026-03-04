@@ -56,6 +56,9 @@ const primaryImage =
   <h1 class="text-3xl font-bold sm:text-4xl">{park.data.name}</h1>
   <p class="meta-text mt-2">
     Status: {park.data.status} · Country: {park.data.address.countryCode}
+    {park.data.administrativeRegionLevel1?.name
+      ? ` · Region: ${park.data.administrativeRegionLevel1.name}`
+      : ""}
   </p>
 
   {primaryImage && (
@@ -73,6 +76,23 @@ const primaryImage =
   <section aria-labelledby="address-heading" class="glass-card mt-6">
     <h2 id="address-heading" class="text-xl font-semibold">Address and links</h2>
     {park.data.address.full ? <p>{park.data.address.full}</p> : <p>{park.data.address.locality}</p>}
+    {park.data.administrativeRegionLevel1?.name && (
+      <p class="mt-2">
+        Administrative region (L1): {park.data.administrativeRegionLevel1.name}
+        {park.data.administrativeRegionLevel1.wikidataId && (
+          <>
+            {" "}
+            (
+            <a
+              href={`https://www.wikidata.org/wiki/${park.data.administrativeRegionLevel1.wikidataId}`}
+            >
+              {park.data.administrativeRegionLevel1.wikidataId}
+            </a>
+            )
+          </>
+        )}
+      </p>
+    )}
     {park.data.website && (
       <p class="mt-2">
         Website: <a href={park.data.website}>Official park website</a>

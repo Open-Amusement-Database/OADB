@@ -173,6 +173,20 @@ function collectReferenceErrors(entries: Entry[]) {
     if (park.data.wikidataId && !/^Q\d+$/.test(String(park.data.wikidataId))) {
       errors.push(`[parks] ${park.file} has invalid wikidataId '${park.data.wikidataId}'`);
     }
+    const adminRegionLevel1 = park.data.administrativeRegionLevel1 as JsonRecord | undefined;
+    if (adminRegionLevel1) {
+      if (typeof adminRegionLevel1.name !== "string" || adminRegionLevel1.name.trim() === "") {
+        errors.push(`[parks] ${park.file} has invalid administrativeRegionLevel1.name`);
+      }
+      if (
+        adminRegionLevel1.wikidataId &&
+        !/^Q\d+$/.test(String(adminRegionLevel1.wikidataId))
+      ) {
+        errors.push(
+          `[parks] ${park.file} has invalid administrativeRegionLevel1.wikidataId '${adminRegionLevel1.wikidataId}'`,
+        );
+      }
+    }
     validateImageSet(park, park.data.images, park.data.primaryImageId, errors);
   }
 

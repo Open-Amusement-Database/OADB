@@ -27,6 +27,7 @@ Key model rules:
 3. For a new park:
    - create file in `src/content/parks`
    - set required `address` and `status`
+   - optionally set `administrativeRegionLevel1` (`name`, optional `wikidataId`) for state/province-level grouping
    - set `ownerOrgIds` / `operatorOrgIds` convenience arrays if known
    - add matching `relationships` edges for actual ownership/operation truth
 4. For a new attraction:
@@ -91,6 +92,7 @@ Optional flags:
 
 Notes:
 - parks/resorts are now queried by country partitions to reduce large global-query timeouts.
+- parks also run a dedicated per-park query to infer `administrativeRegionLevel1` from Wikidata administrative hierarchy.
 - attractions are fetched per park with bounded concurrency.
 
 ## OAuth in production

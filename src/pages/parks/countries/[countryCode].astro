@@ -22,11 +22,16 @@ const parksInCountry = parks
   .filter((park) => park.data.address.countryCode.toUpperCase() === countryCodeParam)
   .sort((left, right) => left.data.name.localeCompare(right.data.name, "en"));
 
-const hasAnySubdivision = parksInCountry.some((park) => !!park.data.address.region?.trim());
+const getSubdivision = (park: (typeof parksInCountry)[number]) =>
+  park.data.administrativeRegionLevel1?.name?.trim() || park.data.address.region?.trim() || "Unspecified";
+
+const hasAnySubdivision = parksInCountry.some(
+  (park) => getSubdivision(park) !== "Unspecified",
+);
 
 const parksBySubdivision = new Map<string, typeof parksInCountry>();
 for (const park of parksInCountry) {
-  const subdivisionName = park.data.address.region?.trim() || "Unspecified";
+  const subdivisionName = getSubdivision(park);
   const subdivisionParks = parksBySubdivision.get(subdivisionName) ?? [];
   subdivisionParks.push(park);
   parksBySubdivision.set(subdivisionName, subdivisionParks);

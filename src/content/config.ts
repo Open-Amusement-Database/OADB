@@ -87,6 +87,12 @@ const zGeo = z
   .strict();
 
 const zTagList = z.array(z.string().min(1)).max(50).optional();
+const zAdministrativeRegionLevel1 = z
+  .object({
+    name: z.string().min(1).max(200),
+    wikidataId: zWikidataId.optional(),
+  })
+  .strict();
 const zImageAsset = z
   .object({
     id: zEntityId,
@@ -233,6 +239,7 @@ const zPark = z
       )
       .max(100)
       .optional(),
+    administrativeRegionLevel1: zAdministrativeRegionLevel1.optional(),
     images: z.array(zImageAsset).max(50).optional(),
     primaryImageId: zEntityId.optional(),
     notes: z.string().max(6000).optional(),

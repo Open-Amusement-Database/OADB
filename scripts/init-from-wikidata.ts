@@ -37,9 +37,12 @@ type EntityDetails = {
   label?: string;
   description?: string;
   countryCode?: string;
+  countryQid?: string;
   localityLabel?: string;
+  localityQid?: string;
 };
 type CountryRow = { qid: string; countryCode?: string; label?: string };
+type AdministrativeRegionLevel1 = { name: string; wikidataId?: string };
 
 const taxonomyRecords = [
   {
@@ -215,7 +218,7 @@ PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX schema: <http://schema.org/>
 
-SELECT DISTINCT ?entity ?qid ?label ?description ?countryCode ?localityLabel WHERE {
+SELECT DISTINCT ?entity ?qid ?label ?description ?countryCode ?countryQid ?localityLabel ?localityQid WHERE {
   VALUES ?entity { ${values} }
   BIND(STRAFTER(STR(?entity), "http://www.wikidata.org/entity/") AS ?qid)
 
@@ -229,14 +232,45 @@ SELECT DISTINCT ?entity ?qid ?label ?description ?countryCode ?localityLabel WHE
   }
   OPTIONAL {
     ?entity wdt:P17 ?country .
+    BIND(STRAFTER(STR(?country), "http://www.wikidata.org/entity/") AS ?countryQid)
     ?country wdt:P297 ?countryCode .
   }
   OPTIONAL {
     ?entity wdt:P131 ?locality .
+    BIND(STRAFTER(STR(?locality), "http://www.wikidata.org/entity/") AS ?localityQid)
     ?locality rdfs:label ?localityLabel .
     FILTER(LANG(?localityLabel) = "en")
   }
 }
+`;
+}
+
+function administrativeRegionLevel1QueryForEntity(entityQid: string, countryQid?: string) {
+  const countryFilter = countryQid
+    ? `
+  OPTIONAL { ?region wdt:P17 ?regionCountry . }
+  FILTER(!BOUND(?regionCountry) || ?regionCountry = wd:${countryQid})
+`
+    : "";
+
+  return `
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?regionQid ?regionLabel WHERE {
+  VALUES ?entity { wd:${entityQid} }
+  ?entity wdt:P131* ?region .
+  ?region wdt:P31/wdt:P279* wd:Q10864048 .
+  BIND(STRAFTER(STR(?region), "http://www.wikidata.org/entity/") AS ?regionQid)
+  OPTIONAL {
+    ?region rdfs:label ?regionLabel .
+    FILTER(LANG(?regionLabel) = "en")
+  }
+  ${countryFilter}
+}
+ORDER BY ?regionQid
+LIMIT 1
 `;
 }
 
@@ -318,7 +352,9 @@ async function fetchEntityDetailsInBatches(
           label: row.label?.value,
           description: row.description?.value,
           countryCode: row.countryCode?.value,
+          countryQid: row.countryQid?.value,
           localityLabel: row.localityLabel?.value,
+          localityQid: row.localityQid?.value,
         });
       }
       console.log(
@@ -338,6 +374,38 @@ async function fetchEntityDetailsInBatches(
   return detailsByQid;
 }
 
+async function fetchAdministrativeRegionLevel1ForEntity(
+  entityQid: string,
+  countryQid: string | undefined,
+  failures: IngestFailure[],
+): Promise<AdministrativeRegionLevel1 | undefined> {
+  try {
+    const rows = await runSparqlQuery(
+      administrativeRegionLevel1QueryForEntity(entityQid, countryQid),
+    );
+    const first = rows[0];
+    if (!first) {
+      return undefined;
+    }
+    const regionQid = first.regionQid?.value;
+    if (!regionQid || !/^Q\d+$/.test(regionQid)) {
+      return undefined;
+    }
+    return {
+      name: first.regionLabel?.value ?? regionQid,
+      wikidataId: regionQid,
+    };
+  } catch (error) {
+    failures.push({
+      entityType: "park",
+      qid: entityQid,
+      reason: `administrative region query failed: ${getErrorReason(error)}`,
+      source: "query",
+    });
+    return undefined;
+  }
+}
+
 async function run() {
   const args = parseArgs(process.argv.slice(2));
   const failures: IngestFailure[] = [];
@@ -346,6 +414,7 @@ async function run() {
   const seenAttractionQids = new Set<string>();
   const parkQids: string[] = [];
   const parentQidToEntityId = new Map<string, string>();
+  const administrativeRegionCache = new Map<string, AdministrativeRegionLevel1 | undefined>();
 
   await clearGeneratedCollectionFiles("parks");
   await clearGeneratedCollectionFiles("resorts");
@@ -458,6 +527,17 @@ async function run() {
 
         try {
           if (row.entityType === "park") {
+            let administrativeRegionLevel1: AdministrativeRegionLevel1 | undefined;
+            if (administrativeRegionCache.has(row.qid)) {
+              administrativeRegionLevel1 = administrativeRegionCache.get(row.qid);
+            } else {
+              administrativeRegionLevel1 = await fetchAdministrativeRegionLevel1ForEntity(
+                row.qid,
+                details?.countryQid,
+                failures,
+              );
+              administrativeRegionCache.set(row.qid, administrativeRegionLevel1);
+            }
             parkQids.push(row.qid);
             await writeCollectionRecord("parks", entityId, {
               id: entityId,
@@ -469,6 +549,7 @@ async function run() {
                 locality: localityLabel,
                 countryCode,
               },
+              administrativeRegionLevel1,
               notes: details?.description,
             });
             ingestedParkCount += 1;

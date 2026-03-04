@@ -87,6 +87,13 @@ collections:
           - { label: Region, name: region, widget: string, required: false }
           - { label: Postal Code, name: postalCode, widget: string, required: false }
           - { label: Full, name: full, widget: string, required: false }
+      - label: Administrative Region Level 1
+        name: administrativeRegionLevel1
+        widget: object
+        required: false
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
       - label: Owner Org IDs
         name: ownerOrgIds
         widget: list
