@@ -12,29 +12,47 @@ const [organizations, resorts, parks, attractions, relationships] = await Promis
 ---
 
 <BaseLayout title="Home">
-  <h1>Open Amusement Database</h1>
-  <p>
-    OADB tracks organizations, resorts, parks, attractions, and explicit ownership/operation
-    relationships.
-  </p>
-
-  <section aria-labelledby="overview-heading">
-    <h2 id="overview-heading">Current data overview</h2>
-    <ul>
-      <li>Organizations: {organizations.length}</li>
-      <li>Resorts: {resorts.length}</li>
-      <li>Parks: {parks.length}</li>
-      <li>Attractions: {attractions.length}</li>
-      <li>Relationships: {relationships.length}</li>
-    </ul>
+  <section class="glass-card">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-oadb-mint">Structured tourism data</p>
+    <h1 class="mt-2 text-3xl font-bold sm:text-4xl">Open Amusement Database</h1>
+    <p class="mt-3 max-w-3xl text-slate-200">
+      OADB tracks organizations, resorts, parks, attractions, and explicit ownership and operation
+      relationships.
+    </p>
   </section>
 
-  <section aria-labelledby="quick-links-heading">
-    <h2 id="quick-links-heading">Quick links</h2>
-    <ul>
-      <li><a href="/parks">Browse parks</a></li>
-      <li><a href="/admin">Open content admin</a></li>
-      <li><a href="/admin/api/wikidata?q=efteling&type=park">Try Wikidata lookup endpoint</a></li>
+  <section aria-labelledby="overview-heading" class="glass-card mt-6">
+    <h2 id="overview-heading" class="text-xl font-semibold">Current data overview</h2>
+    <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="rounded-xl bg-slate-900/60 p-3">
+        <dt class="meta-text">Organizations</dt>
+        <dd class="text-2xl font-semibold">{organizations.length}</dd>
+      </div>
+      <div class="rounded-xl bg-slate-900/60 p-3">
+        <dt class="meta-text">Resorts</dt>
+        <dd class="text-2xl font-semibold">{resorts.length}</dd>
+      </div>
+      <div class="rounded-xl bg-slate-900/60 p-3">
+        <dt class="meta-text">Parks</dt>
+        <dd class="text-2xl font-semibold">{parks.length}</dd>
+      </div>
+      <div class="rounded-xl bg-slate-900/60 p-3">
+        <dt class="meta-text">Attractions</dt>
+        <dd class="text-2xl font-semibold">{attractions.length}</dd>
+      </div>
+      <div class="rounded-xl bg-slate-900/60 p-3">
+        <dt class="meta-text">Relationships</dt>
+        <dd class="text-2xl font-semibold">{relationships.length}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="quick-links-heading" class="glass-card mt-6">
+    <h2 id="quick-links-heading" class="text-xl font-semibold">Quick links</h2>
+    <ul class="mt-4 space-y-2">
+      <li><a href="/parks">Browse parks directory</a></li>
+      <li><a href="/admin">Open content admin interface</a></li>
+      <li><a href="/admin/api/wikidata?q=efteling&type=park">Test Wikidata lookup endpoint</a></li>
     </ul>
   </section>
 </BaseLayout>

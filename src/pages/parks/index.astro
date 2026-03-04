@@ -8,44 +8,44 @@ const uniqueStatuses = Array.from(new Set(parks.map((park) => park.data.status))
 ---
 
 <BaseLayout title="Parks">
-  <h1>Parks</h1>
-  <p class="meta">Filter by country and status, then search by park name.</p>
+  <h1 class="text-3xl font-bold sm:text-4xl">Parks</h1>
+  <p class="meta-text mt-2">Filter by country and status, then search by park name.</p>
 
-  <form aria-label="Park filters" class="card">
+  <form aria-label="Park filters" class="glass-card mt-6 grid gap-4 sm:grid-cols-3">
     <div>
-      <label for="park-search">Search by name</label>
-      <input id="park-search" name="park-search" type="search" />
+      <label for="park-search" class="mb-2 block text-sm font-semibold text-slate-100">Search by name</label>
+      <input id="park-search" name="park-search" type="search" class="input-field" />
     </div>
     <div>
-      <label for="country-filter">Country</label>
-      <select id="country-filter" name="country-filter">
+      <label for="country-filter" class="mb-2 block text-sm font-semibold text-slate-100">Country</label>
+      <select id="country-filter" name="country-filter" class="input-field">
         <option value="">All countries</option>
         {uniqueCountries.map((countryCode) => <option value={countryCode}>{countryCode}</option>)}
       </select>
     </div>
     <div>
-      <label for="status-filter">Status</label>
-      <select id="status-filter" name="status-filter">
+      <label for="status-filter" class="mb-2 block text-sm font-semibold text-slate-100">Status</label>
+      <select id="status-filter" name="status-filter" class="input-field">
         <option value="">All statuses</option>
         {uniqueStatuses.map((status) => <option value={status}>{status}</option>)}
       </select>
     </div>
   </form>
 
-  <p id="result-count" class="meta">{parks.length} parks found.</p>
+  <p id="result-count" class="meta-text mt-4">{parks.length} parks found.</p>
 
-  <ul id="parks-list">
+  <ul id="parks-list" class="mt-4 grid gap-4">
     {parks.map((park) => (
       <li
-        class="card"
+        class="glass-card"
         data-name={park.data.name.toLowerCase()}
         data-country={park.data.address.countryCode}
         data-status={park.data.status}
       >
-        <h2>
+        <h2 class="text-xl font-semibold">
           <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
         </h2>
-        <p class="meta">
+        <p class="meta-text mt-2">
           {park.data.address.countryCode} · {park.data.status}
         </p>
       </li>

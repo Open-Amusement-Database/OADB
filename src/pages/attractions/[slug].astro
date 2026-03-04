@@ -17,21 +17,21 @@ const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.par
 ---
 
 <BaseLayout title={attraction.data.name}>
-  <h1>{attraction.data.name}</h1>
-  <p class="meta">
+  <h1 class="text-3xl font-bold sm:text-4xl">{attraction.data.name}</h1>
+  <p class="meta-text mt-2">
     {attraction.data.type} · {attraction.data.status}
   </p>
 
-  <section class="card" aria-labelledby="attraction-core-heading">
-    <h2 id="attraction-core-heading">Core details</h2>
+  <section class="glass-card mt-6" aria-labelledby="attraction-core-heading">
+    <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>
     {park && (
-      <p>
+      <p class="mt-2">
         Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
       </p>
     )}
-    {attraction.data.description && <p>{attraction.data.description}</p>}
+    {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
     {attraction.data.wikidataId && (
-      <p>
+      <p class="mt-2">
         Wikidata:{" "}
         <a href={`https://www.wikidata.org/wiki/${attraction.data.wikidataId}`}>
           {attraction.data.wikidataId}
@@ -41,9 +41,9 @@ const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.par
   </section>
 
   {attraction.data.type === "rollerCoaster" && (
-    <section class="card" aria-labelledby="coaster-spec-heading">
-      <h2 id="coaster-spec-heading">Roller coaster specs</h2>
-      <ul>
+    <section class="glass-card mt-6" aria-labelledby="coaster-spec-heading">
+      <h2 id="coaster-spec-heading" class="text-xl font-semibold">Roller coaster specs</h2>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2">
         <li>coasterType: {attraction.data.coaster.coasterType ?? "unknown"}</li>
         <li>trackMaterial: {attraction.data.coaster.trackMaterial ?? "unknown"}</li>
         <li>supportMaterial: {attraction.data.coaster.supportMaterial ?? "unknown"}</li>
@@ -66,9 +66,9 @@ const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.par
             : "none"}
         </li>
       </ul>
-      <h3>Elements</h3>
+      <h3 class="mt-4 text-lg font-semibold">Elements</h3>
       {attraction.data.coaster.elements?.length ? (
-        <ul>
+        <ul class="mt-2 space-y-1">
           {attraction.data.coaster.elements.map((element) => (
             <li>
               {(taxonomyLabelMap.get(element.elementId) ?? element.elementId) +
@@ -77,10 +77,10 @@ const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.par
           ))}
         </ul>
       ) : (
-        <p class="meta">No coaster elements recorded.</p>
+        <p class="meta-text mt-2">No coaster elements recorded.</p>
       )}
       {attraction.data.capacity?.ridersPerHour && (
-        <p>
+        <p class="mt-3">
           Riders per hour: {attraction.data.capacity.ridersPerHour}
           {attraction.data.capacity.ridersPerHourMethod
             ? ` (${attraction.data.capacity.ridersPerHourMethod})`

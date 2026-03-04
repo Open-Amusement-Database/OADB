@@ -22,20 +22,20 @@ const treeLines = renderOrgRelationshipTree(organization.data.id, organizations,
 ---
 
 <BaseLayout title={organization.data.name}>
-  <h1>{organization.data.name}</h1>
-  <p class="meta">
+  <h1 class="text-3xl font-bold sm:text-4xl">{organization.data.name}</h1>
+  <p class="meta-text mt-2">
     {organization.data.orgType} · {organization.data.countryCode}
   </p>
 
-  <section class="card" aria-labelledby="org-details-heading">
-    <h2 id="org-details-heading">Details</h2>
+  <section class="glass-card mt-6" aria-labelledby="org-details-heading">
+    <h2 id="org-details-heading" class="text-xl font-semibold">Details</h2>
     {organization.data.website && (
-      <p>
+      <p class="mt-2">
         Website: <a href={organization.data.website}>Official organization website</a>
       </p>
     )}
     {organization.data.wikidataId && (
-      <p>
+      <p class="mt-2">
         Wikidata:{" "}
         <a href={`https://www.wikidata.org/wiki/${organization.data.wikidataId}`}>
           {organization.data.wikidataId}
@@ -44,10 +44,10 @@ const treeLines = renderOrgRelationshipTree(organization.data.id, organizations,
     )}
   </section>
 
-  <section class="card" aria-labelledby="org-graph-heading">
-    <h2 id="org-graph-heading">Relationship graph (text tree)</h2>
-    <pre>{treeLines.join("\n")}</pre>
-    <p class="meta">
+  <section class="glass-card mt-6" aria-labelledby="org-graph-heading">
+    <h2 id="org-graph-heading" class="text-xl font-semibold">Relationship graph (text tree)</h2>
+    <pre class="mt-3 overflow-x-auto rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-sm text-slate-200">{treeLines.join("\n")}</pre>
+    <p class="meta-text mt-3">
       Incoming edges: {graph.incoming.length} · Outgoing edges: {graph.outgoing.length}
     </p>
   </section>

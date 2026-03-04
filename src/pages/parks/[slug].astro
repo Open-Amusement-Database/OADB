@@ -50,21 +50,21 @@ const operators = operatorRelations
 ---
 
 <BaseLayout title={park.data.name}>
-  <h1>{park.data.name}</h1>
-  <p class="meta">
+  <h1 class="text-3xl font-bold sm:text-4xl">{park.data.name}</h1>
+  <p class="meta-text mt-2">
     Status: {park.data.status} · Country: {park.data.address.countryCode}
   </p>
 
-  <section aria-labelledby="address-heading" class="card">
-    <h2 id="address-heading">Address and links</h2>
+  <section aria-labelledby="address-heading" class="glass-card mt-6">
+    <h2 id="address-heading" class="text-xl font-semibold">Address and links</h2>
     {park.data.address.full ? <p>{park.data.address.full}</p> : <p>{park.data.address.locality}</p>}
     {park.data.website && (
-      <p>
+      <p class="mt-2">
         Website: <a href={park.data.website}>Official park website</a>
       </p>
     )}
     {park.data.wikidataId && (
-      <p>
+      <p class="mt-2">
         Wikidata:{" "}
         <a href={`https://www.wikidata.org/wiki/${park.data.wikidataId}`}>
           {park.data.wikidataId}
@@ -73,11 +73,11 @@ const operators = operatorRelations
     )}
   </section>
 
-  <section aria-labelledby="operators-heading" class="card">
-    <h2 id="operators-heading">Ownership and operation</h2>
-    <h3>Owners</h3>
+  <section aria-labelledby="operators-heading" class="glass-card mt-6">
+    <h2 id="operators-heading" class="text-xl font-semibold">Ownership and operation</h2>
+    <h3 class="mt-4 text-lg font-semibold">Owners</h3>
     {owners.length > 0 ? (
-      <ul>
+      <ul class="mt-2 space-y-1">
         {owners.map((org) => (
           <li>
             <a href={`/organizations/${org.data.slug}`}>{org.data.name}</a>
@@ -85,12 +85,12 @@ const operators = operatorRelations
         ))}
       </ul>
     ) : (
-      <p class="meta">No owner relationship records yet.</p>
+      <p class="meta-text mt-2">No owner relationship records yet.</p>
     )}
 
-    <h3>Operators</h3>
+    <h3 class="mt-4 text-lg font-semibold">Operators</h3>
     {operators.length > 0 ? (
-      <ul>
+      <ul class="mt-2 space-y-1">
         {operators.map((org) => (
           <li>
             <a href={`/organizations/${org.data.slug}`}>{org.data.name}</a>
@@ -98,19 +98,19 @@ const operators = operatorRelations
         ))}
       </ul>
     ) : (
-      <p class="meta">No operator relationship records yet.</p>
+      <p class="meta-text mt-2">No operator relationship records yet.</p>
     )}
   </section>
 
-  <section aria-labelledby="attractions-heading" class="card">
-    <h2 id="attractions-heading">Attractions</h2>
+  <section aria-labelledby="attractions-heading" class="glass-card mt-6">
+    <h2 id="attractions-heading" class="text-xl font-semibold">Attractions</h2>
     {attractionsForPark.length === 0 ? (
-      <p class="meta">No attractions recorded for this park yet.</p>
+      <p class="meta-text mt-2">No attractions recorded for this park yet.</p>
     ) : (
       Object.entries(groupedAttractions).map(([type, entries]) => (
-        <section>
-          <h3>{type}</h3>
-          <ul>
+        <section class="mt-4 rounded-xl border border-slate-700/60 bg-oadb-card-soft/60 p-4">
+          <h3 class="text-lg font-semibold">{type}</h3>
+          <ul class="mt-2 space-y-1">
             {entries?.map((attraction) => (
               <li>
                 <a href={`/attractions/${attraction.data.slug}`}>{attraction.data.name}</a>
