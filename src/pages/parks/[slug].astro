@@ -47,6 +47,9 @@ const owners = ownerRelations
 const operators = operatorRelations
   .map((relationship) => orgById.get(relationship.data.fromOrgId))
   .filter((org): org is NonNullable<typeof org> => Boolean(org));
+
+const primaryImage =
+  park.data.images?.find((image) => image.id === park.data.primaryImageId) ?? park.data.images?.[0];
 ---
 
 <BaseLayout title={park.data.name}>
@@ -54,6 +57,18 @@ const operators = operatorRelations
   <p class="meta-text mt-2">
     Status: {park.data.status} · Country: {park.data.address.countryCode}
   </p>
+
+  {primaryImage && (
+    <figure class="glass-card mt-6">
+      <img
+        src={primaryImage.url}
+        alt={primaryImage.description}
+        title={primaryImage.description}
+        class="h-72 w-full rounded-xl object-cover"
+      />
+      <figcaption class="meta-text mt-3">Image attribution: {primaryImage.attribution}</figcaption>
+    </figure>
+  )}
 
   <section aria-labelledby="address-heading" class="glass-card mt-6">
     <h2 id="address-heading" class="text-xl font-semibold">Address and links</h2>

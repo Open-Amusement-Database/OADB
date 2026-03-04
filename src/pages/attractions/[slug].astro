@@ -14,6 +14,9 @@ export async function getStaticPaths() {
 const { attraction } = Astro.props;
 const [parks, taxonomyLabelMap] = await Promise.all([getCollection("parks"), getTaxonomyLabelMap()]);
 const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.parkId);
+const primaryImage =
+  attraction.data.images?.find((image) => image.id === attraction.data.primaryImageId) ??
+  attraction.data.images?.[0];
 ---
 
 <BaseLayout title={attraction.data.name}>
@@ -21,6 +24,18 @@ const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.par
   <p class="meta-text mt-2">
     {attraction.data.type} · {attraction.data.status}
   </p>
+
+  {primaryImage && (
+    <figure class="glass-card mt-6">
+      <img
+        src={primaryImage.url}
+        alt={primaryImage.description}
+        title={primaryImage.description}
+        class="h-72 w-full rounded-xl object-cover"
+      />
+      <figcaption class="meta-text mt-3">Image attribution: {primaryImage.attribution}</figcaption>
+    </figure>
+  )}
 
   <section class="glass-card mt-6" aria-labelledby="attraction-core-heading">
     <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>

@@ -33,7 +33,12 @@ Key model rules:
    - create file in `src/content/attractions`
    - set `parkId` to a valid park `id`
    - if `type = rollerCoaster`, fill `coaster` details as available
-5. Run validation:
+5. Images for parks/attractions:
+   - add `images` array entries with `id`, `url`, `description`, `attribution`
+   - set `primaryImageId` to one of the `images[].id`
+   - `description` is used as image `title` text in the UI
+   - `attribution` is shown below the image
+6. Run validation:
    - `pnpm validate:data`
 
 ## Run locally

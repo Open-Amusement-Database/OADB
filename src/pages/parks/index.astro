@@ -5,6 +5,16 @@ import { getCollection } from "astro:content";
 const parks = await getCollection("parks");
 const uniqueCountries = Array.from(new Set(parks.map((park) => park.data.address.countryCode))).sort();
 const uniqueStatuses = Array.from(new Set(parks.map((park) => park.data.status))).sort();
+
+const getPrimaryImage = (park: (typeof parks)[number]) => {
+  if (!park.data.images?.length) {
+    return undefined;
+  }
+  if (park.data.primaryImageId) {
+    return park.data.images.find((image) => image.id === park.data.primaryImageId) ?? park.data.images[0];
+  }
+  return park.data.images[0];
+};
 ---
 
 <BaseLayout title="Parks">
@@ -42,6 +52,18 @@ const uniqueStatuses = Array.from(new Set(parks.map((park) => park.data.status))
         data-country={park.data.address.countryCode}
         data-status={park.data.status}
       >
+        {getPrimaryImage(park) && (
+          <figure class="mb-3">
+            <img
+              src={getPrimaryImage(park)?.url}
+              alt={getPrimaryImage(park)?.description}
+              title={getPrimaryImage(park)?.description}
+              class="h-44 w-full rounded-xl object-cover"
+              loading="lazy"
+            />
+            <figcaption class="meta-text mt-2">Image attribution: {getPrimaryImage(park)?.attribution}</figcaption>
+          </figure>
+        )}
         <h2 class="text-xl font-semibold">
           <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
         </h2>

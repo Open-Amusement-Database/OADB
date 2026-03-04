@@ -97,6 +97,19 @@ collections:
         widget: list
         required: false
         field: { label: Org ID, name: value, widget: string }
+      - label: Primary Image ID
+        name: primaryImageId
+        widget: string
+        required: false
+      - label: Images
+        name: images
+        widget: list
+        required: false
+        fields:
+          - { label: Image ID, name: id, widget: string }
+          - { label: Image URL, name: url, widget: string }
+          - { label: Description, name: description, widget: string, hint: "Used as title attribute." }
+          - { label: Attribution, name: attribution, widget: string }
       - { label: Website, name: website, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
 
@@ -123,6 +136,19 @@ collections:
         widget: select
         options: [operating, seasonal, sbno, removed, defunct, planned, underConstruction]
       - { label: Description, name: description, widget: text, required: false }
+      - label: Primary Image ID
+        name: primaryImageId
+        widget: string
+        required: false
+      - label: Images
+        name: images
+        widget: list
+        required: false
+        fields:
+          - { label: Image ID, name: id, widget: string }
+          - { label: Image URL, name: url, widget: string }
+          - { label: Description, name: description, widget: string, hint: "Used as title attribute." }
+          - { label: Attribution, name: attribution, widget: string }
       - label: Coaster Details
         name: coaster
         required: false

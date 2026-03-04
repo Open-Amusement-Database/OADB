@@ -30,6 +30,50 @@ function asStringArray(value: unknown) {
   return value.filter((item): item is string => typeof item === "string");
 }
 
+function validateImageSet(
+  entry: Entry,
+  imagesValue: unknown,
+  primaryImageIdValue: unknown,
+  errors: string[],
+) {
+  if (imagesValue === undefined) {
+    if (typeof primaryImageIdValue === "string") {
+      errors.push(
+        `[${entry.collection}] ${entry.file} has primaryImageId '${primaryImageIdValue}' but no images array`,
+      );
+    }
+    return;
+  }
+  if (!Array.isArray(imagesValue)) {
+    errors.push(`[${entry.collection}] ${entry.file} images must be an array when present`);
+    return;
+  }
+
+  const seenImageIds = new Set<string>();
+  for (const image of imagesValue) {
+    if (!image || typeof image !== "object") {
+      errors.push(`[${entry.collection}] ${entry.file} has invalid image object`);
+      continue;
+    }
+    const imageRecord = image as JsonRecord;
+    const imageId = typeof imageRecord.id === "string" ? imageRecord.id : "";
+    if (!imageId) {
+      errors.push(`[${entry.collection}] ${entry.file} image is missing id`);
+      continue;
+    }
+    if (seenImageIds.has(imageId)) {
+      errors.push(`[${entry.collection}] ${entry.file} has duplicate image id '${imageId}'`);
+    }
+    seenImageIds.add(imageId);
+  }
+
+  if (typeof primaryImageIdValue === "string" && !seenImageIds.has(primaryImageIdValue)) {
+    errors.push(
+      `[${entry.collection}] ${entry.file} primaryImageId '${primaryImageIdValue}' does not match any image id`,
+    );
+  }
+}
+
 async function readCollection(collection: CollectionName): Promise<Entry[]> {
   const folder = path.join(CONTENT_ROOT, collection);
   let files: string[] = [];
@@ -129,6 +173,7 @@ function collectReferenceErrors(entries: Entry[]) {
     if (park.data.wikidataId && !/^Q\d+$/.test(String(park.data.wikidataId))) {
       errors.push(`[parks] ${park.file} has invalid wikidataId '${park.data.wikidataId}'`);
     }
+    validateImageSet(park, park.data.images, park.data.primaryImageId, errors);
   }
 
   for (const organization of byCollection.get("organizations") ?? []) {
@@ -168,6 +213,7 @@ function collectReferenceErrors(entries: Entry[]) {
     if (attraction.data.wikidataId && !/^Q\d+$/.test(String(attraction.data.wikidataId))) {
       errors.push(`[attractions] ${attraction.file} has invalid wikidataId '${attraction.data.wikidataId}'`);
     }
+    validateImageSet(attraction, attraction.data.images, attraction.data.primaryImageId, errors);
 
     const coaster = attraction.data.coaster as JsonRecord | undefined;
     if (coaster) {

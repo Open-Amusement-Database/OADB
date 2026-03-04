@@ -87,6 +87,14 @@ const zGeo = z
   .strict();
 
 const zTagList = z.array(z.string().min(1)).max(50).optional();
+const zImageAsset = z
+  .object({
+    id: zEntityId,
+    url: zUrl,
+    description: z.string().min(1).max(400),
+    attribution: z.string().min(1).max(240),
+  })
+  .strict();
 
 const zTaxonomyKind = z.enum([
   "attractionType",
@@ -225,6 +233,8 @@ const zPark = z
       )
       .max(100)
       .optional(),
+    images: z.array(zImageAsset).max(50).optional(),
+    primaryImageId: zEntityId.optional(),
     notes: z.string().max(6000).optional(),
     tags: zTagList,
     sources: z.array(zSourceRef).max(80).optional(),
@@ -233,6 +243,10 @@ const zPark = z
   .refine(
     (p) => !p.closedDate || p.closedDate >= (p.openedDate ?? "0000-00-00"),
     "closedDate must be >= openedDate",
+  )
+  .refine(
+    (p) => !p.primaryImageId || !!p.images?.some((image) => image.id === p.primaryImageId),
+    "primaryImageId must match an image id in images",
   );
 
 const zAttractionStatus = z.enum([
@@ -311,6 +325,8 @@ const zBaseAttraction = z
       .strict()
       .optional(),
     capacity: zCapacity.optional(),
+    images: z.array(zImageAsset).max(50).optional(),
+    primaryImageId: zEntityId.optional(),
     tags: zTagList,
     sources: z.array(zSourceRef).max(80).optional(),
   })
@@ -406,6 +422,10 @@ const zAttraction = z
     zBaseAttraction.extend({ type: z.literal("observation") }),
     zBaseAttraction.extend({ type: z.literal("other") }),
   ])
+  .refine(
+    (a) => !a.primaryImageId || !!a.images?.some((image) => image.id === a.primaryImageId),
+    "primaryImageId must match an image id in images",
+  )
   .refine(
     (a) => !a.closedDate || !a.openedDate || a.closedDate >= a.openedDate,
     "closedDate must be >= openedDate",

@@ -20,6 +20,13 @@ type ResolvedEntity = NamedEntity & {
   description?: string;
 };
 
+type ImageRecord = {
+  id: string;
+  url: string;
+  description: string;
+  attribution: string;
+};
+
 const CONTENT_ROOT = path.join(process.cwd(), "src/content");
 
 const organizations: Array<NamedEntity & { orgType: string; countryCode: string }> = [
@@ -242,6 +249,76 @@ const taxonomyRecords = [
   { id: "estimated", slug: "estimated", kind: "throughputMethod", name: { en: "Estimated" } },
 ] as const;
 
+const parkImagesById: Record<string, ImageRecord[]> = {
+  "disneyland-park-paris": [
+    {
+      id: "castle-view",
+      url: "https://images.unsplash.com/photo-1461958505785-2f73145b28cb?auto=format&fit=crop&w=1600&q=80",
+      description: "Castle area view with visitors in the foreground",
+      attribution: "Photo by Pedro Sanz on Unsplash",
+    },
+  ],
+  efteling: [
+    {
+      id: "evening-park-view",
+      url: "https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?auto=format&fit=crop&w=1600&q=80",
+      description: "Theme park lights at dusk over water",
+      attribution: "Photo by Tomasz Zielonka on Unsplash",
+    },
+  ],
+};
+
+const attractionImagesById: Record<string, ImageRecord[]> = {
+  "big-thunder-mountain-railroad": [
+    {
+      id: "coaster-train",
+      url: "https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=1600&q=80",
+      description: "Roller coaster train entering a turn",
+      attribution: "Photo by Willian Justen de Vasconcellos on Unsplash",
+    },
+  ],
+  "indiana-jones-and-the-temple-of-peril": [
+    {
+      id: "looping-coaster",
+      url: "https://images.unsplash.com/photo-1578946780722-67634be9f3a7?auto=format&fit=crop&w=1600&q=80",
+      description: "Looping steel coaster structure against sky",
+      attribution: "Photo by Zach Reiner on Unsplash",
+    },
+  ],
+  "pirates-of-the-caribbean": [
+    {
+      id: "boat-ride",
+      url: "https://images.unsplash.com/photo-1561484930-998b6a7b22e8?auto=format&fit=crop&w=1600&q=80",
+      description: "Themed boat ride scene with low light",
+      attribution: "Photo by Charles Deluvio on Unsplash",
+    },
+  ],
+  "phantom-manor": [
+    {
+      id: "haunted-facade",
+      url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      description: "Dramatic old manor-style facade and landscape",
+      attribution: "Photo by Johannes Plenio on Unsplash",
+    },
+  ],
+  "baron-1898": [
+    {
+      id: "drop-coaster",
+      url: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1600&q=80",
+      description: "Steel drop coaster climbing lift hill",
+      attribution: "Photo by Marc Mueller on Unsplash",
+    },
+  ],
+  symbolica: [
+    {
+      id: "dark-ride-interior",
+      url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
+      description: "Ornate interior scene suitable for a dark ride",
+      attribution: "Photo by Ali Yahya on Unsplash",
+    },
+  ],
+};
+
 async function searchWikidata(searchTerm: string): Promise<WikidataSearchResult | undefined> {
   const url = new URL("https://www.wikidata.org/w/api.php");
   url.searchParams.set("action", "wbsearchentities");
@@ -251,17 +328,22 @@ async function searchWikidata(searchTerm: string): Promise<WikidataSearchResult 
   url.searchParams.set("limit", "1");
   url.searchParams.set("origin", "*");
 
-  const response = await fetch(url.toString(), {
-    headers: {
-      "user-agent": "oadb-init-script/0.1",
-    },
-  });
+  try {
+    const response = await fetch(url.toString(), {
+      headers: {
+        "user-agent": "oadb-init-script/0.1",
+      },
+    });
 
-  if (!response.ok) {
+    if (!response.ok) {
+      return undefined;
+    }
+    const payload = (await response.json()) as { search?: WikidataSearchResult[] };
+    return payload.search?.[0];
+  } catch (error) {
+    console.warn(`Wikidata lookup failed for '${searchTerm}', using fallback data.`, error);
     return undefined;
   }
-  const payload = (await response.json()) as { search?: WikidataSearchResult[] };
-  return payload.search?.[0];
 }
 
 async function resolveEntity(entity: NamedEntity): Promise<ResolvedEntity> {
@@ -323,6 +405,7 @@ async function run() {
 
   for (const record of resolvedParks) {
     const source = parks.find((item) => item.id === record.id);
+    const images = parkImagesById[record.id] ?? [];
     await writeCollectionRecord("parks", record.slug, {
       id: record.id,
       slug: record.slug,
@@ -336,12 +419,15 @@ async function run() {
       },
       ownerOrgIds: source?.ownerOrgIds ?? [],
       operatorOrgIds: source?.operatorOrgIds ?? [],
+      images,
+      primaryImageId: images[0]?.id,
       notes: record.description,
     });
   }
 
   for (const record of resolvedAttractions) {
     const source = attractions.find((item) => item.id === record.id);
+    const images = attractionImagesById[record.id] ?? [];
     await writeCollectionRecord("attractions", record.slug, {
       id: record.id,
       slug: record.slug,
@@ -352,6 +438,8 @@ async function run() {
       status: source?.status,
       coaster: source?.coaster,
       description: record.description,
+      images,
+      primaryImageId: images[0]?.id,
       capacity: {
         ridersPerHour: source?.type === "rollerCoaster" ? 900 : 1200,
         ridersPerHourMethod: "estimated",
