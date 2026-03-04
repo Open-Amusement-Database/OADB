@@ -42,6 +42,7 @@ type EntityDetails = {
   localityQid?: string;
 };
 type CountryRow = { qid: string; countryCode?: string; label?: string };
+type LabelMap = Map<string, string>;
 
 type JsonRecord = Record<string, unknown>;
 type CollectionName = "parks" | "resorts" | "attractions";
@@ -255,6 +256,21 @@ SELECT DISTINCT ?entity ?qid ?label ?description ?countryCode ?countryQid ?local
     FILTER(LANG(?localityLabel) = "en")
   }
 }
+`;
+}
+
+function anyLanguageLabelsQuery(qids: string[]) {
+  const values = qids.map((qid) => `wd:${qid}`).join(" ");
+  return `
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?qid (SAMPLE(?label) AS ?anyLabel) WHERE {
+  VALUES ?entity { ${values} }
+  BIND(STRAFTER(STR(?entity), "http://www.wikidata.org/entity/") AS ?qid)
+  ?entity rdfs:label ?label .
+}
+GROUP BY ?qid
 `;
 }
 
@@ -499,10 +515,42 @@ async function fetchEntityDetailsInBatches(
   return detailsByQid;
 }
 
+async function fetchAnyLanguageLabelsForQids(
+  qids: string[],
+  failures: IngestFailure[],
+  entityType: "park" | "resort" | "attraction",
+): Promise<LabelMap> {
+  const labels: LabelMap = new Map();
+  const validQids = qids.filter((qid) => /^Q\d+$/.test(qid));
+  if (validQids.length === 0) {
+    return labels;
+  }
+
+  try {
+    const rows = await runSparqlQuery(anyLanguageLabelsQuery(validQids));
+    for (const row of rows) {
+      const qid = row.qid?.value;
+      const label = row.anyLabel?.value;
+      if (qid && label) {
+        labels.set(qid, label);
+      }
+    }
+  } catch (error) {
+    failures.push({
+      entityType,
+      reason: `any-language label query failed: ${getErrorReason(error)}`,
+      source: "query",
+    });
+  }
+
+  return labels;
+}
+
 async function fetchAdministrativeRegionLevel1ForEntity(
   entityQid: string,
   countryQid: string | undefined,
   failures: IngestFailure[],
+  labelCache: LabelMap,
 ): Promise<AdministrativeRegionLevel1 | undefined> {
   try {
     const rows = await runSparqlQuery(
@@ -516,8 +564,19 @@ async function fetchAdministrativeRegionLevel1ForEntity(
     if (!regionQid || !/^Q\d+$/.test(regionQid)) {
       return undefined;
     }
+    let regionLabel = first.regionLabel?.value;
+    if (!regionLabel) {
+      regionLabel = labelCache.get(regionQid);
+      if (!regionLabel) {
+        const fallbackLabels = await fetchAnyLanguageLabelsForQids([regionQid], failures, "park");
+        regionLabel = fallbackLabels.get(regionQid);
+        if (regionLabel) {
+          labelCache.set(regionQid, regionLabel);
+        }
+      }
+    }
     return {
-      name: first.regionLabel?.value ?? regionQid,
+      name: regionLabel ?? regionQid,
       wikidataId: regionQid,
     };
   } catch (error) {
@@ -540,6 +599,7 @@ async function run() {
   const parkQids: string[] = [];
   const parentQidToEntityId = new Map<string, string>();
   const administrativeRegionCache = new Map<string, AdministrativeRegionLevel1 | undefined>();
+  const labelCache: LabelMap = new Map();
 
   const parkState = await loadCollectionState("parks");
   const resortState = await loadCollectionState("resorts");
@@ -637,6 +697,23 @@ async function run() {
         args.detailBatchSize,
         failures,
       );
+      const missingParkLabels = indexRows
+        .map((row) => row.qid)
+        .filter((qid) => !(detailsByQid.get(qid)?.label ?? "").trim());
+      if (missingParkLabels.length > 0) {
+        const fallbackLabels = await fetchAnyLanguageLabelsForQids(
+          missingParkLabels,
+          failures,
+          "park",
+        );
+        for (const [qid, label] of fallbackLabels.entries()) {
+          labelCache.set(qid, label);
+          const detail = detailsByQid.get(qid);
+          if (detail && !detail.label) {
+            detail.label = label;
+          }
+        }
+      }
 
       for (const row of indexRows) {
         const details = detailsByQid.get(row.qid);
@@ -659,6 +736,7 @@ async function run() {
                 row.qid,
                 details?.countryQid,
                 failures,
+                labelCache,
               );
               administrativeRegionCache.set(row.qid, administrativeRegionLevel1);
             }
@@ -787,9 +865,33 @@ async function run() {
             break;
           }
 
+          const missingAttractionLabelQids = rows
+            .map((row) => row.attractionQid?.value)
+            .filter((qid): qid is string => Boolean(qid && /^Q\d+$/.test(qid)))
+            .filter((qid) => {
+              const rowLabel = rows.find((row) => row.attractionQid?.value === qid)?.attractionLabel
+                ?.value;
+              return !(rowLabel ?? "").trim();
+            })
+            .filter((qid, index, all) => all.indexOf(qid) === index);
+          if (missingAttractionLabelQids.length > 0) {
+            const fallbackLabels = await fetchAnyLanguageLabelsForQids(
+              missingAttractionLabelQids,
+              failures,
+              "attraction",
+            );
+            for (const [qid, label] of fallbackLabels.entries()) {
+              labelCache.set(qid, label);
+            }
+          }
+
           for (const row of rows) {
             const attractionQid = row.attractionQid?.value;
-            const attractionLabel = row.attractionLabel?.value ?? attractionQid ?? "";
+            const attractionLabel =
+              row.attractionLabel?.value ??
+              (attractionQid ? labelCache.get(attractionQid) : undefined) ??
+              attractionQid ??
+              "";
             const attractionDescription = row.attractionDescription?.value;
             const isCoaster = row.isCoaster?.value === "true";
 
