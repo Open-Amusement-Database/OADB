@@ -82,7 +82,11 @@ collections:
       - {
           label: Parent Organization ID,
           name: parentOrganizationId,
-          widget: string,
+          widget: relation,
+          collection: organizations,
+          value_field: id,
+          display_fields: [name, id],
+          search_fields: [name, id, legalName],
           required: false,
         }
       - label: Org Type
@@ -152,10 +156,22 @@ collections:
       - { label: Website, name: website, widget: string, required: false }
       - label: Image IDs
         name: imageIds
-        widget: list
+        widget: relation
+        collection: images
+        value_field: id
+        display_fields: [id, path]
+        search_fields: [id, path, attribution]
+        multiple: true
         required: false
-        field: { label: Image ID, name: value, widget: string }
-      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
+      - &primaryImageRelation
+        label: Primary Image ID
+        name: primaryImageId
+        widget: relation
+        collection: images
+        value_field: id
+        display_fields: [id, path]
+        search_fields: [id, path, attribution]
+        required: false
       - label: Accommodations
         name: accommodations
         widget: list
@@ -169,10 +185,14 @@ collections:
             options: [hotel, holiday-village, campsite]
           - label: Image IDs
             name: imageIds
-            widget: list
+            widget: relation
+            collection: images
+            value_field: id
+            display_fields: [id, path]
+            search_fields: [id, path, attribution]
+            multiple: true
             required: false
-            field: { label: Image ID, name: value, widget: string }
-          - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
+          - <<: *primaryImageRelation
       - label: Waterparks
         name: waterparks
         widget: list
@@ -182,16 +202,27 @@ collections:
           - { label: Website, name: website, widget: string }
           - label: Image IDs
             name: imageIds
-            widget: list
+            widget: relation
+            collection: images
+            value_field: id
+            display_fields: [id, path]
+            search_fields: [id, path, attribution]
+            multiple: true
             required: false
-            field: { label: Image ID, name: value, widget: string }
-          - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
+          - <<: *primaryImageRelation
       - label: Ownership
         name: ownership
         widget: list
         required: false
         fields:
-          - { label: Organization ID, name: organizationId, widget: string }
+          - &organizationRelation
+            label: Organization ID
+            name: organizationId
+            widget: relation
+            collection: organizations
+            value_field: id
+            display_fields: [name, id]
+            search_fields: [name, id, legalName]
           - { label: Stake Percent, name: stakePercent, widget: number, required: false }
           - { label: Effective From, name: effectiveFrom, widget: string, required: false }
           - { label: Effective To, name: effectiveTo, widget: string, required: false }
@@ -201,7 +232,7 @@ collections:
         widget: list
         required: false
         fields:
-          - { label: Organization ID, name: organizationId, widget: string }
+          - <<: *organizationRelation
           - { label: Effective From, name: effectiveFrom, widget: string, required: false }
           - { label: Effective To, name: effectiveTo, widget: string, required: false }
           - { label: Notes, name: notes, widget: text, required: false }
@@ -238,13 +269,24 @@ collections:
         widget: select
         options: [entertainment-district]
         default: entertainment-district
-      - { label: Destination ID, name: destinationId, widget: string }
+      - &destinationRelation
+        label: Destination ID
+        name: destinationId
+        widget: relation
+        collection: destinations
+        value_field: id
+        display_fields: [name, id]
+        search_fields: [name, id]
       - label: Image IDs
         name: imageIds
-        widget: list
+        widget: relation
+        collection: images
+        value_field: id
+        display_fields: [id, path]
+        search_fields: [id, path, attribution]
+        multiple: true
         required: false
-        field: { label: Image ID, name: value, widget: string }
-      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
+      - <<: *primaryImageRelation
 
   - name: restaurants
     label: Restaurants
@@ -275,23 +317,35 @@ collections:
       - {
           label: Park ID,
           name: parkId,
-          widget: string,
+          widget: relation,
+          collection: parks,
+          value_field: id,
+          display_fields: [name, id],
+          search_fields: [name, id, wikidataId],
           required: false,
           hint: "Set either Park ID or District ID, never both.",
         }
       - {
           label: District ID,
           name: districtId,
-          widget: string,
+          widget: relation,
+          collection: districts,
+          value_field: id,
+          display_fields: [name, id],
+          search_fields: [name, id],
           required: false,
           hint: "Set either District ID or Park ID, never both.",
         }
       - label: Image IDs
         name: imageIds
-        widget: list
+        widget: relation
+        collection: images
+        value_field: id
+        display_fields: [id, path]
+        search_fields: [id, path, attribution]
+        multiple: true
         required: false
-        field: { label: Image ID, name: value, widget: string }
-      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
+      - <<: *primaryImageRelation
 
   - name: shops
     label: Shops
@@ -322,23 +376,35 @@ collections:
       - {
           label: Park ID,
           name: parkId,
-          widget: string,
+          widget: relation,
+          collection: parks,
+          value_field: id,
+          display_fields: [name, id],
+          search_fields: [name, id, wikidataId],
           required: false,
           hint: "Set either Park ID or District ID, never both.",
         }
       - {
           label: District ID,
           name: districtId,
-          widget: string,
+          widget: relation,
+          collection: districts,
+          value_field: id,
+          display_fields: [name, id],
+          search_fields: [name, id],
           required: false,
           hint: "Set either District ID or Park ID, never both.",
         }
       - label: Image IDs
         name: imageIds
-        widget: list
+        widget: relation
+        collection: images
+        value_field: id
+        display_fields: [id, path]
+        search_fields: [id, path, attribution]
+        multiple: true
         required: false
-        field: { label: Image ID, name: value, widget: string }
-      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
+      - <<: *primaryImageRelation
 
   - name: parks
     label: Parks
@@ -372,7 +438,8 @@ collections:
           pattern: ["^Q\\d+$", "Use Q123 format"],
         }
       - { label: Name, name: name, widget: string }
-      - { label: Destination ID, name: destinationId, widget: string, required: false }
+      - <<: *destinationRelation
+        required: false
       - label: Status
         name: status
         widget: select
@@ -410,7 +477,7 @@ collections:
         widget: list
         required: false
         fields:
-          - { label: Organization ID, name: organizationId, widget: string }
+          - <<: *organizationRelation
           - { label: Stake Percent, name: stakePercent, widget: number, required: false }
           - { label: Effective From, name: effectiveFrom, widget: string, required: false }
           - { label: Effective To, name: effectiveTo, widget: string, required: false }
@@ -420,16 +487,20 @@ collections:
         widget: list
         required: false
         fields:
-          - { label: Organization ID, name: organizationId, widget: string }
+          - <<: *organizationRelation
           - { label: Effective From, name: effectiveFrom, widget: string, required: false }
           - { label: Effective To, name: effectiveTo, widget: string, required: false }
           - { label: Notes, name: notes, widget: text, required: false }
       - label: Image IDs
         name: imageIds
-        widget: list
+        widget: relation
+        collection: images
+        value_field: id
+        display_fields: [id, path]
+        search_fields: [id, path, attribution]
+        multiple: true
         required: false
-        field: { label: Image ID, name: value, widget: string }
-      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
+      - <<: *primaryImageRelation
       - { label: Website, name: website, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
 
@@ -463,7 +534,14 @@ collections:
           required: false,
           pattern: ["^Q\\d+$", "Use Q123 format"],
         }
-      - { label: Park ID, name: parkId, widget: string }
+      - &parkRelation
+        label: Park ID
+        name: parkId
+        widget: relation
+        collection: parks
+        value_field: id
+        display_fields: [name, id]
+        search_fields: [name, id, wikidataId]
       - { label: Name, name: name, widget: string }
       - label: Type
         name: type
@@ -487,10 +565,14 @@ collections:
       - { label: Description, name: description, widget: text, required: false }
       - label: Image IDs
         name: imageIds
-        widget: list
+        widget: relation
+        collection: images
+        value_field: id
+        display_fields: [id, path]
+        search_fields: [id, path, attribution]
+        multiple: true
         required: false
-        field: { label: Image ID, name: value, widget: string }
-      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
+      - <<: *primaryImageRelation
       - label: Coaster Details
         name: coaster
         required: false
@@ -531,14 +613,30 @@ collections:
             options: [steel, wood, mixed, unknown]
           - label: Lift Mechanism Taxonomy ID
             name: liftMechanismId
-            widget: string
+            widget: relation
+            collection: taxonomy
+            value_field: id
+            display_fields: [name.en, id]
+            search_fields: [name.en, id]
+            filters:
+              - field: kind
+                values: [liftMechanism]
             required: false
           - label: Launch
             name: launch
             widget: object
             required: false
             fields:
-              - { label: Launch Type Taxonomy ID, name: launchTypeId, widget: string }
+              - label: Launch Type Taxonomy ID
+                name: launchTypeId
+                widget: relation
+                collection: taxonomy
+                value_field: id
+                display_fields: [name.en, id]
+                search_fields: [name.en, id]
+                filters:
+                  - field: kind
+                    values: [launchType]
               - {
                   label: Count,
                   name: count,
@@ -574,7 +672,16 @@ collections:
             widget: list
             required: false
             fields:
-              - { label: Element Taxonomy ID, name: elementId, widget: string }
+              - label: Element Taxonomy ID
+                name: elementId
+                widget: relation
+                collection: taxonomy
+                value_field: id
+                display_fields: [name.en, id]
+                search_fields: [name.en, id]
+                filters:
+                  - field: kind
+                    values: [coasterElement]
               - {
                   label: Count,
                   name: count,
