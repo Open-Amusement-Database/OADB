@@ -32,6 +32,19 @@ export interface ResearchResult {
     reason: string;
     sourceUrls: string[];
   }[];
+  relatedEntityChanges: {
+    target: string;
+    deleteEntity: boolean;
+    changes: {
+      operation: "add" | "replace" | "remove";
+      path: string;
+      valueJson: string | null;
+      reason: string;
+      sourceUrls: string[];
+    }[];
+    reason: string;
+    sourceUrls: string[];
+  }[];
   sources: {
     name: string;
     url: string;
@@ -49,6 +62,7 @@ export const RESEARCH_RESULT_SCHEMA = {
     "summary",
     "changes",
     "suggestedEntities",
+    "relatedEntityChanges",
     "sources",
     "complianceChecks",
     "limitations",
@@ -96,6 +110,35 @@ export const RESEARCH_RESULT_SCHEMA = {
         },
       },
     },
+    relatedEntityChanges: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["target", "deleteEntity", "changes", "reason", "sourceUrls"],
+        properties: {
+          target: { type: "string" },
+          deleteEntity: { type: "boolean" },
+          changes: {
+            type: "array",
+            items: {
+              type: "object",
+              additionalProperties: false,
+              required: ["operation", "path", "valueJson", "reason", "sourceUrls"],
+              properties: {
+                operation: { type: "string", enum: ["add", "replace", "remove"] },
+                path: { type: "string" },
+                valueJson: { type: ["string", "null"] },
+                reason: { type: "string" },
+                sourceUrls: { type: "array", items: { type: "string" } },
+              },
+            },
+          },
+          reason: { type: "string" },
+          sourceUrls: { type: "array", items: { type: "string" } },
+        },
+      },
+    },
     sources: {
       type: "array",
       items: {
@@ -137,11 +180,13 @@ export function createResearchPrompt({
   entity,
   inquiry,
   contentSchema,
+  repositoryIndex,
 }: {
   collection: string;
   entity: JsonRecord;
   inquiry: string;
   contentSchema: string;
+  repositoryIndex: unknown;
 }) {
   return `
 You are the research and data-maintenance agent for OADB, an open amusement database.
@@ -157,6 +202,9 @@ ${JSON.stringify(entity, null, 2)}
 
 OADB content schema source (the authoritative data model):
 ${contentSchema}
+
+Compact index of existing OADB entities:
+${JSON.stringify(repositoryIndex)}
 
 Research and evidence rules:
 1. Use web search. Prefer official park/operator/manufacturer pages, official press releases,
@@ -182,6 +230,10 @@ Research and evidence rules:
    Typical examples are an owner/operator organization or a destination grouping parks,
    entertainment districts, accommodations, and waterparks. Do not omit a relationship merely
    because the referenced entity is currently missing.
+10. Inspect the repository index for related, duplicate, or misclassified records. For example,
+    waterparks belonging to a resort/shared site are embedded in a destination's waterparks array,
+    not represented as standalone park or attraction entities. Propose a complete migration when
+    evidence supports one rather than leaving duplicate records behind.
 
 Patch rules:
 - Return RFC 6901 JSON Pointer paths relative to the entity.
@@ -200,6 +252,16 @@ Suggested-entity rules:
 - sourceUrls must support the entity. The program adds their source records automatically.
 - Normal target patches may reference a suggested entity's exact id, allowing both files to be
   validated and written together.
+
+Related-entity rules:
+- Use relatedEntityChanges to update or delete an existing entity other than the research target.
+- target must be an unambiguous collection/id from the repository index, for example
+  "parks/q55116138".
+- Set deleteEntity true only when the record is clearly duplicate or misclassified and its useful
+  information is represented by target changes or a suggested entity. Use an empty changes array
+  for deletions.
+- For updates, set deleteEntity false and provide patches using the same patch rules.
+- All related edits and deletions are shown for review and applied atomically with validation.
 
 Return a concise research summary, proposed patches, sources, compliance checks, and limitations.
 `.trim();

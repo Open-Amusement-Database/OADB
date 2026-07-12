@@ -69,6 +69,30 @@ async function loadEntities() {
   return entities;
 }
 
+export async function getEntityIndex() {
+  return (await loadEntities()).map(({ collection, relativePath, data }) => ({
+    collection,
+    path: relativePath.replace(/^src\/content\//, ""),
+    id: data.id,
+    slug: data.slug,
+    name: data.name,
+    wikidataId: data.wikidataId,
+    type: data.type,
+    kind: data.kind,
+    parkId: data.parkId,
+    districtId: data.districtId,
+    destinationId: data.destinationId,
+    parentOrganizationId: data.parentOrganizationId,
+    waterparkNames: Array.isArray(data.waterparks)
+      ? data.waterparks.map((waterpark) =>
+          waterpark && typeof waterpark === "object"
+            ? (waterpark as JsonRecord).name
+            : undefined,
+        )
+      : undefined,
+  }));
+}
+
 const normalize = (value: unknown) =>
   typeof value === "string" ? value.toLowerCase().replace(/\.json$/, "").trim() : "";
 
@@ -85,6 +109,8 @@ export async function resolveEntity(target: string) {
     return [
       relativeEntityPath,
       `${collection}/${fileName}`,
+      `${collection}/${normalize(data.id)}`,
+      `${collection}/${normalize(data.slug)}`,
       fileName,
       normalize(data.id),
       normalize(data.slug),

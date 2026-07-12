@@ -79,7 +79,10 @@ before writing. Pass `--yes` only when running it in a controlled non-interactiv
 When a relationship requires a missing organization, destination, or other entity, the agent can
 also propose complete draft entities and reference their IDs from the target. All proposed files
 are reviewed together and kept only when `pnpm check` passes; failures roll back the target and
-remove newly created files.
+remove newly created files. A compact repository index also lets the agent identify related,
+duplicate, or misclassified records and propose atomic updates or deletions. This supports
+migrations such as replacing standalone park/attraction records for a waterpark with an embedded
+destination waterpark.
 
 On first use, the CLI prompts for an OpenAI API key using a masked input and stores it with
 user-only permissions at `~/.config/oadb/openai-api-key` (or under `$XDG_CONFIG_HOME`). Set

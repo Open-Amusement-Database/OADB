@@ -21,6 +21,7 @@ import { recordResponseCost } from "./research-agent/costs";
 import { getOpenAIApiKey } from "./research-agent/credentials";
 import {
   applyChanges,
+  getEntityIndex,
   mergeSources,
   resolveEntity,
   type ResearchSource,
@@ -151,6 +152,19 @@ function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
     );
   }
 
+  for (const relatedChange of result.relatedEntityChanges) {
+    validateSourceUrls(
+      `Related entity ${relatedChange.target}`,
+      relatedChange.sourceUrls,
+    );
+    for (const change of relatedChange.changes) {
+      validateSourceUrls(
+        `Related entity ${relatedChange.target} change ${change.path}`,
+        change.sourceUrls,
+      );
+    }
+  }
+
   return [...approvedSources.values()];
 }
 
@@ -214,6 +228,56 @@ async function prepareSuggestedEntities(
   );
 }
 
+async function prepareRelatedEntityChanges(
+  relatedChanges: ResearchResult["relatedEntityChanges"],
+  primaryEntityPath: string,
+  approvedSources: ResearchSource[],
+) {
+  const prepared = await Promise.all(
+    relatedChanges.map(async (relatedChange) => {
+      if (!relatedChange.target.includes("/")) {
+        throw new Error(
+          `Related entity target must use collection/id format: ${relatedChange.target}`,
+        );
+      }
+
+      const entity = await resolveEntity(relatedChange.target);
+
+      if (entity.filePath === primaryEntityPath) {
+        throw new Error("Use top-level changes rather than relatedEntityChanges for the target.");
+      }
+      if (relatedChange.deleteEntity && relatedChange.changes.length) {
+        throw new Error(`Deleted related entity ${relatedChange.target} cannot also have patches.`);
+      }
+
+      const sourceUrls = [
+        ...relatedChange.sourceUrls,
+        ...relatedChange.changes.flatMap(({ sourceUrls: patchSourceUrls }) => patchSourceUrls),
+      ];
+      const data = relatedChange.deleteEntity
+        ? entity.data
+        : mergeSources(
+            applyChanges(entity.data, relatedChange.changes),
+            selectSources(sourceUrls, approvedSources),
+          );
+
+      return {
+        ...relatedChange,
+        ...entity,
+        data,
+        originalContent: await readFile(entity.filePath, "utf8"),
+      };
+    }),
+  );
+  const paths = prepared.map(({ filePath }) => filePath);
+
+  if (new Set(paths).size !== paths.length) {
+    throw new Error("The response proposes multiple operations for the same related entity.");
+  }
+
+  return prepared;
+}
+
 async function run() {
   if (MAX_THEORETICAL_COST_USD >= PER_INQUIRY_LIMIT_USD) {
     throw new Error(
@@ -238,9 +302,10 @@ async function run() {
       default: "Research this entity and propose well-sourced improvements to its OADB data.",
     }));
 
-  const [apiKey, contentSchema] = await Promise.all([
+  const [apiKey, contentSchema, repositoryIndex] = await Promise.all([
     getOpenAIApiKey(),
     readFile(new URL("../src/content/config.ts", import.meta.url), "utf8"),
+    getEntityIndex(),
   ]);
   const client = new OpenAI({ apiKey });
   const prompt = createResearchPrompt({
@@ -248,6 +313,7 @@ async function run() {
     entity: entity.data,
     inquiry,
     contentSchema,
+    repositoryIndex,
   });
 
   console.log(`\nResearching ${entity.relativePath} with ${MODEL}...`);
@@ -302,6 +368,11 @@ async function run() {
     result.suggestedEntities,
     approvedSources,
   );
+  const relatedEntityChanges = await prepareRelatedEntityChanges(
+    result.relatedEntityChanges,
+    entity.filePath,
+    approvedSources,
+  );
 
   console.log(`\n${result.summary}`);
   console.log(`\nProposed changes (${result.changes.length}):`);
@@ -311,6 +382,14 @@ async function run() {
   console.log(`\nSuggested entities (${suggestedEntities.length}):`);
   for (const suggestion of suggestedEntities) {
     console.log(`- ${suggestion.relativePath}: ${suggestion.reason}`);
+  }
+  console.log(`\nRelated entity changes (${relatedEntityChanges.length}):`);
+  for (const relatedChange of relatedEntityChanges) {
+    const action = relatedChange.deleteEntity
+      ? "delete"
+      : `update (${relatedChange.changes.length} patches)`;
+
+    console.log(`- ${action} ${relatedChange.relativePath}: ${relatedChange.reason}`);
   }
   console.log(`\nApproved sources (${approvedSources.length}):`);
   for (const source of approvedSources) {
@@ -322,8 +401,12 @@ async function run() {
   }
   console.log(`\nEstimated API cost: $${cost.estimatedCostUsd.toFixed(4)}`);
 
-  const hasProposals = result.changes.length > 0 || suggestedEntities.length > 0;
-  const affectedFileCount = (result.changes.length ? 1 : 0) + suggestedEntities.length;
+  const hasProposals =
+    result.changes.length > 0 ||
+    suggestedEntities.length > 0 ||
+    relatedEntityChanges.length > 0;
+  const affectedFileCount =
+    (result.changes.length ? 1 : 0) + suggestedEntities.length + relatedEntityChanges.length;
 
   if (
     !hasProposals ||
@@ -355,12 +438,29 @@ async function run() {
       createdFilePaths.push(suggestion.filePath);
     }
 
+    for (const relatedChange of relatedEntityChanges) {
+      if (relatedChange.deleteEntity) {
+        await unlink(relatedChange.filePath);
+      } else {
+        await writeFile(
+          relatedChange.filePath,
+          `${JSON.stringify(relatedChange.data, null, 2)}\n`,
+          "utf8",
+        );
+      }
+    }
+
     await execFileAsync("pnpm", ["check"], {
       cwd: process.cwd(),
       maxBuffer: 10 * 1024 * 1024,
     });
   } catch (error) {
     if (targetWritten) await writeFile(entity.filePath, originalContent, "utf8");
+    await Promise.all(
+      relatedEntityChanges.map((relatedChange) =>
+        writeFile(relatedChange.filePath, relatedChange.originalContent, "utf8"),
+      ),
+    );
     await Promise.all(
       createdFilePaths.map((filePath) =>
         unlink(filePath).catch((unlinkError: NodeJS.ErrnoException) => {
@@ -376,6 +476,11 @@ async function run() {
   if (targetWritten) console.log(`Updated ${entity.relativePath}.`);
   for (const suggestion of suggestedEntities) {
     console.log(`Created ${suggestion.relativePath}.`);
+  }
+  for (const relatedChange of relatedEntityChanges) {
+    console.log(
+      `${relatedChange.deleteEntity ? "Deleted" : "Updated"} ${relatedChange.relativePath}.`,
+    );
   }
   console.log("pnpm check passed.");
 }
