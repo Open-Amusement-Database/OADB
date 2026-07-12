@@ -35,6 +35,19 @@ export default [
     },
   },
   {
+    // Config files run in Node, where these globals are available
+    files: ["*.config.{js,mjs,cjs}"],
+    languageOptions: {
+      globals: {
+        Buffer: "readonly",
+        process: "readonly",
+        crypto: "readonly",
+        URL: "readonly",
+        URLSearchParams: "readonly",
+      },
+    },
+  },
+  {
     ignores: ["dist/**", ".astro/**", "node_modules/**"],
   },
 ];
