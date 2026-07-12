@@ -1,4 +1,5 @@
 import type { JsonRecord } from "./entity";
+import { DEFAULT_ALLOWED_DATABASES } from "./config";
 
 export interface ComplianceCheck {
   domain: string;
@@ -167,6 +168,10 @@ Research and evidence rules:
 4. Before relying on any online database, inspect its terms of use and robots.txt using web search.
    Add a complianceChecks entry. If reuse is prohibited or unclear, mark it discoveryOnly or avoid,
    do not include it in sources, and corroborate facts elsewhere. Never bypass access restrictions.
+   Exception: these databases are pre-approved and do not require a compliance check:
+   ${Object.entries(DEFAULT_ALLOWED_DATABASES)
+     .map(([domain, reason]) => `${domain} (${reason})`)
+     .join(", ")}.
 5. This is one entity inquiry, not bulk collection or scraping. Do not propose unrelated changes.
 6. The top-level entity represents current state. Put announcements, construction, openings,
    closures, ownership changes, renames, retracks, and train changes in history.

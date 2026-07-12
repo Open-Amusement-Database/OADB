@@ -15,6 +15,7 @@ import {
   MAX_TOOL_CALLS,
   MODEL,
   PER_INQUIRY_LIMIT_USD,
+  DEFAULT_ALLOWED_DATABASES,
 } from "./research-agent/config";
 import { recordResponseCost } from "./research-agent/costs";
 import { getOpenAIApiKey } from "./research-agent/credentials";
@@ -72,6 +73,13 @@ const complianceMatchesSource = (check: ComplianceCheck, source: ResearchSource)
   return hostname === checkedDomain || hostname.endsWith(`.${checkedDomain}`);
 };
 
+const isDefaultAllowedDatabase = (source: ResearchSource) =>
+  Object.keys(DEFAULT_ALLOWED_DATABASES).some((domain) => {
+    const hostname = getHostname(source.url);
+
+    return hostname === domain || hostname.endsWith(`.${domain}`);
+  });
+
 function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
   const approvedSources = new Map<string, ResearchSource>();
 
@@ -86,7 +94,7 @@ function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
       throw new Error(`Source was not present in web-search results: ${source.url}`);
     }
 
-    if (source.category === "database") {
+    if (source.category === "database" && !isDefaultAllowedDatabase(source)) {
       const compliance = result.complianceChecks.find((check) =>
         complianceMatchesSource(check, source),
       );

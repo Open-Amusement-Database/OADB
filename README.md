@@ -89,6 +89,7 @@ The agent uses the Responses API with `gpt-5.6-terra` and its built-in web searc
 policy prioritizes official and primary sources, requires citations for each proposed change, and
 requires an explicit terms/robots assessment before an online database can be used as a source.
 Databases such as RCDB are treated as discovery leads by default, not systematically extracted.
+Wikidata is explicitly allowed because its structured data is published under CC0.
 
 Each API response is bounded to 20 built-in tool calls and 20,000 generated tokens. Combined with
 the model context limit and current published OpenAI pricing, the theoretical maximum is below the

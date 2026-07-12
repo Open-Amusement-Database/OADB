@@ -13,6 +13,10 @@ export const PRICING_USD = {
   webSearchPerCall: 0.01,
 } as const;
 
+export const DEFAULT_ALLOWED_DATABASES = {
+  "wikidata.org": "Wikidata structured data is dedicated to the public domain under CC0.",
+} as const;
+
 // The API enforces both limits. Even if every remaining context token is billed as uncached input,
 // the request cannot reach the $5 inquiry cap at current published pricing.
 export const MAX_THEORETICAL_COST_USD =
