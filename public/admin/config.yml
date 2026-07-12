@@ -4,6 +4,8 @@ backend:
   name: github
   repo: frederikcreemers/oadb
   branch: main
+  # Users without write access get a fork; their saves become pull requests (local Sveltia fork).
+  open_authoring: true
 
 media_folder: "public/uploads"
 public_folder: "/uploads"

@@ -63,6 +63,37 @@ Key model rules:
 
 Sveltia CMS (Decap-compatible) lives at `/admin`.
 
+### Local Sveltia CMS fork
+
+The CMS is built from a vendored fork in `vendor/sveltia-cms` (based on upstream v0.170.6, commit
+`399e2d9`) instead of the npm package. The npm `@sveltia/cms` dependency is kept only for type
+declarations; a Vite alias in `astro.config.mjs` points the runtime import at the fork's built
+bundle.
+
+The fork adds an open contribution (open authoring) workflow to the GitHub backend, enabled with
+`open_authoring: true` in `public/admin/config.yml`:
+
+- Users sign in with GitHub as usual.
+- Users with write access commit directly to the repo, as before.
+- Users without write access get a fork created for them automatically. Each save is committed to
+  a new branch on their fork and submitted as a pull request against `main`, to be reviewed and
+  merged on GitHub.
+
+Build the fork with `pnpm cms:build` (run automatically as part of `pnpm build`). After changing
+files under `vendor/sveltia-cms/src`, rerun `pnpm cms:build` to refresh the bundle used by
+`pnpm dev`. The fork's own tests can be run with `pnpm vitest run` inside `vendor/sveltia-cms`.
+
+The modified fork files are:
+
+- `src/lib/services/backends/git/github/open-authoring.js` (new): fork creation, branch
+  preparation, and pull request submission
+- `src/lib/services/backends/git/github/commits.js`: commit to the fork branch when open
+  authoring is active
+- `src/lib/services/backends/git/github/files.js`: replace the collaborator gate with the open
+  authoring access check
+- `src/lib/services/config/parser/backend.js`: stop warning that `open_authoring` is unsupported
+  for the GitHub backend
+
 ### Local no-auth mode
 
 Local editing is enabled without OAuth.
