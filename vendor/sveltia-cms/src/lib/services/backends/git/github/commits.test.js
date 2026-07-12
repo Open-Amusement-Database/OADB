@@ -12,8 +12,11 @@ import { fetchGraphQL } from '$lib/services/backends/git/shared/api';
 // Mock dependencies
 vi.mock('$lib/services/backends/git/github/open-authoring', () => ({
   openAuthoring: { enabled: false, forkOwner: '', forkRepo: '' },
+  choosePullRequestTarget: vi.fn(),
   prepareForkBranch: vi.fn(),
+  prepareExistingPullRequestBranch: vi.fn(),
   createPullRequest: vi.fn(),
+  notifyPullRequest: vi.fn(),
 }));
 vi.mock('$lib/services/backends/git/github/repository');
 vi.mock('$lib/services/backends/git/shared/api');

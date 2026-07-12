@@ -105,6 +105,116 @@ export const ensureRepositoryAccess = async () => {
 };
 
 /**
+ * Notify the host application of the pull request associated with an open authoring commit via a
+ * DOM event, so it can surface the pull request URL.
+ * @param {object} detail Event detail.
+ * @param {string} detail.url Pull request URL.
+ * @param {number} detail.number Pull request number.
+ * @param {boolean} detail.created `true` if the pull request was just created, `false` if the
+ * commit was added to an existing pull request.
+ */
+export const notifyPullRequest = (detail) => {
+  window.dispatchEvent(new CustomEvent('sveltia-cms:open-authoring-pull-request', { detail }));
+};
+
+/**
+ * @typedef {object} OpenAuthoringPullRequest
+ * @property {number} number Pull request number.
+ * @property {string} title Pull request title.
+ * @property {string} url Pull request URL.
+ * @property {string} headRef Head branch name on the user’s fork.
+ * @property {string} updatedAt Timestamp of the last update.
+ */
+
+/**
+ * Fetch the user’s open pull requests against the upstream repository that originate from their
+ * fork. Failures are swallowed so a save can always fall back to creating a new pull request.
+ * @returns {Promise<OpenAuthoringPullRequest[]>} Open pull requests, most recently updated first.
+ * @see https://docs.github.com/en/rest/pulls/pulls#list-pull-requests
+ */
+export const fetchOpenPullRequests = async () => {
+  const { owner, repo } = repository;
+  const { forkOwner, forkRepo } = openAuthoring;
+
+  try {
+    const results = /** @type {Record<string, any>[]} */ (
+      await fetchAPI(`/repos/${owner}/${repo}/pulls?state=open&per_page=100`)
+    );
+
+    return results
+      .filter((pr) => pr.head?.repo?.full_name === `${forkOwner}/${forkRepo}`)
+      .map((pr) => ({
+        number: pr.number,
+        title: pr.title,
+        url: pr.html_url,
+        headRef: pr.head.ref,
+        updatedAt: pr.updated_at,
+      }))
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  } catch {
+    return [];
+  }
+};
+
+/**
+ * Ask which pull request an open authoring commit should go to. If the user has open pull
+ * requests, a cancelable `sveltia-cms:open-authoring-select-pull-request` event is dispatched with
+ * the list and a `respond` callback; a host application can call `preventDefault()` and respond
+ * asynchronously with a pull request to add the commit to, or `undefined` for a new one. Without a
+ * host handler (or without open pull requests), a new pull request is created.
+ * @returns {Promise<OpenAuthoringPullRequest | undefined>} The chosen pull request, or `undefined`
+ * to create a new one.
+ */
+export const choosePullRequestTarget = async () => {
+  const pullRequests = await fetchOpenPullRequests();
+
+  if (!pullRequests.length) {
+    return undefined;
+  }
+
+  return new Promise((resolve) => {
+    /**
+     * Resolve the choice made by the host application.
+     * @param {OpenAuthoringPullRequest | undefined} pullRequest Chosen pull request, or
+     * `undefined` to create a new one.
+     * @returns {void}
+     */
+    const respond = (pullRequest) => resolve(pullRequest ?? undefined);
+
+    const event = new CustomEvent('sveltia-cms:open-authoring-select-pull-request', {
+      cancelable: true,
+      detail: { pullRequests, respond },
+    });
+
+    // `dispatchEvent()` returns `false` when a listener called `preventDefault()`, meaning a host
+    // handler takes over and will call `respond()`
+    if (window.dispatchEvent(event)) {
+      resolve(undefined);
+    }
+  });
+};
+
+/**
+ * Prepare a commit onto the head branch of one of the user’s existing pull requests.
+ * @param {OpenAuthoringPullRequest} pullRequest Pull request to add the commit to.
+ * @returns {Promise<{ forkFullName: string, branchName: string, headSha: string,
+ * pullRequest: OpenAuthoringPullRequest }>} The fork’s full name, the pull request’s head branch,
+ * its current head commit SHA, and the pull request itself.
+ */
+export const prepareExistingPullRequestBranch = async (pullRequest) => {
+  const { forkOwner, forkRepo } = openAuthoring;
+  const forkFullName = `${forkOwner}/${forkRepo}`;
+
+  const {
+    object: { sha: headSha },
+  } = /** @type {{ object: { sha: string } }} */ (
+    await fetchAPI(`/repos/${forkFullName}/git/ref/heads/${pullRequest.headRef}`)
+  );
+
+  return { forkFullName, branchName: pullRequest.headRef, headSha, pullRequest };
+};
+
+/**
  * Create a unique branch name for an open authoring commit.
  * @param {FileChange[]} changes File changes to be saved.
  * @returns {string} Branch name.
@@ -192,9 +302,7 @@ export const createPullRequest = async ({ branchName, title, changes }) => {
     })
   );
 
-  window.dispatchEvent(
-    new CustomEvent('sveltia-cms:open-authoring-pull-request', { detail: { url, number } }),
-  );
+  notifyPullRequest({ url, number, created: true });
 
   return { url, number };
 };

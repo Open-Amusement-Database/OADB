@@ -2,8 +2,11 @@ import { _ } from '@sveltia/i18n';
 import { encodeBase64 } from '@sveltia/utils/file';
 
 import {
+  choosePullRequestTarget,
   createPullRequest,
+  notifyPullRequest,
   openAuthoring,
+  prepareExistingPullRequestBranch,
   prepareForkBranch,
 } from '$lib/services/backends/git/github/open-authoring';
 import { repository } from '$lib/services/backends/git/github/repository';
@@ -85,9 +88,23 @@ const MAX_GRAPHQL_BLOB_SIZE = 10 * 1024 * 1024;
  */
 export const commitChanges = async (changes, options) => {
   const { owner, repo, branch } = repository;
-  // With open authoring enabled for a user without push access, commit to a new branch on the
-  // user’s fork and open a pull request against the upstream branch
-  const forkBranch = openAuthoring.enabled ? await prepareForkBranch(changes) : undefined;
+  /**
+   * @type {Awaited<ReturnType<typeof prepareForkBranch>>
+   * | Awaited<ReturnType<typeof prepareExistingPullRequestBranch>>
+   * | undefined}
+   */
+  let forkBranch;
+
+  // With open authoring enabled for a user without push access, commit to a branch on the user’s
+  // fork: either the head branch of one of their existing pull requests, or a new branch that
+  // becomes a new pull request against the upstream branch
+  if (openAuthoring.enabled) {
+    const existingPullRequest = await choosePullRequestTarget();
+
+    forkBranch = existingPullRequest
+      ? await prepareExistingPullRequestBranch(existingPullRequest)
+      : await prepareForkBranch(changes);
+  }
 
   const additionChanges = changes.filter(({ action }) =>
     ['create', 'update', 'move'].includes(action),
@@ -150,7 +167,13 @@ export const commitChanges = async (changes, options) => {
   );
 
   if (forkBranch) {
-    await createPullRequest({ branchName: forkBranch.branchName, title: message, changes });
+    if ('pullRequest' in forkBranch && forkBranch.pullRequest) {
+      const { url, number } = forkBranch.pullRequest;
+
+      notifyPullRequest({ url, number, created: false });
+    } else {
+      await createPullRequest({ branchName: forkBranch.branchName, title: message, changes });
+    }
   }
 
   return {
