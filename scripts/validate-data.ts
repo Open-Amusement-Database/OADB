@@ -391,7 +391,10 @@ async function run() {
   const referenceErrors = collectReferenceErrors(entries);
   const imagePathErrors: string[] = [];
   for (const image of entries.filter((entry) => entry.collection === "images")) {
-    const repositoryPath = typeof image.data.path === "string" ? image.data.path : "";
+    const configuredPath = typeof image.data.path === "string" ? image.data.path : "";
+    const repositoryPath = configuredPath.startsWith("/")
+      ? path.join("public", configuredPath.slice(1))
+      : configuredPath;
     try {
       await access(path.join(process.cwd(), repositoryPath));
     } catch {

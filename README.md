@@ -46,8 +46,8 @@ Key model rules:
    - set `parkId` to a valid park `id`
    - if `type = rollerCoaster`, fill `coaster` details as available
 5. Images:
-   - add an image record under `src/content/images` with an `id`, a repository path beneath
-     `public/`, attribution, and optional attribution/license URLs and license name
+   - add an image record under `src/content/images` with an `id`, an uploaded image path,
+     attribution, and optional attribution/license URLs and license name
    - add its ID to a place's `imageIds` array
    - optionally set `primaryImageId` to one of that entity's `imageIds`
 6. Run validation:

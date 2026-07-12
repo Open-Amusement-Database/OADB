@@ -95,7 +95,7 @@ const zImage = z
     path: z
       .string()
       .min(1)
-      .regex(/^public\/.+$/, "Expected a path beneath public/")
+      .regex(/^(?:public\/|\/)uploads\/.+$/, "Expected an uploaded image path")
       .refine((value) => !value.split("/").includes(".."), "Path cannot contain '..' segments"),
     attribution: z.string().min(1).max(240),
     attributionUrl: zUrl.optional(),

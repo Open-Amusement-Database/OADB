@@ -56,7 +56,9 @@ export async function getAllData() {
 }
 
 export function imagePathToPublicUrl(repositoryPath: string) {
-  return `/${repositoryPath.replace(/^public\//, "")}`;
+  return repositoryPath.startsWith("/")
+    ? repositoryPath
+    : `/${repositoryPath.replace(/^public\//, "")}`;
 }
 
 export function byId<T extends { data: { id: string } }>(entries: T[]) {

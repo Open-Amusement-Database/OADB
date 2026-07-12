@@ -35,12 +35,15 @@ collections:
           default: true,
           hint: "Draft images are unavailable to public place pages until published.",
         }
-      - { label: ID, name: id, widget: string }
+      - { label: ID, name: id, widget: uuid }
       - {
-          label: Repository Path,
+          label: Image File,
           name: path,
-          widget: string,
-          hint: "Path beneath public/, for example public/images/example.jpg",
+          widget: image,
+          media_folder: public/uploads,
+          public_folder: /uploads,
+          choose_url: false,
+          hint: "Upload an image file to the repository.",
         }
       - { label: Attribution, name: attribution, widget: string }
       - { label: Attribution URL, name: attributionUrl, widget: string, required: false }
