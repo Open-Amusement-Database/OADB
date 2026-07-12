@@ -25,6 +25,8 @@ Key model rules:
 - Relationships are encoded once on the child or subject entity; reverse relationships are derived.
 - Every entity can list sources with a name and optional URL, description, and `imageId`. Use the
   image reference for physical sources such as signs or ride plaques.
+- Every entity has a chronological `history` of typed events. Opening, closure, ownership, and
+  naming changes belong there; top-level entity fields describe only the current state.
 - Attractions point to parks through `parkId`; parks and districts point to destinations through
   `destinationId`; child organizations point to parents through `parentOrganizationId`.
 - Restaurants and shops set exactly one of `parkId` or `districtId`; the two parent references are

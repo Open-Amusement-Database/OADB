@@ -68,6 +68,162 @@ collections:
             search_fields: [id, path, attribution]
             required: false
             hint: "Use an image of a physical source, such as a plaque at a ride."
+      - &historyField
+        label: History
+        name: history
+        widget: list
+        typeKey: kind
+        required: false
+        summary: "{{fields.date}} — {{fields.kind}}"
+        hint: "Keep events ordered from oldest to newest."
+        types:
+          - label: Announced
+            name: announced
+            fields:
+              - &historyDateField {
+                  label: Date,
+                  name: date,
+                  widget: string,
+                  pattern: ["^\\d{4}-\\d{2}-\\d{2}$", "Use YYYY-MM-DD"],
+                }
+              - &historyDescriptionField {
+                  label: Description,
+                  name: description,
+                  widget: text,
+                  required: false,
+                }
+              - {
+                  label: Planned Public Opening Date,
+                  name: plannedPublicOpeningDate,
+                  widget: string,
+                  required: false,
+                }
+          - label: Construction Started
+            name: constructionStarted
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+              - &contractorOrganizationsField
+                label: Contractor Organization IDs
+                name: contractorOrganizationIds
+                widget: relation
+                collection: organizations
+                value_field: id
+                display_fields: [name, id]
+                search_fields: [name, id, legalName]
+                multiple: true
+                required: false
+          - label: Construction Finished
+            name: constructionFinished
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+              - <<: *contractorOrganizationsField
+          - label: Press Opening
+            name: pressOpening
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+          - label: Limited Previews
+            name: limitedPreviews
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+              - {
+                  label: End Date,
+                  name: endDate,
+                  widget: string,
+                  required: false,
+                }
+          - label: Public Opening
+            name: publicOpening
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+          - label: Closure
+            name: closure
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+              - {
+                  label: Temporary Closure,
+                  name: temporary,
+                  widget: boolean,
+                  required: false,
+                }
+              - {
+                  label: Expected Reopening Date,
+                  name: expectedReopeningDate,
+                  widget: string,
+                  required: false,
+                }
+          - label: Ownership Change
+            name: ownershipChange
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+              - label: Previous Owner Organization IDs
+                name: previousOwnerOrganizationIds
+                widget: relation
+                collection: organizations
+                value_field: id
+                display_fields: [name, id]
+                search_fields: [name, id, legalName]
+                multiple: true
+                required: false
+              - label: New Owner Organization IDs
+                name: newOwnerOrganizationIds
+                widget: relation
+                collection: organizations
+                value_field: id
+                display_fields: [name, id]
+                search_fields: [name, id, legalName]
+                multiple: true
+          - label: Rename or Rebrand
+            name: renameOrRebrand
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+              - { label: Previous Name, name: previousName, widget: string }
+              - { label: New Name, name: newName, widget: string }
+          - label: Retrack (Roller Coasters Only)
+            name: retrack
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+              - <<: *contractorOrganizationsField
+              - {
+                  label: Retracked Length (m),
+                  name: retrackedLengthM,
+                  widget: number,
+                  required: false,
+                  min: 0,
+                }
+          - label: Train Change (Roller Coasters Only)
+            name: trainChange
+            fields:
+              - <<: *historyDateField
+              - <<: *historyDescriptionField
+              - label: Train Manufacturer Organization ID
+                name: manufacturerOrganizationId
+                widget: relation
+                collection: organizations
+                value_field: id
+                display_fields: [name, id]
+                search_fields: [name, id, legalName]
+                required: false
+              - {
+                  label: Previous Train Description,
+                  name: previousTrainDescription,
+                  widget: text,
+                  required: false,
+                }
+              - {
+                  label: New Train Description,
+                  name: newTrainDescription,
+                  widget: text,
+                  required: false,
+                }
 
   - name: organizations
     label: Organizations
@@ -138,6 +294,7 @@ collections:
       - { label: Dissolved Date, name: dissolvedDate, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
       - <<: *sourcesField
+      - <<: *historyField
 
   - name: destinations
     label: Destinations
@@ -174,7 +331,6 @@ collections:
         name: kind
         widget: select
         options: [shared-site, resort]
-      - { label: Opened Date, name: openedDate, widget: string, required: false }
       - { label: Timezone, name: timezone, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
       - label: Image IDs
@@ -261,6 +417,7 @@ collections:
           - { label: Notes, name: notes, widget: text, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
       - <<: *sourcesField
+      - <<: *historyField
 
   - name: districts
     label: Entertainment Districts
@@ -312,6 +469,7 @@ collections:
         required: false
       - <<: *primaryImageRelation
       - <<: *sourcesField
+      - <<: *historyField
 
   - name: restaurants
     label: Restaurants
@@ -372,6 +530,7 @@ collections:
         required: false
       - <<: *primaryImageRelation
       - <<: *sourcesField
+      - <<: *historyField
 
   - name: shops
     label: Shops
@@ -432,6 +591,7 @@ collections:
         required: false
       - <<: *primaryImageRelation
       - <<: *sourcesField
+      - <<: *historyField
 
   - name: parks
     label: Parks
@@ -531,6 +691,7 @@ collections:
       - { label: Website, name: website, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
       - <<: *sourcesField
+      - <<: *historyField
 
   - name: attractions
     label: Attractions
@@ -737,6 +898,7 @@ collections:
             required: false
             options: [estimated, measured, claimed, unknown]
       - <<: *sourcesField
+      - <<: *historyField
 
   - name: taxonomy
     label: Taxonomy
@@ -785,3 +947,4 @@ collections:
           - { label: English, name: en, widget: string }
       - { label: Description, name: description, widget: text, required: false }
       - <<: *sourcesField
+      - <<: *historyField
