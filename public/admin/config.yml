@@ -120,6 +120,24 @@ collections:
       - { label: Opened Date, name: openedDate, widget: string, required: false }
       - { label: Timezone, name: timezone, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
+      - label: Accommodations
+        name: accommodations
+        widget: list
+        required: false
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Website, name: website, widget: string }
+          - label: Type
+            name: type
+            widget: select
+            options: [hotel, holiday-village, campsite]
+      - label: Waterparks
+        name: waterparks
+        widget: list
+        required: false
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Website, name: website, widget: string }
       - label: Ownership
         name: ownership
         widget: list

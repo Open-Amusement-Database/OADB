@@ -166,6 +166,21 @@ const zOwnership = z
     "effectiveTo must be >= effectiveFrom",
   );
 
+const zAccommodation = z
+  .object({
+    name: z.string().min(1),
+    website: zUrl,
+    type: z.enum(["hotel", "holiday-village", "campsite"]),
+  })
+  .strict();
+
+const zWaterpark = z
+  .object({
+    name: z.string().min(1),
+    website: zUrl,
+  })
+  .strict();
+
 const zOrganization = z
   .object({
     id: zEntityId,
@@ -227,6 +242,8 @@ const zDestination = z
     website: zUrl.optional(),
     socials: zSocialAccounts.optional(),
     openedDate: zIsoDate.optional(),
+    accommodations: z.array(zAccommodation).max(100).optional(),
+    waterparks: z.array(zWaterpark).max(100).optional(),
     ownership: z.array(zOwnership).max(20).optional(),
     operation: z.array(zOperation).max(20).optional(),
     notes: z.string().max(4000).optional(),
@@ -510,6 +527,8 @@ export const collections = {
 };
 
 export type Organization = z.infer<typeof organizationsSchema>;
+export type Accommodation = z.infer<typeof zAccommodation>;
+export type Waterpark = z.infer<typeof zWaterpark>;
 export type Destination = z.infer<typeof destinationsSchema>;
 export type Park = z.infer<typeof parksSchema>;
 export type Attraction = z.infer<typeof attractionsSchema>;

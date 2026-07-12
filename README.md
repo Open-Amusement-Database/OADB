@@ -7,7 +7,8 @@ OADB is an Astro site where all structured data is stored as versioned JSON file
 Content collections live in `src/content/*` and are validated by Zod in `src/content/config.ts`.
 
 - `organizations`: legal and operating entities
-- `destinations`: travel destinations that group parks, classified as `shared-site` or `resort`
+- `destinations`: travel destinations that group parks and can embed accommodations and waterparks,
+  classified as `shared-site` or `resort`
 - `parks`: parks with location, status, destination, ownership, and operation data
 - `attractions`: park-linked attractions, including roller coaster-specific fields
 - `taxonomy`: normalized lookup entries (elements, lift mechanisms, statuses, etc.)
@@ -21,6 +22,8 @@ Key model rules:
 - Attractions point to parks through `parkId`, parks point to destinations through `destinationId`,
   and child organizations point to parents through `parentOrganizationId`.
 - Parks and destinations embed `ownership` and `operation` records referencing organizations.
+- Destination accommodations contain a name, website, and type (`hotel`, `holiday-village`, or
+  `campsite`); destination waterparks contain a name and website.
 
 ## Add new parks and attractions
 
