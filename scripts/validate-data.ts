@@ -4,7 +4,16 @@ import path from "node:path";
 type JsonRecord = Record<string, unknown>;
 
 const CONTENT_ROOT = path.join(process.cwd(), "src/content");
-const COLLECTIONS = ["organizations", "destinations", "parks", "attractions", "taxonomy"] as const;
+const COLLECTIONS = [
+  "organizations",
+  "destinations",
+  "districts",
+  "restaurants",
+  "shops",
+  "parks",
+  "attractions",
+  "taxonomy",
+] as const;
 
 type CollectionName = (typeof COLLECTIONS)[number];
 type Entry = { collection: CollectionName; file: string; data: JsonRecord };
@@ -174,6 +183,11 @@ function collectReferenceErrors(entries: Entry[]) {
       .map((entry) => entry.data.id)
       .filter((id): id is string => typeof id === "string"),
   );
+  const districtIds = new Set(
+    (byCollection.get("districts") ?? [])
+      .map((entry) => entry.data.id)
+      .filter((id): id is string => typeof id === "string"),
+  );
 
   const taxonomyEntries = byCollection.get("taxonomy") ?? [];
   const taxonomyByKind = new Map<string, Set<string>>();
@@ -266,6 +280,29 @@ function collectReferenceErrors(entries: Entry[]) {
       errors.push(
         `[destinations] ${destination.file} has invalid wikidataId '${destination.data.wikidataId}'`,
       );
+    }
+  }
+
+  for (const district of byCollection.get("districts") ?? []) {
+    if (!destinationIds.has(String(district.data.destinationId))) {
+      errors.push(
+        `[districts] ${district.file} references unknown destinationId '${district.data.destinationId}'`,
+      );
+    }
+  }
+
+  for (const collection of ["restaurants", "shops"] as const) {
+    for (const entity of byCollection.get(collection) ?? []) {
+      const parkId = typeof entity.data.parkId === "string" ? entity.data.parkId : undefined;
+      const districtId =
+        typeof entity.data.districtId === "string" ? entity.data.districtId : undefined;
+      if (Number(Boolean(parkId)) + Number(Boolean(districtId)) !== 1) {
+        errors.push(`[${collection}] ${entity.file} must reference exactly one park or district`);
+      } else if (parkId && !parkIds.has(parkId)) {
+        errors.push(`[${collection}] ${entity.file} references unknown parkId '${parkId}'`);
+      } else if (districtId && !districtIds.has(districtId)) {
+        errors.push(`[${collection}] ${entity.file} references unknown districtId '${districtId}'`);
+      }
     }
   }
 

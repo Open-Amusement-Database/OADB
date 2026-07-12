@@ -159,6 +159,121 @@ collections:
           - { label: Notes, name: notes, widget: text, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
 
+  - name: districts
+    label: Entertainment Districts
+    folder: src/content/districts
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    summary: "{{name}}"
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
+    fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
+      - { label: ID, name: id, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Name, name: name, widget: string }
+      - { label: Website, name: website, widget: string }
+      - label: Type
+        name: type
+        widget: select
+        options: [entertainment-district]
+        default: entertainment-district
+      - { label: Destination ID, name: destinationId, widget: string }
+
+  - name: restaurants
+    label: Restaurants
+    folder: src/content/restaurants
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    summary: "{{name}}"
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
+    fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
+      - { label: ID, name: id, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Name, name: name, widget: string }
+      - { label: Website, name: website, widget: string, required: false }
+      - {
+          label: Park ID,
+          name: parkId,
+          widget: string,
+          required: false,
+          hint: "Set either Park ID or District ID, never both.",
+        }
+      - {
+          label: District ID,
+          name: districtId,
+          widget: string,
+          required: false,
+          hint: "Set either District ID or Park ID, never both.",
+        }
+
+  - name: shops
+    label: Shops
+    folder: src/content/shops
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: id
+    summary: "{{name}}"
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
+    fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
+      - { label: ID, name: id, widget: string }
+      - { label: Slug, name: slug, widget: string }
+      - { label: Name, name: name, widget: string }
+      - { label: Website, name: website, widget: string, required: false }
+      - {
+          label: Park ID,
+          name: parkId,
+          widget: string,
+          required: false,
+          hint: "Set either Park ID or District ID, never both.",
+        }
+      - {
+          label: District ID,
+          name: districtId,
+          widget: string,
+          required: false,
+          hint: "Set either District ID or Park ID, never both.",
+        }
+
   - name: parks
     label: Parks
     folder: src/content/parks

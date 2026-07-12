@@ -9,6 +9,9 @@ Content collections live in `src/content/*` and are validated by Zod in `src/con
 - `organizations`: legal and operating entities
 - `destinations`: travel destinations that group parks and can embed accommodations and waterparks,
   classified as `shared-site` or `resort`
+- `districts`: admission-free entertainment districts linked to a destination
+- `restaurants`: restaurants belonging to exactly one park or entertainment district
+- `shops`: shops belonging to exactly one park or entertainment district
 - `parks`: parks with location, status, destination, ownership, and operation data
 - `attractions`: park-linked attractions, including roller coaster-specific fields
 - `taxonomy`: normalized lookup entries (elements, lift mechanisms, statuses, etc.)
@@ -19,8 +22,10 @@ Key model rules:
 - `slug` is the clean URL key.
 - `wikidataId` (optional, `Q...`) can be stored on core entities.
 - Relationships are encoded once on the child or subject entity; reverse relationships are derived.
-- Attractions point to parks through `parkId`, parks point to destinations through `destinationId`,
-  and child organizations point to parents through `parentOrganizationId`.
+- Attractions point to parks through `parkId`; parks and districts point to destinations through
+  `destinationId`; child organizations point to parents through `parentOrganizationId`.
+- Restaurants and shops set exactly one of `parkId` or `districtId`; the two parent references are
+  mutually exclusive.
 - Parks and destinations embed `ownership` and `operation` records referencing organizations.
 - Destination accommodations contain a name, website, and type (`hotel`, `holiday-village`, or
   `campsite`); destination waterparks contain a name and website.

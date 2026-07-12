@@ -2,6 +2,9 @@ import { getCollection, type CollectionEntry, type CollectionKey } from "astro:c
 
 export type OrganizationEntry = CollectionEntry<"organizations">;
 export type DestinationEntry = CollectionEntry<"destinations">;
+export type DistrictEntry = CollectionEntry<"districts">;
+export type RestaurantEntry = CollectionEntry<"restaurants">;
+export type ShopEntry = CollectionEntry<"shops">;
 export type ParkEntry = CollectionEntry<"parks">;
 export type AttractionEntry = CollectionEntry<"attractions">;
 export type TaxonomyEntry = CollectionEntry<"taxonomy">;
@@ -16,15 +19,28 @@ export async function getPublishedCollection<C extends CollectionKey>(collection
 }
 
 export async function getAllData() {
-  const [organizations, destinations, parks, attractions, taxonomy] = await Promise.all([
-    getPublishedCollection("organizations"),
-    getPublishedCollection("destinations"),
-    getPublishedCollection("parks"),
-    getPublishedCollection("attractions"),
-    getPublishedCollection("taxonomy"),
-  ]);
+  const [organizations, destinations, districts, restaurants, shops, parks, attractions, taxonomy] =
+    await Promise.all([
+      getPublishedCollection("organizations"),
+      getPublishedCollection("destinations"),
+      getPublishedCollection("districts"),
+      getPublishedCollection("restaurants"),
+      getPublishedCollection("shops"),
+      getPublishedCollection("parks"),
+      getPublishedCollection("attractions"),
+      getPublishedCollection("taxonomy"),
+    ]);
 
-  return { organizations, destinations, parks, attractions, taxonomy };
+  return {
+    organizations,
+    destinations,
+    districts,
+    restaurants,
+    shops,
+    parks,
+    attractions,
+    taxonomy,
+  };
 }
 
 export function byId<T extends { data: { id: string } }>(entries: T[]) {

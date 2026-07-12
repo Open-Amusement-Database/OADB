@@ -251,6 +251,50 @@ const zDestination = z
   })
   .strict();
 
+const zDistrict = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    draft: zDraftFlag,
+    name: z.string().min(1),
+    website: zUrl,
+    type: z.literal("entertainment-district"),
+    destinationId: zEntityId,
+  })
+  .strict();
+
+const zRestaurantOrShopParent = {
+  parkId: zEntityId.optional(),
+  districtId: zEntityId.optional(),
+};
+
+const hasExactlyOneParent = (entity: { parkId?: string; districtId?: string }) =>
+  Number(Boolean(entity.parkId)) + Number(Boolean(entity.districtId)) === 1;
+
+const zRestaurant = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    draft: zDraftFlag,
+    name: z.string().min(1),
+    website: zUrl.optional(),
+    ...zRestaurantOrShopParent,
+  })
+  .strict()
+  .refine(hasExactlyOneParent, "Exactly one of parkId or districtId is required");
+
+const zShop = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    draft: zDraftFlag,
+    name: z.string().min(1),
+    website: zUrl.optional(),
+    ...zRestaurantOrShopParent,
+  })
+  .strict()
+  .refine(hasExactlyOneParent, "Exactly one of parkId or districtId is required");
+
 const zParkStatus = z.enum(["operating", "seasonal", "closed", "defunct", "planned"]);
 
 const zPark = z
@@ -489,6 +533,9 @@ const zAttraction = z
 
 export const organizationsSchema = zOrganization;
 export const destinationsSchema = zDestination;
+export const districtsSchema = zDistrict;
+export const restaurantsSchema = zRestaurant;
+export const shopsSchema = zShop;
 export const parksSchema = zPark;
 export const attractionsSchema = zAttraction;
 export const taxonomySchema = zTaxonomyEntry;
@@ -501,6 +548,21 @@ const organizations = defineCollection({
 const destinations = defineCollection({
   type: "data",
   schema: destinationsSchema,
+});
+
+const districts = defineCollection({
+  type: "data",
+  schema: districtsSchema,
+});
+
+const restaurants = defineCollection({
+  type: "data",
+  schema: restaurantsSchema,
+});
+
+const shops = defineCollection({
+  type: "data",
+  schema: shopsSchema,
 });
 
 const parks = defineCollection({
@@ -521,6 +583,9 @@ const taxonomy = defineCollection({
 export const collections = {
   organizations,
   destinations,
+  districts,
+  restaurants,
+  shops,
   parks,
   attractions,
   taxonomy,
@@ -530,6 +595,9 @@ export type Organization = z.infer<typeof organizationsSchema>;
 export type Accommodation = z.infer<typeof zAccommodation>;
 export type Waterpark = z.infer<typeof zWaterpark>;
 export type Destination = z.infer<typeof destinationsSchema>;
+export type District = z.infer<typeof districtsSchema>;
+export type Restaurant = z.infer<typeof restaurantsSchema>;
+export type Shop = z.infer<typeof shopsSchema>;
 export type Park = z.infer<typeof parksSchema>;
 export type Attraction = z.infer<typeof attractionsSchema>;
 export type TaxonomyEntry = z.infer<typeof taxonomySchema>;

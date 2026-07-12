@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getAllData } from "../lib/data";
 
-const { organizations, destinations, parks, attractions } = await getAllData();
+const { organizations, destinations, districts, parks, attractions } = await getAllData();
 ---
 
 <BaseLayout title="Home">
@@ -16,7 +16,7 @@ const { organizations, destinations, parks, attractions } = await getAllData();
 
   <section aria-labelledby="overview-heading" class="glass-card mt-6">
     <h2 id="overview-heading" class="text-xl font-semibold">Current data overview</h2>
-    <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <div class="rounded-xl bg-slate-900/60 p-3">
         <dt class="meta-text">Organizations</dt>
         <dd class="text-2xl font-semibold">{organizations.length}</dd>
@@ -28,6 +28,10 @@ const { organizations, destinations, parks, attractions } = await getAllData();
       <div class="rounded-xl bg-slate-900/60 p-3">
         <dt class="meta-text">Parks</dt>
         <dd class="text-2xl font-semibold">{parks.length}</dd>
+      </div>
+      <div class="rounded-xl bg-slate-900/60 p-3">
+        <dt class="meta-text">Entertainment districts</dt>
+        <dd class="text-2xl font-semibold">{districts.length}</dd>
       </div>
       <div class="rounded-xl bg-slate-900/60 p-3">
         <dt class="meta-text">Attractions</dt>
