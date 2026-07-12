@@ -1,23 +1,28 @@
-# OAuth integration notes
+# Sveltia CMS GitHub OAuth on Netlify
 
-For production static hosting, the CMS expects a GitHub OAuth endpoint pair:
+Sveltia CMS can use Netlify's built-in OAuth service, so this project does not need to deploy or
+maintain an OAuth worker or Function. GitHub remains the authority for access: each CMS editor must
+have write access to the repository, but does not need a Netlify project seat.
 
-- `GET /oauth/start`
-- `GET /oauth/callback`
+## One-time dashboard setup
 
-`public/admin/config.yml` points to:
+1. In GitHub, register a new OAuth app. Set its authorization callback URL to
+   `https://api.netlify.com/auth/done`, then save its client ID and generate a client secret.
+2. In Netlify, open the deployed OADB project, then go to **Project configuration > Access &
+   security > OAuth**. Under **Authentication Providers**, select **Install Provider**, choose
+   GitHub, and enter the client ID and secret.
+3. In `public/admin/config.yml`, set `backend.repo` to the production `owner/repository` value.
+   Do not add `base_url` or `auth_endpoint`: their absence selects Netlify's compatible OAuth flow.
+4. Deploy the configuration change and open `/admin` to verify GitHub sign-in.
 
-- `base_url: /oauth`
-- `auth_endpoint: /start`
-
-Use these endpoints to perform OAuth code exchange, then return a token response compatible with Decap/Sveltia login flow.
+The GitHub OAuth app's token requests the `repo` scope required for the CMS to edit repository
+contents. Repository access is controlled solely by GitHub roles.
 
 ## Local development
 
-Local development does not require OAuth:
+For local editing, use the local backend instead of OAuth:
 
-1. Run `pnpm cms:proxy`.
-2. Run `pnpm dev`.
-3. Open `http://localhost:4321/admin`.
-
-`local_backend: true` enables direct local file writes through the proxy server.
+```sh
+pnpm cms:proxy
+pnpm dev
+```
