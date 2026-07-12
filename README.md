@@ -76,8 +76,10 @@ The fork adds an open contribution (open authoring) workflow to the GitHub backe
 - Users sign in with GitHub as usual.
 - Users with write access commit directly to the repo, as before.
 - Users without write access get a fork created for them automatically. Each save is committed to
-  a new branch on their fork and submitted as a pull request against `main`, to be reviewed and
-  merged on GitHub.
+  a branch on their fork and ends up in a pull request against `main`, to be reviewed and merged
+  on GitHub.
+- If the contributor already has open pull requests, saving asks whether to add the change to one
+  of them or to submit it as a new pull request.
 
 Build the fork with `pnpm cms:build` (run automatically as part of `pnpm build`). After changing
 files under `vendor/sveltia-cms/src`, rerun `pnpm cms:build` to refresh the bundle used by
