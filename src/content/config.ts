@@ -52,6 +52,114 @@ const zSourceRef = z
 
 const zSources = z.array(zSourceRef).max(80).default([]);
 
+const zHistoryEventBase = {
+  date: zIsoDate,
+  description: z.string().max(2000).optional(),
+};
+
+const zAnnouncedHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("announced"),
+    plannedPublicOpeningDate: zIsoDate.optional(),
+  })
+  .strict();
+
+const zConstructionHistoryEvent = (kind: "constructionStarted" | "constructionFinished") =>
+  z
+    .object({
+      ...zHistoryEventBase,
+      kind: z.literal(kind),
+      contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
+    })
+    .strict();
+
+const zPressOpeningHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("pressOpening"),
+  })
+  .strict();
+
+const zLimitedPreviewsHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("limitedPreviews"),
+    endDate: zIsoDate.optional(),
+  })
+  .strict();
+
+const zPublicOpeningHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("publicOpening"),
+  })
+  .strict();
+
+const zClosureHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("closure"),
+    temporary: z.boolean().optional(),
+    expectedReopeningDate: zIsoDate.optional(),
+  })
+  .strict();
+
+const zOwnershipChangeHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("ownershipChange"),
+    previousOwnerOrganizationIds: z.array(zEntityId).max(20).optional(),
+    newOwnerOrganizationIds: z.array(zEntityId).min(1).max(20),
+  })
+  .strict();
+
+const zRenameOrRebrandHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("renameOrRebrand"),
+    previousName: z.string().min(1).max(240),
+    newName: z.string().min(1).max(240),
+  })
+  .strict();
+
+const zHistoryEvent = z.discriminatedUnion("kind", [
+  zAnnouncedHistoryEvent,
+  zConstructionHistoryEvent("constructionStarted"),
+  zConstructionHistoryEvent("constructionFinished"),
+  zPressOpeningHistoryEvent,
+  zLimitedPreviewsHistoryEvent,
+  zPublicOpeningHistoryEvent,
+  zClosureHistoryEvent,
+  zOwnershipChangeHistoryEvent,
+  zRenameOrRebrandHistoryEvent,
+]);
+
+const zRetrackHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("retrack"),
+    contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
+    retrackedLengthM: z.number().positive().optional(),
+  })
+  .strict();
+
+const zTrainChangeHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("trainChange"),
+    manufacturerOrganizationId: zEntityId.optional(),
+    previousTrainDescription: z.string().max(1000).optional(),
+    newTrainDescription: z.string().max(1000).optional(),
+  })
+  .strict();
+
+const zHistory = z.array(zHistoryEvent).max(200).default([]);
+const zRollerCoasterHistory = z
+  .array(z.union([zHistoryEvent, zRetrackHistoryEvent, zTrainChangeHistoryEvent]))
+  .max(200)
+  .default([]);
+
 const zLocalizedString = z
   .record(
     z.string().regex(/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/, "Expected locale-like key"),
@@ -102,6 +210,7 @@ const zImage = z
     licenseName: z.string().min(1).max(120).optional(),
     licenseUrl: zUrl.optional(),
     sources: zSources,
+    history: zHistory,
   })
   .strict();
 
@@ -135,6 +244,7 @@ const zTaxonomyEntry = z
     aliases: z.array(z.string().min(1)).max(20).optional(),
     tags: zTagList,
     sources: zSources,
+    history: zHistory,
   })
   .strict();
 
@@ -236,6 +346,7 @@ const zOrganization = z
       .optional(),
     notes: z.string().max(4000).optional(),
     sources: zSources,
+    history: zHistory,
   })
   .strict()
   .refine(
@@ -256,13 +367,13 @@ const zDestination = z
     timezone: z.string().min(1).optional(),
     website: zUrl.optional(),
     socials: zSocialAccounts.optional(),
-    openedDate: zIsoDate.optional(),
     accommodations: z.array(zAccommodation).max(100).optional(),
     waterparks: z.array(zWaterpark).max(100).optional(),
     ownership: z.array(zOwnership).max(20).optional(),
     operation: z.array(zOperation).max(20).optional(),
     notes: z.string().max(4000).optional(),
     sources: zSources,
+    history: zHistory,
     ...zImageReferences,
   })
   .strict();
@@ -277,6 +388,7 @@ const zDistrict = z
     type: z.literal("entertainment-district"),
     destinationId: zEntityId,
     sources: zSources,
+    history: zHistory,
     ...zImageReferences,
   })
   .strict();
@@ -297,6 +409,7 @@ const zRestaurant = z
     name: z.string().min(1),
     website: zUrl.optional(),
     sources: zSources,
+    history: zHistory,
     ...zRestaurantOrShopParent,
     ...zImageReferences,
   })
@@ -311,6 +424,7 @@ const zShop = z
     name: z.string().min(1),
     website: zUrl.optional(),
     sources: zSources,
+    history: zHistory,
     ...zRestaurantOrShopParent,
     ...zImageReferences,
   })
@@ -333,9 +447,6 @@ const zPark = z
     timezone: z.string().min(1).optional(),
     website: zUrl.optional(),
     socials: zSocialAccounts.optional(),
-    foundedDate: zIsoDate.optional(),
-    openedDate: zIsoDate.optional(),
-    closedDate: zIsoDate.optional(),
     ownership: z.array(zOwnership).max(20).optional(),
     operation: z.array(zOperation).max(20).optional(),
     parkType: z
@@ -358,12 +469,9 @@ const zPark = z
     notes: z.string().max(6000).optional(),
     tags: zTagList,
     sources: zSources,
+    history: zHistory,
   })
-  .strict()
-  .refine(
-    (p) => !p.closedDate || p.closedDate >= (p.openedDate ?? "0000-00-00"),
-    "closedDate must be >= openedDate",
-  );
+  .strict();
 
 const zAttractionStatus = z.enum([
   "operating",
@@ -428,8 +536,6 @@ const zBaseAttraction = z
       "other",
     ]),
     status: zAttractionStatus,
-    openedDate: zIsoDate.optional(),
-    closedDate: zIsoDate.optional(),
     description: z.string().max(5000).optional(),
     manufacturerIds: z.array(zEntityId).max(10).optional(),
     companiesInvolved: z.array(zCompanyRole).max(30).optional(),
@@ -445,6 +551,7 @@ const zBaseAttraction = z
     ...zImageReferences,
     tags: zTagList,
     sources: zSources,
+    history: zHistory,
   })
   .strict();
 
@@ -528,6 +635,7 @@ const zAttraction = z
     zBaseAttraction.extend({
       type: z.literal("rollerCoaster"),
       coaster: zCoasterDetails,
+      history: zRollerCoasterHistory,
     }),
     zBaseAttraction.extend({ type: z.literal("darkRide") }),
     zBaseAttraction.extend({ type: z.literal("flatRide") }),
@@ -537,11 +645,7 @@ const zAttraction = z
     zBaseAttraction.extend({ type: z.literal("transport") }),
     zBaseAttraction.extend({ type: z.literal("observation") }),
     zBaseAttraction.extend({ type: z.literal("other") }),
-  ])
-  .refine(
-    (a) => !a.closedDate || !a.openedDate || a.closedDate >= a.openedDate,
-    "closedDate must be >= openedDate",
-  );
+  ]);
 
 export const organizationsSchema = zOrganization;
 export const imagesSchema = zImage;
@@ -611,6 +715,10 @@ export const collections = {
 };
 
 export type Source = z.infer<typeof zSourceRef>;
+export type HistoryEvent =
+  | z.infer<typeof zHistoryEvent>
+  | z.infer<typeof zRetrackHistoryEvent>
+  | z.infer<typeof zTrainChangeHistoryEvent>;
 export type Organization = z.infer<typeof organizationsSchema>;
 export type Image = z.infer<typeof imagesSchema>;
 export type Accommodation = z.infer<typeof zAccommodation>;

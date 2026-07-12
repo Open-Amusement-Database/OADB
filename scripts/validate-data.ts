@@ -81,6 +81,58 @@ function validateSourceImageReferences(
   }
 }
 
+function validateHistoryEvents(entry: Entry, organizationIds: Set<string>, errors: string[]) {
+  let previousDate: string | undefined;
+
+  for (const [index, event] of asObjectArray(entry.data.history).entries()) {
+    const prefix = `[${entry.collection}] ${entry.file} history event ${index}`;
+    const kind = typeof event.kind === "string" ? event.kind : "";
+    const date = typeof event.date === "string" ? event.date : undefined;
+
+    if (date && previousDate && date < previousDate) {
+      errors.push(`${prefix} is earlier than the preceding history event`);
+    }
+    previousDate = date ?? previousDate;
+
+    for (const field of [
+      "contractorOrganizationIds",
+      "previousOwnerOrganizationIds",
+      "newOwnerOrganizationIds",
+    ]) {
+      for (const organizationId of asStringArray(event[field])) {
+        if (!organizationIds.has(organizationId)) {
+          errors.push(`${prefix} references unknown ${field} value '${organizationId}'`);
+        }
+      }
+    }
+
+    const manufacturerOrganizationId =
+      typeof event.manufacturerOrganizationId === "string"
+        ? event.manufacturerOrganizationId
+        : undefined;
+    if (manufacturerOrganizationId && !organizationIds.has(manufacturerOrganizationId)) {
+      errors.push(
+        `${prefix} references unknown manufacturerOrganizationId '${manufacturerOrganizationId}'`,
+      );
+    }
+
+    if (
+      ["retrack", "trainChange"].includes(kind) &&
+      (entry.collection !== "attractions" || entry.data.type !== "rollerCoaster")
+    ) {
+      errors.push(`${prefix} kind '${kind}' is only valid for roller-coaster attractions`);
+    }
+
+    if (kind === "limitedPreviews" && !isValidDateOrder(event.date, event.endDate)) {
+      errors.push(`${prefix} has date after endDate`);
+    }
+
+    if (kind === "closure" && !isValidDateOrder(event.date, event.expectedReopeningDate)) {
+      errors.push(`${prefix} has date after expectedReopeningDate`);
+    }
+  }
+}
+
 function validateOrganizationRoles(
   entry: Entry,
   field: "ownership" | "operation",
@@ -214,6 +266,7 @@ function collectReferenceErrors(entries: Entry[]) {
 
   for (const entry of entries) {
     validateSourceImageReferences(entry, imageIds, errors);
+    validateHistoryEvents(entry, orgIds, errors);
   }
 
   for (const park of byCollection.get("parks") ?? []) {
@@ -224,9 +277,6 @@ function collectReferenceErrors(entries: Entry[]) {
     }
     validateOrganizationRoles(park, "ownership", orgIds, errors);
     validateOrganizationRoles(park, "operation", orgIds, errors);
-    if (!isValidDateOrder(park.data.openedDate, park.data.closedDate)) {
-      errors.push(`[parks] ${park.file} has openedDate after closedDate`);
-    }
     if (park.data.wikidataId && !/^Q\d+$/.test(String(park.data.wikidataId))) {
       errors.push(`[parks] ${park.file} has invalid wikidataId '${park.data.wikidataId}'`);
     }
@@ -347,9 +397,6 @@ function collectReferenceErrors(entries: Entry[]) {
           `[attractions] ${attraction.file} has unknown manufacturerId '${manufacturerId}'`,
         );
       }
-    }
-    if (!isValidDateOrder(attraction.data.openedDate, attraction.data.closedDate)) {
-      errors.push(`[attractions] ${attraction.file} has openedDate after closedDate`);
     }
     if (attraction.data.wikidataId && !/^Q\d+$/.test(String(attraction.data.wikidataId))) {
       errors.push(
