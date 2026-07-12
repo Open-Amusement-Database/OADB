@@ -89,14 +89,33 @@ Optional flags:
 - `--detail-batch-size=40`
 - `--attraction-concurrency=4`
 - `--skip-attractions`
+- `--countries=DE,US` (ISO alpha-2 codes or Wikidata QIDs; useful for targeted retries)
+- `--skip-administrative-regions` (reduces per-entity queries during large repair runs)
 
 Notes:
+
 - parks/resorts are now queried by country partitions to reduce large global-query timeouts.
 - parks also run a dedicated per-park query to infer `administrativeRegionLevel1` from Wikidata administrative hierarchy.
 - attractions are fetched per park with bounded concurrency.
 - if a park/attraction/region has no English/default label, the importer performs a fallback query and uses an available label from any language.
 - imported Wikidata IDs/files are no longer prefixed with `wd-`.
 - when a matching record already exists (`wikidataId`, `id`, or slug match), the importer merges new data into the existing file instead of deleting/recreating generated files.
+- newly imported parks, resorts, and attractions are drafts. Rerunning the importer preserves an
+  existing record's explicit draft/published state.
+
+### Review and publish imported data
+
+Raw Wikidata records should be reviewed before they appear publicly:
+
+1. Run `pnpm draft:wikidata` once after upgrading an older checkout; this marks all existing
+   Wikidata-imported parks, resorts, and attractions as drafts.
+2. Run `pnpm cms:proxy` and `pnpm dev`, then review records at `/admin` using the Drafts filter.
+3. Verify the name, entity type, park linkage, status, address, and sources. Set **Draft** to off and
+   save only when the record is ready to publish.
+4. Run `pnpm check` before committing the reviewed JSON records.
+
+Avoid bulk publishing the imported dataset: Wikidata's broad classifications can include entities
+that are not amusement parks or attractions in OADB's intended sense.
 
 ## OAuth in production
 

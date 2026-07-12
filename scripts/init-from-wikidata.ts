@@ -20,6 +20,8 @@ type ParsedArgs = {
   skipAttractions: boolean;
   detailBatchSize: number;
   attractionConcurrency: number;
+  countries?: string[];
+  skipAdministrativeRegions: boolean;
 };
 
 type SparqlBindingValue = { type: string; value: string };
@@ -42,6 +44,7 @@ type EntityDetails = {
   localityQid?: string;
 };
 type CountryRow = { qid: string; countryCode?: string; label?: string };
+type EntityClassRow = { qid: string; entityType: ParkOrResortType };
 type LabelMap = Map<string, string>;
 
 type JsonRecord = Record<string, unknown>;
@@ -96,6 +99,7 @@ function parseArgs(argv: string[]): ParsedArgs {
     skipAttractions: false,
     detailBatchSize: 40,
     attractionConcurrency: 4,
+    skipAdministrativeRegions: false,
   };
 
   for (const arg of argv) {
@@ -111,6 +115,13 @@ function parseArgs(argv: string[]): ParsedArgs {
       args.attractionConcurrency = Math.max(1, Number(arg.split("=")[1] ?? "4"));
     } else if (arg === "--skip-attractions") {
       args.skipAttractions = true;
+    } else if (arg.startsWith("--countries=")) {
+      args.countries = (arg.split("=")[1] ?? "")
+        .split(",")
+        .map((value) => value.trim().toUpperCase())
+        .filter(Boolean);
+    } else if (arg === "--skip-administrative-regions") {
+      args.skipAdministrativeRegions = true;
     }
   }
 
@@ -206,16 +217,41 @@ ORDER BY ?countryQid
 `;
 }
 
-function parksResortsIndexByCountryQuery(countryQid: string, limit: number, cursorQid?: string) {
+function parkResortClassesQuery() {
+  return `
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT ?classQid ?entityType WHERE {
+  VALUES ?entityType { wd:Q194195 wd:Q1207283 }
+  ?class wdt:P279* ?entityType .
+  BIND(STRAFTER(STR(?class), "http://www.wikidata.org/entity/") AS ?classQid)
+}
+`;
+}
+
+function parksResortsIndexByCountryQuery(
+  countryQid: string,
+  entityClasses: EntityClassRow[],
+  limit: number,
+  cursorQid?: string,
+) {
   const cursorFilter = getCursorFilterClause("?qid", cursorQid);
+  const classValues = entityClasses
+    .map(
+      ({ qid, entityType }) => `(wd:${qid} wd:${entityType === "park" ? "Q194195" : "Q1207283"})`,
+    )
+    .join("\n    ");
   return `
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 
 SELECT DISTINCT ?qid ?entityType WHERE {
-  VALUES ?entityType { wd:Q194195 wd:Q1207283 }
+  VALUES (?class ?entityType) {
+    ${classValues}
+  }
   ?entity wdt:P17 wd:${countryQid} .
-  ?entity wdt:P31/wdt:P279* ?entityType .
+  ?entity wdt:P31 ?class .
   BIND(STRAFTER(STR(?entity), "http://www.wikidata.org/entity/") AS ?qid)
   ${cursorFilter}
 }
@@ -432,6 +468,11 @@ async function upsertCollectionRecord(
 
   const mergedData = deepMerge(existingRecord?.data ?? {}, incomingData) as JsonRecord;
 
+  // Imports are drafts by default, but a curator's explicit publish decision wins on reruns.
+  if (typeof existingRecord?.data.draft === "boolean") {
+    mergedData.draft = existingRecord.data.draft;
+  }
+
   if (existingRecord && typeof existingRecord.data.id === "string") {
     mergedData.id = existingRecord.data.id;
   }
@@ -623,7 +664,7 @@ async function run() {
     countryRowsRaw = [];
   }
 
-  const countries: CountryRow[] = countryRowsRaw
+  let countries: CountryRow[] = countryRowsRaw
     .map((row) => ({
       qid: row.countryQid?.value ?? "",
       countryCode: row.countryCode?.value,
@@ -631,7 +672,38 @@ async function run() {
     }))
     .filter((country) => /^Q\d+$/.test(country.qid));
 
+  if (args.countries?.length) {
+    const requestedCountries = new Set(args.countries);
+    countries = countries.filter(
+      (country) =>
+        requestedCountries.has(country.qid.toUpperCase()) ||
+        (country.countryCode && requestedCountries.has(country.countryCode.toUpperCase())),
+    );
+    const matchedCountries = new Set(
+      countries.flatMap((country) => [
+        country.qid.toUpperCase(),
+        country.countryCode?.toUpperCase(),
+      ]),
+    );
+    const unmatched = args.countries.filter((country) => !matchedCountries.has(country));
+    if (unmatched.length > 0) {
+      throw new Error(`Unknown --countries value(s): ${unmatched.join(", ")}`);
+    }
+  }
+
   console.log(`[parks/resorts] countries loaded: ${countries.length}`);
+
+  const entityClassRowsRaw = await runSparqlQuery(parkResortClassesQuery());
+  const entityClasses = entityClassRowsRaw
+    .map<EntityClassRow>((row) => ({
+      qid: row.classQid?.value ?? "",
+      entityType: row.entityType?.value.endsWith("/Q194195") ? "park" : "resort",
+    }))
+    .filter((row) => /^Q\d+$/.test(row.qid));
+  if (entityClasses.length === 0) {
+    throw new Error("Wikidata returned no park/resort classes");
+  }
+  console.log(`[parks/resorts] entity classes loaded: ${entityClasses.length}`);
 
   for (const country of countries) {
     let parkCursorQid: string | undefined;
@@ -650,7 +722,7 @@ async function run() {
       let indexRowsRaw: SparqlBinding[] = [];
       try {
         indexRowsRaw = await runSparqlQuery(
-          parksResortsIndexByCountryQuery(country.qid, args.pageSize, parkCursorQid),
+          parksResortsIndexByCountryQuery(country.qid, entityClasses, args.pageSize, parkCursorQid),
         );
       } catch (error) {
         failures.push({
@@ -729,7 +801,9 @@ async function run() {
         try {
           if (row.entityType === "park") {
             let administrativeRegionLevel1: AdministrativeRegionLevel1 | undefined;
-            if (administrativeRegionCache.has(row.qid)) {
+            if (args.skipAdministrativeRegions) {
+              administrativeRegionLevel1 = undefined;
+            } else if (administrativeRegionCache.has(row.qid)) {
               administrativeRegionLevel1 = administrativeRegionCache.get(row.qid);
             } else {
               administrativeRegionLevel1 = await fetchAdministrativeRegionLevel1ForEntity(
@@ -742,6 +816,7 @@ async function run() {
             }
             parkQids.push(row.qid);
             const upsertedPark = await upsertCollectionRecord(parkState, {
+              draft: true,
               id: entityId,
               slug,
               wikidataId: row.qid,
@@ -758,6 +833,7 @@ async function run() {
             ingestedParkCount += 1;
           } else {
             const upsertedResort = await upsertCollectionRecord(resortState, {
+              draft: true,
               id: entityId,
               slug,
               wikidataId: row.qid,
@@ -914,6 +990,7 @@ async function run() {
 
             try {
               await upsertCollectionRecord(attractionState, {
+                draft: true,
                 id: attractionId,
                 slug,
                 wikidataId: attractionQid,

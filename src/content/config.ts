@@ -16,6 +16,7 @@ const zSlugLike = z
 const zEntityId = zSlugLike;
 const zEntitySlug = zSlugLike;
 const zWikidataId = z.string().regex(/^Q\d+$/, "Expected Wikidata QID (Q123)");
+const zDraftFlag = z.boolean().default(false);
 
 const zOptionalNonEmpty = <T extends z.ZodTypeAny>(schema: T) => schema.optional();
 
@@ -121,6 +122,7 @@ const zTaxonomyEntry = z
   .object({
     id: zEntityId,
     slug: zEntitySlug,
+    draft: zDraftFlag,
     kind: zTaxonomyKind,
     name: zLocalizedString,
     description: z.string().max(1000).optional(),
@@ -146,6 +148,7 @@ const zOrganization = z
   .object({
     id: zEntityId,
     slug: zEntitySlug,
+    draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
     legalName: z.string().min(1).optional(),
@@ -188,6 +191,7 @@ const zResort = z
   .object({
     id: zEntityId,
     slug: zEntitySlug,
+    draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
     address: zAddress.optional(),
@@ -210,6 +214,7 @@ const zPark = z
   .object({
     id: zEntityId,
     slug: zEntitySlug,
+    draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
     resortId: zEntityId.optional(),
@@ -303,6 +308,7 @@ const zBaseAttraction = z
   .object({
     id: zEntityId,
     slug: zEntitySlug,
+    draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     parkId: zEntityId,
     name: z.string().min(1),
@@ -460,6 +466,7 @@ const zRelationshipBase = z
   .object({
     id: zEntityId,
     slug: zEntitySlug,
+    draft: zDraftFlag,
     relationType: zRelationshipType,
     stakePercent: z.number().min(0).max(100).optional(),
     effectiveFrom: zIsoDate.optional(),

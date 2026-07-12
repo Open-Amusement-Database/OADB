@@ -25,16 +25,51 @@ collections:
     create: true
     slug: "{{fields.slug}}"
     identifier_field: id
+    summary: "{{name}}"
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
     fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
       - { label: ID, name: id, widget: string, hint: "Use kebab-case, usually matching slug." }
       - { label: Slug, name: slug, widget: string }
-      - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+      - {
+          label: Wikidata ID,
+          name: wikidataId,
+          widget: string,
+          required: false,
+          pattern: ["^Q\\d+$", "Use Q123 format"],
+        }
       - { label: Name, name: name, widget: string }
       - label: Org Type
         name: orgType
         widget: select
-        options: [company, foundation, government, nonprofit, jointVenture, brand, operator, holdingCompany, other]
-      - { label: Country Code, name: countryCode, widget: string, pattern: ["^[A-Z]{2}$", "Use ISO alpha-2"] }
+        options:
+          [
+            company,
+            foundation,
+            government,
+            nonprofit,
+            jointVenture,
+            brand,
+            operator,
+            holdingCompany,
+            other,
+          ]
+      - {
+          label: Country Code,
+          name: countryCode,
+          widget: string,
+          pattern: ["^[A-Z]{2}$", "Use ISO alpha-2"],
+        }
       - { label: Legal Name, name: legalName, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
       - { label: Founded Date, name: foundedDate, widget: string, required: false }
@@ -49,10 +84,28 @@ collections:
     create: true
     slug: "{{fields.slug}}"
     identifier_field: id
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
     fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
       - { label: ID, name: id, widget: string }
       - { label: Slug, name: slug, widget: string }
-      - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+      - {
+          label: Wikidata ID,
+          name: wikidataId,
+          widget: string,
+          required: false,
+          pattern: ["^Q\\d+$", "Use Q123 format"],
+        }
       - { label: Name, name: name, widget: string }
       - { label: Opened Date, name: openedDate, widget: string, required: false }
       - { label: Timezone, name: timezone, widget: string, required: false }
@@ -67,10 +120,29 @@ collections:
     create: true
     slug: "{{fields.slug}}"
     identifier_field: id
+    summary: "{{name}}"
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
     fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
       - { label: ID, name: id, widget: string }
       - { label: Slug, name: slug, widget: string }
-      - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+      - {
+          label: Wikidata ID,
+          name: wikidataId,
+          widget: string,
+          required: false,
+          pattern: ["^Q\\d+$", "Use Q123 format"],
+        }
       - { label: Name, name: name, widget: string }
       - { label: Resort ID, name: resortId, widget: string, required: false }
       - label: Status
@@ -81,7 +153,12 @@ collections:
         name: address
         widget: object
         fields:
-          - { label: Country Code, name: countryCode, widget: string, pattern: ["^[A-Z]{2}$", "Use ISO alpha-2"] }
+          - {
+              label: Country Code,
+              name: countryCode,
+              widget: string,
+              pattern: ["^[A-Z]{2}$", "Use ISO alpha-2"],
+            }
           - { label: Street Address, name: streetAddress, widget: string, required: false }
           - { label: Locality, name: locality, widget: string, required: false }
           - { label: Region, name: region, widget: string, required: false }
@@ -93,7 +170,13 @@ collections:
         required: false
         fields:
           - { label: Name, name: name, widget: string }
-          - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+          - {
+              label: Wikidata ID,
+              name: wikidataId,
+              widget: string,
+              required: false,
+              pattern: ["^Q\\d+$", "Use Q123 format"],
+            }
       - label: Owner Org IDs
         name: ownerOrgIds
         widget: list
@@ -115,7 +198,12 @@ collections:
         fields:
           - { label: Image ID, name: id, widget: string }
           - { label: Image URL, name: url, widget: string }
-          - { label: Description, name: description, widget: string, hint: "Used as title attribute." }
+          - {
+              label: Description,
+              name: description,
+              widget: string,
+              hint: "Used as title attribute.",
+            }
           - { label: Attribution, name: attribution, widget: string }
       - { label: Website, name: website, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
@@ -128,16 +216,45 @@ collections:
     create: true
     slug: "{{fields.slug}}"
     identifier_field: id
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
     fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
       - { label: ID, name: id, widget: string }
       - { label: Slug, name: slug, widget: string }
-      - { label: Wikidata ID, name: wikidataId, widget: string, required: false, pattern: ["^Q\\d+$", "Use Q123 format"] }
+      - {
+          label: Wikidata ID,
+          name: wikidataId,
+          widget: string,
+          required: false,
+          pattern: ["^Q\\d+$", "Use Q123 format"],
+        }
       - { label: Park ID, name: parkId, widget: string }
       - { label: Name, name: name, widget: string }
       - label: Type
         name: type
         widget: select
-        options: [rollerCoaster, darkRide, flatRide, waterRide, show, walkthrough, transport, observation, other]
+        options:
+          [
+            rollerCoaster,
+            darkRide,
+            flatRide,
+            waterRide,
+            show,
+            walkthrough,
+            transport,
+            observation,
+            other,
+          ]
       - label: Status
         name: status
         widget: select
@@ -154,7 +271,12 @@ collections:
         fields:
           - { label: Image ID, name: id, widget: string }
           - { label: Image URL, name: url, widget: string }
-          - { label: Description, name: description, widget: string, hint: "Used as title attribute." }
+          - {
+              label: Description,
+              name: description,
+              widget: string,
+              hint: "Used as title attribute.",
+            }
           - { label: Attribution, name: attribution, widget: string }
       - label: Coaster Details
         name: coaster
@@ -165,7 +287,25 @@ collections:
             name: coasterType
             widget: select
             required: false
-            options: [steel, wood, hybrid, powered, bobsled, alpine, mineTrain, spinning, inverted, wing, floorless, standUp, flying, pipeline, singleRail, other]
+            options:
+              [
+                steel,
+                wood,
+                hybrid,
+                powered,
+                bobsled,
+                alpine,
+                mineTrain,
+                spinning,
+                inverted,
+                wing,
+                floorless,
+                standUp,
+                flying,
+                pipeline,
+                singleRail,
+                other,
+              ]
           - label: Track Material
             name: trackMaterial
             widget: select
@@ -186,7 +326,14 @@ collections:
             required: false
             fields:
               - { label: Launch Type Taxonomy ID, name: launchTypeId, widget: string }
-              - { label: Count, name: count, widget: number, required: false, value_type: int, min: 1 }
+              - {
+                  label: Count,
+                  name: count,
+                  widget: number,
+                  required: false,
+                  value_type: int,
+                  min: 1,
+                }
           - label: Metrics
             name: metrics
             required: false
@@ -195,21 +342,47 @@ collections:
               - { label: Track Length (m), name: trackLengthM, widget: number, required: false }
               - { label: Height (m), name: heightM, widget: number, required: false }
               - { label: Drop (m), name: dropM, widget: number, required: false }
-              - { label: Steepest Drop (deg), name: steepestDropDeg, widget: number, required: false }
-              - { label: Inversions, name: inversionsCount, widget: number, required: false, value_type: int, min: 0 }
+              - {
+                  label: Steepest Drop (deg),
+                  name: steepestDropDeg,
+                  widget: number,
+                  required: false,
+                }
+              - {
+                  label: Inversions,
+                  name: inversionsCount,
+                  widget: number,
+                  required: false,
+                  value_type: int,
+                  min: 0,
+                }
           - label: Elements
             name: elements
             widget: list
             required: false
             fields:
               - { label: Element Taxonomy ID, name: elementId, widget: string }
-              - { label: Count, name: count, widget: number, required: false, value_type: int, min: 1 }
+              - {
+                  label: Count,
+                  name: count,
+                  widget: number,
+                  required: false,
+                  value_type: int,
+                  min: 1,
+                }
       - label: Capacity
         name: capacity
         required: false
         widget: object
         fields:
-          - { label: Riders Per Hour, name: ridersPerHour, widget: number, required: false, value_type: int, min: 1 }
+          - {
+              label: Riders Per Hour,
+              name: ridersPerHour,
+              widget: number,
+              required: false,
+              value_type: int,
+              min: 1,
+            }
           - label: Riders Per Hour Method
             name: ridersPerHourMethod
             widget: select
@@ -224,13 +397,42 @@ collections:
     create: true
     slug: "{{fields.slug}}"
     identifier_field: id
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
     fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
       - { label: ID, name: id, widget: string }
       - { label: Slug, name: slug, widget: string }
       - label: Relation Type
         name: relationType
         widget: select
-        options: [owns, operates, manages, licensesIpTo, licensedFrom, jointVenturePartner, brandAffiliation, landOwner, finances, sponsors, parentCompanyOf, subsidiaryOf, acquired, mergedInto, other]
+        options:
+          [
+            owns,
+            operates,
+            manages,
+            licensesIpTo,
+            licensedFrom,
+            jointVenturePartner,
+            brandAffiliation,
+            landOwner,
+            finances,
+            sponsors,
+            parentCompanyOf,
+            subsidiaryOf,
+            acquired,
+            mergedInto,
+            other,
+          ]
       - { label: From Org ID, name: fromOrgId, widget: string }
       - { label: To Org ID, name: toOrgId, widget: string, required: false }
       - { label: To Park ID, name: toParkId, widget: string, required: false }
@@ -248,13 +450,39 @@ collections:
     create: true
     slug: "{{fields.slug}}"
     identifier_field: id
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: "true"
     fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft entries are hidden from the public site until published.",
+        }
       - { label: ID, name: id, widget: string }
       - { label: Slug, name: slug, widget: string }
       - label: Kind
         name: kind
         widget: select
-        options: [attractionType, coasterElement, liftMechanism, launchType, trackMaterial, supportMaterial, coasterType, relationshipType, orgType, parkStatus, attractionStatus, throughputMethod]
+        options:
+          [
+            attractionType,
+            coasterElement,
+            liftMechanism,
+            launchType,
+            trackMaterial,
+            supportMaterial,
+            coasterType,
+            relationshipType,
+            orgType,
+            parkStatus,
+            attractionStatus,
+            throughputMethod,
+          ]
       - label: Name (localized)
         name: name
         widget: object

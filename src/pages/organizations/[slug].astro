@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getPublishedCollection } from "../../lib/data";
 import { getOrgGraph, renderOrgRelationshipTree } from "../../lib/graph";
 
 export async function getStaticPaths() {
-  const organizations = await getCollection("organizations");
+  const organizations = await getPublishedCollection("organizations");
   return organizations.map((organization) => ({
     params: { slug: organization.data.slug },
     props: { organization },
@@ -13,8 +13,8 @@ export async function getStaticPaths() {
 
 const { organization } = Astro.props;
 const [organizations, relationships] = await Promise.all([
-  getCollection("organizations"),
-  getCollection("relationships"),
+  getPublishedCollection("organizations"),
+  getPublishedCollection("relationships"),
 ]);
 
 const graph = getOrgGraph(organization.data.id, organizations, relationships);

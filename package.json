@@ -12,6 +12,7 @@
     "check": "astro check && pnpm validate:data",
     "validate:data": "tsx scripts/validate-data.ts",
     "init:wikidata": "tsx scripts/init-from-wikidata.ts",
+    "draft:wikidata": "tsx scripts/set-import-drafts.ts",
     "cms:proxy": "decap-server"
   },
   "dependencies": {

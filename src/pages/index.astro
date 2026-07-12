@@ -1,14 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getAllData } from "../lib/data";
 
-const [organizations, resorts, parks, attractions, relationships] = await Promise.all([
-  getCollection("organizations"),
-  getCollection("resorts"),
-  getCollection("parks"),
-  getCollection("attractions"),
-  getCollection("relationships"),
-]);
+const { organizations, resorts, parks, attractions, relationships } = await getAllData();
 ---
 
 <BaseLayout title="Home">

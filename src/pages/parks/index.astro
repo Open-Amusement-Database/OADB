@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getPublishedCollection } from "../../lib/data";
 import {
   getContinentForCountry,
   getContinentLabel,
@@ -9,7 +9,7 @@ import {
   type ContinentName,
 } from "../../lib/countries";
 
-const parks = await getCollection("parks");
+const parks = await getPublishedCollection("parks");
 const parkCountByCountry = new Map<string, number>();
 
 for (const park of parks) {

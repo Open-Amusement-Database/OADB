@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getPublishedCollection } from "../../lib/data";
 
 export async function getStaticPaths() {
-  const parks = await getCollection("parks");
+  const parks = await getPublishedCollection("parks");
   return parks.map((park) => ({
     params: { slug: park.data.slug },
     props: { park },
@@ -13,9 +13,9 @@ export async function getStaticPaths() {
 const { park } = Astro.props;
 
 const [organizations, attractions, relationships] = await Promise.all([
-  getCollection("organizations"),
-  getCollection("attractions"),
-  getCollection("relationships"),
+  getPublishedCollection("organizations"),
+  getPublishedCollection("attractions"),
+  getPublishedCollection("relationships"),
 ]);
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);

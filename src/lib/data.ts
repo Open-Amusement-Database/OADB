@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry, type CollectionKey } from "astro:content";
 
 export type OrganizationEntry = CollectionEntry<"organizations">;
 export type ResortEntry = CollectionEntry<"resorts">;
@@ -7,15 +7,24 @@ export type AttractionEntry = CollectionEntry<"attractions">;
 export type RelationshipEntry = CollectionEntry<"relationships">;
 export type TaxonomyEntry = CollectionEntry<"taxonomy">;
 
+export function filterPublishedEntries<T extends { data: { draft?: boolean } }>(entries: T[]) {
+  return entries.filter((entry) => entry.data.draft !== true);
+}
+
+export async function getPublishedCollection<C extends CollectionKey>(collection: C) {
+  const entries = await getCollection(collection);
+  return filterPublishedEntries(entries);
+}
+
 export async function getAllData() {
   const [organizations, resorts, parks, attractions, relationships, taxonomy] =
     await Promise.all([
-      getCollection("organizations"),
-      getCollection("resorts"),
-      getCollection("parks"),
-      getCollection("attractions"),
-      getCollection("relationships"),
-      getCollection("taxonomy"),
+      getPublishedCollection("organizations"),
+      getPublishedCollection("resorts"),
+      getPublishedCollection("parks"),
+      getPublishedCollection("attractions"),
+      getPublishedCollection("relationships"),
+      getPublishedCollection("taxonomy"),
     ]);
 
   return { organizations, resorts, parks, attractions, relationships, taxonomy };
@@ -30,22 +39,22 @@ export function bySlug<T extends { data: { slug: string } }>(entries: T[]) {
 }
 
 export async function getParkById(id: string) {
-  const parks = await getCollection("parks");
+  const parks = await getPublishedCollection("parks");
   return parks.find((park) => park.data.id === id);
 }
 
 export async function getParkBySlug(slug: string) {
-  const parks = await getCollection("parks");
+  const parks = await getPublishedCollection("parks");
   return parks.find((park) => park.data.slug === slug);
 }
 
 export async function listAttractionsForPark(parkId: string) {
-  const attractions = await getCollection("attractions");
+  const attractions = await getPublishedCollection("attractions");
   return attractions.filter((attraction) => attraction.data.parkId === parkId);
 }
 
 export async function getTaxonomyLabelMap() {
-  const taxonomy = await getCollection("taxonomy");
+  const taxonomy = await getPublishedCollection("taxonomy");
   const map = new Map<string, string>();
   for (const entry of taxonomy) {
     map.set(
