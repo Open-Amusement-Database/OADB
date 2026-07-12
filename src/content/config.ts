@@ -43,14 +43,14 @@ const zSocialAccounts = z
 
 const zSourceRef = z
   .object({
-    label: z.string().min(1),
-    url: zUrl,
-    accessedDate: zIsoDate.optional(),
-    quote: z.string().max(400).optional(),
-    confidence: z.enum(["high", "medium", "low"]).optional(),
-    notes: z.string().max(600).optional(),
+    name: z.string().min(1).max(240),
+    url: zUrl.optional(),
+    description: z.string().max(1000).optional(),
+    imageId: zEntityId.optional(),
   })
   .strict();
+
+const zSources = z.array(zSourceRef).max(80).default([]);
 
 const zLocalizedString = z
   .record(
@@ -101,6 +101,7 @@ const zImage = z
     attributionUrl: zUrl.optional(),
     licenseName: z.string().min(1).max(120).optional(),
     licenseUrl: zUrl.optional(),
+    sources: zSources,
   })
   .strict();
 
@@ -133,7 +134,7 @@ const zTaxonomyEntry = z
     description: z.string().max(1000).optional(),
     aliases: z.array(z.string().min(1)).max(20).optional(),
     tags: zTagList,
-    sources: z.array(zSourceRef).max(25).optional(),
+    sources: zSources,
   })
   .strict();
 
@@ -234,7 +235,7 @@ const zOrganization = z
       .strict()
       .optional(),
     notes: z.string().max(4000).optional(),
-    sources: z.array(zSourceRef).max(50).optional(),
+    sources: zSources,
   })
   .strict()
   .refine(
@@ -261,7 +262,7 @@ const zDestination = z
     ownership: z.array(zOwnership).max(20).optional(),
     operation: z.array(zOperation).max(20).optional(),
     notes: z.string().max(4000).optional(),
-    sources: z.array(zSourceRef).max(50).optional(),
+    sources: zSources,
     ...zImageReferences,
   })
   .strict();
@@ -275,6 +276,7 @@ const zDistrict = z
     website: zUrl,
     type: z.literal("entertainment-district"),
     destinationId: zEntityId,
+    sources: zSources,
     ...zImageReferences,
   })
   .strict();
@@ -294,6 +296,7 @@ const zRestaurant = z
     draft: zDraftFlag,
     name: z.string().min(1),
     website: zUrl.optional(),
+    sources: zSources,
     ...zRestaurantOrShopParent,
     ...zImageReferences,
   })
@@ -307,6 +310,7 @@ const zShop = z
     draft: zDraftFlag,
     name: z.string().min(1),
     website: zUrl.optional(),
+    sources: zSources,
     ...zRestaurantOrShopParent,
     ...zImageReferences,
   })
@@ -353,7 +357,7 @@ const zPark = z
     ...zImageReferences,
     notes: z.string().max(6000).optional(),
     tags: zTagList,
-    sources: z.array(zSourceRef).max(80).optional(),
+    sources: zSources,
   })
   .strict()
   .refine(
@@ -440,7 +444,7 @@ const zBaseAttraction = z
     capacity: zCapacity.optional(),
     ...zImageReferences,
     tags: zTagList,
-    sources: z.array(zSourceRef).max(80).optional(),
+    sources: zSources,
   })
   .strict();
 
@@ -606,6 +610,7 @@ export const collections = {
   taxonomy,
 };
 
+export type Source = z.infer<typeof zSourceRef>;
 export type Organization = z.infer<typeof organizationsSchema>;
 export type Image = z.infer<typeof imagesSchema>;
 export type Accommodation = z.infer<typeof zAccommodation>;

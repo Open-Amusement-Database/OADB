@@ -65,6 +65,22 @@ function validateImageReferences(
   }
 }
 
+function validateSourceImageReferences(
+  entry: Entry,
+  knownImageIds: Set<string>,
+  errors: string[],
+) {
+  for (const [index, source] of asObjectArray(entry.data.sources).entries()) {
+    const imageId = typeof source.imageId === "string" ? source.imageId : undefined;
+
+    if (imageId && !knownImageIds.has(imageId)) {
+      errors.push(
+        `[${entry.collection}] ${entry.file} source ${index} references unknown imageId '${imageId}'`,
+      );
+    }
+  }
+}
+
 function validateOrganizationRoles(
   entry: Entry,
   field: "ownership" | "operation",
@@ -194,6 +210,10 @@ function collectReferenceErrors(entries: Entry[]) {
     const ids = taxonomyByKind.get(kind) ?? new Set<string>();
     ids.add(id);
     taxonomyByKind.set(kind, ids);
+  }
+
+  for (const entry of entries) {
+    validateSourceImageReferences(entry, imageIds, errors);
   }
 
   for (const park of byCollection.get("parks") ?? []) {
