@@ -73,6 +73,13 @@ Local editing is enabled without OAuth.
 
 With `local_backend: true`, saves write directly to local JSON files in this repo.
 
+When editing a destination, district, restaurant, shop, park, or attraction locally, use the
+**Upload and attach image** button to create an image record and attach it to the current entry on
+save. The modal writes the uploaded file to `public/uploads` and creates draft metadata under
+`src/content/images`. Existing images can still be selected through the searchable Image IDs field.
+This inline workflow is local-only until the production OAuth/backend integration supports the same
+multi-file operation.
+
 ### Wikidata lookup endpoint
 
 Admin-side lookup endpoint:
