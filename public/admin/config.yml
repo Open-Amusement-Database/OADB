@@ -76,9 +76,9 @@ collections:
       - { label: Dissolved Date, name: dissolvedDate, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
 
-  - name: resorts
-    label: Resorts
-    folder: src/content/resorts
+  - name: destinations
+    label: Destinations
+    folder: src/content/destinations
     format: json
     extension: json
     create: true
@@ -107,6 +107,10 @@ collections:
           pattern: ["^Q\\d+$", "Use Q123 format"],
         }
       - { label: Name, name: name, widget: string }
+      - label: Kind
+        name: kind
+        widget: select
+        options: [shared-site, resort]
       - { label: Opened Date, name: openedDate, widget: string, required: false }
       - { label: Timezone, name: timezone, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
@@ -144,7 +148,7 @@ collections:
           pattern: ["^Q\\d+$", "Use Q123 format"],
         }
       - { label: Name, name: name, widget: string }
-      - { label: Resort ID, name: resortId, widget: string, required: false }
+      - { label: Destination ID, name: destinationId, widget: string, required: false }
       - label: Status
         name: status
         widget: select
@@ -436,7 +440,7 @@ collections:
       - { label: From Org ID, name: fromOrgId, widget: string }
       - { label: To Org ID, name: toOrgId, widget: string, required: false }
       - { label: To Park ID, name: toParkId, widget: string, required: false }
-      - { label: To Resort ID, name: toResortId, widget: string, required: false }
+      - { label: To Destination ID, name: toDestinationId, widget: string, required: false }
       - { label: Stake Percent, name: stakePercent, widget: number, required: false }
       - { label: Effective From, name: effectiveFrom, widget: string, required: false }
       - { label: Effective To, name: effectiveTo, widget: string, required: false }

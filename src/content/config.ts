@@ -1,8 +1,6 @@
 import { defineCollection, z } from "astro:content";
 
-const zIsoDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date YYYY-MM-DD");
+const zIsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date YYYY-MM-DD");
 
 const zUrl = z.string().url();
 const zLatitude = z.number().min(-90).max(90);
@@ -56,9 +54,7 @@ const zSourceRef = z
 
 const zLocalizedString = z
   .record(
-    z
-      .string()
-      .regex(/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/, "Expected locale-like key"),
+    z.string().regex(/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/, "Expected locale-like key"),
     z.string().min(1),
   )
   .refine((obj) => Object.keys(obj).length > 0, "Must have at least one locale");
@@ -69,9 +65,7 @@ const zAddress = z
     postalCode: z.string().min(1).optional(),
     locality: z.string().min(1).optional(),
     region: z.string().min(1).optional(),
-    countryCode: z
-      .string()
-      .regex(/^[A-Z]{2}$/, "Expected ISO 3166-1 alpha-2 country code"),
+    countryCode: z.string().regex(/^[A-Z]{2}$/, "Expected ISO 3166-1 alpha-2 country code"),
     full: z.string().min(1).optional(),
   })
   .strict()
@@ -163,7 +157,10 @@ const zOrganization = z
       .object({
         wikidataQid: zWikidataId.optional(),
         openCorporates: zUrl.optional(),
-        lei: z.string().regex(/^[A-Z0-9]{20}$/, "Expected 20-char LEI").optional(),
+        lei: z
+          .string()
+          .regex(/^[A-Z0-9]{20}$/, "Expected 20-char LEI")
+          .optional(),
         vatId: z.string().min(4).optional(),
         other: z
           .array(
@@ -187,13 +184,14 @@ const zOrganization = z
     "dissolvedDate must be >= foundedDate",
   );
 
-const zResort = z
+const zDestination = z
   .object({
     id: zEntityId,
     slug: zEntitySlug,
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
+    kind: z.enum(["shared-site", "resort"]),
     address: zAddress.optional(),
     geo: zGeo.optional(),
     timezone: z.string().min(1).optional(),
@@ -217,7 +215,7 @@ const zPark = z
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
-    resortId: zEntityId.optional(),
+    destinationId: zEntityId.optional(),
     status: zParkStatus,
     address: zAddress,
     geo: zGeo.optional(),
@@ -480,32 +478,32 @@ const zOrgToOrgRelationship = zRelationshipBase.extend({
   fromOrgId: zEntityId,
   toOrgId: zEntityId,
   toParkId: z.undefined().optional(),
-  toResortId: z.undefined().optional(),
+  toDestinationId: z.undefined().optional(),
 });
 
 const zOrgToParkRelationship = zRelationshipBase.extend({
   fromOrgId: zEntityId,
   toParkId: zEntityId,
   toOrgId: z.undefined().optional(),
-  toResortId: z.undefined().optional(),
+  toDestinationId: z.undefined().optional(),
 });
 
-const zOrgToResortRelationship = zRelationshipBase.extend({
+const zOrgToDestinationRelationship = zRelationshipBase.extend({
   fromOrgId: zEntityId,
-  toResortId: zEntityId,
+  toDestinationId: zEntityId,
   toOrgId: z.undefined().optional(),
   toParkId: z.undefined().optional(),
 });
 
 const zRelationship = z
-  .union([zOrgToOrgRelationship, zOrgToParkRelationship, zOrgToResortRelationship])
+  .union([zOrgToOrgRelationship, zOrgToParkRelationship, zOrgToDestinationRelationship])
   .refine(
     (r) => !r.effectiveFrom || !r.effectiveTo || r.effectiveTo >= r.effectiveFrom,
     "effectiveTo must be >= effectiveFrom",
   );
 
 export const organizationsSchema = zOrganization;
-export const resortsSchema = zResort;
+export const destinationsSchema = zDestination;
 export const parksSchema = zPark;
 export const attractionsSchema = zAttraction;
 export const relationshipsSchema = zRelationship;
@@ -516,9 +514,9 @@ const organizations = defineCollection({
   schema: organizationsSchema,
 });
 
-const resorts = defineCollection({
+const destinations = defineCollection({
   type: "data",
-  schema: resortsSchema,
+  schema: destinationsSchema,
 });
 
 const parks = defineCollection({
@@ -543,7 +541,7 @@ const taxonomy = defineCollection({
 
 export const collections = {
   organizations,
-  resorts,
+  destinations,
   parks,
   attractions,
   relationships,
@@ -551,7 +549,7 @@ export const collections = {
 };
 
 export type Organization = z.infer<typeof organizationsSchema>;
-export type Resort = z.infer<typeof resortsSchema>;
+export type Destination = z.infer<typeof destinationsSchema>;
 export type Park = z.infer<typeof parksSchema>;
 export type Attraction = z.infer<typeof attractionsSchema>;
 export type Relationship = z.infer<typeof relationshipsSchema>;

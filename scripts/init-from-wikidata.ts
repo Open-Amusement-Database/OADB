@@ -6,7 +6,7 @@ const REPORT_PATH = path.join(process.cwd(), "reports", "wikidata-ingest-report.
 const WIKIDATA_SPARQL_ENDPOINT = "https://query.wikidata.org/sparql";
 
 type IngestFailure = {
-  entityType: "park" | "resort" | "attraction";
+  entityType: "park" | "destination" | "attraction";
   qid?: string;
   label?: string;
   reason: string;
@@ -32,8 +32,8 @@ type SparqlResponse = {
   };
 };
 
-type ParkOrResortType = "park" | "resort";
-type EntityIndexRow = { qid: string; entityType: ParkOrResortType };
+type ParkOrDestinationType = "park" | "destination";
+type EntityIndexRow = { qid: string; entityType: ParkOrDestinationType };
 type EntityDetails = {
   qid: string;
   label?: string;
@@ -44,11 +44,11 @@ type EntityDetails = {
   localityQid?: string;
 };
 type CountryRow = { qid: string; countryCode?: string; label?: string };
-type EntityClassRow = { qid: string; entityType: ParkOrResortType };
+type EntityClassRow = { qid: string; entityType: ParkOrDestinationType };
 type LabelMap = Map<string, string>;
 
 type JsonRecord = Record<string, unknown>;
-type CollectionName = "parks" | "resorts" | "attractions";
+type CollectionName = "parks" | "destinations" | "attractions";
 type CollectionRecord = {
   fileStem: string;
   data: JsonRecord;
@@ -217,7 +217,7 @@ ORDER BY ?countryQid
 `;
 }
 
-function parkResortClassesQuery() {
+function parkDestinationClassesQuery() {
   return `
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
@@ -230,7 +230,7 @@ SELECT DISTINCT ?classQid ?entityType WHERE {
 `;
 }
 
-function parksResortsIndexByCountryQuery(
+function parksDestinationsIndexByCountryQuery(
   countryQid: string,
   entityClasses: EntityClassRow[],
   limit: number,
@@ -559,7 +559,7 @@ async function fetchEntityDetailsInBatches(
 async function fetchAnyLanguageLabelsForQids(
   qids: string[],
   failures: IngestFailure[],
-  entityType: "park" | "resort" | "attraction",
+  entityType: "park" | "destination" | "attraction",
 ): Promise<LabelMap> {
   const labels: LabelMap = new Map();
   const validQids = qids.filter((qid) => /^Q\d+$/.test(qid));
@@ -643,13 +643,13 @@ async function run() {
   const labelCache: LabelMap = new Map();
 
   const parkState = await loadCollectionState("parks");
-  const resortState = await loadCollectionState("resorts");
+  const destinationState = await loadCollectionState("destinations");
   const attractionState = await loadCollectionState("attractions");
 
-  console.log("[ingest] phase 1: country-partitioned parks/resorts index + detail batches");
+  console.log("[ingest] phase 1: country-partitioned parks/destinations index + detail batches");
   let rawEntityCount = 0;
   let ingestedParkCount = 0;
-  let ingestedResortCount = 0;
+  let ingestedDestinationCount = 0;
   let globalParkPageIndex = 0;
 
   let countryRowsRaw: SparqlBinding[] = [];
@@ -691,19 +691,19 @@ async function run() {
     }
   }
 
-  console.log(`[parks/resorts] countries loaded: ${countries.length}`);
+  console.log(`[parks/destinations] countries loaded: ${countries.length}`);
 
-  const entityClassRowsRaw = await runSparqlQuery(parkResortClassesQuery());
+  const entityClassRowsRaw = await runSparqlQuery(parkDestinationClassesQuery());
   const entityClasses = entityClassRowsRaw
     .map<EntityClassRow>((row) => ({
       qid: row.classQid?.value ?? "",
-      entityType: row.entityType?.value.endsWith("/Q194195") ? "park" : "resort",
+      entityType: row.entityType?.value.endsWith("/Q194195") ? "park" : "destination",
     }))
     .filter((row) => /^Q\d+$/.test(row.qid));
   if (entityClasses.length === 0) {
-    throw new Error("Wikidata returned no park/resort classes");
+    throw new Error("Wikidata returned no park/destination classes");
   }
-  console.log(`[parks/resorts] entity classes loaded: ${entityClasses.length}`);
+  console.log(`[parks/destinations] entity classes loaded: ${entityClasses.length}`);
 
   for (const country of countries) {
     let parkCursorQid: string | undefined;
@@ -714,7 +714,7 @@ async function run() {
       globalParkPageIndex += 1;
       if (args.maxParkPages && globalParkPageIndex > args.maxParkPages) {
         console.log(
-          `[parks/resorts] reached max pages (${args.maxParkPages}), stopping country loop`,
+          `[parks/destinations] reached max pages (${args.maxParkPages}), stopping country loop`,
         );
         break;
       }
@@ -722,7 +722,12 @@ async function run() {
       let indexRowsRaw: SparqlBinding[] = [];
       try {
         indexRowsRaw = await runSparqlQuery(
-          parksResortsIndexByCountryQuery(country.qid, entityClasses, args.pageSize, parkCursorQid),
+          parksDestinationsIndexByCountryQuery(
+            country.qid,
+            entityClasses,
+            args.pageSize,
+            parkCursorQid,
+          ),
         );
       } catch (error) {
         failures.push({
@@ -735,7 +740,7 @@ async function run() {
 
       rawEntityCount += indexRowsRaw.length;
       console.log(
-        `[parks/resorts] country=${country.countryCode ?? country.qid} page=${countryPage} rows=${indexRowsRaw.length} (raw total ${rawEntityCount}, cursor=${parkCursorQid ?? "start"})`,
+        `[parks/destinations] country=${country.countryCode ?? country.qid} page=${countryPage} rows=${indexRowsRaw.length} (raw total ${rawEntityCount}, cursor=${parkCursorQid ?? "start"})`,
       );
 
       if (indexRowsRaw.length === 0) {
@@ -760,7 +765,7 @@ async function run() {
         seenEntityQids.add(qid);
         indexRows.push({
           qid,
-          entityType: entityTypeUri.endsWith("/Q194195") ? "park" : "resort",
+          entityType: entityTypeUri.endsWith("/Q194195") ? "park" : "destination",
         });
       }
 
@@ -832,20 +837,21 @@ async function run() {
             parentQidToEntityId.set(row.qid, upsertedPark.id);
             ingestedParkCount += 1;
           } else {
-            const upsertedResort = await upsertCollectionRecord(resortState, {
+            const upsertedDestination = await upsertCollectionRecord(destinationState, {
               draft: true,
               id: entityId,
               slug,
               wikidataId: row.qid,
               name: label,
+              kind: "resort",
               address: {
                 locality: localityLabel,
                 countryCode,
               },
               notes: details?.description,
             });
-            parentQidToEntityId.set(row.qid, upsertedResort.id);
-            ingestedResortCount += 1;
+            parentQidToEntityId.set(row.qid, upsertedDestination.id);
+            ingestedDestinationCount += 1;
           }
         } catch (error) {
           failures.push({
@@ -880,7 +886,7 @@ async function run() {
   }
 
   if (countries.length === 0) {
-    console.warn("[parks/resorts] no countries loaded; skipping park/resort ingestion.");
+    console.warn("[parks/destinations] no countries loaded; skipping park/destination ingestion.");
   }
 
   let rawAttractionCount = 0;
@@ -1052,9 +1058,9 @@ async function run() {
     args,
     summary: {
       parksIngested: ingestedParkCount,
-      resortsIngested: ingestedResortCount,
+      destinationsIngested: ingestedDestinationCount,
       attractionsIngested: ingestedAttractionCount,
-      rawParkResortRows: rawEntityCount,
+      rawParkDestinationRows: rawEntityCount,
       rawAttractionRows: rawAttractionCount,
       failures: failures.length,
     },
@@ -1064,7 +1070,7 @@ async function run() {
 
   console.log("[ingest] completed");
   console.log(
-    `[summary] parks=${ingestedParkCount}, resorts=${ingestedResortCount}, attractions=${ingestedAttractionCount}, failures=${failures.length}`,
+    `[summary] parks=${ingestedParkCount}, destinations=${ingestedDestinationCount}, attractions=${ingestedAttractionCount}, failures=${failures.length}`,
   );
   if (failures.length > 0) {
     console.log("[summary] failed entities (first 20):");

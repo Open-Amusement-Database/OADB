@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const COLLECTIONS = ["parks", "resorts", "attractions"] as const;
+const COLLECTIONS = ["parks", "destinations", "attractions"] as const;
 const shouldPublish = process.argv.includes("--publish");
 const desiredDraftState = !shouldPublish;
 let changed = 0;

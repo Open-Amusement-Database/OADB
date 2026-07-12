@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 
 const TYPE_TO_QID: Record<string, string> = {
   organization: "Q43229",
-  resort: "Q1207283",
+  destination: "Q1207283",
   park: "Q194195",
   attraction: "Q570116",
 };
@@ -15,9 +15,7 @@ function escapeSparqlLiteral(input: string): string {
 
 function buildQuery(searchTerm: string, type: string, limit: number): string {
   const escaped = escapeSparqlLiteral(searchTerm);
-  const typeClause = TYPE_TO_QID[type]
-    ? `?item wdt:P31/wdt:P279* wd:${TYPE_TO_QID[type]} .`
-    : "";
+  const typeClause = TYPE_TO_QID[type] ? `?item wdt:P31/wdt:P279* wd:${TYPE_TO_QID[type]} .` : "";
 
   return `
 PREFIX wd: <http://www.wikidata.org/entity/>

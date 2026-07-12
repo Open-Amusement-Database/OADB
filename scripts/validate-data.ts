@@ -6,7 +6,7 @@ type JsonRecord = Record<string, unknown>;
 const CONTENT_ROOT = path.join(process.cwd(), "src/content");
 const COLLECTIONS = [
   "organizations",
-  "resorts",
+  "destinations",
   "parks",
   "attractions",
   "relationships",
@@ -108,7 +108,9 @@ function collectDuplicates(entries: Entry[], field: "id" | "slug") {
     const key = `${entry.collection}:${value}`;
     const previous = seen.get(key);
     if (previous) {
-      errors.push(`[${entry.collection}] duplicate ${field} '${value}' in ${previous} and ${entry.file}`);
+      errors.push(
+        `[${entry.collection}] duplicate ${field} '${value}' in ${previous} and ${entry.file}`,
+      );
     } else {
       seen.set(key, entry.file);
     }
@@ -121,7 +123,10 @@ function collectReferenceErrors(entries: Entry[]) {
 
   const byCollection = new Map<CollectionName, Entry[]>();
   for (const collection of COLLECTIONS) {
-    byCollection.set(collection, entries.filter((entry) => entry.collection === collection));
+    byCollection.set(
+      collection,
+      entries.filter((entry) => entry.collection === collection),
+    );
   }
 
   const orgIds = new Set(
@@ -129,8 +134,8 @@ function collectReferenceErrors(entries: Entry[]) {
       .map((entry) => entry.data.id)
       .filter((id): id is string => typeof id === "string"),
   );
-  const resortIds = new Set(
-    (byCollection.get("resorts") ?? [])
+  const destinationIds = new Set(
+    (byCollection.get("destinations") ?? [])
       .map((entry) => entry.data.id)
       .filter((id): id is string => typeof id === "string"),
   );
@@ -154,8 +159,10 @@ function collectReferenceErrors(entries: Entry[]) {
   }
 
   for (const park of byCollection.get("parks") ?? []) {
-    if (park.data.resortId && !resortIds.has(String(park.data.resortId))) {
-      errors.push(`[parks] ${park.file} references unknown resortId '${park.data.resortId}'`);
+    if (park.data.destinationId && !destinationIds.has(String(park.data.destinationId))) {
+      errors.push(
+        `[parks] ${park.file} references unknown destinationId '${park.data.destinationId}'`,
+      );
     }
     for (const orgId of asStringArray(park.data.ownerOrgIds)) {
       if (!orgIds.has(orgId)) {
@@ -178,10 +185,7 @@ function collectReferenceErrors(entries: Entry[]) {
       if (typeof adminRegionLevel1.name !== "string" || adminRegionLevel1.name.trim() === "") {
         errors.push(`[parks] ${park.file} has invalid administrativeRegionLevel1.name`);
       }
-      if (
-        adminRegionLevel1.wikidataId &&
-        !/^Q\d+$/.test(String(adminRegionLevel1.wikidataId))
-      ) {
+      if (adminRegionLevel1.wikidataId && !/^Q\d+$/.test(String(adminRegionLevel1.wikidataId))) {
         errors.push(
           `[parks] ${park.file} has invalid administrativeRegionLevel1.wikidataId '${adminRegionLevel1.wikidataId}'`,
         );
@@ -201,31 +205,42 @@ function collectReferenceErrors(entries: Entry[]) {
     }
   }
 
-  for (const resort of byCollection.get("resorts") ?? []) {
-    for (const parkId of asStringArray(resort.data.parkIds)) {
+  for (const destination of byCollection.get("destinations") ?? []) {
+    if (destination.data.kind !== "shared-site" && destination.data.kind !== "resort") {
+      errors.push(`[destinations] ${destination.file} has invalid or missing kind`);
+    }
+    for (const parkId of asStringArray(destination.data.parkIds)) {
       if (!parkIds.has(parkId)) {
-        errors.push(`[resorts] ${resort.file} references unknown parkId '${parkId}'`);
+        errors.push(`[destinations] ${destination.file} references unknown parkId '${parkId}'`);
       }
     }
-    if (resort.data.wikidataId && !/^Q\d+$/.test(String(resort.data.wikidataId))) {
-      errors.push(`[resorts] ${resort.file} has invalid wikidataId '${resort.data.wikidataId}'`);
+    if (destination.data.wikidataId && !/^Q\d+$/.test(String(destination.data.wikidataId))) {
+      errors.push(
+        `[destinations] ${destination.file} has invalid wikidataId '${destination.data.wikidataId}'`,
+      );
     }
   }
 
   for (const attraction of byCollection.get("attractions") ?? []) {
     if (!parkIds.has(String(attraction.data.parkId))) {
-      errors.push(`[attractions] ${attraction.file} references unknown parkId '${attraction.data.parkId}'`);
+      errors.push(
+        `[attractions] ${attraction.file} references unknown parkId '${attraction.data.parkId}'`,
+      );
     }
     for (const manufacturerId of asStringArray(attraction.data.manufacturerIds)) {
       if (!orgIds.has(manufacturerId)) {
-        errors.push(`[attractions] ${attraction.file} has unknown manufacturerId '${manufacturerId}'`);
+        errors.push(
+          `[attractions] ${attraction.file} has unknown manufacturerId '${manufacturerId}'`,
+        );
       }
     }
     if (!isValidDateOrder(attraction.data.openedDate, attraction.data.closedDate)) {
       errors.push(`[attractions] ${attraction.file} has openedDate after closedDate`);
     }
     if (attraction.data.wikidataId && !/^Q\d+$/.test(String(attraction.data.wikidataId))) {
-      errors.push(`[attractions] ${attraction.file} has invalid wikidataId '${attraction.data.wikidataId}'`);
+      errors.push(
+        `[attractions] ${attraction.file} has invalid wikidataId '${attraction.data.wikidataId}'`,
+      );
     }
     validateImageSet(attraction, attraction.data.images, attraction.data.primaryImageId, errors);
 
@@ -236,12 +251,17 @@ function collectReferenceErrors(entries: Entry[]) {
         typeof liftMechanismId === "string" &&
         !taxonomyByKind.get("liftMechanism")?.has(liftMechanismId)
       ) {
-        errors.push(`[attractions] ${attraction.file} has unknown liftMechanismId '${liftMechanismId}'`);
+        errors.push(
+          `[attractions] ${attraction.file} has unknown liftMechanismId '${liftMechanismId}'`,
+        );
       }
 
       const launch = coaster.launch as JsonRecord | undefined;
       const launchTypeId = launch?.launchTypeId;
-      if (typeof launchTypeId === "string" && !taxonomyByKind.get("launchType")?.has(launchTypeId)) {
+      if (
+        typeof launchTypeId === "string" &&
+        !taxonomyByKind.get("launchType")?.has(launchTypeId)
+      ) {
         errors.push(`[attractions] ${attraction.file} has unknown launchTypeId '${launchTypeId}'`);
       }
 
@@ -253,7 +273,9 @@ function collectReferenceErrors(entries: Entry[]) {
             typeof elementId === "string" &&
             !taxonomyByKind.get("coasterElement")?.has(elementId)
           ) {
-            errors.push(`[attractions] ${attraction.file} has unknown coaster elementId '${elementId}'`);
+            errors.push(
+              `[attractions] ${attraction.file} has unknown coaster elementId '${elementId}'`,
+            );
           }
         }
       }
@@ -273,13 +295,19 @@ function collectReferenceErrors(entries: Entry[]) {
     }
 
     if (data.toOrgId && !orgIds.has(String(data.toOrgId))) {
-      errors.push(`[relationships] ${relationship.file} references unknown toOrgId '${data.toOrgId}'`);
+      errors.push(
+        `[relationships] ${relationship.file} references unknown toOrgId '${data.toOrgId}'`,
+      );
     }
     if (data.toParkId && !parkIds.has(String(data.toParkId))) {
-      errors.push(`[relationships] ${relationship.file} references unknown toParkId '${data.toParkId}'`);
+      errors.push(
+        `[relationships] ${relationship.file} references unknown toParkId '${data.toParkId}'`,
+      );
     }
-    if (data.toResortId && !resortIds.has(String(data.toResortId))) {
-      errors.push(`[relationships] ${relationship.file} references unknown toResortId '${data.toResortId}'`);
+    if (data.toDestinationId && !destinationIds.has(String(data.toDestinationId))) {
+      errors.push(
+        `[relationships] ${relationship.file} references unknown toDestinationId '${data.toDestinationId}'`,
+      );
     }
 
     if (typeof data.toParkId === "string") {
@@ -326,7 +354,9 @@ function collectReferenceErrors(entries: Entry[]) {
 }
 
 async function run() {
-  const entries = (await Promise.all(COLLECTIONS.map((collection) => readCollection(collection)))).flat();
+  const entries = (
+    await Promise.all(COLLECTIONS.map((collection) => readCollection(collection)))
+  ).flat();
 
   const duplicateErrors = [
     ...collectDuplicates(entries, "id"),

@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getAllData } from "../lib/data";
 
-const { organizations, resorts, parks, attractions, relationships } = await getAllData();
+const { organizations, destinations, parks, attractions, relationships } = await getAllData();
 ---
 
 <BaseLayout title="Home">
@@ -10,7 +10,7 @@ const { organizations, resorts, parks, attractions, relationships } = await getA
     <p class="text-xs font-semibold uppercase tracking-[0.2em] text-oadb-mint">Structured tourism data</p>
     <h1 class="mt-2 text-3xl font-bold sm:text-4xl">Open Amusement Database</h1>
     <p class="mt-3 max-w-3xl text-slate-200">
-      OADB tracks organizations, resorts, parks, attractions, and explicit ownership and operation
+      OADB tracks organizations, destinations, parks, attractions, and explicit ownership and operation
       relationships.
     </p>
   </section>
@@ -23,8 +23,8 @@ const { organizations, resorts, parks, attractions, relationships } = await getA
         <dd class="text-2xl font-semibold">{organizations.length}</dd>
       </div>
       <div class="rounded-xl bg-slate-900/60 p-3">
-        <dt class="meta-text">Resorts</dt>
-        <dd class="text-2xl font-semibold">{resorts.length}</dd>
+        <dt class="meta-text">Destinations</dt>
+        <dd class="text-2xl font-semibold">{destinations.length}</dd>
       </div>
       <div class="rounded-xl bg-slate-900/60 p-3">
         <dt class="meta-text">Parks</dt>

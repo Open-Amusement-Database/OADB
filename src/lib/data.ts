@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry, type CollectionKey } from "astro:content";
 
 export type OrganizationEntry = CollectionEntry<"organizations">;
-export type ResortEntry = CollectionEntry<"resorts">;
+export type DestinationEntry = CollectionEntry<"destinations">;
 export type ParkEntry = CollectionEntry<"parks">;
 export type AttractionEntry = CollectionEntry<"attractions">;
 export type RelationshipEntry = CollectionEntry<"relationships">;
@@ -17,17 +17,17 @@ export async function getPublishedCollection<C extends CollectionKey>(collection
 }
 
 export async function getAllData() {
-  const [organizations, resorts, parks, attractions, relationships, taxonomy] =
+  const [organizations, destinations, parks, attractions, relationships, taxonomy] =
     await Promise.all([
       getPublishedCollection("organizations"),
-      getPublishedCollection("resorts"),
+      getPublishedCollection("destinations"),
       getPublishedCollection("parks"),
       getPublishedCollection("attractions"),
       getPublishedCollection("relationships"),
       getPublishedCollection("taxonomy"),
     ]);
 
-  return { organizations, resorts, parks, attractions, relationships, taxonomy };
+  return { organizations, destinations, parks, attractions, relationships, taxonomy };
 }
 
 export function byId<T extends { data: { id: string } }>(entries: T[]) {

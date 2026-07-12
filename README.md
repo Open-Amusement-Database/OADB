@@ -7,7 +7,7 @@ OADB is an Astro site where all structured data is stored as versioned JSON file
 Content collections live in `src/content/*` and are validated by Zod in `src/content/config.ts`.
 
 - `organizations`: legal and operating entities
-- `resorts`: resort-level entities that can group parks
+- `destinations`: travel destinations that group parks, classified as `shared-site` or `resort`
 - `parks`: parks with location, status, and convenience owner/operator lists
 - `attractions`: park-linked attractions, including roller coaster-specific fields
 - `relationships`: explicit edges (ownership/operation/etc.) between entities
@@ -66,7 +66,7 @@ With `local_backend: true`, saves write directly to local JSON files in this rep
 
 Admin-side lookup endpoint:
 
-- `GET /admin/api/wikidata?q=<search>&type=<organization|resort|park|attraction>&limit=<1-25>`
+- `GET /admin/api/wikidata?q=<search>&type=<organization|destination|park|attraction>&limit=<1-25>`
 
 Example:
 
@@ -74,7 +74,7 @@ Example:
 
 ### Bulk Wikidata import
 
-`pnpm init:wikidata` now tries to ingest a global list of parks/resorts and linked attractions from Wikidata SPARQL.
+`pnpm init:wikidata` now tries to ingest a global list of parks/destinations and linked attractions from Wikidata SPARQL. Wikidata resort records become destinations with `kind: "resort"`.
 
 - It prints progress per fetched page.
 - It keeps going when individual entities fail to ingest.
@@ -94,13 +94,13 @@ Optional flags:
 
 Notes:
 
-- parks/resorts are now queried by country partitions to reduce large global-query timeouts.
+- parks/destinations are now queried by country partitions to reduce large global-query timeouts.
 - parks also run a dedicated per-park query to infer `administrativeRegionLevel1` from Wikidata administrative hierarchy.
 - attractions are fetched per park with bounded concurrency.
 - if a park/attraction/region has no English/default label, the importer performs a fallback query and uses an available label from any language.
 - imported Wikidata IDs/files are no longer prefixed with `wd-`.
 - when a matching record already exists (`wikidataId`, `id`, or slug match), the importer merges new data into the existing file instead of deleting/recreating generated files.
-- newly imported parks, resorts, and attractions are drafts. Rerunning the importer preserves an
+- newly imported parks, destinations, and attractions are drafts. Rerunning the importer preserves an
   existing record's explicit draft/published state.
 
 ### Review and publish imported data
@@ -108,7 +108,7 @@ Notes:
 Raw Wikidata records should be reviewed before they appear publicly:
 
 1. Run `pnpm draft:wikidata` once after upgrading an older checkout; this marks all existing
-   Wikidata-imported parks, resorts, and attractions as drafts.
+   Wikidata-imported parks, destinations, and attractions as drafts.
 2. Run `pnpm cms:proxy` and `pnpm dev`, then review records at `/admin` using the Drafts filter.
 3. Verify the name, entity type, park linkage, status, address, and sources. Set **Draft** to off and
    save only when the record is ready to publish.
