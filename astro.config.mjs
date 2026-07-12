@@ -85,5 +85,14 @@ function inlineImageApi() {
 export default defineConfig({
   vite: {
     plugins: [tailwindcss(), inlineImageApi()],
+    resolve: {
+      alias: {
+        // Use the local Sveltia CMS fork (with GitHub open authoring support) at runtime; the
+        // npm package remains installed to provide type declarations. Build the fork with
+        // `pnpm cms:build` before running `astro build` or `astro dev`.
+        "@sveltia/cms": new URL("./vendor/sveltia-cms/package/dist/sveltia-cms.mjs", import.meta.url)
+          .pathname,
+      },
+    },
   },
 });

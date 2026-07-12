@@ -48,6 +48,7 @@ export default [
     },
   },
   {
-    ignores: ["dist/**", ".astro/**", "node_modules/**"],
+    // The vendored Sveltia CMS fork has its own ESLint setup
+    ignores: ["dist/**", ".astro/**", "node_modules/**", "vendor/**"],
   },
 ];

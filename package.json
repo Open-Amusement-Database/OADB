@@ -4,7 +4,8 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "pnpm cms:build && astro build",
+    "cms:build": "pnpm --dir vendor/sveltia-cms install --frozen-lockfile && pnpm --dir vendor/sveltia-cms build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint .",
@@ -16,7 +17,7 @@
     "cms:proxy": "decap-server"
   },
   "dependencies": {
-    "@sveltia/cms": "^0.144.2",
+    "@sveltia/cms": "^0.170.6",
     "astro": "^5.17.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
