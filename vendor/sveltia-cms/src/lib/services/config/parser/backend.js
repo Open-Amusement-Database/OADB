@@ -17,7 +17,15 @@ import { checkUnsupportedOptions } from '$lib/services/config/parser/utils/valid
 const UNSUPPORTED_OPTIONS = [
   // Sveltia CMS always uses GraphQL for Git backends, so this option is not applicable.
   { type: 'warning', prop: 'use_graphql', strKey: 'unsupported_ignored_option' },
-  // @todo Remove this warning when Sveltia CMS adds support for open authoring.
+];
+
+/**
+ * Unsupported options for Git backends other than GitHub. This local fork implements fork-based
+ * open authoring for the GitHub backend only.
+ * @type {UnsupportedOption[]}
+ */
+const NON_GITHUB_UNSUPPORTED_OPTIONS = [
+  ...UNSUPPORTED_OPTIONS,
   { type: 'warning', prop: 'open_authoring', strKey: 'open_authoring_unsupported' },
 ];
 
@@ -113,7 +121,7 @@ export const parseBackendConfig = (cmsConfig, collectors) => {
     }
 
     checkUnsupportedOptions({
-      UNSUPPORTED_OPTIONS,
+      UNSUPPORTED_OPTIONS: name === 'github' ? UNSUPPORTED_OPTIONS : NON_GITHUB_UNSUPPORTED_OPTIONS,
       config: backend,
       context: { cmsConfig },
       collectors,

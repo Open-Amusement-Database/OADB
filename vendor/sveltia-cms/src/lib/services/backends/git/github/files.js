@@ -3,8 +3,8 @@ import { sleep } from '@sveltia/utils/misc';
 import mime from 'mime';
 
 import { fetchLastCommit } from '$lib/services/backends/git/github/commits';
+import { ensureRepositoryAccess } from '$lib/services/backends/git/github/open-authoring';
 import {
-  checkRepositoryAccess,
   fetchDefaultBranchName,
   repository,
 } from '$lib/services/backends/git/github/repository';
@@ -177,7 +177,7 @@ export const fetchFileContents = async (fetchingFiles) => {
  * the {@link allEntries} and {@link allAssets} stores.
  */
 export const fetchFiles = async () => {
-  await checkRepositoryAccess();
+  await ensureRepositoryAccess();
 
   await fetchAndParseFiles({
     repository,

@@ -1,6 +1,11 @@
 import { _ } from '@sveltia/i18n';
 import { encodeBase64 } from '@sveltia/utils/file';
 
+import {
+  createPullRequest,
+  openAuthoring,
+  prepareForkBranch,
+} from '$lib/services/backends/git/github/open-authoring';
 import { repository } from '$lib/services/backends/git/github/repository';
 import { fetchGraphQL } from '$lib/services/backends/git/shared/api';
 import { createCommitMessage } from '$lib/services/backends/git/shared/commits';
@@ -80,6 +85,9 @@ const MAX_GRAPHQL_BLOB_SIZE = 10 * 1024 * 1024;
  */
 export const commitChanges = async (changes, options) => {
   const { owner, repo, branch } = repository;
+  // With open authoring enabled for a user without push access, commit to a new branch on the
+  // user’s fork and open a pull request against the upstream branch
+  const forkBranch = openAuthoring.enabled ? await prepareForkBranch(changes) : undefined;
 
   const additionChanges = changes.filter(({ action }) =>
     ['create', 'update', 'move'].includes(action),
@@ -123,14 +131,16 @@ export const commitChanges = async (changes, options) => {
     }
   `;
 
+  const message = createCommitMessage(changes, options);
+
   const input = {
     branch: {
-      repositoryNameWithOwner: `${owner}/${repo}`,
-      branchName: branch,
+      repositoryNameWithOwner: forkBranch ? forkBranch.forkFullName : `${owner}/${repo}`,
+      branchName: forkBranch ? forkBranch.branchName : branch,
     },
-    expectedHeadOid: (await fetchLastCommit()).hash,
+    expectedHeadOid: forkBranch ? forkBranch.headSha : (await fetchLastCommit()).hash,
     fileChanges: { additions, deletions },
-    message: { headline: createCommitMessage(changes, options) },
+    message: { headline: message },
   };
 
   const {
@@ -138,6 +148,10 @@ export const commitChanges = async (changes, options) => {
   } = /** @type {{ createCommitOnBranch: { commit: Record<string, any> }}} */ (
     await fetchGraphQL(query, { input })
   );
+
+  if (forkBranch) {
+    await createPullRequest({ branchName: forkBranch.branchName, title: message, changes });
+  }
 
   return {
     sha: commit.oid,

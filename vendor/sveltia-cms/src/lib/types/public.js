@@ -1530,8 +1530,9 @@
  * @property {boolean} [squash_merges] Whether to use squash marge for Editorial Workflow. Default:
  * `false`. Note that Editorial Workflow is not yet supported in Sveltia CMS.
  * @property {string} [preview_context] Deploy preview link context.
- * @property {boolean} [open_authoring] Whether to use Open Authoring. Default: `false`. Note that
- * Open Authoring is not yet supported in Sveltia CMS.
+ * @property {boolean} [open_authoring] Whether to use Open Authoring. Default: `false`. This local
+ * fork implements fork-based Open Authoring for the GitHub backend: users without push access get
+ * a fork, changes are committed to a branch on the fork, and a pull request is opened upstream.
  * @property {'repo' | 'public_repo'} [auth_scope] Authentication scope for Open Authoring.
  * @see https://decapcms.org/docs/github-backend/
  * @see https://decapcms.org/docs/editorial-workflows/
