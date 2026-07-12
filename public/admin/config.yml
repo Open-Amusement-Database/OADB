@@ -84,7 +84,13 @@ collections:
                   label: Date,
                   name: date,
                   widget: string,
-                  pattern: ["^\\d{4}-\\d{2}-\\d{2}$", "Use YYYY-MM-DD"],
+                  pattern:
+                    &historicalDatePattern [
+                      "^\\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\\d|3[01]))?)?$",
+                      "Use YYYY, YYYY-MM, or YYYY-MM-DD",
+                    ],
+                  hint:
+                    &historicalDateHint "Prefer YYYY-MM-DD; use YYYY-MM or YYYY only when the exact date is unavailable.",
                 }
               - &historyDescriptionField {
                   label: Description,
@@ -97,6 +103,8 @@ collections:
                   name: plannedPublicOpeningDate,
                   widget: string,
                   required: false,
+                  pattern: *historicalDatePattern,
+                  hint: *historicalDateHint,
                 }
           - label: Construction Started
             name: constructionStarted
@@ -134,6 +142,8 @@ collections:
                   name: endDate,
                   widget: string,
                   required: false,
+                  pattern: *historicalDatePattern,
+                  hint: *historicalDateHint,
                 }
           - label: Public Opening
             name: publicOpening
@@ -156,6 +166,8 @@ collections:
                   name: expectedReopeningDate,
                   widget: string,
                   required: false,
+                  pattern: *historicalDatePattern,
+                  hint: *historicalDateHint,
                 }
           - label: Ownership Change
             name: ownershipChange
@@ -290,8 +302,22 @@ collections:
         }
       - { label: Legal Name, name: legalName, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
-      - { label: Founded Date, name: foundedDate, widget: string, required: false }
-      - { label: Dissolved Date, name: dissolvedDate, widget: string, required: false }
+      - {
+          label: Founded Date,
+          name: foundedDate,
+          widget: string,
+          required: false,
+          pattern: *historicalDatePattern,
+          hint: *historicalDateHint,
+        }
+      - {
+          label: Dissolved Date,
+          name: dissolvedDate,
+          widget: string,
+          required: false,
+          pattern: *historicalDatePattern,
+          hint: *historicalDateHint,
+        }
       - { label: Notes, name: notes, widget: text, required: false }
       - <<: *sourcesField
       - <<: *historyField
@@ -403,8 +429,22 @@ collections:
             display_fields: [name, id]
             search_fields: [name, id, legalName]
           - { label: Stake Percent, name: stakePercent, widget: number, required: false }
-          - { label: Effective From, name: effectiveFrom, widget: string, required: false }
-          - { label: Effective To, name: effectiveTo, widget: string, required: false }
+          - {
+              label: Effective From,
+              name: effectiveFrom,
+              widget: string,
+              required: false,
+              pattern: *historicalDatePattern,
+              hint: *historicalDateHint,
+            }
+          - {
+              label: Effective To,
+              name: effectiveTo,
+              widget: string,
+              required: false,
+              pattern: *historicalDatePattern,
+              hint: *historicalDateHint,
+            }
           - { label: Notes, name: notes, widget: text, required: false }
       - label: Operation
         name: operation
@@ -412,8 +452,22 @@ collections:
         required: false
         fields:
           - <<: *organizationRelation
-          - { label: Effective From, name: effectiveFrom, widget: string, required: false }
-          - { label: Effective To, name: effectiveTo, widget: string, required: false }
+          - {
+              label: Effective From,
+              name: effectiveFrom,
+              widget: string,
+              required: false,
+              pattern: *historicalDatePattern,
+              hint: *historicalDateHint,
+            }
+          - {
+              label: Effective To,
+              name: effectiveTo,
+              widget: string,
+              required: false,
+              pattern: *historicalDatePattern,
+              hint: *historicalDateHint,
+            }
           - { label: Notes, name: notes, widget: text, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
       - <<: *sourcesField
@@ -666,8 +720,22 @@ collections:
         fields:
           - <<: *organizationRelation
           - { label: Stake Percent, name: stakePercent, widget: number, required: false }
-          - { label: Effective From, name: effectiveFrom, widget: string, required: false }
-          - { label: Effective To, name: effectiveTo, widget: string, required: false }
+          - {
+              label: Effective From,
+              name: effectiveFrom,
+              widget: string,
+              required: false,
+              pattern: *historicalDatePattern,
+              hint: *historicalDateHint,
+            }
+          - {
+              label: Effective To,
+              name: effectiveTo,
+              widget: string,
+              required: false,
+              pattern: *historicalDatePattern,
+              hint: *historicalDateHint,
+            }
           - { label: Notes, name: notes, widget: text, required: false }
       - label: Operation
         name: operation
@@ -675,8 +743,22 @@ collections:
         required: false
         fields:
           - <<: *organizationRelation
-          - { label: Effective From, name: effectiveFrom, widget: string, required: false }
-          - { label: Effective To, name: effectiveTo, widget: string, required: false }
+          - {
+              label: Effective From,
+              name: effectiveFrom,
+              widget: string,
+              required: false,
+              pattern: *historicalDatePattern,
+              hint: *historicalDateHint,
+            }
+          - {
+              label: Effective To,
+              name: effectiveTo,
+              widget: string,
+              required: false,
+              pattern: *historicalDatePattern,
+              hint: *historicalDateHint,
+            }
           - { label: Notes, name: notes, widget: text, required: false }
       - label: Image IDs
         name: imageIds

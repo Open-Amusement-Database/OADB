@@ -27,6 +27,8 @@ Key model rules:
   image reference for physical sources such as signs or ride plaques.
 - Every entity has a chronological `history` of typed events. Opening, closure, ownership, and
   naming changes belong there; top-level entity fields describe only the current state.
+- Historical dates use the most precise supported ISO form available: `YYYY-MM-DD`, `YYYY-MM`, or
+  `YYYY`.
 - Attractions point to parks through `parkId`; parks and districts point to destinations through
   `destinationId`; child organizations point to parents through `parentOrganizationId`.
 - Restaurants and shops set exactly one of `parkId` or `districtId`; the two parent references are

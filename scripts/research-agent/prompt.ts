@@ -124,6 +124,8 @@ Research and evidence rules:
 6. The top-level entity represents current state. Put announcements, construction, openings,
    closures, ownership changes, renames, retracks, and train changes in history.
 7. Do not invent facts or fill fields from assumptions. Report uncertainty under limitations.
+8. Date fields accept YYYY, YYYY-MM, or YYYY-MM-DD. Always prefer the most precise date supported
+   by evidence; use reduced precision rather than omitting a well-supported event.
 
 Patch rules:
 - Return RFC 6901 JSON Pointer paths relative to the entity.

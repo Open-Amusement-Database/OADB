@@ -23,7 +23,13 @@ function isValidDateOrder(from?: unknown, to?: unknown) {
   if (typeof from !== "string" || typeof to !== "string") {
     return true;
   }
-  return to >= from;
+
+  const [fromYear, fromMonth, fromDay] = from.split("-");
+  const [toYear, toMonth, toDay] = to.split("-");
+  const earliestFrom = `${fromYear}-${fromMonth ?? "01"}-${fromDay ?? "01"}`;
+  const latestTo = `${toYear}-${toMonth ?? "12"}-${toDay ?? "31"}`;
+
+  return earliestFrom <= latestTo;
 }
 
 function asStringArray(value: unknown) {

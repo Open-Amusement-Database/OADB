@@ -1,6 +1,23 @@
 import { defineCollection, z } from "astro:content";
 
-const zIsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected ISO date YYYY-MM-DD");
+const zHistoricalDate = z
+  .string()
+  .regex(
+    /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/,
+    "Expected YYYY, YYYY-MM, or YYYY-MM-DD",
+  );
+
+const getDateRange = (date: string) => {
+  const [year, month, day] = date.split("-");
+
+  return {
+    start: `${year}-${month ?? "01"}-${day ?? "01"}`,
+    end: `${year}-${month ?? "12"}-${day ?? "31"}`,
+  };
+};
+
+const isPossibleDateOrder = (from?: string, to?: string) =>
+  !from || !to || getDateRange(from).start <= getDateRange(to).end;
 
 const zUrl = z.string().url();
 const zLatitude = z.number().min(-90).max(90);
@@ -53,7 +70,7 @@ const zSourceRef = z
 const zSources = z.array(zSourceRef).max(80).default([]);
 
 const zHistoryEventBase = {
-  date: zIsoDate,
+  date: zHistoricalDate,
   description: z.string().max(2000).optional(),
 };
 
@@ -61,7 +78,7 @@ const zAnnouncedHistoryEvent = z
   .object({
     ...zHistoryEventBase,
     kind: z.literal("announced"),
-    plannedPublicOpeningDate: zIsoDate.optional(),
+    plannedPublicOpeningDate: zHistoricalDate.optional(),
   })
   .strict();
 
@@ -85,7 +102,7 @@ const zLimitedPreviewsHistoryEvent = z
   .object({
     ...zHistoryEventBase,
     kind: z.literal("limitedPreviews"),
-    endDate: zIsoDate.optional(),
+    endDate: zHistoricalDate.optional(),
   })
   .strict();
 
@@ -101,7 +118,7 @@ const zClosureHistoryEvent = z
     ...zHistoryEventBase,
     kind: z.literal("closure"),
     temporary: z.boolean().optional(),
-    expectedReopeningDate: zIsoDate.optional(),
+    expectedReopeningDate: zHistoricalDate.optional(),
   })
   .strict();
 
@@ -263,14 +280,14 @@ const zOrgType = z.enum([
 const zOperation = z
   .object({
     organizationId: zEntityId,
-    effectiveFrom: zIsoDate.optional(),
-    effectiveTo: zIsoDate.optional(),
+    effectiveFrom: zHistoricalDate.optional(),
+    effectiveTo: zHistoricalDate.optional(),
     notes: z.string().max(1000).optional(),
     sources: z.array(zSourceRef).max(20).optional(),
   })
   .strict()
   .refine(
-    (role) => !role.effectiveFrom || !role.effectiveTo || role.effectiveTo >= role.effectiveFrom,
+    (role) => isPossibleDateOrder(role.effectiveFrom, role.effectiveTo),
     "effectiveTo must be >= effectiveFrom",
   );
 
@@ -278,14 +295,14 @@ const zOwnership = z
   .object({
     organizationId: zEntityId,
     stakePercent: z.number().min(0).max(100).optional(),
-    effectiveFrom: zIsoDate.optional(),
-    effectiveTo: zIsoDate.optional(),
+    effectiveFrom: zHistoricalDate.optional(),
+    effectiveTo: zHistoricalDate.optional(),
     notes: z.string().max(1000).optional(),
     sources: z.array(zSourceRef).max(20).optional(),
   })
   .strict()
   .refine(
-    (role) => !role.effectiveFrom || !role.effectiveTo || role.effectiveTo >= role.effectiveFrom,
+    (role) => isPossibleDateOrder(role.effectiveFrom, role.effectiveTo),
     "effectiveTo must be >= effectiveFrom",
   );
 
@@ -320,8 +337,8 @@ const zOrganization = z
     hqAddress: zAddress.optional(),
     website: zUrl.optional(),
     socials: zSocialAccounts.optional(),
-    foundedDate: zIsoDate.optional(),
-    dissolvedDate: zIsoDate.optional(),
+    foundedDate: zHistoricalDate.optional(),
+    dissolvedDate: zHistoricalDate.optional(),
     identifiers: z
       .object({
         wikidataQid: zWikidataId.optional(),
@@ -350,7 +367,7 @@ const zOrganization = z
   })
   .strict()
   .refine(
-    (o) => !o.dissolvedDate || !o.foundedDate || o.dissolvedDate >= o.foundedDate,
+    (o) => isPossibleDateOrder(o.foundedDate, o.dissolvedDate),
     "dissolvedDate must be >= foundedDate",
   );
 
