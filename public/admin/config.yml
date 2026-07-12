@@ -49,6 +49,25 @@ collections:
       - { label: Attribution URL, name: attributionUrl, widget: string, required: false }
       - { label: License Name, name: licenseName, widget: string, required: false }
       - { label: License URL, name: licenseUrl, widget: string, required: false }
+      - &sourcesField
+        label: Sources
+        name: sources
+        widget: list
+        required: false
+        summary: "{{fields.name}}"
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: URL, name: url, widget: string, required: false }
+          - { label: Description, name: description, widget: text, required: false }
+          - label: Image ID
+            name: imageId
+            widget: relation
+            collection: images
+            value_field: id
+            display_fields: [id, path]
+            search_fields: [id, path, attribution]
+            required: false
+            hint: "Use an image of a physical source, such as a plaque at a ride."
 
   - name: organizations
     label: Organizations
@@ -118,6 +137,7 @@ collections:
       - { label: Founded Date, name: foundedDate, widget: string, required: false }
       - { label: Dissolved Date, name: dissolvedDate, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
+      - <<: *sourcesField
 
   - name: destinations
     label: Destinations
@@ -240,6 +260,7 @@ collections:
           - { label: Effective To, name: effectiveTo, widget: string, required: false }
           - { label: Notes, name: notes, widget: text, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
+      - <<: *sourcesField
 
   - name: districts
     label: Entertainment Districts
@@ -290,6 +311,7 @@ collections:
         multiple: true
         required: false
       - <<: *primaryImageRelation
+      - <<: *sourcesField
 
   - name: restaurants
     label: Restaurants
@@ -349,6 +371,7 @@ collections:
         multiple: true
         required: false
       - <<: *primaryImageRelation
+      - <<: *sourcesField
 
   - name: shops
     label: Shops
@@ -408,6 +431,7 @@ collections:
         multiple: true
         required: false
       - <<: *primaryImageRelation
+      - <<: *sourcesField
 
   - name: parks
     label: Parks
@@ -506,6 +530,7 @@ collections:
       - <<: *primaryImageRelation
       - { label: Website, name: website, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
+      - <<: *sourcesField
 
   - name: attractions
     label: Attractions
@@ -711,6 +736,7 @@ collections:
             widget: select
             required: false
             options: [estimated, measured, claimed, unknown]
+      - <<: *sourcesField
 
   - name: taxonomy
     label: Taxonomy
@@ -758,3 +784,4 @@ collections:
         fields:
           - { label: English, name: en, widget: string }
       - { label: Description, name: description, widget: text, required: false }
+      - <<: *sourcesField

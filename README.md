@@ -23,6 +23,8 @@ Key model rules:
 - `slug` is the clean URL key.
 - `wikidataId` (optional, `Q...`) can be stored on core entities.
 - Relationships are encoded once on the child or subject entity; reverse relationships are derived.
+- Every entity can list sources with a name and optional URL, description, and `imageId`. Use the
+  image reference for physical sources such as signs or ride plaques.
 - Attractions point to parks through `parkId`; parks and districts point to destinations through
   `destinationId`; child organizations point to parents through `parentOrganizationId`.
 - Restaurants and shops set exactly one of `parkId` or `districtId`; the two parent references are
