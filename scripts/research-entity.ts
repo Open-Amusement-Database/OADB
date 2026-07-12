@@ -46,6 +46,14 @@ const normalizeUrl = (value: string) => {
   return url.href;
 };
 
+const getHostname = (value: string) => new URL(value).hostname.toLowerCase().replace(/^www\./, "");
+
+const hasConsultedDomain = (url: string, consultedUrls: Set<string>) => {
+  const hostname = getHostname(url);
+
+  return [...consultedUrls].some((consultedUrl) => getHostname(consultedUrl) === hostname);
+};
+
 function getConsultedUrls(output: WebSearchOutput[]) {
   return new Set(
     output
@@ -69,7 +77,11 @@ function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
   for (const source of result.sources) {
     const normalizedUrl = normalizeUrl(source.url);
 
-    if (!consultedUrls.has(normalizedUrl)) {
+    const sourceWasConsulted =
+      consultedUrls.has(normalizedUrl) ||
+      (source.category !== "database" && hasConsultedDomain(source.url, consultedUrls));
+
+    if (!sourceWasConsulted) {
       throw new Error(`Source was not present in web-search results: ${source.url}`);
     }
 
@@ -105,7 +117,15 @@ function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
     }
 
     for (const sourceUrl of change.sourceUrls) {
-      if (!approvedSources.has(normalizeUrl(sourceUrl))) {
+      const normalizedUrl = normalizeUrl(sourceUrl);
+      const matchingSource =
+        approvedSources.get(normalizedUrl) ??
+        [...approvedSources.values()].find(
+          (source) =>
+            source.category !== "database" && getHostname(source.url) === getHostname(sourceUrl),
+        );
+
+      if (!matchingSource) {
         throw new Error(`Proposed change ${change.path} cites an unapproved source: ${sourceUrl}`);
       }
     }

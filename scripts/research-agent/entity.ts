@@ -127,7 +127,11 @@ export async function resolveEntity(target: string) {
 
 const decodePointerSegment = (segment: string) => segment.replaceAll("~1", "/").replaceAll("~0", "~");
 
-function getPatchLocation(document: unknown, pointer: string) {
+function getPatchLocation(
+  document: unknown,
+  pointer: string,
+  operation: ProposedChange["operation"],
+) {
   if (!pointer.startsWith("/") || pointer === "/") {
     throw new Error(`Invalid JSON Pointer "${pointer}".`);
   }
@@ -136,8 +140,30 @@ function getPatchLocation(document: unknown, pointer: string) {
   const key = segments.pop() as string;
   let parent = document as JsonRecord | unknown[];
 
-  for (const segment of segments) {
-    const next = Array.isArray(parent) ? parent[Number(segment)] : parent[segment];
+  for (const [index, segment] of segments.entries()) {
+    const nextSegment = segments[index + 1] ?? key;
+    let next: unknown;
+
+    if (Array.isArray(parent)) {
+      const arrayIndex = Number(segment);
+
+      if (!Number.isInteger(arrayIndex) || arrayIndex < 0 || arrayIndex > parent.length) {
+        throw new Error(`Invalid array index in patch path "${pointer}".`);
+      }
+      next = parent[arrayIndex];
+
+      if (next === undefined && operation === "add" && arrayIndex === parent.length) {
+        next = nextSegment === "-" || /^\d+$/.test(nextSegment) ? [] : {};
+        parent.push(next);
+      }
+    } else {
+      next = parent[segment];
+
+      if (next === undefined && operation === "add") {
+        next = nextSegment === "-" || /^\d+$/.test(nextSegment) ? [] : {};
+        parent[segment] = next;
+      }
+    }
 
     if (!next || typeof next !== "object") {
       throw new Error(`Patch path "${pointer}" does not exist.`);
@@ -159,7 +185,7 @@ export function applyChanges(entity: JsonRecord, changes: ProposedChange[]) {
       throw new Error("The agent must return sources separately instead of patching them.");
     }
 
-    const { parent, key } = getPatchLocation(updated, change.path);
+    const { parent, key } = getPatchLocation(updated, change.path, change.operation);
     const value = change.valueJson === null ? undefined : JSON.parse(change.valueJson);
 
     if (Array.isArray(parent)) {
