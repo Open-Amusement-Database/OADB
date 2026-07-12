@@ -76,7 +76,10 @@ pnpm research -- parks/efteling "Find official opening and ownership history"
 The entity argument accepts a collection/file stem, ID, slug, or exact name. Omit the inquiry to be
 prompted interactively. The agent shows its proposed JSON Pointer changes and sources, then asks
 before writing. Pass `--yes` only when running it in a controlled non-interactive environment.
-Generated changes are kept only when `pnpm check` passes.
+When a relationship requires a missing organization, destination, or other entity, the agent can
+also propose complete draft entities and reference their IDs from the target. All proposed files
+are reviewed together and kept only when `pnpm check` passes; failures roll back the target and
+remove newly created files.
 
 On first use, the CLI prompts for an OpenAI API key using a masked input and stores it with
 user-only permissions at `~/.config/oadb/openai-api-key` (or under `$XDG_CONFIG_HOME`). Set

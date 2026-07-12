@@ -17,6 +17,20 @@ export interface ResearchResult {
     reason: string;
     sourceUrls: string[];
   }[];
+  suggestedEntities: {
+    collection:
+      | "organizations"
+      | "destinations"
+      | "districts"
+      | "restaurants"
+      | "shops"
+      | "parks"
+      | "attractions"
+      | "taxonomy";
+    entityJson: string;
+    reason: string;
+    sourceUrls: string[];
+  }[];
   sources: {
     name: string;
     url: string;
@@ -30,7 +44,14 @@ export interface ResearchResult {
 export const RESEARCH_RESULT_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["summary", "changes", "sources", "complianceChecks", "limitations"],
+  required: [
+    "summary",
+    "changes",
+    "suggestedEntities",
+    "sources",
+    "complianceChecks",
+    "limitations",
+  ],
   properties: {
     summary: { type: "string" },
     changes: {
@@ -43,6 +64,32 @@ export const RESEARCH_RESULT_SCHEMA = {
           operation: { type: "string", enum: ["add", "replace", "remove"] },
           path: { type: "string" },
           valueJson: { type: ["string", "null"] },
+          reason: { type: "string" },
+          sourceUrls: { type: "array", items: { type: "string" } },
+        },
+      },
+    },
+    suggestedEntities: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["collection", "entityJson", "reason", "sourceUrls"],
+        properties: {
+          collection: {
+            type: "string",
+            enum: [
+              "organizations",
+              "destinations",
+              "districts",
+              "restaurants",
+              "shops",
+              "parks",
+              "attractions",
+              "taxonomy",
+            ],
+          },
+          entityJson: { type: "string" },
           reason: { type: "string" },
           sourceUrls: { type: "array", items: { type: "string" } },
         },
@@ -126,6 +173,10 @@ Research and evidence rules:
 7. Do not invent facts or fill fields from assumptions. Report uncertainty under limitations.
 8. Date fields accept YYYY, YYYY-MM, or YYYY-MM-DD. Always prefer the most precise date supported
    by evidence; use reduced precision rather than omitting a well-supported event.
+9. If a supported relationship needs an OADB entity that does not exist, suggest creating it.
+   Typical examples are an owner/operator organization or a destination grouping parks,
+   entertainment districts, accommodations, and waterparks. Do not omit a relationship merely
+   because the referenced entity is currently missing.
 
 Patch rules:
 - Return RFC 6901 JSON Pointer paths relative to the entity.
@@ -135,6 +186,15 @@ Patch rules:
 - Never change /id, /draft, or /sources. The program merges the returned sources automatically.
 - Only propose values accepted by the supplied TypeScript/Zod schema.
 - Keep history oldest-to-newest. Retrack and trainChange history kinds are roller-coaster-only.
+
+Suggested-entity rules:
+- Put each proposed related entity in suggestedEntities as complete JSON accepted by its collection
+  schema. Encode that object in entityJson.
+- New entities must have a stable unique id and slug and must set draft to true.
+- Do not suggest image entities because a repository image file cannot be created through research.
+- sourceUrls must support the entity. The program adds their source records automatically.
+- Normal target patches may reference a suggested entity's exact id, allowing both files to be
+  validated and written together.
 
 Return a concise research summary, proposed patches, sources, compliance checks, and limitations.
 `.trim();

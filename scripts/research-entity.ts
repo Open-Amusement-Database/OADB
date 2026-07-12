@@ -1,6 +1,7 @@
 import { confirm, input } from "@inquirer/prompts";
 import { execFile } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
+import { access, readFile, unlink, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { promisify } from "node:util";
 import OpenAI from "openai";
 import type {
@@ -111,12 +112,12 @@ function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
     approvedSources.set(normalizedUrl, source);
   }
 
-  for (const change of result.changes) {
-    if (!change.sourceUrls.length) {
-      throw new Error(`Proposed change ${change.path} has no supporting source.`);
+  const validateSourceUrls = (label: string, sourceUrls: string[]) => {
+    if (!sourceUrls.length) {
+      throw new Error(`${label} has no supporting source.`);
     }
 
-    for (const sourceUrl of change.sourceUrls) {
+    for (const sourceUrl of sourceUrls) {
       const normalizedUrl = normalizeUrl(sourceUrl);
       const matchingSource =
         approvedSources.get(normalizedUrl) ??
@@ -126,12 +127,83 @@ function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
         );
 
       if (!matchingSource) {
-        throw new Error(`Proposed change ${change.path} cites an unapproved source: ${sourceUrl}`);
+        throw new Error(`${label} cites an unapproved source: ${sourceUrl}`);
       }
     }
+  };
+
+  for (const change of result.changes) {
+    validateSourceUrls(`Proposed change ${change.path}`, change.sourceUrls);
+  }
+
+  for (const suggestion of result.suggestedEntities) {
+    validateSourceUrls(
+      `Suggested ${suggestion.collection} entity`,
+      suggestion.sourceUrls,
+    );
   }
 
   return [...approvedSources.values()];
+}
+
+function selectSources(sourceUrls: string[], approvedSources: ResearchSource[]) {
+  const selected = approvedSources.filter((source) =>
+    sourceUrls.some((sourceUrl) => {
+      if (normalizeUrl(source.url) === normalizeUrl(sourceUrl)) return true;
+
+      return source.category !== "database" && getHostname(source.url) === getHostname(sourceUrl);
+    }),
+  );
+
+  return [...new Map(selected.map((source) => [normalizeUrl(source.url), source])).values()];
+}
+
+async function prepareSuggestedEntities(
+  suggestions: ResearchResult["suggestedEntities"],
+  approvedSources: ResearchSource[],
+) {
+  return Promise.all(
+    suggestions.map(async (suggestion) => {
+      const data = JSON.parse(suggestion.entityJson) as Record<string, unknown>;
+      const id = typeof data.id === "string" ? data.id : "";
+      const slug = typeof data.slug === "string" ? data.slug : "";
+
+      const slugLikePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+      if (!slugLikePattern.test(id) || !slugLikePattern.test(slug)) {
+        throw new Error(
+          `Suggested ${suggestion.collection} entity must have valid kebab-case id and slug values.`,
+        );
+      }
+
+      data.draft = true;
+      mergeSources(data, selectSources(suggestion.sourceUrls, approvedSources));
+
+      const filePath = path.join(
+        process.cwd(),
+        "src",
+        "content",
+        suggestion.collection,
+        `${slug}.json`,
+      );
+
+      try {
+        await access(filePath);
+        throw new Error(
+          `Suggested entity file already exists: ${path.relative(process.cwd(), filePath)}`,
+        );
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      }
+
+      return {
+        ...suggestion,
+        data,
+        filePath,
+        relativePath: path.relative(process.cwd(), filePath),
+      };
+    }),
+  );
 }
 
 async function run() {
@@ -211,12 +283,26 @@ async function run() {
   const result = JSON.parse(response.output_text) as ResearchResult;
   const consultedUrls = getConsultedUrls(response.output as WebSearchOutput[]);
   const approvedSources = validateEvidence(result, consultedUrls);
-  const updatedEntity = mergeSources(applyChanges(entity.data, result.changes), approvedSources);
+  const targetSourceUrls = result.changes.flatMap(({ sourceUrls }) => sourceUrls);
+  const updatedEntity = result.changes.length
+    ? mergeSources(
+        applyChanges(entity.data, result.changes),
+        selectSources(targetSourceUrls, approvedSources),
+      )
+    : entity.data;
+  const suggestedEntities = await prepareSuggestedEntities(
+    result.suggestedEntities,
+    approvedSources,
+  );
 
   console.log(`\n${result.summary}`);
   console.log(`\nProposed changes (${result.changes.length}):`);
   for (const change of result.changes) {
     console.log(`- ${change.operation} ${change.path}: ${change.reason}`);
+  }
+  console.log(`\nSuggested entities (${suggestedEntities.length}):`);
+  for (const suggestion of suggestedEntities) {
+    console.log(`- ${suggestion.relativePath}: ${suggestion.reason}`);
   }
   console.log(`\nApproved sources (${approvedSources.length}):`);
   for (const source of approvedSources) {
@@ -228,35 +314,62 @@ async function run() {
   }
   console.log(`\nEstimated API cost: $${cost.estimatedCostUsd.toFixed(4)}`);
 
+  const hasProposals = result.changes.length > 0 || suggestedEntities.length > 0;
+  const affectedFileCount = (result.changes.length ? 1 : 0) + suggestedEntities.length;
+
   if (
-    !result.changes.length ||
+    !hasProposals ||
     (!autoApprove &&
       !(await confirm({
-        message: `Write these changes to ${entity.relativePath}?`,
+        message: `Write the proposed changes across ${affectedFileCount} file(s)?`,
         default: false,
       })))
   ) {
-    console.log(result.changes.length ? "No files changed." : "No data changes were proposed.");
+    console.log(hasProposals ? "No files changed." : "No data changes were proposed.");
     return;
   }
 
   const originalContent = await readFile(entity.filePath, "utf8");
-
-  await writeFile(entity.filePath, `${JSON.stringify(updatedEntity, null, 2)}\n`, "utf8");
+  const createdFilePaths: string[] = [];
+  let targetWritten = false;
 
   try {
+    if (result.changes.length) {
+      await writeFile(entity.filePath, `${JSON.stringify(updatedEntity, null, 2)}\n`, "utf8");
+      targetWritten = true;
+    }
+
+    for (const suggestion of suggestedEntities) {
+      await writeFile(suggestion.filePath, `${JSON.stringify(suggestion.data, null, 2)}\n`, {
+        encoding: "utf8",
+        flag: "wx",
+      });
+      createdFilePaths.push(suggestion.filePath);
+    }
+
     await execFileAsync("pnpm", ["check"], {
       cwd: process.cwd(),
       maxBuffer: 10 * 1024 * 1024,
     });
   } catch (error) {
-    await writeFile(entity.filePath, originalContent, "utf8");
+    if (targetWritten) await writeFile(entity.filePath, originalContent, "utf8");
+    await Promise.all(
+      createdFilePaths.map((filePath) =>
+        unlink(filePath).catch((unlinkError: NodeJS.ErrnoException) => {
+          if (unlinkError.code !== "ENOENT") throw unlinkError;
+        }),
+      ),
+    );
     const message = error instanceof Error ? error.message : String(error);
 
     throw new Error(`Generated data failed validation and was rolled back.\n${message}`);
   }
 
-  console.log(`Updated ${entity.relativePath}; pnpm check passed.`);
+  if (targetWritten) console.log(`Updated ${entity.relativePath}.`);
+  for (const suggestion of suggestedEntities) {
+    console.log(`Created ${suggestion.relativePath}.`);
+  }
+  console.log("pnpm check passed.");
 }
 
 run().catch((error) => {
