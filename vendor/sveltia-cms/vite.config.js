@@ -142,8 +142,10 @@ const copyPackageFiles = () => ({
  * @see https://www.typescriptlang.org/docs/handbook/declaration-files/dts-from-js.html
  */
 const generateTypes = async () => {
+  // `--ignoreConfig` prevents tsc from picking up a `tsconfig.json` in an ancestor directory,
+  // which happens when this package is vendored inside another project
   const command =
-    'tsc src/lib/main.js --allowJs --declaration --emitDeclarationOnly --outDir package';
+    'tsc src/lib/main.js --allowJs --declaration --emitDeclarationOnly --outDir package --ignoreConfig';
 
   await new Promise((resolve) => {
     exec(command, () => {
