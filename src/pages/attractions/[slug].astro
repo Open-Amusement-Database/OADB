@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPublishedCollection, getTaxonomyLabelMap } from "../../lib/data";
+import {
+  getPublishedCollection,
+  getTaxonomyLabelMap,
+  imagePathToPublicUrl,
+} from "../../lib/data";
 
 export async function getStaticPaths() {
   const attractions = await getPublishedCollection("attractions");
@@ -11,14 +15,15 @@ export async function getStaticPaths() {
 }
 
 const { attraction } = Astro.props;
-const [parks, taxonomyLabelMap] = await Promise.all([
+const [parks, taxonomyLabelMap, images] = await Promise.all([
   getPublishedCollection("parks"),
   getTaxonomyLabelMap(),
+  getPublishedCollection("images"),
 ]);
 const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.parkId);
-const primaryImage =
-  attraction.data.images?.find((image) => image.id === attraction.data.primaryImageId) ??
-  attraction.data.images?.[0];
+const imageById = new Map(images.map((image) => [image.data.id, image]));
+const primaryImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
+const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 ---
 
 <BaseLayout title={attraction.data.name}>
@@ -30,12 +35,17 @@ const primaryImage =
   {primaryImage && (
     <figure class="glass-card mt-6">
       <img
-        src={primaryImage.url}
-        alt={primaryImage.description}
-        title={primaryImage.description}
+        src={imagePathToPublicUrl(primaryImage.data.path)}
+        alt={attraction.data.name}
         class="h-72 w-full rounded-xl object-cover"
       />
-      <figcaption class="meta-text mt-3">Image attribution: {primaryImage.attribution}</figcaption>
+      <figcaption class="meta-text mt-3">
+        Image attribution: {primaryImage.data.attribution}
+        {primaryImage.data.attributionUrl && (
+          <> · <a href={primaryImage.data.attributionUrl}>Source</a></>
+        )}
+        {primaryImage.data.licenseName && <> · {primaryImage.data.licenseName}</>}
+      </figcaption>
     </figure>
   )}
 

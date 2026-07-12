@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPublishedCollection } from "../../lib/data";
+import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
 export async function getStaticPaths() {
   const parks = await getPublishedCollection("parks");
@@ -12,9 +12,10 @@ export async function getStaticPaths() {
 
 const { park } = Astro.props;
 
-const [organizations, attractions] = await Promise.all([
+const [organizations, attractions, images] = await Promise.all([
   getPublishedCollection("organizations"),
   getPublishedCollection("attractions"),
+  getPublishedCollection("images"),
 ]);
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
@@ -39,8 +40,9 @@ const operators = (park.data.operation ?? [])
   .map((operation) => ({ ...operation, organization: orgById.get(operation.organizationId) }))
   .filter((operation) => Boolean(operation.organization));
 
-const primaryImage =
-  park.data.images?.find((image) => image.id === park.data.primaryImageId) ?? park.data.images?.[0];
+const imageById = new Map(images.map((image) => [image.data.id, image]));
+const primaryImageId = park.data.primaryImageId ?? park.data.imageIds?.[0];
+const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 ---
 
 <BaseLayout title={park.data.name}>
@@ -55,12 +57,17 @@ const primaryImage =
   {primaryImage && (
     <figure class="glass-card mt-6">
       <img
-        src={primaryImage.url}
-        alt={primaryImage.description}
-        title={primaryImage.description}
+        src={imagePathToPublicUrl(primaryImage.data.path)}
+        alt={park.data.name}
         class="h-72 w-full rounded-xl object-cover"
       />
-      <figcaption class="meta-text mt-3">Image attribution: {primaryImage.attribution}</figcaption>
+      <figcaption class="meta-text mt-3">
+        Image attribution: {primaryImage.data.attribution}
+        {primaryImage.data.attributionUrl && (
+          <> · <a href={primaryImage.data.attributionUrl}>Source</a></>
+        )}
+        {primaryImage.data.licenseName && <> · {primaryImage.data.licenseName}</>}
+      </figcaption>
     </figure>
   )}
 

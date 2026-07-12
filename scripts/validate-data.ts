@@ -1,4 +1,4 @@
-import { readdir, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 type JsonRecord = Record<string, unknown>;
@@ -6,6 +6,7 @@ type JsonRecord = Record<string, unknown>;
 const CONTENT_ROOT = path.join(process.cwd(), "src/content");
 const COLLECTIONS = [
   "organizations",
+  "images",
   "destinations",
   "districts",
   "restaurants",
@@ -32,47 +33,35 @@ function asStringArray(value: unknown) {
   return value.filter((item): item is string => typeof item === "string");
 }
 
-function validateImageSet(
-  entry: Entry,
-  imagesValue: unknown,
-  primaryImageIdValue: unknown,
-  errors: string[],
-) {
-  if (imagesValue === undefined) {
-    if (typeof primaryImageIdValue === "string") {
-      errors.push(
-        `[${entry.collection}] ${entry.file} has primaryImageId '${primaryImageIdValue}' but no images array`,
-      );
-    }
-    return;
-  }
-  if (!Array.isArray(imagesValue)) {
-    errors.push(`[${entry.collection}] ${entry.file} images must be an array when present`);
-    return;
-  }
+function asObjectArray(value: unknown): JsonRecord[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is JsonRecord =>
+    Boolean(item && typeof item === "object" && !Array.isArray(item)),
+  );
+}
 
+function validateImageReferences(
+  entry: Entry,
+  data: JsonRecord,
+  knownImageIds: Set<string>,
+  errors: string[],
+  context = "",
+) {
+  const referencedImageIds = asStringArray(data.imageIds);
+  const primaryImageId = typeof data.primaryImageId === "string" ? data.primaryImageId : undefined;
+  const prefix = `[${entry.collection}] ${entry.file}${context ? ` ${context}` : ""}`;
   const seenImageIds = new Set<string>();
-  for (const image of imagesValue) {
-    if (!image || typeof image !== "object") {
-      errors.push(`[${entry.collection}] ${entry.file} has invalid image object`);
-      continue;
-    }
-    const imageRecord = image as JsonRecord;
-    const imageId = typeof imageRecord.id === "string" ? imageRecord.id : "";
-    if (!imageId) {
-      errors.push(`[${entry.collection}] ${entry.file} image is missing id`);
-      continue;
-    }
+  for (const imageId of referencedImageIds) {
     if (seenImageIds.has(imageId)) {
-      errors.push(`[${entry.collection}] ${entry.file} has duplicate image id '${imageId}'`);
+      errors.push(`${prefix} contains duplicate imageId '${imageId}'`);
     }
     seenImageIds.add(imageId);
+    if (!knownImageIds.has(imageId)) {
+      errors.push(`${prefix} references unknown imageId '${imageId}'`);
+    }
   }
-
-  if (typeof primaryImageIdValue === "string" && !seenImageIds.has(primaryImageIdValue)) {
-    errors.push(
-      `[${entry.collection}] ${entry.file} primaryImageId '${primaryImageIdValue}' does not match any image id`,
-    );
+  if (primaryImageId && !referencedImageIds.includes(primaryImageId)) {
+    errors.push(`${prefix} primaryImageId '${primaryImageId}' is not present in imageIds`);
   }
 }
 
@@ -173,6 +162,11 @@ function collectReferenceErrors(entries: Entry[]) {
       .map((entry) => entry.data.id)
       .filter((id): id is string => typeof id === "string"),
   );
+  const imageIds = new Set(
+    (byCollection.get("images") ?? [])
+      .map((entry) => entry.data.id)
+      .filter((id): id is string => typeof id === "string"),
+  );
   const destinationIds = new Set(
     (byCollection.get("destinations") ?? [])
       .map((entry) => entry.data.id)
@@ -227,7 +221,7 @@ function collectReferenceErrors(entries: Entry[]) {
         );
       }
     }
-    validateImageSet(park, park.data.images, park.data.primaryImageId, errors);
+    validateImageReferences(park, park.data, imageIds, errors);
   }
 
   for (const organization of byCollection.get("organizations") ?? []) {
@@ -276,6 +270,19 @@ function collectReferenceErrors(entries: Entry[]) {
     }
     validateOrganizationRoles(destination, "ownership", orgIds, errors);
     validateOrganizationRoles(destination, "operation", orgIds, errors);
+    validateImageReferences(destination, destination.data, imageIds, errors);
+    for (const [index, accommodation] of asObjectArray(destination.data.accommodations).entries()) {
+      validateImageReferences(
+        destination,
+        accommodation,
+        imageIds,
+        errors,
+        `accommodation ${index}`,
+      );
+    }
+    for (const [index, waterpark] of asObjectArray(destination.data.waterparks).entries()) {
+      validateImageReferences(destination, waterpark, imageIds, errors, `waterpark ${index}`);
+    }
     if (destination.data.wikidataId && !/^Q\d+$/.test(String(destination.data.wikidataId))) {
       errors.push(
         `[destinations] ${destination.file} has invalid wikidataId '${destination.data.wikidataId}'`,
@@ -289,6 +296,7 @@ function collectReferenceErrors(entries: Entry[]) {
         `[districts] ${district.file} references unknown destinationId '${district.data.destinationId}'`,
       );
     }
+    validateImageReferences(district, district.data, imageIds, errors);
   }
 
   for (const collection of ["restaurants", "shops"] as const) {
@@ -303,6 +311,7 @@ function collectReferenceErrors(entries: Entry[]) {
       } else if (districtId && !districtIds.has(districtId)) {
         errors.push(`[${collection}] ${entity.file} references unknown districtId '${districtId}'`);
       }
+      validateImageReferences(entity, entity.data, imageIds, errors);
     }
   }
 
@@ -327,7 +336,7 @@ function collectReferenceErrors(entries: Entry[]) {
         `[attractions] ${attraction.file} has invalid wikidataId '${attraction.data.wikidataId}'`,
       );
     }
-    validateImageSet(attraction, attraction.data.images, attraction.data.primaryImageId, errors);
+    validateImageReferences(attraction, attraction.data, imageIds, errors);
 
     const coaster = attraction.data.coaster as JsonRecord | undefined;
     if (coaster) {
@@ -380,7 +389,16 @@ async function run() {
     ...collectDuplicates(entries, "slug"),
   ];
   const referenceErrors = collectReferenceErrors(entries);
-  const errors = [...duplicateErrors, ...referenceErrors];
+  const imagePathErrors: string[] = [];
+  for (const image of entries.filter((entry) => entry.collection === "images")) {
+    const repositoryPath = typeof image.data.path === "string" ? image.data.path : "";
+    try {
+      await access(path.join(process.cwd(), repositoryPath));
+    } catch {
+      imagePathErrors.push(`[images] ${image.file} references missing file '${repositoryPath}'`);
+    }
+  }
+  const errors = [...duplicateErrors, ...referenceErrors, ...imagePathErrors];
 
   if (errors.length === 0) {
     console.log("Data validation passed.");

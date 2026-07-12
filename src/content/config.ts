@@ -88,14 +88,26 @@ const zAdministrativeRegionLevel1 = z
     wikidataId: zWikidataId.optional(),
   })
   .strict();
-const zImageAsset = z
+const zImage = z
   .object({
     id: zEntityId,
-    url: zUrl,
-    description: z.string().min(1).max(400),
+    draft: zDraftFlag,
+    path: z
+      .string()
+      .min(1)
+      .regex(/^public\/.+$/, "Expected a path beneath public/")
+      .refine((value) => !value.split("/").includes(".."), "Path cannot contain '..' segments"),
     attribution: z.string().min(1).max(240),
+    attributionUrl: zUrl.optional(),
+    licenseName: z.string().min(1).max(120).optional(),
+    licenseUrl: zUrl.optional(),
   })
   .strict();
+
+const zImageReferences = {
+  imageIds: z.array(zEntityId).max(50).optional(),
+  primaryImageId: zEntityId.optional(),
+};
 
 const zTaxonomyKind = z.enum([
   "attractionType",
@@ -171,6 +183,7 @@ const zAccommodation = z
     name: z.string().min(1),
     website: zUrl,
     type: z.enum(["hotel", "holiday-village", "campsite"]),
+    ...zImageReferences,
   })
   .strict();
 
@@ -178,6 +191,7 @@ const zWaterpark = z
   .object({
     name: z.string().min(1),
     website: zUrl,
+    ...zImageReferences,
   })
   .strict();
 
@@ -248,6 +262,7 @@ const zDestination = z
     operation: z.array(zOperation).max(20).optional(),
     notes: z.string().max(4000).optional(),
     sources: z.array(zSourceRef).max(50).optional(),
+    ...zImageReferences,
   })
   .strict();
 
@@ -260,6 +275,7 @@ const zDistrict = z
     website: zUrl,
     type: z.literal("entertainment-district"),
     destinationId: zEntityId,
+    ...zImageReferences,
   })
   .strict();
 
@@ -279,6 +295,7 @@ const zRestaurant = z
     name: z.string().min(1),
     website: zUrl.optional(),
     ...zRestaurantOrShopParent,
+    ...zImageReferences,
   })
   .strict()
   .refine(hasExactlyOneParent, "Exactly one of parkId or districtId is required");
@@ -291,6 +308,7 @@ const zShop = z
     name: z.string().min(1),
     website: zUrl.optional(),
     ...zRestaurantOrShopParent,
+    ...zImageReferences,
   })
   .strict()
   .refine(hasExactlyOneParent, "Exactly one of parkId or districtId is required");
@@ -332,8 +350,7 @@ const zPark = z
       .max(100)
       .optional(),
     administrativeRegionLevel1: zAdministrativeRegionLevel1.optional(),
-    images: z.array(zImageAsset).max(50).optional(),
-    primaryImageId: zEntityId.optional(),
+    ...zImageReferences,
     notes: z.string().max(6000).optional(),
     tags: zTagList,
     sources: z.array(zSourceRef).max(80).optional(),
@@ -342,10 +359,6 @@ const zPark = z
   .refine(
     (p) => !p.closedDate || p.closedDate >= (p.openedDate ?? "0000-00-00"),
     "closedDate must be >= openedDate",
-  )
-  .refine(
-    (p) => !p.primaryImageId || !!p.images?.some((image) => image.id === p.primaryImageId),
-    "primaryImageId must match an image id in images",
   );
 
 const zAttractionStatus = z.enum([
@@ -425,8 +438,7 @@ const zBaseAttraction = z
       .strict()
       .optional(),
     capacity: zCapacity.optional(),
-    images: z.array(zImageAsset).max(50).optional(),
-    primaryImageId: zEntityId.optional(),
+    ...zImageReferences,
     tags: zTagList,
     sources: z.array(zSourceRef).max(80).optional(),
   })
@@ -523,15 +535,12 @@ const zAttraction = z
     zBaseAttraction.extend({ type: z.literal("other") }),
   ])
   .refine(
-    (a) => !a.primaryImageId || !!a.images?.some((image) => image.id === a.primaryImageId),
-    "primaryImageId must match an image id in images",
-  )
-  .refine(
     (a) => !a.closedDate || !a.openedDate || a.closedDate >= a.openedDate,
     "closedDate must be >= openedDate",
   );
 
 export const organizationsSchema = zOrganization;
+export const imagesSchema = zImage;
 export const destinationsSchema = zDestination;
 export const districtsSchema = zDistrict;
 export const restaurantsSchema = zRestaurant;
@@ -543,6 +552,11 @@ export const taxonomySchema = zTaxonomyEntry;
 const organizations = defineCollection({
   type: "data",
   schema: organizationsSchema,
+});
+
+const images = defineCollection({
+  type: "data",
+  schema: imagesSchema,
 });
 
 const destinations = defineCollection({
@@ -582,6 +596,7 @@ const taxonomy = defineCollection({
 
 export const collections = {
   organizations,
+  images,
   destinations,
   districts,
   restaurants,
@@ -592,6 +607,7 @@ export const collections = {
 };
 
 export type Organization = z.infer<typeof organizationsSchema>;
+export type Image = z.infer<typeof imagesSchema>;
 export type Accommodation = z.infer<typeof zAccommodation>;
 export type Waterpark = z.infer<typeof zWaterpark>;
 export type Destination = z.infer<typeof destinationsSchema>;

@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry, type CollectionKey } from "astro:content";
 
 export type OrganizationEntry = CollectionEntry<"organizations">;
+export type ImageEntry = CollectionEntry<"images">;
 export type DestinationEntry = CollectionEntry<"destinations">;
 export type DistrictEntry = CollectionEntry<"districts">;
 export type RestaurantEntry = CollectionEntry<"restaurants">;
@@ -19,20 +20,31 @@ export async function getPublishedCollection<C extends CollectionKey>(collection
 }
 
 export async function getAllData() {
-  const [organizations, destinations, districts, restaurants, shops, parks, attractions, taxonomy] =
-    await Promise.all([
-      getPublishedCollection("organizations"),
-      getPublishedCollection("destinations"),
-      getPublishedCollection("districts"),
-      getPublishedCollection("restaurants"),
-      getPublishedCollection("shops"),
-      getPublishedCollection("parks"),
-      getPublishedCollection("attractions"),
-      getPublishedCollection("taxonomy"),
-    ]);
+  const [
+    organizations,
+    images,
+    destinations,
+    districts,
+    restaurants,
+    shops,
+    parks,
+    attractions,
+    taxonomy,
+  ] = await Promise.all([
+    getPublishedCollection("organizations"),
+    getPublishedCollection("images"),
+    getPublishedCollection("destinations"),
+    getPublishedCollection("districts"),
+    getPublishedCollection("restaurants"),
+    getPublishedCollection("shops"),
+    getPublishedCollection("parks"),
+    getPublishedCollection("attractions"),
+    getPublishedCollection("taxonomy"),
+  ]);
 
   return {
     organizations,
+    images,
     destinations,
     districts,
     restaurants,
@@ -41,6 +53,10 @@ export async function getAllData() {
     attractions,
     taxonomy,
   };
+}
+
+export function imagePathToPublicUrl(repositoryPath: string) {
+  return `/${repositoryPath.replace(/^public\//, "")}`;
 }
 
 export function byId<T extends { data: { id: string } }>(entries: T[]) {

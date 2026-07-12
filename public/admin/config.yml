@@ -17,6 +17,36 @@ slug:
   sanitize_replacement: "-"
 
 collections:
+  - name: images
+    label: Images
+    folder: src/content/images
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.id}}"
+    identifier_field: id
+    summary: "{{id}} — {{path}}"
+    fields:
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          required: false,
+          default: true,
+          hint: "Draft images are unavailable to public place pages until published.",
+        }
+      - { label: ID, name: id, widget: string }
+      - {
+          label: Repository Path,
+          name: path,
+          widget: string,
+          hint: "Path beneath public/, for example public/images/example.jpg",
+        }
+      - { label: Attribution, name: attribution, widget: string }
+      - { label: Attribution URL, name: attributionUrl, widget: string, required: false }
+      - { label: License Name, name: licenseName, widget: string, required: false }
+      - { label: License URL, name: licenseUrl, widget: string, required: false }
+
   - name: organizations
     label: Organizations
     folder: src/content/organizations
@@ -120,6 +150,12 @@ collections:
       - { label: Opened Date, name: openedDate, widget: string, required: false }
       - { label: Timezone, name: timezone, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
+      - label: Image IDs
+        name: imageIds
+        widget: list
+        required: false
+        field: { label: Image ID, name: value, widget: string }
+      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
       - label: Accommodations
         name: accommodations
         widget: list
@@ -131,6 +167,12 @@ collections:
             name: type
             widget: select
             options: [hotel, holiday-village, campsite]
+          - label: Image IDs
+            name: imageIds
+            widget: list
+            required: false
+            field: { label: Image ID, name: value, widget: string }
+          - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
       - label: Waterparks
         name: waterparks
         widget: list
@@ -138,6 +180,12 @@ collections:
         fields:
           - { label: Name, name: name, widget: string }
           - { label: Website, name: website, widget: string }
+          - label: Image IDs
+            name: imageIds
+            widget: list
+            required: false
+            field: { label: Image ID, name: value, widget: string }
+          - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
       - label: Ownership
         name: ownership
         widget: list
@@ -191,6 +239,12 @@ collections:
         options: [entertainment-district]
         default: entertainment-district
       - { label: Destination ID, name: destinationId, widget: string }
+      - label: Image IDs
+        name: imageIds
+        widget: list
+        required: false
+        field: { label: Image ID, name: value, widget: string }
+      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
 
   - name: restaurants
     label: Restaurants
@@ -232,6 +286,12 @@ collections:
           required: false,
           hint: "Set either District ID or Park ID, never both.",
         }
+      - label: Image IDs
+        name: imageIds
+        widget: list
+        required: false
+        field: { label: Image ID, name: value, widget: string }
+      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
 
   - name: shops
     label: Shops
@@ -273,6 +333,12 @@ collections:
           required: false,
           hint: "Set either District ID or Park ID, never both.",
         }
+      - label: Image IDs
+        name: imageIds
+        widget: list
+        required: false
+        field: { label: Image ID, name: value, widget: string }
+      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
 
   - name: parks
     label: Parks
@@ -358,24 +424,12 @@ collections:
           - { label: Effective From, name: effectiveFrom, widget: string, required: false }
           - { label: Effective To, name: effectiveTo, widget: string, required: false }
           - { label: Notes, name: notes, widget: text, required: false }
-      - label: Primary Image ID
-        name: primaryImageId
-        widget: string
-        required: false
-      - label: Images
-        name: images
+      - label: Image IDs
+        name: imageIds
         widget: list
         required: false
-        fields:
-          - { label: Image ID, name: id, widget: string }
-          - { label: Image URL, name: url, widget: string }
-          - {
-              label: Description,
-              name: description,
-              widget: string,
-              hint: "Used as title attribute.",
-            }
-          - { label: Attribution, name: attribution, widget: string }
+        field: { label: Image ID, name: value, widget: string }
+      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
 
@@ -431,24 +485,12 @@ collections:
         widget: select
         options: [operating, seasonal, sbno, removed, defunct, planned, underConstruction]
       - { label: Description, name: description, widget: text, required: false }
-      - label: Primary Image ID
-        name: primaryImageId
-        widget: string
-        required: false
-      - label: Images
-        name: images
+      - label: Image IDs
+        name: imageIds
         widget: list
         required: false
-        fields:
-          - { label: Image ID, name: id, widget: string }
-          - { label: Image URL, name: url, widget: string }
-          - {
-              label: Description,
-              name: description,
-              widget: string,
-              hint: "Used as title attribute.",
-            }
-          - { label: Attribution, name: attribution, widget: string }
+        field: { label: Image ID, name: value, widget: string }
+      - { label: Primary Image ID, name: primaryImageId, widget: string, required: false }
       - label: Coaster Details
         name: coaster
         required: false

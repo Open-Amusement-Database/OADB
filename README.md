@@ -7,6 +7,7 @@ OADB is an Astro site where all structured data is stored as versioned JSON file
 Content collections live in `src/content/*` and are validated by Zod in `src/content/config.ts`.
 
 - `organizations`: legal and operating entities
+- `images`: repository-hosted image metadata referenced by place entities
 - `destinations`: travel destinations that group parks and can embed accommodations and waterparks,
   classified as `shared-site` or `resort`
 - `districts`: admission-free entertainment districts linked to a destination
@@ -44,11 +45,11 @@ Key model rules:
    - create file in `src/content/attractions`
    - set `parkId` to a valid park `id`
    - if `type = rollerCoaster`, fill `coaster` details as available
-5. Images for parks/attractions:
-   - add `images` array entries with `id`, `url`, `description`, `attribution`
-   - set `primaryImageId` to one of the `images[].id`
-   - `description` is used as image `title` text in the UI
-   - `attribution` is shown below the image
+5. Images:
+   - add an image record under `src/content/images` with an `id`, a repository path beneath
+     `public/`, attribution, and optional attribution/license URLs and license name
+   - add its ID to a place's `imageIds` array
+   - optionally set `primaryImageId` to one of that entity's `imageIds`
 6. Run validation:
    - `pnpm validate:data`
 
