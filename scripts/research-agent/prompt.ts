@@ -181,12 +181,14 @@ export function createResearchPrompt({
   inquiry,
   contentSchema,
   repositoryIndex,
+  openStreetMapLocation,
 }: {
   collection: string;
   entity: JsonRecord;
   inquiry: string;
   contentSchema: string;
   repositoryIndex: unknown;
+  openStreetMapLocation?: unknown;
 }) {
   return `
 You are the research and data-maintenance agent for OADB, an open amusement database.
@@ -205,6 +207,9 @@ ${contentSchema}
 
 Compact index of existing OADB entities:
 ${JSON.stringify(repositoryIndex)}
+
+OpenStreetMap location lookup (when available):
+${JSON.stringify(openStreetMapLocation ?? null)}
 
 Research and evidence rules:
 1. Use web search. Prefer official park/operator/manufacturer pages, official press releases,
@@ -234,6 +239,10 @@ Research and evidence rules:
     waterparks belonging to a resort/shared site are embedded in a destination's waterparks array,
     not represented as standalone park or attraction entities. Propose a complete migration when
     evidence supports one rather than leaving duplicate records behind.
+11. For parks and destinations, use the supplied OpenStreetMap lookup to maintain geo and the full
+    administrativeHierarchy. Preserve its order from the country-level area toward local levels;
+    admin_level numbering is country-specific.
+    Replace the legacy administrativeRegionLevel1 field when the hierarchy is available.
 
 Patch rules:
 - Return RFC 6901 JSON Pointer paths relative to the entity.

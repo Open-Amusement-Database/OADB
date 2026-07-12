@@ -286,6 +286,25 @@ function collectReferenceErrors(entries: Entry[]) {
     if (park.data.wikidataId && !/^Q\d+$/.test(String(park.data.wikidataId))) {
       errors.push(`[parks] ${park.file} has invalid wikidataId '${park.data.wikidataId}'`);
     }
+    const administrativeHierarchy = park.data.administrativeHierarchy as JsonRecord[] | undefined;
+    if (administrativeHierarchy) {
+      let previousAdminLevel = 0;
+      for (const area of administrativeHierarchy) {
+        const adminLevel = Number(area.adminLevel);
+        if (
+          !Number.isInteger(adminLevel) ||
+          adminLevel < 2 ||
+          adminLevel > 12 ||
+          adminLevel <= previousAdminLevel
+        ) {
+          errors.push(
+            `[parks] ${park.file} administrativeHierarchy must use increasing, unique OSM admin levels from 2 to 12`,
+          );
+          break;
+        }
+        previousAdminLevel = adminLevel;
+      }
+    }
     const adminRegionLevel1 = park.data.administrativeRegionLevel1 as JsonRecord | undefined;
     if (adminRegionLevel1) {
       if (typeof adminRegionLevel1.name !== "string" || adminRegionLevel1.name.trim() === "") {

@@ -44,7 +44,8 @@ Key model rules:
 3. For a new park:
    - create file in `src/content/parks`
    - set required `address` and `status`
-   - optionally set `administrativeRegionLevel1` (`name`, optional `wikidataId`) for state/province-level grouping
+   - optionally set `geo` and `administrativeHierarchy`; hierarchy entries use country-specific OSM
+     `admin_level` values and are ordered from the country-level area toward the most local boundary
    - optionally set `destinationId` to the parent destination
    - add `ownership` / `operation` records if known
 4. For a new attraction:
@@ -92,7 +93,13 @@ The agent uses the Responses API with `gpt-5.6-terra` and its built-in web searc
 policy prioritizes official and primary sources, requires citations for each proposed change, and
 requires an explicit terms/robots assessment before an online database can be used as a source.
 Databases such as RCDB are treated as discovery leads by default, not systematically extracted.
-Wikidata is explicitly allowed because its structured data is published under CC0.
+Wikidata is explicitly allowed because its structured data is published under CC0. OpenStreetMap
+location data is allowed under ODbL with attribution.
+
+For parks and destinations, the research command performs one cached, rate-limited Nominatim lookup
+before calling OpenAI. It proposes the coordinates of the matching OSM feature and its complete
+country-specific administrative hierarchy alongside the other researched changes. Cached responses
+live under `.oadb-agent/`.
 
 Each API response is bounded to 20 built-in tool calls and 20,000 generated tokens. Combined with
 the model context limit and current published OpenAI pricing, the theoretical maximum is below the
@@ -183,12 +190,19 @@ Optional flags:
 - `--attraction-concurrency=4`
 - `--skip-attractions`
 - `--countries=DE,US` (ISO alpha-2 codes or Wikidata QIDs; useful for targeted retries)
-- `--skip-administrative-regions` (reduces per-entity queries during large repair runs)
+- `--skip-administrative-regions` (skips OpenStreetMap location enrichment)
+- `--nominatim-url=https://nominatim.example.com` (use a self-hosted or provider endpoint)
+- `--nominatim-delay-ms=15000` (minimum delay between uncached requests)
 
 Notes:
 
 - parks/destinations are now queried by country partitions to reduce large global-query timeouts.
-- parks also run a dedicated per-park query to infer `administrativeRegionLevel1` from Wikidata administrative hierarchy.
+- parks and destinations use cached Nominatim lookups for OSM feature coordinates and the full
+  country-specific administrative hierarchy.
+- the default public Nominatim endpoint is deliberately single-threaded and limited to one uncached
+  request every 15 seconds for bulk imports. Keep the cache, follow the
+  [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/), and use a
+  self-hosted or suitable provider endpoint for recurring or larger imports.
 - attractions are fetched per park with bounded concurrency.
 - if a park/attraction/region has no English/default label, the importer performs a fallback query and uses an available label from any language.
 - imported Wikidata IDs/files are no longer prefixed with `wd-`.

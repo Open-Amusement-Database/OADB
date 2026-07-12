@@ -207,6 +207,22 @@ const zGeo = z
   .strict();
 
 const zTagList = z.array(z.string().min(1)).max(50).optional();
+const zAdministrativeHierarchy = z
+  .array(
+    z
+      .object({
+        adminLevel: z.number().int().min(2).max(12),
+        name: z.string().min(1).max(200),
+      })
+      .strict(),
+  )
+  .max(20)
+  .refine(
+    (areas) =>
+      areas.every((area, index) => index === 0 || area.adminLevel > areas[index - 1]!.adminLevel),
+    "Administrative areas must be ordered by increasing, unique OSM admin_level",
+  );
+// Kept temporarily so existing imported records remain readable until OSM enrichment replaces it.
 const zAdministrativeRegionLevel1 = z
   .object({
     name: z.string().min(1).max(200),
@@ -381,6 +397,7 @@ const zDestination = z
     kind: z.enum(["shared-site", "resort"]),
     address: zAddress.optional(),
     geo: zGeo.optional(),
+    administrativeHierarchy: zAdministrativeHierarchy.optional(),
     timezone: z.string().min(1).optional(),
     website: zUrl.optional(),
     socials: zSocialAccounts.optional(),
@@ -481,6 +498,7 @@ const zPark = z
       )
       .max(100)
       .optional(),
+    administrativeHierarchy: zAdministrativeHierarchy.optional(),
     administrativeRegionLevel1: zAdministrativeRegionLevel1.optional(),
     ...zImageReferences,
     notes: z.string().max(6000).optional(),

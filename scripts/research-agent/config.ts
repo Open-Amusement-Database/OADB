@@ -15,6 +15,8 @@ export const PRICING_USD = {
 
 export const DEFAULT_ALLOWED_DATABASES = {
   "wikidata.org": "Wikidata structured data is dedicated to the public domain under CC0.",
+  "openstreetmap.org":
+    "OpenStreetMap data may be used under ODbL with attribution; OADB location lookups are cached and rate-limited.",
 } as const;
 
 // The API enforces both limits. Even if every remaining context token is billed as uncached input,

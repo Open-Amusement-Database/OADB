@@ -357,6 +357,47 @@ collections:
         name: kind
         widget: select
         options: [shared-site, resort]
+      - &addressField
+        label: Address
+        name: address
+        widget: object
+        required: false
+        fields:
+          - {
+              label: Country Code,
+              name: countryCode,
+              widget: string,
+              pattern: ["^[A-Z]{2}$", "Use ISO alpha-2"],
+            }
+          - { label: Street Address, name: streetAddress, widget: string, required: false }
+          - { label: Locality, name: locality, widget: string, required: false }
+          - { label: Region, name: region, widget: string, required: false }
+          - { label: Postal Code, name: postalCode, widget: string, required: false }
+          - { label: Full, name: full, widget: string, required: false }
+      - &geoField
+        label: Coordinates
+        name: geo
+        widget: object
+        required: false
+        fields:
+          - { label: Latitude, name: lat, widget: number, value_type: float }
+          - { label: Longitude, name: lng, widget: number, value_type: float }
+      - &administrativeHierarchyField
+        label: Administrative Hierarchy
+        name: administrativeHierarchy
+        widget: list
+        required: false
+        hint: "Ordered from the country-level area to the most local OSM administrative boundary."
+        fields:
+          - {
+              label: OSM Admin Level,
+              name: adminLevel,
+              widget: number,
+              value_type: int,
+              min: 2,
+              max: 12,
+            }
+          - { label: Name, name: name, widget: string }
       - { label: Timezone, name: timezone, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
       - label: Image IDs
@@ -685,34 +726,10 @@ collections:
         name: status
         widget: select
         options: [operating, seasonal, closed, defunct, planned]
-      - label: Address
-        name: address
-        widget: object
-        fields:
-          - {
-              label: Country Code,
-              name: countryCode,
-              widget: string,
-              pattern: ["^[A-Z]{2}$", "Use ISO alpha-2"],
-            }
-          - { label: Street Address, name: streetAddress, widget: string, required: false }
-          - { label: Locality, name: locality, widget: string, required: false }
-          - { label: Region, name: region, widget: string, required: false }
-          - { label: Postal Code, name: postalCode, widget: string, required: false }
-          - { label: Full, name: full, widget: string, required: false }
-      - label: Administrative Region Level 1
-        name: administrativeRegionLevel1
-        widget: object
-        required: false
-        fields:
-          - { label: Name, name: name, widget: string }
-          - {
-              label: Wikidata ID,
-              name: wikidataId,
-              widget: string,
-              required: false,
-              pattern: ["^Q\\d+$", "Use Q123 format"],
-            }
+      - <<: *addressField
+        required: true
+      - *geoField
+      - *administrativeHierarchyField
       - label: Ownership
         name: ownership
         widget: list

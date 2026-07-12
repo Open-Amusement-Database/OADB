@@ -1,6 +1,11 @@
 import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import {
+  createOpenStreetMapLocationClient,
+  type OpenStreetMapLocation,
+} from "./location/openstreetmap";
+
 const CONTENT_ROOT = path.join(process.cwd(), "src/content");
 const REPORT_PATH = path.join(process.cwd(), "reports", "wikidata-ingest-report.json");
 const WIKIDATA_SPARQL_ENDPOINT = "https://query.wikidata.org/sparql";
@@ -22,6 +27,8 @@ type ParsedArgs = {
   attractionConcurrency: number;
   countries?: string[];
   skipAdministrativeRegions: boolean;
+  nominatimUrl?: string;
+  nominatimDelayMs: number;
 };
 
 type SparqlBindingValue = { type: string; value: string };
@@ -42,6 +49,10 @@ type EntityDetails = {
   countryQid?: string;
   localityLabel?: string;
   localityQid?: string;
+  geo?: {
+    lat: number;
+    lng: number;
+  };
 };
 type CountryRow = { qid: string; countryCode?: string; label?: string };
 type EntityClassRow = { qid: string; entityType: ParkOrDestinationType };
@@ -59,8 +70,6 @@ type CollectionState = {
   byId: Map<string, CollectionRecord>;
   byWikidataId: Map<string, CollectionRecord>;
 };
-type AdministrativeRegionLevel1 = { name: string; wikidataId?: string };
-
 const taxonomyRecords = [
   {
     id: "roller-coaster",
@@ -100,6 +109,7 @@ function parseArgs(argv: string[]): ParsedArgs {
     detailBatchSize: 40,
     attractionConcurrency: 4,
     skipAdministrativeRegions: false,
+    nominatimDelayMs: 15_000,
   };
 
   for (const arg of argv) {
@@ -122,6 +132,10 @@ function parseArgs(argv: string[]): ParsedArgs {
         .filter(Boolean);
     } else if (arg === "--skip-administrative-regions") {
       args.skipAdministrativeRegions = true;
+    } else if (arg.startsWith("--nominatim-url=")) {
+      args.nominatimUrl = arg.slice("--nominatim-url=".length);
+    } else if (arg.startsWith("--nominatim-delay-ms=")) {
+      args.nominatimDelayMs = Math.max(0, Number(arg.split("=")[1] ?? "15000"));
     }
   }
 
@@ -268,7 +282,7 @@ PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX schema: <http://schema.org/>
 
-SELECT DISTINCT ?entity ?qid ?label ?description ?countryCode ?countryQid ?localityLabel ?localityQid WHERE {
+SELECT DISTINCT ?entity ?qid ?label ?description ?countryCode ?countryQid ?localityLabel ?localityQid ?coordinates WHERE {
   VALUES ?entity { ${values} }
   BIND(STRAFTER(STR(?entity), "http://www.wikidata.org/entity/") AS ?qid)
 
@@ -291,6 +305,7 @@ SELECT DISTINCT ?entity ?qid ?label ?description ?countryCode ?countryQid ?local
     ?locality rdfs:label ?localityLabel .
     FILTER(LANG(?localityLabel) = "en")
   }
+  OPTIONAL { ?entity wdt:P625 ?coordinates . }
 }
 `;
 }
@@ -307,35 +322,6 @@ SELECT ?qid (SAMPLE(?label) AS ?anyLabel) WHERE {
   ?entity rdfs:label ?label .
 }
 GROUP BY ?qid
-`;
-}
-
-function administrativeRegionLevel1QueryForEntity(entityQid: string, countryQid?: string) {
-  const countryFilter = countryQid
-    ? `
-  OPTIONAL { ?region wdt:P17 ?regionCountry . }
-  FILTER(!BOUND(?regionCountry) || ?regionCountry = wd:${countryQid})
-`
-    : "";
-
-  return `
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?regionQid ?regionLabel WHERE {
-  VALUES ?entity { wd:${entityQid} }
-  ?entity wdt:P131* ?region .
-  ?region wdt:P31/wdt:P279* wd:Q10864048 .
-  BIND(STRAFTER(STR(?region), "http://www.wikidata.org/entity/") AS ?regionQid)
-  OPTIONAL {
-    ?region rdfs:label ?regionLabel .
-    FILTER(LANG(?regionLabel) = "en")
-  }
-  ${countryFilter}
-}
-ORDER BY ?regionQid
-LIMIT 1
 `;
 }
 
@@ -467,6 +453,23 @@ async function upsertCollectionRecord(
     (incomingSlug ? state.byFileStem.get(incomingSlug) : undefined);
 
   const mergedData = deepMerge(existingRecord?.data ?? {}, incomingData) as JsonRecord;
+  if (Array.isArray(incomingData.sources) && Array.isArray(existingRecord?.data.sources)) {
+    const sources = [...existingRecord.data.sources, ...incomingData.sources];
+    mergedData.sources = sources.filter(
+      (source, index) =>
+        index ===
+        sources.findIndex(
+          (candidate) =>
+            isPlainObject(source) &&
+            isPlainObject(candidate) &&
+            source.name === candidate.name &&
+            source.url === candidate.url,
+        ),
+    );
+  }
+  if (Array.isArray(incomingData.administrativeHierarchy)) {
+    delete mergedData.administrativeRegionLevel1;
+  }
 
   // Imports are drafts by default, but a curator's explicit publish decision wins on reruns.
   if (typeof existingRecord?.data.draft === "boolean") {
@@ -511,6 +514,17 @@ async function upsertCollectionRecord(
   };
 }
 
+function parseWikidataCoordinates(value: string | undefined) {
+  const match = value ? /^Point\((-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)\)$/.exec(value) : undefined;
+  if (!match) {
+    return undefined;
+  }
+  return {
+    lat: Number(match[2]),
+    lng: Number(match[1]),
+  };
+}
+
 async function fetchEntityDetailsInBatches(
   qids: string[],
   detailBatchSize: number,
@@ -537,6 +551,7 @@ async function fetchEntityDetailsInBatches(
           countryQid: row.countryQid?.value,
           localityLabel: row.localityLabel?.value,
           localityQid: row.localityQid?.value,
+          geo: parseWikidataCoordinates(row.coordinates?.value),
         });
       }
       console.log(
@@ -587,50 +602,6 @@ async function fetchAnyLanguageLabelsForQids(
   return labels;
 }
 
-async function fetchAdministrativeRegionLevel1ForEntity(
-  entityQid: string,
-  countryQid: string | undefined,
-  failures: IngestFailure[],
-  labelCache: LabelMap,
-): Promise<AdministrativeRegionLevel1 | undefined> {
-  try {
-    const rows = await runSparqlQuery(
-      administrativeRegionLevel1QueryForEntity(entityQid, countryQid),
-    );
-    const first = rows[0];
-    if (!first) {
-      return undefined;
-    }
-    const regionQid = first.regionQid?.value;
-    if (!regionQid || !/^Q\d+$/.test(regionQid)) {
-      return undefined;
-    }
-    let regionLabel = first.regionLabel?.value;
-    if (!regionLabel) {
-      regionLabel = labelCache.get(regionQid);
-      if (!regionLabel) {
-        const fallbackLabels = await fetchAnyLanguageLabelsForQids([regionQid], failures, "park");
-        regionLabel = fallbackLabels.get(regionQid);
-        if (regionLabel) {
-          labelCache.set(regionQid, regionLabel);
-        }
-      }
-    }
-    return {
-      name: regionLabel ?? regionQid,
-      wikidataId: regionQid,
-    };
-  } catch (error) {
-    failures.push({
-      entityType: "park",
-      qid: entityQid,
-      reason: `administrative region query failed: ${getErrorReason(error)}`,
-      source: "query",
-    });
-    return undefined;
-  }
-}
-
 async function run() {
   const args = parseArgs(process.argv.slice(2));
   const failures: IngestFailure[] = [];
@@ -639,8 +610,12 @@ async function run() {
   const seenAttractionQids = new Set<string>();
   const parkQids: string[] = [];
   const parentQidToEntityId = new Map<string, string>();
-  const administrativeRegionCache = new Map<string, AdministrativeRegionLevel1 | undefined>();
+  const openStreetMapLocationCache = new Map<string, OpenStreetMapLocation | undefined>();
   const labelCache: LabelMap = new Map();
+  const openStreetMapClient = createOpenStreetMapLocationClient({
+    baseUrl: args.nominatimUrl,
+    minimumDelayMs: args.nominatimDelayMs,
+  });
 
   const parkState = await loadCollectionState("parks");
   const destinationState = await loadCollectionState("destinations");
@@ -804,21 +779,50 @@ async function run() {
         const localityLabel = details?.localityLabel ?? "Unknown";
 
         try {
-          if (row.entityType === "park") {
-            let administrativeRegionLevel1: AdministrativeRegionLevel1 | undefined;
-            if (args.skipAdministrativeRegions) {
-              administrativeRegionLevel1 = undefined;
-            } else if (administrativeRegionCache.has(row.qid)) {
-              administrativeRegionLevel1 = administrativeRegionCache.get(row.qid);
+          let openStreetMapLocation: OpenStreetMapLocation | undefined;
+          if (!args.skipAdministrativeRegions) {
+            if (openStreetMapLocationCache.has(row.qid)) {
+              openStreetMapLocation = openStreetMapLocationCache.get(row.qid);
             } else {
-              administrativeRegionLevel1 = await fetchAdministrativeRegionLevel1ForEntity(
-                row.qid,
-                details?.countryQid,
-                failures,
-                labelCache,
-              );
-              administrativeRegionCache.set(row.qid, administrativeRegionLevel1);
+              try {
+                openStreetMapLocation = await openStreetMapClient.findLocation({
+                  name: label,
+                  address: {
+                    locality: details?.localityLabel,
+                    countryCode,
+                  },
+                  geo: details?.geo,
+                });
+                openStreetMapLocationCache.set(row.qid, openStreetMapLocation);
+              } catch (error) {
+                failures.push({
+                  entityType: row.entityType,
+                  qid: row.qid,
+                  label,
+                  reason: `OpenStreetMap location lookup failed: ${getErrorReason(error)}`,
+                  source: "query",
+                });
+              }
             }
+          }
+          const locationData = openStreetMapLocation
+            ? {
+                ...(openStreetMapLocation.geoSource === "openstreetmap"
+                  ? { geo: openStreetMapLocation.geo }
+                  : {}),
+                administrativeHierarchy: openStreetMapLocation.administrativeHierarchy,
+                sources: [
+                  {
+                    name: "OpenStreetMap contributors",
+                    url: openStreetMapLocation.sourceUrl,
+                    description:
+                      "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL.",
+                  },
+                ],
+              }
+            : {};
+
+          if (row.entityType === "park") {
             parkQids.push(row.qid);
             const upsertedPark = await upsertCollectionRecord(parkState, {
               draft: true,
@@ -831,7 +835,7 @@ async function run() {
                 locality: localityLabel,
                 countryCode,
               },
-              administrativeRegionLevel1,
+              ...locationData,
               notes: details?.description,
             });
             parentQidToEntityId.set(row.qid, upsertedPark.id);
@@ -848,6 +852,7 @@ async function run() {
                 locality: localityLabel,
                 countryCode,
               },
+              ...locationData,
               notes: details?.description,
             });
             parentQidToEntityId.set(row.qid, upsertedDestination.id);

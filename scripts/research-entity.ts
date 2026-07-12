@@ -10,6 +10,11 @@ import type {
 } from "openai/resources/responses/responses";
 
 import {
+  createOpenStreetMapLocationClient,
+  type LocationLookupInput,
+  type OpenStreetMapLocation,
+} from "./location/openstreetmap";
+import {
   MAX_OUTPUT_TOKENS,
   MAX_THEORETICAL_COST_USD,
   MAX_TOOL_CALLS,
@@ -39,6 +44,88 @@ type WebSearchOutput = {
   type: string;
   action?: { sources?: { url?: string }[] };
 };
+
+function getLocationLookupInput(entity: Record<string, unknown>): LocationLookupInput | undefined {
+  if (typeof entity.name !== "string") {
+    return undefined;
+  }
+  const address =
+    entity.address && typeof entity.address === "object"
+      ? (entity.address as LocationLookupInput["address"])
+      : undefined;
+  const geo =
+    entity.geo &&
+    typeof entity.geo === "object" &&
+    typeof (entity.geo as { lat?: unknown }).lat === "number" &&
+    typeof (entity.geo as { lng?: unknown }).lng === "number"
+      ? (entity.geo as LocationLookupInput["geo"])
+      : undefined;
+
+  return { name: entity.name, address, geo };
+}
+
+function addOpenStreetMapLocationChanges(
+  result: ResearchResult,
+  entity: Record<string, unknown>,
+  location: OpenStreetMapLocation | undefined,
+) {
+  if (!location) {
+    return;
+  }
+
+  const addChange = (path: string, value: unknown, reason: string) => {
+    if (result.changes.some((change) => change.path === path)) {
+      return;
+    }
+    const propertyName = path.slice(1);
+    if (JSON.stringify(entity[propertyName]) === JSON.stringify(value)) {
+      return;
+    }
+    result.changes.push({
+      operation: Object.hasOwn(entity, propertyName) ? "replace" : "add",
+      path,
+      valueJson: JSON.stringify(value),
+      reason,
+      sourceUrls: [location.sourceUrl],
+    });
+  };
+
+  if (location.geoSource === "openstreetmap") {
+    addChange("/geo", location.geo, "Use the OpenStreetMap feature coordinates.");
+  }
+  if (location.administrativeHierarchy.length > 0) {
+    addChange(
+      "/administrativeHierarchy",
+      location.administrativeHierarchy,
+      "Store the complete country-specific OSM administrative hierarchy.",
+    );
+  }
+  if (
+    Object.hasOwn(entity, "administrativeRegionLevel1") &&
+    !result.changes.some(({ path }) => path === "/administrativeRegionLevel1")
+  ) {
+    result.changes.push({
+      operation: "remove",
+      path: "/administrativeRegionLevel1",
+      valueJson: null,
+      reason: "Replace the legacy fixed administrative level with the full OSM hierarchy.",
+      sourceUrls: [location.sourceUrl],
+    });
+  }
+
+  if (
+    result.changes.some(({ sourceUrls }) => sourceUrls.includes(location.sourceUrl)) &&
+    !result.sources.some(({ url }) => normalizeUrl(url) === normalizeUrl(location.sourceUrl))
+  ) {
+    result.sources.push({
+      name: "OpenStreetMap contributors",
+      url: location.sourceUrl,
+      description:
+        "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL.",
+      category: "database",
+    });
+  }
+}
 
 const normalizeUrl = (value: string) => {
   const url = new URL(value);
@@ -302,10 +389,23 @@ async function run() {
       default: "Research this entity and propose well-sourced improvements to its OADB data.",
     }));
 
-  const [apiKey, contentSchema, repositoryIndex] = await Promise.all([
+  const locationInput =
+    entity.collection === "parks" || entity.collection === "destinations"
+      ? getLocationLookupInput(entity.data)
+      : undefined;
+  const openStreetMapLocationPromise = locationInput
+    ? createOpenStreetMapLocationClient()
+        .findLocation(locationInput)
+        .catch((error: unknown) => {
+          console.warn(`OpenStreetMap location lookup skipped: ${String(error)}`);
+          return undefined;
+        })
+    : Promise.resolve(undefined);
+  const [apiKey, contentSchema, repositoryIndex, openStreetMapLocation] = await Promise.all([
     getOpenAIApiKey(),
     readFile(new URL("../src/content/config.ts", import.meta.url), "utf8"),
     getEntityIndex(),
+    openStreetMapLocationPromise,
   ]);
   const client = new OpenAI({ apiKey });
   const prompt = createResearchPrompt({
@@ -314,6 +414,7 @@ async function run() {
     inquiry,
     contentSchema,
     repositoryIndex,
+    openStreetMapLocation,
   });
 
   console.log(`\nResearching ${entity.relativePath} with ${MODEL}...`);
@@ -356,6 +457,10 @@ async function run() {
 
   const result = JSON.parse(response.output_text) as ResearchResult;
   const consultedUrls = getConsultedUrls(response.output as WebSearchOutput[]);
+  addOpenStreetMapLocationChanges(result, entity.data, openStreetMapLocation);
+  if (openStreetMapLocation) {
+    consultedUrls.add(normalizeUrl(openStreetMapLocation.sourceUrl));
+  }
   const approvedSources = validateEvidence(result, consultedUrls);
   const targetSourceUrls = result.changes.flatMap(({ sourceUrls }) => sourceUrls);
   const updatedEntity = result.changes.length
