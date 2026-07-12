@@ -12,13 +12,17 @@
     "format": "prettier --write .",
     "check": "astro check && pnpm validate:data",
     "validate:data": "tsx scripts/validate-data.ts",
+    "research": "tsx scripts/research-entity.ts",
+    "research:costs": "tsx scripts/research-costs.ts",
     "init:wikidata": "tsx scripts/init-from-wikidata.ts",
     "draft:wikidata": "tsx scripts/set-import-drafts.ts",
     "cms:proxy": "decap-server"
   },
   "dependencies": {
+    "@inquirer/prompts": "^8.5.2",
     "@sveltia/cms": "^0.170.6",
     "astro": "^5.17.1",
+    "openai": "^6.46.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "world-countries": "^5.1.0",

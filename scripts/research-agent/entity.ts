@@ -1,0 +1,212 @@
+import { select } from "@inquirer/prompts";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+
+export const COLLECTIONS = [
+  "organizations",
+  "images",
+  "destinations",
+  "districts",
+  "restaurants",
+  "shops",
+  "parks",
+  "attractions",
+  "taxonomy",
+] as const;
+
+type CollectionName = (typeof COLLECTIONS)[number];
+export type JsonRecord = Record<string, unknown>;
+
+export interface EntityDocument {
+  collection: CollectionName;
+  filePath: string;
+  relativePath: string;
+  data: JsonRecord;
+}
+
+export interface ProposedChange {
+  operation: "add" | "replace" | "remove";
+  path: string;
+  valueJson: string | null;
+  reason: string;
+  sourceUrls: string[];
+}
+
+export interface ResearchSource {
+  name: string;
+  url: string;
+  description: string | null;
+  category: "official" | "government" | "primary" | "news" | "database" | "other";
+}
+
+async function loadEntities() {
+  const contentRoot = path.join(process.cwd(), "src", "content");
+  const entities: EntityDocument[] = [];
+
+  for (const collection of COLLECTIONS) {
+    const collectionPath = path.join(contentRoot, collection);
+    let files: string[];
+
+    try {
+      files = await readdir(collectionPath);
+    } catch {
+      continue;
+    }
+
+    for (const file of files.filter((name) => name.endsWith(".json"))) {
+      const filePath = path.join(collectionPath, file);
+      const data = JSON.parse(await readFile(filePath, "utf8")) as JsonRecord;
+
+      entities.push({
+        collection,
+        filePath,
+        relativePath: path.relative(process.cwd(), filePath),
+        data,
+      });
+    }
+  }
+
+  return entities;
+}
+
+const normalize = (value: unknown) =>
+  typeof value === "string" ? value.toLowerCase().replace(/\.json$/, "").trim() : "";
+
+export async function resolveEntity(target: string) {
+  const normalizedTarget = normalize(target).replace(/^src\/content\//, "");
+  const entities = await loadEntities();
+  const exactMatches = entities.filter(({ collection, relativePath, data }) => {
+    const relativeEntityPath = relativePath
+      .replace(/^src\/content\//, "")
+      .replace(/\.json$/, "")
+      .toLowerCase();
+    const fileName = path.basename(relativePath, ".json").toLowerCase();
+
+    return [
+      relativeEntityPath,
+      `${collection}/${fileName}`,
+      fileName,
+      normalize(data.id),
+      normalize(data.slug),
+      normalize(data.name),
+    ].includes(normalizedTarget);
+  });
+
+  if (exactMatches.length === 1) return exactMatches[0];
+
+  const candidates =
+    exactMatches.length > 1
+      ? exactMatches
+      : entities.filter(({ collection, relativePath, data }) =>
+          [
+            collection,
+            relativePath,
+            String(data.id ?? ""),
+            String(data.slug ?? ""),
+            String(data.name ?? ""),
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(normalizedTarget),
+        );
+
+  if (!candidates.length) {
+    throw new Error(`No entity matched "${target}".`);
+  }
+
+  return select({
+    message: "Select an entity:",
+    pageSize: 15,
+    choices: candidates.slice(0, 100).map((entity) => ({
+      name: `${String(entity.data.name ?? entity.data.slug ?? entity.data.id)} (${entity.collection})`,
+      value: entity,
+      description: entity.relativePath,
+    })),
+  });
+}
+
+const decodePointerSegment = (segment: string) => segment.replaceAll("~1", "/").replaceAll("~0", "~");
+
+function getPatchLocation(document: unknown, pointer: string) {
+  if (!pointer.startsWith("/") || pointer === "/") {
+    throw new Error(`Invalid JSON Pointer "${pointer}".`);
+  }
+
+  const segments = pointer.slice(1).split("/").map(decodePointerSegment);
+  const key = segments.pop() as string;
+  let parent = document as JsonRecord | unknown[];
+
+  for (const segment of segments) {
+    const next = Array.isArray(parent) ? parent[Number(segment)] : parent[segment];
+
+    if (!next || typeof next !== "object") {
+      throw new Error(`Patch path "${pointer}" does not exist.`);
+    }
+    parent = next as JsonRecord | unknown[];
+  }
+
+  return { parent, key };
+}
+
+export function applyChanges(entity: JsonRecord, changes: ProposedChange[]) {
+  const updated = structuredClone(entity);
+
+  for (const change of changes) {
+    if (change.path === "/id" || change.path.startsWith("/id/")) {
+      throw new Error("The agent cannot change immutable entity IDs.");
+    }
+    if (change.path === "/sources" || change.path.startsWith("/sources/")) {
+      throw new Error("The agent must return sources separately instead of patching them.");
+    }
+
+    const { parent, key } = getPatchLocation(updated, change.path);
+    const value = change.valueJson === null ? undefined : JSON.parse(change.valueJson);
+
+    if (Array.isArray(parent)) {
+      const index = key === "-" ? parent.length : Number(key);
+
+      if (!Number.isInteger(index) || index < 0 || index > parent.length) {
+        throw new Error(`Invalid array index in patch path "${change.path}".`);
+      }
+      if (change.operation === "remove") {
+        if (index >= parent.length) throw new Error(`Patch path "${change.path}" does not exist.`);
+        parent.splice(index, 1);
+      } else if (change.operation === "add") {
+        parent.splice(index, 0, value);
+      } else {
+        if (index >= parent.length) throw new Error(`Patch path "${change.path}" does not exist.`);
+        parent[index] = value;
+      }
+    } else if (change.operation === "remove") {
+      if (!(key in parent)) throw new Error(`Patch path "${change.path}" does not exist.`);
+      delete parent[key];
+    } else {
+      if (change.operation === "replace" && !(key in parent)) {
+        throw new Error(`Patch path "${change.path}" does not exist.`);
+      }
+      parent[key] = value;
+    }
+  }
+
+  return updated;
+}
+
+export function mergeSources(entity: JsonRecord, sources: ResearchSource[]) {
+  const existingSources = Array.isArray(entity.sources)
+    ? (entity.sources as { name?: string; url?: string }[])
+    : [];
+  const existingKeys = new Set(
+    existingSources.map(({ name, url }) => normalize(url) || normalize(name)).filter(Boolean),
+  );
+  const newSources = sources
+    .filter(({ name, url }) => !existingKeys.has(normalize(url) || normalize(name)))
+    .map(({ name, url, description }) => ({
+      name,
+      url,
+      ...(description ? { description } : {}),
+    }));
+
+  entity.sources = [...existingSources, ...newSources];
+
+  return entity;
+}

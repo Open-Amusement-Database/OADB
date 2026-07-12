@@ -63,6 +63,35 @@ Key model rules:
 - Start site: `pnpm dev`
 - Run checks: `pnpm check`
 
+## Research agent
+
+Use the GPT-5.6 Terra research agent to investigate one entity and propose sourced updates:
+
+```sh
+pnpm research -- parks/efteling "Find official opening and ownership history"
+```
+
+The entity argument accepts a collection/file stem, ID, slug, or exact name. Omit the inquiry to be
+prompted interactively. The agent shows its proposed JSON Pointer changes and sources, then asks
+before writing. Pass `--yes` only when running it in a controlled non-interactive environment.
+Generated changes are kept only when `pnpm check` passes.
+
+On first use, the CLI prompts for an OpenAI API key using a masked input and stores it with
+user-only permissions at `~/.config/oadb/openai-api-key` (or under `$XDG_CONFIG_HOME`). Set
+`OPENAI_API_KEY` to avoid storing a key. The key is never written into this repository.
+
+The agent uses the Responses API with `gpt-5.6-terra` and its built-in web search. Its research
+policy prioritizes official and primary sources, requires citations for each proposed change, and
+requires an explicit terms/robots assessment before an online database can be used as a source.
+Databases such as RCDB are treated as discovery leads by default, not systematically extracted.
+
+Each API response is bounded to 20 built-in tool calls and 20,000 generated tokens. Combined with
+the model context limit and current published OpenAI pricing, the theoretical maximum is below the
+hard $5 per-inquiry limit. Actual token/tool usage and estimated cost are appended to
+`.oadb-agent/costs.jsonl`, which is ignored by Git. Pricing constants and the calculated upper bound
+live in `scripts/research-agent/config.ts`. Run `pnpm research:costs` to print cumulative estimated
+spend and the ten most recent inquiries.
+
 ## CMS (`/admin`)
 
 Sveltia CMS (Decap-compatible) lives at `/admin`.

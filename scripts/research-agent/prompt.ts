@@ -1,0 +1,139 @@
+import type { JsonRecord } from "./entity";
+
+export interface ComplianceCheck {
+  domain: string;
+  robotsUrl: string | null;
+  termsUrl: string | null;
+  decision: "allowed" | "discoveryOnly" | "avoid";
+  notes: string;
+}
+
+export interface ResearchResult {
+  summary: string;
+  changes: {
+    operation: "add" | "replace" | "remove";
+    path: string;
+    valueJson: string | null;
+    reason: string;
+    sourceUrls: string[];
+  }[];
+  sources: {
+    name: string;
+    url: string;
+    description: string | null;
+    category: "official" | "government" | "primary" | "news" | "database" | "other";
+  }[];
+  complianceChecks: ComplianceCheck[];
+  limitations: string[];
+}
+
+export const RESEARCH_RESULT_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["summary", "changes", "sources", "complianceChecks", "limitations"],
+  properties: {
+    summary: { type: "string" },
+    changes: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["operation", "path", "valueJson", "reason", "sourceUrls"],
+        properties: {
+          operation: { type: "string", enum: ["add", "replace", "remove"] },
+          path: { type: "string" },
+          valueJson: { type: ["string", "null"] },
+          reason: { type: "string" },
+          sourceUrls: { type: "array", items: { type: "string" } },
+        },
+      },
+    },
+    sources: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["name", "url", "description", "category"],
+        properties: {
+          name: { type: "string" },
+          url: { type: "string" },
+          description: { type: ["string", "null"] },
+          category: {
+            type: "string",
+            enum: ["official", "government", "primary", "news", "database", "other"],
+          },
+        },
+      },
+    },
+    complianceChecks: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["domain", "robotsUrl", "termsUrl", "decision", "notes"],
+        properties: {
+          domain: { type: "string" },
+          robotsUrl: { type: ["string", "null"] },
+          termsUrl: { type: ["string", "null"] },
+          decision: { type: "string", enum: ["allowed", "discoveryOnly", "avoid"] },
+          notes: { type: "string" },
+        },
+      },
+    },
+    limitations: { type: "array", items: { type: "string" } },
+  },
+} as const;
+
+export function createResearchPrompt({
+  collection,
+  entity,
+  inquiry,
+  contentSchema,
+}: {
+  collection: string;
+  entity: JsonRecord;
+  inquiry: string;
+  contentSchema: string;
+}) {
+  return `
+You are the research and data-maintenance agent for OADB, an open amusement database.
+
+Research inquiry:
+${inquiry}
+
+Target collection:
+${collection}
+
+Current entity JSON:
+${JSON.stringify(entity, null, 2)}
+
+OADB content schema source (the authoritative data model):
+${contentSchema}
+
+Research and evidence rules:
+1. Use web search. Prefer official park/operator/manufacturer pages, official press releases,
+   government records, and other primary sources. Corroborate important claims when practical.
+2. Return a source for every factual change. A change's sourceUrls must identify the exact sources
+   supporting it, and every URL must also appear in the top-level sources list.
+3. Do not systematically extract data from online databases or fan databases. Treat sites such as
+   RCDB as discovery leads by default, not as authoritative reusable datasets.
+4. Before relying on any online database, inspect its terms of use and robots.txt using web search.
+   Add a complianceChecks entry. If reuse is prohibited or unclear, mark it discoveryOnly or avoid,
+   do not include it in sources, and corroborate facts elsewhere. Never bypass access restrictions.
+5. This is one entity inquiry, not bulk collection or scraping. Do not propose unrelated changes.
+6. The top-level entity represents current state. Put announcements, construction, openings,
+   closures, ownership changes, renames, retracks, and train changes in history.
+7. Do not invent facts or fill fields from assumptions. Report uncertainty under limitations.
+
+Patch rules:
+- Return RFC 6901 JSON Pointer paths relative to the entity.
+- Use "add" for missing object properties or appending with "/array/-", "replace" only for existing
+  values, and "remove" only when evidence shows an existing value is wrong or obsolete.
+- valueJson must be a JSON-encoded string containing the value, or null for remove.
+- Never change /id, /draft, or /sources. The program merges the returned sources automatically.
+- Only propose values accepted by the supplied TypeScript/Zod schema.
+- Keep history oldest-to-newest. Retrack and trainChange history kinds are roller-coaster-only.
+
+Return a concise research summary, proposed patches, sources, compliance checks, and limitations.
+`.trim();
+}
