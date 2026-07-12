@@ -130,8 +130,8 @@ that are not amusement parks or attractions in OADB's intended sense.
 
 ## OAuth in production
 
-Production deployments should use a GitHub OAuth backend compatible with Decap/Sveltia.
+Production deployments on Netlify use its built-in GitHub OAuth service, which is compatible with
+Sveltia CMS.
 
 - CMS config: `public/admin/config.yml`
 - OAuth notes: `oauth/README.md`
-- Cloudflare Worker starter: `oauth/cloudflare-worker-example.ts`
