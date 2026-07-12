@@ -49,6 +49,12 @@ collections:
           pattern: ["^Q\\d+$", "Use Q123 format"],
         }
       - { label: Name, name: name, widget: string }
+      - {
+          label: Parent Organization ID,
+          name: parentOrganizationId,
+          widget: string,
+          required: false,
+        }
       - label: Org Type
         name: orgType
         widget: select
@@ -114,6 +120,25 @@ collections:
       - { label: Opened Date, name: openedDate, widget: string, required: false }
       - { label: Timezone, name: timezone, widget: string, required: false }
       - { label: Website, name: website, widget: string, required: false }
+      - label: Ownership
+        name: ownership
+        widget: list
+        required: false
+        fields:
+          - { label: Organization ID, name: organizationId, widget: string }
+          - { label: Stake Percent, name: stakePercent, widget: number, required: false }
+          - { label: Effective From, name: effectiveFrom, widget: string, required: false }
+          - { label: Effective To, name: effectiveTo, widget: string, required: false }
+          - { label: Notes, name: notes, widget: text, required: false }
+      - label: Operation
+        name: operation
+        widget: list
+        required: false
+        fields:
+          - { label: Organization ID, name: organizationId, widget: string }
+          - { label: Effective From, name: effectiveFrom, widget: string, required: false }
+          - { label: Effective To, name: effectiveTo, widget: string, required: false }
+          - { label: Notes, name: notes, widget: text, required: false }
       - { label: Notes, name: notes, widget: text, required: false }
 
   - name: parks
@@ -181,16 +206,25 @@ collections:
               required: false,
               pattern: ["^Q\\d+$", "Use Q123 format"],
             }
-      - label: Owner Org IDs
-        name: ownerOrgIds
+      - label: Ownership
+        name: ownership
         widget: list
         required: false
-        field: { label: Org ID, name: value, widget: string }
-      - label: Operator Org IDs
-        name: operatorOrgIds
+        fields:
+          - { label: Organization ID, name: organizationId, widget: string }
+          - { label: Stake Percent, name: stakePercent, widget: number, required: false }
+          - { label: Effective From, name: effectiveFrom, widget: string, required: false }
+          - { label: Effective To, name: effectiveTo, widget: string, required: false }
+          - { label: Notes, name: notes, widget: text, required: false }
+      - label: Operation
+        name: operation
         widget: list
         required: false
-        field: { label: Org ID, name: value, widget: string }
+        fields:
+          - { label: Organization ID, name: organizationId, widget: string }
+          - { label: Effective From, name: effectiveFrom, widget: string, required: false }
+          - { label: Effective To, name: effectiveTo, widget: string, required: false }
+          - { label: Notes, name: notes, widget: text, required: false }
       - label: Primary Image ID
         name: primaryImageId
         widget: string
@@ -393,59 +427,6 @@ collections:
             required: false
             options: [estimated, measured, claimed, unknown]
 
-  - name: relationships
-    label: Relationships
-    folder: src/content/relationships
-    format: json
-    extension: json
-    create: true
-    slug: "{{fields.slug}}"
-    identifier_field: id
-    view_filters:
-      - label: Drafts
-        field: draft
-        pattern: "true"
-    fields:
-      - {
-          label: Draft,
-          name: draft,
-          widget: boolean,
-          required: false,
-          default: true,
-          hint: "Draft entries are hidden from the public site until published.",
-        }
-      - { label: ID, name: id, widget: string }
-      - { label: Slug, name: slug, widget: string }
-      - label: Relation Type
-        name: relationType
-        widget: select
-        options:
-          [
-            owns,
-            operates,
-            manages,
-            licensesIpTo,
-            licensedFrom,
-            jointVenturePartner,
-            brandAffiliation,
-            landOwner,
-            finances,
-            sponsors,
-            parentCompanyOf,
-            subsidiaryOf,
-            acquired,
-            mergedInto,
-            other,
-          ]
-      - { label: From Org ID, name: fromOrgId, widget: string }
-      - { label: To Org ID, name: toOrgId, widget: string, required: false }
-      - { label: To Park ID, name: toParkId, widget: string, required: false }
-      - { label: To Destination ID, name: toDestinationId, widget: string, required: false }
-      - { label: Stake Percent, name: stakePercent, widget: number, required: false }
-      - { label: Effective From, name: effectiveFrom, widget: string, required: false }
-      - { label: Effective To, name: effectiveTo, widget: string, required: false }
-      - { label: Notes, name: notes, widget: text, required: false }
-
   - name: taxonomy
     label: Taxonomy
     folder: src/content/taxonomy
@@ -481,7 +462,6 @@ collections:
             trackMaterial,
             supportMaterial,
             coasterType,
-            relationshipType,
             orgType,
             parkStatus,
             attractionStatus,

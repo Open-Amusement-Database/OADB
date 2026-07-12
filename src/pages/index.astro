@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getAllData } from "../lib/data";
 
-const { organizations, destinations, parks, attractions, relationships } = await getAllData();
+const { organizations, destinations, parks, attractions } = await getAllData();
 ---
 
 <BaseLayout title="Home">
@@ -10,14 +10,13 @@ const { organizations, destinations, parks, attractions, relationships } = await
     <p class="text-xs font-semibold uppercase tracking-[0.2em] text-oadb-mint">Structured tourism data</p>
     <h1 class="mt-2 text-3xl font-bold sm:text-4xl">Open Amusement Database</h1>
     <p class="mt-3 max-w-3xl text-slate-200">
-      OADB tracks organizations, destinations, parks, attractions, and explicit ownership and operation
-      relationships.
+      OADB tracks organizations, destinations, parks, attractions, ownership, and operation.
     </p>
   </section>
 
   <section aria-labelledby="overview-heading" class="glass-card mt-6">
     <h2 id="overview-heading" class="text-xl font-semibold">Current data overview</h2>
-    <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+    <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <div class="rounded-xl bg-slate-900/60 p-3">
         <dt class="meta-text">Organizations</dt>
         <dd class="text-2xl font-semibold">{organizations.length}</dd>
@@ -33,10 +32,6 @@ const { organizations, destinations, parks, attractions, relationships } = await
       <div class="rounded-xl bg-slate-900/60 p-3">
         <dt class="meta-text">Attractions</dt>
         <dd class="text-2xl font-semibold">{attractions.length}</dd>
-      </div>
-      <div class="rounded-xl bg-slate-900/60 p-3">
-        <dt class="meta-text">Relationships</dt>
-        <dd class="text-2xl font-semibold">{relationships.length}</dd>
       </div>
     </dl>
   </section>

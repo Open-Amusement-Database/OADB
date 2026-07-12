@@ -4,7 +4,6 @@ export type OrganizationEntry = CollectionEntry<"organizations">;
 export type DestinationEntry = CollectionEntry<"destinations">;
 export type ParkEntry = CollectionEntry<"parks">;
 export type AttractionEntry = CollectionEntry<"attractions">;
-export type RelationshipEntry = CollectionEntry<"relationships">;
 export type TaxonomyEntry = CollectionEntry<"taxonomy">;
 
 export function filterPublishedEntries<T extends { data: { draft?: boolean } }>(entries: T[]) {
@@ -17,17 +16,15 @@ export async function getPublishedCollection<C extends CollectionKey>(collection
 }
 
 export async function getAllData() {
-  const [organizations, destinations, parks, attractions, relationships, taxonomy] =
-    await Promise.all([
-      getPublishedCollection("organizations"),
-      getPublishedCollection("destinations"),
-      getPublishedCollection("parks"),
-      getPublishedCollection("attractions"),
-      getPublishedCollection("relationships"),
-      getPublishedCollection("taxonomy"),
-    ]);
+  const [organizations, destinations, parks, attractions, taxonomy] = await Promise.all([
+    getPublishedCollection("organizations"),
+    getPublishedCollection("destinations"),
+    getPublishedCollection("parks"),
+    getPublishedCollection("attractions"),
+    getPublishedCollection("taxonomy"),
+  ]);
 
-  return { organizations, destinations, parks, attractions, relationships, taxonomy };
+  return { organizations, destinations, parks, attractions, taxonomy };
 }
 
 export function byId<T extends { data: { id: string } }>(entries: T[]) {

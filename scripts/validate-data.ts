@@ -4,14 +4,7 @@ import path from "node:path";
 type JsonRecord = Record<string, unknown>;
 
 const CONTENT_ROOT = path.join(process.cwd(), "src/content");
-const COLLECTIONS = [
-  "organizations",
-  "destinations",
-  "parks",
-  "attractions",
-  "relationships",
-  "taxonomy",
-] as const;
+const COLLECTIONS = ["organizations", "destinations", "parks", "attractions", "taxonomy"] as const;
 
 type CollectionName = (typeof COLLECTIONS)[number];
 type Entry = { collection: CollectionName; file: string; data: JsonRecord };
@@ -71,6 +64,43 @@ function validateImageSet(
     errors.push(
       `[${entry.collection}] ${entry.file} primaryImageId '${primaryImageIdValue}' does not match any image id`,
     );
+  }
+}
+
+function validateOrganizationRoles(
+  entry: Entry,
+  field: "ownership" | "operation",
+  orgIds: Set<string>,
+  errors: string[],
+) {
+  const roles = entry.data[field];
+  if (roles === undefined) return;
+  if (!Array.isArray(roles)) {
+    errors.push(`[${entry.collection}] ${entry.file} ${field} must be an array`);
+    return;
+  }
+
+  const seen = new Set<string>();
+  for (const value of roles) {
+    const role = value as JsonRecord;
+    const organizationId = typeof role?.organizationId === "string" ? role.organizationId : "";
+    if (!orgIds.has(organizationId)) {
+      errors.push(
+        `[${entry.collection}] ${entry.file} ${field} references unknown organizationId '${organizationId}'`,
+      );
+    }
+    const identity = `${organizationId}:${String(role.effectiveFrom ?? "")}:${String(role.effectiveTo ?? "")}`;
+    if (seen.has(identity)) {
+      errors.push(
+        `[${entry.collection}] ${entry.file} has duplicate ${field} record for '${organizationId}'`,
+      );
+    }
+    seen.add(identity);
+    if (!isValidDateOrder(role.effectiveFrom, role.effectiveTo)) {
+      errors.push(
+        `[${entry.collection}] ${entry.file} ${field} has effectiveFrom after effectiveTo`,
+      );
+    }
   }
 }
 
@@ -164,16 +194,8 @@ function collectReferenceErrors(entries: Entry[]) {
         `[parks] ${park.file} references unknown destinationId '${park.data.destinationId}'`,
       );
     }
-    for (const orgId of asStringArray(park.data.ownerOrgIds)) {
-      if (!orgIds.has(orgId)) {
-        errors.push(`[parks] ${park.file} has unknown ownerOrgId '${orgId}'`);
-      }
-    }
-    for (const orgId of asStringArray(park.data.operatorOrgIds)) {
-      if (!orgIds.has(orgId)) {
-        errors.push(`[parks] ${park.file} has unknown operatorOrgId '${orgId}'`);
-      }
-    }
+    validateOrganizationRoles(park, "ownership", orgIds, errors);
+    validateOrganizationRoles(park, "operation", orgIds, errors);
     if (!isValidDateOrder(park.data.openedDate, park.data.closedDate)) {
       errors.push(`[parks] ${park.file} has openedDate after closedDate`);
     }
@@ -195,6 +217,17 @@ function collectReferenceErrors(entries: Entry[]) {
   }
 
   for (const organization of byCollection.get("organizations") ?? []) {
+    if (
+      organization.data.parentOrganizationId &&
+      !orgIds.has(String(organization.data.parentOrganizationId))
+    ) {
+      errors.push(
+        `[organizations] ${organization.file} references unknown parentOrganizationId '${organization.data.parentOrganizationId}'`,
+      );
+    }
+    if (organization.data.parentOrganizationId === organization.data.id) {
+      errors.push(`[organizations] ${organization.file} cannot be its own parent organization`);
+    }
     if (!isValidDateOrder(organization.data.foundedDate, organization.data.dissolvedDate)) {
       errors.push(`[organizations] ${organization.file} has foundedDate after dissolvedDate`);
     }
@@ -205,15 +238,30 @@ function collectReferenceErrors(entries: Entry[]) {
     }
   }
 
+  const parentByOrganizationId = new Map(
+    (byCollection.get("organizations") ?? [])
+      .filter((entry) => typeof entry.data.parentOrganizationId === "string")
+      .map((entry) => [String(entry.data.id), String(entry.data.parentOrganizationId)]),
+  );
+  for (const organizationId of parentByOrganizationId.keys()) {
+    const visited = new Set<string>();
+    let current: string | undefined = organizationId;
+    while (current) {
+      if (visited.has(current)) {
+        errors.push(`[organizations] parentOrganizationId cycle detected from '${organizationId}'`);
+        break;
+      }
+      visited.add(current);
+      current = parentByOrganizationId.get(current);
+    }
+  }
+
   for (const destination of byCollection.get("destinations") ?? []) {
     if (destination.data.kind !== "shared-site" && destination.data.kind !== "resort") {
       errors.push(`[destinations] ${destination.file} has invalid or missing kind`);
     }
-    for (const parkId of asStringArray(destination.data.parkIds)) {
-      if (!parkIds.has(parkId)) {
-        errors.push(`[destinations] ${destination.file} references unknown parkId '${parkId}'`);
-      }
-    }
+    validateOrganizationRoles(destination, "ownership", orgIds, errors);
+    validateOrganizationRoles(destination, "operation", orgIds, errors);
     if (destination.data.wikidataId && !/^Q\d+$/.test(String(destination.data.wikidataId))) {
       errors.push(
         `[destinations] ${destination.file} has invalid wikidataId '${destination.data.wikidataId}'`,
@@ -278,74 +326,6 @@ function collectReferenceErrors(entries: Entry[]) {
             );
           }
         }
-      }
-    }
-  }
-
-  const relationshipByPark = new Map<string, { owners: Set<string>; operators: Set<string> }>();
-  for (const relationship of byCollection.get("relationships") ?? []) {
-    const data = relationship.data;
-    if (!orgIds.has(String(data.fromOrgId))) {
-      errors.push(
-        `[relationships] ${relationship.file} references unknown fromOrgId '${data.fromOrgId}'`,
-      );
-    }
-    if (!isValidDateOrder(data.effectiveFrom, data.effectiveTo)) {
-      errors.push(`[relationships] ${relationship.file} has effectiveFrom after effectiveTo`);
-    }
-
-    if (data.toOrgId && !orgIds.has(String(data.toOrgId))) {
-      errors.push(
-        `[relationships] ${relationship.file} references unknown toOrgId '${data.toOrgId}'`,
-      );
-    }
-    if (data.toParkId && !parkIds.has(String(data.toParkId))) {
-      errors.push(
-        `[relationships] ${relationship.file} references unknown toParkId '${data.toParkId}'`,
-      );
-    }
-    if (data.toDestinationId && !destinationIds.has(String(data.toDestinationId))) {
-      errors.push(
-        `[relationships] ${relationship.file} references unknown toDestinationId '${data.toDestinationId}'`,
-      );
-    }
-
-    if (typeof data.toParkId === "string") {
-      const record = relationshipByPark.get(data.toParkId) ?? {
-        owners: new Set<string>(),
-        operators: new Set<string>(),
-      };
-      if (data.relationType === "owns") {
-        record.owners.add(String(data.fromOrgId));
-      }
-      if (data.relationType === "operates") {
-        record.operators.add(String(data.fromOrgId));
-      }
-      relationshipByPark.set(data.toParkId, record);
-    }
-  }
-
-  for (const park of byCollection.get("parks") ?? []) {
-    const record = relationshipByPark.get(String(park.data.id));
-    if (!record) {
-      continue;
-    }
-
-    const ownerOrgIds = new Set(asStringArray(park.data.ownerOrgIds));
-    for (const owner of ownerOrgIds) {
-      if (!record.owners.has(owner)) {
-        errors.push(
-          `[parks] ${park.file} ownerOrgId '${owner}' has no matching owns relationship for park '${park.data.id}'`,
-        );
-      }
-    }
-
-    const operatorOrgIds = new Set(asStringArray(park.data.operatorOrgIds));
-    for (const operator of operatorOrgIds) {
-      if (!record.operators.has(operator)) {
-        errors.push(
-          `[parks] ${park.file} operatorOrgId '${operator}' has no matching operates relationship for park '${park.data.id}'`,
-        );
       }
     }
   }

@@ -12,10 +12,9 @@ export async function getStaticPaths() {
 
 const { park } = Astro.props;
 
-const [organizations, attractions, relationships] = await Promise.all([
+const [organizations, attractions] = await Promise.all([
   getPublishedCollection("organizations"),
   getPublishedCollection("attractions"),
-  getPublishedCollection("relationships"),
 ]);
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
@@ -33,20 +32,12 @@ const groupedAttractions = attractionsForPark.reduce<Record<string, typeof attra
 
 const orgById = new Map(organizations.map((org) => [org.data.id, org]));
 
-const ownerRelations = relationships.filter(
-  (relationship) => relationship.data.toParkId === park.data.id && relationship.data.relationType === "owns",
-);
-const operatorRelations = relationships.filter(
-  (relationship) =>
-    relationship.data.toParkId === park.data.id && relationship.data.relationType === "operates",
-);
-
-const owners = ownerRelations
-  .map((relationship) => orgById.get(relationship.data.fromOrgId))
-  .filter((org): org is NonNullable<typeof org> => Boolean(org));
-const operators = operatorRelations
-  .map((relationship) => orgById.get(relationship.data.fromOrgId))
-  .filter((org): org is NonNullable<typeof org> => Boolean(org));
+const owners = (park.data.ownership ?? [])
+  .map((ownership) => ({ ...ownership, organization: orgById.get(ownership.organizationId) }))
+  .filter((ownership) => Boolean(ownership.organization));
+const operators = (park.data.operation ?? [])
+  .map((operation) => ({ ...operation, organization: orgById.get(operation.organizationId) }))
+  .filter((operation) => Boolean(operation.organization));
 
 const primaryImage =
   park.data.images?.find((image) => image.id === park.data.primaryImageId) ?? park.data.images?.[0];
@@ -113,27 +104,32 @@ const primaryImage =
     <h3 class="mt-4 text-lg font-semibold">Owners</h3>
     {owners.length > 0 ? (
       <ul class="mt-2 space-y-1">
-        {owners.map((org) => (
+        {owners.map((ownership) => (
           <li>
-            <a href={`/organizations/${org.data.slug}`}>{org.data.name}</a>
+            <a href={`/organizations/${ownership.organization!.data.slug}`}>
+              {ownership.organization!.data.name}
+            </a>
+            {ownership.stakePercent !== undefined ? ` (${ownership.stakePercent}%)` : ""}
           </li>
         ))}
       </ul>
     ) : (
-      <p class="meta-text mt-2">No owner relationship records yet.</p>
+      <p class="meta-text mt-2">No ownership records yet.</p>
     )}
 
     <h3 class="mt-4 text-lg font-semibold">Operators</h3>
     {operators.length > 0 ? (
       <ul class="mt-2 space-y-1">
-        {operators.map((org) => (
+        {operators.map((operation) => (
           <li>
-            <a href={`/organizations/${org.data.slug}`}>{org.data.name}</a>
+            <a href={`/organizations/${operation.organization!.data.slug}`}>
+              {operation.organization!.data.name}
+            </a>
           </li>
         ))}
       </ul>
     ) : (
-      <p class="meta-text mt-2">No operator relationship records yet.</p>
+      <p class="meta-text mt-2">No operation records yet.</p>
     )}
   </section>
 

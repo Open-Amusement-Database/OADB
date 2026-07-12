@@ -105,7 +105,6 @@ const zTaxonomyKind = z.enum([
   "trackMaterial",
   "supportMaterial",
   "coasterType",
-  "relationshipType",
   "orgType",
   "parkStatus",
   "attractionStatus",
@@ -138,6 +137,35 @@ const zOrgType = z.enum([
   "other",
 ]);
 
+const zOperation = z
+  .object({
+    organizationId: zEntityId,
+    effectiveFrom: zIsoDate.optional(),
+    effectiveTo: zIsoDate.optional(),
+    notes: z.string().max(1000).optional(),
+    sources: z.array(zSourceRef).max(20).optional(),
+  })
+  .strict()
+  .refine(
+    (role) => !role.effectiveFrom || !role.effectiveTo || role.effectiveTo >= role.effectiveFrom,
+    "effectiveTo must be >= effectiveFrom",
+  );
+
+const zOwnership = z
+  .object({
+    organizationId: zEntityId,
+    stakePercent: z.number().min(0).max(100).optional(),
+    effectiveFrom: zIsoDate.optional(),
+    effectiveTo: zIsoDate.optional(),
+    notes: z.string().max(1000).optional(),
+    sources: z.array(zSourceRef).max(20).optional(),
+  })
+  .strict()
+  .refine(
+    (role) => !role.effectiveFrom || !role.effectiveTo || role.effectiveTo >= role.effectiveFrom,
+    "effectiveTo must be >= effectiveFrom",
+  );
+
 const zOrganization = z
   .object({
     id: zEntityId,
@@ -145,6 +173,7 @@ const zOrganization = z
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
+    parentOrganizationId: zEntityId.optional(),
     legalName: z.string().min(1).optional(),
     orgType: zOrgType,
     countryCode: z.string().regex(/^[A-Z]{2}$/),
@@ -198,9 +227,8 @@ const zDestination = z
     website: zUrl.optional(),
     socials: zSocialAccounts.optional(),
     openedDate: zIsoDate.optional(),
-    parkIds: z.array(zEntityId).min(1).max(50).optional(),
-    operatorOrgIds: z.array(zEntityId).max(20).optional(),
-    ownerOrgIds: z.array(zEntityId).max(20).optional(),
+    ownership: z.array(zOwnership).max(20).optional(),
+    operation: z.array(zOperation).max(20).optional(),
     notes: z.string().max(4000).optional(),
     sources: z.array(zSourceRef).max(50).optional(),
   })
@@ -225,8 +253,8 @@ const zPark = z
     foundedDate: zIsoDate.optional(),
     openedDate: zIsoDate.optional(),
     closedDate: zIsoDate.optional(),
-    operatorOrgIds: z.array(zEntityId).max(20).optional(),
-    ownerOrgIds: z.array(zEntityId).max(20).optional(),
+    ownership: z.array(zOwnership).max(20).optional(),
+    operation: z.array(zOperation).max(20).optional(),
     parkType: z
       .enum(["amusementPark", "themePark", "waterPark", "zooPark", "mixed", "other"])
       .optional(),
@@ -442,71 +470,10 @@ const zAttraction = z
     "closedDate must be >= openedDate",
   );
 
-const zRelationshipType = z.enum([
-  "owns",
-  "operates",
-  "manages",
-  "licensesIpTo",
-  "licensedFrom",
-  "jointVenturePartner",
-  "brandAffiliation",
-  "landOwner",
-  "finances",
-  "sponsors",
-  "parentCompanyOf",
-  "subsidiaryOf",
-  "acquired",
-  "mergedInto",
-  "other",
-]);
-
-const zRelationshipBase = z
-  .object({
-    id: zEntityId,
-    slug: zEntitySlug,
-    draft: zDraftFlag,
-    relationType: zRelationshipType,
-    stakePercent: z.number().min(0).max(100).optional(),
-    effectiveFrom: zIsoDate.optional(),
-    effectiveTo: zIsoDate.optional(),
-    notes: z.string().max(4000).optional(),
-    sources: z.array(zSourceRef).max(80).optional(),
-  })
-  .strict();
-
-const zOrgToOrgRelationship = zRelationshipBase.extend({
-  fromOrgId: zEntityId,
-  toOrgId: zEntityId,
-  toParkId: z.undefined().optional(),
-  toDestinationId: z.undefined().optional(),
-});
-
-const zOrgToParkRelationship = zRelationshipBase.extend({
-  fromOrgId: zEntityId,
-  toParkId: zEntityId,
-  toOrgId: z.undefined().optional(),
-  toDestinationId: z.undefined().optional(),
-});
-
-const zOrgToDestinationRelationship = zRelationshipBase.extend({
-  fromOrgId: zEntityId,
-  toDestinationId: zEntityId,
-  toOrgId: z.undefined().optional(),
-  toParkId: z.undefined().optional(),
-});
-
-const zRelationship = z
-  .union([zOrgToOrgRelationship, zOrgToParkRelationship, zOrgToDestinationRelationship])
-  .refine(
-    (r) => !r.effectiveFrom || !r.effectiveTo || r.effectiveTo >= r.effectiveFrom,
-    "effectiveTo must be >= effectiveFrom",
-  );
-
 export const organizationsSchema = zOrganization;
 export const destinationsSchema = zDestination;
 export const parksSchema = zPark;
 export const attractionsSchema = zAttraction;
-export const relationshipsSchema = zRelationship;
 export const taxonomySchema = zTaxonomyEntry;
 
 const organizations = defineCollection({
@@ -529,11 +496,6 @@ const attractions = defineCollection({
   schema: attractionsSchema,
 });
 
-const relationships = defineCollection({
-  type: "data",
-  schema: relationshipsSchema,
-});
-
 const taxonomy = defineCollection({
   type: "data",
   schema: taxonomySchema,
@@ -544,7 +506,6 @@ export const collections = {
   destinations,
   parks,
   attractions,
-  relationships,
   taxonomy,
 };
 
@@ -552,5 +513,4 @@ export type Organization = z.infer<typeof organizationsSchema>;
 export type Destination = z.infer<typeof destinationsSchema>;
 export type Park = z.infer<typeof parksSchema>;
 export type Attraction = z.infer<typeof attractionsSchema>;
-export type Relationship = z.infer<typeof relationshipsSchema>;
 export type TaxonomyEntry = z.infer<typeof taxonomySchema>;

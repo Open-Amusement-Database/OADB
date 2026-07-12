@@ -8,17 +8,19 @@ Content collections live in `src/content/*` and are validated by Zod in `src/con
 
 - `organizations`: legal and operating entities
 - `destinations`: travel destinations that group parks, classified as `shared-site` or `resort`
-- `parks`: parks with location, status, and convenience owner/operator lists
+- `parks`: parks with location, status, destination, ownership, and operation data
 - `attractions`: park-linked attractions, including roller coaster-specific fields
-- `relationships`: explicit edges (ownership/operation/etc.) between entities
-- `taxonomy`: normalized lookup entries (elements, lift mechanisms, relation types, etc.)
+- `taxonomy`: normalized lookup entries (elements, lift mechanisms, statuses, etc.)
 
 Key model rules:
 
 - `id` is an internal immutable key used for references.
 - `slug` is the clean URL key.
 - `wikidataId` (optional, `Q...`) can be stored on core entities.
-- relationship records are source of truth for ownership/operation.
+- Relationships are encoded once on the child or subject entity; reverse relationships are derived.
+- Attractions point to parks through `parkId`, parks point to destinations through `destinationId`,
+  and child organizations point to parents through `parentOrganizationId`.
+- Parks and destinations embed `ownership` and `operation` records referencing organizations.
 
 ## Add new parks and attractions
 
@@ -28,8 +30,8 @@ Key model rules:
    - create file in `src/content/parks`
    - set required `address` and `status`
    - optionally set `administrativeRegionLevel1` (`name`, optional `wikidataId`) for state/province-level grouping
-   - set `ownerOrgIds` / `operatorOrgIds` convenience arrays if known
-   - add matching `relationships` edges for actual ownership/operation truth
+   - optionally set `destinationId` to the parent destination
+   - add `ownership` / `operation` records if known
 4. For a new attraction:
    - create file in `src/content/attractions`
    - set `parkId` to a valid park `id`
