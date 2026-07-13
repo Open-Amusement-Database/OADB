@@ -44,7 +44,7 @@ export function estimateResponseCost(response: CostedResponse) {
 
 export async function recordResponseCost(
   response: CostedResponse,
-  details: { entity: string; inquiry: string },
+  details: { entity: string; inquiry: string; runId?: string; stage?: string },
 ) {
   const cost = estimateResponseCost(response);
 

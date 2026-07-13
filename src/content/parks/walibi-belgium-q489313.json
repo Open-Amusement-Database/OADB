@@ -10,10 +10,6 @@
     "streetAddress": "Boulevard de l'Europe 100",
     "postalCode": "1300"
   },
-  "administrativeRegionLevel1": {
-    "name": "Wallonia",
-    "wikidataId": "Q231"
-  },
   "notes": "Theme park in Belgium",
   "draft": true,
   "website": "https://www.walibi.be/en",
@@ -60,6 +56,14 @@
       "kind": "renameOrRebrand",
       "previousName": "Six Flags Belgium",
       "newName": "Walibi Belgium"
+    },
+    {
+      "date": "2006",
+      "kind": "ownershipChange",
+      "newOwnerOrganizationIds": [
+        "compagnie-des-alpes"
+      ],
+      "description": "Walibi Belgium joined Compagnie des Alpes while retaining the Walibi name."
     }
   ],
   "sources": [
@@ -87,6 +91,59 @@
       "name": "Walibi Belgium — Terms and conditions of sale",
       "url": "https://www.walibi.be/en/regulations/terms-and-conditions-sale",
       "description": "Official legal terms identifying Belpark SA as a Compagnie des Alpes subsidiary."
+    },
+    {
+      "name": "Walibi Belgium — Contact",
+      "url": "https://www.walibi.be/en/contact",
+      "description": "Official contact page confirming Boulevard de l'Europe 100, 1300 Wavre, Belgium."
+    },
+    {
+      "name": "Walibi Belgium — Disclaimer",
+      "url": "https://www.walibi.be/en/regulations/disclaimer",
+      "description": "Official legal notice identifying BELPARK SA at the Walibi site and its company number."
+    },
+    {
+      "name": "Walibi Belgium — Walibi Opening regulations",
+      "url": "https://www.walibi.be/nl/reglement/reglement-van-walibi-opening",
+      "description": "Official rules identifying BELPARK as owner and operator of Walibi Belgium."
+    },
+    {
+      "name": "Walibi Belgium — Mecalodon",
+      "url": "https://www.walibi.be/en/explore-the-park/attractions-family/mecalodon",
+      "description": "Official Mecalodon attraction page with 2025 construction year, dimensions, speed, accelerations, and height-access information."
+    },
+    {
+      "name": "OpenStreetMap — Walibi Belgium site",
+      "url": "https://www.openstreetmap.org/way/292839139",
+      "description": "Supplied cached OSM lookup supporting the park coordinates and administrative hierarchy."
     }
-  ]
+  ],
+  "geo": {
+    "lat": 50.6988062,
+    "lng": 4.5899191
+  },
+  "timezone": "Europe/Brussels",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Wallonie"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Brabant wallon"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Nivelles"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Wavre"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Limal"
+    }
+  ],
+  "parkType": "amusementPark"
 }

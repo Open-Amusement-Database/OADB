@@ -93,6 +93,12 @@ export async function getEntityIndex() {
   }));
 }
 
+export async function getAttractionsForPark(parkId: string) {
+  return (await loadEntities()).filter(
+    ({ collection, data }) => collection === "attractions" && data.parkId === parkId,
+  );
+}
+
 const normalize = (value: unknown) =>
   typeof value === "string" ? value.toLowerCase().replace(/\.json$/, "").trim() : "";
 

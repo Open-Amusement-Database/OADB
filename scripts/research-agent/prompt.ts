@@ -182,6 +182,7 @@ export function createResearchPrompt({
   contentSchema,
   repositoryIndex,
   openStreetMapLocation,
+  researchBriefs,
 }: {
   collection: string;
   entity: JsonRecord;
@@ -189,6 +190,7 @@ export function createResearchPrompt({
   contentSchema: string;
   repositoryIndex: unknown;
   openStreetMapLocation?: unknown;
+  researchBriefs: unknown;
 }) {
   return `
 You are the research and data-maintenance agent for OADB, an open amusement database.
@@ -211,16 +213,19 @@ ${JSON.stringify(repositoryIndex)}
 OpenStreetMap location lookup (when available):
 ${JSON.stringify(openStreetMapLocation ?? null)}
 
+Completed research briefs:
+${JSON.stringify(researchBriefs, null, 2)}
+
 Research and evidence rules:
-1. Use web search. Prefer official park/operator/manufacturer pages, official press releases,
-   government records, and other primary sources. Corroborate important claims when practical.
+1. Synthesize only the supplied research briefs; web research has already been completed. Prefer
+   official and primary evidence and corroborated claims.
 2. Return a source for every factual change. A change's sourceUrls must identify the exact sources
    supporting it, and every URL must also appear in the top-level sources list.
 3. Do not systematically extract data from online databases or fan databases. Treat sites such as
    RCDB as discovery leads by default, not as authoritative reusable datasets.
-4. Before relying on any online database, inspect its terms of use and robots.txt using web search.
-   Add a complianceChecks entry. If reuse is prohibited or unclear, mark it discoveryOnly or avoid,
-   do not include it in sources, and corroborate facts elsewhere. Never bypass access restrictions.
+4. Before relying on any online database, require a worker brief that inspected its terms of use and
+   robots.txt. Preserve that complianceChecks entry. If reuse is prohibited or unclear, do not
+   include the database in sources and rely on corroboration elsewhere.
    Exception: these databases are pre-approved and do not require a compliance check:
    ${Object.entries(DEFAULT_ALLOWED_DATABASES)
      .map(([domain, reason]) => `${domain} (${reason})`)
@@ -243,6 +248,9 @@ Research and evidence rules:
     administrativeHierarchy. Preserve its order from the country-level area toward local levels;
     admin_level numbering is country-specific.
     Replace the legacy administrativeRegionLevel1 field when the hierarchy is available.
+12. Reputable enthusiast and trade publications may support technical details omitted by primary
+    sources. Prefer established regional publications, corroborate consequential claims when
+    practical, and distinguish reported details from official confirmation.
 
 Patch rules:
 - Return RFC 6901 JSON Pointer paths relative to the entity.
@@ -256,7 +264,13 @@ Patch rules:
 Suggested-entity rules:
 - Put each proposed related entity in suggestedEntities as complete JSON accepted by its collection
   schema. Encode that object in entityJson.
+- entityJson must contain ordinary parseable JSON with double-quoted keys and values. Omit an entity
+  rather than returning partial, truncated, placeholder, or otherwise malformed JSON.
 - New entities must have a stable unique id and slug and must set draft to true.
+- Prefer relatedEntityChanges when the repository index already contains the entity. If a suggested
+  file nevertheless matches an existing identity, the program resolves it as an update or no-op.
+- Reclassify an existing attraction through relatedEntityChanges, not a suggested entity; suggestion
+  upserts preserve the existing attraction type to avoid mixing discriminator-specific fields.
 - Do not suggest image entities because a repository image file cannot be created through research.
 - sourceUrls must support the entity. The program adds their source records automatically.
 - Normal target patches may reference a suggested entity's exact id, allowing both files to be
@@ -269,6 +283,8 @@ Related-entity rules:
 - Set deleteEntity true only when the record is clearly duplicate or misclassified and its useful
   information is represented by target changes or a suggested entity. Use an empty changes array
   for deletions.
+- Deleting a standalone waterpark park record automatically deletes attractions that reference it;
+  those attractions are not represented inside an embedded destination waterpark.
 - For updates, set deleteEntity false and provide patches using the same patch rules.
 - All related edits and deletions are shown for review and applied atomically with validation.
 

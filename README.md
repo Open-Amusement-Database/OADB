@@ -80,10 +80,16 @@ before writing. Pass `--yes` only when running it in a controlled non-interactiv
 While the response streams, the command reports completed web searches and prints a short progress
 heartbeat every 15 seconds. If OpenAI returns a token rate limit, it honors the advertised reset
 delay and retries up to five times.
+Research runs use a staged pipeline: a planner creates two to four independent tasks, up to two
+workers research those tasks in parallel with small prompts, and a final model turns their saved
+evidence into schema-valid changes. Completed plans, worker briefs, consulted URLs, and final
+proposals are cached under `.oadb-agent/research-runs`. Repeating the same inquiry against unchanged
+entity data resumes those artifacts instead of discarding completed work.
 When a relationship requires a missing organization, destination, or other entity, the agent can
 also propose complete draft entities and reference their IDs from the target. All proposed files
 are reviewed together and kept only when `pnpm check` passes; failures roll back the target and
-remove newly created files. A compact repository index also lets the agent identify related,
+remove newly created files. Suggestions matching an existing identity are resolved as updates or
+no-ops rather than failing on the filename. A compact repository index also lets the agent identify related,
 duplicate, or misclassified records and propose atomic updates or deletions. This supports
 migrations such as replacing standalone park/attraction records for a waterpark with an embedded
 destination waterpark.
@@ -95,6 +101,8 @@ user-only permissions at `~/.config/oadb/openai-api-key` (or under `$XDG_CONFIG_
 The agent uses the Responses API with `gpt-5.6-terra` and its built-in web search. Its research
 policy prioritizes official and primary sources, requires citations for each proposed change, and
 requires an explicit terms/robots assessment before an online database can be used as a source.
+Workers also seek established regional enthusiast and trade publications for technical details
+that primary sources omit, while distinguishing reported details and corroborating important claims.
 Databases such as RCDB are treated as discovery leads by default, not systematically extracted.
 Wikidata is explicitly allowed because its structured data is published under CC0. OpenStreetMap
 location data is allowed under ODbL with attribution.
@@ -104,12 +112,12 @@ before calling OpenAI. It proposes the coordinates of the matching OSM feature a
 country-specific administrative hierarchy alongside the other researched changes. Cached responses
 live under `.oadb-agent/`.
 
-Each API response is bounded to 20 built-in tool calls and 20,000 generated tokens. Combined with
-the model context limit and current published OpenAI pricing, the theoretical maximum is below the
-hard $5 per-inquiry limit. Actual token/tool usage and estimated cost are appended to
-`.oadb-agent/costs.jsonl`, which is ignored by Git. Pricing constants and the calculated upper bound
-live in `scripts/research-agent/config.ts`. Run `pnpm research:costs` to print cumulative estimated
-spend and the ten most recent inquiries.
+Each worker is bounded to six built-in search calls and 6,000 generated tokens. Planning and final
+synthesis do not use web search. The pipeline checks a conservative maximum before each unsaved
+stage, tracks actual estimated cost across resumed stages, and stops at the shared $5 inquiry limit.
+Per-stage token/tool usage and estimated cost are appended to `.oadb-agent/costs.jsonl`, which is
+ignored by Git. Pricing and pipeline limits live in `scripts/research-agent/config.ts`. Run
+`pnpm research:costs` to print cumulative estimated spend and the ten most recent API stages.
 
 ## CMS (`/admin`)
 

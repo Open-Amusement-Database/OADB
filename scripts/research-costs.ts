@@ -5,6 +5,7 @@ import { COST_LOG_PATH } from "./research-agent/config";
 interface CostRecord {
   timestamp: string;
   entity: string;
+  stage?: string;
   estimatedCostUsd: number;
 }
 
@@ -23,12 +24,12 @@ async function run() {
     .map((line) => JSON.parse(line) as CostRecord);
   const total = records.reduce((sum, record) => sum + record.estimatedCostUsd, 0);
 
-  console.log(`Research inquiries: ${records.length}`);
+  console.log(`Research API stages: ${records.length}`);
   console.log(`Estimated total API cost: $${total.toFixed(4)}`);
 
   for (const record of records.slice(-10)) {
     console.log(
-      `- ${record.timestamp} ${record.entity}: $${record.estimatedCostUsd.toFixed(4)}`,
+      `- ${record.timestamp} ${record.entity}${record.stage ? ` [${record.stage}]` : ""}: $${record.estimatedCostUsd.toFixed(4)}`,
     );
   }
 }
