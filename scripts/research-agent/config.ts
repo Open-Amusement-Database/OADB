@@ -5,6 +5,8 @@ export const MODEL_CONTEXT_TOKENS = 1_050_000;
 export const MAX_OUTPUT_TOKENS = 20_000;
 export const MAX_TOOL_CALLS = 20;
 export const PER_INQUIRY_LIMIT_USD = 5;
+export const MAX_RATE_LIMIT_RETRIES = 5;
+export const RESEARCH_PROGRESS_INTERVAL_MS = 15_000;
 
 export const PRICING_USD = {
   inputPerMillionTokens: 2.5,

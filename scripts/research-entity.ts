@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 import OpenAI from "openai";
 import type {
   Response as OpenAIResponse,
-  ResponseCreateParamsNonStreaming,
+  ResponseCreateParamsBase,
 } from "openai/resources/responses/responses";
 
 import {
@@ -16,11 +16,13 @@ import {
 } from "./location/openstreetmap";
 import {
   MAX_OUTPUT_TOKENS,
+  MAX_RATE_LIMIT_RETRIES,
   MAX_THEORETICAL_COST_USD,
   MAX_TOOL_CALLS,
   MODEL,
   PER_INQUIRY_LIMIT_USD,
   DEFAULT_ALLOWED_DATABASES,
+  RESEARCH_PROGRESS_INTERVAL_MS,
 } from "./research-agent/config";
 import { recordResponseCost } from "./research-agent/costs";
 import { getOpenAIApiKey } from "./research-agent/credentials";
@@ -44,6 +46,134 @@ type WebSearchOutput = {
   type: string;
   action?: { sources?: { url?: string }[] };
 };
+
+type ResearchStreamEvent = {
+  type: string;
+  item?: {
+    type?: string;
+    action?: {
+      query?: string;
+    };
+  };
+};
+
+type RateLimitErrorLike = Error & {
+  status?: number;
+  code?: string | null;
+  headers?: Headers;
+};
+
+function isRateLimitError(error: unknown): error is RateLimitErrorLike {
+  if (!(error instanceof Error)) {
+    return false;
+  }
+
+  const candidate = error as RateLimitErrorLike;
+  return (
+    error instanceof OpenAI.RateLimitError ||
+    candidate.status === 429 ||
+    candidate.code === "rate_limit_exceeded" ||
+    /\b(?:429|rate limit(?: reached| exceeded)?)\b/i.test(error.message)
+  );
+}
+
+function getRateLimitRetryDelayMs(error: RateLimitErrorLike, retryNumber: number) {
+  const retryAfterMillisecondsHeader = error.headers?.get("retry-after-ms") ?? null;
+  const retryAfterMilliseconds = Number(retryAfterMillisecondsHeader);
+  if (
+    retryAfterMillisecondsHeader !== null &&
+    Number.isFinite(retryAfterMilliseconds) &&
+    retryAfterMilliseconds >= 0
+  ) {
+    return retryAfterMilliseconds + 250;
+  }
+
+  const retryAfterSecondsHeader = error.headers?.get("retry-after") ?? null;
+  const retryAfterSeconds = Number(retryAfterSecondsHeader);
+  if (
+    retryAfterSecondsHeader !== null &&
+    Number.isFinite(retryAfterSeconds) &&
+    retryAfterSeconds >= 0
+  ) {
+    return retryAfterSeconds * 1_000 + 250;
+  }
+
+  const tokenReset = error.headers?.get("x-ratelimit-reset-tokens");
+  const tokenResetMatch = tokenReset ? /^([\d.]+)s$/.exec(tokenReset) : undefined;
+  if (tokenResetMatch) {
+    return Number(tokenResetMatch[1]) * 1_000 + 250;
+  }
+
+  const messageMatch = /try again in ([\d.]+)s/i.exec(error.message);
+  if (messageMatch) {
+    return Number(messageMatch[1]) * 1_000 + 250;
+  }
+
+  return Math.min(30_000, 1_000 * 2 ** (retryNumber - 1)) + Math.random() * 500;
+}
+
+async function createResearchResponse(
+  client: OpenAI,
+  request: ResponseCreateParamsBase & { max_tool_calls: number },
+): Promise<OpenAIResponse> {
+  for (let attempt = 1; attempt <= MAX_RATE_LIMIT_RETRIES + 1; attempt += 1) {
+    let completedSearches = 0;
+    let currentActivity = "preparing the research";
+    const startedAt = Date.now();
+    const progressTimer = setInterval(() => {
+      const elapsedSeconds = Math.round((Date.now() - startedAt) / 1_000);
+      console.log(
+        `[research] ${elapsedSeconds}s elapsed; ${currentActivity}; ${completedSearches} web searches completed.`,
+      );
+    }, RESEARCH_PROGRESS_INTERVAL_MS);
+    progressTimer.unref();
+
+    try {
+      const stream = client.responses.stream(
+        request as Parameters<typeof client.responses.stream>[0],
+      );
+      for await (const rawEvent of stream) {
+        const event = rawEvent as ResearchStreamEvent;
+        if (
+          event.type === "response.output_item.added" &&
+          event.item?.type === "web_search_call"
+        ) {
+          currentActivity = "searching the web";
+        } else if (
+          event.type === "response.output_item.done" &&
+          event.item?.type === "web_search_call"
+        ) {
+          completedSearches += 1;
+          const query = event.item.action?.query;
+          console.log(
+            query
+              ? `[research] Web search ${completedSearches}: ${query}`
+              : `[research] Completed web search ${completedSearches}.`,
+          );
+        } else if (event.type === "response.output_text.delta") {
+          currentActivity = "assembling the sourced proposal";
+        }
+      }
+
+      return await stream.finalResponse();
+    } catch (error) {
+      if (!isRateLimitError(error) || attempt > MAX_RATE_LIMIT_RETRIES) {
+        throw error;
+      }
+
+      clearInterval(progressTimer);
+      const retryDelayMs = getRateLimitRetryDelayMs(error, attempt);
+      console.warn(
+        `[research] OpenAI rate limit reached. Retrying in ${(retryDelayMs / 1_000).toFixed(1)}s (${attempt}/${MAX_RATE_LIMIT_RETRIES}).`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    } finally {
+      clearInterval(progressTimer);
+    }
+  }
+
+  throw new Error("Research request exhausted its rate-limit retries.");
+}
 
 function getLocationLookupInput(entity: Record<string, unknown>): LocationLookupInput | undefined {
   if (typeof entity.name !== "string") {
@@ -407,7 +537,7 @@ async function run() {
     getEntityIndex(),
     openStreetMapLocationPromise,
   ]);
-  const client = new OpenAI({ apiKey });
+  const client = new OpenAI({ apiKey, maxRetries: 0 });
   const prompt = createResearchPrompt({
     collection: entity.collection,
     entity: entity.data,
@@ -422,7 +552,7 @@ async function run() {
     `API safeguards: at most ${MAX_TOOL_CALLS} built-in tool calls and ${MAX_OUTPUT_TOKENS.toLocaleString()} output tokens (theoretical maximum $${MAX_THEORETICAL_COST_USD.toFixed(2)}).`,
   );
 
-  const request: ResponseCreateParamsNonStreaming & { max_tool_calls: number } = {
+  const request: ResponseCreateParamsBase & { max_tool_calls: number } = {
     model: MODEL,
     store: false,
     reasoning: { effort: "medium" },
@@ -442,9 +572,8 @@ async function run() {
     },
   };
 
-  // The Responses API supports max_tool_calls, but the current SDK's create-parameter type omits
-  // it even though its response type includes it. Keep sending it so the server enforces the cap.
-  const response: OpenAIResponse = await client.responses.create(request);
+  // The Responses API supports max_tool_calls, but the current SDK's request type omits it.
+  const response = await createResearchResponse(client, request);
 
   const cost = await recordResponseCost(response, {
     entity: entity.relativePath,

@@ -77,6 +77,9 @@ pnpm research -- parks/efteling "Find official opening and ownership history"
 The entity argument accepts a collection/file stem, ID, slug, or exact name. Omit the inquiry to be
 prompted interactively. The agent shows its proposed JSON Pointer changes and sources, then asks
 before writing. Pass `--yes` only when running it in a controlled non-interactive environment.
+While the response streams, the command reports completed web searches and prints a short progress
+heartbeat every 15 seconds. If OpenAI returns a token rate limit, it honors the advertised reset
+delay and retries up to five times.
 When a relationship requires a missing organization, destination, or other entity, the agent can
 also propose complete draft entities and reference their IDs from the target. All proposed files
 are reviewed together and kept only when `pnpm check` passes; failures roll back the target and
