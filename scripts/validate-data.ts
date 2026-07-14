@@ -71,11 +71,7 @@ function validateImageReferences(
   }
 }
 
-function validateSourceImageReferences(
-  entry: Entry,
-  knownImageIds: Set<string>,
-  errors: string[],
-) {
+function validateSourceImageReferences(entry: Entry, knownImageIds: Set<string>, errors: string[]) {
   for (const [index, source] of asObjectArray(entry.data.sources).entries()) {
     const imageId = typeof source.imageId === "string" ? source.imageId : undefined;
 
@@ -198,7 +194,7 @@ async function readCollection(collection: CollectionName): Promise<Entry[]> {
   return entries;
 }
 
-function collectDuplicates(entries: Entry[], field: "id" | "slug") {
+function collectDuplicates(entries: Entry[], field: "id") {
   const errors: string[] = [];
   const seen = new Map<string, string>();
   for (const entry of entries) {
@@ -212,6 +208,35 @@ function collectDuplicates(entries: Entry[], field: "id" | "slug") {
     if (previous) {
       errors.push(
         `[${entry.collection}] duplicate ${field} '${value}' in ${previous} and ${entry.file}`,
+      );
+    } else {
+      seen.set(key, entry.file);
+    }
+  }
+  return errors;
+}
+
+function collectDuplicateSlugs(entries: Entry[]) {
+  const errors: string[] = [];
+  const seen = new Map<string, string>();
+  for (const entry of entries) {
+    if (entry.collection === "images") {
+      continue;
+    }
+    const value = entry.data.slug;
+    if (typeof value !== "string" || !value) {
+      errors.push(`[${entry.collection}] ${entry.file} missing slug`);
+      continue;
+    }
+
+    const key =
+      entry.collection === "attractions"
+        ? `attractions:${String(entry.data.parkId ?? "")}:${value}`
+        : `${entry.collection}:${value}`;
+    const previous = seen.get(key);
+    if (previous) {
+      errors.push(
+        `[${entry.collection}] duplicate slug '${value}' in ${previous} and ${entry.file}`,
       );
     } else {
       seen.set(key, entry.file);
@@ -476,10 +501,7 @@ async function run() {
     await Promise.all(COLLECTIONS.map((collection) => readCollection(collection)))
   ).flat();
 
-  const duplicateErrors = [
-    ...collectDuplicates(entries, "id"),
-    ...collectDuplicates(entries, "slug"),
-  ];
+  const duplicateErrors = [...collectDuplicates(entries, "id"), ...collectDuplicateSlugs(entries)];
   const referenceErrors = collectReferenceErrors(entries);
   const imagePathErrors: string[] = [];
   for (const image of entries.filter((entry) => entry.collection === "images")) {

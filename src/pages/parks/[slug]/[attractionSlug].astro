@@ -1,26 +1,38 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
 import {
   getPublishedCollection,
   getTaxonomyLabelMap,
   imagePathToPublicUrl,
-} from "../../lib/data";
+} from "../../../lib/data";
 
 export async function getStaticPaths() {
-  const attractions = await getPublishedCollection("attractions");
-  return attractions.map((attraction) => ({
-    params: { slug: attraction.data.slug },
-    props: { attraction },
-  }));
+  const [parks, attractions] = await Promise.all([
+    getPublishedCollection("parks"),
+    getPublishedCollection("attractions"),
+  ]);
+  const parkById = new Map(parks.map((park) => [park.data.id, park]));
+
+  return attractions.flatMap((attraction) => {
+    const park = parkById.get(attraction.data.parkId);
+    if (!park) {
+      return [];
+    }
+
+    return [
+      {
+        params: { slug: park.data.slug, attractionSlug: attraction.data.slug },
+        props: { attraction, park },
+      },
+    ];
+  });
 }
 
-const { attraction } = Astro.props;
-const [parks, taxonomyLabelMap, images] = await Promise.all([
-  getPublishedCollection("parks"),
+const { attraction, park } = Astro.props;
+const [taxonomyLabelMap, images] = await Promise.all([
   getTaxonomyLabelMap(),
   getPublishedCollection("images"),
 ]);
-const park = parks.find((parkEntry) => parkEntry.data.id === attraction.data.parkId);
 const imageById = new Map(images.map((image) => [image.data.id, image]));
 const primaryImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
@@ -51,11 +63,9 @@ const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 
   <section class="glass-card mt-6" aria-labelledby="attraction-core-heading">
     <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>
-    {park && (
-      <p class="mt-2">
-        Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
-      </p>
-    )}
+    <p class="mt-2">
+      Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
+    </p>
     {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
     {attraction.data.wikidataId && (
       <p class="mt-2">

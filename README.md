@@ -20,7 +20,8 @@ Content collections live in `src/content/*` and are validated by Zod in `src/con
 Key model rules:
 
 - `id` is an internal immutable key used for references.
-- `slug` is the clean URL key.
+- `slug` is the clean URL key. Attraction slugs are unique within a park and appear under
+  `/parks/{parkSlug}/{attractionSlug}`.
 - `wikidataId` (optional, `Q...`) can be stored on core entities.
 - Relationships are encoded once on the child or subject entity; reverse relationships are derived.
 - Every entity can list sources with a name and optional URL, description, and `imageId`. Use the
@@ -40,7 +41,8 @@ Key model rules:
 ## Add new parks and attractions
 
 1. Add or update JSON files under `src/content/*`.
-2. Keep `id` stable and set a unique `slug`.
+2. Keep `id` stable and set a unique `slug`. Attraction slugs may repeat across parks; attraction
+   `id` values and filenames must stay globally unique.
 3. For a new park:
    - create file in `src/content/parks`
    - set required `address` and `status`
@@ -89,7 +91,9 @@ When a relationship requires a missing organization, destination, or other entit
 also propose complete draft entities and reference their IDs from the target. All proposed files
 are reviewed together and kept only when `pnpm check` passes; failures roll back the target and
 remove newly created files. Suggestions matching an existing identity are resolved as updates or
-no-ops rather than failing on the filename. A compact repository index also lets the agent identify related,
+no-ops rather than failing on the filename. Attraction identity is scoped by park, so same-name rides
+at different parks can share a slug while the program assigns a distinct id/filename when needed. A
+compact repository index also lets the agent identify related,
 duplicate, or misclassified records and propose atomic updates or deletions. This supports
 migrations such as replacing standalone park/attraction records for a waterpark with an embedded
 destination waterpark.

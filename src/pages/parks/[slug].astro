@@ -151,7 +151,7 @@ const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
           <ul class="mt-2 space-y-1">
             {entries?.map((attraction) => (
               <li>
-                <a href={`/attractions/${attraction.data.slug}`}>{attraction.data.name}</a>
+                <a href={`/parks/${park.data.slug}/${attraction.data.slug}`}>{attraction.data.name}</a>
               </li>
             ))}
           </ul>
