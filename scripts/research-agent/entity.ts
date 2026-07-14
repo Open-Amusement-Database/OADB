@@ -39,7 +39,9 @@ export interface ResearchSource {
   category: "official" | "government" | "primary" | "news" | "database" | "other";
 }
 
-async function loadEntities() {
+const SLUG_LIKE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export async function loadEntities() {
   const contentRoot = path.join(process.cwd(), "src", "content");
   const entities: EntityDocument[] = [];
 
@@ -85,9 +87,7 @@ export async function getEntityIndex() {
     parentOrganizationId: data.parentOrganizationId,
     waterparkNames: Array.isArray(data.waterparks)
       ? data.waterparks.map((waterpark) =>
-          waterpark && typeof waterpark === "object"
-            ? (waterpark as JsonRecord).name
-            : undefined,
+          waterpark && typeof waterpark === "object" ? (waterpark as JsonRecord).name : undefined,
         )
       : undefined,
   }));
@@ -99,8 +99,93 @@ export async function getAttractionsForPark(parkId: string) {
   );
 }
 
+const normalizeEntityName = (value: unknown) =>
+  typeof value === "string" ? value.trim().toLowerCase() : "";
+
+export function entitiesShareIdentity(
+  collection: string,
+  existing: JsonRecord,
+  incoming: JsonRecord,
+) {
+  if (existing.id === incoming.id) {
+    if (collection !== "attractions") {
+      return true;
+    }
+
+    return (
+      typeof existing.parkId === "string" &&
+      typeof incoming.parkId === "string" &&
+      existing.parkId === incoming.parkId
+    );
+  }
+
+  if (
+    typeof existing.wikidataId === "string" &&
+    typeof incoming.wikidataId === "string" &&
+    existing.wikidataId === incoming.wikidataId
+  ) {
+    return true;
+  }
+
+  const existingName = normalizeEntityName(existing.name);
+  const incomingName = normalizeEntityName(incoming.name);
+  if (!existingName || existingName !== incomingName) {
+    return false;
+  }
+
+  if (collection === "attractions") {
+    return (
+      typeof existing.parkId === "string" &&
+      typeof incoming.parkId === "string" &&
+      existing.parkId === incoming.parkId
+    );
+  }
+
+  return true;
+}
+
+export function findEntityByIdentity(
+  collection: string,
+  incoming: JsonRecord,
+  entities: EntityDocument[],
+) {
+  return entities.find(
+    ({ collection: entityCollection, data }) =>
+      entityCollection === collection && entitiesShareIdentity(collection, data, incoming),
+  );
+}
+
+export function buildQualifiedAttractionId(
+  baseId: string,
+  parkId: string,
+  entities: EntityDocument[],
+) {
+  if (!SLUG_LIKE_PATTERN.test(baseId)) {
+    throw new Error(`Attraction id "${baseId}" must be kebab-case.`);
+  }
+
+  const park = entities.find(
+    ({ collection, data }) => collection === "parks" && data.id === parkId,
+  );
+  const parkSlug = String(park?.data.slug ?? parkId);
+  if (!SLUG_LIKE_PATTERN.test(parkSlug)) {
+    throw new Error(`Park slug "${parkSlug}" must be kebab-case.`);
+  }
+
+  if (baseId === parkSlug || baseId.endsWith(`-${parkSlug}`)) {
+    return baseId;
+  }
+
+  return `${baseId}-${parkSlug}`;
+}
+
 const normalize = (value: unknown) =>
-  typeof value === "string" ? value.toLowerCase().replace(/\.json$/, "").trim() : "";
+  typeof value === "string"
+    ? value
+        .toLowerCase()
+        .replace(/\.json$/, "")
+        .trim()
+    : "";
 
 export async function resolveEntity(target: string) {
   const normalizedTarget = normalize(target).replace(/^src\/content\//, "");
@@ -149,15 +234,20 @@ export async function resolveEntity(target: string) {
   return select({
     message: "Select an entity:",
     pageSize: 15,
-    choices: candidates.slice(0, 100).map((entity) => ({
-      name: `${String(entity.data.name ?? entity.data.slug ?? entity.data.id)} (${entity.collection})`,
-      value: entity,
-      description: entity.relativePath,
-    })),
+    choices: candidates.slice(0, 100).map((entity) => {
+      const fileName = path.basename(entity.relativePath);
+
+      return {
+        name: `${String(entity.data.name ?? entity.data.slug ?? entity.data.id)} (${entity.collection}${entity.collection === "attractions" && entity.data.parkId ? `, ${entity.data.parkId}` : ""}) — ${fileName}`,
+        value: entity,
+        description: entity.relativePath,
+      };
+    }),
   });
 }
 
-const decodePointerSegment = (segment: string) => segment.replaceAll("~1", "/").replaceAll("~0", "~");
+const decodePointerSegment = (segment: string) =>
+  segment.replaceAll("~1", "/").replaceAll("~0", "~");
 
 function getPatchLocation(
   document: unknown,

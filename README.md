@@ -87,6 +87,11 @@ workers research those tasks in parallel with small prompts, and a final model t
 evidence into schema-valid changes. Completed plans, worker briefs, consulted URLs, and final
 proposals are cached under `.oadb-agent/research-runs`. Repeating the same inquiry against unchanged
 entity data resumes those artifacts instead of discarding completed work.
+If a worker response is incomplete, the pipeline preserves its partial output and consulted URLs,
+then gives a recovery worker up to two attempts and three additional searches per attempt to fill
+remaining gaps. That recovery state is also resumed on a later run. Content-filtered text is
+discarded and retried once with a clean prompt; if filtering repeats, the task is recorded as a
+limitation so the remaining pipeline can finish.
 When a relationship requires a missing organization, destination, or other entity, the agent can
 also propose complete draft entities and reference their IDs from the target. All proposed files
 are reviewed together and kept only when `pnpm check` passes; failures roll back the target and
@@ -116,9 +121,10 @@ before calling OpenAI. It proposes the coordinates of the matching OSM feature a
 country-specific administrative hierarchy alongside the other researched changes. Cached responses
 live under `.oadb-agent/`.
 
-Each worker is bounded to six built-in search calls and 6,000 generated tokens. Planning and final
-synthesis do not use web search. The pipeline checks a conservative maximum before each unsaved
-stage, tracks actual estimated cost across resumed stages, and stops at the shared $5 inquiry limit.
+Each initial worker is bounded to six built-in search calls and 6,000 generated tokens; bounded
+recovery attempts apply only to incomplete workers. Planning and final synthesis do not use web
+search. The pipeline checks a conservative maximum before each unsaved stage, tracks actual
+estimated cost across resumed stages, and stops at the shared $5 inquiry limit.
 Per-stage token/tool usage and estimated cost are appended to `.oadb-agent/costs.jsonl`, which is
 ignored by Git. Pricing and pipeline limits live in `scripts/research-agent/config.ts`. Run
 `pnpm research:costs` to print cumulative estimated spend and the ten most recent API stages.

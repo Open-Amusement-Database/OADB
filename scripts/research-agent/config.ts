@@ -5,10 +5,12 @@ export const PER_INQUIRY_LIMIT_USD = 5;
 export const MAX_RATE_LIMIT_RETRIES = 5;
 export const RESEARCH_PROGRESS_INTERVAL_MS = 15_000;
 export const PLANNER_MAX_OUTPUT_TOKENS = 2_000;
-export const WORKER_MAX_OUTPUT_TOKENS = 6_000;
+export const WORKER_MAX_OUTPUT_TOKENS = 20_000;
 export const WORKER_MAX_TOOL_CALLS = 6;
 export const WORKER_CONCURRENCY = 2;
-export const SYNTHESIS_MAX_OUTPUT_TOKENS = 30_000;
+export const MAX_WORKER_RECOVERY_ATTEMPTS = 2;
+export const WORKER_RECOVERY_MAX_TOOL_CALLS = 3;
+export const SYNTHESIS_MAX_OUTPUT_TOKENS = 40_000;
 
 export const PRICING_USD = {
   inputPerMillionTokens: 2.5,

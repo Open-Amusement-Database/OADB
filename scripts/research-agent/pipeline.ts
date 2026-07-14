@@ -194,6 +194,51 @@ OpenStreetMap is ODbL with attribution, so those two are pre-approved. Treat RCD
 lead unless its reuse terms have been checked and permit the use. Treat Google Maps and Google
 business listings as discovery-only: never include them in sources or use them as evidence.
 Coordinates and administrative hierarchy are supplied separately from OpenStreetMap.
+Terms-of-use and robots.txt URLs belong only in complianceChecks; never include them in sources or
+use them to support a factual finding about the entity.
+`.trim();
+}
+
+export function createWorkerRecoveryPrompt({
+  entityName,
+  inquiry,
+  task,
+  partialOutputs,
+  consultedUrls,
+}: {
+  entityName: string;
+  inquiry: string;
+  task: ResearchTask;
+  partialOutputs: string[];
+  consultedUrls: string[];
+}) {
+  return `
+You are recovering an OADB research task whose previous worker ran out of time, output tokens, or
+tool calls before returning a complete result.
+
+Entity:
+${entityName}
+
+Overall inquiry:
+${inquiry}
+
+Original task:
+${JSON.stringify(task, null, 2)}
+
+Partial output retained from previous attempts:
+${partialOutputs.length > 0 ? partialOutputs.join("\n\n--- NEXT ATTEMPT ---\n\n") : "(No usable structured output was produced.)"}
+
+URLs consulted by previous attempts:
+${consultedUrls.length > 0 ? consultedUrls.join("\n") : "(None recorded.)"}
+
+Return one complete result for the original task. Preserve useful sourced findings from the partial
+output, but do not treat malformed or unfinished text as fact. Identify what remains uncovered and
+use web search only for those gaps. It is acceptable to report remaining gaps in limitations rather
+than repeatedly broadening the research. Every finding must cite an exact HTTP(S) URL from either
+the retained material or your own searches. Apply the same source-quality and database-compliance
+rules as the original worker: prefer official and primary sources; use reputable enthusiast or trade
+sources for technical details; never use Google Maps, terms-of-use pages, or robots.txt as factual
+evidence.
 `.trim();
 }
 

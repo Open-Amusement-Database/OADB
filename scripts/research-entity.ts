@@ -18,6 +18,7 @@ import {
 } from "./location/openstreetmap";
 import {
   AGENT_STATE_DIRECTORY,
+  MAX_WORKER_RECOVERY_ATTEMPTS,
   MAX_RATE_LIMIT_RETRIES,
   MODEL,
   PER_INQUIRY_LIMIT_USD,
@@ -29,13 +30,18 @@ import {
   WORKER_CONCURRENCY,
   WORKER_MAX_OUTPUT_TOKENS,
   WORKER_MAX_TOOL_CALLS,
+  WORKER_RECOVERY_MAX_TOOL_CALLS,
 } from "./research-agent/config";
 import { recordResponseCost } from "./research-agent/costs";
 import { getOpenAIApiKey } from "./research-agent/credentials";
 import {
   applyChanges,
+  buildQualifiedAttractionId,
+  entitiesShareIdentity,
+  findEntityByIdentity,
   getAttractionsForPark,
   getEntityIndex,
+  loadEntities,
   mergeSources,
   resolveEntity,
   type ResearchSource,
@@ -48,6 +54,7 @@ import {
 } from "./research-agent/prompt";
 import {
   createResearchPlanPrompt,
+  createWorkerRecoveryPrompt,
   createWorkerResearchPrompt,
   getRelevantEntityIndex,
   RESEARCH_PLAN_SCHEMA,
@@ -92,6 +99,16 @@ function getResponseOutputText(response: OpenAIResponse) {
     )
     .join("");
   return outputText.trim() ? outputText : null;
+}
+
+function getIncompleteReason(response: OpenAIResponse) {
+  const incompleteDetails = (
+    response as OpenAIResponse & {
+      incomplete_details?: { reason?: string } | null;
+    }
+  ).incomplete_details;
+
+  return incompleteDetails?.reason ?? "an unspecified response limit";
 }
 
 function parseStructuredResponse<T>(response: OpenAIResponse, stage: string): T {
@@ -144,21 +161,19 @@ function getEmbeddedJsonErrors(result: ResearchResult) {
 
 function excludeMalformedSuggestedEntities(result: ResearchResult) {
   const malformedSuggestions: number[] = [];
-  result.suggestedEntities = result.suggestedEntities.filter(
-    (suggestion, index) => {
-      try {
-        const entity = JSON.parse(suggestion.entityJson);
-        if (!entity || typeof entity !== "object" || Array.isArray(entity)) {
-          malformedSuggestions.push(index);
-          return false;
-        }
-        return true;
-      } catch {
+  result.suggestedEntities = result.suggestedEntities.filter((suggestion, index) => {
+    try {
+      const entity = JSON.parse(suggestion.entityJson);
+      if (!entity || typeof entity !== "object" || Array.isArray(entity)) {
         malformedSuggestions.push(index);
         return false;
       }
-    },
-  );
+      return true;
+    } catch {
+      malformedSuggestions.push(index);
+      return false;
+    }
+  });
 
   if (malformedSuggestions.length > 0) {
     result.limitations.push(
@@ -325,10 +340,36 @@ type WorkerArtifact = {
   cost: StageCost;
 };
 
+type PartialWorkerArtifact = {
+  partialOutputs: string[];
+  consultedUrls: string[];
+  costs: StageCost[];
+  contentFilterRetries?: number;
+};
+
 type SynthesisArtifact = {
   result: ResearchResult;
   cost: StageCost;
 };
+
+function combineStageCosts(costs: StageCost[]): StageCost {
+  return costs.reduce<StageCost>(
+    (total, cost) => ({
+      inputTokens: total.inputTokens + cost.inputTokens,
+      cachedInputTokens: total.cachedInputTokens + cost.cachedInputTokens,
+      outputTokens: total.outputTokens + cost.outputTokens,
+      webSearchCalls: total.webSearchCalls + cost.webSearchCalls,
+      estimatedCostUsd: total.estimatedCostUsd + cost.estimatedCostUsd,
+    }),
+    {
+      inputTokens: 0,
+      cachedInputTokens: 0,
+      outputTokens: 0,
+      webSearchCalls: 0,
+      estimatedCostUsd: 0,
+    },
+  );
+}
 
 async function readArtifact<T>(filePath: string): Promise<T | undefined> {
   try {
@@ -413,6 +454,15 @@ function getLocationLookupInput(entity: Record<string, unknown>): LocationLookup
     entity.address && typeof entity.address === "object"
       ? (entity.address as LocationLookupInput["address"])
       : undefined;
+  const countryCode =
+    typeof address?.countryCode === "string" ? address.countryCode.trim().toUpperCase() : undefined;
+  const normalizedAddress =
+    address && countryCode && /^[A-Z]{2}$/.test(countryCode) && countryCode !== "ZZ"
+      ? { ...address, countryCode }
+      : address
+        ? { ...address, countryCode: undefined }
+        : undefined;
+
   const geo =
     entity.geo &&
     typeof entity.geo === "object" &&
@@ -421,7 +471,7 @@ function getLocationLookupInput(entity: Record<string, unknown>): LocationLookup
       ? (entity.geo as LocationLookupInput["geo"])
       : undefined;
 
-  return { name: entity.name, address, geo };
+  return { name: entity.name, address: normalizedAddress, geo };
 }
 
 function addOpenStreetMapLocationChanges(
@@ -434,12 +484,8 @@ function addOpenStreetMapLocationChanges(
   }
 
   const replaceOpenStreetMapUrls = (sourceUrls: string[]) =>
-    sourceUrls.map((url) =>
-      isOpenStreetMapUrl(url) ? location.sourceUrl : url,
-    );
-  result.sources = result.sources.filter(
-    ({ url }) => !isOpenStreetMapUrl(url),
-  );
+    sourceUrls.map((url) => (isOpenStreetMapUrl(url) ? location.sourceUrl : url));
+  result.sources = result.sources.filter(({ url }) => !isOpenStreetMapUrl(url));
   for (const change of result.changes) {
     change.sourceUrls = replaceOpenStreetMapUrls(change.sourceUrls);
   }
@@ -447,9 +493,7 @@ function addOpenStreetMapLocationChanges(
     suggestion.sourceUrls = replaceOpenStreetMapUrls(suggestion.sourceUrls);
   }
   for (const relatedChange of result.relatedEntityChanges) {
-    relatedChange.sourceUrls = replaceOpenStreetMapUrls(
-      relatedChange.sourceUrls,
-    );
+    relatedChange.sourceUrls = replaceOpenStreetMapUrls(relatedChange.sourceUrls);
     for (const change of relatedChange.changes) {
       change.sourceUrls = replaceOpenStreetMapUrls(change.sourceUrls);
     }
@@ -511,11 +555,23 @@ function addOpenStreetMapLocationChanges(
 
 const normalizeUrl = (value: string) => {
   const url = new URL(value);
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error(`Unsupported URL protocol: ${url.protocol}`);
+  }
 
   url.hash = "";
   if (url.pathname !== "/") url.pathname = url.pathname.replace(/\/$/, "");
 
   return url.href;
+};
+
+const isValidHttpUrl = (value: string) => {
+  try {
+    normalizeUrl(value);
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 const getHostname = (value: string) => new URL(value).hostname.toLowerCase().replace(/^www\./, "");
@@ -546,6 +602,7 @@ function getConsultedUrls(output: WebSearchOutput[]) {
       .flatMap(({ action }) => action?.sources ?? [])
       .map(({ url }) => url)
       .filter((url): url is string => Boolean(url))
+      .filter(isValidHttpUrl)
       .map(normalizeUrl),
   );
 }
@@ -564,6 +621,9 @@ const isDefaultAllowedDatabase = (source: ResearchSource) =>
     return hostname === domain || hostname.endsWith(`.${domain}`);
   });
 
+const openStreetMapUrlsMatch = (first: string, second: string) =>
+  isOpenStreetMapUrl(first) && isOpenStreetMapUrl(second);
+
 function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
   const approvedSources = new Map<string, ResearchSource>();
 
@@ -571,9 +631,9 @@ function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
     const normalizedUrl = normalizeUrl(source.url);
 
     const sourceWasConsulted =
+      isDefaultAllowedDatabase(source) ||
       consultedUrls.has(normalizedUrl) ||
-      ((source.category !== "database" || isOpenStreetMapUrl(source.url)) &&
-        hasConsultedDomain(source.url, consultedUrls));
+      (source.category !== "database" && hasConsultedDomain(source.url, consultedUrls));
 
     if (!sourceWasConsulted) {
       throw new Error(`Source was not present in web-search results: ${source.url}`);
@@ -616,9 +676,9 @@ function validateEvidence(result: ResearchResult, consultedUrls: Set<string>) {
         approvedSources.get(normalizedUrl) ??
         [...approvedSources.values()].find(
           (source) =>
-            (source.category !== "database" ||
-              isOpenStreetMapUrl(source.url)) &&
-            hostnamesShareDomain(getHostname(source.url), getHostname(sourceUrl)),
+            openStreetMapUrlsMatch(source.url, sourceUrl) ||
+            ((source.category !== "database" || isOpenStreetMapUrl(source.url)) &&
+              hostnamesShareDomain(getHostname(source.url), getHostname(sourceUrl))),
         );
 
       if (!matchingSource) {
@@ -715,15 +775,165 @@ function excludeGoogleMapsEvidence(result: WorkerResearchResult) {
   return result;
 }
 
+function excludeInvalidWorkerEvidence(result: WorkerResearchResult) {
+  for (const compliance of result.complianceChecks) {
+    if (compliance.termsUrl && !isValidHttpUrl(compliance.termsUrl)) {
+      compliance.termsUrl = null;
+    }
+    if (compliance.robotsUrl && !isValidHttpUrl(compliance.robotsUrl)) {
+      compliance.robotsUrl = null;
+    }
+  }
+  const originalFindingCount = result.findings.length;
+  const originalSourceCount = result.sources.length;
+  result.sources = result.sources.filter(({ url }) => isValidHttpUrl(url));
+  result.findings = result.findings
+    .map((finding) => ({
+      ...finding,
+      sourceUrls: finding.sourceUrls.filter(isValidHttpUrl),
+    }))
+    .filter(({ sourceUrls }) => sourceUrls.length > 0);
+  const omittedCount =
+    originalFindingCount - result.findings.length + (originalSourceCount - result.sources.length);
+  if (omittedCount > 0) {
+    result.limitations.push(
+      `Omitted ${omittedCount} findings or sources containing malformed URLs.`,
+    );
+  }
+  return result;
+}
+
+function getComplianceOnlyUrls(complianceChecks: ComplianceCheck[]) {
+  return new Set(
+    complianceChecks
+      .flatMap(({ termsUrl, robotsUrl }) => [termsUrl, robotsUrl])
+      .filter((url): url is string => Boolean(url))
+      .filter(isValidHttpUrl)
+      .map(normalizeUrl),
+  );
+}
+
+function isComplianceOnlyUrl(value: string, complianceUrls: Set<string>) {
+  try {
+    return complianceUrls.has(normalizeUrl(value));
+  } catch {
+    return false;
+  }
+}
+
+function excludeWorkerComplianceEvidence(result: WorkerResearchResult) {
+  const complianceUrls = getComplianceOnlyUrls(result.complianceChecks);
+  const originalFindingCount = result.findings.length;
+  result.sources = result.sources.filter(({ url }) => !isComplianceOnlyUrl(url, complianceUrls));
+  result.findings = result.findings
+    .map((finding) => ({
+      ...finding,
+      sourceUrls: finding.sourceUrls.filter((url) => !isComplianceOnlyUrl(url, complianceUrls)),
+    }))
+    .filter(({ sourceUrls }) => sourceUrls.length > 0);
+  const omittedFindingCount = originalFindingCount - result.findings.length;
+  if (omittedFindingCount > 0) {
+    result.limitations.push(
+      `Omitted ${omittedFindingCount} findings supported only by terms-of-use or robots.txt metadata.`,
+    );
+  }
+  return result;
+}
+
+function excludeResultEvidenceUrls(
+  result: ResearchResult,
+  shouldExclude: (url: string) => boolean,
+  limitation: string,
+) {
+  const filterSourceUrls = (sourceUrls: string[]) =>
+    sourceUrls.filter((url) => !shouldExclude(url));
+  result.sources = result.sources.filter(({ url }) => !shouldExclude(url));
+
+  const originalChangeCount = result.changes.length;
+  result.changes = result.changes
+    .map((change) => ({
+      ...change,
+      sourceUrls: filterSourceUrls(change.sourceUrls),
+    }))
+    .filter(({ sourceUrls }) => sourceUrls.length > 0);
+
+  const originalSuggestionCount = result.suggestedEntities.length;
+  result.suggestedEntities = result.suggestedEntities
+    .map((suggestion) => ({
+      ...suggestion,
+      sourceUrls: filterSourceUrls(suggestion.sourceUrls),
+    }))
+    .filter(({ sourceUrls }) => sourceUrls.length > 0);
+
+  const originalRelatedChangeCount = result.relatedEntityChanges.length;
+  result.relatedEntityChanges = result.relatedEntityChanges
+    .map((relatedChange) => {
+      const changes = relatedChange.changes
+        .map((change) => ({
+          ...change,
+          sourceUrls: filterSourceUrls(change.sourceUrls),
+        }))
+        .filter(({ sourceUrls }) => sourceUrls.length > 0);
+      const directSourceUrls = filterSourceUrls(relatedChange.sourceUrls);
+      return {
+        ...relatedChange,
+        changes,
+        sourceUrls:
+          directSourceUrls.length > 0
+            ? directSourceUrls
+            : [...new Set(changes.flatMap(({ sourceUrls }) => sourceUrls))],
+      };
+    })
+    .filter(
+      ({ deleteEntity, changes, sourceUrls }) =>
+        sourceUrls.length > 0 && (deleteEntity || changes.length > 0),
+    );
+
+  const omittedProposalCount =
+    originalChangeCount -
+    result.changes.length +
+    (originalSuggestionCount - result.suggestedEntities.length) +
+    (originalRelatedChangeCount - result.relatedEntityChanges.length);
+  if (omittedProposalCount > 0) {
+    result.limitations.push(`Omitted ${omittedProposalCount} ${limitation}.`);
+  }
+  return omittedProposalCount;
+}
+
+function excludeResultComplianceEvidence(result: ResearchResult) {
+  const complianceUrls = getComplianceOnlyUrls(result.complianceChecks);
+  return excludeResultEvidenceUrls(
+    result,
+    (url) => isComplianceOnlyUrl(url, complianceUrls),
+    "proposals supported only by terms-of-use or robots.txt metadata",
+  );
+}
+
+function excludeInvalidResultEvidence(result: ResearchResult) {
+  for (const compliance of result.complianceChecks) {
+    if (compliance.termsUrl && !isValidHttpUrl(compliance.termsUrl)) {
+      compliance.termsUrl = null;
+    }
+    if (compliance.robotsUrl && !isValidHttpUrl(compliance.robotsUrl)) {
+      compliance.robotsUrl = null;
+    }
+  }
+  return excludeResultEvidenceUrls(
+    result,
+    (url) => !isValidHttpUrl(url),
+    "proposals containing malformed source URLs",
+  );
+}
+
 function selectSources(sourceUrls: string[], approvedSources: ResearchSource[]) {
   const selected = approvedSources.filter((source) =>
     sourceUrls.some((sourceUrl) => {
       if (normalizeUrl(source.url) === normalizeUrl(sourceUrl)) return true;
 
       return (
-        (source.category !== "database" ||
-          isOpenStreetMapUrl(source.url)) &&
-        hostnamesShareDomain(getHostname(source.url), getHostname(sourceUrl))
+        openStreetMapUrlsMatch(source.url, sourceUrl) ||
+        ((source.category !== "database" || isOpenStreetMapUrl(source.url)) &&
+          hostnamesShareDomain(getHostname(source.url), getHostname(sourceUrl)))
       );
     }),
   );
@@ -735,11 +945,59 @@ async function prepareSuggestedEntities(
   suggestions: ResearchResult["suggestedEntities"],
   approvedSources: ResearchSource[],
 ) {
+  const entities = await loadEntities();
+
+  const mergeSuggestedEntity = (
+    suggestion: ResearchResult["suggestedEntities"][number],
+    data: Record<string, unknown>,
+    existingData: Record<string, unknown>,
+    filePath: string,
+    originalContent: string,
+  ) => {
+    const mergedData: Record<string, unknown> = {
+      ...existingData,
+      ...data,
+      id: existingData.id,
+      slug: existingData.slug,
+      draft: typeof existingData.draft === "boolean" ? existingData.draft : data.draft,
+    };
+    mergedData.sources = Array.isArray(existingData.sources) ? existingData.sources : [];
+    mergeSources(mergedData, Array.isArray(data.sources) ? (data.sources as ResearchSource[]) : []);
+    if (
+      Array.isArray(existingData.history) &&
+      Array.isArray(data.history) &&
+      data.history.length === 0
+    ) {
+      mergedData.history = existingData.history;
+    }
+    if (
+      suggestion.collection === "attractions" &&
+      typeof existingData.type === "string" &&
+      existingData.type !== data.type
+    ) {
+      mergedData.type = existingData.type;
+      if (existingData.type === "rollerCoaster") {
+        mergedData.coaster = existingData.coaster;
+      } else {
+        delete mergedData.coaster;
+      }
+    }
+
+    return {
+      ...suggestion,
+      action: isDeepStrictEqual(existingData, mergedData) ? ("noop" as const) : ("update" as const),
+      data: mergedData,
+      filePath,
+      relativePath: path.relative(process.cwd(), filePath),
+      originalContent,
+    };
+  };
+
   return Promise.all(
     suggestions.map(async (suggestion) => {
       const data = JSON.parse(suggestion.entityJson) as Record<string, unknown>;
       const id = typeof data.id === "string" ? data.id : "";
-      const slug = typeof data.slug === "string" ? data.slug : "";
+      let slug = typeof data.slug === "string" ? data.slug : "";
 
       const slugLikePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -752,76 +1010,115 @@ async function prepareSuggestedEntities(
       data.draft = true;
       mergeSources(data, selectSources(suggestion.sourceUrls, approvedSources));
 
-      const filePath = path.join(
+      const matchingEntity = findEntityByIdentity(suggestion.collection, data, entities);
+      if (matchingEntity) {
+        return mergeSuggestedEntity(
+          suggestion,
+          data,
+          matchingEntity.data,
+          matchingEntity.filePath,
+          await readFile(matchingEntity.filePath, "utf8"),
+        );
+      }
+
+      let filePath = path.join(
         process.cwd(),
         "src",
         "content",
         suggestion.collection,
-        `${slug}.json`,
+        `${suggestion.collection === "attractions" ? id : slug}.json`,
       );
 
       try {
-        const originalContent = await readFile(filePath, "utf8");
-        const existingData = JSON.parse(originalContent) as Record<string, unknown>;
-        const normalizedExistingName = String(existingData.name ?? "")
-          .trim()
-          .toLowerCase();
-        const normalizedSuggestedName = String(data.name ?? "")
-          .trim()
-          .toLowerCase();
-        const sameIdentity =
-          existingData.id === id ||
-          (typeof existingData.wikidataId === "string" &&
-            existingData.wikidataId === data.wikidataId) ||
-          (Boolean(normalizedExistingName) && normalizedExistingName === normalizedSuggestedName);
-        if (!sameIdentity) {
-          throw new Error(
-            `Suggested entity conflicts with existing file: ${path.relative(process.cwd(), filePath)}`,
-          );
-        }
+        const candidatePaths =
+          suggestion.collection === "attractions"
+            ? [
+                ...new Set([
+                  filePath,
+                  path.join(process.cwd(), "src", "content", suggestion.collection, `${slug}.json`),
+                ]),
+              ]
+            : [filePath];
 
-        const mergedData: Record<string, unknown> = {
-          ...existingData,
-          ...data,
-          id: existingData.id,
-          slug: existingData.slug,
-          draft: typeof existingData.draft === "boolean" ? existingData.draft : data.draft,
-        };
-        mergedData.sources = Array.isArray(existingData.sources) ? existingData.sources : [];
-        mergeSources(
-          mergedData,
-          Array.isArray(data.sources) ? (data.sources as ResearchSource[]) : [],
-        );
-        if (
-          Array.isArray(existingData.history) &&
-          Array.isArray(data.history) &&
-          data.history.length === 0
-        ) {
-          mergedData.history = existingData.history;
-        }
-        if (
-          suggestion.collection === "attractions" &&
-          typeof existingData.type === "string" &&
-          existingData.type !== data.type
-        ) {
-          mergedData.type = existingData.type;
-          if (existingData.type === "rollerCoaster") {
-            mergedData.coaster = existingData.coaster;
-          } else {
-            delete mergedData.coaster;
+        let collisionHandled = false;
+        for (const candidatePath of candidatePaths) {
+          try {
+            const originalContent = await readFile(candidatePath, "utf8");
+            const existingData = JSON.parse(originalContent) as Record<string, unknown>;
+            if (entitiesShareIdentity(suggestion.collection, existingData, data)) {
+              return mergeSuggestedEntity(
+                suggestion,
+                data,
+                existingData,
+                candidatePath,
+                originalContent,
+              );
+            }
+
+            if (suggestion.collection !== "attractions") {
+              throw new Error(
+                `Suggested entity conflicts with existing file: ${path.relative(process.cwd(), candidatePath)}`,
+              );
+            }
+
+            const parkId = typeof data.parkId === "string" ? data.parkId : "";
+            if (!parkId) {
+              throw new Error(
+                `Suggested attraction "${String(data.name ?? slug)}" must include parkId when its file collides with another attraction.`,
+              );
+            }
+
+            const qualifiedId = buildQualifiedAttractionId(id, parkId, entities);
+            data.id = qualifiedId;
+            filePath = path.join(
+              process.cwd(),
+              "src",
+              "content",
+              suggestion.collection,
+              `${qualifiedId}.json`,
+            );
+            collisionHandled = true;
+            break;
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
           }
         }
 
-        return {
-          ...suggestion,
-          action: isDeepStrictEqual(existingData, mergedData)
-            ? ("noop" as const)
-            : ("update" as const),
-          data: mergedData,
-          filePath,
-          relativePath: path.relative(process.cwd(), filePath),
-          originalContent,
-        };
+        if (collisionHandled) {
+          const qualifiedMatch = findEntityByIdentity(suggestion.collection, data, entities);
+          if (qualifiedMatch) {
+            return mergeSuggestedEntity(
+              suggestion,
+              data,
+              qualifiedMatch.data,
+              qualifiedMatch.filePath,
+              await readFile(qualifiedMatch.filePath, "utf8"),
+            );
+          }
+
+          try {
+            const qualifiedOriginalContent = await readFile(filePath, "utf8");
+            const qualifiedExistingData = JSON.parse(qualifiedOriginalContent) as Record<
+              string,
+              unknown
+            >;
+            if (entitiesShareIdentity(suggestion.collection, qualifiedExistingData, data)) {
+              return mergeSuggestedEntity(
+                suggestion,
+                data,
+                qualifiedExistingData,
+                filePath,
+                qualifiedOriginalContent,
+              );
+            }
+
+            throw new Error(
+              `Suggested entity conflicts with existing file: ${path.relative(process.cwd(), filePath)}`,
+            );
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+          }
+        }
       } catch (error) {
         if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
       }
@@ -1042,15 +1339,33 @@ async function run() {
       readArtifact<WorkerArtifact>(path.join(runDirectory, `worker-${task.id}.json`)),
     ),
   );
+  const savedPartialWorkerArtifacts = await Promise.all(
+    planArtifact.plan.tasks.map((task) =>
+      readArtifact<PartialWorkerArtifact>(
+        path.join(runDirectory, `worker-${task.id}-partial.json`),
+      ),
+    ),
+  );
+  const knownWorkerCostUsd = savedWorkerArtifacts.reduce(
+    (total, artifact, index) =>
+      total +
+      (artifact?.cost.estimatedCostUsd ??
+        combineStageCosts(savedPartialWorkerArtifacts[index]?.costs ?? []).estimatedCostUsd),
+    0,
+  );
   const maximumWorkerCostUsd = workerPrompts.reduce(
     (total, prompt, index) =>
       savedWorkerArtifacts[index]
         ? total
-        : total + estimateStageMaximumCost(prompt, WORKER_MAX_OUTPUT_TOKENS, WORKER_MAX_TOOL_CALLS),
+        : total +
+          estimateStageMaximumCost(prompt, WORKER_MAX_OUTPUT_TOKENS, WORKER_MAX_TOOL_CALLS) *
+            (savedPartialWorkerArtifacts[index]
+              ? MAX_WORKER_RECOVERY_ATTEMPTS + 1
+              : MAX_WORKER_RECOVERY_ATTEMPTS + 2),
     0,
   );
   assertWithinInquiryBudget(
-    totalEstimatedCostUsd,
+    totalEstimatedCostUsd + knownWorkerCostUsd,
     maximumWorkerCostUsd,
     "Parallel research workers",
   );
@@ -1062,7 +1377,11 @@ async function run() {
       const workerPath = path.join(runDirectory, `worker-${task.id}.json`);
       const savedArtifact = savedWorkerArtifacts[index];
       if (savedArtifact) {
+        savedArtifact.result = excludeWorkerComplianceEvidence(
+          excludeGoogleMapsEvidence(excludeInvalidWorkerEvidence(savedArtifact.result)),
+        );
         validateWorkerEvidence(savedArtifact.result, task, new Set(savedArtifact.consultedUrls));
+        await writeArtifact(workerPath, savedArtifact);
         console.log(
           `[worker ${index + 1}/${planArtifact.plan.tasks.length}] Reusing ${task.title}.`,
         );
@@ -1070,50 +1389,183 @@ async function run() {
       }
 
       const label = `worker ${index + 1}/${planArtifact.plan.tasks.length}`;
-      console.log(`[${label}] Starting ${task.title}.`);
-      const workerResponse = await createResearchResponse(
-        client,
-        {
-          model: MODEL,
-          store: false,
-          reasoning: { effort: "medium" },
-          input: workerPrompts[index]!,
-          tools: [{ type: "web_search", search_context_size: "medium" }],
-          tool_choice: "required",
-          include: ["web_search_call.action.sources"],
-          max_tool_calls: WORKER_MAX_TOOL_CALLS,
-          max_output_tokens: WORKER_MAX_OUTPUT_TOKENS,
-          text: {
-            format: {
-              type: "json_schema",
-              name: "oadb_worker_research",
-              strict: true,
-              schema: WORKER_RESEARCH_SCHEMA,
+      const partialPath = path.join(runDirectory, `worker-${task.id}-partial.json`);
+      const savedPartialArtifact = savedPartialWorkerArtifacts[index];
+      const partialArtifact: PartialWorkerArtifact = savedPartialArtifact ?? {
+        partialOutputs: [],
+        consultedUrls: [],
+        costs: [],
+      };
+      const consultedUrls = new Set(partialArtifact.consultedUrls);
+      let workerResponse: OpenAIResponse | undefined;
+      let fallbackResult: WorkerResearchResult | undefined;
+
+      if (savedPartialArtifact) {
+        console.log(`[${label}] Recovering saved partial research for ${task.title}.`);
+      } else {
+        console.log(`[${label}] Starting ${task.title}.`);
+        workerResponse = await createResearchResponse(
+          client,
+          {
+            model: MODEL,
+            store: false,
+            reasoning: { effort: "medium" },
+            input: workerPrompts[index]!,
+            tools: [{ type: "web_search", search_context_size: "medium" }],
+            tool_choice: "required",
+            include: ["web_search_call.action.sources"],
+            max_tool_calls: WORKER_MAX_TOOL_CALLS,
+            max_output_tokens: WORKER_MAX_OUTPUT_TOKENS,
+            text: {
+              format: {
+                type: "json_schema",
+                name: "oadb_worker_research",
+                strict: true,
+                schema: WORKER_RESEARCH_SCHEMA,
+              },
             },
           },
-        },
-        label,
-      );
-      if (workerResponse.status !== "completed") {
-        throw new Error(`${label} ended with status "${workerResponse.status}".`);
+          label,
+        );
+        partialArtifact.costs.push(
+          await recordResponseCost(workerResponse, {
+            entity: entity.relativePath,
+            inquiry,
+            runId,
+            stage: `worker:${task.id}`,
+          }),
+        );
+        for (const url of getConsultedUrls(workerResponse.output as WebSearchOutput[])) {
+          consultedUrls.add(url);
+        }
       }
-      const result = excludeGoogleMapsEvidence(
-        parseStructuredResponse<WorkerResearchResult>(workerResponse, label),
+
+      for (
+        let recoveryAttempt = 1;
+        workerResponse?.status !== "completed" &&
+        recoveryAttempt <=
+          MAX_WORKER_RECOVERY_ATTEMPTS + (partialArtifact.contentFilterRetries ? 1 : 0);
+        recoveryAttempt += 1
+      ) {
+        let useCleanRecoveryPrompt = false;
+        if (workerResponse) {
+          const incompleteReason = getIncompleteReason(workerResponse);
+          if (incompleteReason === "content_filter") {
+            if ((partialArtifact.contentFilterRetries ?? 0) >= 1) {
+              fallbackResult = {
+                taskId: task.id,
+                summary: `${task.title} could not be completed because OpenAI's content filter stopped two responses.`,
+                findings: [],
+                sources: [],
+                complianceChecks: [],
+                limitations: [
+                  `Research for "${task.title}" was omitted after OpenAI's content filter stopped the original response and one clean retry.`,
+                ],
+              };
+              console.warn(
+                `[${label}] Content filtering repeated after a clean retry. Continuing with this task recorded as a limitation.`,
+              );
+              break;
+            }
+            partialArtifact.contentFilterRetries = (partialArtifact.contentFilterRetries ?? 0) + 1;
+            useCleanRecoveryPrompt = true;
+            console.warn(
+              `[${label}] Response was stopped by OpenAI's content filter. Discarding its partial text and starting one clean recovery attempt.`,
+            );
+          } else {
+            const partialOutput = getResponseOutputText(workerResponse);
+            if (partialOutput) {
+              partialArtifact.partialOutputs.push(partialOutput);
+            }
+            console.warn(
+              `[${label}] Response was incomplete because of ${incompleteReason}. Preserving partial results and starting recovery ${recoveryAttempt}/${MAX_WORKER_RECOVERY_ATTEMPTS}.`,
+            );
+          }
+        }
+        partialArtifact.consultedUrls = [...consultedUrls];
+        await writeArtifact(partialPath, partialArtifact);
+
+        const recoveryPrompt = createWorkerRecoveryPrompt({
+          entityName: String(entity.data.name ?? entity.data.slug ?? entity.data.id),
+          inquiry,
+          task,
+          partialOutputs: useCleanRecoveryPrompt
+            ? []
+            : partialArtifact.partialOutputs
+                .slice(-1)
+                .map((partialOutput) => partialOutput.slice(0, 24_000)),
+          consultedUrls: partialArtifact.consultedUrls,
+        });
+        workerResponse = await createResearchResponse(
+          client,
+          {
+            model: MODEL,
+            store: false,
+            reasoning: { effort: "medium" },
+            input: recoveryPrompt,
+            tools: [{ type: "web_search", search_context_size: "medium" }],
+            tool_choice: "auto",
+            include: ["web_search_call.action.sources"],
+            max_tool_calls: WORKER_RECOVERY_MAX_TOOL_CALLS,
+            max_output_tokens: WORKER_MAX_OUTPUT_TOKENS,
+            text: {
+              format: {
+                type: "json_schema",
+                name: "oadb_worker_research_recovery",
+                strict: true,
+                schema: WORKER_RESEARCH_SCHEMA,
+              },
+            },
+          },
+          `${label} recovery ${recoveryAttempt}`,
+        );
+        partialArtifact.costs.push(
+          await recordResponseCost(workerResponse, {
+            entity: entity.relativePath,
+            inquiry,
+            runId,
+            stage: `worker:${task.id}:recovery-${recoveryAttempt}`,
+          }),
+        );
+        for (const url of getConsultedUrls(workerResponse.output as WebSearchOutput[])) {
+          consultedUrls.add(url);
+        }
+      }
+
+      if (!fallbackResult && (!workerResponse || workerResponse.status !== "completed")) {
+        if (workerResponse) {
+          if (getIncompleteReason(workerResponse) !== "content_filter") {
+            const partialOutput = getResponseOutputText(workerResponse);
+            if (partialOutput) {
+              partialArtifact.partialOutputs.push(partialOutput);
+            }
+          }
+        }
+        partialArtifact.consultedUrls = [...consultedUrls];
+        await writeArtifact(partialPath, partialArtifact);
+        throw new Error(
+          `${label} remained incomplete after ${MAX_WORKER_RECOVERY_ATTEMPTS} recovery attempts. Partial progress was saved; rerun the inquiry to continue recovery.`,
+        );
+      }
+
+      const result = excludeWorkerComplianceEvidence(
+        excludeGoogleMapsEvidence(
+          excludeInvalidWorkerEvidence(
+            fallbackResult ?? parseStructuredResponse<WorkerResearchResult>(workerResponse!, label),
+          ),
+        ),
       );
-      const consultedUrls = getConsultedUrls(workerResponse.output as WebSearchOutput[]);
       validateWorkerEvidence(result, task, consultedUrls);
-      const cost = await recordResponseCost(workerResponse, {
-        entity: entity.relativePath,
-        inquiry,
-        runId,
-        stage: `worker:${task.id}`,
-      });
+      const cost = combineStageCosts(partialArtifact.costs);
       const artifact = {
         result,
         consultedUrls: [...consultedUrls],
         cost,
       };
       await writeArtifact(workerPath, artifact);
+      await unlink(partialPath).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "ENOENT") throw error;
+      });
       console.log(`[${label}] Saved ${result.findings.length} sourced findings.`);
       return artifact;
     },
@@ -1152,20 +1604,20 @@ async function run() {
   }
 
   if (synthesisArtifact) {
-    const malformedSuggestions = excludeMalformedSuggestedEntities(
-      synthesisArtifact.result,
-    );
-    if (malformedSuggestions.length > 0) {
+    const omittedInvalidUrlProposals = excludeInvalidResultEvidence(synthesisArtifact.result);
+    const omittedComplianceProposals = excludeResultComplianceEvidence(synthesisArtifact.result);
+    const malformedSuggestions = excludeMalformedSuggestedEntities(synthesisArtifact.result);
+    if (
+      malformedSuggestions.length > 0 ||
+      omittedComplianceProposals > 0 ||
+      omittedInvalidUrlProposals > 0
+    ) {
       console.warn(
-        `[synthesis] Omitted malformed suggested entities at indexes ${malformedSuggestions.join(
-          ", ",
-        )}; valid synthesis output will be reused.`,
+        `[synthesis] Sanitized saved proposal (${malformedSuggestions.length} malformed suggestions, ${omittedComplianceProposals} compliance-only proposals, ${omittedInvalidUrlProposals} invalid-URL proposals omitted); valid output will be reused.`,
       );
       await writeArtifact(synthesisPath, synthesisArtifact);
     }
-    const embeddedJsonErrors = getEmbeddedJsonErrors(
-      synthesisArtifact.result,
-    );
+    const embeddedJsonErrors = getEmbeddedJsonErrors(synthesisArtifact.result);
     if (embeddedJsonErrors.length > 0) {
       totalEstimatedCostUsd += synthesisArtifact.cost.estimatedCostUsd;
       console.warn(
@@ -1207,10 +1659,15 @@ async function run() {
     if (synthesisResponse.status !== "completed") {
       throw new Error(`Synthesis ended with status "${synthesisResponse.status}".`);
     }
-    const result = parseStructuredResponse<ResearchResult>(
-      synthesisResponse,
-      "Synthesis",
-    );
+    const result = parseStructuredResponse<ResearchResult>(synthesisResponse, "Synthesis");
+    const omittedInvalidUrlProposals = excludeInvalidResultEvidence(result);
+    if (omittedInvalidUrlProposals > 0) {
+      console.warn(`[synthesis] Omitted ${omittedInvalidUrlProposals} invalid-URL proposals.`);
+    }
+    const omittedComplianceProposals = excludeResultComplianceEvidence(result);
+    if (omittedComplianceProposals > 0) {
+      console.warn(`[synthesis] Omitted ${omittedComplianceProposals} compliance-only proposals.`);
+    }
     const malformedSuggestions = excludeMalformedSuggestedEntities(result);
     if (malformedSuggestions.length > 0) {
       console.warn(
@@ -1229,9 +1686,7 @@ async function run() {
     const embeddedJsonErrors = getEmbeddedJsonErrors(result);
     if (embeddedJsonErrors.length > 0) {
       throw new Error(
-        `Synthesis returned malformed embedded JSON:\n- ${embeddedJsonErrors.join(
-          "\n- ",
-        )}`,
+        `Synthesis returned malformed embedded JSON:\n- ${embeddedJsonErrors.join("\n- ")}`,
       );
     }
     validateEvidence(result, consultedUrls);

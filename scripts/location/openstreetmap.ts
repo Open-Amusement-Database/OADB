@@ -173,7 +173,10 @@ export function createOpenStreetMapLocationClient(options: ClientOptions = {}) {
         layer: "address,poi",
       });
       if (input.address?.countryCode) {
-        searchParameters.set("countrycodes", input.address.countryCode.toLowerCase());
+        const countryCode = input.address.countryCode.trim().toUpperCase();
+        if (/^[A-Z]{2}$/.test(countryCode) && countryCode !== "ZZ") {
+          searchParameters.set("countrycodes", countryCode.toLowerCase());
+        }
       }
       const searchResult = await request("search", searchParameters);
       const searchedLocation = parseLocation(searchResult.response);

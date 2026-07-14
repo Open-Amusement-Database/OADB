@@ -226,6 +226,8 @@ Research and evidence rules:
 4. Before relying on any online database, require a worker brief that inspected its terms of use and
    robots.txt. Preserve that complianceChecks entry. If reuse is prohibited or unclear, do not
    include the database in sources and rely on corroboration elsewhere.
+   Terms and robots URLs are compliance metadata only: never put them in sources or sourceUrls for
+   factual entity changes.
    Exception: these databases are pre-approved and do not require a compliance check:
    ${Object.entries(DEFAULT_ALLOWED_DATABASES)
      .map(([domain, reason]) => `${domain} (${reason})`)
@@ -267,8 +269,12 @@ Suggested-entity rules:
 - entityJson must contain ordinary parseable JSON with double-quoted keys and values. Omit an entity
   rather than returning partial, truncated, placeholder, or otherwise malformed JSON.
 - New entities must have a stable unique id and slug and must set draft to true.
+- Attraction identity is scoped by parkId. Same display name at different parks are different
+  entities and may reuse the same slug; public URLs are scoped under the park slug.
 - Prefer relatedEntityChanges when the repository index already contains the entity. If a suggested
   file nevertheless matches an existing identity, the program resolves it as an update or no-op.
+  Attraction identity matches by id, wikidataId, or name plus parkId; colliding attraction files get
+  a park-qualified id while the slug stays the park-local URL key.
 - Reclassify an existing attraction through relatedEntityChanges, not a suggested entity; suggestion
   upserts preserve the existing attraction type to avoid mixing discriminator-specific fields.
 - Do not suggest image entities because a repository image file cannot be created through research.
