@@ -348,12 +348,14 @@
       {/if}
     </div>
     {#if !readonly && (hint || $extraHint)}
-      {const ExtraHint = $extraHint}
       <div role="none" class="footer">
         {#if hint}
           <p class="hint">{@html _sanitize(hint)}</p>
         {/if}
-        <ExtraHint {fieldConfig} {locale} {currentValue} />
+        {#if $extraHint}
+          {const ExtraHint = $extraHint}
+          <ExtraHint {fieldConfig} {locale} {currentValue} />
+        {/if}
       </div>
     {/if}
   </FieldEditorGroup>
