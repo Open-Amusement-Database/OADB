@@ -4,10 +4,10 @@
 
 When adding or changing content fields:
 
-- Update both `src/content/config.ts` and `public/admin/config.yml`.
+- Update the exported Zod schema in `src/content/schemas.ts` and the TypeScript collection registry in `src/studio/core/collections.ts`.
 - Represent entity references as immutable `...Id` or `...Ids` values.
-- In Sveltia CMS, use searchable `relation` widgets for entity references instead of raw string fields.
-- Set `value_field: id` and provide useful `display_fields` and `search_fields`.
+- Add entity references to the collection registry's `relationships`; Studio renders these as searchable selectors.
+- Provide useful `titleFields` and `searchFields` for new collections.
 - Filter taxonomy relations by `kind`.
 - Preserve the rule that relationships are stored on the child or subject entity and reverse relationships are derived.
 - Update `scripts/validate-data.ts` when introducing a new reference type.

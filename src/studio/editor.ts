@@ -153,11 +153,19 @@ export function openEditor(
             .map((change) => `${change.action.toUpperCase()} ${change.path}`)
             .join("\n");
           if (!window.confirm(`Commit these changes?\n\n${summary}`)) return;
-          await state.backend.commit({
-            message: `${previous ? "Update" : "Add"} ${definition.singularLabel.toLowerCase()} ${String(parsed.name ?? parsed.id)}`,
-            baseRevision: state.revision,
-            changes,
-          });
+          try {
+            await state.backend.commit({
+              message: `${previous ? "Update" : "Add"} ${definition.singularLabel.toLowerCase()} ${String(parsed.name ?? parsed.id)}`,
+              baseRevision: state.revision,
+              changes,
+            });
+          } catch (error) {
+            if (error instanceof Error && error.name === "ContentConflictError")
+              window.alert(
+                `The repository changed while you were editing. Your save was not applied.\n\n${error.message}`,
+              );
+            else throw error;
+          }
           await onSaved();
         },
       },
@@ -203,10 +211,18 @@ export async function deleteEntry(
     )
   )
     return;
-  await state.backend.commit({
-    message: `Delete ${collections[entry.collection].singularLabel.toLowerCase()} ${String(entry.data.name ?? entry.data.id)}`,
-    baseRevision: state.revision,
-    changes,
-  });
+  try {
+    await state.backend.commit({
+      message: `Delete ${collections[entry.collection].singularLabel.toLowerCase()} ${String(entry.data.name ?? entry.data.id)}`,
+      baseRevision: state.revision,
+      changes,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name === "ContentConflictError")
+      window.alert(
+        `The repository changed while you were editing. Nothing was deleted.\n\n${error.message}`,
+      );
+    else throw error;
+  }
   await onSaved();
 }

@@ -131,57 +131,27 @@ ignored by Git. Pricing and pipeline limits live in `scripts/research-agent/conf
 
 ## CMS (`/admin`)
 
-Sveltia CMS (Decap-compatible) lives at `/admin`.
+OADB Studio is a repository-specific CMS built with vanilla TypeScript and
+[Declarative Forms](https://wolfoo2931.github.io/declarative-forms/). It supports all nine content
+collections, searchable ID relationships, nested record modals, Zod and cross-record validation,
+guarded deletion, and atomic image upload/attachment.
 
-### Local Sveltia CMS fork
+### Local editing
 
-The CMS is built from a vendored fork in `vendor/sveltia-cms` (based on upstream v0.170.6, commit
-`399e2d9`) instead of the npm package. The npm `@sveltia/cms` dependency is kept only for type
-declarations; a Vite alias in `astro.config.mjs` points the runtime import at the fork's built
-bundle.
+1. Run `pnpm dev`.
+2. Open [http://localhost:4321/admin](http://localhost:4321/admin).
+3. Choose **Open local repository** and select this checkout's root directory.
 
-The fork adds an open contribution (open authoring) workflow to the GitHub backend, enabled with
-`open_authoring: true` in `public/admin/config.yml`:
+Local editing requires a Chromium-based browser and the File System Access API. Studio verifies the
+repository, detects externally changed files, creates backups before writes, and attempts rollback
+if a multi-file save fails.
 
-- Users sign in with GitHub as usual.
-- Users with write access commit directly to the repo, as before.
-- Users without write access get a fork created for them automatically. Each save is committed to
-  a branch on their fork and ends up in a pull request against `main`, to be reviewed and merged
-  on GitHub.
-- If the contributor already has open pull requests, saving asks whether to add the change to one
-  of them or to submit it as a new pull request.
+### GitHub editing
 
-Build the fork with `pnpm cms:build` (run automatically as part of `pnpm build`). After changing
-files under `vendor/sveltia-cms/src`, rerun `pnpm cms:build` to refresh the bundle used by
-`pnpm dev`. The fork's own tests can be run with `pnpm vitest run` inside `vendor/sveltia-cms`.
-
-The modified fork files are:
-
-- `src/lib/services/backends/git/github/open-authoring.js` (new): fork creation, branch
-  preparation, and pull request submission
-- `src/lib/services/backends/git/github/commits.js`: commit to the fork branch when open
-  authoring is active
-- `src/lib/services/backends/git/github/files.js`: replace the collaborator gate with the open
-  authoring access check
-- `src/lib/services/config/parser/backend.js`: stop warning that `open_authoring` is unsupported
-  for the GitHub backend
-
-### Local no-auth mode
-
-Local editing is enabled without OAuth.
-
-1. Terminal A: `pnpm cms:proxy`
-2. Terminal B: `pnpm dev`
-3. Open [http://localhost:4321/admin](http://localhost:4321/admin)
-
-With `local_backend: true`, saves write directly to local JSON files in this repo.
-
-When editing a destination, district, restaurant, shop, park, or attraction locally, use the
-**Upload and attach image** button to create an image record and attach it to the current entry on
-save. The modal writes the uploaded file to `public/uploads` and creates draft metadata under
-`src/content/images`. Existing images can still be selected through the searchable Image IDs field.
-This inline workflow is local-only until the production OAuth/backend integration supports the same
-multi-file operation.
+Choose **Connect GitHub** in a deployed Studio. Authentication uses Netlify's GitHub OAuth service
+and the token stays in `sessionStorage`. Editors must have direct write access. Each save creates
+one atomic commit on `main`; a changed head is shown as a conflict and is never overwritten.
+Open-authoring forks and pull requests are not supported in this version.
 
 ### Wikidata lookup endpoint
 
@@ -237,7 +207,7 @@ Raw Wikidata records should be reviewed before they appear publicly:
 
 1. Run `pnpm draft:wikidata` once after upgrading an older checkout; this marks all existing
    Wikidata-imported parks, destinations, and attractions as drafts.
-2. Run `pnpm cms:proxy` and `pnpm dev`, then review records at `/admin` using the Drafts filter.
+2. Run `pnpm dev`, open `/admin`, choose the local repository, and review records using the Drafts filter.
 3. Verify the name, entity type, park linkage, status, address, and sources. Set **Draft** to off and
    save only when the record is ready to publish.
 4. Run `pnpm check` before committing the reviewed JSON records.
@@ -247,8 +217,7 @@ that are not amusement parks or attractions in OADB's intended sense.
 
 ## OAuth in production
 
-Production deployments on Netlify use its built-in GitHub OAuth service, which is compatible with
-Sveltia CMS.
+Production deployments use Netlify's built-in GitHub OAuth service through OADB Studio.
 
-- CMS config: `public/admin/config.yml`
+- Studio collection registry: `src/studio/core/collections.ts`
 - OAuth notes: `oauth/README.md`

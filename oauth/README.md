@@ -1,28 +1,27 @@
-# Sveltia CMS GitHub OAuth on Netlify
+# OADB Studio GitHub OAuth on Netlify
 
-Sveltia CMS can use Netlify's built-in OAuth service, so this project does not need to deploy or
-maintain an OAuth worker or Function. GitHub remains the authority for access: each CMS editor must
-have write access to the repository, but does not need a Netlify project seat.
+OADB Studio uses Netlify's built-in OAuth service, so this project does not deploy an OAuth worker
+or Function. GitHub remains the authority for access: each editor must have direct write access to
+`frederikcreemers/oadb`, but does not need a Netlify project seat.
 
 ## One-time dashboard setup
 
-1. In GitHub, register a new OAuth app. Set its authorization callback URL to
+1. In GitHub, register an OAuth app. Set its authorization callback URL to
    `https://api.netlify.com/auth/done`, then save its client ID and generate a client secret.
-2. In Netlify, open the deployed OADB project, then go to **Project configuration > Access &
-   security > OAuth**. Under **Authentication Providers**, select **Install Provider**, choose
-   GitHub, and enter the client ID and secret.
-3. In `public/admin/config.yml`, set `backend.repo` to the production `owner/repository` value.
-   Do not add `base_url` or `auth_endpoint`: their absence selects Netlify's compatible OAuth flow.
-4. Deploy the configuration change and open `/admin` to verify GitHub sign-in.
+2. In Netlify, open the deployed OADB project and go to **Project configuration → Access &
+   security → OAuth**. Install the GitHub provider with that client ID and secret.
+3. Deploy and open `/admin`; choose **Connect GitHub**.
 
-The GitHub OAuth app's token requests the `repo` scope required for the CMS to edit repository
-contents. Repository access is controlled solely by GitHub roles.
+Studio requests the `repo,user` scope and stores the returned token only in `sessionStorage`.
+Closing the browser session or signing out removes it. Saves go directly to `main` through
+GitHub's `createCommitOnBranch` mutation with `expectedHeadOid`, so a concurrent change causes a
+visible conflict instead of an overwrite.
+
+The repository and branch are intentionally explicit defaults in
+`src/studio/backends/github.ts`. Update those constructor defaults if the production repository
+moves.
 
 ## Local development
 
-For local editing, use the local backend instead of OAuth:
-
-```sh
-pnpm cms:proxy
-pnpm dev
-```
+OAuth is not needed locally. Run `pnpm dev`, open `/admin` in Chromium, choose
+**Open local repository**, and select the checkout root.

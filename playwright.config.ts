@@ -5,7 +5,7 @@ export default defineConfig({
   use: { baseURL: "http://127.0.0.1:4321", channel: "chrome" },
   webServer: {
     command: "pnpm exec astro dev --host 127.0.0.1",
-    url: "http://127.0.0.1:4321/studio/",
+    url: "http://127.0.0.1:4321/admin/",
     reuseExistingServer: true,
   },
 });

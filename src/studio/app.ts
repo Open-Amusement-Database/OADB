@@ -66,7 +66,7 @@ function render() {
     <div class="studio-shell">
       <aside class="sidebar"><div class="brand">OADB Studio</div><nav class="collection-nav">
         ${collectionNames.map((name) => `<button data-collection="${name}" class="${name === activeCollection ? "active" : ""}">${collections[name].label} <span class="badge">${state!.entries.filter((entry) => entry.collection === name).length}</span></button>`).join("")}
-      </nav></aside>
+      </nav><button id="disconnect" class="secondary">Disconnect</button></aside>
       <section class="content">
         <div class="toolbar"><input id="search" type="search" value="${escape(query)}" placeholder="Search ${collections[activeCollection].label.toLowerCase()}"><label><input id="drafts" type="checkbox" ${draftsOnly ? "checked" : ""}> Drafts</label><button id="new-entry">New</button></div>
         <div class="entry-list">${
@@ -142,6 +142,10 @@ function render() {
       () =>
         void import("./editor").then(({ deleteEntry }) => deleteEntry(state!, selected!, refresh)),
     );
+  document.querySelector<HTMLButtonElement>("#disconnect")!.onclick = async () => {
+    await state!.backend.disconnect?.();
+    location.reload();
+  };
 }
 
 async function refresh() {

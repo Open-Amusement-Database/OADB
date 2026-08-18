@@ -4,8 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "pnpm cms:build && astro build",
-    "cms:build": "pnpm --dir vendor/sveltia-cms install --frozen-lockfile && pnpm --dir vendor/sveltia-cms build",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint .",
@@ -17,17 +16,13 @@
     "research": "tsx scripts/research-entity.ts",
     "research:costs": "tsx scripts/research-costs.ts",
     "init:wikidata": "tsx scripts/init-from-wikidata.ts",
-    "draft:wikidata": "tsx scripts/set-import-drafts.ts",
-    "cms:proxy": "decap-server"
+    "draft:wikidata": "tsx scripts/set-import-drafts.ts"
   },
   "dependencies": {
     "@inquirer/prompts": "^8.5.2",
-    "@sveltia/cms": "^0.170.6",
     "astro": "^5.17.1",
     "declarative-forms": "2.0.1",
     "openai": "^6.46.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
     "world-countries": "^5.1.0",
     "zod": "^4.3.6"
   },
@@ -37,11 +32,8 @@
     "@playwright/test": "^1.62.1",
     "@tailwindcss/vite": "^4.2.1",
     "@types/node": "^25.3.3",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
     "@typescript-eslint/eslint-plugin": "^8.56.1",
     "@typescript-eslint/parser": "^8.56.1",
-    "decap-server": "^3.5.2",
     "eslint": "^9.39.3",
     "eslint-plugin-astro": "^1.6.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
