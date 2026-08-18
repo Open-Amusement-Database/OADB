@@ -1,0 +1,138 @@
+import { collections, type CollectionName } from "./collections";
+
+export type JsonRecord = Record<string, unknown>;
+export interface RepositoryEntry {
+  collection: CollectionName;
+  path: string;
+  data: JsonRecord;
+}
+export interface RepositoryIssue {
+  path: string;
+  field?: string;
+  message: string;
+}
+
+function valuesAtPath(value: unknown, segments: string[]): unknown[] {
+  if (!segments.length) return [value];
+  if (segments[0] === "*")
+    return Array.isArray(value)
+      ? value.flatMap((item) => valuesAtPath(item, segments.slice(1)))
+      : [];
+  return value && typeof value === "object"
+    ? valuesAtPath((value as JsonRecord)[segments[0]], segments.slice(1))
+    : [];
+}
+
+export function serializeRecord(value: JsonRecord) {
+  return `${JSON.stringify(value, null, 2)}\n`;
+}
+
+export function parseEntryPath(path: string): CollectionName | undefined {
+  return Object.values(collections).find(
+    (definition) => path.startsWith(`${definition.folder}/`) && path.endsWith(".json"),
+  )?.name;
+}
+
+export function validateRepository(
+  entries: RepositoryEntry[],
+  repositoryPaths: Set<string> = new Set(),
+): RepositoryIssue[] {
+  const issues: RepositoryIssue[] = [];
+  const ids = new Map<CollectionName, Map<string, RepositoryEntry>>();
+  for (const name of Object.keys(collections) as CollectionName[]) ids.set(name, new Map());
+
+  for (const entry of entries) {
+    const result = collections[entry.collection].schema.safeParse(entry.data);
+    if (!result.success)
+      for (const issue of result.error.issues)
+        issues.push({ path: entry.path, field: issue.path.join("."), message: issue.message });
+    const id = entry.data.id;
+    if (typeof id === "string") {
+      const previous = ids.get(entry.collection)!.get(id);
+      if (previous)
+        issues.push({
+          path: entry.path,
+          field: "id",
+          message: `Duplicate ID '${id}' (also in ${previous.path})`,
+        });
+      else ids.get(entry.collection)!.set(id, entry);
+    }
+  }
+
+  const slugKeys = new Map<string, RepositoryEntry>();
+  for (const entry of entries.filter((entry) => entry.collection !== "images")) {
+    const slug = entry.data.slug;
+    if (typeof slug !== "string") continue;
+    const key =
+      entry.collection === "attractions"
+        ? `${entry.collection}:${String(entry.data.parkId)}:${slug}`
+        : `${entry.collection}:${slug}`;
+    const previous = slugKeys.get(key);
+    if (previous)
+      issues.push({
+        path: entry.path,
+        field: "slug",
+        message: `Duplicate slug '${slug}' (also in ${previous.path})`,
+      });
+    else slugKeys.set(key, entry);
+  }
+
+  for (const entry of entries) {
+    for (const relation of collections[entry.collection].relationships) {
+      for (const value of valuesAtPath(entry.data, relation.path.split("."))) {
+        if (typeof value !== "string" || !value) continue;
+        const target = ids.get(relation.collection)!.get(value);
+        if (!target)
+          issues.push({
+            path: entry.path,
+            field: relation.path,
+            message: `Unknown ${relation.collection} ID '${value}'`,
+          });
+        else if (relation.taxonomyKind && target.data.kind !== relation.taxonomyKind)
+          issues.push({
+            path: entry.path,
+            field: relation.path,
+            message: `'${value}' is not taxonomy kind '${relation.taxonomyKind}'`,
+          });
+      }
+    }
+    const imageIds = Array.isArray(entry.data.imageIds) ? entry.data.imageIds : [];
+    if (
+      typeof entry.data.primaryImageId === "string" &&
+      !imageIds.includes(entry.data.primaryImageId)
+    )
+      issues.push({
+        path: entry.path,
+        field: "primaryImageId",
+        message: "Primary image must also be present in imageIds",
+      });
+    if (entry.collection === "images" && typeof entry.data.path === "string") {
+      const binaryPath = entry.data.path.startsWith("/")
+        ? `public${entry.data.path}`
+        : entry.data.path;
+      if (repositoryPaths.size && !repositoryPaths.has(binaryPath))
+        issues.push({
+          path: entry.path,
+          field: "path",
+          message: `Missing image file '${binaryPath}'`,
+        });
+    }
+  }
+  return issues;
+}
+
+export function inboundReferences(
+  entries: RepositoryEntry[],
+  targetCollection: CollectionName,
+  targetId: string,
+) {
+  return entries.flatMap((entry) =>
+    collections[entry.collection].relationships
+      .filter(
+        (relation) =>
+          relation.collection === targetCollection &&
+          valuesAtPath(entry.data, relation.path.split(".")).includes(targetId),
+      )
+      .map((relation) => ({ entry, field: relation.path })),
+  );
+}

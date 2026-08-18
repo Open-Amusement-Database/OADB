@@ -1,0 +1,189 @@
+import type { z } from "astro/zod";
+import {
+  attractionsSchema,
+  destinationsSchema,
+  districtsSchema,
+  imagesSchema,
+  organizationsSchema,
+  parksSchema,
+  restaurantsSchema,
+  shopsSchema,
+  taxonomySchema,
+} from "../../content/schemas";
+
+export const collectionNames = [
+  "images",
+  "organizations",
+  "destinations",
+  "districts",
+  "restaurants",
+  "shops",
+  "parks",
+  "attractions",
+  "taxonomy",
+] as const;
+
+export type CollectionName = (typeof collectionNames)[number];
+
+export interface RelationshipDefinition {
+  path: string;
+  collection: CollectionName;
+  multiple?: boolean;
+  taxonomyKind?: string;
+}
+
+export interface CollectionDefinition {
+  name: CollectionName;
+  label: string;
+  singularLabel: string;
+  folder: `src/content/${CollectionName}`;
+  schema: z.ZodType;
+  titleFields: string[];
+  searchFields: string[];
+  filenameField: "id" | "slug";
+  relationships: RelationshipDefinition[];
+  presentation?: { sections: string[]; modalArrays?: string[] };
+}
+
+const define = (
+  name: CollectionName,
+  label: string,
+  singularLabel: string,
+  schema: z.ZodType,
+  options: Omit<CollectionDefinition, "name" | "label" | "singularLabel" | "folder" | "schema">,
+): CollectionDefinition => ({
+  name,
+  label,
+  singularLabel,
+  folder: `src/content/${name}`,
+  schema,
+  ...options,
+});
+
+export const collections: Record<CollectionName, CollectionDefinition> = {
+  images: define("images", "Images", "Image", imagesSchema, {
+    filenameField: "id",
+    titleFields: ["attribution", "path", "id"],
+    searchFields: ["id", "path", "attribution"],
+    relationships: [{ path: "sources.*.imageId", collection: "images" }],
+    presentation: { sections: ["Image", "Rights", "Sources"] },
+  }),
+  organizations: define("organizations", "Organizations", "Organization", organizationsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id", "abbreviation"],
+    relationships: [
+      { path: "parentOrganizationId", collection: "organizations" },
+      { path: "sources.*.imageId", collection: "images" },
+    ],
+    presentation: { sections: ["Identity", "Organization", "Links", "History"] },
+  }),
+  destinations: define("destinations", "Destinations", "Destination", destinationsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id"],
+    relationships: commonPlaceRelationships(),
+    presentation: {
+      sections: ["Identity", "Location", "Relationships", "Content"],
+      modalArrays: ["accommodations", "waterparks"],
+    },
+  }),
+  districts: define("districts", "Districts", "District", districtsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id"],
+    relationships: [{ path: "destinationId", collection: "destinations" }, ...imageRelationships()],
+    presentation: { sections: ["Identity", "Destination", "Images"] },
+  }),
+  restaurants: define("restaurants", "Restaurants", "Restaurant", restaurantsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id"],
+    relationships: [
+      { path: "parkId", collection: "parks" },
+      { path: "districtId", collection: "districts" },
+      ...imageRelationships(),
+    ],
+    presentation: { sections: ["Identity", "Location", "Images"] },
+  }),
+  shops: define("shops", "Shops", "Shop", shopsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id"],
+    relationships: [
+      { path: "parkId", collection: "parks" },
+      { path: "districtId", collection: "districts" },
+      ...imageRelationships(),
+    ],
+    presentation: { sections: ["Identity", "Location", "Images"] },
+  }),
+  parks: define("parks", "Parks", "Park", parksSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id", "countryCode"],
+    relationships: [
+      { path: "destinationId", collection: "destinations" },
+      ...commonPlaceRelationships(),
+    ],
+    presentation: { sections: ["Identity", "Location", "Organizations", "Images", "History"] },
+  }),
+  attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id", "type"],
+    relationships: [
+      { path: "parkId", collection: "parks" },
+      { path: "manufacturerIds.*", collection: "organizations", multiple: true },
+      { path: "coaster.liftMechanismId", collection: "taxonomy", taxonomyKind: "liftMechanism" },
+      { path: "coaster.launch.launchTypeId", collection: "taxonomy", taxonomyKind: "launchType" },
+      {
+        path: "coaster.elements.*.elementId",
+        collection: "taxonomy",
+        taxonomyKind: "coasterElement",
+      },
+      ...commonPlaceRelationships(),
+    ],
+    presentation: {
+      sections: ["Identity", "Park", "Type details", "Organizations", "Images", "History"],
+    },
+  }),
+  taxonomy: define("taxonomy", "Taxonomy", "Taxonomy entry", taxonomySchema, {
+    filenameField: "slug",
+    titleFields: ["name", "kind", "id"],
+    searchFields: ["name", "slug", "id", "kind"],
+    relationships: [],
+    presentation: { sections: ["Taxonomy"] },
+  }),
+};
+
+function imageRelationships(): RelationshipDefinition[] {
+  return [
+    { path: "imageIds.*", collection: "images", multiple: true },
+    { path: "primaryImageId", collection: "images" },
+    { path: "sources.*.imageId", collection: "images" },
+  ];
+}
+
+function commonPlaceRelationships(): RelationshipDefinition[] {
+  return [
+    ...imageRelationships(),
+    { path: "ownership.*.organizationId", collection: "organizations", multiple: true },
+    { path: "operation.*.organizationId", collection: "organizations", multiple: true },
+    { path: "history.*.contractorOrganizationIds.*", collection: "organizations", multiple: true },
+    {
+      path: "history.*.previousOwnerOrganizationIds.*",
+      collection: "organizations",
+      multiple: true,
+    },
+    { path: "history.*.newOwnerOrganizationIds.*", collection: "organizations", multiple: true },
+    { path: "history.*.manufacturerOrganizationId", collection: "organizations" },
+  ];
+}
+
+export function entryTitle(definition: CollectionDefinition, value: Record<string, unknown>) {
+  return (
+    (definition.titleFields
+      .map((field) => value[field])
+      .find((part) => typeof part === "string" && part) as string | undefined) ?? "Untitled"
+  );
+}
