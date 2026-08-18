@@ -10,20 +10,43 @@
     "streetAddress": "Boulevard de l'Europe 100",
     "postalCode": "1300"
   },
-  "notes": "Theme park in Belgium",
+  "notes": "Family amusement park in Wavre, opened in 1975 and operated by Belpark, a Compagnie des Alpes subsidiary.",
   "draft": true,
   "website": "https://www.walibi.be/en",
+  "socials": {
+    "instagram": "https://www.instagram.com/walibibelgium/",
+    "tiktok": "https://www.tiktok.com/@walibibelgium",
+    "x": "https://x.com/WalibiBelgium",
+    "facebook": "https://www.facebook.com/walibibelgium/",
+    "youtube": "https://www.youtube.com/user/walibibelgium"
+  },
   "ownership": [
     {
+      "organizationId": "walibi-group",
+      "effectiveFrom": "1975",
+      "effectiveTo": "1998-03",
+      "notes": "The original Walibi group founded and developed by Eddy Meeùs owned the park until Premier Parks acquired control of Walibi S.A."
+    },
+    {
+      "organizationId": "premier-parks",
+      "effectiveFrom": "1998-03",
+      "effectiveTo": "2004-04",
+      "notes": "Premier Parks acquired a controlling interest in Walibi S.A. and subsequently adopted the Six Flags name."
+    },
+    {
+      "organizationId": "star-parks",
+      "effectiveFrom": "2004-04",
+      "effectiveTo": "2006-05-23",
+      "notes": "StarParks became the park's ultimate owner after Palamon acquired Six Flags' European park division."
+    },
+    {
       "organizationId": "belpark",
-      "notes": "Belpark SA is identified by Walibi Belgium as the park's owner and operator.",
-      "sources": [
-        {
-          "name": "Walibi Belgium social-media regulations",
-          "url": "https://www.walibi.be/aqualibi/en/regulations/social-media",
-          "description": "Identifies BELPARK as owner and operator of Walibi Belgium."
-        }
-      ]
+      "notes": "Belpark SA is the park's current legal owner and operator."
+    },
+    {
+      "organizationId": "compagnie-des-alpes",
+      "effectiveFrom": "2006-05-23",
+      "notes": "Compagnie des Alpes is the park's ultimate parent company through its Belpark subsidiary."
     }
   ],
   "operation": [
@@ -46,10 +69,32 @@
       "description": "Opened as Walibi."
     },
     {
+      "date": "1998-03",
+      "kind": "ownershipChange",
+      "previousOwnerOrganizationIds": [
+        "walibi-group"
+      ],
+      "newOwnerOrganizationIds": [
+        "premier-parks"
+      ],
+      "description": "Premier Parks acquired a controlling interest in Walibi S.A."
+    },
+    {
       "date": "2001",
       "kind": "renameOrRebrand",
       "previousName": "Walibi",
       "newName": "Six Flags Belgium"
+    },
+    {
+      "date": "2004-04",
+      "kind": "ownershipChange",
+      "previousOwnerOrganizationIds": [
+        "premier-parks"
+      ],
+      "newOwnerOrganizationIds": [
+        "star-parks"
+      ],
+      "description": "Palamon acquired Six Flags' European park division and established it as StarParks."
     },
     {
       "date": "2005",
@@ -58,12 +103,41 @@
       "newName": "Walibi Belgium"
     },
     {
-      "date": "2006",
+      "date": "2006-05-23",
       "kind": "ownershipChange",
+      "previousOwnerOrganizationIds": [
+        "star-parks"
+      ],
       "newOwnerOrganizationIds": [
         "compagnie-des-alpes"
       ],
-      "description": "Walibi Belgium joined Compagnie des Alpes while retaining the Walibi name."
+      "description": "Compagnie des Alpes acquired Walibi Belgium from StarParks."
+    },
+    {
+      "date": "2017",
+      "kind": "announced",
+      "description": "Announced a €100 million investment plan to transform 75% of the park with new themed worlds and ten new attractions."
+    },
+    {
+      "date": "2018",
+      "kind": "constructionStarted",
+      "description": "Began the park-wide transformation plan with Exotic World and Tiki-Waka."
+    },
+    {
+      "date": "2021-07-15",
+      "kind": "closure",
+      "temporary": true,
+      "description": "Closed after severe flooding affected Walibi Belgium and Aqualibi, with water reaching up to 1.5 metres in some areas."
+    },
+    {
+      "date": "2023-12-16",
+      "kind": "publicOpening",
+      "description": "Held its first winter opening, launching the inaugural Walibi Winter season."
+    },
+    {
+      "date": "2025",
+      "kind": "publicOpening",
+      "description": "Opened Dock World, including the family coaster Mecalodon, for the park's 50th-anniversary season."
     }
   ],
   "sources": [
@@ -111,6 +185,16 @@
       "name": "Walibi Belgium — Mecalodon",
       "url": "https://www.walibi.be/en/explore-the-park/attractions-family/mecalodon",
       "description": "Official Mecalodon attraction page with 2025 construction year, dimensions, speed, accelerations, and height-access information."
+    },
+    {
+      "name": "Compagnie des Alpes — 2021 Universal Registration Document",
+      "url": "https://www.compagniedesalpes.com/sites/default/files/documents/2022-01/CDA2021_URD_FR_MEL3_22_01_31%20Def.pdf",
+      "description": "Official group report stating that Walibi Belgium and Aqualibi closed because of flooding from 15 July 2021."
+    },
+    {
+      "name": "Walibi Belgium — First Walibi Winter press release",
+      "url": "https://walibibelgium.prezly.com/walibi-winter--pour-la-premiere-fois-en-48-ans-le-parc-dattractions-wavrien-ouvre-ses-portes-pour-les-fetes-de-fin-dannee",
+      "description": "Official press release announcing the park's first winter opening on 16 December 2023."
     },
     {
       "name": "OpenStreetMap — Walibi Belgium site",
