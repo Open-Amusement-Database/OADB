@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import EntityHero from "../../components/EntityHero.astro";
 import FontAwesomeIcon from "../../components/FontAwesomeIcon.astro";
 import ParkMap from "../../components/ParkMap.astro";
+import RideCard from "../../components/RideCard.astro";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
   faBluesky,
@@ -20,6 +21,7 @@ import {
 import { faGlobe, faLink } from "@fortawesome/free-solid-svg-icons";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 import { getCountryName } from "../../lib/countries";
+import { isRide, sortAttractionsByName } from "../../lib/attractions";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
 export async function getStaticPaths() {
@@ -39,17 +41,9 @@ const [organizations, attractions, images] = await Promise.all([
 ]);
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
-const groupedAttractions = attractionsForPark.reduce<Record<string, typeof attractionsForPark>>(
-  (accumulator, attraction) => {
-    const key = attraction.data.type;
-    if (!accumulator[key]) {
-      accumulator[key] = [];
-    }
-    accumulator[key].push(attraction);
-    return accumulator;
-  },
-  {},
-);
+const ridesForPark = attractionsForPark
+  .filter((attraction) => isRide(attraction.data))
+  .sort((left, right) => sortAttractionsByName(left.data, right.data));
 
 const orgById = new Map(organizations.map((org) => [org.data.id, org]));
 
@@ -130,6 +124,15 @@ const directionsDestination = park.data.geo
 const directionsUrl = new URL("https://www.google.com/maps/dir/");
 directionsUrl.searchParams.set("api", "1");
 directionsUrl.searchParams.set("destination", directionsDestination);
+
+const featuredRides = ridesForPark.slice(0, 6).map((ride) => {
+  const rideImageId = ride.data.primaryImageId ?? ride.data.imageIds?.[0];
+  const rideImage = rideImageId ? imageById.get(rideImageId) : undefined;
+  return {
+    ride,
+    imageUrl: rideImage ? imagePathToPublicUrl(rideImage.data.path) : undefined,
+  };
+});
 ---
 
 <BaseLayout title={park.data.name} flush>
@@ -167,7 +170,7 @@ directionsUrl.searchParams.set("destination", directionsDestination);
     </section>
   )}
 
-  <section aria-labelledby="address-heading" class="content-section">
+  <section aria-labelledby="rides-heading" class="content-section">
     <div
       class:list={[
         "grid gap-6",
@@ -175,23 +178,38 @@ directionsUrl.searchParams.set("destination", directionsDestination);
       ]}
     >
       <div>
-        <h2 id="address-heading" class="text-xl font-semibold">Address</h2>
-        <address class="mt-3 not-italic text-slate-200">
-          {addressLines.map((line) => <span class="block">{line}</span>)}
-        </address>
-        <p class="mt-4">
-          <a href={directionsUrl.toString()} target="_blank" rel="noreferrer">Directions</a>
-        </p>
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="rides-heading" class="text-xl font-semibold">Rides</h2>
+          <a class="shrink-0 text-sm" href={`/parks/${park.data.slug}/rides`}>Show all</a>
+        </div>
+        {featuredRides.length > 0 ? (
+          <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
+            {featuredRides.map(({ ride, imageUrl }) => (
+              <RideCard
+                href={`/parks/${park.data.slug}/${ride.data.slug}`}
+                imageUrl={imageUrl}
+                name={ride.data.name}
+              />
+            ))}
+          </div>
+        ) : (
+          <p class="meta-text mt-3">No rides recorded yet.</p>
+        )}
       </div>
 
       {park.data.geo && (
         <ParkMap
+          addressLines={addressLines}
+          directionsUrl={directionsUrl.toString()}
           latitude={park.data.geo.lat}
           longitude={park.data.geo.lng}
           parkName={park.data.name}
         />
       )}
     </div>
+    <address class="sr-only">
+      {park.data.name}, {addressLines.join(", ")}
+    </address>
   </section>
 
   <section aria-labelledby="operators-heading" class="content-section">
@@ -228,27 +246,4 @@ directionsUrl.searchParams.set("destination", directionsDestination);
     )}
   </section>
 
-  <section aria-labelledby="attractions-heading" class="content-section">
-    <h2 id="attractions-heading" class="text-xl font-semibold">Attractions</h2>
-    {attractionsForPark.length === 0 ? (
-      <p class="meta-text mt-2">No attractions recorded for this park yet.</p>
-    ) : (
-      <div class="mt-4 divide-y divide-slate-800/80">
-        {Object.entries(groupedAttractions).map(([type, entries]) => (
-          <section class="py-5 first:pt-0 last:pb-0">
-            <h3 class="text-lg font-semibold">{type}</h3>
-            <ul class="mt-2 space-y-1">
-              {entries?.map((attraction) => (
-                <li>
-                  <a href={`/parks/${park.data.slug}/${attraction.data.slug}`}>
-                    {attraction.data.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    )}
-  </section>
 </BaseLayout>

@@ -2,12 +2,14 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 
 type Props = {
+  addressLines: string[];
+  directionsUrl: string;
   latitude: number;
   longitude: number;
   parkName: string;
 };
 
-const { latitude, longitude, parkName } = Astro.props;
+const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.props;
 ---
 
 <div
@@ -25,6 +27,22 @@ const { latitude, longitude, parkName } = Astro.props;
   >
     Loading map…
   </p>
+  <template data-map-popup>
+    <div class="min-w-48 text-slate-900">
+      <strong class="block text-sm font-semibold text-slate-950">{parkName}</strong>
+      <address class="mt-1 text-sm not-italic leading-relaxed text-slate-700">
+        {addressLines.map((line) => <span class="block">{line}</span>)}
+      </address>
+      <a
+        class="mt-3 inline-block text-sm font-semibold text-sky-700 hover:text-sky-900"
+        href={directionsUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Directions
+      </a>
+    </div>
+  </template>
 </div>
 
 <script>
@@ -35,11 +53,13 @@ const { latitude, longitude, parkName } = Astro.props;
     if (container.dataset.mapReady) return;
     container.dataset.mapReady = "true";
 
-    const { Map, Marker, NavigationControl } = await import("maplibre-gl");
+    const { Map, Marker, NavigationControl, Popup } = await import("maplibre-gl");
     const latitude = Number(container.dataset.latitude);
     const longitude = Number(container.dataset.longitude);
     const parkName = container.dataset.parkName ?? "the park";
     const status = container.querySelector<HTMLElement>("[data-map-status]");
+    const popupTemplate = container.querySelector<HTMLTemplateElement>("[data-map-popup]");
+    const popupContent = popupTemplate?.content.firstElementChild?.cloneNode(true);
 
     const map = new Map({
       container,
@@ -49,6 +69,17 @@ const { latitude, longitude, parkName } = Astro.props;
     });
 
     new Marker({ color: "#2dd4bf" }).setLngLat([longitude, latitude]).addTo(map);
+    if (popupContent instanceof HTMLElement) {
+      new Popup({
+          closeButton: false,
+          closeOnClick: false,
+          maxWidth: "18rem",
+          offset: 24,
+        })
+        .setLngLat([longitude, latitude])
+        .setDOMContent(popupContent)
+        .addTo(map);
+    }
     map.addControl(new NavigationControl({ showCompass: false }), "top-right");
 
     map.once("load", () => status?.remove());

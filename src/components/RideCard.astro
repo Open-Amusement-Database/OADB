@@ -1,0 +1,32 @@
+---
+type Props = {
+  href: string;
+  imageUrl?: string;
+  name: string;
+};
+
+const { href, imageUrl, name } = Astro.props;
+---
+
+<article class="group min-w-0">
+  <a class="block text-slate-100 hover:no-underline" href={href}>
+    <div class="aspect-[4/3] overflow-hidden rounded-lg bg-slate-900">
+      {
+        imageUrl ? (
+          <img
+            src={imageUrl}
+            alt=""
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+            loading="lazy"
+          />
+        ) : (
+          <div
+            class="h-full w-full bg-[radial-gradient(circle_at_70%_20%,rgba(45,212,191,0.18),transparent_42%),linear-gradient(145deg,#111c34,#070b1b)]"
+            aria-hidden="true"
+          />
+        )
+      }
+    </div>
+    <h3 class="mt-2 truncate text-sm font-semibold group-hover:text-sky-300" title={name}>{name}</h3>
+  </a>
+</article>
