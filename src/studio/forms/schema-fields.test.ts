@@ -1,0 +1,45 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { collectionNames, collections } from "../core/collections";
+import { serializeRecord } from "../core/repository";
+import { schemaFields } from "./schema-fields";
+
+const emptyState = { entries: [], files: [], revision: "test", backend: {} } as never;
+
+describe("schema form coverage", () => {
+  it("represents every persisted top-level field in all nine collections", () => {
+    for (const name of collectionNames) {
+      const folder = collections[name].folder;
+      const persistedKeys = new Set<string>();
+      for (const file of readdirSync(folder).filter((file) => file.endsWith(".json"))) {
+        const value = JSON.parse(readFileSync(`${folder}/${file}`, "utf8"));
+        Object.keys(value).forEach((key) => persistedKeys.add(key));
+      }
+      const fields = schemaFields(collections[name], emptyState, {});
+      const represented = new Set(fields.map((field) => field.name.split(".")[0]));
+      for (const key of persistedKeys) expect(represented, `${name}.${key}`).toContain(key);
+    }
+  });
+
+  it("opens every current record and serializes it without semantic changes", () => {
+    for (const name of collectionNames) {
+      const definition = collections[name];
+      for (const file of readdirSync(definition.folder).filter((file) => file.endsWith(".json"))) {
+        const value = JSON.parse(readFileSync(`${definition.folder}/${file}`, "utf8"));
+        expect(definition.schema.safeParse(value).success, `${name}/${file}`).toBe(true);
+        expect(JSON.parse(serializeRecord(value))).toEqual(value);
+      }
+    }
+  });
+
+  it("uses nested modal records for discriminated history events", () => {
+    const history = schemaFields(collections.attractions, emptyState, {}).find(
+      (field) => field.name === "history",
+    );
+    expect(history?.kind).toBe("array");
+    if (history?.kind === "array")
+      expect(history.of.some((field) => field.name === "kind" && field.kind === "select")).toBe(
+        true,
+      );
+  });
+});

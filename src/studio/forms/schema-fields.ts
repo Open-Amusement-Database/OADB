@@ -27,6 +27,60 @@ function shapeOf(schema: AnySchema): Record<string, AnySchema> {
     : (current._def.shape ?? {});
 }
 
+function unionOptions(schema: AnySchema): AnySchema[] {
+  const current = unwrap(schema).schema;
+  if (current._def.typeName === "ZodDiscriminatedUnion")
+    return [...current._def.options.values()] as AnySchema[];
+  if (current._def.typeName === "ZodUnion")
+    return (current._def.options as AnySchema[]).flatMap(unionOptions);
+  return current._def.typeName === "ZodObject" ? [current] : [];
+}
+
+function unionFields(
+  definition: CollectionDefinition,
+  state: StudioState,
+  schema: AnySchema,
+  initial: FormValues,
+  relationPrefix: string,
+) {
+  const options = unionOptions(schema);
+  const shapes = options.map(shapeOf);
+  const fields = fieldsForShape(
+    definition,
+    state,
+    Object.assign({}, ...shapes),
+    initial,
+    "",
+    relationPrefix,
+  );
+  const discriminator =
+    unwrap(schema).schema._def.discriminator ??
+    ["kind", "type"].find((key) =>
+      shapes.every((shape) => shape[key] && typeName(shape[key]) === "ZodLiteral"),
+    );
+  if (!discriminator) return fields;
+  const values = options.map((option) => enumValues(shapeOf(option)[discriminator])).flat();
+  const index = fields.findIndex((field) => field.name === discriminator);
+  const picker: FieldDescriptor = {
+    name: discriminator,
+    displayName: label(discriminator),
+    kind: "select",
+    options: [...new Set(values)],
+    defaultValue: initial[discriminator] ?? values[0],
+  };
+  if (index >= 0) fields[index] = picker;
+  else fields.unshift(picker);
+  for (const field of fields) {
+    if (field.name === discriminator) continue;
+    const allowed = options
+      .filter((option) => shapeOf(option)[field.name.split(".")[0]])
+      .flatMap((option) => enumValues(shapeOf(option)[discriminator]));
+    if (allowed.length && allowed.length !== options.length)
+      field.isActive = ({ data }) => allowed.includes(String(data[discriminator]));
+  }
+  return fields;
+}
+
 function typeName(schema: AnySchema) {
   return unwrap(schema).schema._def.typeName as string;
 }
@@ -121,11 +175,13 @@ function fieldsForShape(
   shape: Record<string, AnySchema>,
   initial: FormValues,
   prefix = "",
+  relationPrefix = prefix,
 ): FieldDescriptor[] {
   return Object.entries(shape).flatMap(([name, originalSchema]): FieldDescriptor[] => {
     const path = prefix ? `${prefix}.${name}` : name;
+    const semanticPath = relationPrefix ? `${relationPrefix}.${name}` : name;
     const { schema } = unwrap(originalSchema);
-    const relation = relationFor(definition, path);
+    const relation = relationFor(definition, semanticPath);
     const common = { name: path, displayName: label(path), defaultValue: initial[path] };
     if (name === "id")
       return [
@@ -149,17 +205,26 @@ function fieldsForShape(
       case "ZodEnum":
         return [{ ...common, kind: "select", options: enumValues(schema) }];
       case "ZodLiteral":
-        return [];
+        return [
+          {
+            ...common,
+            kind: "computed",
+            compute: () => schema._def.value,
+          },
+        ];
       case "ZodObject":
-        return fieldsForShape(definition, state, shapeOf(schema), initial, path);
+        return fieldsForShape(definition, state, shapeOf(schema), initial, path, semanticPath);
       case "ZodArray": {
         const item = unwrap(schema._def.type).schema;
-        if (item._def.typeName === "ZodObject")
+        if (["ZodObject", "ZodUnion", "ZodDiscriminatedUnion"].includes(item._def.typeName))
           return [
             {
               ...common,
               kind: "array",
-              of: fieldsForShape(definition, state, shapeOf(item), {}, ""),
+              of:
+                item._def.typeName === "ZodObject"
+                  ? fieldsForShape(definition, state, shapeOf(item), {}, "", `${semanticPath}.*`)
+                  : unionFields(definition, state, item, {}, `${semanticPath}.*`),
               newButtonLabel: `Add ${label(name).toLowerCase()}`,
               renderEntry: (entry) =>
                 String(entry.name ?? entry.date ?? Object.values(entry).find(Boolean) ?? "Entry"),
@@ -196,21 +261,23 @@ export function schemaFields(
 ): FieldDescriptor[] {
   const initial = flatten(initialRecord);
   const root = unwrap(definition.schema as AnySchema).schema;
-  let shape = shapeOf(root);
-  const fields = fieldsForShape(definition, state, shape, initial);
+  const shape = shapeOf(root);
+  const fields =
+    root._def.typeName === "ZodDiscriminatedUnion"
+      ? unionFields(definition, state, root, initial, "")
+      : fieldsForShape(definition, state, shape, initial);
   if (root._def.typeName === "ZodDiscriminatedUnion") {
     const discriminator = root._def.discriminator as string;
     const options = [...root._def.options.keys()] as string[];
     const index = fields.findIndex((field) => field.name === discriminator);
-    const discriminatorField: FieldDescriptor = {
-      name: discriminator,
-      displayName: label(discriminator),
-      kind: "select",
-      options,
-      defaultValue: initial[discriminator] ?? options[0],
-    };
-    if (index >= 0) fields[index] = discriminatorField;
-    else fields.unshift(discriminatorField);
+    if (index >= 0)
+      fields[index] = {
+        name: discriminator,
+        displayName: label(discriminator),
+        kind: "select",
+        options,
+        defaultValue: initial[discriminator] ?? options[0],
+      };
     for (const field of fields)
       if (field.name.startsWith("coaster."))
         field.isActive = ({ data }) => data[discriminator] === "rollerCoaster";
