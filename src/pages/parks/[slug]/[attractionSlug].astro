@@ -56,7 +56,16 @@ const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
         {primaryImage.data.attributionUrl && (
           <> · <a href={primaryImage.data.attributionUrl}>Source</a></>
         )}
-        {primaryImage.data.licenseName && <> · {primaryImage.data.licenseName}</>}
+        {primaryImage.data.licenseName && (
+          <>
+            {" · "}
+            {primaryImage.data.licenseUrl ? (
+              <a href={primaryImage.data.licenseUrl}>{primaryImage.data.licenseName}</a>
+            ) : (
+              primaryImage.data.licenseName
+            )}
+          </>
+        )}
       </figcaption>
     </figure>
   )}

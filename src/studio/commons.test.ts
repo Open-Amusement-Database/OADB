@@ -1,0 +1,124 @@
+import { describe, expect, it, vi } from "vitest";
+import {
+  CommonsImportError,
+  commonsFileTitle,
+  importCommonsImage,
+  isSupportedCommonsLicense,
+} from "./commons";
+
+const imageBytes = new TextEncoder().encode("image bytes");
+const imageSha1 = "fc85466519f6d1f94ac51c96b3a7e41b8f8a0207";
+
+function apiPayload(overrides: Record<string, unknown> = {}) {
+  return {
+    query: {
+      pages: [
+        {
+          title: "File:Walibi Belgium Entrée.jpg",
+          imageinfo: [
+            {
+              url: "https://upload.wikimedia.org/example.jpg",
+              descriptionurl:
+                "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
+              mime: "image/jpeg",
+              size: imageBytes.byteLength,
+              width: 2048,
+              height: 1536,
+              sha1: imageSha1,
+              extmetadata: {
+                Artist: { value: '<a href="/wiki/User:Example">Benjilambrecht</a>' },
+                ImageDescription: { value: "The <b>Walibi Belgium</b> entrance" },
+                UsageTerms: { value: "Creative Commons Attribution-Share Alike 3.0" },
+                LicenseShortName: { value: "CC BY-SA 3.0" },
+                LicenseUrl: { value: "https://creativecommons.org/licenses/by-sa/3.0" },
+                Restrictions: { value: "" },
+              },
+              ...overrides,
+            },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+function mockFetch(overrides: Record<string, unknown> = {}) {
+  return vi.fn(async (input: string | URL | Request) =>
+    String(input).startsWith("https://commons.wikimedia.org/w/api.php")
+      ? new Response(JSON.stringify(apiPayload(overrides)), {
+          headers: { "content-type": "application/json" },
+        })
+      : new Response(imageBytes, { headers: { "content-type": "image/jpeg" } }),
+  ) as unknown as typeof fetch;
+}
+
+describe("Wikimedia Commons imports", () => {
+  it("accepts and normalizes Commons file URLs", () => {
+    expect(
+      commonsFileTitle("https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg"),
+    ).toBe("File:Walibi Belgium Entrée.jpg");
+    expect(() => commonsFileTitle("https://en.wikipedia.org/wiki/Walibi_Belgium")).toThrow(
+      CommonsImportError,
+    );
+  });
+
+  it("only accepts the supported Creative Commons license families", () => {
+    expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by/4.0/")).toBe(true);
+    expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by-sa/3.0")).toBe(true);
+    expect(isSupportedCommonsLicense("https://creativecommons.org/publicdomain/zero/1.0/")).toBe(
+      true,
+    );
+    expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by-nc/4.0/")).toBe(
+      false,
+    );
+    expect(isSupportedCommonsLicense("https://example.com/license")).toBe(false);
+  });
+
+  it("downloads a verified image and maps its attribution metadata", async () => {
+    const fetcher = mockFetch();
+    const imported = await importCommonsImage(
+      "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
+      fetcher,
+    );
+
+    expect(imported.file.name).toBe("walibi-belgium-entree.jpg");
+    expect(imported.file.size).toBe(imageBytes.byteLength);
+    expect(imported.metadata).toEqual({
+      attribution: "Benjilambrecht",
+      attributionUrl: "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
+      licenseName: "Creative Commons Attribution-Share Alike 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      sources: [
+        {
+          name: "Wikimedia Commons — File:Walibi Belgium Entrée.jpg",
+          url: "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
+          description: "Original image and licensing metadata.",
+        },
+      ],
+    });
+    expect(imported.description).toBe("The Walibi Belgium entrance");
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  it("blocks unsupported licenses and mismatched downloads", async () => {
+    await expect(
+      importCommonsImage(
+        "https://commons.wikimedia.org/wiki/File:Example.jpg",
+        mockFetch({
+          extmetadata: {
+            Artist: { value: "Example" },
+            UsageTerms: { value: "CC BY-NC 4.0" },
+            LicenseUrl: { value: "https://creativecommons.org/licenses/by-nc/4.0/" },
+          },
+        }),
+      ),
+    ).rejects.toThrow("license is not supported");
+
+    await expect(
+      importCommonsImage(
+        "https://commons.wikimedia.org/wiki/File:Example.jpg",
+        mockFetch({ sha1: "0000000000000000000000000000000000000000" }),
+      ),
+    ).rejects.toThrow("checksum does not match");
+  });
+});

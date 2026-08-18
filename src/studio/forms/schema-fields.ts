@@ -2,6 +2,7 @@ import { DeclarativeForm, type FieldDescriptor, type FormValues } from "declarat
 import type { CollectionDefinition, RelationshipDefinition } from "../core/collections";
 import { entryTitle, collections } from "../core/collections";
 import type { StudioState } from "../app";
+import { importCommonsImage, type CommonsImageImport } from "../commons";
 
 type AnySchema = { _def: Record<string, any>; safeParse(value: unknown): any };
 
@@ -167,6 +168,68 @@ type PendingImageUpload = {
   previewUrl: string;
 };
 
+function commonsImportField(onImported?: (image: CommonsImageImport) => void): FieldDescriptor {
+  return {
+    name: "__commonsImage",
+    displayName: "Wikimedia Commons",
+    kind: "custom",
+    render: (context) => {
+      if (context.element.firstChild) return;
+      let previewUrl: string | undefined;
+      const wrapper = document.createElement("div");
+      wrapper.className = "commons-import-field";
+      const input = document.createElement("input");
+      input.type = "url";
+      input.placeholder = "https://commons.wikimedia.org/wiki/File:…";
+      input.setAttribute("aria-label", "Wikimedia Commons file URL");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "secondary";
+      button.textContent = "Import from Commons";
+      const result = document.createElement("div");
+      result.className = "commons-import-result";
+
+      button.onclick = async () => {
+        button.disabled = true;
+        button.textContent = "Checking Commons…";
+        result.className = "commons-import-result";
+        result.textContent = "Reading image and license metadata…";
+        try {
+          const imported = await importCommonsImage(input.value);
+          context.setValue(imported);
+          for (const [name, value] of Object.entries(imported.metadata))
+            context.form.field(name)?.setValue(value);
+          onImported?.(imported);
+          const preview = document.createElement("img");
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          previewUrl = URL.createObjectURL(imported.file);
+          preview.src = previewUrl;
+          preview.alt = "";
+          const details = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = imported.title;
+          const credit = document.createElement("span");
+          credit.textContent = `${imported.metadata.attribution} · ${imported.metadata.licenseName}`;
+          const dimensions = document.createElement("span");
+          dimensions.textContent = `${imported.width} × ${imported.height} · ${Math.ceil(imported.file.size / 1024)} KB`;
+          details.append(title, credit, dimensions);
+          result.className = "commons-import-result success";
+          result.replaceChildren(preview, details);
+        } catch (error) {
+          result.className = "commons-import-result error";
+          result.textContent =
+            error instanceof Error ? error.message : "Could not import the image.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "Import from Commons";
+        }
+      };
+      wrapper.append(input, button, result);
+      context.element.append(wrapper);
+    },
+  };
+}
+
 function imageCreationField(): FieldDescriptor {
   return {
     name: "__newImages",
@@ -180,13 +243,13 @@ function imageCreationField(): FieldDescriptor {
       const help = document.createElement("p");
       help.className = "field-help";
       help.textContent =
-        "Upload an image and enter its rights information. It will be attached when this record is saved.";
+        "Upload an image or import one from Wikimedia Commons. It will be attached when this record is saved.";
       const pendingList = document.createElement("div");
       pendingList.className = "pending-images";
       const button = document.createElement("button");
       button.type = "button";
       button.className = "secondary";
-      button.textContent = "Upload new image…";
+      button.textContent = "Add new image…";
 
       const syncPending = () => {
         context.setValue([...pendingImages]);
@@ -199,8 +262,8 @@ function imageCreationField(): FieldDescriptor {
           ...pendingImages.map((image) => String(image.metadata.id)),
         ]);
         button.textContent = pendingImages.length
-          ? `Upload another image… (${pendingImages.length} pending)`
-          : "Upload new image…";
+          ? `Add another image… (${pendingImages.length} pending)`
+          : "Add new image…";
       };
 
       const renderPending = () => {
@@ -265,6 +328,9 @@ function imageCreationField(): FieldDescriptor {
               displayName: "Image file",
               accept: "image/avif,image/gif,image/jpeg,image/png,image/webp",
             },
+            commonsImportField((imported) => {
+              imageFile = imported.file;
+            }),
             {
               name: "attribution",
               displayName: "Attribution",
@@ -298,6 +364,7 @@ function imageCreationField(): FieldDescriptor {
           confirmLabel: "Add to pending changes",
           onConfirm: (values) => {
             if (!imageFile) throw new Error("Choose an image file.");
+            const commonsImport = values.__commonsImage as CommonsImageImport | undefined;
             const extension =
               imageFile.name.match(/\.(avif|gif|jpe?g|png|webp)$/i)?.[0].toLowerCase() ?? ".jpg";
             const metadata = collections.images.schema.parse({
@@ -314,6 +381,7 @@ function imageCreationField(): FieldDescriptor {
               ...(typeof values.licenseUrl === "string" && values.licenseUrl
                 ? { licenseUrl: values.licenseUrl }
                 : {}),
+              ...(commonsImport ? { sources: commonsImport.metadata.sources } : {}),
             }) as Record<string, unknown>;
             if (values.makePrimary) for (const image of pendingImages) image.makePrimary = false;
             pendingImages.push({
@@ -495,6 +563,7 @@ export function schemaFields(
   definition: CollectionDefinition,
   state: StudioState,
   initialRecord: Record<string, unknown>,
+  onImageImported?: (image: CommonsImageImport) => void,
 ): FieldDescriptor[] {
   const initial = flatten(initialRecord);
   const root = unwrap(definition.schema as AnySchema).schema;
@@ -521,7 +590,12 @@ export function schemaFields(
   }
   if (definition.name === "images") {
     const pathIndex = fields.findIndex((field) => field.name === "path");
-    fields.splice(pathIndex < 0 ? fields.length : pathIndex, 0, imageFileField());
+    fields.splice(
+      pathIndex < 0 ? fields.length : pathIndex,
+      0,
+      imageFileField(),
+      commonsImportField(onImageImported),
+    );
   }
   if (definition.relationships.some((relation) => relation.path === "imageIds.*")) {
     const imageIdsIndex = fields.findIndex((field) => field.name === "imageIds");

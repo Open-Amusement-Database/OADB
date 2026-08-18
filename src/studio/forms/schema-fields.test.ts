@@ -60,9 +60,13 @@ describe("schema form coverage", () => {
   it("offers file upload in the image editor", () => {
     const fields = schemaFields(collections.images, emptyState, {});
     const uploadIndex = fields.findIndex((field) => field.name === "__imageFile");
+    const commonsIndex = fields.findIndex((field) => field.name === "__commonsImage");
     const pathIndex = fields.findIndex((field) => field.name === "path");
     expect(uploadIndex).toBeGreaterThanOrEqual(0);
+    expect(commonsIndex).toBeGreaterThan(uploadIndex);
+    expect(pathIndex).toBeGreaterThan(commonsIndex);
     expect(pathIndex).toBeGreaterThan(uploadIndex);
     expect(fields[uploadIndex]?.kind).toBe("file");
+    expect(fields[commonsIndex]?.kind).toBe("custom");
   });
 });

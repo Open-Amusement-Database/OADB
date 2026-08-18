@@ -122,7 +122,9 @@ export function openEditor(
     );
     return { candidate, resources, extraEntries, issues };
   };
-  const fields = schemaFields(definition, state, original);
+  const fields = schemaFields(definition, state, original, (imported) => {
+    directImageFile = imported.file;
+  });
   fields.push({
     name: "validation",
     kind: "message",
