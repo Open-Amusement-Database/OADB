@@ -2,12 +2,15 @@ import "./styles.css";
 import { BrowserFileSystemBackend } from "./backends/browser-filesystem";
 import type { ContentBackend, ContentFileInfo } from "./core/backend";
 import { collectionNames, collections, entryTitle, type CollectionName } from "./core/collections";
+import { installBeforeUnloadGuard } from "./core/dirty-state";
 import {
   parseEntryPath,
   validateRepository,
   type RepositoryEntry,
   type RepositoryIssue,
 } from "./core/repository";
+
+installBeforeUnloadGuard();
 
 export interface StudioState {
   backend: ContentBackend;

@@ -2,6 +2,7 @@ import { DeclarativeForm, type FormValues } from "declarative-forms";
 import type { FileChange } from "./core/backend";
 import type { StudioState } from "./app";
 import { collections, type CollectionName } from "./core/collections";
+import { comparableFormValues, setEditorDirty } from "./core/dirty-state";
 import {
   inboundReferences,
   serializeRecord,
@@ -95,11 +96,12 @@ export function openEditor(
   const form = new DeclarativeForm({
     fields,
     confirmLabel: "Review & save",
-    onCancel: () => {},
+    onCancel: () => setEditorDirty(false),
     buttons: {
-      Cancel: { class: "secondary" },
+      Cancel: { class: "secondary", action: () => setEditorDirty(false) },
       "Review & save": {
         id: "save-entry",
+        doNotCloseModal: true,
         isActive: ({ data }) => {
           const { issues } = evaluate(data);
           return definition.schema.safeParse(current).success && !issues.length;
@@ -160,18 +162,28 @@ export function openEditor(
               changes,
             });
           } catch (error) {
-            if (error instanceof Error && error.name === "ContentConflictError")
+            if (error instanceof Error && error.name === "ContentConflictError") {
               window.alert(
                 `The repository changed while you were editing. Your save was not applied.\n\n${error.message}`,
               );
-            else throw error;
+              return;
+            }
+            throw error;
           }
+          setEditorDirty(false);
+          form.remove();
           await onSaved();
         },
       },
     },
   });
   form.openInModal({ classNames: ["oadb-editor"] });
+  void form.whenReady().then(() => {
+    const initialValues = comparableFormValues(form.getValues());
+    form.subscribeOnInput((values) =>
+      setEditorDirty(comparableFormValues(values) !== initialValues),
+    );
+  });
 }
 
 export async function deleteEntry(
