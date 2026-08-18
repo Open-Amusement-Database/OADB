@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { BrowserFileSystemBackend } from "./browser-filesystem";
+import {
+  BrowserFileSystemBackend,
+  repositoryHandlePermission,
+  requestRepositoryHandlePermission,
+} from "./browser-filesystem";
 import { ContentConflictError } from "../core/backend";
 
 class FakeFile {
@@ -62,6 +66,24 @@ function fixture() {
 }
 
 describe("BrowserFileSystemBackend", () => {
+  it("checks and requests read-write permission for remembered handles", async () => {
+    const handle = {
+      queryPermission: async (options: { mode: string }) =>
+        options.mode === "readwrite" ? ("prompt" as const) : ("denied" as const),
+      requestPermission: async (options: { mode: string }) =>
+        options.mode === "readwrite" ? ("granted" as const) : ("denied" as const),
+    } as unknown as FileSystemDirectoryHandle;
+
+    await expect(repositoryHandlePermission(handle)).resolves.toBe("prompt");
+    await expect(requestRepositoryHandlePermission(handle)).resolves.toBe("granted");
+  });
+
+  it("falls back safely when permission methods are unavailable", async () => {
+    const handle = {} as FileSystemDirectoryHandle;
+    await expect(repositoryHandlePermission(handle)).resolves.toBe("prompt");
+    await expect(requestRepositoryHandlePermission(handle)).resolves.toBe("denied");
+  });
+
   it("loads, writes, and deletes repository files", async () => {
     const backend = new BrowserFileSystemBackend(fixture() as unknown as FileSystemDirectoryHandle);
     const snapshot = await backend.connect();

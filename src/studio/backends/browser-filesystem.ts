@@ -123,6 +123,65 @@ async function cacheRootHandle(handle: FileSystemDirectoryHandle) {
   database.close();
 }
 
+function databaseRequest<T>(request: IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    request.addEventListener("success", () => resolve(request.result));
+    request.addEventListener("error", () => reject(request.error));
+  });
+}
+
+export async function cachedRepositoryHandle(): Promise<FileSystemDirectoryHandle | undefined> {
+  if (typeof indexedDB === "undefined") return undefined;
+  const database = await openHandleDatabase();
+  try {
+    const transaction = database.transaction(DATABASE_STORE, "readonly");
+    const handle = await databaseRequest(
+      transaction.objectStore(DATABASE_STORE).get(ROOT_HANDLE_KEY),
+    );
+    return handle && typeof handle === "object" && (handle as FileSystemHandle).kind === "directory"
+      ? (handle as FileSystemDirectoryHandle)
+      : undefined;
+  } finally {
+    database.close();
+  }
+}
+
+export async function forgetCachedRepositoryHandle() {
+  if (typeof indexedDB === "undefined") return;
+  const database = await openHandleDatabase();
+  try {
+    const transaction = database.transaction(DATABASE_STORE, "readwrite");
+    transaction.objectStore(DATABASE_STORE).delete(ROOT_HANDLE_KEY);
+    await new Promise<void>((resolve, reject) => {
+      transaction.addEventListener("complete", () => resolve());
+      transaction.addEventListener("error", () => reject(transaction.error));
+    });
+  } finally {
+    database.close();
+  }
+}
+
+type PermissionCapableDirectoryHandle = FileSystemDirectoryHandle & {
+  queryPermission(options: { mode: "readwrite" }): Promise<PermissionState>;
+  requestPermission(options: { mode: "readwrite" }): Promise<PermissionState>;
+};
+
+export async function repositoryHandlePermission(
+  handle: FileSystemDirectoryHandle,
+): Promise<PermissionState> {
+  const permissionHandle = handle as Partial<PermissionCapableDirectoryHandle>;
+  if (typeof permissionHandle.queryPermission !== "function") return "prompt";
+  return permissionHandle.queryPermission({ mode: "readwrite" });
+}
+
+export async function requestRepositoryHandlePermission(
+  handle: FileSystemDirectoryHandle,
+): Promise<PermissionState> {
+  const permissionHandle = handle as Partial<PermissionCapableDirectoryHandle>;
+  if (typeof permissionHandle.requestPermission !== "function") return "denied";
+  return permissionHandle.requestPermission({ mode: "readwrite" });
+}
+
 export class BrowserFileSystemBackend implements ContentBackend {
   readonly name = "browser-filesystem";
   private root?: FileSystemDirectoryHandle;
@@ -139,6 +198,12 @@ export class BrowserFileSystemBackend implements ContentBackend {
     const files = await this.list();
     this.snapshot = { revision: await snapshotRevision(files), files };
     return this.snapshot;
+  }
+
+  async disconnect() {
+    this.root = undefined;
+    this.snapshot = undefined;
+    await forgetCachedRepositoryHandle();
   }
 
   async list(prefix?: string): Promise<ContentFileInfo[]> {

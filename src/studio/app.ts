@@ -1,5 +1,10 @@
 import "./styles.css";
-import { BrowserFileSystemBackend } from "./backends/browser-filesystem";
+import {
+  BrowserFileSystemBackend,
+  cachedRepositoryHandle,
+  repositoryHandlePermission,
+  requestRepositoryHandlePermission,
+} from "./backends/browser-filesystem";
 import type { ContentBackend, ContentFileInfo } from "./core/backend";
 import { collectionNames, collections, entryTitle, type CollectionName } from "./core/collections";
 import { installBeforeUnloadGuard } from "./core/dirty-state";
@@ -172,14 +177,67 @@ async function connect(backend: ContentBackend) {
     status.textContent = "Loading repository…";
     state = await loadRepository(backend);
     render();
+    return true;
   } catch (error) {
     status.textContent = error instanceof Error ? error.message : "Could not open repository.";
+    return false;
   }
 }
 
-document
-  .querySelector<HTMLButtonElement>("#connect-local")
-  ?.addEventListener("click", () => void connect(new BrowserFileSystemBackend()));
+const localButton = document.querySelector<HTMLButtonElement>("#connect-local");
+const status = document.querySelector<HTMLElement>("#status");
+
+function offerLocalPicker(message?: string) {
+  if (!localButton) return;
+  localButton.disabled = false;
+  localButton.textContent = "Open local repository";
+  localButton.onclick = () => void connect(new BrowserFileSystemBackend());
+  if (message && status) status.textContent = message;
+}
+
+async function restoreLocalRepository() {
+  if (!localButton || !status) return;
+  try {
+    const handle = await cachedRepositoryHandle();
+    if (!handle) return;
+    status.textContent = "Checking remembered repository…";
+    const permission = await repositoryHandlePermission(handle);
+    if (permission === "granted") {
+      await connect(new BrowserFileSystemBackend(handle));
+      return;
+    }
+    if (permission === "denied") {
+      offerLocalPicker(
+        "Access to the remembered repository was denied. Choose it again to reconnect.",
+      );
+      return;
+    }
+    localButton.textContent = `Reconnect ${handle.name}`;
+    status.textContent = "The browser needs permission to reopen the remembered repository.";
+    localButton.onclick = async () => {
+      localButton.disabled = true;
+      status.textContent = "Requesting repository access…";
+      try {
+        const renewed = await requestRepositoryHandlePermission(handle);
+        if (renewed === "granted") {
+          const connected = await connect(new BrowserFileSystemBackend(handle));
+          if (!connected) offerLocalPicker(status.textContent);
+        } else offerLocalPicker("Repository access was not granted. Choose a folder to continue.");
+      } catch (error) {
+        offerLocalPicker(
+          error instanceof Error ? error.message : "Could not restore repository access.",
+        );
+      }
+    };
+  } catch {
+    offerLocalPicker(
+      "The remembered repository could not be restored. Choose it again to reconnect.",
+    );
+  }
+}
+
+offerLocalPicker();
+void restoreLocalRepository();
 document
   .querySelector<HTMLButtonElement>("#connect-github")
   ?.addEventListener(
