@@ -1,4 +1,4 @@
-import type { FieldDescriptor, FormValues } from "declarative-forms";
+import { DeclarativeForm, type FieldDescriptor, type FormValues } from "declarative-forms";
 import type { CollectionDefinition, RelationshipDefinition } from "../core/collections";
 import { entryTitle, collections } from "../core/collections";
 import type { StudioState } from "../app";
@@ -113,6 +113,135 @@ function relationOptions(state: StudioState, relation: RelationshipDefinition) {
     .sort((a, b) => String(a.label).localeCompare(String(b.label)));
 }
 
+function relatedCreationField(
+  state: StudioState,
+  relation: RelationshipDefinition,
+  fieldName: string,
+): FieldDescriptor {
+  return {
+    name: `__newRelated_${fieldName.replaceAll(".", "_")}`,
+    kind: "custom",
+    render: (context) => {
+      if (context.element.firstChild) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "secondary";
+      button.textContent = `Create new ${collections[relation.collection].singularLabel.toLowerCase()}…`;
+      button.onclick = () => {
+        const target = collections[relation.collection];
+        const initial = {
+          id: crypto.randomUUID(),
+          draft: true,
+          ...(target.name !== "images" && { slug: "" }),
+        };
+        const child = new DeclarativeForm({
+          fields: schemaFields(target, state, initial).filter(
+            (field) => !field.name.startsWith("__new"),
+          ),
+          confirmLabel: "Add to pending changes",
+          onCancel: () => {},
+          onConfirm: (values) => {
+            const data = target.schema.parse(
+              normalizeRecord(target.schema as AnySchema, values),
+            ) as Record<string, unknown>;
+            context.setValue({ collection: target.name, data });
+            const id = String(data.id);
+            const selector = context.form.field(fieldName);
+            selector?.setValue(
+              relation.multiple ? [...((selector.getValue() as string[]) ?? []), id] : id,
+            );
+            button.textContent = `✓ ${entryTitle(target, data)} will be created`;
+          },
+        });
+        child.openInModal();
+      };
+      context.element.append(button);
+    },
+  };
+}
+
+function imageCreationField(): FieldDescriptor {
+  return {
+    name: "__newImages",
+    kind: "custom",
+    render: (context) => {
+      if (context.element.firstChild) return;
+      const pendingImages: Array<{
+        file: File;
+        metadata: Record<string, unknown>;
+        makePrimary: unknown;
+      }> = [];
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "secondary";
+      button.textContent = "Upload and add image…";
+      button.onclick = () => {
+        let imageFile: File | undefined;
+        const child = new DeclarativeForm({
+          fields: [
+            {
+              name: "file",
+              kind: "file",
+              displayName: "Image file",
+              accept: "image/avif,image/gif,image/jpeg,image/png,image/webp",
+            },
+            { name: "attribution", displayName: "Attribution" },
+            { name: "attributionUrl", displayName: "Attribution URL", type: "url" },
+            { name: "licenseName", displayName: "License name" },
+            { name: "licenseUrl", displayName: "License URL", type: "url" },
+            {
+              name: "makePrimary",
+              kind: "checkbox",
+              label: "Make this the primary image",
+              defaultValue: true,
+            },
+          ],
+          persistFile: async (file) => {
+            if (file.size > 15 * 1024 * 1024) throw new Error("Images must be 15 MB or smaller.");
+            imageFile = file;
+            return file.name;
+          },
+          onCancel: () => {},
+          confirmLabel: "Add to pending changes",
+          onConfirm: (values) => {
+            if (!imageFile) throw new Error("Choose an image file.");
+            const id = crypto.randomUUID();
+            const extension =
+              imageFile.name.match(/\.(avif|gif|jpe?g|png|webp)$/i)?.[0].toLowerCase() ?? ".jpg";
+            const metadata = {
+              id,
+              draft: true,
+              path: `/uploads/${id}${extension}`,
+              attribution: String(values.attribution ?? ""),
+              ...(typeof values.attributionUrl === "string" && values.attributionUrl
+                ? { attributionUrl: values.attributionUrl }
+                : {}),
+              ...(typeof values.licenseName === "string" && values.licenseName
+                ? { licenseName: values.licenseName }
+                : {}),
+              ...(typeof values.licenseUrl === "string" && values.licenseUrl
+                ? { licenseUrl: values.licenseUrl }
+                : {}),
+            };
+            pendingImages.push({
+              file: imageFile,
+              metadata,
+              makePrimary: values.makePrimary,
+            });
+            context.setValue(pendingImages);
+            const imageIds = context.form.field("imageIds");
+            imageIds?.setValue([...((imageIds.getValue() as string[]) ?? []), id]);
+            if (values.makePrimary) context.form.field("primaryImageId")?.setValue(id);
+            button.textContent = `Upload and add another image… (${pendingImages.length} pending)`;
+          },
+        });
+        child.openInModal();
+      };
+      context.element.append(button);
+    },
+  };
+}
+
 export function flatten(value: Record<string, unknown>, prefix = "", output: FormValues = {}) {
   for (const [key, child] of Object.entries(value)) {
     const path = prefix ? `${prefix}.${key}` : key;
@@ -187,8 +316,8 @@ function fieldsForShape(
       return [
         { ...common, tooltip: "Immutable identifier. New entries receive a UUID automatically." },
       ];
-    if (relation)
-      return [
+    if (relation) {
+      const fields: FieldDescriptor[] = [
         {
           ...common,
           kind: "select",
@@ -197,6 +326,10 @@ function fieldsForShape(
           placeholder: `Search ${collections[relation.collection].label.toLowerCase()}…`,
         },
       ];
+      if (!semanticPath.includes("*") && relation.collection !== "images")
+        fields.push(relatedCreationField(state, relation, path));
+      return fields;
+    }
     switch (schema._def.typeName) {
       case "ZodBoolean":
         return [{ ...common, kind: "checkbox", label: label(path) }];
@@ -282,5 +415,7 @@ export function schemaFields(
       if (field.name.startsWith("coaster."))
         field.isActive = ({ data }) => data[discriminator] === "rollerCoaster";
   }
+  if (definition.relationships.some((relation) => relation.path === "imageIds.*"))
+    fields.push(imageCreationField());
   return fields;
 }

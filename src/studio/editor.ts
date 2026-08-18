@@ -1,4 +1,4 @@
-import { DeclarativeForm } from "declarative-forms";
+import { DeclarativeForm, type FormValues } from "declarative-forms";
 import type { FileChange } from "./core/backend";
 import type { StudioState } from "./app";
 import { collections, type CollectionName } from "./core/collections";
@@ -31,6 +31,20 @@ function pendingEntry(
   return { path, entries };
 }
 
+type PendingImage = {
+  file: File;
+  metadata: Record<string, unknown>;
+  makePrimary: unknown;
+};
+
+function pendingResources(values: FormValues) {
+  const images = (Array.isArray(values.__newImages) ? values.__newImages : []) as PendingImage[];
+  const related = Object.entries(values)
+    .filter(([key, value]) => key.startsWith("__newRelated_") && value)
+    .map(([, value]) => value as { collection: CollectionName; data: Record<string, unknown> });
+  return { images, related };
+}
+
 export function openEditor(
   state: StudioState,
   collection: CollectionName,
@@ -40,17 +54,39 @@ export function openEditor(
   const definition = collections[collection];
   const original = previous?.data ?? initialRecord(collection);
   let current: Record<string, unknown> = original;
+  const evaluate = (values: FormValues) => {
+    current = normalizeRecord(definition.schema as never, values);
+    const resources = pendingResources(values);
+    const candidate = pendingEntry(state, collection, previous, current);
+    const extraEntries: RepositoryEntry[] = [
+      ...resources.images.map(({ metadata }) => ({
+        collection: "images" as const,
+        path: `${collections.images.folder}/${String(metadata.id)}.json`,
+        data: collections.images.schema.parse(metadata) as Record<string, unknown>,
+      })),
+      ...resources.related.map(({ collection: targetName, data }) => {
+        const target = collections[targetName];
+        return {
+          collection: targetName,
+          path: `${target.folder}/${String(data[target.filenameField])}.json`,
+          data,
+        };
+      }),
+    ];
+    const paths = new Set(state.files.map((file) => file.path));
+    for (const { metadata } of resources.images) paths.add(`public${String(metadata.path)}`);
+    const issues = validateRepository(candidate.entries.concat(extraEntries), paths).filter(
+      (issue) =>
+        issue.path === candidate.path || extraEntries.some((entry) => entry.path === issue.path),
+    );
+    return { candidate, resources, extraEntries, issues };
+  };
   const fields = schemaFields(definition, state, original);
   fields.push({
     name: "validation",
     kind: "message",
     message: ({ data }) => {
-      current = normalizeRecord(definition.schema as never, data);
-      const candidate = pendingEntry(state, collection, previous, current);
-      const issues = validateRepository(
-        candidate.entries,
-        new Set(state.files.map((file) => file.path)),
-      ).filter((issue) => issue.path === candidate.path);
+      const { issues } = evaluate(data);
       return issues.length
         ? issues.map((issue) => `${issue.field ?? "Record"}: ${issue.message}`).join(" · ")
         : "Ready to save.";
@@ -65,18 +101,11 @@ export function openEditor(
       "Review & save": {
         id: "save-entry",
         isActive: ({ data }) => {
-          current = normalizeRecord(definition.schema as never, data);
-          const candidate = pendingEntry(state, collection, previous, current);
-          return (
-            definition.schema.safeParse(current).success &&
-            !validateRepository(
-              candidate.entries,
-              new Set(state.files.map((file) => file.path)),
-            ).some((issue) => issue.path === candidate.path)
-          );
+          const { issues } = evaluate(data);
+          return definition.schema.safeParse(current).success && !issues.length;
         },
         action: async (values) => {
-          current = normalizeRecord(definition.schema as never, values);
+          const { resources } = evaluate(values);
           const parsed = definition.schema.parse(current) as Record<string, unknown>;
           const candidate = pendingEntry(state, collection, previous, parsed);
           const oldFile = previous && state.files.find((file) => file.path === previous.path);
@@ -94,6 +123,32 @@ export function openEditor(
             data: encoder.encode(serializeRecord(parsed)),
             expectedRevision: targetFile?.revision ?? null,
           });
+          for (const { file, metadata } of resources.images) {
+            const image = collections.images.schema.parse(metadata) as Record<string, unknown>;
+            changes.push({
+              action: "write",
+              path: `public${String(image.path)}`,
+              data: new Uint8Array(await file.arrayBuffer()),
+              expectedRevision: null,
+            });
+            changes.push({
+              action: "write",
+              path: `${collections.images.folder}/${String(image.id)}.json`,
+              data: encoder.encode(serializeRecord(image)),
+              expectedRevision: null,
+            });
+          }
+          for (const { collection: targetName, data } of resources.related) {
+            const target = collections[targetName];
+            changes.push({
+              action: "write",
+              path: `${target.folder}/${String(data[target.filenameField])}.json`,
+              data: encoder.encode(
+                serializeRecord(target.schema.parse(data) as Record<string, unknown>),
+              ),
+              expectedRevision: null,
+            });
+          }
           const summary = changes
             .map((change) => `${change.action.toUpperCase()} ${change.path}`)
             .join("\n");
@@ -133,7 +188,13 @@ export async function deleteEntry(
       ? `public${entry.data.path}`
       : entry.data.path;
     const binary = state.files.find((candidate) => candidate.path === binaryPath);
-    if (binary)
+    const shared = state.entries.some(
+      (candidate) =>
+        candidate !== entry &&
+        candidate.collection === "images" &&
+        candidate.data.path === entry.data.path,
+    );
+    if (binary && !shared)
       changes.push({ action: "delete", path: binaryPath, expectedRevision: binary.revision });
   }
   if (
