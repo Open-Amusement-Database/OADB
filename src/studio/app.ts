@@ -164,3 +164,10 @@ async function connect(backend: ContentBackend) {
 document
   .querySelector<HTMLButtonElement>("#connect-local")
   ?.addEventListener("click", () => void connect(new BrowserFileSystemBackend()));
+document
+  .querySelector<HTMLButtonElement>("#connect-github")
+  ?.addEventListener(
+    "click",
+    () =>
+      void import("./backends/github").then(({ GitHubBackend }) => connect(new GitHubBackend())),
+  );
