@@ -335,6 +335,17 @@ function imageCreationField(): FieldDescriptor {
   };
 }
 
+function imageFileField(): FieldDescriptor {
+  return {
+    name: "__imageFile",
+    displayName: "Image file",
+    kind: "file",
+    accept: "image/avif,image/gif,image/jpeg,image/png,image/webp",
+    tooltip:
+      "Upload a file to set its path automatically. On an existing image, this replaces the file.",
+  };
+}
+
 export function flatten(value: Record<string, unknown>, prefix = "", output: FormValues = {}) {
   for (const [key, child] of Object.entries(value)) {
     const path = prefix ? `${prefix}.${key}` : key;
@@ -507,6 +518,10 @@ export function schemaFields(
     for (const field of fields)
       if (field.name.startsWith("coaster."))
         field.isActive = ({ data }) => data[discriminator] === "rollerCoaster";
+  }
+  if (definition.name === "images") {
+    const pathIndex = fields.findIndex((field) => field.name === "path");
+    fields.splice(pathIndex < 0 ? fields.length : pathIndex, 0, imageFileField());
   }
   if (definition.relationships.some((relation) => relation.path === "imageIds.*")) {
     const imageIdsIndex = fields.findIndex((field) => field.name === "imageIds");

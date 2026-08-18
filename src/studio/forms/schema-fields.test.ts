@@ -56,4 +56,13 @@ describe("schema form coverage", () => {
       ).toBe(true);
     }
   });
+
+  it("offers file upload in the image editor", () => {
+    const fields = schemaFields(collections.images, emptyState, {});
+    const uploadIndex = fields.findIndex((field) => field.name === "__imageFile");
+    const pathIndex = fields.findIndex((field) => field.name === "path");
+    expect(uploadIndex).toBeGreaterThanOrEqual(0);
+    expect(pathIndex).toBeGreaterThan(uploadIndex);
+    expect(fields[uploadIndex]?.kind).toBe("file");
+  });
 });

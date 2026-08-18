@@ -13,6 +13,36 @@ import { normalizeRecord, schemaFields } from "./forms/schema-fields";
 
 const encoder = new TextEncoder();
 
+const imageExtensions: Record<string, string> = {
+  "image/avif": ".avif",
+  "image/gif": ".gif",
+  "image/jpeg": ".jpg",
+  "image/png": ".png",
+  "image/webp": ".webp",
+};
+
+export function uploadedImagePath(
+  id: string,
+  fileName: string,
+  mimeType: string,
+  previousPath?: unknown,
+) {
+  const extension =
+    fileName.match(/\.(avif|gif|jpe?g|png|webp)$/i)?.[0].toLowerCase() ??
+    imageExtensions[mimeType] ??
+    ".jpg";
+  const fallback = `/uploads/${id}`;
+  const base =
+    typeof previousPath === "string" && /^(?:public\/|\/)uploads\/.+/.test(previousPath)
+      ? previousPath.replace(/\.[^./]+$/, "")
+      : fallback;
+  return `${base}${extension}`;
+}
+
+function publicImagePath(path: string) {
+  return path.startsWith("/") ? `public${path}` : path;
+}
+
 function initialRecord(collection: CollectionName) {
   return { id: crypto.randomUUID(), draft: true, ...(collection !== "images" && { slug: "" }) };
 }
@@ -54,9 +84,17 @@ export function openEditor(
 ) {
   const definition = collections[collection];
   const original = previous?.data ?? initialRecord(collection);
+  let directImageFile: File | undefined;
   let current: Record<string, unknown> = original;
   const evaluate = (values: FormValues) => {
     current = normalizeRecord(definition.schema as never, values);
+    if (collection === "images" && directImageFile)
+      current.path = uploadedImagePath(
+        String(current.id),
+        directImageFile.name,
+        directImageFile.type,
+        previous?.data.path,
+      );
     const resources = pendingResources(values);
     const candidate = pendingEntry(state, collection, previous, current);
     const extraEntries: RepositoryEntry[] = [
@@ -75,6 +113,8 @@ export function openEditor(
       }),
     ];
     const paths = new Set(state.files.map((file) => file.path));
+    if (collection === "images" && directImageFile)
+      paths.add(publicImagePath(String(current.path)));
     for (const { metadata } of resources.images) paths.add(`public${String(metadata.path)}`);
     const issues = validateRepository(candidate.entries.concat(extraEntries), paths).filter(
       (issue) =>
@@ -95,6 +135,15 @@ export function openEditor(
   });
   const form = new DeclarativeForm({
     fields,
+    ...(collection === "images"
+      ? {
+          persistFile: async (file: File) => {
+            if (file.size > 15 * 1024 * 1024) throw new Error("Images must be 15 MB or smaller.");
+            directImageFile = file;
+            return file.name;
+          },
+        }
+      : {}),
     confirmLabel: "Review & save",
     onCancel: () => setEditorDirty(false),
     buttons: {
@@ -119,6 +168,36 @@ export function openEditor(
               path: previous.path,
               expectedRevision: oldFile!.revision,
             });
+          if (collection === "images" && directImageFile) {
+            const newBinaryPath = publicImagePath(String(parsed.path));
+            const previousPath = previous?.data.path;
+            const previousBinaryPath =
+              typeof previousPath === "string" ? publicImagePath(previousPath) : undefined;
+            const previousBinary = previousBinaryPath
+              ? state.files.find((file) => file.path === previousBinaryPath)
+              : undefined;
+            const oldBinaryIsShared =
+              typeof previousPath === "string" &&
+              state.entries.some(
+                (entry) =>
+                  entry !== previous &&
+                  entry.collection === "images" &&
+                  entry.data.path === previousPath,
+              );
+            if (previousBinary && previousBinaryPath !== newBinaryPath && !oldBinaryIsShared)
+              changes.push({
+                action: "delete",
+                path: previousBinaryPath!,
+                expectedRevision: previousBinary.revision,
+              });
+            const existingBinary = state.files.find((file) => file.path === newBinaryPath);
+            changes.push({
+              action: "write",
+              path: newBinaryPath,
+              data: new Uint8Array(await directImageFile.arrayBuffer()),
+              expectedRevision: existingBinary?.revision ?? null,
+            });
+          }
           changes.push({
             action: "write",
             path: candidate.path,
@@ -204,9 +283,7 @@ export async function deleteEntry(
     { action: "delete", path: entry.path, expectedRevision: file.revision },
   ];
   if (entry.collection === "images" && typeof entry.data.path === "string") {
-    const binaryPath = entry.data.path.startsWith("/")
-      ? `public${entry.data.path}`
-      : entry.data.path;
+    const binaryPath = publicImagePath(entry.data.path);
     const binary = state.files.find((candidate) => candidate.path === binaryPath);
     const shared = state.entries.some(
       (candidate) =>
