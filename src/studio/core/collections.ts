@@ -77,7 +77,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   organizations: define("organizations", "Organizations", "Organization", organizationsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "abbreviation"],
+    searchFields: ["name", "slug", "id", "abbreviation", "website", "wikipedia"],
     relationships: [
       { path: "parentOrganizationId", collection: "organizations" },
       ...imageRelationships(),
@@ -126,13 +126,13 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   parks: define("parks", "Parks", "Park", parksSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "countryCode"],
+    searchFields: ["name", "slug", "id", "countryCode", "website", "wikipedia"],
     relationships: [
       { path: "destinationId", collection: "destinations" },
       ...commonPlaceRelationships(),
     ],
     presentation: {
-      sections: ["Identity", "Location", "Organizations", "Images", "History"],
+      sections: ["Identity", "Location", "Links", "Organizations", "Images", "History"],
       tabs: [
         { name: "Main details" },
         { name: "History", fields: ["history"] },
@@ -143,7 +143,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "type"],
+    searchFields: ["name", "slug", "id", "type", "wikipedia"],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
@@ -157,7 +157,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       ...commonPlaceRelationships(),
     ],
     presentation: {
-      sections: ["Identity", "Park", "Type details", "Organizations", "Images", "History"],
+      sections: ["Identity", "Park", "Links", "Type details", "Organizations", "Images", "History"],
     },
   }),
   taxonomy: define("taxonomy", "Taxonomy", "Taxonomy entry", taxonomySchema, {

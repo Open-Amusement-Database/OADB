@@ -1,6 +1,22 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EntityHero from "../../components/EntityHero.astro";
+import FontAwesomeIcon from "../../components/FontAwesomeIcon.astro";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import {
+  faBluesky,
+  faFacebook,
+  faGithub,
+  faInstagram,
+  faLinkedin,
+  faMastodon,
+  faThreads,
+  faTiktok,
+  faWikipediaW,
+  faXTwitter,
+  faYoutube,
+} from "@fortawesome/free-brands-svg-icons";
+import { faGlobe, faLink } from "@fortawesome/free-solid-svg-icons";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
@@ -47,9 +63,58 @@ const primaryImageId = park.data.primaryImageId ?? park.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 const locationLabel = getParkLocationLabel(park.data);
 const operationLabel = getOperationLabel(park.data.history, park.data.status);
+
+type ParkLink = {
+  href: string;
+  label: string;
+  icon: IconDefinition;
+};
+
+const parkLinks: ParkLink[] = [];
+
+if (park.data.website) {
+  parkLinks.push({
+    href: park.data.website,
+    label: `${park.data.name} official website`,
+    icon: faGlobe,
+  });
+}
+if (park.data.wikipedia) {
+  parkLinks.push({
+    href: park.data.wikipedia,
+    label: `${park.data.name} on Wikipedia`,
+    icon: faWikipediaW,
+  });
+}
+
+const socialLinks = [
+  ["instagram", "Instagram", faInstagram],
+  ["tiktok", "TikTok", faTiktok],
+  ["x", "X", faXTwitter],
+  ["facebook", "Facebook", faFacebook],
+  ["youtube", "YouTube", faYoutube],
+  ["threads", "Threads", faThreads],
+  ["linkedin", "LinkedIn", faLinkedin],
+  ["mastodon", "Mastodon", faMastodon],
+  ["bluesky", "Bluesky", faBluesky],
+  ["github", "GitHub", faGithub],
+] as const;
+
+for (const [key, label, socialIcon] of socialLinks) {
+  const href = park.data.socials?.[key];
+  if (href) parkLinks.push({ href, label: `${park.data.name} on ${label}`, icon: socialIcon });
+}
+
+for (const otherLink of park.data.socials?.other ?? []) {
+  parkLinks.push({
+    href: otherLink.value,
+    label: `${park.data.name} on ${otherLink.label}`,
+    icon: faLink,
+  });
+}
 ---
 
-<BaseLayout title={park.data.name}>
+<BaseLayout title={park.data.name} flush>
   <EntityHero
     title={park.data.name}
     location={locationLabel}
@@ -65,40 +130,24 @@ const operationLabel = getOperationLabel(park.data.history, park.data.status);
       : undefined}
   />
 
-  <section aria-labelledby="address-heading" class="glass-card mt-6">
-    <h2 id="address-heading" class="text-xl font-semibold">Address and links</h2>
-    {park.data.address.full ? <p>{park.data.address.full}</p> : <p>{park.data.address.locality}</p>}
-    {park.data.administrativeRegionLevel1?.name && (
-      <p class="mt-2">
-        Administrative region (L1): {park.data.administrativeRegionLevel1.name}
-        {park.data.administrativeRegionLevel1.wikidataId && (
-          <>
-            {" "}
-            (
+  {parkLinks.length > 0 && (
+    <section aria-label="Park links" class="content-section">
+      <ul class="flex items-center gap-2 overflow-x-auto pb-1">
+        {parkLinks.map((link) => (
+          <li class="shrink-0">
             <a
-              href={`https://www.wikidata.org/wiki/${park.data.administrativeRegionLevel1.wikidataId}`}
+              class="inline-flex size-11 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-lg text-slate-200 transition hover:border-sky-400 hover:bg-slate-700 hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+              href={link.href}
+              title={link.label}
+              aria-label={link.label}
             >
-              {park.data.administrativeRegionLevel1.wikidataId}
+              <FontAwesomeIcon icon={link.icon} />
             </a>
-            )
-          </>
-        )}
-      </p>
-    )}
-    {park.data.website && (
-      <p class="mt-2">
-        Website: <a href={park.data.website}>Official park website</a>
-      </p>
-    )}
-    {park.data.wikidataId && (
-      <p class="mt-2">
-        Wikidata:{" "}
-        <a href={`https://www.wikidata.org/wiki/${park.data.wikidataId}`}>
-          {park.data.wikidataId}
-        </a>
-      </p>
-    )}
-  </section>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section aria-labelledby="operators-heading" class="content-section">
     <h2 id="operators-heading" class="text-xl font-semibold">Ownership and operation</h2>
