@@ -6,6 +6,9 @@ import { preserveStudioOnContentReload } from "./src/studio/vite-plugin-admin-hm
 // https://astro.build/config
 export default defineConfig({
   vite: {
+    optimizeDeps: {
+      exclude: ["maplibre-gl"],
+    },
     plugins: [preserveStudioOnContentReload(), tailwindcss()],
   },
 });
