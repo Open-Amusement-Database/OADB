@@ -68,7 +68,7 @@ function render() {
         ${collectionNames.map((name) => `<button data-collection="${name}" class="${name === activeCollection ? "active" : ""}">${collections[name].label} <span class="badge">${state!.entries.filter((entry) => entry.collection === name).length}</span></button>`).join("")}
       </nav></aside>
       <section class="content">
-        <div class="toolbar"><input id="search" type="search" value="${escape(query)}" placeholder="Search ${collections[activeCollection].label.toLowerCase()}"><label><input id="drafts" type="checkbox" ${draftsOnly ? "checked" : ""}> Drafts</label></div>
+        <div class="toolbar"><input id="search" type="search" value="${escape(query)}" placeholder="Search ${collections[activeCollection].label.toLowerCase()}"><label><input id="drafts" type="checkbox" ${draftsOnly ? "checked" : ""}> Drafts</label><button id="new-entry">New</button></div>
         <div class="entry-list">${
           visible.length
             ? visible
@@ -82,7 +82,7 @@ function render() {
       </section>
       <aside class="inspector" ${selected ? "" : "hidden"}>${
         selected
-          ? `<div class="inspector-actions"><button id="close-inspector" class="secondary">Close</button></div><h2>${escape(entryTitle(collections[selected.collection], selected.data))}</h2>${issuesFor(
+          ? `<div class="inspector-actions"><button id="edit-entry">Edit</button><button id="delete-entry" class="danger">Delete</button><button id="close-inspector" class="secondary">Close</button></div><h2>${escape(entryTitle(collections[selected.collection], selected.data))}</h2>${issuesFor(
               selected,
               issues,
             )
@@ -122,6 +122,32 @@ function render() {
     selected = undefined;
     render();
   });
+  document.querySelector<HTMLButtonElement>("#new-entry")!.onclick = () =>
+    void import("./editor").then(({ openEditor }) =>
+      openEditor(state!, activeCollection, undefined, refresh),
+    );
+  document
+    .querySelector<HTMLButtonElement>("#edit-entry")
+    ?.addEventListener(
+      "click",
+      () =>
+        void import("./editor").then(({ openEditor }) =>
+          openEditor(state!, selected!.collection, selected, refresh),
+        ),
+    );
+  document
+    .querySelector<HTMLButtonElement>("#delete-entry")
+    ?.addEventListener(
+      "click",
+      () =>
+        void import("./editor").then(({ deleteEntry }) => deleteEntry(state!, selected!, refresh)),
+    );
+}
+
+async function refresh() {
+  state = await loadRepository(state!.backend);
+  selected = undefined;
+  render();
 }
 
 async function connect(backend: ContentBackend) {
