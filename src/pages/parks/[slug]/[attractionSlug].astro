@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import EntityHero from "../../../components/EntityHero.astro";
+import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
 import {
   getPublishedCollection,
   getTaxonomyLabelMap,
@@ -36,39 +38,25 @@ const [taxonomyLabelMap, images] = await Promise.all([
 const imageById = new Map(images.map((image) => [image.data.id, image]));
 const primaryImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
+const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
+const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
 ---
 
 <BaseLayout title={attraction.data.name}>
-  <h1 class="text-3xl font-bold sm:text-4xl">{attraction.data.name}</h1>
-  <p class="meta-text mt-2">
-    {attraction.data.type} · {attraction.data.status}
-  </p>
-
-  {primaryImage && (
-    <figure class="glass-card mt-6">
-      <img
-        src={imagePathToPublicUrl(primaryImage.data.path)}
-        alt={attraction.data.name}
-        class="h-72 w-full rounded-xl object-cover"
-      />
-      <figcaption class="meta-text mt-3">
-        Image attribution: {primaryImage.data.attribution}
-        {primaryImage.data.attributionUrl && (
-          <> · <a href={primaryImage.data.attributionUrl}>Source</a></>
-        )}
-        {primaryImage.data.licenseName && (
-          <>
-            {" · "}
-            {primaryImage.data.licenseUrl ? (
-              <a href={primaryImage.data.licenseUrl}>{primaryImage.data.licenseName}</a>
-            ) : (
-              primaryImage.data.licenseName
-            )}
-          </>
-        )}
-      </figcaption>
-    </figure>
-  )}
+  <EntityHero
+    title={attraction.data.name}
+    location={locationLabel}
+    operationLabel={operationLabel}
+    imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
+    attribution={primaryImage
+      ? {
+          name: primaryImage.data.attribution,
+          url: primaryImage.data.attributionUrl,
+          licenseName: primaryImage.data.licenseName,
+          licenseUrl: primaryImage.data.licenseUrl,
+        }
+      : undefined}
+  />
 
   <section class="glass-card mt-6" aria-labelledby="attraction-core-heading">
     <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>

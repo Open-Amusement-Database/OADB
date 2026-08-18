@@ -37,6 +37,12 @@
     @apply text-sm text-slate-300;
   }
 
+  .entity-hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(3, 7, 18, 0.16) 0%, transparent 30%),
+      linear-gradient(0deg, rgba(3, 7, 18, 0.98) 0%, rgba(3, 7, 18, 0.82) 30%, transparent 76%);
+  }
+
   .input-field {
     @apply w-full rounded-xl border border-slate-600 bg-slate-950/70 px-3 py-2 text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30;
   }

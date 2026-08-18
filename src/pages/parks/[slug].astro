@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EntityHero from "../../components/EntityHero.astro";
+import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
 export async function getStaticPaths() {
@@ -43,42 +45,25 @@ const operators = (park.data.operation ?? [])
 const imageById = new Map(images.map((image) => [image.data.id, image]));
 const primaryImageId = park.data.primaryImageId ?? park.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
+const locationLabel = getParkLocationLabel(park.data);
+const operationLabel = getOperationLabel(park.data.history, park.data.status);
 ---
 
 <BaseLayout title={park.data.name}>
-  <h1 class="text-3xl font-bold sm:text-4xl">{park.data.name}</h1>
-  <p class="meta-text mt-2">
-    Status: {park.data.status} · Country: {park.data.address.countryCode}
-    {park.data.administrativeRegionLevel1?.name
-      ? ` · Region: ${park.data.administrativeRegionLevel1.name}`
-      : ""}
-  </p>
-
-  {primaryImage && (
-    <figure class="glass-card mt-6">
-      <img
-        src={imagePathToPublicUrl(primaryImage.data.path)}
-        alt={park.data.name}
-        class="h-72 w-full rounded-xl object-cover"
-      />
-      <figcaption class="meta-text mt-3">
-        Image attribution: {primaryImage.data.attribution}
-        {primaryImage.data.attributionUrl && (
-          <> · <a href={primaryImage.data.attributionUrl}>Source</a></>
-        )}
-        {primaryImage.data.licenseName && (
-          <>
-            {" · "}
-            {primaryImage.data.licenseUrl ? (
-              <a href={primaryImage.data.licenseUrl}>{primaryImage.data.licenseName}</a>
-            ) : (
-              primaryImage.data.licenseName
-            )}
-          </>
-        )}
-      </figcaption>
-    </figure>
-  )}
+  <EntityHero
+    title={park.data.name}
+    location={locationLabel}
+    operationLabel={operationLabel}
+    imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
+    attribution={primaryImage
+      ? {
+          name: primaryImage.data.attribution,
+          url: primaryImage.data.attributionUrl,
+          licenseName: primaryImage.data.licenseName,
+          licenseUrl: primaryImage.data.licenseUrl,
+        }
+      : undefined}
+  />
 
   <section aria-labelledby="address-heading" class="glass-card mt-6">
     <h2 id="address-heading" class="text-xl font-semibold">Address and links</h2>
