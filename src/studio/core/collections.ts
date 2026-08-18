@@ -32,6 +32,12 @@ export interface RelationshipDefinition {
   taxonomyKind?: string;
 }
 
+export interface PresentationTab {
+  name: string;
+  /** Top-level field names assigned to this tab. Unlisted fields use the first tab. */
+  fields?: string[];
+}
+
 export interface CollectionDefinition {
   name: CollectionName;
   label: string;
@@ -42,7 +48,7 @@ export interface CollectionDefinition {
   searchFields: string[];
   filenameField: "id" | "slug";
   relationships: RelationshipDefinition[];
-  presentation?: { sections: string[]; modalArrays?: string[] };
+  presentation?: { sections: string[]; modalArrays?: string[]; tabs?: PresentationTab[] };
 }
 
 const define = (
@@ -125,7 +131,14 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "destinationId", collection: "destinations" },
       ...commonPlaceRelationships(),
     ],
-    presentation: { sections: ["Identity", "Location", "Organizations", "Images", "History"] },
+    presentation: {
+      sections: ["Identity", "Location", "Organizations", "Images", "History"],
+      tabs: [
+        { name: "Main details" },
+        { name: "History", fields: ["history"] },
+        { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
+      ],
+    },
   }),
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",

@@ -64,6 +64,25 @@ describe("schema form coverage", () => {
     }
   });
 
+  it("splits park editing into ordered main, history, and image tabs", () => {
+    const fields = schemaFields(collections.parks, emptyState, {});
+    expect([...new Set(fields.map((field) => field.tab))]).toEqual([
+      "Main details",
+      "History",
+      "Images",
+    ]);
+    expect(fields.find((field) => field.name === "name")?.tab).toBe("Main details");
+    expect(fields.find((field) => field.name === "history")?.tab).toBe("History");
+    for (const name of ["__newImages", "imageIds", "primaryImageId"])
+      expect(fields.find((field) => field.name === name)?.tab, name).toBe("Images");
+  });
+
+  it("does not add tabs to other collection forms", () => {
+    expect(
+      schemaFields(collections.organizations, emptyState, {}).every((field) => !field.tab),
+    ).toBe(true);
+  });
+
   it("offers file upload in the image editor", () => {
     const fields = schemaFields(collections.images, emptyState, {});
     const uploadIndex = fields.findIndex((field) => field.name === "__imageFile");

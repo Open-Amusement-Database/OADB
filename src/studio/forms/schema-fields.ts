@@ -419,6 +419,25 @@ function imageFileField(): FieldDescriptor {
   };
 }
 
+function applyPresentationTabs(
+  definition: CollectionDefinition,
+  fields: FieldDescriptor[],
+): FieldDescriptor[] {
+  const tabs = definition.presentation?.tabs;
+  if (!tabs?.length) return fields;
+  const grouped = new Map(tabs.map(({ name }) => [name, [] as FieldDescriptor[]]));
+  for (const field of fields) {
+    const tab =
+      tabs
+        .slice(1)
+        .find(({ fields: names }) =>
+          names?.some((name) => field.name === name || field.name.startsWith(`${name}.`)),
+        ) ?? tabs[0];
+    grouped.get(tab.name)!.push({ ...field, tab: tab.name });
+  }
+  return tabs.flatMap(({ name }) => grouped.get(name) ?? []);
+}
+
 export function flatten(value: Record<string, unknown>, prefix = "", output: FormValues = {}) {
   for (const [key, child] of Object.entries(value)) {
     const path = prefix ? `${prefix}.${key}` : key;
@@ -606,5 +625,5 @@ export function schemaFields(
     const imageIdsIndex = fields.findIndex((field) => field.name === "imageIds");
     fields.splice(imageIdsIndex < 0 ? fields.length : imageIdsIndex, 0, imageCreationField());
   }
-  return fields;
+  return applyPresentationTabs(definition, fields);
 }
