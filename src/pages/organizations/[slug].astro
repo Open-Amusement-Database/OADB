@@ -48,7 +48,7 @@ const operatedDestinations = destinations.filter((destination) =>
     {organization.data.orgType} · {organization.data.countryCode}
   </p>
 
-  <section class="glass-card mt-6" aria-labelledby="org-details-heading">
+  <section class="content-section" aria-labelledby="org-details-heading">
     <h2 id="org-details-heading" class="text-xl font-semibold">Details</h2>
     {organization.data.website && (
       <p class="mt-2">
@@ -65,7 +65,7 @@ const operatedDestinations = destinations.filter((destination) =>
     )}
   </section>
 
-  <section class="glass-card mt-6" aria-labelledby="org-structure-heading">
+  <section class="content-section" aria-labelledby="org-structure-heading">
     <h2 id="org-structure-heading" class="text-xl font-semibold">Organization structure</h2>
     {parentOrganization ? (
       <p class="mt-2">
@@ -88,7 +88,7 @@ const operatedDestinations = destinations.filter((destination) =>
     )}
   </section>
 
-  <section class="glass-card mt-6" aria-labelledby="org-assets-heading">
+  <section class="content-section" aria-labelledby="org-assets-heading">
     <h2 id="org-assets-heading" class="text-xl font-semibold">Owned and operated entities</h2>
     <p class="meta-text mt-2">
       Owned destinations: {ownedDestinations.length} · Operated destinations: {operatedDestinations.length}

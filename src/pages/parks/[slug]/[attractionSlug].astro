@@ -42,7 +42,7 @@ const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
 ---
 
-<BaseLayout title={attraction.data.name}>
+<BaseLayout title={attraction.data.name} flush>
   <EntityHero
     title={attraction.data.name}
     location={locationLabel}
@@ -58,7 +58,7 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
       : undefined}
   />
 
-  <section class="glass-card mt-6" aria-labelledby="attraction-core-heading">
+  <section class="content-section" aria-labelledby="attraction-core-heading">
     <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>
     <p class="mt-2">
       Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
@@ -75,7 +75,7 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
   </section>
 
   {attraction.data.type === "rollerCoaster" && (
-    <section class="glass-card mt-6" aria-labelledby="coaster-spec-heading">
+    <section class="content-section" aria-labelledby="coaster-spec-heading">
       <h2 id="coaster-spec-heading" class="text-xl font-semibold">Roller coaster specs</h2>
       <ul class="mt-3 grid gap-2 sm:grid-cols-2">
         <li>coasterType: {attraction.data.coaster.coasterType ?? "unknown"}</li>

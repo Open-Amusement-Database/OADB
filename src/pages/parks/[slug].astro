@@ -100,7 +100,7 @@ const operationLabel = getOperationLabel(park.data.history, park.data.status);
     )}
   </section>
 
-  <section aria-labelledby="operators-heading" class="glass-card mt-6">
+  <section aria-labelledby="operators-heading" class="content-section">
     <h2 id="operators-heading" class="text-xl font-semibold">Ownership and operation</h2>
     <h3 class="mt-4 text-lg font-semibold">Owners</h3>
     {owners.length > 0 ? (
@@ -134,23 +134,27 @@ const operationLabel = getOperationLabel(park.data.history, park.data.status);
     )}
   </section>
 
-  <section aria-labelledby="attractions-heading" class="glass-card mt-6">
+  <section aria-labelledby="attractions-heading" class="content-section">
     <h2 id="attractions-heading" class="text-xl font-semibold">Attractions</h2>
     {attractionsForPark.length === 0 ? (
       <p class="meta-text mt-2">No attractions recorded for this park yet.</p>
     ) : (
-      Object.entries(groupedAttractions).map(([type, entries]) => (
-        <section class="mt-4 rounded-xl border border-slate-700/60 bg-oadb-card-soft/60 p-4">
-          <h3 class="text-lg font-semibold">{type}</h3>
-          <ul class="mt-2 space-y-1">
-            {entries?.map((attraction) => (
-              <li>
-                <a href={`/parks/${park.data.slug}/${attraction.data.slug}`}>{attraction.data.name}</a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
+      <div class="mt-4 divide-y divide-slate-800/80">
+        {Object.entries(groupedAttractions).map(([type, entries]) => (
+          <section class="py-5 first:pt-0 last:pb-0">
+            <h3 class="text-lg font-semibold">{type}</h3>
+            <ul class="mt-2 space-y-1">
+              {entries?.map((attraction) => (
+                <li>
+                  <a href={`/parks/${park.data.slug}/${attraction.data.slug}`}>
+                    {attraction.data.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     )}
   </section>
 </BaseLayout>
