@@ -7,3 +7,54 @@ test("Studio is a static, keyboard-accessible entry point", async ({ page }) => 
   await expect(page.getByRole("button", { name: "Open local repository" })).toBeEnabled();
   await expect(page.getByRole("button", { name: "Connect GitHub" })).toBeEnabled();
 });
+
+test("pending park images synchronize relationship fields and keep saving enabled", async ({
+  page,
+}) => {
+  await page.goto("/admin/");
+  await page.addScriptTag({
+    type: "module",
+    content: `
+      const [{ openEditor }, { MemoryBackend }] = await Promise.all([
+        import('/src/studio/editor.ts'),
+        import('/src/studio/backends/memory.ts'),
+      ]);
+      const data = {
+        id: 'test-park',
+        slug: 'test-park',
+        draft: true,
+        name: 'Test Park',
+        status: 'operating',
+        address: { locality: 'Wavre', countryCode: 'BE' },
+        sources: [],
+        history: [],
+      };
+      const entry = { collection: 'parks', path: 'src/content/parks/test-park.json', data };
+      const state = {
+        backend: new MemoryBackend(),
+        revision: '1',
+        files: [],
+        entries: [entry],
+      };
+      openEditor(state, 'parks', entry, async () => {});
+    `,
+  });
+
+  await page.getByText("Images", { exact: true }).click();
+  await page.getByRole("button", { name: "Add new image…" }).click();
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "entrance.jpg",
+    mimeType: "image/jpeg",
+    buffer: Buffer.from("image bytes"),
+  });
+  await page.getByRole("textbox", { name: "Attribution ?", exact: true }).fill("Test photographer");
+  await page.getByRole("button", { name: "Add to pending changes" }).click();
+
+  const attached = page.locator("dl-select[multiple]:visible");
+  const primary = page.locator("dl-select:not([multiple]):visible");
+  const attachedIds = JSON.parse((await attached.getAttribute("value")) ?? "[]") as string[];
+  expect(attachedIds).toHaveLength(1);
+  await expect(primary).toHaveAttribute("value", attachedIds[0]);
+  await expect(page.getByText("Ready to save.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Review & save" })).toBeEnabled();
+});

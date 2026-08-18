@@ -64,6 +64,32 @@ describe("schema form coverage", () => {
     }
   });
 
+  it("renders park image relationships as selectors with pending image options", async () => {
+    const fields = schemaFields(collections.parks, emptyState, {});
+    const imageIds = fields.find((field) => field.name === "imageIds");
+    const primaryImageId = fields.find((field) => field.name === "primaryImageId");
+    expect(imageIds?.kind).toBe("select");
+    expect(primaryImageId?.kind).toBe("select");
+    if (imageIds?.kind !== "select" || primaryImageId?.kind !== "select") return;
+    expect(imageIds.multiple).toBe(true);
+    expect(imageIds.displayName).toBe("Attached images");
+    expect(primaryImageId.displayName).toBe("Primary image");
+
+    const pending = {
+      file: new File(["image"], "new-entrance.jpg", { type: "image/jpeg" }),
+      metadata: { id: "pending-image", attribution: "Photographer" },
+      previewUrl: "blob:preview",
+    };
+    const options =
+      typeof imageIds.options === "function"
+        ? await imageIds.options({ data: { __newImages: [pending] } } as never)
+        : await imageIds.options;
+    expect(options).toContainEqual({
+      value: "pending-image",
+      label: "new-entrance.jpg (pending)",
+    });
+  });
+
   it("splits park editing into ordered main, history, and image tabs", () => {
     const fields = schemaFields(collections.parks, emptyState, {});
     expect([...new Set(fields.map((field) => field.tab))]).toEqual([

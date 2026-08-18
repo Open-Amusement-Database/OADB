@@ -103,14 +103,34 @@ function enumValues(schema: AnySchema): string[] {
   if (current._def.typeName === "ZodLiteral") return [String(current._def.value)];
   return current._def.values ?? current._def.options ?? [];
 }
-function relationOptions(state: StudioState, relation: RelationshipDefinition) {
-  return state.entries
+function relationOptions(state: StudioState, relation: RelationshipDefinition, data?: FormValues) {
+  const persisted = state.entries
     .filter((entry) => entry.collection === relation.collection)
     .filter((entry) => !relation.taxonomyKind || entry.data.kind === relation.taxonomyKind)
     .map((entry) => ({
       value: String(entry.data.id),
       label: entryTitle(collections[entry.collection], entry.data),
-    }))
+    }));
+  const pending =
+    relation.collection === "images" && Array.isArray(data?.__newImages)
+      ? data.__newImages.flatMap((value) => {
+          if (!value || typeof value !== "object") return [];
+          const image = value as Partial<PendingImageUpload>;
+          const id = image.metadata?.id;
+          if (typeof id !== "string") return [];
+          return [
+            {
+              value: id,
+              label: `${image.file?.name ?? String(image.metadata?.attribution ?? id)} (pending)`,
+            },
+          ];
+        })
+      : [];
+  return [...persisted, ...pending]
+    .filter(
+      (option, index, options) =>
+        options.findIndex(({ value }) => value === option.value) === index,
+    )
     .sort((a, b) => String(a.label).localeCompare(String(b.label)));
 }
 
@@ -169,7 +189,6 @@ function relatedCreationField(
 type PendingImageUpload = {
   file: File;
   metadata: Record<string, unknown>;
-  makePrimary: boolean;
   previewUrl: string;
 };
 
@@ -256,8 +275,9 @@ function imageCreationField(): FieldDescriptor {
       button.className = "secondary";
       button.textContent = "Add new image…";
 
-      const syncPending = () => {
+      const syncPending = async (primaryImageId?: string) => {
         context.setValue([...pendingImages]);
+        await context.form.update(context.form.field("__newImages"), true);
         const imageIds = context.form.field("imageIds");
         const existingIds = stringArrayValue(imageIds?.getValue()).filter(
           (id) => !pendingImages.some((image) => image.metadata.id === id),
@@ -266,6 +286,10 @@ function imageCreationField(): FieldDescriptor {
           ...existingIds,
           ...pendingImages.map((image) => String(image.metadata.id)),
         ]);
+        if (primaryImageId) context.form.field("primaryImageId")?.setValue(primaryImageId);
+        // FieldHandle.setValue is intentionally imperative; explicitly refresh validation and
+        // buttons after synchronizing the relationship selectors.
+        await context.form.update(undefined, true);
         button.textContent = pendingImages.length
           ? `Add another image… (${pendingImages.length} pending)`
           : "Add new image…";
@@ -290,19 +314,19 @@ function imageCreationField(): FieldDescriptor {
           const primary = document.createElement("button");
           primary.type = "button";
           primary.className = "secondary";
-          primary.textContent = pending.makePrimary ? "Primary image" : "Make primary";
-          primary.disabled = pending.makePrimary;
-          primary.onclick = () => {
-            for (const image of pendingImages) image.makePrimary = image === pending;
-            context.form.field("primaryImageId")?.setValue(String(pending.metadata.id));
-            syncPending();
+          const isPrimary =
+            context.form.field("primaryImageId")?.getValue() === pending.metadata.id;
+          primary.textContent = isPrimary ? "Primary image" : "Make primary";
+          primary.disabled = isPrimary;
+          primary.onclick = async () => {
+            await syncPending(String(pending.metadata.id));
             renderPending();
           };
           const remove = document.createElement("button");
           remove.type = "button";
           remove.className = "danger";
           remove.textContent = "Remove";
-          remove.onclick = () => {
+          remove.onclick = async () => {
             const index = pendingImages.indexOf(pending);
             if (index < 0) return;
             pendingImages.splice(index, 1);
@@ -313,7 +337,7 @@ function imageCreationField(): FieldDescriptor {
             );
             if (context.form.field("primaryImageId")?.getValue() === pending.metadata.id)
               context.form.field("primaryImageId")?.setValue("");
-            syncPending();
+            await syncPending();
             renderPending();
           };
           actions.append(primary, remove);
@@ -367,7 +391,7 @@ function imageCreationField(): FieldDescriptor {
           },
           onCancel: () => {},
           confirmLabel: "Add to pending changes",
-          onConfirm: (values) => {
+          onConfirm: async (values) => {
             if (!imageFile) throw new Error("Choose an image file.");
             const commonsImport = values.__commonsImage as CommonsImageImport | undefined;
             const extension =
@@ -388,15 +412,12 @@ function imageCreationField(): FieldDescriptor {
                 : {}),
               ...(commonsImport ? { sources: commonsImport.metadata.sources } : {}),
             }) as Record<string, unknown>;
-            if (values.makePrimary) for (const image of pendingImages) image.makePrimary = false;
             pendingImages.push({
               file: imageFile,
               metadata,
-              makePrimary: Boolean(values.makePrimary),
               previewUrl: URL.createObjectURL(imageFile),
             });
-            if (values.makePrimary) context.form.field("primaryImageId")?.setValue(id);
-            syncPending();
+            await syncPending(values.makePrimary ? id : undefined);
             renderPending();
           },
         });
@@ -506,19 +527,32 @@ function fieldsForShape(
     const path = prefix ? `${prefix}.${name}` : name;
     const semanticPath = relationPrefix ? `${relationPrefix}.${name}` : name;
     const { schema } = unwrap(originalSchema);
-    const relation = relationFor(definition, semanticPath);
+    const relation =
+      relationFor(definition, semanticPath) ??
+      (typeName(schema) === "ZodArray" ? relationFor(definition, `${semanticPath}.*`) : undefined);
     const common = { name: path, displayName: label(path), defaultValue: initial[path] };
     if (name === "id")
       return [
         { ...common, tooltip: "Immutable identifier. New entries receive a UUID automatically." },
       ];
     if (relation) {
+      const isImageRelation = relation.collection === "images";
+      const displayName =
+        semanticPath === "imageIds"
+          ? "Attached images"
+          : semanticPath === "primaryImageId"
+            ? "Primary image"
+            : common.displayName;
       const fields: FieldDescriptor[] = [
         {
           ...common,
+          displayName,
           kind: "select",
           multiple: typeName(schema) === "ZodArray",
-          options: relationOptions(state, relation),
+          options: isImageRelation
+            ? ({ data }) => relationOptions(state, relation, data)
+            : relationOptions(state, relation),
+          ...(isImageRelation ? { reloadOnChangeOf: ["__newImages"] } : {}),
           placeholder: `Search ${collections[relation.collection].label.toLowerCase()}…`,
         },
       ];

@@ -65,7 +65,6 @@ function pendingEntry(
 type PendingImage = {
   file: File;
   metadata: Record<string, unknown>;
-  makePrimary: unknown;
 };
 
 function pendingResources(values: FormValues) {
@@ -116,11 +115,12 @@ export function openEditor(
     if (collection === "images" && directImageFile)
       paths.add(publicImagePath(String(current.path)));
     for (const { metadata } of resources.images) paths.add(`public${String(metadata.path)}`);
+    const schemaResult = definition.schema.safeParse(current);
     const issues = validateRepository(candidate.entries.concat(extraEntries), paths).filter(
       (issue) =>
         issue.path === candidate.path || extraEntries.some((entry) => entry.path === issue.path),
     );
-    return { candidate, resources, extraEntries, issues };
+    return { candidate, resources, extraEntries, issues, schemaResult };
   };
   const fields = schemaFields(definition, state, original, (imported) => {
     directImageFile = imported.file;
@@ -129,10 +129,14 @@ export function openEditor(
     name: "validation",
     kind: "message",
     message: ({ data }) => {
-      const { issues } = evaluate(data);
+      const { issues, schemaResult } = evaluate(data);
       return issues.length
         ? issues.map((issue) => `${issue.field ?? "Record"}: ${issue.message}`).join(" · ")
-        : "Ready to save.";
+        : !schemaResult.success
+          ? schemaResult.error.issues
+              .map((issue) => `${issue.path.join(".") || "Record"}: ${issue.message}`)
+              .join(" · ")
+          : "Ready to save.";
     },
   });
   const form = new DeclarativeForm({
@@ -154,8 +158,8 @@ export function openEditor(
         id: "save-entry",
         doNotCloseModal: true,
         isActive: ({ data }) => {
-          const { issues } = evaluate(data);
-          return definition.schema.safeParse(current).success && !issues.length;
+          const { issues, schemaResult } = evaluate(data);
+          return schemaResult.success && !issues.length;
         },
         action: async (values) => {
           const { resources } = evaluate(values);
