@@ -483,9 +483,6 @@ const zPark = z
     socials: zSocialAccounts.optional(),
     ownership: z.array(zOwnership).max(20).optional(),
     operation: z.array(zOperation).max(20).optional(),
-    parkType: z
-      .enum(["amusementPark", "themePark", "waterPark", "zooPark", "mixed", "other"])
-      .optional(),
     areaHectares: z.number().positive().optional(),
     annualAttendance: z
       .array(
