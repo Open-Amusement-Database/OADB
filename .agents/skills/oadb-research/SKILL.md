@@ -1,6 +1,6 @@
 ---
 name: oadb-research
-description: Research an OADB amusement-industry entity with Codex's native web capabilities, propose precise sourced changes to OADB JSON content, wait for explicit user approval, and then apply only the approved changes and validate the repository. Use for researching or enriching parks, destinations, attractions, organizations, districts, restaurants, shops, or taxonomy in an OADB checkout, including ownership, operation, history, location, status, relationships, and technical details.
+description: Research an OADB amusement-industry entity with Codex's native web capabilities, propose precise sourced content and schema changes, wait for explicit user approval, and then apply only the approved changes and validate the repository. Use for researching or enriching parks, destinations, attractions, organizations, districts, restaurants, shops, or taxonomy in an OADB checkout, including ownership, operation, history, location, status, relationships, technical details, and useful facts the current schema cannot represent well.
 ---
 
 # OADB Research
@@ -50,6 +50,19 @@ Do not modify any repository file during this phase, including source records or
 - Ensure every proposed object and field is accepted by the live Zod schema and all proposed references resolve either to an existing entity or a proposed new entity.
 - Add only source records actually used by approved factual changes. Reuse and merge equivalent existing source records instead of duplicating them.
 
+### Identify schema gaps
+
+Do not discard useful, well-supported information merely because the current schema cannot represent it cleanly. Evaluate a schema change when research uncovers such information.
+
+- First verify that no existing field, history event, relationship, taxonomy entry, or related entity models the fact accurately. Do not overload a semantically different field or hide structured data in free-text notes.
+- Suggest a schema change only when the information is relevant to OADB, supported by reliable evidence, and likely useful beyond a single incidental fact. Prefer the smallest reusable extension over an entity-specific special case.
+- Distinguish inability to represent a fact from lack of evidence. Never expand the schema to legitimize speculative or weakly sourced data.
+- Check analogous records and common domain cases to determine appropriate cardinality, optionality, units, date precision, discriminators, and whether the value belongs on the subject or a related entity.
+- Model entity references as immutable `...Id` or `...Ids` values. Add them to the collection registry's `relationships`, filter taxonomy relationships by `kind`, and preserve child/subject-side storage with derived reverse relationships.
+- For a new collection, include useful `titleFields` and `searchFields`. For a new reference type, include the required `scripts/validate-data.ts` validation work.
+- Consider compatibility with existing records. Prefer optional additions unless evidence and a concrete migration justify making a field required. Identify migrations, defaults, or backfills explicitly; do not silently reinterpret existing values.
+- Keep schema proposals separate from ordinary content proposals so the user can approve them independently. If the user rejects a schema change, retain the unsupported fact under limitations rather than forcing it into the current model.
+
 ### Present the proposal
 
 Present a self-contained proposal before asking for approval. Include:
@@ -59,6 +72,8 @@ Present a self-contained proposal before asking for approval. Include:
 - Each exact field change with its current value and proposed value. Show complete JSON for new entities and enough surrounding JSON to make array/history edits unambiguous.
 - The reason and supporting source URL(s) for each factual change.
 - Any related-entity changes or deletions and why they are necessary.
+- Any proposed schema extension, in a separate section, including the information it enables, why existing fields are inadequate, the exact field shape and semantics, affected collections/entity types, relationship behavior, validation rules, compatibility or migration impact, and the content changes that depend on it.
+- Every implementation file required by a schema proposal, including at least `src/content/schemas.ts` and `src/studio/core/collections.ts`, plus `scripts/validate-data.ts` when introducing a reference type and any affected tests or content files.
 - Compliance notes for any database assessed.
 - Limitations, conflicting evidence, and deliberately omitted claims.
 
@@ -71,7 +86,7 @@ Proceed only when the user explicitly approves the proposal or a clearly identif
 1. Re-read `git status --short` and every affected file. If an affected value changed since the proposal, stop and present a revised proposal; do not overwrite it.
 2. Apply exactly the approved changes. Preserve formatting conventions, unrelated fields, and unrelated working-tree changes.
 3. Merge the approved source records into each affected entity. Do not add sources for rejected or omitted changes.
-4. If applying a content-model change rather than ordinary content data, also follow the repository instructions for synchronizing `src/content/schemas.ts`, `src/studio/core/collections.ts`, relationships, and `scripts/validate-data.ts`. Treat any additional semantic change not shown in the proposal as requiring fresh approval.
+4. Apply an approved schema proposal before its dependent content updates. Update the exported Zod schema in `src/content/schemas.ts` and the TypeScript collection registry in `src/studio/core/collections.ts`; add relationships, taxonomy `kind` filters, `titleFields`, `searchFields`, and `scripts/validate-data.ts` handling where applicable. Add or update focused tests for new model or registry behavior. Treat any additional semantic change not shown in the proposal as requiring fresh approval.
 5. Run `pnpm check` from the repository root.
 6. If validation fails, correct only mechanical issues clearly within the approved proposal. If correction requires a new semantic change, restore only this skill's edits while preserving pre-existing work, then present the required revised proposal for approval.
 7. Review the final diff for scope, valid references, source support, and accidental changes.
