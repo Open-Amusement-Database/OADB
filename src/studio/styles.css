@@ -149,6 +149,52 @@ h1 {
   padding: 2rem;
   text-align: center;
 }
+.inline-image-field {
+  display: grid;
+  gap: 0.75rem;
+}
+.field-help {
+  margin: 0;
+  color: #68736b;
+  font-size: 0.9rem;
+}
+.pending-images {
+  display: grid;
+  gap: 0.6rem;
+}
+.pending-image {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid #d6dbd3;
+  border-radius: 0.55rem;
+  background: #eef0eb;
+}
+.pending-image img {
+  width: 5rem;
+  height: 3.75rem;
+  object-fit: cover;
+  border-radius: 0.35rem;
+}
+.pending-image div:not(.pending-image-actions) {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.pending-image span {
+  overflow: hidden;
+  color: #68736b;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pending-image-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
 @media (max-width: 900px) {
   .studio-shell {
     grid-template-columns: 12rem 1fr;

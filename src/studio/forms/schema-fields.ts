@@ -160,23 +160,103 @@ function relatedCreationField(
   };
 }
 
+type PendingImageUpload = {
+  file: File;
+  metadata: Record<string, unknown>;
+  makePrimary: boolean;
+  previewUrl: string;
+};
+
 function imageCreationField(): FieldDescriptor {
   return {
     name: "__newImages",
+    displayName: "Add images",
     kind: "custom",
     render: (context) => {
       if (context.element.firstChild) return;
-      const pendingImages: Array<{
-        file: File;
-        metadata: Record<string, unknown>;
-        makePrimary: unknown;
-      }> = [];
+      const pendingImages: PendingImageUpload[] = [];
+      const wrapper = document.createElement("div");
+      wrapper.className = "inline-image-field";
+      const help = document.createElement("p");
+      help.className = "field-help";
+      help.textContent =
+        "Upload an image and enter its rights information. It will be attached when this record is saved.";
+      const pendingList = document.createElement("div");
+      pendingList.className = "pending-images";
       const button = document.createElement("button");
       button.type = "button";
       button.className = "secondary";
-      button.textContent = "Upload and add image…";
+      button.textContent = "Upload new image…";
+
+      const syncPending = () => {
+        context.setValue([...pendingImages]);
+        const imageIds = context.form.field("imageIds");
+        const existingIds = ((imageIds?.getValue() as string[]) ?? []).filter(
+          (id) => !pendingImages.some((image) => image.metadata.id === id),
+        );
+        imageIds?.setValue([
+          ...existingIds,
+          ...pendingImages.map((image) => String(image.metadata.id)),
+        ]);
+        button.textContent = pendingImages.length
+          ? `Upload another image… (${pendingImages.length} pending)`
+          : "Upload new image…";
+      };
+
+      const renderPending = () => {
+        pendingList.replaceChildren();
+        for (const pending of pendingImages) {
+          const card = document.createElement("article");
+          card.className = "pending-image";
+          const preview = document.createElement("img");
+          preview.src = pending.previewUrl;
+          preview.alt = "";
+          const details = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = pending.file.name;
+          const attribution = document.createElement("span");
+          attribution.textContent = String(pending.metadata.attribution);
+          details.append(title, attribution);
+          const actions = document.createElement("div");
+          actions.className = "pending-image-actions";
+          const primary = document.createElement("button");
+          primary.type = "button";
+          primary.className = "secondary";
+          primary.textContent = pending.makePrimary ? "Primary image" : "Make primary";
+          primary.disabled = pending.makePrimary;
+          primary.onclick = () => {
+            for (const image of pendingImages) image.makePrimary = image === pending;
+            context.form.field("primaryImageId")?.setValue(String(pending.metadata.id));
+            syncPending();
+            renderPending();
+          };
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "danger";
+          remove.textContent = "Remove";
+          remove.onclick = () => {
+            const index = pendingImages.indexOf(pending);
+            if (index < 0) return;
+            pendingImages.splice(index, 1);
+            URL.revokeObjectURL(pending.previewUrl);
+            const imageIds = context.form.field("imageIds");
+            imageIds?.setValue(
+              ((imageIds.getValue() as string[]) ?? []).filter((id) => id !== pending.metadata.id),
+            );
+            if (context.form.field("primaryImageId")?.getValue() === pending.metadata.id)
+              context.form.field("primaryImageId")?.setValue("");
+            syncPending();
+            renderPending();
+          };
+          actions.append(primary, remove);
+          card.append(preview, details, actions);
+          pendingList.append(card);
+        }
+      };
+
       button.onclick = () => {
         let imageFile: File | undefined;
+        const id = crypto.randomUUID();
         const child = new DeclarativeForm({
           fields: [
             {
@@ -185,7 +265,11 @@ function imageCreationField(): FieldDescriptor {
               displayName: "Image file",
               accept: "image/avif,image/gif,image/jpeg,image/png,image/webp",
             },
-            { name: "attribution", displayName: "Attribution" },
+            {
+              name: "attribution",
+              displayName: "Attribution",
+              tooltip: "Required credit for the photographer, creator, or source.",
+            },
             { name: "attributionUrl", displayName: "Attribution URL", type: "url" },
             { name: "licenseName", displayName: "License name" },
             { name: "licenseUrl", displayName: "License URL", type: "url" },
@@ -194,6 +278,15 @@ function imageCreationField(): FieldDescriptor {
               kind: "checkbox",
               label: "Make this the primary image",
               defaultValue: true,
+            },
+            {
+              name: "validation",
+              kind: "message",
+              message: ({ data }) => {
+                if (!imageFile) return "Choose an image file.";
+                if (!String(data.attribution ?? "").trim()) return "Attribution is required.";
+                return "The image and metadata will be added with the parent record.";
+              },
             },
           ],
           persistFile: async (file) => {
@@ -205,14 +298,13 @@ function imageCreationField(): FieldDescriptor {
           confirmLabel: "Add to pending changes",
           onConfirm: (values) => {
             if (!imageFile) throw new Error("Choose an image file.");
-            const id = crypto.randomUUID();
             const extension =
               imageFile.name.match(/\.(avif|gif|jpe?g|png|webp)$/i)?.[0].toLowerCase() ?? ".jpg";
-            const metadata = {
+            const metadata = collections.images.schema.parse({
               id,
               draft: true,
               path: `/uploads/${id}${extension}`,
-              attribution: String(values.attribution ?? ""),
+              attribution: String(values.attribution ?? "").trim(),
               ...(typeof values.attributionUrl === "string" && values.attributionUrl
                 ? { attributionUrl: values.attributionUrl }
                 : {}),
@@ -222,22 +314,23 @@ function imageCreationField(): FieldDescriptor {
               ...(typeof values.licenseUrl === "string" && values.licenseUrl
                 ? { licenseUrl: values.licenseUrl }
                 : {}),
-            };
+            }) as Record<string, unknown>;
+            if (values.makePrimary) for (const image of pendingImages) image.makePrimary = false;
             pendingImages.push({
               file: imageFile,
               metadata,
-              makePrimary: values.makePrimary,
+              makePrimary: Boolean(values.makePrimary),
+              previewUrl: URL.createObjectURL(imageFile),
             });
-            context.setValue(pendingImages);
-            const imageIds = context.form.field("imageIds");
-            imageIds?.setValue([...((imageIds.getValue() as string[]) ?? []), id]);
             if (values.makePrimary) context.form.field("primaryImageId")?.setValue(id);
-            button.textContent = `Upload and add another image… (${pendingImages.length} pending)`;
+            syncPending();
+            renderPending();
           },
         });
         child.openInModal();
       };
-      context.element.append(button);
+      wrapper.append(help, pendingList, button);
+      context.element.append(wrapper);
     },
   };
 }
@@ -415,7 +508,9 @@ export function schemaFields(
       if (field.name.startsWith("coaster."))
         field.isActive = ({ data }) => data[discriminator] === "rollerCoaster";
   }
-  if (definition.relationships.some((relation) => relation.path === "imageIds.*"))
-    fields.push(imageCreationField());
+  if (definition.relationships.some((relation) => relation.path === "imageIds.*")) {
+    const imageIdsIndex = fields.findIndex((field) => field.name === "imageIds");
+    fields.splice(imageIdsIndex < 0 ? fields.length : imageIdsIndex, 0, imageCreationField());
+  }
   return fields;
 }

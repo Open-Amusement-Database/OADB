@@ -42,4 +42,18 @@ describe("schema form coverage", () => {
         true,
       );
   });
+
+  it("offers inline image creation for parks and organizations", () => {
+    for (const name of ["parks", "organizations"] as const) {
+      const fields = schemaFields(collections[name], emptyState, {});
+      const uploadIndex = fields.findIndex((field) => field.name === "__newImages");
+      const imagesIndex = fields.findIndex((field) => field.name === "imageIds");
+      expect(uploadIndex, name).toBeGreaterThanOrEqual(0);
+      expect(imagesIndex, name).toBeGreaterThan(uploadIndex);
+      expect(
+        fields.some((field) => field.name === "primaryImageId"),
+        name,
+      ).toBe(true);
+    }
+  });
 });

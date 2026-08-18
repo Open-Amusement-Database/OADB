@@ -379,6 +379,7 @@ const zOrganization = z
       .optional(),
     sources: zSources,
     history: zHistory,
+    ...zImageReferences,
   })
   .strict()
   .refine(

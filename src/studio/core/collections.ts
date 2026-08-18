@@ -74,9 +74,9 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     searchFields: ["name", "slug", "id", "abbreviation"],
     relationships: [
       { path: "parentOrganizationId", collection: "organizations" },
-      { path: "sources.*.imageId", collection: "images" },
+      ...imageRelationships(),
     ],
-    presentation: { sections: ["Identity", "Organization", "Links", "History"] },
+    presentation: { sections: ["Identity", "Organization", "Links", "Images", "History"] },
   }),
   destinations: define("destinations", "Destinations", "Destination", destinationsSchema, {
     filenameField: "slug",
