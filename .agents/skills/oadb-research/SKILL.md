@@ -1,6 +1,6 @@
 ---
 name: oadb-research
-description: Research an OADB amusement-industry entity with Codex's native web capabilities, propose precise sourced content and schema changes, wait for explicit user approval, and then apply only the approved changes and validate the repository. Use for researching or enriching parks, destinations, attractions, organizations, districts, restaurants, shops, or taxonomy in an OADB checkout, including ownership, operation, history, location, status, relationships, technical details, and useful facts the current schema cannot represent well.
+description: Research an OADB amusement-industry entity with Codex's native web capabilities, find eligible Wikimedia Commons images, propose precise sourced content, image, and schema changes, wait for explicit user approval, and then apply only the approved changes and validate the repository. Use for researching or enriching parks, destinations, attractions, organizations, districts, restaurants, shops, or taxonomy in an OADB checkout, including ownership, operation, history, location, status, relationships, technical details, imagery, and useful facts the current schema cannot represent well.
 ---
 
 # OADB Research
@@ -37,6 +37,15 @@ Do not modify any repository file during this phase, including source records or
 - Keep terms-of-use and `robots.txt` URLs in compliance notes only; never use them to support facts about an entity.
 - For park or destination coordinates and administrative hierarchy, prefer the matching OpenStreetMap feature. Preserve the hierarchy from country-level toward local levels and respect country-specific `admin_level` values.
 
+### Wikimedia Commons images
+
+- Search Wikimedia Commons for the researched entity and each related entity proposed for creation or substantive update. Use local-language, alternate, and historical names when useful. Do not force an image proposal when no suitable file exists.
+- Inspect each candidate's Commons `File:` page and image metadata through the MediaWiki API. Confirm that the image unambiguously depicts or represents the intended entity and prefer a useful, representative composition over a merely keyword-matching result.
+- Treat `src/studio/commons.ts` as authoritative for import eligibility. Propose only files with a named creator, complete license metadata, no additional restrictions, a supported MIME type, an original file no larger than the current upload limit, and a supported Creative Commons or public-domain license. Never propose a non-free file, a thumbnail in place of an ineligible original, or a file whose attribution cannot be preserved.
+- Check existing image entities by Commons file-page URL and, when available, SHA-1 before proposing a new image. Reuse an existing image entity instead of downloading a duplicate.
+- Record the Commons file-page URL, original download URL, creator attribution, license name and URL, MIME type, dimensions, byte size, SHA-1, description or date context, why it fits the entity, and whether it should be an additional or primary image.
+- Use the Commons file page only as the image entity's licensing/provenance source. Do not use it as evidence for unrelated factual changes unless its metadata directly supports the limited claim being made.
+
 ### Model proposed data correctly
 
 - Preserve immutable IDs and existing identity. Never propose changing an existing entity's `id` or `draft` flag.
@@ -45,7 +54,8 @@ Do not modify any repository file during this phase, including source records or
 - Filter taxonomy references by the taxonomy entry's `kind` and reuse existing entries where possible.
 - Keep current state in top-level fields. Put announcements, construction, openings, closures, ownership changes, renames, retracks, train changes, and other historical transitions in chronological `history` entries using the most precise supported `YYYY`, `YYYY-MM`, or `YYYY-MM-DD` date.
 - Scope attraction identity to its park. The same attraction name or slug may occur at different parks, but IDs and filenames must remain globally unique.
-- Do not propose an image entity unless an actual repository image asset and its required attribution are in scope.
+- For each new image proposal, allocate a UUID, use `/uploads/<uuid>.<supported-extension>` as its path, set `draft: true`, include complete attribution and license metadata, and add a Wikimedia Commons source record. Propose the corresponding `imageIds` update on the subject entity. Propose `primaryImageId` only when the choice is explicit, the image is suitable as a lead image, and it will also be present in `imageIds`; do not replace an existing primary image without a clear reason.
+- Do not download an image during phase 1. Propose an image entity only for a specific eligible Commons file whose original asset, attribution, image record, and subject relationship are all explicitly in scope for phase 2.
 - Preserve useful existing information unless reliable evidence shows it is wrong or obsolete.
 - Ensure every proposed object and field is accepted by the live Zod schema and all proposed references resolve either to an existing entity or a proposed new entity.
 - Add only source records actually used by approved factual changes. Reuse and merge equivalent existing source records instead of duplicating them.
@@ -72,6 +82,7 @@ Present a self-contained proposal before asking for approval. Include:
 - Each exact field change with its current value and proposed value. Show complete JSON for new entities and enough surrounding JSON to make array/history edits unambiguous.
 - The reason and supporting source URL(s) for each factual change.
 - Any related-entity changes or deletions and why they are necessary.
+- A separate Wikimedia Commons image section listing every candidate considered, rejection reasons for close alternatives, and the exact approved candidate changes: asset path, complete new image JSON, `imageIds` edit, and any `primaryImageId` edit. Include a preview or direct file-page link so the user can judge the image before approval.
 - Any proposed schema extension, in a separate section, including the information it enables, why existing fields are inadequate, the exact field shape and semantics, affected collections/entity types, relationship behavior, validation rules, compatibility or migration impact, and the content changes that depend on it.
 - Every implementation file required by a schema proposal, including at least `src/content/schemas.ts` and `src/studio/core/collections.ts`, plus `scripts/validate-data.ts` when introducing a reference type and any affected tests or content files.
 - Compliance notes for any database assessed.
@@ -85,11 +96,13 @@ Proceed only when the user explicitly approves the proposal or a clearly identif
 
 1. Re-read `git status --short` and every affected file. If an affected value changed since the proposal, stop and present a revised proposal; do not overwrite it.
 2. Apply exactly the approved changes. Preserve formatting conventions, unrelated fields, and unrelated working-tree changes.
-3. Merge the approved source records into each affected entity. Do not add sources for rejected or omitted changes.
-4. Apply an approved schema proposal before its dependent content updates. Update the exported Zod schema in `src/content/schemas.ts` and the TypeScript collection registry in `src/studio/core/collections.ts`; add relationships, taxonomy `kind` filters, `titleFields`, `searchFields`, and `scripts/validate-data.ts` handling where applicable. Add or update focused tests for new model or registry behavior. Treat any additional semantic change not shown in the proposal as requiring fresh approval.
-5. Run `pnpm check` from the repository root.
-6. If validation fails, correct only mechanical issues clearly within the approved proposal. If correction requires a new semantic change, restore only this skill's edits while preserving pre-existing work, then present the required revised proposal for approval.
-7. Review the final diff for scope, valid references, source support, and accidental changes.
-8. Report the files changed, validation result, applied subset, and any approved proposal item that could not be applied. Do not commit or push unless the user separately asks.
+3. For every approved Commons image, re-query the file metadata immediately before importing it. Stop and present a revised proposal if the file, attribution, license, restrictions, MIME type, size, SHA-1, or other approved metadata changed; never silently substitute a different image.
+4. Import each still-eligible original using the acceptance and verification behavior in `src/studio/commons.ts`: download the original bytes, verify byte length and SHA-1, preserve the supported extension, and save it at `public/uploads/<approved-uuid>.<extension>`. Create `src/content/images/<approved-uuid>.json` with the approved UUID, `draft: true`, `/uploads/...` path, creator attribution, Commons file-page attribution URL, license metadata, Commons source record, and empty `history`. Add the image UUID to the approved subject's `imageIds` and set `primaryImageId` only when approved. Do not duplicate an asset or image entity already present.
+5. Merge the approved factual source records into each affected entity. Do not add sources for rejected or omitted changes; image licensing/provenance belongs on the image entity.
+6. Apply an approved schema proposal before its dependent content updates. Update the exported Zod schema in `src/content/schemas.ts` and the TypeScript collection registry in `src/studio/core/collections.ts`; add relationships, taxonomy `kind` filters, `titleFields`, `searchFields`, and `scripts/validate-data.ts` handling where applicable. Add or update focused tests for new model or registry behavior. Treat any additional semantic change not shown in the proposal as requiring fresh approval.
+7. Run `pnpm check` from the repository root.
+8. If validation fails, correct only mechanical issues clearly within the approved proposal. If correction requires a new semantic change, restore only this skill's edits while preserving pre-existing work, then present the required revised proposal for approval.
+9. Review the final diff for scope, valid references, source support, downloaded asset presence, image metadata, and accidental changes.
+10. Report the files changed, downloaded assets, validation result, applied subset, and any approved proposal item that could not be applied. Do not commit or push unless the user separately asks.
 
 If the user approves only part of the proposal, apply that subset only when it remains internally valid. Explain dependencies and request a revised choice when a selected change requires an unapproved related entity or reference.
