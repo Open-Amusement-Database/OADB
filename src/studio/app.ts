@@ -110,9 +110,16 @@ function render() {
       }),
   );
   document.querySelector<HTMLInputElement>("#search")!.oninput = (event) => {
-    query = (event.target as HTMLInputElement).value;
+    const input = event.target as HTMLInputElement;
+    const selectionStart = input.selectionStart;
+    const selectionEnd = input.selectionEnd;
+    const selectionDirection = input.selectionDirection;
+    query = input.value;
     render();
-    document.querySelector<HTMLInputElement>("#search")?.focus();
+    const nextInput = document.querySelector<HTMLInputElement>("#search");
+    nextInput?.focus();
+    if (nextInput && selectionStart !== null && selectionEnd !== null)
+      nextInput.setSelectionRange(selectionStart, selectionEnd, selectionDirection ?? undefined);
   };
   document.querySelector<HTMLInputElement>("#drafts")!.onchange = (event) => {
     draftsOnly = (event.target as HTMLInputElement).checked;
