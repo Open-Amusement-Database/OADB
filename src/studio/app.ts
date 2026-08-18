@@ -1,0 +1,140 @@
+import "./styles.css";
+import { BrowserFileSystemBackend } from "./backends/browser-filesystem";
+import type { ContentBackend, ContentFileInfo } from "./core/backend";
+import { collectionNames, collections, entryTitle, type CollectionName } from "./core/collections";
+import {
+  parseEntryPath,
+  validateRepository,
+  type RepositoryEntry,
+  type RepositoryIssue,
+} from "./core/repository";
+
+export interface StudioState {
+  backend: ContentBackend;
+  revision: string;
+  files: ContentFileInfo[];
+  entries: RepositoryEntry[];
+}
+
+export async function loadRepository(backend: ContentBackend): Promise<StudioState> {
+  const snapshot = await backend.connect();
+  const contentFiles = snapshot.files.filter((file) => parseEntryPath(file.path));
+  const entries = (
+    await Promise.all(
+      contentFiles.map(async (file) => {
+        const collection = parseEntryPath(file.path)!;
+        const data = JSON.parse(new TextDecoder().decode((await backend.read(file.path)).data));
+        return { collection, path: file.path, data } as RepositoryEntry;
+      }),
+    )
+  ).sort((a, b) =>
+    entryTitle(collections[a.collection], a.data).localeCompare(
+      entryTitle(collections[b.collection], b.data),
+    ),
+  );
+  return { backend, revision: snapshot.revision, files: snapshot.files, entries };
+}
+
+let state: StudioState | undefined;
+let activeCollection: CollectionName = "parks";
+let selected: RepositoryEntry | undefined;
+let query = "";
+let draftsOnly = false;
+
+function issuesFor(entry: RepositoryEntry, issues: RepositoryIssue[]) {
+  return issues.filter((issue) => issue.path === entry.path);
+}
+function escape(value: unknown) {
+  const node = document.createElement("span");
+  node.textContent = String(value);
+  return node.innerHTML;
+}
+
+function render() {
+  if (!state) return;
+  const issues = validateRepository(state.entries, new Set(state.files.map((file) => file.path)));
+  const visible = state.entries
+    .filter((entry) => entry.collection === activeCollection)
+    .filter((entry) => {
+      const haystack = collections[entry.collection].searchFields
+        .map((field) => entry.data[field])
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query.toLowerCase()) && (!draftsOnly || entry.data.draft === true);
+    });
+  document.querySelector("#studio")!.innerHTML = `
+    <div class="studio-shell">
+      <aside class="sidebar"><div class="brand">OADB Studio</div><nav class="collection-nav">
+        ${collectionNames.map((name) => `<button data-collection="${name}" class="${name === activeCollection ? "active" : ""}">${collections[name].label} <span class="badge">${state!.entries.filter((entry) => entry.collection === name).length}</span></button>`).join("")}
+      </nav></aside>
+      <section class="content">
+        <div class="toolbar"><input id="search" type="search" value="${escape(query)}" placeholder="Search ${collections[activeCollection].label.toLowerCase()}"><label><input id="drafts" type="checkbox" ${draftsOnly ? "checked" : ""}> Drafts</label></div>
+        <div class="entry-list">${
+          visible.length
+            ? visible
+                .map((entry) => {
+                  const entryIssues = issuesFor(entry, issues);
+                  return `<button class="entry ${entryIssues.length ? "invalid" : ""}" data-path="${entry.path}"><span>${escape(entryTitle(collections[entry.collection], entry.data))}</span><span>${entry.data.draft ? '<span class="badge draft">Draft</span>' : ""} ${entryIssues.length ? `<span class="badge">${entryIssues.length} issue${entryIssues.length === 1 ? "" : "s"}</span>` : ""}</span></button>`;
+                })
+                .join("")
+            : '<p class="empty">No matching entries.</p>'
+        }</div>
+      </section>
+      <aside class="inspector" ${selected ? "" : "hidden"}>${
+        selected
+          ? `<div class="inspector-actions"><button id="close-inspector" class="secondary">Close</button></div><h2>${escape(entryTitle(collections[selected.collection], selected.data))}</h2>${issuesFor(
+              selected,
+              issues,
+            )
+              .map(
+                (issue) =>
+                  `<p class="badge">${escape(issue.field ?? "Record")}: ${escape(issue.message)}</p>`,
+              )
+              .join("")}<pre>${escape(JSON.stringify(selected.data, null, 2))}</pre>`
+          : ""
+      }</aside>
+    </div>`;
+  document.querySelectorAll<HTMLButtonElement>("[data-collection]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        activeCollection = button.dataset.collection as CollectionName;
+        selected = undefined;
+        render();
+      }),
+  );
+  document.querySelectorAll<HTMLButtonElement>("[data-path]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        selected = state!.entries.find((entry) => entry.path === button.dataset.path);
+        render();
+      }),
+  );
+  document.querySelector<HTMLInputElement>("#search")!.oninput = (event) => {
+    query = (event.target as HTMLInputElement).value;
+    render();
+    document.querySelector<HTMLInputElement>("#search")?.focus();
+  };
+  document.querySelector<HTMLInputElement>("#drafts")!.onchange = (event) => {
+    draftsOnly = (event.target as HTMLInputElement).checked;
+    render();
+  };
+  document.querySelector<HTMLButtonElement>("#close-inspector")?.addEventListener("click", () => {
+    selected = undefined;
+    render();
+  });
+}
+
+async function connect(backend: ContentBackend) {
+  const status = document.querySelector<HTMLElement>("#status")!;
+  try {
+    status.textContent = "Loading repository…";
+    state = await loadRepository(backend);
+    render();
+  } catch (error) {
+    status.textContent = error instanceof Error ? error.message : "Could not open repository.";
+  }
+}
+
+document
+  .querySelector<HTMLButtonElement>("#connect-local")
+  ?.addEventListener("click", () => void connect(new BrowserFileSystemBackend()));
