@@ -2,11 +2,18 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { collectionNames, collections } from "../core/collections";
 import { serializeRecord } from "../core/repository";
-import { schemaFields } from "./schema-fields";
+import { schemaFields, stringArrayValue } from "./schema-fields";
 
 const emptyState = { entries: [], files: [], revision: "test", backend: {} } as never;
 
 describe("schema form coverage", () => {
+  it("normalizes empty and scalar relationship widget values", () => {
+    expect(stringArrayValue(undefined)).toEqual([]);
+    expect(stringArrayValue("")).toEqual([]);
+    expect(stringArrayValue("existing-image")).toEqual(["existing-image"]);
+    expect(stringArrayValue(["first", "second"])).toEqual(["first", "second"]);
+  });
+
   it("represents every persisted top-level field in all nine collections", () => {
     for (const name of collectionNames) {
       const folder = collections[name].folder;

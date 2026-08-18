@@ -114,6 +114,11 @@ function relationOptions(state: StudioState, relation: RelationshipDefinition) {
     .sort((a, b) => String(a.label).localeCompare(String(b.label)));
 }
 
+export function stringArrayValue(value: unknown): string[] {
+  if (Array.isArray(value)) return value.filter((item): item is string => typeof item === "string");
+  return typeof value === "string" && value ? [value] : [];
+}
+
 function relatedCreationField(
   state: StudioState,
   relation: RelationshipDefinition,
@@ -149,7 +154,7 @@ function relatedCreationField(
             const id = String(data.id);
             const selector = context.form.field(fieldName);
             selector?.setValue(
-              relation.multiple ? [...((selector.getValue() as string[]) ?? []), id] : id,
+              relation.multiple ? [...stringArrayValue(selector.getValue()), id] : id,
             );
             button.textContent = `✓ ${entryTitle(target, data)} will be created`;
           },
@@ -254,7 +259,7 @@ function imageCreationField(): FieldDescriptor {
       const syncPending = () => {
         context.setValue([...pendingImages]);
         const imageIds = context.form.field("imageIds");
-        const existingIds = ((imageIds?.getValue() as string[]) ?? []).filter(
+        const existingIds = stringArrayValue(imageIds?.getValue()).filter(
           (id) => !pendingImages.some((image) => image.metadata.id === id),
         );
         imageIds?.setValue([
@@ -304,7 +309,7 @@ function imageCreationField(): FieldDescriptor {
             URL.revokeObjectURL(pending.previewUrl);
             const imageIds = context.form.field("imageIds");
             imageIds?.setValue(
-              ((imageIds.getValue() as string[]) ?? []).filter((id) => id !== pending.metadata.id),
+              stringArrayValue(imageIds.getValue()).filter((id) => id !== pending.metadata.id),
             );
             if (context.form.field("primaryImageId")?.getValue() === pending.metadata.id)
               context.form.field("primaryImageId")?.setValue("");
