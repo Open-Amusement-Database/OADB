@@ -377,7 +377,6 @@ const zOrganization = z
       })
       .strict()
       .optional(),
-    notes: z.string().max(4000).optional(),
     sources: zSources,
     history: zHistory,
   })
@@ -405,7 +404,6 @@ const zDestination = z
     waterparks: z.array(zWaterpark).max(100).optional(),
     ownership: z.array(zOwnership).max(20).optional(),
     operation: z.array(zOperation).max(20).optional(),
-    notes: z.string().max(4000).optional(),
     sources: zSources,
     history: zHistory,
     ...zImageReferences,
@@ -498,7 +496,6 @@ const zPark = z
     administrativeHierarchy: zAdministrativeHierarchy.optional(),
     administrativeRegionLevel1: zAdministrativeRegionLevel1.optional(),
     ...zImageReferences,
-    notes: z.string().max(6000).optional(),
     tags: zTagList,
     sources: zSources,
     history: zHistory,
