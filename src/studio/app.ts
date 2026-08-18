@@ -9,8 +9,10 @@ import {
   type RepositoryEntry,
   type RepositoryIssue,
 } from "./core/repository";
+import { STUDIO_HMR_CLIENT_EVENT } from "./vite-plugin-admin-hmr";
 
 installBeforeUnloadGuard();
+import.meta.hot?.send(STUDIO_HMR_CLIENT_EVENT);
 
 export interface StudioState {
   backend: ContentBackend;
