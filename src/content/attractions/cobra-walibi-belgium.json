@@ -1,11 +1,23 @@
 {
   "id": "cobra-walibi-belgium",
   "slug": "cobra-walibi-belgium",
-  "draft": true,
+  "draft": false,
   "parkId": "q489313",
   "name": "Cobra",
-  "type": "other",
+  "type": "rollerCoaster",
   "status": "operating",
+  "heightRestrictionCm": {
+    "min": 130,
+    "minUnaccompanied": 130
+  },
+  "coaster": {
+    "trackMaterial": "steel",
+    "metrics": {
+      "trackLengthM": 285,
+      "heightM": 36,
+      "maxSpeedKmh": 76
+    }
+  },
   "sources": [
     {
       "name": "Walibi Belgium — Toutes les attractions",
@@ -21,6 +33,11 @@
       "name": "Walibi Belgium — Tickets",
       "url": "https://www.walibi.be/en/tickets",
       "description": "Official current Speedy access page corroborating the current operation of major attractions, including Mecalodon, Tiki-Waka, Turbine, Kondaa, Pulsar, and others."
+    },
+    {
+      "name": "Walibi Belgium — Cobra",
+      "url": "https://www.walibi.be/en/explore-the-park/attractions-thrills/cobra",
+      "description": "Official attraction page supporting Cobra's current operation, attraction category, access-height requirements, and published technical details where applicable."
     }
   ],
   "history": []

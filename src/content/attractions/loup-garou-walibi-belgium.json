@@ -1,11 +1,24 @@
 {
   "id": "loup-garou-walibi-belgium",
   "slug": "loup-garou-walibi-belgium",
-  "draft": true,
+  "draft": false,
   "parkId": "q489313",
   "name": "Loup-Garou",
-  "type": "other",
+  "type": "rollerCoaster",
   "status": "operating",
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 120
+  },
+  "coaster": {
+    "coasterType": "wood",
+    "trackMaterial": "wood",
+    "metrics": {
+      "trackLengthM": 1035,
+      "heightM": 28,
+      "maxSpeedKmh": 80
+    }
+  },
   "sources": [
     {
       "name": "Walibi Belgium — Toutes les attractions",
@@ -21,7 +34,29 @@
       "name": "Walibi Belgium — Tickets",
       "url": "https://www.walibi.be/en/tickets",
       "description": "Official current Speedy access page corroborating the current operation of major attractions, including Mecalodon, Tiki-Waka, Turbine, Kondaa, Pulsar, and others."
+    },
+    {
+      "name": "Walibi Belgium — Loup-Garou",
+      "url": "https://www.walibi.be/en/explore-the-park/attractions-thrills/loup-garou",
+      "description": "Official attraction page supporting Loup-Garou's current operation, attraction category, access-height requirements, and published technical details where applicable."
+    },
+    {
+      "name": "Walibi Belgium — Future Festival World attraction",
+      "url": "https://walibibelgium.prezly.com/walibi-belgium-onthult-zijn-toekomstige-topattractie",
+      "description": "Official announcement of Loup-Garou’s final operating date and its planned RMC hybrid-coaster transformation for 2028."
+    },
+    {
+      "name": "Walibi Belgium — Loup-Garou",
+      "url": "https://www.walibi.be/nl/ontdek-het-park/sensatie-attracties/loup-garou",
+      "description": "Official current attraction page confirming Loup-Garou remains an operating attraction."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2026-06-01",
+      "kind": "announced",
+      "plannedPublicOpeningDate": "2028",
+      "description": "Walibi announced that Loup-Garou's current wooden-coaster form will have its final operating day on 3 January 2027. Rocky Mountain Construction will transform it into a 49 m-high, 106 km/h hybrid coaster with 1,231 m of track for Festival World, planned to open in 2028."
+    }
+  ]
 }

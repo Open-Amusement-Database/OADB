@@ -1,11 +1,16 @@
 {
   "id": "stormy-walibi-belgium",
   "slug": "stormy-walibi-belgium",
-  "draft": true,
+  "draft": false,
+  "wikidataId": "Q130418689",
   "parkId": "q489313",
   "name": "Stormy",
-  "type": "other",
+  "type": "flatRide",
   "status": "operating",
+  "heightRestrictionCm": {
+    "min": 50,
+    "minUnaccompanied": 120
+  },
   "sources": [
     {
       "name": "Walibi Belgium — Toutes les attractions",
@@ -21,7 +26,25 @@
       "name": "Walibi Belgium — Tickets",
       "url": "https://www.walibi.be/en/tickets",
       "description": "Official current Speedy access page corroborating the current operation of major attractions, including Mecalodon, Tiki-Waka, Turbine, Kondaa, Pulsar, and others."
+    },
+    {
+      "name": "Walibi Belgium — Stormy",
+      "url": "https://www.walibi.be/en/explore-the-park/attractions-kids/stormy",
+      "description": "Official attraction page supporting Stormy's current operation, attraction category, access-height requirements, and published technical details where applicable."
+    },
+    {
+      "name": "Walibi Belgium — Dock World announcement",
+      "url": "https://walibibelgium.prezly.com/bij-walibi-belgium-duikt-mecalodon-op-uit-de-wateren-van-dock-world",
+      "description": "Official announcement identifying Stormy as the rethemed former Dragon Boat attraction for Dock World."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2025",
+      "kind": "renameOrRebrand",
+      "previousName": "Dragon Boat",
+      "newName": "Stormy",
+      "description": "Rethemed for Dock World, with the former drakkar boats replaced by sailboats."
+    }
+  ]
 }

@@ -28,9 +28,8 @@ const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.pro
     Loading map…
   </p>
   <template data-map-popup>
-    <div class="min-w-48 text-slate-900">
-      <strong class="block text-sm font-semibold text-slate-950">{parkName}</strong>
-      <address class="mt-1 text-sm not-italic leading-relaxed text-slate-700">
+    <div class="w-36 text-slate-900 sm:w-48">
+      <address class="text-sm not-italic leading-relaxed text-slate-700">
         {addressLines.map((line) => <span class="block">{line}</span>)}
       </address>
       <a
@@ -60,6 +59,7 @@ const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.pro
     const status = container.querySelector<HTMLElement>("[data-map-status]");
     const popupTemplate = container.querySelector<HTMLTemplateElement>("[data-map-popup]");
     const popupContent = popupTemplate?.content.firstElementChild?.cloneNode(true);
+    const horizontalPadding = () => Math.round(container.clientWidth * 0.2);
 
     const map = new Map({
       container,
@@ -67,15 +67,17 @@ const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.pro
       center: [longitude, latitude],
       zoom: 13,
     });
+    map.setPadding({ top: 0, right: horizontalPadding(), bottom: 0, left: 0 });
 
     new Marker({ color: "#2dd4bf" }).setLngLat([longitude, latitude]).addTo(map);
     if (popupContent instanceof HTMLElement) {
       new Popup({
-          closeButton: false,
-          closeOnClick: false,
-          maxWidth: "18rem",
-          offset: 24,
-        })
+        anchor: "left",
+        closeButton: false,
+        closeOnClick: false,
+        maxWidth: "15rem",
+        offset: 20,
+      })
         .setLngLat([longitude, latitude])
         .setDOMContent(popupContent)
         .addTo(map);
@@ -86,6 +88,11 @@ const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.pro
     map.once("error", () => {
       if (status) status.textContent = `The map for ${parkName} could not be loaded.`;
     });
+
+    new ResizeObserver(() => {
+      map.resize();
+      map.setPadding({ top: 0, right: horizontalPadding(), bottom: 0, left: 0 });
+    }).observe(container);
   };
 
   const mapObserver = new IntersectionObserver(

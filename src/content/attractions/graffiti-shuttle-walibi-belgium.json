@@ -1,11 +1,15 @@
 {
   "id": "graffiti-shuttle-walibi-belgium",
   "slug": "graffiti-shuttle-walibi-belgium",
-  "draft": true,
+  "draft": false,
   "parkId": "q489313",
   "name": "Graffiti Shuttle",
-  "type": "other",
+  "type": "flatRide",
   "status": "operating",
+  "heightRestrictionCm": {
+    "min": 80,
+    "minUnaccompanied": 105
+  },
   "sources": [
     {
       "name": "Walibi Belgium — Toutes les attractions",
@@ -21,6 +25,11 @@
       "name": "Walibi Belgium — Tickets",
       "url": "https://www.walibi.be/en/tickets",
       "description": "Official current Speedy access page corroborating the current operation of major attractions, including Mecalodon, Tiki-Waka, Turbine, Kondaa, Pulsar, and others."
+    },
+    {
+      "name": "Walibi Belgium — Graffiti Shuttle",
+      "url": "https://www.walibi.be/en/explore-the-park/attractions-kids/graffiti-shuttle",
+      "description": "Official attraction page supporting Graffiti Shuttle's current operation, attraction category, access-height requirements, and published technical details where applicable."
     }
   ],
   "history": []

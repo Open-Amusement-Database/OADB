@@ -576,6 +576,7 @@ const zBaseAttraction = z
     heightRestrictionCm: z
       .object({
         min: z.number().int().positive().optional(),
+        minUnaccompanied: z.number().int().positive().optional(),
         max: z.number().int().positive().optional(),
       })
       .strict()

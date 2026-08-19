@@ -1,11 +1,23 @@
 {
   "id": "turbine-walibi-belgium",
   "slug": "turbine-walibi-belgium",
-  "draft": true,
+  "draft": false,
   "parkId": "q489313",
   "name": "Turbine",
-  "type": "other",
+  "type": "rollerCoaster",
   "status": "operating",
+  "heightRestrictionCm": {
+    "min": 130,
+    "minUnaccompanied": 140
+  },
+  "coaster": {
+    "trackMaterial": "steel",
+    "metrics": {
+      "trackLengthM": 220,
+      "heightM": 42,
+      "maxSpeedKmh": 85
+    }
+  },
   "sources": [
     {
       "name": "Walibi Belgium — Toutes les attractions",
@@ -21,6 +33,11 @@
       "name": "Walibi Belgium — Tickets",
       "url": "https://www.walibi.be/en/tickets",
       "description": "Official current Speedy access page corroborating the current operation of major attractions, including Mecalodon, Tiki-Waka, Turbine, Kondaa, Pulsar, and others."
+    },
+    {
+      "name": "Walibi Belgium — Turbine",
+      "url": "https://www.walibi.be/en/explore-the-park/attractions-thrills/turbine",
+      "description": "Official attraction page supporting Turbine's current operation, attraction category, access-height requirements, and published technical details where applicable."
     }
   ],
   "history": []

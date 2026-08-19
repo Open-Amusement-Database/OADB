@@ -103,6 +103,25 @@ describe("schema form coverage", () => {
       expect(fields.find((field) => field.name === name)?.tab, name).toBe("Images");
   });
 
+  it("splits attraction access, history, and images into dedicated tabs", () => {
+    const fields = schemaFields(collections.attractions, emptyState, {});
+    expect([...new Set(fields.map((field) => field.tab))]).toEqual([
+      "Main details",
+      "Access & capacity",
+      "History",
+      "Images",
+    ]);
+    expect(fields.find((field) => field.name === "heightRestrictionCm.minUnaccompanied")?.tab).toBe(
+      "Access & capacity",
+    );
+    expect(fields.find((field) => field.name === "capacity.ridersPerHour")?.tab).toBe(
+      "Access & capacity",
+    );
+    expect(fields.find((field) => field.name === "history")?.tab).toBe("History");
+    for (const name of ["__newImages", "imageIds", "primaryImageId"])
+      expect(fields.find((field) => field.name === name)?.tab, name).toBe("Images");
+  });
+
   it("does not add tabs to other collection forms", () => {
     expect(
       schemaFields(collections.organizations, emptyState, {}).every((field) => !field.tab),

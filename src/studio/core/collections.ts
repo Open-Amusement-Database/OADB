@@ -158,6 +158,12 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     ],
     presentation: {
       sections: ["Identity", "Park", "Links", "Type details", "Organizations", "Images", "History"],
+      tabs: [
+        { name: "Main details" },
+        { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity"] },
+        { name: "History", fields: ["history"] },
+        { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
+      ],
     },
   }),
   taxonomy: define("taxonomy", "Taxonomy", "Taxonomy entry", taxonomySchema, {

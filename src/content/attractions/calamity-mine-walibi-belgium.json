@@ -1,11 +1,24 @@
 {
   "id": "calamity-mine-walibi-belgium",
   "slug": "calamity-mine-walibi-belgium",
-  "draft": true,
+  "draft": false,
   "parkId": "q489313",
   "name": "Calamity Mine",
-  "type": "other",
+  "type": "rollerCoaster",
   "status": "operating",
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 120
+  },
+  "coaster": {
+    "coasterType": "mineTrain",
+    "trackMaterial": "steel",
+    "metrics": {
+      "trackLengthM": 785,
+      "heightM": 14,
+      "maxSpeedKmh": 48
+    }
+  },
   "sources": [
     {
       "name": "Walibi Belgium — Toutes les attractions",
@@ -21,6 +34,11 @@
       "name": "Walibi Belgium — Tickets",
       "url": "https://www.walibi.be/en/tickets",
       "description": "Official current Speedy access page corroborating the current operation of major attractions, including Mecalodon, Tiki-Waka, Turbine, Kondaa, Pulsar, and others."
+    },
+    {
+      "name": "Walibi Belgium — Calamity Mine",
+      "url": "https://www.walibi.be/en/explore-the-park/attractions-family/calamity-mine",
+      "description": "Official attraction page supporting Calamity Mine's current operation, attraction category, access-height requirements, and published technical details where applicable."
     }
   ],
   "history": []
