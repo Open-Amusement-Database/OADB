@@ -1,9 +1,25 @@
 {
   "id": "q47490424",
   "slug": "horse-pedalo",
+  "draft": false,
   "wikidataId": "Q47490424",
   "parkId": "q888402",
   "name": "Horse Pedalo",
   "status": "operating",
-  "draft": true
+  "description": "A human-powered horse-themed monorail approximately 250 metres long and four metres above the ground.",
+  "heightRestrictionCm": { "min": 80, "minUnaccompanied": 140 },
+  "trajectory": {
+    "guidance": ["track"],
+    "propulsion": ["humanPowered"],
+    "lengthM": 250,
+    "metrics": { "heightM": 4 }
+  },
+  "sources": [
+    {
+      "name": "Bobbejaanland — detailed attraction accessibility guide",
+      "url": "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
+      "description": "Official attraction description and rider restrictions."
+    }
+  ],
+  "history": []
 }
