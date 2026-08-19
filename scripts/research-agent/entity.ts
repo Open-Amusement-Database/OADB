@@ -10,6 +10,7 @@ export const COLLECTIONS = [
   "restaurants",
   "shops",
   "parks",
+  "rideModels",
   "attractions",
   "taxonomy",
 ] as const;

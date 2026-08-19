@@ -2,11 +2,73 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { collectionNames, collections } from "../core/collections";
 import { serializeRecord } from "../core/repository";
-import { schemaFields, stringArrayValue } from "./schema-fields";
+import { normalizeRecord, schemaFields, stringArrayValue } from "./schema-fields";
 
 const emptyState = { entries: [], files: [], revision: "test", backend: {} } as never;
 
 describe("schema form coverage", () => {
+  it("supports normalized ride models and attraction configurations", () => {
+    const model = {
+      id: "test-model",
+      slug: "test-model",
+      draft: true,
+      name: "Test Model",
+      manufacturerId: "test-manufacturer",
+    };
+    expect(collections.rideModels.schema.safeParse(model).success).toBe(true);
+    expect(
+      collections.rideModels.schema.safeParse({ ...model, parentRideModelId: model.id }).success,
+    ).toBe(false);
+
+    const attraction = {
+      id: "test-attraction",
+      slug: "test-attraction",
+      draft: true,
+      parkId: "test-park",
+      name: "Test Attraction",
+      status: "operating",
+    };
+    for (const rideModel of [
+      "unknown",
+      "notApplicable",
+      { rideModelId: model.id, configuration: "standard" },
+      { rideModelId: model.id, configuration: "custom" },
+    ])
+      expect(collections.attractions.schema.safeParse({ ...attraction, rideModel }).success).toBe(
+        true,
+      );
+    expect(
+      collections.attractions.schema.safeParse({
+        ...attraction,
+        rideModel: { rideModelId: model.id, configuration: "bespoke" },
+      }).success,
+    ).toBe(false);
+  });
+
+  it("edits known and sentinel ride-model values in Studio", () => {
+    const fields = schemaFields(collections.attractions, emptyState, {
+      rideModel: { rideModelId: "test-model", configuration: "custom" },
+    });
+    expect(fields.find((field) => field.name === "rideModel.__variant")).toMatchObject({
+      kind: "select",
+      options: ["unknown", "notApplicable", "known"],
+      defaultValue: "known",
+    });
+    expect(fields.find((field) => field.name === "rideModel.rideModelId")?.kind).toBe("select");
+    expect(
+      normalizeRecord(collections.attractions.schema as never, {
+        "rideModel.__variant": "known",
+        "rideModel.rideModelId": "test-model",
+        "rideModel.configuration": "custom",
+      }),
+    ).toEqual({ rideModel: { rideModelId: "test-model", configuration: "custom" } });
+    expect(
+      normalizeRecord(collections.attractions.schema as never, {
+        "rideModel.__variant": "unknown",
+      }),
+    ).toEqual({ rideModel: "unknown" });
+  });
+
   it("accepts the optional coarse attraction environment", () => {
     const attraction = {
       id: "test-attraction",
@@ -67,7 +129,7 @@ describe("schema form coverage", () => {
     expect(stringArrayValue(["first", "second"])).toEqual(["first", "second"]);
   });
 
-  it("represents every persisted top-level field in all nine collections", () => {
+  it("represents every persisted top-level field in every collection", () => {
     for (const name of collectionNames) {
       const folder = collections[name].folder;
       const persistedKeys = new Set<string>();

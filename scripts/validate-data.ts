@@ -6,6 +6,7 @@ import {
   validateRepository,
   type JsonRecord,
   type RepositoryEntry,
+  type RepositoryIssue,
 } from "../src/studio/core/repository";
 
 async function walk(folder: string): Promise<string[]> {
@@ -22,6 +23,33 @@ async function walk(folder: string): Promise<string[]> {
   } catch {
     return [];
   }
+}
+
+function validateRideModelHierarchy(entries: RepositoryEntry[]): RepositoryIssue[] {
+  const models = new Map(
+    entries
+      .filter((entry) => entry.collection === "rideModels" && typeof entry.data.id === "string")
+      .map((entry) => [entry.data.id as string, entry]),
+  );
+  const issues: RepositoryIssue[] = [];
+  for (const entry of models.values()) {
+    const seen = new Set([entry.data.id as string]);
+    let current: RepositoryEntry | undefined = entry;
+    while (current && typeof current.data.parentRideModelId === "string") {
+      const parentId = current.data.parentRideModelId;
+      if (seen.has(parentId)) {
+        issues.push({
+          path: entry.path,
+          field: "parentRideModelId",
+          message: "Ride-model parent relationships must not contain a cycle",
+        });
+        break;
+      }
+      seen.add(parentId);
+      current = models.get(parentId);
+    }
+  }
+  return issues;
 }
 
 async function run() {
@@ -41,7 +69,10 @@ async function run() {
   const repositoryPaths = new Set(
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
-  const issues = validateRepository(entries, repositoryPaths);
+  const issues = [
+    ...validateRepository(entries, repositoryPaths),
+    ...validateRideModelHierarchy(entries),
+  ];
   if (!issues.length) {
     console.log(
       `Data validation passed (${entries.length} entries across ${collectionNames.length} collections).`,

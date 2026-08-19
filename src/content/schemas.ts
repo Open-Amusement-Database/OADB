@@ -513,6 +513,35 @@ const zAttractionStatus = z.enum([
 
 const zAttractionEnvironment = z.enum(["indoor", "outdoor", "mixed"]);
 
+const zRideModel = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    draft: zDraftFlag,
+    name: z.string().min(1).max(240),
+    manufacturerId: zEntityId,
+    parentRideModelId: zEntityId.optional(),
+    description: z.string().max(5000).optional(),
+    sources: zSources,
+    history: zHistory,
+  })
+  .strict()
+  .refine(
+    (rideModel) => rideModel.parentRideModelId !== rideModel.id,
+    "A ride model cannot be its own parent",
+  );
+
+const zAttractionRideModel = z.union([
+  z.literal("unknown"),
+  z.literal("notApplicable"),
+  z
+    .object({
+      rideModelId: zEntityId,
+      configuration: z.enum(["standard", "custom"]),
+    })
+    .strict(),
+]);
+
 const zThroughputMethod = z.enum(["estimated", "measured", "claimed", "unknown"]);
 
 const zCapacity = z
@@ -635,6 +664,8 @@ const zBaseAttraction = z
     wikipedia: zUrl.optional(),
     manufacturerIds: z.array(zEntityId).max(10).optional(),
     companiesInvolved: z.array(zCompanyRole).max(30).optional(),
+    rideModel: zAttractionRideModel.optional(),
+    // Retained until the seven legacy strings can be migrated to sourced ride-model entities.
     manufacturerModel: z.string().max(200).optional(),
     heightRestrictionCm: z
       .object({
@@ -662,6 +693,7 @@ export const districtsSchema = zDistrict;
 export const restaurantsSchema = zRestaurant;
 export const shopsSchema = zShop;
 export const parksSchema = zPark;
+export const rideModelsSchema = zRideModel;
 export const attractionsSchema = zAttraction;
 export const taxonomySchema = zTaxonomyEntry;
 export type Source = z.infer<typeof zSourceRef>;
@@ -678,5 +710,6 @@ export type District = z.infer<typeof districtsSchema>;
 export type Restaurant = z.infer<typeof restaurantsSchema>;
 export type Shop = z.infer<typeof shopsSchema>;
 export type Park = z.infer<typeof parksSchema>;
+export type RideModel = z.infer<typeof rideModelsSchema>;
 export type Attraction = z.infer<typeof attractionsSchema>;
 export type TaxonomyEntry = z.infer<typeof taxonomySchema>;

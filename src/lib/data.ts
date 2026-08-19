@@ -7,6 +7,7 @@ export type DistrictEntry = CollectionEntry<"districts">;
 export type RestaurantEntry = CollectionEntry<"restaurants">;
 export type ShopEntry = CollectionEntry<"shops">;
 export type ParkEntry = CollectionEntry<"parks">;
+export type RideModelEntry = CollectionEntry<"rideModels">;
 export type AttractionEntry = CollectionEntry<"attractions">;
 export type TaxonomyEntry = CollectionEntry<"taxonomy">;
 
@@ -28,6 +29,7 @@ export async function getAllData() {
     restaurants,
     shops,
     parks,
+    rideModels,
     attractions,
     taxonomy,
   ] = await Promise.all([
@@ -38,6 +40,7 @@ export async function getAllData() {
     getPublishedCollection("restaurants"),
     getPublishedCollection("shops"),
     getPublishedCollection("parks"),
+    getPublishedCollection("rideModels"),
     getPublishedCollection("attractions"),
     getPublishedCollection("taxonomy"),
   ]);
@@ -50,6 +53,7 @@ export async function getAllData() {
     restaurants,
     shops,
     parks,
+    rideModels,
     attractions,
     taxonomy,
   };

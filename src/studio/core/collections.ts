@@ -6,6 +6,7 @@ import {
   imagesSchema,
   organizationsSchema,
   parksSchema,
+  rideModelsSchema,
   restaurantsSchema,
   shopsSchema,
   taxonomySchema,
@@ -19,6 +20,7 @@ export const collectionNames = [
   "restaurants",
   "shops",
   "parks",
+  "rideModels",
   "attractions",
   "taxonomy",
 ] as const;
@@ -140,6 +142,16 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       ],
     },
   }),
+  rideModels: define("rideModels", "Ride models", "Ride model", rideModelsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id"],
+    relationships: [
+      { path: "manufacturerId", collection: "organizations" },
+      { path: "parentRideModelId", collection: "rideModels" },
+    ],
+    presentation: { sections: ["Identity", "Manufacturer", "Hierarchy", "Sources", "History"] },
+  }),
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
@@ -147,6 +159,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
+      { path: "rideModel.rideModelId", collection: "rideModels" },
       {
         path: "trajectory.elements.*.elementId",
         collection: "taxonomy",

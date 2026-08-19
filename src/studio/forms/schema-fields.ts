@@ -37,6 +37,16 @@ function unionOptions(schema: AnySchema): AnySchema[] {
   return current._def.typeName === "ZodObject" ? [current] : [];
 }
 
+function literalObjectUnion(schema: AnySchema) {
+  const current = unwrap(schema).schema;
+  if (current._def.typeName !== "ZodUnion") return undefined;
+  const options = current._def.options as AnySchema[];
+  const literals = options.filter((option) => typeName(option) === "ZodLiteral");
+  const object = options.find((option) => typeName(option) === "ZodObject");
+  if (!literals.length || !object) return undefined;
+  return { literals: literals.flatMap(enumValues), object: unwrap(object).schema };
+}
+
 function unionFields(
   definition: CollectionDefinition,
   state: StudioState,
@@ -500,15 +510,38 @@ function normalizeValue(schema: AnySchema, value: unknown): unknown {
 export function normalizeRecord(schema: AnySchema, values: FormValues): Record<string, unknown> {
   const output: Record<string, unknown> = {};
   const shape = shapeOf(schema);
+  const handledUnionRoots = new Set<string>();
+  for (const [key, childSchema] of Object.entries(shape)) {
+    const mixedUnion = literalObjectUnion(childSchema);
+    if (!mixedUnion) continue;
+    const variantPath = `${key}.__variant`;
+    const variant = values[variantPath];
+    if (variant === undefined || variant === "") continue;
+    handledUnionRoots.add(key);
+    if (mixedUnion.literals.includes(String(variant))) {
+      output[key] = variant;
+      continue;
+    }
+    if (variant === "known") {
+      const nested = Object.fromEntries(
+        Object.entries(values)
+          .filter(([path]) => path.startsWith(`${key}.`) && path !== variantPath)
+          .map(([path, value]) => [path.slice(key.length + 1), value]),
+      );
+      output[key] = normalizeRecord(mixedUnion.object, nested);
+    }
+  }
   for (const [path, value] of Object.entries(values)) {
     if (path === "activeTab" || value === undefined || value === "") continue;
     const root = path.split(".")[0];
+    if (handledUnionRoots.has(root)) continue;
     const childSchema = shape[root];
     if (!childSchema) continue;
     if (path.includes(".")) setPath(output, path, value);
     else output[path] = normalizeValue(childSchema, value);
   }
   for (const [key, childSchema] of Object.entries(shape)) {
+    if (handledUnionRoots.has(key)) continue;
     if (output[key] && typeof output[key] === "object" && !Array.isArray(output[key]))
       output[key] = normalizeRecord(childSchema, flatten(output[key] as Record<string, unknown>));
   }
@@ -577,6 +610,37 @@ function fieldsForShape(
         ];
       case "ZodObject":
         return fieldsForShape(definition, state, shapeOf(schema), initial, path, semanticPath);
+      case "ZodUnion": {
+        const mixedUnion = literalObjectUnion(schema);
+        if (!mixedUnion) return [{ ...common, kind: "text" }];
+        const variantPath = `${path}.__variant`;
+        const knownValue = "known";
+        const variant =
+          initial[path] ??
+          (Object.keys(initial).some((key) => key.startsWith(`${path}.`)) ? knownValue : undefined);
+        const objectFields = fieldsForShape(
+          definition,
+          state,
+          shapeOf(mixedUnion.object),
+          initial,
+          path,
+          semanticPath,
+        ).map((field) => ({
+          ...field,
+          isActive: ({ data }: Parameters<NonNullable<FieldDescriptor["isActive"]>>[0]) =>
+            data[variantPath] === knownValue,
+        }));
+        return [
+          {
+            name: variantPath,
+            displayName: common.displayName,
+            kind: "select",
+            options: [...mixedUnion.literals, knownValue],
+            defaultValue: variant,
+          },
+          ...objectFields,
+        ];
+      }
       case "ZodArray": {
         const item = unwrap(schema._def.type).schema;
         if (["ZodObject", "ZodUnion", "ZodDiscriminatedUnion"].includes(item._def.typeName))

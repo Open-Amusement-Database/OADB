@@ -26,6 +26,7 @@ export interface ResearchResult {
       | "restaurants"
       | "shops"
       | "parks"
+      | "rideModels"
       | "attractions"
       | "taxonomy";
     entityJson: string;
@@ -100,6 +101,7 @@ export const RESEARCH_RESULT_SCHEMA = {
               "restaurants",
               "shops",
               "parks",
+              "rideModels",
               "attractions",
               "taxonomy",
             ],
