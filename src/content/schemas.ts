@@ -238,6 +238,7 @@ const zImage = z
       .min(1)
       .regex(/^(?:public\/|\/)uploads\/.+$/, "Expected an uploaded image path")
       .refine((value) => !value.split("/").includes(".."), "Path cannot contain '..' segments"),
+    description: z.string().min(1).max(500).optional(),
     attribution: z.string().min(1).max(240),
     attributionUrl: zUrl.optional(),
     licenseName: z.string().min(1).max(120).optional(),

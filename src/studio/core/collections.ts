@@ -71,8 +71,8 @@ const define = (
 export const collections: Record<CollectionName, CollectionDefinition> = {
   images: define("images", "Images", "Image", imagesSchema, {
     filenameField: "id",
-    titleFields: ["attribution", "path", "id"],
-    searchFields: ["id", "path", "attribution"],
+    titleFields: ["description", "attribution", "path", "id"],
+    searchFields: ["id", "path", "attribution", "description"],
     relationships: [{ path: "sources.*.imageId", collection: "images" }],
     presentation: { sections: ["Image", "Rights", "Sources"] },
   }),
