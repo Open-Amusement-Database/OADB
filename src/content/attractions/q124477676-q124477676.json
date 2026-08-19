@@ -7,6 +7,7 @@
   "status": "removed",
   "description": "Former monorail sightseeing ride at Plopsaland Belgium, opened in 1973 when the park was Meli Park.",
   "wikipedia": "https://nl.wikipedia.org/wiki/Monorail_(Plopsaland_Belgium)",
+  "manufacturerIds": ["dipl-ing-paul-schwingel-gmbh"],
   "capacity": {
     "simultaneousRiders": 60,
     "trainsOrVehicles": 10,
@@ -15,6 +16,7 @@
   },
   "trajectory": {
     "guidance": ["track"],
+    "propulsion": ["onboardMotor"],
     "lengthM": 350
   },
   "sources": [
@@ -22,6 +24,16 @@
       "name": "Wikipedia — Monorail (Plopsaland Belgium)",
       "url": "https://nl.wikipedia.org/wiki/Monorail_(Plopsaland_Belgium)",
       "description": "Opening and closure dates, track length, capacity, route, and historical context."
+    },
+    {
+      "name": "German patent DE1923537A1 — Bogie for monorails",
+      "url": "https://patents.google.com/patent/DE1923537A1/en",
+      "description": "Paul Schwingel's 1969 monorail-bogie patent describes an onboard electric motor driving the upper running axles through enclosed bevel gearing."
+    },
+    {
+      "name": "Wikipedia — Meli Park",
+      "url": "https://fr.wikipedia.org/wiki/Meli_Park",
+      "description": "Historical park article describing the Plopsaland/Meli Park Monorail as driverless and driven by electric motors."
     }
   ],
   "history": [
