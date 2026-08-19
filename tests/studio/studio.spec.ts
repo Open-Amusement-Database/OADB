@@ -8,6 +8,17 @@ test("Studio is a static, keyboard-accessible entry point", async ({ page }) => 
   await expect(page.getByRole("button", { name: "Connect GitHub" })).toBeEnabled();
 });
 
+test("resource deep links load the Studio", async ({ page }) => {
+  for (const path of [
+    "/admin/parks/walibi-belgium",
+    "/admin/parks/walibi-belgium/rides/pulsar-walibi-belgium",
+  ]) {
+    await page.goto(path);
+    await expect(page).toHaveTitle("OADB Admin");
+    await expect(page.getByRole("heading", { name: "Studio" })).toBeVisible();
+  }
+});
+
 test("pending park images synchronize relationship fields and keep saving enabled", async ({
   page,
 }) => {

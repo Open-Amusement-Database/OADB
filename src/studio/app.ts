@@ -6,6 +6,7 @@ import {
   requestRepositoryHandlePermission,
 } from "./backends/browser-filesystem";
 import type { ContentBackend, ContentFileInfo } from "./core/backend";
+import { adminPathForEntry, resolveAdminRoute } from "./core/admin-routes";
 import { collectionNames, collections, entryTitle, type CollectionName } from "./core/collections";
 import { installBeforeUnloadGuard } from "./core/dirty-state";
 import {
@@ -50,6 +51,25 @@ let activeCollection: CollectionName = "parks";
 let selected: RepositoryEntry | undefined;
 let query = "";
 let draftsOnly = false;
+
+function navigate(path: string, replace = false) {
+  if (location.pathname === path) return;
+  history[replace ? "replaceState" : "pushState"](null, "", path);
+}
+
+function applyRoute(replaceInvalid = false) {
+  if (!state) return;
+  const route = resolveAdminRoute(location.pathname, state.entries);
+  if (!route) {
+    activeCollection = "parks";
+    selected = undefined;
+    if (replaceInvalid) navigate("/admin", true);
+  } else {
+    activeCollection = route.collection;
+    selected = route.entry;
+  }
+  render();
+}
 
 function issuesFor(entry: RepositoryEntry, issues: RepositoryIssue[]) {
   return issues.filter((issue) => issue.path === entry.path);
@@ -109,6 +129,7 @@ function render() {
       (button.onclick = () => {
         activeCollection = button.dataset.collection as CollectionName;
         selected = undefined;
+        navigate(`/admin/${activeCollection}`);
         render();
       }),
   );
@@ -116,6 +137,7 @@ function render() {
     (button) =>
       (button.onclick = () => {
         selected = state!.entries.find((entry) => entry.path === button.dataset.path);
+        if (selected) navigate(adminPathForEntry(selected, state!.entries));
         render();
       }),
   );
@@ -137,6 +159,7 @@ function render() {
   };
   document.querySelector<HTMLButtonElement>("#close-inspector")?.addEventListener("click", () => {
     selected = undefined;
+    navigate(`/admin/${activeCollection}`);
     render();
   });
   document.querySelector<HTMLButtonElement>("#new-entry")!.onclick = () =>
@@ -167,8 +190,7 @@ function render() {
 
 async function refresh() {
   state = await loadRepository(state!.backend);
-  selected = undefined;
-  render();
+  applyRoute();
 }
 
 async function connect(backend: ContentBackend) {
@@ -176,7 +198,7 @@ async function connect(backend: ContentBackend) {
   try {
     status.textContent = "Loading repository…";
     state = await loadRepository(backend);
-    render();
+    applyRoute(true);
     return true;
   } catch (error) {
     status.textContent = error instanceof Error ? error.message : "Could not open repository.";
@@ -238,6 +260,7 @@ async function restoreLocalRepository() {
 
 offerLocalPicker();
 void restoreLocalRepository();
+window.addEventListener("popstate", () => applyRoute());
 document
   .querySelector<HTMLButtonElement>("#connect-github")
   ?.addEventListener(
