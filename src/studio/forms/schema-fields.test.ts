@@ -7,6 +7,25 @@ import { schemaFields, stringArrayValue } from "./schema-fields";
 const emptyState = { entries: [], files: [], revision: "test", backend: {} } as never;
 
 describe("schema form coverage", () => {
+  it("accepts the optional coarse attraction environment", () => {
+    const attraction = {
+      id: "test-attraction",
+      slug: "test-attraction",
+      draft: true,
+      parkId: "test-park",
+      name: "Test Attraction",
+      status: "operating",
+    };
+
+    for (const environment of ["indoor", "outdoor", "mixed"])
+      expect(collections.attractions.schema.safeParse({ ...attraction, environment }).success).toBe(
+        true,
+      );
+    expect(
+      collections.attractions.schema.safeParse({ ...attraction, environment: "covered" }).success,
+    ).toBe(false);
+  });
+
   it("accepts optional trajectory mechanics without an attraction type", () => {
     const attraction = {
       id: "test-attraction",

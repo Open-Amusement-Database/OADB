@@ -155,7 +155,16 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       ...commonPlaceRelationships(),
     ],
     presentation: {
-      sections: ["Identity", "Park", "Links", "Trajectory", "Organizations", "Images", "History"],
+      sections: [
+        "Identity",
+        "Park",
+        "Environment",
+        "Links",
+        "Trajectory",
+        "Organizations",
+        "Images",
+        "History",
+      ],
       tabs: [
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity"] },

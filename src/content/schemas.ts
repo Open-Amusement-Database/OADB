@@ -511,6 +511,8 @@ const zAttractionStatus = z.enum([
   "underConstruction",
 ]);
 
+const zAttractionEnvironment = z.enum(["indoor", "outdoor", "mixed"]);
+
 const zThroughputMethod = z.enum(["estimated", "measured", "claimed", "unknown"]);
 
 const zCapacity = z
@@ -628,6 +630,7 @@ const zBaseAttraction = z
     parkId: zEntityId,
     name: z.string().min(1),
     status: zAttractionStatus,
+    environment: zAttractionEnvironment.optional(),
     description: z.string().max(5000).optional(),
     wikipedia: zUrl.optional(),
     manufacturerIds: z.array(zEntityId).max(10).optional(),
