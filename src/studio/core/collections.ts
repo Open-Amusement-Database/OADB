@@ -143,21 +143,19 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "type", "wikipedia"],
+    searchFields: ["name", "slug", "id", "wikipedia"],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
-      { path: "coaster.liftMechanismId", collection: "taxonomy", taxonomyKind: "liftMechanism" },
-      { path: "coaster.launch.launchTypeId", collection: "taxonomy", taxonomyKind: "launchType" },
       {
-        path: "coaster.elements.*.elementId",
+        path: "trajectory.elements.*.elementId",
         collection: "taxonomy",
-        taxonomyKind: "coasterElement",
+        taxonomyKind: "trajectoryElement",
       },
       ...commonPlaceRelationships(),
     ],
     presentation: {
-      sections: ["Identity", "Park", "Links", "Type details", "Organizations", "Images", "History"],
+      sections: ["Identity", "Park", "Links", "Trajectory", "Organizations", "Images", "History"],
       tabs: [
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity"] },

@@ -7,6 +7,40 @@ import { schemaFields, stringArrayValue } from "./schema-fields";
 const emptyState = { entries: [], files: [], revision: "test", backend: {} } as never;
 
 describe("schema form coverage", () => {
+  it("accepts optional trajectory mechanics without an attraction type", () => {
+    const attraction = {
+      id: "test-attraction",
+      slug: "test-attraction",
+      draft: true,
+      parkId: "test-park",
+      name: "Test Attraction",
+      status: "operating",
+      trajectory: {
+        guidance: ["track", "programmed"],
+        propulsion: ["chainLift", "gravity", "flywheelLaunch"],
+      },
+    };
+
+    expect(collections.attractions.schema.safeParse(attraction).success).toBe(true);
+    expect(
+      collections.attractions.schema.safeParse({ ...attraction, type: "rollerCoaster" }).success,
+    ).toBe(false);
+    expect(
+      collections.attractions.schema.safeParse({
+        ...attraction,
+        trajectory: { propulsion: ["gravity", "gravity"] },
+      }).success,
+    ).toBe(false);
+  });
+
+  it("links trajectory elements to trajectory-element taxonomy entries", () => {
+    expect(collections.attractions.relationships).toContainEqual({
+      path: "trajectory.elements.*.elementId",
+      collection: "taxonomy",
+      taxonomyKind: "trajectoryElement",
+    });
+  });
+
   it("normalizes empty and scalar relationship widget values", () => {
     expect(stringArrayValue(undefined)).toEqual([]);
     expect(stringArrayValue("")).toEqual([]);

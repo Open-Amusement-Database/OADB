@@ -74,36 +74,27 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
     )}
   </section>
 
-  {attraction.data.type === "rollerCoaster" && (
-    <section class="content-section" aria-labelledby="coaster-spec-heading">
-      <h2 id="coaster-spec-heading" class="text-xl font-semibold">Roller coaster specs</h2>
+  {attraction.data.trajectory && (
+    <section class="content-section" aria-labelledby="trajectory-heading">
+      <h2 id="trajectory-heading" class="text-xl font-semibold">Trajectory</h2>
       <ul class="mt-3 grid gap-2 sm:grid-cols-2">
-        <li>coasterType: {attraction.data.coaster.coasterType ?? "unknown"}</li>
-        <li>trackMaterial: {attraction.data.coaster.trackMaterial ?? "unknown"}</li>
-        <li>supportMaterial: {attraction.data.coaster.supportMaterial ?? "unknown"}</li>
-        <li>trackLengthM: {attraction.data.coaster.metrics?.trackLengthM ?? "n/a"}</li>
-        <li>heightM: {attraction.data.coaster.metrics?.heightM ?? "n/a"}</li>
-        <li>dropM: {attraction.data.coaster.metrics?.dropM ?? "n/a"}</li>
-        <li>steepestDropDeg: {attraction.data.coaster.metrics?.steepestDropDeg ?? "n/a"}</li>
-        <li>inversionsCount: {attraction.data.coaster.metrics?.inversionsCount ?? 0}</li>
-        <li>
-          liftMechanism:{" "}
-          {attraction.data.coaster.liftMechanismId
-            ? (taxonomyLabelMap.get(attraction.data.coaster.liftMechanismId) ??
-              attraction.data.coaster.liftMechanismId)
-            : "n/a"}
-        </li>
-        <li>
-          launch:{" "}
-          {attraction.data.coaster.launch
-            ? `${taxonomyLabelMap.get(attraction.data.coaster.launch.launchTypeId) ?? attraction.data.coaster.launch.launchTypeId} (${attraction.data.coaster.launch.count ?? 1})`
-            : "none"}
-        </li>
+        <li>Guidance: {attraction.data.trajectory.guidance?.join(", ") ?? "not recorded"}</li>
+        <li>Propulsion: {attraction.data.trajectory.propulsion?.join(", ") ?? "not recorded"}</li>
+        <li>Length: {attraction.data.trajectory.lengthM ?? "n/a"} m</li>
+        <li>Track material: {attraction.data.trajectory.trackMaterial ?? "not recorded"}</li>
+        <li>Support material: {attraction.data.trajectory.supportMaterial ?? "not recorded"}</li>
+        <li>Height: {attraction.data.trajectory.metrics?.heightM ?? "n/a"} m</li>
+        <li>Drop: {attraction.data.trajectory.metrics?.dropM ?? "n/a"} m</li>
+        <li>Maximum speed: {attraction.data.trajectory.metrics?.maxSpeedKmh ?? "n/a"} km/h</li>
+        <li>Steepest drop: {attraction.data.trajectory.metrics?.steepestDropDeg ?? "n/a"}°</li>
+        <li>Inversions: {attraction.data.trajectory.metrics?.inversionsCount ?? "n/a"}</li>
+        <li>Maximum force: {attraction.data.trajectory.metrics?.maxGForce ?? "n/a"} g</li>
+        <li>Track gauge: {attraction.data.trajectory.trackGaugeMm ?? "n/a"} mm</li>
       </ul>
       <h3 class="mt-4 text-lg font-semibold">Elements</h3>
-      {attraction.data.coaster.elements?.length ? (
+      {attraction.data.trajectory.elements?.length ? (
         <ul class="mt-2 space-y-1">
-          {attraction.data.coaster.elements.map((element) => (
+          {attraction.data.trajectory.elements.map((element) => (
             <li>
               {(taxonomyLabelMap.get(element.elementId) ?? element.elementId) +
                 ` (${element.count ?? 1})`}
@@ -111,7 +102,7 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
           ))}
         </ul>
       ) : (
-        <p class="meta-text mt-2">No coaster elements recorded.</p>
+        <p class="meta-text mt-2">No trajectory elements recorded.</p>
       )}
       {attraction.data.capacity?.ridersPerHour && (
         <p class="mt-3">

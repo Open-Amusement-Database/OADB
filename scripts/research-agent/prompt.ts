@@ -261,7 +261,7 @@ Patch rules:
 - valueJson must be a JSON-encoded string containing the value, or null for remove.
 - Never change /id, /draft, or /sources. The program merges the returned sources automatically.
 - Only propose values accepted by the supplied TypeScript/Zod schema.
-- Keep history oldest-to-newest. Retrack and trainChange history kinds are roller-coaster-only.
+- Keep history oldest-to-newest. Use retrack and trainChange only when those events apply.
 
 Suggested-entity rules:
 - Put each proposed related entity in suggestedEntities as complete JSON accepted by its collection
@@ -275,8 +275,8 @@ Suggested-entity rules:
   file nevertheless matches an existing identity, the program resolves it as an update or no-op.
   Attraction identity matches by id, wikidataId, or name plus parkId; colliding attraction files get
   a park-qualified id while the slug stays the park-local URL key.
-- Reclassify an existing attraction through relatedEntityChanges, not a suggested entity; suggestion
-  upserts preserve the existing attraction type to avoid mixing discriminator-specific fields.
+- Update an existing attraction through relatedEntityChanges, not a suggested entity. Describe
+  physical route guidance and propulsion in trajectory without assigning a ride category.
 - Do not suggest image entities because a repository image file cannot be created through research.
 - sourceUrls must support the entity. The program adds their source records automatically.
 - Normal target patches may reference a suggested entity's exact id, allowing both files to be

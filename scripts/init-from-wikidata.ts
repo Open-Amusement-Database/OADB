@@ -72,24 +72,9 @@ type CollectionState = {
 };
 const taxonomyRecords = [
   {
-    id: "roller-coaster",
-    slug: "roller-coaster",
-    kind: "attractionType",
-    name: { en: "Roller Coaster" },
-  },
-  { id: "dark-ride", slug: "dark-ride", kind: "attractionType", name: { en: "Dark Ride" } },
-  { id: "water-ride", slug: "water-ride", kind: "attractionType", name: { en: "Water Ride" } },
-  { id: "chain-lift", slug: "chain-lift", kind: "liftMechanism", name: { en: "Chain Lift" } },
-  {
-    id: "friction-wheel-launch",
-    slug: "friction-wheel-launch",
-    kind: "launchType",
-    name: { en: "Friction Wheel Launch" },
-  },
-  {
     id: "camelback-hill",
     slug: "camelback-hill",
-    kind: "coasterElement",
+    kind: "trajectoryElement",
     name: { en: "Camelback Hill" },
   },
   { id: "operating", slug: "operating", kind: "parkStatus", name: { en: "Operating" } },
@@ -1007,10 +992,9 @@ async function run() {
                 wikidataId: attractionQid,
                 parkId: parkEntityId,
                 name: attractionLabel || attractionQid,
-                type: isCoaster ? "rollerCoaster" : "other",
                 status: "operating",
                 description: attractionDescription,
-                ...(isCoaster ? { coaster: {} } : {}),
+                ...(isCoaster ? { trajectory: { guidance: ["track"] } } : {}),
               });
               ingestedAttractionCount += 1;
             } catch (error) {

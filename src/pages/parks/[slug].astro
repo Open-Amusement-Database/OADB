@@ -21,7 +21,7 @@ import {
 import { faGlobe, faLink } from "@fortawesome/free-solid-svg-icons";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 import { getCountryName } from "../../lib/countries";
-import { isRide, sortAttractionsByName } from "../../lib/attractions";
+import { sortAttractionsByName } from "../../lib/attractions";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
 export async function getStaticPaths() {
@@ -41,9 +41,9 @@ const [organizations, attractions, images] = await Promise.all([
 ]);
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
-const ridesForPark = attractionsForPark
-  .filter((attraction) => isRide(attraction.data))
-  .sort((left, right) => sortAttractionsByName(left.data, right.data));
+const sortedAttractionsForPark = attractionsForPark.sort((left, right) =>
+  sortAttractionsByName(left.data, right.data),
+);
 
 const orgById = new Map(organizations.map((org) => [org.data.id, org]));
 
@@ -125,12 +125,12 @@ const directionsUrl = new URL("https://www.google.com/maps/dir/");
 directionsUrl.searchParams.set("api", "1");
 directionsUrl.searchParams.set("destination", directionsDestination);
 
-const featuredRides = ridesForPark.slice(0, 6).map((ride) => {
-  const rideImageId = ride.data.primaryImageId ?? ride.data.imageIds?.[0];
-  const rideImage = rideImageId ? imageById.get(rideImageId) : undefined;
+const featuredAttractions = sortedAttractionsForPark.slice(0, 6).map((attraction) => {
+  const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
+  const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
   return {
-    ride,
-    imageUrl: rideImage ? imagePathToPublicUrl(rideImage.data.path) : undefined,
+    attraction,
+    imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
   };
 });
 ---
@@ -170,7 +170,7 @@ const featuredRides = ridesForPark.slice(0, 6).map((ride) => {
     </section>
   )}
 
-  <section aria-labelledby="rides-heading" class="content-section">
+  <section aria-labelledby="attractions-heading" class="content-section">
     <div
       class:list={[
         "grid gap-6",
@@ -179,21 +179,21 @@ const featuredRides = ridesForPark.slice(0, 6).map((ride) => {
     >
       <div>
         <div class="flex items-baseline justify-between gap-4">
-          <h2 id="rides-heading" class="text-xl font-semibold">Rides</h2>
+          <h2 id="attractions-heading" class="text-xl font-semibold">Attractions</h2>
           <a class="shrink-0 text-sm" href={`/parks/${park.data.slug}/rides`}>Show all</a>
         </div>
-        {featuredRides.length > 0 ? (
+        {featuredAttractions.length > 0 ? (
           <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
-            {featuredRides.map(({ ride, imageUrl }) => (
+            {featuredAttractions.map(({ attraction, imageUrl }) => (
               <RideCard
-                href={`/parks/${park.data.slug}/${ride.data.slug}`}
+                href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                 imageUrl={imageUrl}
-                name={ride.data.name}
+                name={attraction.data.name}
               />
             ))}
           </div>
         ) : (
-          <p class="meta-text mt-3">No rides recorded yet.</p>
+          <p class="meta-text mt-3">No attractions recorded yet.</p>
         )}
       </div>
 

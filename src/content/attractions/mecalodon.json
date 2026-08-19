@@ -4,7 +4,6 @@
   "draft": false,
   "parkId": "q489313",
   "name": "Mecalodon",
-  "type": "rollerCoaster",
   "status": "operating",
   "description": "A family roller coaster in Walibi Belgium's Dock World maritime-themed area. The ride has three accelerations and runs close to the water.",
   "manufacturerIds": [
@@ -15,10 +14,16 @@
     "min": 100,
     "minUnaccompanied": 120
   },
-  "coaster": {
-    "coasterType": "other",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "lsmLaunch",
+      "gravity"
+    ],
+    "lengthM": 925,
     "metrics": {
-      "trackLengthM": 925,
       "heightM": 15,
       "maxSpeedKmh": 65
     }
@@ -63,6 +68,11 @@
       "name": "Gerstlauer Amusement Rides — Imprint",
       "url": "https://www.gerstlauer-rides.de/en/imprint-disclaimer",
       "description": "Official legal notice with Gerstlauer's legal name, address, VAT ID, and trade-register details."
+    },
+    {
+      "name": "Parksmania Awards 2025 — Mecalodon",
+      "url": "https://www.parksmania.it/parksmania-awards/parksmania-awards-2025/",
+      "description": "Industry award description identifying Mecalodon's three LSM launches; the official Walibi attraction page supports its three launches and airtime course."
     }
   ],
   "history": [

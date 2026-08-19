@@ -642,9 +642,6 @@ export function schemaFields(
         options,
         defaultValue: initial[discriminator] ?? options[0],
       };
-    for (const field of fields)
-      if (field.name.startsWith("coaster."))
-        field.isActive = ({ data }) => data[discriminator] === "rollerCoaster";
   }
   if (definition.name === "images") {
     const pathIndex = fields.findIndex((field) => field.name === "path");

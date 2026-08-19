@@ -970,19 +970,6 @@ async function prepareSuggestedEntities(
     ) {
       mergedData.history = existingData.history;
     }
-    if (
-      suggestion.collection === "attractions" &&
-      typeof existingData.type === "string" &&
-      existingData.type !== data.type
-    ) {
-      mergedData.type = existingData.type;
-      if (existingData.type === "rollerCoaster") {
-        mergedData.coaster = existingData.coaster;
-      } else {
-        delete mergedData.coaster;
-      }
-    }
-
     return {
       ...suggestion,
       action: isDeepStrictEqual(existingData, mergedData) ? ("noop" as const) : ("update" as const),

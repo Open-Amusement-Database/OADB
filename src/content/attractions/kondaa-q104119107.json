@@ -5,7 +5,6 @@
   "wikidataId": "Q104119107",
   "parkId": "q489313",
   "name": "Kondaa",
-  "type": "rollerCoaster",
   "status": "operating",
   "description": "rollercoaster in Walibi Belgium amusement park",
   "heightRestrictionCm": {
@@ -13,23 +12,35 @@
     "minUnaccompanied": 130,
     "max": 195
   },
-  "coaster": {
-    "trackMaterial": "steel",
-    "metrics": {
-      "trackLengthM": 1200,
-      "heightM": 50,
-      "maxSpeedKmh": 113
-    }
-  },
   "imageIds": [
     "f31c2c13-2662-443e-bf70-9a28498da240"
   ],
   "primaryImageId": "f31c2c13-2662-443e-bf70-9a28498da240",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 1200,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 50,
+      "maxSpeedKmh": 113
+    }
+  },
   "sources": [
     {
       "name": "Walibi Belgium — Kondaa",
       "url": "https://www.walibi.be/en/explore-the-park/attractions-thrills/kondaa",
       "description": "Official attraction page supporting Kondaa's current operation, attraction category, access-height requirements, and published technical details where applicable."
+    },
+    {
+      "name": "Walibi Belgium — Kondaa press dossier",
+      "url": "https://cdn.uc.assets.prezly.com/a0e78d34-a4b2-4d7a-87ea-2af05e0f7d05/-/inline/no/kondaa-dossier-de-presse-fr.pdf",
+      "description": "Official press dossier identifying Kondaa's chain lift, its 4.5 m/s chain speed, and the train's lift to the top of the circuit."
     }
   ]
 }

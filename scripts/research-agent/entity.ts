@@ -79,7 +79,7 @@ export async function getEntityIndex() {
     slug: data.slug,
     name: data.name,
     wikidataId: data.wikidataId,
-    type: data.type,
+    trajectory: data.trajectory,
     kind: data.kind,
     parkId: data.parkId,
     districtId: data.districtId,

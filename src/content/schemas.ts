@@ -172,7 +172,7 @@ const zTrainChangeHistoryEvent = z
   .strict();
 
 const zHistory = z.array(zHistoryEvent).max(200).default([]);
-const zRollerCoasterHistory = z
+const zAttractionHistory = z
   .array(z.union([zHistoryEvent, zRetrackHistoryEvent, zTrainChangeHistoryEvent]))
   .max(200)
   .default([]);
@@ -253,13 +253,9 @@ const zImageReferences = {
 };
 
 const zTaxonomyKind = z.enum([
-  "attractionType",
-  "coasterElement",
-  "liftMechanism",
-  "launchType",
+  "trajectoryElement",
   "trackMaterial",
   "supportMaterial",
-  "coasterType",
   "orgType",
   "parkStatus",
   "attractionStatus",
@@ -548,6 +544,81 @@ const zCompanyRole = z
   })
   .strict();
 
+const zMaterial = z.enum(["steel", "wood", "mixed", "unknown"]);
+
+const zTrajectoryGuidance = z.enum(["track", "trough", "cable", "programmed"]);
+
+const zTrajectoryPropulsion = z.enum([
+  "gravity",
+  "onboardMotor",
+  "onboardEngine",
+  "humanPowered",
+  "animalPowered",
+  "chainLift",
+  "cableLift",
+  "lsmLift",
+  "limLift",
+  "frictionWheelDrive",
+  "conveyor",
+  "cableTow",
+  "waterCurrent",
+  "lsmLaunch",
+  "limLaunch",
+  "frictionWheelLaunch",
+  "hydraulicLaunch",
+  "pneumaticLaunch",
+  "flywheelLaunch",
+  "weightDropLaunch",
+]);
+
+const uniqueValues = (values: readonly unknown[]) => new Set(values).size === values.length;
+
+const zTrajectoryElementRef = z
+  .object({
+    elementId: zEntityId,
+    count: z.number().int().positive().optional(),
+    notes: z.string().max(200).optional(),
+  })
+  .strict();
+
+const zTrajectoryMetrics = z
+  .object({
+    heightM: z.number().positive().optional(),
+    dropM: z.number().positive().optional(),
+    maxSpeedKmh: z.number().positive().optional(),
+    steepestDropDeg: z.number().positive().max(180).optional(),
+    inversionsCount: z.number().int().nonnegative().optional(),
+    maxGForce: z.number().positive().optional(),
+  })
+  .strict();
+
+const zTrajectory = z
+  .object({
+    guidance: z
+      .array(zTrajectoryGuidance)
+      .min(1)
+      .max(10)
+      .refine(uniqueValues, "Trajectory guidance values must be unique")
+      .optional(),
+    propulsion: z
+      .array(zTrajectoryPropulsion)
+      .min(1)
+      .max(20)
+      .refine(uniqueValues, "Trajectory propulsion values must be unique")
+      .optional(),
+    lengthM: z.number().positive().optional(),
+    trackMaterial: zMaterial.optional(),
+    supportMaterial: zMaterial.optional(),
+    metrics: zTrajectoryMetrics.optional(),
+    trackGaugeMm: z.number().positive().optional(),
+    elements: z.array(zTrajectoryElementRef).max(200).optional(),
+  })
+  .strict()
+  .refine(
+    (trajectory) => Object.values(trajectory).some((value) => value !== undefined),
+    "Trajectory must contain at least one field",
+  );
+
 const zBaseAttraction = z
   .object({
     id: zEntityId,
@@ -556,17 +627,6 @@ const zBaseAttraction = z
     wikidataId: zWikidataId.optional(),
     parkId: zEntityId,
     name: z.string().min(1),
-    type: z.enum([
-      "rollerCoaster",
-      "darkRide",
-      "flatRide",
-      "waterRide",
-      "show",
-      "walkthrough",
-      "transport",
-      "observation",
-      "other",
-    ]),
     status: zAttractionStatus,
     description: z.string().max(5000).optional(),
     wikipedia: zUrl.optional(),
@@ -582,103 +642,15 @@ const zBaseAttraction = z
       .strict()
       .optional(),
     capacity: zCapacity.optional(),
+    trajectory: zTrajectory.optional(),
     ...zImageReferences,
     tags: zTagList,
     sources: zSources,
-    history: zHistory,
+    history: zAttractionHistory,
   })
   .strict();
 
-const zMaterial = z.enum(["steel", "wood", "mixed", "unknown"]);
-const zCoasterType = z.enum([
-  "steel",
-  "wood",
-  "hybrid",
-  "powered",
-  "bobsled",
-  "alpine",
-  "mineTrain",
-  "spinning",
-  "inverted",
-  "wing",
-  "floorless",
-  "standUp",
-  "flying",
-  "pipeline",
-  "singleRail",
-  "other",
-]);
-
-const zCoasterElementRef = z
-  .object({
-    elementId: zEntityId,
-    count: z.number().int().positive().optional(),
-    notes: z.string().max(200).optional(),
-  })
-  .strict();
-
-const zLaunch = z
-  .object({
-    launchTypeId: zEntityId,
-    count: z.number().int().positive().optional(),
-    maxAccelMps2: z.number().positive().optional(),
-    notes: z.string().max(300).optional(),
-  })
-  .strict();
-
-const zTrainConfig = z
-  .object({
-    trains: z.number().int().positive().optional(),
-    carsPerTrain: z.number().int().positive().optional(),
-    rowsPerCar: z.number().int().positive().optional(),
-    seatsPerRow: z.number().int().positive().optional(),
-    notes: z.string().max(400).optional(),
-  })
-  .strict();
-
-const zCoasterMetrics = z
-  .object({
-    trackLengthM: z.number().positive().optional(),
-    heightM: z.number().positive().optional(),
-    dropM: z.number().positive().optional(),
-    maxSpeedKmh: z.number().positive().optional(),
-    steepestDropDeg: z.number().positive().max(180).optional(),
-    inversionsCount: z.number().int().nonnegative().optional(),
-  })
-  .strict();
-
-const zCoasterDetails = z
-  .object({
-    coasterType: zCoasterType.optional(),
-    trackMaterial: zMaterial.optional(),
-    supportMaterial: zMaterial.optional(),
-    metrics: zCoasterMetrics.optional(),
-    liftMechanismId: zEntityId.optional(),
-    launch: zLaunch.optional(),
-    elements: z.array(zCoasterElementRef).max(200).optional(),
-    trackGaugeMm: z.number().positive().optional(),
-    manufacturerSerialOrProject: z.string().max(120).optional(),
-    trainConfig: zTrainConfig.optional(),
-    minHeightToRideCm: z.number().int().positive().optional(),
-    maxGForce: z.number().positive().optional(),
-  })
-  .strict();
-
-const zAttraction = z.discriminatedUnion("type", [
-  zBaseAttraction.extend({
-    type: z.literal("rollerCoaster"),
-    coaster: zCoasterDetails,
-    history: zRollerCoasterHistory,
-  }),
-  zBaseAttraction.extend({ type: z.literal("darkRide") }),
-  zBaseAttraction.extend({ type: z.literal("flatRide") }),
-  zBaseAttraction.extend({ type: z.literal("waterRide") }),
-  zBaseAttraction.extend({ type: z.literal("show") }),
-  zBaseAttraction.extend({ type: z.literal("walkthrough") }),
-  zBaseAttraction.extend({ type: z.literal("transport") }),
-  zBaseAttraction.extend({ type: z.literal("observation") }),
-  zBaseAttraction.extend({ type: z.literal("other") }),
-]);
+const zAttraction = zBaseAttraction;
 
 export const organizationsSchema = zOrganization;
 export const imagesSchema = zImage;

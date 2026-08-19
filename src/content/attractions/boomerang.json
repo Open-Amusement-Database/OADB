@@ -4,18 +4,19 @@
   "draft": true,
   "parkId": "q1832013",
   "name": "Boomerang",
-  "type": "rollerCoaster",
   "status": "operating",
   "description": "Thrill roller coaster operating forwards and backwards; official description states 32 m height and over 80 km/h.",
   "heightRestrictionCm": {
     "min": 130
   },
-  "coaster": {
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
     "metrics": {
       "heightM": 32,
       "maxSpeedKmh": 80
-    },
-    "minHeightToRideCm": 130
+    }
   },
   "tags": [
     "thrill",
