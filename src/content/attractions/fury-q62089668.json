@@ -1,10 +1,39 @@
 {
   "id": "q62089668",
   "slug": "fury",
+  "draft": false,
   "wikidataId": "Q62089668",
   "parkId": "q888402",
   "name": "Fury",
   "status": "operating",
-  "description": "launched roller coaster at Bobbejaanland",
-  "draft": true
+  "description": "A triple-launch roller coaster whose riders choose to face forward or backward. Its 600-metre track produces 830 metres of travel, reaches 43 metres and 106.6 km/h, and includes four inversions.",
+  "manufacturerIds": ["gerstlauer-amusement-rides"],
+  "manufacturerModel": "Infinity Coaster",
+  "heightRestrictionCm": { "min": 130 },
+  "trajectory": {
+    "guidance": ["track"],
+    "propulsion": ["lsmLaunch"],
+    "lengthM": 600,
+    "metrics": { "heightM": 43, "maxSpeedKmh": 106.6, "inversionsCount": 4 }
+  },
+  "imageIds": ["223b5232-90bd-494e-b723-c47d1392ad64"],
+  "primaryImageId": "223b5232-90bd-494e-b723-c47d1392ad64",
+  "sources": [
+    {
+      "name": "Bobbejaanland — Fury",
+      "url": "https://www.bobbejaanland.be/parkactiviteiten/attracties/fury",
+      "description": "Official ride page with dimensions, speed and ride details."
+    },
+    {
+      "name": "Bobbejaanland — Fury zorgt voor wereldprimeur",
+      "url": "https://www.bobbejaanland.be/blog/nieuwe-coaster-fury-zorgt-voor-wereldprimeur",
+      "description": "Official opening announcement, manufacturer and inversion count."
+    },
+    {
+      "name": "Gerstlauer — Awards",
+      "url": "https://www.gerstlauer-rides.de/en/company/awards",
+      "description": "Manufacturer identification of Fury as an Infinity Coaster."
+    }
+  ],
+  "history": [{ "date": "2019-06-24", "kind": "publicOpening" }]
 }

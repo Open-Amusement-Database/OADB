@@ -1,10 +1,28 @@
 {
   "id": "q2463204",
   "slug": "typhoon",
+  "draft": false,
   "wikidataId": "Q2463204",
   "parkId": "q888402",
   "name": "Typhoon",
   "status": "operating",
-  "description": "amusement ride",
-  "draft": true
+  "description": "A roller coaster reaching 80 km/h, with a 25-metre drop and four inversions.",
+  "heightRestrictionCm": { "min": 125, "minUnaccompanied": 140 },
+  "trajectory": {
+    "guidance": ["track"],
+    "metrics": { "dropM": 25, "maxSpeedKmh": 80, "inversionsCount": 4 }
+  },
+  "sources": [
+    {
+      "name": "Bobbejaanland — Typhoon",
+      "url": "https://www.bobbejaanland.be/parkactiviteiten/attracties/typhoon",
+      "description": "Official attraction page with drop information."
+    },
+    {
+      "name": "Bobbejaanland — detailed attraction accessibility guide",
+      "url": "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
+      "description": "Official ride description and rider restrictions."
+    }
+  ],
+  "history": []
 }

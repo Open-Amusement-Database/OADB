@@ -1,9 +1,20 @@
 {
   "id": "q47502810",
   "slug": "monorail",
+  "draft": false,
   "wikidataId": "Q47502810",
   "parkId": "q888402",
   "name": "Monorail",
   "status": "operating",
-  "draft": true
+  "description": "A two-station elevated transport ride offering views across the park.",
+  "heightRestrictionCm": { "minUnaccompanied": 120 },
+  "trajectory": { "guidance": ["track"], "propulsion": ["onboardMotor"] },
+  "sources": [
+    {
+      "name": "Bobbejaanland — detailed attraction accessibility guide",
+      "url": "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
+      "description": "Official attraction description and rider restrictions."
+    }
+  ],
+  "history": []
 }

@@ -1,16 +1,61 @@
 {
   "id": "q888402",
   "slug": "bobbejaanland",
+  "draft": false,
   "wikidataId": "Q888402",
   "name": "Bobbejaanland",
   "status": "operating",
   "address": {
-    "locality": "Kasterlee",
+    "streetAddress": "Olensteenweg 45",
+    "postalCode": "2460",
+    "locality": "Lichtaart",
     "countryCode": "BE"
   },
-  "administrativeRegionLevel1": {
-    "name": "Flemish Region",
-    "wikidataId": "Q9337"
-  },
-  "draft": true
+  "geo": { "lat": 51.20116, "lng": 4.90829 },
+  "timezone": "Europe/Brussels",
+  "website": "https://www.bobbejaanland.be/",
+  "operation": [
+    {
+      "organizationId": "bobbejaanland-bv",
+      "notes": "Bobbejaanland BV is the Parques Reunidos Group company responsible for managing the park."
+    }
+  ],
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Vlaanderen" },
+    { "adminLevel": 6, "name": "Antwerpen" },
+    { "adminLevel": 7, "name": "Turnhout" },
+    { "adminLevel": 8, "name": "Kasterlee" },
+    { "adminLevel": 9, "name": "Lichtaart" }
+  ],
+  "imageIds": ["de55ba46-11c9-49d4-bfb7-09f67008131f"],
+  "primaryImageId": "de55ba46-11c9-49d4-bfb7-09f67008131f",
+  "sources": [
+    {
+      "name": "Bobbejaanland — over het park",
+      "url": "https://www.bobbejaanland.be/plan-je-bezoek/over-het-park",
+      "description": "Official park history and opening date."
+    },
+    {
+      "name": "Bobbejaanland — plan je route",
+      "url": "https://www.bobbejaanland.be/plan-je-bezoek/plan-je-route",
+      "description": "Official visitor address."
+    },
+    {
+      "name": "Bobbejaanland — juridische kennisgeving",
+      "url": "https://www.bobbejaanland.be/juridische-kennisgeving",
+      "description": "Official operator and registered-company details."
+    },
+    {
+      "name": "OpenStreetMap — Bobbejaanland",
+      "url": "https://www.openstreetmap.org/way/28059049",
+      "description": "Park location and geographic context."
+    }
+  ],
+  "history": [
+    {
+      "date": "1961-12-31",
+      "kind": "publicOpening",
+      "description": "Bobbejaanland opened as a theatre and leisure destination founded by Bobbejaan and Josée Schoepen."
+    }
+  ]
 }

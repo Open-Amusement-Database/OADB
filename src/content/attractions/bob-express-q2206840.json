@@ -1,9 +1,30 @@
 {
   "id": "q2206840",
   "slug": "bob-express",
+  "draft": false,
   "wikidataId": "Q2206840",
   "parkId": "q888402",
   "name": "Bob Express",
   "status": "operating",
-  "draft": true
+  "description": "A powered family roller coaster that completes two laps of its 520-metre course and reaches 36 km/h.",
+  "heightRestrictionCm": { "min": 120, "minUnaccompanied": 140, "max": 195 },
+  "trajectory": {
+    "guidance": ["track"],
+    "propulsion": ["onboardMotor"],
+    "lengthM": 520,
+    "metrics": { "maxSpeedKmh": 36 }
+  },
+  "sources": [
+    {
+      "name": "Bobbejaanland — Bob Express",
+      "url": "https://www.bobbejaanland.be/parkactiviteiten/attracties/bob-express",
+      "description": "Official attraction page."
+    },
+    {
+      "name": "Bobbejaanland — detailed attraction accessibility guide",
+      "url": "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
+      "description": "Official ride description and rider restrictions."
+    }
+  ],
+  "history": []
 }

@@ -1,9 +1,20 @@
 {
   "id": "q47363544",
   "slug": "pony-ride",
+  "draft": false,
   "wikidataId": "Q47363544",
   "parkId": "q888402",
   "name": "Pony Ride",
   "status": "operating",
-  "draft": true
+  "description": "A mechanical horse ride around a fixed course lasting approximately two minutes.",
+  "heightRestrictionCm": { "min": 90, "minUnaccompanied": 110, "max": 195 },
+  "trajectory": { "guidance": ["track"], "propulsion": ["onboardMotor"] },
+  "sources": [
+    {
+      "name": "Bobbejaanland — detailed attraction accessibility guide",
+      "url": "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
+      "description": "Official attraction description and rider restrictions."
+    }
+  ],
+  "history": []
 }
