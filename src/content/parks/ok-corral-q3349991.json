@@ -15,13 +15,51 @@
     "name": "Provence-Alpes-Côte d'Azur",
     "wikidataId": "Q15104"
   },
+  "geo": { "lat": 43.2681985, "lng": 5.7312043 },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Provence-Alpes-Côte d’Azur" },
+    { "adminLevel": 6, "name": "Bouches-du-Rhône" },
+    { "adminLevel": 7, "name": "Marseille" },
+    { "adminLevel": 8, "name": "Cuges-les-Pins" }
+  ],
   "draft": false,
   "website": "https://www.okcorral.fr/",
+  "operation": [
+    {
+      "organizationId": "societe-francaise-de-parcs-d-attractions",
+      "sources": [
+        {
+          "name": "Annuaire des Entreprises — Société Française de Parcs d'Attractions",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/070802269",
+          "description": "Government business record identifies the active amusement-park company at OK Corral's Cuges-les-Pins address."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "OK Corral — Legal notice",
       "url": "https://www.okcorral.fr/mentions-legales/",
       "description": "Official address and website."
+    },
+    {
+      "name": "OK Corral — History",
+      "url": "https://www.okcorral.fr/notre-histoire/",
+      "description": "Official history supporting the 1966 opening."
+    },
+    {
+      "name": "OpenStreetMap — OK Corral way 243837809",
+      "url": "https://www.openstreetmap.org/way/243837809",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1966",
+      "kind": "publicOpening",
+      "description": "Opened as a western-themed ranch at Cuges-les-Pins."
     }
   ]
 }

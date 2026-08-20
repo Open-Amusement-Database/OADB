@@ -20,7 +20,27 @@
     "lat": 49.135143,
     "lng": 2.565823
   },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Hauts-de-France" },
+    { "adminLevel": 6, "name": "Oise" },
+    { "adminLevel": 7, "name": "Senlis" },
+    { "adminLevel": 8, "name": "Plailly" }
+  ],
   "website": "https://www.parcasterix.fr/",
+  "operation": [
+    {
+      "organizationId": "grevin-et-compagnie",
+      "sources": [
+        {
+          "name": "Parc Astérix — Privacy information",
+          "url": "https://www.parcasterix.fr/informations-relatives-protection-des-donnees-personnelles",
+          "description": "Official privacy information identifies Grévin et Compagnie as operator of Parc Astérix."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Parc Astérix — Access",
@@ -31,6 +51,11 @@
       "name": "Parc Astérix — 25-year history",
       "url": "https://newsroom.parcasterix.fr/25-ans-ca-se-fete-3/?lang=fr",
       "description": "Official source for the April 30, 1989 public opening."
+    },
+    {
+      "name": "OpenStreetMap — Parc Astérix way 19627882",
+      "url": "https://www.openstreetmap.org/way/19627882",
+      "description": "Administrative hierarchy from OpenStreetMap, licensed under ODbL."
     }
   ],
   "history": [
@@ -39,8 +64,6 @@
       "kind": "publicOpening"
     }
   ],
-  "imageIds": [
-    "fcfa478b-0121-49ab-9b8b-080924e26660"
-  ],
+  "imageIds": ["fcfa478b-0121-49ab-9b8b-080924e26660"],
   "primaryImageId": "fcfa478b-0121-49ab-9b8b-080924e26660"
 }

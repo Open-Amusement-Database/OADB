@@ -3,10 +3,79 @@
   "slug": "parc-du-bocasse",
   "wikidataId": "Q16668916",
   "name": "Parc du Bocasse",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "FR"
+    "streetAddress": "226 route de Clères",
+    "postalCode": "76690",
+    "locality": "Le Bocasse",
+    "countryCode": "FR",
+    "full": "226 route de Clères, 76690 Le Bocasse, France"
   },
-  "draft": true
+  "administrativeRegionLevel1": {
+    "name": "Normandy",
+    "wikidataId": "Q333"
+  },
+  "draft": false,
+  "geo": {
+    "lat": 49.6008167,
+    "lng": 1.0792698
+  },
+  "timezone": "Europe/Paris",
+  "website": "https://parcdubocasse.fr/",
+  "sources": [
+    {
+      "name": "Parc du Bocasse — Official website",
+      "url": "https://parcdubocasse.fr/en/home/",
+      "description": "Official current identity, 2026 season opening, address, and website."
+    },
+    {
+      "name": "Parc du Bocasse — 2026 calendar",
+      "url": "https://parcdubocasse.fr/infos-pratiques/calendrier-et-horaires/",
+      "description": "Official seasonal operating calendar."
+    },
+    {
+      "name": "Parc du Bocasse — Terms and conditions",
+      "url": "https://parcdubocasse.fr/wp-content/uploads/2026/01/cgv.pdf",
+      "description": "Official terms identifying the operating company as SAS Parc du Bocasse."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parc du Bocasse",
+      "url": "https://www.openstreetmap.org/relation/15740775",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Normandie"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Seine-Maritime"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Rouen"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Le Bocasse"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "parc-du-bocasse",
+      "sources": [
+        {
+          "name": "Parc du Bocasse — Conditions générales de vente",
+          "url": "https://www.parcdubocasse.fr/cgv.pdf",
+          "description": "Official terms identify SAS Parc du Bocasse as the entity organizing and selling all Parc du Bocasse services."
+        }
+      ]
+    }
+  ]
 }

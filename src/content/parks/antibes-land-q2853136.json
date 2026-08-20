@@ -3,7 +3,7 @@
   "slug": "antibes-land",
   "wikidataId": "Q2853136",
   "name": "Antibes Land",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "301 route de Biot",
     "postalCode": "06600",
@@ -15,13 +15,71 @@
     "name": "Provence-Alpes-Côte d’Azur",
     "wikidataId": "Q15104"
   },
+  "geo": {
+    "lat": 43.6127672,
+    "lng": 7.1212919
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Provence-Alpes-Côte d’Azur"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Alpes-Maritimes"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Grasse"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Antibes"
+    }
+  ],
   "draft": false,
   "website": "https://www.antibesland.fr/",
+  "operation": [
+    {
+      "organizationId": "antibes-land",
+      "sources": [
+        {
+          "name": "Recherche d'entreprises API — Antibes Land",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=382853331",
+          "description": "Official government API identifies SARL Antibes Land as the active amusement-park operator."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Antibes Land — Practical information",
       "url": "https://www.antibesland.fr/infos-pratiques/",
-      "description": "Official current address and website."
+      "description": "Official current address, 2026 operating season, and website."
+    },
+    {
+      "name": "OpenStreetMap — Antibes Land Park way 306826517",
+      "url": "https://www.openstreetmap.org/way/306826517",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    },
+    {
+      "name": "Cour de cassation — Antibes Land decision",
+      "url": "https://www.courdecassation.fr/decision/export/5fca873fa537657847250981/1",
+      "description": "Court decision identifying Antibes Land as operating its amusement park since 1981."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1981",
+      "kind": "publicOpening",
+      "description": "The park began operating in 1981."
+    }
+  ],
+  "imageIds": ["b3c85cfc-e86a-40bf-9b74-128c4dbad861"],
+  "primaryImageId": "b3c85cfc-e86a-40bf-9b74-128c4dbad861"
 }

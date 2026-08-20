@@ -3,7 +3,7 @@
   "slug": "parc-du-bournat",
   "wikidataId": "Q3558985",
   "name": "Parc du Bournat",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "191 allée Paul-Jean Souriau",
     "postalCode": "24260",
@@ -16,12 +16,78 @@
     "wikidataId": "Q18678082"
   },
   "draft": false,
+  "geo": {
+    "lat": 44.9121754,
+    "lng": 0.9328791
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.parclebournat.fr/",
   "sources": [
     {
       "name": "Parc du Bournat — Practical information",
       "url": "https://www.parclebournat.fr/fr/infos-pratiques/",
       "description": "Official current identity, address, and website."
+    },
+    {
+      "name": "Parc du Bournat — 2026 calendar",
+      "url": "https://www.parclebournat.fr/wp-content/uploads/2025/10/calendrier-2026-parc-du-bournat.pdf",
+      "description": "Official 4 April–27 September 2026 seasonal calendar."
+    },
+    {
+      "name": "Parc du Bournat — Fête du Muguet",
+      "url": "https://www.parclebournat.fr/evenements/fete-du-muguet/",
+      "description": "Official page describing Parc Le Bournat as operating since 1992."
+    },
+    {
+      "name": "Parc du Bournat — 2024 brochure",
+      "url": "https://www.parclebournat.fr/wp-content/uploads/2024/03/bournat-brochure-2024-bd.pdf",
+      "description": "Official brochure describing the park's eight-hectare site."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parc Le Bournat",
+      "url": "https://www.openstreetmap.org/way/223436298",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Nouvelle-Aquitaine"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Dordogne"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Sarlat-la-Canéda"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Le Bugue"
+    }
+  ],
+  "areaHectares": 8,
+  "operation": [
+    {
+      "organizationId": "la-ferme-du-bournat",
+      "sources": [
+        {
+          "name": "Parc du Bournat — Sustainable development plan",
+          "url": "https://www.parclebournat.fr/wp-content/uploads/2017/04/plan_de_developpement_durable_le_bournat.pdf",
+          "description": "Official park document states that SA La Ferme du Bournat manages Parc du Bournat."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1992",
+      "kind": "publicOpening"
     }
   ]
 }

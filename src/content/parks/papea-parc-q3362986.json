@@ -15,13 +15,42 @@
     "name": "Pays de la Loire",
     "wikidataId": "Q16994"
   },
+  "geo": {
+    "lat": 48.0034171,
+    "lng": 0.2592087
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Pays de la Loire" },
+    { "adminLevel": 6, "name": "Sarthe" },
+    { "adminLevel": 7, "name": "Le Mans" },
+    { "adminLevel": 8, "name": "Yvré-l’Évêque" }
+  ],
   "draft": false,
   "website": "https://www.papeaparc.fr/",
+  "operation": [
+    {
+      "organizationId": "plein-air",
+      "sources": [
+        {
+          "name": "Papéa Parc — 2024 booking form",
+          "url": "https://www.papeaparc.fr/wp-content/uploads/2023/03/Bon-de-commande-2024-Anniversaire-1.pdf",
+          "description": "Official Papéa Parc document identifies S.A.R.L. PLEIN AIR as the operating legal entity."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Papéa Parc — 2026 reopening",
       "url": "https://www.papeaparc.fr/reouverture-le-4-avril-2026/",
       "description": "Official current name and seasonal reopening information."
+    },
+    {
+      "name": "OpenStreetMap — Papéa Parc way 169957710",
+      "url": "https://www.openstreetmap.org/way/169957710",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
     }
   ]
 }

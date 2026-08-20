@@ -3,7 +3,7 @@
   "slug": "walygator-sud-ouest",
   "wikidataId": "Q2677029",
   "name": "Walygator Sud-Ouest",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "Château de Caudouin",
     "postalCode": "47310",
@@ -16,15 +16,91 @@
     "wikidataId": "Q18678082"
   },
   "draft": false,
+  "geo": {
+    "lat": 44.1867264,
+    "lng": 0.5736981
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.walygatorparc.com/sudouest/",
   "sources": [
     {
       "name": "Walygator Sud-Ouest — Terms of sale",
       "url": "https://www.walygatorparc.com/sudouest/conditions-generales-de-vente/",
       "description": "Official current identity, legal operator, and address."
+    },
+    {
+      "name": "Walygator Sud-Ouest — 2026 calendar",
+      "url": "https://www.walygatorparc.com/sudouest/calendrier-douverture/",
+      "description": "Official seasonal opening calendar."
+    },
+    {
+      "name": "Aspro Parks — Family attraction parks",
+      "url": "https://www.asproparks.com/en/our-parks/family-attraction-parks/",
+      "description": "Official Aspro Parks portfolio listing Walygator Sud Ouest in Agen."
+    },
+    {
+      "name": "DREAL Nouvelle-Aquitaine — Walygator Sud-Ouest project",
+      "url": "https://www.nouvelle-aquitaine.developpement-durable.gouv.fr/IMG/pdf/p_2021_10882_f.pdf",
+      "description": "Government filing describing the park as created in 1992."
+    },
+    {
+      "name": "OpenStreetMap contributors — Walygator Sud-Ouest",
+      "url": "https://www.openstreetmap.org/way/248057124",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Nouvelle-Aquitaine"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Lot-et-Garonne"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Agen"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Roquefort"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "aspro-parks",
+      "notes": "Group-level owner; the exact French asset-owning company was not established.",
+      "sources": [
+        {
+          "name": "Aspro Parks — Family attraction parks",
+          "url": "https://www.asproparks.com/en/our-parks/family-attraction-parks/",
+          "description": "Official group portfolio includes Walygator Sud Ouest."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "parc-agen",
+      "sources": [
+        {
+          "name": "Walygator Sud-Ouest — Conditions générales de vente",
+          "url": "https://www.walygatorparc.com/sudouest/conditions-generales-de-vente/",
+          "description": "Official sales conditions identify Parc Agen SAS as the company operating Walygator Sud-Ouest."
+        }
+      ]
     }
   ],
   "history": [
+    {
+      "date": "1992",
+      "kind": "publicOpening"
+    },
     {
       "date": "2021",
       "kind": "renameOrRebrand",

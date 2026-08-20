@@ -5,20 +5,62 @@
   "name": "Puy du Fou",
   "status": "seasonal",
   "address": {
+    "streetAddress": "CS 70025",
+    "postalCode": "85590",
     "locality": "Les Epesses",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "full": "Puy du Fou, CS 70025, 85590 Les Epesses, France"
   },
+  "geo": {
+    "lat": 46.8888329,
+    "lng": -0.9304404
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Pays de la Loire" },
+    { "adminLevel": 6, "name": "Vendée" },
+    { "adminLevel": 7, "name": "La Roche-sur-Yon" },
+    { "adminLevel": 8, "name": "Les Épesses" }
+  ],
   "administrativeRegionLevel1": {
     "name": "Pays de la Loire",
     "wikidataId": "Q16994"
   },
   "draft": false,
   "website": "https://www.puydufou.com/france/en/",
+  "operation": [
+    {
+      "organizationId": "puy-du-fou-france",
+      "sources": [
+        {
+          "name": "Puy du Fou France — Conditions générales de prestation",
+          "url": "https://www.puydufou.com/france/fr/conditions-generales-de-prestation",
+          "description": "Official conditions identify SAS PUY DU FOU FRANCE as seller for the park's ordinary services."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Puy du Fou — History",
       "url": "https://www.puydufou.com/france/en/histoire-du-puy-du-fou?language_content_entity=en",
       "description": "Official history identifying the Grand Parc opening in 1989."
+    },
+    {
+      "name": "OpenStreetMap — Le Grand Parc du Puy du Fou way 156944924",
+      "url": "https://www.openstreetmap.org/way/156944924",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    },
+    {
+      "name": "Puy du Fou — 2026 opening dates",
+      "url": "https://w3.puydufou.com/faq-mon-compte/horaires-et-dates-douverture-du-puy-du-fou-",
+      "description": "Official seasonal operating calendar."
+    },
+    {
+      "name": "Puy du Fou — Directions",
+      "url": "https://w3.puydufou.com/faq-mon-compte/comment-venir-au-puy-du-fou-",
+      "description": "Official visitor location at Les Epesses, Vendée."
     }
   ],
   "history": [
@@ -28,8 +70,6 @@
       "description": "The Grand Parc opened to the public."
     }
   ],
-  "imageIds": [
-    "a49a25d3-9b98-4b57-8923-0861c9092eae"
-  ],
+  "imageIds": ["a49a25d3-9b98-4b57-8923-0861c9092eae"],
   "primaryImageId": "a49a25d3-9b98-4b57-8923-0861c9092eae"
 }

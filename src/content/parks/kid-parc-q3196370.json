@@ -3,7 +3,7 @@
   "slug": "kid-parc",
   "wikidataId": "Q3196370",
   "name": "Kid Parc",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "131 route des Lacs",
     "postalCode": "33470",
@@ -11,13 +11,66 @@
     "countryCode": "FR",
     "full": "131 route des Lacs, 33470 Gujan-Mestras, France"
   },
+  "administrativeRegionLevel1": {
+    "name": "Nouvelle-Aquitaine",
+    "wikidataId": "Q18678082"
+  },
+  "geo": {
+    "lat": 44.621158,
+    "lng": -1.106225
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Nouvelle-Aquitaine"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Gironde"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Arcachon"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Gujan-Mestras"
+    }
+  ],
   "draft": false,
   "website": "https://www.kidparc.com/",
+  "operation": [
+    {
+      "organizationId": "kid-parc-aquitaine",
+      "sources": [
+        {
+          "name": "Kid Parc — Mentions légales",
+          "url": "https://www.kidparc.com/mentions-legales/",
+          "description": "Official legal notice identifies SAS Kid Parc Aquitaine at the Gujan-Mestras park address."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Kid Parc — Directions",
       "url": "https://www.kidparc.com/venir-parc-attractions-bordeaux/",
       "description": "Official current address and website."
+    },
+    {
+      "name": "Kid Parc — 2026 season pass",
+      "url": "https://www.kidparc.com/produit/pass-saison-2026-pour-1-personne-validite-31-10-2026/",
+      "description": "Official 2026 seasonal-operation confirmation."
+    },
+    {
+      "name": "OpenStreetMap — 131 route des Lacs",
+      "url": "https://www.openstreetmap.org/node/11037530506",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
     }
   ]
 }

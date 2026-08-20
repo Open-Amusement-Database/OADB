@@ -9,15 +9,70 @@
     "countryCode": "FR"
   },
   "administrativeRegionLevel1": {
-    "name": "Provence-Côte d'Azur-Corse",
-    "wikidataId": "Q124954445"
+    "name": "Provence-Alpes-Côte d’Azur",
+    "wikidataId": "Q15104"
   },
   "draft": false,
+  "geo": {
+    "lat": 43.71222,
+    "lng": 7.20778
+  },
+  "timezone": "Europe/Paris",
   "sources": [
     {
       "name": "Wikidata — Q3576402",
       "url": "https://www.wikidata.org/wiki/Q3576402",
       "description": "Secondary structured-data reference supporting the historical identity and defunct status."
+    },
+    {
+      "name": "Le Monde — Des parcs de loisirs à l'aventure",
+      "url": "https://www.lemonde.fr/archives/article/1989/07/27/l-enquete-une-nouvelle-industrie-touristique-des-parcs-de-loisirs-a-l-aventure_4141650_1819218.html",
+      "description": "Contemporary reporting documenting the July 1987 opening near Nice and the 24-hectare site."
+    },
+    {
+      "name": "Zygofolis — Waymarking historical record",
+      "url": "https://www.waymarking.com/waymarks/wm11YJT_Zygofolis_Nice_France",
+      "description": "Secondary historical record documenting the 1991 Zygo Parc rebrand and final closure."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Provence-Alpes-Côte d’Azur"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Alpes-Maritimes"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Nice"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Nice"
+    }
+  ],
+  "areaHectares": 24,
+  "history": [
+    {
+      "date": "1987-07",
+      "kind": "publicOpening"
+    },
+    {
+      "date": "1991",
+      "kind": "renameOrRebrand",
+      "previousName": "Zygofolis",
+      "newName": "Zygo Parc"
+    },
+    {
+      "date": "1991",
+      "kind": "closure",
+      "description": "Zygo Parc closed permanently after the 1991 season."
     }
   ]
 }

@@ -3,7 +3,7 @@
   "slug": "nigloland",
   "wikidataId": "Q3341433",
   "name": "Nigloland",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "Rue de la Vallée du Landion",
     "postalCode": "10200",
@@ -15,17 +15,46 @@
     "name": "Grand Est",
     "wikidataId": "Q18677983"
   },
+  "geo": { "lat": 48.2614779, "lng": 4.6129127 },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Grand Est" },
+    { "adminLevel": 6, "name": "Aube" },
+    { "adminLevel": 7, "name": "Bar-sur-Aube" },
+    { "adminLevel": 8, "name": "Dolancourt" }
+  ],
   "draft": false,
   "website": "https://www.nigloland.fr/",
+  "operation": [
+    {
+      "organizationId": "gelis-freres",
+      "sources": [
+        {
+          "name": "Nigloland — Privacy charter",
+          "url": "https://www.nigloland.fr/charte-protection-donnees-personnelles",
+          "description": "Official privacy charter identifies GELIS FRERES as operator of the Nigloland services."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Nigloland — Legal notice",
       "url": "https://www.nigloland.fr/mentions-legales",
       "description": "Official current website and address."
+    },
+    {
+      "name": "Nigloland — 2026 tickets",
+      "url": "https://www.nigloland.fr/toutes-nos-offres",
+      "description": "Official 2026 operating dates through November 11."
+    },
+    {
+      "name": "OpenStreetMap — Nigloland way 114118237",
+      "url": "https://www.openstreetmap.org/way/114118237",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
     }
   ],
-  "imageIds": [
-    "124feb43-dbe4-4e05-8454-60bafe327019"
-  ],
+  "imageIds": ["124feb43-dbe4-4e05-8454-60bafe327019"],
   "primaryImageId": "124feb43-dbe4-4e05-8454-60bafe327019"
 }

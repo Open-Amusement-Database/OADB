@@ -5,9 +5,24 @@
   "name": "Les Poussins, Parc de la Citadelle",
   "status": "defunct",
   "address": {
+    "streetAddress": "1 avenue Mathias Delobel, Citadelle de Lille",
+    "postalCode": "59000",
     "locality": "Lille",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "full": "1 avenue Mathias Delobel, Citadelle de Lille, 59000 Lille, France"
   },
+  "geo": {
+    "lat": 50.6391,
+    "lng": 3.04864
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Hauts-de-France" },
+    { "adminLevel": 6, "name": "Nord" },
+    { "adminLevel": 7, "name": "Lille" },
+    { "adminLevel": 8, "name": "Lille" }
+  ],
   "administrativeRegionLevel1": {
     "name": "Hauts-de-France",
     "wikidataId": "Q18677767"
@@ -17,7 +32,39 @@
     {
       "name": "Wikidata — Q3234867",
       "url": "https://www.wikidata.org/wiki/Q3234867",
-      "description": "Secondary structured-data reference supporting the historical identity and defunct status."
+      "description": "CC0 structured-data reference supporting the historical identity, defunct status, and mapped location."
+    },
+    {
+      "name": "Lille archives — Les Poussins 25th anniversary",
+      "url": "https://archives.lille.fr/media/ed79925e-5d3b-46ae-b8c9-6eb0890c13f1.pdf",
+      "description": "Municipal archive confirming the 1986 establishment and Citadelle address."
+    },
+    {
+      "name": "OpenStreetMap — Les Poussins historic location",
+      "url": "https://www.openstreetmap.org/?mlat=50.6391&mlon=3.04864#map=18/50.6391/3.04864",
+      "description": "Administrative hierarchy for the mapped historic location from OpenStreetMap, licensed under ODbL."
+    },
+    {
+      "name": "France 3 Hauts-de-France — Parc des Poussins closure",
+      "url": "https://www.youtube.com/watch?v=RcQwj1fnWB8",
+      "description": "France 3's 5 November 2017 report confirms the closure of Lille's Parc des Poussins."
+    },
+    {
+      "name": "Lille Tourism — Parc des Poussins",
+      "url": "https://www.lilletourism.com/sortir/bonnes-adresses/divertissement/parc-des-poussins-lille-fr-4431409/",
+      "description": "Official tourism listing records the former park's Citadelle address."
+    }
+  ],
+  "history": [
+    {
+      "date": "1986",
+      "kind": "publicOpening",
+      "description": "Established at the entrance to Lille's Citadelle park."
+    },
+    {
+      "date": "2017-11-05",
+      "kind": "closure",
+      "description": "Closed after 31 years; Cita-Parc was announced as its replacement."
     }
   ]
 }

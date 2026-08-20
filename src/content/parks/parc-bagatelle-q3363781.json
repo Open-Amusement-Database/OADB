@@ -15,13 +15,66 @@
     "name": "Hauts-de-France",
     "wikidataId": "Q18677767"
   },
+  "geo": {
+    "lat": 50.4295196,
+    "lng": 1.6015306
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Hauts-de-France" },
+    { "adminLevel": 6, "name": "Pas-de-Calais" },
+    { "adminLevel": 7, "name": "Montreuil-sur-Mer" },
+    { "adminLevel": 8, "name": "Merlimont" }
+  ],
   "draft": false,
   "website": "https://www.parcbagatelle.com/",
+  "ownership": [
+    {
+      "organizationId": "bagatelle",
+      "sources": [
+        {
+          "name": "Parc Bagatelle — Conditions générales de vente",
+          "url": "https://www.parcbagatelle.com/cgv",
+          "description": "Official terms identify BAGATELLE SAS as owner of Parc de Bagatelle."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "bagatelle",
+      "sources": [
+        {
+          "name": "Parc Bagatelle — Conditions générales de vente",
+          "url": "https://www.parcbagatelle.com/cgv",
+          "description": "Official terms identify BAGATELLE SAS as operator of Parc de Bagatelle."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Parc Bagatelle — Official park website",
       "url": "https://www.parcbagatelle.com/",
       "description": "Current official park identity and seasonal visitor information."
+    },
+    {
+      "name": "Parc Bagatelle — 70th anniversary",
+      "url": "https://www.parcbagatelle.com/news-detail/70-ans-mais-pas-pres-de-grandir",
+      "description": "Official confirmation of 1955 founding."
+    },
+    {
+      "name": "Parc Bagatelle — Contact",
+      "url": "https://www.parcbagatelle.com/contact",
+      "description": "Official visitor contact page confirms the RD 940, 62155 Merlimont address used for the administrative hierarchy."
+    },
+    {
+      "name": "OpenStreetMap — Parc Bagatelle way 41840415",
+      "url": "https://www.openstreetmap.org/way/41840415",
+      "description": "Coordinates from OpenStreetMap, licensed under ODbL. The mapped centroid resolves to Berck while the official visitor address is in Merlimont."
     }
-  ]
+  ],
+  "areaHectares": 24,
+  "history": [{ "date": "1955", "kind": "publicOpening" }]
 }

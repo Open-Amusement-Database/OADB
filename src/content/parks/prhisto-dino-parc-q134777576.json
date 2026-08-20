@@ -3,7 +3,7 @@
   "slug": "prehisto-dino-parc",
   "wikidataId": "Q134777576",
   "name": "Préhisto Dino Parc",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "Route de Rocamadour",
     "postalCode": "46200",
@@ -11,17 +11,51 @@
     "countryCode": "FR",
     "full": "Route de Rocamadour, 46200 Lacave, France"
   },
+  "geo": {
+    "lat": 44.830635,
+    "lng": 1.5668666
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Occitanie" },
+    { "adminLevel": 6, "name": "Lot" },
+    { "adminLevel": 7, "name": "Gourdon" },
+    { "adminLevel": 8, "name": "Lacave" }
+  ],
   "administrativeRegionLevel1": {
     "name": "Occitania",
     "wikidataId": "Q18678265"
   },
   "draft": false,
   "website": "https://prehistodino.com/",
+  "operation": [
+    {
+      "organizationId": "prehistologia-parc-prehistorique",
+      "sources": [
+        {
+          "name": "Préhisto Dino Parc — Mentions légales",
+          "url": "https://prehistodino.com/mentions-legales/",
+          "description": "Official legal notice identifies the park's Préhisto Dino Parc company, the trade name of PREHISTOLOGIA - PARC PREHISTORIQUE."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Préhisto Dino Parc — Contact",
       "url": "https://prehistodino.com/contact/",
       "description": "Official current address and website."
+    },
+    {
+      "name": "Préhisto Dino Parc — 2026 hours",
+      "url": "https://prehistodino.com/tarifs-et-horaires/",
+      "description": "Official 2026 seasonal opening calendar."
+    },
+    {
+      "name": "OpenStreetMap — Préhisto Dino Parc way 175909991",
+      "url": "https://www.openstreetmap.org/way/175909991",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
     }
   ]
 }

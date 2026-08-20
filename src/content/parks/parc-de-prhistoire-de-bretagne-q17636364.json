@@ -3,7 +3,7 @@
   "slug": "parc-de-prehistoire-de-bretagne",
   "wikidataId": "Q17636364",
   "name": "Parc de Préhistoire de Bretagne",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "La Croix Neuve",
     "postalCode": "56220",
@@ -12,12 +12,72 @@
     "full": "La Croix Neuve, 56220 Malansac, France"
   },
   "draft": false,
+  "administrativeRegionLevel1": {
+    "name": "Brittany",
+    "wikidataId": "Q12130"
+  },
+  "geo": {
+    "lat": 47.7005926,
+    "lng": -2.3153537
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.prehistoire.com/",
   "sources": [
     {
       "name": "Parc de Préhistoire de Bretagne — Practical information",
       "url": "https://www.prehistoire.com/infos-pratiques",
       "description": "Official current identity and address."
+    },
+    {
+      "name": "Parc de Préhistoire de Bretagne — History",
+      "url": "https://www.prehistoire.com/histoire-du-parc",
+      "description": "Official history documenting the 30 July 1988 public opening and park development."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parc de Préhistoire de Bretagne",
+      "url": "https://www.openstreetmap.org/way/810332284",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Bretagne"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Morbihan"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Vannes"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Malansac"
+    }
+  ],
+  "areaHectares": 25,
+  "operation": [
+    {
+      "organizationId": "sas-parc-de-prehistoire-de-bretagne",
+      "sources": [
+        {
+          "name": "Parc de Préhistoire de Bretagne — Mentions légales",
+          "url": "https://www.prehistoire.com/mentions-legales",
+          "description": "Official legal notice identifies SAS Parc de Préhistoire de Bretagne as the park's operating legal entity."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1988-07-30",
+      "kind": "publicOpening"
     }
   ]
 }

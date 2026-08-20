@@ -17,6 +17,10 @@
     "lng": 0.6709143
   },
   "timezone": "Europe/Paris",
+  "administrativeRegionLevel1": {
+    "name": "Centre-Val de Loire",
+    "wikidataId": "Q12594"
+  },
   "website": "https://www.familypark37.com/",
   "administrativeHierarchy": [
     {
@@ -55,7 +59,75 @@
       "name": "OpenStreetMap — Family Park",
       "url": "https://www.openstreetmap.org/way/993533759",
       "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    },
+    {
+      "name": "Touraine Vallée de l’Indre council minutes — 6 May 2021",
+      "url": "https://tourainevalleedelindre.fr/wp-content/uploads/2025/10/PV-2021-05-06.pdf",
+      "description": "Public-authority record documenting the delayed 2020 opening on Family Park's new site and its 2020 attendance."
+    },
+    {
+      "name": "Sud Val de Loire — 2026 holiday guide",
+      "url": "https://www.sudvaldeloire.fr/app/uploads/sudvaldeloire/2026/02/Guide-Vacances-2026.pdf",
+      "description": "Regional tourism guide reporting Family Park's six-hectare site at Sorigny."
+    },
+    {
+      "name": "Wikidata — Centre-Val de Loire",
+      "url": "https://www.wikidata.org/wiki/Q12594",
+      "description": "CC0 record for the French first-level administrative region."
     }
   ],
-  "history": []
+  "areaHectares": 6,
+  "annualAttendance": [
+    {
+      "year": 2019,
+      "visitors": 100000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Touraine Vallée de l’Indre council minutes — 6 May 2021",
+          "url": "https://tourainevalleedelindre.fr/wp-content/uploads/2025/10/PV-2021-05-06.pdf",
+          "description": "Public-authority record reporting 100,000 visitors in 2019."
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "visitors": 49000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Touraine Vallée de l’Indre council minutes — 6 May 2021",
+          "url": "https://tourainevalleedelindre.fr/wp-content/uploads/2025/10/PV-2021-05-06.pdf",
+          "description": "Public-authority record reporting 49,000 visitors during the delayed first season at the new site."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "park-family",
+      "sources": [
+        {
+          "name": "Family Park — Legal notices",
+          "url": "https://www.familypark37.com/mentions-legales/",
+          "description": "Official park legal notice identifies SARL Park Family as the Family Park operator."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2020",
+      "kind": "relocation",
+      "newAddress": {
+        "streetAddress": "Le Petit Nétilly",
+        "postalCode": "37250",
+        "locality": "Sorigny",
+        "region": "Centre-Val de Loire",
+        "countryCode": "FR",
+        "full": "Le Petit Nétilly, 37250 Sorigny, France"
+      },
+      "description": "Family Park opened its first season at the new Sorigny site after relocating from Saint-Martin-le-Beau."
+    }
+  ]
 }

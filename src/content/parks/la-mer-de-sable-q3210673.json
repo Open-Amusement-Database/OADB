@@ -16,6 +16,11 @@
     "wikidataId": "Q18677767"
   },
   "draft": false,
+  "geo": {
+    "lat": 49.1444591,
+    "lng": 2.6769539
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.merdesable.fr/",
   "sources": [
     {
@@ -27,12 +32,87 @@
       "name": "La Mer de Sable — 2023 press kit",
       "url": "https://www.merdesable.fr/fileadmin/user_upload/la_mer_de_sable/Espace_Presse/LA_MER_DE_SABLE_-DOSSIER_DE_PRESSE_SAISON_2023.pdf",
       "description": "Official park history, including its 1963 opening."
+    },
+    {
+      "name": "La Mer de Sable — Legal notice",
+      "url": "https://www.merdesable.fr/mentions-legales",
+      "description": "Official operator legal notice confirming the park's Looping group relationship."
+    },
+    {
+      "name": "OpenStreetMap contributors — La Mer de Sable",
+      "url": "https://www.openstreetmap.org/way/57773929",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Hauts-de-France"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Oise"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Senlis"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Ermenonville"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "les-centres-attractifs-jean-richard",
+      "notes": "Direct legal owner; the group-level Looping ownership entry is retained separately.",
+      "sources": [
+        {
+          "name": "La Mer de Sable — Conditions générales de vente",
+          "url": "https://www.merdesable.fr/cgv",
+          "description": "Official sales terms state that La Mer de Sable is held by Les Centres Attractifs Jean Richard SAS."
+        }
+      ]
+    },
+    {
+      "organizationId": "looping-experiences",
+      "effectiveFrom": "2015",
+      "notes": "Group-level owner; the precise French asset-owning entity was not established.",
+      "sources": [
+        {
+          "name": "La Mer de Sable — 2023 press kit",
+          "url": "https://www.merdesable.fr/fileadmin/user_upload/la_mer_de_sable/Espace_Presse/LA_MER_DE_SABLE_-DOSSIER_DE_PRESSE_SAISON_2023.pdf",
+          "description": "Official park press kit documents its 2015 integration into Looping."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "les-centres-attractifs-jean-richard",
+      "sources": [
+        {
+          "name": "La Mer de Sable — Conditions générales de vente",
+          "url": "https://www.merdesable.fr/cgv",
+          "description": "Official sales terms state that Les Centres Attractifs Jean Richard SAS sells and operates La Mer de Sable."
+        }
+      ]
     }
   ],
   "history": [
     {
       "date": "1963",
       "kind": "publicOpening"
+    },
+    {
+      "date": "2015",
+      "kind": "ownershipChange",
+      "newOwnerOrganizationIds": ["looping-experiences"],
+      "description": "La Mer de Sable joined the Looping group."
     }
   ]
 }

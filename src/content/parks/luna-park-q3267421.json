@@ -8,6 +8,18 @@
     "locality": "17th arrondissement of Paris",
     "countryCode": "FR"
   },
+  "geo": {
+    "lat": 48.8795,
+    "lng": 2.28344
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Île-de-France" },
+    { "adminLevel": 6, "name": "Paris" },
+    { "adminLevel": 8, "name": "Paris" },
+    { "adminLevel": 9, "name": "Paris 17e Arrondissement" }
+  ],
   "administrativeRegionLevel1": {
     "name": "Île-de-France",
     "wikidataId": "Q13917"
@@ -17,7 +29,34 @@
     {
       "name": "Wikidata — Q3267421",
       "url": "https://www.wikidata.org/wiki/Q3267421",
-      "description": "Secondary structured-data reference supporting the historical identity and defunct status."
+      "description": "CC0 structured-data reference supporting the historical identity, defunct status, and mapped location."
+    },
+    {
+      "name": "Ville de Paris — vanished places",
+      "url": "https://www.paris.fr/pages/ces-lieux-disparus-qui-font-aussi-l-histoire-de-paris-17263",
+      "description": "Municipal history confirming the May 29, 1909 public opening near Porte Maillot and later 1948 destruction."
+    },
+    {
+      "name": "OpenStreetMap — historic Luna Park location",
+      "url": "https://www.openstreetmap.org/?mlat=48.8795&mlon=2.28344#map=18/48.8795/2.28344",
+      "description": "Administrative hierarchy for the mapped historic location from OpenStreetMap, licensed under ODbL."
+    },
+    {
+      "name": "Billboard — Paris Luna Funspot Will Soon Be Razed",
+      "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/40s/1946/BB-1946-12-21.pdf",
+      "description": "Contemporary trade report states that Luna Park had closed its gates in December 1946 and would be razed."
+    }
+  ],
+  "history": [
+    {
+      "date": "1909-05-29",
+      "kind": "publicOpening",
+      "description": "Opened near Porte Maillot, on the current Palais des Congrès site."
+    },
+    {
+      "date": "1946",
+      "kind": "closure",
+      "description": "Closed following expropriation; the site was demolished in 1948."
     }
   ]
 }

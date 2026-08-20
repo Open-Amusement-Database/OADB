@@ -16,12 +16,90 @@
     "wikidataId": "Q18677767"
   },
   "draft": false,
+  "geo": {
+    "lat": 49.4223502,
+    "lng": 1.9830817
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.parcsaintpaul.fr/",
   "sources": [
     {
       "name": "Parc Saint-Paul — Legal notice",
       "url": "https://www.parcsaintpaul.fr/mentions-legales/",
       "description": "Official park website and address."
+    },
+    {
+      "name": "Looping Experiences — Parc Saint-Paul acquisition",
+      "url": "https://www.looping-experiences.com/en/news-detail/looping-group-acquires-parc-saint-paul-expanding-its-network-in-france",
+      "description": "Official acquisition announcement dated 28 April 2025."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parc Saint-Paul",
+      "url": "https://www.openstreetmap.org/way/113811085",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    },
+    {
+      "name": "Parc Saint-Paul — Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Parc_Saint-Paul",
+      "description": "Secondary history source documenting the 1979 Haras Loisirs public opening and the 1983 rebrand with the arrival of mechanical attractions."
     }
-  ]
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Hauts-de-France"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Oise"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Beauvais"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Saint-Paul"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "looping-experiences",
+      "effectiveFrom": "2025-04-28",
+      "notes": "Group-level owner; the precise French asset-owning entity was not established.",
+      "sources": [
+        {
+          "name": "Looping Experiences — Parc Saint-Paul acquisition",
+          "url": "https://www.looping-experiences.com/en/news-detail/looping-group-acquires-parc-saint-paul-expanding-its-network-in-france",
+          "description": "Official acquisition announcement."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1979",
+      "kind": "publicOpening",
+      "description": "Opened to the public as Haras Loisirs, a leisure venue."
+    },
+    {
+      "date": "1983",
+      "kind": "renameOrRebrand",
+      "previousName": "Haras Loisirs",
+      "newName": "Haras Loisirs, le parc de St-Paul",
+      "description": "André Campion took over the site and introduced its first mechanical attractions."
+    },
+    {
+      "date": "2025-04-28",
+      "kind": "ownershipChange",
+      "newOwnerOrganizationIds": ["looping-experiences"],
+      "description": "Looping acquired Parc Saint-Paul."
+    }
+  ],
+  "imageIds": ["4758c13c-f81c-4ed0-a303-5037c79a0608"],
+  "primaryImageId": "4758c13c-f81c-4ed0-a303-5037c79a0608"
 }

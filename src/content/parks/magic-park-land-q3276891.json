@@ -3,7 +3,7 @@
   "slug": "magic-park-land",
   "wikidataId": "Q3276891",
   "name": "Magic Park Land",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "Route départementale 9",
     "postalCode": "13820",
@@ -11,13 +11,57 @@
     "countryCode": "FR",
     "full": "Route départementale 9, 13820 Ensuès-la-Redonne, France"
   },
+  "administrativeRegionLevel1": { "name": "Provence-Alpes-Côte d’Azur", "wikidataId": "Q15104" },
+  "geo": { "lat": 43.3654282, "lng": 5.1879052 },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Provence-Alpes-Côte d’Azur" },
+    { "adminLevel": 6, "name": "Bouches-du-Rhône" },
+    { "adminLevel": 7, "name": "Istres" },
+    { "adminLevel": 8, "name": "Ensuès-la-Redonne" }
+  ],
   "draft": false,
   "website": "https://magic-park-land.com/",
+  "ownership": [
+    {
+      "organizationId": "societe-delaguila",
+      "sources": [
+        {
+          "name": "Magic Park Land — Mentions légales",
+          "url": "https://magic-park-land.com/Mentions_legales.pdf",
+          "description": "Official legal notice identifies Magicland as the property of Société Delaguila."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "societe-delaguila",
+      "sources": [
+        {
+          "name": "Magic Park Land — Mentions légales",
+          "url": "https://magic-park-land.com/Mentions_legales.pdf",
+          "description": "Official legal notice identifies Magicland's commercial operation as Société Delaguila."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Municipality of Ensuès-la-Redonne — Magic Park Land",
       "url": "https://mairie-ensues.fr/annuaire-global/magic-park-land-parc-attractions/",
       "description": "Municipal listing confirming the park and address."
+    },
+    {
+      "name": "Magic Park Land — 2026 calendar",
+      "url": "https://magic-park-land.com/calendrier.php?valider=OK",
+      "description": "Official 2026 season from March 22 through November 11."
+    },
+    {
+      "name": "OpenStreetMap — Magic Park Land way 605881613",
+      "url": "https://www.openstreetmap.org/way/605881613",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
     }
   ]
 }

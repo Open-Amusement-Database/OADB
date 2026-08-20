@@ -3,14 +3,73 @@
   "slug": "parc-oceanique-cousteau",
   "wikidataId": "Q3364646",
   "name": "Parc océanique Cousteau",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "1st arrondissement of Paris",
-    "countryCode": "FR"
+    "streetAddress": "Place de la Rotonde, Forum des Halles",
+    "postalCode": "75001",
+    "locality": "Paris",
+    "countryCode": "FR",
+    "full": "Place de la Rotonde, Forum des Halles, 75001 Paris, France"
   },
   "administrativeRegionLevel1": {
     "name": "Île-de-France",
     "wikidataId": "Q13917"
   },
-  "draft": true
+  "draft": false,
+  "geo": {
+    "lat": 48.862896,
+    "lng": 2.34343
+  },
+  "timezone": "Europe/Paris",
+  "sources": [
+    {
+      "name": "La Cité de la Mer — Jacques-Yves Cousteau",
+      "url": "https://www.mediathequedelamer.com/jacques-yves-cousteau",
+      "description": "Institutional history confirming that the park opened at Forum des Halles on 30 June 1989 and closed in 1992."
+    },
+    {
+      "name": "Le Monde — Le Parc Cousteau entre deux eaux",
+      "url": "https://www.lemonde.fr/archives/article/1991/04/11/le-lent-demarrage-d-un-centre-de-loisirs-le-parc-cousteau-entre-deux-eaux_4010134_1819218.html",
+      "description": "Contemporary reporting locating the 8,000-square-metre complex at Forum des Halles."
+    },
+    {
+      "name": "Parc océanique Cousteau — Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Parc_oc%C3%A9anique_Cousteau",
+      "description": "Secondary identity source for the historic Place de la Rotonde address and coordinates."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Île-de-France"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Paris"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Paris"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Paris 1er Arrondissement"
+    }
+  ],
+  "areaHectares": 0.8,
+  "history": [
+    {
+      "date": "1989-06-30",
+      "kind": "publicOpening"
+    },
+    {
+      "date": "1992",
+      "kind": "closure",
+      "description": "The Forum des Halles oceanographic park closed permanently after insufficient attendance."
+    }
+  ]
 }

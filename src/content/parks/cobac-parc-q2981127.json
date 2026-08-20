@@ -16,18 +16,71 @@
     "wikidataId": "Q12130"
   },
   "draft": false,
+  "geo": {
+    "lat": 48.438238,
+    "lng": -1.831529
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.cobac-parc.com/",
   "sources": [
     {
       "name": "Cobac Parc — Our history",
       "url": "https://www.cobac-parc.com/explore/notre-histoire",
       "description": "Official park history and current identity."
+    },
+    {
+      "name": "Looping Experiences — Group",
+      "url": "https://www.looping-experiences.com/en/the-group/looping-experiences",
+      "description": "Official group history documenting the 2012 acquisition of Cobac Parc."
+    },
+    {
+      "name": "OpenStreetMap contributors — Cobac Parc",
+      "url": "https://www.openstreetmap.org/way/340311788",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Bretagne"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Ille-et-Vilaine"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Mesnil-Roc'h"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "looping-experiences",
+      "effectiveFrom": "2012",
+      "notes": "Group-level owner; the precise French asset-owning entity was not established.",
+      "sources": [
+        {
+          "name": "Looping Experiences — Group",
+          "url": "https://www.looping-experiences.com/en/the-group/looping-experiences",
+          "description": "Official group history documents the 2012 acquisition."
+        }
+      ]
     }
   ],
   "history": [
     {
       "date": "1975",
       "kind": "publicOpening"
+    },
+    {
+      "date": "2012",
+      "kind": "ownershipChange",
+      "newOwnerOrganizationIds": ["looping-experiences"],
+      "description": "Looping acquired Cobac Parc."
     }
   ]
 }

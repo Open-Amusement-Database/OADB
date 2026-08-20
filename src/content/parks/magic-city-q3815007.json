@@ -12,12 +12,36 @@
     "name": "Île-de-France",
     "wikidataId": "Q13917"
   },
+  "geo": {
+    "lat": 48.86166667,
+    "lng": 2.30416667
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Île-de-France" },
+    { "adminLevel": 6, "name": "Paris" },
+    { "adminLevel": 8, "name": "Paris" },
+    { "adminLevel": 9, "name": "Paris 7e Arrondissement" }
+  ],
   "draft": false,
   "sources": [
     {
       "name": "Wikidata — Q3815007",
       "url": "https://www.wikidata.org/wiki/Q3815007",
-      "description": "Secondary structured-data reference supporting the historical identity and defunct status."
+      "description": "Secondary structured-data reference supporting the historical identity, defunct status, and coordinates."
+    },
+    {
+      "name": "Ville de Paris — Magic City memorial history",
+      "url": "https://www.paris.fr/pages/hommage-au-magic-city-et-ses-bals-travestis-dans-le-7e-33257",
+      "description": "Municipal history distinguishes the attraction park's 1926 closure from the later dance halls, which continued into the 1930s."
+    }
+  ],
+  "history": [
+    {
+      "date": "1926",
+      "kind": "closure",
+      "description": "The attraction park closed during the construction of rue Cognacq-Jay; the remaining dance halls continued to host events before the site was repurposed during the Occupation."
     }
   ]
 }

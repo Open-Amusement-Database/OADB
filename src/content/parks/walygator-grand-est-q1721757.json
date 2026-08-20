@@ -3,7 +3,7 @@
   "slug": "walygator-grand-est",
   "wikidataId": "Q1721757",
   "name": "Walygator Grand Est",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "Voie Romaine",
     "postalCode": "57280",
@@ -16,12 +16,79 @@
     "wikidataId": "Q18677983"
   },
   "draft": false,
+  "geo": {
+    "lat": 49.2280894,
+    "lng": 6.1566831
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.walygatorparc.com/grandest/",
   "sources": [
     {
       "name": "Walygator Grand Est — Legal notice",
       "url": "https://www.walygatorparc.com/grandest/mentions-legales/",
       "description": "Official current identity, website, and address."
+    },
+    {
+      "name": "Walygator Grand Est — 2026 prices",
+      "url": "https://www.walygatorparc.com/grandest/nos-tarifs/",
+      "description": "Official 18 April–1 November 2026 seasonal operating period."
+    },
+    {
+      "name": "Aspro Parks — Family attraction parks",
+      "url": "https://www.asproparks.com/en/our-parks/family-attraction-parks/",
+      "description": "Official Aspro Parks portfolio listing Walygator Grand Est in Maizières-lès-Metz."
+    },
+    {
+      "name": "OpenStreetMap contributors — Walygator Grand Est",
+      "url": "https://www.openstreetmap.org/way/74760997",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Grand Est"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Moselle"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Metz"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Maizières-lès-Metz"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "aspro-parks",
+      "notes": "Group-level owner; the exact French asset-owning company was not established.",
+      "sources": [
+        {
+          "name": "Aspro Parks — Family attraction parks",
+          "url": "https://www.asproparks.com/en/our-parks/family-attraction-parks/",
+          "description": "Official group portfolio includes Walygator Grand Est."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "olipark",
+      "sources": [
+        {
+          "name": "Walygator Grand Est — Conditions générales de vente",
+          "url": "https://www.walygatorparc.com/grandest/conditions-generales-de-vente/",
+          "description": "Official current sales conditions identify Olipark SAS as the seller for Walygator Grand Est."
+        }
+      ]
     }
   ],
   "history": [
@@ -31,5 +98,7 @@
       "previousName": "Walygator Parc",
       "newName": "Walygator Grand Est"
     }
-  ]
+  ],
+  "imageIds": ["b5d44dd9-9871-4f2e-b106-7441d0fba8e7"],
+  "primaryImageId": "b5d44dd9-9871-4f2e-b106-7441d0fba8e7"
 }

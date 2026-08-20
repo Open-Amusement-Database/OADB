@@ -3,7 +3,7 @@
   "slug": "walibi-rhone-alpes",
   "wikidataId": "Q258524",
   "name": "Walibi Rhône-Alpes",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "1380 route de la Corneille",
     "postalCode": "38630",
@@ -16,16 +16,105 @@
     "wikidataId": "Q18338206"
   },
   "draft": false,
+  "geo": {
+    "lat": 45.6218964,
+    "lng": 5.5699253
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.walibi.fr/fr",
   "sources": [
     {
       "name": "Walibi Rhône-Alpes — Directions",
       "url": "https://www.walibi.fr/fr/preparer-ma-visite/comment-venir",
       "description": "Official current address and website."
+    },
+    {
+      "name": "Walibi Rhône-Alpes — 2026 opening dates",
+      "url": "https://www.walibi.fr/fr/conseils/quelles-sont-les-dates-et-horaires-douverture-des-parcs-walibi",
+      "description": "Official 4 April 2026–3 January 2027 seasonal operating period."
+    },
+    {
+      "name": "Walibi Rhône-Alpes — Legal notice",
+      "url": "https://www.walibi.fr/fr/mentions-legales-site-internet",
+      "description": "Official legal notice identifying direct operator Avenir Land SAS."
+    },
+    {
+      "name": "Walibi Rhône-Alpes — Company profile",
+      "url": "https://www.walibi.fr/fr/espace-presse/entreprise",
+      "description": "Official company page stating that Walibi Rhône-Alpes has been part of Compagnie des Alpes since 2006."
+    },
+    {
+      "name": "Walibi Rhône-Alpes — 2024 press kit",
+      "url": "https://www.walibi.fr/content/dam/wra/documents/WALIBI_RHONE_ALPES_2024-PRESSKIT-BD.pdf.coredownload.inline.pdf",
+      "description": "Official press kit documenting the 7 April 1979 Avenir Land public opening."
+    },
+    {
+      "name": "OpenStreetMap contributors — Walibi Rhône-Alpes",
+      "url": "https://www.openstreetmap.org/way/124370801",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
     }
   ],
-  "imageIds": [
-    "007b682f-4266-4fcd-b995-0cf0d2bbe755"
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Auvergne-Rhône-Alpes"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Isère"
+    },
+    {
+      "adminLevel": 7,
+      "name": "La Tour-du-Pin"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Les Avenières Veyrins-Thuellin"
+    }
   ],
+  "ownership": [
+    {
+      "organizationId": "compagnie-des-alpes",
+      "effectiveFrom": "2006",
+      "notes": "Group-level owner; the direct French asset-owning company was not established.",
+      "sources": [
+        {
+          "name": "Walibi Rhône-Alpes — Company profile",
+          "url": "https://www.walibi.fr/fr/espace-presse/entreprise",
+          "description": "Official company page states that the park has been part of Compagnie des Alpes since 2006."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "avenir-land",
+      "sources": [
+        {
+          "name": "Walibi Rhône-Alpes — Privacy information",
+          "url": "https://www.walibi.fr/fr/informations-relatives-a-la-protection-des-donnees-personnelles",
+          "description": "Official legal information identifies Avenir Land as the Compagnie des Alpes affiliate exploiting Walibi Rhône-Alpes."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1979-04-07",
+      "kind": "publicOpening",
+      "description": "Opened as Avenir Land."
+    },
+    {
+      "date": "2006",
+      "kind": "ownershipChange",
+      "newOwnerOrganizationIds": ["compagnie-des-alpes"],
+      "description": "Walibi Rhône-Alpes joined Compagnie des Alpes."
+    }
+  ],
+  "imageIds": ["007b682f-4266-4fcd-b995-0cf0d2bbe755"],
   "primaryImageId": "007b682f-4266-4fcd-b995-0cf0d2bbe755"
 }

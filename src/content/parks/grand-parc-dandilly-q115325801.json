@@ -3,7 +3,7 @@
   "slug": "grand-parc-dandilly",
   "wikidataId": "Q115325801",
   "name": "Grand Parc d'Andilly",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "374 chemin du Grand Parc",
     "postalCode": "74350",
@@ -15,13 +15,68 @@
     "name": "Auvergne-Rhône-Alpes",
     "wikidataId": "Q18338206"
   },
+  "geo": {
+    "lat": 46.0634688,
+    "lng": 6.0697484
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Auvergne-Rhône-Alpes"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Haute-Savoie"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Saint-Julien-en-Genevois"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Andilly"
+    }
+  ],
   "draft": false,
   "website": "https://www.grandparc-andilly.com/",
+  "operation": [
+    {
+      "organizationId": "association-le-petit-pays",
+      "sources": [
+        {
+          "name": "Annuaire des Entreprises — LE PETIT PAYS",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/428237804",
+          "description": "Government association record identifies LE PETIT PAYS as the active amusement-park organization at Andilly."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Grand Parc d’Andilly — Access",
       "url": "https://en.grandparc-andilly.com/access-and-park-map",
       "description": "Official current address and website."
+    },
+    {
+      "name": "Grand Parc d’Andilly — Association history",
+      "url": "https://en.grandparc-andilly.com/the-association",
+      "description": "Official confirmation that the park is open during summer and is part of the Association Le Petit Pays estate."
+    },
+    {
+      "name": "Grand Parc d’Andilly — Official website",
+      "url": "https://www.grandparc-andilly.com/",
+      "description": "Official 2026 summer opening and reported 12-hectare park area."
+    },
+    {
+      "name": "OpenStreetMap — Le Grand Parc d’Andilly way 1223737554",
+      "url": "https://www.openstreetmap.org/way/1223737554",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
     }
-  ]
+  ],
+  "areaHectares": 12
 }

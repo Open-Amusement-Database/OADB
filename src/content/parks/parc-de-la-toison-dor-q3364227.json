@@ -5,19 +5,71 @@
   "name": "Parc de la Toison d'or",
   "status": "defunct",
   "address": {
+    "streetAddress": "Rue de Colchide",
+    "postalCode": "21000",
     "locality": "Dijon",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "full": "Rue de Colchide, 21000 Dijon, France"
   },
   "administrativeRegionLevel1": {
     "name": "Bourgogne-Franche-Comté",
     "wikidataId": "Q18578267"
   },
   "draft": false,
+  "geo": {
+    "lat": 47.3550029,
+    "lng": 5.0549435
+  },
+  "timezone": "Europe/Paris",
   "sources": [
     {
       "name": "Wikidata — Q3364227",
       "url": "https://www.wikidata.org/wiki/Q3364227",
       "description": "Secondary structured-data reference supporting the historical identity and defunct status."
+    },
+    {
+      "name": "Dijon patrimoine — Parc de la Toison d’Or",
+      "url": "https://patrimoine.dijon.fr/agenda/insolite-du-beach-volley-au-parc-de-la-toison-dor/",
+      "description": "Municipal history confirming the 1990 amusement-park inauguration and 1993 conversion to an urban park."
+    },
+    {
+      "name": "Bourgogne-Franche-Comté Tourism — Parc de la Toison d’Or",
+      "url": "https://www.bourgogne-tourisme.com/sit/parc-de-la-toison-dor",
+      "description": "Regional tourism listing for the former attraction-park site's address and current public-park status."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parc de la Toison d’Or",
+      "url": "https://www.openstreetmap.org/way/24272636",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Bourgogne-Franche-Comté"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Côte-d'Or"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Dijon"
+    }
+  ],
+  "history": [
+    {
+      "date": "1990",
+      "kind": "publicOpening"
+    },
+    {
+      "date": "1993",
+      "kind": "closure",
+      "description": "The amusement park was converted into a municipal urban park."
     }
   ]
 }

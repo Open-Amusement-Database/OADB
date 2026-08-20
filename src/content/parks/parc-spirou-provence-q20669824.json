@@ -3,7 +3,7 @@
   "slug": "parc-spirou-provence",
   "wikidataId": "Q20669824",
   "name": "Parc Spirou Provence",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "1 rue Jean-Henri Fabre",
     "postalCode": "84170",
@@ -16,12 +16,72 @@
     "wikidataId": "Q15104"
   },
   "draft": false,
+  "geo": {
+    "lat": 44.0222859,
+    "lng": 4.9707121
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.parc-spirou.com/",
   "sources": [
     {
       "name": "Parc Spirou Provence — Directions",
       "url": "https://www.parc-spirou.com/venir-au-parc/",
       "description": "Official current name, address, and website."
+    },
+    {
+      "name": "Parc Spirou Provence — 2020 press kit",
+      "url": "https://www.parc-spirou.com/wp-content/uploads/2020/05/DOSSIER-DE-PRESSE-2020-compress%C3%A9.pdf",
+      "description": "Official press kit documenting the June 2018 inauguration."
+    },
+    {
+      "name": "Parc Spirou Provence — 2026 calendar",
+      "url": "https://www.parc-spirou.com/calendrier-2/",
+      "description": "Official calendar showing the 4 April–11 November 2026 season."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parc Spirou Provence",
+      "url": "https://www.openstreetmap.org/way/612279708",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Provence-Alpes-Côte d’Azur"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Vaucluse"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Carpentras"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Monteux"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "parc-spirou",
+      "sources": [
+        {
+          "name": "Parc Spirou — Conditions générales de vente",
+          "url": "https://www.parc-spirou.com/conditions-generales-de-ventes/",
+          "description": "Current official terms identify Parc Spirou SAS as the entity operating Parc Spirou Provence at Monteux."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2018-06",
+      "kind": "publicOpening"
     }
   ]
 }

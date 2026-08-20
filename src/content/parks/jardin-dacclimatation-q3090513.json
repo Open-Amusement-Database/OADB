@@ -15,13 +15,70 @@
     "name": "Île-de-France",
     "wikidataId": "Q13917"
   },
+  "geo": {
+    "lat": 48.8751723,
+    "lng": 2.2715274
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Île-de-France"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Paris"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Paris"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Paris 16e Arrondissement"
+    }
+  ],
   "draft": false,
   "website": "https://www.jardindacclimatation.fr/",
+  "operation": [
+    {
+      "organizationId": "jardin-d-acclimatation",
+      "sources": [
+        {
+          "name": "Ville de Paris — Rapport d'activité des délégataires et des concessions 2023",
+          "url": "https://cdn.paris.fr/paris/2025/02/17/rapport-d-activite-des-delegataires-et-des-concessions_2023-BAHD.pdf",
+          "description": "Official City of Paris report identifies SA Jardin d'Acclimatation as the park's public-service concessionaire."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Jardin d’Acclimatation — Prepare your visit",
       "url": "https://www.jardindacclimatation.fr/preparez-votre-visite",
       "description": "Official visitor information and address."
+    },
+    {
+      "name": "Jardin d’Acclimatation — History",
+      "url": "https://www.jardindacclimatation.fr/160-ans-histoire",
+      "description": "Official history supporting the October 6, 1860 opening and 19-hectare area."
+    },
+    {
+      "name": "OpenStreetMap — Jardin d’Acclimatation node 10897535722",
+      "url": "https://www.openstreetmap.org/node/10897535722",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "areaHectares": 19,
+  "history": [
+    {
+      "date": "1860-10-06",
+      "kind": "publicOpening",
+      "description": "Inaugurated by Emperor Napoleon III and Empress Eugénie."
     }
   ]
 }

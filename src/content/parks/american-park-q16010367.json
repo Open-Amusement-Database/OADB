@@ -5,9 +5,25 @@
   "name": "American Park",
   "status": "defunct",
   "address": {
+    "streetAddress": "1 Boulevard Michelet",
+    "postalCode": "13008",
     "locality": "Marseille",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "full": "1 Boulevard Michelet, 13008 Marseille, France"
   },
+  "geo": {
+    "lat": 43.27230806,
+    "lng": 5.39383241
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Provence-Alpes-Côte d’Azur" },
+    { "adminLevel": 6, "name": "Bouches-du-Rhône" },
+    { "adminLevel": 7, "name": "Marseille" },
+    { "adminLevel": 8, "name": "Marseille" },
+    { "adminLevel": 9, "name": "Marseille 8e Arrondissement" }
+  ],
   "administrativeRegionLevel1": {
     "name": "Provence-Alpes-Côte d'Azur",
     "wikidataId": "Q15104"
@@ -17,7 +33,28 @@
     {
       "name": "Wikidata — Q16010367",
       "url": "https://www.wikidata.org/wiki/Q16010367",
-      "description": "Secondary structured-data reference supporting the historical identity and defunct status."
+      "description": "CC0 structured-data reference supporting the historical identity, defunct status, and mapped historical location."
+    },
+    {
+      "name": "OpenStreetMap — American Park historic location",
+      "url": "https://www.openstreetmap.org/?mlat=43.27230806&mlon=5.39383241#map=18/43.27230806/5.39383241",
+      "description": "Administrative hierarchy for the mapped historic location from OpenStreetMap, licensed under ODbL."
+    },
+    {
+      "name": "Tourisme Marseille — American Park",
+      "url": "https://tourisme-marseille.com/fiche/american-park-chateau-des-soupirs-rond-point-du-prado-marseille/",
+      "description": "Local history source identifies the 1 boulevard Michelet site, the 15 June 1910 opening, and 1914 closure during the First World War."
+    }
+  ],
+  "history": [
+    {
+      "date": "1910-06-15",
+      "kind": "publicOpening"
+    },
+    {
+      "date": "1914",
+      "kind": "closure",
+      "description": "The First World War ended the park's operation."
     }
   ]
 }

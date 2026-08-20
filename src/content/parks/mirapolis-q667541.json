@@ -5,19 +5,55 @@
   "name": "Mirapolis",
   "status": "defunct",
   "address": {
+    "streetAddress": "Avenue des Navigateurs, lieu-dit Mirapolis",
+    "postalCode": "95800",
     "locality": "Courdimanche",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "full": "Avenue des Navigateurs, lieu-dit Mirapolis, 95800 Courdimanche, France"
   },
   "administrativeRegionLevel1": {
     "name": "Île-de-France",
     "wikidataId": "Q13917"
   },
+  "geo": {
+    "lat": 49.0547222,
+    "lng": 1.9986111
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Île-de-France" },
+    { "adminLevel": 6, "name": "Val-d'Oise" },
+    { "adminLevel": 7, "name": "Pontoise" },
+    { "adminLevel": 8, "name": "Courdimanche" }
+  ],
   "draft": false,
   "sources": [
     {
       "name": "Wikidata — Q667541",
       "url": "https://www.wikidata.org/wiki/Q667541",
-      "description": "Secondary structured-data reference supporting the historical identity and defunct status."
+      "description": "Secondary structured-data reference supporting the historical identity, defunct status, and coordinates."
+    },
+    {
+      "name": "DRIEAT Île-de-France — Mirapolis project form",
+      "url": "https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/f01124p0056.pdf",
+      "description": "Government project form identifies the former Mirapolis site at Avenue des Navigateurs, lieu-dit Mirapolis, 95800 Courdimanche and supplies its coordinates."
+    },
+    {
+      "name": "INA — Mirapolis history",
+      "url": "https://www.ina.fr/ina-eclaire-actu/mirapolis-parc-d-attractions-pantagruel-france-cergy-pontoise",
+      "description": "National audiovisual archive identifies Mirapolis as located in Courdimanche and documents its 20 October 1991 final closure."
+    }
+  ],
+  "history": [
+    {
+      "date": "1987-05-20",
+      "kind": "publicOpening"
+    },
+    {
+      "date": "1991-10-20",
+      "kind": "closure",
+      "description": "Closed definitively after five operating seasons."
     }
   ]
 }

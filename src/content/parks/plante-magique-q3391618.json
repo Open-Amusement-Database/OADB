@@ -5,9 +5,24 @@
   "name": "Planète magique",
   "status": "defunct",
   "address": {
-    "locality": "3rd arrondissement of Paris",
-    "countryCode": "FR"
+    "streetAddress": "3 bis Rue Papin",
+    "postalCode": "75003",
+    "locality": "Paris 3e Arrondissement",
+    "countryCode": "FR",
+    "full": "3 bis Rue Papin, 75003 Paris, France"
   },
+  "geo": {
+    "lat": 48.8666,
+    "lng": 2.35349
+  },
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    { "adminLevel": 3, "name": "France métropolitaine" },
+    { "adminLevel": 4, "name": "Île-de-France" },
+    { "adminLevel": 6, "name": "Paris" },
+    { "adminLevel": 8, "name": "Paris" },
+    { "adminLevel": 9, "name": "Paris 3e Arrondissement" }
+  ],
   "administrativeRegionLevel1": {
     "name": "Île-de-France",
     "wikidataId": "Q13917"
@@ -17,7 +32,21 @@
     {
       "name": "Wikidata — Q3391618",
       "url": "https://www.wikidata.org/wiki/Q3391618",
-      "description": "Secondary structured-data reference supporting the historical identity and defunct status."
+      "description": "Secondary structured-data reference supporting the historical identity, defunct status, and coordinates."
+    },
+    {
+      "name": "La Gaîté Lyrique — History",
+      "url": "https://archives.gaite-lyrique.net/fabrique-de-lepoque/history",
+      "description": "Official venue history locating the Planète Magique project at La Gaîté Lyrique, 3 bis rue Papin."
+    },
+    {
+      "name": "French Wikipedia — Planète magique",
+      "url": "https://fr.wikipedia.org/wiki/Plan%C3%A8te_magique",
+      "description": "Secondary source for the 1989 opening and 1991 closure."
     }
+  ],
+  "history": [
+    { "date": "1989", "kind": "publicOpening" },
+    { "date": "1991", "kind": "closure" }
   ]
 }

@@ -3,7 +3,7 @@
   "slug": "le-village-gaulois",
   "wikidataId": "Q121422383",
   "name": "Le Village Gaulois",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
     "streetAddress": "Parc du Radôme",
     "postalCode": "22560",
@@ -16,12 +16,67 @@
     "wikidataId": "Q12130"
   },
   "draft": false,
+  "geo": {
+    "lat": 48.7836,
+    "lng": -3.5244403
+  },
+  "timezone": "Europe/Paris",
   "website": "https://www.levillagegaulois.org/",
   "sources": [
     {
       "name": "Pleumeur-Bodou — Le Village Gaulois",
       "url": "https://www.pleumeur-bodou.com/Le-Village-Gaulois.html",
       "description": "Municipal confirmation of the park's July–August 2026 reopening and location."
+    },
+    {
+      "name": "Lannion-Trégor Communauté — Pays d’art et d’histoire application",
+      "url": "https://www.lannion-tregor.com/wp-content/uploads/2025/02/Dossier_candidature_PAH-LTC-web.pdf",
+      "description": "Public-authority record documenting the Village Gaulois's 1986 creation."
+    },
+    {
+      "name": "OpenStreetMap contributors — Le Village Gaulois",
+      "url": "https://www.openstreetmap.org/way/481287306",
+      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Bretagne"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Côtes-d'Armor"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Lannion"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Pleumeur-Bodou"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "village-gaulois-pour-l-afrique",
+      "sources": [
+        {
+          "name": "VGPA — Statuts",
+          "url": "https://www.levillagegaulois.org/public/FichiersDivers/statuts-VGPA.pdf",
+          "description": "Official statutes identify Village Gaulois Pour l'Afrique as the association managing and financially operating the Village Gaulois."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1986",
+      "kind": "publicOpening"
     }
   ]
 }
