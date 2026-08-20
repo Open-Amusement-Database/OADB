@@ -84,6 +84,16 @@ const zSourceRef = z
 
 const zSources = z.array(zSourceRef).max(80).default([]);
 
+const zAttractionStatus = z.enum([
+  "operating",
+  "seasonal",
+  "sbno",
+  "removed",
+  "defunct",
+  "planned",
+  "underConstruction",
+]);
+
 const zHistoryEventBase = {
   date: zHistoricalDate,
   description: z.string().max(2000).optional(),
@@ -185,6 +195,41 @@ const zHistoryEvent = z
       });
   });
 
+const zAttractionLifecycleStatusHistoryEvent = z.discriminatedUnion("kind", [
+  z
+    .object({
+      ...zHistoryEventBase,
+      kind: z.literal("announced"),
+      plannedPublicOpeningDate: zHistoricalDate.optional(),
+      statusAfter: zAttractionStatus.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      ...zHistoryEventBase,
+      kind: z.literal("constructionStarted"),
+      contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
+      statusAfter: zAttractionStatus.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      ...zHistoryEventBase,
+      kind: z.literal("publicOpening"),
+      statusAfter: zAttractionStatus.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      ...zHistoryEventBase,
+      kind: z.literal("closure"),
+      temporary: z.boolean().optional(),
+      expectedReopeningDate: zHistoricalDate.optional(),
+      statusAfter: zAttractionStatus.optional(),
+    })
+    .strict(),
+]);
+
 const zRetrackHistoryEvent = z
   .object({
     ...zHistoryEventBase,
@@ -204,9 +249,30 @@ const zTrainChangeHistoryEvent = z
   })
   .strict();
 
+const zAttractionStatusChangeHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("statusChange"),
+    previousStatus: zAttractionStatus.optional(),
+    newStatus: zAttractionStatus,
+  })
+  .strict()
+  .refine(
+    (event) => !event.previousStatus || event.previousStatus !== event.newStatus,
+    "A status change must change the attraction status",
+  );
+
 const zHistory = z.array(zHistoryEvent).max(200).default([]);
 const zAttractionHistory = z
-  .array(z.union([zHistoryEvent, zRetrackHistoryEvent, zTrainChangeHistoryEvent]))
+  .array(
+    z.union([
+      zHistoryEvent,
+      zAttractionLifecycleStatusHistoryEvent,
+      zRetrackHistoryEvent,
+      zTrainChangeHistoryEvent,
+      zAttractionStatusChangeHistoryEvent,
+    ]),
+  )
   .max(200)
   .default([]);
 
@@ -536,16 +602,6 @@ const zPark = z
   })
   .strict();
 
-const zAttractionStatus = z.enum([
-  "operating",
-  "seasonal",
-  "sbno",
-  "removed",
-  "defunct",
-  "planned",
-  "underConstruction",
-]);
-
 const zAttractionEnvironment = z.enum(["indoor", "outdoor", "mixed"]);
 
 const zAttractionCourse = z
@@ -753,8 +809,10 @@ export const taxonomySchema = zTaxonomyEntry;
 export type Source = z.infer<typeof zSourceRef>;
 export type HistoryEvent =
   | z.infer<typeof zHistoryEvent>
+  | z.infer<typeof zAttractionLifecycleStatusHistoryEvent>
   | z.infer<typeof zRetrackHistoryEvent>
-  | z.infer<typeof zTrainChangeHistoryEvent>;
+  | z.infer<typeof zTrainChangeHistoryEvent>
+  | z.infer<typeof zAttractionStatusChangeHistoryEvent>;
 export type Organization = z.infer<typeof organizationsSchema>;
 export type License = z.infer<typeof licensesSchema>;
 export type Image = z.infer<typeof imagesSchema>;
