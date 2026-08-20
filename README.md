@@ -14,6 +14,8 @@ Content collections live in `src/content/*` and are validated by Zod in `src/con
 - `restaurants`: restaurants belonging to exactly one park or entertainment district
 - `shops`: shops belonging to exactly one park or entertainment district
 - `parks`: parks with location, status, destination, ownership, and operation data
+- `rideModels`: manufacturer-specific model families and their child layouts, configurations,
+  generations, and named variants
 - `attractions`: park-linked attractions, including roller coaster-specific fields
 - `taxonomy`: normalized lookup entries (elements, lift mechanisms, statuses, etc.)
 
@@ -32,6 +34,11 @@ Key model rules:
   `YYYY`.
 - Attractions point to parks through `parkId`; parks and districts point to destinations through
   `destinationId`; child organizations point to parents through `parentOrganizationId`.
+- Ride-model families are parent records. A standardized layout, configuration, generation, or
+  named variant is a child record linked through `parentRideModelId`. Attractions reference the
+  most specific child model. A custom installation references the parent with
+  `customConfiguration: true`; a direct unflagged family reference is used only when that family
+  has no standardized children.
 - Restaurants and shops set exactly one of `parkId` or `districtId`; the two parent references are
   mutually exclusive.
 - Parks and destinations embed `ownership` and `operation` records referencing organizations.
@@ -115,6 +122,12 @@ that primary sources omit, while distinguishing reported details and corroborati
 Databases such as RCDB are treated as discovery leads by default, not systematically extracted.
 Wikidata is explicitly allowed because its structured data is published under CC0. OpenStreetMap
 location data is allowed under ODbL with attribution.
+
+Ride-model research treats model families and standardized variants as a hierarchy. Candidate
+layouts found in discovery-only databases must be corroborated with manufacturer, park, trade, or
+sufficiently specific independent sources. It must compare more than track length before assigning
+an attraction to a standardized child model; bespoke installations use the parent model and the
+explicit custom-configuration flag.
 
 For parks and destinations, the research command performs one cached, rate-limited Nominatim lookup
 before calling OpenAI. It proposes the coordinates of the matching OSM feature and its complete
