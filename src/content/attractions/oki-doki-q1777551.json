@@ -7,6 +7,7 @@
   "name": "Oki Doki",
   "status": "operating",
   "description": "A junior roller coaster lasting approximately one minute and reaching 58 km/h.",
+  "rideModel": { "rideModelId": "junior-coaster", "customConfiguration": true },
   "heightRestrictionCm": { "min": 95, "minUnaccompanied": 140 },
   "trajectory": { "guidance": ["track"], "metrics": { "maxSpeedKmh": 58 } },
   "sources": [
@@ -19,6 +20,11 @@
       "name": "Bobbejaanland — detailed attraction accessibility guide",
       "url": "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
       "description": "Official ride description and rider restrictions."
+    },
+    {
+      "name": "Vekoma — Oki Doki",
+      "url": "https://www.vekoma.com/references/family-coaster-custom-designed-1",
+      "description": "Official manufacturer reference identifying Oki Doki as a custom-designed Family Coaster."
     }
   ],
   "history": []

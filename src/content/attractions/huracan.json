@@ -6,29 +6,35 @@
   "name": "Huracan",
   "status": "operating",
   "description": "Family roller coaster.",
+  "rideModel": { "rideModelId": "zierer-force-coaster", "customConfiguration": true },
   "heightRestrictionCm": {
     "min": 100,
     "minUnaccompanied": 120
   },
   "trajectory": {
-    "guidance": [
-      "track"
-    ],
+    "guidance": ["track"],
     "lengthM": 500,
     "metrics": {
       "heightM": 15,
       "maxSpeedKmh": 50
     }
   },
-  "tags": [
-    "family coaster",
-    "indoor outdoor"
-  ],
+  "tags": ["family coaster", "indoor outdoor"],
   "sources": [
     {
       "name": "Bellewaerde Park — Huracan",
       "url": "https://www.bellewaerde.be/park/nl/het-park/attracties/huracan",
       "description": "Official page for the attraction’s current description, access thresholds, and published technical facts."
+    },
+    {
+      "name": "Pretparken.be — Huracan",
+      "url": "https://www.pretparken.be/NL/Attractie/5010/huracan",
+      "description": "Regional specialist attraction record identifying Huracan as a custom ZIERER Force Coaster."
+    },
+    {
+      "name": "ZIERER — Force Coaster",
+      "url": "https://www.zierer.com/en/products/coasters/force-coaster",
+      "description": "Official manufacturer page documenting the standard Force Coaster variants."
     }
   ],
   "history": [

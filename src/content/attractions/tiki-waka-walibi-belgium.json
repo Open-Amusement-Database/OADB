@@ -6,15 +6,13 @@
   "name": "Tiki-Waka",
   "status": "operating",
   "environment": "outdoor",
-  "rideModel": { "rideModelId": "bobsled-coaster" },
+  "rideModel": { "rideModelId": "bobsled-coaster", "customConfiguration": true },
   "heightRestrictionCm": {
     "min": 100,
     "minUnaccompanied": 120
   },
   "trajectory": {
-    "guidance": [
-      "track"
-    ],
+    "guidance": ["track"],
     "lengthM": 564,
     "trackMaterial": "steel",
     "metrics": {
@@ -47,6 +45,11 @@
       "name": "Gerstlauer — Tiki-Waka",
       "url": "https://www.gerstlauer-rides.de/references/reference-list/europe/belgium/tiki-waka-en-us/",
       "description": "Official manufacturer reference identifying Tiki-Waka as a Bobsled Coaster."
+    },
+    {
+      "name": "Gerstlauer — Bobsled Coaster",
+      "url": "https://www.gerstlauer-rides.de/en/products/roller-coasters/bobsled-coaster/",
+      "description": "Official manufacturer page documenting the standard 390, 515 and 610 layouts and the availability of individually customized layouts."
     }
   ],
   "history": []
