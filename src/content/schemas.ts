@@ -538,7 +538,7 @@ const zAttractionRideModel = z.union([
   z
     .object({
       rideModelId: zEntityId,
-      configuration: z.enum(["standard", "custom"]),
+      configuration: z.enum(["standard", "custom"]).optional(),
     })
     .strict(),
 ]);

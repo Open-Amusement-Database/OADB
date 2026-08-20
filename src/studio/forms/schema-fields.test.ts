@@ -31,6 +31,7 @@ describe("schema form coverage", () => {
     for (const rideModel of [
       "unknown",
       "notApplicable",
+      { rideModelId: model.id },
       { rideModelId: model.id, configuration: "standard" },
       { rideModelId: model.id, configuration: "custom" },
     ])
