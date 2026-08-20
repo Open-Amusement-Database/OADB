@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import EntityHero from "../../../components/EntityHero.astro";
+import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
 import {
   getPublishedCollection,
@@ -42,6 +43,9 @@ const imageById = new Map(images.map((image) => [image.data.id, image]));
 const licenseById = new Map(licenses.map((license) => [license.data.id, license]));
 const rideModelById = new Map(rideModels.map((rideModel) => [rideModel.data.id, rideModel]));
 const organizationById = new Map(organizations.map((organization) => [organization.data.id, organization]));
+const organizationNames = new Map(
+  organizations.map((organization) => [organization.data.id, organization.data.name]),
+);
 const knownRideModel =
   typeof attraction.data.rideModel === "object"
     ? rideModelById.get(attraction.data.rideModel.rideModelId)
@@ -103,6 +107,14 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
       )}
     </p>
     {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
+  </section>
+
+  <section class="content-section" aria-labelledby="history-heading">
+    <h2 id="history-heading" class="mb-4 text-xl font-semibold">History</h2>
+    <HistoryTimeline
+      items={attraction.data.history.map((event) => ({ event }))}
+      organizationNames={organizationNames}
+    />
   </section>
 
   {attraction.data.trajectory && (

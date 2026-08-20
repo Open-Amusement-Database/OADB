@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EntityHero from "../../components/EntityHero.astro";
 import FontAwesomeIcon from "../../components/FontAwesomeIcon.astro";
+import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import ParkMap from "../../components/ParkMap.astro";
 import RideCard from "../../components/RideCard.astro";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
@@ -47,6 +48,7 @@ const sortedAttractionsForPark = attractionsForPark.sort((left, right) =>
 );
 
 const orgById = new Map(organizations.map((org) => [org.data.id, org]));
+const organizationNames = new Map(organizations.map((org) => [org.data.id, org.data.name]));
 
 const owners = (park.data.ownership ?? [])
   .map((ownership) => ({ ...ownership, organization: orgById.get(ownership.organizationId) }))
@@ -136,6 +138,19 @@ const featuredAttractions = sortedAttractionsForPark.slice(0, 6).map((attraction
     imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
   };
 });
+const historyItems = [
+  ...park.data.history.map((event) => ({ event })),
+  ...attractionsForPark.flatMap((attraction) =>
+    attraction.data.history.map((event) => ({
+      event,
+      related: true,
+      subject: {
+        name: attraction.data.name,
+        href: `/parks/${park.data.slug}/${attraction.data.slug}`,
+      },
+    })),
+  ),
+];
 ---
 
 <BaseLayout title={park.data.name} flush>
@@ -213,6 +228,14 @@ const featuredAttractions = sortedAttractionsForPark.slice(0, 6).map((attraction
     <address class="sr-only">
       {park.data.name}, {addressLines.join(", ")}
     </address>
+  </section>
+
+  <section aria-labelledby="history-heading" class="content-section">
+    <h2 id="history-heading" class="mb-4 text-xl font-semibold">History</h2>
+    <HistoryTimeline
+      items={historyItems}
+      organizationNames={organizationNames}
+    />
   </section>
 
   <section aria-labelledby="operators-heading" class="content-section">
