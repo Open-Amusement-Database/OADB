@@ -31,11 +31,26 @@ export async function getStaticPaths() {
 }
 
 const { attraction, park } = Astro.props;
-const [taxonomyLabelMap, images] = await Promise.all([
+const [taxonomyLabelMap, images, rideModels, organizations] = await Promise.all([
   getTaxonomyLabelMap(),
   getPublishedCollection("images"),
+  getPublishedCollection("rideModels"),
+  getPublishedCollection("organizations"),
 ]);
 const imageById = new Map(images.map((image) => [image.data.id, image]));
+const rideModelById = new Map(rideModels.map((rideModel) => [rideModel.data.id, rideModel]));
+const organizationById = new Map(organizations.map((organization) => [organization.data.id, organization]));
+const knownRideModel =
+  typeof attraction.data.rideModel === "object"
+    ? rideModelById.get(attraction.data.rideModel.rideModelId)
+    : undefined;
+const manufacturerIds = [
+  ...(knownRideModel ? [knownRideModel.data.manufacturerId] : []),
+  ...(attraction.data.manufacturerIds ?? []),
+].filter((id, index, ids) => ids.indexOf(id) === index);
+const manufacturers = manufacturerIds
+  .map((id) => organizationById.get(id))
+  .filter((organization): organization is (typeof organizations)[number] => Boolean(organization));
 const primaryImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
@@ -63,15 +78,28 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
     <p class="mt-2">
       Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
     </p>
+    <p class="mt-2">
+      Ride model:{" "}
+      {knownRideModel ? (
+        <a href={`/ride-models/${knownRideModel.data.slug}`}>{knownRideModel.data.name}</a>
+      ) : (
+        <span class="text-slate-300">not recorded</span>
+      )}
+    </p>
+    <p class="mt-2">
+      Manufacturer{manufacturers.length === 1 ? "" : "s"}:{" "}
+      {manufacturers.length > 0 ? (
+        manufacturers.map((manufacturer, index) => (
+          <span>
+            {index > 0 && ", "}
+            <a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a>
+          </span>
+        ))
+      ) : (
+        <span class="text-slate-300">not recorded</span>
+      )}
+    </p>
     {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
-    {attraction.data.wikidataId && (
-      <p class="mt-2">
-        Wikidata:{" "}
-        <a href={`https://www.wikidata.org/wiki/${attraction.data.wikidataId}`}>
-          {attraction.data.wikidataId}
-        </a>
-      </p>
-    )}
   </section>
 
   {attraction.data.trajectory && (

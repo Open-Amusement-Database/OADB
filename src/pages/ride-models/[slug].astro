@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RideCard from "../../components/RideCard.astro";
+import { sortAttractionsByName, splitRidesByStatus } from "../../lib/attractions";
+import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const rideModels = await getPublishedCollection("rideModels");
+  return rideModels.map((rideModel) => ({
+    params: { slug: rideModel.data.slug },
+    props: { rideModel },
+  }));
+}
+
+const { rideModel } = Astro.props;
+const [rideModels, organizations, attractions, parks, images] = await Promise.all([
+  getPublishedCollection("rideModels"),
+  getPublishedCollection("organizations"),
+  getPublishedCollection("attractions"),
+  getPublishedCollection("parks"),
+  getPublishedCollection("images"),
+]);
+
+const modelById = new Map(rideModels.map((entry) => [entry.data.id, entry]));
+const organizationById = new Map(organizations.map((entry) => [entry.data.id, entry]));
+const parkById = new Map(parks.map((entry) => [entry.data.id, entry]));
+const imageById = new Map(images.map((entry) => [entry.data.id, entry]));
+const manufacturer = organizationById.get(rideModel.data.manufacturerId);
+const parentModel = rideModel.data.parentRideModelId
+  ? modelById.get(rideModel.data.parentRideModelId)
+  : undefined;
+const childModels = rideModels
+  .filter((entry) => entry.data.parentRideModelId === rideModel.data.id)
+  .sort((left, right) => left.data.name.localeCompare(right.data.name, "en"));
+const installations = attractions
+  .filter(
+    (attraction) =>
+      typeof attraction.data.rideModel === "object" &&
+      attraction.data.rideModel.rideModelId === rideModel.data.id,
+  )
+  .sort((left, right) => sortAttractionsByName(left.data, right.data));
+const { current: currentInstallations, sections: installationSections } =
+  splitRidesByStatus(installations);
+
+function installationSubtitle(attraction: (typeof installations)[number]) {
+  const park = parkById.get(attraction.data.parkId);
+  return park?.data.name ?? attraction.data.parkId;
+}
+
+function installationHref(attraction: (typeof installations)[number]) {
+  const park = parkById.get(attraction.data.parkId);
+  return park
+    ? `/parks/${park.data.slug}/${attraction.data.slug}`
+    : `/parks/${attraction.data.parkId}/${attraction.data.slug}`;
+}
+
+function installationImageUrl(attraction: (typeof installations)[number]) {
+  const imageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
+  const image = imageId ? imageById.get(imageId) : undefined;
+  return image ? imagePathToPublicUrl(image.data.path) : undefined;
+}
+---
+
+<BaseLayout title={rideModel.data.name}>
+  <p class="text-sm"><a href="/parks">Parks</a> · Ride model</p>
+  <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-bold sm:text-4xl">{rideModel.data.name}</h1>
+      <p class="meta-text mt-2">
+        {manufacturer ? (
+          <>Manufactured by <a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a></>
+        ) : (
+          <>Manufacturer: {rideModel.data.manufacturerId}</>
+        )}
+      </p>
+    </div>
+    <p class="meta-text">{installations.length} known {installations.length === 1 ? "installation" : "installations"}</p>
+  </div>
+
+  {rideModel.data.description && <p class="mt-6 max-w-3xl text-slate-200">{rideModel.data.description}</p>}
+
+  <section class="content-section" aria-labelledby="hierarchy-heading">
+    <h2 id="hierarchy-heading" class="text-xl font-semibold">Model hierarchy</h2>
+    {parentModel ? (
+      <p class="mt-2">
+        Parent model: <a href={`/ride-models/${parentModel.data.slug}`}>{parentModel.data.name}</a>
+      </p>
+    ) : (
+      <p class="meta-text mt-2">No parent model recorded.</p>
+    )}
+    {childModels.length > 0 && (
+      <>
+        <h3 class="mt-4 text-lg font-semibold">Child models</h3>
+        <ul class="mt-2 space-y-1">
+          {childModels.map((child) => (
+            <li><a href={`/ride-models/${child.data.slug}`}>{child.data.name}</a></li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section class="content-section" aria-labelledby="installations-heading">
+    <div class="flex flex-wrap items-baseline justify-between gap-4">
+      <h2 id="installations-heading" class="text-xl font-semibold">Known installations</h2>
+      <p class="meta-text">{installations.length} rides</p>
+    </div>
+
+    {currentInstallations.length > 0 ? (
+      <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        {currentInstallations.map((attraction) => (
+          <RideCard
+            href={installationHref(attraction)}
+            imageUrl={installationImageUrl(attraction)}
+            name={attraction.data.name}
+            subtitle={installationSubtitle(attraction)}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="meta-text mt-6">No currently operating installations recorded.</p>
+    )}
+
+    {installationSections.map(({ id, title, rides }) =>
+      rides.length > 0 ? (
+        <section aria-labelledby={id} class="mt-12 border-t border-slate-800/80 pt-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <h3 id={id} class="text-lg font-semibold">{title}</h3>
+            <p class="meta-text">{rides.length} rides</p>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+            {rides.map((attraction) => (
+              <RideCard
+                href={installationHref(attraction)}
+                imageUrl={installationImageUrl(attraction)}
+                name={attraction.data.name}
+                subtitle={installationSubtitle(attraction)}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null,
+    )}
+  </section>
+</BaseLayout>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import RideCard from "../../../components/RideCard.astro";
-import { sortAttractionsByName } from "../../../lib/attractions";
+import { sortAttractionsByName, splitRidesByStatus } from "../../../lib/attractions";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../../lib/data";
 
 export async function getStaticPaths() {
@@ -22,26 +22,7 @@ const parkAttractions = attractions
   .filter((attraction) => attraction.data.parkId === park.data.id)
   .sort((left, right) => sortAttractionsByName(left.data, right.data));
 
-const currentRides = parkAttractions.filter(({ data }) =>
-  data.status === "operating" || data.status === "seasonal",
-);
-const removedRides = parkAttractions.filter(({ data }) =>
-  data.status === "removed" || data.status === "defunct",
-);
-const sbnoRides = parkAttractions.filter(({ data }) => data.status === "sbno");
-const futureRides = parkAttractions.filter(
-  ({ data }) => data.status === "planned" || data.status === "underConstruction",
-);
-
-const rideSections = [
-  { id: "removed-rides", title: "Removed rides", rides: removedRides },
-  { id: "sbno-rides", title: "SBNO rides", rides: sbnoRides },
-  {
-    id: "future-rides",
-    title: "Announced and under construction",
-    rides: futureRides,
-  },
-];
+const { current: currentRides, sections: rideSections } = splitRidesByStatus(parkAttractions);
 ---
 
 <BaseLayout title={`${park.data.name} rides`}>

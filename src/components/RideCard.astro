@@ -3,9 +3,10 @@ type Props = {
   href: string;
   imageUrl?: string;
   name: string;
+  subtitle?: string;
 };
 
-const { href, imageUrl, name } = Astro.props;
+const { href, imageUrl, name, subtitle } = Astro.props;
 ---
 
 <article class="group min-w-0">
@@ -28,5 +29,6 @@ const { href, imageUrl, name } = Astro.props;
       }
     </div>
     <h3 class="mt-2 truncate text-sm font-semibold group-hover:text-sky-300" title={name}>{name}</h3>
+    {subtitle && <p class="mt-1 truncate text-xs text-slate-400" title={subtitle}>{subtitle}</p>}
   </a>
 </article>
