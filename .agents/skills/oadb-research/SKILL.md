@@ -25,9 +25,31 @@ Keep this file as the source of truth for repository handling, evidence eligibil
 4. Read the target JSON, its live Zod schema, collection registry entry and relationships, and the related records needed to understand identity and references. Treat the live repository as authoritative.
 5. Research a missing entity as a proposed new record only when the request calls for adding it; otherwise report no match.
 
+## Delegated apply-or-escalate mode
+
+Use this mode only when a coordinator explicitly authorizes research workers to edit files. The coordinator assigns bounded entities and exclusive file ownership before research begins; assign an existing shared organization, image, taxonomy, or other related file to at most one worker.
+
+A worker may proceed directly from research to application for its owned files when all of these conditions hold:
+
+- Entity identity and request scope are unambiguous.
+- Every applicable branch-reference completeness lane has a recorded result.
+- Proposed values have exact eligible source URLs and reliable sources do not materially conflict.
+- The live schema represents the facts without overloading fields or inventing semantics.
+- Every entity reference resolves to an existing entity or a complete new entity owned by that worker.
+- The change does not delete or merge entities and requires no schema, registry, or validation change.
+
+Apply an internally valid supported subset and leave review-gated values untouched. Escalate ambiguous identities, scope decisions, material conflicts, required missing information, incomplete related entities, deletion or merge proposals, schema gaps, Commons eligibility uncertainty, and shared-file collisions. This direct-write mode replaces the Phase 1 handoff only for the worker's qualifying owned subset; all evidence, modeling, image, validation, and approval rules still apply.
+
+Workers do not stage, commit, branch, merge, create or remove worktrees, or otherwise change Git state. Return a compact report with:
+
+- `DONE`: assigned entity IDs, exact files changed, related entities created or updated, checks performed, and explicit `notFound` or `notApplicable` limitations.
+- `REVIEW REQUIRED`: entity, issue, current and candidate values, exact source URLs, recommended decision, and files intentionally left unchanged.
+
+The coordinator waits for every worker, verifies that each changed file has exactly one owner, inspects the complete diff and every review item, runs repository-wide validation, and reports unresolved decisions. Reapply none of the workers' completed edits.
+
 ## Phase 1: research and propose
 
-Do not modify repository files, including temporary proposal files, during this phase.
+Outside explicitly authorized delegated apply-or-escalate mode, do not modify repository files, including temporary proposal files, during this phase.
 
 ### Evidence
 

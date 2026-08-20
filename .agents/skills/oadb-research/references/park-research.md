@@ -16,8 +16,26 @@ Build a **ledger** before concluding the research:
 3. For inventory audits, reconcile the repository against at least the current official attraction list or map and a historical/discovery source. Track renamed, relocated, seasonal, closed, and removed attractions explicitly.
 4. Search districts, restaurants, shops, hotels, and other amenities only to the depth required by the request; do not turn an attraction audit into an unbounded estate census.
 
+## Complete each park
+
+For every added or updated park, account for each applicable lane:
+
+- Identity, alternate names, Wikidata ID, and current status.
+- Full postal address, country, first-level administrative region, coordinates, timezone, and administrative hierarchy.
+- Official website and useful official links.
+- Current immediate operator, direct owner, and ultimate owner as separate relationships.
+- Public opening, closure, rebrand, acquisition, ownership, and operator history.
+- Area and attendance when reliable evidence exists.
+- Destination, district, organization, image, and other related-entity relationships.
+- Eligible Commons images.
+- Attraction and amenity inventory only when included in the assignment.
+
+Classify every lane as `applied`, `alreadyComplete`, `notApplicable`, `notFound`, or `reviewRequired`. A blank optional field is not a research result: record `notFound` with the sources and search paths checked. A worker may apply an otherwise complete park when an optional lane is explicitly `notFound` or `notApplicable` and no ambiguity remains.
+
+Treat country and region as a publication gate. Set `address.countryCode` to the sourced ISO 3166-1 alpha-2 code and `administrativeRegionLevel1` to the sourced first-level region name and Wikidata ID. Resolve placeholders such as `ZZ` or unknown regions before applying a park change. When the jurisdiction has no applicable first-level division, record `notApplicable` instead of inventing one.
+
+Research ownership and operation even when the park brand makes the relationship seem obvious. Prefer the immediate legal entities, add an ultimate parent when supported, and create only complete related organization records. A name mentioned only in limitations does not complete the lane.
+
 ## Complete the branch
 
 Account for every entity in the requested scope as confirmed, corrected, newly proposed, conflicting, or unresolved. For inventory audits, include repository-only and source-only records in the ledger, explain mismatches, and avoid treating a missing official listing as proof of removal without corroboration.
-
-Treat location completeness as a publication gate for every added or updated park. Set `address.countryCode` to the sourced ISO 3166-1 alpha-2 code and set `administrativeRegionLevel1` to the sourced first-level region name and Wikidata ID so country and region listings can group the park. Resolve placeholders such as `ZZ` or unknown regions before applying the park change. When the jurisdiction has no applicable first-level division, document that limitation instead of inventing one.
