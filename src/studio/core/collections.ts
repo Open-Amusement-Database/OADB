@@ -171,6 +171,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       sections: [
         "Identity",
         "Park",
+        "Ride model",
         "Environment",
         "Links",
         "Trajectory",

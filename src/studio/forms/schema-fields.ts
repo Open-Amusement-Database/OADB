@@ -105,6 +105,16 @@ function label(name: string) {
 function pathPattern(path: string) {
   return path.replace(/\.\d+(?=\.|$)/g, ".*");
 }
+function fieldTooltip(path: string) {
+  switch (pathPattern(path)) {
+    case "parentRideModelId":
+      return "Set the broader manufacturer model family as the parent. Standard layouts, configurations, generations, and named variants are separate child ride models.";
+    case "rideModel.rideModelId":
+      return "Choose the most specific known model. Standard layouts and generations reference their child model; custom installations reference the parent model.";
+    case "rideModel.customConfiguration":
+      return "Enable only for a custom installation of a model family that also has standardized child models.";
+  }
+}
 function relationFor(definition: CollectionDefinition, path: string) {
   return definition.relationships.find((relation) => relation.path === pathPattern(path));
 }
@@ -493,6 +503,8 @@ function normalizeValue(schema: AnySchema, value: unknown): unknown {
   if (current._def.typeName === "ZodNumber")
     return typeof value === "number" ? value : Number(value);
   if (current._def.typeName === "ZodBoolean") return Boolean(value);
+  if (current._def.typeName === "ZodLiteral" && current._def.value === true)
+    return value ? true : undefined;
   if (current._def.typeName === "ZodArray") {
     const values = Array.isArray(value)
       ? value
@@ -563,7 +575,13 @@ function fieldsForShape(
     const relation =
       relationFor(definition, semanticPath) ??
       (typeName(schema) === "ZodArray" ? relationFor(definition, `${semanticPath}.*`) : undefined);
-    const common = { name: path, displayName: label(path), defaultValue: initial[path] };
+    const tooltip = fieldTooltip(semanticPath);
+    const common = {
+      name: path,
+      displayName: label(path),
+      defaultValue: initial[path],
+      ...(tooltip ? { tooltip } : {}),
+    };
     if (name === "id")
       return [
         { ...common, tooltip: "Immutable identifier. New entries receive a UUID automatically." },
@@ -601,6 +619,8 @@ function fieldsForShape(
       case "ZodEnum":
         return [{ ...common, kind: "select", options: enumValues(schema) }];
       case "ZodLiteral":
+        if (schema._def.value === true)
+          return [{ ...common, kind: "checkbox", label: label(path) }];
         return [
           {
             ...common,

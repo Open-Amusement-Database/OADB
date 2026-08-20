@@ -7,7 +7,7 @@ import { normalizeRecord, schemaFields, stringArrayValue } from "./schema-fields
 const emptyState = { entries: [], files: [], revision: "test", backend: {} } as never;
 
 describe("schema form coverage", () => {
-  it("supports normalized ride models and attraction configurations", () => {
+  it("supports ride-model hierarchies and custom configurations", () => {
     const model = {
       id: "test-model",
       slug: "test-model",
@@ -32,8 +32,7 @@ describe("schema form coverage", () => {
       "unknown",
       "notApplicable",
       { rideModelId: model.id },
-      { rideModelId: model.id, configuration: "standard" },
-      { rideModelId: model.id, configuration: "custom" },
+      { rideModelId: model.id, customConfiguration: true },
     ])
       expect(collections.attractions.schema.safeParse({ ...attraction, rideModel }).success).toBe(
         true,
@@ -41,7 +40,13 @@ describe("schema form coverage", () => {
     expect(
       collections.attractions.schema.safeParse({
         ...attraction,
-        rideModel: { rideModelId: model.id, configuration: "bespoke" },
+        rideModel: { rideModelId: model.id, customConfiguration: false },
+      }).success,
+    ).toBe(false);
+    expect(
+      collections.attractions.schema.safeParse({
+        ...attraction,
+        rideModel: { rideModelId: model.id, configuration: "custom" },
       }).success,
     ).toBe(false);
     expect(
@@ -52,21 +57,40 @@ describe("schema form coverage", () => {
 
   it("edits known and sentinel ride-model values in Studio", () => {
     const fields = schemaFields(collections.attractions, emptyState, {
-      rideModel: { rideModelId: "test-model", configuration: "custom" },
+      rideModel: { rideModelId: "test-model", customConfiguration: true },
     });
     expect(fields.find((field) => field.name === "rideModel.__variant")).toMatchObject({
       kind: "select",
       options: ["unknown", "notApplicable", "known"],
       defaultValue: "known",
     });
-    expect(fields.find((field) => field.name === "rideModel.rideModelId")?.kind).toBe("select");
+    expect(fields.find((field) => field.name === "rideModel.rideModelId")).toMatchObject({
+      kind: "select",
+      tooltip: expect.stringContaining("most specific known model"),
+    });
+    expect(fields.find((field) => field.name === "rideModel.customConfiguration")).toMatchObject({
+      kind: "checkbox",
+      tooltip: expect.stringContaining("custom installation"),
+    });
+    expect(
+      schemaFields(collections.rideModels, emptyState, {}).find(
+        (field) => field.name === "parentRideModelId",
+      ),
+    ).toMatchObject({ tooltip: expect.stringContaining("broader manufacturer model family") });
     expect(
       normalizeRecord(collections.attractions.schema as never, {
         "rideModel.__variant": "known",
         "rideModel.rideModelId": "test-model",
-        "rideModel.configuration": "custom",
+        "rideModel.customConfiguration": true,
       }),
-    ).toEqual({ rideModel: { rideModelId: "test-model", configuration: "custom" } });
+    ).toEqual({ rideModel: { rideModelId: "test-model", customConfiguration: true } });
+    expect(
+      normalizeRecord(collections.attractions.schema as never, {
+        "rideModel.__variant": "known",
+        "rideModel.rideModelId": "test-model",
+        "rideModel.customConfiguration": false,
+      }),
+    ).toEqual({ rideModel: { rideModelId: "test-model", customConfiguration: undefined } });
     expect(
       normalizeRecord(collections.attractions.schema as never, {
         "rideModel.__variant": "unknown",
