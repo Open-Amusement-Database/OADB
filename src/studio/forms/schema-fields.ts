@@ -113,6 +113,8 @@ function fieldTooltip(path: string) {
       return "Choose the most specific known model. Standard layouts and generations reference their child model; custom installations reference the parent model.";
     case "rideModel.customConfiguration":
       return "Enable only for a custom installation of a model family that also has standardized child models.";
+    case "courses.*.name":
+      return "Use the official course name from an available source where possible. Otherwise use a clear identifier such as left/right or a color-based designation.";
   }
 }
 function relationFor(definition: CollectionDefinition, path: string) {

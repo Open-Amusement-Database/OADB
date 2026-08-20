@@ -172,6 +172,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
         "Identity",
         "Park",
         "Ride model",
+        "Courses",
         "Environment",
         "Links",
         "Trajectory",
