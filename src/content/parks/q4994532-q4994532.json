@@ -3,14 +3,50 @@
   "slug": "foreldorado",
   "wikidataId": "Q4994532",
   "name": "Foreldorado",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Gulpen-Wittem",
-    "countryCode": "ZZ"
+    "streetAddress": "Euverem 7",
+    "postalCode": "6271 PJ",
+    "locality": "Gulpen",
+    "region": "Limburg",
+    "countryCode": "NL",
+    "full": "Euverem 7, 6271 PJ Gulpen, Netherlands"
   },
-  "administrativeRegionLevel1": {
-    "name": "Limburg",
-    "wikidataId": "Q1093"
+  "geo": {
+    "lat": 50.8040521,
+    "lng": 5.8699776
   },
+  "timezone": "Europe/Amsterdam",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Nederland"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Limburg"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Gulpen-Wittem"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Municipality of Gulpen-Wittem — Landgoed Euverem plan",
+      "url": "https://www.gulpen-wittem.nl/onderwerpen/bouwen-en-verbouwen/omgevingsplan-oude-bestemmingsplannen/NL.IMRO.1729.BPLBUI02001-VG01",
+      "description": "Municipal planning record for Landgoed Euverem, which replaced the former Foreldorado site. Coordinates are an approximate postcode centroid for the historical address."
+    },
+    {
+      "name": "Fishing Info Europe — Foreldorado listing",
+      "url": "https://www.fishinginfo.eu/NL/viswateren/visvijvers/visvijvers.html",
+      "description": "Historical listing gives Foreldorado's address as Euverem 7, 6271 PJ Gulpen."
+    },
+    {
+      "name": "PDOK Locatieserver — Euverem postcode search",
+      "url": "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=Euverem%207%206271%20PJ%20Gulpen&rows=10",
+      "description": "Dutch government address search; the historical house number no longer resolves, so the stored coordinate is the 6271 PJ postcode centroid."
+    }
+  ],
   "draft": true
 }
