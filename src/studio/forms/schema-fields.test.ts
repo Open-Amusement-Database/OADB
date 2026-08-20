@@ -44,6 +44,10 @@ describe("schema form coverage", () => {
         rideModel: { rideModelId: model.id, configuration: "bespoke" },
       }).success,
     ).toBe(false);
+    expect(
+      collections.attractions.schema.safeParse({ ...attraction, manufacturerModel: "legacy" })
+        .success,
+    ).toBe(false);
   });
 
   it("edits known and sentinel ride-model values in Studio", () => {

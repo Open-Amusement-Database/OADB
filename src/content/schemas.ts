@@ -666,8 +666,6 @@ const zBaseAttraction = z
     manufacturerIds: z.array(zEntityId).max(10).optional(),
     companiesInvolved: z.array(zCompanyRole).max(30).optional(),
     rideModel: zAttractionRideModel.optional(),
-    // Retained until the seven legacy strings can be migrated to sourced ride-model entities.
-    manufacturerModel: z.string().max(200).optional(),
     heightRestrictionCm: z
       .object({
         min: z.number().int().positive().optional(),
