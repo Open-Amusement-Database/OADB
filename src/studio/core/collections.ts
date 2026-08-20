@@ -159,6 +159,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
+      { path: "companiesInvolved.*.orgId", collection: "organizations", multiple: true },
       { path: "rideModel.rideModelId", collection: "rideModels" },
       {
         path: "trajectory.elements.*.elementId",

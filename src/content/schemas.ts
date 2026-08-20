@@ -582,6 +582,7 @@ const zCompanyRole = z
     role: z.enum([
       "manufacturer",
       "designer",
+      "theming",
       "builder",
       "supplier",
       "ipOwner",

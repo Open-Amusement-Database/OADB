@@ -55,6 +55,25 @@ describe("schema form coverage", () => {
     ).toBe(false);
   });
 
+  it("supports theming organisations on attractions", () => {
+    const attraction = {
+      id: "test-attraction",
+      slug: "test-attraction",
+      draft: true,
+      parkId: "test-park",
+      name: "Test Attraction",
+      status: "operating",
+      companiesInvolved: [{ orgId: "joravision", role: "theming", notes: "Ride theming" }],
+    };
+
+    expect(collections.attractions.schema.safeParse(attraction).success).toBe(true);
+    expect(collections.attractions.relationships).toContainEqual({
+      path: "companiesInvolved.*.orgId",
+      collection: "organizations",
+      multiple: true,
+    });
+  });
+
   it("supports named multi-course attraction configurations without course IDs", () => {
     const attraction = {
       id: "test-attraction",
