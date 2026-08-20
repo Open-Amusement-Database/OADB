@@ -19,3 +19,5 @@ Build a **ledger** before concluding the research:
 ## Complete the branch
 
 Account for every entity in the requested scope as confirmed, corrected, newly proposed, conflicting, or unresolved. For inventory audits, include repository-only and source-only records in the ledger, explain mismatches, and avoid treating a missing official listing as proof of removal without corroboration.
+
+Treat location completeness as a publication gate for every added or updated park. Set `address.countryCode` to the sourced ISO 3166-1 alpha-2 code and set `administrativeRegionLevel1` to the sourced first-level region name and Wikidata ID so country and region listings can group the park. Resolve placeholders such as `ZZ` or unknown regions before applying the park change. When the jurisdiction has no applicable first-level division, document that limitation instead of inventing one.
