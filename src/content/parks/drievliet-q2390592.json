@@ -3,14 +3,91 @@
   "slug": "drievliet",
   "wikidataId": "Q2390592",
   "name": "Drievliet",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
-    "locality": "The Hague",
-    "countryCode": "ZZ"
+    "streetAddress": "Laan van 's-Gravenmade",
+    "postalCode": "2495 BD",
+    "locality": "Den Haag",
+    "region": "Zuid-Holland",
+    "countryCode": "NL",
+    "full": "Laan van 's-Gravenmade, 2495 BD Den Haag, Netherlands"
   },
-  "administrativeRegionLevel1": {
-    "name": "South Holland",
-    "wikidataId": "Q694"
+  "draft": false,
+  "geo": {
+    "lat": 52.0542344,
+    "lng": 4.3500467
   },
-  "draft": true
+  "timezone": "Europe/Amsterdam",
+  "website": "https://www.drievliet.nl/",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Nederland"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Zuid-Holland"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Den Haag"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "looping-experiences",
+      "effectiveFrom": "2024-03-28",
+      "sources": [
+        {
+          "name": "Looping Group — Drievliet acquisition",
+          "url": "https://www.looping-group.com/fileadmin/user_upload/looping_group/pdfs/Press_release_-_Familiepark_Drievliet_-_28-03-24_-_final.pdf",
+          "description": "Official acquisition announcement."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "drievliet-exploitatie-bv",
+      "sources": [
+        {
+          "name": "Drievliet — Contact",
+          "url": "https://www.drievliet.nl/info/contact",
+          "description": "Official contact page identifies the operator."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1938",
+      "kind": "publicOpening",
+      "description": "The Faaij family opened Familiepark Drievliet to the public."
+    },
+    {
+      "date": "2024-03-28",
+      "kind": "ownershipChange",
+      "newOwnerOrganizationIds": ["looping-experiences"],
+      "description": "Looping Group announced its acquisition of Drievliet B.V."
+    }
+  ],
+  "imageIds": ["67f45bb8-acc9-49c2-ba87-7ff32f943ff0"],
+  "primaryImageId": "67f45bb8-acc9-49c2-ba87-7ff32f943ff0",
+  "sources": [
+    {
+      "name": "Drievliet — Contact",
+      "url": "https://www.drievliet.nl/info/contact",
+      "description": "Official address and operator."
+    },
+    {
+      "name": "Looping Group — Drievliet acquisition",
+      "url": "https://www.looping-group.com/fileadmin/user_upload/looping_group/pdfs/Press_release_-_Familiepark_Drievliet_-_28-03-24_-_final.pdf",
+      "description": "Official opening and acquisition history."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/173533018",
+      "description": "Drievliet coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ]
 }

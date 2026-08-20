@@ -5,12 +5,75 @@
   "name": "Plaswijckpark",
   "status": "operating",
   "address": {
+    "streetAddress": "Ringdijk 20",
+    "postalCode": "3053 KS",
     "locality": "Rotterdam",
-    "countryCode": "ZZ"
+    "region": "Zuid-Holland",
+    "countryCode": "NL",
+    "full": "Ringdijk 20, 3053 KS Rotterdam, Netherlands"
   },
-  "administrativeRegionLevel1": {
-    "name": "South Holland",
-    "wikidataId": "Q694"
+  "draft": false,
+  "geo": {
+    "lat": 51.9563363,
+    "lng": 4.4833849
   },
-  "draft": true
+  "timezone": "Europe/Amsterdam",
+  "website": "https://www.plaswijckpark.nl/",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Nederland"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Zuid-Holland"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Rotterdam"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "stichting-plaswijckpark",
+      "effectiveFrom": "1937"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "stichting-plaswijckpark"
+    }
+  ],
+  "history": [
+    {
+      "date": "1923",
+      "kind": "publicOpening",
+      "description": "C.N.A. Loos established Plaswijckpark."
+    },
+    {
+      "date": "1937",
+      "kind": "ownershipChange",
+      "newOwnerOrganizationIds": ["stichting-plaswijckpark"],
+      "description": "Loos sold the park to Stichting Plaswijckpark."
+    }
+  ],
+  "imageIds": ["2cf0ab07-ae5c-4cc2-a7c5-c679a41532f9"],
+  "primaryImageId": "2cf0ab07-ae5c-4cc2-a7c5-c679a41532f9",
+  "sources": [
+    {
+      "name": "Plaswijckpark — About",
+      "url": "https://www.plaswijckpark.nl/over-plaswijckpark/",
+      "description": "Official opening and ownership history."
+    },
+    {
+      "name": "Municipality of Rotterdam — Plaswijckpark",
+      "url": "https://persberichtenrotterdam.nl/persberichten/koninklijke-onderscheiding-voor-plaswijckpark/",
+      "description": "Government source confirms the foundation's continuing role."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/504072979",
+      "description": "Plaswijckpark coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ]
 }

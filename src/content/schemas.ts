@@ -33,6 +33,21 @@ const zEntitySlug = zSlugLike;
 const zWikidataId = z.string().regex(/^Q\d+$/, "Expected Wikidata QID (Q123)");
 const zDraftFlag = z.boolean().default(false);
 
+const zAddress = z
+  .object({
+    streetAddress: z.string().min(1).optional(),
+    postalCode: z.string().min(1).optional(),
+    locality: z.string().min(1).optional(),
+    region: z.string().min(1).optional(),
+    countryCode: z.string().regex(/^[A-Z]{2}$/, "Expected ISO 3166-1 alpha-2 country code"),
+    full: z.string().min(1).optional(),
+  })
+  .strict()
+  .refine(
+    (a) => !!a.full || !!a.locality || !!a.streetAddress,
+    "Address should have at least full, locality, or streetAddress",
+  );
+
 const zOptionalNonEmpty = <T extends z.ZodTypeAny>(schema: T) => schema.optional();
 
 const zSocialAccounts = z
@@ -140,17 +155,35 @@ const zRenameOrRebrandHistoryEvent = z
   })
   .strict();
 
-const zHistoryEvent = z.discriminatedUnion("kind", [
-  zAnnouncedHistoryEvent,
-  zConstructionHistoryEvent("constructionStarted"),
-  zConstructionHistoryEvent("constructionFinished"),
-  zPressOpeningHistoryEvent,
-  zLimitedPreviewsHistoryEvent,
-  zPublicOpeningHistoryEvent,
-  zClosureHistoryEvent,
-  zOwnershipChangeHistoryEvent,
-  zRenameOrRebrandHistoryEvent,
-]);
+const zRelocationHistoryEvent = z
+  .object({
+    ...zHistoryEventBase,
+    kind: z.literal("relocation"),
+    previousAddress: zAddress.optional(),
+    newAddress: zAddress.optional(),
+  })
+  .strict();
+
+const zHistoryEvent = z
+  .discriminatedUnion("kind", [
+    zAnnouncedHistoryEvent,
+    zConstructionHistoryEvent("constructionStarted"),
+    zConstructionHistoryEvent("constructionFinished"),
+    zPressOpeningHistoryEvent,
+    zLimitedPreviewsHistoryEvent,
+    zPublicOpeningHistoryEvent,
+    zClosureHistoryEvent,
+    zOwnershipChangeHistoryEvent,
+    zRenameOrRebrandHistoryEvent,
+    zRelocationHistoryEvent,
+  ])
+  .superRefine((event, context) => {
+    if (event.kind === "relocation" && !event.previousAddress && !event.newAddress)
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "A relocation needs a previous or new address",
+      });
+  });
 
 const zRetrackHistoryEvent = z
   .object({
@@ -183,21 +216,6 @@ const zLocalizedString = z
     z.string().min(1),
   )
   .refine((obj) => Object.keys(obj).length > 0, "Must have at least one locale");
-
-const zAddress = z
-  .object({
-    streetAddress: z.string().min(1).optional(),
-    postalCode: z.string().min(1).optional(),
-    locality: z.string().min(1).optional(),
-    region: z.string().min(1).optional(),
-    countryCode: z.string().regex(/^[A-Z]{2}$/, "Expected ISO 3166-1 alpha-2 country code"),
-    full: z.string().min(1).optional(),
-  })
-  .strict()
-  .refine(
-    (a) => !!a.full || !!a.locality || !!a.streetAddress,
-    "Address should have at least full, locality, or streetAddress",
-  );
 
 const zGeo = z
   .object({

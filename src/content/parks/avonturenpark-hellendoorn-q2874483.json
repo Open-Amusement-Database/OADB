@@ -3,14 +3,92 @@
   "slug": "avonturenpark-hellendoorn",
   "wikidataId": "Q2874483",
   "name": "Avonturenpark Hellendoorn",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "Luttenbergerweg 22",
+    "postalCode": "7447 PB",
     "locality": "Hellendoorn",
-    "countryCode": "ZZ"
+    "region": "Overijssel",
+    "countryCode": "NL",
+    "full": "Luttenbergerweg 22, 7447 PB Hellendoorn, Netherlands"
   },
-  "administrativeRegionLevel1": {
-    "name": "Overijssel",
-    "wikidataId": "Q773"
+  "draft": false,
+  "geo": {
+    "lat": 52.3897401,
+    "lng": 6.4362695
   },
-  "draft": true
+  "timezone": "Europe/Amsterdam",
+  "website": "https://www.avonturenpark.nl/",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Nederland"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Overijssel"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Hellendoorn"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Hellendoorn"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "looping-experiences",
+      "effectiveFrom": "2011",
+      "notes": "Group-level owner; precise Dutch asset-owning vehicle not established.",
+      "sources": [
+        {
+          "name": "Looping Experiences — Group",
+          "url": "https://www.looping-experiences.com/en/the-group/looping-experiences",
+          "description": "Official group history documents the 2011 acquisition."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "hellendoorn-attractiepark-bv",
+      "sources": [
+        {
+          "name": "Avonturenpark Hellendoorn — Algemene voorwaarden",
+          "url": "https://www.avonturenpark.nl/algemene-voorwaarden",
+          "description": "Official terms identify the local company."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2011",
+      "kind": "ownershipChange",
+      "previousOwnerOrganizationIds": ["compagnie-des-alpes"],
+      "newOwnerOrganizationIds": ["looping-experiences"],
+      "description": "Looping acquired Avonturenpark Hellendoorn from Compagnie des Alpes."
+    }
+  ],
+  "imageIds": ["52707f4f-7ae0-4638-bed7-abe0337eb714"],
+  "primaryImageId": "52707f4f-7ae0-4638-bed7-abe0337eb714",
+  "sources": [
+    {
+      "name": "Avonturenpark Hellendoorn — Algemene voorwaarden",
+      "url": "https://www.avonturenpark.nl/algemene-voorwaarden",
+      "description": "Official address and operator."
+    },
+    {
+      "name": "Looping Experiences — Hellendoorn",
+      "url": "https://www.looping-experiences.com/en/attraction-details/avonturenpark-hellendoorn",
+      "description": "Official portfolio relationship."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/43179120",
+      "description": "Avonturenpark Hellendoorn coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    }
+  ]
 }

@@ -5,12 +5,14 @@
   "name": "Toverland",
   "status": "operating",
   "address": {
-    "locality": "Sevenum",
-    "countryCode": "NL",
     "streetAddress": "Toverlaan 2",
-    "postalCode": "5975 MR"
+    "postalCode": "5975 MR",
+    "locality": "Sevenum",
+    "region": "Limburg",
+    "countryCode": "NL",
+    "full": "Toverlaan 2, 5975 MR Sevenum, Netherlands"
   },
-  "draft": true,
+  "draft": false,
   "geo": {
     "lat": 51.3982068,
     "lng": 5.9838255
@@ -148,6 +150,33 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/609881742",
       "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
+    },
+    {
+      "name": "Toverland — Address and route",
+      "url": "https://www.toverland.com/en/contact/adress-route?__lang=changed",
+      "description": "Official visitor address."
+    },
+    {
+      "name": "Toverland — Bezoekersrecord",
+      "url": "https://www.toverland.com/pers/nieuws/bezoekersrecord",
+      "description": "Reports 2024 attendance."
     }
-  ]
+  ],
+  "timezone": "Europe/Amsterdam",
+  "annualAttendance": [
+    {
+      "year": 2024,
+      "visitors": 1174000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Toverland — Bezoekersrecord",
+          "url": "https://www.toverland.com/pers/nieuws/bezoekersrecord",
+          "description": "Reports 1,174,000 visitors in 2024."
+        }
+      ]
+    }
+  ],
+  "imageIds": ["520fc00b-60c6-4ed2-9a85-b354949ed2f6"],
+  "primaryImageId": "520fc00b-60c6-4ed2-9a85-b354949ed2f6"
 }
