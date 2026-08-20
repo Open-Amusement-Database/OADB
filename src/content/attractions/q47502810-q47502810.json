@@ -9,11 +9,17 @@
   "description": "A two-station elevated transport ride offering views across the park.",
   "heightRestrictionCm": { "minUnaccompanied": 120 },
   "trajectory": { "guidance": ["track"], "propulsion": ["onboardMotor"] },
+  "rideModel": { "rideModelId": "schwarzkopf-monorail" },
   "sources": [
     {
       "name": "Bobbejaanland — detailed attraction accessibility guide",
       "url": "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
       "description": "Official attraction description and rider restrictions."
+    },
+    {
+      "name": "Freizeitpark-Welt — Monorail",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/bobbejaanland/attraktionen/monorail-r485",
+      "description": "Specialist attraction record identifying the ride as a Schwarzkopf monorail."
     }
   ],
   "history": []
