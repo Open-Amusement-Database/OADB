@@ -1,6 +1,6 @@
 {
   "id": "q2313567",
-  "slug": "disneyland-park-chessy-2",
+  "slug": "disneyland-park-chessy",
   "wikidataId": "Q2313567",
   "name": "Disneyland Park",
   "status": "operating",
@@ -8,9 +8,63 @@
     "locality": "Chessy",
     "countryCode": "FR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Île-de-France",
-    "wikidataId": "Q13917"
-  },
-  "draft": true
+  "draft": false,
+  "destinationId": "disneyland-paris",
+  "timezone": "Europe/Paris",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "France métropolitaine"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Île-de-France"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Seine-et-Marne"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Torcy"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Chessy"
+    }
+  ],
+  "history": [
+    {
+      "date": "1992-04-12",
+      "kind": "publicOpening",
+      "description": "Opened as the original theme park of the Disneyland Paris destination."
+    }
+  ],
+  "sources": [
+    {
+      "name": "The Walt Disney Company — Fiscal Year 2025 Annual Financial Report",
+      "url": "https://investors.thewaltdisneycompany.com/files/doc_financials/2025/ar/2025-Annual-Report.pdf",
+      "description": "Primary corporate filing describing Disneyland Paris as a two-theme-park destination."
+    },
+    {
+      "name": "Disneyland Paris — The Resort",
+      "url": "https://news.disneylandparis.com/en/the_resort/?lang=en&page=&pagename=the_resort",
+      "description": "Official resort overview distinguishing the destination from its two theme parks."
+    },
+    {
+      "name": "Disneyland Paris — Disneyland Park",
+      "url": "https://www.disneylandparis.com/en-gb/destinations/disneyland-park",
+      "description": "Official current park page."
+    },
+    {
+      "name": "Disneyland Paris News — History",
+      "url": "https://news.disneylandparis.com/en/history/",
+      "description": "Official resort timeline supporting the April 12, 1992 opening date."
+    },
+    {
+      "name": "OpenStreetMap — Disneyland Paris site",
+      "url": "https://www.openstreetmap.org/way/205732748",
+      "description": "Administrative hierarchy and locality context from OpenStreetMap, licensed under ODbL."
+    }
+  ]
 }
