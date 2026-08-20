@@ -55,6 +55,38 @@ describe("schema form coverage", () => {
     ).toBe(false);
   });
 
+  it("supports named multi-course attraction configurations without course IDs", () => {
+    const attraction = {
+      id: "test-attraction",
+      slug: "test-attraction",
+      draft: true,
+      parkId: "test-park",
+      name: "Test Attraction",
+      status: "operating",
+      courses: [{ name: "Water" }, { name: "Fire" }],
+    };
+
+    expect(collections.attractions.schema.safeParse(attraction).success).toBe(true);
+    expect(
+      collections.attractions.schema.safeParse({
+        ...attraction,
+        courses: [{ name: "Left" }, { name: "left" }],
+      }).success,
+    ).toBe(false);
+    const coursesField = schemaFields(collections.attractions, emptyState, {}).find(
+      (field) => field.name === "courses",
+    );
+    expect(coursesField).toMatchObject({
+      kind: "array",
+      of: expect.arrayContaining([
+        expect.objectContaining({
+          name: "name",
+          tooltip: expect.stringContaining("official course name"),
+        }),
+      ]),
+    });
+  });
+
   it("edits known and sentinel ride-model values in Studio", () => {
     const fields = schemaFields(collections.attractions, emptyState, {
       rideModel: { rideModelId: "test-model", customConfiguration: true },

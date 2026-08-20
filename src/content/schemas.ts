@@ -514,6 +514,24 @@ const zAttractionStatus = z.enum([
 
 const zAttractionEnvironment = z.enum(["indoor", "outdoor", "mixed"]);
 
+const zAttractionCourse = z
+  .object({
+    name: z.string().min(1).max(240),
+    sources: z.array(zSourceRef).max(10).optional(),
+  })
+  .strict();
+
+const zAttractionCourses = z
+  .array(zAttractionCourse)
+  .min(2)
+  .max(10)
+  .refine(
+    (courses) =>
+      new Set(courses.map((course) => course.name.trim().toLocaleLowerCase())).size ===
+      courses.length,
+    "Course names must be unique",
+  );
+
 const zRideModel = z
   .object({
     id: zEntityId,
@@ -663,6 +681,7 @@ const zBaseAttraction = z
     environment: zAttractionEnvironment.optional(),
     description: z.string().max(5000).optional(),
     wikipedia: zUrl.optional(),
+    courses: zAttractionCourses.optional(),
     manufacturerIds: z.array(zEntityId).max(10).optional(),
     companiesInvolved: z.array(zCompanyRole).max(30).optional(),
     rideModel: zAttractionRideModel.optional(),

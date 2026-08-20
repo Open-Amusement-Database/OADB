@@ -39,6 +39,9 @@ Key model rules:
   most specific child model. A custom installation references the parent with
   `customConfiguration: true`; a direct unflagged family reference is used only when that family
   has no standardized children.
+- Multi-course attractions may list named `courses`. Use official course names from available
+  sources where possible; otherwise use clear identifiers such as `left`/`right` or color-based
+  designations. Courses are embedded descriptions and do not receive independent IDs.
 - Restaurants and shops set exactly one of `parkId` or `districtId`; the two parent references are
   mutually exclusive.
 - Parks and destinations embed `ownership` and `operation` records referencing organizations.
