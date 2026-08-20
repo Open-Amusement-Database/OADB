@@ -8,6 +8,14 @@ const supportedMimeTypes: Record<string, string> = {
   "image/webp": ".webp",
 };
 const maximumImageSize = 15 * 1024 * 1024;
+const commonsLicenseIds = new Map([
+  ["/licenses/by-sa/2.0", "cc-by-sa-2-0"],
+  ["/licenses/by-sa/3.0", "cc-by-sa-3-0"],
+  ["/licenses/by-sa/4.0", "cc-by-sa-4-0"],
+  ["/licenses/by/3.0", "cc-by-3-0"],
+  ["/licenses/by/4.0", "cc-by-4-0"],
+  ["/publicdomain/zero/1.0", "cc0-1-0"],
+]);
 
 type ExtendedMetadataValue = { value?: string };
 
@@ -40,11 +48,12 @@ export interface CommonsImageImport {
   width: number;
   height: number;
   sha1: string;
+  licenseName: string;
+  licenseUrl: string;
   metadata: {
     attribution: string;
     attributionUrl: string;
-    licenseName: string;
-    licenseUrl: string;
+    licenseId: string;
     sources: Array<{ name: string; url: string; description: string }>;
   };
 }
@@ -103,18 +112,33 @@ export function commonsFileTitle(input: string) {
   return `File:${pageTitle.slice(pageTitle.indexOf(":") + 1).replaceAll("_", " ")}`;
 }
 
-export function isSupportedCommonsLicense(licenseUrl: string) {
+export function normalizeSupportedCommonsLicenseUrl(licenseUrl: string) {
   let url: URL;
   try {
     url = new URL(licenseUrl);
   } catch {
-    return false;
+    return undefined;
   }
-  if (url.protocol !== "https:" || !/(^|\.)creativecommons\.org$/.test(url.hostname)) return false;
-  return (
+  const hostname = url.hostname.toLowerCase();
+  if (url.protocol === "http:" && hostname === "creativecommons.org") url.protocol = "https:";
+  if (url.protocol !== "https:" || !/(^|\.)creativecommons\.org$/.test(hostname)) return undefined;
+  const supported =
     /^\/licenses\/(?:by|by-sa)\/\d+(?:\.\d+)?\/?/i.test(url.pathname) ||
-    /^\/publicdomain\/(?:zero|mark)\/\d+(?:\.\d+)?\/?/i.test(url.pathname)
-  );
+    /^\/publicdomain\/(?:zero|mark)\/\d+(?:\.\d+)?\/?/i.test(url.pathname);
+  return supported ? url.href : undefined;
+}
+
+export function isSupportedCommonsLicense(licenseUrl: string) {
+  return commonsLicenseId(licenseUrl) !== undefined;
+}
+
+export function commonsLicenseId(licenseUrl: string) {
+  const normalized = normalizeSupportedCommonsLicenseUrl(licenseUrl);
+  if (!normalized) return undefined;
+  const path = new URL(normalized).pathname
+    .replace(/\/(?:deed\.[a-z-]+|legalcode)\/?$/i, "")
+    .replace(/\/$/, "");
+  return commonsLicenseIds.get(path);
 }
 
 function safeFileName(title: string, extension: string) {
@@ -166,12 +190,14 @@ export async function importCommonsImage(
   const attribution = metadataValue(metadata, "Artist");
   const licenseName =
     metadataValue(metadata, "UsageTerms") || metadataValue(metadata, "LicenseShortName");
-  const licenseUrl = metadataValue(metadata, "LicenseUrl");
+  const rawLicenseUrl = metadataValue(metadata, "LicenseUrl");
   const restrictions = metadataValue(metadata, "Restrictions");
   if (!attribution) throw new CommonsImportError("The Commons file does not identify its creator.");
-  if (!licenseName || !licenseUrl)
+  if (!licenseName || !rawLicenseUrl)
     throw new CommonsImportError("The Commons file does not provide complete license metadata.");
-  if (!isSupportedCommonsLicense(licenseUrl))
+  const licenseUrl = normalizeSupportedCommonsLicenseUrl(rawLicenseUrl);
+  const licenseId = licenseUrl ? commonsLicenseId(licenseUrl) : undefined;
+  if (!licenseUrl || !licenseId)
     throw new CommonsImportError(`The image license is not supported: ${licenseName}.`);
   if (restrictions)
     throw new CommonsImportError(`The Commons file has additional restrictions: ${restrictions}`);
@@ -204,11 +230,12 @@ export async function importCommonsImage(
     width: info.width,
     height: info.height,
     sha1: info.sha1.toLowerCase(),
+    licenseName,
+    licenseUrl,
     metadata: {
       attribution,
       attributionUrl: info.descriptionurl,
-      licenseName,
-      licenseUrl,
+      licenseId,
       sources: [
         {
           name: `Wikimedia Commons — ${page.title ?? title}`,

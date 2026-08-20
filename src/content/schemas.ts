@@ -247,6 +247,23 @@ const zAdministrativeRegionLevel1 = z
     wikidataId: zWikidataId.optional(),
   })
   .strict();
+const zLicense = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    draft: zDraftFlag,
+    name: z.string().min(1).max(200),
+    shortName: z.string().min(1).max(80),
+    kind: z.enum(["license", "publicDomainDedication", "publicDomainMark"]),
+    version: z.string().min(1).max(40),
+    spdxId: z.string().min(1).max(100).optional(),
+    canonicalUrl: zUrl,
+    requiresAttribution: z.boolean(),
+    requiresShareAlike: z.boolean(),
+    sources: zSources,
+    history: zHistory,
+  })
+  .strict();
 const zImage = z
   .object({
     id: zEntityId,
@@ -259,8 +276,7 @@ const zImage = z
     description: z.string().min(1).max(500).optional(),
     attribution: z.string().min(1).max(240),
     attributionUrl: zUrl.optional(),
-    licenseName: z.string().min(1).max(120).optional(),
-    licenseUrl: zUrl.optional(),
+    licenseId: zEntityId,
     sources: zSources,
     history: zHistory,
   })
@@ -724,6 +740,7 @@ const zBaseAttraction = z
 const zAttraction = zBaseAttraction;
 
 export const organizationsSchema = zOrganization;
+export const licensesSchema = zLicense;
 export const imagesSchema = zImage;
 export const destinationsSchema = zDestination;
 export const districtsSchema = zDistrict;
@@ -739,6 +756,7 @@ export type HistoryEvent =
   | z.infer<typeof zRetrackHistoryEvent>
   | z.infer<typeof zTrainChangeHistoryEvent>;
 export type Organization = z.infer<typeof organizationsSchema>;
+export type License = z.infer<typeof licensesSchema>;
 export type Image = z.infer<typeof imagesSchema>;
 export type Accommodation = z.infer<typeof zAccommodation>;
 export type Waterpark = z.infer<typeof zWaterpark>;

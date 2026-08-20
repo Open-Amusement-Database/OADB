@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry, type CollectionKey } from "astro:content";
 
 export type OrganizationEntry = CollectionEntry<"organizations">;
+export type LicenseEntry = CollectionEntry<"licenses">;
 export type ImageEntry = CollectionEntry<"images">;
 export type DestinationEntry = CollectionEntry<"destinations">;
 export type DistrictEntry = CollectionEntry<"districts">;
@@ -23,6 +24,7 @@ export async function getPublishedCollection<C extends CollectionKey>(collection
 export async function getAllData() {
   const [
     organizations,
+    licenses,
     images,
     destinations,
     districts,
@@ -34,6 +36,7 @@ export async function getAllData() {
     taxonomy,
   ] = await Promise.all([
     getPublishedCollection("organizations"),
+    getPublishedCollection("licenses"),
     getPublishedCollection("images"),
     getPublishedCollection("destinations"),
     getPublishedCollection("districts"),
@@ -47,6 +50,7 @@ export async function getAllData() {
 
   return {
     organizations,
+    licenses,
     images,
     destinations,
     districts,

@@ -4,6 +4,7 @@ import {
   destinationsSchema,
   districtsSchema,
   imagesSchema,
+  licensesSchema,
   organizationsSchema,
   parksSchema,
   rideModelsSchema,
@@ -13,6 +14,7 @@ import {
 } from "../../content/schemas";
 
 export const collectionNames = [
+  "licenses",
   "images",
   "organizations",
   "destinations",
@@ -69,11 +71,21 @@ const define = (
 });
 
 export const collections: Record<CollectionName, CollectionDefinition> = {
+  licenses: define("licenses", "Licenses", "License", licensesSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "shortName", "spdxId", "id"],
+    searchFields: ["name", "shortName", "spdxId", "slug", "id", "canonicalUrl"],
+    relationships: [{ path: "sources.*.imageId", collection: "images" }],
+    presentation: { sections: ["Identity", "Terms", "Sources", "History"] },
+  }),
   images: define("images", "Images", "Image", imagesSchema, {
     filenameField: "id",
     titleFields: ["description", "attribution", "path", "id"],
     searchFields: ["id", "path", "attribution", "description"],
-    relationships: [{ path: "sources.*.imageId", collection: "images" }],
+    relationships: [
+      { path: "licenseId", collection: "licenses" },
+      { path: "sources.*.imageId", collection: "images" },
+    ],
     presentation: { sections: ["Image", "Rights", "Sources"] },
   }),
   organizations: define("organizations", "Organizations", "Organization", organizationsSchema, {

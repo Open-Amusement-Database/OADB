@@ -84,6 +84,37 @@ function validateAttractionRideModels(entries: RepositoryEntry[]): RepositoryIss
   return issues;
 }
 
+function validateLicenseCatalog(entries: RepositoryEntry[]): RepositoryIssue[] {
+  const issues: RepositoryIssue[] = [];
+  const canonicalUrls = new Map<string, RepositoryEntry>();
+  const spdxIds = new Map<string, RepositoryEntry>();
+  for (const entry of entries.filter((candidate) => candidate.collection === "licenses")) {
+    if (typeof entry.data.canonicalUrl === "string") {
+      const key = entry.data.canonicalUrl.replace(/\/$/, "").toLowerCase();
+      const previous = canonicalUrls.get(key);
+      if (previous)
+        issues.push({
+          path: entry.path,
+          field: "canonicalUrl",
+          message: `Duplicate canonical license URL (also in ${previous.path})`,
+        });
+      else canonicalUrls.set(key, entry);
+    }
+    if (typeof entry.data.spdxId === "string") {
+      const key = entry.data.spdxId.toUpperCase();
+      const previous = spdxIds.get(key);
+      if (previous)
+        issues.push({
+          path: entry.path,
+          field: "spdxId",
+          message: `Duplicate SPDX identifier (also in ${previous.path})`,
+        });
+      else spdxIds.set(key, entry);
+    }
+  }
+  return issues;
+}
+
 async function run() {
   const files = await walk(path.join(process.cwd(), "src/content"));
   const entries: RepositoryEntry[] = [];
@@ -105,6 +136,7 @@ async function run() {
     ...validateRepository(entries, repositoryPaths),
     ...validateRideModelHierarchy(entries),
     ...validateAttractionRideModels(entries),
+    ...validateLicenseCatalog(entries),
   ];
   if (!issues.length) {
     console.log(

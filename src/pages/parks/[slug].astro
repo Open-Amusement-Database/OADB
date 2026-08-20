@@ -34,10 +34,11 @@ export async function getStaticPaths() {
 
 const { park } = Astro.props;
 
-const [organizations, attractions, images] = await Promise.all([
+const [organizations, attractions, images, licenses] = await Promise.all([
   getPublishedCollection("organizations"),
   getPublishedCollection("attractions"),
   getPublishedCollection("images"),
+  getPublishedCollection("licenses"),
 ]);
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
@@ -55,8 +56,10 @@ const operators = (park.data.operation ?? [])
   .filter((operation) => Boolean(operation.organization));
 
 const imageById = new Map(images.map((image) => [image.data.id, image]));
+const licenseById = new Map(licenses.map((license) => [license.data.id, license]));
 const primaryImageId = park.data.primaryImageId ?? park.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
+const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.licenseId) : undefined;
 const locationLabel = getParkLocationLabel(park.data);
 const operationLabel = getOperationLabel(park.data.history, park.data.status);
 
@@ -145,8 +148,8 @@ const featuredAttractions = sortedAttractionsForPark.slice(0, 6).map((attraction
       ? {
           name: primaryImage.data.attribution,
           url: primaryImage.data.attributionUrl,
-          licenseName: primaryImage.data.licenseName,
-          licenseUrl: primaryImage.data.licenseUrl,
+          licenseName: primaryImageLicense?.data.name,
+          licenseUrl: primaryImageLicense?.data.canonicalUrl,
         }
       : undefined}
   />

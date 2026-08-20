@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   CommonsImportError,
+  commonsLicenseId,
   commonsFileTitle,
   importCommonsImage,
   isSupportedCommonsLicense,
@@ -30,7 +31,7 @@ function apiPayload(overrides: Record<string, unknown> = {}) {
                 ImageDescription: { value: "The <b>Walibi Belgium</b> entrance" },
                 UsageTerms: { value: "Creative Commons Attribution-Share Alike 3.0" },
                 LicenseShortName: { value: "CC BY-SA 3.0" },
-                LicenseUrl: { value: "https://creativecommons.org/licenses/by-sa/3.0" },
+                LicenseUrl: { value: "http://creativecommons.org/licenses/by-sa/3.0" },
                 Restrictions: { value: "" },
               },
               ...overrides,
@@ -68,6 +69,13 @@ describe("Wikimedia Commons imports", () => {
     expect(isSupportedCommonsLicense("https://creativecommons.org/publicdomain/zero/1.0/")).toBe(
       true,
     );
+    expect(isSupportedCommonsLicense("http://creativecommons.org/licenses/by-sa/3.0/")).toBe(true);
+    expect(commonsLicenseId("http://creativecommons.org/publicdomain/zero/1.0/deed.en")).toBe(
+      "cc0-1-0",
+    );
+    expect(isSupportedCommonsLicense("http://licenses.creativecommons.org/licenses/by/4.0/")).toBe(
+      false,
+    );
     expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by-nc/4.0/")).toBe(
       false,
     );
@@ -86,8 +94,7 @@ describe("Wikimedia Commons imports", () => {
     expect(imported.metadata).toEqual({
       attribution: "Benjilambrecht",
       attributionUrl: "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
-      licenseName: "Creative Commons Attribution-Share Alike 3.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      licenseId: "cc-by-sa-3-0",
       sources: [
         {
           name: "Wikimedia Commons — File:Walibi Belgium Entrée.jpg",
@@ -96,6 +103,8 @@ describe("Wikimedia Commons imports", () => {
         },
       ],
     });
+    expect(imported.licenseName).toBe("Creative Commons Attribution-Share Alike 3.0");
+    expect(imported.licenseUrl).toBe("https://creativecommons.org/licenses/by-sa/3.0");
     expect(imported.description).toBe("The Walibi Belgium entrance");
     expect(fetcher).toHaveBeenCalledTimes(2);
   });

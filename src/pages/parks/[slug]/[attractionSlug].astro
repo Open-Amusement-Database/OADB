@@ -31,13 +31,15 @@ export async function getStaticPaths() {
 }
 
 const { attraction, park } = Astro.props;
-const [taxonomyLabelMap, images, rideModels, organizations] = await Promise.all([
+const [taxonomyLabelMap, images, licenses, rideModels, organizations] = await Promise.all([
   getTaxonomyLabelMap(),
   getPublishedCollection("images"),
+  getPublishedCollection("licenses"),
   getPublishedCollection("rideModels"),
   getPublishedCollection("organizations"),
 ]);
 const imageById = new Map(images.map((image) => [image.data.id, image]));
+const licenseById = new Map(licenses.map((license) => [license.data.id, license]));
 const rideModelById = new Map(rideModels.map((rideModel) => [rideModel.data.id, rideModel]));
 const organizationById = new Map(organizations.map((organization) => [organization.data.id, organization]));
 const knownRideModel =
@@ -53,6 +55,7 @@ const manufacturers = manufacturerIds
   .filter((organization): organization is (typeof organizations)[number] => Boolean(organization));
 const primaryImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
+const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.licenseId) : undefined;
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
 ---
@@ -67,8 +70,8 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
       ? {
           name: primaryImage.data.attribution,
           url: primaryImage.data.attributionUrl,
-          licenseName: primaryImage.data.licenseName,
-          licenseUrl: primaryImage.data.licenseUrl,
+          licenseName: primaryImageLicense?.data.name,
+          licenseUrl: primaryImageLicense?.data.canonicalUrl,
         }
       : undefined}
   />

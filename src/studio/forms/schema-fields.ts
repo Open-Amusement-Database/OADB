@@ -255,7 +255,7 @@ function commonsImportField(onImported?: (image: CommonsImageImport) => void): F
           const title = document.createElement("strong");
           title.textContent = imported.title;
           const credit = document.createElement("span");
-          credit.textContent = `${imported.metadata.attribution} · ${imported.metadata.licenseName}`;
+          credit.textContent = `${imported.metadata.attribution} · ${imported.licenseName}`;
           const dimensions = document.createElement("span");
           dimensions.textContent = `${imported.width} × ${imported.height} · ${Math.ceil(imported.file.size / 1024)} KB`;
           details.append(title, credit, dimensions);
@@ -276,7 +276,7 @@ function commonsImportField(onImported?: (image: CommonsImageImport) => void): F
   };
 }
 
-function imageCreationField(): FieldDescriptor {
+function imageCreationField(state: StudioState): FieldDescriptor {
   return {
     name: "__newImages",
     displayName: "Add images",
@@ -388,8 +388,13 @@ function imageCreationField(): FieldDescriptor {
               tooltip: "Required credit for the photographer, creator, or source.",
             },
             { name: "attributionUrl", displayName: "Attribution URL", type: "url" },
-            { name: "licenseName", displayName: "License name" },
-            { name: "licenseUrl", displayName: "License URL", type: "url" },
+            {
+              name: "licenseId",
+              displayName: "License",
+              kind: "select",
+              options: relationOptions(state, { path: "licenseId", collection: "licenses" }),
+              placeholder: "Search licenses…",
+            },
             {
               name: "makePrimary",
               kind: "checkbox",
@@ -402,6 +407,7 @@ function imageCreationField(): FieldDescriptor {
               message: ({ data }) => {
                 if (!imageFile) return "Choose an image file.";
                 if (!String(data.attribution ?? "").trim()) return "Attribution is required.";
+                if (!String(data.licenseId ?? "").trim()) return "A license is required.";
                 return "The image and metadata will be added with the parent record.";
               },
             },
@@ -426,12 +432,7 @@ function imageCreationField(): FieldDescriptor {
               ...(typeof values.attributionUrl === "string" && values.attributionUrl
                 ? { attributionUrl: values.attributionUrl }
                 : {}),
-              ...(typeof values.licenseName === "string" && values.licenseName
-                ? { licenseName: values.licenseName }
-                : {}),
-              ...(typeof values.licenseUrl === "string" && values.licenseUrl
-                ? { licenseUrl: values.licenseUrl }
-                : {}),
+              licenseId: String(values.licenseId ?? ""),
               ...(commonsImport ? { sources: commonsImport.metadata.sources } : {}),
             }) as Record<string, unknown>;
             pendingImages.push({
@@ -740,7 +741,7 @@ export function schemaFields(
   }
   if (definition.relationships.some((relation) => relation.path === "imageIds.*")) {
     const imageIdsIndex = fields.findIndex((field) => field.name === "imageIds");
-    fields.splice(imageIdsIndex < 0 ? fields.length : imageIdsIndex, 0, imageCreationField());
+    fields.splice(imageIdsIndex < 0 ? fields.length : imageIdsIndex, 0, imageCreationField(state));
   }
   return applyPresentationTabs(definition, fields);
 }
