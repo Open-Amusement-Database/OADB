@@ -1,0 +1,156 @@
+{
+  "parkId": "sagaland",
+  "assignment": "OSM source-only candidate node/7685008510; scoped as a current seasonal paid activity/theme park. Shared organizations, models, images, licenses, taxonomy and schema were intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 11,
+    "officialListUrl": "https://sagaland.dk/en/",
+    "corroboratingOfficialSourceUrl": "https://sagaland.opdagdanmark.dk/",
+    "reconciliation": "The official current visitor page presents 11 stable named experiences or activity areas. Each has a non-draft attraction record. Temporary daily horse-show programme names were not represented as separate entities."
+  },
+  "completenessLanes": [
+    {
+      "lane": "scope, identity and duplicate reconciliation",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/node/7685008510",
+      "note": "The mapped Husby site matches the official address and is current. It is distinct from unrelated foreign venues called Sagaland."
+    },
+    {
+      "lane": "status, address, coordinates and official website",
+      "result": "applied",
+      "evidence": "https://sagaland.dk/en/",
+      "note": "The official page gives the address and current seasonal opening period; OSM corroborates the mapped coordinates."
+    },
+    {
+      "lane": "administrative hierarchy and timezone",
+      "result": "notFound",
+      "evidence": "https://sagaland.dk/en/",
+      "note": "No reviewed eligible source explicitly states a hierarchy relationship or IANA timezone; neither was inferred."
+    },
+    {
+      "lane": "opening and history",
+      "result": "notFound",
+      "evidence": "https://sagaland.dk/en/",
+      "note": "No eligible reviewed source establishes a public-opening date, former name, closure, removal or planned change."
+    },
+    {
+      "lane": "operator, owner, area and attendance",
+      "result": "reviewRequired",
+      "evidence": "https://sagaland.dk/en/",
+      "note": "The official visitor information does not establish organization identity, ownership, area or attendance. No shared organization proposal was applied."
+    },
+    {
+      "lane": "current named activity inventory",
+      "result": "applied",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "lane": "historical attraction inventory",
+      "result": "notFound",
+      "evidence": "https://sagaland.dk/en/",
+      "note": "No complete historical roster was located."
+    },
+    {
+      "lane": "restaurants and shops",
+      "result": "notFound",
+      "evidence": "https://sagaland.dk/en/",
+      "note": "The reviewed current official source advises visitors to bring a picnic and identifies no separately named current restaurant or shop."
+    },
+    {
+      "lane": "ride-model classification",
+      "result": "applied",
+      "evidence": "https://sagaland.dk/en/",
+      "note": "All 11 named entities are guest activities, shows or themed play/exhibit areas rather than rides, and are recorded as notApplicable."
+    },
+    {
+      "lane": "Commons images",
+      "result": "notFound",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=SagaLand%20Ulfborg&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Csha1%7Cextmetadata&format=json",
+      "note": "No eligible Commons candidate was applied; images and licenses were outside assignment scope."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "sagaland-time-machine",
+      "name": "Time Machine",
+      "file": "src/content/attractions/sagaland-time-machine.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-nisser-house",
+      "name": "Nisser' House",
+      "file": "src/content/attractions/sagaland-nisser-house.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-great-nisse-hunt",
+      "name": "Great Nisse Hunt",
+      "file": "src/content/attractions/sagaland-great-nisse-hunt.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-nisse-carving",
+      "name": "Nisse Carving",
+      "file": "src/content/attractions/sagaland-nisse-carving.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-puzzle-hunt",
+      "name": "Puzzle Hunt",
+      "file": "src/content/attractions/sagaland-puzzle-hunt.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-horse-stable",
+      "name": "Horse Stable",
+      "file": "src/content/attractions/sagaland-horse-stable.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-try-the-armor",
+      "name": "Try the Armor",
+      "file": "src/content/attractions/sagaland-try-the-armor.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-horse-shows",
+      "name": "Horse Shows",
+      "file": "src/content/attractions/sagaland-horse-shows.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-games",
+      "name": "Games",
+      "file": "src/content/attractions/sagaland-games.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-playground",
+      "name": "Playground",
+      "file": "src/content/attractions/sagaland-playground.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    },
+    {
+      "id": "sagaland-the-alchemist",
+      "name": "The Alchemist",
+      "file": "src/content/attractions/sagaland-the-alchemist.json",
+      "classification": "notApplicable",
+      "evidence": "https://sagaland.dk/en/"
+    }
+  ],
+  "amenities": {
+    "restaurants": [],
+    "shops": []
+  }
+}

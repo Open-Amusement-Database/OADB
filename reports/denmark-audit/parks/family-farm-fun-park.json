@@ -1,0 +1,371 @@
+{
+  "parkId": "family-farm-fun-park",
+  "assignment": "Family Farm Fun Park (OpenStreetMap way 185758557) only; no shared organizations, models, images, licenses, taxonomy or schema changes.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "scopeDecision": {
+    "result": "inScope",
+    "evidence": "https://family-farm.dk/DK/Om%20Parken.aspx",
+    "note": "Officially a visitor farm that opened in 1993 and has developed into an animal experience park with fixed guest facilities; it is an in-scope commercial visitor attraction."
+  },
+  "sources": {
+    "officialHome": "https://family-farm.dk/DK.aspx",
+    "officialPark": "https://family-farm.dk/DK/Om%20Parken.aspx",
+    "officialOfferings": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx",
+    "officialPlayground": "https://family-farm.dk/DK/Vi%20Tilbyder/Legeland.aspx",
+    "officialActivities": "https://family-farm.dk/DK/Vi%20Tilbyder/Aktiviteter.aspx",
+    "official2026Hours": "https://family-farm.dk/DK/Praktiske%20Informationer/Priser%20%28x9x%29%20%C3%A5bningstider.aspx",
+    "corroborating": "https://www.visitdenmark.com/denmark/plan-your-trip/family-farm-fun-park-gdk596920",
+    "osm": "https://www.openstreetmap.org/way/185758557"
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and scope",
+      "result": "applied",
+      "evidence": "https://family-farm.dk/DK/Om%20Parken.aspx",
+      "note": "Officially describes an active animal-centred visitor farm / experience park."
+    },
+    {
+      "lane": "OSM triage and duplicate identity",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/way/185758557",
+      "note": "OSM way 185758557 aligns with the official name and Lyngbyvej 86 address. Repository search found no prior Family Farm Fun Park entity."
+    },
+    {
+      "lane": "address and coordinates",
+      "result": "applied",
+      "evidence": "https://family-farm.dk/DK.aspx",
+      "note": "Official address is Lyngbyvej 86, 9480 Løkken; geographic reference is the OSM way node centroid."
+    },
+    {
+      "lane": "administrative region",
+      "result": "applied",
+      "evidence": "https://www.visitdenmark.com/denmark/plan-your-trip/family-farm-fun-park-gdk596920",
+      "note": "Applied North Denmark; corroborating tourism listing places it at Vittrup, Løkken, North Jutland."
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": null,
+      "note": "No retained source explicitly states an IANA timezone."
+    },
+    {
+      "lane": "official links and 2026 status",
+      "result": "applied",
+      "evidence": "https://family-farm.dk/DK/Praktiske%20Informationer/Priser%20%28x9x%29%20%C3%A5bningstider.aspx",
+      "note": "Official 2026 dates establish seasonal operation."
+    },
+    {
+      "lane": "opening and history",
+      "result": "applied",
+      "evidence": "https://family-farm.dk/DK/Om%20Parken.aspx",
+      "note": "Park opening in 1993, lake excavation in 2005, pedal-boat opening on 2006-05-12, and Ridedyr addition in 2016 are encoded where sourced."
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://family-farm.dk/DK/Praktiske%20Informationer/Priser%20%28x9x%29%20%C3%A5bningstider.aspx",
+      "note": "Official page says it is privately owned and run by an older married couple, but does not identify a legal operator/owner. Shared organization work is outside this assignment."
+    },
+    {
+      "lane": "area and attendance",
+      "result": "notFound",
+      "evidence": null,
+      "note": "No retained source states a usable park area or annual attendance."
+    },
+    {
+      "lane": "official activity inventory",
+      "result": "applied",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder/Legeland.aspx",
+      "note": "24 individually named permanent/current play, animal-area, activity, and ride entries were applied from the official inventory and sub-pages."
+    },
+    {
+      "lane": "animals and named animal areas",
+      "result": "applied",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder/Dyrene.aspx",
+      "note": "Kaninslottet and Marsvinby are modeled as named guest-facing areas. Pony, goat, rabbit, hen, duck, goose, guinea pig, peafowl, donkey, cat and dog are species/groups, not standalone attraction entities."
+    },
+    {
+      "lane": "timed activities",
+      "result": "reviewRequired",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder/Aktiviteter.aspx",
+      "note": "Pony riding and the tractor/monster experience are officially listed with daily scheduled times and were retained as on-site attractions; the timetable can change."
+    },
+    {
+      "lane": "restaurant and shop",
+      "result": "applied",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder/Caf%C3%A9%20%28x0x%29%20Butik.aspx",
+      "note": "The official site identifies an on-site Café and Butik; both are applied with generic official labels."
+    },
+    {
+      "lane": "accommodation",
+      "result": "reviewRequired",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx",
+      "note": "Bondegårdsferie / farm stays are advertised, but the park schema has no accommodation collection and no destination relationship is justified here."
+    },
+    {
+      "lane": "official map",
+      "result": "notFound",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx",
+      "note": "No current official park map was published or linked in the retained official navigation; the detailed offering pages are the inventory baseline."
+    },
+    {
+      "lane": "ride classification",
+      "result": "reviewRequired",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder/Legeland.aspx",
+      "note": "Pedal vehicles, carousel, pedal boats, Dino Cars, Ridedyr, pony rides, and tractor ride are actual ride/vehicle/animal-riding experiences but have no manufacturer/model evidence and remain unknown. All other applied facilities are notApplicable."
+    },
+    {
+      "lane": "shared manufacturer/model proposals",
+      "result": "reviewRequired",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder/Legeland/Vippedyr%20%28x9x%29%20Dino%20Cars.aspx",
+      "note": "Dino Cars, carousel, pedal boats and Ridedyr have no verified manufacturer or model. No shared records were created."
+    },
+    {
+      "lane": "Commons images",
+      "result": "notFound",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Family%20Farm%20Fun%20Park&srnamespace=6&srlimit=10&format=json",
+      "note": "Exact-name Commons search returned unrelated files; no image was imported or proposed."
+    }
+  ],
+  "inventoryBaseline": {
+    "officialCurrentNamedActivityCount": 24,
+    "appliedAttractionCount": 24,
+    "appliedRestaurantCount": 1,
+    "appliedShopCount": 1,
+    "reconciliation": "The offering page and sub-pages provide the current permanent-asset baseline. Generic labels (all park animals, activities, different games, seating, grills), packages, news stories and farm-stay lodging are not standalone attraction records. VisitDenmark corroborates the active animal park, play facilities, lake/pedal boats, football golf, pony rides, tractor rides and café."
+  },
+  "entityAudit": [
+    {
+      "id": "family-farm-fun-park-legeland",
+      "name": "Legeland",
+      "file": "src/content/attractions/family-farm-fun-park-legeland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-hoppeborg",
+      "name": "Hoppeborg",
+      "file": "src/content/attractions/family-farm-fun-park-hoppeborg.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-gynger",
+      "name": "Gynger",
+      "file": "src/content/attractions/family-farm-fun-park-gynger.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-halmlegeplads",
+      "name": "Halmlegeplads",
+      "file": "src/content/attractions/family-farm-fun-park-halmlegeplads.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-pedalkoeretoejer",
+      "name": "Pedalkøretøjer",
+      "file": "src/content/attractions/family-farm-fun-park-pedalkoeretoejer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unknown",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-karrusel",
+      "name": "Karrusel",
+      "file": "src/content/attractions/family-farm-fun-park-karrusel.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unknown",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-sandkasse",
+      "name": "Sandkasse",
+      "file": "src/content/attractions/family-farm-fun-park-sandkasse.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-legetraktor",
+      "name": "Legetraktor",
+      "file": "src/content/attractions/family-farm-fun-park-legetraktor.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-soe-med-vandcykler",
+      "name": "Sø med vandcykler",
+      "file": "src/content/attractions/family-farm-fun-park-soe-med-vandcykler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unknown",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-stangtennis",
+      "name": "Stangtennis",
+      "file": "src/content/attractions/family-farm-fun-park-stangtennis.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-bordtennis",
+      "name": "Bordtennis",
+      "file": "src/content/attractions/family-farm-fun-park-bordtennis.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-basketball",
+      "name": "Basketball",
+      "file": "src/content/attractions/family-farm-fun-park-basketball.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-volleyball",
+      "name": "Volleyball",
+      "file": "src/content/attractions/family-farm-fun-park-volleyball.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-fodboldgolf",
+      "name": "Fodboldgolf",
+      "file": "src/content/attractions/family-farm-fun-park-fodboldgolf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-dino-cars",
+      "name": "Dino Cars",
+      "file": "src/content/attractions/family-farm-fun-park-dino-cars.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unknown",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-vippedyr",
+      "name": "Vippedyr",
+      "file": "src/content/attractions/family-farm-fun-park-vippedyr.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-kaffekopper",
+      "name": "Kaffekopper",
+      "file": "src/content/attractions/family-farm-fun-park-kaffekopper.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-propelvippe",
+      "name": "Propelvippe",
+      "file": "src/content/attractions/family-farm-fun-park-propelvippe.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-ridedyr",
+      "name": "Ridedyr",
+      "file": "src/content/attractions/family-farm-fun-park-ridedyr.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unknown",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-ponyridning",
+      "name": "Ponyridning",
+      "file": "src/content/attractions/family-farm-fun-park-ponyridning.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unknown",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-traktorvognkoersel-og-lyngby-soeuhyre",
+      "name": "Traktorvognkørsel / mød Lyngby Søuhyre",
+      "file": "src/content/attractions/family-farm-fun-park-traktorvognkoersel-og-lyngby-soeuhyre.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unknown",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-fodring-af-dyrene",
+      "name": "Fodring af dyrene",
+      "file": "src/content/attractions/family-farm-fun-park-fodring-af-dyrene.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-kaninslottet",
+      "name": "Kaninslottet",
+      "file": "src/content/attractions/family-farm-fun-park-kaninslottet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    },
+    {
+      "id": "family-farm-fun-park-marsvinby",
+      "name": "Marsvinby",
+      "file": "src/content/attractions/family-farm-fun-park-marsvinby.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://family-farm.dk/DK/Vi%20Tilbyder.aspx"
+    }
+  ],
+  "imageProposals": [],
+  "organizationProposals": [],
+  "modelProposals": [],
+  "unresolved": [
+    "Legal operator, direct owner and ultimate owner are not identified by retained sources.",
+    "No official current map located.",
+    "Farm-stay accommodation is outside the park-only schema."
+  ],
+  "checks": {
+    "json": "passed",
+    "references": "passed: pnpm validate:data",
+    "prettier": "passed",
+    "pnpmCheck": "passed: 0 errors, 0 warnings, 0 hints",
+    "gitDiffCheck": "passed"
+  }
+}

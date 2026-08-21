@@ -1,0 +1,1228 @@
+{
+  "parkId": "q593464",
+  "assignment": "Djurs Sommerland only; shared organizations, ride models, taxonomy, images and licenses intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 64,
+    "officialListUrl": "https://djurssommerland.dk/forlystelser/alle-forlystelser/",
+    "corroboratingOfficialThemedAreasUrl": "https://djurssommerland.dk/en/rides/all-themed-areas/",
+    "reconciliation": "All 64 current official named attractions have a confirmed non-draft attraction entity. The Danish category page omitted two Dinosaurland links at crawl time; the English official themed-areas page explicitly includes all six Dinosaurland attractions."
+  },
+  "amenityInventory": {
+    "officialFoodVenueCount": 18,
+    "officialShopCount": 1,
+    "restaurantsCreated": 18,
+    "shopsCreated": 1,
+    "officialFoodListUrl": "https://djurssommerland.dk/planlaeg-dit-besoeg/mad-og-drikke/",
+    "officialMapUrl": "https://djurssommerland.dk/planlaeg-dit-besoeg/parkkort/",
+    "officialAppUrl": "https://djurssommerland.dk/planlaeg-dit-besoeg/download-app/",
+    "corroboratingOfficialSourceUrl": "https://djurssommerland.dk/en/plan-your-trip/food-and-drinks/",
+    "reconciliation": "The live official map identifies 17 individually named food venues. Dino Food Station's current official page explicitly names its separately operating Dino Coffee Station and Dino Waffle Station, yielding 18 restaurant records. The current official 2026 group brochure identifies one named shop, Butiksladen. Current generic Kiosk markers, Coca-Cola Freestyle distributed refill stations, Grillpakker, Grill selv, Medbragt mad, unnamed photo shops and nine named themed lands were not force-fitted to restaurant/shop records."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate names",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q593464"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://djurssommerland.dk/"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://djurssommerland.dk/en/plan-your-trip/how-to-get-to-djurs-sommerland/"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "alreadyComplete",
+      "evidence": "https://www.wikidata.org/wiki/Q593464"
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q593464"
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": "No eligible source directly asserting the IANA zone was retained; the geographic location is sourced separately."
+    },
+    {
+      "lane": "official website",
+      "result": "applied",
+      "evidence": "https://djurssommerland.dk/"
+    },
+    {
+      "lane": "opening/history",
+      "result": "applied",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/succeshistorien-om-djurs-sommerland/"
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://djurssommerland.dk/privatlivspolitik/",
+      "note": "Official site identifies Djurs Sommerland A/S as website owner/data controller but that does not establish a complete organization record or the ultimate owner. Shared organization ownership was outside this worker's file scope."
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/succeshistorien-om-djurs-sommerland/"
+    },
+    {
+      "lane": "annual attendance",
+      "result": "applied",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/nyheder-og-presse/djurs-sommerland-aabner-nordeuropas-foerste-hot-racer-rutschebane-i-2027/"
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "No existing complete destination or district entity was assigned; the nine named thematic areas are official marketing land groupings, not schema-supported park relationships."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "lane": "historical inventory",
+      "result": "applied",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/succeshistorien-om-djurs-sommerland/"
+    },
+    {
+      "lane": "named amenities",
+      "result": "applied",
+      "evidence": "https://djurssommerland.dk/planlaeg-dit-besoeg/parkkort/",
+      "note": "All 18 individually named current food venues and the one named current shop supported by the live schemas were created. The map/app expose generic, multi-location or service categories separately; these are documented in amenityInventory rather than force-fitted."
+    },
+    {
+      "lane": "Commons images",
+      "result": "reviewRequired",
+      "evidence": "https://commons.wikimedia.org/wiki/Category:Djurs_Sommerland",
+      "note": "Eligible candidates identified but image/license files and assets are shared/outside scope."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "q131421777",
+      "name": "Tigeren",
+      "file": "src/content/attractions/tigeren-q131421777.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "modelFamily",
+      "evidence": "https://www.intamin.com/2019/05/14/tigeren-gyro-swing-djurs-sommerland-denmark/"
+    },
+    {
+      "id": "djurs-sommerland-andedammen",
+      "name": "Andedammen",
+      "file": "src/content/attractions/djurs-sommerland-andedammen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-bondegaardskarrusellen",
+      "name": "Bondegårdskarrusellen",
+      "file": "src/content/attractions/djurs-sommerland-bondegaardskarrusellen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-den-vilde-hoensejagt",
+      "name": "Den Vilde Hønsejagt",
+      "file": "src/content/attractions/djurs-sommerland-den-vilde-hoensejagt.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-det-gamle-vandtaarn",
+      "name": "Det Gamle Vandtårn",
+      "file": "src/content/attractions/djurs-sommerland-det-gamle-vandtaarn.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-det-nye-vandtaarn",
+      "name": "Det Nye Vandtårn",
+      "file": "src/content/attractions/djurs-sommerland-det-nye-vandtaarn.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-froeerne",
+      "name": "Frøerne",
+      "file": "src/content/attractions/djurs-sommerland-froeerne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-grisebasserne",
+      "name": "Grisebasserne",
+      "file": "src/content/attractions/djurs-sommerland-grisebasserne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-kornmoellen",
+      "name": "Kornmøllen",
+      "file": "src/content/attractions/djurs-sommerland-kornmoellen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-milkshakeren",
+      "name": "Milkshakeren",
+      "file": "src/content/attractions/djurs-sommerland-milkshakeren.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-rodeotyrene",
+      "name": "Rodeotyrene",
+      "file": "src/content/attractions/djurs-sommerland-rodeotyrene.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-traktorerne",
+      "name": "Traktorerne",
+      "file": "src/content/attractions/djurs-sommerland-traktorerne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-dino-xpedition",
+      "name": "Dino Xpedition",
+      "file": "src/content/attractions/djurs-sommerland-dino-xpedition.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-dinosaurlegepladsen",
+      "name": "Dinosaurlegepladsen",
+      "file": "src/content/attractions/djurs-sommerland-dinosaurlegepladsen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-fossilvaskeren",
+      "name": "Fossilvaskeren",
+      "file": "src/content/attractions/djurs-sommerland-fossilvaskeren.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-motorbike-derby",
+      "name": "Motorbike Derby",
+      "file": "src/content/attractions/djurs-sommerland-motorbike-derby.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-spinosaurus",
+      "name": "SpinOsaurus",
+      "file": "src/content/attractions/djurs-sommerland-spinosaurus.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-t-rex-family-coaster",
+      "name": "T-Rex Family Coaster",
+      "file": "src/content/attractions/djurs-sommerland-t-rex-family-coaster.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-camino-del-sol",
+      "name": "Camino del Sol",
+      "file": "src/content/attractions/djurs-sommerland-camino-del-sol.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-el-grito-drop-tower",
+      "name": "El Grito Drop Tower",
+      "file": "src/content/attractions/djurs-sommerland-el-grito-drop-tower.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "modelFamily",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/nyheder-og-presse/abner-27-april-djurs-sommerland-slaar-portene-op-til-hidtil-hoejeste-nyhed-el-grito-drop-tower/"
+    },
+    {
+      "id": "djurs-sommerland-juvelen",
+      "name": "Juvelen",
+      "file": "src/content/attractions/djurs-sommerland-juvelen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "modelFamily",
+      "evidence": "https://www.intamin.com/project/juvelen/"
+    },
+    {
+      "id": "djurs-sommerland-mexicana-golf",
+      "name": "Mexicana Golf",
+      "file": "src/content/attractions/djurs-sommerland-mexicana-golf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-solguden",
+      "name": "Solguden",
+      "file": "src/content/attractions/djurs-sommerland-solguden.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-speedy-gonzales",
+      "name": "Speedy Gonzales",
+      "file": "src/content/attractions/djurs-sommerland-speedy-gonzales.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-det-skoere-kompas",
+      "name": "Det Skøre Kompas",
+      "file": "src/content/attractions/djurs-sommerland-det-skoere-kompas.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-piraten",
+      "name": "Piraten",
+      "file": "src/content/attractions/djurs-sommerland-piraten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "exactVariant",
+      "evidence": "https://www.intamin.com/project/piraten/"
+    },
+    {
+      "id": "djurs-sommerland-piratfisken",
+      "name": "Piratfisken",
+      "file": "src/content/attractions/djurs-sommerland-piratfisken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-piratlegepladsen",
+      "name": "Piratlegepladsen",
+      "file": "src/content/attractions/djurs-sommerland-piratlegepladsen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-sablen",
+      "name": "Sablen",
+      "file": "src/content/attractions/djurs-sommerland-sablen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-skatteoeen",
+      "name": "Skatteøen",
+      "file": "src/content/attractions/djurs-sommerland-skatteoeen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-soeulken",
+      "name": "Søulken",
+      "file": "src/content/attractions/djurs-sommerland-soeulken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-djurs-expressen",
+      "name": "Djurs Expressen",
+      "file": "src/content/attractions/djurs-sommerland-djurs-expressen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-edderkoppenettet",
+      "name": "Edderkoppenettet",
+      "file": "src/content/attractions/djurs-sommerland-edderkoppenettet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-hoppepude",
+      "name": "Hoppepude",
+      "file": "src/content/attractions/djurs-sommerland-hoppepude.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-klatrebjerget",
+      "name": "Klatrebjerget",
+      "file": "src/content/attractions/djurs-sommerland-klatrebjerget.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-saebebobler",
+      "name": "Sæbebobler",
+      "file": "src/content/attractions/djurs-sommerland-saebebobler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-trampoliner",
+      "name": "Trampoliner",
+      "file": "src/content/attractions/djurs-sommerland-trampoliner.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-black-hole",
+      "name": "Black Hole",
+      "file": "src/content/attractions/djurs-sommerland-black-hole.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-boernevandland",
+      "name": "Børnevandland",
+      "file": "src/content/attractions/djurs-sommerland-boernevandland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-hawaii",
+      "name": "Hawaii",
+      "file": "src/content/attractions/djurs-sommerland-hawaii.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-honolulu-bay",
+      "name": "Honolulu Bay",
+      "file": "src/content/attractions/djurs-sommerland-honolulu-bay.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-the-wave",
+      "name": "The Wave",
+      "file": "src/content/attractions/djurs-sommerland-the-wave.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-waikiki-surf-school",
+      "name": "Waikiki Surf School",
+      "file": "src/content/attractions/djurs-sommerland-waikiki-surf-school.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-water-slides",
+      "name": "Water Slides",
+      "file": "src/content/attractions/djurs-sommerland-water-slides.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-wild-river",
+      "name": "Wild River",
+      "file": "src/content/attractions/djurs-sommerland-wild-river.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-drageskibet",
+      "name": "Drageskibet",
+      "file": "src/content/attractions/djurs-sommerland-drageskibet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-mini-vikingesti",
+      "name": "Mini Vikingesti",
+      "file": "src/content/attractions/djurs-sommerland-mini-vikingesti.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-thors-hammer",
+      "name": "Thors Hammer",
+      "file": "src/content/attractions/djurs-sommerland-thors-hammer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-vandcykler-og-kanoer",
+      "name": "Vandcykler og kanoer",
+      "file": "src/content/attractions/djurs-sommerland-vandcykler-og-kanoer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-vikingesti",
+      "name": "Vikingesti",
+      "file": "src/content/attractions/djurs-sommerland-vikingesti.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-vikingetaarnene",
+      "name": "Vikingetårnene",
+      "file": "src/content/attractions/djurs-sommerland-vikingetaarnene.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-buffalo-bumper-cars",
+      "name": "Buffalo Bumper Cars",
+      "file": "src/content/attractions/djurs-sommerland-buffalo-bumper-cars.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-guldgraver",
+      "name": "Guldgraver",
+      "file": "src/content/attractions/djurs-sommerland-guldgraver.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-indianerland",
+      "name": "Indianerland",
+      "file": "src/content/attractions/djurs-sommerland-indianerland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-mini-buffalo-bumper-cars",
+      "name": "Mini Buffalo Bumper Cars",
+      "file": "src/content/attractions/djurs-sommerland-mini-buffalo-bumper-cars.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-pony-ekspressen",
+      "name": "Pony Ekspressen",
+      "file": "src/content/attractions/djurs-sommerland-pony-ekspressen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-rio-grande-rafting",
+      "name": "Rio Grande Rafting",
+      "file": "src/content/attractions/djurs-sommerland-rio-grande-rafting.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-skydebane",
+      "name": "Skydebane",
+      "file": "src/content/attractions/djurs-sommerland-skydebane.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-texas-town",
+      "name": "Texas Town",
+      "file": "src/content/attractions/djurs-sommerland-texas-town.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-wild-west-karrusellen",
+      "name": "Wild West Karrusellen",
+      "file": "src/content/attractions/djurs-sommerland-wild-west-karrusellen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-dragekongen",
+      "name": "DrageKongen",
+      "file": "src/content/attractions/djurs-sommerland-dragekongen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "modelFamily",
+      "evidence": "https://www.intamin.com/project/drage-kongen/"
+    },
+    {
+      "id": "djurs-sommerland-jungle-rally",
+      "name": "Jungle Rally",
+      "file": "src/content/attractions/djurs-sommerland-jungle-rally.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-long-cun-expedition",
+      "name": "Long Cun Expedition",
+      "file": "src/content/attractions/djurs-sommerland-long-cun-expedition.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-safaribussen",
+      "name": "Safaribussen",
+      "file": "src/content/attractions/djurs-sommerland-safaribussen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    }
+  ],
+  "historicalAttractions": [
+    {
+      "id": "djurs-sommerland-oernen",
+      "name": "Ørnen",
+      "status": "removed",
+      "identityState": "source-only-confirmed",
+      "classification": "unresolved",
+      "opening": "2006",
+      "closure": "2018",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/succeshistorien-om-djurs-sommerland/"
+    },
+    {
+      "id": "djurs-sommerland-midgardsormen",
+      "name": "Midgårdsormen",
+      "status": "planned",
+      "identityState": "source-only-confirmed",
+      "classification": "customInStandardizedFamily",
+      "opening": "2027",
+      "evidence": "https://www.intamin.com/2026/07/08/midgardsormen_announcement/"
+    }
+  ],
+  "rideClassificationLedger": [
+    {
+      "id": "djurs-sommerland-andedammen",
+      "name": "Andedammen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-bondegaardskarrusellen",
+      "name": "Bondegårdskarrusellen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-den-vilde-hoensejagt",
+      "name": "Den Vilde Hønsejagt",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-det-gamle-vandtaarn",
+      "name": "Det Gamle Vandtårn",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-det-nye-vandtaarn",
+      "name": "Det Nye Vandtårn",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-froeerne",
+      "name": "Frøerne",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-grisebasserne",
+      "name": "Grisebasserne",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-kornmoellen",
+      "name": "Kornmøllen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-milkshakeren",
+      "name": "Milkshakeren",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-rodeotyrene",
+      "name": "Rodeotyrene",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-traktorerne",
+      "name": "Traktorerne",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-dino-xpedition",
+      "name": "Dino Xpedition",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-fossilvaskeren",
+      "name": "Fossilvaskeren",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-motorbike-derby",
+      "name": "Motorbike Derby",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-spinosaurus",
+      "name": "SpinOsaurus",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-t-rex-family-coaster",
+      "name": "T-Rex Family Coaster",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-el-grito-drop-tower",
+      "name": "El Grito Drop Tower",
+      "classification": "modelFamily",
+      "candidate": "Funtime Industries drop tower; no owned shared model or organization file",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/nyheder-og-presse/abner-27-april-djurs-sommerland-slaar-portene-op-til-hidtil-hoejeste-nyhed-el-grito-drop-tower/"
+    },
+    {
+      "id": "djurs-sommerland-juvelen",
+      "name": "Juvelen",
+      "classification": "modelFamily",
+      "candidate": "Intamin Family Launch Coaster",
+      "evidence": "https://www.intamin.com/project/juvelen/"
+    },
+    {
+      "id": "djurs-sommerland-solguden",
+      "name": "Solguden",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-speedy-gonzales",
+      "name": "Speedy Gonzales",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-det-skoere-kompas",
+      "name": "Det Skøre Kompas",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-piraten",
+      "name": "Piraten",
+      "classification": "exactVariant",
+      "candidate": "Intamin Ultra Coaster",
+      "evidence": "https://www.intamin.com/project/piraten/"
+    },
+    {
+      "id": "djurs-sommerland-piratfisken",
+      "name": "Piratfisken",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-sablen",
+      "name": "Sablen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-skatteoeen",
+      "name": "Skatteøen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-soeulken",
+      "name": "Søulken",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-djurs-expressen",
+      "name": "Djurs Expressen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-black-hole",
+      "name": "Black Hole",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-honolulu-bay",
+      "name": "Honolulu Bay",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-the-wave",
+      "name": "The Wave",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-waikiki-surf-school",
+      "name": "Waikiki Surf School",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-water-slides",
+      "name": "Water Slides",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-wild-river",
+      "name": "Wild River",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-drageskibet",
+      "name": "Drageskibet",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-thors-hammer",
+      "name": "Thors Hammer",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-vandcykler-og-kanoer",
+      "name": "Vandcykler og kanoer",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-vikingetaarnene",
+      "name": "Vikingetårnene",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-buffalo-bumper-cars",
+      "name": "Buffalo Bumper Cars",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-mini-buffalo-bumper-cars",
+      "name": "Mini Buffalo Bumper Cars",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-pony-ekspressen",
+      "name": "Pony Ekspressen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-rio-grande-rafting",
+      "name": "Rio Grande Rafting",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-wild-west-karrusellen",
+      "name": "Wild West Karrusellen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-dragekongen",
+      "name": "DrageKongen",
+      "classification": "modelFamily",
+      "candidate": "Intamin Suspended Family Coaster",
+      "evidence": "https://www.intamin.com/project/drage-kongen/"
+    },
+    {
+      "id": "djurs-sommerland-jungle-rally",
+      "name": "Jungle Rally",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-long-cun-expedition",
+      "name": "Long Cun Expedition",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "djurs-sommerland-safaribussen",
+      "name": "Safaribussen",
+      "classification": "unresolved",
+      "candidate": "No manufacturer/model candidate applied: official inventory/detail page confirms the attraction but does not establish an eligible manufacturer/model mapping.",
+      "evidence": "https://djurssommerland.dk/en/rides/all-themed-areas/"
+    },
+    {
+      "id": "q131421777",
+      "name": "Tigeren",
+      "classification": "modelFamily",
+      "candidate": "Intamin Gyro Swing",
+      "evidence": "https://www.intamin.com/2019/05/14/tigeren-gyro-swing-djurs-sommerland-denmark/"
+    },
+    {
+      "id": "djurs-sommerland-oernen",
+      "name": "Ørnen",
+      "classification": "unresolved",
+      "candidate": "No eligible manufacturer/model mapping found in the official historical timeline.",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/succeshistorien-om-djurs-sommerland/"
+    },
+    {
+      "id": "djurs-sommerland-midgardsormen",
+      "name": "Midgårdsormen",
+      "classification": "customInStandardizedFamily",
+      "candidate": "Intamin Hot Racer; manufacturer explicitly describes this installation as custom-designed.",
+      "evidence": "https://www.intamin.com/2026/07/08/midgardsormen_announcement/"
+    }
+  ],
+  "sharedModelAndManufacturerProposals": [
+    {
+      "attractionId": "djurs-sommerland-piraten",
+      "proposedManufacturerId": "intamin",
+      "proposedModel": "Intamin Ultra Coaster",
+      "classification": "exactVariant",
+      "evidence": "https://www.intamin.com/project/piraten/",
+      "action": "Create/reconcile shared Ultra Coaster model before linking."
+    },
+    {
+      "attractionId": "djurs-sommerland-dragekongen",
+      "proposedManufacturerId": "intamin",
+      "proposedModel": "Intamin Suspended Family Coaster",
+      "classification": "modelFamily",
+      "evidence": "https://www.intamin.com/project/drage-kongen/",
+      "action": "Create/reconcile shared model before linking."
+    },
+    {
+      "attractionId": "djurs-sommerland-juvelen",
+      "proposedManufacturerId": "intamin",
+      "proposedModel": "Intamin Family Launch Coaster",
+      "classification": "modelFamily",
+      "evidence": "https://www.intamin.com/project/juvelen/",
+      "action": "Create/reconcile shared model before linking."
+    },
+    {
+      "attractionId": "q131421777",
+      "proposedManufacturerId": "intamin",
+      "proposedModel": "Intamin Gyro Swing",
+      "classification": "modelFamily",
+      "evidence": "https://www.intamin.com/2019/05/14/tigeren-gyro-swing-djurs-sommerland-denmark/",
+      "action": "Create/reconcile shared model before linking."
+    },
+    {
+      "attractionId": "djurs-sommerland-midgardsormen",
+      "proposedManufacturerId": "intamin",
+      "proposedModel": "Intamin Hot Racer",
+      "classification": "customInStandardizedFamily",
+      "customConfiguration": true,
+      "evidence": "https://www.intamin.com/2026/07/08/midgardsormen_announcement/",
+      "action": "Create/reconcile shared model before linking."
+    },
+    {
+      "attractionId": "djurs-sommerland-el-grito-drop-tower",
+      "proposedManufacturer": "Funtime Industries",
+      "proposedModel": "drop tower (family/variant unresolved)",
+      "classification": "modelFamily",
+      "evidence": "https://djurssommerland.dk/om-djurs-sommerland/nyheder-og-presse/abner-27-april-djurs-sommerland-slaar-portene-op-til-hidtil-hoejeste-nyhed-el-grito-drop-tower/",
+      "action": "Require a complete shared organization and model decision before linking."
+    }
+  ],
+  "commonsCandidates": [
+    {
+      "subjectId": "q593464",
+      "additional": true,
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:2016-07_Djurs_Sommarland.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2016-07_Djurs_Sommarland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Chell Hill",
+      "license": "CC BY-SA 4.0",
+      "licenseId": "cc-by-sa-4-0",
+      "mimeType": "image/jpeg",
+      "width": 1224,
+      "height": 1632,
+      "bytes": 548524,
+      "sha1": "bc05d03866c0679b2717b7f7bcfbff3067d73657",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Djurs_Sommerland",
+      "decision": "eligible candidate; do not import in this assignment because image records/assets are shared."
+    },
+    {
+      "subjectId": "djurs-sommerland-piraten",
+      "additional": true,
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:Piraten_at_Djurs_Sommerland.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Piraten_at_Djurs_Sommerland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Martin Lewison",
+      "license": "CC BY-SA 2.0",
+      "licenseId": "cc-by-sa-2-0",
+      "mimeType": "image/jpeg",
+      "width": 2592,
+      "height": 1944,
+      "bytes": 2086603,
+      "sha1": "cad9533b2bc868ac615c42ca03a7d45ffb253257",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piraten_at_Djurs_Sommerland.jpg",
+      "decision": "eligible candidate; do not import in this assignment because image records/assets are shared."
+    },
+    {
+      "subjectId": "djurs-sommerland-skatteoeen",
+      "additional": true,
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:Skatte%C3%B8en_1.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Skatte%C3%B8en_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Martin Lewison",
+      "license": "CC BY-SA 2.0",
+      "licenseId": "cc-by-sa-2-0",
+      "mimeType": "image/jpeg",
+      "width": 4608,
+      "height": 3456,
+      "bytes": 4191541,
+      "sha1": "965d97dffaadde1b370a5bc840af21586b6d31e7",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skatte%C3%B8en_1.jpg",
+      "decision": "eligible candidate; do not import in this assignment because image records/assets are shared."
+    }
+  ],
+  "counts": {
+    "repositoryAttractionsBefore": 1,
+    "repositoryAttractionsAfter": 66,
+    "currentOfficialAttractions": 64,
+    "currentOfficialAttractionsUnmatched": 0,
+    "attractionsCreated": 65,
+    "attractionsUpdated": 1,
+    "notApplicableAttractions": 17,
+    "rideAttractions": 49,
+    "exactVariant": 1,
+    "modelFamily": 4,
+    "customInStandardizedFamily": 1,
+    "conflicting": 0,
+    "unresolved": 43,
+    "planned": 1,
+    "removed": 1,
+    "imagesImported": 0,
+    "commonsCandidates": 3
+  },
+  "amenityCounts": {
+    "officialNamedFoodVenues": 18,
+    "restaurantRecordsCreated": 18,
+    "officialNamedShops": 1,
+    "shopRecordsCreated": 1,
+    "duplicateFoodVenueNames": 0,
+    "duplicateShopNames": 0,
+    "noNameFoodCategories": 4,
+    "unsupportedNamedServices": 1,
+    "unsupportedNamedLands": 9
+  },
+  "amenityExclusions": [
+    {
+      "name": "Kiosk",
+      "classification": "no-name category",
+      "evidence": "https://djurssommerland.dk/planlaeg-dit-besoeg/parkkort/",
+      "note": "The live map has 11 locations labelled only Kiosk; it does not identify individually named venues."
+    },
+    {
+      "name": "Coca-Cola Freestyle",
+      "classification": "named multi-location refill service",
+      "evidence": "https://djurssommerland.dk/planlaeg-dit-besoeg/mad-og-drikke/coca-cola-freestyle/",
+      "note": "The official page calls these Refresh & Refill stations across several themed lands. It is a distributed service, not one restaurant/shop entity supported by the live schema."
+    },
+    {
+      "name": "Grillpakker, Grill selv and Medbragt mad",
+      "classification": "no-name/preparation or guest service categories",
+      "evidence": "https://djurssommerland.dk/planlaeg-dit-besoeg/mad-og-drikke/grill-selv/",
+      "note": "These identify packages, shared grills and self-provided food rather than named food venues."
+    },
+    {
+      "name": "Unnamed photo shops",
+      "classification": "no-name shop category",
+      "evidence": "https://djurssommerland.dk/media/0exj4zln/gruppebrochure_digital_2026.pdf",
+      "note": "The current official brochure says individual photo shops may be closed, but names only Butiksladen."
+    },
+    {
+      "name": "Dinosaurland, Mexicoland, Bondegårdsland, Piratland, Westernland, Sommerland, Wild Asia, Vikingeland and Vandland",
+      "classification": "named thematic lands without supported schema relationship",
+      "evidence": "https://djurssommerland.dk/planlaeg-dit-besoeg/parkkort/",
+      "note": "Recorded as official marketing land groupings; no district/land relationship was forced into park amenities."
+    },
+    {
+      "name": "Hotel/overnight stays",
+      "classification": "notFound as a named on-site hotel",
+      "evidence": "https://djurssommerland.dk/planlaeg-dit-besoeg/parkkort/",
+      "note": "The reviewed current official map/app and food pages do not identify a named on-site hotel."
+    }
+  ],
+  "reviewRequired": [
+    "Create/reconcile complete shared organization records for Djurs Sommerland A/S, Intamin, Funtime Industries and Leisure Expert Group as appropriate before adding organization references.",
+    "Create/reconcile shared ride-model records for the six explicitly proposed mappings; do not infer models for the 43 unresolved current rides.",
+    "Review/import the three Commons candidates only under the shared image ownership assignment.",
+    "The official history confirms removed Ørnen, but not a complete former inventory; other historical omissions remain notFound rather than assumed removed.",
+    "The live official map/app does not separately enumerate individual generic kiosks or photo shops. Add only if a future official page supplies stable distinct names."
+  ]
+}

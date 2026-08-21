@@ -1,0 +1,56 @@
+{
+  "parkId": "kildedal-event",
+  "parkName": "Kildedal Event",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "scope": "sourceOnlyHistoricalActivityPark",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 0,
+    "repositoryAttractionCount": 3,
+    "createdAttractionCount": 3,
+    "updatedAttractionCount": 0,
+    "remainingDiscrepancyCount": 0,
+    "sources": [
+      "https://ballerup.dk/sites/default/files/Bilag%201%20Milj%C3%B8konsekvensrapport%20af%209.%20december%202025.pdf",
+      "https://dkbyday.dk/oplevelser/kildedal-event/"
+    ],
+    "reconciliation": "Government evidence states the lease ended in autumn 2024 and names football golf, frisbee golf and BumperBall. All three are represented as removed, non-ride activities. Fodbold Pool remains an unsupported discovery-only directory candidate and was not applied."
+  },
+  "completenessLanes": {
+    "identityAndNames": "applied",
+    "status": "applied",
+    "address": "applied",
+    "administrativeRegion": "applied",
+    "coordinatesAndTimezone": "applied",
+    "officialWebsiteAndLinks": "notFoundFormerOfficialSite",
+    "publicHistory": "reviewRequiredOpeningNotFound",
+    "currentOperator": "notApplicable",
+    "currentDirectOwner": "notApplicable",
+    "currentUltimateOwner": "notApplicable",
+    "historicalOperatorsAndOwners": "reviewRequired",
+    "area": "notFound",
+    "annualAttendance": "notFound",
+    "destinationAndDistricts": "notApplicable",
+    "completeAttractionInventory": "reviewRequiredHistoricalLimit",
+    "estateEntities": "reviewRequiredFormerBeverageKioskUnnamed",
+    "commonsImages": "notFound"
+  },
+  "rideClassifications": [
+    { "name": "Fodboldgolf", "classification": "notApplicable" },
+    { "name": "Frisbeegolf", "classification": "notApplicable" },
+    { "name": "BumperBall", "classification": "notApplicable" }
+  ],
+  "unsupportedDiscoveryCandidates": [
+    {
+      "name": "Fodbold Pool",
+      "source": "https://dkbyday.dk/oplevelser/kildedal-event/",
+      "result": "notAppliedDiscoveryOnly"
+    }
+  ],
+  "osmReconciliation": {
+    "osmId": "way/154530945",
+    "previousAuditState": "source-only-in-scope-current",
+    "finalAuditState": "source-only-in-scope-historical",
+    "reason": "The 2025 government environmental report establishes that the lease ended in autumn 2024."
+  }
+}

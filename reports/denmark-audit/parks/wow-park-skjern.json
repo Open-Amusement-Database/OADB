@@ -1,0 +1,48 @@
+{
+  "parkId": "wow-park-skjern",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialEntityCount": 10,
+    "officialLocationUrl": "https://wowpark.dk/wow-park-skjern",
+    "reconciliation": "Location-specific named experiences were created only where their respective official page explicitly lists them."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity/status/address/website",
+      "result": "applied",
+      "evidence": "https://wowpark.dk/wow-park-skjern"
+    },
+    {
+      "lane": "coordinates",
+      "result": "reviewRequired",
+      "evidence": "https://wowpark.dk/wow-park-skjern",
+      "note": "Coordinates are map-link-derived; need OSM/Wikidata confirmation."
+    },
+    {
+      "lane": "timezone",
+      "result": "applied",
+      "evidence": "https://wowpark.dk/wow-park-skjern"
+    },
+    {
+      "lane": "operator/owner/history/attendance",
+      "result": "notFound",
+      "evidence": "https://wowpark.dk/wow-park-skjern"
+    },
+    {
+      "lane": "current inventory",
+      "result": "applied",
+      "evidence": "https://wowpark.dk/wow-park-skjern"
+    },
+    {
+      "lane": "restaurants/shops",
+      "result": "notFound",
+      "evidence": "https://wowpark.dk/wow-park-skjern"
+    },
+    {
+      "lane": "Commons",
+      "result": "notFound"
+    }
+  ],
+  "rideClassifications": "All named current installations are outdoor play/activity entities; mechanical ride-model classification not applicable or unresolved for slide/tower descriptors. Shared model proposals intentionally omitted."
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "Shared Vekoma organization and ride-model reconciliation for every Denmark audit-fragment proposal and associated attraction record.",
+  "auditDate": "2026-08-21",
+  "organization": {
+    "id": "vekoma",
+    "classification": "exact",
+    "result": "applied",
+    "change": "Changed draft to false.",
+    "evidence": "https://www.vekoma.com/"
+  },
+  "proposals": [
+    {
+      "attractionId": "farup-sommerland-foenix",
+      "classification": "exact",
+      "manufacturer": "Vekoma",
+      "modelId": "vekoma-wildcat-looping-coaster",
+      "result": "applied",
+      "evidence": "https://www.vekoma.com/references/wildcat-looping-coaster",
+      "note": "Manufacturer reference directly identifies Fønix as Wildcat Looping Coaster."
+    },
+    {
+      "attractionId": "farup-sommerland-orkanen",
+      "classification": "exact",
+      "manufacturer": "Vekoma",
+      "modelId": "vekoma-suspended-family-coaster-450",
+      "result": "applied",
+      "evidence": "https://www.vekoma.com/references/suspended-family-coaster-450-1",
+      "note": "450 is a standardized child of the broad Suspended Family Coaster family."
+    },
+    {
+      "attractionId": "q131466702",
+      "name": "Saven",
+      "classification": "custom",
+      "manufacturer": "Vekoma",
+      "modelId": "vekoma-family-boomerang",
+      "customConfiguration": true,
+      "result": "applied",
+      "evidence": "https://www.vekoma.com/news/congratulations-to-farup-sommerland-with-the-opening-of-saven",
+      "candidatesConsidered": [
+        "Family Boomerang Spirit: https://www.vekoma.com/references/family-boomerang-spirit-2"
+      ],
+      "note": "Vekoma explicitly calls Saven a Custom Designed Family Boomerang Spirit. The record references the parent family with customConfiguration true; Spirit is retained as the documented standardized child, avoiding an installation-specific model."
+    },
+    {
+      "attractionId": "karolinelund-tivoliland-boomerang",
+      "classification": "unresolved",
+      "manufacturer": "Vekoma (candidate only)",
+      "modelId": "boomerang-coaster",
+      "result": "notApplied",
+      "evidence": "https://rcdb.com/1048.htm",
+      "note": "The shared Boomerang family exists, but this Denmark historical installation remains based on specialist evidence rather than a retained primary Vekoma installation reference."
+    },
+    {
+      "attractionId": "flying-eagle-legoland-billund",
+      "classification": "unresolved",
+      "manufacturer": "Vekoma (candidate only)",
+      "result": "notApplied",
+      "evidence": "https://www.legoland.dk/en/explore/the-park/attractions/",
+      "note": "Fragment's Vekoma candidate is secondary-only; no primary installation reference located."
+    },
+    {
+      "attractionId": "polar-x-plorer-legoland-billund",
+      "classification": "unresolved",
+      "manufacturer": "Vekoma (candidate only)",
+      "result": "notApplied",
+      "evidence": "https://www.legoland.dk/en/explore/the-park/attractions/",
+      "note": "Fragment's Vekoma candidate is secondary-only; no primary installation reference located."
+    }
+  ],
+  "duplicateAndAliasAudit": [
+    {
+      "subject": "Fønix / Wildcat Looping Coaster",
+      "decision": "One exact manufacturer product record created; no pre-existing duplicate."
+    },
+    {
+      "subject": "Orkanen / Suspended Family Coaster 450",
+      "decision": "Created family plus standardized 450 child; attraction links to the child."
+    },
+    {
+      "subject": "Saven / Family Boomerang Spirit",
+      "decision": "Created parent family and Spirit child; the explicitly custom Saven installation links to the parent with customConfiguration true."
+    },
+    {
+      "subject": "Karolinelund Boomerang",
+      "decision": "No duplicate new model; existing generic boomerang-coaster is retained but the installation remains unresolved."
+    }
+  ],
+  "existingModelAudit": [
+    {
+      "id": "boomerang-coaster",
+      "classification": "family",
+      "result": "unchanged",
+      "evidence": "https://www.vekoma.com/references"
+    },
+    {
+      "id": "motorbike-coaster",
+      "classification": "family",
+      "result": "unresolved",
+      "evidence": "https://www.vekoma.com/references/motorbike-coaster",
+      "note": "Not a Denmark proposal in the audited fragments; existing draft retained."
+    },
+    {
+      "id": "junior-coaster",
+      "classification": "family",
+      "result": "unresolved",
+      "note": "No Denmark proposal in the audited fragments; existing draft retained."
+    },
+    {
+      "id": "suspended-looping-coaster",
+      "classification": "family",
+      "result": "unresolved",
+      "note": "No Denmark proposal in the audited fragments; existing draft retained."
+    }
+  ],
+  "appliedChanges": {
+    "organizationFiles": ["src/content/organizations/vekoma.json"],
+    "rideModelFiles": [
+      "src/content/rideModels/vekoma-wildcat-looping-coaster.json",
+      "src/content/rideModels/vekoma-suspended-family-coaster.json",
+      "src/content/rideModels/vekoma-suspended-family-coaster-450.json",
+      "src/content/rideModels/vekoma-family-boomerang.json",
+      "src/content/rideModels/vekoma-family-boomerang-spirit.json"
+    ],
+    "attractionFiles": [
+      "src/content/attractions/farup-sommerland-foenix.json",
+      "src/content/attractions/farup-sommerland-orkanen.json",
+      "src/content/attractions/saven-q131466702.json"
+    ]
+  },
+  "remainingReview": [
+    "Primary Vekoma evidence is needed before linking Karolinelund Boomerang, Flying Eagle, or Polar X-plorer."
+  ]
+}

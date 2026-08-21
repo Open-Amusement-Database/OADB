@@ -1,0 +1,48 @@
+{
+  "parkId": "wow-park-billund",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialEntityCount": 12,
+    "officialLocationUrl": "https://wowpark.dk/wow-park-billund",
+    "reconciliation": "Location-specific named experiences were created only where their respective official page explicitly lists them."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity/status/address/website",
+      "result": "applied",
+      "evidence": "https://wowpark.dk/wow-park-billund"
+    },
+    {
+      "lane": "coordinates",
+      "result": "reviewRequired",
+      "evidence": "https://wowpark.dk/wow-park-billund",
+      "note": "Coordinates are map-link-derived; need OSM/Wikidata confirmation."
+    },
+    {
+      "lane": "timezone",
+      "result": "applied",
+      "evidence": "https://wowpark.dk/wow-park-billund"
+    },
+    {
+      "lane": "operator/owner/history/attendance",
+      "result": "notFound",
+      "evidence": "https://wowpark.dk/wow-park-billund"
+    },
+    {
+      "lane": "current inventory",
+      "result": "applied",
+      "evidence": "https://wowpark.dk/wow-park-billund"
+    },
+    {
+      "lane": "restaurants/shops",
+      "result": "notFound",
+      "evidence": "https://wowpark.dk/wow-park-billund"
+    },
+    {
+      "lane": "Commons",
+      "result": "notFound"
+    }
+  ],
+  "rideClassifications": "All named current installations are outdoor play/activity entities; mechanical ride-model classification not applicable or unresolved for slide/tower descriptors. Shared model proposals intentionally omitted."
+}

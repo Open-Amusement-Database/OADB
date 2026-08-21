@@ -1,0 +1,530 @@
+{
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "scope": "Shared Denmark park-organization reconciliation. Only complete organization records and source-supported park operation/ownership arrays were changed. No manufacturers, ride models, images, licenses, taxonomy, schemas or attractions were changed.",
+  "organizationRecordsApplied": [
+    {
+      "id": "tivoli-as",
+      "name": "Tivoli A/S",
+      "role": "Tivoli Gardens operator/direct owner",
+      "source": "https://www.tivoli.dk/en/about-tivoli/shareholder-informations"
+    },
+    {
+      "id": "chr-augustinus-fabrikker-aktieselskab",
+      "name": "Chr. Augustinus Fabrikker Aktieselskab",
+      "role": "Tivoli A/S controlling shareholder / intermediary parent",
+      "source": "https://augustinusfabrikker.dk/en"
+    },
+    {
+      "id": "augustinus-fonden",
+      "name": "Augustinus Fonden",
+      "role": "Ultimate parent of Chr. Augustinus Fabrikker in the Tivoli chain",
+      "source": "https://augustinusfonden.dk/da/organisation"
+    },
+    {
+      "id": "djurs-sommerland-as",
+      "name": "Djurs Sommerland A/S",
+      "role": "Djurs operator",
+      "source": "https://djurssommerland.dk/privatlivspolitik/"
+    },
+    {
+      "id": "tivoli-friheden-as",
+      "name": "Tivoli Friheden A/S",
+      "role": "Tivoli Friheden operator",
+      "source": "https://shop.friheden.dk/handelsbetingelser"
+    },
+    {
+      "id": "jesperhus-resort-aps",
+      "name": "Jesperhus Resort ApS",
+      "role": "Jesperhus operator",
+      "source": "https://www.jesperhus.dk/planlaeg-besoeg/aabningstider/handelsbetingelser/"
+    },
+    {
+      "id": "first-camp-group-ab",
+      "name": "First Camp Group AB",
+      "role": "Jesperhus direct group owner",
+      "source": "https://www.jesperhus.dk/nyheder/posts/2021/december/jesperhus-faar-nye-ejere/"
+    },
+    {
+      "id": "fonden-universe-science-park",
+      "name": "Fonden Universe Science Park",
+      "role": "Universe operator/direct owner",
+      "source": "https://universe.dk/media/kykdewlb/esg-rapport-2025.pdf"
+    },
+    {
+      "id": "lego-house-as",
+      "name": "LEGO House A/S",
+      "role": "LEGO House operator",
+      "source": "https://legohouse.com/en-gb/info/contact-us"
+    },
+    {
+      "id": "parques-reunidos",
+      "name": "Parques Reunidos Servicios Centrales S.A.",
+      "role": "BonBon-Land group operator",
+      "source": "https://www.parquesreunidos.com/en/our-parks"
+    }
+  ],
+  "appliedRelationships": [
+    {
+      "parkId": "q110289",
+      "operationOrganizationId": "tivoli-as",
+      "ownershipOrganizationId": "tivoli-as"
+    },
+    {
+      "parkId": "q593464",
+      "operationOrganizationId": "djurs-sommerland-as"
+    },
+    {
+      "parkId": "q3529963",
+      "operationOrganizationId": "tivoli-friheden-as"
+    },
+    {
+      "parkId": "q892017",
+      "operationOrganizationId": "parques-reunidos"
+    },
+    {
+      "parkId": "q1688118",
+      "operationOrganizationId": "jesperhus-resort-aps",
+      "ownershipOrganizationId": "first-camp-group-ab",
+      "effectiveFrom": "2021"
+    },
+    {
+      "parkId": "q1159506",
+      "operationOrganizationId": "fonden-universe-science-park",
+      "ownershipOrganizationId": "fonden-universe-science-park"
+    },
+    {
+      "parkId": "q22087791",
+      "operationOrganizationId": "lego-house-as"
+    }
+  ],
+  "historicalOwnershipFindings": [
+    {
+      "parkId": "q110289",
+      "finding": "Official 2022 Tivoli annual report says Chr. Augustinus Fabrikker controlled Tivoli and Augustinus Fonden was its ultimate parent; current official investor page reports 57% ownership by Chr. Augustinus Fabrikker.",
+      "sources": [
+        "https://app.tivoli.dk/-/media/1829786b46424985bd1ce01e93279000.ashx",
+        "https://www.tivoli.dk/en/about-tivoli/shareholder-informations"
+      ]
+    },
+    {
+      "parkId": "q1688118",
+      "finding": "First Camp acquired Jesperhus in 2021. Its 2022 annual report says Norvestor SPV II SCSp became its ultimate main shareholder in 2022; no complete current Norvestor SPV II organization record applied.",
+      "sources": [
+        "https://www.jesperhus.dk/nyheder/posts/2021/december/jesperhus-faar-nye-ejere/",
+        "https://firstcamp.fra1.digitaloceanspaces.com/corporate-public/2023/05/First-Camp-Group-2022-Annual-Statement-and-Annual-Report.pdf"
+      ]
+    },
+    {
+      "parkId": "q892017",
+      "finding": "Park history sources establish the 2007 Parques Reunidos sale, while the current group portfolio confirms it remains in the group portfolio.",
+      "sources": ["https://trap.lex.dk/BonBon-Land", "https://www.parquesreunidos.com/en/our-parks"]
+    }
+  ],
+  "parkProposals": [
+    {
+      "parkId": "q110289",
+      "parkName": "Tivoli Gardens",
+      "result": "applied",
+      "operatorId": "tivoli-as",
+      "directOwnerId": "tivoli-as",
+      "ultimateOwnerId": "augustinus-fonden",
+      "evidence": "https://www.tivoli.dk/en/about-tivoli/shareholder-informations",
+      "note": "Tivoli A/S is the applied operator/direct owner. Chr. Augustinus Fabrikker controls Tivoli and Augustinus Fonden is recorded as its ultimate parent through the organization hierarchy."
+    },
+    {
+      "parkId": "q593464",
+      "parkName": "Djurs Sommerland",
+      "result": "applied",
+      "operatorId": "djurs-sommerland-as",
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": "https://djurssommerland.dk/privatlivspolitik/",
+      "note": "Official current policy identifies the park company as ticket seller/data controller; ownership chain requires registry or annual-report evidence."
+    },
+    {
+      "parkId": "q3529963",
+      "parkName": "Tivoli Friheden",
+      "result": "applied",
+      "operatorId": "tivoli-friheden-as",
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": "https://shop.friheden.dk/handelsbetingelser",
+      "note": "Official terms identify the park company as ticket seller/data controller; ownership chain is unresolved."
+    },
+    {
+      "parkId": "q892017",
+      "parkName": "BonBon-Land",
+      "result": "applied",
+      "operatorId": "parques-reunidos",
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": "https://www.parquesreunidos.com/en/our-parks",
+      "note": "Official portfolio supports Parques Reunidos group operation. A Danish operating company/direct ownership chain was not established."
+    },
+    {
+      "parkId": "q1688118",
+      "parkName": "Jesperhus",
+      "result": "applied",
+      "operatorId": "jesperhus-resort-aps",
+      "directOwnerId": "first-camp-group-ab",
+      "ultimateOwnerId": null,
+      "evidence": "https://www.jesperhus.dk/nyheder/posts/2021/december/jesperhus-faar-nye-ejere/",
+      "note": "Jesperhus Resort ApS is current contracting operator; First Camp acquisition/direct group ownership applied. Norvestor SPV II current ultimate-owner details require a complete entity source."
+    },
+    {
+      "parkId": "q1159506",
+      "parkName": "Universe",
+      "result": "applied",
+      "operatorId": "fonden-universe-science-park",
+      "directOwnerId": "fonden-universe-science-park",
+      "ultimateOwnerId": "fonden-universe-science-park",
+      "evidence": "https://universe.dk/media/kykdewlb/esg-rapport-2025.pdf",
+      "note": "Foundation is reported as operational controller and owner of the Mads Patent Vej 1 property."
+    },
+    {
+      "parkId": "q22087791",
+      "parkName": "LEGO House",
+      "result": "applied",
+      "operatorId": "lego-house-as",
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": "https://legohouse.com/en-gb/info/contact-us",
+      "note": "LEGO House A/S is supported as current CVR-bearing operating identity. Its ownership chain is not applied."
+    },
+    {
+      "parkId": "q125316",
+      "parkName": "Fårup Sommerland",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No sufficiently current official registry/annual-report evidence retained for immediate/direct/ultimate ownership."
+    },
+    {
+      "parkId": "q1063513",
+      "parkName": "LEGOLAND Billund",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Do not infer a Merlin or LEGO/KIRKBI chain from branding; retained sources do not resolve the current Danish operating company and ownership chain."
+    },
+    {
+      "parkId": "q1777677",
+      "parkName": "Knuthenborg Safaripark",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "FFD identifies a managing director but not a complete legal operator/direct/ultimate ownership chain."
+    },
+    {
+      "parkId": "q6206829",
+      "parkName": "Brændesgårdshaven",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No current official/registry ownership evidence retained."
+    },
+    {
+      "parkId": "q12336409",
+      "parkName": "Sommerland Sjælland",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No current official/registry ownership evidence retained."
+    },
+    {
+      "parkId": "wow-park-billund",
+      "parkName": "WOW PARK Billund",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No current official/registry company and ownership source retained."
+    },
+    {
+      "parkId": "wow-park-skjern",
+      "parkName": "WOW PARK Skjern",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No current official/registry company and ownership source retained."
+    },
+    {
+      "parkId": "q496893",
+      "parkName": "Dyrehavsbakken",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Complex historic association/tenant structure; no current complete operating/ownership chain retained."
+    },
+    {
+      "parkId": "q19588537",
+      "parkName": "Fyns Sommerland / Fun Park Fyn",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Historical/defunct candidate; no current operator chain applicable."
+    },
+    {
+      "parkId": "q12336411",
+      "parkName": "Sommerland Syd",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Defunct historical park."
+    },
+    {
+      "parkId": "q12313234",
+      "parkName": "Fyns Tivoli",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Defunct historical park."
+    },
+    {
+      "parkId": "q12301022",
+      "parkName": "Alhambra",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Defunct historical park."
+    },
+    {
+      "parkId": "q12322771",
+      "parkName": "Korups Have",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Defunct historical park."
+    },
+    {
+      "parkId": "karolinelund-tivoliland",
+      "parkName": "Karolinelund/Tivoliland",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Defunct historical amusement-park operation."
+    },
+    {
+      "parkId": "varde-sommerland",
+      "parkName": "Varde Sommerland",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Defunct historical park."
+    },
+    {
+      "parkId": "velling-kollers-eventyrhave",
+      "parkName": "Velling Kollers Eventyrhave",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Defunct historical park."
+    },
+    {
+      "parkId": "romo-lege-og-hesteland",
+      "parkName": "Rømø Lege & Hesteland",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Operating candidate, but relationship between municipal name and current Horse & Playpark branding is unresolved."
+    },
+    {
+      "parkId": "alhambra-park-amager",
+      "parkName": "Alhambra Park",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No complete current legal ownership chain retained."
+    },
+    {
+      "parkId": "birkegaardens-haver",
+      "parkName": "Birkegårdens Haver",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No complete current legal ownership chain retained."
+    },
+    {
+      "parkId": "cirkusland",
+      "parkName": "Cirkusland",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No complete current legal ownership chain retained."
+    },
+    {
+      "parkId": "damhus-tivoli",
+      "parkName": "Damhus Tivoli",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Historical/defunct candidate."
+    },
+    {
+      "parkId": "de-fattiges-dyrehave",
+      "parkName": "De Fattiges Dyrehave",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Historical/defunct candidate."
+    },
+    {
+      "parkId": "family-fun-park-marielyst",
+      "parkName": "Family Fun Park Marielyst",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No complete current legal ownership chain retained."
+    },
+    {
+      "parkId": "fun-park-hirtshals",
+      "parkName": "Fun-Park Hirtshals",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "No complete current legal ownership chain retained."
+    },
+    {
+      "parkId": "madsby-legepark",
+      "parkName": "Madsby Legepark",
+      "result": "reviewRequired",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Municipal operation/ownership needs a retained explicit source before creation/linking."
+    },
+    {
+      "parkId": "q17312081",
+      "parkName": "Alhambra",
+      "result": "notApplicable",
+      "operatorId": null,
+      "directOwnerId": null,
+      "ultimateOwnerId": null,
+      "evidence": null,
+      "note": "Historical/defunct candidate."
+    }
+  ],
+  "identifiersChecked": [
+    {
+      "organizationId": "tivoli-as",
+      "scheme": "CVR",
+      "value": "1040491",
+      "source": "https://app.tivoli.dk/-/media/1829786b46424985bd1ce01e93279000.ashx"
+    },
+    {
+      "organizationId": "chr-augustinus-fabrikker-aktieselskab",
+      "scheme": "CVR",
+      "value": "21411914",
+      "source": "https://augustinusfabrikker.dk/en"
+    },
+    {
+      "organizationId": "augustinus-fonden",
+      "scheme": "CVR",
+      "value": "26659728",
+      "source": "https://augustinusfonden.dk/da/organisation"
+    },
+    {
+      "organizationId": "djurs-sommerland-as",
+      "scheme": "CVR",
+      "value": "10101441",
+      "source": "https://djurssommerland.dk/privatlivspolitik/"
+    },
+    {
+      "organizationId": "tivoli-friheden-as",
+      "scheme": "CVR",
+      "value": "12503997",
+      "source": "https://shop.friheden.dk/handelsbetingelser"
+    },
+    {
+      "organizationId": "jesperhus-resort-aps",
+      "scheme": "CVR",
+      "value": "10268893",
+      "source": "https://www.jesperhus.dk/planlaeg-besoeg/aabningstider/handelsbetingelser/"
+    },
+    {
+      "organizationId": "fonden-universe-science-park",
+      "scheme": "CVR",
+      "value": "35141375",
+      "source": "https://universe.dk/media/kykdewlb/esg-rapport-2025.pdf"
+    },
+    {
+      "organizationId": "lego-house-as",
+      "scheme": "CVR",
+      "value": "44478145",
+      "source": "https://legohouse.com/en-gb/info/contact-us"
+    }
+  ],
+  "crossParkDuplicateAudit": [
+    {
+      "result": "applied",
+      "note": "Tivoli Gardens is linked only to Tivoli A/S; Tivoli Friheden A/S is a separate legal entity."
+    },
+    {
+      "result": "applied",
+      "note": "Jesperhus Resort ApS is kept distinct from First Camp Group AB to preserve operator versus group-owner roles."
+    },
+    {
+      "result": "applied",
+      "note": "LEGO House A/S is not conflated with LEGOLAND Billund/Merlin entities."
+    },
+    {
+      "result": "reviewRequired",
+      "note": "Do not reuse Parques Reunidos as a direct owner for BonBon-Land without a Danish entity/control-chain source."
+    }
+  ],
+  "unresolvedGates": [
+    "No current, exact legal-entity/ownership-chain sources retained for Fårup Sommerland, LEGOLAND Billund/Merlin/KIRKBI, Knuthenborg, Brændesgårdshaven, Sommerland Sjælland or WOW PARK.",
+    "No evidence that Tivoli Friheden A/S or Djurs Sommerland A/S directly owns the underlying park real estate; applied only as operators.",
+    "No complete current organization identity/address/legal record was retained for Norvestor SPV II SCSp; it is documented only as a historical/current-review ultimate owner of First Camp.",
+    "No BonBon-Land A/S record was created because the group portfolio source establishes Parques Reunidos operation but not the Danish company/ownership chain."
+  ]
+}

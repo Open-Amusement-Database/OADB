@@ -1,0 +1,603 @@
+{
+  "parkId": "q6206829",
+  "assignment": "Brændesgårdshaven only; shared organizations, ride models, taxonomy, images and licenses intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 30,
+    "officialListUrl": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+    "corroboratingOfficialUrl": "https://www.braendesgaardshaven.com/braendesgaardshaven-tid-og-priser.html",
+    "reconciliation": "All 11 current named entries in the official attraction directory, six currently named water-park entities, and 13 named animal exhibit groups now have a non-draft attraction entity. The current 2026 price/opening page independently repeats the 11 attraction and 13 animal names and establishes seasonal water-park operation."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate/historical names",
+      "result": "applied",
+      "evidence": "https://lex.dk/Br%C3%A6ndesg%C3%A5rdshaven"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-tid-og-priser.html",
+      "note": "2026 calendar establishes a seasonal operating park."
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "alreadyComplete",
+      "evidence": "https://www.wikidata.org/wiki/Q6206829"
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q6206829"
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": "No retained eligible source explicitly asserts an IANA timezone."
+    },
+    {
+      "lane": "official website and useful official links",
+      "result": "applied",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "lane": "opening, rebrand and ownership history",
+      "result": "applied",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+      "note": "1933 opening, 1998 Joboland rebrand and 2015 restoration applied."
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://braendesgaardshaven.opdagdanmark.dk/",
+      "note": "Source names Brændesgårdshaven ApS as issuer; it needs a complete shared organization record and current ownership verification before park links can be applied."
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "lane": "annual attendance",
+      "result": "notFound",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "No separate complete destination/district entity is assigned or evidenced."
+    },
+    {
+      "lane": "current attraction, water park and animal inventory",
+      "result": "applied",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "lane": "historical inventory",
+      "result": "reviewRequired",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+      "note": "The official history reports five water slides and a 125 m Crazy River, but the current water page names four slides and does not name Crazy River. Do not infer operating/removal status."
+    },
+    {
+      "lane": "named food and shops",
+      "result": "applied",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html",
+      "note": "Created Cafeteriaet and Vandlands Kiosken; no named shop was found."
+    },
+    {
+      "lane": "Commons images",
+      "result": "reviewRequired",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Br%C3%A6ndesg%C3%A5rdshaven&srnamespace=6&srlimit=10&format=json",
+      "note": "Candidates discovered; no image/license entity or asset is in assignment scope."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "braendesgaardshaven-brumbazzz-nautic-jet",
+      "name": "Brumbazzz (Nautic jet)",
+      "file": "src/content/attractions/braendesgaardshaven-brumbazzz-nautic-jet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-luna-loop",
+      "name": "Luna Loop",
+      "file": "src/content/attractions/braendesgaardshaven-luna-loop.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-klatreland",
+      "name": "Klatreland",
+      "file": "src/content/attractions/braendesgaardshaven-klatreland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-jobosti",
+      "name": "Jobosti",
+      "file": "src/content/attractions/braendesgaardshaven-jobosti.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-trylleshow",
+      "name": "Trylleshow",
+      "file": "src/content/attractions/braendesgaardshaven-trylleshow.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-mariehoenen",
+      "name": "Mariehønen",
+      "file": "src/content/attractions/braendesgaardshaven-mariehoenen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-hoppepuder",
+      "name": "Hoppepuder",
+      "file": "src/content/attractions/braendesgaardshaven-hoppepuder.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-minigolf",
+      "name": "Minigolf",
+      "file": "src/content/attractions/braendesgaardshaven-minigolf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-robaade",
+      "name": "Robåde",
+      "file": "src/content/attractions/braendesgaardshaven-robaade.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-svaevebane",
+      "name": "Svævebane",
+      "file": "src/content/attractions/braendesgaardshaven-svaevebane.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-div-leg",
+      "name": "Div. leg",
+      "file": "src/content/attractions/braendesgaardshaven-div-leg.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-vandland",
+      "name": "Vandland",
+      "file": "src/content/attractions/braendesgaardshaven-vandland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-twin-razor",
+      "name": "Twin Razor",
+      "file": "src/content/attractions/braendesgaardshaven-twin-razor.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-bredbanen",
+      "name": "Bredbanen",
+      "file": "src/content/attractions/braendesgaardshaven-bredbanen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-den-halvrunde",
+      "name": "Den halvrunde",
+      "file": "src/content/attractions/braendesgaardshaven-den-halvrunde.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-roeret",
+      "name": "Røret",
+      "file": "src/content/attractions/braendesgaardshaven-roeret.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-boernevandland",
+      "name": "Børnevandland",
+      "file": "src/content/attractions/braendesgaardshaven-boernevandland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-aber",
+      "name": "Aber",
+      "file": "src/content/attractions/braendesgaardshaven-aber.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-emu",
+      "name": "Emu",
+      "file": "src/content/attractions/braendesgaardshaven-emu.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-fugle",
+      "name": "Fugle",
+      "file": "src/content/attractions/braendesgaardshaven-fugle.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-marsvin",
+      "name": "Marsvin",
+      "file": "src/content/attractions/braendesgaardshaven-marsvin.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-ged",
+      "name": "Ged",
+      "file": "src/content/attractions/braendesgaardshaven-ged.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-kanin",
+      "name": "Kanin",
+      "file": "src/content/attractions/braendesgaardshaven-kanin.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-lama",
+      "name": "Lama",
+      "file": "src/content/attractions/braendesgaardshaven-lama.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-lemur",
+      "name": "Lemur",
+      "file": "src/content/attractions/braendesgaardshaven-lemur.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-mini-gris",
+      "name": "Mini Gris",
+      "file": "src/content/attractions/braendesgaardshaven-mini-gris.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-naesebjoern",
+      "name": "Næsebjørn",
+      "file": "src/content/attractions/braendesgaardshaven-naesebjoern.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-surikat",
+      "name": "Surikat",
+      "file": "src/content/attractions/braendesgaardshaven-surikat.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-aesel",
+      "name": "Æsel",
+      "file": "src/content/attractions/braendesgaardshaven-aesel.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-aender",
+      "name": "Ænder",
+      "file": "src/content/attractions/braendesgaardshaven-aender.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+    }
+  ],
+  "amenities": [
+    {
+      "id": "braendesgaardshaven-cafeteriaet",
+      "collection": "restaurants",
+      "name": "Cafeteriaet",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-godt-at-vide-dk.html"
+    },
+    {
+      "id": "braendesgaardshaven-vandlands-kiosken",
+      "collection": "restaurants",
+      "name": "Vandlands Kiosken",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+    }
+  ],
+  "rideClassificationFragment": {
+    "exactVariant": [],
+    "modelFamily": [],
+    "custom": [],
+    "conflicting": [],
+    "unresolved": [
+      {
+        "id": "braendesgaardshaven-brumbazzz-nautic-jet",
+        "name": "Brumbazzz (Nautic jet)",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      },
+      {
+        "id": "braendesgaardshaven-luna-loop",
+        "name": "Luna Loop",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      },
+      {
+        "id": "braendesgaardshaven-mariehoenen",
+        "name": "Mariehønen",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      },
+      {
+        "id": "braendesgaardshaven-robaade",
+        "name": "Robåde",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      },
+      {
+        "id": "braendesgaardshaven-svaevebane",
+        "name": "Svævebane",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      },
+      {
+        "id": "braendesgaardshaven-twin-razor",
+        "name": "Twin Razor",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      },
+      {
+        "id": "braendesgaardshaven-bredbanen",
+        "name": "Bredbanen",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      },
+      {
+        "id": "braendesgaardshaven-den-halvrunde",
+        "name": "Den halvrunde",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      },
+      {
+        "id": "braendesgaardshaven-roeret",
+        "name": "Røret",
+        "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html",
+        "note": "Official source confirms only the named attraction; no manufacturer/model relation is supported."
+      }
+    ],
+    "notApplicable": [
+      {
+        "id": "braendesgaardshaven-klatreland",
+        "name": "Klatreland",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-jobosti",
+        "name": "Jobosti",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-trylleshow",
+        "name": "Trylleshow",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-hoppepuder",
+        "name": "Hoppepuder",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-minigolf",
+        "name": "Minigolf",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-div-leg",
+        "name": "Div. leg",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-vandland",
+        "name": "Vandland",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-boernevandland",
+        "name": "Børnevandland",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-aber",
+        "name": "Aber",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-emu",
+        "name": "Emu",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-fugle",
+        "name": "Fugle",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-marsvin",
+        "name": "Marsvin",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-ged",
+        "name": "Ged",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-kanin",
+        "name": "Kanin",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-lama",
+        "name": "Lama",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-lemur",
+        "name": "Lemur",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-mini-gris",
+        "name": "Mini Gris",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-naesebjoern",
+        "name": "Næsebjørn",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-surikat",
+        "name": "Surikat",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-aesel",
+        "name": "Æsel",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      },
+      {
+        "id": "braendesgaardshaven-aender",
+        "name": "Ænder",
+        "note": "Named show, play/activity, water-park zone, or animal exhibit, not a ride-model installation."
+      }
+    ]
+  },
+  "sharedEntityProposals": [
+    {
+      "kind": "organization",
+      "candidateId": "braendesgaardshaven-aps",
+      "candidateValue": "Brændesgårdshaven ApS as current operator/possible direct owner",
+      "sources": [
+        "https://braendesgaardshaven.opdagdanmark.dk/",
+        "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html"
+      ],
+      "recommendedDecision": "Shared-organization owner should validate legal identity, CVR, operator/direct-owner roles and ultimate owner before creating and linking."
+    }
+  ],
+  "commonsProposals": [
+    {
+      "status": "reviewRequired",
+      "filePageCandidates": [
+        "https://commons.wikimedia.org/wiki/File:Bornholm_Br%C3%A6ndesg%C3%A5rdshaven_asv2024-07.jpg",
+        "https://commons.wikimedia.org/wiki/File:Ballpit.jpg"
+      ],
+      "reasonNotApplied": "Search performed but metadata/eligibility revalidation and shared image/license ownership are outside scope."
+    }
+  ],
+  "limitations": [
+    {
+      "result": "reviewRequired",
+      "item": "Current status of Crazy River and fifth slide",
+      "evidence": [
+        "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+        "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+      ],
+      "note": "History says five slides and a 125 m Crazy River; current water page names Twin Razor, Bredbanen, Den halvrunde and Røret only."
+    },
+    {
+      "result": "notFound",
+      "item": "Named current shop",
+      "evidence": [
+        "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+        "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html",
+        "https://www.braendesgaardshaven.com/braendesgaardshaven-godt-at-vide-dk.html"
+      ]
+    },
+    {
+      "result": "reviewRequired",
+      "item": "More granular animal species/exhibits",
+      "evidence": "https://www.braendesgaardshaven.com/braendesgaardshaven-haven-dk.html",
+      "note": "The official current inventory uses 13 group labels; current specific species in secondary tourism text are not substituted for those official groups."
+    }
+  ]
+}

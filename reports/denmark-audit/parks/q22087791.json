@@ -1,0 +1,327 @@
+{
+  "parkId": "q22087791",
+  "assignment": "LEGO House, Billund only. The destination is recorded separately from LEGOLAND Billund; shared organizations, ride models, taxonomy, images and licenses were intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 19,
+    "officialListUrl": "https://legohouse.com/en-gb/explore/experiences",
+    "officialZoneDetailUrl": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones",
+    "corroboratingOfficialSourceUrl": "https://legohouse.com/en-gb/plan-your-visit/accessibility",
+    "reconciliation": "The official current experiences page names four Experience Zones, nine named zone activities, four further named exhibits/play areas, and LEGO Masters Academy. The official LEGO Store page additionally names Minifigur Fabrikken as a store experience. All 19 persistent named entities have non-draft attraction records. Tours, school programmes, temporary events, and individually bookable Academy sessions are dynamic offerings rather than separate permanent attractions."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate names",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q22087791",
+      "note": "The Danish and official name is LEGO House. It is a downtown Billund experience house, not LEGOLAND Billund."
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://legohouse.com/en-gb/explore/experiences"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://forlystelsesparker.org/home-extended/links/medlemmer/",
+      "note": "Ole Kirks Plads 1, 7190 Billund; FFD lists a distinct LEGOLAND address at Nordmarksvej 9."
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q26061"
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q22087791"
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": "No reviewed eligible source explicitly states an IANA timezone; it was not inferred."
+    },
+    {
+      "lane": "official website",
+      "result": "applied",
+      "evidence": "https://legohouse.com/"
+    },
+    {
+      "lane": "opening/history",
+      "result": "applied",
+      "evidence": "https://www.lego.com/en-us/aboutus/news/2019/october/lego-house-grand-opening",
+      "note": "Public opening: 2017-09-28. Build the Change opened for the 2024 season; former restaurant LE GOURMET did not reopen after 2020-01-18."
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://forlystelsesparker.org/home-extended/links/medlemmer/",
+      "note": "Propose a shared organization record for LEGO House A/S (CVR 44478145) as the legal operating-entity candidate, supported by the official site footer. The official about page says LEGO House is part of the LEGO Group, but no reviewed source establishes direct or ultimate legal ownership; do not add ownership/operation references until shared organization evidence is reviewed."
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "evidence": "https://legohouse.com/en-gb/explore/about-lego-house",
+      "note": "The official page describes a 12,000 m² building, not an eligible park-area-in-hectares value."
+    },
+    {
+      "lane": "annual attendance",
+      "result": "applied",
+      "evidence": "https://legohouse.com/en-gb/press-releases/new-food-concept",
+      "note": "281,786 paying guests reported for 2019."
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "No complete assigned destination or district record represents LEGO House; no relation was invented."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://legohouse.com/en-gb/explore/experiences"
+    },
+    {
+      "lane": "historical attraction inventory",
+      "result": "reviewRequired",
+      "evidence": "https://legohouse.com/en-gb/press-releases/build-the-change",
+      "note": "Build the Change is evidenced as added in 2024. No complete year-by-year historic inventory/map was located."
+    },
+    {
+      "lane": "named amenities",
+      "result": "applied",
+      "evidence": "https://legohouse.com/en-gb/explore/eateries",
+      "note": "Current official list reconciled as MINI CHEF, BRICKACCINO, and LEGO Store. The indoor picnic area is a guest facility, not a restaurant."
+    },
+    {
+      "lane": "map and accessibility",
+      "result": "applied",
+      "evidence": "https://legohouse.com/en-gb/plan-your-visit/accessibility",
+      "note": "Accessibility evidence confirms four indoor floors, nine accessible terraces, accessible lifts, and the History Collection in the basement."
+    },
+    {
+      "lane": "Commons images",
+      "result": "reviewRequired",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=LEGO%20House%20Billund&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Csha1&format=json",
+      "note": "Proposal only; no image or license records were created. Candidate: File:LEGO house exterior 02.jpg; CC0; creator Sintakso; 4032×3024 JPEG; 4,909,473 bytes; SHA-1 54b3fc77548d861d2617fb025574db22a10dd2e2."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "lego-house-red-zone",
+      "name": "Red Zone",
+      "file": "src/content/attractions/lego-house-red-zone.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Non-mechanical Experience Zone."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-blue-zone",
+      "name": "Blue Zone",
+      "file": "src/content/attractions/lego-house-blue-zone.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Non-mechanical Experience Zone."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-yellow-zone",
+      "name": "Yellow Zone",
+      "file": "src/content/attractions/lego-house-yellow-zone.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Non-mechanical Experience Zone."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-green-zone",
+      "name": "Green Zone",
+      "file": "src/content/attractions/lego-house-green-zone.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Non-mechanical Experience Zone."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-creative-lab",
+      "name": "Creative Lab",
+      "file": "src/content/attractions/lego-house-creative-lab.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Hands-on building activity; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-test-driver",
+      "name": "Test Driver",
+      "file": "src/content/attractions/lego-house-test-driver.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": [
+        "Ride-like car-test lanes were reviewed; guests build and test cars, and no conveyance/ride system is evidenced."
+      ],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-build-the-change",
+      "name": "Build the Change",
+      "file": "src/content/attractions/lego-house-build-the-change.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Participatory building activity; opened for the 2024 season."],
+      "evidence": "https://legohouse.com/en-gb/press-releases/build-the-change"
+    },
+    {
+      "id": "lego-house-robo-lab",
+      "name": "Robo Lab",
+      "file": "src/content/attractions/lego-house-robo-lab.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Robot-programming activity; no guest ride system."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-fish-designer",
+      "name": "Fish Designer",
+      "file": "src/content/attractions/lego-house-fish-designer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Digital aquarium creative activity; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-mood-mixer",
+      "name": "Mood Mixer",
+      "file": "src/content/attractions/lego-house-mood-mixer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Expression and movement activity; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-character-creator",
+      "name": "Character Creator",
+      "file": "src/content/attractions/lego-house-character-creator.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Minifigure-creation activity; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-world-explorer",
+      "name": "World Explorer",
+      "file": "src/content/attractions/lego-house-world-explorer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["World-building activity; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-story-lab",
+      "name": "Story Lab",
+      "file": "src/content/attractions/lego-house-story-lab.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Stop-motion storytelling activity; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences/the-experience-zones"
+    },
+    {
+      "id": "lego-house-tree-of-creativity",
+      "name": "Tree of Creativity",
+      "file": "src/content/attractions/lego-house-tree-of-creativity.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Static LEGO model/exhibit."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences"
+    },
+    {
+      "id": "lego-house-masterpiece-gallery",
+      "name": "Masterpiece Gallery",
+      "file": "src/content/attractions/lego-house-masterpiece-gallery.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Exhibit gallery."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences"
+    },
+    {
+      "id": "lego-house-history-collection",
+      "name": "History Collection",
+      "file": "src/content/attractions/lego-house-history-collection.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Museum/timeline exhibit; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/plan-your-visit/accessibility"
+    },
+    {
+      "id": "lego-house-rooftop-playgrounds",
+      "name": "Rooftop Playgrounds",
+      "file": "src/content/attractions/lego-house-rooftop-playgrounds.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Playgrounds; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/explore/experiences"
+    },
+    {
+      "id": "lego-house-lego-masters-academy",
+      "name": "LEGO Masters Academy",
+      "file": "src/content/attractions/lego-house-lego-masters-academy.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": [
+        "Guided building experience; separate ticket but no ride mechanism."
+      ],
+      "evidence": "https://legohouse.com/en-gb/what-s-on/lego-masters-academy"
+    },
+    {
+      "id": "lego-house-minifigur-fabrikken",
+      "name": "Minifigur Fabrikken",
+      "file": "src/content/attractions/lego-house-minifigur-fabrikken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "notApplicable",
+      "candidatesConsidered": ["Named LEGO Store experience; no ride mechanism."],
+      "evidence": "https://legohouse.com/en-gb/explore/lego-store"
+    }
+  ],
+  "amenities": {
+    "restaurants": ["lego-house-mini-chef", "lego-house-brickaccino"],
+    "shops": ["lego-house-lego-store"],
+    "formerOrExcluded": [
+      "LE GOURMET closed after 2020-01-18; recorded in audit history but not created as a current amenity.",
+      "Indoor picnic area is a guest facility, not a food venue."
+    ]
+  },
+  "commonsCandidate": {
+    "status": "reviewRequired",
+    "filePageUrl": "https://commons.wikimedia.org/wiki/File:LEGO_house_exterior_02.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/LEGO_house_exterior_02.jpg",
+    "creator": "Sintakso",
+    "license": "CC0",
+    "mimeType": "image/jpeg",
+    "width": 4032,
+    "height": 3024,
+    "bytes": 4909473,
+    "sha1": "54b3fc77548d861d2617fb025574db22a10dd2e2",
+    "evidence": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=LEGO%20House%20Billund&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Csha1&format=json"
+  }
+}

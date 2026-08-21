@@ -1,0 +1,45 @@
+{
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "parkId": "family-fun-park-marielyst",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 10,
+    "officialUrl": "https://familyfunmarielyst.dk/aktiviteter-for-born/",
+    "secondSource": "https://familyfunmarielyst.dk/hvad-kan-man-lave-i-marielyst/",
+    "reconciliation": "Ten explicitly named current activities reconciled from official pages."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity/history",
+      "result": "reviewRequired",
+      "evidence": "https://familyfunmarielyst.dk/sommerland-falster-genaabner/",
+      "note": "Former Sommerland Falster/Marielyst Familiepark & Aqualand chronology needs stronger historical dates."
+    },
+    {
+      "lane": "status/address",
+      "result": "applied",
+      "evidence": "https://familyfunmarielyst.dk/aktiviteter-for-born/"
+    },
+    {
+      "lane": "coordinates/ownership/attendance",
+      "result": "notFound"
+    },
+    {
+      "lane": "current inventory",
+      "result": "applied",
+      "evidence": "https://familyfunmarielyst.dk/aktiviteter-for-born/"
+    },
+    {
+      "lane": "Commons",
+      "result": "notFound"
+    }
+  ],
+  "rideClassifications": "Racerbanen and Vandcykler unresolved; all other current items are non-mechanical or activity classifications.",
+  "historicalAndMismatchLedger": [
+    {
+      "name": "Sommerland Falster",
+      "state": "former-reopened-or-rebranded",
+      "evidence": "https://familyfunmarielyst.dk/sommerland-falster-genaabner/"
+    }
+  ]
+}

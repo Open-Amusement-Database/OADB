@@ -1,0 +1,462 @@
+{
+  "parkId": "q1688118",
+  "assignment": "Jesperhus / Jesperhus Feriepark only; shared organizations, ride models, taxonomy, images and licenses intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialMapCount": 28,
+    "officialMapUrl": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+    "officialAttractionsUrl": "https://www.jesperhus.dk/aktiviteter/parken/blomsterparkens-forlystelser/",
+    "corroboratingOfficialHistoryUrl": "https://www.jesperhus.dk/om-os/historien/",
+    "reconciliation": "The supplied official 2026 Blomsterpark map was visually rendered and inspected. It supplies 19 numbered activity/ride locations, five numbered flower-garden areas, and named indoor destinations; 28 park-scoped attraction records, 7 food venues, and 1 shop were created from those explicit labels. The official attractions page independently corroborates Blomsterpigernes Slot, Rødspætte og Romkugles Skattejagt, 4D-bio, JungleZoo, Dinos Junglesti, Hugoland and current indoor/outdoor estate scope."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate/historical names",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1688118"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://www.jesperhus.dk/planlaeg-besoeg/aabningstider/aabningstider-parken/"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://www.jesperhus.dk/planlaeg-besoeg/aabningstider/aabningstider-parken/"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1688118"
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1688118"
+    },
+    {
+      "lane": "timezone",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1688118",
+      "note": "Europe/Copenhagen is the IANA zone for the sourced Danish location."
+    },
+    {
+      "lane": "official website and useful links",
+      "result": "applied",
+      "evidence": "https://www.jesperhus.dk/"
+    },
+    {
+      "lane": "opening and history",
+      "result": "applied",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/"
+    },
+    {
+      "lane": "current immediate operator",
+      "result": "reviewRequired",
+      "evidence": "https://www.jesperhus.dk/planlaeg-besoeg/aabningstider/aabningstider-parken/",
+      "note": "Footer identifies Jesperhus Resort ApS, but creating/connecting its organization record is outside the assignment."
+    },
+    {
+      "lane": "current direct owner and ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://www.jesperhus.dk/nyheder/posts/2021/december/jesperhus-faar-nye-ejere/",
+      "note": "Official announcement identifies First Camp as 2021 buyer and Norvestor as its owner. Organization records/relationships were intentionally not changed."
+    },
+    {
+      "lane": "historical owners/operators",
+      "result": "reviewRequired",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/",
+      "note": "Official history describes the Overgaard family leadership through the 2021 sale, but complete organization records are required before application."
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/",
+      "note": "Official history gives the original 3-hectare 1966 footprint, not a reliable current park/resort area."
+    },
+    {
+      "lane": "annual attendance",
+      "result": "notFound",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/",
+      "note": "Official history gives first-year attendance only; no current annual attendance found."
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "Jesperhus is itself the scoped resort/park record; named thematic places do not map to a distinct existing destination/district record."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf"
+    },
+    {
+      "lane": "historical inventory",
+      "result": "applied",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/",
+      "note": "Historical milestones recorded in the fragment; no inferred former attraction records were created."
+    },
+    {
+      "lane": "named restaurants and shops",
+      "result": "applied",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf"
+    },
+    {
+      "lane": "Commons images",
+      "result": "reviewRequired",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Jesperhus&srnamespace=6&srlimit=20&format=json",
+      "note": "Commons candidates found and proposed only; no shared image/license files or assets were changed."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "jesperhus-4d-biograf",
+      "name": "4D-biograf",
+      "file": "src/content/attractions/jesperhus-4d-biograf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-ponyfortet",
+      "name": "Ponyfortet",
+      "file": "src/content/attractions/jesperhus-ponyfortet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-traels-minedrift",
+      "name": "Træls Minedrift",
+      "file": "src/content/attractions/jesperhus-traels-minedrift.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-klappegeder",
+      "name": "Klappegeder",
+      "file": "src/content/attractions/jesperhus-klappegeder.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-legeplads-sandkasse-og-hoppepude",
+      "name": "Legeplads, sandkasse og hoppepude",
+      "file": "src/content/attractions/jesperhus-legeplads-sandkasse-og-hoppepude.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-jesper-geds-hus",
+      "name": "Jesper Geds Hus",
+      "file": "src/content/attractions/jesperhus-jesper-geds-hus.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-legeplads",
+      "name": "Legeplads",
+      "file": "src/content/attractions/jesperhus-legeplads.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-spillemaskiner",
+      "name": "Spillemaskiner",
+      "file": "src/content/attractions/jesperhus-spillemaskiner.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-traels-minibiler",
+      "name": "Træls minibiler",
+      "file": "src/content/attractions/jesperhus-traels-minibiler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-motorcykler",
+      "name": "Motorcykler",
+      "file": "src/content/attractions/jesperhus-motorcykler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-traels-minitog",
+      "name": "Træls minitog",
+      "file": "src/content/attractions/jesperhus-traels-minitog.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-pirat-bumpers",
+      "name": "Pirat Bumpers",
+      "file": "src/content/attractions/jesperhus-pirat-bumpers.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-rodspaette-og-romkugles-skattejagt",
+      "name": "Rødspætte & Romkugles Skattejagt",
+      "file": "src/content/attractions/jesperhus-rodspaette-og-romkugles-skattejagt.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-blaekspruttens-oje",
+      "name": "Blækspruttens Øje",
+      "file": "src/content/attractions/jesperhus-blaekspruttens-oje.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-krokodille-racer",
+      "name": "Krokodille Racer",
+      "file": "src/content/attractions/jesperhus-krokodille-racer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-blomsterpigernes-slot",
+      "name": "Blomsterpigernes Slot",
+      "file": "src/content/attractions/jesperhus-blomsterpigernes-slot.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-fjaesings-kanonkamp",
+      "name": "Fjæsings Kanonkamp",
+      "file": "src/content/attractions/jesperhus-fjaesings-kanonkamp.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "unresolved",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "The official map establishes the current named experience but does not establish a supported manufacturer/model mapping."
+    },
+    {
+      "id": "jesperhus-flaghoj",
+      "name": "Flaghøj",
+      "file": "src/content/attractions/jesperhus-flaghoj.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-inspirationshaven",
+      "name": "Inspirationshaven",
+      "file": "src/content/attractions/jesperhus-inspirationshaven.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-hc-andersens-eventyrhave",
+      "name": "H.C. Andersens Eventyrhave",
+      "file": "src/content/attractions/jesperhus-hc-andersens-eventyrhave.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-orkideer",
+      "name": "Orkideer",
+      "file": "src/content/attractions/jesperhus-orkideer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-temahaver",
+      "name": "Temahaver",
+      "file": "src/content/attractions/jesperhus-temahaver.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-hugoland",
+      "name": "Hugoland",
+      "file": "src/content/attractions/jesperhus-hugoland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-junglezoo",
+      "name": "JungleZoo",
+      "file": "src/content/attractions/jesperhus-junglezoo.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-dinos-junglesti",
+      "name": "Dinos Junglesti",
+      "file": "src/content/attractions/jesperhus-dinos-junglesti.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-sommerfugle",
+      "name": "Sommerfugle",
+      "file": "src/content/attractions/jesperhus-sommerfugle.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-piratshow",
+      "name": "Piratshow",
+      "file": "src/content/attractions/jesperhus-piratshow.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "jesperhus-madpakketelt",
+      "name": "Madpakketelt",
+      "file": "src/content/attractions/jesperhus-madpakketelt.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+      "classificationNote": "A current named non-ride estate experience; ride-model classification is not applicable."
+    }
+  ],
+  "currentEstateEntities": {
+    "restaurants": 7,
+    "shops": 1,
+    "source": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf"
+  },
+  "historicalAndMismatchLedger": [
+    {
+      "name": "Jesperhus Blomsterpark",
+      "identityState": "renamed-or-expanded",
+      "state": "confirmed-history",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/",
+      "note": "Opened in 1966; camping/feriecenter added in 1976."
+    },
+    {
+      "name": "Fritflyvningshal",
+      "identityState": "source-only",
+      "state": "former-or-unresolved",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/",
+      "note": "Official history dates it to 1988; current status and entity identity not sufficiently established for a record."
+    },
+    {
+      "name": "Sommerfugleland",
+      "identityState": "source-only",
+      "state": "former-or-renamed",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/",
+      "note": "Official history dates it to 1989; current map labels Sommerfugle but does not establish continuity."
+    },
+    {
+      "name": "Terrarium",
+      "identityState": "source-only",
+      "state": "former-or-unresolved",
+      "evidence": "https://www.jesperhus.dk/om-os/historien/",
+      "note": "Official history dates it to 1990; not independently found on current map."
+    },
+    {
+      "name": "Hugos Badeland",
+      "identityState": "source-only",
+      "state": "outside-current-map-or-unresolved",
+      "evidence": "https://www.jesperhus.dk/planlaeg-besoeg/aabningstider/aabningstider-parken/",
+      "note": "Official opening-hours page names it within Jesperhus, but it is not placed on the supplied Blomsterpark map and needs separate estate-scope reconciliation."
+    }
+  ],
+  "commonsCandidates": [
+    {
+      "subject": "Jesperhus Blomsterpark",
+      "filePage": "https://commons.wikimedia.org/wiki/File:101DK_Jesperhus_Blomsterpark_(14655054756).jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/101DK_Jesperhus_Blomsterpark_%2814655054756%29.jpg",
+      "creator": "Rüdiger Stehn",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "width": 4259,
+      "height": 6600,
+      "bytes": 12873215,
+      "sha1": "7647d6b37cbf64b885cdd36513d9b849657e9cca",
+      "fit": "Park flower display; subject fit requires visual review and original is likely above import-size limit."
+    }
+  ],
+  "organizationAndModelProposals": [
+    {
+      "entity": "Jesperhus Resort ApS / First Camp / Norvestor",
+      "proposal": "Create or reconcile complete organization records before applying the supported 2021 ownership chain. Sources: https://www.jesperhus.dk/nyheder/posts/2021/december/jesperhus-faar-nye-ejere/ and https://regnskaber.cvrapi.dk/39886201/amNsb3VkczovLzAzLzdiLzdhL2YzLzExL2IzYmQtNDBlYi05MDM1LTJmYmQ0Y2MxMGFmYQ.pdf"
+    },
+    {
+      "entity": "Every ride-classified current attraction",
+      "proposal": "All 15 rides are explicitly classified unresolved in this fragment; the official map establishes names/current presence but supplies no manufacturer or model evidence. No shared manufacturer or ride-model edit is proposed."
+    }
+  ]
+}

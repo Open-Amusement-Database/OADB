@@ -1,0 +1,251 @@
+{
+  "assignment": "MACK RIDES shared manufacturer/model audit only. Edited only the Mack organization, Mack ride-model records, supported manufacturer/rideModel fields, and this report.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "sources": {
+    "mackAbout": "https://www.mack-rides.com/about-us",
+    "mackProducts": "https://www.mack-rides.com/our-products",
+    "mackPoweredCoaster": "https://www.mack-rides.com/products/powered-coaster",
+    "mackWaterCoaster": "https://www.mack-rides.com/products/water-coaster",
+    "tivoliMine": "https://www.tivoli.dk/en/rides/the-mine",
+    "tivoliMilkyWay": "https://www.tivoli.dk/en/rides/the-milky-way-express",
+    "tivoliDemon": "https://www.tivoli.dk/en/rides/the-demon",
+    "legolandDragon": "https://www.legoland.dk/en/explore/the-park/attractions/the-dragon/",
+    "legolandXtreme": "https://www.legoland.dk/en/explore/the-park/attractions/x-treme-racers/",
+    "djursSkatteoen": "https://djurssommerland.dk/forlystelser/piratland/skatteoeen/",
+    "rcdbDragon": "https://rcdb.com/1475.htm",
+    "rcdbSkatteoen": "https://rcdb.com/9377.htm",
+    "rcdbMackPoweredList": "https://rcdb.com/r.htm?ml=11873&order=-4&ot=2&page=2"
+  },
+  "organization": {
+    "id": "mack-rides",
+    "file": "src/content/organizations/mack-rides.json",
+    "result": "applied",
+    "draft": false,
+    "evidence": [
+      "https://www.mack-rides.com/about-us",
+      "https://www.mack-rides.com/products/water-coaster"
+    ],
+    "note": "MACK Rides GmbH & Co KG is confirmed by the manufacturer’s current pages; record finalized without ownership-chain inference."
+  },
+  "modelAudit": [
+    {
+      "id": "spinning-coaster",
+      "result": "alreadyComplete-finalized",
+      "draft": false,
+      "decision": "Retained canonical Mack Spinning Coaster family; current manufacturer product page directly supports it."
+    },
+    {
+      "id": "powered-coaster",
+      "result": "canonical",
+      "draft": false,
+      "decision": "Retained as canonical Mack Powered Coaster family; product page directly supports it and is used by documented Danish installations."
+    },
+    {
+      "id": "mack-powered-coaster",
+      "result": "reviewRequiredDuplicateProposal",
+      "decision": "Probable duplicate of powered-coaster, but the pre-existing record and Max & Moritz reference were preserved because merges and deletions require explicit approval."
+    },
+    {
+      "id": "mack-water-coaster",
+      "result": "created",
+      "draft": false,
+      "decision": "Created the manufacturer-defined Water Coaster family from the current Mack product page."
+    },
+    {
+      "id": "mack-sea-storm-ride",
+      "result": "alreadyComplete",
+      "draft": false,
+      "decision": "Retained; current Mack Sea Storm Ride product page is live."
+    },
+    {
+      "id": "mack-tea-cup-ride",
+      "result": "alreadyComplete",
+      "draft": false,
+      "decision": "Retained; current Mack Tea Cup Ride product page is live."
+    },
+    {
+      "id": "powersplash",
+      "result": "alreadyComplete-finalized",
+      "draft": false,
+      "decision": "Retained canonical PowerSplash family; official Mack Pulsar reference supports it."
+    },
+    {
+      "id": "xtreme-spinning-coaster",
+      "result": "alreadyComplete",
+      "draft": false,
+      "decision": "Retained; current Mack Xtreme Spinning Coaster product page is live."
+    }
+  ],
+  "danishCandidates": [
+    {
+      "attractionId": "the-dragon-legoland-billund",
+      "name": "The Dragon",
+      "park": "LEGOLAND Billund",
+      "classification": "family",
+      "result": "applied",
+      "manufacturerId": "mack-rides",
+      "rideModelId": "powered-coaster",
+      "exactVariant": "notEstablished",
+      "customConfiguration": "notEncoded",
+      "evidence": [
+        "https://www.legoland.dk/en/explore/the-park/attractions/the-dragon/",
+        "https://www.mack-rides.com/products/powered-coaster",
+        "https://rcdb.com/1475.htm"
+      ],
+      "note": "Official park page confirms the current Billund attraction; manufacturer product page establishes the Powered Coaster family and specialist facility record ties this installation to Mack. RCDB labels the installation Custom, but the schema cannot encode a custom configuration against a family without standardized child variants, and no manufacturer-named variant was found."
+    },
+    {
+      "attractionId": "djurs-sommerland-t-rex-family-coaster",
+      "name": "T-Rex Family Coaster",
+      "park": "Djurs Sommerland",
+      "classification": "family",
+      "result": "applied",
+      "manufacturerId": "mack-rides",
+      "rideModelId": "powered-coaster",
+      "exactVariant": "notEstablished",
+      "customConfiguration": "notEncoded",
+      "evidence": [
+        "https://djurssommerland.dk/forlystelser/dinosaurland/t-rex-family-coaster/",
+        "https://www.mack-rides.com/products/powered-coaster",
+        "https://rcdb.com/r.htm?ml=11873&order=-4&ot=2&page=2"
+      ],
+      "note": "Current park page, current Mack family page, and specialist manufacturer-model listing support the family classification. No manufacturer-defined exact variant was found."
+    },
+    {
+      "attractionId": "djurs-sommerland-skatteoeen",
+      "name": "Skatteøen",
+      "park": "Djurs Sommerland",
+      "classification": "family",
+      "result": "applied",
+      "manufacturerId": "mack-rides",
+      "rideModelId": "mack-water-coaster",
+      "exactVariant": "notEstablished",
+      "customConfiguration": "notEncoded",
+      "evidence": [
+        "https://djurssommerland.dk/forlystelser/piratland/skatteoeen/",
+        "https://www.mack-rides.com/products/water-coaster",
+        "https://rcdb.com/9377.htm"
+      ],
+      "note": "Djurs calls the current attraction a Water Coaster and publishes matching water-coaster dimensions; Mack’s current product page defines the family and RCDB identifies this installation as Mack. Manufacturer calls the product Custom, but no standardized Mack variant is sourced."
+    },
+    {
+      "attractionId": "tivoli-maelkevejen",
+      "name": "Mælkevejen",
+      "park": "Tivoli Gardens",
+      "classification": "manufacturerOnly",
+      "result": "alreadyApplied",
+      "manufacturerId": "mack-rides",
+      "rideModel": "unknown",
+      "evidence": [
+        "https://www.tivoli.dk/en/rides/the-milky-way-express",
+        "https://rcdb.com/17031.htm"
+      ],
+      "note": "Existing official-source manufacturer attribution is retained. Current park page confirms the operating coaster and ride formation but no current manufacturer-defined family/variant evidence was found."
+    },
+    {
+      "attractionId": "q56425679",
+      "name": "Minen",
+      "park": "Tivoli Gardens",
+      "classification": "manufacturerOnly",
+      "result": "alreadyApplied",
+      "manufacturerId": "mack-rides",
+      "rideModel": "unknown",
+      "evidence": [
+        "https://www.tivoli.dk/en/rides/the-mine",
+        "https://waterridedatabase.com/europe/denmark/tivoli_gardens/minen"
+      ],
+      "note": "Existing official-source manufacturer attribution is retained. Current Tivoli page confirms a boat-and-laser water dark ride, but no qualifying Mack product-family/variant linkage was found; do not force it into current Free Flow Boat Ride terminology."
+    },
+    {
+      "attractionId": "x-treme-racers-legoland-billund",
+      "name": "X-treme Racers",
+      "park": "LEGOLAND Billund",
+      "classification": "conflictingIdentity",
+      "result": "unresolved-no-change",
+      "manufacturer": "Mack Rides candidate",
+      "rideModel": "Mack Wild Mouse / large-park candidate",
+      "evidence": [
+        "https://www.legoland.dk/en/explore/the-park/attractions/x-treme-racers/",
+        "https://www.freizeitpark-welt.de/freizeitparks/legoland_billund/attraktionen/x-treme-racers-c249",
+        "https://ideas.lego.com/projects/55810791-6e42-4a6d-8ac5-45e0310a27b9"
+      ],
+      "note": "Current LEGOLAND page confirms X-treme Racers, and specialist/LEGO-hosted evidence suggests a Mack Wild Mouse. Mack’s present primary catalogue contains no Wild Mouse product/reference page, so the manufacturer/model was not applied under the primary-evidence rule."
+    },
+    {
+      "attractionId": "q23663064",
+      "name": "Technic Coaster",
+      "park": "LEGOLAND Billund repository record",
+      "classification": "identityConflict",
+      "result": "unresolved-no-change",
+      "draft": true,
+      "evidence": [
+        "https://www.legoland.dk/en/explore/the-park/attractions/",
+        "https://ideas.lego.com/projects/55810791-6e42-4a6d-8ac5-45e0310a27b9"
+      ],
+      "note": "Technic Coaster is not the current Billund roster name, while X-treme Racers is. The record may represent a generic/other-park item. It remains draft:true and is neither merged, renamed, nor given Mack fields."
+    },
+    {
+      "attractionId": "tivoli-daemonen",
+      "name": "Dæmonen",
+      "park": "Tivoli Gardens",
+      "classification": "notMack",
+      "result": "rejected",
+      "evidence": ["https://www.tivoli.dk/en/rides/the-demon"],
+      "note": "Tivoli’s official current page credits Bolliger & Mabillard. No Mack relationship applied."
+    },
+    {
+      "attractionId": "q32408037",
+      "name": "Den flyvende Kuffert",
+      "park": "Tivoli Gardens",
+      "classification": "candidateOnly",
+      "result": "unresolved-no-change",
+      "evidence": [
+        "https://www.tivoli.dk/en/rides/the-flying-trunk",
+        "https://www.bannister.org/coasters/trips/2020/0714.htm"
+      ],
+      "note": "The external discovery URL was revalidated as reachable on 2026-08-21, but current official Tivoli material does not credit Mack and no qualifying Mack primary reference was found."
+    },
+    {
+      "park": "Fårup Sommerland",
+      "classification": "negativeAudit",
+      "result": "notFound",
+      "evidence": [
+        "https://www.faarupsommerland.dk/forlystelser/",
+        "https://www.mack-rides.com/our-products"
+      ],
+      "note": "No Mack proposal appears in the Fårup fragment or attraction records, and no Mack primary reference was found for its current attractions. Existing Fårup model proposals are other-manufacturer candidates and were not edited."
+    }
+  ],
+  "duplicateAndAliasAudit": [
+    {
+      "subject": "powered-coaster / mack-powered-coaster",
+      "decision": "proposedMergeNotApplied",
+      "canonicalCandidate": "powered-coaster",
+      "note": "Same manufacturer family; one external reference updated before removing duplicate."
+    },
+    {
+      "subject": "Technic Coaster / X-treme Racers",
+      "decision": "notMerged",
+      "note": "Potential cross-park/generic identity mismatch; preserve both records, with Q23663064 remaining draft."
+    },
+    {
+      "subject": "Water Coaster family / Skatteøen",
+      "decision": "family-not-variant",
+      "note": "Mack calls the product Custom and sources do not establish a named standard subvariant."
+    }
+  ],
+  "unresolved": [
+    "No current Mack primary Wild Mouse product/reference page found, so X-treme Racers remains manufacturer/model unknown despite strong secondary evidence.",
+    "No qualified exact family/variant evidence for Tivoli’s Minen or Mælkevejen beyond their existing Mack manufacturer attributions.",
+    "No qualified Mack attribution applied to Den flyvende Kuffert.",
+    "The validator forbids customConfiguration on a family without standardized child variants; no source supports creating such an invented child for Dragen, T-Rex Family Coaster, or Skatteøen."
+  ],
+  "checks": {
+    "json": "passed",
+    "references": "passed: pnpm validate:data",
+    "prettier": "passed",
+    "pnpmCheck": "passed: 0 errors, 0 warnings, 0 hints",
+    "gitDiffCheck": "passed"
+  }
+}

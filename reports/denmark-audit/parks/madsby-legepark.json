@@ -1,0 +1,136 @@
+{
+  "parkId": "madsby-legepark",
+  "parkName": "Madsby Legepark",
+  "auditDate": "2026-08-21",
+  "status": "applied",
+  "candidateScopeDecision": "Current in-scope operating public activity park, distinct from nearby Den Historiske Miniby and the wider Madsbyparken destination.",
+  "sources": {
+    "officialExperiences": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark",
+    "officialMap": "https://madsbyparkentest.bellcom.dk/sites/madsbyparken.subsites.fredericia.dk/files/2026-03/2603035_madsby-legepark_kort_website_2026.pdf",
+    "officialOpeningHours": "https://www.madsbyparken.dk/da/madsby-legepark/aabningstider",
+    "officialVisitorInfo": "https://www.madsbyparken.dk/da/madsby-legepark/godt-at-vide",
+    "officialTrain": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark/madsby-train",
+    "officialPlaygrounds": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark/legepladser",
+    "officialAnimals": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark/dyrene",
+    "corroboratingTourism": "https://www.visitdenmark.dk/danmark/explore/madsby-legepark-gdk1083135"
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity/status/website",
+      "result": "alreadyComplete",
+      "evidence": "https://www.madsbyparken.dk/da/madsby-legepark"
+    },
+    {
+      "lane": "address/geo/history/ownership",
+      "result": "notFound",
+      "evidence": "https://www.madsbyparken.dk/da/madsby-legepark",
+      "note": "Outside this inventory closure; no value was inferred."
+    },
+    {
+      "lane": "official current inventory",
+      "result": "applied",
+      "evidence": "https://madsbyparkentest.bellcom.dk/sites/madsbyparken.subsites.fredericia.dk/files/2026-03/2603035_madsby-legepark_kort_website_2026.pdf"
+    },
+    {
+      "lane": "corroborating inventory",
+      "result": "applied",
+      "evidence": "https://www.visitdenmark.dk/danmark/explore/madsby-legepark-gdk1083135"
+    },
+    {
+      "lane": "Commons",
+      "result": "notApplicable",
+      "note": "Shared images/licenses are out of scope; no image record/import was created."
+    }
+  ],
+  "inventoryReconciliation": {
+    "method": "The official 2026 map is the named-site ledger, reconciled against the current official experiences pages, opening-hours list, visitor information, and VisitDenmark. The train was pre-existing; all other supported named entities were created.",
+    "officialAccountedAttractionCount": 15,
+    "repositoryBefore": 1,
+    "created": 14,
+    "matchedExisting": ["madsby-legepark-madsby-train"],
+    "categoryCounts": {
+      "ticketedSeasonalActivities": 4,
+      "namedMapPlayAndAnimalEntities": 10,
+      "currentOfficialPlaygroundEntityNotOnMap": 1
+    },
+    "createdAttractionIds": [
+      "madsby-legepark-baadene",
+      "madsby-legepark-mooncarbanen",
+      "madsby-legepark-trampoliner",
+      "madsby-legepark-sandlegepladsen",
+      "madsby-legepark-lille-helaarskaelkebakke",
+      "madsby-legepark-raevegrave",
+      "madsby-legepark-klods-hans-legepladsen",
+      "madsby-legepark-18-hullers-minigolf",
+      "madsby-legepark-dyrefolden",
+      "madsby-legepark-fuglevolieren",
+      "madsby-legepark-udsigtstaarnet",
+      "madsby-legepark-opholds-og-legepladsen",
+      "madsby-legepark-tarzanbanen",
+      "madsby-legepark-klatrenettet"
+    ],
+    "restaurants": { "officialNamed": 1, "created": ["madsby-legepark-madsby-kiosken"] },
+    "shops": { "officialNamed": 0, "created": [] }
+  },
+  "rideClassificationLedger": {
+    "unresolved": [
+      {
+        "id": "madsby-legepark-madsby-train",
+        "appliedRideModel": "unknown",
+        "reason": "Official current train evidence gives no eligible manufacturer/family/variant mapping."
+      }
+    ],
+    "notApplicable": [
+      "madsby-legepark-baadene",
+      "madsby-legepark-mooncarbanen",
+      "madsby-legepark-trampoliner",
+      "madsby-legepark-sandlegepladsen",
+      "madsby-legepark-lille-helaarskaelkebakke",
+      "madsby-legepark-raevegrave",
+      "madsby-legepark-klods-hans-legepladsen",
+      "madsby-legepark-18-hullers-minigolf",
+      "madsby-legepark-dyrefolden",
+      "madsby-legepark-fuglevolieren",
+      "madsby-legepark-udsigtstaarnet",
+      "madsby-legepark-opholds-og-legepladsen",
+      "madsby-legepark-tarzanbanen",
+      "madsby-legepark-klatrenettet"
+    ],
+    "notApplicableReason": "Named non-mechanical play, animal, boating, human-pedal, garden/sport or observation facility; no manufacturer/model relation applies."
+  },
+  "exclusionsAndSchemaGaps": [
+    {
+      "category": "separate nearby destination",
+      "result": "notCreated",
+      "items": ["Den Historiske Miniby"],
+      "evidence": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark/den-historiske-miniby",
+      "reason": "Official page calls it nearby and separately ticketed; the train connects to it, but it is not conflated with Madsby Legepark."
+    },
+    {
+      "category": "event/service infrastructure",
+      "result": "notCreated",
+      "items": ["Scene", "billetautomater", "madpakkehuse", "picnic/grill areas", "administration"],
+      "evidence": "https://madsbyparkentest.bellcom.dk/sites/madsbyparken.subsites.fredericia.dk/files/2026-03/2603035_madsby-legepark_kort_website_2026.pdf",
+      "reason": "Performance/service/infrastructure locations, not standing attractions or retail entities."
+    },
+    {
+      "category": "individual animals",
+      "result": "notCreated",
+      "evidence": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark/dyrene",
+      "reason": "The guest-facing Dyrefolden and Fuglevolieren account for animal areas without treating animals as attractions."
+    },
+    {
+      "category": "retail",
+      "result": "notFound",
+      "evidence": "https://www.madsbyparken.dk/da/madsby-legepark/godt-at-vide",
+      "reason": "The current official map and visitor information name Madsby Kiosken for food/ice only; no separately named in-park shop was found."
+    },
+    {
+      "category": "seasonality",
+      "result": "applied",
+      "items": ["Madsby Train", "Bådene", "Mooncarbanen", "18-hullers minigolf"],
+      "evidence": "https://www.madsbyparken.dk/da/madsby-legepark/aabningstider",
+      "reason": "Official 2026 opening page explicitly names these seasonal activities; playgrounds and green areas remain usable year-round."
+    }
+  ]
+}

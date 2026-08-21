@@ -5,12 +5,90 @@
   "name": "Tivoli Gardens",
   "status": "operating",
   "address": {
-    "locality": "Copenhagen Municipality",
+    "streetAddress": "Vesterbrogade 3",
+    "postalCode": "1620",
+    "locality": "København V",
     "countryCode": "DK"
   },
+  "geo": {
+    "lat": 55.673611,
+    "lng": 12.568333
+  },
+  "timezone": "Europe/Copenhagen",
+  "website": "https://www.tivoli.dk/en",
+  "operation": [
+    {
+      "organizationId": "tivoli-as",
+      "sources": [
+        {
+          "name": "Tivoli A/S — shareholder information",
+          "url": "https://www.tivoli.dk/en/about-tivoli/shareholder-informations"
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "tivoli-as",
+      "notes": "Tivoli A/S operates Tivoli Gardens and the official park history records its 1992 purchase of the site.",
+      "sources": [
+        {
+          "name": "Tivoli Gardens — history",
+          "url": "https://www.tivoli.dk/en/about-tivoli/the-history-of-tivoli-gardens"
+        }
+      ]
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Tivoli_Gardens",
+  "areaHectares": 8.3,
+  "annualAttendance": [
+    {
+      "year": 2025,
+      "visitors": 4304000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Tivoli A/S — Annual Report 2025",
+          "url": "https://cdn.tivoli.dk/media/5urnssxy/annual-report-2025.pdf",
+          "description": "Reports 4.304 million visits to the Gardens in 2025."
+        }
+      ]
+    }
+  ],
   "administrativeRegionLevel1": {
     "name": "Capital Region of Denmark",
     "wikidataId": "Q26073"
   },
-  "draft": true
+  "draft": false,
+  "sources": [
+    {
+      "name": "Tivoli Gardens — official website",
+      "url": "https://www.tivoli.dk/en",
+      "description": "Official visitor website; gives Tivoli A/S's Vesterbrogade 3 address."
+    },
+    {
+      "name": "Tivoli Gardens — history",
+      "url": "https://www.tivoli.dk/en/about-tivoli/the-history-of-tivoli-gardens",
+      "description": "Official history records the public opening on 15 August 1843, the 8.3-hectare estate, and Tivoli A/S's 1992 purchase of the site."
+    },
+    {
+      "name": "Wikidata — Tivoli Gardens (Q110289)",
+      "url": "https://www.wikidata.org/wiki/Q110289",
+      "description": "Coordinates and Copenhagen Municipality context."
+    },
+    {
+      "name": "Tivoli A/S — Annual Report 2025",
+      "url": "https://cdn.tivoli.dk/media/5urnssxy/annual-report-2025.pdf",
+      "description": "Reports 4.304 million visitor visits in 2025."
+    }
+  ],
+  "history": [
+    {
+      "date": "1843-08-15",
+      "kind": "publicOpening",
+      "description": "Tivoli Gardens opened to the public."
+    }
+  ],
+  "imageIds": ["220d98ae-28d3-4212-9758-72afd32c30f8"],
+  "primaryImageId": "220d98ae-28d3-4212-9758-72afd32c30f8"
 }

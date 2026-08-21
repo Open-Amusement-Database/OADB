@@ -1,0 +1,1019 @@
+{
+  "parkId": "q125316",
+  "assignment": "Fårup Sommerland only; shared organizations, ride models, taxonomy, images and licenses intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 53,
+    "officialListUrl": "https://www.faarupsommerland.dk/forlystelser/",
+    "corroboratingOfficialSourceUrl": "https://www.faarupsommerland.dk/media/denavwp0/faarup2026_online_deu_gbr.pdf",
+    "reconciliation": "The live Danish official attraction index exposes 53 individually linked, named guest attractions, including 13 Aquapark attractions. All 53 now have a non-draft attraction record. The 2026 official brochure independently confirms the headline coaster and Aquapark programme, including Vingesus as the 2026 novelty."
+  },
+  "amenityInventory": {
+    "officialNamedFoodConceptCount": 15,
+    "restaurantRecordsCreated": 12,
+    "officialNamedShopCount": 1,
+    "shopRecordsCreated": 1,
+    "officialFoodRosterUrl": "https://www.faarupsommerland.dk/planlaeg/mad-drikke/",
+    "officialDetailedFoodUrl": "https://www.faarupsommerland.dk/planlaeg/mad-drikke/spisekammeret/",
+    "officialMapUrl": "https://www.faarupsommerland.dk/planlaeg/oversigtskort/",
+    "officialMapAssetUrl": "https://www.faarupsommerland.dk/media/q0sjambq/kort2025.png",
+    "officialAppUrl": "https://www.faarupsommerland.dk/planlaeg/faarup-app/",
+    "corroboratingOfficialSourceUrl": "https://www.faarupsommerland.dk/planlaeg/praktisk-information/",
+    "reconciliation": "The current food page names ten top-level food concepts. Spisekammeret is a named food hall and its detailed current page names five individual counters/venues. Twelve in-park restaurant records were created: seven standalone venues, Spisekammeret, and four subvenues plus Madhjørnet. Hotel Fårup is a hotel (not a separately named restaurant with a schema-valid parent), Coca-Cola Freestyle is a refill service, and Napoleon Grillområde is a self-catering facility; they are documented as exclusions. The only currently evidenced distinct shop name is Souvenirbutikken ved indgangen. Generic references to shops and the entrance ice kiosk were not treated as separately named shops."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate names",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q125316"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://www.faarupsommerland.dk/"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://www.faarupsommerland.dk/om-os/kontakt/"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q125316"
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q125316"
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": "No eligible reviewed source explicitly states the IANA timezone; it was not inferred into the park record."
+    },
+    {
+      "lane": "official website and useful official links",
+      "result": "applied",
+      "evidence": "https://www.faarupsommerland.dk/"
+    },
+    {
+      "lane": "opening/history",
+      "result": "applied",
+      "evidence": "https://www.faarupsommerland.dk/om-os/historien-om-faarup/"
+    },
+    {
+      "lane": "current immediate operator, direct owner and ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://www.faarupsommerland.dk/om-os/kontakt/",
+      "note": "The official contact page identifies CVR 37984515, but no complete assigned organization record exists and the ultimate owner was not established from an eligible primary source. Shared organization files are outside this assignment."
+    },
+    {
+      "lane": "historical operators and owners",
+      "result": "notFound",
+      "evidence": "https://www.faarupsommerland.dk/om-os/historien-om-faarup/",
+      "note": "The reviewed official history does not provide a complete legal operator/owner chronology."
+    },
+    {
+      "lane": "area",
+      "result": "reviewRequired",
+      "evidence": "https://www.faarupsommerland.dk/om-os/historien-om-faarup/",
+      "note": "Official Danish history says the estate is more than 90 ha, while the English history says 110 ha; no area value was applied."
+    },
+    {
+      "lane": "annual attendance",
+      "result": "applied",
+      "evidence": "https://www.faarupsommerland.dk/om-os/historien-om-faarup/",
+      "note": "Official page reports 768,683 seasonal guests in 2022."
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "No complete assigned destination or district record represents the park; the Aquapark is a park feature rather than a separately modelled destination in the live schema."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://www.faarupsommerland.dk/forlystelser/"
+    },
+    {
+      "lane": "historical attraction inventory",
+      "result": "notFound",
+      "evidence": "https://www.faarupsommerland.dk/om-os/historien-om-faarup/",
+      "note": "Official history confirms the 1975 opening programme included rowboats, trampolines and horses, all still represented in the current list, but it is not a complete historical inventory."
+    },
+    {
+      "lane": "named amenities",
+      "result": "applied",
+      "evidence": "https://www.faarupsommerland.dk/planlaeg/mad-drikke/",
+      "note": "Twelve current in-park named food venues and one named shop were created. Hotel/resort, service and generic/unresolved amenity references are explicitly accounted for in amenitySchemaGaps and amenityBacklog."
+    },
+    {
+      "lane": "Commons images",
+      "result": "reviewRequired",
+      "evidence": "https://commons.wikimedia.org/wiki/Category:F%C3%A5rup_Sommerland",
+      "note": "Eligible JPEG candidates were identified and proposed below; image, license and asset files are shared/outside scope."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "farup-sommerland-4d-biografen",
+      "name": "4D-biografen",
+      "file": "src/content/attractions/farup-sommerland-4d-biografen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/4d-biografen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-alen",
+      "name": "Ålen",
+      "file": "src/content/attractions/farup-sommerland-alen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/alen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-boelgebassinet",
+      "name": "Bølgebassinet",
+      "file": "src/content/attractions/farup-sommerland-boelgebassinet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/boelgebassinet/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-cykelbaade",
+      "name": "Cykelbåde",
+      "file": "src/content/attractions/farup-sommerland-cykelbaade.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/cykelbaade/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-den-store-legeplads",
+      "name": "Den store legeplads",
+      "file": "src/content/attractions/farup-sommerland-den-store-legeplads.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/den-store-legeplads/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-edderkoppen",
+      "name": "Edderkoppen",
+      "file": "src/content/attractions/farup-sommerland-edderkoppen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/edderkoppen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-egerntaarnet",
+      "name": "Egerntårnet",
+      "file": "src/content/attractions/farup-sommerland-egerntaarnet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/egerntaarnet/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-faarup-baadene",
+      "name": "Fårupbådene",
+      "file": "src/content/attractions/farup-sommerland-faarup-baadene.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/faarup-baadene/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-faarup-rafting",
+      "name": "Fårup Rafting",
+      "file": "src/content/attractions/farup-sommerland-faarup-rafting.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/faarup-rafting/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-faerdselsskolen",
+      "name": "Færdselsskolen",
+      "file": "src/content/attractions/farup-sommerland-faerdselsskolen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/faerdselsskolen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-falken",
+      "name": "Falken",
+      "file": "src/content/attractions/farup-sommerland-falken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "conflicting",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/falken/"],
+      "candidatesConsidered": [
+        "A wooden coaster; manufacturer claim requires reconciliation because reliable discovery sources differ."
+      ],
+      "residualUncertainty": "No manufacturer/model proposal is safe until a primary construction source is found."
+    },
+    {
+      "id": "farup-sommerland-flagermusen",
+      "name": "Flagermusen",
+      "file": "src/content/attractions/farup-sommerland-flagermusen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/flagermusen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-flodraketten",
+      "name": "Flodraketten",
+      "file": "src/content/attractions/farup-sommerland-flodraketten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/flodraketten/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-foenix",
+      "name": "Fønix",
+      "file": "src/content/attractions/farup-sommerland-foenix.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "exactVariant",
+      "evidence": ["https://www.vekoma.com/references/wildcat-looping-coaster"],
+      "candidatesConsidered": ["Vekoma Wildcat Looping Coaster"],
+      "proposedManufacturerId": "vekoma",
+      "proposedRideModelId": "vekoma-wildcat-looping-coaster",
+      "residualUncertainty": "The named Vekoma product family/variant is supported, but no corresponding repository ride-model record exists; shared-model worker must create or reconcile it."
+    },
+    {
+      "id": "farup-sommerland-games",
+      "name": "Games",
+      "file": "src/content/attractions/farup-sommerland-games.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/games/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-golf-oen",
+      "name": "Golf øen",
+      "file": "src/content/attractions/farup-sommerland-golf-oen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/golf-oen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-gravemaskiner",
+      "name": "Gravemaskiner",
+      "file": "src/content/attractions/farup-sommerland-gravemaskiner.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/gravemaskiner/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-guldgraveriet",
+      "name": "Guldgraveriet",
+      "file": "src/content/attractions/farup-sommerland-guldgraveriet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/guldgraveriet/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-havtasken",
+      "name": "Havtasken",
+      "file": "src/content/attractions/farup-sommerland-havtasken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/havtasken/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-heste",
+      "name": "Heste",
+      "file": "src/content/attractions/farup-sommerland-heste.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/heste/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-hoppepuder",
+      "name": "Hoppepuder",
+      "file": "src/content/attractions/farup-sommerland-hoppepuder.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/hoppepuder/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-hvirvelvinden",
+      "name": "Hvirvelvinden",
+      "file": "src/content/attractions/farup-sommerland-hvirvelvinden.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/hvirvelvinden/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-kanoer",
+      "name": "Kanoer",
+      "file": "src/content/attractions/farup-sommerland-kanoer.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/kanoer/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-lynet",
+      "name": "Lynet",
+      "file": "src/content/attractions/farup-sommerland-lynet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "custom",
+      "evidence": [
+        "https://www.gerstlauer-rides.de/en/company/history",
+        "https://www.gerstlauer-rides.de/en/company/awards"
+      ],
+      "candidatesConsidered": ["Gerstlauer Launch Coaster"],
+      "proposedManufacturerId": "gerstlauer-amusement-rides",
+      "proposedRideModelId": "gerstlauer-launch-coaster",
+      "customConfiguration": true,
+      "residualUncertainty": "Primary manufacturer material confirms family and park, but does not name a standardized 540-metre child; use the family as a custom installation unless a validated child is added."
+    },
+    {
+      "id": "farup-sommerland-mine-expressen",
+      "name": "Mine-Expressen",
+      "file": "src/content/attractions/farup-sommerland-mine-expressen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/mine-expressen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-mini-faerdselsskolen",
+      "name": "Mini Færdselsskolen",
+      "file": "src/content/attractions/farup-sommerland-mini-faerdselsskolen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/mini-faerdselsskolen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-mini-wild-river",
+      "name": "Mini Wild River",
+      "file": "src/content/attractions/farup-sommerland-mini-wild-river.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/mini-wild-river/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-motorboellen",
+      "name": "Motorbøllen",
+      "file": "src/content/attractions/farup-sommerland-motorboellen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/motorboellen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-noeddesvinget",
+      "name": "Nøddesvinget",
+      "file": "src/content/attractions/farup-sommerland-noeddesvinget.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/noeddesvinget/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-orkanen",
+      "name": "Orkanen",
+      "file": "src/content/attractions/farup-sommerland-orkanen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "exactVariant",
+      "evidence": ["https://www.vekoma.com/references/suspended-family-coaster-450-1"],
+      "candidatesConsidered": ["Vekoma Suspended Family Coaster 450"],
+      "proposedManufacturerId": "vekoma",
+      "proposedRideModelId": "vekoma-suspended-family-coaster-450",
+      "residualUncertainty": "Exact variant is manufacturer-confirmed, but the shared ride-model record is absent."
+    },
+    {
+      "id": "farup-sommerland-pindsvinet",
+      "name": "Pindsvinet",
+      "file": "src/content/attractions/farup-sommerland-pindsvinet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/pindsvinet/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-racing-team",
+      "name": "Racing team",
+      "file": "src/content/attractions/farup-sommerland-racing-team.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/racing-team/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-raevens-hule",
+      "name": "Rævens Hule",
+      "file": "src/content/attractions/farup-sommerland-raevens-hule.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/raevens-hule/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-regnskoven",
+      "name": "Regnskoven",
+      "file": "src/content/attractions/farup-sommerland-regnskoven.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/regnskoven/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-robaade",
+      "name": "Robåde",
+      "file": "src/content/attractions/farup-sommerland-robaade.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/robaade/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-rundrejsen",
+      "name": "Rundrejsen",
+      "file": "src/content/attractions/farup-sommerland-rundrejsen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/rundrejsen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "q131466702",
+      "name": "Saven",
+      "file": "src/content/attractions/saven-q131466702.json",
+      "identityState": "confirmed-match",
+      "sourceState": "confirmed-repository-and-current-official",
+      "classification": "custom",
+      "evidence": [
+        "https://www.vekoma.com/news/congratulations-to-farup-sommerland-with-the-opening-of-saven",
+        "https://www.vekoma.com/references/family-boomerang-spirit-2"
+      ],
+      "candidatesConsidered": ["Vekoma Family Boomerang Spirit"],
+      "proposedManufacturerId": "vekoma",
+      "proposedRideModelId": "vekoma-family-boomerang",
+      "customConfiguration": true,
+      "residualUncertainty": "Manufacturer calls the installation custom designed; a parent family model needs shared-model work before a repository reference is applied."
+    },
+    {
+      "id": "farup-sommerland-skattejagten",
+      "name": "Skattejagten",
+      "file": "src/content/attractions/farup-sommerland-skattejagten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/skattejagten/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-skovsuset",
+      "name": "Skovsuset",
+      "file": "src/content/attractions/farup-sommerland-skovsuset.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/skovsuset/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-skovturen",
+      "name": "Skovturen",
+      "file": "src/content/attractions/farup-sommerland-skovturen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/skovturen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-snurretraeet",
+      "name": "Snurretræet",
+      "file": "src/content/attractions/farup-sommerland-snurretraeet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/snurretraeet/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-stormfloden",
+      "name": "Stormfloden",
+      "file": "src/content/attractions/farup-sommerland-stormfloden.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/stormfloden/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-surf-hill",
+      "name": "Surf Hill",
+      "file": "src/content/attractions/farup-sommerland-surf-hill.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/surf-hill/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-tangloppen",
+      "name": "Tangloppen",
+      "file": "src/content/attractions/farup-sommerland-tangloppen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/tangloppen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-toenderne",
+      "name": "Tønderne",
+      "file": "src/content/attractions/farup-sommerland-toenderne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/toenderne/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-toget",
+      "name": "Toget",
+      "file": "src/content/attractions/farup-sommerland-toget.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/toget/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-traestammerne",
+      "name": "Træstammerne",
+      "file": "src/content/attractions/farup-sommerland-traestammerne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/traestammerne/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-trampoliner",
+      "name": "Trampoliner",
+      "file": "src/content/attractions/farup-sommerland-trampoliner.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/trampoliner/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-vandkanonen",
+      "name": "Vandkanonen",
+      "file": "src/content/attractions/farup-sommerland-vandkanonen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/vandkanonen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-vandslangen",
+      "name": "Vandslangen",
+      "file": "src/content/attractions/farup-sommerland-vandslangen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/vandslangen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-vingesus",
+      "name": "Vingesus",
+      "file": "src/content/attractions/farup-sommerland-vingesus.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/vingesus/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-vulkanen",
+      "name": "Vulkanen",
+      "file": "src/content/attractions/farup-sommerland-vulkanen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/vulkanen/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    },
+    {
+      "id": "farup-sommerland-wild-river",
+      "name": "Wild River",
+      "file": "src/content/attractions/farup-sommerland-wild-river.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "evidence": ["https://www.faarupsommerland.dk/forlystelser/wild-river/"],
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ]
+    }
+  ],
+  "repositoryOnlyAttractions": [],
+  "historicalInventoryRows": [
+    {
+      "name": "1975 opening programme: rowboats, trampolines and horses",
+      "state": "confirmed-current-survivors",
+      "evidence": "https://www.faarupsommerland.dk/om-os/historien-om-faarup/",
+      "mappedTo": [
+        "farup-sommerland-robaade",
+        "farup-sommerland-trampoliner",
+        "farup-sommerland-heste"
+      ]
+    },
+    {
+      "name": "Former/removed named attractions",
+      "state": "notFound",
+      "evidence": "https://www.faarupsommerland.dk/om-os/historien-om-faarup/",
+      "note": "No reliable complete historical list was located in the eligible sources searched; no removal was inferred from absence from the current list."
+    }
+  ],
+  "classificationSummary": {
+    "exactVariant": 2,
+    "modelFamily": 0,
+    "custom": 2,
+    "conflicting": 1,
+    "unresolved": 48
+  },
+  "organizationAndRideModelProposals": [
+    {
+      "entity": "Fårup Sommerland A/S",
+      "relationship": "current legal operator/direct owner candidate",
+      "candidateOrganizationId": "farup-sommerland-as",
+      "evidence": "https://www.faarupsommerland.dk/om-os/kontakt/",
+      "decision": "reviewRequired",
+      "note": "CVR 37984515 is official but a complete organization record and ultimate-owner evidence need the shared-organization worker."
+    },
+    {
+      "entity": "Fønix",
+      "relationship": "manufacturer/model",
+      "candidateOrganizationId": "vekoma",
+      "candidateRideModelId": "vekoma-wildcat-looping-coaster",
+      "evidence": "https://www.vekoma.com/references/wildcat-looping-coaster",
+      "decision": "reviewRequired"
+    },
+    {
+      "entity": "Orkanen",
+      "relationship": "manufacturer/model",
+      "candidateOrganizationId": "vekoma",
+      "candidateRideModelId": "vekoma-suspended-family-coaster-450",
+      "evidence": "https://www.vekoma.com/references/suspended-family-coaster-450-1",
+      "decision": "reviewRequired"
+    },
+    {
+      "entity": "Saven",
+      "relationship": "manufacturer/model",
+      "candidateOrganizationId": "vekoma",
+      "candidateRideModelId": "vekoma-family-boomerang",
+      "customConfiguration": true,
+      "evidence": "https://www.vekoma.com/news/congratulations-to-farup-sommerland-with-the-opening-of-saven",
+      "decision": "reviewRequired"
+    },
+    {
+      "entity": "Lynet",
+      "relationship": "manufacturer/model",
+      "candidateOrganizationId": "gerstlauer-amusement-rides",
+      "candidateRideModelId": "gerstlauer-launch-coaster",
+      "customConfiguration": true,
+      "evidence": "https://www.gerstlauer-rides.de/en/company/history",
+      "decision": "reviewRequired"
+    }
+  ],
+  "commonsCandidates": [
+    {
+      "subject": "Fårup Sommerland",
+      "decision": "propose-only",
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:F%C3%A5rup_Sommerland.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/F%C3%A5rup_Sommerland.jpg",
+      "creator": "Peter Fiskerstrand",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "mimeType": "image/jpeg",
+      "width": 4032,
+      "height": 1960,
+      "byteSize": 3288429,
+      "sha1": "c9ea275fc9742ac97a5494d6afd7fa07920dbf5e",
+      "subjectFit": "Park-wide exterior/overview; likely additional, not a replacement primary image.",
+      "note": "API query returned a named creator and license; re-query SHA-1 and MIME immediately before any import."
+    },
+    {
+      "subject": "Vingesus",
+      "decision": "propose-only",
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:F%C3%A5rup_Sommerland_-_Vingesus.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/F%C3%A5rup_Sommerland_-_Vingesus.jpg",
+      "creator": "Kigsz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "mimeType": "image/jpeg",
+      "width": 4000,
+      "height": 3000,
+      "byteSize": 2973330,
+      "sha1": "0b52590d82b33515ccbcbc8bb22755df9b8d8954",
+      "subjectFit": "Unambiguous Vingesus image; candidate additional/primary for its attraction.",
+      "note": "Re-query SHA-1 and MIME immediately before any import."
+    },
+    {
+      "subject": "Egerntårnet",
+      "decision": "propose-only",
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:F%C3%A5rup_Sommerland_-_Egernt%C3%A5rnet.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/F%C3%A5rup_Sommerland_-_Egernt%C3%A5rnet.jpg",
+      "creator": "Kigsz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "mimeType": "image/jpeg",
+      "width": 2408,
+      "height": 3650,
+      "byteSize": 2902304,
+      "sha1": "0eb1be9762b54ae407357b9253b3feb0069c08ba",
+      "subjectFit": "Unambiguous Egerntårnet image; candidate additional/primary.",
+      "note": "Re-query SHA-1 and MIME immediately before any import."
+    }
+  ],
+  "notFound": [
+    {
+      "subject": "IANA timezone",
+      "sourcesChecked": [
+        "https://www.wikidata.org/wiki/Q125316",
+        "https://www.faarupsommerland.dk/om-os/kontakt/"
+      ]
+    },
+    {
+      "subject": "Complete historical named-attraction inventory",
+      "sourcesChecked": [
+        "https://www.faarupsommerland.dk/om-os/historien-om-faarup/",
+        "https://www.faarupsommerland.dk/forlystelser/"
+      ]
+    },
+    {
+      "subject": "Current exact manufacturer/model evidence for 48 official attractions",
+      "sourcesChecked": [
+        "https://www.faarupsommerland.dk/forlystelser/",
+        "Each individual official attraction page linked from that list"
+      ]
+    }
+  ],
+  "amenityCounts": {
+    "officialNamedFoodConcepts": 15,
+    "inParkRestaurantRecordsCreated": 12,
+    "officialNamedShops": 1,
+    "shopRecordsCreated": 1,
+    "duplicateFoodNames": 0,
+    "duplicateShopNames": 0,
+    "temporaryOrPopUpVenuesIncluded": 0,
+    "genericOrUnnamedAmenityCategories": 2,
+    "namedHotelFoodConceptsExcludedForSchemaParent": 1,
+    "namedServiceOrFacilityConceptsExcluded": 2
+  },
+  "amenityLedger": [
+    {
+      "names": "Brogaardens Is; Restaurant Loen; Gårdhaven; Spisekammeret; Fyrtårnet; Fårup Grill; Hotdog Hytten",
+      "classification": "seven current top-level in-park food venues created, including the Spisekammeret food hall",
+      "evidence": "https://www.faarupsommerland.dk/planlaeg/mad-drikke/"
+    },
+    {
+      "names": "Bazaren; Burgerbar; Spisepinden; Skovens Pasta - Øko; Madhjørnet",
+      "classification": "five current Spisekammeret food-hall subvenues created",
+      "evidence": "https://www.faarupsommerland.dk/planlaeg/mad-drikke/spisekammeret/",
+      "note": "The app calls Burgerbar 'Burgeren' and Skovens Pasta - Øko 'Skovens Pasta'; these are treated as the same five official detailed-page venues, not duplicate records."
+    },
+    {
+      "names": "Souvenirbutikken ved indgangen",
+      "classification": "current named shop created",
+      "evidence": "https://www.faarupsommerland.dk/media/xpupyvjo/ean2024.pdf"
+    }
+  ],
+  "amenitySchemaGaps": [
+    {
+      "name": "Hotel Fårup",
+      "classification": "named hotel and hotel dining",
+      "evidence": "https://www.faarupsommerland.dk/planlaeg/mad-drikke/hotel-faarup/",
+      "note": "The live restaurant schema requires parkId or an existing districtId and has no hotel/resort relationship. The hotel was not incorrectly represented as a park restaurant."
+    },
+    {
+      "name": "Coca-Cola Freestyle",
+      "classification": "named refill service",
+      "evidence": "https://www.faarupsommerland.dk/planlaeg/mad-drikke/coca-cola-freestyle/",
+      "note": "A drink-refill service, not a distinct restaurant or shop entity."
+    },
+    {
+      "name": "Napoleon Grillområde",
+      "classification": "named self-catering/grill facility",
+      "evidence": "https://www.faarupsommerland.dk/planlaeg/mad-drikke/napoleon-grillomraade/",
+      "note": "A guest grill area for brought food, not a food venue."
+    },
+    {
+      "name": "Iskiosken ved indgangen; generic butikker",
+      "classification": "descriptive/no-name amenity categories",
+      "evidence": "https://www.faarupsommerland.dk/media/xpupyvjo/ean2024.pdf",
+      "note": "The official current billing form identifies the generic entrance ice kiosk and refers generally to stores, but supplies no distinct names beyond Souvenirbutikken ved indgangen."
+    },
+    {
+      "name": "Skovbrynet camping, glamping, treehouses and estate/hotel relationships",
+      "classification": "named/claimed accommodation and resort relationships",
+      "evidence": "https://www.faarupsommerland.dk/billetter-og-priser/gavekort/",
+      "note": "The live collections do not provide a hotel/camping/accommodation relationship model for this park audit; no forced amenity records were added."
+    }
+  ],
+  "amenityBacklog": {
+    "status": "reviewRequired",
+    "resolved": "Current individually named in-park food venues and the current explicitly named shop have complete non-draft records.",
+    "remaining": [
+      "Create/reconcile hotel, camping, glamping and treehouse entity/relationship support before modelling Hotel Fårup and Skovbrynet accommodations.",
+      "Add only if a current official map/app or directory supplies stable distinct names for generic shops or the entrance ice kiosk.",
+      "Represent distributed refill, self-catering, table booking and mobile-order services only when a suitable service schema exists."
+    ]
+  },
+  "reviewRequired": [
+    {
+      "subject": "Park area",
+      "current": "No stored value",
+      "candidates": [
+        "more than 90 ha (Danish official history)",
+        "110 ha (English official history)"
+      ],
+      "evidence": [
+        "https://www.faarupsommerland.dk/om-os/historien-om-faarup/",
+        "https://www.faarupsommerland.dk/en/about-us/the-history/"
+      ],
+      "recommendation": "Resolve scope definition with the operator; do not apply either aggregate estate figure as a park-area value."
+    },
+    {
+      "subject": "Organizations",
+      "current": "No ownership or operation references",
+      "candidate": "Fårup Sommerland A/S / CVR 37984515",
+      "evidence": ["https://www.faarupsommerland.dk/om-os/kontakt/"],
+      "recommendation": "Shared-organization worker should create/verify the entity and research ultimate ownership before relating it."
+    },
+    {
+      "subject": "Ride model references",
+      "current": "All 53 attraction records deliberately retain rideModel: unknown",
+      "candidate": "Five evidence-supported proposals and 48 unresolved classifications documented in this fragment",
+      "evidence": [
+        "https://www.faarupsommerland.dk/forlystelser/",
+        "https://www.vekoma.com/references/wildcat-looping-coaster",
+        "https://www.vekoma.com/references/suspended-family-coaster-450-1",
+        "https://www.vekoma.com/news/congratulations-to-farup-sommerland-with-the-opening-of-saven",
+        "https://www.gerstlauer-rides.de/en/company/history"
+      ],
+      "recommendation": "Shared ride-model/manufacturer worker should reconcile models before any reference is applied."
+    }
+  ]
+}

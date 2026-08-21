@@ -1,0 +1,143 @@
+{
+  "parkId": "karolinelund-tivoliland",
+  "assignment": "Historical source-only candidate: Karolinelund/Tivoliland. No shared records touched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "identityDecision": {
+    "result": "applied",
+    "evidence": "https://lex.dk/Tivoliland",
+    "note": "One fixed Aalborg amusement-park identity: Karolinelund at opening in 1947, renamed Tivoliland in 1972. The present public park is not a separate historical park entity."
+  },
+  "sourcesChecked": [
+    "https://lex.dk/Tivoliland",
+    "https://www.aalborg.dk/mit-liv/fritid-og-oplevelser/ud-i-naturen/parker-og-groenne-omraader/?term=Tivoli",
+    "https://arkiv.dk/vis/3118939",
+    "https://rcdb.com/1048.htm",
+    "https://commons.wikimedia.org/wiki/Category:Karolinelund"
+  ],
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate/historical names",
+      "result": "applied",
+      "note": "Karolinelund and Tivoliland reconciled.",
+      "evidence": "https://lex.dk/Tivoliland"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "note": "Final season 2010; defunct amusement-park operation.",
+      "evidence": "https://lex.dk/Tivoliland"
+    },
+    {
+      "lane": "full address",
+      "result": "reviewRequired",
+      "note": "Aalborg is supported; retained strong sources did not establish a historical street address.",
+      "evidence": "https://lex.dk/Tivoliland"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "coordinates",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "official website",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "opening and rebrand history",
+      "result": "applied",
+      "note": "No retained eligible source established this lane.",
+      "evidence": "https://lex.dk/Tivoliland"
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "note": "1947 permission names Carl Bro and Volmer Lind; later ownership needs shared-entity evidence.",
+      "evidence": "https://www.aalborg.dk/mit-liv/fritid-og-oplevelser/ud-i-naturen/parker-og-groenne-omraader/?term=Tivoli"
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "annual attendance",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "current/historical attraction inventory",
+      "result": "reviewRequired",
+      "note": "Archive proves extensive rides/eateries/shows records but not a complete dated inventory.",
+      "evidence": "https://arkiv.dk/vis/3118939"
+    },
+    {
+      "lane": "historical food, shops and accommodation",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "historical/removed/planned inventory",
+      "result": "applied",
+      "note": "Boomerang is the only unambiguously named attraction applied.",
+      "evidence": "https://rcdb.com/1048.htm"
+    },
+    {
+      "lane": "ride-model and manufacturer classification",
+      "result": "reviewRequired",
+      "note": "Reported Vekoma Boomerang model retained as proposal only; record uses unknown.",
+      "evidence": "https://rcdb.com/1048.htm"
+    },
+    {
+      "lane": "images and Commons",
+      "result": "reviewRequired",
+      "note": "Dedicated category and Boomerang file found; assets/licenses unchanged.",
+      "evidence": "https://commons.wikimedia.org/wiki/Category:Karolinelund"
+    },
+    {
+      "lane": "duplicate/identity check",
+      "result": "applied",
+      "note": "Repository search found no existing amusement-park entity; public-park Wikidata Q1142163 deliberately not attached."
+    }
+  ],
+  "historicalAttractions": [
+    {
+      "id": "karolinelund-tivoliland-boomerang",
+      "name": "Boomerang",
+      "file": "src/content/attractions/karolinelund-tivoliland-boomerang.json",
+      "identityState": "confirmed-match",
+      "classification": "unresolved",
+      "evidence": "https://rcdb.com/1048.htm"
+    }
+  ],
+  "inventoryLimitations": [
+    "Archive-only tenant names Las Vegas, Karolinelunden, Esmeralda and Skipper Clement are not established ride identities.",
+    "Archive references to Disco ride, minitog, Flyvende tæppe, 1001 nat, Cinema 180, small railways and boats lack stable individual identity/date evidence.",
+    "Kålormen and Looping appear only in enthusiast sources and were not applied."
+  ],
+  "sharedEntityProposals": [
+    {
+      "kind": "rideModel",
+      "result": "reviewRequired",
+      "name": "Vekoma Boomerang",
+      "evidence": "https://rcdb.com/1048.htm",
+      "note": "Exact model-family candidate; no shared model/manufacturer record created."
+    }
+  ]
+}

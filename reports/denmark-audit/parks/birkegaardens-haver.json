@@ -1,0 +1,133 @@
+{
+  "parkId": "birkegaardens-haver",
+  "parkName": "Birkegårdens Haver",
+  "auditDate": "2026-08-21",
+  "status": "applied",
+  "candidateScopeDecision": "Current in-scope seasonal family garden and activity park supported by the official 2026 visitor site.",
+  "sources": {
+    "officialSite": "https://birkegaardens-haver.dk/",
+    "officialMap": "https://birkegaardens-haver.dk/wp-content/uploads/2025/05/Kort_over_BH.pdf",
+    "officialPlaygrounds": "https://birkegaardens-haver.dk/boern/legepladser/",
+    "officialActivities": "https://birkegaardens-haver.dk/boern/aktiviteter/",
+    "officialAnimals": "https://birkegaardens-haver.dk/boern/dyrene/",
+    "officialCafe": "https://birkegaardens-haver.dk/cafe-klokkeblomst/",
+    "officialShop": "https://birkegaardens-haver.dk/butik/",
+    "officialShelters": "https://birkegaardens-haver.dk/praktisk-information/shelters/",
+    "corroboratingTourism": "https://www.visitdenmark.dk/danmark/explore/birkegaardens-haver-sjaellands-hyggeligste-familiepark-gdk618183"
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity/status/website",
+      "result": "alreadyComplete",
+      "evidence": "https://birkegaardens-haver.dk/"
+    },
+    {
+      "lane": "address/geo/history/ownership",
+      "result": "notFound",
+      "evidence": "https://birkegaardens-haver.dk/",
+      "note": "Outside this inventory closure; no value was inferred."
+    },
+    {
+      "lane": "official current inventory",
+      "result": "applied",
+      "evidence": "https://birkegaardens-haver.dk/wp-content/uploads/2025/05/Kort_over_BH.pdf"
+    },
+    {
+      "lane": "corroborating inventory",
+      "result": "applied",
+      "evidence": "https://www.visitdenmark.dk/danmark/explore/birkegaardens-haver-sjaellands-hyggeligste-familiepark-gdk618183"
+    },
+    {
+      "lane": "Commons",
+      "result": "notApplicable",
+      "note": "Shared images/licenses are out of scope; existing primary image b9e2c483-adf3-4eb0-b58a-6b9944639dcb was untouched."
+    }
+  ],
+  "inventoryReconciliation": {
+    "method": "The official 2026 visitor pages establish current operation. The official map is the named-site ledger; direct category pages reconcile gardens, playgrounds, animal areas, recurring activities, café and shop. VisitDenmark corroborates the family-park inventory.",
+    "officialAccountedAttractionCount": 23,
+    "repositoryBefore": 0,
+    "created": 23,
+    "matchedExisting": 0,
+    "categoryCounts": {
+      "namedGardens": 5,
+      "namedGardenFeatures": 7,
+      "namedPlaygroundEntities": 6,
+      "namedAnimalAreas": 2,
+      "minigolf": 1,
+      "recurringChildActivities": 2
+    },
+    "createdAttractionIds": [
+      "birkegaardens-haver-dansk-engelske-have",
+      "birkegaardens-haver-japanske-have",
+      "birkegaardens-haver-praeriehaven",
+      "birkegaardens-haver-klosterhaven",
+      "birkegaardens-haver-permahaven",
+      "birkegaardens-haver-sandhaven",
+      "birkegaardens-haver-meditationshaven",
+      "birkegaardens-haver-vandrehaven",
+      "birkegaardens-haver-stenhaven",
+      "birkegaardens-haver-murhaven",
+      "birkegaardens-haver-blomsterur",
+      "birkegaardens-haver-egeskov-med-skovso",
+      "birkegaardens-haver-dyrefolden",
+      "birkegaardens-haver-marsvin-omraade",
+      "birkegaardens-haver-naturlegepladsen",
+      "birkegaardens-haver-tarzanbanen",
+      "birkegaardens-haver-bornegaarden",
+      "birkegaardens-haver-lille-legeland-i-tumlegaarden",
+      "birkegaardens-haver-gaardlegepladsen",
+      "birkegaardens-haver-pedal-gokartbanen",
+      "birkegaardens-haver-minigolf",
+      "birkegaardens-haver-aeselridning",
+      "birkegaardens-haver-fiskefodring"
+    ],
+    "restaurants": { "officialNamed": 1, "created": ["birkegaardens-haver-cafe-klokkeblomst"] },
+    "shops": { "officialNamed": 1, "created": ["birkegaardens-haver-butik"] }
+  },
+  "rideClassificationLedger": {
+    "notApplicable": "All 23 created records are named gardens, animal areas, recurring guest activities, or non-mechanical play/sport facilities; no manufacturer/model relation applies.",
+    "unresolved": []
+  },
+  "exclusionsAndSchemaGaps": [
+    {
+      "category": "event-only/date-limited activities",
+      "result": "notCreated",
+      "items": [
+        "ATV-kørsel on selected Børnedage",
+        "Halloween spøgelseslabyrint",
+        "Juleladen programming"
+      ],
+      "evidence": "https://birkegaardens-haver.dk/boern/aktiviteter/",
+      "reason": "Event/date programming, not standing current park entities."
+    },
+    {
+      "category": "individual animals",
+      "result": "notCreated",
+      "evidence": "https://birkegaardens-haver.dk/boern/dyrene/",
+      "reason": "Individual animals, breeds and fish/bird species are not attraction entities; Dyrefolden and Marsvin-område are the guest-facing areas."
+    },
+    {
+      "category": "map infrastructure",
+      "result": "notCreated",
+      "items": [
+        "entry/payment",
+        "parking",
+        "toilets",
+        "entrances",
+        "picnic/grill areas",
+        "private farmhouse/buildings"
+      ],
+      "evidence": "https://birkegaardens-haver.dk/wp-content/uploads/2025/05/Kort_over_BH.pdf",
+      "reason": "Not individually named guest attractions, restaurants or shops."
+    },
+    {
+      "category": "accommodation",
+      "result": "schemaGap",
+      "items": ["Familieshelter", "Lille shelter"],
+      "evidence": "https://birkegaardens-haver.dk/praktisk-information/shelters/",
+      "reason": "Park rental shelters cannot be represented without a destination accommodation relationship/schema change, which is out of scope."
+    }
+  ],
+  "limitation": "The accessible official map PDF is dated 2025, while the official site publishes 2026 opening information and retains the same named garden, café, shop and children’s offerings. No later downloadable map was found; current direct pages controlled names where they differ."
+}

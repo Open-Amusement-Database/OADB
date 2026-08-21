@@ -1,0 +1,251 @@
+{
+  "parkId": "golf-fun-park-marielyst",
+  "assignment": "OSM source-only candidate verified in scope as a current public family golf/activity park.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 25,
+    "officialListUrl": "https://golffunpark.dk/",
+    "corroboratingOfficialSourceUrl": "https://www.golffunpark.dk/events",
+    "reconciliation": "The official homepage/menu names 25 current guest activities and play features, including three individually named escape rooms and ten features for younger guests. All have non-draft attraction records. El-bil is conservatively unknown; all other listed activities are non-mechanical."
+  },
+  "completenessLanes": [
+    {
+      "lane": "scope and identity",
+      "result": "applied",
+      "evidence": "https://golffunpark.dk/"
+    },
+    {
+      "lane": "OSM identity and duplicate check",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/way/353784583",
+      "note": "No same-name park record exists in the repository."
+    },
+    {
+      "lane": "status and official website",
+      "result": "applied",
+      "evidence": "https://golffunpark.dk/"
+    },
+    {
+      "lane": "address and coordinates",
+      "result": "applied",
+      "evidence": "https://golffunpark.dk/"
+    },
+    {
+      "lane": "opening/history",
+      "result": "notFound",
+      "evidence": "No retained official source states an opening date."
+    },
+    {
+      "lane": "operator/owner",
+      "result": "reviewRequired",
+      "evidence": "https://golffunpark.dk/",
+      "note": "The official footer supplies CVR 34296642 but shared organization work is out of scope."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://golffunpark.dk/"
+    },
+    {
+      "lane": "restaurants and shops",
+      "result": "applied",
+      "evidence": "https://golffunpark.dk/",
+      "note": "The homepage identifies Kiosken; no separate named shop is listed."
+    },
+    {
+      "lane": "ride-model classification",
+      "result": "applied",
+      "note": "El-bil remains unknown; all other named activities are non-mechanical and notApplicable."
+    },
+    {
+      "lane": "images/Commons",
+      "result": "notApplicable",
+      "note": "Image research was outside this bounded source-only assignment."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "golf-fun-park-marielyst-escape-rooms",
+      "name": "Escape rooms",
+      "file": "src/content/attractions/golf-fun-park-marielyst-escape-rooms.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/escape-rooms"
+    },
+    {
+      "id": "golf-fun-park-marielyst-aandernes-hus",
+      "name": "Åndernes hus",
+      "file": "src/content/attractions/golf-fun-park-marielyst-aandernes-hus.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/kopi-af-åndernes-hus"
+    },
+    {
+      "id": "golf-fun-park-marielyst-millioner",
+      "name": "Millioner",
+      "file": "src/content/attractions/golf-fun-park-marielyst-millioner.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/kopi-af-escape-rooms"
+    },
+    {
+      "id": "golf-fun-park-marielyst-da-vinci",
+      "name": "Da Vinci",
+      "file": "src/content/attractions/golf-fun-park-marielyst-da-vinci.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/kopi-af-da-vinci"
+    },
+    {
+      "id": "golf-fun-park-marielyst-adventure-minigolf",
+      "name": "Adventure minigolf",
+      "file": "src/content/attractions/golf-fun-park-marielyst-adventure-minigolf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/adventure-minigolf"
+    },
+    {
+      "id": "golf-fun-park-marielyst-kaepheste",
+      "name": "Kæpheste",
+      "file": "src/content/attractions/golf-fun-park-marielyst-kaepheste.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/k%C3%A6pheste"
+    },
+    {
+      "id": "golf-fun-park-marielyst-pickleball",
+      "name": "Pickleball",
+      "file": "src/content/attractions/golf-fun-park-marielyst-pickleball.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/pickleball"
+    },
+    {
+      "id": "golf-fun-park-marielyst-park-golf",
+      "name": "Park golf",
+      "file": "src/content/attractions/golf-fun-park-marielyst-park-golf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/park-golf"
+    },
+    {
+      "id": "golf-fun-park-marielyst-padel-tennis",
+      "name": "Padel tennis",
+      "file": "src/content/attractions/golf-fun-park-marielyst-padel-tennis.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/padel-tennis"
+    },
+    {
+      "id": "golf-fun-park-marielyst-haandboldgolf",
+      "name": "Håndboldgolf",
+      "file": "src/content/attractions/golf-fun-park-marielyst-haandboldgolf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/h%C3%A5ndboldgolf"
+    },
+    {
+      "id": "golf-fun-park-marielyst-fodboldgolf",
+      "name": "Fodboldgolf",
+      "file": "src/content/attractions/golf-fun-park-marielyst-fodboldgolf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/fodboldgolf"
+    },
+    {
+      "id": "golf-fun-park-marielyst-frisbeegolf",
+      "name": "Frisbeegolf",
+      "file": "src/content/attractions/golf-fun-park-marielyst-frisbeegolf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/frisbeegolf"
+    },
+    {
+      "id": "golf-fun-park-marielyst-fodboldpool",
+      "name": "Fodboldpool",
+      "file": "src/content/attractions/golf-fun-park-marielyst-fodboldpool.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/fodboldpool"
+    },
+    {
+      "id": "golf-fun-park-marielyst-water-balls",
+      "name": "Water balls",
+      "file": "src/content/attractions/golf-fun-park-marielyst-water-balls.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/kopi-af-fodboldpool"
+    },
+    {
+      "id": "golf-fun-park-marielyst-bumper-balls",
+      "name": "Bumper balls",
+      "file": "src/content/attractions/golf-fun-park-marielyst-bumper-balls.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/bumper-balls"
+    },
+    {
+      "id": "golf-fun-park-marielyst-for-de-smaa",
+      "name": "For de små",
+      "file": "src/content/attractions/golf-fun-park-marielyst-for-de-smaa.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/for-de-sm%C3%A5"
+    },
+    {
+      "id": "golf-fun-park-marielyst-el-bil",
+      "name": "El-bil",
+      "file": "src/content/attractions/golf-fun-park-marielyst-el-bil.json",
+      "classification": "unknown",
+      "evidence": "https://www.golffunpark.dk/"
+    },
+    {
+      "id": "golf-fun-park-marielyst-legeplads",
+      "name": "Legeplads",
+      "file": "src/content/attractions/golf-fun-park-marielyst-legeplads.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/"
+    },
+    {
+      "id": "golf-fun-park-marielyst-trampolinen",
+      "name": "Trampolinen",
+      "file": "src/content/attractions/golf-fun-park-marielyst-trampolinen.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/"
+    },
+    {
+      "id": "golf-fun-park-marielyst-hoppepuden",
+      "name": "Hoppepuden",
+      "file": "src/content/attractions/golf-fun-park-marielyst-hoppepuden.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/"
+    },
+    {
+      "id": "golf-fun-park-marielyst-westernbyen",
+      "name": "Westernbyen",
+      "file": "src/content/attractions/golf-fun-park-marielyst-westernbyen.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/"
+    },
+    {
+      "id": "golf-fun-park-marielyst-guldgravning",
+      "name": "Guldgravning",
+      "file": "src/content/attractions/golf-fun-park-marielyst-guldgravning.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/"
+    },
+    {
+      "id": "golf-fun-park-marielyst-vandlegeplads",
+      "name": "Vandlegeplads",
+      "file": "src/content/attractions/golf-fun-park-marielyst-vandlegeplads.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/"
+    },
+    {
+      "id": "golf-fun-park-marielyst-aktivitetshuset",
+      "name": "Aktivitetshuset",
+      "file": "src/content/attractions/golf-fun-park-marielyst-aktivitetshuset.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/"
+    },
+    {
+      "id": "golf-fun-park-marielyst-svaevebanen",
+      "name": "Svævebanen",
+      "file": "src/content/attractions/golf-fun-park-marielyst-svaevebanen.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.golffunpark.dk/"
+    }
+  ],
+  "amenities": {
+    "restaurants": ["golf-fun-park-marielyst-kiosken"],
+    "shops": []
+  },
+  "remainingReview": [
+    "Opening history, annual attendance, park area, legal operator and an IANA timezone were not established from retained official sources."
+  ]
+}

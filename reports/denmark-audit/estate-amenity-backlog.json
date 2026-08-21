@@ -1,0 +1,93 @@
+{
+  "updatedAt": "2026-08-21",
+  "purpose": "Named restaurant/shop/hotel/land follow-up for current major parks whose initial attraction pass did not create a complete amenity roster.",
+  "rows": [
+    {
+      "parkId": "q110289",
+      "name": "Tivoli Gardens",
+      "status": "completeWithExplicitDirectoryDelta",
+      "counts": { "restaurants": 69, "shops": 13 },
+      "note": "The fragment reconciles the official food-client total against canonical detail URLs and excludes four outside-the-gardens venues plus seven temporary guest-chef pop-ups."
+    },
+    {
+      "parkId": "q1063513",
+      "name": "LEGOLAND Billund",
+      "status": "complete",
+      "counts": { "restaurants": 5, "shops": 4 }
+    },
+    {
+      "parkId": "q593464",
+      "name": "Djurs Sommerland",
+      "status": "complete",
+      "counts": { "restaurants": 18, "shops": 1 }
+    },
+    {
+      "parkId": "q125316",
+      "name": "Fårup Sommerland",
+      "status": "completeWithSchemaGaps",
+      "counts": { "restaurants": 12, "shops": 1, "officialNamedFoodConcepts": 15 },
+      "note": "Hotel/accommodation relationships, refill stations, self-catering areas, and unnamed generic stores were explicitly excluded or retained as schema review items."
+    },
+    {
+      "parkId": "q12336409",
+      "name": "Sommerland Sjælland",
+      "status": "complete",
+      "counts": { "restaurants": 10, "shops": 0 }
+    },
+    {
+      "parkId": "q3529963",
+      "name": "Tivoli Friheden",
+      "status": "complete",
+      "counts": { "restaurants": 17, "shops": 0 },
+      "note": "The live official food directory's 17 individually named venues are complete. No named physical-shop roster or current official map was published; the generic Souvenirbutikken and ticket e-commerce site were not force-fitted."
+    },
+    {
+      "parkId": "q496893",
+      "name": "Bakken",
+      "status": "completeWithExplicitDirectoryDelta",
+      "counts": { "restaurants": 48, "shops": 4 },
+      "note": "The fragment reconciles 51 official food listings to 48 unique venue records after one activity and two cross-directory duplicates; summary/map count and seasonality remain explicit review gates."
+    },
+    {
+      "parkId": "q1159506",
+      "name": "Universe Science Park",
+      "status": "complete",
+      "counts": { "restaurants": 4, "shops": 1 },
+      "note": "The current official dining directory, venue pages and digital map resolve four food venues and Shop Universe. Nearby/resort and temporary camp accommodation were deliberately not park-scoped."
+    },
+    {
+      "parkId": "q892017",
+      "name": "BonBon-Land",
+      "status": "complete",
+      "counts": { "restaurants": 13, "shops": 4 }
+    },
+    {
+      "parkId": "q1688118",
+      "name": "Jesperhus",
+      "status": "complete",
+      "counts": { "restaurants": 7, "shops": 1 }
+    },
+    {
+      "parkId": "q1777677",
+      "name": "Knuthenborg Safaripark",
+      "status": "complete",
+      "counts": { "restaurants": 3, "shops": 2 }
+    },
+    {
+      "parkId": "q22087791",
+      "name": "LEGO House",
+      "status": "complete",
+      "counts": { "restaurants": 2, "shops": 1 }
+    },
+    {
+      "parkId": "q6206829",
+      "name": "Brændesgårdshaven",
+      "status": "complete",
+      "counts": { "restaurants": 2, "shops": 0 }
+    }
+  ],
+  "schemaGaps": [
+    "Hotels and accommodations can currently be embedded only on destination records, not parks.",
+    "Named lands have no dedicated collection or relationship field; workers retain them as report rows or attraction/area entities only when the attraction schema is semantically acceptable."
+  ]
+}

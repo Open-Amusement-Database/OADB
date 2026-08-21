@@ -1,0 +1,115 @@
+{
+  "auditDate": "2026-08-21",
+  "purpose": "Explicit reconciliation of repository Denmark park rows whose authoritative current identity is not a conventional amusement/theme park. No row is silently discarded; files remain draft pending a separately approved migration or deletion.",
+  "sharedLaneRule": {
+    "identityAndNames": "applied",
+    "status": "alreadyCompleteAsSourceEntityButRepositoryTypeReviewRequired",
+    "address": "reviewRequired",
+    "administrativeRegion": "alreadyComplete",
+    "coordinatesAndTimezone": "notFound",
+    "officialWebsiteAndLinks": "evidenceRecordedInThisReport",
+    "publicHistory": "notApplicableToThisAmusementParkAudit",
+    "currentOperator": "notApplicableToThisAmusementParkAudit",
+    "currentDirectOwner": "notApplicableToThisAmusementParkAudit",
+    "currentUltimateOwner": "notApplicableToThisAmusementParkAudit",
+    "historicalOperatorsAndOwners": "notApplicableToThisAmusementParkAudit",
+    "area": "notApplicableToThisAmusementParkAudit",
+    "annualAttendance": "notApplicableToThisAmusementParkAudit",
+    "destinationAndDistricts": "schemaMigrationReviewRequired",
+    "completeAttractionInventory": "notApplicableToThisAmusementParkAudit",
+    "estateEntities": "notApplicableToThisAmusementParkAudit",
+    "commonsImages": "notApplicableUntilEntityTypeMigration"
+  },
+  "rows": [
+    {
+      "parkId": "q23754151",
+      "repositoryName": "Badeland",
+      "classification": "reviewRequiredWaterparkIdentity",
+      "reason": "The row appears to represent Øster Hurup Vandland, a standalone aquatic facility. The park schema has no waterpark kind; the destination schema embeds named waterparks but cannot represent a standalone waterpark without a parent destination.",
+      "sourcesChecked": ["https://oesterhurup.dk/"],
+      "repositoryAttractionCount": 0,
+      "remainingDecision": "Confirm exact QID/site identity and decide whether standalone waterparks remain parks, gain a new collection, or are excluded."
+    },
+    {
+      "parkId": "q51127878",
+      "repositoryName": "Camp Adventure",
+      "classification": "probableOutOfScopeAdventureAndNatureDestination",
+      "reason": "The official operator defines a forest tower, climbing park, wellness, farm and accommodation destination, not an amusement/theme park. It may fit a destination plus non-ride experiences if the schema is expanded.",
+      "sourcesChecked": [
+        "https://www.campadventure.dk/en/",
+        "https://www.campadventure.dk/wp-content/uploads/2025/07/CA_Pressekit_Eng_2025.pdf"
+      ],
+      "repositoryAttractionCount": 0,
+      "remainingDecision": "Approve park-to-destination migration or exclusion."
+    },
+    {
+      "parkId": "q12309590",
+      "repositoryName": "Ejbybunkeren",
+      "classification": "probableOutOfScopeMuseumVisitorCentre",
+      "reason": "The identity is a bunker/visitor centre rather than an amusement or theme park.",
+      "sourcesChecked": ["https://vestvolden.dk/oplev/ejbybunkeren/"],
+      "repositoryAttractionCount": 0,
+      "remainingDecision": "Approve exclusion from the parks collection."
+    },
+    {
+      "parkId": "q1553178",
+      "repositoryName": "Historiecenter Dybbøl Banke",
+      "classification": "probableOutOfScopeHistoryCentre",
+      "reason": "The official site describes exhibits, activities and interpretation of the 1864 battlefield; it is a history centre, not an amusement/theme park.",
+      "sourcesChecked": [
+        "https://1864.dk/en/",
+        "https://naturstyrelsen.dk/media/w4zj4z1r/86_dybboel_dk_uk_de_040823.pdf"
+      ],
+      "repositoryAttractionCount": 0,
+      "remainingDecision": "Approve exclusion from the parks collection."
+    },
+    {
+      "parkId": "q66794495",
+      "repositoryName": "Lalandia Billund",
+      "classification": "reviewRequiredResortDestinationWithWaterpark",
+      "reason": "The official operator describes holiday homes, a freely accessible holiday centre, restaurants, shops, activities and Aquadome waterpark. This is better modeled as a resort destination with an embedded waterpark than as an amusement park, but migration is gated.",
+      "sourcesChecked": [
+        "https://www.lalandia.dk/en/billund",
+        "https://www.lalandia.dk/da-dk/billund/kontakt"
+      ],
+      "repositoryAttractionCount": 0,
+      "remainingDecision": "Approve migration to destination and reconcile the same rule across Rødby and Søndervig."
+    },
+    {
+      "parkId": "q12322793",
+      "repositoryName": "Naturkraft",
+      "classification": "probableOutOfScopeNatureExperienceCentre",
+      "reason": "Authoritative sources describe an experience centre within Ringkøbing Fjord Museer focused on nature interpretation rather than an amusement/theme park.",
+      "sourcesChecked": [
+        "https://www.visitdenmark.dk/danmark/explore/naturkraft-gdk1118105",
+        "https://www.rksk.dk/Files/Files/Erhverv/Planer-og-kort/Lokalplaner/RingkobingSkjern/Lokalplan_403.pdf"
+      ],
+      "repositoryAttractionCount": 0,
+      "remainingDecision": "Approve exclusion or future experience-centre collection."
+    },
+    {
+      "parkId": "q12301345",
+      "repositoryName": "Nyvang",
+      "classification": "probableOutOfScopeLivingHistoryCentre",
+      "reason": "The official operator explicitly presents a historical village/experience centre interpreting Denmark from 1930–1959, not an amusement/theme park.",
+      "sourcesChecked": [
+        "https://www.oplevelsescenternyvang.dk/en/",
+        "https://www.oplevelsescenternyvang.dk/en/about-nyvang/"
+      ],
+      "repositoryAttractionCount": 0,
+      "remainingDecision": "Approve exclusion or future museum/experience-centre collection."
+    },
+    {
+      "parkId": "q133260078",
+      "repositoryName": "Slotssøbadet",
+      "classification": "probableOutOfScopeAquaticCentre",
+      "reason": "Official and municipal sources identify a public swimming/aquatic facility, not an amusement/theme park.",
+      "sourcesChecked": [
+        "https://koldingsk.dk/slotssoebadet",
+        "https://www.oplevkolding.dk/facilitet/slotssobadet"
+      ],
+      "repositoryAttractionCount": 0,
+      "remainingDecision": "Approve exclusion from the parks collection."
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "parkId": "q1777677",
+  "assignment": "Knuthenborg Safaripark source-only audit; shared organizations, ride models, taxonomy, images and licenses intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 31,
+    "officialListUrls": [
+      "https://www.knuthenborg.dk/da/limpopoland",
+      "https://www.knuthenborg.dk/da/ruter-i-parken",
+      "https://www.knuthenborg.dk/da/faq/faq-parken",
+      "https://www.knuthenborg.dk/da/aabningstider",
+      "https://www.knuthenborg.dk/da/overnat"
+    ],
+    "corroboratingSourceUrl": "https://forlystelsesparker.org/home-extended/links/medlemmer/",
+    "reconciliation": "Applied every named, current guest-facing ride, play area, museum, walking animal exhibit/area, guest viewing facility and Safari-area label that is textually supported by the official current pages. Animal species were deliberately not turned into attractions. The official map was checked as a supplementary current inventory source; map-only labels without enough textual identity evidence remain review items."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate/historical names",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1777677",
+      "note": "Applied the current name and Wikidata identity; no sourced former park name was found."
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://www.knuthenborg.dk/da/aabningstider",
+      "note": "The official 2026 calendar establishes seasonal operation."
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://forlystelsesparker.org/home-extended/links/medlemmer/"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "notFound",
+      "evidence": "No retained primary/second-source record supplied a schema-ready hierarchy."
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1777677"
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": "No retained eligible source explicitly asserts an IANA timezone."
+    },
+    {
+      "lane": "official website and useful official links",
+      "result": "applied",
+      "evidence": "https://www.knuthenborg.dk/"
+    },
+    {
+      "lane": "opening and rebrand history",
+      "result": "applied",
+      "evidence": "https://historiskatlas.dk/Kulturmilj%C3%B8__Knuthenborg_%2815237%29",
+      "note": "Applied the corroborated 1969 safari-park public opening; no supported rebrand history found."
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://forlystelsesparker.org/home-extended/links/medlemmer/",
+      "note": "The FFD listing names Christoffer Knuth as managing director, but no complete, source-verified shared organization and ownership chain is assigned; do not create/link one in this park-only task."
+    },
+    {
+      "lane": "area",
+      "result": "applied",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken",
+      "note": "Official FAQ states 400 ha."
+    },
+    {
+      "lane": "annual attendance",
+      "result": "notFound",
+      "evidence": "No retained current official or second source gave a citable annual attendance figure."
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "No separately evidenced, complete destination or district entity is assigned."
+    },
+    {
+      "lane": "current attractions, rides, play areas and named animal/exhibit areas",
+      "result": "applied",
+      "evidence": "https://www.knuthenborg.dk/da/ruter-i-parken",
+      "note": "31 non-draft attractions applied. The 3 actual rides are classified unknown; the other named guest entities are not applicable to ride-model classification."
+    },
+    {
+      "lane": "accessibility",
+      "result": "reviewRequired",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken",
+      "note": "Official accessibility statements were reconciled (notably exceptions at klappegeder, some lookouts and Elefantstalden), but the current schema has no accessibility field and entity-level structured accessibility cannot be applied."
+    },
+    {
+      "lane": "historical/removed/planned attraction inventory",
+      "result": "notFound",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken",
+      "note": "No retained source documents named former, removed or planned attraction identities and dates."
+    },
+    {
+      "lane": "accommodations",
+      "result": "reviewRequired",
+      "evidence": "https://www.knuthenborg.dk/da/overnat",
+      "note": "The official page names Camp Masai Mara, Camp Zov Tigra, Camp Ruaha, Camp Wood Buffalo, Camp Samburu and De historiske huse as in-park accommodations. The schema supports accommodations on destinations, not parks; no assigned destination exists, so records cannot be applied here. Gl. Toldbod and Havnekontoret are explicitly outside the park and Gartnerboligen is before the main gate."
+    },
+    {
+      "lane": "named food and shops",
+      "result": "applied",
+      "evidence": "https://www.knuthenborg.dk/da/kort-over-parken",
+      "note": "Applied three eateries and two shops. Pangea Kaffe og butik is represented once as a shop because the schema has no dual restaurant/shop entity."
+    },
+    {
+      "lane": "Commons images",
+      "result": "reviewRequired",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Knuthenborg%20Safaripark&srnamespace=6&srlimit=10&format=json",
+      "note": "Candidates exist (including File:Knuthenborg Safaripark entrance.jpg); image/license records are outside assignment scope and none was imported."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "knuthenborg-safaripark-congo-splash",
+      "name": "Congo Splash",
+      "file": "src/content/attractions/knuthenborg-safaripark-congo-splash.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland"
+    },
+    {
+      "id": "knuthenborg-safaripark-kampala-express",
+      "name": "Kampala Express",
+      "file": "src/content/attractions/knuthenborg-safaripark-kampala-express.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland"
+    },
+    {
+      "id": "knuthenborg-safaripark-abebussen",
+      "name": "Abebussen",
+      "file": "src/content/attractions/knuthenborg-safaripark-abebussen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.knuthenborg.dk/da/aabningstider"
+    },
+    {
+      "id": "knuthenborg-safaripark-limpopoland",
+      "name": "Limpopoland",
+      "file": "src/content/attractions/knuthenborg-safaripark-limpopoland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland"
+    },
+    {
+      "id": "knuthenborg-safaripark-vandlegeplads",
+      "name": "Vandlegeplads",
+      "file": "src/content/attractions/knuthenborg-safaripark-vandlegeplads.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland"
+    },
+    {
+      "id": "knuthenborg-safaripark-naturlegeplads",
+      "name": "Naturlegeplads",
+      "file": "src/content/attractions/knuthenborg-safaripark-naturlegeplads.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland"
+    },
+    {
+      "id": "knuthenborg-safaripark-kilimanjaro",
+      "name": "Kilimanjaro",
+      "file": "src/content/attractions/knuthenborg-safaripark-kilimanjaro.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland"
+    },
+    {
+      "id": "knuthenborg-safaripark-labyrint",
+      "name": "Labyrint",
+      "file": "src/content/attractions/knuthenborg-safaripark-labyrint.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland"
+    },
+    {
+      "id": "knuthenborg-safaripark-abelegeplads",
+      "name": "Abelegeplads",
+      "file": "src/content/attractions/knuthenborg-safaripark-abelegeplads.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/ruter-i-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-dinosaurskoven",
+      "name": "Dinosaurskoven",
+      "file": "src/content/attractions/knuthenborg-safaripark-dinosaurskoven.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/ruter-i-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-hug-fossiler-ud",
+      "name": "Hug fossiler ud",
+      "file": "src/content/attractions/knuthenborg-safaripark-hug-fossiler-ud.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/ruter-i-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-udgravningen",
+      "name": "Udgravningen",
+      "file": "src/content/attractions/knuthenborg-safaripark-udgravningen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/ruter-i-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-klappegeder",
+      "name": "Klappegeder",
+      "file": "src/content/attractions/knuthenborg-safaripark-klappegeder.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/ruter-i-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-moed-aesler-og-geder",
+      "name": "Mød æsler og geder",
+      "file": "src/content/attractions/knuthenborg-safaripark-moed-aesler-og-geder.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/ruter-i-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-evolutionsmuseet",
+      "name": "Evolutionsmuseet",
+      "file": "src/content/attractions/knuthenborg-safaripark-evolutionsmuseet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-evolutionsmuseet"
+    },
+    {
+      "id": "knuthenborg-safaripark-abeskoven",
+      "name": "Abeskoven",
+      "file": "src/content/attractions/knuthenborg-safaripark-abeskoven.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-tigerskoven",
+      "name": "Tigerskoven",
+      "file": "src/content/attractions/knuthenborg-safaripark-tigerskoven.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-lemur-skoven",
+      "name": "Lemur-skoven",
+      "file": "src/content/attractions/knuthenborg-safaripark-lemur-skoven.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-nutiden",
+      "name": "Nutiden",
+      "file": "src/content/attractions/knuthenborg-safaripark-nutiden.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-ulvestien",
+      "name": "Ulvestien",
+      "file": "src/content/attractions/knuthenborg-safaripark-ulvestien.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-ulvehytten",
+      "name": "Ulvehytten",
+      "file": "src/content/attractions/knuthenborg-safaripark-ulvehytten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-boardwalken",
+      "name": "Boardwalken",
+      "file": "src/content/attractions/knuthenborg-safaripark-boardwalken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-panoramavinduet",
+      "name": "Panoramavinduet",
+      "file": "src/content/attractions/knuthenborg-safaripark-panoramavinduet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-elefantstalden",
+      "name": "Elefantstalden",
+      "file": "src/content/attractions/knuthenborg-safaripark-elefantstalden.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-maglemermarken",
+      "name": "Maglemermarken",
+      "file": "src/content/attractions/knuthenborg-safaripark-maglemermarken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-bandholmmarken",
+      "name": "Bandholmmarken",
+      "file": "src/content/attractions/knuthenborg-safaripark-bandholmmarken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-skovriddersletten",
+      "name": "Skovriddersletten",
+      "file": "src/content/attractions/knuthenborg-safaripark-skovriddersletten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-svanesoeen",
+      "name": "Svanesøen",
+      "file": "src/content/attractions/knuthenborg-safaripark-svanesoeen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/faq/faq-parken"
+    },
+    {
+      "id": "knuthenborg-safaripark-savannen",
+      "name": "Savannen",
+      "file": "src/content/attractions/knuthenborg-safaripark-savannen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/overnat"
+    },
+    {
+      "id": "knuthenborg-safaripark-elefantsletten",
+      "name": "Elefantsletten",
+      "file": "src/content/attractions/knuthenborg-safaripark-elefantsletten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/overnat"
+    },
+    {
+      "id": "knuthenborg-safaripark-ulveskoven",
+      "name": "Ulveskoven",
+      "file": "src/content/attractions/knuthenborg-safaripark-ulveskoven.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.knuthenborg.dk/da/overnat"
+    }
+  ],
+  "currentFoodAndShops": [
+    {
+      "name": "Restaurant Flintehuset",
+      "type": "restaurant",
+      "file": "src/content/restaurants/knuthenborg-safaripark-restaurant-flintehuset.json",
+      "evidence": "https://www.knuthenborg.dk/da/kort-over-parken"
+    },
+    {
+      "name": "Spisehus Mombasa",
+      "type": "restaurant",
+      "file": "src/content/restaurants/knuthenborg-safaripark-spisehus-mombasa.json",
+      "evidence": "https://www.knuthenborg.dk/da/kort-over-parken"
+    },
+    {
+      "name": "Abecaféen",
+      "type": "restaurant",
+      "file": "src/content/restaurants/knuthenborg-safaripark-abecafeen.json",
+      "evidence": "https://www.knuthenborg.dk/da/kort-over-parken"
+    },
+    {
+      "name": "Limpopo butik",
+      "type": "shop",
+      "file": "src/content/shops/knuthenborg-safaripark-limpopo-butik.json",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland"
+    },
+    {
+      "name": "Pangea Kaffe og butik",
+      "type": "shop",
+      "file": "src/content/shops/knuthenborg-safaripark-pangea-kaffe-og-butik.json",
+      "evidence": "https://www.knuthenborg.dk/da/kort-over-parken"
+    }
+  ],
+  "sharedEntityProposals": [
+    {
+      "kind": "organization",
+      "result": "reviewRequired",
+      "name": "Knuthenborg Safaripark operating/ownership entity",
+      "evidence": "https://forlystelsesparker.org/home-extended/links/medlemmer/",
+      "note": "A shared organization should only be proposed after a primary legal-entity/ownership source establishes its exact legal name and relation."
+    },
+    {
+      "kind": "rideModel",
+      "result": "reviewRequired",
+      "name": "Congo Splash",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland",
+      "note": "Manufacturer/model not found in retained sources; current attraction record uses unknown."
+    },
+    {
+      "kind": "rideModel",
+      "result": "reviewRequired",
+      "name": "Kampala Express",
+      "evidence": "https://www.knuthenborg.dk/da/limpopoland",
+      "note": "Manufacturer/model not found in retained sources; current attraction record uses unknown."
+    },
+    {
+      "kind": "rideModel",
+      "result": "reviewRequired",
+      "name": "Abebussen",
+      "evidence": "https://www.knuthenborg.dk/da/aabningstider",
+      "note": "Vehicle/route/model not found in retained sources; current attraction record uses unknown."
+    }
+  ],
+  "exclusionsAndConflicts": [
+    {
+      "result": "notApplicable",
+      "item": "Animal species",
+      "note": "Species names are not separately modeled as attractions. Only named guest-facing animal areas, encounters and viewing facilities were applied."
+    },
+    {
+      "result": "reviewRequired",
+      "item": "Map-only labels",
+      "evidence": "https://www.knuthenborg.dk/da/kort-over-parken",
+      "note": "Labels that were not corroborated by a readable current official page were not inferred into entities."
+    },
+    {
+      "result": "reviewRequired",
+      "item": "Pangea Kaffe og butik",
+      "evidence": "https://www.knuthenborg.dk/da/kort-over-parken",
+      "note": "The single official venue label spans coffee and retail; represented once as shop pending a schema-supported dual-kind convention."
+    }
+  ]
+}

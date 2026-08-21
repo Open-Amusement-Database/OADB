@@ -1,0 +1,102 @@
+{
+  "parkId": "fun-park-hirtshals",
+  "parkName": "Fun-Park Hirtshals",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "scope": "reviewRequiredVisitorFarmFunPark",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 1,
+    "accountedForCurrentCount": 1,
+    "repositoryAttractionCount": 1,
+    "createdAttractionCount": 1,
+    "updatedAttractionCount": 0,
+    "remainingDiscrepancyCount": 0,
+    "officialNavigation": [
+      "https://funparkhirtshals.dk/",
+      "https://funparkhirtshals.dk/parken/",
+      "https://funparkhirtshals.dk/togtur/",
+      "https://funparkhirtshals.dk/priser/",
+      "https://funparkhirtshals.dk/abningstider/",
+      "https://funparkhirtshals.dk/sitemap/",
+      "https://funparkhirtshals.dk/sitemaps.xml"
+    ],
+    "reconciliation": "The live official navigation and generated sitemap expose one individually maintained activity page: Togtur. It is separately listed in the primary navigation, described as a train through the enclosed deer paddock, and sold as an add-on. The remaining activities on the current Parken page are generic labels or equipment collections, not stable individual public entity names."
+  },
+  "accountedNamedActivities": [
+    {
+      "name": "Togtur",
+      "result": "created",
+      "rideModel": "unknown",
+      "officialPage": "https://funparkhirtshals.dk/togtur/",
+      "corroboration": "https://funparkhirtshals.dk/priser/",
+      "classificationNote": "The official pages establish a permanent named train experience but disclose no builder, train family, capacity, track details or named train."
+    }
+  ],
+  "genericOfficialInventoryRows": [
+    {
+      "label": "playground towers/swings/seesaws/slides/boat/sandpit",
+      "result": "reviewRequiredGenericCategory"
+    },
+    { "label": "hoppepude", "result": "reviewRequiredGenericCategory" },
+    { "label": "klatretræ", "result": "reviewRequiredGenericCategory" },
+    { "label": "månebiler", "result": "reviewRequiredGenericCategory" },
+    { "label": "minigolf", "result": "reviewRequiredGenericCategory" },
+    { "label": "volley", "result": "reviewRequiredGenericCategory" },
+    { "label": "bueskydning", "result": "reviewRequiredGenericCategory" },
+    { "label": "luftgevær loan", "result": "reviewRequiredGenericCategory" },
+    { "label": "indianerlejr", "result": "reviewRequiredAreaIdentity" },
+    { "label": "klatretårn", "result": "reviewRequiredGenericCategory" },
+    { "label": "lassokast", "result": "reviewRequiredGenericCategory" }
+  ],
+  "animalAndAmenityAccounting": {
+    "animalRows": "The current park page groups named animal species under Klovdyr, Gnavere, Fjerkræ, Hovdyr and Rovdyr. Species are not separately named guest-facing exhibit entities and were not force-fit as attractions.",
+    "cafe": "The official park page mentions only 'lille café'; no name, dedicated page, menu name or map label was found, so no restaurant record was created.",
+    "webshop": "The navigation's Webshop links to the external OpdagDanmark ticket/product shop. It is not presented as a physical in-park retail outlet, so no shop record was created.",
+    "events": "Wednesday July grill evenings are recurring date-bound event dining, not a permanent named venue."
+  },
+  "completenessLanes": {
+    "identityAndNames": "applied",
+    "status": "applied",
+    "address": "applied",
+    "administrativeRegion": "applied",
+    "coordinatesAndTimezone": "reviewRequired",
+    "officialWebsiteAndLinks": "applied",
+    "publicHistory": "applied",
+    "currentOperator": "reviewRequired",
+    "currentDirectOwner": "reviewRequired",
+    "currentUltimateOwner": "notFound",
+    "historicalOperatorsAndOwners": "notFound",
+    "area": "notFound",
+    "annualAttendance": "notFound",
+    "destinationAndDistricts": "notApplicable",
+    "completeAttractionInventory": "appliedWithGenericReview",
+    "estateEntities": "reviewRequired",
+    "commonsImages": "notFound"
+  },
+  "sourcesChecked": [
+    {
+      "url": "https://funparkhirtshals.dk/parken/",
+      "result": "current official activity, animal-category and unnamed café roster"
+    },
+    {
+      "url": "https://funparkhirtshals.dk/togtur/",
+      "result": "current official dedicated train-experience page"
+    },
+    {
+      "url": "https://funparkhirtshals.dk/priser/",
+      "result": "current official train add-on corroboration"
+    },
+    {
+      "url": "https://funparkhirtshals.dk/sitemaps.xml",
+      "result": "current official sitemap confirms that Togtur is a separately maintained page and exposes no other named activity or venue pages"
+    },
+    {
+      "url": "https://funparkhirtshals.dk/abningstider/",
+      "result": "current official seasonal-access page"
+    }
+  ],
+  "limitations": [
+    "No current official map/download with individual activity labels was found in navigation or sitemap.",
+    "The distinct named identity of Indianerlejr and the equipment model/manufacturer of Togtur require a park map, operator statement or supplier evidence."
+  ]
+}

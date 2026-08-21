@@ -1,0 +1,792 @@
+{
+  "generatedAt": "2026-08-21T00:06:02.814Z",
+  "purpose": "Narrow final triage of every Danish OSM tourism=theme_park discovery row; no row is silently dropped.",
+  "allowedAuditStates": [
+    "confirmed-match",
+    "source-only-in-scope-current",
+    "source-only-in-scope-historical",
+    "probable-out-of-scope",
+    "duplicate",
+    "unresolved-identity",
+    "review-required"
+  ],
+  "source": {
+    "name": "OpenStreetMap Overpass: tourism=theme_park in Denmark",
+    "url": "https://overpass-api.de/",
+    "reuse": "ODbL with attribution",
+    "query": "[out:json][timeout:120];\narea[\"ISO3166-1\"=\"DK\"][admin_level=2]->.country;\nnwr[\"tourism\"=\"theme_park\"](area.country);\nout center tags;"
+  },
+  "method": "OSM object identity plus exact operator or tourism verification URLs; OSM/VisitDenmark/Wikidata are discovery or pre-approved evidence, while each scope decision remains explicitly recorded.",
+  "candidates": [
+    {
+      "osmId": "way/438647215",
+      "name": null,
+      "auditState": "unresolved-identity",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "unidentified building",
+      "reason": "The OSM object has only building=yes and tourism=theme_park, with no name, website, Wikidata identifier or corroborating identity; no entity match is safe.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/438647215"]
+    },
+    {
+      "osmId": "way/445233984",
+      "name": "Adventure Park Ringkøbing",
+      "auditState": "confirmed-match",
+      "matchedParkId": "adventure-park-ringkobing",
+      "candidateName": "Adventure Park Ringkøbing",
+      "venueCategory": "adventure/minigolf park",
+      "reason": "Current official activity page describes a public family park with adventure golf, minigolf, football golf, bowls, football pool and indoor play; tourism listings classify it as a theme park.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/445233984",
+        "https://www.adventure-park.dk/",
+        "https://www.adventure-park.dk/aktiviteter",
+        "https://www.visitdenmark.com/denmark/plan-your-trip/adventure-park-gdk602790"
+      ]
+    },
+    {
+      "osmId": "node/13016361667",
+      "name": "Airtrix Ishøj",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/13016361667"]
+    },
+    {
+      "osmId": "way/127537641",
+      "name": "Babooon City",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/127537641", "https://babooncity.dk/"]
+    },
+    {
+      "osmId": "way/105806946",
+      "name": "BonBon Land",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q892017",
+      "candidateName": "BonBon-Land",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park BonBon-Land; Wikidata Q892017 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/105806946"]
+    },
+    {
+      "osmId": "way/743351316",
+      "name": "Bork Legeland",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/743351316", "https://www.borklegeland.dk/"]
+    },
+    {
+      "osmId": "way/72700219",
+      "name": "Bornholms Middelaldercenter",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "museum, zoo/aquarium or living-history attraction",
+      "reason": "Official operators identify a medieval centre, treetop adventure site, animal park, Viking living-history centre, public game park or similar educational/nature attraction rather than an amusement/theme park.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/72700219",
+        "https://bornholmsmiddelaldercenter.dk/"
+      ]
+    },
+    {
+      "osmId": "node/7265490740",
+      "name": "BowlnFun Aalborg",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/7265490740"]
+    },
+    {
+      "osmId": "way/138574716",
+      "name": "Brændesgårdshaven",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q6206829",
+      "candidateName": "Brændesgårdshaven",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park Brændesgårdshaven; Wikidata Q6206829 and the official site agree.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/138574716",
+        "https://www.braendesgaardshaven.com/"
+      ]
+    },
+    {
+      "osmId": "way/500237527",
+      "name": "Camp Adventure",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "museum, zoo/aquarium or living-history attraction",
+      "reason": "Official operators identify a medieval centre, treetop adventure site, animal park, Viking living-history centre, public game park or similar educational/nature attraction rather than an amusement/theme park.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/500237527", "https://campadventure.dk/"]
+    },
+    {
+      "osmId": "way/51264063",
+      "name": "Camping & Familiepark West",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "camping, zoo/farm, adventure or model park",
+      "reason": "The venue is primarily a camping resort, animal farm/zoo, high-ropes site, model-railway park or miniature attraction; the OSM theme_park tag overstates amusement-park scope.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/51264063",
+        "https://www.campingfamiliepark.dk"
+      ]
+    },
+    {
+      "osmId": "way/176483473",
+      "name": "Cirkusland",
+      "auditState": "confirmed-match",
+      "matchedParkId": "cirkusland",
+      "candidateName": "Cirkusland",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the source-only seasonal Cirkusland record created from the current Arena Cirkusland site; the official page does not expose individually named attractions.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/176483473",
+        "https://www.arena.dk/cirkusland/"
+      ]
+    },
+    {
+      "osmId": "node/4565562613",
+      "name": "Dinos Legeland",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/4565562613",
+        "https://dinoslegeland.dk/ishoej/"
+      ]
+    },
+    {
+      "osmId": "node/6700902449",
+      "name": "Dinos Legeland",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/6700902449",
+        "https://dinoslegeland.dk/oerestad/"
+      ]
+    },
+    {
+      "osmId": "way/98726845",
+      "name": "Djurs Sommerland",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q593464",
+      "candidateName": "Djurs Sommerland",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park Djurs Sommerland; Wikidata Q593464 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/98726845", "https://djurssommerland.dk/"]
+    },
+    {
+      "osmId": "way/4521936",
+      "name": "Dyrehavsbakken",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q496893",
+      "candidateName": "Dyrehavsbakken",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park Bakken; Wikidata Q496893 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/4521936", "https://www.bakken.dk/"]
+    },
+    {
+      "osmId": "way/992131509",
+      "name": "Event Park Danmark",
+      "auditState": "confirmed-match",
+      "matchedParkId": "event-park-danmark",
+      "candidateName": "Event Park Danmark",
+      "venueCategory": "large outdoor activity park",
+      "reason": "Official operator describes a 52-hectare public park with paintball, adventure golf, disc golf, ATV and other activities. It is a strong amusement-industry discovery lead, but not a mechanical-ride park.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/992131509",
+        "https://eventparkdanmark.dk/",
+        "https://eventparkdanmark.dk/p/parken",
+        "https://eventparkdanmark.dk/p/privat/aktiviteter"
+      ]
+    },
+    {
+      "osmId": "way/185758557",
+      "name": "Family Farm Fun Park",
+      "auditState": "confirmed-match",
+      "matchedParkId": "family-farm-fun-park",
+      "candidateName": "Family Farm Fun Park",
+      "venueCategory": "family farm/fun park",
+      "reason": "Official operator and tourism listing describe an admission-based family park with carousel, pedal go-karts, slides, lake boats, play areas, animals and pony/tractor rides.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/185758557",
+        "https://family-farm.dk/",
+        "https://family-farm.dk/DK/Vi%20Tilbyder.aspx",
+        "https://www.visitdenmark.com/denmark/plan-your-trip/family-farm-fun-park-gdk596920"
+      ]
+    },
+    {
+      "osmId": "way/931488722",
+      "name": "Farm Fun",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "camping, zoo/farm, adventure or model park",
+      "reason": "The venue is primarily a camping resort, animal farm/zoo, high-ropes site, model-railway park or miniature attraction; the OSM theme_park tag overstates amusement-park scope.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/931488722", "https://www.farmfun.dk/"]
+    },
+    {
+      "osmId": "way/157181264",
+      "name": "FunHouse",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/157181264",
+        "http://www.funhouse-frederikshavn.dk/"
+      ]
+    },
+    {
+      "osmId": "way/377373792",
+      "name": "Fyns Sommerland",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q19588537",
+      "candidateName": "Fyns Sommerland",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the reopened Fyns Sommerland site represented by the repository record q19588537.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/377373792", "https://fynssommerland.dk"]
+    },
+    {
+      "osmId": "way/146843471",
+      "name": "Fårup Sommerland",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q125316",
+      "candidateName": "Fårup Sommerland",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park Fårup Sommerland; Wikidata Q125316 and the official site agree.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/146843471",
+        "https://www.faarupsommerland.dk/"
+      ]
+    },
+    {
+      "osmId": "way/498338621",
+      "name": "Gerlev Legepark",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "museum, zoo/aquarium or living-history attraction",
+      "reason": "Official operators identify a medieval centre, treetop adventure site, animal park, Viking living-history centre, public game park or similar educational/nature attraction rather than an amusement/theme park.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/498338621"]
+    },
+    {
+      "osmId": "way/353784583",
+      "name": "Golf & Fun Park",
+      "auditState": "confirmed-match",
+      "matchedParkId": "golf-fun-park-marielyst",
+      "candidateName": "Golf & Fun Park",
+      "venueCategory": "family golf/activity park",
+      "reason": "Current operator and tourism discovery pages identify a public Marielyst family park centered on multiple golf/activity experiences; include as a non-mechanical source-only park candidate.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/353784583",
+        "https://golffunpark.dk/",
+        "https://www.golffunpark.dk/events",
+        "https://www.visitdenmark.dk/danmark/explore/golf-fun-park-gdk615824"
+      ]
+    },
+    {
+      "osmId": "way/1414503357",
+      "name": "Gorilla Park",
+      "auditState": "confirmed-match",
+      "matchedParkId": "gorilla-park-svendborg",
+      "candidateName": "Gorilla Park",
+      "venueCategory": "high-ropes adventure park",
+      "reason": "Official operator identifies a paid high-ropes/adventure experience rather than a conventional amusement/theme park; retained as a source-only adventure-park candidate for scope reconciliation.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/1414503357", "https://www.gorillapark.dk"]
+    },
+    {
+      "osmId": "node/12796398745",
+      "name": "Hermans Hule City2",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/12796398745",
+        "https://hermanshule.dk/city-2/"
+      ]
+    },
+    {
+      "osmId": "node/13152867660",
+      "name": "Hermans Hule Næstved",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/13152867660",
+        "https://hermanshule.dk/naestved/"
+      ]
+    },
+    {
+      "osmId": "way/172496454",
+      "name": "Hirtshals Fun-Park",
+      "auditState": "confirmed-match",
+      "matchedParkId": "fun-park-hirtshals",
+      "candidateName": "Fun-Park Hirtshals",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the current Fun-Park Hirtshals record created from the official visitor-farm site.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/172496454"]
+    },
+    {
+      "osmId": "node/8217883225",
+      "name": "Horsens Legeland",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/8217883225",
+        "https://www.horsenslegeland.dk/"
+      ]
+    },
+    {
+      "osmId": "node/1684829723",
+      "name": "Jernalderboplads",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "museum, zoo/aquarium or living-history attraction",
+      "reason": "Official operators identify a medieval centre, treetop adventure site, animal park, Viking living-history centre, public game park or similar educational/nature attraction rather than an amusement/theme park.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/1684829723"]
+    },
+    {
+      "osmId": "way/97007120",
+      "name": "Jesperhus Blomsterpark",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q1688118",
+      "candidateName": "Jesperhus Feriepark",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park Jesperhus; Wikidata Q1688118 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/97007120", "https://www.jesperhus.dk/"]
+    },
+    {
+      "osmId": "way/539794441",
+      "name": "Jump-A-Lot",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/539794441", "https://www.jumpalot.dk/"]
+    },
+    {
+      "osmId": "node/6754266530",
+      "name": "Jump-It",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/6754266530", "https://jump-it.dk/"]
+    },
+    {
+      "osmId": "node/4717223481",
+      "name": "Jumpstart Adventur Zone",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/4717223481"]
+    },
+    {
+      "osmId": "way/437935728",
+      "name": "Kalvehave Labyrintpark",
+      "auditState": "confirmed-match",
+      "matchedParkId": "kalvehave-labyrintpark",
+      "candidateName": "Kalvehave Labyrintpark",
+      "venueCategory": "maze/activity park",
+      "reason": "Official operator and VisitDenmark describe a seasonal admission park with eight mazes, games and brain teasers, explicitly marketed as a family attraction/theme-park-like experience.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/437935728",
+        "https://www.kalvehave-labyrintpark.dk/",
+        "https://www.visitdenmark.com/denmark/plan-your-trip/kalvehave-maze-park-gdk615334"
+      ]
+    },
+    {
+      "osmId": "way/154530945",
+      "name": "Kildedal Event",
+      "auditState": "confirmed-match",
+      "matchedParkId": "kildedal-event",
+      "candidateName": "Kildedal Event",
+      "venueCategory": "outdoor event/activity park",
+      "reason": "The repository park is the exact OSM venue. Ballerup Municipality confirms that the operator's lease ended in autumn 2024, so the matched entity is retained as defunct rather than treated as a current source-only candidate.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/154530945",
+        "http://kildedalevent.dk/",
+        "https://dkbyday.dk/oplevelser/kildedal-event/",
+        "https://ballerup.dk/hoeringer/hoering-af-forslag-til-lokalplan-210-for-et-boligomraade-ved-kildedal"
+      ]
+    },
+    {
+      "osmId": "way/229014632",
+      "name": "Labyrinthia",
+      "auditState": "confirmed-match",
+      "matchedParkId": "labyrinthia",
+      "candidateName": "Labyrinthia",
+      "venueCategory": "maze/theme park",
+      "reason": "VisitDenmark explicitly classifies Labyrinthia as an amusement and theme park; operator evidence describes eight mazes and a paid Puzzle Center.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/229014632",
+        "http://www.labyrintparken.dk/",
+        "https://www.visitdenmark.dk/danmark/explore/labyrint-og-temapark-labyrinthia-gdk604563",
+        "https://www.visitdenmark.com/denmark/plan-your-trip/labyrinthia-fun-play-and-learning-gdk604563"
+      ]
+    },
+    {
+      "osmId": "node/1709319476",
+      "name": "Legejunglen Falster",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/1709319476",
+        "https://www.legejunglen.dk/"
+      ]
+    },
+    {
+      "osmId": "node/8809166035",
+      "name": "Legejunglen Slagelse",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/8809166035",
+        "http://www.legejungle.dk/sl/"
+      ]
+    },
+    {
+      "osmId": "way/173009084",
+      "name": "LegeJunglen Slangerup",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/173009084",
+        "https://www.legejunglen.dk/slangerup-velkommen-til-legejunglen/"
+      ]
+    },
+    {
+      "osmId": "way/34963526",
+      "name": "Legoland",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q1063513",
+      "candidateName": "LEGOLAND Billund",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park LEGOLAND Billund; Wikidata Q1063513 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/34963526", "https://www.legoland.dk"]
+    },
+    {
+      "osmId": "node/3888557042",
+      "name": "Leos Legeland Odense;Leo's Legeland",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/3888557042",
+        "https://www.leoslegeland.dk/?city=odense;https://www.leoslegeland.dk/legeland/odense"
+      ]
+    },
+    {
+      "osmId": "way/121676704",
+      "name": "Løkken Action House",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/121676704", "https://actionhouse.dk/"]
+    },
+    {
+      "osmId": "node/699656770",
+      "name": "Madsby Legepark",
+      "auditState": "confirmed-match",
+      "matchedParkId": "madsby-legepark",
+      "candidateName": "Madsby Legepark",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the current municipal Madsby Legepark record created from the official Madsbyparken site.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/699656770",
+        "https://www.fredericia.dk/MadsbyLegepark/Sider/Default.aspx"
+      ]
+    },
+    {
+      "osmId": "way/477415942",
+      "name": "Modelparken Danmark",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "camping, zoo/farm, adventure or model park",
+      "reason": "The venue is primarily a camping resort, animal farm/zoo, high-ropes site, model-railway park or miniature attraction; the OSM theme_park tag overstates amusement-park scope.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/477415942", "https://modelparken.dk/"]
+    },
+    {
+      "osmId": "node/9018426342",
+      "name": "Naturleg",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "playground supplier/office",
+      "reason": "The official Naturleg site identifies a playground-design and outdoor-space supplier at the mapped address, not a visitor attraction.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/9018426342", "https://paintballland.dk/"]
+    },
+    {
+      "osmId": "way/398006655",
+      "name": "Naturlig Leg",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "paintball/event centre",
+      "reason": "The official NaturligLeg site identifies a paintball, football-golf and event centre; this is a bookable activity venue rather than a conventional amusement/theme park.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/398006655", "https://paintballland.dk/"]
+    },
+    {
+      "osmId": "way/112279449",
+      "name": "Nordic Park",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "museum, zoo/aquarium or living-history attraction",
+      "reason": "Official operators identify a medieval centre, treetop adventure site, animal park, Viking living-history centre, public game park or similar educational/nature attraction rather than an amusement/theme park.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/112279449", "https://www.nordicpark.dk/"]
+    },
+    {
+      "osmId": "way/176573742",
+      "name": "Orøstrand Dyrepark",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "museum, zoo/aquarium or living-history attraction",
+      "reason": "Official operators identify a medieval centre, treetop adventure site, animal park, Viking living-history centre, public game park or similar educational/nature attraction rather than an amusement/theme park.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/176573742",
+        "https://www.oroestrand.dk/dyreparken/"
+      ]
+    },
+    {
+      "osmId": "way/165372395",
+      "name": "RC Parken",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "camping, zoo/farm, adventure or model park",
+      "reason": "The venue is primarily a camping resort, animal farm/zoo, high-ropes site, model-railway park or miniature attraction; the OSM theme_park tag overstates amusement-park scope.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/165372395", "http://www.rcparken.dk/"]
+    },
+    {
+      "osmId": "way/69343175",
+      "name": "Ribe Vikingecenter",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "museum, zoo/aquarium or living-history attraction",
+      "reason": "Official operators identify a medieval centre, treetop adventure site, animal park, Viking living-history centre, public game park or similar educational/nature attraction rather than an amusement/theme park.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/69343175",
+        "https://www.ribevikingecenter.dk/"
+      ]
+    },
+    {
+      "osmId": "node/4622519115",
+      "name": "Rubilee's Escape House",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/4622519115", "https://escape-house.dk/"]
+    },
+    {
+      "osmId": "way/38457572",
+      "name": "Rømø Lege- og Labyrintpark",
+      "auditState": "confirmed-match",
+      "matchedParkId": "romo-lege-og-labyrintpark",
+      "candidateName": "Rømø Lege- og Labyrintpark",
+      "venueCategory": "play/labyrinth theme park",
+      "reason": "Current operator and VisitDenmark classify this as an amusement/theme park with large and small labyrinths, games and a paid family day out.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/38457572",
+        "https://romolab.dk/",
+        "https://romolab.dk/samarbejdspartner/",
+        "https://www.visitdenmark.com/denmark/plan-your-trip/romo-play-and-labyrinth-park-gdk1076936"
+      ]
+    },
+    {
+      "osmId": "node/7685008510",
+      "name": "SagaLand",
+      "auditState": "confirmed-match",
+      "matchedParkId": "sagaland",
+      "candidateName": "SagaLand",
+      "venueCategory": "seasonal fairy-tale amusement park",
+      "reason": "Current official site calls SagaLand an unusual amusement park with puzzle hunts, themed sets, horse shows, games and paid seasonal admission.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/7685008510",
+        "https://sagaland.dk/",
+        "https://sagaland.dk/en/",
+        "https://sagaland.opdagdanmark.dk/"
+      ]
+    },
+    {
+      "osmId": "node/4420368510",
+      "name": "Soccer World",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/4420368510",
+        "https://www.soccerworld.dk/"
+      ]
+    },
+    {
+      "osmId": "relation/1396941",
+      "name": "Sommerland Sjælland",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q12336409",
+      "candidateName": "Sommerland Sjælland",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM relation is the repository park Sommerland Sjælland; Wikidata Q12336409 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/relation/1396941", "https://sommerlandsj.dk/"]
+    },
+    {
+      "osmId": "way/314752241",
+      "name": "Tivoli",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q110289",
+      "candidateName": "Tivoli",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park Tivoli; Wikidata Q110289 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/314752241", "https://www.tivoli.dk/"]
+    },
+    {
+      "osmId": "way/143397006",
+      "name": "Tivoli Friheden",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q3529963",
+      "candidateName": "Tivoli Friheden",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park Tivoli Friheden; Wikidata Q3529963 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/143397006", "https://friheden.dk/"]
+    },
+    {
+      "osmId": "way/94561506",
+      "name": "Universe",
+      "auditState": "confirmed-match",
+      "matchedParkId": "q1159506",
+      "candidateName": "Universe Science Park",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the repository park Universe; Wikidata Q1159506 and the official site agree.",
+      "checkedUrls": ["https://www.openstreetmap.org/way/94561506", "https://universe.dk/"]
+    },
+    {
+      "osmId": "way/102671849",
+      "name": "Verdenskortet",
+      "auditState": "confirmed-match",
+      "matchedParkId": "verdenskortet",
+      "candidateName": "Verdenskortet",
+      "venueCategory": "miniature/model park",
+      "reason": "Official operator and tourism discovery identify the current paid miniature world park; retained as a source-only candidate because it is a substantial themed visitor attraction but not a ride park.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/102671849",
+        "https://www.verdenskortet.dk/"
+      ]
+    },
+    {
+      "osmId": "node/4054280918",
+      "name": "Vizz",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/4054280918", "https://vizzlegeland.dk/"]
+    },
+    {
+      "osmId": "node/4458078178",
+      "name": "Wild´n´Fun.dk",
+      "auditState": "confirmed-match",
+      "matchedParkId": "wild-n-fun-holstebro",
+      "candidateName": "Wild N Fun",
+      "venueCategory": "outdoor activity park",
+      "reason": "Discovery evidence identifies a current outdoor activity venue with go-karts, laser game, minigolf, bumpers and Segway; retained as a source-only candidate for park-estate scope review.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/node/4458078178",
+        "http://www.wildnfun.dk/",
+        "https://dkbyday.dk/oplevelser/wildnfun-og-ejendomme-v-h-kobberup/"
+      ]
+    },
+    {
+      "osmId": "way/591640578",
+      "name": "WOW PARK Billund",
+      "auditState": "confirmed-match",
+      "matchedParkId": "wow-park-billund",
+      "candidateName": "WOW PARK Billund",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the source-only park record created from the current WOW PARK Billund site.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/591640578",
+        "https://wowpark.dk/wow-park-billund"
+      ]
+    },
+    {
+      "osmId": "way/491206931",
+      "name": "WOW-Park Skjern",
+      "auditState": "confirmed-match",
+      "matchedParkId": "wow-park-skjern",
+      "candidateName": "WOW PARK Skjern",
+      "venueCategory": "fixed amusement or theme park",
+      "reason": "OSM feature is the source-only park record created from the current WOW PARK Skjern site.",
+      "checkedUrls": [
+        "https://www.openstreetmap.org/way/491206931",
+        "https://wowpark.dk/wow-park-skjern"
+      ]
+    },
+    {
+      "osmId": "node/7158656381",
+      "name": "XJump Trampoline Park",
+      "auditState": "probable-out-of-scope",
+      "matchedParkId": null,
+      "candidateName": null,
+      "venueCategory": "indoor play/trampoline/escape/sports entertainment",
+      "reason": "Official names and websites identify indoor playlands, trampoline parks, escape rooms, bowling/action centres or indoor sports centres, not fixed amusement/theme parks.",
+      "checkedUrls": ["https://www.openstreetmap.org/node/7158656381", "https://xjump.dk/"]
+    }
+  ],
+  "counts": {
+    "unresolved-identity": 1,
+    "probable-out-of-scope": 35,
+    "confirmed-match": 29
+  },
+  "reviewRows": ["way/438647215"]
+}

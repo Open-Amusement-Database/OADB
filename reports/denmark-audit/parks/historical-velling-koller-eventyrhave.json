@@ -1,0 +1,149 @@
+{
+  "parkId": "velling-kollers-eventyrhave",
+  "assignment": "Historical source-only candidate: Velling Koller Eventyrhave/Eventyrland. No shared records touched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "identityDecision": {
+    "result": "applied",
+    "evidence": "https://arkiv.dk/vis/4881386",
+    "note": "One fixed historical fairy-tale park identity. Current hotel/camping use is not modeled as a continuing amusement park."
+  },
+  "sourcesChecked": [
+    "https://arkiv.dk/vis/4881386",
+    "https://rejsidanmark.dk/oplevelser/velling-kollers-eventyrhave/",
+    "https://arkiv.dk/vis/4487987",
+    "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Velling%20Koller%20Eventyrhave&srnamespace=6&srlimit=10&format=json"
+  ],
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate/historical names",
+      "result": "applied",
+      "note": "Eventyrhave and Eventyrland are archive-supported forms for the same park.",
+      "evidence": "https://arkiv.dk/vis/4881386"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "note": "Only amusement-park remnants remain; historical park marked defunct.",
+      "evidence": "https://rejsidanmark.dk/oplevelser/velling-kollers-eventyrhave/"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "note": "No retained eligible source established this lane.",
+      "evidence": "https://rejsidanmark.dk/oplevelser/velling-kollers-eventyrhave/"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "coordinates",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "official website",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "opening and rebrand history",
+      "result": "applied",
+      "note": "1962 opening applied; later relaunch/fire narratives lack consistent primary dates.",
+      "evidence": "https://arkiv.dk/vis/4881386"
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "note": "Holger Rhode's 1956 purchase requires no shared record in this scope.",
+      "evidence": "https://arkiv.dk/vis/4881386"
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "annual attendance",
+      "result": "reviewRequired",
+      "note": "Archive says more than 200,000 visitors in 1962; not an exact integer for schema.",
+      "evidence": "https://arkiv.dk/vis/4881386"
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "current/historical attraction inventory",
+      "result": "applied",
+      "note": "Three unambiguously named historical guest attractions applied.",
+      "evidence": "https://arkiv.dk/vis/4881386"
+    },
+    {
+      "lane": "historical food, shops and accommodation",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "historical/removed/planned inventory",
+      "result": "reviewRequired",
+      "note": "1985 archive evidence proves later programming but does not establish a complete closure/reopening chronology.",
+      "evidence": "https://arkiv.dk/vis/4487987"
+    },
+    {
+      "lane": "ride-model and manufacturer classification",
+      "result": "notApplicable",
+      "note": "Applied attractions are theatre/show/scenic features, not ride-model instances."
+    },
+    {
+      "lane": "images and Commons",
+      "result": "reviewRequired",
+      "note": "Commons proposed only.",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Velling%20Koller%20Eventyrhave&srnamespace=6&srlimit=10&format=json"
+    },
+    {
+      "lane": "duplicate/identity check",
+      "result": "applied",
+      "note": "Repository search found no existing Velling Koller entity."
+    }
+  ],
+  "historicalAttractions": [
+    {
+      "id": "velling-kollers-eventyrhave-amfibiumteater",
+      "name": "Amfibiumteater",
+      "file": "src/content/attractions/velling-kollers-eventyrhave-amfibiumteater.json",
+      "identityState": "confirmed-match",
+      "classification": "notApplicable",
+      "evidence": "https://arkiv.dk/vis/4881386"
+    },
+    {
+      "id": "velling-kollers-eventyrhave-gagarins-rumfart",
+      "name": "Gagarins rumfart",
+      "file": "src/content/attractions/velling-kollers-eventyrhave-gagarins-rumfart.json",
+      "identityState": "confirmed-match",
+      "classification": "notApplicable",
+      "evidence": "https://arkiv.dk/vis/4881386"
+    },
+    {
+      "id": "velling-kollers-eventyrhave-munchhausens-lineoverfart",
+      "name": "Münchhausens lineoverfart på kanonkugle",
+      "file": "src/content/attractions/velling-kollers-eventyrhave-munchhausens-lineoverfart.json",
+      "identityState": "confirmed-match",
+      "classification": "notApplicable",
+      "evidence": "https://arkiv.dk/vis/4881386"
+    }
+  ],
+  "inventoryLimitations": [
+    "Live chimpanzees are a species/exhibit description, not a named attraction record.",
+    "Broader fairy-tale installations lack stable individual titles."
+  ],
+  "sharedEntityProposals": []
+}

@@ -1,0 +1,598 @@
+{
+  "parkId": "q892017",
+  "assignment": "BonBon-Land only; shared organizations, ride models, taxonomy, images and licenses intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 38,
+    "officialAttractionListUrl": "https://www.bonbonland.dk/planlaeg-dit-besog/oplevelser/forlystelser",
+    "officialMapUrl": "https://www.bonbonland.dk/i-parken/parkkort",
+    "corroboratingOfficialAccessibilityUrl": "https://www.bonbonland.dk/dit-besog/politikker/handicappolitik",
+    "reconciliation": "The current official sitemap listed 39 attraction URLs. Thirty-eight resolve to current named attraction pages and are represented here. The remaining sitemap URL, /oplevelser/forlystelser/Suttetr, returned a 404 and is recorded as a historical/unresolved candidate rather than a current attraction. The live official map corroborates the attraction, restaurant, shop and service estate, and the official accessibility policy independently lists ride access restrictions."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate/historical names",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q892017"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://www.bonbonland.dk/"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://www.bonbonland.dk/en/forlystelser"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q892017"
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q892017"
+    },
+    {
+      "lane": "timezone",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q892017",
+      "note": "Europe/Copenhagen is the IANA zone for the sourced Danish location."
+    },
+    {
+      "lane": "official website and useful official links",
+      "result": "applied",
+      "evidence": "https://www.bonbonland.dk/"
+    },
+    {
+      "lane": "public opening and history",
+      "result": "applied",
+      "evidence": "https://trap.lex.dk/BonBon-Land"
+    },
+    {
+      "lane": "current immediate operator",
+      "result": "reviewRequired",
+      "evidence": "https://regnskaber.cvrapi.dk/53163981/amNsb3VkczovLzAzL2Q3L2ZjLzU4L2Y4LzcxZGItNDQ3My1iNjYwLTViM2Y2OWQxMjQ5NQ.pdf",
+      "note": "BonBon-Land A/S is named in the company material but a complete, owned organization record was not assigned."
+    },
+    {
+      "lane": "current direct owner",
+      "result": "reviewRequired",
+      "evidence": "https://regnskaber.cvrapi.dk/53163981/amNsb3VkczovLzAzL2Q3L2ZjLzU4L2Y4LzcxZGItNDQ3My1iNjYwLTViM2Y2OWQxMjQ5NQ.pdf",
+      "note": "Company material indicates group reporting; do not infer direct ownership without an assigned complete organization record."
+    },
+    {
+      "lane": "current ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://www.parquesreunidos.com/en/our-parks/bonbon-land",
+      "note": "Official portfolio establishes Parques Reunidos group membership; the park relationship was not applied because direct and ultimate ownership must remain distinct."
+    },
+    {
+      "lane": "historical ownership",
+      "result": "reviewRequired",
+      "evidence": "https://trap.lex.dk/BonBon-Land",
+      "note": "Trap documents a 2007 sale to Parques Reunidos; no owner history was applied pending assigned organization modeling."
+    },
+    {
+      "lane": "area",
+      "result": "applied",
+      "evidence": "https://www.bonbonland.dk/dit-besog/informationer/vores-historie"
+    },
+    {
+      "lane": "annual attendance",
+      "result": "notFound",
+      "evidence": "https://lex.dk/BonBon-Land",
+      "note": "Lex says the attendance figure is not published."
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "No separately modeled destination or district is evidenced within the owned scope; themed page labels are not schema-supported park relationships."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://www.bonbonland.dk/i-parken/parkkort"
+    },
+    {
+      "lane": "historical attraction inventory",
+      "result": "reviewRequired",
+      "evidence": "https://trap.lex.dk/BonBon-Land",
+      "note": "Opening estate (candy workshop, cinema, shop and duck boats), the 2007 Fantasy World announcement, and legacy specialist candidates were discovered but do not yet provide a complete, reconciled former-inventory source."
+    },
+    {
+      "lane": "named restaurants and shops",
+      "result": "applied",
+      "evidence": "https://www.bonbonland.dk/i-parken/parkkort",
+      "note": "13 restaurants/refreshment venues and 4 shops with individual official pages were created."
+    },
+    {
+      "lane": "shows, playgrounds and other guest-facing estate entities",
+      "result": "applied",
+      "evidence": "https://www.bonbonland.dk/i-parken/parkkort",
+      "note": "Named stages, playgrounds, water-play, games and activity areas in the official attraction directory were represented as park-scoped attraction records."
+    },
+    {
+      "lane": "Commons images",
+      "result": "reviewRequired",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=BonBon-Land&srnamespace=6&srlimit=20&format=json",
+      "note": "Eligible-looking candidates were found but import is intentionally out of scope; see Commons candidates."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "bonbon-land-albatossen",
+      "name": "Albatossen",
+      "file": "src/content/attractions/bonbon-land-albatossen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/albatossen",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-andedammen",
+      "name": "Andedammen",
+      "file": "src/content/attractions/bonbon-land-andedammen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/andedammen",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-annas-mini-mokka",
+      "name": "Annas Mini Mokka",
+      "file": "src/content/attractions/bonbon-land-annas-mini-mokka.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Annas-Mini-Mokka",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-bon-bio-4d",
+      "name": "Bon-Bio 4D",
+      "file": "src/content/attractions/bonbon-land-bon-bio-4d.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/bonbio",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-bonbon-byen",
+      "name": "BonBon-byen",
+      "file": "src/content/attractions/bonbon-land-bonbon-byen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/BonBon-byen",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-baever-rafting",
+      "name": "Bæver Rafting",
+      "file": "src/content/attractions/bonbon-land-baever-rafting.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "modelFamily",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/baeverrafting",
+      "classificationNote": "Candidate: existing Intamin Rapids Ride family (rapids-ride). Water Ride Database and Coasterpedia agree on Intamin/Rapids Ride, opening 1998, but neither is an eligible applied manufacturer source in this fragment."
+    },
+    {
+      "id": "bonbon-land-bremsesporrutsjebanen",
+      "name": "Bremsesporrutsjebanen",
+      "file": "src/content/attractions/bonbon-land-bremsesporrutsjebanen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/bremsesporrutsjebanen",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-cobratarnet",
+      "name": "Cobratårnet",
+      "file": "src/content/attractions/bonbon-land-cobratarnet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/cobratarnet",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-cowboy-spil",
+      "name": "Cowboy-spil",
+      "file": "src/content/attractions/bonbon-land-cowboy-spil.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/cowboy-spil",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-den-vade-delfin",
+      "name": "Den våde delfin",
+      "file": "src/content/attractions/bonbon-land-den-vade-delfin.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/den-vade-delfin",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-den-skore-skildpadde",
+      "name": "Den Skøre Skildpadde",
+      "file": "src/content/attractions/bonbon-land-den-skore-skildpadde.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/skildpadden",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-dragen",
+      "name": "Dragen",
+      "file": "src/content/attractions/bonbon-land-dragen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/dragen",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-guldgraveri",
+      "name": "Guldgraveri",
+      "file": "src/content/attractions/bonbon-land-guldgraveri.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/guldgraveri",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-hankatten",
+      "name": "Hankatten",
+      "file": "src/content/attractions/bonbon-land-hankatten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/hankatten",
+      "classificationNote": "Candidate: Gerstlauer spinning coaster; no matching supported shared family was found and no application is proposed."
+    },
+    {
+      "id": "bonbon-land-hestepaererne",
+      "name": "Hestepærerne",
+      "file": "src/content/attractions/bonbon-land-hestepaererne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/hestepaererne",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-klaptorsken",
+      "name": "Klaptorsken",
+      "file": "src/content/attractions/bonbon-land-klaptorsken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/klaptorsken",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-kragetraeerne",
+      "name": "Kragetræerne",
+      "file": "src/content/attractions/bonbon-land-kragetraeerne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/kragetraeerne",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-leo-farterne",
+      "name": "Leo-Farterne",
+      "file": "src/content/attractions/bonbon-land-leo-farterne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/leofarterne",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-mageklatterne",
+      "name": "Mågeklatterne",
+      "file": "src/content/attractions/bonbon-land-mageklatterne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/mageklatterne",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-ormen",
+      "name": "Ormen",
+      "file": "src/content/attractions/bonbon-land-ormen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/ormen",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-pelle-piratsprojt",
+      "name": "Pelle Piratsprøjt",
+      "file": "src/content/attractions/bonbon-land-pelle-piratsprojt.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/pelle-piratsprojt",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-pelles-pirateventyr",
+      "name": "Pelles Pirateventyr",
+      "file": "src/content/attractions/bonbon-land-pelles-pirateventyr.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Pelles-Pirateventyr",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-praerie-expressen",
+      "name": "Prærie Expressen",
+      "file": "src/content/attractions/bonbon-land-praerie-expressen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/praerie-expressen",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-rejen",
+      "name": "Rejen",
+      "file": "src/content/attractions/bonbon-land-rejen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/rejen",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-ritas-rejehop",
+      "name": "Ritas Rejehop",
+      "file": "src/content/attractions/bonbon-land-ritas-rejehop.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Ritas-Rejehop",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-soloven",
+      "name": "Søløven",
+      "file": "src/content/attractions/bonbon-land-soloven.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/soloven",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-solovens-saebebobler",
+      "name": "Søløvens Sæbebobler",
+      "file": "src/content/attractions/bonbon-land-solovens-saebebobler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Soeloevens-Saebebobler",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-sprutten",
+      "name": "Sprutten",
+      "file": "src/content/attractions/bonbon-land-sprutten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/sprutten",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-svend-svingarm",
+      "name": "Svend Svingarm",
+      "file": "src/content/attractions/bonbon-land-svend-svingarm.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/svend-svingarm",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-vandrotten",
+      "name": "Vandrotten",
+      "file": "src/content/attractions/bonbon-land-vandrotten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/vandrotten",
+      "classificationNote": "Official page establishes current identity but did not establish a supported manufacturer/model family in the applied subset."
+    },
+    {
+      "id": "bonbon-land-viktor-vandorm",
+      "name": "Viktor Vandorm",
+      "file": "src/content/attractions/bonbon-land-viktor-vandorm.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/viktor-vandorm",
+      "classificationNote": "Candidate: Zierer Force Coaster family (existing zierer-force-coaster); specialist discovery reports relocation from Panorama-Park. Requires primary or corroborated eligible evidence."
+    },
+    {
+      "id": "bonbon-land-vildsvinet",
+      "name": "Vildsvinet",
+      "file": "src/content/attractions/bonbon-land-vildsvinet.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "modelFamily",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/vildsvinet",
+      "classificationNote": "Candidate: Gerstlauer Euro-Fighter family (existing euro-fighter). Secondary sources agree; no manufacturer primary source was retained for application."
+    },
+    {
+      "id": "bonbon-land-andedam-legepladsen",
+      "name": "Andemad Legepladsen",
+      "file": "src/content/attractions/bonbon-land-andedam-legepladsen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Andemad-Legepladsen",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-bornescenen",
+      "name": "Børnescenen",
+      "file": "src/content/attractions/bonbon-land-bornescenen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Boernescenen",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-hestepaere-legepladsen",
+      "name": "Hestepære Legepladsen",
+      "file": "src/content/attractions/bonbon-land-hestepaere-legepladsen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Hestepaere-Legepladsen",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-hundeprut-legepladsen",
+      "name": "Hundeprut Legepladsen",
+      "file": "src/content/attractions/bonbon-land-hundeprut-legepladsen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Hundeprut-Legepladsen",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "bonbon-land-hundeprut-rutsjebanen",
+      "name": "Hundeprut Rutsjebanen",
+      "file": "src/content/attractions/bonbon-land-hundeprut-rutsjebanen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/hundeprutten",
+      "classificationNote": "Candidate: Zierer Tivoli Coaster family (existing zierer-tivoli-coaster), based on specialist discovery only."
+    },
+    {
+      "id": "bonbon-land-sherif-arena",
+      "name": "Sherif Arena",
+      "file": "src/content/attractions/bonbon-land-sherif-arena.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/Sherif-Arena",
+      "classificationNote": "Official page identifies a non-ride guest experience; ride-model classification is not applicable."
+    }
+  ],
+  "currentEstateEntities": {
+    "restaurants": 13,
+    "shops": 4,
+    "source": "https://www.bonbonland.dk/i-parken/parkkort"
+  },
+  "historicalAndMismatchLedger": [
+    {
+      "name": "Suttetr",
+      "identityState": "source-only",
+      "state": "unresolved",
+      "evidence": "https://www.bonbonland.dk/sitemap.xml",
+      "note": "Listed in the current sitemap but its individual URL returns 404; cannot establish identity, status, dates, or whether it is a stale spelling of a former attraction."
+    },
+    {
+      "name": "Fantasy World",
+      "identityState": "source-only",
+      "state": "former-or-unresolved",
+      "evidence": "https://www.europapress.es/economia/noticia-economia-empresas-parque-reunidos-adquiere-parque-tematico-dinamarca-20070723173828.html",
+      "note": "2007 acquisition coverage says an indoor Fantasy World precinct had opened that year. Its later status and schema representation require review."
+    },
+    {
+      "name": "Kaninus",
+      "identityState": "source-only",
+      "state": "unresolved",
+      "evidence": "https://coasterpedia.net/wiki/B%C3%A6ver_Rafting",
+      "note": "Referenced by a specialist page's BonBon-Land coaster navigation but not found on current official inventory; no eligible corroboration retained."
+    }
+  ],
+  "commonsCandidates": [
+    {
+      "subject": "BonBon-Land",
+      "filePage": "https://commons.wikimedia.org/wiki/File:BonBon-Lands_indgang.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/BonBon-Lands_indgang.jpg",
+      "creator": "EosKøge",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 960,
+      "height": 720,
+      "bytes": 276238,
+      "sha1": "9252ea42370a57909274668918fe4cfcdbd8377a",
+      "fit": "Park entrance; candidate primary park image."
+    },
+    {
+      "subject": "Bon-Bio 4D",
+      "filePage": "https://commons.wikimedia.org/wiki/File:BonBon-Lands_biograf_BON-BIO_4D.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/BonBon-Lands_biograf_BON-BIO_4D.jpg",
+      "creator": "EosKøge",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 960,
+      "height": 720,
+      "bytes": 230468,
+      "sha1": "1883e220cd0341a0bb27bc3f5e3a3a32d7311a75",
+      "fit": "Unambiguous attraction exterior; candidate additional image."
+    },
+    {
+      "subject": "Vildsvinet",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Vildsvinet_(BonBon-Land).jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Vildsvinet_%28BonBon-Land%29.jpg",
+      "creator": "milst1 (Martin Lewison)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "width": 3264,
+      "height": 2448,
+      "bytes": 1960474,
+      "sha1": "ba474a9acbafc34ea2149a6bce68b12df9326ba8",
+      "fit": "Unambiguous coaster photograph; candidate primary attraction image."
+    }
+  ],
+  "organizationAndModelProposals": [
+    {
+      "entity": "BonBon-Land A/S",
+      "proposal": "Create an organization record only if an owner is assigned. Company source: https://regnskaber.cvrapi.dk/53163981/amNsb3VkczovLzAzL2Q3L2ZjLzU4L2Y4LzcxZGItNDQ3My1iNjYwLTViM2Y2OWQxMjQ5NQ.pdf"
+    },
+    {
+      "entity": "Bæver Rafting",
+      "proposal": "Candidate existing ride model rapids-ride / Intamin; do not apply until evidence eligibility is confirmed. Sources considered: https://waterridedatabase.com/rides/denmark/bonbon-land/beaver-rafting and https://coasterpedia.net/wiki/B%C3%A6ver_Rafting"
+    },
+    {
+      "entity": "Vildsvinet",
+      "proposal": "Candidate existing Gerstlauer Euro-Fighter family; do not apply until a manufacturer or equally eligible corroborating source is retained. Source considered: https://en.wikipedia.org/wiki/Vild-Svinet"
+    },
+    {
+      "entity": "Viktor Vandorm",
+      "proposal": "Candidate Zierer Force Coaster family and possible relocation from Panorama-Park; specialist-only discovery requires corroboration. Source considered: https://de.wikipedia.org/wiki/BonBon-Land"
+    },
+    {
+      "entity": "Hundeprut Rutsjebanen",
+      "proposal": "Candidate Zierer Tivoli Coaster family; specialist-only discovery requires corroboration. Source considered: https://de.wikipedia.org/wiki/Hundeprut_Rutsjebanen"
+    }
+  ]
+}

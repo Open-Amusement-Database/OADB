@@ -1,0 +1,419 @@
+{
+  "parkId": "romo-lege-og-labyrintpark",
+  "assignment": "Rømø Lege- og Labyrintpark (OpenStreetMap way 38457572) only; no shared organizations, models, images, licenses, taxonomy or schema changes.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "scopeDecision": {
+    "result": "inScope",
+    "evidence": "https://www.visitdenmark.dk/danmark/explore/roemoe-lege-og-labyrintpark-gdk1076936",
+    "note": "Official site and the national tourism listing identify an active commercial family/theme park with fixed labyrinths and games."
+  },
+  "sources": {
+    "officialHome": "https://romolab.dk/",
+    "officialActivities": "https://romolab.dk/aktiviteter/",
+    "corroborating": "https://www.visitdenmark.dk/danmark/explore/roemoe-lege-og-labyrintpark-gdk1076936",
+    "osm": "https://www.openstreetmap.org/way/38457572"
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and scope",
+      "result": "applied",
+      "evidence": "https://romolab.dk/",
+      "note": "Official site presents the operating family park with more than 25 included activities."
+    },
+    {
+      "lane": "OSM triage and duplicate identity",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/way/38457572",
+      "note": "OSM way 38457572 matches the official visitor site. This is distinct from repository park Rømø Lege & Hesteland: Engvej 5A / romolab.dk and labyrinth-games inventory versus Havnebyvej 201 / kommandoergaarden.dk and horse/play-park identity."
+    },
+    {
+      "lane": "address and coordinates",
+      "result": "applied",
+      "evidence": "https://romolab.dk/",
+      "note": "Official address is Engvej 5A, 6792 Rømø; geographic reference is the OSM way node centroid."
+    },
+    {
+      "lane": "administrative region",
+      "result": "applied",
+      "evidence": "https://www.visitdenmark.dk/danmark/explore/roemoe-lege-og-labyrintpark-gdk1076936",
+      "note": "Applied Southern Denmark for Rømø."
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": null,
+      "note": "No retained source explicitly states an IANA timezone."
+    },
+    {
+      "lane": "official links and seasonal status",
+      "result": "applied",
+      "evidence": "https://romolab.dk/",
+      "note": "Official 2026 seasonal opening dates establish seasonal operation."
+    },
+    {
+      "lane": "opening and history",
+      "result": "applied",
+      "evidence": "https://romolab.dk/aktiviteter/",
+      "note": "Official activity page says the park was established in 2008 with 12 activities and has grown to more than 25."
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://romolab.dk/",
+      "note": "Official sources supply contact details but no legal operator/direct/ultimate owner. Shared organization work is outside this assignment."
+    },
+    {
+      "lane": "area and attendance",
+      "result": "notFound",
+      "evidence": null,
+      "note": "No retained source states a usable park area or annual attendance."
+    },
+    {
+      "lane": "official activity inventory",
+      "result": "applied",
+      "evidence": "https://romolab.dk/aktiviteter/",
+      "note": "28 named activities on the official activity page plus three current home-page-only named games (Edderkoppen, Fodboldspil and Krolf) were applied."
+    },
+    {
+      "lane": "map reconciliation",
+      "result": "notFound",
+      "evidence": "https://romolab.dk/",
+      "note": "No current official park map was published or linked in retained official navigation. The activity list is the primary inventory; home page adds three games absent from it."
+    },
+    {
+      "lane": "restaurant and shop",
+      "result": "applied",
+      "evidence": "https://romolab.dk/",
+      "note": "Official home page identifies a Café selling coffee, ice cream and soft drinks; no individually named shop is listed."
+    },
+    {
+      "lane": "activities excluded as non-entities",
+      "result": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/",
+      "note": "The eight-station diploma challenge is part of the giant labyrinth rather than a separate fixed attraction. Visitors' packed food and generic small-game wording do not create venues."
+    },
+    {
+      "lane": "ride classification",
+      "result": "applied",
+      "evidence": "https://romolab.dk/aktiviteter/",
+      "note": "All 31 applied entities are labyrinths, games, sports, or play/course facilities and are correctly notApplicable; no ride has a manufacturer/model claim."
+    },
+    {
+      "lane": "shared manufacturer/model proposals",
+      "result": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/",
+      "note": "No actual ride or model family is identified; no shared records were created."
+    },
+    {
+      "lane": "Commons images",
+      "result": "notFound",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=R%C3%B8m%C3%B8%20Lege%20og%20Labyrintpark&srnamespace=6&srlimit=10&format=json",
+      "note": "Exact-name Commons search returned no files; no image was imported or proposed."
+    }
+  ],
+  "inventoryBaseline": {
+    "officialActivityPageCount": 28,
+    "officialHomePageOnlyCount": 3,
+    "appliedAttractionCount": 31,
+    "appliedRestaurantCount": 1,
+    "appliedShopCount": 0,
+    "reconciliation": "The current official activity page contains 28 named fixed activities. Home page additionally names Edderkoppen, Fodboldspil and Krolf, so all 31 distinct named current facilities are applied. The reported 'more than 25 activities' is a marketing total, not a conflicting exhaustive count."
+  },
+  "entityAudit": [
+    {
+      "id": "romo-lege-og-labyrintpark-kaempe-labyrint",
+      "name": "Kæmpe labyrint",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-kaempe-labyrint.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-lille-labyrint",
+      "name": "Lille labyrint",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-lille-labyrint.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-kaploebslabyrint",
+      "name": "Kapløbslabyrint",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-kaploebslabyrint.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-angry-birds",
+      "name": "Angry birds",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-angry-birds.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-fodboldpool",
+      "name": "Fodboldpool",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-fodboldpool.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-aegget",
+      "name": "Ægget",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-aegget.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-tangram",
+      "name": "Tangram",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-tangram.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-kaempe-vendespil",
+      "name": "Kæmpe vendespil",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-kaempe-vendespil.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-kegler",
+      "name": "Kegler",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-kegler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-pyramiden",
+      "name": "Pyramiden",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-pyramiden.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-mega-puslespil",
+      "name": "MEGA puslespil",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-mega-puslespil.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-skubbe-puslespil",
+      "name": "Skubbe puslespil",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-skubbe-puslespil.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-minerydder",
+      "name": "Minerydder",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-minerydder.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-kugle-labyrint",
+      "name": "Kugle labyrint",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-kugle-labyrint.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-kaste-ringe",
+      "name": "Kaste ringe",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-kaste-ringe.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-xxxl-skak",
+      "name": "XXXL skak",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-xxxl-skak.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-bordtennis",
+      "name": "Bordtennis",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-bordtennis.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-xxxl-4-paa-stribe",
+      "name": "XXXL 4 på stribe",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-xxxl-4-paa-stribe.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-mega-suduko",
+      "name": "Mega Suduko",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-mega-suduko.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-mega-lego",
+      "name": "Mega Lego",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-mega-lego.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-petanque",
+      "name": "Petanque",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-petanque.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-xxxl-kryds-og-bolle",
+      "name": "XXXL Kryds og bolle",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-xxxl-kryds-og-bolle.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-krokodille-stien",
+      "name": "Krokodille stien",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-krokodille-stien.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-tarzanbane",
+      "name": "Tarzanbane",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-tarzanbane.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-kaempe-ludo",
+      "name": "Kæmpe Ludo",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-kaempe-ludo.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-hinkesten",
+      "name": "Hinkesten",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-hinkesten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-xxxl-domino",
+      "name": "XXXL Domino",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-xxxl-domino.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-kuglespil",
+      "name": "Kuglespil",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-kuglespil.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/aktiviteter/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-edderkoppen",
+      "name": "Edderkoppen",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-edderkoppen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-fodboldspil",
+      "name": "Fodboldspil",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-fodboldspil.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/"
+    },
+    {
+      "id": "romo-lege-og-labyrintpark-krolf",
+      "name": "Krolf",
+      "file": "src/content/attractions/romo-lege-og-labyrintpark-krolf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://romolab.dk/"
+    }
+  ],
+  "imageProposals": [],
+  "organizationProposals": [],
+  "modelProposals": [],
+  "unresolved": [
+    "Legal operator, direct owner and ultimate owner are not identified by retained sources.",
+    "No official current map located.",
+    "No legal-entity link supports organisation creation."
+  ],
+  "checks": {
+    "json": "passed",
+    "references": "passed: pnpm validate:data",
+    "prettier": "passed",
+    "pnpmCheck": "passed: 0 errors, 0 warnings, 0 hints",
+    "gitDiffCheck": "passed"
+  }
+}
