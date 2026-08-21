@@ -1,0 +1,750 @@
+{
+  "parkId": "q1063513",
+  "parkName": "LEGOLAND Billund",
+  "auditDate": "2026-08-21",
+  "scope": "Assigned park and its attraction records only. Shared organizations, ride models, taxonomy, image records, licenses, schemas, and registry were deliberately not edited.",
+  "inventoryBaseline": [
+    {
+      "name": "LEGOLAND Billund — Rides & Attractions",
+      "url": "https://www.legoland.dk/en/explore/the-park/attractions/",
+      "role": "Official current roster; 49 named entries extracted on 2026-08-21."
+    },
+    {
+      "name": "LEGOLAND Billund — 2026 accessibility guide",
+      "url": "https://www.legoland.dk/media/mxhpgj4x/2026-093-vis-hensyn-folder.pdf",
+      "role": "Independent official roster/restrictions cross-check."
+    }
+  ],
+  "counts": {
+    "officialCurrentAttractions": 49,
+    "repositoryAttractionsBefore": 3,
+    "repositoryAttractionsMatched": 2,
+    "attractionsCreated": 47,
+    "attractionsUpdated": 2,
+    "currentOfficialAttractionsUnmatched": 0,
+    "repositoryOnlyAttractions": 1,
+    "exactVariantClassifications": 1,
+    "modelFamilyClassifications": 0,
+    "customClassifications": 0,
+    "conflictingClassifications": 0,
+    "unresolvedRideClassifications": 27,
+    "notApplicableClassifications": 21,
+    "imagesImported": 0
+  },
+  "amenityInventory": {
+    "officialNamedParkFoodVenueCount": 5,
+    "officialNamedParkShopCount": 4,
+    "restaurantRecordsCreated": 5,
+    "shopRecordsCreated": 4,
+    "officialFoodRosterUrl": "https://www.legoland.dk/en/explore/eating-shopping/food-beverage/",
+    "officialShoppingRosterUrl": "https://www.legoland.dk/en/explore/eating-shopping/shopping/",
+    "officialCurrentMapUrl": "https://www.legoland.dk/media/e2md14ul/2026-007-parkmap-mobil.jpg",
+    "officialAppUrl": "https://www.legoland.dk/en/plan-your-day/",
+    "officialAccessibilityUrl": "https://www.legoland.dk/media/mxhpgj4x/2026-093-vis-hensyn-folder.pdf",
+    "corroboratingOfficialSourceUrl": "https://www.legoland.dk/en/plan-your-day/information/accessibility-at-legoland/",
+    "reconciliation": "The current official in-park Food & Beverage roster has five named venues, all created as restaurants. The current official Shopping roster has four named shops, all created. The separate current resort restaurant roster also names Hotel LEGOLAND® Panorama, Knights' Tavern Restaurant and Pirates' Inn Restaurant; they are hotel/holiday-village venues, so no incorrect parkId relationship was inferred. The official app/plan-your-day material confirms an interactive map and restaurant/shop information, while the 2026 accessibility guide confirms access to all shops and restaurants but does not enumerate further venue names."
+  },
+  "parkCompleteness": {
+    "identity": {
+      "result": "applied",
+      "sources": ["https://www.legoland.dk/en/about-legoland/"]
+    },
+    "status": {
+      "result": "applied",
+      "sources": ["https://www.legoland.dk/en/explore/the-park/attractions/"]
+    },
+    "fullAddress": {
+      "result": "applied",
+      "sources": ["https://www.legoland.dk/en/plan-your-day/help/contact/"]
+    },
+    "administrativeRegionAndHierarchy": {
+      "result": "alreadyComplete",
+      "sources": ["https://www.legoland.dk/en/plan-your-day/help/contact/"],
+      "note": "Existing first-level Southern Denmark record retained; municipality hierarchy was not changed without an OSM source response."
+    },
+    "coordinates": {
+      "result": "notFound",
+      "sourcesChecked": ["OpenStreetMap Nominatim search for the official address"],
+      "note": "No successfully retrievable OSM record during this audit; no coordinate was inferred."
+    },
+    "timezone": {
+      "result": "notFound",
+      "sourcesChecked": ["official contact and visit pages"],
+      "note": "No source explicitly supporting an IANA timezone was found; no timezone was inferred."
+    },
+    "websiteAndOfficialLinks": {
+      "result": "applied",
+      "sources": [
+        "https://www.legoland.dk/en/",
+        "https://www.legoland.dk/en/explore/the-park/attractions/"
+      ]
+    },
+    "publicOpeningAndHistory": {
+      "result": "applied",
+      "sources": ["https://www.legoland.dk/en/about-legoland/"],
+      "note": "Official history supports the 1968 opening year; it does not provide a day-level date on the cited page."
+    },
+    "currentImmediateOperator": {
+      "result": "reviewRequired",
+      "candidate": "LEGOLAND ApS",
+      "sources": [
+        "https://dma.mst.dk/vis-virksomhed/9c454d22-1973-4ebc-a45f-deb65888f5b6",
+        "https://www.merlinentertainments.biz/media/1171/annual-report-and-accounts-2017-screen-version-3.pdf"
+      ],
+      "reason": "A complete organization record is not assigned to this worker; do not add an unresolved reference."
+    },
+    "currentDirectOwner": {
+      "result": "reviewRequired",
+      "candidate": "Merlin Entertainments group",
+      "sources": [
+        "https://www.merlinentertainments.biz/media/1171/annual-report-and-accounts-2017-screen-version-3.pdf"
+      ],
+      "reason": "Ownership relationship and current legal chain need shared organization records and a current corporate source."
+    },
+    "currentUltimateOwner": {
+      "result": "reviewRequired",
+      "candidate": "Merlin Entertainments group",
+      "sources": [
+        "https://www.merlinentertainments.biz/newsroom/news-releases/2026/lego-group-completes-acquisition/"
+      ],
+      "reason": "The cited release confirms Merlin operates eleven LEGOLAND resorts but does not establish the park's complete ownership chain."
+    },
+    "historicalOperatorsAndOwners": {
+      "result": "notFound",
+      "sourcesChecked": ["official park history", "Merlin historical annual reports"],
+      "note": "No sufficiently current, unambiguous ownership-history chain was found for direct application."
+    },
+    "area": {
+      "result": "notFound",
+      "sourcesChecked": ["official park pages", "Billund municipality environmental decision"],
+      "note": "No reliable total park-area figure was identified."
+    },
+    "annualAttendance": {
+      "result": "notFound",
+      "sourcesChecked": ["official park history"],
+      "note": "The official history gives 625,000 first-season guests, but no year-normalized annual-attendance series suitable for the current field."
+    },
+    "destinationAndDistrictRelationships": {
+      "result": "notFound",
+      "sourcesChecked": ["official resort and attraction pages"],
+      "note": "No existing destination/district entity was established for a schema-valid reference."
+    },
+    "currentAmenities": {
+      "result": "applied",
+      "sources": [
+        "https://www.legoland.dk/en/explore/eating-shopping/food-beverage/",
+        "https://www.legoland.dk/en/explore/eating-shopping/shopping/",
+        "https://www.legoland.dk/en/plan-your-day/",
+        "https://www.legoland.dk/media/mxhpgj4x/2026-093-vis-hensyn-folder.pdf"
+      ],
+      "note": "Five named in-park food venues and four named in-park shops were created. Named hotel/resort dining, lands, services and unnamed categories are retained as explicit schema limitations below rather than force-fitted."
+    },
+    "commonsImages": {
+      "result": "applied",
+      "note": "Eligible candidates were checked and recorded below; no image was imported because image records/assets are outside assignment ownership."
+    }
+  },
+  "attractionLedger": [
+    {
+      "officialName": "Apocalypseburg Sky Battle",
+      "officialCurrentStatus": "temporarilyOutOfService",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/apocalypseburg-sky-battle-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Technical Park Aerobat / Sky Fly candidate; only regional-specialist evidence found."
+    },
+    {
+      "officialName": "Arctic Basecamp",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/arctic-basecamp-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Building/play experience; no ride vehicle."
+    },
+    {
+      "officialName": "Arctic Icebreakers",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/arctic-icebreakers-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Build-and-float activity; no ride vehicle."
+    },
+    {
+      "officialName": "Atlantis by SEA LIFE™",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/atlantis-by-sea-life-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Aquarium/exhibit."
+    },
+    {
+      "officialName": "Benny's Playship",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/bennys-playship-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Playground."
+    },
+    {
+      "officialName": "Cole's Rock Climb",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/coles-rock-climb-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Climbing wall."
+    },
+    {
+      "officialName": "The Dragon",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/the-dragon-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Vekoma candidate from secondary coverage; exact Billund model evidence not established."
+    },
+    {
+      "officialName": "DUPLO® Express",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/duplo-express-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Miniature train; manufacturer/model not established."
+    },
+    {
+      "officialName": "DUPLO® Planes",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/duplo-planes-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Children's airplane ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "DUPLO® FUN",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/duplo-fun-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Indoor play experience."
+    },
+    {
+      "officialName": "DUPLO® Playhouses",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/duplo-playhouses-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Playground."
+    },
+    {
+      "officialName": "Emmet’s Flying Adventure - Masters of Flight",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/emmets-flying-adventure-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Flying-theatre supplier candidate requires a shared-model decision."
+    },
+    {
+      "officialName": "Fire Brigade",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/fire-brigade-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Ride type is apparent but manufacturer/model not established."
+    },
+    {
+      "officialName": "Flying Eagle",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/flying-eagle-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Zierer custom coaster candidate; no eligible primary installation specification found."
+    },
+    {
+      "officialName": "Frog Hopper",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/frog-hopper-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Tower ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "Ghost – The Haunted House",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "matchedExisting",
+      "attractionFile": "src/content/attractions/ghost-the-haunted-house-q122459883.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Walk-through haunted house and mirror maze."
+    },
+    {
+      "officialName": "Jungle Racers",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/jungle-racers-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Water-scooter ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "Caterpillar",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/caterpillar-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Carousel ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "LEGO® Canoe",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lego-canoe-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Canoe ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "LEGO® Create & Play",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lego-create-and-play-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Build/play experience."
+    },
+    {
+      "officialName": "LEGO® DUPLO® PEPPA PIG Playground",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lego-duplo-peppa-pig-playground-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Playground."
+    },
+    {
+      "officialName": "LEGO® Ferrari Build & Race",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lego-ferrari-build-and-race-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Build/play experience."
+    },
+    {
+      "officialName": "LEGO® NINJAGO® The Ride",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lego-ninjago-the-ride-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Interactive dark-ride system candidate requires manufacturer/model evidence."
+    },
+    {
+      "officialName": "LEGO® Safari",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lego-safari-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Guided jeep ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "LEGO® Studios",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lego-studios-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "4D cinema."
+    },
+    {
+      "officialName": "LEGO® Train",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lego-train-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Park train; manufacturer/model not established."
+    },
+    {
+      "officialName": "LEGOLDMINE®",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/legoldmine-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Gold-panning activity."
+    },
+    {
+      "officialName": "LEGONDOL®",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/legondol-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Mini Ferris wheel; manufacturer/model not established."
+    },
+    {
+      "officialName": "LEGOREDO® River",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/legoredo-river-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Build-and-float activity."
+    },
+    {
+      "officialName": "Lloyd’s Laser Maze",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/lloyds-laser-maze-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Laser-maze activity."
+    },
+    {
+      "officialName": "Mini Boats",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/mini-boats-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Guest-piloted boat ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "Minifigure Speedway",
+      "officialCurrentStatus": "temporarilyOutOfService",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/minifigure-speedway-legoland-billund.json",
+      "rideModelClassification": "exactVariant",
+      "notes": "ZIERER Dueling Reverse Coaster; a shared ride-model record is required before adding the reference."
+    },
+    {
+      "officialName": "Miniland",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/miniland-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Model/exhibit area."
+    },
+    {
+      "officialName": "Monorail",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/monorail-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Monorail system; manufacturer/model not established."
+    },
+    {
+      "officialName": "Monster Wall",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/monster-wall-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Climbing wall."
+    },
+    {
+      "officialName": "Music Fountain",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/music-fountain-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Fountain/show."
+    },
+    {
+      "officialName": "Nintendo Game Zone",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/nintendo-game-zone-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Game area."
+    },
+    {
+      "officialName": "Pirate Boats",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "matchedExisting",
+      "attractionFile": "src/content/attractions/pirate-boats-q2673054.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Boat ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "Pirate Carousel",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/pirate-carousel-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Carousel; manufacturer/model not established."
+    },
+    {
+      "officialName": "Pirate Lagoon",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/pirate-lagoon-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Playground."
+    },
+    {
+      "officialName": "Pirate Splash Battle",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/pirate-splash-battle-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Splash-battle ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "Pirate Wave Breaker",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/pirate-wave-breaker-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Ride manufacturer/model not established."
+    },
+    {
+      "officialName": "Polar X-plorer",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/polar-x-plorer-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Zierer Elevated Seating Coaster candidate; a supporting primary product/installation source was not found."
+    },
+    {
+      "officialName": "Western Ride",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/western-ride-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Carousel; manufacturer/model not established."
+    },
+    {
+      "officialName": "Unikitty’s Disco Drop",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/unikittys-disco-drop-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Drop tower; manufacturer/model not established."
+    },
+    {
+      "officialName": "The Great LEGO® Reef",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/the-great-lego-reef-legoland-billund.json",
+      "rideModelClassification": "notApplicable",
+      "notes": "Build/play exhibit."
+    },
+    {
+      "officialName": "THE TEMPLE",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/the-temple-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Interactive dark ride; manufacturer/model not established."
+    },
+    {
+      "officialName": "Traffic School",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/traffic-school-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Driving attraction; manufacturer/model not established."
+    },
+    {
+      "officialName": "X-treme Racers",
+      "officialCurrentStatus": "listed",
+      "repositoryDisposition": "created",
+      "attractionFile": "src/content/attractions/x-treme-racers-legoland-billund.json",
+      "rideModelClassification": "unresolved",
+      "notes": "Mack wild-mouse candidate; repository's Technic Coaster QID is an unresolved generic/identity mismatch."
+    }
+  ],
+  "historicalAndRepositoryReconciliation": [
+    {
+      "entity": "Technic Coaster (Q23663064)",
+      "classification": "repositoryOnlyReviewRequired",
+      "file": "src/content/attractions/q23663064-q23663064.json",
+      "candidate": "Possible generic Wikidata item/model-related ingest record rather than a Billund installation; it is not listed on the 2026 official roster. X-treme Racers was created as the separate current Billund record.",
+      "sources": [
+        "https://ideas.lego.com/projects/55810791-6e42-4a6d-8ac5-45e0310a27b9",
+        "https://www.legoland.dk/en/explore/the-park/attractions/"
+      ],
+      "recommendedDecision": "Confirm the QID's intended scope before merge, rename, or deletion; leave it draft:true."
+    },
+    {
+      "entity": "Vikings River Splash",
+      "classification": "formerAttractionReviewRequired",
+      "candidate": "Former Billund attraction/site area; an official 2022 accessibility guide lists it and a 2024 municipality decision refers to its former activity area.",
+      "sources": [
+        "https://www.legoland.dk/media/esqdtyym/vishensyn2022-a5-uk.pdf",
+        "https://dma.mst.dk/vis-sag/download/2c97a5bc-c6cf-4b94-a48f-e2518c823995"
+      ],
+      "recommendedDecision": "Create only after a source establishes a complete identity, dates, and technical relationship; no record was invented."
+    }
+  ],
+  "rideModelProposals": [
+    {
+      "attraction": "Minifigure Speedway",
+      "classification": "exactVariant",
+      "proposedSharedRideModel": {
+        "id": "zierer-dueling-reverse-coaster",
+        "name": "Dueling Reverse Coaster",
+        "manufacturerId": "zierer"
+      },
+      "sources": [
+        "https://www.zierer.com/en/news-trade-shows/news-detail/dueling-reverse-coaster-opens-at-legoland-billund-resort-in-denmark"
+      ],
+      "reason": "Manufacturer calls Billund installation its second Dueling Reverse Coaster and says the layout was developed specifically for the concept. Shared-file owner should decide whether this is a family or a single standardized model before linking the attraction."
+    },
+    {
+      "attraction": "Apocalypseburg Sky Battle",
+      "classification": "unresolved",
+      "candidate": "Technical Park Aerobat",
+      "sources": [
+        "https://www.pretparken.be/NL/article/2248/legoland-billund-opent-dit-voorjaar-nieuw-themagebied",
+        "https://www.legoland.dk/en/explore/the-park/attractions/apocalypseburg-sky-battle/"
+      ],
+      "reason": "Regional specialist identifies the Aerobat; no manufacturer source was verified for an exact shared-model assignment."
+    },
+    {
+      "attraction": "X-treme Racers",
+      "classification": "unresolved",
+      "candidate": "Mack Rides wild mouse / LEGO Technic coaster family",
+      "sources": [
+        "https://ideas.lego.com/projects/55810791-6e42-4a6d-8ac5-45e0310a27b9",
+        "https://www.legoland.dk/en/explore/the-park/attractions/"
+      ],
+      "reason": "The official LEGO-hosted project establishes cross-park alternate names but not a model record precise enough to link without a shared-model audit."
+    },
+    {
+      "attraction": "Polar X-plorer",
+      "classification": "unresolved",
+      "candidate": "Zierer Elevated Seating Coaster",
+      "sources": [
+        "https://www.legoland.dk/en/explore/the-park/attractions/",
+        "https://de.wikipedia.org/wiki/Polar_X-plorer"
+      ],
+      "reason": "The manufacturer/model claim remains discovery-only pending an eligible primary or corroborating trade source."
+    },
+    {
+      "attraction": "Flying Eagle",
+      "classification": "unresolved",
+      "candidate": "Zierer custom family coaster",
+      "sources": [
+        "https://www.legoland.dk/en/explore/the-park/attractions/",
+        "https://www.mynewsdesk.com/dk/legolandbillund/pressreleases/legoland-r-aabnede-saeson-nummer-50-med-kongeligt-besoeg-2458513"
+      ],
+      "reason": "Official park press confirms operational technical facts but not manufacturer/model; do not invent a custom configuration."
+    }
+  ],
+  "commonsCandidates": [
+    {
+      "subject": "THE TEMPLE",
+      "action": "proposeOnly",
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_The_Temple_(Adventure_Land).jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Legoland_Billund_-_The_Temple_%28Adventure_Land%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Kigsz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "mimeType": "image/jpeg",
+      "dimensions": "3944×2918",
+      "byteSize": 3825196,
+      "sha1": "939261929f14abca074663aee42bf24bb6b4ee7e",
+      "context": "2026-08-15; direct, unambiguous subject fit; no restrictions returned by API."
+    },
+    {
+      "subject": "Traffic School",
+      "action": "proposeOnly",
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Trafikskolen_01.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Legoland_Billund_-_Trafikskolen_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Leif Jørgensen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "mimeType": "image/jpeg",
+      "dimensions": "2562×1902",
+      "byteSize": 2700290,
+      "sha1": "87a138c4452b427ca94a89ebd4eb22ff6904b3b0",
+      "context": "2026-04-28; direct, unambiguous subject fit; no restrictions returned by API."
+    },
+    {
+      "subject": "LEGOLAND Billund / The Dragon setting",
+      "action": "proposeOnly",
+      "filePageUrl": "https://commons.wikimedia.org/wiki/File:Legoland_Billund,_Castle_(1).jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Legoland_Billund%2C_Castle_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "creator": "Toxophilus",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "mimeType": "image/jpeg",
+      "dimensions": "4032×3024",
+      "byteSize": 4846212,
+      "sha1": "78c3b4df4f09ad30a4918e3d5da9238f58d752a0",
+      "context": "2024-08-19; park-castle setting but less direct than a subject-specific image, so not recommended as a primary park image."
+    }
+  ],
+  "sourceCompliance": {
+    "officialInventory": "Applied only for factual current roster/status and exact official descriptions.",
+    "specialistSources": "Used for discovery/proposals only; not the sole support for applied data.",
+    "commons": "Metadata re-queried 2026-08-21; all candidates remain proposals because images/assets are unowned."
+  },
+  "amenityCounts": {
+    "officialNamedParkFoodVenues": 5,
+    "restaurantRecordsCreated": 5,
+    "officialNamedParkShops": 4,
+    "shopRecordsCreated": 4,
+    "duplicateParkFoodVenueNames": 0,
+    "duplicateParkShopNames": 0,
+    "temporaryOrPopUpVenuesIncluded": 0,
+    "unnamedVenueCategories": 0,
+    "namedHotelResortFoodVenuesExcludedForParentRelationship": 3
+  },
+  "amenityLedger": [
+    {
+      "name": "Burger Kitchen",
+      "record": "src/content/restaurants/legoland-billund-burger-kitchen.json",
+      "classification": "current in-park food venue created",
+      "evidence": "https://www.legoland.dk/en/explore/eating-shopping/food-beverage/burger-kitchen/"
+    },
+    {
+      "name": "Outpost Burger",
+      "record": "src/content/restaurants/legoland-billund-outpost-burger.json",
+      "classification": "current in-park food venue created",
+      "evidence": "https://www.legoland.dk/en/explore/eating-shopping/food-beverage/outpost-burger/"
+    },
+    {
+      "name": "Saloon",
+      "record": "src/content/restaurants/legoland-billund-saloon.json",
+      "classification": "current in-park food venue created",
+      "evidence": "https://www.legoland.dk/en/explore/eating-shopping/food-beverage/saloon/"
+    },
+    {
+      "name": "Dolly's Coffee Shop",
+      "record": "src/content/restaurants/legoland-billund-dollys-coffee-shop.json",
+      "classification": "current in-park food venue created",
+      "evidence": "https://www.legoland.dk/en/explore/eating-shopping/food-beverage/dollys-coffee-shop/"
+    },
+    {
+      "name": "Pirates’ Coffee",
+      "record": "src/content/restaurants/legoland-billund-pirates-coffee.json",
+      "classification": "current in-park food venue created",
+      "evidence": "https://www.legoland.dk/en/explore/eating-shopping/food-beverage/pirates-coffee/"
+    },
+    {
+      "name": "LEGO® Shop; LEGO® NINJAGO® Shop; Family Fashion og Kids Wear; Go Figure",
+      "classification": "four current in-park shops created",
+      "evidence": "https://www.legoland.dk/en/explore/eating-shopping/shopping/"
+    }
+  ],
+  "amenitySchemaLimitations": [
+    {
+      "name": "Hotel LEGOLAND® Panorama; Knights' Tavern Restaurant; Pirates' Inn Restaurant",
+      "classification": "named current hotel/resort dining venues",
+      "evidence": "https://www.legoland.dk/en/short-break/explore/restaurants-shops/",
+      "note": "These are associated respectively with Hotel LEGOLAND®, LEGOLAND® Castle Hotel and LEGOLAND® Holiday Village. The live restaurant schema requires parkId or an existing districtId and has no hotel/resort relationship; no incorrect q1063513 park link was created."
+    },
+    {
+      "name": "THE LEGO® MOVIE™ World; DUPLO® Land; LEGO® NINJAGO® World; LEGO® DUPLO® PEPPA PIG Playground; Adventure Land; LEGOREDO® Town; Pirate Land; Imagination Zone; Miniland; Knight's Kingdom; Polar Land",
+      "classification": "named lands/areas",
+      "evidence": "https://www.legoland.dk/en/explore/",
+      "note": "Official park marketing areas lack an eligible existing district/entity relationship and were not force-fitted."
+    },
+    {
+      "name": "Buy Now & Collect Later; Information Desk collection; Hotel LEGOLAND reception collection",
+      "classification": "named shopping services",
+      "evidence": "https://www.legoland.dk/en/explore/eating-shopping/shopping/",
+      "note": "Services/collection points are not shops in the live schema."
+    },
+    {
+      "name": "Temporary kiosks, pop-ups and unnamed sales points",
+      "classification": "notApplicable/notFound",
+      "evidence": "https://www.legoland.dk/en/explore/eating-shopping/food-beverage/",
+      "note": "No persistent separately named current item was identified in the official roster, so none was added."
+    }
+  ],
+  "reviewRequired": [
+    "Create and source complete shared organization records before adding operator/owner relationships.",
+    "Assign an owner to the shared ZIERER Dueling Reverse Coaster ride-model proposal before linking Minifigure Speedway.",
+    "Resolve whether repository record Q23663064 denotes the Billund X-treme Racers installation; do not merge or delete without confirmation.",
+    "Perform a separate manufacturer/model evidence audit for the 27 ride attractions classified unresolved.",
+    "Assign ownership for official restaurants, shops, shows, hotels, and districts if those estate lanes are to be modelled.",
+    "Create hotel/resort entities or add a supported hotel/resort parent relationship before representing the three named current hotel/holiday-village restaurants."
+  ]
+}

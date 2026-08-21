@@ -1,0 +1,87 @@
+{
+  "auditDate": "2026-08-21",
+  "purpose": "Final scope classifications for curated candidates that should not be forced into the park collection under the live schema.",
+  "rows": [
+    {
+      "candidateName": "Fjord&Bælt",
+      "classification": "probableOutOfScopeAquariumResearchCentre",
+      "reason": "The official institution presents a marine aquarium, research and education centre; it is not an amusement/theme park.",
+      "sourcesChecked": ["https://fjordbaelt.dk/", "https://fjordbaelt.dk/om-fjordbaelt/"],
+      "currentOfficialAttractionCount": 0,
+      "completenessLanes": {
+        "identityAndNames": "applied",
+        "status": "alreadyCompleteAsSourceEntity",
+        "address": "notApplicableToParkAudit",
+        "administrativeRegion": "notApplicableToParkAudit",
+        "coordinatesAndTimezone": "notApplicableToParkAudit",
+        "officialWebsiteAndLinks": "applied",
+        "publicHistory": "notApplicableToParkAudit",
+        "currentOperator": "notApplicableToParkAudit",
+        "currentDirectOwner": "notApplicableToParkAudit",
+        "currentUltimateOwner": "notApplicableToParkAudit",
+        "historicalOperatorsAndOwners": "notApplicableToParkAudit",
+        "area": "notApplicableToParkAudit",
+        "annualAttendance": "notApplicableToParkAudit",
+        "destinationAndDistricts": "notApplicableToParkAudit",
+        "completeAttractionInventory": "notApplicableToParkAudit",
+        "estateEntities": "notApplicableToParkAudit",
+        "commonsImages": "notApplicableUntilEntityTypeExists"
+      },
+      "remainingDecision": "None for this amusement/theme-park audit; a future aquarium collection could represent it."
+    },
+    {
+      "candidateName": "Lalandia Rødby",
+      "classification": "reviewRequiredResortDestinationWithWaterpark",
+      "reason": "Official material presents a holiday-home resort/holiday centre centered on Aquadome waterpark, shops, dining and activities. The destination schema can represent a resort and embedded waterpark, but creating a portfolio-wide migration from park candidates is a gated modeling decision.",
+      "sourcesChecked": ["https://www.lalandia.dk/en/rodby"],
+      "currentOfficialAttractionCount": 0,
+      "completenessLanes": {
+        "identityAndNames": "applied",
+        "status": "appliedAsCandidate",
+        "address": "reviewRequiredDestinationMigration",
+        "administrativeRegion": "reviewRequiredDestinationMigration",
+        "coordinatesAndTimezone": "notFound",
+        "officialWebsiteAndLinks": "applied",
+        "publicHistory": "notFound",
+        "currentOperator": "reviewRequired",
+        "currentDirectOwner": "reviewRequired",
+        "currentUltimateOwner": "reviewRequired",
+        "historicalOperatorsAndOwners": "notFound",
+        "area": "notFound",
+        "annualAttendance": "notFound",
+        "destinationAndDistricts": "reviewRequiredSchemaMigration",
+        "completeAttractionInventory": "notApplicableUntilScopeApproved",
+        "estateEntities": "reviewRequiredSchemaMigration",
+        "commonsImages": "reviewRequired"
+      },
+      "remainingDecision": "Approve a three-site Lalandia destination migration and decide whether Aquadome waterparks are in national park scope."
+    },
+    {
+      "candidateName": "Lalandia Søndervig",
+      "classification": "reviewRequiredResortDestinationWithWaterpark",
+      "reason": "Official material presents a holiday-home resort/holiday centre centered on Aquadome waterpark, shops, dining and activities. It is not silently classified as a conventional amusement park.",
+      "sourcesChecked": ["https://www.lalandia.dk/en/sondervig"],
+      "currentOfficialAttractionCount": 0,
+      "completenessLanes": {
+        "identityAndNames": "applied",
+        "status": "appliedAsCandidate",
+        "address": "reviewRequiredDestinationMigration",
+        "administrativeRegion": "reviewRequiredDestinationMigration",
+        "coordinatesAndTimezone": "notFound",
+        "officialWebsiteAndLinks": "applied",
+        "publicHistory": "notFound",
+        "currentOperator": "reviewRequired",
+        "currentDirectOwner": "reviewRequired",
+        "currentUltimateOwner": "reviewRequired",
+        "historicalOperatorsAndOwners": "notFound",
+        "area": "notFound",
+        "annualAttendance": "notFound",
+        "destinationAndDistricts": "reviewRequiredSchemaMigration",
+        "completeAttractionInventory": "notApplicableUntilScopeApproved",
+        "estateEntities": "reviewRequiredSchemaMigration",
+        "commonsImages": "reviewRequired"
+      },
+      "remainingDecision": "Approve a three-site Lalandia destination migration and decide whether Aquadome waterparks are in national park scope."
+    }
+  ]
+}

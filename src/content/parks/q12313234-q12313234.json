@@ -3,14 +3,41 @@
   "slug": "fyns-tivoli",
   "wikidataId": "Q12313234",
   "name": "Fyns Tivoli",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Odense Municipality",
+    "locality": "Odense",
     "countryCode": "DK"
   },
   "administrativeRegionLevel1": {
     "name": "Southern Denmark",
     "wikidataId": "Q26061"
   },
-  "draft": true
+  "timezone": "Europe/Copenhagen",
+  "draft": false,
+  "sources": [
+    {
+      "name": "Odense Kommune — Fra lille dyrehave til vild zoo",
+      "url": "https://www.odense.dk/brug-byen/fritid-og-udeliv/ud-i-det-blaa-odense-aa/ud-i-det-blaa/post-24-odensedkzoo",
+      "description": "Municipal history documents the separation and renaming to Fyns Tivoli A/S in 1962, the 1993 sale process, and later incorporation of the former site into Odense Zoo."
+    },
+    {
+      "name": "Historiens Hus — Fyns Tivoli",
+      "url": "https://odenseleksikon.dk/virksomheder/fyns-tivoli/",
+      "description": "Odense municipal archive encyclopedia corroborating the standalone Fyns Tivoli identity and its end in 1993."
+    }
+  ],
+  "history": [
+    {
+      "date": "1962",
+      "kind": "renameOrRebrand",
+      "previousName": "Odense ZOO-Tivoli",
+      "newName": "Fyns Tivoli",
+      "description": "The tivoli was separated from the zoo and continued as Fyns Tivoli A/S."
+    },
+    {
+      "date": "1993",
+      "kind": "closure",
+      "description": "After years of losses, Fyns Tivoli was put up for sale and ceased as a separate attraction; the land was acquired by Odense Zoo."
+    }
+  ]
 }

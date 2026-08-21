@@ -1,0 +1,69 @@
+{
+  "parkId": "gorilla-park-svendborg",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 6,
+    "officialListUrl": "https://www.gorillapark.dk/",
+    "reconciliation": "All named persistent official homepage activities have non-draft records."
+  },
+  "completenessLanes": [
+    {
+      "lane": "scope/identity",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/way/1414503357",
+      "note": "Gorilla Park is a multi-site brand; this record is only the mapped Svendborg site. Vejle is documented as a separate identity candidate."
+    },
+    {
+      "lane": "status/address/website",
+      "result": "applied",
+      "evidence": "https://www.gorillapark.dk/"
+    },
+    {
+      "lane": "history/operator/area/attendance",
+      "result": "reviewRequired",
+      "note": "Not established from retained official sources."
+    },
+    {
+      "lane": "current inventory",
+      "result": "applied"
+    },
+    {
+      "lane": "ride classification",
+      "result": "applied",
+      "note": "Gokart/Segway are conservative unknown; other activities notApplicable."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "gorilla-park-svendborg-klatrebaner",
+      "name": "Klatrebaner",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "gorilla-park-svendborg-big-swing",
+      "name": "Big Swing",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "gorilla-park-svendborg-segway-safari",
+      "name": "Segway Safari",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "gorilla-park-svendborg-lerdueskydning",
+      "name": "Lerdueskydning",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "gorilla-park-svendborg-moerkeklatring",
+      "name": "Mørkeklatring",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "gorilla-park-svendborg-trek-and-taste",
+      "name": "Trek and Taste",
+      "classification": "notApplicable"
+    }
+  ]
+}

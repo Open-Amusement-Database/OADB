@@ -1,0 +1,148 @@
+{
+  "parkId": "varde-sommerland",
+  "assignment": "Historical source-only candidate: Varde Sommerland. No shared records touched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "identityDecision": {
+    "result": "applied",
+    "evidence": "https://arkiv.dk/vis/1303172",
+    "note": "One fixed defunct site at Gellerupvej 49. Archive names Varde Engpark, Varde Sommerland and Fårup Sommerland."
+  },
+  "sourcesChecked": [
+    "https://arkiv.dk/vis/1303172",
+    "https://polweb.varde.dk/open/Udvalget%20for%20Kultur%20og%20Fritid%20%28%C3%85ben%29/2017/30-01-2017/Referat%20%28%C3%85ben%29/UKF-30-01-2017%20-%20Bilag%20570.01%20Projektbeskrivelse%20-%20Aktivitetsspots%20i%20Varde%20Sommerlandpdf.pdf",
+    "https://captaincoaster.com/en/coasters/4285/colorado-express-varde-sommerland",
+    "https://rcdb.com/5061.htm",
+    "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Varde%20Sommerland&srnamespace=6&srlimit=10&format=json"
+  ],
+  "sourceUrlFinalValidation": {
+    "result": "sourceUnavailable",
+    "url": "https://polweb.varde.dk/open/Udvalget%20for%20Kultur%20og%20Fritid%20%28%C3%85ben%29/2017/30-01-2017/Referat%20%28%C3%85ben%29/UKF-30-01-2017%20-%20Bilag%20570.01%20Projektbeskrivelse%20-%20Aktivitetsspots%20i%20Varde%20Sommerlandpdf.pdf",
+    "checkedAt": "2026-08-21",
+    "note": "The original municipal attachment and a filename-normalized variant both return HTTP 404. Search indexing still exposes its historical text, but no retrievable current/original municipal replacement with the same closure evidence was verified; retain as unavailable evidence rather than substitute weaker material."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate/historical names",
+      "result": "reviewRequired",
+      "note": "Archive confirms the three names at one site but not exact rename dates.",
+      "evidence": "https://arkiv.dk/vis/1303172"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "note": "Municipal source states the park closed in 2002.",
+      "evidence": "https://polweb.varde.dk/open/Udvalget%20for%20Kultur%20og%20Fritid%20%28%C3%85ben%29/2017/30-01-2017/Referat%20%28%C3%85ben%29/UKF-30-01-2017%20-%20Bilag%20570.01%20Projektbeskrivelse%20-%20Aktivitetsspots%20i%20Varde%20Sommerlandpdf.pdf"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "note": "No retained eligible source established this lane.",
+      "evidence": "https://arkiv.dk/vis/1303172"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "coordinates",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "official website",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "opening and rebrand history",
+      "result": "reviewRequired",
+      "note": "1979 archive establishment date attaches to archive creator/site; no exact public opening or rename date applied.",
+      "evidence": "https://arkiv.dk/vis/1303172"
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "note": "Named companies require shared legal-history research.",
+      "evidence": "https://arkiv.dk/vis/1303172"
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "annual attendance",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "current/historical attraction inventory",
+      "result": "reviewRequired",
+      "note": "RCDB reports 16 former rides auctioned but not a reliable complete itemized inventory.",
+      "evidence": "https://rcdb.com/5061.htm"
+    },
+    {
+      "lane": "historical food, shops and accommodation",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane."
+    },
+    {
+      "lane": "historical/removed/planned inventory",
+      "result": "applied",
+      "note": "Colorado Express is the single unambiguously named former attraction applied.",
+      "evidence": "https://captaincoaster.com/en/coasters/4285/colorado-express-varde-sommerland"
+    },
+    {
+      "lane": "ride-model and manufacturer classification",
+      "result": "reviewRequired",
+      "note": "Reported Zierer Tivoli model retained as proposal only; record uses unknown.",
+      "evidence": "https://captaincoaster.com/en/coasters/4285/colorado-express-varde-sommerland"
+    },
+    {
+      "lane": "images and Commons",
+      "result": "notFound",
+      "note": "No retained eligible source established this lane.",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Varde%20Sommerland&srnamespace=6&srlimit=10&format=json"
+    },
+    {
+      "lane": "duplicate/identity check",
+      "result": "applied",
+      "note": "Repository search found no existing Varde Sommerland entity."
+    }
+  ],
+  "historicalAttractions": [
+    {
+      "id": "varde-sommerland-colorado-express",
+      "name": "Colorado Express",
+      "file": "src/content/attractions/varde-sommerland-colorado-express.json",
+      "identityState": "confirmed-match",
+      "classification": "unresolved",
+      "evidence": "https://captaincoaster.com/en/coasters/4285/colorado-express-varde-sommerland"
+    }
+  ],
+  "inventoryLimitations": [
+    "The other 15 reported auctioned rides were not inferred.",
+    "No retained item-level historical food/shop/accommodation inventory."
+  ],
+  "sharedEntityProposals": [
+    {
+      "kind": "rideModel",
+      "result": "reviewRequired",
+      "name": "Zierer Tivoli",
+      "evidence": "https://captaincoaster.com/en/coasters/4285/colorado-express-varde-sommerland",
+      "note": "Exact model candidate for Colorado Express; shared data unchanged."
+    }
+  ]
+}

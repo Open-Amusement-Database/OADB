@@ -1,0 +1,448 @@
+{
+  "parkId": "q1159506",
+  "assignment": "Universe / Universe Science Park only; shared organizations, ride models, taxonomy, images and licenses intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 24,
+    "officialAttractionListUrl": "https://universe.dk/en",
+    "officialMapUrl": "https://universe.dk/en/experiences/park-map/",
+    "secondOfficialSourceUrl": "https://universe.dk/presse/universe-aabner-den-12-april-med-nintendofest-nyheder-og-nye-naboer-til-sommer/",
+    "reconciliation": "The 2026 English official inventory establishes 19 named attraction/show/science experiences plus the Blue Cube record. The current-homepage announcement independently confirms 2026 SkyLine, Weather Garden jumping pillows and fountain; the April 2025 official release confirms Nintendo, Gravity Tower, Space Spinner and Raketbanen's retained/relocated status."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate/historical names",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1159506"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://universe.dk/"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://universe.dk/en"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1159506"
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q1159506"
+    },
+    {
+      "lane": "timezone",
+      "result": "applied",
+      "evidence": "https://universe.dk/en",
+      "note": "Europe/Copenhagen for the sourced Danish location."
+    },
+    {
+      "lane": "official website and useful links",
+      "result": "applied",
+      "evidence": "https://universe.dk/"
+    },
+    {
+      "lane": "opening/history",
+      "result": "applied",
+      "evidence": "https://universe.dk/presse/universe-fejrer-21-aars-foedselsdag-med-stor-skumfest-bobler-og-dj/"
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://universe.dk/media/ab4k4sv4/2024.pdf",
+      "note": "Fonden Universe Science Park material found; organization records not assigned."
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "evidence": "https://universe.dk/"
+    },
+    {
+      "lane": "annual attendance",
+      "result": "notFound",
+      "evidence": "https://universe.dk/media/ab4k4sv4/2024.pdf"
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "No separately modeled destination/district is assigned."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://universe.dk/en"
+    },
+    {
+      "lane": "historical inventory",
+      "result": "applied",
+      "evidence": "https://universe.dk/presse/universe-aabner-den-12-april-med-nintendofest-nyheder-og-nye-naboer-til-sommer/"
+    },
+    {
+      "lane": "named restaurants and shops",
+      "result": "applied",
+      "evidence": "https://universe.dk/en/plan-your-visit/dining/",
+      "note": "The current official dining directory exposes four individually named food venues and Shop Universe; all now have records. The official digital map corroborates a Restaurants and shop layer."
+    },
+    {
+      "lane": "Commons images",
+      "result": "reviewRequired",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Universe%20Science%20Park%20Denmark&srnamespace=6&srlimit=5&format=json",
+      "note": "Historic Danfoss Universe candidates found; no import proposed without current-subject and metadata review."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "q131454117",
+      "name": "Blue Cube",
+      "file": "src/content/attractions/blue-cube-q131454117.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-gravity-tower",
+      "name": "Gravity Tower",
+      "file": "src/content/attractions/universe-science-park-gravity-tower.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-sky-trail",
+      "name": "Sky Trail",
+      "file": "src/content/attractions/universe-science-park-sky-trail.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-skyline",
+      "name": "SkyLine",
+      "file": "src/content/attractions/universe-science-park-skyline.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-space-spinner",
+      "name": "Space Spinner",
+      "file": "src/content/attractions/universe-science-park-space-spinner.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-beat-the-storm",
+      "name": "Beat the Storm",
+      "file": "src/content/attractions/universe-science-park-beat-the-storm.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-segway",
+      "name": "Segway",
+      "file": "src/content/attractions/universe-science-park-segway.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-vr-bumper-cars",
+      "name": "VR Bumper Cars",
+      "file": "src/content/attractions/universe-science-park-vr-bumper-cars.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-mini-cars",
+      "name": "Mini Cars",
+      "file": "src/content/attractions/universe-science-park-mini-cars.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-water-zone",
+      "name": "Water Zone",
+      "file": "src/content/attractions/universe-science-park-water-zone.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-science-show",
+      "name": "Science show",
+      "file": "src/content/attractions/universe-science-park-science-show.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-robert-robot-show",
+      "name": "Robert Robot Show",
+      "file": "src/content/attractions/universe-science-park-robert-robot-show.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-360-fulldome",
+      "name": "360 Fulldome",
+      "file": "src/content/attractions/universe-science-park-360-fulldome.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-nintendo",
+      "name": "Nintendo",
+      "file": "src/content/attractions/universe-science-park-nintendo.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-the-4-gardens",
+      "name": "The 4 gardens",
+      "file": "src/content/attractions/universe-science-park-the-4-gardens.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-fire-zone",
+      "name": "Fire Zone",
+      "file": "src/content/attractions/universe-science-park-fire-zone.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-air-zone",
+      "name": "Air Zone",
+      "file": "src/content/attractions/universe-science-park-air-zone.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-test-lab",
+      "name": "Test Lab",
+      "file": "src/content/attractions/universe-science-park-test-lab.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-raketbanen",
+      "name": "Raketbanen",
+      "file": "src/content/attractions/universe-science-park-raketbanen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "unresolved",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current name/supporting physical description is official, but no supported manufacturer/model mapping was applied."
+    },
+    {
+      "id": "universe-science-park-ball-factory",
+      "name": "Ball Factory",
+      "file": "src/content/attractions/universe-science-park-ball-factory.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-vr-experience",
+      "name": "VR Experience",
+      "file": "src/content/attractions/universe-science-park-vr-experience.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-weather-garden",
+      "name": "Weather Garden",
+      "file": "src/content/attractions/universe-science-park-weather-garden.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-jumping-pillows",
+      "name": "Jumping pillows",
+      "file": "src/content/attractions/universe-science-park-jumping-pillows.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    },
+    {
+      "id": "universe-science-park-fountain",
+      "name": "Fountain",
+      "file": "src/content/attractions/universe-science-park-fountain.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official",
+      "classification": "notApplicable",
+      "evidence": "https://universe.dk/en",
+      "classificationNote": "Current science, show, garden or play experience; ride-model classification is not applicable."
+    }
+  ],
+  "historicalAndMismatchLedger": [
+    {
+      "name": "Danfoss Universe",
+      "identityState": "former-name",
+      "state": "confirmed-history",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Universe%20Science%20Park%20Denmark&srnamespace=6&srlimit=5&format=json",
+      "note": "Historic name used in Commons candidates; no date/rebrand source retained in this fragment."
+    },
+    {
+      "name": "Raketbanen",
+      "identityState": "relocated",
+      "state": "confirmed-current",
+      "evidence": "https://universe.dk/presse/universe-aabner-den-12-april-med-nintendofest-nyheder-og-nye-naboer-til-sommer/",
+      "note": "Official April 2025 release says it remains at Universe and receives a new location beside/in Ball Factory."
+    }
+  ],
+  "commonsCandidates": [
+    {
+      "subject": "Universe (historic Danfoss Universe)",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Danfoss_Universe.jpg",
+      "fit": "Historic park candidate only; current subject/license metadata require review before any import."
+    }
+  ],
+  "amenityReconciliation": {
+    "officialSources": {
+      "diningDirectory": "https://universe.dk/en/plan-your-visit/dining/",
+      "digitalParkMap": "https://universe.dk/en/experiences/park-map/",
+      "practicalInformationAndApp": "https://universe.dk/en/practical-information/",
+      "englishHomepage": "https://universe.dk/en",
+      "currentSitemapAttempt": "https://universe.dk/sitemap.xml",
+      "nearbyHotelOffer": "https://universe.dk/planlaeg-dit-besoeg/billetter-og-priser/mini-ferie/noerherredhus/",
+      "scienceCamp": "https://universe.dk/oplevelser/science-aktiviteter/science-camp/"
+    },
+    "counts": {
+      "officialNamedFoodVenues": 4,
+      "restaurantRecordsCreated": 4,
+      "officialNamedShops": 1,
+      "shopRecordsCreated": 1
+    },
+    "reconciliation": {
+      "restaurantRecords": [
+        "universe-bread-coffee",
+        "universe-burger-factory",
+        "universe-pizza-planet",
+        "universe-snack-house"
+      ],
+      "shopRecords": ["universe-shop-universe"],
+      "foodAndShopAccounting": "The live English food-and-beverages directory names Burger Factory, Pizza Planet, Bread & Coffee, Snack House and Shop Universe. Four food venues are represented as restaurants and the physical souvenir store as a shop. Every record has the directory, specific venue page and park-map source.",
+      "mapAndAppAccounting": "The live official Park map includes a Restaurants and shop filter/layer. Practical Information says the official app carries restaurant opening hours and food ordering from selected restaurants; it corroborates current amenity operation but does not introduce extra venue names.",
+      "sitemapAccounting": "Direct terminal retrieval of https://universe.dk/sitemap.xml returned IIS HTTP 455 ModSecurity rather than a sitemap. The same live current URLs were independently reviewed through official navigation/pages and the official search-indexed site results; the inaccessible sitemap is recorded rather than treated as evidence of absent venues."
+    },
+    "amenityLanes": {
+      "namedCurrentFood": "applied",
+      "namedCurrentShops": "applied",
+      "officialMapAndApp": "applied",
+      "venueSpecificOperatorAndOwner": "reviewRequired",
+      "historicalAmenityChanges": "reviewRequired",
+      "amenityAccessibility": "reviewRequired",
+      "commonsAmenityImages": "notFound"
+    },
+    "discrepanciesAndExclusions": [
+      {
+        "names": ["Pizza Planet", "The Crafty Kitchen", "Big Bang Buffet"],
+        "classification": "nameHistoryOrLegacyLabelReview",
+        "evidence": [
+          "https://universe.dk/en/plan-your-visit/dining/pizza-planet/",
+          "https://universe.dk/media/la5f2430/universe_esgrapport_2024.pdf",
+          "https://universe.dk/media/h5sjv1eu/esg2023.pdf"
+        ],
+        "note": "The current public venue page and directory call the restaurant Pizza Planet. Older/currently indexed material uses The Crafty Kitchen, and the 2023 ESG building schedule used Big Bang Buffet. Only the current public Pizza Planet identity is represented; no merge or historical rename is asserted without a dated primary transition source."
+      },
+      {
+        "name": "Center Parcs Nordborg Resort",
+        "classification": "adjacentResortNotParkAccommodation",
+        "evidence": "https://universe.dk/en",
+        "note": "The current official homepage calls the resort “right on the doorstep” and “just next door”; it is not represented as park-scoped accommodation."
+      },
+      {
+        "name": "Hotel Nørherredhus / Restaurant Bitten",
+        "classification": "offSiteAccommodationAndRestaurant",
+        "evidence": "https://universe.dk/planlaeg-dit-besoeg/billetter-og-priser/mini-ferie/noerherredhus/",
+        "note": "Universe’s current offer says the hotel is 4 km from Universe. Neither its hotel nor restaurant is forced into the park record."
+      },
+      {
+        "name": "Universe Science Camp tents",
+        "classification": "temporaryProgramAccommodation",
+        "evidence": "https://universe.dk/oplevelser/science-aktiviteter/science-camp/",
+        "note": "The dated 2026 camp uses participant tents for four nights; it is temporary program accommodation, not a current permanent park amenity."
+      }
+    ],
+    "sharedProposalsAndLimitations": {
+      "organizations": "reviewRequired: the Fonden Universe Science Park foundation rules permit restaurant/café leases or operational agreements, so brands do not establish a venue operator/owner. No shared organization relationship was inferred.",
+      "rideModels": "notApplicable: food venues and shop are not ride installations.",
+      "images": "notFound: no Commons candidate was proposed for these five amenity records; image, license and asset files remain untouched.",
+      "accessibility": "reviewRequired: Practical Information gives general restaurant/app accessibility information but does not provide complete venue-by-venue data, and restaurant/shop schemas have no appropriate accessibility field."
+    }
+  },
+  "organizationAndModelProposals": [
+    {
+      "entity": "Fonden Universe Science Park",
+      "proposal": "Review/create organization relationship only in shared assignment. Source: https://universe.dk/media/ab4k4sv4/2024.pdf"
+    },
+    {
+      "entity": "All current rides",
+      "proposal": "Ten current ride classifications are unresolved in this fragment. Official materials establish current identity but not manufacturer/model evidence; no shared changes proposed."
+    }
+  ]
+}

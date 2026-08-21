@@ -1,0 +1,50 @@
+{
+  "id": "tivoli-friheden-vindfald",
+  "slug": "tivoli-friheden-vindfald",
+  "draft": false,
+  "parkId": "q3529963",
+  "name": "Vindfald",
+  "status": "operating",
+  "manufacturerIds": ["gerstlauer-amusement-rides"],
+  "companiesInvolved": [{ "orgId": "gerstlauer-amusement-rides", "role": "manufacturer" }],
+  "rideModel": { "rideModelId": "euro-fighter", "customConfiguration": true },
+  "heightRestrictionCm": { "min": 125, "max": 195 },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 8,
+    "ridersPerHour": 480,
+    "ridersPerHourMethod": "claimed"
+  },
+  "trajectory": {
+    "guidance": ["track"],
+    "propulsion": ["chainLift", "gravity"],
+    "lengthM": 300,
+    "trackMaterial": "steel",
+    "metrics": { "heightM": 23, "maxSpeedKmh": 72 }
+  },
+  "sources": [
+    {
+      "name": "Tivoli Friheden — Vindfald",
+      "url": "https://friheden.dk/oplev-friheden/forlystelser/vindfald",
+      "description": "Official ride page identifying Gerstlauer, the 2024 novelty, operating limits and published technical facts."
+    },
+    {
+      "name": "Aarhus Kommune — environmental approval for Vindfald",
+      "url": "https://aarhus.dk/media/jognf3e3/17-01-2024-tillaeg-til-miljoegodkendelse-og-afgoerelse-om-ikke-vvm-pligt-til-ny-rutsjebane-i-tivoli-friheden.pdf",
+      "description": "Municipal approval and application identifying the manufacturer, two eight-seat vehicles, 300 m length, 23 m height, chain lift, 72 km/h and 480 guests/hour."
+    },
+    {
+      "name": "Gerstlauer — Euro-Fighter",
+      "url": "https://www.gerstlauer-rides.de/en/products/roller-coasters/euro-fighter",
+      "description": "Official manufacturer family page confirms the matching vertical lift, beyond-vertical drop and eight-seat double-row vehicles, while documenting customized layouts alongside standard examples."
+    }
+  ],
+  "history": [
+    {
+      "date": "2024",
+      "kind": "publicOpening",
+      "statusAfter": "operating",
+      "description": "The official page describes Vindfald as the park's 2024 novelty."
+    }
+  ]
+}

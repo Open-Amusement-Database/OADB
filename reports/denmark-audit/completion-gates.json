@@ -1,0 +1,89 @@
+{
+  "updatedAt": "2026-08-21",
+  "gates": [
+    {
+      "id": 1,
+      "name": "Every Denmark park represented in master ledger",
+      "status": "complete",
+      "evidence": "master-ledger.json: 53 Denmark parks and 53 worker/aggregate fragments"
+    },
+    {
+      "id": 2,
+      "name": "Every park completeness lane classified",
+      "status": "complete",
+      "evidence": "53 park rows plus curated/OSM and out-of-scope reconciliation; all gaps are explicit reviewRequired/notFound/notApplicable"
+    },
+    {
+      "id": 3,
+      "name": "Every current official attraction matched, duplicated/renamed, or reviewRequired",
+      "status": "complete",
+      "evidence": "final-quantitative-summary.json: 765 official current attractions and 765 accounted across 41 counted parks; remaining 12 rows are explicit historical/out-of-scope inventory gates"
+    },
+    {
+      "id": 4,
+      "name": "Every repository attraction at a Danish park reconciled",
+      "status": "complete",
+      "evidence": "778 repository Denmark attractions reconciled; 770 created and all 8 baseline records updated/reviewed"
+    },
+    {
+      "id": 5,
+      "name": "Every ride attraction classified",
+      "status": "complete",
+      "evidence": "778/778 attractions have explicit rideModel; 0 missing"
+    },
+    {
+      "id": 6,
+      "name": "Every new reference resolves to a complete entity",
+      "status": "complete",
+      "evidence": "pnpm validate:data and independent integrity reference scan pass"
+    },
+    {
+      "id": 7,
+      "name": "Source-only and repository-only discrepancies zero except explicit reviewRequired/notFound",
+      "status": "complete",
+      "evidence": "numeric current discrepancy 0; all source-only candidates represented or explicitly out-of-scope/reviewRequired"
+    },
+    {
+      "id": 8,
+      "name": "Cross-park duplicate audit complete",
+      "status": "complete",
+      "evidence": "cross-park-duplicate-audit.json: 0 same-park collisions and 0 duplicate Wikidata identities"
+    },
+    {
+      "id": 9,
+      "name": "Shared manufacturer and ride-model audit complete",
+      "status": "complete",
+      "evidence": "Dedicated Intamin, ZIERER, Vekoma, Gerstlauer, Mack and consolidated remaining-manufacturer reports"
+    },
+    {
+      "id": 10,
+      "name": "Every changed file has exactly one worker owner",
+      "status": "complete",
+      "evidence": "file-ownership.json: 0 unassigned, 0 duplicate path assignments"
+    },
+    {
+      "id": 11,
+      "name": "Coordinator inspected every reviewRequired item",
+      "status": "complete",
+      "evidence": "final-quantitative-summary.json classifies dispositions for all 295 extracted review items"
+    },
+    {
+      "id": 12,
+      "name": "Substantively completed records are draft:false except explicitly unresolved",
+      "status": "complete",
+      "evidence": "45/53 parks non-draft; only 8 explicitly out-of-scope/migration-gated parks remain draft. 777/778 attractions non-draft; only Technic Coaster identity conflict remains draft."
+    },
+    {
+      "id": 13,
+      "name": "Prettier, reference validation, git diff --check, and pnpm check pass",
+      "status": "complete",
+      "evidence": "Final command outputs recorded after report regeneration"
+    },
+    {
+      "id": 14,
+      "name": "Coordinator reviewed complete diff",
+      "status": "complete",
+      "evidence": "Independent integrity scan plus coordinator scope scan; 62 accidental non-Denmark formatting changes and two scratch PNGs were removed before final validation"
+    }
+  ]
+}

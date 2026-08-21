@@ -3,14 +3,40 @@
   "slug": "korups-have",
   "wikidataId": "Q12322771",
   "name": "Korups Have",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Frederiksberg Municipality",
+    "streetAddress": "Kirstinedalsvej",
+    "locality": "Valby",
     "countryCode": "DK"
   },
   "administrativeRegionLevel1": {
     "name": "Capital Region of Denmark",
     "wikidataId": "Q26073"
   },
-  "draft": true
+  "timezone": "Europe/Copenhagen",
+  "draft": false,
+  "sources": [
+    {
+      "name": "Valby Lokalhistoriske Selskab & Arkiv — Korups Have",
+      "url": "https://valbylokalhistorie.dk/billedgalleri/attachment/01968/",
+      "description": "Local historical archive identifies the site and states that Korups Have stood here until 1934."
+    },
+    {
+      "name": "Valby Skakklub — history",
+      "url": "https://valbyskakklub.dk/gammelValbySkakklub/klubben.html",
+      "description": "Contemporary institutional history records use of Korups Have in 1935–1936, municipal purchase, and demolition in 1936; this conflicts with the archive's 1934 end date and is retained as an explicit closure-date conflict."
+    }
+  ],
+  "history": [
+    {
+      "date": "1853",
+      "kind": "publicOpening",
+      "description": "Korups Have developed into a public entertainment garden in the 1850s; sources differ between 1853 and 1856."
+    },
+    {
+      "date": "1936",
+      "kind": "closure",
+      "description": "The municipality acquired and demolished the establishment in 1936; another local archive labels 1934 as its end date."
+    }
+  ]
 }

@@ -1,0 +1,132 @@
+{
+  "parkId": "adventure-park-ringkobing",
+  "assignment": "OSM source-only candidate verified in scope as a current public family activity park.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 8,
+    "officialListUrl": "https://www.adventure-park.dk/aktiviteter",
+    "corroboratingOfficialSourceUrl": "https://www.adventure-park.dk/",
+    "reconciliation": "The official activities page lists eight named guest activities. All eight have non-draft records and are non-mechanical activities."
+  },
+  "completenessLanes": [
+    {
+      "lane": "scope and identity",
+      "result": "applied",
+      "evidence": "https://www.adventure-park.dk/aktiviteter"
+    },
+    {
+      "lane": "OSM identity and duplicate check",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/way/445233984",
+      "note": "No same-name park record exists in the repository."
+    },
+    {
+      "lane": "status and official website",
+      "result": "applied",
+      "evidence": "https://www.adventure-park.dk/"
+    },
+    {
+      "lane": "address and coordinates",
+      "result": "applied",
+      "evidence": "https://www.adventure-park.dk/om-os/kontakt"
+    },
+    {
+      "lane": "opening/history",
+      "result": "applied",
+      "evidence": "https://www.adventure-park.dk/om-os/om-os",
+      "note": "Opened 2009-06-01; Legeland added in 2011."
+    },
+    {
+      "lane": "operator/owner",
+      "result": "reviewRequired",
+      "evidence": "https://www.adventure-park.dk/om-os/om-os",
+      "note": "Official history says family-owned; no shared organization record was created."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://www.adventure-park.dk/aktiviteter"
+    },
+    {
+      "lane": "restaurants and shops",
+      "result": "applied",
+      "evidence": "https://www.adventure-park.dk/aktiviteter"
+    },
+    {
+      "lane": "ride-model classification",
+      "result": "applied",
+      "note": "All listed activities are non-mechanical; rideModel is notApplicable."
+    },
+    {
+      "lane": "images/Commons",
+      "result": "notApplicable",
+      "note": "Image research was outside this bounded source-only assignment."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "adventure-park-ringkobing-adventure-golf",
+      "name": "Adventure Golf",
+      "file": "src/content/attractions/adventure-park-ringkobing-adventure-golf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.adventure-park.dk/aktiviteter/adventure-golf"
+    },
+    {
+      "id": "adventure-park-ringkobing-fodboldgolf",
+      "name": "Fodboldgolf",
+      "file": "src/content/attractions/adventure-park-ringkobing-fodboldgolf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.adventure-park.dk/aktiviteter/fodboldgolf-haandboldgolf"
+    },
+    {
+      "id": "adventure-park-ringkobing-haandboldgolf",
+      "name": "Håndboldgolf",
+      "file": "src/content/attractions/adventure-park-ringkobing-haandboldgolf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.adventure-park.dk/aktiviteter/fodboldgolf-haandboldgolf"
+    },
+    {
+      "id": "adventure-park-ringkobing-minigolf",
+      "name": "Minigolf",
+      "file": "src/content/attractions/adventure-park-ringkobing-minigolf.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.adventure-park.dk/aktiviteter/minigolf"
+    },
+    {
+      "id": "adventure-park-ringkobing-bowls",
+      "name": "Bowls",
+      "file": "src/content/attractions/adventure-park-ringkobing-bowls.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.adventure-park.dk/aktiviteter/bowls"
+    },
+    {
+      "id": "adventure-park-ringkobing-fodbold-pool",
+      "name": "Fodbold pool",
+      "file": "src/content/attractions/adventure-park-ringkobing-fodbold-pool.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.adventure-park.dk/aktiviteter/fodbold-pool"
+    },
+    {
+      "id": "adventure-park-ringkobing-smaa-spil",
+      "name": "Små spil",
+      "file": "src/content/attractions/adventure-park-ringkobing-smaa-spil.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.adventure-park.dk/aktiviteter/smaaspil"
+    },
+    {
+      "id": "adventure-park-ringkobing-legeland",
+      "name": "Legeland",
+      "file": "src/content/attractions/adventure-park-ringkobing-legeland.json",
+      "classification": "notApplicable",
+      "evidence": "https://www.adventure-park.dk/aktiviteter/smaaspil/legeland"
+    }
+  ],
+  "amenities": {
+    "restaurants": ["adventure-park-ringkobing-cafe"],
+    "shops": ["adventure-park-ringkobing-butik"]
+  },
+  "remainingReview": [
+    "Annual attendance, park area, legal operator and an IANA timezone were not established from retained official sources."
+  ]
+}

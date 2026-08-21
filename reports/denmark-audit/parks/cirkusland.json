@@ -1,0 +1,129 @@
+{
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "parkId": "cirkusland",
+  "parkName": "Cirkusland",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 4,
+    "accountedForCurrentCount": 4,
+    "repositoryAttractionCount": 4,
+    "createdAttractionCount": 4,
+    "updatedAttractionCount": 0,
+    "remainingDiscrepancyCount": 0,
+    "officialNavigation": [
+      "https://www.arena.dk/cirkusland",
+      "https://www.arena.dk/cirkusland/aktiviteter",
+      "https://www.arena.dk/cirkusland/underholdning",
+      "https://www.arena.dk/cirkusland/praktisk-info",
+      "https://www.arena.dk/cirkusland/priser",
+      "https://www.arena.dk/cirkusland/spoergsmaal-svar",
+      "https://www.arena.dk/cirkusland/mad-og-drikke"
+    ],
+    "reconciliation": "The app-browser runtime had no available browser session and direct requests to the normal Arena host returned HTTP 455. Current official pages were therefore inspected through the live official search rendering and alternate official subdomains, whose current page content is consistent: the daytime estate is closed in summer 2026 and the site advertises Horror Drive Thru from October. The normal daytime offer explicitly identifies Cirkus Landino, Det lille tog, Cirkusskole and ponyridning; each has an applied record. The price page explicitly warns that activities vary by season, so all four are recorded as seasonal rather than asserted to operate during the present closure."
+  },
+  "accountedNamedActivities": [
+    {
+      "name": "Cirkus Landino",
+      "result": "created",
+      "rideModel": "notApplicable",
+      "evidence": "https://www.arena.dk/cirkusland/spoergsmaal-svar"
+    },
+    {
+      "name": "Det lille tog",
+      "result": "created",
+      "rideModel": "unknown",
+      "evidence": "https://www.arena.dk/cirkusland/priser",
+      "classificationNote": "The official source establishes a named train attraction but publishes neither builder nor model."
+    },
+    {
+      "name": "Cirkusskole",
+      "result": "created",
+      "rideModel": "notApplicable",
+      "evidence": "https://www.arena.dk/cirkusland/praktisk-info"
+    },
+    {
+      "name": "Ponyridning",
+      "result": "created",
+      "rideModel": "notApplicable",
+      "evidence": "https://www.arena.dk/cirkusland/praktisk-info"
+    }
+  ],
+  "accountedGenericOrTemporaryRows": [
+    {
+      "label": "Karruseller",
+      "result": "reviewRequiredGenericPlural",
+      "evidence": "https://www.arena.dk/cirkusland/priser",
+      "note": "The current official page supplies only a plural category, no separate ride names, count, manufacturer or map positions."
+    },
+    {
+      "label": "Hoppeborge, minigolf, legeland and shows on Børnescenen",
+      "result": "reviewRequiredGenericCategory",
+      "evidence": "https://www.arena.dk/cirkusland/priser",
+      "note": "These are current offer categories rather than individually named permanent entities."
+    },
+    {
+      "label": "Grev Spiegelbergs monsterbal, græskarudskæring and slimværksted",
+      "result": "notApplicableSeasonalProgramming",
+      "evidence": "https://www.arena.dk/cirkusland/priser",
+      "note": "Displayed as seasonal themed programming; no permanent attraction records were created."
+    },
+    {
+      "label": "Horror Drive Thru and EXTREME HORROR-lejebiler",
+      "result": "notApplicableSeasonalEvent",
+      "evidence": "https://www.arena.dk/cirkusland/praktisk-info",
+      "note": "The site promotes an October 2026 timed horror event, driven in a guest or rental car, not a permanent estate ride."
+    }
+  ],
+  "amenityBaseline": {
+    "currentOfficialNamedFoodCount": 4,
+    "createdRestaurantCount": 4,
+    "createdShopCount": 0,
+    "officialPage": "https://www.arena.dk/cirkusland/mad-og-drikke",
+    "accounted": [
+      "Cirkuslands Bistro",
+      "Cirkus Arena - Grillvogn",
+      "Cirkus Arena - Kiosk 1",
+      "Cirkus Arena - Kiosk 2"
+    ],
+    "exclusions": [
+      "The food page describes generic grillbar and kiosks; only the four names shown in its food-control listing were made entities.",
+      "No current official shop roster or named accommodation was located."
+    ]
+  },
+  "completenessLanes": {
+    "identityStatusAddressAndHistory": "applied",
+    "currentNamedAttractionInventory": "appliedWithGenericReview",
+    "rideClassifications": "appliedWithOneUnknown",
+    "currentNamedAmenities": "applied",
+    "mapAndDownloadableRoster": "notFound",
+    "accessibility": "reviewRequired",
+    "operatorOwnership": "reviewRequired",
+    "commonsImages": "notFound"
+  },
+  "sourcesChecked": [
+    {
+      "url": "https://www.arena.dk/cirkusland",
+      "result": "current official home page; current closure/event status and generic daytime offer"
+    },
+    {
+      "url": "https://www.arena.dk/cirkusland/priser",
+      "result": "current official named daytime inclusions and seasonal-variation warning"
+    },
+    {
+      "url": "https://www.arena.dk/cirkusland/spoergsmaal-svar",
+      "result": "current official Cirkus Landino programme details"
+    },
+    {
+      "url": "https://www.arena.dk/cirkusland/mad-og-drikke",
+      "result": "current official food page and named food-control establishments"
+    },
+    {
+      "url": "https://www.arena.dk/cirkusland/praktisk-info",
+      "result": "current official Cirkusskole/ponyridning and October-event information"
+    }
+  ],
+  "limitations": [
+    "No live browser session was available for the protected Arena site, and no public official map, sitemap, download or individual carousel roster was discovered.",
+    "The open official pages identify categories but do not enumerate individual carousel or inflatable attractions; those remain reviewRequired rather than speculative records."
+  ]
+}

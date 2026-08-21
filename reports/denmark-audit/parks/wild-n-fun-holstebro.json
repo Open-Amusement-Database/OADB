@@ -1,0 +1,69 @@
+{
+  "parkId": "wild-n-fun-holstebro",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 6,
+    "officialListUrl": "https://www.wildnfun.dk/",
+    "reconciliation": "All named persistent official homepage activities have non-draft records."
+  },
+  "completenessLanes": [
+    {
+      "lane": "scope/identity",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/node/4458078178",
+      "note": "Official homepage confirms the mapped Holstebro activity centre."
+    },
+    {
+      "lane": "status/address/website",
+      "result": "applied",
+      "evidence": "https://www.wildnfun.dk/"
+    },
+    {
+      "lane": "history/operator/area/attendance",
+      "result": "reviewRequired",
+      "note": "Not established from retained official sources."
+    },
+    {
+      "lane": "current inventory",
+      "result": "applied"
+    },
+    {
+      "lane": "ride classification",
+      "result": "applied",
+      "note": "Gokart/Segway are conservative unknown; other activities notApplicable."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "wild-n-fun-holstebro-gokart",
+      "name": "Gokart",
+      "classification": "unknown"
+    },
+    {
+      "id": "wild-n-fun-holstebro-lasergame",
+      "name": "Lasergame",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "wild-n-fun-holstebro-adventure-golf",
+      "name": "Adventure golf",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "wild-n-fun-holstebro-stjernetraef",
+      "name": "Stjernetræf",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "wild-n-fun-holstebro-human-football-table",
+      "name": "Human Football Table",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "wild-n-fun-holstebro-segway",
+      "name": "Segway",
+      "classification": "unknown"
+    }
+  ]
+}

@@ -5,6 +5,51 @@
   "parkId": "q125316",
   "name": "Saven",
   "status": "operating",
-  "description": "roller coaster at Fårup Sommerland, Denmark",
-  "draft": true
+  "description": "Family roller coaster at Fårup Sommerland, Denmark.",
+  "heightRestrictionCm": {
+    "min": 95,
+    "minUnaccompanied": 120
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 20
+  },
+  "trajectory": {
+    "guidance": ["track"],
+    "lengthM": 460,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 24.2,
+      "maxSpeedKmh": 60
+    }
+  },
+  "manufacturerIds": ["vekoma"],
+  "rideModel": {
+    "rideModelId": "vekoma-family-boomerang",
+    "customConfiguration": true
+  },
+  "sources": [
+    {
+      "name": "Fårup Sommerland — Saven",
+      "url": "https://www.faarupsommerland.dk/forlystelser/saven/"
+    },
+    {
+      "name": "Vekoma — Saven opening",
+      "url": "https://www.vekoma.com/news/congratulations-to-farup-sommerland-with-the-opening-of-saven"
+    },
+    {
+      "name": "Vekoma — Family Boomerang Spirit",
+      "url": "https://www.vekoma.com/references/family-boomerang-spirit-2"
+    }
+  ],
+  "history": [
+    {
+      "date": "2020",
+      "kind": "publicOpening",
+      "statusAfter": "operating"
+    }
+  ],
+  "draft": false,
+  "imageIds": ["09fcf474-7e9d-4190-a1b2-f062e698d89f"],
+  "primaryImageId": "09fcf474-7e9d-4190-a1b2-f062e698d89f"
 }

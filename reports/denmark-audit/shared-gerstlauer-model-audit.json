@@ -1,0 +1,71 @@
+{
+  "scope": "Shared Gerstlauer reconciliation for all Denmark audit-fragment candidates and linked attraction records.",
+  "auditDate": "2026-08-21",
+  "organization": {
+    "id": "gerstlauer-amusement-rides",
+    "classification": "exact",
+    "result": "unchanged",
+    "evidence": "https://www.gerstlauer-rides.de/en/company"
+  },
+  "proposals": [
+    {
+      "attractionId": "farup-sommerland-lynet",
+      "classification": "custom",
+      "manufacturer": "Gerstlauer Amusement Rides",
+      "modelId": "gerstlauer-launch-coaster",
+      "customConfiguration": true,
+      "result": "applied",
+      "evidence": "https://www.gerstlauer-rides.de/en/company/history",
+      "note": "The existing Launch Coaster family has a standardized 600 child. No primary source identifies Lynet as that child, so it is represented as a custom family configuration."
+    },
+    {
+      "attractionId": "tivoli-friheden-vindfald",
+      "classification": "custom",
+      "manufacturer": "Gerstlauer Amusement Rides",
+      "modelId": "euro-fighter",
+      "customConfiguration": true,
+      "result": "confirmed-existing",
+      "evidence": "https://www.gerstlauer-rides.de/en/products/roller-coasters/euro-fighter",
+      "candidatesConsidered": [
+        "Aarhus Kommune approval: https://aarhus.dk/media/jognf3e3/17-01-2024-tillaeg-til-miljoegodkendelse-og-afgoerelse-om-ikke-vvm-pligt-til-ny-rutsjebane-i-tivoli-friheden.pdf"
+      ],
+      "note": "Official park/municipal metrics establish a unique 300 m, eight-seat configuration, not the existing 670/8 child."
+    },
+    {
+      "attractionId": "bonbon-land-vildsvinet",
+      "classification": "unresolved",
+      "manufacturer": "Gerstlauer (candidate only)",
+      "modelId": "euro-fighter",
+      "result": "notApplied",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/vildsvinet",
+      "candidatesConsidered": ["https://en.wikipedia.org/wiki/Vild-Svinet"],
+      "note": "No retained primary manufacturer or eligible corroboration identifies the installation."
+    },
+    {
+      "attractionId": "bonbon-land-hundeprut-rutsjebanen",
+      "classification": "unresolved",
+      "manufacturer": null,
+      "modelId": null,
+      "result": "notApplied",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/hundeprutten",
+      "note": "The Denmark fragment proposes Zierer, not Gerstlauer; no Gerstlauer claim was applied."
+    }
+  ],
+  "duplicateAndAliasAudit": [
+    {
+      "subject": "Euro-Fighter",
+      "decision": "Completed existing broad family; Vindfald remains custom and is not aliased to Euro-Fighter 670/8."
+    },
+    {
+      "subject": "Launch Coaster",
+      "decision": "Retained existing family and standardized 600 child; Lynet is custom rather than a duplicate installation model."
+    }
+  ],
+  "appliedChanges": {
+    "rideModelFiles": ["src/content/rideModels/euro-fighter.json"],
+    "attractionFiles": ["src/content/attractions/farup-sommerland-lynet.json"]
+  },
+  "remainingReview": [
+    "Vildsvinet requires primary manufacturer or eligible corroboration before linking Euro-Fighter."
+  ]
+}

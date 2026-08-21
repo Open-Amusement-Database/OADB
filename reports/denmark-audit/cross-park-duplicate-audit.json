@@ -1,0 +1,2584 @@
+{
+  "generatedAt": "2026-08-21T00:59:00.846Z",
+  "scope": {
+    "parkCount": 53,
+    "attractionCount": 778
+  },
+  "counts": {
+    "duplicateParkNameClusters": 1,
+    "duplicateParkWikidataClusters": 0,
+    "duplicateAttractionNameClusters": 49,
+    "duplicateAttractionWikidataClusters": 0,
+    "sameParkNameCollisions": 0
+  },
+  "parkNameClusters": [
+    {
+      "matchKey": "alhambra",
+      "rows": [
+        {
+          "file": "src/content/parks/alhambra-copenhagen-q12301022.json",
+          "id": "q12301022",
+          "slug": "alhambra-copenhagen",
+          "wikidataId": "Q12301022",
+          "name": "Alhambra",
+          "status": "defunct",
+          "address": {
+            "streetAddress": "Frederiksberg Allé",
+            "locality": "Frederiksberg",
+            "countryCode": "DK"
+          },
+          "administrativeRegionLevel1": {
+            "name": "Capital Region of Denmark",
+            "wikidataId": "Q26073"
+          },
+          "timezone": "Europe/Copenhagen",
+          "draft": false,
+          "sources": [
+            {
+              "name": "Frederiksberg Stadsarkiv — Østturen",
+              "url": "https://stadsarkivet.frederiksberg.dk/brug-stadsarkivet/byvandringer/oestturen",
+              "description": "Municipal archive account identifies Georg Carstensen's Alhambra on Frederiksberg Allé, its 1857 opening, and its closure twelve years later."
+            },
+            {
+              "name": "Lex — Alhambra",
+              "url": "https://lex.dk/Alhambra_-_navn_p%C3%A5_variet%C3%A9er_o.l.",
+              "description": "Established Danish reference corroborating the Frederiksberg identity and twelve-year operating history."
+            }
+          ],
+          "history": [
+            {
+              "date": "1857",
+              "kind": "publicOpening",
+              "description": "Alhambra opened on Frederiksberg Allé."
+            },
+            {
+              "date": "1869",
+              "kind": "closure",
+              "description": "The establishment closed after twelve years; the site was subsequently redeveloped."
+            }
+          ]
+        },
+        {
+          "file": "src/content/parks/alhambra-q17312081.json",
+          "id": "q17312081",
+          "slug": "alhambra",
+          "wikidataId": "Q17312081",
+          "name": "Alhambra",
+          "status": "defunct",
+          "address": {
+            "streetAddress": "Kralundsgade 10",
+            "locality": "Kolding",
+            "countryCode": "DK"
+          },
+          "administrativeRegionLevel1": {
+            "name": "Southern Denmark",
+            "wikidataId": "Q26061"
+          },
+          "timezone": "Europe/Copenhagen",
+          "draft": false,
+          "sources": [
+            {
+              "name": "Kolding Stadsarkiv — Alhambra",
+              "url": "https://koldingstadsarkiv.dk/nyheder/kolding-stadsarkiv-hele-kommunens-arkiv-8",
+              "description": "Municipal archive identifies the Kolding entertainment establishment at Stejlbjergparken and dates it 1882–1955."
+            },
+            {
+              "name": "KoldingWiki — Alhambra",
+              "url": "https://koldingwiki.dk/index.php?title=Alhambra",
+              "description": "Local historical encyclopedia provides the building, operator and venue chronology and distinguishes this identity from the Copenhagen establishments."
+            }
+          ],
+          "history": [
+            {
+              "date": "1882",
+              "kind": "publicOpening",
+              "description": "Alhambra opened beside Stejlbjerganlægget as an entertainment establishment."
+            },
+            {
+              "date": "1955",
+              "kind": "closure",
+              "description": "The property was sold at compulsory auction and demolished in 1955."
+            }
+          ]
+        }
+      ],
+      "result": "distinct-after-review",
+      "reason": "Frederiksberg and Kolding Alhambra are separately sourced establishments with different dates and locations."
+    }
+  ],
+  "parkWikidataClusters": [],
+  "attractionNameClusters": [
+    {
+      "matchKey": "adventure golf",
+      "rows": [
+        {
+          "file": "src/content/attractions/adventure-park-ringkobing-adventure-golf.json",
+          "id": "adventure-park-ringkobing-adventure-golf",
+          "slug": "adventure-park-ringkobing-adventure-golf",
+          "parkId": "adventure-park-ringkobing",
+          "name": "Adventure Golf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Adventure Park — official activity page",
+              "url": "https://www.adventure-park.dk/aktiviteter/adventure-golf"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/event-park-danmark-adventure-golf.json",
+          "id": "event-park-danmark-adventure-golf",
+          "slug": "event-park-danmark-adventure-golf",
+          "draft": false,
+          "parkId": "event-park-danmark",
+          "name": "Adventure Golf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Event Park Danmark — 2024 activity map",
+              "url": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/wild-n-fun-holstebro-adventure-golf.json",
+          "id": "wild-n-fun-holstebro-adventure-golf",
+          "slug": "wild-n-fun-holstebro-adventure-golf",
+          "parkId": "wild-n-fun-holstebro",
+          "name": "Adventure golf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Official activity roster",
+              "url": "https://www.wildnfun.dk/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "fodbold pool",
+      "rows": [
+        {
+          "file": "src/content/attractions/adventure-park-ringkobing-fodbold-pool.json",
+          "id": "adventure-park-ringkobing-fodbold-pool",
+          "slug": "adventure-park-ringkobing-fodbold-pool",
+          "parkId": "adventure-park-ringkobing",
+          "name": "Fodbold pool",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Adventure Park — official activity page",
+              "url": "https://www.adventure-park.dk/aktiviteter/fodbold-pool"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/labyrinthia-fodbold-pool.json",
+          "id": "labyrinthia-fodbold-pool",
+          "slug": "labyrinthia-fodbold-pool",
+          "parkId": "labyrinthia",
+          "name": "Fodbold Pool",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Official current activity roster",
+              "url": "http://www.labyrintparken.dk/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "fodboldgolf",
+      "rows": [
+        {
+          "file": "src/content/attractions/adventure-park-ringkobing-fodboldgolf.json",
+          "id": "adventure-park-ringkobing-fodboldgolf",
+          "slug": "adventure-park-ringkobing-fodboldgolf",
+          "parkId": "adventure-park-ringkobing",
+          "name": "Fodboldgolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Adventure Park — official activity page",
+              "url": "https://www.adventure-park.dk/aktiviteter/fodboldgolf-haandboldgolf"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/event-park-danmark-fodboldgolf.json",
+          "id": "event-park-danmark-fodboldgolf",
+          "slug": "event-park-danmark-fodboldgolf",
+          "draft": false,
+          "parkId": "event-park-danmark",
+          "name": "Fodboldgolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Event Park Danmark — current activities",
+              "url": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/family-farm-fun-park-fodboldgolf.json",
+          "id": "family-farm-fun-park-fodboldgolf",
+          "slug": "family-farm-fun-park-fodboldgolf",
+          "draft": false,
+          "parkId": "family-farm-fun-park",
+          "name": "Fodboldgolf",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Family Farm Fun Park — football golf",
+              "url": "https://family-farm.dk/DK/Vi%20Tilbyder/Legeland/Fodboldgolf.aspx"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/fyns-sommerland-fodboldgolf.json",
+          "id": "fyns-sommerland-fodboldgolf",
+          "slug": "fodboldgolf",
+          "draft": false,
+          "parkId": "q19588537",
+          "name": "Fodboldgolf",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Fyns Sommerland — activities",
+              "url": "https://fynssommerland.dk/parken/aktiviteter/",
+              "description": "Official current activity directory."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        },
+        {
+          "file": "src/content/attractions/golf-fun-park-marielyst-fodboldgolf.json",
+          "id": "golf-fun-park-marielyst-fodboldgolf",
+          "slug": "golf-fun-park-marielyst-fodboldgolf",
+          "parkId": "golf-fun-park-marielyst",
+          "name": "Fodboldgolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Golf & Fun Park — official activity page",
+              "url": "https://www.golffunpark.dk/fodboldgolf"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/kildedal-event-fodboldgolf.json",
+          "id": "kildedal-event-fodboldgolf",
+          "slug": "kildedal-event-fodboldgolf",
+          "draft": false,
+          "parkId": "kildedal-event",
+          "name": "Fodboldgolf",
+          "status": "removed",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Ballerup Kommune / NOVAFOS — Kildedal environmental impact report",
+              "url": "https://ballerup.dk/sites/default/files/Bilag%201%20Milj%C3%B8konsekvensrapport%20af%209.%20december%202025.pdf"
+            }
+          ],
+          "history": [
+            {
+              "date": "2024",
+              "kind": "closure",
+              "description": "The activity ended at this site when the Kildedal Event lease was terminated."
+            }
+          ]
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "handboldgolf",
+      "rows": [
+        {
+          "file": "src/content/attractions/adventure-park-ringkobing-haandboldgolf.json",
+          "id": "adventure-park-ringkobing-haandboldgolf",
+          "slug": "adventure-park-ringkobing-haandboldgolf",
+          "parkId": "adventure-park-ringkobing",
+          "name": "Håndboldgolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Adventure Park — official activity page",
+              "url": "https://www.adventure-park.dk/aktiviteter/fodboldgolf-haandboldgolf"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/golf-fun-park-marielyst-haandboldgolf.json",
+          "id": "golf-fun-park-marielyst-haandboldgolf",
+          "slug": "golf-fun-park-marielyst-haandboldgolf",
+          "parkId": "golf-fun-park-marielyst",
+          "name": "Håndboldgolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Golf & Fun Park — official activity page",
+              "url": "https://www.golffunpark.dk/h%C3%A5ndboldgolf"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "legeland",
+      "rows": [
+        {
+          "file": "src/content/attractions/adventure-park-ringkobing-legeland.json",
+          "id": "adventure-park-ringkobing-legeland",
+          "slug": "adventure-park-ringkobing-legeland",
+          "parkId": "adventure-park-ringkobing",
+          "name": "Legeland",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Adventure Park — official activity page",
+              "url": "https://www.adventure-park.dk/aktiviteter/smaaspil/legeland"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/family-farm-fun-park-legeland.json",
+          "id": "family-farm-fun-park-legeland",
+          "slug": "family-farm-fun-park-legeland",
+          "draft": false,
+          "parkId": "family-farm-fun-park",
+          "name": "Legeland",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Family Farm Fun Park — Legeland",
+              "url": "https://family-farm.dk/DK/Vi%20Tilbyder/Legeland.aspx"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "minigolf",
+      "rows": [
+        {
+          "file": "src/content/attractions/adventure-park-ringkobing-minigolf.json",
+          "id": "adventure-park-ringkobing-minigolf",
+          "slug": "adventure-park-ringkobing-minigolf",
+          "parkId": "adventure-park-ringkobing",
+          "name": "Minigolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Adventure Park — official activity page",
+              "url": "https://www.adventure-park.dk/aktiviteter/minigolf"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/birkegaardens-haver-minigolf.json",
+          "id": "birkegaardens-haver-minigolf",
+          "slug": "minigolf",
+          "draft": false,
+          "parkId": "birkegaardens-haver",
+          "name": "Minigolf",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Birkegårdens Haver — official current entry",
+              "url": "https://birkegaardens-haver.dk/boern/aktiviteter/",
+              "description": "Current official page or map entry supporting this named permanent visitor entity."
+            },
+            {
+              "name": "Birkegårdens Haver — official current map",
+              "url": "https://birkegaardens-haver.dk/wp-content/uploads/2025/05/Kort_over_BH.pdf",
+              "description": "Current official roster/map corroboration."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/braendesgaardshaven-minigolf.json",
+          "id": "braendesgaardshaven-minigolf",
+          "slug": "braendesgaardshaven-minigolf",
+          "draft": false,
+          "parkId": "q6206829",
+          "name": "Minigolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Brændesgårdshaven — current attraction directory",
+              "url": "https://www.braendesgaardshaven.com/braendesgaardshaven-actionleg-minigolf-dk.html"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/fyns-sommerland-minigolf.json",
+          "id": "fyns-sommerland-minigolf",
+          "slug": "minigolf",
+          "draft": false,
+          "parkId": "q19588537",
+          "name": "Minigolf",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Fyns Sommerland — activities",
+              "url": "https://fynssommerland.dk/parken/aktiviteter/",
+              "description": "Official current activity directory."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        },
+        {
+          "file": "src/content/attractions/sommerland-sjaelland-minigolf.json",
+          "id": "sommerland-sjaelland-minigolf",
+          "slug": "sommerland-sjaelland-minigolf",
+          "parkId": "q12336409",
+          "name": "Minigolf",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Sommerland Sjælland — Minigolf",
+              "url": "https://sommerlandsj.dk/da/page/minigolf"
+            }
+          ],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/tivoli-friheden-minigolf.json",
+          "id": "tivoli-friheden-minigolf",
+          "slug": "tivoli-friheden-minigolf",
+          "draft": false,
+          "parkId": "q3529963",
+          "name": "Minigolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Tivoli Friheden — all attractions",
+              "url": "https://friheden.dk/oplev-friheden/forlystelser"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "det lille tog",
+      "rows": [
+        {
+          "file": "src/content/attractions/bakken-det-lille-tog.json",
+          "id": "bakken-det-lille-tog",
+          "slug": "bakken-det-lille-tog",
+          "draft": false,
+          "parkId": "q496893",
+          "name": "Det Lille Tog",
+          "status": "operating",
+          "heightRestrictionCm": {
+            "min": 95
+          },
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Bakken — Guide til forlystelser 2026",
+              "url": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+              "description": "Official March 2026 guide listing this current attraction and its entry restrictions."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/cirkusland-det-lille-tog.json",
+          "id": "cirkusland-det-lille-tog",
+          "slug": "cirkusland-det-lille-tog",
+          "draft": false,
+          "parkId": "cirkusland",
+          "name": "Det lille tog",
+          "status": "seasonal",
+          "description": "Named small train attraction included in Cirkusland's daytime admission offer.",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Cirkusland — Priser",
+              "url": "https://www.arena.dk/cirkusland/priser",
+              "description": "Current official admission page explicitly lists Det lille tog and notes that activities vary by season."
+            },
+            {
+              "name": "Cirkusland — Aktiviteter",
+              "url": "https://www.arena.dk/cirkusland/aktiviteter",
+              "description": "Current official activities page corroborates the park's rides and seasonally scheduled daytime activities."
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "k nguru",
+      "rows": [
+        {
+          "file": "src/content/attractions/bakken-kaenguru.json",
+          "id": "bakken-kaenguru",
+          "slug": "bakken-kaenguru",
+          "draft": false,
+          "parkId": "q496893",
+          "name": "Kænguru",
+          "status": "operating",
+          "heightRestrictionCm": {
+            "min": 115
+          },
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Bakken — Guide til forlystelser 2026",
+              "url": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+              "description": "Official March 2026 guide listing this current attraction and its entry restrictions."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/tivoli-friheden-kaenguru.json",
+          "id": "tivoli-friheden-kaenguru",
+          "slug": "tivoli-friheden-kaenguru",
+          "draft": false,
+          "parkId": "q3529963",
+          "name": "Kænguru",
+          "status": "operating",
+          "rideModel": "unknown",
+          "heightRestrictionCm": {
+            "min": 105
+          },
+          "sources": [
+            {
+              "name": "Tivoli Friheden — all attractions",
+              "url": "https://friheden.dk/oplev-friheden/forlystelser"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "marieh nen",
+      "rows": [
+        {
+          "file": "src/content/attractions/bakken-mariehoenen.json",
+          "id": "bakken-mariehoenen",
+          "slug": "bakken-mariehoenen",
+          "draft": false,
+          "parkId": "q496893",
+          "name": "Mariehønen",
+          "status": "operating",
+          "heightRestrictionCm": {
+            "min": 120
+          },
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Bakken — Guide til forlystelser 2026",
+              "url": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+              "description": "Official March 2026 guide listing this current attraction and its entry restrictions."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/braendesgaardshaven-mariehoenen.json",
+          "id": "braendesgaardshaven-mariehoenen",
+          "slug": "braendesgaardshaven-mariehoenen",
+          "draft": false,
+          "parkId": "q6206829",
+          "name": "Mariehønen",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Brændesgårdshaven — current attraction directory",
+              "url": "https://www.braendesgaardshaven.com/braendesgaardshaven-actionleg-mariehonen-dk.html"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "motorb llen",
+      "rows": [
+        {
+          "file": "src/content/attractions/bakken-motorboellen.json",
+          "id": "bakken-motorboellen",
+          "slug": "bakken-motorboellen",
+          "draft": false,
+          "parkId": "q496893",
+          "name": "Motorbøllen",
+          "status": "operating",
+          "heightRestrictionCm": {
+            "min": 137
+          },
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Bakken — Guide til forlystelser 2026",
+              "url": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+              "description": "Official March 2026 guide listing this current attraction and its entry restrictions."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/farup-sommerland-motorboellen.json",
+          "id": "farup-sommerland-motorboellen",
+          "slug": "farup-sommerland-motorboellen",
+          "parkId": "q125316",
+          "name": "Motorbøllen",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Fårup Sommerland — Motorbøllen",
+              "url": "https://www.faarupsommerland.dk/forlystelser/motorboellen/"
+            }
+          ],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "radiobilerne",
+      "rows": [
+        {
+          "file": "src/content/attractions/bakken-radiobilerne.json",
+          "id": "bakken-radiobilerne",
+          "slug": "bakken-radiobilerne",
+          "draft": false,
+          "parkId": "q496893",
+          "name": "Radiobilerne",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Bakken — Guide til forlystelser 2026",
+              "url": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+              "description": "Official March 2026 guide listing this current attraction and its entry restrictions."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/tivoli-radiobilerne.json",
+          "id": "tivoli-radiobilerne",
+          "slug": "radiobilerne",
+          "draft": false,
+          "parkId": "q110289",
+          "name": "Radiobilerne",
+          "status": "operating",
+          "rideModel": "unknown",
+          "capacity": {
+            "trainsOrVehicles": 16
+          },
+          "sources": [
+            {
+              "name": "Tivoli Gardens — The Bumper Cars",
+              "url": "https://www.tivoli.dk/en/rides/the-bumper-cars",
+              "description": "Official current ride page; gives 16 cars and a 1964 build year."
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "rutschebanen",
+      "rows": [
+        {
+          "file": "src/content/attractions/bakken-rutschebanen.json",
+          "id": "bakken-rutschebanen",
+          "slug": "bakken-rutschebanen",
+          "draft": false,
+          "parkId": "q496893",
+          "name": "Rutschebanen",
+          "status": "operating",
+          "heightRestrictionCm": {
+            "min": 100,
+            "minUnaccompanied": 120
+          },
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Bakken — Guide til forlystelser 2026",
+              "url": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+              "description": "Official March 2026 guide listing this current attraction and its entry restrictions."
+            },
+            {
+              "name": "Bakken — Rutschebanen",
+              "url": "https://www.bakken.dk/forlystelser/alle-forlystelser/rutschebanen/",
+              "description": "Official attraction page: this wooden coaster arrived on 16 May 1932; publishes dimensions, speed, train count, capacity, and height restrictions."
+            }
+          ],
+          "history": [
+            {
+              "date": "1932-05-16",
+              "kind": "publicOpening",
+              "statusAfter": "operating",
+              "description": "Rutschebanen arrived at Bakken."
+            }
+          ],
+          "trajectory": {
+            "guidance": ["track"],
+            "propulsion": ["chainLift", "gravity"],
+            "lengthM": 852,
+            "trackMaterial": "wood",
+            "metrics": {
+              "heightM": 22
+            }
+          },
+          "capacity": {
+            "trainsOrVehicles": 3,
+            "ridersPerCycle": 20,
+            "notes": "Official page says up to three trains operate and each carries 20 people."
+          },
+          "imageIds": ["aa1b76e8-9412-4deb-be87-892c7b9150c0"],
+          "primaryImageId": "aa1b76e8-9412-4deb-be87-892c7b9150c0"
+        },
+        {
+          "file": "src/content/attractions/tivoli-rutschebanen.json",
+          "id": "tivoli-rutschebanen",
+          "slug": "rutschebanen",
+          "draft": false,
+          "parkId": "q110289",
+          "name": "Rutschebanen",
+          "status": "operating",
+          "rideModel": "unknown",
+          "capacity": {
+            "trainsOrVehicles": 4
+          },
+          "trajectory": {
+            "guidance": ["track"],
+            "trackMaterial": "wood",
+            "metrics": {
+              "heightM": 12.6,
+              "maxSpeedKmh": 60
+            }
+          },
+          "sources": [
+            {
+              "name": "Tivoli Gardens — The Roller Coaster",
+              "url": "https://www.tivoli.dk/en/rides/the-roller-coaster",
+              "description": "Official current ride page; identifies the wooden roller coaster, records its 1914 opening, and publishes four cars, 60 km/h and 12.60 m."
+            }
+          ],
+          "history": [
+            {
+              "date": "1914",
+              "kind": "publicOpening",
+              "description": "Opened as the Mountain Coaster; Tivoli's history identifies it as the ride now known as the Roller Coaster."
+            }
+          ],
+          "imageIds": ["a508568e-ac2a-4eab-9f4c-43307497cbb0"],
+          "primaryImageId": "a508568e-ac2a-4eab-9f4c-43307497cbb0"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "dyrefolden",
+      "rows": [
+        {
+          "file": "src/content/attractions/birkegaardens-haver-dyrefolden.json",
+          "id": "birkegaardens-haver-dyrefolden",
+          "slug": "dyrefolden",
+          "draft": false,
+          "parkId": "birkegaardens-haver",
+          "name": "Dyrefolden",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Birkegårdens Haver — official current entry",
+              "url": "https://birkegaardens-haver.dk/boern/dyrene/",
+              "description": "Current official page or map entry supporting this named permanent visitor entity."
+            },
+            {
+              "name": "Birkegårdens Haver — official current map",
+              "url": "https://birkegaardens-haver.dk/wp-content/uploads/2025/05/Kort_over_BH.pdf",
+              "description": "Current official roster/map corroboration."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/madsby-legepark-dyrefolden.json",
+          "id": "madsby-legepark-dyrefolden",
+          "slug": "dyrefolden",
+          "draft": false,
+          "parkId": "madsby-legepark",
+          "name": "Dyrefolden",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Madsby Legepark — official current entry",
+              "url": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark/dyrene",
+              "description": "Current official page or map entry supporting this named permanent visitor entity."
+            },
+            {
+              "name": "Madsby Legepark — official current experiences overview",
+              "url": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark",
+              "description": "Current official roster/map corroboration."
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "tarzanbanen",
+      "rows": [
+        {
+          "file": "src/content/attractions/birkegaardens-haver-tarzanbanen.json",
+          "id": "birkegaardens-haver-tarzanbanen",
+          "slug": "tarzanbanen",
+          "draft": false,
+          "parkId": "birkegaardens-haver",
+          "name": "Tarzanbanen",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Birkegårdens Haver — official current entry",
+              "url": "https://birkegaardens-haver.dk/boern/legepladser/",
+              "description": "Current official page or map entry supporting this named permanent visitor entity."
+            },
+            {
+              "name": "Birkegårdens Haver — official current map",
+              "url": "https://birkegaardens-haver.dk/wp-content/uploads/2025/05/Kort_over_BH.pdf",
+              "description": "Current official roster/map corroboration."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/madsby-legepark-tarzanbanen.json",
+          "id": "madsby-legepark-tarzanbanen",
+          "slug": "tarzanbanen",
+          "draft": false,
+          "parkId": "madsby-legepark",
+          "name": "Tarzanbanen",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Madsby Legepark — official current entry",
+              "url": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark/legepladser",
+              "description": "Current official page or map entry supporting this named permanent visitor entity."
+            },
+            {
+              "name": "Madsby Legepark — official current experiences overview",
+              "url": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark",
+              "description": "Current official roster/map corroboration."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/tivoli-friheden-tarzanbanen.json",
+          "id": "tivoli-friheden-tarzanbanen",
+          "slug": "tivoli-friheden-tarzanbanen",
+          "draft": false,
+          "parkId": "q3529963",
+          "name": "Tarzanbanen",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Tivoli Friheden — all attractions",
+              "url": "https://friheden.dk/oplev-friheden/forlystelser"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "andedammen",
+      "rows": [
+        {
+          "file": "src/content/attractions/bonbon-land-andedammen.json",
+          "id": "bonbon-land-andedammen",
+          "slug": "andedammen",
+          "draft": false,
+          "parkId": "q892017",
+          "name": "Andedammen",
+          "status": "operating",
+          "sources": [
+            {
+              "name": "BonBon-Land — Andedammen",
+              "url": "https://www.bonbonland.dk/oplevelser/forlystelser/andedammen",
+              "description": "Official current attraction page."
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/djurs-sommerland-andedammen.json",
+          "id": "djurs-sommerland-andedammen",
+          "slug": "djurs-sommerland-andedammen",
+          "parkId": "q593464",
+          "name": "Andedammen",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Djurs Sommerland — Andedammen",
+              "url": "https://djurssommerland.dk/forlystelser/bondegaardsland/andedammen/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "dragen",
+      "rows": [
+        {
+          "file": "src/content/attractions/bonbon-land-dragen.json",
+          "id": "bonbon-land-dragen",
+          "slug": "dragen",
+          "draft": false,
+          "parkId": "q892017",
+          "name": "Dragen",
+          "status": "operating",
+          "sources": [
+            {
+              "name": "BonBon-Land — Dragen",
+              "url": "https://www.bonbonland.dk/oplevelser/forlystelser/dragen",
+              "description": "Official current attraction page."
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/tivoli-friheden-dragen.json",
+          "id": "tivoli-friheden-dragen",
+          "slug": "tivoli-friheden-dragen",
+          "draft": false,
+          "parkId": "q3529963",
+          "name": "Dragen",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Tivoli Friheden — all attractions",
+              "url": "https://friheden.dk/oplev-friheden/forlystelser"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "b rnevandland",
+      "rows": [
+        {
+          "file": "src/content/attractions/braendesgaardshaven-boernevandland.json",
+          "id": "braendesgaardshaven-boernevandland",
+          "slug": "braendesgaardshaven-boernevandland",
+          "draft": false,
+          "parkId": "q6206829",
+          "name": "Børnevandland",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Brændesgårdshaven — current attraction directory",
+              "url": "https://www.braendesgaardshaven.com/braendesgaardshaven-vandland-dk.html"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/djurs-sommerland-boernevandland.json",
+          "id": "djurs-sommerland-boernevandland",
+          "slug": "djurs-sommerland-boernevandland",
+          "parkId": "q593464",
+          "name": "Børnevandland",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Djurs Sommerland — Børnevandland",
+              "url": "https://djurssommerland.dk/forlystelser/vandland/boernevandland/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "hoppepuder",
+      "rows": [
+        {
+          "file": "src/content/attractions/braendesgaardshaven-hoppepuder.json",
+          "id": "braendesgaardshaven-hoppepuder",
+          "slug": "braendesgaardshaven-hoppepuder",
+          "draft": false,
+          "parkId": "q6206829",
+          "name": "Hoppepuder",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Brændesgårdshaven — current attraction directory",
+              "url": "https://www.braendesgaardshaven.com/braendesgaardshaven-actionleg-hoppepuder-dk.html"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/farup-sommerland-hoppepuder.json",
+          "id": "farup-sommerland-hoppepuder",
+          "slug": "farup-sommerland-hoppepuder",
+          "parkId": "q125316",
+          "name": "Hoppepuder",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Fårup Sommerland — Hoppepuder",
+              "url": "https://www.faarupsommerland.dk/forlystelser/hoppepuder/"
+            }
+          ],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "robade",
+      "rows": [
+        {
+          "file": "src/content/attractions/braendesgaardshaven-robaade.json",
+          "id": "braendesgaardshaven-robaade",
+          "slug": "braendesgaardshaven-robaade",
+          "draft": false,
+          "parkId": "q6206829",
+          "name": "Robåde",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Brændesgårdshaven — current attraction directory",
+              "url": "https://www.braendesgaardshaven.com/braendesgaardshaven-actionleg-robade-dk.html"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/farup-sommerland-robaade.json",
+          "id": "farup-sommerland-robaade",
+          "slug": "farup-sommerland-robaade",
+          "parkId": "q125316",
+          "name": "Robåde",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Fårup Sommerland — Robåde",
+              "url": "https://www.faarupsommerland.dk/forlystelser/robaade/"
+            }
+          ],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "ponyridning",
+      "rows": [
+        {
+          "file": "src/content/attractions/cirkusland-ponyridning.json",
+          "id": "cirkusland-ponyridning",
+          "slug": "cirkusland-ponyridning",
+          "draft": false,
+          "parkId": "cirkusland",
+          "name": "Ponyridning",
+          "status": "seasonal",
+          "description": "Cirkusland's named pony-riding activity, scheduled across the day when the daytime park programme operates.",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Cirkusland — Praktisk info",
+              "url": "https://www.arena.dk/cirkusland/praktisk-info",
+              "description": "Current official practical-information page specifically names ponyridning among activities spread across the day."
+            },
+            {
+              "name": "Cirkusland — Aktiviteter",
+              "url": "https://www.arena.dk/cirkusland/aktiviteter",
+              "description": "Current official activities page corroborates the park's seasonally scheduled daytime activities."
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/family-farm-fun-park-ponyridning.json",
+          "id": "family-farm-fun-park-ponyridning",
+          "slug": "family-farm-fun-park-ponyridning",
+          "draft": false,
+          "parkId": "family-farm-fun-park",
+          "name": "Ponyridning",
+          "status": "seasonal",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Family Farm Fun Park — pony rides",
+              "url": "https://family-farm.dk/DK/Vi%20Tilbyder/Aktiviteter/Ponyridning.aspx"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "hoppepude",
+      "rows": [
+        {
+          "file": "src/content/attractions/djurs-sommerland-hoppepude.json",
+          "id": "djurs-sommerland-hoppepude",
+          "slug": "djurs-sommerland-hoppepude",
+          "parkId": "q593464",
+          "name": "Hoppepude",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Djurs Sommerland — Hoppepude",
+              "url": "https://djurssommerland.dk/forlystelser/sommerland/hoppepude/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/fyns-sommerland-hoppepude.json",
+          "id": "fyns-sommerland-hoppepude",
+          "slug": "hoppepude",
+          "draft": false,
+          "parkId": "q19588537",
+          "name": "Hoppepude",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Fyns Sommerland — activities",
+              "url": "https://fynssommerland.dk/parken/aktiviteter/",
+              "description": "Official current activity directory."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        },
+        {
+          "file": "src/content/attractions/verdenskortet-hoppepude.json",
+          "id": "verdenskortet-hoppepude",
+          "slug": "verdenskortet-hoppepude",
+          "parkId": "verdenskortet",
+          "name": "Hoppepude",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Verdenskortet — official activities",
+              "url": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "trampoliner",
+      "rows": [
+        {
+          "file": "src/content/attractions/djurs-sommerland-trampoliner.json",
+          "id": "djurs-sommerland-trampoliner",
+          "slug": "djurs-sommerland-trampoliner",
+          "parkId": "q593464",
+          "name": "Trampoliner",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Djurs Sommerland — Trampoliner",
+              "url": "https://djurssommerland.dk/forlystelser/sommerland/trampoliner/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/farup-sommerland-trampoliner.json",
+          "id": "farup-sommerland-trampoliner",
+          "slug": "farup-sommerland-trampoliner",
+          "parkId": "q125316",
+          "name": "Trampoliner",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Fårup Sommerland — Trampoliner",
+              "url": "https://www.faarupsommerland.dk/forlystelser/trampoliner/"
+            }
+          ],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/madsby-legepark-trampoliner.json",
+          "id": "madsby-legepark-trampoliner",
+          "slug": "trampoliner",
+          "draft": false,
+          "parkId": "madsby-legepark",
+          "name": "Trampoliner",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Madsby Legepark — official current entry",
+              "url": "https://madsbyparkentest.bellcom.dk/sites/madsbyparken.subsites.fredericia.dk/files/2026-03/2603035_madsby-legepark_kort_website_2026.pdf",
+              "description": "Current official page or map entry supporting this named permanent visitor entity."
+            },
+            {
+              "name": "Madsby Legepark — official current experiences overview",
+              "url": "https://www.madsbyparken.dk/da/madsby-legepark/oplevelser-i-madsby-legepark",
+              "description": "Current official roster/map corroboration."
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "wild river",
+      "rows": [
+        {
+          "file": "src/content/attractions/djurs-sommerland-wild-river.json",
+          "id": "djurs-sommerland-wild-river",
+          "slug": "djurs-sommerland-wild-river",
+          "parkId": "q593464",
+          "name": "Wild River",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Djurs Sommerland — Wild River",
+              "url": "https://djurssommerland.dk/forlystelser/vandland/wild-river/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/farup-sommerland-wild-river.json",
+          "id": "farup-sommerland-wild-river",
+          "slug": "farup-sommerland-wild-river",
+          "parkId": "q125316",
+          "name": "Wild River",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Fårup Sommerland — Wild River",
+              "url": "https://www.faarupsommerland.dk/forlystelser/wild-river/"
+            }
+          ],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "bordtennis",
+      "rows": [
+        {
+          "file": "src/content/attractions/family-farm-fun-park-bordtennis.json",
+          "id": "family-farm-fun-park-bordtennis",
+          "slug": "family-farm-fun-park-bordtennis",
+          "draft": false,
+          "parkId": "family-farm-fun-park",
+          "name": "Bordtennis",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Family Farm Fun Park — Legeland",
+              "url": "https://family-farm.dk/DK/Vi%20Tilbyder/Legeland.aspx"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/romo-lege-og-labyrintpark-bordtennis.json",
+          "id": "romo-lege-og-labyrintpark-bordtennis",
+          "slug": "romo-lege-og-labyrintpark-bordtennis",
+          "draft": false,
+          "parkId": "romo-lege-og-labyrintpark",
+          "name": "Bordtennis",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Rømø Lege- og Labyrintpark — activities",
+              "url": "https://romolab.dk/aktiviteter/"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "legetarn",
+      "rows": [
+        {
+          "file": "src/content/attractions/family-fun-park-marielyst-legetaarn.json",
+          "id": "family-fun-park-marielyst-legetaarn",
+          "slug": "legetaarn",
+          "draft": false,
+          "parkId": "family-fun-park-marielyst",
+          "name": "Legetårn",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Family Fun Park — activities",
+              "url": "https://familyfunmarielyst.dk/aktiviteter-for-born/"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/sommerland-sjaelland-legetaarn.json",
+          "id": "sommerland-sjaelland-legetaarn",
+          "slug": "sommerland-sjaelland-legetaarn",
+          "parkId": "q12336409",
+          "name": "Legetårn",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Sommerland Sjælland — Legetårn",
+              "url": "https://sommerlandsj.dk/da/page/legetaarn"
+            }
+          ],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "vandcykler",
+      "rows": [
+        {
+          "file": "src/content/attractions/family-fun-park-marielyst-vandcykler.json",
+          "id": "family-fun-park-marielyst-vandcykler",
+          "slug": "vandcykler",
+          "draft": false,
+          "parkId": "family-fun-park-marielyst",
+          "name": "Vandcykler",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Family Fun Park — activities",
+              "url": "https://familyfunmarielyst.dk/aktiviteter-for-born/"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/sommerland-sjaelland-vandcykler.json",
+          "id": "sommerland-sjaelland-vandcykler",
+          "slug": "sommerland-sjaelland-vandcykler",
+          "parkId": "q12336409",
+          "name": "Vandcykler",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Sommerland Sjælland — Vandcykler",
+              "url": "https://sommerlandsj.dk/da/page/vandcykler"
+            }
+          ],
+          "draft": false,
+          "heightRestrictionCm": {
+            "min": 81,
+            "minUnaccompanied": 150
+          }
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "edderkoppen",
+      "rows": [
+        {
+          "file": "src/content/attractions/farup-sommerland-edderkoppen.json",
+          "id": "farup-sommerland-edderkoppen",
+          "slug": "farup-sommerland-edderkoppen",
+          "parkId": "q125316",
+          "name": "Edderkoppen",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Fårup Sommerland — Edderkoppen",
+              "url": "https://www.faarupsommerland.dk/forlystelser/edderkoppen/"
+            }
+          ],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/romo-lege-og-labyrintpark-edderkoppen.json",
+          "id": "romo-lege-og-labyrintpark-edderkoppen",
+          "slug": "romo-lege-og-labyrintpark-edderkoppen",
+          "draft": false,
+          "parkId": "romo-lege-og-labyrintpark",
+          "name": "Edderkoppen",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Rømø Lege- og Labyrintpark — home",
+              "url": "https://romolab.dk/"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "games",
+      "rows": [
+        {
+          "file": "src/content/attractions/farup-sommerland-games.json",
+          "id": "farup-sommerland-games",
+          "slug": "farup-sommerland-games",
+          "parkId": "q125316",
+          "name": "Games",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Fårup Sommerland — Games",
+              "url": "https://www.faarupsommerland.dk/forlystelser/games/"
+            }
+          ],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/sagaland-games.json",
+          "id": "sagaland-games",
+          "slug": "sagaland-games",
+          "parkId": "sagaland",
+          "name": "Games",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "SagaLand — official English visitor information",
+              "url": "https://sagaland.dk/en/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "krolf",
+      "rows": [
+        {
+          "file": "src/content/attractions/fyns-sommerland-krolf.json",
+          "id": "fyns-sommerland-krolf",
+          "slug": "krolf",
+          "draft": false,
+          "parkId": "q19588537",
+          "name": "Krolf",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Fyns Sommerland — activities",
+              "url": "https://fynssommerland.dk/parken/aktiviteter/",
+              "description": "Official current activity directory."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        },
+        {
+          "file": "src/content/attractions/romo-lege-og-labyrintpark-krolf.json",
+          "id": "romo-lege-og-labyrintpark-krolf",
+          "slug": "romo-lege-og-labyrintpark-krolf",
+          "draft": false,
+          "parkId": "romo-lege-og-labyrintpark",
+          "name": "Krolf",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Rømø Lege- og Labyrintpark — home",
+              "url": "https://romolab.dk/"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "petanque",
+      "rows": [
+        {
+          "file": "src/content/attractions/fyns-sommerland-petanque.json",
+          "id": "fyns-sommerland-petanque",
+          "slug": "petanque",
+          "draft": false,
+          "parkId": "q19588537",
+          "name": "Petanque",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Fyns Sommerland — activities",
+              "url": "https://fynssommerland.dk/parken/aktiviteter/",
+              "description": "Official current activity directory."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        },
+        {
+          "file": "src/content/attractions/romo-lege-og-labyrintpark-petanque.json",
+          "id": "romo-lege-og-labyrintpark-petanque",
+          "slug": "romo-lege-og-labyrintpark-petanque",
+          "draft": false,
+          "parkId": "romo-lege-og-labyrintpark",
+          "name": "Petanque",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Rømø Lege- og Labyrintpark — activities",
+              "url": "https://romolab.dk/aktiviteter/"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "skovlabyrint",
+      "rows": [
+        {
+          "file": "src/content/attractions/fyns-sommerland-skovlabyrint.json",
+          "id": "fyns-sommerland-skovlabyrint",
+          "slug": "skovlabyrint",
+          "draft": false,
+          "parkId": "q19588537",
+          "name": "Skovlabyrint",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Fyns Sommerland — activities",
+              "url": "https://fynssommerland.dk/parken/aktiviteter/",
+              "description": "Official current activity directory."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-skovlabyrint.json",
+          "id": "wow-park-skjern-skovlabyrint",
+          "slug": "skovlabyrint",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Skovlabyrint",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "sv vebaner",
+      "rows": [
+        {
+          "file": "src/content/attractions/fyns-sommerland-svaevebaner.json",
+          "id": "fyns-sommerland-svaevebaner",
+          "slug": "svaevebaner",
+          "draft": false,
+          "parkId": "q19588537",
+          "name": "Svævebaner",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "Fyns Sommerland — activities",
+              "url": "https://fynssommerland.dk/parken/aktiviteter/",
+              "description": "Official current activity directory."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        },
+        {
+          "file": "src/content/attractions/sommerland-sjaelland-svaevebaner.json",
+          "id": "sommerland-sjaelland-svaevebaner",
+          "slug": "sommerland-sjaelland-svaevebaner",
+          "parkId": "q12336409",
+          "name": "Svævebaner",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Sommerland Sjælland — Svævebaner",
+              "url": "https://sommerlandsj.dk/da/page/svaevebaner"
+            }
+          ],
+          "draft": false,
+          "heightRestrictionCm": {
+            "min": 81,
+            "minUnaccompanied": 130
+          }
+        },
+        {
+          "file": "src/content/attractions/wow-park-billund-svaevebaner.json",
+          "id": "wow-park-billund-svaevebaner",
+          "slug": "svaevebaner",
+          "draft": false,
+          "parkId": "wow-park-billund",
+          "name": "Svævebaner",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Billund — official location page",
+              "url": "https://wowpark.dk/wow-park-billund"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-svaevebaner.json",
+          "id": "wow-park-skjern-svaevebaner",
+          "slug": "svaevebaner",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Svævebaner",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "fodboldpool",
+      "rows": [
+        {
+          "file": "src/content/attractions/golf-fun-park-marielyst-fodboldpool.json",
+          "id": "golf-fun-park-marielyst-fodboldpool",
+          "slug": "golf-fun-park-marielyst-fodboldpool",
+          "parkId": "golf-fun-park-marielyst",
+          "name": "Fodboldpool",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Golf & Fun Park — official activity page",
+              "url": "https://www.golffunpark.dk/fodboldpool"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/romo-lege-og-labyrintpark-fodboldpool.json",
+          "id": "romo-lege-og-labyrintpark-fodboldpool",
+          "slug": "romo-lege-og-labyrintpark-fodboldpool",
+          "draft": false,
+          "parkId": "romo-lege-og-labyrintpark",
+          "name": "Fodboldpool",
+          "status": "seasonal",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Rømø Lege- og Labyrintpark — activities",
+              "url": "https://romolab.dk/aktiviteter/"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-fodboldpool.json",
+          "id": "wow-park-skjern-fodboldpool",
+          "slug": "fodboldpool",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Fodboldpool",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "frisbeegolf",
+      "rows": [
+        {
+          "file": "src/content/attractions/golf-fun-park-marielyst-frisbeegolf.json",
+          "id": "golf-fun-park-marielyst-frisbeegolf",
+          "slug": "golf-fun-park-marielyst-frisbeegolf",
+          "parkId": "golf-fun-park-marielyst",
+          "name": "Frisbeegolf",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Golf & Fun Park — official activity page",
+              "url": "https://www.golffunpark.dk/frisbeegolf"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/kildedal-event-frisbeegolf.json",
+          "id": "kildedal-event-frisbeegolf",
+          "slug": "kildedal-event-frisbeegolf",
+          "draft": false,
+          "parkId": "kildedal-event",
+          "name": "Frisbeegolf",
+          "status": "removed",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Ballerup Kommune / NOVAFOS — Kildedal environmental impact report",
+              "url": "https://ballerup.dk/sites/default/files/Bilag%201%20Milj%C3%B8konsekvensrapport%20af%209.%20december%202025.pdf"
+            }
+          ],
+          "history": [
+            {
+              "date": "2024",
+              "kind": "closure",
+              "description": "The activity ended at this site when the Kildedal Event lease was terminated."
+            }
+          ]
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "legeplads",
+      "rows": [
+        {
+          "file": "src/content/attractions/golf-fun-park-marielyst-legeplads.json",
+          "id": "golf-fun-park-marielyst-legeplads",
+          "slug": "golf-fun-park-marielyst-legeplads",
+          "parkId": "golf-fun-park-marielyst",
+          "name": "Legeplads",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Golf & Fun Park — official activity page",
+              "url": "https://www.golffunpark.dk/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/jesperhus-legeplads.json",
+          "id": "jesperhus-legeplads",
+          "slug": "legeplads",
+          "draft": false,
+          "parkId": "q1688118",
+          "name": "Legeplads",
+          "status": "operating",
+          "sources": [
+            {
+              "name": "Jesperhus — Blomsterpark overview map 2026",
+              "url": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+              "description": "Official 2026 map identifies this current named guest-facing entity."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "sv vebanen",
+      "rows": [
+        {
+          "file": "src/content/attractions/golf-fun-park-marielyst-svaevebanen.json",
+          "id": "golf-fun-park-marielyst-svaevebanen",
+          "slug": "golf-fun-park-marielyst-svaevebanen",
+          "parkId": "golf-fun-park-marielyst",
+          "name": "Svævebanen",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Golf & Fun Park — official activity page",
+              "url": "https://www.golffunpark.dk/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/tivoli-friheden-svaevebanen.json",
+          "id": "tivoli-friheden-svaevebanen",
+          "slug": "tivoli-friheden-svaevebanen",
+          "draft": false,
+          "parkId": "q3529963",
+          "name": "Svævebanen",
+          "status": "operating",
+          "rideModel": "unknown",
+          "heightRestrictionCm": {
+            "min": 100,
+            "minUnaccompanied": 140
+          },
+          "sources": [
+            {
+              "name": "Tivoli Friheden — all attractions",
+              "url": "https://friheden.dk/oplev-friheden/forlystelser"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "vandlegeplads",
+      "rows": [
+        {
+          "file": "src/content/attractions/golf-fun-park-marielyst-vandlegeplads.json",
+          "id": "golf-fun-park-marielyst-vandlegeplads",
+          "slug": "golf-fun-park-marielyst-vandlegeplads",
+          "parkId": "golf-fun-park-marielyst",
+          "name": "Vandlegeplads",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Golf & Fun Park — official activity page",
+              "url": "https://www.golffunpark.dk/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/knuthenborg-safaripark-vandlegeplads.json",
+          "id": "knuthenborg-safaripark-vandlegeplads",
+          "slug": "knuthenborg-safaripark-vandlegeplads",
+          "draft": false,
+          "parkId": "q1777677",
+          "name": "Vandlegeplads",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Knuthenborg Safaripark — Limpopoland",
+              "url": "https://www.knuthenborg.dk/da/limpopoland"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "klappegeder",
+      "rows": [
+        {
+          "file": "src/content/attractions/jesperhus-klappegeder.json",
+          "id": "jesperhus-klappegeder",
+          "slug": "klappegeder",
+          "draft": false,
+          "parkId": "q1688118",
+          "name": "Klappegeder",
+          "status": "operating",
+          "sources": [
+            {
+              "name": "Jesperhus — Blomsterpark overview map 2026",
+              "url": "https://www.jesperhus.dk/media/pxtdcyzx/oversigtskort_blomsterparken_2026.pdf",
+              "description": "Official 2026 map identifies this current named guest-facing entity."
+            }
+          ],
+          "history": [],
+          "rideModel": "notApplicable"
+        },
+        {
+          "file": "src/content/attractions/knuthenborg-safaripark-klappegeder.json",
+          "id": "knuthenborg-safaripark-klappegeder",
+          "slug": "knuthenborg-safaripark-klappegeder",
+          "draft": false,
+          "parkId": "q1777677",
+          "name": "Klappegeder",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Knuthenborg Safaripark — routes in the park",
+              "url": "https://www.knuthenborg.dk/da/ruter-i-parken"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/wow-park-billund-klappegeder.json",
+          "id": "wow-park-billund-klappegeder",
+          "slug": "klappegeder",
+          "draft": false,
+          "parkId": "wow-park-billund",
+          "name": "Klappegeder",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Billund — official location page",
+              "url": "https://wowpark.dk/wow-park-billund"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-klappegeder.json",
+          "id": "wow-park-skjern-klappegeder",
+          "slug": "klappegeder",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Klappegeder",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "labyrint",
+      "rows": [
+        {
+          "file": "src/content/attractions/knuthenborg-safaripark-labyrint.json",
+          "id": "knuthenborg-safaripark-labyrint",
+          "slug": "knuthenborg-safaripark-labyrint",
+          "draft": false,
+          "parkId": "q1777677",
+          "name": "Labyrint",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Knuthenborg Safaripark — Limpopoland",
+              "url": "https://www.knuthenborg.dk/da/limpopoland"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/verdenskortet-labyrint.json",
+          "id": "verdenskortet-labyrint",
+          "slug": "verdenskortet-labyrint",
+          "parkId": "verdenskortet",
+          "name": "Labyrint",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Verdenskortet — official activities",
+              "url": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "svanes en",
+      "rows": [
+        {
+          "file": "src/content/attractions/knuthenborg-safaripark-svanesoeen.json",
+          "id": "knuthenborg-safaripark-svanesoeen",
+          "slug": "knuthenborg-safaripark-svanesoeen",
+          "draft": false,
+          "parkId": "q1777677",
+          "name": "Svanesøen",
+          "status": "operating",
+          "rideModel": "notApplicable",
+          "sources": [
+            {
+              "name": "Knuthenborg Safaripark — FAQ: Parken",
+              "url": "https://www.knuthenborg.dk/da/faq/faq-parken"
+            }
+          ],
+          "history": []
+        },
+        {
+          "file": "src/content/attractions/tivoli-friheden-svanesoeen.json",
+          "id": "tivoli-friheden-svanesoeen",
+          "slug": "tivoli-friheden-svanesoeen",
+          "draft": false,
+          "parkId": "q3529963",
+          "name": "Svanesøen",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Tivoli Friheden — all attractions",
+              "url": "https://friheden.dk/oplev-friheden/forlystelser"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "den r de baron",
+      "rows": [
+        {
+          "file": "src/content/attractions/sommerland-sjaelland-den-roede-baron.json",
+          "id": "sommerland-sjaelland-den-roede-baron",
+          "slug": "sommerland-sjaelland-den-roede-baron",
+          "parkId": "q12336409",
+          "name": "Den Røde Baron",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Sommerland Sjælland — Den Røde Baron",
+              "url": "https://sommerlandsj.dk/da/page/den-roede-baron"
+            }
+          ],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/tivoli-friheden-den-roede-baron.json",
+          "id": "tivoli-friheden-den-roede-baron",
+          "slug": "tivoli-friheden-den-roede-baron",
+          "draft": false,
+          "parkId": "q3529963",
+          "name": "Den Røde Baron",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Tivoli Friheden — all attractions",
+              "url": "https://friheden.dk/oplev-friheden/forlystelser"
+            }
+          ],
+          "history": []
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "veteranbilerne",
+      "rows": [
+        {
+          "file": "src/content/attractions/sommerland-sjaelland-veteranbilerne.json",
+          "id": "sommerland-sjaelland-veteranbilerne",
+          "slug": "sommerland-sjaelland-veteranbilerne",
+          "parkId": "q12336409",
+          "name": "Veteranbilerne",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Sommerland Sjælland — Veteranbilerne",
+              "url": "https://sommerlandsj.dk/da/page/veteran-bilerne"
+            }
+          ],
+          "draft": false
+        },
+        {
+          "file": "src/content/attractions/tivoli-veteranbilerne.json",
+          "id": "tivoli-veteranbilerne",
+          "slug": "veteranbilerne",
+          "draft": false,
+          "parkId": "q110289",
+          "name": "Veteranbilerne",
+          "status": "operating",
+          "rideModel": "unknown",
+          "capacity": {
+            "trainsOrVehicles": 11
+          },
+          "sources": [
+            {
+              "name": "Tivoli Gardens — The Vintage Cars",
+              "url": "https://www.tivoli.dk/en/rides/the-vintage-cars",
+              "description": "Official current ride page; gives 11–12 cars, 6 km/h, and a 1959 build year."
+            }
+          ],
+          "history": [],
+          "imageIds": ["9ff0c800-249b-4f6e-8132-a6b4485102b1"],
+          "primaryImageId": "9ff0c800-249b-4f6e-8132-a6b4485102b1"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "segway",
+      "rows": [
+        {
+          "file": "src/content/attractions/universe-science-park-segway.json",
+          "id": "universe-science-park-segway",
+          "slug": "segway",
+          "draft": false,
+          "parkId": "q1159506",
+          "name": "Segway",
+          "status": "operating",
+          "sources": [
+            {
+              "name": "Universe — official 2026 attraction inventory",
+              "url": "https://universe.dk/en",
+              "description": "Official current attraction page."
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wild-n-fun-holstebro-segway.json",
+          "id": "wild-n-fun-holstebro-segway",
+          "slug": "wild-n-fun-holstebro-segway",
+          "parkId": "wild-n-fun-holstebro",
+          "name": "Segway",
+          "status": "operating",
+          "rideModel": "unknown",
+          "sources": [
+            {
+              "name": "Official activity roster",
+              "url": "https://www.wildnfun.dk/"
+            }
+          ],
+          "history": [],
+          "draft": false
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "balancebaner",
+      "rows": [
+        {
+          "file": "src/content/attractions/wow-park-billund-balancebaner.json",
+          "id": "wow-park-billund-balancebaner",
+          "slug": "balancebaner",
+          "draft": false,
+          "parkId": "wow-park-billund",
+          "name": "Balancebaner",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Billund — official location page",
+              "url": "https://wowpark.dk/wow-park-billund"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-balancebaner.json",
+          "id": "wow-park-skjern-balancebaner",
+          "slug": "balancebaner",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Balancebaner",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "giga net",
+      "rows": [
+        {
+          "file": "src/content/attractions/wow-park-billund-giga-net.json",
+          "id": "wow-park-billund-giga-net",
+          "slug": "giga-net",
+          "draft": false,
+          "parkId": "wow-park-billund",
+          "name": "Giga-net",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Billund — official location page",
+              "url": "https://wowpark.dk/wow-park-billund"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-giga-net.json",
+          "id": "wow-park-skjern-giga-net",
+          "slug": "giga-net",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Giga-net",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "k mpeslynger",
+      "rows": [
+        {
+          "file": "src/content/attractions/wow-park-billund-kaempeslynger.json",
+          "id": "wow-park-billund-kaempeslynger",
+          "slug": "kaempeslynger",
+          "draft": false,
+          "parkId": "wow-park-billund",
+          "name": "Kæmpeslynger",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Billund — official location page",
+              "url": "https://wowpark.dk/wow-park-billund"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-kaempeslynger.json",
+          "id": "wow-park-skjern-kaempeslynger",
+          "slug": "kaempeslynger",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Kæmpeslynger",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "krea v rksted",
+      "rows": [
+        {
+          "file": "src/content/attractions/wow-park-billund-krea-vaerksted.json",
+          "id": "wow-park-billund-krea-vaerksted",
+          "slug": "krea-vaerksted",
+          "draft": false,
+          "parkId": "wow-park-billund",
+          "name": "Krea-værksted",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Billund — official location page",
+              "url": "https://wowpark.dk/wow-park-billund"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-krea-vaerksted.json",
+          "id": "wow-park-skjern-krea-vaerksted",
+          "slug": "krea-vaerksted",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Krea-værksted",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "tr toplegehuse rutsjebaner og h ngebroer",
+      "rows": [
+        {
+          "file": "src/content/attractions/wow-park-billund-traetoplegehuse-rutsjebaner-og-haengebroer.json",
+          "id": "wow-park-billund-traetoplegehuse-rutsjebaner-og-haengebroer",
+          "slug": "traetoplegehuse-rutsjebaner-og-haengebroer",
+          "draft": false,
+          "parkId": "wow-park-billund",
+          "name": "Trætoplegehuse, rutsjebaner og hængebroer",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Billund — official location page",
+              "url": "https://wowpark.dk/wow-park-billund"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-traetoplegehuse-rutsjebaner-og-haengebroer.json",
+          "id": "wow-park-skjern-traetoplegehuse-rutsjebaner-og-haengebroer",
+          "slug": "traetoplegehuse-rutsjebaner-og-haengebroer",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Trætoplegehuse, rutsjebaner og hængebroer",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    },
+    {
+      "matchKey": "underjordiske huler",
+      "rows": [
+        {
+          "file": "src/content/attractions/wow-park-billund-underjordiske-huler.json",
+          "id": "wow-park-billund-underjordiske-huler",
+          "slug": "underjordiske-huler",
+          "draft": false,
+          "parkId": "wow-park-billund",
+          "name": "Underjordiske huler",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Billund — official location page",
+              "url": "https://wowpark.dk/wow-park-billund"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        },
+        {
+          "file": "src/content/attractions/wow-park-skjern-underjordiske-huler.json",
+          "id": "wow-park-skjern-underjordiske-huler",
+          "slug": "underjordiske-huler",
+          "draft": false,
+          "parkId": "wow-park-skjern",
+          "name": "Underjordiske huler",
+          "status": "seasonal",
+          "sources": [
+            {
+              "name": "WOW PARK Skjern — official location page",
+              "url": "https://wowpark.dk/wow-park-skjern"
+            }
+          ],
+          "history": [],
+          "rideModel": "unknown"
+        }
+      ],
+      "result": "distinctCrossParkInstallations",
+      "reason": "The same public/generic attraction name occurs at different parks; park relationship and separate evidence establish distinct installations."
+    }
+  ],
+  "attractionWikidataClusters": [],
+  "knownManualIdentityDecisions": [
+    {
+      "candidates": ["q12301022", "q17312081", "alhambra-park-amager"],
+      "result": "threeDistinctEstablishments",
+      "reason": "Frederiksberg (1857–1869), Kolding (1882–1955), and Amager (1906–1916) have separate authoritative location/history evidence."
+    },
+    {
+      "candidates": ["family-fun-park-marielyst", "Sommerland Falster"],
+      "result": "sameSiteRebrandRelationshipReviewRequired",
+      "reason": "Official reopening material supports continuity of the site, but the complete legal/entity chronology is not settled."
+    },
+    {
+      "candidates": ["q19588537", "Fun Park Fyn", "Fyns Sommerland"],
+      "result": "sameParkChronologyResolved",
+      "reason": "Official operator history supports the 1988 opening, Fun Park Fyn identity, 2006 closure and 2023 Fyns Sommerland reopening."
+    }
+  ]
+}

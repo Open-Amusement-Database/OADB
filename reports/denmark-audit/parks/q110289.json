@@ -1,0 +1,518 @@
+{
+  "parkId": "q110289",
+  "parkName": "Tivoli Gardens",
+  "auditDate": "2026-08-21",
+  "scope": "Park-scoped attractions plus current individually named restaurant, food and shop amenities; shared organizations, ride models, taxonomy, images and licenses are not edited.",
+  "sources": {
+    "officialInventory": "https://www.tivoli.dk/en/rides",
+    "officialMap": "https://cdn.tivoli.dk/media/uzzl1lxa/2509-tivoli-havekort-jit-uk-web.pdf",
+    "officialHistory": "https://www.tivoli.dk/en/about-tivoli/the-history-of-tivoli-gardens",
+    "annualReport": "https://cdn.tivoli.dk/media/5urnssxy/annual-report-2025.pdf",
+    "officialFood": "https://www.tivoli.dk/en/food-and-drinks",
+    "officialShops": "https://www.tivoli.dk/en/shops",
+    "officialMapAndApp": "https://www.tivoli.dk/en/the-gardens/map",
+    "officialMapPdf": "https://cdn.tivoli.dk/media/03hjxhaw/2607-tivoli-havekort-portfals-sit-uk-print.pdf",
+    "officialFoodCorroboration": "https://www.tivoli.dk/en/info/easyfood"
+  },
+  "parkLanes": {
+    "identityAndAlternateNames": "applied",
+    "status": "applied",
+    "address": "applied",
+    "administrativeRegion": "alreadyComplete",
+    "coordinatesAndTimezone": "applied",
+    "officialLinks": "applied",
+    "openingAndSiteOwnershipHistory": "applied",
+    "currentOperator": "reviewRequired",
+    "currentDirectOwner": "reviewRequired",
+    "currentUltimateOwner": "reviewRequired",
+    "historicalOperatorsAndOwners": "reviewRequired",
+    "area": "applied",
+    "annualAttendance": "applied",
+    "destinationAndDistrictRelationships": "notApplicable",
+    "estateAmenities": "applied",
+    "commonsImages": "reviewRequired"
+  },
+  "inventoryReconciliation": {
+    "officialCurrentRideCount": 31,
+    "repositoryBefore": 2,
+    "repositoryAfter": 31,
+    "matchedExisting": ["Den flyvende Kuffert", "Minen"],
+    "createdCurrent": 29,
+    "officialCurrentNames": [
+      "Aquila",
+      "Hotel Hikari",
+      "Astronomen",
+      "Radiobilerne",
+      "Kamelen",
+      "Dyrekarrusellen",
+      "Dæmonen",
+      "Dragebådene",
+      "Ballongyngen",
+      "Den flyvende Kuffert",
+      "Skærsilden",
+      "Galejen",
+      "Det Gyldne Tårn",
+      "Fyrtårnet",
+      "Den Lille Drage",
+      "Mælkevejen",
+      "Minen",
+      "Monsunen",
+      "Musikkarrusellen",
+      "Pandaen",
+      "Rutschebanen",
+      "Himmelskibet",
+      "Stjernetårnet",
+      "Svingkarrusellen",
+      "Tempeltårnet",
+      "Tivolis Akvarium",
+      "Linie 8",
+      "Tyfonens Øje",
+      "Veteranbilerne",
+      "Tik Tak",
+      "Villa Vendetta"
+    ],
+    "historicalReconciliation": [
+      {
+        "entity": "Odin Express",
+        "result": "confirmedRebrand",
+        "currentEntityId": "tivoli-maelkevejen",
+        "evidence": "https://www.tivoli.dk/en/rides/the-milky-way-express",
+        "application": "2019 rename/rebrand history applied to Mælkevejen."
+      },
+      {
+        "entity": "Mountain Coaster",
+        "result": "confirmedRename",
+        "currentEntityId": "tivoli-rutschebanen",
+        "evidence": "https://www.tivoli.dk/en/about-tivoli/the-history-of-tivoli-gardens",
+        "application": "1914 opening history applied to Rutschebanen."
+      },
+      {
+        "entity": "Vertigo",
+        "result": "unresolvedFormer",
+        "evidence": "https://app.tivoli.dk/-/media/4404cb8257f04327bcb7296d5cddb3e4.ashx",
+        "limitation": "The official 2009 report supports the historic project's existence, but this audit did not obtain an eligible independent closure/identity source sufficient for a new record."
+      },
+      {
+        "entity": "Karavanen",
+        "result": "unresolvedFormer",
+        "limitation": "Specialist discovery indicates a 1999–2018 Tivoli attraction relocated as Bayou Express, but no eligible primary/corroborating source was obtained; no record created."
+      }
+    ]
+  },
+  "rideModelLedger": [
+    {
+      "id": "tivoli-aquila",
+      "classification": "unresolved",
+      "evidence": "Official page gives build year and G-force but no product-family identity."
+    },
+    {
+      "id": "tivoli-hotel-hikari",
+      "classification": "unresolved",
+      "evidence": "Official page credits Gosetto Srl / Tivoli but gives no reusable product-family identity."
+    },
+    {
+      "id": "tivoli-astronomen",
+      "classification": "unresolved",
+      "evidence": "Official page credits Zierer but no model classification."
+    },
+    {
+      "id": "tivoli-radiobilerne",
+      "classification": "unresolved",
+      "evidence": "Official page gives inventory facts but no maker/model."
+    },
+    {
+      "id": "tivoli-kamelen",
+      "classification": "unresolved",
+      "evidence": "Official page credits Zierer but no model classification."
+    },
+    {
+      "id": "tivoli-dyrekarrusellen",
+      "classification": "unresolved",
+      "evidence": "Official page confirms the carousel but no maker/model."
+    },
+    {
+      "id": "tivoli-daemonen",
+      "classification": "unresolved",
+      "evidence": "Official page credits Bolliger & Mabillard but no model/variant; shared manufacturer creation is out of scope."
+    },
+    {
+      "id": "tivoli-dragebaadene",
+      "classification": "unresolved",
+      "evidence": "Official page credits Ellehammer but no product family."
+    },
+    {
+      "id": "tivoli-ballongyngen",
+      "classification": "unresolved",
+      "evidence": "Official page gives Ferris-wheel facts but no maker/model."
+    },
+    {
+      "id": "q32408037",
+      "classification": "unresolved",
+      "evidence": "Official page gives dark-ride facts but no maker/model."
+    },
+    {
+      "id": "tivoli-skaersilden",
+      "classification": "notApplicable",
+      "evidence": "Walk-through fun house, not a ride-model installation."
+    },
+    {
+      "id": "tivoli-galejen",
+      "classification": "unresolved",
+      "evidence": "Official page gives ride facts but no maker/model."
+    },
+    {
+      "id": "tivoli-det-gyldne-taarn",
+      "classification": "unresolved",
+      "evidence": "Official page credits S&S but no product family or standardized variant."
+    },
+    {
+      "id": "tivoli-fyrtaarnet",
+      "classification": "unresolved",
+      "evidence": "Official page credits Zamperla but no product family."
+    },
+    {
+      "id": "tivoli-den-lille-drage",
+      "classification": "unresolved",
+      "evidence": "Official page describes an interactive flying carousel but provides no maker/model."
+    },
+    {
+      "id": "tivoli-maelkevejen",
+      "classification": "unresolved",
+      "evidence": "Official page credits Mack, but model-family/variant linkage was not established from eligible product evidence."
+    },
+    {
+      "id": "q56425679",
+      "classification": "unresolved",
+      "evidence": "Official page credits Mack but no water-ride family/variant."
+    },
+    {
+      "id": "tivoli-monsunen",
+      "classification": "unresolved",
+      "evidence": "Official page credits Thyroller but no product family."
+    },
+    {
+      "id": "tivoli-musikkarrusellen",
+      "classification": "unresolved",
+      "evidence": "Official page credits Bertazzon but no product family."
+    },
+    {
+      "id": "tivoli-pandaen",
+      "classification": "unresolved",
+      "evidence": "Official page gives only descriptive facts."
+    },
+    {
+      "id": "tivoli-rutschebanen",
+      "classification": "unresolved",
+      "evidence": "Official history confirms the historic wooden coaster but no manufacturer/model is established."
+    },
+    {
+      "id": "tivoli-himmelskibet",
+      "classification": "unresolved",
+      "evidence": "Official page credits Funtime but no product-family identity."
+    },
+    {
+      "id": "tivoli-stjernetaarnet",
+      "classification": "unresolved",
+      "evidence": "Official page confirms only inventory presence."
+    },
+    {
+      "id": "tivoli-svingkarrusellen",
+      "classification": "unresolved",
+      "evidence": "Official page credits Bertazzon but no product family."
+    },
+    {
+      "id": "tivoli-tempeltaarnet",
+      "classification": "unresolved",
+      "evidence": "Official page credits Heege OD but no product family."
+    },
+    {
+      "id": "tivoli-akvarium",
+      "classification": "notApplicable",
+      "evidence": "Aquarium exhibit, not a ride-model installation."
+    },
+    {
+      "id": "tivoli-linie-8",
+      "classification": "unresolved",
+      "evidence": "Official page identifies the miniature trolleybus but gives no maker/model."
+    },
+    {
+      "id": "tivoli-tyfonens-oeje",
+      "classification": "unresolved",
+      "evidence": "Official page credits SBF-VISA Group but no product family/variant."
+    },
+    {
+      "id": "tivoli-veteranbilerne",
+      "classification": "unresolved",
+      "evidence": "Official page gives ride facts but no maker/model."
+    },
+    {
+      "id": "tivoli-tik-tak",
+      "classification": "unresolved",
+      "evidence": "Official page credits Mondial but no product family/variant."
+    },
+    {
+      "id": "tivoli-villa-vendetta",
+      "classification": "notApplicable",
+      "evidence": "Walk-through haunted attraction, not a ride-model installation."
+    }
+  ],
+  "sharedEntityProposals": [
+    {
+      "type": "organization",
+      "name": "Tivoli A/S",
+      "reason": "The official website identifies Tivoli A/S at the park address; official history says the company bought the site in 1992. A complete shared organization record is required before operation/ownership can be stored.",
+      "evidence": "https://www.tivoli.dk/en/about-tivoli/the-history-of-tivoli-gardens"
+    },
+    {
+      "type": "organization",
+      "name": "Chr. Augustinus Fabrikker A/S",
+      "reason": "The 2025 annual report identifies a 57.2% Tivoli A/S shareholding as of 31 December 2025; a complete ownership-chain audit is needed before modelling ultimate ownership.",
+      "evidence": "https://cdn.tivoli.dk/media/5urnssxy/annual-report-2025.pdf"
+    },
+    {
+      "type": "rideModelsAndManufacturers",
+      "reason": "Manufacturer/model proposals require dedicated shared-file research. Current official pages name Bolliger & Mabillard, Ellehammer, Gosetto Srl, S&S, Thyroller, Bertazzon, Funtime, Heege OD, SBF-VISA Group and Mondial, in addition to existing Mack, Zierer and Zamperla entities; none were edited here."
+    }
+  ],
+  "amenityReconciliation": {
+    "officialSources": {
+      "foodDirectory": "https://www.tivoli.dk/en/food-and-drinks",
+      "shopDirectory": "https://www.tivoli.dk/en/shops",
+      "mapAndOfficialAppEntry": "https://www.tivoli.dk/en/the-gardens/map",
+      "mapPdf": "https://cdn.tivoli.dk/media/03hjxhaw/2607-tivoli-havekort-portfals-sit-uk-print.pdf",
+      "corroboratingOperationalRoster": "https://www.tivoli.dk/en/info/easyfood"
+    },
+    "officialCountsAndReconciliation": {
+      "foodDirectoryClientResultTotal": 78,
+      "topLevelCurrentFoodUrlsInOfficialSitemap": 73,
+      "currentFoodVenueRecordsCreated": 69,
+      "currentShopRoster": 13,
+      "currentShopRecordsCreated": 13,
+      "accounting": "Every one of the 73 distinct current top-level food URLs in Tivoli’s official sitemap was opened. Four food entities are marked isOutsideOfTivoli=true in Tivoli’s live page data and were excluded from the q110289 estate; the remaining 69 are represented as restaurant records. The food directory’s client result total (78) is not a one-to-one public URL roster: its server-rendered first page is paginated and the observed temporary Pagoda chef profiles are not all canonical sitemap URLs. The canonical URL reconciliation is complete; the total-to-URL delta remains explicitly reviewRequired.",
+      "foodRecords": [
+        "tivoli-arkadens-isbod-snacks",
+        "tivoli-bazar-isen-snacks",
+        "tivoli-ben-jerrys",
+        "tivoli-biergarten",
+        "tivoli-bolchekogeriet",
+        "tivoli-brdr-price-i-tivoli",
+        "tivoli-cakenhagen",
+        "tivoli-chaplon-tesalon",
+        "tivoli-chicks-by-chicks-food-hall",
+        "tivoli-churroria-snacks",
+        "tivoli-churros",
+        "tivoli-cocks-cows-food-hall",
+        "tivoli-come-rice-kitchen",
+        "tivoli-dhaba-food-hall",
+        "tivoli-espresso-house",
+        "tivoli-figaro",
+        "tivoli-food-hall-grillen-food-hall",
+        "tivoli-french-market-food-hall",
+        "tivoli-fru-nimb",
+        "tivoli-gasoline-grill",
+        "tivoli-gorms-food-hall",
+        "tivoli-groeften",
+        "tivoli-hallernes-smoerrebroed-food-hall",
+        "tivoli-italia-2-go",
+        "tivoli-joe-the-juice-i-tivoli-cafe",
+        "tivoli-katsu-kitchen",
+        "tivoli-kawaii-bites",
+        "tivoli-kilden-i-haven",
+        "tivoli-kung-fu-street-food-food-hall",
+        "tivoli-la-baracca-food-hall",
+        "tivoli-la-vecchia-italia",
+        "tivoli-lakrids-by-buelow",
+        "tivoli-mazzolis-garden",
+        "tivoli-mazzolis",
+        "tivoli-mikkeller-faergekroen",
+        "tivoli-nimb-bar",
+        "tivoli-nimb-brasserie",
+        "tivoli-nohrlund-bar",
+        "tivoli-oelgrotten",
+        "tivoli-oishii-bubbles",
+        "tivoli-oli-oli-food-hall",
+        "tivoli-original-coffee-plaenen",
+        "tivoli-original-coffee-the-merry-corner",
+        "tivoli-original-coffee-tivoli-concert-hall",
+        "tivoli-original-sharwarma",
+        "tivoli-over-plaenen",
+        "tivoli-paafuglen",
+        "tivoli-pops-softice-snacks",
+        "tivoli-rasmus-klumps-pancake-house",
+        "tivoli-restaurant-glassalen",
+        "tivoli-rutschebanegrillen",
+        "tivoli-soecafeen",
+        "tivoli-sticksnsushi-the-tivoli-corner",
+        "tivoli-strangas",
+        "tivoli-sukkerskyen",
+        "tivoli-sushi-market",
+        "tivoli-the-donut-factory",
+        "tivoli-the-japanese-pagoda",
+        "tivoli-tivoli-popcorn-factory-snacks",
+        "tivoli-tivoligrillen",
+        "tivoli-tivolis-kaffebar",
+        "tivoli-vaffelbageriet-snacks",
+        "tivoli-viften",
+        "tivoli-viftens-ishus-snacks",
+        "tivoli-wagamama-ved-tivoli",
+        "tivoli-wakha-food-hall",
+        "tivoli-wokwok-food-hall",
+        "tivoli-yaki-tak",
+        "tivoli-zocalo-food-hall"
+      ],
+      "shopRecords": [
+        "tivoli-ballonhuset",
+        "tivoli-celuca-gifts",
+        "tivoli-celuca",
+        "tivoli-harlekin",
+        "tivoli-illums-bolighus-tivoli-corner",
+        "tivoli-illums-bolighus",
+        "tivoli-iris-galerie",
+        "tivoli-konbini-by-ume",
+        "tivoli-lakrids-by-buelow-shop",
+        "tivoli-lego-store-tivoli",
+        "tivoli-little-tivoli",
+        "tivoli-sakura",
+        "tivoli-skattekisten"
+      ]
+    },
+    "amenityLanes": {
+      "namedCurrentFoodAndBars": "applied",
+      "namedCurrentShops": "applied",
+      "officialMapAndAppCrossCheck": "applied",
+      "officialFoodCorroboration": "applied",
+      "historicalAmenityChanges": "notFound",
+      "venueSpecificOperatorAndOwner": "reviewRequired",
+      "amenityAccessibility": "reviewRequired",
+      "amenityImagesCommons": "notFound"
+    },
+    "amenityExclusions": [
+      {
+        "name": "A Hereford Beefstouw",
+        "classification": "outsidePark",
+        "evidence": "https://www.tivoli.dk/en/food-and-drinks/a-hereford-beefstouw",
+        "note": "Tivoli’s live food-entity data marks isOutsideOfTivoli=true; no q110289 restaurant record was created."
+      },
+      {
+        "name": "Anarkist Bar",
+        "classification": "outsidePark",
+        "evidence": "https://www.tivoli.dk/en/food-and-drinks/anarkist-bar",
+        "note": "Tivoli’s live food-entity data marks isOutsideOfTivoli=true; no q110289 restaurant record was created."
+      },
+      {
+        "name": "Apollo Brew",
+        "classification": "outsidePark",
+        "evidence": "https://www.tivoli.dk/en/food-and-drinks/apollo-brew",
+        "note": "Tivoli’s live food-entity data marks isOutsideOfTivoli=true; no q110289 restaurant record was created."
+      },
+      {
+        "name": "Cakenhagen - Vesterbrogade",
+        "classification": "outsidePark",
+        "evidence": "https://www.tivoli.dk/en/food-and-drinks/cakenhagen-vesterbrogade",
+        "note": "Tivoli’s live food-entity data marks isOutsideOfTivoli=true; no q110289 restaurant record was created."
+      },
+      {
+        "name": "AT; Flocons De Sel; Doubek; Coda; Suhring; Zilte; Knystaforsen",
+        "classification": "temporaryPopUps",
+        "evidence": "https://www.tivoli.dk/en/food-and-drinks/the-japanese-pagoda",
+        "note": "The current Pagoda page presents a rotating 2026 series of guest-chef residences. The persistent host venue, The Pagoda, is represented once; the temporary chef concepts are not permanent estate entities."
+      },
+      {
+        "name": "Tivoli Food Hall",
+        "classification": "containerNotRestaurant",
+        "evidence": "https://www.tivoli.dk/en/food-and-drinks/tivoli-food-hall",
+        "note": "The food hall is the named container for separately listed current vendors, not a single restaurant record."
+      }
+    ],
+    "duplicateAndSharedOperationReview": [
+      {
+        "name": "Lakrids by Bülow",
+        "classification": "dualCurrentCategoryListing",
+        "foodRecord": "tivoli-lakrids-by-buelow",
+        "shopRecord": "tivoli-lakrids-by-buelow-shop",
+        "evidence": [
+          "https://www.tivoli.dk/en/food-and-drinks/lakrids-by-buelow",
+          "https://www.tivoli.dk/en/shops/lakrids-by-buelow"
+        ],
+        "note": "Both live official pages use the same venue name and contact telephone number. The food page sells liquorice soft ice and the shop page describes the boutique. Both category records are retained, with distinct IDs, pending a future cross-collection identity relationship."
+      },
+      {
+        "name": "A Hereford Beefstouw and Apollo Brew",
+        "classification": "sharedPremisesOutsidePark",
+        "evidence": "https://www.tivoli.dk/en/food-and-drinks/apollo-brew",
+        "note": "Apollo’s official page says it shares premises with A Hereford Beefstouw. Both are excluded from the q110289 estate because their live food entries are marked outside Tivoli."
+      },
+      {
+        "name": "Original Coffee",
+        "classification": "sameBrandDistinctNamedLocations",
+        "records": [
+          "tivoli-original-coffee-plaenen",
+          "tivoli-original-coffee-the-merry-corner",
+          "tivoli-original-coffee-tivoli-concert-hall"
+        ],
+        "note": "The live directory provides three separately named location pages, so they are retained as separate guest-facing venues rather than deduplicated."
+      }
+    ],
+    "schemaLimitations": [
+      {
+        "names": [
+          "The Jubilee Gardens",
+          "The Parterre Gardens",
+          "The Hanging Gardens",
+          "The Alley",
+          "The Pergola",
+          "Zig Zag"
+        ],
+        "classification": "namedLandsNoAppliedEntity",
+        "evidence": "https://www.tivoli.dk/en/the-gardens/map",
+        "note": "The official map page presents these as named places/areas. This amenity-only assignment does not create district or land records."
+      },
+      {
+        "names": [
+          "The Orangery",
+          "The Glass Hall",
+          "Tivoli Concert Hall",
+          "The Pantomime Theatre",
+          "The Open-Air Stage"
+        ],
+        "classification": "namedStagesOrPerformancePlacesNoAppliedEntity",
+        "evidence": "https://cdn.tivoli.dk/media/03hjxhaw/2607-tivoli-havekort-portfals-sit-uk-print.pdf",
+        "note": "Current map places retained in this fragment; no live stage/performance-venue collection is available."
+      },
+      {
+        "names": ["Hotel/accommodation offerings", "parking", "games", "guest services"],
+        "classification": "notApplicableToRestaurantOrShopCollections",
+        "evidence": "https://www.tivoli.dk/en/the-gardens/map",
+        "note": "The map/app entry exposes these guest-estate categories, but they are not restaurant or shop records and were not force-fitted."
+      }
+    ],
+    "sharedProposalsAndLimitations": {
+      "organizations": "reviewRequired: individual food and shop pages identify brands and sometimes contacts, but this assignment does not infer immediate operator, direct owner or ultimate owner from branding. No organization relationship was added.",
+      "rideModels": "notApplicable: restaurant and shop entities are not ride installations.",
+      "images": "notFound: no unambiguous Commons candidate was researched for the 82 current amenity records in this bounded data pass; no image entity, asset or license file was touched.",
+      "accessibility": "reviewRequired: Tivoli’s directory has filter/accessibility information, but restaurant/shop schemas have no supported accessibility field; no unsupported taxonomy or schema extension was made."
+    }
+  },
+  "commons": {
+    "result": "reviewRequired",
+    "candidate": {
+      "filePage": "https://commons.wikimedia.org/wiki/File:CopenhagenTivoliEntrance.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/CopenhagenTivoliEntrance.jpg",
+      "creator": "Elgaard",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "mime": "image/jpeg",
+      "width": 1600,
+      "height": 900,
+      "bytes": 317122,
+      "sha1": "1ba199ae1a3b20e35a178306bea5ab5fcbbd29d7",
+      "subjectFit": "Tivoli's entrance; appropriate park-level candidate."
+    },
+    "limitation": "No image entity or asset was created because this worker does not own shared image/license files. Commons API searches also found ride-specific File pages for Dæmonen, Dragebådene and Ballongyngen; metadata/subject/creator and license review remains required before any import. Subsequent API searches were rate-limited."
+  },
+  "compliance": {
+    "officialSources": "Applied facts use Tivoli pages, map, history and annual report.",
+    "wikidata": "Used only for the park's coordinates and municipality context, under the pre-approved CC0 rule.",
+    "specialistSources": "Used only as discovery for unresolved historical/mapping leads; no factual values were copied from them."
+  }
+}

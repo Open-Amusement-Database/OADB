@@ -1,16 +1,49 @@
 {
   "id": "q19588537",
-  "slug": "fun-park-fyn",
+  "slug": "fyns-sommerland",
   "wikidataId": "Q19588537",
-  "name": "Fun Park Fyn",
-  "status": "operating",
+  "name": "Fyns Sommerland",
+  "status": "seasonal",
   "address": {
-    "locality": "Assens Municipality",
+    "streetAddress": "Fjellerupvej 81",
+    "postalCode": "5560",
+    "locality": "Aarup",
     "countryCode": "DK"
   },
   "administrativeRegionLevel1": {
     "name": "Southern Denmark",
     "wikidataId": "Q26061"
   },
-  "draft": true
+  "timezone": "Europe/Copenhagen",
+  "website": "https://fynssommerland.dk/",
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Region Syddanmark" },
+    { "adminLevel": 7, "name": "Assens Municipality" }
+  ],
+  "draft": false,
+  "sources": [
+    {
+      "name": "Fyns Sommerland — about",
+      "url": "https://fynssommerland.dk/om-os/",
+      "description": "Official history establishes 1988 opening, Fun Park Fyn closure in 2006, and reopening after 17 years."
+    },
+    {
+      "name": "Fyns Sommerland — tickets and opening hours",
+      "url": "https://fynssommerland.dk/parken/billetter-aabningstider/",
+      "description": "Official 2026 seasonal and Halloween opening information."
+    }
+  ],
+  "history": [
+    { "date": "1988", "kind": "publicOpening", "description": "Fyns Sommerland first opened." },
+    {
+      "date": "2006",
+      "kind": "closure",
+      "description": "Following a rename to Fun Park Fyn, the amusement park closed."
+    },
+    {
+      "date": "2023",
+      "kind": "publicOpening",
+      "description": "The site reopened as Fyns Sommerland after 17 years, with analogue activities."
+    }
+  ]
 }

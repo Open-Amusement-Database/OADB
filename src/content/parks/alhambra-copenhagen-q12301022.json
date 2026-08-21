@@ -2,15 +2,41 @@
   "id": "q12301022",
   "slug": "alhambra-copenhagen",
   "wikidataId": "Q12301022",
-  "name": "Alhambra Copenhagen",
-  "status": "operating",
+  "name": "Alhambra",
+  "status": "defunct",
   "address": {
-    "locality": "Frederiksberg Municipality",
+    "streetAddress": "Frederiksberg Allé",
+    "locality": "Frederiksberg",
     "countryCode": "DK"
   },
   "administrativeRegionLevel1": {
     "name": "Capital Region of Denmark",
     "wikidataId": "Q26073"
   },
-  "draft": true
+  "timezone": "Europe/Copenhagen",
+  "draft": false,
+  "sources": [
+    {
+      "name": "Frederiksberg Stadsarkiv — Østturen",
+      "url": "https://stadsarkivet.frederiksberg.dk/brug-stadsarkivet/byvandringer/oestturen",
+      "description": "Municipal archive account identifies Georg Carstensen's Alhambra on Frederiksberg Allé, its 1857 opening, and its closure twelve years later."
+    },
+    {
+      "name": "Lex — Alhambra",
+      "url": "https://lex.dk/Alhambra_-_navn_p%C3%A5_variet%C3%A9er_o.l.",
+      "description": "Established Danish reference corroborating the Frederiksberg identity and twelve-year operating history."
+    }
+  ],
+  "history": [
+    {
+      "date": "1857",
+      "kind": "publicOpening",
+      "description": "Alhambra opened on Frederiksberg Allé."
+    },
+    {
+      "date": "1869",
+      "kind": "closure",
+      "description": "The establishment closed after twelve years; the site was subsequently redeveloped."
+    }
+  ]
 }

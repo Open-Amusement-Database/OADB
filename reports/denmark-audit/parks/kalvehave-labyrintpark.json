@@ -1,0 +1,91 @@
+{
+  "parkId": "kalvehave-labyrintpark",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 8,
+    "officialListUrl": "https://www.kalvehave-labyrintpark.dk/",
+    "reconciliation": "Every individually named current maze/activity on the official roster has a non-draft attraction record."
+  },
+  "completenessLanes": [
+    {
+      "lane": "scope/identity/duplicate",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/way/437935728",
+      "note": "A distinct Kalvehave venue; no repository duplicate."
+    },
+    {
+      "lane": "status/address/coordinates/website",
+      "result": "applied"
+    },
+    {
+      "lane": "history",
+      "result": "applied"
+    },
+    {
+      "lane": "operator/owner/area/attendance/timezone",
+      "result": "reviewRequired"
+    },
+    {
+      "lane": "current maze/activity inventory",
+      "result": "applied"
+    },
+    {
+      "lane": "restaurants/shops",
+      "result": "applied",
+      "note": "Café applied; no separate named shop found."
+    },
+    {
+      "lane": "ride-model classification",
+      "result": "applied",
+      "note": "All maze, puzzle and activity entities are non-mechanical and notApplicable."
+    },
+    {
+      "lane": "Commons images",
+      "result": "notApplicable",
+      "note": "Outside bounded assignment."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "kalvehave-labyrintpark-haekkelabyrinten",
+      "name": "Hækkelabyrinten",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "kalvehave-labyrintpark-traelabyrinten",
+      "name": "Trælabyrinten",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "kalvehave-labyrintpark-vandlabyrinten",
+      "name": "Vandlabyrinten",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "kalvehave-labyrintpark-stenlabyrinten",
+      "name": "Stenlabyrinten",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "kalvehave-labyrintpark-spejllabyrinten",
+      "name": "Spejllabyrinten",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "kalvehave-labyrintpark-balancelabyrinten",
+      "name": "Balancelabyrinten",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "kalvehave-labyrintpark-store-spil",
+      "name": "Store spil",
+      "classification": "notApplicable"
+    },
+    {
+      "id": "kalvehave-labyrintpark-hjernevridere",
+      "name": "Hjernevridere",
+      "classification": "notApplicable"
+    }
+  ]
+}

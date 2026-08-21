@@ -1,0 +1,851 @@
+{
+  "parkId": "q496893",
+  "parkName": "Dyrehavsbakken",
+  "alternateName": "Bakken",
+  "auditDate": "2026-08-21",
+  "scope": "Park and park-scoped attractions, plus current restaurant and shop amenity records. Shared organizations, ride models, taxonomy, image entities/assets, and licenses are not edited by this assignment.",
+  "sources": {
+    "officialInventory": "https://bakken.dk/forlystelser/",
+    "officialGuide": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+    "officialMap": "https://www.bakken.dk/planlaeg-dit-besog/kort-over-bakken/",
+    "officialAccessibility": "https://www.bakken.dk/media/kond0jns/informationsside-bakken-okober-2025.pdf",
+    "officialHistory": "https://bakken.dk/om-bakken/bakkens-historie/",
+    "officialHistoryChapter13": "https://www.bakken.dk/om-bakken/bakkens-historie/bakkens-historie-kapitel-13/",
+    "officialFoodAndDrink": "https://www.bakken.dk/mad-drikke/",
+    "officialRestaurants": "https://www.bakken.dk/mad-drikke/restauranter/",
+    "officialCafesIceAndFastFood": "https://www.bakken.dk/mad-drikke/cafeer-is-fastfood/",
+    "officialPubsAndBars": "https://www.bakken.dk/mad-drikke/pubber-og-barer/",
+    "officialGamingHalls": "https://www.bakken.dk/forlystelser/spillehaller/",
+    "officialGamesAndFun": "https://www.bakken.dk/forlystelser/spil-sjov/",
+    "officialOpeningHours": "https://www.bakken.dk/planlaeg-dit-besog/abningstider/",
+    "wikidata": "https://www.wikidata.org/wiki/Q496893"
+  },
+  "parkLanes": {
+    "identityAndAlternateNames": "applied",
+    "status": "applied",
+    "address": "applied",
+    "administrativeRegion": "alreadyComplete",
+    "coordinatesAndTimezone": "applied",
+    "officialLinks": "applied",
+    "openingAndSiteHistory": "applied",
+    "currentOperator": "reviewRequired",
+    "currentDirectOwner": "reviewRequired",
+    "currentUltimateOwner": "reviewRequired",
+    "historicalOperatorsAndOwners": "reviewRequired",
+    "area": "notFound",
+    "annualAttendance": "notFound",
+    "destinationAndDistrictRelationships": "notApplicable",
+    "estateAmenities": "applied",
+    "commonsImages": "reviewRequired"
+  },
+  "laneEvidence": {
+    "identityAndAlternateNames": "Wikidata describes Dyrehavsbakken as the Danish amusement park informally called Bakken; the official English page also uses both names.",
+    "status": "The official 2026 visitor site and guide list current operating attractions; no closure evidence found.",
+    "address": "Official Bakken footer: Dyrehavsbakken 51.1, DK-2930 Klampenborg.",
+    "administrativeRegion": "Capital Region of Denmark (Q26073) was already complete in the repository; the current audit did not find evidence requiring a change.",
+    "coordinatesAndTimezone": "Wikidata Q496893 supplies coordinate location (55°46′34.0″N, 12°34′26.0″E); Europe/Copenhagen is the applicable Danish IANA timezone.",
+    "openingAndSiteHistory": "Official history and Wikidata date the park's origin/inception to 1583.",
+    "currentOperator": "Official footer identifies A/S Dyrehavsbakken, but no complete, owned organization record exists; relationship intentionally not added.",
+    "currentDirectOwner": "notFound after checking official visitor, history, and contact pages; branding/contact information is not sufficient to infer ownership.",
+    "currentUltimateOwner": "notFound after checking official visitor, history, and contact pages.",
+    "historicalOperatorsAndOwners": "notFound after checking official history and current contact pages.",
+    "area": "notFound after checking official visitor, map, history, and Wikidata pages.",
+    "annualAttendance": "notFound after checking official visitor, map, history, and available official publications.",
+    "destinationAndDistrictRelationships": "notApplicable: no existing destination/district record or source-supported subject-side relationship was identified within this bounded assignment.",
+    "estateAmenities": "The current official food-and-drink category directories enumerate 51 listings; ØLTOUR is a guided tasting activity rather than a venue, while American Diner and Elverdybet are each present in two categories, leaving 48 distinct named venue records created. The official gaming-hall directory supports three named gaming-hall shop records and the official games directory supports Iris Galerie as a fourth shop record. The live map, accessibility PDF, and opening-hours page corroborate the in-park amenity scope and differentiated venue operation.",
+    "commonsImages": "One eligible-looking park-and-Rutschebanen candidate was found and is proposed for the shared image owner; not imported."
+  },
+  "inventoryReconciliation": {
+    "canonicalCurrentSource": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+    "canonicalCurrentRowCount": 39,
+    "repositoryBefore": 0,
+    "repositoryAfter": 39,
+    "matchedExisting": [],
+    "createdCurrent": [
+      {
+        "id": "bakken-bakkeekspressen",
+        "name": "Bakkeekspressen",
+        "file": "src/content/attractions/bakken-bakkeekspressen.json"
+      },
+      {
+        "id": "bakken-boernepariserhjulet",
+        "name": "Børnepariserhjulet",
+        "file": "src/content/attractions/bakken-boernepariserhjulet.json"
+      },
+      {
+        "id": "bakken-den-skoere-bus",
+        "name": "Den Skøre Bus",
+        "file": "src/content/attractions/bakken-den-skoere-bus.json"
+      },
+      {
+        "id": "bakken-det-lille-tog",
+        "name": "Det Lille Tog",
+        "file": "src/content/attractions/bakken-det-lille-tog.json"
+      },
+      {
+        "id": "bakken-dino-ekspeditionen",
+        "name": "Dino Ekspeditionen",
+        "file": "src/content/attractions/bakken-dino-ekspeditionen.json"
+      },
+      {
+        "id": "bakken-dizzy-ducks",
+        "name": "Dizzy Ducks",
+        "file": "src/content/attractions/bakken-dizzy-ducks.json"
+      },
+      {
+        "id": "bakken-froen",
+        "name": "Frøen",
+        "file": "src/content/attractions/bakken-froen.json"
+      },
+      {
+        "id": "bakken-gyngen",
+        "name": "Gyngen",
+        "file": "src/content/attractions/bakken-gyngen.json"
+      },
+      {
+        "id": "bakken-hestekarrusellen",
+        "name": "Hestekarrusellen",
+        "file": "src/content/attractions/bakken-hestekarrusellen.json"
+      },
+      {
+        "id": "bakken-hip-hop",
+        "name": "Hip Hop",
+        "file": "src/content/attractions/bakken-hip-hop.json"
+      },
+      {
+        "id": "bakken-jungleraes",
+        "name": "Jungleræs",
+        "file": "src/content/attractions/bakken-jungleraes.json"
+      },
+      {
+        "id": "bakken-klovnebanen",
+        "name": "Klovnebanen",
+        "file": "src/content/attractions/bakken-klovnebanen.json"
+      },
+      {
+        "id": "bakken-kaenguru",
+        "name": "Kænguru",
+        "file": "src/content/attractions/bakken-kaenguru.json"
+      },
+      {
+        "id": "bakken-lille-fut",
+        "name": "Lille Fut",
+        "file": "src/content/attractions/bakken-lille-fut.json"
+      },
+      {
+        "id": "bakken-mariehoenen",
+        "name": "Mariehønen",
+        "file": "src/content/attractions/bakken-mariehoenen.json"
+      },
+      {
+        "id": "bakken-motorboellen",
+        "name": "Motorbøllen",
+        "file": "src/content/attractions/bakken-motorboellen.json"
+      },
+      {
+        "id": "bakken-svanebanen",
+        "name": "Svanebanen",
+        "file": "src/content/attractions/bakken-svanebanen.json"
+      },
+      {
+        "id": "bakken-5d-cinema",
+        "name": "5D Cinema",
+        "file": "src/content/attractions/bakken-5d-cinema.json"
+      },
+      {
+        "id": "bakken-crazy-theatre",
+        "name": "Crazy Theatre",
+        "file": "src/content/attractions/bakken-crazy-theatre.json"
+      },
+      {
+        "id": "bakken-de-vilde-mus",
+        "name": "De Vilde Mus",
+        "file": "src/content/attractions/bakken-de-vilde-mus.json"
+      },
+      {
+        "id": "bakken-den-magiske-spejllabyrint",
+        "name": "Den Magiske Spejllabyrint",
+        "file": "src/content/attractions/bakken-den-magiske-spejllabyrint.json"
+      },
+      {
+        "id": "bakken-hurlumhej",
+        "name": "Hurlumhej",
+        "file": "src/content/attractions/bakken-hurlumhej.json"
+      },
+      {
+        "id": "bakken-kaffekopperne",
+        "name": "Kaffekopperne",
+        "file": "src/content/attractions/bakken-kaffekopperne.json"
+      },
+      {
+        "id": "bakken-mine-train-ulven",
+        "name": "Mine Train Ulven",
+        "file": "src/content/attractions/bakken-mine-train-ulven.json"
+      },
+      {
+        "id": "bakken-polyppen",
+        "name": "Polyppen",
+        "file": "src/content/attractions/bakken-polyppen.json"
+      },
+      {
+        "id": "bakken-radiobilerne",
+        "name": "Radiobilerne",
+        "file": "src/content/attractions/bakken-radiobilerne.json"
+      },
+      {
+        "id": "bakken-rodeobanen",
+        "name": "Rodeobanen",
+        "file": "src/content/attractions/bakken-rodeobanen.json"
+      },
+      {
+        "id": "bakken-rutschebanen",
+        "name": "Rutschebanen",
+        "file": "src/content/attractions/bakken-rutschebanen.json"
+      },
+      {
+        "id": "bakken-safari",
+        "name": "Safari",
+        "file": "src/content/attractions/bakken-safari.json"
+      },
+      {
+        "id": "bakken-skyroller",
+        "name": "SkyRoller",
+        "file": "src/content/attractions/bakken-skyroller.json"
+      },
+      {
+        "id": "bakken-spoegelsestoget",
+        "name": "Spøgelsestoget",
+        "file": "src/content/attractions/bakken-spoegelsestoget.json"
+      },
+      {
+        "id": "bakken-supernova",
+        "name": "SuperNova",
+        "file": "src/content/attractions/bakken-supernova.json"
+      },
+      {
+        "id": "bakken-svaeveflyveren",
+        "name": "Svæveflyveren",
+        "file": "src/content/attractions/bakken-svaeveflyveren.json"
+      },
+      {
+        "id": "bakken-tidsmaskinen",
+        "name": "Tidsmaskinen",
+        "file": "src/content/attractions/bakken-tidsmaskinen.json"
+      },
+      {
+        "id": "bakken-tornadoen",
+        "name": "Tornadoen",
+        "file": "src/content/attractions/bakken-tornadoen.json"
+      },
+      {
+        "id": "bakken-taarngyset",
+        "name": "TårnGyset",
+        "file": "src/content/attractions/bakken-taarngyset.json"
+      },
+      {
+        "id": "bakken-vandrutschebanen",
+        "name": "Vandrutschebanen",
+        "file": "src/content/attractions/bakken-vandrutschebanen.json"
+      },
+      {
+        "id": "bakken-vikingeskibet-dragen",
+        "name": "Vikingeskibet Dragen",
+        "file": "src/content/attractions/bakken-vikingeskibet-dragen.json"
+      },
+      {
+        "id": "bakken-wipeout",
+        "name": "Wipeout",
+        "file": "src/content/attractions/bakken-wipeout.json"
+      }
+    ],
+    "namedRows": [
+      "Bakkeekspressen",
+      "Børnepariserhjulet",
+      "Den Skøre Bus",
+      "Det Lille Tog",
+      "Dino Ekspeditionen",
+      "Dizzy Ducks",
+      "Frøen",
+      "Gyngen",
+      "Hestekarrusellen",
+      "Hip Hop",
+      "Jungleræs",
+      "Klovnebanen",
+      "Kænguru",
+      "Lille Fut",
+      "Mariehønen",
+      "Motorbøllen",
+      "Svanebanen",
+      "5D Cinema",
+      "Crazy Theatre",
+      "De Vilde Mus",
+      "Den Magiske Spejllabyrint",
+      "Hurlumhej",
+      "Kaffekopperne",
+      "Mine Train Ulven",
+      "Polyppen",
+      "Radiobilerne",
+      "Rodeobanen",
+      "Rutschebanen",
+      "Safari",
+      "SkyRoller",
+      "Spøgelsestoget",
+      "SuperNova",
+      "Svæveflyveren",
+      "Tidsmaskinen",
+      "Tornadoen",
+      "TårnGyset",
+      "Vandrutschebanen",
+      "Vikingeskibet Dragen",
+      "Wipeout"
+    ],
+    "countConflicts": [
+      {
+        "count": 39,
+        "source": "https://bakken.dk/forlystelser/",
+        "detail": "Page headline calls out 39 rides and 43 games."
+      },
+      {
+        "count": 36,
+        "source": "https://bakken.dk/forlystelser/",
+        "detail": "Same page narrative says 36 rides."
+      },
+      {
+        "count": 38,
+        "source": "https://www.bakken.dk/planlaeg-dit-besog/priser-billetter/guide-til-forlystelser/",
+        "detail": "Guide landing page says the wristband works for 38 attractions, whereas its linked March 2026 PDF lists 39 named rows."
+      },
+      {
+        "count": 33,
+        "source": "https://shop.bakken.dk/forlystelser",
+        "detail": "Current 2026 shop category says 33 operating rides."
+      }
+    ],
+    "reconciliationDecision": "All 39 distinct named rows in the official March 2026 guide are preserved as current attraction records. Numerical marketing/count-page inconsistencies are not used to omit any named row.",
+    "historicalReconciliation": [
+      {
+        "entity": "Rutschebanen",
+        "result": "confirmedCurrentWithHistoryApplied",
+        "evidence": "https://www.bakken.dk/forlystelser/alle-forlystelser/rutschebanen/",
+        "application": "Current record includes 16 May 1932 opening, official technical facts, and current access limits."
+      },
+      {
+        "entity": "Radiobilbanen",
+        "result": "possibleHistoricalNameOfCurrentAttraction",
+        "candidateCurrentEntityId": "bakken-radiobilerne",
+        "evidence": "https://www.bakken.dk/om-bakken/bakkens-historie/bakkens-historie-kapitel-13/",
+        "limitation": "Official history says Radiobilbanen opened in 1925, but does not establish uninterrupted identity with the current Radiobilerne record; no history edit applied."
+      },
+      {
+        "entity": "Rodeobanen",
+        "result": "possibleHistoricalContinuity",
+        "candidateCurrentEntityId": "bakken-rodeobanen",
+        "evidence": "https://www.bakken.dk/om-bakken/bakkens-historie/bakkens-historie-kapitel-13/",
+        "limitation": "Official history says Rodeobanen opened in 1935, but the page does not establish that the present installation is the same attraction; no history edit applied."
+      },
+      {
+        "entity": "Former inventory beyond officially documented historic names",
+        "result": "notFound",
+        "searchPaths": [
+          "official history index",
+          "official chapter 13",
+          "official 2026 guide",
+          "official current attraction index"
+        ],
+        "limitation": "No eligible complete former-inventory source was found. Secondary/specialist discovery claims were not used to create former records."
+      }
+    ],
+    "factualConflicts": [
+      {
+        "entityId": "bakken-rutschebanen",
+        "field": "trajectory.metrics.maxSpeedKmh",
+        "currentValue": null,
+        "candidateValues": [65, 75],
+        "source": "https://www.bakken.dk/forlystelser/alle-forlystelser/rutschebanen/",
+        "detail": "The same official page calls 75 km/h the speed down the highest hill and lists an approximately 65 km/h top speed in its Fun Facts section. No speed value was stored pending reconciliation."
+      }
+    ]
+  },
+  "rideModelLedger": [
+    {
+      "id": "bakken-bakkeekspressen",
+      "name": "Bakkeekspressen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-boernepariserhjulet",
+      "name": "Børnepariserhjulet",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-den-skoere-bus",
+      "name": "Den Skøre Bus",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-det-lille-tog",
+      "name": "Det Lille Tog",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-dino-ekspeditionen",
+      "name": "Dino Ekspeditionen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-dizzy-ducks",
+      "name": "Dizzy Ducks",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-froen",
+      "name": "Frøen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-gyngen",
+      "name": "Gyngen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-hestekarrusellen",
+      "name": "Hestekarrusellen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-hip-hop",
+      "name": "Hip Hop",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-jungleraes",
+      "name": "Jungleræs",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-klovnebanen",
+      "name": "Klovnebanen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-kaenguru",
+      "name": "Kænguru",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-lille-fut",
+      "name": "Lille Fut",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-mariehoenen",
+      "name": "Mariehønen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-motorboellen",
+      "name": "Motorbøllen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-svanebanen",
+      "name": "Svanebanen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-5d-cinema",
+      "name": "5D Cinema",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-crazy-theatre",
+      "name": "Crazy Theatre",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-de-vilde-mus",
+      "name": "De Vilde Mus",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-den-magiske-spejllabyrint",
+      "name": "Den Magiske Spejllabyrint",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-hurlumhej",
+      "name": "Hurlumhej",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-kaffekopperne",
+      "name": "Kaffekopperne",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-mine-train-ulven",
+      "name": "Mine Train Ulven",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-polyppen",
+      "name": "Polyppen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-radiobilerne",
+      "name": "Radiobilerne",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-rodeobanen",
+      "name": "Rodeobanen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-rutschebanen",
+      "name": "Rutschebanen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-safari",
+      "name": "Safari",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-skyroller",
+      "name": "SkyRoller",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-spoegelsestoget",
+      "name": "Spøgelsestoget",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-supernova",
+      "name": "SuperNova",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-svaeveflyveren",
+      "name": "Svæveflyveren",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-tidsmaskinen",
+      "name": "Tidsmaskinen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-tornadoen",
+      "name": "Tornadoen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-taarngyset",
+      "name": "TårnGyset",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-vandrutschebanen",
+      "name": "Vandrutschebanen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-vikingeskibet-dragen",
+      "name": "Vikingeskibet Dragen",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    },
+    {
+      "id": "bakken-wipeout",
+      "name": "Wipeout",
+      "classification": "unresolved",
+      "appliedRideModel": "unknown",
+      "candidatesConsidered": [],
+      "fingerprint": "The official March 2026 guide establishes current named inventory and access restrictions but supplies no manufacturer or reusable model-family/variant identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf",
+      "residualUncertainty": "Manufacturer, product family, standardized variant, and custom-configuration status require independent eligible evidence."
+    }
+  ],
+  "sharedEntityProposals": [
+    {
+      "type": "organization",
+      "name": "A/S Dyrehavsbakken",
+      "reason": "Official Bakken pages identify A/S Dyrehavsbakken at the park address. A complete shared organization record must be created/reconciled before storing operator or owner relationships.",
+      "evidence": "https://www.bakken.dk/forlystelser/"
+    },
+    {
+      "type": "rideModelsAndManufacturers",
+      "scope": "all 39 current attraction records",
+      "reason": "No shared manufacturer or model records were altered. The official guide is sufficient to establish inventory but not manufacturer/product-family identity.",
+      "evidence": "https://bakken.dk/media/eaypkg1v/guide-til-forlystelser_a5_blok_2026.pdf"
+    }
+  ],
+  "amenityInventory": {
+    "reconciliationMethod": "Current official category-directory entries are the roster source. Each created entity carries its direct official entry and category-directory source. The map, accessibility PDF, and opening-hours page are corroborating scope/operation sources, rather than a substitute roster.",
+    "foodAndDrink": {
+      "officialDirectoryListings": 51,
+      "officialRestaurantListings": 15,
+      "officialCafeIceFastFoodListings": 24,
+      "officialPubBarListings": 12,
+      "excludedNonVenueListings": [
+        {
+          "name": "ØLTOUR",
+          "reason": "The official pub/bar directory presents it as an organised beer-tour activity, not a permanent restaurant, bar, or shop venue."
+        }
+      ],
+      "crossDirectoryDuplicates": [
+        "American Diner (restaurant and café/ice/fast-food directories)",
+        "Elverdybet (restaurant and café/ice/fast-food directories)"
+      ],
+      "distinctCurrentNamedVenueCount": 48,
+      "restaurantRecordsCreated": 48,
+      "accounting": "51 directory listings - 1 non-venue activity - 2 duplicate category appearances = 48 distinct current named restaurant/food/drink venues."
+    },
+    "retailAndGames": {
+      "officialNamedGamingHalls": ["Aladdin", "Automathal 45", "Hesteskoen"],
+      "officialGamesAndFunEntityCount": 42,
+      "shopRecordsCreated": 4,
+      "createdShopRecords": ["Aladdin", "Automathal 45", "Hesteskoen", "Iris Galerie"],
+      "accounting": "The three named official gaming halls and Iris Galerie (a photo/retail service listed by the official games directory) are schema-semantic shops. The other 41 named Games & Fun entries are individual guest game or activity entities, not retail establishments."
+    },
+    "corroboratingSources": [
+      "https://www.bakken.dk/planlaeg-dit-besog/kort-over-bakken/",
+      "https://www.bakken.dk/media/kond0jns/informationsside-bakken-okober-2025.pdf",
+      "https://www.bakken.dk/planlaeg-dit-besog/abningstider/"
+    ]
+  },
+  "amenitySchemaGapsAndExclusions": {
+    "individualGames": "41 current named Games & Fun entries are guest activities (for example carnival games, minigolf, and skill games), not restaurant or shop businesses; no amenity record was force-fitted. Their official roster is https://www.bakken.dk/forlystelser/spil-sjov/.",
+    "namedExperiencesAndProgramming": "MiniBakken, Cirkusrevyen, and Pjerrot programming are named estate experiences/events rather than restaurant or shop records; no suitable amenity relationship is available in this pass.",
+    "landsAndDistricts": "notFound: the current official map page establishes a category-filtered map but exposes no independently named in-park land/district roster in its page content. No land entity was inferred.",
+    "accommodation": "notFound: the current official map, food/drink directory, and accessibility material do not identify a current on-site hotel or accommodation venue. No accommodation was inferred from nearby Klampenborg listings.",
+    "unnamedOrGenericVenues": "notApplicable to entity creation: only individually named official directory entries were created. Generic food, kiosk, game, and service categories without a stable named establishment were not made into records.",
+    "temporaryAndSeasonalOperation": "reviewRequired: the official opening-hours page says restaurants, game halls, and other businesses can have opening hours that differ from Bakken's general opening times. It does not give a permanent/temporary flag for each roster entry, so records are current-directory entities without a stronger permanence assertion.",
+    "countDiscrepancy": "reviewRequired: the food-and-drink landing page says more than 22 options and the public map text says 26 eateries, while the live detailed category directories enumerate 48 distinct named venues after reconciliation. Detailed current directory entries controlled creation; the difference may reflect category/filter scope and should be rechecked if a canonical map export becomes available."
+  },
+  "amenityBacklog": {
+    "status": "reviewRequired",
+    "completed": "48 current named food/drink venues and 4 current named game/retail shops were created with exact official URLs; no duplicate restaurant or shop files were created.",
+    "remaining": [
+      "Resolve the landing-page/map count discrepancy against a future official downloadable map or directory export.",
+      "Recheck individual venue permanence and hours close to a future operating season, because official opening hours may differ per business.",
+      "Model named non-amenity games, shows, and children/programming entities only if a suitable schema collection/relationship is approved."
+    ]
+  },
+  "commonsCandidates": [
+    {
+      "decision": "proposeOnly",
+      "subject": "Dyrehavsbakken and Rutschebanen",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Dyrehavsbakken.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Dyrehavsbakken.jpg",
+      "creator": "Erkan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "mimeType": "image/jpeg",
+      "width": 2816,
+      "height": 2112,
+      "bytes": 2429694,
+      "sha1": "94ae6ddf503cd7006f21ef79b749c5df3543ec2b",
+      "date": "2007-07-27",
+      "subjectFit": "File description explicitly identifies Dyrehavsbakken/Bakken and Commons categories include Rutschebanen (Bakken).",
+      "limitation": "Do not import in this assignment: image entity, license linkage, and asset-file ownership are shared/out of scope. Re-query Commons metadata immediately before any import."
+    }
+  ],
+  "complianceAndLimitations": {
+    "reuse": "Wikidata is used under its CC0 status. Official Bakken material is cited as evidence, not systematically republished. Specialist databases and Wikipedia were discovery-only.",
+    "noImageImport": "No Commons asset or image JSON was created because shared image/license files are expressly outside assignment ownership.",
+    "amenityPass": "Created 48 current named food/drink restaurant records and 4 current named game/retail shop records. Shared image, license, organization, ride-model, taxonomy, schema, and land/district files remain unchanged."
+  }
+}

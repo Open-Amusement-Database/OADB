@@ -1,0 +1,376 @@
+{
+  "parkId": "event-park-danmark",
+  "assignment": "Event Park Danmark (OSM way 992131509) only; no shared organizations, models, images, licenses, taxonomy or schema changes.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "scopeDecision": {
+    "result": "inScope",
+    "evidence": "https://www.hedensted.dk/Agenda/GetFile?fileName=Punkt+99+-+Bilag+1+-+Bilag+1+-+Udviklers+ans%C3%B8gning&filePath=%2Fdagsorden%2FUdvalget_for_Vaekst_%2F02-09-2024%2FID4245%2FBilag%2FPunkt_99_Bilag_1_Bilag_1__Udviklers_ansoegning.pdf",
+    "note": "Event Park Danmark is a commercial event/activity park opened to guests in 2019 with fixed on-site visitor activity infrastructure. Group-booking access does not change its permanent-site character."
+  },
+  "sources": {
+    "officialCurrentRoster": "https://eventparkdanmark.dk/p/privat/aktiviteter",
+    "official2024Map": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf",
+    "officialHistoryAndPark": "https://eventparkdanmark.dk/p/parken",
+    "additionalOfficialOrMunicipal": "https://www.hedensted.dk/Agenda/GetFile?fileName=Punkt+99+-+Bilag+1+-+Bilag+1+-+Udviklers+ans%C3%B8gning&filePath=%2Fdagsorden%2FUdvalget_for_Vaekst_%2F02-09-2024%2FID4245%2FBilag%2FPunkt_99_Bilag_1_Bilag_1__Udviklers_ansoegning.pdf",
+    "officialBarRoster": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and status",
+      "result": "applied",
+      "evidence": "https://eventparkdanmark.dk/p/parken",
+      "note": "Official page identifies the operating Event Park Danmark; municipal source confirms it is a commercial activity/conference centre."
+    },
+    {
+      "lane": "scope and OSM triage",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/way/992131509",
+      "note": "In scope: commercial 52-hectare visitor activity park with fixed on-site activities; OSM tourism=theme_park tag is directionally consistent. No backlog change needed."
+    },
+    {
+      "lane": "address and coordinates",
+      "result": "applied",
+      "evidence": "https://www.hedensted.dk/Agenda/GetFile?fileName=Punkt+99+-+Bilag+1+-+Bilag+1+-+Udviklers+ans%C3%B8gning&filePath=%2Fdagsorden%2FUdvalget_for_Vaekst_%2F02-09-2024%2FID4245%2FBilag%2FPunkt_99_Bilag_1_Bilag_1__Udviklers_ansoegning.pdf",
+      "note": "Municipal document confirms Frederikslystvej 35, Løsning. OSM way supplies geographic reference."
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "reviewRequired",
+      "evidence": "https://www.hedensted.dk/Agenda/GetFile?fileName=Punkt+99+-+Bilag+1+-+Bilag+1+-+Udviklers+ans%C3%B8gning&filePath=%2Fdagsorden%2FUdvalget_for_Vaekst_%2F02-09-2024%2FID4245%2FBilag%2FPunkt_99_Bilag_1_Bilag_1__Udviklers_ansoegning.pdf",
+      "note": "Hedensted Municipality is supported; a complete retained hierarchy source was not applied beyond Central Denmark."
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": null,
+      "note": "No retained eligible source explicitly states an IANA timezone."
+    },
+    {
+      "lane": "official links",
+      "result": "applied",
+      "evidence": "https://eventparkdanmark.dk/p/parken",
+      "note": "Official site and current activity roster applied."
+    },
+    {
+      "lane": "opening and history",
+      "result": "applied",
+      "evidence": "https://eventparkdanmark.dk/p/parken",
+      "note": "Official page says doors opened to guests in summer 2019."
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://www.hedensted.dk/Agenda/GetFile?fileName=Punkt+99+-+Bilag+1+-+Bilag+1+-+Udviklers+ans%C3%B8gning&filePath=%2Fdagsorden%2FUdvalget_for_Vaekst_%2F02-09-2024%2FID4245%2FBilag%2FPunkt_99_Bilag_1_Bilag_1__Udviklers_ansoegning.pdf",
+      "note": "Municipal 2024 application says land is owned by Brian Jensen and Brian Jensen Adventure. Shared organization/owner records are outside this assignment."
+    },
+    {
+      "lane": "area",
+      "result": "applied",
+      "evidence": "https://eventparkdanmark.dk/p/parken",
+      "note": "Official and municipal sources state 52 hectares."
+    },
+    {
+      "lane": "annual attendance",
+      "result": "reviewRequired",
+      "evidence": "https://www.hedensted.dk/Agenda/GetFile?fileName=Punkt+99+-+Bilag+1+-+Bilag+1+-+Udviklers+ans%C3%B8gning&filePath=%2Fdagsorden%2FUdvalget_for_Vaekst_%2F02-09-2024%2FID4245%2FBilag%2FPunkt_99_Bilag_1_Bilag_1__Udviklers_ansoegning.pdf",
+      "note": "Municipal 2024 document says about 5,000 annual guests in recent years; it is an approximate figure, so not encoded as an integer attendance datapoint."
+    },
+    {
+      "lane": "current activity roster",
+      "result": "applied",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter",
+      "note": "13 permanent current roster activities plus three map-only, individually named guest activity venues applied."
+    },
+    {
+      "lane": "map reconciliation",
+      "result": "reviewRequired",
+      "evidence": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf",
+      "note": "2024 map adds Adventure Golf, Forhindringsbane and Rambo Paintball. It also names several ambiguous labels that were not modeled as attractions."
+    },
+    {
+      "lane": "bars and restaurant",
+      "result": "applied",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl",
+      "note": "Eight current pubcrawl named bars and Restaurant Cerveau de Singe (map) applied as restaurant-collection venues; the schema has no bar collection."
+    },
+    {
+      "lane": "accommodations",
+      "result": "reviewRequired",
+      "evidence": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf",
+      "note": "Map names Bunkhouse, Brudesuite, Teltplads and two shelter groups. Park schema does not support accommodation records; no destination is assigned."
+    },
+    {
+      "lane": "off-site tours and packages",
+      "result": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter",
+      "note": "ATV Safari is a 10 km guided route in and around the park, while Pubcrawl and tastings are conditional package services; none was made a permanent attraction."
+    },
+    {
+      "lane": "ride classification",
+      "result": "reviewRequired",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter",
+      "note": "El-cross, Slow Race, Promillekørsel, ATV ringridning and RZR Turbo are actual vehicle activities with no manufacturer/model source and remain unknown. Other applied activities are notApplicable."
+    },
+    {
+      "lane": "Commons images",
+      "result": "notFound",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Event%20Park%20Danmark&srnamespace=6&srlimit=10&format=json",
+      "note": "Search returned unrelated files only; no assets imported."
+    },
+    {
+      "lane": "duplicate identity check",
+      "result": "applied",
+      "evidence": null,
+      "note": "Repository search found no existing Event Park Danmark park or activity records."
+    }
+  ],
+  "inventoryBaseline": {
+    "currentOfficialActivityRosterCount": 16,
+    "appliedPermanentActivityCount": 16,
+    "appliedCurrentRosterActivityCount": 13,
+    "appliedMapOnlyActivityVenueCount": 3,
+    "appliedRestaurantAndBarVenueCount": 9,
+    "reconciliation": "All eligible on-site current activities were applied. ATV Safari, Pubcrawl and Øl/vinsmagning are deliberately excluded as respectively a guided in/around-park tour and event packages. The 2024 map adds Adventure Golf, Forhindringsbane and Rambo Paintball. No temporary event package or off-site tour became an attraction."
+  },
+  "currentActivities": [
+    {
+      "id": "event-park-danmark-paintball",
+      "name": "Paintball",
+      "file": "src/content/attractions/event-park-danmark-paintball.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-el-cross",
+      "name": "El-cross",
+      "file": "src/content/attractions/event-park-danmark-el-cross.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "unresolved",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-bow-combat",
+      "name": "Bow Combat",
+      "file": "src/content/attractions/event-park-danmark-bow-combat.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-slow-race",
+      "name": "Slow Race",
+      "file": "src/content/attractions/event-park-danmark-slow-race.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "unresolved",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-kaepheste-derby",
+      "name": "Kæpheste Derby",
+      "file": "src/content/attractions/event-park-danmark-kaepheste-derby.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-promillekoersel",
+      "name": "Promillekørsel",
+      "file": "src/content/attractions/event-park-danmark-promillekoersel.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "unresolved",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-atv-ringridning",
+      "name": "ATV ringridning",
+      "file": "src/content/attractions/event-park-danmark-atv-ringridning.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "unresolved",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-skydning",
+      "name": "Skydning",
+      "file": "src/content/attractions/event-park-danmark-skydning.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-fodboldgolf",
+      "name": "Fodboldgolf",
+      "file": "src/content/attractions/event-park-danmark-fodboldgolf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-teamplay-lounge",
+      "name": "Teamplay Lounge",
+      "file": "src/content/attractions/event-park-danmark-teamplay-lounge.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-disc-golf",
+      "name": "Disc Golf",
+      "file": "src/content/attractions/event-park-danmark-disc-golf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-fiskesoe",
+      "name": "Fiskesø",
+      "file": "src/content/attractions/event-park-danmark-fiskesoe.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-rzr-turbo",
+      "name": "RZR Turbo",
+      "file": "src/content/attractions/event-park-danmark-rzr-turbo.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "unresolved",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter"
+    },
+    {
+      "id": "event-park-danmark-adventure-golf",
+      "name": "Adventure Golf",
+      "file": "src/content/attractions/event-park-danmark-adventure-golf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf"
+    },
+    {
+      "id": "event-park-danmark-forhindringsbane",
+      "name": "Forhindringsbane",
+      "file": "src/content/attractions/event-park-danmark-forhindringsbane.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf"
+    },
+    {
+      "id": "event-park-danmark-rambo-paintball",
+      "name": "Rambo Paintball",
+      "file": "src/content/attractions/event-park-danmark-rambo-paintball.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-or-2024-official-map",
+      "classification": "notApplicable",
+      "evidence": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf"
+    }
+  ],
+  "mapDiscrepancies": [
+    {
+      "item": "Pubcrawl bar count",
+      "result": "reviewRequired",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl",
+      "note": "Current private page says both '7 barer' and lists eight names. The 2024 map shows seven corresponding locations, while Jagtstuen is absent. Eight current named bars were retained as individual venues; neither a numeric bar count nor map completeness was inferred."
+    },
+    {
+      "item": "Rambo Paintball",
+      "result": "applied",
+      "evidence": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf",
+      "note": "Map-only named paintball venue kept separate from the generic current Paintball activity."
+    },
+    {
+      "item": "Galge, Miss Birdie, Guillotine, Helikopter plads, Rygekapel",
+      "result": "reviewRequired",
+      "evidence": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf",
+      "note": "Map labels lack sufficient evidence whether they are permanent guest attractions, decorative features, safety/utility points or event components; no entities created."
+    }
+  ],
+  "foodAndBars": [
+    {
+      "name": "Restaurant Cerveau de Singe",
+      "file": "src/content/restaurants/event-park-danmark-restaurant-cerveau-de-singe.json",
+      "evidence": "https://eventparkdanmark.dk/f/content/epd_oversigtskort-2024.pdf"
+    },
+    {
+      "name": "KTM Racehall",
+      "file": "src/content/restaurants/event-park-danmark-ktm-racehall.json",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+    },
+    {
+      "name": "Rambo Bar",
+      "file": "src/content/restaurants/event-park-danmark-rambo-bar.json",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+    },
+    {
+      "name": "Giraf Bar",
+      "file": "src/content/restaurants/event-park-danmark-giraf-bar.json",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+    },
+    {
+      "name": "Indian Saloon",
+      "file": "src/content/restaurants/event-park-danmark-indian-saloon.json",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+    },
+    {
+      "name": "Sørøver Bar",
+      "file": "src/content/restaurants/event-park-danmark-soeroever-bar.json",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+    },
+    {
+      "name": "Redneck Bar",
+      "file": "src/content/restaurants/event-park-danmark-redneck-bar.json",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+    },
+    {
+      "name": "Vin- og Champagne Bar",
+      "file": "src/content/restaurants/event-park-danmark-vin-og-champagne-bar.json",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+    },
+    {
+      "name": "Jagtstuen",
+      "file": "src/content/restaurants/event-park-danmark-jagtstuen.json",
+      "evidence": "https://eventparkdanmark.dk/c/privat/pubcrawl"
+    }
+  ],
+  "sharedEntityProposals": [
+    {
+      "kind": "organization",
+      "result": "reviewRequired",
+      "name": "Event Park Danmark A/S",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter",
+      "note": "Official site gives CVR 41764694, but organization creation/linking is explicitly outside this assignment; municipal source names Brian Jensen and Brian Jensen Adventure as land owners."
+    },
+    {
+      "kind": "rideModel",
+      "result": "reviewRequired",
+      "name": "El-cross / RZR Turbo / mini-ATV activities",
+      "evidence": "https://eventparkdanmark.dk/p/privat/aktiviteter",
+      "note": "No manufacturer/model evidence retained; all actual vehicle activities use unknown."
+    },
+    {
+      "kind": "image",
+      "result": "notFound",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Event%20Park%20Danmark&srnamespace=6&srlimit=10&format=json",
+      "note": "No eligible Commons image candidate found."
+    }
+  ],
+  "reviewItems": [
+    "2024 map may not fully represent current inventory; its unique named activity venues are applied but labels without an explicit functional identity are not.",
+    "Accommodation labels cannot be represented under the park schema.",
+    "2024 municipal document anticipates flexible future activities, so no planned permanent attraction identities were inferred."
+  ]
+}

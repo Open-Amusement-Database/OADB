@@ -1,0 +1,58 @@
+{
+  "parkId": "q12313234",
+  "parkName": "Fyns Tivoli",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "scope": "inScopeHistorical",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 0,
+    "accountedForCurrentCount": 0,
+    "repositoryAttractionCount": 0,
+    "createdAttractionCount": 0,
+    "updatedAttractionCount": 0,
+    "remainingDiscrepancyCount": 0,
+    "sources": [
+      "https://www.odense.dk/brug-byen/fritid-og-udeliv/ud-i-det-blaa-odense-aa/ud-i-det-blaa/post-24-odensedkzoo",
+      "https://odenseleksikon.dk/virksomheder/fyns-tivoli/"
+    ],
+    "limitation": "Municipal histories establish the park chronology but do not publish a complete named ride roster. No historical attraction entities were inferred from generic descriptions."
+  },
+  "completenessLanes": {
+    "identityAndNames": {
+      "result": "applied",
+      "note": "Reconciled Odense ZOO-Tivoli to standalone Fyns Tivoli A/S from 1962."
+    },
+    "status": { "result": "applied", "note": "Corrected operating to defunct." },
+    "address": {
+      "result": "applied",
+      "note": "Odense locality retained; an exact historical street address was not found."
+    },
+    "administrativeRegion": { "result": "alreadyComplete" },
+    "coordinatesAndTimezone": {
+      "result": "reviewRequired",
+      "note": "Timezone applied; exact former boundary coordinate not applied."
+    },
+    "officialWebsiteAndLinks": { "result": "notApplicable" },
+    "publicHistory": { "result": "applied" },
+    "currentOperator": { "result": "notApplicable" },
+    "currentDirectOwner": { "result": "notApplicable" },
+    "currentUltimateOwner": { "result": "notApplicable" },
+    "historicalOperatorsAndOwners": {
+      "result": "reviewRequired",
+      "note": "Fyns Tivoli A/S and named private proprietors are described, but complete organization records and tenure dates were not created."
+    },
+    "area": { "result": "notFound" },
+    "annualAttendance": { "result": "notFound" },
+    "destinationAndDistricts": {
+      "result": "reviewRequired",
+      "note": "Former shared-site relationship with Odense Zoo predates the 1962 separation and is not represented."
+    },
+    "completeAttractionInventory": { "result": "reviewRequired" },
+    "estateEntities": {
+      "result": "reviewRequired",
+      "note": "The municipal history names the Paraplyen dance venue, but its attraction-vs-venue modeling is a schema decision."
+    },
+    "commonsImages": { "result": "reviewRequired" }
+  },
+  "rideClassifications": []
+}

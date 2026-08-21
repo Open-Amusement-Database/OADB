@@ -1,0 +1,870 @@
+{
+  "parkId": "q12336409",
+  "assignment": "Sommerland Sjælland only; shared organizations, ride models, taxonomy, images and licenses intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 56,
+    "officialListUrl": "https://sommerlandsj.dk/da/page/forlystelser-oversigt",
+    "corroboratingOfficialSourceUrl": "https://sommerlandsj.dk/da/page/aabningstider",
+    "reconciliation": "The official 2026 attraction overview exposes 56 individually linked named attractions/activities. All 56 have non-draft attraction records. The 2026 opening-hours page independently confirms operation of Den Blå Lagune, Vildkatten, Vildbassen and Tug Tug'en in Mini Legeland."
+  },
+  "amenityReconciliation": {
+    "officialFoodVenueCount": 10,
+    "restaurantRecordsCreated": 10,
+    "namedShopCount": 0,
+    "remainingDiscrepancyCount": 0,
+    "sources": [
+      "https://sommerlandsj.dk/da/page/mad-drikke",
+      "https://sommerlandsj.dk/da/page/kiosker"
+    ],
+    "notes": "Created all ten individually named in-park restaurants, dessert venues and kiosks. Gårdhaven Streetfood is explicitly outside the park and was excluded. Grill Selv is a self-service picnic/grill facility, not a restaurant. Official pages mention souvenir shops only generically; no shop entity was invented."
+  },
+  "completenessLanes": [
+    {
+      "lane": "identity and alternate names",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q12336409"
+    },
+    {
+      "lane": "status",
+      "result": "applied",
+      "evidence": "https://sommerlandsj.dk/da/page/aabningstider"
+    },
+    {
+      "lane": "full address",
+      "result": "applied",
+      "evidence": "https://sommerlandsj.dk/da/page/aabningstider"
+    },
+    {
+      "lane": "administrative region and hierarchy",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q12336409"
+    },
+    {
+      "lane": "coordinates",
+      "result": "applied",
+      "evidence": "https://www.wikidata.org/wiki/Q12336409"
+    },
+    {
+      "lane": "timezone",
+      "result": "notFound",
+      "evidence": "No eligible reviewed source explicitly states the IANA timezone; it was not inferred."
+    },
+    {
+      "lane": "official website",
+      "result": "applied",
+      "evidence": "https://sommerlandsj.dk/"
+    },
+    {
+      "lane": "opening/history",
+      "result": "applied",
+      "evidence": "https://sommerlandsj.dk/da/page/sommerlands-historie"
+    },
+    {
+      "lane": "operator/direct/ultimate owner",
+      "result": "reviewRequired",
+      "evidence": "https://sommerlandsj.dk/da/page/presse-kit",
+      "note": "Official press material says Kåre and Mette Dyvekær bought the park in 2006 and still operate it, while the opening page gives CVR 76489017. Complete organization records and legal ownership/ultimate-owner evidence are shared work."
+    },
+    {
+      "lane": "area",
+      "result": "notFound",
+      "evidence": "https://sommerlandsj.dk/da/page/sommerlands-historie"
+    },
+    {
+      "lane": "annual attendance",
+      "result": "notFound",
+      "evidence": "https://sommerlandsj.dk/da/page/presse-kit"
+    },
+    {
+      "lane": "destination/district relationships",
+      "result": "notApplicable",
+      "note": "No complete assigned destination/district record represents the park."
+    },
+    {
+      "lane": "current attraction inventory",
+      "result": "applied",
+      "evidence": "https://sommerlandsj.dk/da/page/forlystelser-oversigt"
+    },
+    {
+      "lane": "historical attraction inventory",
+      "result": "applied",
+      "evidence": "https://sommerlandsj.dk/da/page/sommerlands-historie",
+      "note": "Opening inventory is documented but not complete for every intermediate season."
+    },
+    {
+      "lane": "named amenities",
+      "result": "reviewRequired",
+      "evidence": "https://sommerlandsj.dk/da/page/aabningstider",
+      "note": "Restaurants/shops/accommodation need a separate bounded census; no eligible current complete list was applied."
+    },
+    {
+      "lane": "Commons images",
+      "result": "notFound",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=Sommerland%20Sj%C3%A6lland&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Csha1%7Cextmetadata&format=json",
+      "note": "The searched Commons file result was an unrelated PDF; no eligible park/attraction image candidate found."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "sommerland-sjaelland-legetaarn",
+      "name": "Legetårn",
+      "file": "src/content/attractions/sommerland-sjaelland-legetaarn.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/legetaarn"
+    },
+    {
+      "id": "sommerland-sjaelland-basutka",
+      "name": "Basutka",
+      "file": "src/content/attractions/sommerland-sjaelland-basutka.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/basutka"
+    },
+    {
+      "id": "sommerland-sjaelland-amazonas",
+      "name": "Amazonas",
+      "file": "src/content/attractions/sommerland-sjaelland-amazonas.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/amazonas"
+    },
+    {
+      "id": "sommerland-sjaelland-den-blaa-lagune",
+      "name": "Den Blå Lagune",
+      "file": "src/content/attractions/sommerland-sjaelland-den-blaa-lagune.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/den-blaa-lagune"
+    },
+    {
+      "id": "sommerland-sjaelland-bizzen",
+      "name": "Bizzen",
+      "file": "src/content/attractions/sommerland-sjaelland-bizzen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/bizzen"
+    },
+    {
+      "id": "sommerland-sjaelland-blobben",
+      "name": "Blobben",
+      "file": "src/content/attractions/sommerland-sjaelland-blobben.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/blobben"
+    },
+    {
+      "id": "sommerland-sjaelland-bumping-hill",
+      "name": "Bumping Hill",
+      "file": "src/content/attractions/sommerland-sjaelland-bumping-hill.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/bumping-hill"
+    },
+    {
+      "id": "sommerland-sjaelland-minisplash",
+      "name": "MiniSplash",
+      "file": "src/content/attractions/sommerland-sjaelland-minisplash.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/minisplash"
+    },
+    {
+      "id": "sommerland-sjaelland-kamikazen",
+      "name": "Kamikazen",
+      "file": "src/content/attractions/sommerland-sjaelland-kamikazen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/kamikazen"
+    },
+    {
+      "id": "sommerland-sjaelland-splashland",
+      "name": "Splashland",
+      "file": "src/content/attractions/sommerland-sjaelland-splashland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/splashland"
+    },
+    {
+      "id": "sommerland-sjaelland-boernebassiner",
+      "name": "Børnebassiner",
+      "file": "src/content/attractions/sommerland-sjaelland-boernebassiner.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/boernebassiner"
+    },
+    {
+      "id": "sommerland-sjaelland-racing-hill",
+      "name": "Racing Hill",
+      "file": "src/content/attractions/sommerland-sjaelland-racing-hill.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/racing-hill"
+    },
+    {
+      "id": "sommerland-sjaelland-surfing-hill",
+      "name": "Surfing Hill",
+      "file": "src/content/attractions/sommerland-sjaelland-surfing-hill.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/surfing-hill"
+    },
+    {
+      "id": "sommerland-sjaelland-twisting-tubes",
+      "name": "Twisting Tubes",
+      "file": "src/content/attractions/sommerland-sjaelland-twisting-tubes.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/twisting-tubes"
+    },
+    {
+      "id": "sommerland-sjaelland-vandrutsjebaner-classic",
+      "name": "Vandrutsjebaner Classic",
+      "file": "src/content/attractions/sommerland-sjaelland-vandrutsjebaner-classic.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/vandrutsjebaner-classic"
+    },
+    {
+      "id": "sommerland-sjaelland-wild-rivers",
+      "name": "Wild Rivers",
+      "file": "src/content/attractions/sommerland-sjaelland-wild-rivers.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/wild-rivers"
+    },
+    {
+      "id": "sommerland-sjaelland-det-loese-hjul",
+      "name": "Det Løse Hjul",
+      "file": "src/content/attractions/sommerland-sjaelland-det-loese-hjul.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/det-loese-hjul"
+    },
+    {
+      "id": "sommerland-sjaelland-dyt-baat-banen",
+      "name": "Dyt-Båt-Banen",
+      "file": "src/content/attractions/sommerland-sjaelland-dyt-baat-banen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/dyt-baat-banen"
+    },
+    {
+      "id": "sommerland-sjaelland-gokarts",
+      "name": "Gokarts",
+      "file": "src/content/attractions/sommerland-sjaelland-gokarts.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/gokarts"
+    },
+    {
+      "id": "sommerland-sjaelland-boernegokarts",
+      "name": "Børnegokarts",
+      "file": "src/content/attractions/sommerland-sjaelland-boernegokarts.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/boernegokarts"
+    },
+    {
+      "id": "sommerland-sjaelland-dobbeltgokarts",
+      "name": "Dobbeltgokarts",
+      "file": "src/content/attractions/sommerland-sjaelland-dobbeltgokarts.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/dobbeltgokarts"
+    },
+    {
+      "id": "sommerland-sjaelland-guldbakken",
+      "name": "Guldbakken",
+      "file": "src/content/attractions/sommerland-sjaelland-guldbakken.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/guldbakken"
+    },
+    {
+      "id": "sommerland-sjaelland-guldboksen",
+      "name": "Guldboksen",
+      "file": "src/content/attractions/sommerland-sjaelland-guldboksen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/guldboksen"
+    },
+    {
+      "id": "sommerland-sjaelland-hoppecykler",
+      "name": "Hoppecykler",
+      "file": "src/content/attractions/sommerland-sjaelland-hoppecykler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/hoppecykler"
+    },
+    {
+      "id": "sommerland-sjaelland-jolly-jumber",
+      "name": "Jolly Jumber",
+      "file": "src/content/attractions/sommerland-sjaelland-jolly-jumber.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/jolly-jumber"
+    },
+    {
+      "id": "sommerland-sjaelland-junglestien",
+      "name": "Junglestien",
+      "file": "src/content/attractions/sommerland-sjaelland-junglestien.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/junglestien"
+    },
+    {
+      "id": "sommerland-sjaelland-kanoer-robaade",
+      "name": "Kanoer & Robåde",
+      "file": "src/content/attractions/sommerland-sjaelland-kanoer-robaade.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/kanoer-robaade"
+    },
+    {
+      "id": "sommerland-sjaelland-klatrefidusen",
+      "name": "Klatrefidusen",
+      "file": "src/content/attractions/sommerland-sjaelland-klatrefidusen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/klatrefidusen"
+    },
+    {
+      "id": "sommerland-sjaelland-kaephestebanen-filips-ranch",
+      "name": "Kæphestebanen Filips Ranch",
+      "file": "src/content/attractions/sommerland-sjaelland-kaephestebanen-filips-ranch.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/kaephestebanen-filips-ranch"
+    },
+    {
+      "id": "sommerland-sjaelland-legepladser",
+      "name": "Legepladser",
+      "file": "src/content/attractions/sommerland-sjaelland-legepladser.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/legepladser"
+    },
+    {
+      "id": "sommerland-sjaelland-vildkatten",
+      "name": "Vildkatten",
+      "file": "src/content/attractions/sommerland-sjaelland-vildkatten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/vildkatten"
+    },
+    {
+      "id": "sommerland-sjaelland-minigolf",
+      "name": "Minigolf",
+      "file": "src/content/attractions/sommerland-sjaelland-minigolf.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/minigolf"
+    },
+    {
+      "id": "sommerland-sjaelland-mini-legeland",
+      "name": "Mini Legeland",
+      "file": "src/content/attractions/sommerland-sjaelland-mini-legeland.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/mini-legeland"
+    },
+    {
+      "id": "sommerland-sjaelland-mini-odsherred",
+      "name": "Mini Odsherred",
+      "file": "src/content/attractions/sommerland-sjaelland-mini-odsherred.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/mini-odsherred"
+    },
+    {
+      "id": "sommerland-sjaelland-parkens-blomster",
+      "name": "Parkens Blomster",
+      "file": "src/content/attractions/sommerland-sjaelland-parkens-blomster.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/parkens-blomster"
+    },
+    {
+      "id": "sommerland-sjaelland-parkens-dyr",
+      "name": "Parkens Dyr",
+      "file": "src/content/attractions/sommerland-sjaelland-parkens-dyr.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/parkens-dyr"
+    },
+    {
+      "id": "sommerland-sjaelland-fanten",
+      "name": "Fanten",
+      "file": "src/content/attractions/sommerland-sjaelland-fanten.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/fanten"
+    },
+    {
+      "id": "sommerland-sjaelland-rally88",
+      "name": "Rally88",
+      "file": "src/content/attractions/sommerland-sjaelland-rally88.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/rally88"
+    },
+    {
+      "id": "sommerland-sjaelland-silver-city",
+      "name": "Silver City",
+      "file": "src/content/attractions/sommerland-sjaelland-silver-city.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/silver-city"
+    },
+    {
+      "id": "sommerland-sjaelland-simulator-inator",
+      "name": "Simulator Inator",
+      "file": "src/content/attractions/sommerland-sjaelland-simulator-inator.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/simulator-inator"
+    },
+    {
+      "id": "sommerland-sjaelland-svaevebaner",
+      "name": "Svævebaner",
+      "file": "src/content/attractions/sommerland-sjaelland-svaevebaner.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/svaevebaner"
+    },
+    {
+      "id": "sommerland-sjaelland-totempaelen",
+      "name": "Totempælen",
+      "file": "src/content/attractions/sommerland-sjaelland-totempaelen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/totempaelen"
+    },
+    {
+      "id": "sommerland-sjaelland-traffic-jam",
+      "name": "Traffic Jam",
+      "file": "src/content/attractions/sommerland-sjaelland-traffic-jam.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/traffic-jam"
+    },
+    {
+      "id": "sommerland-sjaelland-trafikbanen-minibiler",
+      "name": "Trafikbanen-minibiler",
+      "file": "src/content/attractions/sommerland-sjaelland-trafikbanen-minibiler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/trafikbanen-minibiler"
+    },
+    {
+      "id": "sommerland-sjaelland-vandcykler",
+      "name": "Vandcykler",
+      "file": "src/content/attractions/sommerland-sjaelland-vandcykler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/vandcykler"
+    },
+    {
+      "id": "sommerland-sjaelland-vandleg",
+      "name": "Vandleg",
+      "file": "src/content/attractions/sommerland-sjaelland-vandleg.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/vandleg"
+    },
+    {
+      "id": "sommerland-sjaelland-vilde-kugler",
+      "name": "Vilde Kugler",
+      "file": "src/content/attractions/sommerland-sjaelland-vilde-kugler.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/vilde-kugler"
+    },
+    {
+      "id": "sommerland-sjaelland-veteranbilerne",
+      "name": "Veteranbilerne",
+      "file": "src/content/attractions/sommerland-sjaelland-veteranbilerne.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/veteranbilerne"
+    },
+    {
+      "id": "sommerland-sjaelland-wild-west-parktog",
+      "name": "Wild West Parktog",
+      "file": "src/content/attractions/sommerland-sjaelland-wild-west-parktog.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/wild-west-parktog"
+    },
+    {
+      "id": "sommerland-sjaelland-5-kamp",
+      "name": "5 Kamp",
+      "file": "src/content/attractions/sommerland-sjaelland-5-kamp.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/5-kamp"
+    },
+    {
+      "id": "sommerland-sjaelland-wild-west-heste",
+      "name": "Wild West Heste",
+      "file": "src/content/attractions/sommerland-sjaelland-wild-west-heste.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/wild-west-heste"
+    },
+    {
+      "id": "sommerland-sjaelland-tekopper",
+      "name": "Tekopper",
+      "file": "src/content/attractions/sommerland-sjaelland-tekopper.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/tekopper"
+    },
+    {
+      "id": "sommerland-sjaelland-minisvaner",
+      "name": "Minisvaner",
+      "file": "src/content/attractions/sommerland-sjaelland-minisvaner.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/minisvaner"
+    },
+    {
+      "id": "sommerland-sjaelland-den-roede-baron",
+      "name": "Den Røde Baron",
+      "file": "src/content/attractions/sommerland-sjaelland-den-roede-baron.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/den-roede-baron"
+    },
+    {
+      "id": "sommerland-sjaelland-miniexpressen",
+      "name": "MiniExpressen",
+      "file": "src/content/attractions/sommerland-sjaelland-miniexpressen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/miniexpressen"
+    },
+    {
+      "id": "sommerland-sjaelland-vildbassen",
+      "name": "Vildbassen",
+      "file": "src/content/attractions/sommerland-sjaelland-vildbassen.json",
+      "identityState": "confirmed-match",
+      "sourceState": "current-official-created",
+      "classification": "unresolved",
+      "candidatesConsidered": [
+        "No eligible manufacturer/model source located in the official attraction material reviewed."
+      ],
+      "evidence": "https://sommerlandsj.dk/da/page/vildbassen"
+    }
+  ],
+  "historicalInventoryRows": [
+    {
+      "name": "1985 opening programme",
+      "state": "partially-accounted-current-survivors",
+      "evidence": "https://sommerlandsj.dk/da/page/sommerlands-historie",
+      "note": "The official list names canoe/boat rides, zip lines, horses, park train, gold activity, jumping/balance activities, minigolf and play facilities in the current inventory. Historical names/types without unambiguous continuity were not fabricated as former attraction records."
+    },
+    {
+      "name": "Old Legetårn",
+      "state": "replaced",
+      "evidence": "https://bornibyen.dk/articles/glaed-jer-til-ny-saeson-i-sommerland-sjaelland",
+      "note": "2026 coverage says the former tower was removed and replaced with a new knight-universe tower. The current official list calls the new entry 'NYHED: Legetårn'; only the current named entity was created."
+    }
+  ],
+  "repositoryOnlyAttractions": [],
+  "classificationSummary": {
+    "exactVariant": 0,
+    "modelFamily": 0,
+    "custom": 0,
+    "conflicting": 0,
+    "unresolved": 56
+  },
+  "organizationAndRideModelProposals": [
+    {
+      "entity": "Sommerland Sjælland A/S (CVR 76489017)",
+      "relationship": "operator/direct-owner candidate",
+      "evidence": "https://sommerlandsj.dk/da/page/aabningstider",
+      "decision": "reviewRequired",
+      "note": "Shared organization worker must verify legal entity and ultimate ownership."
+    }
+  ],
+  "commonsCandidates": [],
+  "notFound": [
+    {
+      "subject": "IANA timezone",
+      "sourcesChecked": [
+        "https://www.wikidata.org/wiki/Q12336409",
+        "https://sommerlandsj.dk/da/page/aabningstider"
+      ]
+    },
+    {
+      "subject": "Park area and annual attendance",
+      "sourcesChecked": [
+        "https://sommerlandsj.dk/da/page/sommerlands-historie",
+        "https://sommerlandsj.dk/da/page/presse-kit"
+      ]
+    },
+    {
+      "subject": "Current exact manufacturer/model evidence for 56 official attractions",
+      "sourcesChecked": [
+        "https://sommerlandsj.dk/da/page/forlystelser-oversigt",
+        "https://sommerlandsj.dk/da/page/sikkerhed"
+      ]
+    },
+    {
+      "subject": "Eligible Commons park/attraction image",
+      "sourcesChecked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=Sommerland%20Sj%C3%A6lland&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Csha1%7Cextmetadata&format=json"
+      ]
+    }
+  ],
+  "reviewRequired": [
+    {
+      "subject": "Organization ownership/operation",
+      "current": "No references stored",
+      "candidate": "Sommerland Sjælland A/S (CVR 76489017); Kåre and Mette Dyvekær",
+      "evidence": [
+        "https://sommerlandsj.dk/da/page/aabningstider",
+        "https://sommerlandsj.dk/da/page/presse-kit"
+      ],
+      "recommendation": "Shared organization worker should establish complete legal entities and relationships."
+    },
+    {
+      "subject": "Ride models",
+      "current": "All 56 records retain rideModel: unknown",
+      "candidate": "No supported shared model mapping proposal",
+      "evidence": ["https://sommerlandsj.dk/da/page/forlystelser-oversigt"],
+      "recommendation": "Continue manufacturer research before applying any model reference."
+    },
+    {
+      "subject": "Amenity census",
+      "current": "No restaurant/shop records",
+      "candidate": "Official opening page refers to eateries/sales outlets but no current named complete list was applied",
+      "evidence": ["https://sommerlandsj.dk/da/page/aabningstider"],
+      "recommendation": "Assign a dedicated amenity inventory worker if that lane is in scope."
+    }
+  ]
+}

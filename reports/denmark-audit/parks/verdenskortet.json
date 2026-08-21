@@ -1,0 +1,172 @@
+{
+  "parkId": "verdenskortet",
+  "assignment": "OSM source-only candidate way/102671849; scoped as a current paid activity/experience park. Shared organizations, models, images, licenses, taxonomy and schema were intentionally untouched.",
+  "auditDate": "2026-08-21",
+  "status": "reviewRequired",
+  "inventoryBaseline": {
+    "currentOfficialAttractionCount": 12,
+    "officialListUrl": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/",
+    "corroboratingOfficialSourceUrl": "https://www.visitdenmark.dk/danmark/explore/verdenskortet-ved-klejtrup-soe-gdk601190",
+    "reconciliation": "The official activities page presents 12 named current attractions, exhibits or activities. Each has a non-draft attraction record. VisitDenmark independently corroborates the miniature world map, café, animals, play areas and boat activity."
+  },
+  "completenessLanes": [
+    {
+      "lane": "scope, identity and duplicate reconciliation",
+      "result": "applied",
+      "evidence": "https://www.openstreetmap.org/way/102671849",
+      "note": "The mapped Klejtrup site matches the official address and current visitor operation. It is the Danish miniature-world park, not another attraction using a world-map theme."
+    },
+    {
+      "lane": "status, address, coordinates and official website",
+      "result": "applied",
+      "evidence": "https://verdenskortet.dk/",
+      "note": "The official site supplies the current visitor identity/address and OSM supplies mapped coordinates."
+    },
+    {
+      "lane": "administrative hierarchy and timezone",
+      "result": "notFound",
+      "evidence": "https://verdenskortet.dk/",
+      "note": "No reviewed eligible source explicitly states a hierarchy relationship or IANA timezone; neither was inferred."
+    },
+    {
+      "lane": "opening and history",
+      "result": "reviewRequired",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/",
+      "note": "The official page says Søren Poulsen created the physical map in 1944–1969, but does not establish the park public-opening date or a sufficiently complete ownership/history sequence."
+    },
+    {
+      "lane": "operator, owner, area and attendance",
+      "result": "reviewRequired",
+      "evidence": "https://verdenskortet.dk/",
+      "note": "The official page identifies CVR 36331135 and says more than 50,000 guests yearly, but does not identify an eligible organization record, observation year, ownership chain or area. No shared organization proposal was applied."
+    },
+    {
+      "lane": "current named activity/exhibit inventory",
+      "result": "applied",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "lane": "historical attraction inventory",
+      "result": "notFound",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/",
+      "note": "No complete historical attraction roster was located."
+    },
+    {
+      "lane": "restaurants and shops",
+      "result": "applied",
+      "evidence": "https://verdenskortet.dk/",
+      "note": "The current official site identifies Caféen, which was created. No distinct named current shop was found."
+    },
+    {
+      "lane": "ride-model classification",
+      "result": "reviewRequired",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/",
+      "note": "Ten guest activities/exhibits are not rides and use notApplicable. Sejle rundt i Stillehavet and Norlys El-bilbanen are ride-like but no eligible manufacturer/model evidence was found, so both use unknown."
+    },
+    {
+      "lane": "Commons images",
+      "result": "notFound",
+      "evidence": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=Verdenskortet%20Klejtrup&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Csha1%7Cextmetadata&format=json",
+      "note": "No eligible Commons candidate was applied; images and licenses were outside assignment scope."
+    }
+  ],
+  "currentOfficialAttractions": [
+    {
+      "id": "verdenskortet-all-continents",
+      "name": "Besøg alle verdensdele",
+      "file": "src/content/attractions/verdenskortet-all-continents.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-minigolf",
+      "name": "18 hullers minigolfbane",
+      "file": "src/content/attractions/verdenskortet-minigolf.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-hyggedyr",
+      "name": "Hyggedyr",
+      "file": "src/content/attractions/verdenskortet-hyggedyr.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-stillehavet",
+      "name": "Sejle rundt i Stillehavet",
+      "file": "src/content/attractions/verdenskortet-stillehavet.json",
+      "classification": "unresolved",
+      "candidatesConsidered": ["Small guest-operated boats; no documented manufacturer/model."],
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-legeomrader",
+      "name": "Legeområder",
+      "file": "src/content/attractions/verdenskortet-legeomrader.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-naturoplevelser",
+      "name": "Flotte naturoplevelser",
+      "file": "src/content/attractions/verdenskortet-naturoplevelser.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-17-verdensmaal",
+      "name": "De 17 Verdensmål",
+      "file": "src/content/attractions/verdenskortet-17-verdensmaal.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-labyrint",
+      "name": "Labyrint",
+      "file": "src/content/attractions/verdenskortet-labyrint.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-hoppepude",
+      "name": "Hoppepude",
+      "file": "src/content/attractions/verdenskortet-hoppepude.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-norlys-el-bilbanen",
+      "name": "Norlys El-bilbanen",
+      "file": "src/content/attractions/verdenskortet-norlys-el-bilbanen.json",
+      "classification": "unresolved",
+      "candidatesConsidered": ["Electric-car track; no documented manufacturer/model."],
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-guldfeber",
+      "name": "Guldfeber",
+      "file": "src/content/attractions/verdenskortet-guldfeber.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    },
+    {
+      "id": "verdenskortet-vandets-vej",
+      "name": "Vandets Vej",
+      "file": "src/content/attractions/verdenskortet-vandets-vej.json",
+      "classification": "notApplicable",
+      "evidence": "https://verdenskortet.dk/det-kan-du-opleve-familieoplevelser/"
+    }
+  ],
+  "amenities": {
+    "restaurants": [
+      {
+        "id": "verdenskortet-cafeen",
+        "name": "Caféen",
+        "file": "src/content/restaurants/verdenskortet-cafeen.json",
+        "evidence": "https://verdenskortet.dk/"
+      }
+    ],
+    "shops": []
+  }
+}
