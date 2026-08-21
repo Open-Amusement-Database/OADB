@@ -1,0 +1,4820 @@
+{
+  "generatedAt": "2026-08-21T00:46:14.441Z",
+  "purpose": "Living evidence-reconciled ledger for the Belgium amusement/theme park estate audit",
+  "completionRule": "No row may remain unclassified; discovery states are not completion states.",
+  "counts": {
+    "repositoryBelgiumParks": 45,
+    "sourceOnlyCandidates": 16,
+    "osmDiscoveryCandidates": 77,
+    "baselineRepositoryBelgiumAttractions": 244,
+    "currentRepositoryBelgiumAttractions": 670,
+    "currentNonDraftBelgiumAttractions": 669,
+    "currentDraftBelgiumAttractions": 1,
+    "parkFragmentsPresent": 45
+  },
+  "discoverySources": [
+    {
+      "name": "Wikidata SPARQL: Belgian entities whose instance is a subclass of amusement park",
+      "url": "https://query.wikidata.org/",
+      "reuse": "CC0"
+    },
+    {
+      "name": "Wallonia Belgium Tourism 2024 attractions guide",
+      "url": "https://cdn.wbtourisme.be/sites/default/files/365-Guide-Tourist-Attractions-and-Museums-Belgium-en-br-2024_0.pdf",
+      "reuse": "Discovery and factual verification only; do not systematically copy"
+    },
+    {
+      "name": "OpenStreetMap Overpass Belgian theme-park and water-park features",
+      "url": "https://overpass-api.de/",
+      "reuse": "ODbL with attribution"
+    }
+  ],
+  "repositoryParks": [
+    {
+      "identityState": "repository-only",
+      "parkId": "q66313722",
+      "name": "Adventure Valley Durbuy",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/adventure-valley-durbuy-q66313722.json",
+      "repositoryAttractionCount": 24,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/adventure-valley-durbuy-3d-skywalk.json",
+        "src/content/attractions/adventure-valley-durbuy-adventure-bag.json",
+        "src/content/attractions/adventure-valley-durbuy-adventure-park-nets.json",
+        "src/content/attractions/adventure-valley-durbuy-beaver-dam.json",
+        "src/content/attractions/adventure-valley-durbuy-bowling.json",
+        "src/content/attractions/adventure-valley-durbuy-click-and-climb.json",
+        "src/content/attractions/adventure-valley-durbuy-dino-mission.json",
+        "src/content/attractions/adventure-valley-durbuy-fast-tag.json",
+        "src/content/attractions/adventure-valley-durbuy-forest-trail.json",
+        "src/content/attractions/adventure-valley-durbuy-free-fall.json",
+        "src/content/attractions/adventure-valley-durbuy-kids-adventure.json",
+        "src/content/attractions/adventure-valley-durbuy-kidzone.json",
+        "src/content/attractions/adventure-valley-durbuy-laser-game.json",
+        "src/content/attractions/adventure-valley-durbuy-maze-game.json",
+        "src/content/attractions/adventure-valley-durbuy-mystery-game.json",
+        "src/content/attractions/adventure-valley-durbuy-playground.json",
+        "src/content/attractions/adventure-valley-durbuy-skyladder.json",
+        "src/content/attractions/adventure-valley-durbuy-speleo-experience.json",
+        "src/content/attractions/adventure-valley-durbuy-superfly.json",
+        "src/content/attractions/adventure-valley-durbuy-tree-fall.json",
+        "src/content/attractions/adventure-valley-durbuy-treetop.json",
+        "src/content/attractions/adventure-valley-durbuy-tubing-slide.json",
+        "src/content/attractions/adventure-valley-durbuy-via-ferrata.json",
+        "src/content/attractions/adventure-valley-durbuy-wildwood-tower.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.adventure-valley.be/en",
+      "geo": {
+        "lat": 50.340999844553025,
+        "lng": 5.4548505270903584
+      },
+      "workerFragment": {
+        "parkId": "q66313722",
+        "name": "Adventure Valley Durbuy",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentInParkActivities": 24,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 24,
+          "attractionsCreated": 24,
+          "unmatchedOfficialInParkActivities": 0,
+          "sources": [
+            "https://www.adventure-valley.be/en/activities",
+            "https://www.adventure-valley.be/en/park-map"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 4,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "reviewRequired",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "destinationRelationship": "reviewRequired",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 19,
+          "unresolved": 5
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Off-site rentals, escapes, tourist train and Durbuy Labyrinth need separate-place modeling",
+          "High-rope course components are unnamed and remain within the Treetop product",
+          "Off-site food and accommodation scope is ambiguous",
+          "Operator candidates and Durbuy Adventure identity/history need confirmation"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2170137",
+      "name": "Aqualibi",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/aqualibi-q2170137.json",
+      "repositoryAttractionCount": 15,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/banzai-aqualibi.json",
+        "src/content/attractions/bi-bob-aqualibi.json",
+        "src/content/attractions/flash-aqualibi.json",
+        "src/content/attractions/jet-aqualibi.json",
+        "src/content/attractions/kiddie-bay-aqualibi.json",
+        "src/content/attractions/lagoon-aqualibi.json",
+        "src/content/attractions/mini-beach-aqualibi.json",
+        "src/content/attractions/pomakai-aqualibi.json",
+        "src/content/attractions/rapido-aqualibi.json",
+        "src/content/attractions/relaxation-pool-aqualibi.json",
+        "src/content/attractions/surf-aqualibi.json",
+        "src/content/attractions/waikiki-aqualibi.json",
+        "src/content/attractions/waves-aqualibi.json",
+        "src/content/attractions/wiki-wiki-aqualibi.json",
+        "src/content/attractions/xtreme-aqualibi.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.walibi.be/aqualibi/en",
+      "geo": {
+        "lat": 50.69861111,
+        "lng": 4.59055556
+      },
+      "workerFragment": {
+        "parkId": "q2170137",
+        "name": "Aqualibi",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 15,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 15,
+          "attractionsCreated": 15,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "repositoryOnlyUnresolvedAttractions": 0,
+          "sources": [
+            "https://www.walibi.be/aqualibi/en",
+            "https://www.eap-magazin.de/Article/New-Water-Slides-at-Aqualibi-Belgium-Now-Open.html",
+            "https://www.compagniedesalpes.com/les-marques/aqualibi"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 3,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "applied",
+          "directOwner": "applied",
+          "ultimateOwner": "applied",
+          "area": "reviewRequired",
+          "annualAttendance": "notFound",
+          "destinationRelationship": "applied",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 5,
+          "unresolved": 10
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Ten slides need shared manufacturer/model research; four have ProSlide corroboration",
+          "More than 8,000 square metres cannot populate an exact area field",
+          "Broad redevelopment history has no suitable event kind",
+          "Commons candidates were not fully verified"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2400339",
+      "name": "Aviflora",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/aviflora-q2400339.json",
+      "repositoryAttractionCount": 5,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/aviflora-bird-of-prey-show.json",
+        "src/content/attractions/aviflora-dog-show.json",
+        "src/content/attractions/aviflora-indoor-playground.json",
+        "src/content/attractions/aviflora-outdoor-playground.json",
+        "src/content/attractions/aviflora-parrot-show.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 50.934122,
+        "lng": 3.25147033
+      },
+      "workerFragment": {
+        "parkId": "q2400339",
+        "name": "Aviflora",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "historicalNamedExperiences": 5,
+          "historicalUnnamedOrUnstableActivities": 6,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 5,
+          "attractionsCreated": 5,
+          "sources": [
+            "https://focus-wtv.be/nieuws/sloop-aviflora-begonnen",
+            "https://www.leszoosdanslemonde.com/description.familiepark-aviflora.php"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "notApplicable",
+          "history": "applied",
+          "operator": "notFound",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "reviewRequired",
+          "annualAttendance": "notFound",
+          "historicalAttractionInventory": "appliedWithLimitations",
+          "animalExhibits": "reviewRequired",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 5
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Animal enclosures lack visitor-facing names and exhibit schema semantics",
+          "Area sources conflict between 3 ha and a later nearly-2-ha demolition site",
+          "Proposed successor development does not establish a successor park identity"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q55116138",
+      "name": "Bellewaerde Aquapark",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/bellewaerde-aquapark-q55116138.json",
+      "repositoryAttractionCount": 13,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/bellewaerde-aquapark-aqua-fort.json",
+        "src/content/attractions/bellewaerde-aquapark-aquarium.json",
+        "src/content/attractions/bellewaerde-aquapark-aquaventure.json",
+        "src/content/attractions/bellewaerde-aquapark-bambino-beach.json",
+        "src/content/attractions/bellewaerde-aquapark-jungle-expedition.json",
+        "src/content/attractions/bellewaerde-aquapark-junior-explorer.json",
+        "src/content/attractions/bellewaerde-aquapark-klimmuur.json",
+        "src/content/attractions/bellewaerde-aquapark-ligweide.json",
+        "src/content/attractions/bellewaerde-aquapark-maxi-splash.json",
+        "src/content/attractions/bellewaerde-aquapark-regenboog.json",
+        "src/content/attractions/bellewaerde-aquapark-secret-cave.json",
+        "src/content/attractions/bellewaerde-aquapark-splash-clash.json",
+        "src/content/attractions/bellewaerde-aquapark-wellness.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.bellewaerde.be/aquapark/nl",
+      "geo": {
+        "lat": 50.8466399,
+        "lng": 2.9480248
+      },
+      "workerFragment": {
+        "parkId": "q55116138",
+        "name": "Bellewaerde Aquapark",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 13,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 13,
+          "attractionsCreated": 13,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "sources": [
+            "https://www.bellewaerde.be/aquapark/nl/het-park/attracties",
+            "https://pretparken.be/NL/article/2066/Verslag--Aankondiging-glijbanen-Bellewaerde-Aquapark-en-werfbezoek"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 2,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "applied",
+          "directOwner": "notFound",
+          "ultimateOwner": "alreadyCompleteThroughDestination",
+          "area": "applied",
+          "annualAttendance": "notFound",
+          "destinationRelationship": "applied",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "notApplicable": 8,
+          "unresolved": 5
+        },
+        "imagesImported": 2,
+        "reviewRequired": [
+          "Five slides need shared manufacturer/model research",
+          "Direct ownership evidence was not found"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q1832013",
+      "name": "Bellewaerde Park",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/bellewaerde-q1832013.json",
+      "repositoryAttractionCount": 48,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/4d-cinema.json",
+        "src/content/attractions/amazonia.json",
+        "src/content/attractions/azuria-the-next-sultan-stunt-and-dive-show.json",
+        "src/content/attractions/bengal-express.json",
+        "src/content/attractions/bengal-rapid-river.json",
+        "src/content/attractions/big-chute.json",
+        "src/content/attractions/boomerang.json",
+        "src/content/attractions/brazilian-buggies.json",
+        "src/content/attractions/carrousel.json",
+        "src/content/attractions/dansende-ballonnen.json",
+        "src/content/attractions/dawson-duel.json",
+        "src/content/attractions/el-toro.json",
+        "src/content/attractions/el-volador.json",
+        "src/content/attractions/enterprise-q18060830.json",
+        "src/content/attractions/expresstrein.json",
+        "src/content/attractions/flying-carrousel.json",
+        "src/content/attractions/gekke-koets.json",
+        "src/content/attractions/gold-rush-q19831560.json",
+        "src/content/attractions/hampi-playground.json",
+        "src/content/attractions/hampi.json",
+        "src/content/attractions/het-huis-van-houdini.json",
+        "src/content/attractions/huracan.json",
+        "src/content/attractions/jungle-mission.json",
+        "src/content/attractions/keverbaan-q3207565.json",
+        "src/content/attractions/kikker.json",
+        "src/content/attractions/koffietassen.json",
+        "src/content/attractions/los-piratas-q3259762.json",
+        "src/content/attractions/minirad.json",
+        "src/content/attractions/niagara.json",
+        "src/content/attractions/palendorp.json",
+        "src/content/attractions/peter-pan.json",
+        "src/content/attractions/piratenboot.json",
+        "src/content/attractions/psssht-station.json",
+        "src/content/attractions/q17189866-q17189866.json",
+        "src/content/attractions/q17300200-q17300200.json",
+        "src/content/attractions/q17332747-q17332747.json",
+        "src/content/attractions/q18015508-q18015508.json",
+        "src/content/attractions/q18088767-q18088767.json",
+        "src/content/attractions/q20640282-q20640282.json",
+        "src/content/attractions/rio-do-cacao.json",
+        "src/content/attractions/rio-do-cafe.json",
+        "src/content/attractions/screaming-eagle.json",
+        "src/content/attractions/seesaw-swing.json",
+        "src/content/attractions/tico-tico-show-q18088691.json",
+        "src/content/attractions/timber-trail.json",
+        "src/content/attractions/tuff-tuff.json",
+        "src/content/attractions/vlinders.json",
+        "src/content/attractions/wakala.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.bellewaerde.be/park/nl",
+      "geo": {
+        "lat": 50.8490658,
+        "lng": 2.9474044
+      },
+      "workerFragment": {
+        "parkId": "q1832013",
+        "name": "Bellewaerde Park",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 36,
+          "officialCurrentShows": 1,
+          "accountedForRepositoryCurrentEntities": 37,
+          "repositoryHistoricalAttractions": 11,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "repositoryOnlyUnresolvedAttractions": 0,
+          "sources": [
+            "https://www.bellewaerde.be/park/nl/het-park/attracties",
+            "https://www.bellewaerde.be/content/dam/blw/nl/kerst/documenten/access-pass.pdf",
+            "https://www.bellewaerde.be/park/nl/het-park/shows"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 15,
+          "shopsCreated": 4
+        },
+        "parkLanes": {
+          "identityAndNames": "alreadyComplete",
+          "status": "alreadyComplete",
+          "address": "alreadyComplete",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "alreadyComplete",
+          "officialLinks": "alreadyComplete",
+          "history": "alreadyComplete",
+          "operator": "alreadyComplete",
+          "directOwner": "alreadyComplete",
+          "ultimateOwner": "applied",
+          "historicalOperatorsAndOwners": "notFound",
+          "area": "alreadyComplete",
+          "annualAttendance": "notFound",
+          "attractionInventory": "alreadyComplete",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "alreadyComplete"
+        },
+        "rideClassification": {
+          "mappedCandidatesForSharedAudit": 31,
+          "exactVariantCandidates": 6,
+          "customCandidates": 2,
+          "notApplicableCandidates": 8,
+          "unresolved": 8,
+          "conflicting": 0
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Unresolved ride candidates need shared manufacturer/model research",
+          "Historical removed files need stronger closure-date evidence",
+          "Attendance and expanded ownership/operator chronology were not found"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q888402",
+      "name": "Bobbejaanland",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/bobbejaanland-q888402.json",
+      "repositoryAttractionCount": 79,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/aztek-express-q47087070.json",
+        "src/content/attractions/banana-battle-q22261742.json",
+        "src/content/attractions/bob-express-q2206840.json",
+        "src/content/attractions/bobbejaanland-wondergarden.json",
+        "src/content/attractions/bootvaart-q47495236.json",
+        "src/content/attractions/breakdance-q903710.json",
+        "src/content/attractions/convoy-trucks-bobbejaanland.json",
+        "src/content/attractions/cowboy-playground-bobbejaanland.json",
+        "src/content/attractions/desperado-city-q47529495.json",
+        "src/content/attractions/dream-catcher-q179712.json",
+        "src/content/attractions/dreamcatcher-bobbejaanland.json",
+        "src/content/attractions/dubbeldeck-carrousel-bobbejaanland.json",
+        "src/content/attractions/el-paso-q2574433.json",
+        "src/content/attractions/el-rio-q2178448.json",
+        "src/content/attractions/fly-away-q1869902.json",
+        "src/content/attractions/flying-orca-bobbejaanland.json",
+        "src/content/attractions/fury-q62089668.json",
+        "src/content/attractions/garfields-birthday-surprise-bobbejaanland.json",
+        "src/content/attractions/glijbaan-desperado-city-bobbejaanland.json",
+        "src/content/attractions/glijbaan-kinderland-bobbejaanland.json",
+        "src/content/attractions/horse-pedalo-q47490424.json",
+        "src/content/attractions/indiana-river-q13732331.json",
+        "src/content/attractions/kinderland-q47495229.json",
+        "src/content/attractions/locomotion-bobbejaanland.json",
+        "src/content/attractions/looping-star-q19974087.json",
+        "src/content/attractions/mini-rad-bobbejaanland.json",
+        "src/content/attractions/mini-trein-bobbejaanland.json",
+        "src/content/attractions/naga-bay-q2278870.json",
+        "src/content/attractions/naiads-waters-bobbejaanland.json",
+        "src/content/attractions/oki-doki-q1777551.json",
+        "src/content/attractions/old-carrousel-bobbejaanland.json",
+        "src/content/attractions/orbiter-bobbejaanland.json",
+        "src/content/attractions/plankton-power-bobbejaanland.json",
+        "src/content/attractions/pony-ride-q47363544.json",
+        "src/content/attractions/q114093353-q114093353.json",
+        "src/content/attractions/q114093440-q114093440.json",
+        "src/content/attractions/q116868963-q116868963.json",
+        "src/content/attractions/q135971277-q135971277.json",
+        "src/content/attractions/q135971818-q135971818.json",
+        "src/content/attractions/q13811435-q13811435.json",
+        "src/content/attractions/q18002769-q18002769.json",
+        "src/content/attractions/q19765421-q19765421.json",
+        "src/content/attractions/q19765769-q19765769.json",
+        "src/content/attractions/q20640280-q20640280.json",
+        "src/content/attractions/q20640284-q20640284.json",
+        "src/content/attractions/q21008851-q21008851.json",
+        "src/content/attractions/q2173683-q2173683.json",
+        "src/content/attractions/q22261743-q22261743.json",
+        "src/content/attractions/q24007681-q24007681.json",
+        "src/content/attractions/q28805635-q28805635.json",
+        "src/content/attractions/q3261053-q3261053.json",
+        "src/content/attractions/q47502810-q47502810.json",
+        "src/content/attractions/q65560490-q65560490.json",
+        "src/content/attractions/q65560492-q65560492.json",
+        "src/content/attractions/q65560493-q65560493.json",
+        "src/content/attractions/q65560496-q65560496.json",
+        "src/content/attractions/q65560506-q65560506.json",
+        "src/content/attractions/q65560512-q65560512.json",
+        "src/content/attractions/q65560513-q65560513.json",
+        "src/content/attractions/q65560517-q65560517.json",
+        "src/content/attractions/q65560524-q65560524.json",
+        "src/content/attractions/q65560529-q65560529.json",
+        "src/content/attractions/q65718108-q65718108.json",
+        "src/content/attractions/q65718130-q65718130.json",
+        "src/content/attractions/q65718135-q65718135.json",
+        "src/content/attractions/q65718158-q65718158.json",
+        "src/content/attractions/q96139701-q96139701.json",
+        "src/content/attractions/q96291275-q96291275.json",
+        "src/content/attractions/rainbow-q7284567.json",
+        "src/content/attractions/reuzenrad-q47163625.json",
+        "src/content/attractions/revolution-q137556764.json",
+        "src/content/attractions/revolution-q1920801.json",
+        "src/content/attractions/rode-baron-bobbejaanland.json",
+        "src/content/attractions/sledge-hammer-q12013385.json",
+        "src/content/attractions/speedy-bob-q2876996.json",
+        "src/content/attractions/splash-down-bobbejaanland.json",
+        "src/content/attractions/the-el-paso-special-bobbejaanland.json",
+        "src/content/attractions/typhoon-q2463204.json",
+        "src/content/attractions/wild-water-slide-q22261744.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.bobbejaanland.be/",
+      "geo": {
+        "lat": 51.20116,
+        "lng": 4.90829
+      },
+      "workerFragment": {
+        "parkId": "q888402",
+        "name": "Bobbejaanland",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 35,
+          "accountedForRepositoryCurrentAttractions": 35,
+          "attractionsCreated": 1,
+          "statusCorrections": 17,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "repositoryOnlyUnresolvedAttractions": 13,
+          "sources": [
+            "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
+            "https://www.tpv.be/pretpark/70/Bobbejaanland"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "alreadyComplete",
+          "status": "alreadyComplete",
+          "address": "alreadyComplete",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "alreadyComplete",
+          "officialLinks": "alreadyComplete",
+          "history": "alreadyComplete",
+          "operator": "alreadyComplete",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "sharedModelAuditRequired": true,
+          "unresolvedHistoricalMappingsApplied": true
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Four duplicate/rename or transformed-installation pairs require merge decisions",
+          "Amusement Saloon remains secondary-only and was not created",
+          "Direct and ultimate ownership could not be modeled safely from the legal notice",
+          "Thirteen legacy operating records lack eligible status evidence",
+          "Several shared ride-model families remain unresolved"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2677140",
+      "name": "Boudewijn Seapark",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/boudewijn-seapark-q2677140.json",
+      "repositoryAttractionCount": 17,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/boudewijn-seapark-bobos-aquasplash.json",
+        "src/content/attractions/boudewijn-seapark-bumper-cars.json",
+        "src/content/attractions/boudewijn-seapark-calimero.json",
+        "src/content/attractions/boudewijn-seapark-carousel.json",
+        "src/content/attractions/boudewijn-seapark-dolfi-swing.json",
+        "src/content/attractions/boudewijn-seapark-dolphin-presentation.json",
+        "src/content/attractions/boudewijn-seapark-horse-track.json",
+        "src/content/attractions/boudewijn-seapark-hurricane.json",
+        "src/content/attractions/boudewijn-seapark-indoor-playground.json",
+        "src/content/attractions/boudewijn-seapark-old-timers.json",
+        "src/content/attractions/boudewijn-seapark-orca-ride.json",
+        "src/content/attractions/boudewijn-seapark-sancta-maria.json",
+        "src/content/attractions/boudewijn-seapark-sea-lion-show.json",
+        "src/content/attractions/boudewijn-seapark-springride.json",
+        "src/content/attractions/boudewijn-seapark-train.json",
+        "src/content/attractions/boudewijn-seapark-water-slide.json",
+        "src/content/attractions/boudewijn-seapark-wave-swinger.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.boudewijnseapark.be/en/",
+      "geo": {
+        "lat": 51.1822903,
+        "lng": 3.2148553
+      },
+      "workerFragment": {
+        "parkId": "q2677140",
+        "name": "Boudewijn Seapark",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialNamedAttractionCards": 15,
+          "officialNamedAnimalPresentations": 2,
+          "accountedForRepositoryCurrentEntities": 17,
+          "attractionsCreated": 17,
+          "unmatchedNamedOfficialEntities": 0,
+          "unnamedOfficialClaimedComponents": 14,
+          "sources": [
+            "https://www.boudewijnseapark.be/en/attraction-park/",
+            "https://www.visitbruges.be/en/things-to-do/culture-and-heritage/boudewijn-seapark-amusement-park-and-dolphinarium"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 4,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "reviewRequired",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "destinationRelationship": "notFound",
+          "attractionInventory": "applied",
+          "animalExhibits": "reviewRequired",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 4,
+          "unresolved": 13
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Official aggregate counts include fourteen unnamed attraction components",
+          "Animal exhibits need a reusable schema representation",
+          "Operator, ownership, founding/history, area and attendance need eligible evidence",
+          "All thirteen rides need shared manufacturer/model research"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q994229",
+      "name": "Bruparck",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/bruparck-q994229.json",
+      "repositoryAttractionCount": 1,
+      "repositoryAttractionFiles": ["src/content/attractions/ocade-q2004257.json"],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 50.8949477,
+        "lng": 4.3384712
+      },
+      "workerFragment": {
+        "parkId": "q994229",
+        "name": "Bruparck",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "historicalEstateEntities": 4,
+          "accountedFor": 4,
+          "currentSurvivingIndependentEntities": 2,
+          "sources": [
+            "https://perspective.brussels/sites/default/files/01_rie_pras_-_part_i_ii.1_20211209_nl.pdf",
+            "https://perspective.brussels/sites/default/files/documents/perspectivebrussels_etude_heysel_nl_final.pdf"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "reviewRequired",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "notApplicable",
+          "history": "applied",
+          "operator": "notFound",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "historicalEstateInventory": "applied",
+          "restaurants": "notApplicable",
+          "shops": "notApplicable",
+          "images": "applied"
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Bruparck is a former multi-operator district/site but the live district schema cannot represent it",
+          "Mini-Europe needs a standalone park identity decision",
+          "Océade is represented both as a historical child attraction and a standalone park",
+          "Owner/operator evidence was not found"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q122809297",
+      "name": "Captain Jack",
+      "status": "planned",
+      "draft": false,
+      "parkFile": "src/content/parks/q122809297-q122809297.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.captainjack.be/nl/",
+      "geo": null,
+      "workerFragment": {
+        "parkId": "q122809297",
+        "name": "Captain Jack",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 0,
+          "genericProposedFacilities": 4,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 0,
+          "unmatchedNamedOfficialAttractions": 0,
+          "sources": [
+            "https://www.captainjack.be/nl/",
+            "https://www.vrt.be/vrtnws/nl/2023/02/08/groen-licht-voor-ontwikkelen-van-recreatiepark-rond-luchtvaart-a/",
+            "https://www.rtv.be/entertainment-en-ontspanning/themapark-van-zoon-bobbejaan-schoepen-ten-vroegste-2034"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "appliedPartial",
+          "administrativeRegionAndHierarchy": "appliedPartial",
+          "coordinatesAndTimezone": "appliedPartial",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "applied",
+          "annualAttendance": "notApplicable",
+          "attractionInventory": "notApplicable",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 0,
+          "unresolved": 0
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Skice Development II and initiator roles need complete organization records",
+          "Exact site address, coordinates and hierarchy were not found",
+          "Generic proposed facilities must not become attraction entities without stable public names"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "clown-kea-city",
+      "name": "Clown Kea City",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/clown-kea-city.json",
+      "repositoryAttractionCount": 10,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/clown-kea-city-acrogames.json",
+        "src/content/attractions/clown-kea-city-ball-pit.json",
+        "src/content/attractions/clown-kea-city-bouncy-castles.json",
+        "src/content/attractions/clown-kea-city-cup-carousel.json",
+        "src/content/attractions/clown-kea-city-horse-carousel.json",
+        "src/content/attractions/clown-kea-city-play-course.json",
+        "src/content/attractions/clown-kea-city-slides.json",
+        "src/content/attractions/clown-kea-city-soft-play.json",
+        "src/content/attractions/clown-kea-city-trampolines.json",
+        "src/content/attractions/clown-kea-city-under-3-zone.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.clownkea.be/clown-kea-city/",
+      "geo": {
+        "lat": 50.7049906,
+        "lng": 4.2101841
+      },
+      "workerFragment": {
+        "parkId": "clown-kea-city",
+        "name": "Clown Kea City",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentNamedFacilities": 10,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 10,
+          "attractionsCreated": 10,
+          "unmatchedOfficialCurrentFacilities": 0,
+          "sources": [
+            "https://www.clownkea.be/clown-kea-city/",
+            "https://www.clownkea.be/faq/",
+            "https://www.destinationbw.be/nl/fiche/ontdekking-en-recreatie/clown-kea-city-tubize_TFOLOD-A0-00NE-05S1/"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notFound",
+          "operator": "notFound",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "restaurants": "notFound",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 8,
+          "unresolved": 2
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Generic plural facility labels do not establish unit counts or manufacturer/model identities"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2663388",
+      "name": "Dadipark",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/dadipark-q2663388.json",
+      "repositoryAttractionCount": 28,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/dadipark-botsautos.json",
+        "src/content/attractions/dadipark-dierenpark.json",
+        "src/content/attractions/dadipark-doolhof.json",
+        "src/content/attractions/dadipark-draaimolen.json",
+        "src/content/attractions/dadipark-draaitonnen.json",
+        "src/content/attractions/dadipark-golfbaan.json",
+        "src/content/attractions/dadipark-hangbrug-1.json",
+        "src/content/attractions/dadipark-hangbrug-2.json",
+        "src/content/attractions/dadipark-illusiehuis-hans-grietje.json",
+        "src/content/attractions/dadipark-kartingcircuit.json",
+        "src/content/attractions/dadipark-kinderanimatie.json",
+        "src/content/attractions/dadipark-klimtoren.json",
+        "src/content/attractions/dadipark-lambada-ligfietsen.json",
+        "src/content/attractions/dadipark-nautic-jet.json",
+        "src/content/attractions/dadipark-parktrein.json",
+        "src/content/attractions/dadipark-pedalos.json",
+        "src/content/attractions/dadipark-piratenschip.json",
+        "src/content/attractions/dadipark-schommel-1.json",
+        "src/content/attractions/dadipark-schommel-2.json",
+        "src/content/attractions/dadipark-schommel-3.json",
+        "src/content/attractions/dadipark-speelhal.json",
+        "src/content/attractions/dadipark-super-glissando.json",
+        "src/content/attractions/dadipark-superstar.json",
+        "src/content/attractions/dadipark-telegeleide-bootjes.json",
+        "src/content/attractions/dadipark-telegeleide-formulewagentjes.json",
+        "src/content/attractions/dadipark-tokkelbaan.json",
+        "src/content/attractions/dadipark-trampolines.json",
+        "src/content/attractions/dadipark-zwevende-fietsen.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 50.852459,
+        "lng": 3.093857
+      },
+      "workerFragment": {
+        "parkId": "q2663388",
+        "name": "Dadipark",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "strongestHistoricalMapAttractions": 28,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 28,
+          "attractionsCreated": 28,
+          "sources": [
+            "https://www.industriecultuur.be/recreatief/dadipark",
+            "https://www.moorslede.be/dadipark",
+            "https://www.vrt.be/vrtnws/nl/2024/05/24/plannen-voor-aanleg-park-in-oude-dadipark-in-dadizele-zijn-concr/"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "alreadyComplete",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "notApplicable",
+          "history": "applied",
+          "operator": "notFound",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "historicalAttractionInventory": "appliedWithLimitations",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "notApplicable": 22,
+          "unresolved": 6
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "The 2000 main-attraction map cannot prove a complete 1949-2002 time-union inventory",
+          "Operator, owner, area, attendance and named venues were not found",
+          "Six historical rides need shared manufacturer/model research"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q3046447",
+      "name": "Earth Explorer",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/earth-explorer-q3046447.json",
+      "repositoryAttractionCount": 7,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/abyss-earth-explorer.json",
+        "src/content/attractions/apollo-3000-earth-explorer.json",
+        "src/content/attractions/discovery-room-earth-explorer.json",
+        "src/content/attractions/earth-explorer-twister.json",
+        "src/content/attractions/earth-live-earth-explorer.json",
+        "src/content/attractions/richter-7-earth-explorer.json",
+        "src/content/attractions/volcano-the-ride-earth-explorer.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 51.2378,
+        "lng": 2.938739
+      },
+      "workerFragment": {
+        "parkId": "q3046447",
+        "name": "Earth Explorer",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "historicalNamedExperiences": 7,
+          "historicalUnnamedInteractiveClaim": "50+ interactive activities",
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 7,
+          "attractionsCreated": 7,
+          "sources": [
+            "https://www.oostende.be/2004",
+            "https://www.vliz.be/imisdocs/publications/140328.pdf",
+            "https://focus-wtv.be/toerisme/earth-explorer-wordt-explorado"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 0,
+          "shopsCreated": 1
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "notApplicable",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "notFound",
+          "annualAttendance": "reviewRequired",
+          "historicalAttractionInventory": "appliedWithLimitations",
+          "restaurants": "notFound",
+          "shops": "applied",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "notApplicable": 5,
+          "unresolved": 2
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Explorado and Hangtime/Jumpsquare are separate successor/site occupants without a relation type",
+          "Historical ownership/operator roles are materially ambiguous",
+          "Science exhibits need a formal discriminator",
+          "Attendance sources conflict and two simulator models remain unresolved"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2199429",
+      "name": "Euro Space Center",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/euro-space-center-q2199429.json",
+      "repositoryAttractionCount": 11,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/euro-space-center-cosmic-valley.json",
+        "src/content/attractions/euro-space-center-free-fall-slide.json",
+        "src/content/attractions/euro-space-center-lunar-x.json",
+        "src/content/attractions/euro-space-center-mars-explorer.json",
+        "src/content/attractions/euro-space-center-mars-village.json",
+        "src/content/attractions/euro-space-center-moonwalk-marswalk-xp.json",
+        "src/content/attractions/euro-space-center-planetarium.json",
+        "src/content/attractions/euro-space-center-space-hub.json",
+        "src/content/attractions/euro-space-center-space-rotor.json",
+        "src/content/attractions/euro-space-center-space-show-5d.json",
+        "src/content/attractions/euro-space-center-space-tour.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.eurospacecenter.be/en",
+      "geo": {
+        "lat": 50.0077871,
+        "lng": 5.2210043
+      },
+      "workerFragment": {
+        "parkId": "q2199429",
+        "name": "Euro Space Center",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentVisitorActivities": 11,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 11,
+          "attractionsCreated": 11,
+          "unmatchedOfficialCurrentActivities": 0,
+          "sources": [
+            "https://www.eurospacecenter.be/fr/journee-du-spationaute",
+            "https://visitwallonia.be/fr-be/content/parc-theme-educatif-libin-euro-space-center"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 1
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notFound",
+          "operator": "notFound",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 9,
+          "unresolved": 2
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Science exhibits/simulators lack a subtype",
+          "Training-only facilities are excluded from the day-visitor inventory",
+          "Unnamed outdoor route was not created",
+          "Two installations lack shared manufacturer/model evidence"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "familiepark-de-sierk",
+      "name": "Familiepark De Sierk",
+      "status": "seasonal",
+      "draft": false,
+      "parkFile": "src/content/parks/familiepark-de-sierk.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.desierk.be/",
+      "geo": {
+        "lat": 51.2546904,
+        "lng": 3.008289
+      },
+      "workerFragment": {
+        "parkId": "familiepark-de-sierk",
+        "name": "Familiepark De Sierk",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialStableNamedAttractions": 0,
+          "genericChangingPlayActivities": true,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 0,
+          "sources": [
+            "https://www.desierk.be/",
+            "https://www.desierk.be/voor-gezinnen",
+            "https://www.gezinsbond.be/inspiratie-advies/campertrip-met-kinderen-regio-brugge-dag-3-de-sierk"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notFound",
+          "operator": "reviewRequired",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "attractionInventory": "reviewRequired",
+          "restaurants": "notFound",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "reviewRequired": [
+          "Changing circus-play fixtures lack stable named entity boundaries",
+          "Manager is identified but no organization record is available"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2959739",
+      "name": "Familiepark Harry Malter",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/familiepark-harry-malter-q2959739.json",
+      "repositoryAttractionCount": 8,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/familiepark-harry-malter-gnome-houses.json",
+        "src/content/attractions/familiepark-harry-malter-indoor-playground.json",
+        "src/content/attractions/familiepark-harry-malter-mini-ferris-wheel.json",
+        "src/content/attractions/familiepark-harry-malter-mirror-house.json",
+        "src/content/attractions/familiepark-harry-malter-monkey-twist.json",
+        "src/content/attractions/familiepark-harry-malter-pirate-ship.json",
+        "src/content/attractions/familiepark-harry-malter-playground.json",
+        "src/content/attractions/familiepark-harry-malter-wave-swinger.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.harrymalter.be/",
+      "geo": {
+        "lat": 51.015794,
+        "lng": 3.819162
+      },
+      "workerFragment": {
+        "parkId": "q2959739",
+        "name": "Familiepark Harry Malter",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialNamedCurrentAttractions": 8,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 8,
+          "attractionsCreated": 8,
+          "unmatchedNamedOfficialAttractions": 0,
+          "unnamedInventoryClaims": "Independent source claims 20 outdoor and 12 indoor attractions",
+          "sources": [
+            "https://www.harrymalter.be/plan/",
+            "https://www.top10pretpark.nl/park/familiepark-harry-malter/attracties"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "notFound",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "applied",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "animalExhibits": "reviewRequired",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "notApplicable": 4,
+          "unresolved": 4
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Official plan and secondary aggregate counts depict unnamed installations",
+          "Animal species are listed but the schema lacks exhibit entities",
+          "Owner/operator, attendance, manufacturers and model families were not found"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "imagipark",
+      "name": "Imagipark",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/imagipark.json",
+      "repositoryAttractionCount": 7,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/imagipark-billiards.json",
+        "src/content/attractions/imagipark-bowling.json",
+        "src/content/attractions/imagipark-bubblefoot.json",
+        "src/content/attractions/imagipark-karaoke.json",
+        "src/content/attractions/imagipark-karting.json",
+        "src/content/attractions/imagipark-paintball.json",
+        "src/content/attractions/imagipark-play-area.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.imagipark.be/",
+      "geo": {
+        "lat": 50.4694185,
+        "lng": 3.9352352
+      },
+      "workerFragment": {
+        "parkId": "imagipark",
+        "name": "Imagipark",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentActivities": 7,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 7,
+          "attractionsCreated": 7,
+          "unmatchedOfficialCurrentActivities": 0,
+          "sources": [
+            "https://www.imagipark.be/services/",
+            "https://www.visitmons.be/fr/sports-et-loisirs/imagipark-166496"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "appliedWithConflict",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notFound",
+          "operator": "reviewRequired",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "applied",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 6,
+          "unresolved": 1
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Play-area subfacilities lack stable identities",
+          "Laser Game is separately operated and Go Ventura is absent from the official directory",
+          "Address formats conflict across sources",
+          "SA Imagipark Mons needs a complete organization record",
+          "Karting manufacturer/model is unresolved"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q111904340",
+      "name": "Jardin des paraboles",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/jardin-des-paraboles-q111904340.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.jardindesparaboles.be/",
+      "geo": {
+        "lat": 50.13034,
+        "lng": 5.14515
+      },
+      "workerFragment": {
+        "parkId": "q111904340",
+        "name": "Jardin des paraboles",
+        "auditState": "scopeReviewRequired",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 0,
+          "repositoryAttractions": 0,
+          "scopeConclusion": "Never-built village-services real-estate project, not an amusement/theme park",
+          "sources": [
+            "https://www.jardindesparaboles.be/faq/",
+            "https://www.promactifgroupe.be/actualites/"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "notApplicable",
+          "directOwner": "notApplicable",
+          "ultimateOwner": "notApplicable",
+          "area": "notApplicable",
+          "annualAttendance": "notApplicable",
+          "attractionInventory": "notApplicable",
+          "images": "reviewRequired"
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Delete or reclassify this out-of-scope non-amusement development record",
+          "Eligible Commons image was not imported pending the scope decision"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "jungle-city",
+      "name": "Jungle City",
+      "status": "seasonal",
+      "draft": false,
+      "parkFile": "src/content/parks/jungle-city.json",
+      "repositoryAttractionCount": 24,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/jungle-city-4x4-adventure.json",
+        "src/content/attractions/jungle-city-alligator-battle.json",
+        "src/content/attractions/jungle-city-baby-zone.json",
+        "src/content/attractions/jungle-city-bunga-banga.json",
+        "src/content/attractions/jungle-city-chateaux-gonflables.json",
+        "src/content/attractions/jungle-city-crazy-buggies.json",
+        "src/content/attractions/jungle-city-dinosaur-discovery.json",
+        "src/content/attractions/jungle-city-flying-treehouse.json",
+        "src/content/attractions/jungle-city-go-kart.json",
+        "src/content/attractions/jungle-city-jungle-arcades.json",
+        "src/content/attractions/jungle-city-jungle-duck.json",
+        "src/content/attractions/jungle-city-jungle-express.json",
+        "src/content/attractions/jungle-city-jungle-goolfy.json",
+        "src/content/attractions/jungle-city-jungle-party-carrousel.json",
+        "src/content/attractions/jungle-city-mini-trampolines.json",
+        "src/content/attractions/jungle-city-monkey-river.json",
+        "src/content/attractions/jungle-city-pirates-of-the-jungle.json",
+        "src/content/attractions/jungle-city-play-zone.json",
+        "src/content/attractions/jungle-city-savana-fall.json",
+        "src/content/attractions/jungle-city-splash-village.json",
+        "src/content/attractions/jungle-city-tam-tam-twist.json",
+        "src/content/attractions/jungle-city-trampoline.json",
+        "src/content/attractions/jungle-city-tribal-village.json",
+        "src/content/attractions/jungle-city-tropical-stage.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.jungle-city.be/",
+      "geo": {
+        "lat": 50.6203946,
+        "lng": 3.3814309
+      },
+      "workerFragment": {
+        "parkId": "jungle-city",
+        "name": "Jungle City",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialVisibleCurrentAttractions": 24,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 24,
+          "attractionsCreated": 24,
+          "unmatchedOfficialVisibleAttractions": 0,
+          "sources": [
+            "https://www.jungle-city.be/fr/decouvrez-le-parc",
+            "https://www.365.be/fr/attractions/bouger-parcs-a-theme-parcs-d-attractions-tournai-jungle-city/"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 4,
+          "shopsCreated": 1
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notFound",
+          "operator": "reviewRequired",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "animalExhibits": "reviewRequired",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 12,
+          "unresolved": 12
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Licensed-zoo status lacks stable named exhibit inventory",
+          "Hidden official cards are excluded pending confirmation",
+          "Auxiliary food outlet operating cadence is attendance-dependent",
+          "Twelve rides need shared manufacturer/model research"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "name": "KinderRijck binnenspeeltuin",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/kinderrijck-binnenspeeltuin.json",
+      "repositoryAttractionCount": 19,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/kinderrijck-autoparcours.json",
+        "src/content/attractions/kinderrijck-de-molen.json",
+        "src/content/attractions/kinderrijck-de-toren.json",
+        "src/content/attractions/kinderrijck-droptower.json",
+        "src/content/attractions/kinderrijck-gellyball.json",
+        "src/content/attractions/kinderrijck-het-bosrijck.json",
+        "src/content/attractions/kinderrijck-het-geheim-archief.json",
+        "src/content/attractions/kinderrijck-klimkooi.json",
+        "src/content/attractions/kinderrijck-klimmuur.json",
+        "src/content/attractions/kinderrijck-klimvulkaan.json",
+        "src/content/attractions/kinderrijck-lasershoot.json",
+        "src/content/attractions/kinderrijck-peuterrijck.json",
+        "src/content/attractions/kinderrijck-springkasteel.json",
+        "src/content/attractions/kinderrijck-swingride.json",
+        "src/content/attractions/kinderrijck-t-hiemelrijck.json",
+        "src/content/attractions/kinderrijck-the-doctors-walk.json",
+        "src/content/attractions/kinderrijck-touwenparcours.json",
+        "src/content/attractions/kinderrijck-trampolines.json",
+        "src/content/attractions/kinderrijck-virtual-reality.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.kinderrijck.be/",
+      "geo": {
+        "lat": 50.85965263333333,
+        "lng": 5.509820933333334
+      },
+      "workerFragment": {
+        "parkId": "kinderrijck-binnenspeeltuin",
+        "name": "KinderRijck binnenspeeltuin",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentNamedActivities": 19,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 19,
+          "attractionsCreated": 19,
+          "unmatchedOfficialNamedActivities": 0,
+          "sources": [
+            "https://www.kinderrijck.be/",
+            "https://www.kinderrijck.be/nl/kids-escape/",
+            "https://www.visitlimburg.be/nl/wat-te-doen/binnenspeeltuin-bilzen-hoeselt-kinderrijck"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 2,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notFound",
+          "operator": "notFound",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "attractionInventory": "appliedWithLimitations",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 15,
+          "unresolved": 4
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Generic fixtures without stable identities were not split",
+          "Indoor-centre/escape-event venue taxonomy is absent",
+          "Escape Walk route is not precisely located",
+          "Four mechanical rides need shared manufacturer/model research"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q136271694",
+      "name": "La Lagune",
+      "status": "planned",
+      "draft": false,
+      "parkFile": "src/content/parks/q136271694-q136271694.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 50.587618,
+        "lng": 3.889749
+      },
+      "workerFragment": {
+        "parkId": "q136271694",
+        "name": "La Lagune",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentNamedAttractions": 0,
+          "repositoryAttractions": 0,
+          "speculativeEntitiesCreated": 0,
+          "sources": [
+            "https://www.brugelette.be/ma-commune/services-communaux/tous-les-services/urbanisme/enquete-publique-en-cours",
+            "https://pairi-daiza.prezly.com/resultats-2025-2026-pairi-daiza-poursuit-sa-croissance-et-prepare-lavenir-grace-a-des-investissements-exceptionnels"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "reviewRequired",
+          "annualAttendance": "notApplicable",
+          "parentParkRelationship": "reviewRequired",
+          "attractionInventory": "notApplicable",
+          "images": "applied"
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "The future Pairi Daiza world needs a parent-park/destination relationship and Pairi Daiza record",
+          "Pairi Daiza SA organization relationship cannot be linked without a complete record",
+          "No named attraction inventory or confirmed opening date exists"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2339714",
+      "name": "Le Labyrinthe de Durbuy",
+      "status": "seasonal",
+      "draft": false,
+      "parkFile": "src/content/parks/le-labyrinthe-de-durbuy-q2339714.json",
+      "repositoryAttractionCount": 2,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/le-labyrinthe-de-durbuy-escape-mystery-2026.json",
+        "src/content/attractions/le-labyrinthe-de-durbuy-mission-interstellar-ella-2026.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.lelabyrinthe.be/",
+      "geo": {
+        "lat": 50.34,
+        "lng": 5.46471
+      },
+      "workerFragment": {
+        "parkId": "q2339714",
+        "name": "Le Labyrinthe de Durbuy",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentNamedExperiences": 2,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 2,
+          "attractionsCreated": 2,
+          "unmatchedOfficialNamedExperiences": 0,
+          "sources": [
+            "https://www.lelabyrinthe.be/",
+            "https://www.lelabyrinthe.be/nos-aventures/journee-2026",
+            "https://www.lelabyrinthe.be/nos-aventures/soiree"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "reviewRequired",
+          "operator": "reviewRequired",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "reviewRequired",
+          "annualAttendance": "notFound",
+          "destinationRelationship": "reviewRequired",
+          "attractionInventory": "appliedWithLimitations",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 2
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Annual themes are modeled as edition-specific records",
+          "Four live shows, a simulator element and boutique lack individual current names",
+          "Adventure Valley relationship and operating-organization history are ambiguous",
+          "More-than-11-hectare area cannot populate an exact field"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q124477722",
+      "name": "LEGO Discovery Centre Brussels",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/lego-discovery-centre-brussels-q124477722.json",
+      "repositoryAttractionCount": 11,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/4d-cinema-lego-discovery-centre-brussels.json",
+        "src/content/attractions/build-adventures-lego-discovery-centre-brussels.json",
+        "src/content/attractions/creative-club-lego-discovery-centre-brussels.json",
+        "src/content/attractions/duplo-park-lego-discovery-centre-brussels.json",
+        "src/content/attractions/hero-adventures-lego-discovery-centre-brussels.json",
+        "src/content/attractions/imagination-express-lego-discovery-centre-brussels.json",
+        "src/content/attractions/mini-world-lego-discovery-centre-brussels.json",
+        "src/content/attractions/minifigure-creator-lego-discovery-centre-brussels.json",
+        "src/content/attractions/spaceship-build-and-scan-lego-discovery-centre-brussels.json",
+        "src/content/attractions/the-workshop-lego-discovery-centre-brussels.json",
+        "src/content/attractions/tree-of-imagination-lego-discovery-centre-brussels.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.legodiscoverycentre.com/brussels/",
+      "geo": {
+        "lat": 50.878875,
+        "lng": 4.373008
+      },
+      "workerFragment": {
+        "parkId": "q124477722",
+        "name": "LEGO Discovery Centre Brussels",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialNamedZones": 12,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 11,
+          "attractionsCreated": 11,
+          "restaurantsCreatedWithinZoneCount": 1,
+          "unmatchedOfficialZones": 0,
+          "sources": [
+            "https://www.legodiscoverycentre.com/brussels/what-s-inside/",
+            "https://www.visit.brussels/en/visitors/venue-details.LEGO-Discovery-Centre-Bruxelles.279507"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "reviewRequired",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "reviewRequired",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "shops": "reviewRequired",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 10,
+          "unresolved": 1
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "2026 LEGO Group acquisition needs complete legal organization records",
+          "Exhibits, workshops, play areas and cinema need dedicated schema types",
+          "Official and tourism address locality precision conflicts",
+          "Retail store is unnamed; more-than-3,000 m² is not exact area"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q114237559",
+      "name": "Legoland Belgium",
+      "status": "operating",
+      "draft": true,
+      "parkFile": "src/content/parks/legoland-belgium-q114237559.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": null,
+      "workerFragment": {
+        "parkId": "q114237559",
+        "name": "Legoland Belgium",
+        "auditState": "reviewRequiredNoChanges",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 0,
+          "repositoryAttractions": 0,
+          "speculativeEntitiesCreated": 0,
+          "sources": [
+            "https://www.merlinentertainments.biz/newsroom/news-releases/2022/heads-of-terms-legoland-resort-charleroi/",
+            "https://www.parlement-wallonie.be/content/print.php?iddoc=119061&print=interp-questions-voir.php&type=32"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "researched",
+          "status": "reviewRequired",
+          "address": "notApplicable",
+          "administrativeRegionAndHierarchy": "researched",
+          "coordinatesAndTimezone": "notFound",
+          "officialLinks": "researched",
+          "history": "reviewRequired",
+          "operator": "notApplicable",
+          "directOwner": "notApplicable",
+          "ultimateOwner": "notApplicable",
+          "area": "researched",
+          "annualAttendance": "notApplicable",
+          "attractionInventory": "notApplicable",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 0,
+          "unresolved": 0
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Add cancelled park status and cancellation history event before applying the 2023-03-24 withdrawal",
+          "Merlin, SORESIC and proposed joint-venture roles were proposals, not actual park operation/ownership"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q3304238",
+      "name": "Mega Speelstad",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/mega-speelstad-q3304238.json",
+      "repositoryAttractionCount": 21,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/botsautos-mega-speelstad.json",
+        "src/content/attractions/butterfly-mega-speelstad.json",
+        "src/content/attractions/car-race-mega-speelstad.json",
+        "src/content/attractions/crazy-cans-mega-speelstad.json",
+        "src/content/attractions/disco-twister-q122460555.json",
+        "src/content/attractions/flying-beaver-mega-speelstad.json",
+        "src/content/attractions/jungle-loop-mega-speelstad.json",
+        "src/content/attractions/kiddy-rides-mega-speelstad.json",
+        "src/content/attractions/klimtoren-mega-speelstad.json",
+        "src/content/attractions/klimvulkaan-mega-speelstad.json",
+        "src/content/attractions/mega-speelkooi.json",
+        "src/content/attractions/mini-bowling-mega-speelstad.json",
+        "src/content/attractions/paardenmolen-mega-speelstad.json",
+        "src/content/attractions/peuterzones-mega-speelstad.json",
+        "src/content/attractions/piratenboot-mega-speelstad.json",
+        "src/content/attractions/pixel-mega-speelstad.json",
+        "src/content/attractions/speelstad-express.json",
+        "src/content/attractions/springkasteel-mega-speelstad.json",
+        "src/content/attractions/springkussen-mega-speelstad.json",
+        "src/content/attractions/sprookjeshuisjes-mega-speelstad.json",
+        "src/content/attractions/zeppelin-fietsen-mega-speelstad.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.speelstad.be/",
+      "geo": {
+        "lat": 51.2621,
+        "lng": 4.79506
+      },
+      "workerFragment": {
+        "parkId": "q3304238",
+        "name": "Mega Speelstad",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 21,
+          "repositoryAttractionsBefore": 1,
+          "repositoryAttractionsAfter": 21,
+          "attractionsCreated": 20,
+          "attractionsUpdated": 1,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "sources": ["https://www.speelstad.be/attracties", "https://www.lille.be/mega-speelstad"]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 0,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notFound",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "reviewRequired",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "restaurants": "notFound",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 9,
+          "unresolved": 12
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Speelstad BV needs a complete organization record",
+          "Indoor hall area is not the total park area",
+          "Twelve rides need shared manufacturer/model research"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q102215665",
+      "name": "Meli Heysel",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/meli-heysel-q102215665.json",
+      "repositoryAttractionCount": 1,
+      "repositoryAttractionFiles": ["src/content/attractions/meli-heysel-flitzer.json"],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 50.8949708,
+        "lng": 4.338604
+      },
+      "workerFragment": {
+        "parkId": "q102215665",
+        "name": "Meli Heysel",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "historicalNamedAttractions": 1,
+          "historicalGenericFacilities": 5,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 1,
+          "attractionsCreated": 1,
+          "sources": [
+            "https://perspective.brussels/sites/default/files/documents/perspectivebrussels_etude_heysel_nl_final.pdf",
+            "https://rcdb.com/15440.htm"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "appliedPartial",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "notApplicable",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "historicalAttractionInventory": "appliedWithLimitations",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "unresolved": 1
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Generic historical facilities lack stable entity names",
+          "Historical Meli owner/operator needs a complete organization record",
+          "Zierer Flitzer needs a shared ride-model record",
+          "Meli Meise and Meli Park Adinkerke remain distinct park identities"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q130746173",
+      "name": "Meli Meise",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/meli-meise-q130746173.json",
+      "repositoryAttractionCount": 1,
+      "repositoryAttractionFiles": ["src/content/attractions/meli-meise-meli-golf.json"],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 50.9193792,
+        "lng": 4.3393416
+      },
+      "workerFragment": {
+        "parkId": "q130746173",
+        "name": "Meli Meise",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "historicalNamedAttractions": 1,
+          "historicalGenericFacilities": 7,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 1,
+          "attractionsCreated": 1,
+          "sources": [
+            "https://www.vrt.be/vrtnws/nl/2022/08/25/meli-strombeek/",
+            "https://publicaties.vlaanderen.be/view-file/39957"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "notApplicable",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "historicalAttractionInventory": "appliedWithLimitations",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 1
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Generic historical facilities lack stable entity names",
+          "Historical Meli organization is missing",
+          "Brand/family continuity with Meli Heysel needs a non-identity predecessor/network relation"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q3305037",
+      "name": "Meli Park",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/meli-park-q3305037.json",
+      "repositoryAttractionCount": 4,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/meli-park-djinn.json",
+        "src/content/attractions/meli-park-doolhof.json",
+        "src/content/attractions/meli-park-jubile.json",
+        "src/content/attractions/meli-park-spokengilde.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 51.0814023,
+        "lng": 2.5985212
+      },
+      "workerFragment": {
+        "parkId": "q3305037",
+        "name": "Meli Park",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "historicalUniqueAttractionsCreated": 4,
+          "historicalOverlappingPlopsalandIdentities": 8,
+          "historicalUnstableOrGenericEntities": 6,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 4,
+          "sources": [
+            "https://meli.be/nl/meli-honing/100-jaar-traditie/",
+            "https://www.milieuinfo.be/dms/d/d/workspace/SpacesStore/083a947f-8796-44aa-8047-6fc75e9cfdcb/Definitief%20MER%20PR2202%20hoofdrapport.pdf"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "reviewRequired",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "notApplicable",
+          "history": "appliedWithConflict",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "historicalAttractionInventory": "appliedWithLimitations",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "notApplicable": 2,
+          "unresolved": 2
+        },
+        "imagesImported": 2,
+        "reviewRequired": [
+          "Predecessor/site continuity with Plopsaland is not representable",
+          "Opening sources conflict between 1932 and public opening in 1935",
+          "Final-day sources conflict between 3 and 4 October 1999",
+          "Meli/Florizoone organization and Pinfari/Zyklon shared model entities are missing"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q3074870",
+      "name": "Midi Fair",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/midi-fair-q3074870.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.foiredumidi.brussels/",
+      "geo": {
+        "lat": 50.844283,
+        "lng": 4.339023
+      },
+      "workerFragment": {
+        "parkId": "q3074870",
+        "name": "Midi Fair",
+        "alternateName": "Zuidfoor",
+        "auditState": "scopeReviewRequired",
+        "inventoryBaseline": {
+          "fixedParkAttractions": 0,
+          "scopeConclusion": "Recurring temporary fair, not a park estate"
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "reviewRequired",
+          "address": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "attractionInventory": "notApplicable",
+          "images": "reviewRequired"
+        },
+        "reviewRequired": ["Reclassify or delete this recurring event from the parks collection"]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q3321963",
+      "name": "Mont Mosan",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/mont-mosan-q3321963.json",
+      "repositoryAttractionCount": 22,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/mont-mosan-carrousel-dino.json",
+        "src/content/attractions/mont-mosan-carrousel.json",
+        "src/content/attractions/mont-mosan-dino-land.json",
+        "src/content/attractions/mont-mosan-galopants.json",
+        "src/content/attractions/mont-mosan-grand-bateau-pirate.json",
+        "src/content/attractions/mont-mosan-grande-roue.json",
+        "src/content/attractions/mont-mosan-mini-golf.json",
+        "src/content/attractions/mont-mosan-mini-zoo.json",
+        "src/content/attractions/mont-mosan-pasteques.json",
+        "src/content/attractions/mont-mosan-pendule.json",
+        "src/content/attractions/mont-mosan-petit-bateau.json",
+        "src/content/attractions/mont-mosan-petit-train.json",
+        "src/content/attractions/mont-mosan-petite-roue.json",
+        "src/content/attractions/mont-mosan-playground.json",
+        "src/content/attractions/mont-mosan-pony-adventure.json",
+        "src/content/attractions/mont-mosan-presentation-phoques-et-manchots.json",
+        "src/content/attractions/mont-mosan-requins.json",
+        "src/content/attractions/mont-mosan-samba.json",
+        "src/content/attractions/mont-mosan-spectacle-d-otaries.json",
+        "src/content/attractions/mont-mosan-spectacle-perroquets-et-chiens.json",
+        "src/content/attractions/mont-mosan-tasses.json",
+        "src/content/attractions/mont-mosan-toboggan-a-tapis.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://montmosan.be/",
+      "geo": {
+        "lat": 50.513349,
+        "lng": 5.2534249
+      },
+      "workerFragment": {
+        "parkId": "q3321963",
+        "name": "Mont Mosan",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialNamedCurrentEntities": 22,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 22,
+          "attractionsCreated": 22,
+          "unmatchedNamedOfficialEntities": 0,
+          "sources": [
+            "https://montmosan.be/attractions/",
+            "https://www.visithuy.be/tourisme/plaine-de-jeux-mont-mosan"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "appliedWithConflict",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "animalExhibits": "reviewRequired",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 9,
+          "unresolved": 13
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Species-only Mini Zoo enclosures need an exhibit schema",
+          "Parc de Récréation Mont Mosan SRL identity and park role need confirmation",
+          "Opening-history sources conflict between 1986 and a vague 1970s claim",
+          "Thirteen rides need shared manufacturer/model research"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2004257",
+      "name": "Océade",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/ocade-q2004257.json",
+      "repositoryAttractionCount": 13,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/oceade-anaconda.json",
+        "src/content/attractions/oceade-aquafun-house.json",
+        "src/content/attractions/oceade-bala-de-canon.json",
+        "src/content/attractions/oceade-barracuda.json",
+        "src/content/attractions/oceade-cameleon.json",
+        "src/content/attractions/oceade-caribbean-sea.json",
+        "src/content/attractions/oceade-lets-all-be-zen.json",
+        "src/content/attractions/oceade-ouragan.json",
+        "src/content/attractions/oceade-outside-bay.json",
+        "src/content/attractions/oceade-salto-angel.json",
+        "src/content/attractions/oceade-saunaland-adults-only.json",
+        "src/content/attractions/oceade-saunaland.json",
+        "src/content/attractions/oceade-tortuga-slides.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 50.89444,
+        "lng": 4.33694
+      },
+      "workerFragment": {
+        "parkId": "q2004257",
+        "name": "Océade",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "historicalOfficialNamedAttractions": 13,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 13,
+          "attractionsCreated": 13,
+          "unmatchedHistoricalNamedAttractions": 0,
+          "sources": [
+            "https://web.archive.org/web/20180328123759id_/http://www.oceade.be:80/en/toboggans",
+            "https://www.vrt.be/vrtnws/nl/2018/10/05/markante-plekken-waterpretpark-oceade-in-brussel/"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "reviewRequired",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "notApplicable",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "notFound",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "historicalAttractionInventory": "applied",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "notApplicable": 7,
+          "unresolved": 6
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Standalone park and Bruparck child attraction represent the same Wikidata entity",
+          "Historical site membership is not representable in the current schema",
+          "Owner/operator identity needs complete organization research",
+          "Six slide installations need shared manufacturer/model research"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "name": "Parc Attractif Reine Fabiola",
+      "status": "seasonal",
+      "draft": false,
+      "parkFile": "src/content/parks/parc-attractif-reine-fabiola-q3363779.json",
+      "repositoryAttractionCount": 12,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/parc-attractif-reine-fabiola-chateaux-gonflables.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-circuit-descalade.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-espace-sable.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-galaxy.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-go-karts-a-pedales.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-grande-plaine-de-jeux.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-jeu-dechecs-geant.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-mini-golf.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-table-de-tennis-de-table.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-tour-toboggan.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-trampolines.json",
+        "src/content/attractions/parc-attractif-reine-fabiola-voiturettes-electriques.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://parf.namur.be/",
+      "geo": {
+        "lat": 50.4581508,
+        "lng": 4.8525157
+      },
+      "workerFragment": {
+        "parkId": "parc-attractif-reine-fabiola-q3363779",
+        "name": "Parc Attractif Reine Fabiola",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 12,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 12,
+          "attractionsCreated": 12,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "sources": [
+            "https://parf.namur.be/ma-visite/attractions",
+            "https://www.namur.be/fr/ma-ville/administration/services-communaux/service-controle-des-recettes-ordinaires-s-c-r-o/reglements/reglement-redevance-sur-la-tarification-du-parc-attractif-reine-fabiola",
+            "https://visitwallonia.be/fr-be/content/parc-attractif-reine-fabiola"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "notApplicable",
+          "area": "applied",
+          "annualAttendance": "notFound",
+          "destinationRelationship": "reviewRequired",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "notApplicable": 10,
+          "unresolved": 2
+        },
+        "imagesImported": 4,
+        "reviewRequired": [
+          "City of Namur needs a complete owner/operator organization record",
+          "Citadelle de Namur destination record is absent",
+          "Pedal-go-kart status should be rechecked after the 2026 season"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q16668891",
+      "name": "Parc Chlorophylle",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/parc-chlorophylle-q16668891.json",
+      "repositoryAttractionCount": 3,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/parc-chlorophylle-educational-trail.json",
+        "src/content/attractions/parc-chlorophylle-play-areas.json",
+        "src/content/attractions/parc-chlorophylle-treetop-course.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.parcchlorophylle.com/",
+      "geo": {
+        "lat": 50.242087,
+        "lng": 5.596569
+      },
+      "workerFragment": {
+        "parkId": "q16668891",
+        "name": "Parc Chlorophylle",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialNamedAggregateExperiences": 3,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 3,
+          "attractionsCreated": 3,
+          "unmatchedNamedOfficialExperiences": 0,
+          "sources": [
+            "https://www.parcchlorophylle.com/presentation/le-parc.html",
+            "https://visitwallonia.be/fr-be/content/au-parc-chlorophylle-vous-decouvrez-la-foret-en-vous-amusant"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 1
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "applied",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "notApplicable": 3,
+          "unresolved": 0
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Thirty-three wooden installations and later modules lack a stable enumerated identity list",
+          "No current official route/map with individual installation names was found",
+          "IDELUX involvement is insufficient for safe owner/operator modeling"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q971808",
+      "name": "Plopsa Indoor Hasselt",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/plopsa-indoor-hasselt-q971808.json",
+      "repositoryAttractionCount": 24,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/plopsa-indoor-hasselt-bumbas-speeltuin.json",
+        "src/content/attractions/plopsa-indoor-hasselt-carrousel.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-bootjes.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-botsautos.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-dansende-fonteinen.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-eendjes.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-glijbaan.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-k3-brandweermolen.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-k3-zweefmolen.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-kikkers.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-klimberg.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-maya-speeltuin.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-scheve-schuit.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-speelboom.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-vliegende-fietsen.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-vuurtoren.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-waterspeeltuin.json",
+        "src/content/attractions/plopsa-indoor-hasselt-de-woeste-zee.json",
+        "src/content/attractions/plopsa-indoor-hasselt-het-ballenbad.json",
+        "src/content/attractions/plopsa-indoor-hasselt-het-k3-verkeerspark.json",
+        "src/content/attractions/plopsa-indoor-hasselt-het-vlot.json",
+        "src/content/attractions/plopsa-indoor-hasselt-k3-disco.json",
+        "src/content/attractions/plopsa-indoor-hasselt-theater.json",
+        "src/content/attractions/q122459756-q122459756.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.plopsa.com/nl/plopsa-indoor-hasselt",
+      "geo": {
+        "lat": 50.9326711,
+        "lng": 5.3625013
+      },
+      "workerFragment": {
+        "parkId": "q971808",
+        "name": "Plopsa Indoor Hasselt",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCatalogueAttractions": 23,
+          "officialMapEntities": 24,
+          "repositoryAttractionsBefore": 1,
+          "repositoryAttractionsAfter": 24,
+          "attractionsCreated": 23,
+          "attractionsUpdated": 1,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "sources": [
+            "https://www.plopsa.com/nl/plopsa-indoor-hasselt/attracties",
+            "https://www.plopsa.com/nl/plopsa-indoor-hasselt/parkplan"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 5,
+          "shopsCreated": 1
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "applied",
+          "directOwner": "applied",
+          "ultimateOwner": "applied",
+          "historicalOperatorsAndOwners": "notFound",
+          "area": "reviewRequired",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "exactVariantCandidate": 1,
+          "notApplicable": 9,
+          "unresolved": 14,
+          "conflicting": 0
+        },
+        "imagesImported": 2,
+        "reviewRequired": [
+          "Marketing aggregate count differs from the enumerated catalogue and map",
+          "Opening date conflicts between current official and local history sources",
+          "Historic playground identities could not be mapped",
+          "Wickie Coaster needs a shared ZIERER Force 2 model; fourteen rides remain unresolved"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q56849085",
+      "name": "Plopsa Station Antwerp",
+      "status": "defunct",
+      "draft": false,
+      "parkFile": "src/content/parks/plopsa-station-antwerp-q56849085.json",
+      "repositoryAttractionCount": 15,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/de-bumbamolen-plopsa-station-antwerp.json",
+        "src/content/attractions/de-vliegende-fietsen-plopsa-station-antwerp.json",
+        "src/content/attractions/fanny-kiekeboe-dressing-plopsa-station-antwerp.json",
+        "src/content/attractions/het-smurfenavontuur-plopsa-station-antwerp.json",
+        "src/content/attractions/jommeke-carrousel-plopsa-station-antwerp.json",
+        "src/content/attractions/k3-disco-cars-plopsa-station-antwerp.json",
+        "src/content/attractions/lucky-luke-express-plopsa-station-antwerp.json",
+        "src/content/attractions/mayas-speeltuin-plopsa-station-antwerp.json",
+        "src/content/attractions/plopsa-station-theater.json",
+        "src/content/attractions/storm-op-zee-plopsa-station-antwerp.json",
+        "src/content/attractions/super-wings-plopsa-station-antwerp.json",
+        "src/content/attractions/suske-en-wiske-de-razende-race-plopsa-station-antwerp.json",
+        "src/content/attractions/tollembeek-tour-plopsa-station-antwerp.json",
+        "src/content/attractions/wickies-valtoren-plopsa-station-antwerp.json",
+        "src/content/attractions/willys-ballenbad-plopsa-station-antwerp.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.plopsa.com/nl/plopsa-station-antwerp",
+      "geo": {
+        "lat": 51.213372,
+        "lng": 4.421533
+      },
+      "workerFragment": {
+        "parkId": "q56849085",
+        "name": "Plopsa Station Antwerp",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "historicalNamedAttractions": 15,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 15,
+          "attractionsCreated": 15,
+          "unmatchedHistoricalAttractions": 0,
+          "sources": [
+            "https://www.plopsa.com/nl/plopsa-station-antwerp",
+            "https://plopsanews.com/nl/persberichten/video-plopsa-station-antwerp-vandaag-officieel-geopend"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 4,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "reviewRequired",
+          "status": "applied",
+          "address": "reviewRequired",
+          "administrativeRegionAndHierarchy": "alreadyComplete",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "historicalAttractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 4,
+          "unresolved": 11
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Comics Station predecessor/site continuity needs an explicit identity decision",
+          "Plopsa Station Antwerp NV needs a complete organization record",
+          "Address sources conflict between Mediaplein and Kievitplein",
+          "Eleven rides need shared manufacturer/model research"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2197655",
+      "name": "Plopsaland Ardennes",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/q2197655-q2197655.json",
+      "repositoryAttractionCount": 26,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/plopsaland-ardennes-bel-rtl-zetellift.json",
+        "src/content/attractions/plopsaland-ardennes-blikken-gooien.json",
+        "src/content/attractions/plopsaland-ardennes-bobslee.json",
+        "src/content/attractions/plopsaland-ardennes-carrousel.json",
+        "src/content/attractions/plopsaland-ardennes-de-autorijschool.json",
+        "src/content/attractions/plopsaland-ardennes-de-dansende-fonteinen.json",
+        "src/content/attractions/plopsaland-ardennes-de-konijntjes.json",
+        "src/content/attractions/plopsaland-ardennes-de-swingboom.json",
+        "src/content/attractions/plopsaland-ardennes-de-uitkijktoren.json",
+        "src/content/attractions/plopsaland-ardennes-de-valtoren.json",
+        "src/content/attractions/plopsaland-ardennes-de-vliegende-fietsen.json",
+        "src/content/attractions/plopsaland-ardennes-de-vlindervlucht.json",
+        "src/content/attractions/plopsaland-ardennes-dinosplash.json",
+        "src/content/attractions/plopsaland-ardennes-eendjes-vissen.json",
+        "src/content/attractions/plopsaland-ardennes-heidis-weide.json",
+        "src/content/attractions/plopsaland-ardennes-k3-disco.json",
+        "src/content/attractions/plopsaland-ardennes-karting.json",
+        "src/content/attractions/plopsaland-ardennes-maya-splash.json",
+        "src/content/attractions/plopsaland-ardennes-mega-mindy-flyer.json",
+        "src/content/attractions/plopsaland-ardennes-mini-pedalos.json",
+        "src/content/attractions/plopsaland-ardennes-minigolf.json",
+        "src/content/attractions/plopsaland-ardennes-schommelhommel.json",
+        "src/content/attractions/plopsaland-ardennes-scooters.json",
+        "src/content/attractions/plopsaland-ardennes-speeltuin.json",
+        "src/content/attractions/q122460556-q122460556.json",
+        "src/content/attractions/schtroumpfeur-q122460557.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.plopsa.com/en/plopsaland-ardennes",
+      "geo": {
+        "lat": 50.3951064,
+        "lng": 5.873066
+      },
+      "workerFragment": {
+        "parkId": "q2197655",
+        "name": "Plopsaland Ardennes",
+        "formerName": "Plopsa Coo",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 26,
+          "accountedForRepositoryCurrentAttractions": 26,
+          "attractionsCreated": 24,
+          "attractionsUpdated": 2,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "repositoryOnlyUnresolvedAttractions": 0,
+          "sources": [
+            "https://www.plopsa.com/nl/plopsaland-ardennes/attracties",
+            "https://www.plopsa.com/en/plopsaland-ardennes/news/opening-mayaland",
+            "https://plopsanews.com/nl/persberichten/plopsaland-ardennes-officieel-geopend-nieuwe-naam-en-grootste-uitbreiding-van-het-park-tot-nu-toe"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 9,
+          "shopsCreated": 3
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "applied",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "destinationRelationship": "notFound",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "exactVariant": 0,
+          "modelFamily": 0,
+          "custom": 0,
+          "notApplicable": 6,
+          "conflicting": 0,
+          "unresolved": 20
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Direct and ultimate ownership need park-specific evidence",
+          "Twenty rides need shared manufacturer/model research",
+          "Commons search was rate-limited and must be retried"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q1414854",
+      "name": "Plopsaland Belgium",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/plopsaland-belgium-q1414854.json",
+      "repositoryAttractionCount": 63,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/anubis-the-ride-q612257.json",
+        "src/content/attractions/balloon-race-q125021979.json",
+        "src/content/attractions/bumballoon.json",
+        "src/content/attractions/bumbas-world-trip-q124477647.json",
+        "src/content/attractions/carrousel-q125045321.json",
+        "src/content/attractions/de-big-betsy-hoeve-q124477762.json",
+        "src/content/attractions/de-boomstammetjes-q15069845.json",
+        "src/content/attractions/de-brandweer-q124477772.json",
+        "src/content/attractions/de-dolle-busrit-q124477735.json",
+        "src/content/attractions/de-konijntjes-q124477758.json",
+        "src/content/attractions/de-valtoren-q124477761.json",
+        "src/content/attractions/de-waterlelies-q124477763.json",
+        "src/content/attractions/draak-q2197328.json",
+        "src/content/attractions/heidi-the-ride-q22341526.json",
+        "src/content/attractions/het-bos-van-plop-q2057668.json",
+        "src/content/attractions/plopsaland-belgium-bumbas-speeltuin.json",
+        "src/content/attractions/plopsaland-belgium-de-bloemenmolen.json",
+        "src/content/attractions/plopsaland-belgium-de-dansende-fonteinen.json",
+        "src/content/attractions/plopsaland-belgium-de-doorloopweide.json",
+        "src/content/attractions/plopsaland-belgium-de-emmer.json",
+        "src/content/attractions/plopsaland-belgium-de-glijbaan.json",
+        "src/content/attractions/plopsaland-belgium-de-hangbrug.json",
+        "src/content/attractions/plopsaland-belgium-de-klimboom.json",
+        "src/content/attractions/plopsaland-belgium-de-ploptuin.json",
+        "src/content/attractions/plopsaland-belgium-de-tuin-van-big.json",
+        "src/content/attractions/plopsaland-belgium-de-vliegende-fietsen.json",
+        "src/content/attractions/plopsaland-belgium-het-ballenbad.json",
+        "src/content/attractions/plopsaland-belgium-het-spinnenweb.json",
+        "src/content/attractions/plopsaland-belgium-het-vlot.json",
+        "src/content/attractions/plopsaland-belgium-k3-roller-skater.json",
+        "src/content/attractions/plopsaland-belgium-nachtwacht-flyer.json",
+        "src/content/attractions/plopsaland-belgium-plaza-experience-center.json",
+        "src/content/attractions/plopsaland-belgium-poppas-klimtoren.json",
+        "src/content/attractions/plopsaland-belgium-tumbis-ballenbad.json",
+        "src/content/attractions/plopsaland-belgium-vliegende-cinema.json",
+        "src/content/attractions/plopsaland-belgium-wensput.json",
+        "src/content/attractions/plopsaland-belgium-wickies-wervelwind.json",
+        "src/content/attractions/plopsaland-belgium-willies-speeltuin.json",
+        "src/content/attractions/q124477676-q124477676.json",
+        "src/content/attractions/q124692074-q124692074.json",
+        "src/content/attractions/q124692095-q124692095.json",
+        "src/content/attractions/q124692106-q124692106.json",
+        "src/content/attractions/q124692110-q124692110.json",
+        "src/content/attractions/q124692114-q124692114.json",
+        "src/content/attractions/q124692120-q124692120.json",
+        "src/content/attractions/q124692127-q124692127.json",
+        "src/content/attractions/q124692130-q124692130.json",
+        "src/content/attractions/q124692134-q124692134.json",
+        "src/content/attractions/q125217763-q125217763.json",
+        "src/content/attractions/q125217765-q125217765.json",
+        "src/content/attractions/q125217769-q125217769.json",
+        "src/content/attractions/q27959364-q27959364.json",
+        "src/content/attractions/q3467469-q3467469.json",
+        "src/content/attractions/q4489644-q4489644.json",
+        "src/content/attractions/q91614085-q91614085.json",
+        "src/content/attractions/q95422771-q95422771.json",
+        "src/content/attractions/q96291226-q96291226.json",
+        "src/content/attractions/supersplash-q15077908.json",
+        "src/content/attractions/swingboom-q124477764.json",
+        "src/content/attractions/the-ride-to-happiness-q96996314.json",
+        "src/content/attractions/viktors-race-q5358208.json",
+        "src/content/attractions/vleermuis-q16682855.json",
+        "src/content/attractions/waterfietsen-q124477796.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.plopsa.com/en/plopsaland-belgium",
+      "geo": {
+        "lat": 51.0814023,
+        "lng": 2.5985212
+      },
+      "workerFragment": {
+        "parkId": "q1414854",
+        "name": "Plopsaland Belgium",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCatalogueAttractions": 54,
+          "officialMapAttractionPoints": 56,
+          "accountedForRepositoryCurrentEntities": 56,
+          "attractionsCreated": 2,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "repositoryOnlyUnresolvedAttractions": 0,
+          "sources": [
+            "https://www.plopsa.com/nl/plopsaland-belgium/attracties",
+            "https://www.plopsa.com/nl/plopsaland-belgium/parkplan"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 35,
+          "shopsCreated": 11
+        },
+        "parkLanes": {
+          "identityAndNames": "alreadyComplete",
+          "status": "alreadyComplete",
+          "address": "alreadyComplete",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "alreadyComplete",
+          "history": "alreadyComplete",
+          "operator": "alreadyComplete",
+          "directOwner": "alreadyComplete",
+          "ultimateOwner": "alreadyComplete",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "exactVariant": 7,
+          "modelFamily": 2,
+          "custom": 0,
+          "notApplicable": 2,
+          "conflicting": 0,
+          "unresolved": 35
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Official catalogue and map differ by two map-only non-rides",
+          "Zalen Roma & Venetië lacks a dedicated venue page",
+          "Thirty-five ride records need shared manufacturer/model confirmation",
+          "Commons candidates were not sufficiently verified"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q17636865",
+      "name": "Plopsaqua De Panne",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/plopsaqua-de-panne-q17636865.json",
+      "repositoryAttractionCount": 17,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/25-meter-disco-bath-plopsaqua-de-panne.json",
+        "src/content/attractions/bubbletons-plopsaqua-de-panne.json",
+        "src/content/attractions/disco-slide-plopsaqua-de-panne.json",
+        "src/content/attractions/halvars-drakkar-plopsaqua-de-panne.json",
+        "src/content/attractions/outdoor-pool-plopsaqua-de-panne.json",
+        "src/content/attractions/q123412508-q123412508.json",
+        "src/content/attractions/sauna-plopsaqua-de-panne.json",
+        "src/content/attractions/sky-drop-plopsaqua-de-panne.json",
+        "src/content/attractions/sliding-tires-plopsaqua-de-panne.json",
+        "src/content/attractions/snorres-slide-plopsaqua-de-panne.json",
+        "src/content/attractions/storm-bath-plopsaqua-de-panne.json",
+        "src/content/attractions/tjures-slide-plopsaqua-de-panne.json",
+        "src/content/attractions/vics-play-village-plopsaqua-de-panne.json",
+        "src/content/attractions/viking-race-plopsaqua-de-panne.json",
+        "src/content/attractions/wickie-beach-plopsaqua-de-panne.json",
+        "src/content/attractions/wild-river-plopsaqua-de-panne.json",
+        "src/content/attractions/ylvis-toddlerspool-plopsaqua-de-panne.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.plopsa.com/en/plopsaqua-de-panne",
+      "geo": {
+        "lat": 51.0822,
+        "lng": 2.60137
+      },
+      "workerFragment": {
+        "parkId": "q17636865",
+        "name": "Plopsaqua De Panne",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 16,
+          "repositoryAttractionsBefore": 1,
+          "repositoryAttractionsAfterExcludingMisassignedDuplicate": 16,
+          "attractionsCreated": 16,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "repositoryOnlyUnresolvedAttractions": 1,
+          "sources": [
+            "https://www.plopsa.com/en/plopsaqua-de-panne/attractions",
+            "https://www.plopsa.com/en/plopsaqua-de-panne/attractions?page=1",
+            "https://plopsafansite.be/DePanne/Aqua/Attracties/"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 1
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "applied",
+          "directOwner": "applied",
+          "ultimateOwner": "applied",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 9,
+          "unresolved": 7
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Misassigned q123412508 Bumballoon duplicates the new Plopsaland Belgium record and requires merge/delete approval",
+          "Seven slides need shared manufacturer/model research",
+          "Current exact area and annual attendance were not found",
+          "Historical generic labels could not be mapped safely"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q97012316",
+      "name": "Plopsaqua Hannut-Landen",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/plopsaqua-hannut-landen-q97012316.json",
+      "repositoryAttractionCount": 19,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/plopsaqua-hannut-landen-aquasplash.json",
+        "src/content/attractions/plopsaqua-hannut-landen-buitenwaterspeeltuin.json",
+        "src/content/attractions/plopsaqua-hannut-landen-bumbas-peuterbad.json",
+        "src/content/attractions/plopsaqua-hannut-landen-de-glijdende-banden.json",
+        "src/content/attractions/plopsaqua-hannut-landen-de-zweethut.json",
+        "src/content/attractions/plopsaqua-hannut-landen-disco-slide.json",
+        "src/content/attractions/plopsaqua-hannut-landen-flips-glijbaan.json",
+        "src/content/attractions/plopsaqua-hannut-landen-het-25-meterbad.json",
+        "src/content/attractions/plopsaqua-hannut-landen-het-buitenbad.json",
+        "src/content/attractions/plopsaqua-hannut-landen-het-instructiebad.json",
+        "src/content/attractions/plopsaqua-hannut-landen-het-stormbad.json",
+        "src/content/attractions/plopsaqua-hannut-landen-jacuzzis.json",
+        "src/content/attractions/plopsaqua-hannut-landen-kids-race.json",
+        "src/content/attractions/plopsaqua-hannut-landen-ligweide.json",
+        "src/content/attractions/plopsaqua-hannut-landen-maya-slide.json",
+        "src/content/attractions/plopsaqua-hannut-landen-sky-drop.json",
+        "src/content/attractions/plopsaqua-hannut-landen-watertuin.json",
+        "src/content/attractions/plopsaqua-hannut-landen-wild-river.json",
+        "src/content/attractions/plopsaqua-hannut-landen-willy-slide.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.plopsa.com/nl/plopsaqua-hannut-landen",
+      "geo": {
+        "lat": 50.7070138,
+        "lng": 5.0805609
+      },
+      "workerFragment": {
+        "parkId": "q97012316",
+        "name": "Plopsaqua Hannut-Landen",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 19,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 19,
+          "attractionsCreated": 19,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "repositoryOnlyUnresolvedAttractions": 0,
+          "sources": [
+            "https://www.plopsa.com/nl/plopsaqua-hannut-landen/attracties",
+            "https://www.landen.be/media/detail/18/opening-plopsaqua-landen-hannuit"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 2,
+          "shopsCreated": 1
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "reviewRequired",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "destinationRelationship": "notApplicable",
+          "attractionInventory": "applied",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 10,
+          "unresolved": 9
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Plopsaqua Hannut-Landen BV needs a complete organization record",
+          "Nine slides lack installation-specific manufacturer/model evidence",
+          "Commons candidates were not fully verified"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q110368323",
+      "name": "Plopsaqua Mechelen",
+      "status": "operating",
+      "draft": true,
+      "parkFile": "src/content/parks/plopsaqua-mechelen-q110368323.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": null,
+      "geo": {
+        "lat": 51.001663,
+        "lng": 4.468471
+      },
+      "workerFragment": {
+        "parkId": "q110368323",
+        "name": "Plopsaqua Mechelen",
+        "auditState": "appliedPartialReviewRequired",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 0,
+          "repositoryAttractions": 0,
+          "speculativeEntitiesCreated": 0,
+          "sources": [
+            "https://plopsanews.com/nl/persberichten/plopsa-stelt-plannen-plopsaqua-mechelen-zennebad-voor",
+            "https://www.mechelen.be/sites/default/files/2024-07/2024-06-04-plopsaqua-persbericht.pdf",
+            "https://www.vrt.be/vrtnws/nl/2024/12/12/geen-plopsaqua-in-mechelen-plopsa-bergt-plannen-op/"
+          ]
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "reviewRequired",
+          "address": "appliedPartial",
+          "administrativeRegionAndHierarchy": "alreadyComplete",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "appliedPartial",
+          "operator": "notApplicable",
+          "directOwner": "notApplicable",
+          "ultimateOwner": "notApplicable",
+          "area": "notFound",
+          "annualAttendance": "notApplicable",
+          "attractionInventory": "notApplicable",
+          "images": "applied"
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Add cancelled park status and cancellation history event before correcting the false operating value",
+          "Proposed corporate roles must remain unset because the park never operated",
+          "Exact total project area was not found"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q38787566",
+      "name": "Potjesmarkt",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/potjesmarkt-q38787566.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.wichelen.be/kermissen",
+      "geo": null,
+      "workerFragment": {
+        "parkId": "q38787566",
+        "name": "Potjesmarkt",
+        "auditState": "scopeReviewRequired",
+        "inventoryBaseline": {
+          "fixedParkAttractions": 0,
+          "scopeConclusion": "Recurring fair/market, not a park estate"
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "reviewRequired",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notApplicable",
+          "operator": "notApplicable",
+          "directOwner": "notApplicable",
+          "ultimateOwner": "notApplicable",
+          "area": "notApplicable",
+          "annualAttendance": "notFound",
+          "attractionInventory": "notApplicable",
+          "images": "reviewRequired"
+        },
+        "reviewRequired": ["Reclassify or delete this recurring event from the parks collection"]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q98735663",
+      "name": "Schepskermis",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/q98735663-q98735663.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.schepskermis.be",
+      "geo": {
+        "lat": 51.156528,
+        "lng": 5.172333
+      },
+      "workerFragment": {
+        "parkId": "q98735663",
+        "name": "Schepskermis",
+        "auditState": "scopeReviewRequired",
+        "inventoryBaseline": {
+          "fixedParkAttractions": 0,
+          "scopeConclusion": "Recurring fair/festival, not a park estate"
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "reviewRequired",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "notApplicable",
+          "operator": "notApplicable",
+          "directOwner": "notApplicable",
+          "ultimateOwner": "notApplicable",
+          "area": "notApplicable",
+          "annualAttendance": "notFound",
+          "attractionInventory": "notApplicable",
+          "images": "notFound"
+        },
+        "reviewRequired": ["Reclassify or delete this recurring event from the parks collection"]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q2039904",
+      "name": "Sinksenfoor",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/sinksenfoor-q2039904.json",
+      "repositoryAttractionCount": 0,
+      "repositoryAttractionFiles": [],
+      "auditState": "worker-fragment-present",
+      "website": "https://sinksenfoor.be/",
+      "geo": {
+        "lat": 51.2243103,
+        "lng": 4.4445334
+      },
+      "workerFragment": {
+        "parkId": "q2039904",
+        "name": "Sinksenfoor",
+        "auditState": "scopeReviewRequired",
+        "inventoryBaseline": {
+          "fixedParkAttractions": 0,
+          "scopeConclusion": "Recurring temporary fair, not a park estate"
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "reviewRequired",
+          "address": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "attractionInventory": "notApplicable",
+          "images": "reviewRequired"
+        },
+        "reviewRequired": ["Reclassify or delete this recurring event from the parks collection"]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q122459700",
+      "name": "Sparkx Hasselt",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/q122459700-q122459700.json",
+      "repositoryAttractionCount": 41,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/sparkx-hasselt-batting-cage.json",
+        "src/content/attractions/sparkx-hasselt-biathlon.json",
+        "src/content/attractions/sparkx-hasselt-big-game-fishing.json",
+        "src/content/attractions/sparkx-hasselt-boksen.json",
+        "src/content/attractions/sparkx-hasselt-boogschieten.json",
+        "src/content/attractions/sparkx-hasselt-bouldering.json",
+        "src/content/attractions/sparkx-hasselt-cliff-jump.json",
+        "src/content/attractions/sparkx-hasselt-core-stability.json",
+        "src/content/attractions/sparkx-hasselt-curling.json",
+        "src/content/attractions/sparkx-hasselt-dansen.json",
+        "src/content/attractions/sparkx-hasselt-darts.json",
+        "src/content/attractions/sparkx-hasselt-e-drift-triking.json",
+        "src/content/attractions/sparkx-hasselt-e-zipline.json",
+        "src/content/attractions/sparkx-hasselt-formule-1.json",
+        "src/content/attractions/sparkx-hasselt-golf.json",
+        "src/content/attractions/sparkx-hasselt-hado.json",
+        "src/content/attractions/sparkx-hasselt-lopen.json",
+        "src/content/attractions/sparkx-hasselt-multiball.json",
+        "src/content/attractions/sparkx-hasselt-neo-stadium.json",
+        "src/content/attractions/sparkx-hasselt-paragliding.json",
+        "src/content/attractions/sparkx-hasselt-parkour.json",
+        "src/content/attractions/sparkx-hasselt-pickleball.json",
+        "src/content/attractions/sparkx-hasselt-pingpong.json",
+        "src/content/attractions/sparkx-hasselt-practical-shooting.json",
+        "src/content/attractions/sparkx-hasselt-racen.json",
+        "src/content/attractions/sparkx-hasselt-racqaloon.json",
+        "src/content/attractions/sparkx-hasselt-roeien.json",
+        "src/content/attractions/sparkx-hasselt-schaatsen.json",
+        "src/content/attractions/sparkx-hasselt-shooting-range.json",
+        "src/content/attractions/sparkx-hasselt-skien.json",
+        "src/content/attractions/sparkx-hasselt-slackline.json",
+        "src/content/attractions/sparkx-hasselt-snowboarden.json",
+        "src/content/attractions/sparkx-hasselt-sparkx-arena.json",
+        "src/content/attractions/sparkx-hasselt-speed-climbing.json",
+        "src/content/attractions/sparkx-hasselt-suspended-nets.json",
+        "src/content/attractions/sparkx-hasselt-trampoline.json",
+        "src/content/attractions/sparkx-hasselt-vissen.json",
+        "src/content/attractions/sparkx-hasselt-voetbal.json",
+        "src/content/attractions/sparkx-hasselt-vrije-val.json",
+        "src/content/attractions/sparkx-hasselt-wielrennen.json",
+        "src/content/attractions/sparkx-hasselt-wingsuit.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://hasselt.sparkx.com/",
+      "geo": {
+        "lat": 50.940075,
+        "lng": 5.346165
+      },
+      "workerFragment": {
+        "parkId": "q122459700",
+        "name": "Sparkx Hasselt",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialMapNames": 35,
+          "officialDirectoryNames": 38,
+          "officialNamedUnion": 41,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 41,
+          "attractionsCreated": 41,
+          "unmatchedOfficialNamedActivities": 0,
+          "sources": [
+            "https://hasselt.sparkx.com/het-park/parkplan/",
+            "https://hasselt.sparkx.com/het-park/sportbelevingen/",
+            "https://www.vrt.be/vrtnws/nl/2023/05/10/sparkx-hasselt/"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 2,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "notFound",
+          "directOwner": "notFound",
+          "ultimateOwner": "notFound",
+          "area": "applied",
+          "annualAttendance": "notFound",
+          "attractionInventory": "appliedWithConflict",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 40,
+          "unresolved": 1
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Official sources conflict between 35 map, 38 directory, 36 attraction and 50 sport counts",
+          "Three map-only names have stale detail routes",
+          "E-Zipline manufacturer/model is unresolved",
+          "Owner/operator and attendance were not found"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "tarzan-jane",
+      "name": "Tarzan & Jane",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/tarzan-jane.json",
+      "repositoryAttractionCount": 8,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/tarzan-jane-baby-zone.json",
+        "src/content/attractions/tarzan-jane-blacklight-minigolf.json",
+        "src/content/attractions/tarzan-jane-footgolf.json",
+        "src/content/attractions/tarzan-jane-indoor-playground.json",
+        "src/content/attractions/tarzan-jane-outdoor-minigolf.json",
+        "src/content/attractions/tarzan-jane-outdoor-playground.json",
+        "src/content/attractions/tarzan-jane-toddler-zone.json",
+        "src/content/attractions/tarzan-jane-waterspraypark.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.tarzanenjane.be/",
+      "geo": {
+        "lat": 51.02363,
+        "lng": 5.34961
+      },
+      "workerFragment": {
+        "parkId": "tarzan-jane",
+        "name": "Tarzan & Jane",
+        "auditState": "createdWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentActivityZones": 8,
+          "repositoryAttractionsBefore": 0,
+          "repositoryAttractionsAfter": 8,
+          "attractionsCreated": 8,
+          "unmatchedOfficialActivityZones": 0,
+          "sources": [
+            "https://www.tarzanenjane.be/",
+            "https://www.visitlimburg.be/nl/wat-te-doen/tarzan-jane"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 1,
+          "shopsCreated": 0
+        },
+        "parkLanes": {
+          "identityAndNames": "applied",
+          "status": "applied",
+          "address": "applied",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "applied",
+          "officialLinks": "applied",
+          "history": "applied",
+          "operator": "reviewRequired",
+          "directOwner": "reviewRequired",
+          "ultimateOwner": "notFound",
+          "area": "applied",
+          "annualAttendance": "notFound",
+          "attractionInventory": "appliedWithLimitations",
+          "restaurants": "applied",
+          "shops": "notFound",
+          "images": "notFound"
+        },
+        "rideClassification": {
+          "notApplicable": 8
+        },
+        "imagesImported": 0,
+        "reviewRequired": [
+          "Generic play equipment lacks stable individual identities",
+          "Commercial party packages are not persistent entities",
+          "Game Over is a separate co-located operator",
+          "Tarzan & Jane BV needs a complete organization record"
+        ]
+      }
+    },
+    {
+      "identityState": "repository-only",
+      "parkId": "q489313",
+      "name": "Walibi Belgium",
+      "status": "operating",
+      "draft": false,
+      "parkFile": "src/content/parks/walibi-belgium.json",
+      "repositoryAttractionCount": 51,
+      "repositoryAttractionFiles": [
+        "src/content/attractions/4d-film-walibi-belgium.json",
+        "src/content/attractions/4x4-adventure-walibi-belgium.json",
+        "src/content/attractions/bubble-swirl-walibi-belgium.json",
+        "src/content/attractions/buzzsaw-walibi-belgium.json",
+        "src/content/attractions/calamity-mine-walibi-belgium.json",
+        "src/content/attractions/challenge-of-tutankhamon-walibi-belgium.json",
+        "src/content/attractions/cobra-walibi-belgium.json",
+        "src/content/attractions/dalton-terror-walibi-belgium.json",
+        "src/content/attractions/flash-back-walibi-belgium.json",
+        "src/content/attractions/fun-pilot-q65560494.json",
+        "src/content/attractions/fun-recorder-walibi-belgium.json",
+        "src/content/attractions/gold-river-adventure-q95422876.json",
+        "src/content/attractions/graffiti-shuttle-walibi-belgium.json",
+        "src/content/attractions/grand-carrousel-walibi-belgium.json",
+        "src/content/attractions/guitar-riff-walibi-belgium.json",
+        "src/content/attractions/inferno-q17600543.json",
+        "src/content/attractions/kids-airlines-walibi-belgium.json",
+        "src/content/attractions/kondaa-q104119107.json",
+        "src/content/attractions/kondaala-q124477998.json",
+        "src/content/attractions/le-grand-8-walibi-belgium.json",
+        "src/content/attractions/little-swing-walibi-belgium.json",
+        "src/content/attractions/loup-garou-walibi-belgium.json",
+        "src/content/attractions/mecalodon.json",
+        "src/content/attractions/melody-road-walibi-belgium.json",
+        "src/content/attractions/mini-tour-walibi-belgium.json",
+        "src/content/attractions/music-xpress-walibi-belgium.json",
+        "src/content/attractions/palais-dali-baba-walibi-belgium.json",
+        "src/content/attractions/poneys-walibi-belgium.json",
+        "src/content/attractions/popcorn-revenge-walibi-belgium.json",
+        "src/content/attractions/pulsar-walibi-belgium.json",
+        "src/content/attractions/q18285989-q18285989.json",
+        "src/content/attractions/q2211123-q2211123.json",
+        "src/content/attractions/q91611466-q91611466.json",
+        "src/content/attractions/q95422897-q95422897.json",
+        "src/content/attractions/q96291323-q96291323.json",
+        "src/content/attractions/radja-river-walibi-belgium.json",
+        "src/content/attractions/rio-grande-walibi-belgium.json",
+        "src/content/attractions/silverton-walibi-belgium.json",
+        "src/content/attractions/spinning-taxi-walibi-belgium.json",
+        "src/content/attractions/stormy-walibi-belgium.json",
+        "src/content/attractions/tapis-volant-walibi-belgium.json",
+        "src/content/attractions/tchou-tchou-express-walibi-belgium.json",
+        "src/content/attractions/tiki-trail-walibi-belgium.json",
+        "src/content/attractions/tiki-waka-walibi-belgium.json",
+        "src/content/attractions/tornado-walibi-belgium-q2482449.json",
+        "src/content/attractions/tous-en-boite-walibi-belgium.json",
+        "src/content/attractions/tree-house-walibi-belgium.json",
+        "src/content/attractions/turbine-walibi-belgium.json",
+        "src/content/attractions/vampire-walibi-belgium.json",
+        "src/content/attractions/vertigo-walibi-belgium.json",
+        "src/content/attractions/wave-swinger-walibi-belgium.json"
+      ],
+      "auditState": "worker-fragment-present",
+      "website": "https://www.walibi.be/en",
+      "geo": {
+        "lat": 50.6988062,
+        "lng": 4.5899191
+      },
+      "workerFragment": {
+        "parkId": "q489313",
+        "name": "Walibi Belgium",
+        "auditState": "appliedWithReviewItems",
+        "inventoryBaseline": {
+          "officialCurrentAttractions": 41,
+          "accountedForRepositoryCurrentAttractions": 41,
+          "repositoryHistoricalAttractions": 10,
+          "unmatchedOfficialCurrentAttractions": 0,
+          "repositoryOnlyUnresolvedAttractions": 0,
+          "sources": [
+            "https://www.walibi.be/en/explore-the-park/attractions",
+            "https://www.walibi.be/content/dam/wbe/divers/Guide-PBS-2026-FR_Site.pdf",
+            "https://www.walibi.be/fr/a-propos-Walibi/notre-histoire"
+          ]
+        },
+        "estateEntities": {
+          "restaurantsCreated": 23,
+          "shopsCreated": 10
+        },
+        "parkLanes": {
+          "identityAndNames": "alreadyComplete",
+          "status": "alreadyComplete",
+          "address": "alreadyComplete",
+          "administrativeRegionAndHierarchy": "applied",
+          "coordinatesAndTimezone": "alreadyComplete",
+          "officialLinks": "alreadyComplete",
+          "history": "alreadyComplete",
+          "operator": "alreadyComplete",
+          "directOwner": "alreadyComplete",
+          "ultimateOwner": "alreadyComplete",
+          "historicalOperatorsAndOwners": "alreadyComplete",
+          "area": "notFound",
+          "annualAttendance": "notFound",
+          "destinationAndDistrictRelationships": "alreadyComplete",
+          "attractionInventory": "alreadyComplete",
+          "namedLands": "reviewRequired",
+          "restaurants": "applied",
+          "shops": "applied",
+          "images": "applied"
+        },
+        "rideClassification": {
+          "existingMappedCandidatesForSharedAudit": 28,
+          "unresolved": 20,
+          "notApplicableCandidates": 3,
+          "conflicting": 0
+        },
+        "imagesImported": 1,
+        "reviewRequired": [
+          "Shared manufacturer/model audit, including Dalton Terror and Flash-Back",
+          "Manufacturer evidence for Loup-Garou and its announced RMC conversion",
+          "Undated last-season status for Loup-Garou and Little Swing",
+          "Named park worlds cannot be represented as districts because districts require destinationId",
+          "Official worlds counters conflict with itemized restaurant/shop directories"
+        ]
+      }
+    }
+  ],
+  "sourceOnlyCandidates": [
+    {
+      "name": "Plopsaland Ardennes",
+      "wikidataId": "Q2197655",
+      "initialDisposition": "confirmedRepositoryMatchMissingBelgiumAddress",
+      "repositoryParkId": "q2197655",
+      "identityState": "confirmedRepositoryMatch",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Bellewaerde Aquapark",
+      "wikidataId": "Q55116138",
+      "initialDisposition": "source-only",
+      "identityState": "confirmedRepositoryMatch",
+      "repositoryParkId": "q55116138",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Luna Park",
+      "wikidataId": "Q138644004",
+      "initialDisposition": "outOfScopeMobileFair",
+      "identityState": "outOfScopeMobileFair",
+      "repositoryParkId": null,
+      "auditState": "unassigned"
+    },
+    {
+      "name": "Mini-Europe",
+      "initialDisposition": "identityConflictExistingAttractionVsPark",
+      "identityState": "identityConflictExistingAttractionVsPark",
+      "repositoryParkId": null,
+      "auditState": "unassigned"
+    },
+    {
+      "name": "Queen Fabiola Amusement Park",
+      "initialDisposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "parc-attractif-reine-fabiola-q3363779",
+      "identityState": "confirmedRepositoryMatch",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Familiepark De Sierk",
+      "initialDisposition": "source-only",
+      "identityState": "confirmedRepositoryMatch",
+      "repositoryParkId": "familiepark-de-sierk",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Jungle City",
+      "initialDisposition": "source-only",
+      "identityState": "confirmedRepositoryMatch",
+      "repositoryParkId": "jungle-city",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Imagipark",
+      "initialDisposition": "source-only",
+      "identityState": "confirmedRepositoryMatch",
+      "repositoryParkId": "imagipark",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Clown Kea City",
+      "initialDisposition": "source-only",
+      "identityState": "confirmedRepositoryMatch",
+      "repositoryParkId": "clown-kea-city",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Robotland",
+      "initialDisposition": "reviewRequiredIncompleteOfficialInventory",
+      "identityState": "reviewRequiredIncompleteOfficialInventory",
+      "repositoryParkId": null,
+      "auditState": "unassigned"
+    },
+    {
+      "name": "Euro Space Center",
+      "initialDisposition": "scopeReviewRequired",
+      "identityState": "confirmedRepositoryMatch",
+      "repositoryParkId": "q2199429",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Le Labyrinthe de Durbuy",
+      "initialDisposition": "scopeReviewRequired",
+      "identityState": "confirmedRepositoryMatch",
+      "repositoryParkId": "q2339714",
+      "auditState": "worker-fragment-present"
+    },
+    {
+      "name": "Domaine provincial de Chevetogne",
+      "initialDisposition": "scopeReviewRequired",
+      "identityState": "scopeReviewRequired",
+      "repositoryParkId": null,
+      "auditState": "unassigned"
+    },
+    {
+      "name": "Domaine de Palogne",
+      "initialDisposition": "scopeReviewRequired",
+      "identityState": "scopeReviewRequired",
+      "repositoryParkId": null,
+      "auditState": "unassigned"
+    },
+    {
+      "name": "Malagne – Archéoparc de Rochefort",
+      "initialDisposition": "scopeReviewRequired",
+      "identityState": "scopeReviewRequired",
+      "repositoryParkId": null,
+      "auditState": "unassigned"
+    },
+    {
+      "name": "L'Archéosite d'Aubechies",
+      "initialDisposition": "scopeReviewRequired",
+      "identityState": "scopeReviewRequired",
+      "repositoryParkId": null,
+      "auditState": "unassigned"
+    }
+  ],
+  "osmDiscovery": {
+    "source": {
+      "name": "OpenStreetMap Overpass: tourism=theme_park and leisure=water_park in Belgium",
+      "url": "https://overpass-api.de/api/interpreter",
+      "reuse": "ODbL with attribution; pre-approved by the OADB research workflow",
+      "query": "[out:json][timeout:180];\narea[\"ISO3166-1\"=\"BE\"][admin_level=2]->.belgium;\n(\n  nwr[\"tourism\"=\"theme_park\"](area.belgium);\n  nwr[\"leisure\"=\"water_park\"](area.belgium);\n);\nout center tags;"
+    },
+    "candidates": [
+      {
+        "osmId": "node:7717880866",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.0820131,
+        "lng": 5.3996676,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:100575129",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.1328221,
+        "lng": 5.7267463,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:111795785",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.2301172,
+        "lng": 2.9648765,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:158414655",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.7613498,
+        "lng": 3.3062989,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:302159195",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.6107178,
+        "lng": 5.7345684,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:320560827",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.018481,
+        "lng": 3.2082166,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:335669110",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.16017,
+        "lng": 5.3147747,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:435559174",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.5821833,
+        "lng": 5.1209643,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:505619198",
+        "name": null,
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.1745499,
+        "lng": 4.1969004,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "repositoryParkId": null,
+        "curatedCandidateName": null,
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:1313513488",
+        "name": "'t Wilgenhof",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.2253582,
+        "lng": 5.5562946,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "relation:9900443",
+        "name": "Adventure Valley Durbuy",
+        "classification": "theme_park",
+        "website": "https://www.adventure-valley.be/",
+        "wikidataId": "Q66313722",
+        "lat": 50.3429963,
+        "lng": 5.4457657,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q66313722",
+        "websiteMatchParkIds": ["q66313722"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q66313722",
+            "distanceKm": 0.6818551471017642
+          }
+        ]
+      },
+      {
+        "osmId": "way:430230234",
+        "name": "Ancienne Abbaye de Soleilmont",
+        "classification": "theme_park",
+        "website": "https://www.soleilmont.net",
+        "wikidataId": null,
+        "lat": 50.4379021,
+        "lng": 4.5013262,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "node:12645942562",
+        "name": "Aqua Mundo",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.1265779,
+        "lng": 5.5057281,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:222387705",
+        "name": "Aqua Mundo",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.2931377,
+        "lng": 5.9124885,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:1455185448",
+        "name": "Aqua Mundo",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.2576026,
+        "lng": 5.3205636,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:183348479",
+        "name": "Aquadroom",
+        "classification": "water_park",
+        "website": "https://aquadroom.be/",
+        "wikidataId": null,
+        "lat": 51.1017526,
+        "lng": 5.7886669,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:161910830",
+        "name": "Aquafun Subtropisch Zwembad",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.1318983,
+        "lng": 2.7143257,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "relation:13620682",
+        "name": "Aquafun Sunparks Kempense Meren",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.2166304,
+        "lng": 5.1873091,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:292792703",
+        "name": "Aqualibi",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": "Q2170137",
+        "lat": 50.7009824,
+        "lng": 4.5936974,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q2170137",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q2170137",
+            "distanceKm": 0.34422106819626014
+          },
+          {
+            "parkId": "q489313",
+            "distanceKm": 0.35967414905107786
+          }
+        ]
+      },
+      {
+        "osmId": "way:1455212031",
+        "name": "Aquamundo",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.2829813,
+        "lng": 3.0636349,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "node:1446389574",
+        "name": "Arboretum",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.9585092,
+        "lng": 4.6339321,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:231692081",
+        "name": "Arizona",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.1011834,
+        "lng": 2.5836941,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:729114503",
+        "name": "Bellewaerde Aquapark",
+        "classification": "water_park",
+        "website": "https://aquapark.bellewaerde.be",
+        "wikidataId": null,
+        "lat": 50.8466088,
+        "lng": 2.9480186,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q55116138",
+        "curatedCandidateName": "Bellewaerde Aquapark",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q55116138",
+            "distanceKm": 0.0034854504199555328
+          },
+          {
+            "parkId": "q1832013",
+            "distanceKm": 0.2765879390858105
+          }
+        ]
+      },
+      {
+        "osmId": "way:173819493",
+        "name": "Bellewaerde Park",
+        "classification": "theme_park",
+        "website": "https://www.bellewaerde.be/",
+        "wikidataId": "Q1832013",
+        "lat": 50.8489602,
+        "lng": 2.9518413,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q1832013",
+        "websiteMatchParkIds": ["q55116138", "q1832013"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q1832013",
+            "distanceKm": 0.3117125340844734
+          },
+          {
+            "parkId": "q55116138",
+            "distanceKm": 0.37196837415605083
+          }
+        ]
+      },
+      {
+        "osmId": "way:28059049",
+        "name": "Bobbejaanland",
+        "classification": "theme_park",
+        "website": "https://www.bobbejaanland.be/",
+        "wikidataId": "Q888402",
+        "lat": 51.2011556,
+        "lng": 4.9082913,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q888402",
+        "websiteMatchParkIds": ["q888402"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q888402",
+            "distanceKm": 0.0004975710852217664
+          }
+        ]
+      },
+      {
+        "osmId": "way:174179536",
+        "name": "Bobo's Aquasplash",
+        "classification": "attraction",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.182455,
+        "lng": 3.2140508,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q2677140",
+            "distanceKm": 0.058989949026661874
+          }
+        ]
+      },
+      {
+        "osmId": "way:314505987",
+        "name": "Boudewijn Seapark",
+        "classification": "theme_park",
+        "website": "https://boudewijnseapark.be/",
+        "wikidataId": "Q2677140",
+        "lat": 51.1820481,
+        "lng": 3.2148338,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q2677140",
+        "websiteMatchParkIds": ["q2677140"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q2677140",
+            "distanceKm": 0.02697307361709145
+          }
+        ]
+      },
+      {
+        "osmId": "node:13462832101",
+        "name": "Center Parcs Ardenne",
+        "classification": "theme_park",
+        "website": "https://www.centerparcs.com",
+        "wikidataId": null,
+        "lat": 50.2934028,
+        "lng": 5.9131727,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "node:1291413983",
+        "name": "Clown Kea City",
+        "classification": "theme_park",
+        "website": "https://www.clownkea.be",
+        "wikidataId": null,
+        "lat": 50.7049906,
+        "lng": 4.2101841,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "clown-kea-city",
+        "curatedCandidateName": "Clown Kea City",
+        "websiteMatchParkIds": ["clown-kea-city"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "clown-kea-city",
+            "distanceKm": 0
+          }
+        ]
+      },
+      {
+        "osmId": "node:997104165",
+        "name": "De Ster",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.1721735,
+        "lng": 4.1919701,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:171997737",
+        "name": "Domaine de Palogne",
+        "classification": "theme_park",
+        "website": "https://www.palogne.be",
+        "wikidataId": null,
+        "lat": 50.397692,
+        "lng": 5.5311484,
+        "identityState": "confirmedCandidateMatch",
+        "auditState": "unassigned",
+        "curatedCandidateName": "Domaine de Palogne",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:896547386",
+        "name": "Domaine provincial de Chevetogne",
+        "classification": "theme_park",
+        "website": "https://domainedechevetogne.be",
+        "wikidataId": "Q3034631",
+        "lat": 50.2290354,
+        "lng": 5.1462193,
+        "identityState": "confirmedCandidateMatch",
+        "auditState": "unassigned",
+        "curatedCandidateName": "Domaine provincial de Chevetogne",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:694127343",
+        "name": "Domaine provincial du Fourneau Saint-Michel",
+        "classification": "theme_park",
+        "website": "https://www.fourneausaintmichel.be/",
+        "wikidataId": null,
+        "lat": 50.0924701,
+        "lng": 5.334018,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:712226045",
+        "name": "Euro Space Center",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.0077871,
+        "lng": 5.2210043,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q2199429",
+        "curatedCandidateName": "Euro Space Center",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q2199429",
+            "distanceKm": 0
+          }
+        ]
+      },
+      {
+        "osmId": "way:1085615632",
+        "name": "Familiepark De Sierk",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.2546962,
+        "lng": 3.008322,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "familiepark-de-sierk",
+        "curatedCandidateName": "Familiepark De Sierk",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "familiepark-de-sierk",
+            "distanceKm": 0.0023853878762974453
+          }
+        ]
+      },
+      {
+        "osmId": "way:240935161",
+        "name": "Familiepark Harry Malter",
+        "classification": "theme_park",
+        "website": "https://www.harrymalter.be/",
+        "wikidataId": "Q2959739",
+        "lat": 51.0165685,
+        "lng": 3.8193109,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q2959739",
+        "websiteMatchParkIds": ["q2959739"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q2959739",
+            "distanceKm": 0.08674807217489128
+          }
+        ]
+      },
+      {
+        "osmId": "node:9626445307",
+        "name": "foudoo",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.8269504,
+        "lng": 3.1777813,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:1115225961",
+        "name": "Goolderheide",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.1738888,
+        "lng": 5.5377778,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:951283500",
+        "name": "Heidestrand",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.9882529,
+        "lng": 5.3154196,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "node:2295085816",
+        "name": "Het Karrewiel",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.1880077,
+        "lng": 4.7576223,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:895697472",
+        "name": "Imagipark",
+        "classification": "theme_park",
+        "website": "https://www.imagipark.be",
+        "wikidataId": null,
+        "lat": 50.4689791,
+        "lng": 3.9353731,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "imagipark",
+        "curatedCandidateName": "Imagipark",
+        "websiteMatchParkIds": ["imagipark"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "imagipark",
+            "distanceKm": 0.04982430507854903
+          }
+        ]
+      },
+      {
+        "osmId": "node:6489056277",
+        "name": "Jump Factory",
+        "classification": "theme_park",
+        "website": "https://thejumpfactory.be/",
+        "wikidataId": null,
+        "lat": 51.0011746,
+        "lng": 4.14132,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:913472516",
+        "name": "Jungle City",
+        "classification": "theme_park",
+        "website": "https://www.jungle-city.be/",
+        "wikidataId": null,
+        "lat": 50.6203943,
+        "lng": 3.3814819,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "jungle-city",
+        "curatedCandidateName": "Jungle City",
+        "websiteMatchParkIds": ["jungle-city"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "jungle-city",
+            "distanceKm": 0.0035981140464909707
+          }
+        ]
+      },
+      {
+        "osmId": "way:221136296",
+        "name": "Kikmolen waterparadijs",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.9539301,
+        "lng": 5.6597066,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:264828634",
+        "name": "Kinderrijck binnenspeeltuin",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.8597037,
+        "lng": 5.5096723,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "kinderrijck-binnenspeeltuin",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "kinderrijck-binnenspeeltuin",
+            "distanceKm": 0.011877632241692216
+          }
+        ]
+      },
+      {
+        "osmId": "relation:1540875",
+        "name": "L'Archéosite d'Aubechies",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.5759678,
+        "lng": 3.6756612,
+        "identityState": "confirmedCandidateMatch",
+        "auditState": "unassigned",
+        "curatedCandidateName": "L'Archéosite d'Aubechies",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:974815765",
+        "name": "La Cabriole",
+        "classification": "theme_park",
+        "website": "https://lacabriole.be",
+        "wikidataId": null,
+        "lat": 50.5824589,
+        "lng": 5.0111923,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "node:9606371877",
+        "name": "La Ferme Médiévale du Chêne",
+        "classification": "theme_park",
+        "website": "http://www.fermeduchene.be/",
+        "wikidataId": null,
+        "lat": 50.3066414,
+        "lng": 4.2729129,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:601140024",
+        "name": "Lago Abdijkaai",
+        "classification": "water_park",
+        "website": "https://www.lago.be/kortrijk-abdijkaai",
+        "wikidataId": null,
+        "lat": 50.8345116,
+        "lng": 3.2733567,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:667954583",
+        "name": "LAGO Eupen Wetzlarbad",
+        "classification": "water_park",
+        "website": "https://www.lago.be/eupen",
+        "wikidataId": null,
+        "lat": 50.6136804,
+        "lng": 6.0463866,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:948144807",
+        "name": "Le Labyrinthe de Durbuy",
+        "classification": "theme_park",
+        "website": "https://www.lelabyrinthe.be",
+        "wikidataId": null,
+        "lat": 50.3400016,
+        "lng": 5.4647046,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q2339714",
+        "curatedCandidateName": "Le Labyrinthe de Durbuy",
+        "websiteMatchParkIds": ["q2339714"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q2339714",
+            "distanceKm": 0.0004225111861748759
+          },
+          {
+            "parkId": "q66313722",
+            "distanceKm": 0.7080709095049755
+          }
+        ]
+      },
+      {
+        "osmId": "way:1280554081",
+        "name": "Les Thermes de Spa",
+        "classification": "water_park",
+        "website": "https://www.thermesdespa.com/",
+        "wikidataId": null,
+        "lat": 50.4946312,
+        "lng": 5.8638159,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:1157691579",
+        "name": "Malagne – Archéoparc de Rochefort",
+        "classification": "theme_park",
+        "website": "https://www.malagne.be/",
+        "wikidataId": null,
+        "lat": 50.1622357,
+        "lng": 5.2413999,
+        "identityState": "confirmedCandidateMatch",
+        "auditState": "unassigned",
+        "curatedCandidateName": "Malagne – Archéoparc de Rochefort",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:225026539",
+        "name": "Maupertuus",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.8564628,
+        "lng": 5.3237075,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:164964995",
+        "name": "Mega Speelstad",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": "Q3304238",
+        "lat": 51.2613202,
+        "lng": 4.7944565,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q3304238",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q3304238",
+            "distanceKm": 0.09634297776330636
+          }
+        ]
+      },
+      {
+        "osmId": "way:208501459",
+        "name": "Mini-Europe",
+        "classification": "theme_park",
+        "website": "https://www.minieurope.be/",
+        "wikidataId": "Q1067006",
+        "lat": 50.8941527,
+        "lng": 4.3386684,
+        "identityState": "confirmedCandidateMatch",
+        "auditState": "unassigned",
+        "curatedCandidateName": "Mini-Europe",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q994229",
+            "distanceKm": 0.08947539622422411
+          },
+          {
+            "parkId": "q102215665",
+            "distanceKm": 0.09108063363205193
+          },
+          {
+            "parkId": "q2004257",
+            "distanceKm": 0.1253627671016095
+          }
+        ]
+      },
+      {
+        "osmId": "way:123794112",
+        "name": "Mont Mosan",
+        "classification": "theme_park",
+        "website": "https://www.montmosan.be",
+        "wikidataId": "Q3321963",
+        "lat": 50.5136579,
+        "lng": 5.2527663,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q3321963",
+        "websiteMatchParkIds": ["q3321963"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q3321963",
+            "distanceKm": 0.05786558418097113
+          }
+        ]
+      },
+      {
+        "osmId": "way:134128224",
+        "name": "Observatoire Centre Ardenne",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 49.8151384,
+        "lng": 5.398895,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "node:6577000460",
+        "name": "Olmenhof",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.9358631,
+        "lng": 5.1672589,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:360337119",
+        "name": "Openluchtzwembad",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.7858735,
+        "lng": 5.4505091,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:380655764",
+        "name": "Openluchtzwembad Terlaemen",
+        "classification": "water_park",
+        "website": "https://www.heusden-zolder.be/zwembad-terlaemen",
+        "wikidataId": null,
+        "lat": 50.9964762,
+        "lng": 5.2566625,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:224176151",
+        "name": "Openluchtzwembad Wilhelm Tell",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.0279477,
+        "lng": 5.5993974,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:43653497",
+        "name": "Plopsa Indoor Hasselt",
+        "classification": "theme_park",
+        "website": "https://www.plopsa.be/plopsa-indoor-hasselt/",
+        "wikidataId": null,
+        "lat": 50.9327191,
+        "lng": 5.3623241,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q971808",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q971808",
+            "distanceKm": 0.013516387653168743
+          }
+        ]
+      },
+      {
+        "osmId": "way:1366078606",
+        "name": "Plopsaland Ardennes",
+        "classification": "theme_park",
+        "website": "https://www.plopsa.com/fr/plopsaland-ardennes",
+        "wikidataId": null,
+        "lat": 50.3950363,
+        "lng": 5.8730187,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q2197655",
+        "curatedCandidateName": "Plopsaland Ardennes",
+        "websiteMatchParkIds": [
+          "q971808",
+          "q56849085",
+          "q2197655",
+          "q1414854",
+          "q17636865",
+          "q97012316"
+        ],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q2197655",
+            "distanceKm": 0.008485295619191873
+          }
+        ]
+      },
+      {
+        "osmId": "way:71333941",
+        "name": "Plopsaland Belgium",
+        "classification": "theme_park",
+        "website": null,
+        "wikidataId": "Q1414854",
+        "lat": 51.081381,
+        "lng": 2.5985799,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q1414854",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q3305037",
+            "distanceKm": 0.004735323149166908
+          },
+          {
+            "parkId": "q1414854",
+            "distanceKm": 0.004735323149166908
+          },
+          {
+            "parkId": "q17636865",
+            "distanceKm": 0.21512591227650502
+          }
+        ]
+      },
+      {
+        "osmId": "way:406998109",
+        "name": "Plopsaqua De Panne",
+        "classification": "water_park",
+        "website": "https://www.plopsaqua.be",
+        "wikidataId": "Q17636865",
+        "lat": 51.0819449,
+        "lng": 2.6012815,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q17636865",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q17636865",
+            "distanceKm": 0.029031663652908588
+          },
+          {
+            "parkId": "q3305037",
+            "distanceKm": 0.20203711586397854
+          },
+          {
+            "parkId": "q1414854",
+            "distanceKm": 0.20203711586397854
+          }
+        ]
+      },
+      {
+        "osmId": "way:884125602",
+        "name": "Plopsaqua Hannut-Landen",
+        "classification": "water_park",
+        "website": "https://www.plopsaquahannutlanden.be",
+        "wikidataId": null,
+        "lat": 50.7069776,
+        "lng": 5.0803019,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q97012316",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q97012316",
+            "distanceKm": 0.018677234547528985
+          }
+        ]
+      },
+      {
+        "osmId": "way:952747864",
+        "name": "Robotland",
+        "classification": "theme_park",
+        "website": "https://robotland.tv/",
+        "wikidataId": null,
+        "lat": 51.4644802,
+        "lng": 4.4490045,
+        "identityState": "confirmedCandidateMatch",
+        "auditState": "unassigned",
+        "curatedCandidateName": "Robotland",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:1314038634",
+        "name": "Spray park",
+        "classification": "water_park",
+        "website": "https://www.boisdesreves.be/activites/spray-park/",
+        "wikidataId": null,
+        "lat": 50.6586712,
+        "lng": 4.5809922,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:199749744",
+        "name": "Subtropisch Zwembad Hengelhoef",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 51.0142379,
+        "lng": 5.4688644,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:511328727",
+        "name": "Tarzan & Jane",
+        "classification": "theme_park",
+        "website": "https://tarzanenjane.be/",
+        "wikidataId": null,
+        "lat": 51.0236336,
+        "lng": 5.3496093,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "tarzan-jane",
+        "websiteMatchParkIds": ["tarzan-jane"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "tarzan-jane",
+            "distanceKm": 0.00040328460701856997
+          }
+        ]
+      },
+      {
+        "osmId": "way:674789026",
+        "name": "Virtual Park",
+        "classification": "theme_park",
+        "website": "https://www.virtualpark.eu/",
+        "wikidataId": null,
+        "lat": 50.7485413,
+        "lng": 3.2368983,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "node:11233199631",
+        "name": "WakePark Gent",
+        "classification": "water_park",
+        "website": "https://www.wakepark.gent/",
+        "wikidataId": null,
+        "lat": 51.0455359,
+        "lng": 3.8072975,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:292839139",
+        "name": "Walibi Belgium",
+        "classification": "theme_park",
+        "website": "https://www.walibi.be/",
+        "wikidataId": "Q489313",
+        "lat": 50.6988474,
+        "lng": 4.5900381,
+        "identityState": "confirmedExactNameMatch",
+        "auditState": "unassigned",
+        "repositoryParkId": "q489313",
+        "websiteMatchParkIds": ["q2170137", "q489313"],
+        "nearbyRepositoryParks": [
+          {
+            "parkId": "q489313",
+            "distanceKm": 0.009551580410543799
+          },
+          {
+            "parkId": "q2170137",
+            "distanceKm": 0.04492858045699307
+          }
+        ]
+      },
+      {
+        "osmId": "way:451763556",
+        "name": "Zwem.com",
+        "classification": "water_park",
+        "website": "https://www.sportoase.be/nl/oudenaarde",
+        "wikidataId": null,
+        "lat": 50.8502031,
+        "lng": 3.6157913,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:237782598",
+        "name": "Zwembad 't Soete Dal",
+        "classification": "water_park",
+        "website": "https://www.zwembadtsoetedal.com/",
+        "wikidataId": null,
+        "lat": 50.926709,
+        "lng": 5.5554218,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      },
+      {
+        "osmId": "way:1290732436",
+        "name": "Zwembad Jocomo",
+        "classification": "water_park",
+        "website": null,
+        "wikidataId": null,
+        "lat": 50.9064288,
+        "lng": 5.6320334,
+        "identityState": "unresolvedDiscoveryCandidate",
+        "auditState": "unassigned",
+        "websiteMatchParkIds": [],
+        "nearbyRepositoryParks": []
+      }
+    ]
+  }
+}

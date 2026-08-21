@@ -3,14 +3,80 @@
   "slug": "meli-park",
   "wikidataId": "Q3305037",
   "name": "Meli Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "De Panne",
+    "streetAddress": "De Pannelaan 68",
+    "postalCode": "8660",
+    "locality": "Adinkerke",
     "countryCode": "BE"
   },
   "administrativeRegionLevel1": {
     "name": "Flemish Region",
     "wikidataId": "Q9337"
   },
-  "draft": true
+  "draft": false,
+  "geo": {
+    "lat": 51.0814023,
+    "lng": 2.5985212
+  },
+  "timezone": "Europe/Brussels",
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Flemish Region" },
+    { "adminLevel": 6, "name": "West Flanders" },
+    { "adminLevel": 7, "name": "Veurne" },
+    { "adminLevel": 8, "name": "De Panne" },
+    { "adminLevel": 9, "name": "Adinkerke" }
+  ],
+  "tags": ["former animal theme park"],
+  "history": [
+    {
+      "date": "1935-04-21",
+      "kind": "publicOpening",
+      "description": "Opened as the bee-themed Palais des abeilles in Adinkerke."
+    },
+    {
+      "date": "1952",
+      "kind": "renameOrRebrand",
+      "previousName": "Meli",
+      "newName": "Meli Park",
+      "description": "The leisure-park identity was introduced after the 1952 reconstruction and expansion."
+    },
+    {
+      "date": "1999-10-03",
+      "kind": "closure",
+      "description": "The Meli Park identity closed after its sale to Studio 100 and the Vlaamse Media Maatschappij; the site was transformed and reopened as Plopsaland in 2000."
+    }
+  ],
+  "sources": [
+    {
+      "name": "De Panne — Jo & Rosalie local-history booklet",
+      "url": "https://www.depanne.be/sites/default/files/2024-02/Jo-Rosalie-NL-web.pdf",
+      "description": "Municipal publication identifies the bee-themed Meli Park as created in 1935 by beekeeper Alberic-Joseph Florizoone and transformed into present-day Plopsaland after 64 years."
+    },
+    {
+      "name": "Meli Park environmental-impact report",
+      "url": "https://www.milieuinfo.be/dms/d/d/workspace/SpacesStore/083a947f-8796-44aa-8047-6fc75e9cfdcb/Definitief%20MER%20PR2202%20hoofdrapport.pdf",
+      "description": "Official environmental report records the park's 1999 sale to Studio 100/VTM and its reopening as Plopsaland in April 2000."
+    },
+    {
+      "name": "Meli — 100 years of tradition",
+      "url": "https://meli.be/nl/meli-honing/100-jaar-traditie/",
+      "description": "Official company history records the 1935 Bee Palace in Adinkerke and Meli Park's later bird park, deer meadow, flamingo pond and named attractions."
+    },
+    {
+      "name": "Plopsa News — Meli Park Revival Weekends",
+      "url": "https://plopsanews.com/fr/communiques-de-presse/video-plopsaland-la-panne-redevient-meli-park-pour-4-jours",
+      "description": "Official Plopsa history states that Meli Park was sold in 1999 and transformed into Plopsaland La Panne in 2000."
+    },
+    {
+      "name": "PlopsaFansite — Meli Park history",
+      "url": "https://plopsafansite.be/DePanne/MeliPark/Geschiedenis.htm",
+      "description": "Specialist archival history provides the 1935 opening, 1952 Meli Park name, historical inventory and final Meli operating day."
+    },
+    {
+      "name": "OpenStreetMap — Plopsaland parcel",
+      "url": "https://www.openstreetmap.org/way/71333941",
+      "description": "Independent geospatial record for the continuing park site at De Pannelaan 68 in Adinkerke."
+    }
+  ]
 }

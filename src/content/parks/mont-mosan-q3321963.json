@@ -5,6 +5,8 @@
   "name": "Mont Mosan",
   "status": "operating",
   "address": {
+    "streetAddress": "Plaine de la Sarte 22A",
+    "postalCode": "4500",
     "locality": "Huy",
     "countryCode": "BE"
   },
@@ -12,5 +14,46 @@
     "name": "Wallonia",
     "wikidataId": "Q231"
   },
-  "draft": true
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Wallonia" },
+    { "adminLevel": 6, "name": "Liège" },
+    { "adminLevel": 8, "name": "Huy" }
+  ],
+  "geo": { "lat": 50.513349, "lng": 5.2534249 },
+  "timezone": "Europe/Brussels",
+  "website": "https://montmosan.be/",
+  "sources": [
+    {
+      "name": "Mont Mosan — home",
+      "url": "https://montmosan.be/",
+      "description": "Official current park overview, address, and access inclusions."
+    },
+    {
+      "name": "Mont Mosan — attractions",
+      "url": "https://montmosan.be/attractions/",
+      "description": "Official current directory of named rides and activities."
+    },
+    {
+      "name": "OpenStreetMap — Mont Mosan",
+      "url": "https://www.openstreetmap.org/way/123794112",
+      "description": "Independent geographic reference for the mapped park feature and administrative context."
+    },
+    {
+      "name": "VisitHuy — Plaine de jeux Mont Mosan",
+      "url": "https://www.visithuy.be/tourisme/plaine-de-jeux-mont-mosan",
+      "description": "Independent local-tourism reference for the current park activities and address."
+    },
+    {
+      "name": "Wikidata — Mont Mosan",
+      "url": "https://www.wikidata.org/wiki/Q3321963",
+      "description": "CC0 entity data gives the park's inception year as 1986."
+    }
+  ],
+  "history": [
+    {
+      "date": "1986",
+      "kind": "publicOpening"
+    }
+  ],
+  "draft": false
 }

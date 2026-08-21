@@ -2,9 +2,11 @@
   "id": "q122459700",
   "slug": "sparkx",
   "wikidataId": "Q122459700",
-  "name": "Sparkx",
+  "name": "Sparkx Hasselt",
   "status": "operating",
   "address": {
+    "streetAddress": "Gouverneur Verwilghensingel 2D",
+    "postalCode": "3500",
     "locality": "Hasselt",
     "countryCode": "BE"
   },
@@ -12,5 +14,43 @@
     "name": "Flemish Region",
     "wikidataId": "Q9337"
   },
-  "draft": true
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Flanders" },
+    { "adminLevel": 6, "name": "Limburg" },
+    { "adminLevel": 8, "name": "Hasselt" }
+  ],
+  "geo": { "lat": 50.940075, "lng": 5.346165 },
+  "timezone": "Europe/Brussels",
+  "website": "https://hasselt.sparkx.com/",
+  "areaHectares": 0.35,
+  "sources": [
+    {
+      "name": "Sparkx Hasselt — park map",
+      "url": "https://hasselt.sparkx.com/het-park/parkplan/",
+      "description": "Official current map identifies the three-floor Hasselt park, 35 named sport experiences, and its food venues."
+    },
+    {
+      "name": "Sparkx Hasselt — accessibility and directions",
+      "url": "https://hasselt.sparkx.com/plan-je-bezoek/bereikbaarheid/",
+      "description": "Official current address and visitor-access information."
+    },
+    {
+      "name": "OpenStreetMap — Gouverneur Verwilghensingel 2D",
+      "url": "https://www.openstreetmap.org/way/723723188",
+      "description": "Independent geographic reference for the current address and coordinates."
+    },
+    {
+      "name": "VRT NWS — Sparkx opening in Hasselt",
+      "url": "https://www.vrt.be/vrtnws/nl/2023/05/10/sparkx-hasselt/",
+      "description": "Independent contemporary report of the Hasselt park's 17 May 2023 opening, area, and technology-supported activity concept."
+    }
+  ],
+  "history": [
+    {
+      "date": "2023-05-17",
+      "kind": "publicOpening",
+      "description": "Sparkx Hasselt opened to the public."
+    }
+  ],
+  "draft": false
 }

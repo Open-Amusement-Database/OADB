@@ -5,12 +5,35 @@
   "name": "Boudewijn Seapark",
   "status": "operating",
   "address": {
-    "locality": "Bruges",
+    "streetAddress": "Alfons De Baeckestraat 12",
+    "postalCode": "8200",
+    "locality": "Brugge (Sint-Michiels)",
     "countryCode": "BE"
   },
   "administrativeRegionLevel1": {
     "name": "Flemish Region",
     "wikidataId": "Q9337"
   },
-  "draft": true
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Flanders" },
+    { "adminLevel": 6, "name": "West Flanders" },
+    { "adminLevel": 8, "name": "Bruges" }
+  ],
+  "geo": { "lat": 51.1822903, "lng": 3.2148553 },
+  "timezone": "Europe/Brussels",
+  "website": "https://www.boudewijnseapark.be/en/",
+  "sources": [
+    {
+      "name": "Boudewijn Seapark — the park",
+      "url": "https://www.boudewijnseapark.be/en/the-park/",
+      "description": "Official park address and estate overview."
+    },
+    {
+      "name": "OpenStreetMap — Boudewijn Seapark",
+      "url": "https://www.openstreetmap.org/way/314505987",
+      "description": "Geographic location and administrative context."
+    }
+  ],
+  "history": [],
+  "draft": false
 }
