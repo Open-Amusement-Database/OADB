@@ -5,12 +5,52 @@
   "name": "Familiepark Harry Malter",
   "status": "operating",
   "address": {
-    "locality": "Destelbergen",
+    "streetAddress": "Bosheidestraat 15",
+    "postalCode": "9070",
+    "locality": "Destelbergen (Heusden)",
     "countryCode": "BE"
   },
   "administrativeRegionLevel1": {
     "name": "Flemish Region",
     "wikidataId": "Q9337"
   },
-  "draft": true
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Flanders" },
+    { "adminLevel": 6, "name": "East Flanders" },
+    { "adminLevel": 8, "name": "Destelbergen" }
+  ],
+  "geo": { "lat": 51.015794, "lng": 3.819162 },
+  "timezone": "Europe/Brussels",
+  "website": "https://www.harrymalter.be/",
+  "areaHectares": 3.5,
+  "sources": [
+    {
+      "name": "Familiepark Harry Malter — home",
+      "url": "https://www.harrymalter.be/",
+      "description": "Official current park overview, named attractions, area, and address."
+    },
+    {
+      "name": "Familiepark Harry Malter — history",
+      "url": "https://www.harrymalter.be/geschiedenis/",
+      "description": "Official history says the family park was founded in 1992."
+    },
+    {
+      "name": "OpenStreetMap — Bosheidestraat 15",
+      "url": "https://www.openstreetmap.org/way/314707661",
+      "description": "Independent geographic reference for the park address and coordinates."
+    },
+    {
+      "name": "Top10PretPark — Familiepark Harry Malter attractions",
+      "url": "https://www.top10pretpark.nl/park/familiepark-harry-malter/attracties",
+      "description": "Independent current inventory reference used for reconciliation."
+    }
+  ],
+  "history": [
+    {
+      "date": "1992",
+      "kind": "publicOpening",
+      "description": "Familiepark Harry Malter was founded near the animals' residence."
+    }
+  ],
+  "draft": false
 }

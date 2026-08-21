@@ -1,16 +1,53 @@
 {
   "id": "q2197655",
-  "slug": "plopsa-coo",
+  "slug": "plopsaland-ardennes",
   "wikidataId": "Q2197655",
-  "name": "Plopsa Coo",
+  "name": "Plopsaland Ardennes",
   "status": "operating",
   "address": {
-    "locality": "Stavelot",
+    "streetAddress": "Coo 4",
+    "postalCode": "4970",
+    "locality": "Coo-Stavelot",
     "countryCode": "BE"
   },
   "administrativeRegionLevel1": {
     "name": "Wallonia",
     "wikidataId": "Q231"
   },
-  "draft": true
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Wallonia" },
+    { "adminLevel": 6, "name": "Liège" },
+    { "adminLevel": 7, "name": "Verviers" },
+    { "adminLevel": 8, "name": "Stavelot" }
+  ],
+  "geo": { "lat": 50.3951064, "lng": 5.873066 },
+  "timezone": "Europe/Brussels",
+  "website": "https://www.plopsa.com/en/plopsaland-ardennes",
+  "operation": [{ "organizationId": "plopsa-nv" }],
+  "sources": [
+    {
+      "name": "Plopsa — company information",
+      "url": "https://www.plopsa.com/en/company-information",
+      "description": "Official address for Plopsaland Ardennes."
+    },
+    {
+      "name": "Plopsa — opening Mayaland",
+      "url": "https://www.plopsa.com/en/plopsaland-ardennes/news/opening-mayaland",
+      "description": "Official confirmation of the July 2025 Plopsaland Ardennes rebrand and Mayaland opening."
+    },
+    {
+      "name": "OpenStreetMap — Plopsaland Ardennes",
+      "url": "https://www.openstreetmap.org/way/1366078606",
+      "description": "Geographic location and administrative context."
+    }
+  ],
+  "history": [
+    {
+      "date": "2025-07-05",
+      "kind": "renameOrRebrand",
+      "previousName": "Plopsa Coo",
+      "newName": "Plopsaland Ardennes"
+    }
+  ],
+  "draft": false
 }

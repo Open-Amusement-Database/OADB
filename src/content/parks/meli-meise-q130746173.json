@@ -3,14 +3,57 @@
   "slug": "meli-meise",
   "wikidataId": "Q130746173",
   "name": "Meli Meise",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Grimbergen",
+    "streetAddress": "Boechoutlaan 246",
+    "postalCode": "1853",
+    "locality": "Strombeek-Bever",
     "countryCode": "BE"
   },
   "administrativeRegionLevel1": {
     "name": "Flemish Region",
     "wikidataId": "Q9337"
   },
-  "draft": true
+  "draft": false,
+  "geo": {
+    "lat": 50.9193792,
+    "lng": 4.3393416
+  },
+  "timezone": "Europe/Brussels",
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Flemish Region" },
+    { "adminLevel": 6, "name": "Flemish Brabant" },
+    { "adminLevel": 8, "name": "Grimbergen" },
+    { "adminLevel": 9, "name": "Strombeek-Bever" }
+  ],
+  "tags": ["former amusement park"],
+  "history": [
+    {
+      "date": "1946",
+      "kind": "publicOpening",
+      "description": "Opened at Strombeek-Bever, near the Meise and Wemmel borders, as the park commonly called Meli Meise."
+    },
+    {
+      "date": "1957",
+      "kind": "closure",
+      "description": "Closed following expropriation for construction of the A12 motorway toward Expo 58."
+    }
+  ],
+  "sources": [
+    {
+      "name": "VRT NWS — Meli Strombeek history",
+      "url": "https://www.vrt.be/vrtnws/nl/2022/08/25/meli-strombeek/",
+      "description": "Public-broadcaster historical investigation establishes the 1946–1957 Strombeek-Bever park, its Boechoutlaan 246 main building, its official Strombeek location despite the Meli Meise name, and its A12 expropriation."
+    },
+    {
+      "name": "Vlaanderen.be — RandKrant Meli Park history",
+      "url": "https://publicaties.vlaanderen.be/view-file/39957",
+      "description": "Flemish government publication corroborates the 1945 land acquisition near Dry-Pikkel, the 1946 second Meli Park opening, 1950s facilities and closure ahead of Expo 58/A12 works."
+    },
+    {
+      "name": "OpenStreetMap — Lavilla (ex Meli Park)",
+      "url": "https://www.openstreetmap.org/way/933964165",
+      "description": "Independent geospatial record for the surviving former Meli Park building at Boechoutlaan 246, Strombeek-Bever."
+    }
+  ]
 }

@@ -5,5 +5,48 @@
   "parkId": "q971808",
   "name": "Wickie Coaster",
   "status": "operating",
-  "draft": true
+  "rideModel": "unknown",
+  "manufacturerIds": ["zierer"],
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 20,
+    "notes": "One 20-seat train."
+  },
+  "trajectory": {
+    "guidance": ["track"],
+    "propulsion": ["frictionWheelDrive"],
+    "lengthM": 222,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 9,
+      "maxSpeedKmh": 39
+    }
+  },
+  "sources": [
+    {
+      "name": "Plopsa Indoor Hasselt — Wickie Coaster",
+      "url": "https://www.plopsa.com/nl/plopsa-indoor-hasselt/attracties/wickie-coaster",
+      "description": "Official attraction page."
+    },
+    {
+      "name": "Themeparkfreaks — Wickie Coaster",
+      "url": "https://themeparkfreaks.eu/uitgelicht-wickie-coaster-plopsa-indoor-hasselt/",
+      "description": "Specialist installation profile identifying Zierer as manufacturer, Force 2 as model, and the technical specifications."
+    }
+  ],
+  "history": [
+    {
+      "date": "2005",
+      "kind": "publicOpening",
+      "description": "Opened as De Piratenbaan."
+    },
+    {
+      "date": "2013",
+      "kind": "renameOrRebrand",
+      "previousName": "De Piratenbaan",
+      "newName": "Wickie Coaster",
+      "description": "Rethemed from Piet Piraat to Wickie de Viking."
+    }
+  ],
+  "draft": false
 }

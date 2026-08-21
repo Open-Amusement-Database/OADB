@@ -6,11 +6,106 @@
   "status": "operating",
   "address": {
     "locality": "Wavre",
-    "countryCode": "BE"
+    "countryCode": "BE",
+    "streetAddress": "Boulevard de l'Europe 100",
+    "postalCode": "1300"
   },
   "administrativeRegionLevel1": {
     "name": "Wallonia",
     "wikidataId": "Q231"
   },
-  "draft": true
+  "draft": false,
+  "destinationId": "2d8c8857-0bbe-479e-8b3b-6867a84afb7c",
+  "geo": {
+    "lat": 50.69861111,
+    "lng": 4.59055556
+  },
+  "timezone": "Europe/Brussels",
+  "website": "https://www.walibi.be/aqualibi/en",
+  "ownership": [
+    {
+      "organizationId": "belpark",
+      "notes": "Belpark is the current legal owner and operator of Aqualibi."
+    },
+    {
+      "organizationId": "compagnie-des-alpes",
+      "effectiveFrom": "2006",
+      "notes": "Compagnie des Alpes is Aqualibi's ultimate parent company through Belpark."
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "belpark",
+      "notes": "Belpark operates Aqualibi.",
+      "sources": [
+        {
+          "name": "Aqualibi privacy policy",
+          "url": "https://www.walibi.be/aqualibi/en/regulations/personal-data",
+          "description": "Identifies Belpark as the Compagnie des Alpes-affiliated operator of Aqualibi."
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Wallonie" },
+    { "adminLevel": 6, "name": "Brabant wallon" },
+    { "adminLevel": 7, "name": "Nivelles" },
+    { "adminLevel": 8, "name": "Wavre" },
+    { "adminLevel": 9, "name": "Limal" }
+  ],
+  "sources": [
+    {
+      "name": "Aqualibi — All attractions",
+      "url": "https://www.walibi.be/aqualibi/en/explore-the-park/attractions",
+      "description": "Official current directory listing Aqualibi's 15 named water attractions."
+    },
+    {
+      "name": "Aqualibi — Directions",
+      "url": "https://www.walibi.be/aqualibi/en/plan-your-visit/directions",
+      "description": "Official page confirming Boulevard de l'Europe 100, 1300 Wavre."
+    },
+    {
+      "name": "Aqualibi privacy policy",
+      "url": "https://www.walibi.be/aqualibi/en/regulations/personal-data",
+      "description": "Official page identifying Belpark as Aqualibi's operator and Compagnie des Alpes as its parent group."
+    },
+    {
+      "name": "Aqualibi social-media regulations",
+      "url": "https://www.walibi.be/aqualibi/en/regulations/social-media",
+      "description": "Official legal notice identifying Belpark as the owner and operator of Aqualibi."
+    },
+    {
+      "name": "Compagnie des Alpes — Aqualibi",
+      "url": "https://www.compagniedesalpes.com/les-marques/aqualibi",
+      "description": "Ultimate-owner profile confirming Aqualibi's Wavre address, 1987 creation, indoor-water-park status, and 2018–2023 redevelopment."
+    },
+    {
+      "name": "Walibi Belgium and Aqualibi — History",
+      "url": "https://www.walibi.be/fr/a-propos-Walibi/notre-histoire",
+      "description": "Official history documenting Aqualibi's 1987 opening, 2021 flooding, and 2023 four-slide expansion."
+    },
+    {
+      "name": "Wikidata — Aqualibi",
+      "url": "https://www.wikidata.org/wiki/Q2170137",
+      "description": "CC0 structured-data record supporting Aqualibi's coordinates and Wallonia location."
+    },
+    {
+      "name": "OpenStreetMap — Walibi Belgium site",
+      "url": "https://www.openstreetmap.org/way/292839139",
+      "description": "OpenStreetMap feature supporting the shared-site administrative hierarchy."
+    }
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "kind": "publicOpening",
+      "description": "Opened as Belgium's first covered water park."
+    },
+    {
+      "date": "2021-07-15",
+      "kind": "closure",
+      "temporary": true,
+      "description": "Closed after severe flooding affected Aqualibi and Walibi Belgium."
+    }
+  ]
 }

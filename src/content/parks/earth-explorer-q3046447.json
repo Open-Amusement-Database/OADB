@@ -3,8 +3,10 @@
   "slug": "earth-explorer",
   "wikidataId": "Q3046447",
   "name": "Earth Explorer",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Fortstraat 128b",
+    "postalCode": "8400",
     "locality": "Ostend",
     "countryCode": "BE"
   },
@@ -12,5 +14,58 @@
     "name": "Flemish Region",
     "wikidataId": "Q9337"
   },
-  "draft": true
+  "geo": {
+    "lat": 51.2378,
+    "lng": 2.938739
+  },
+  "timezone": "Europe/Brussels",
+  "administrativeHierarchy": [
+    { "adminLevel": 4, "name": "Vlaanderen" },
+    { "adminLevel": 6, "name": "West-Vlaanderen" },
+    { "adminLevel": 7, "name": "Oostende" },
+    { "adminLevel": 8, "name": "Oostende" }
+  ],
+  "imageIds": ["ca956672-3d54-4745-878e-b4021c1a48dc"],
+  "primaryImageId": "ca956672-3d54-4745-878e-b4021c1a48dc",
+  "tags": ["indoor science centre", "defunct theme park"],
+  "sources": [
+    {
+      "name": "City of Ostend — Earth Explorer Center",
+      "url": "https://www.oostende.be/2004",
+      "description": "Official city record identifying the 2004 opening of the Earth Explorer Center in Ostend."
+    },
+    {
+      "name": "Focus & WTV — Earth Explorer becomes Explorado",
+      "url": "https://focus-wtv.be/toerisme/earth-explorer-wordt-explorado",
+      "description": "Regional broadcaster report confirming that Earth Explorer closed for lack of profitability in September 2012 and that the later Explorado project was being built in the premises."
+    },
+    {
+      "name": "VLIZ — Koers naar Zee visitor guide",
+      "url": "https://www.vliz.be/imisdocs/publications/140328.pdf",
+      "description": "Historical visitor guide giving Fortstraat 128b, the five-simulator and 50-plus-interactive inventory summary, Earth Live, and generic facilities."
+    },
+    {
+      "name": "Jumpsquare Group — Hangtime Oostende acquisition",
+      "url": "https://www.jumpsquaregroup.com/nl/nieuws/acquisitie-hangtime-oostende-door-jumpsquare",
+      "description": "Current operator account identifying Hangtime/Jumpsquare Oostende as a later trampoline-park occupant of the former Earth Explorer building."
+    },
+    {
+      "name": "Wikidata — Earth Explorer",
+      "url": "https://www.wikidata.org/wiki/Q3046447",
+      "description": "CC0 structured-data record for the Earth Explorer identity and location."
+    }
+  ],
+  "history": [
+    {
+      "date": "2004",
+      "kind": "publicOpening",
+      "description": "Opened in Ostend as an indoor educational science and entertainment centre focused on the Earth’s natural forces."
+    },
+    {
+      "date": "2012-09",
+      "kind": "closure",
+      "description": "Closed because it was not profitable."
+    }
+  ],
+  "draft": false
 }

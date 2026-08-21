@@ -1,0 +1,242 @@
+{
+  "auditDate": "2026-08-21",
+  "scope": "All parks whose current address.countryCode is BE, and every attraction, restaurant and shop whose parkId resolves to one of those parks. Images were checked for duplicated Commons SHA-1 values.",
+  "coverage": {
+    "parks": 45,
+    "attractions": 670,
+    "restaurants": 124,
+    "shops": 35,
+    "totalRows": 874,
+    "imageRecordsChecked": 102,
+    "rowCoverage": "874 of 874 in-scope park-estate rows checked; park count reconciles to master-ledger.repositoryParks (45) and master-ledger.counts.repositoryBelgiumParks (45)"
+  },
+  "method": {
+    "exactNameKey": "Unicode-folded lowercase name with punctuation and whitespace removed",
+    "checks": [
+      "exact and near name collision",
+      "Wikidata ID collision",
+      "identical source URL set",
+      "Commons SHA-1 collision",
+      "same-park transformed/renamed candidate",
+      "park-versus-attraction semantic collision"
+    ],
+    "limitations": "Identical supplier-independent generic names are not evidence of a duplicate. Source URLs reused by a park's own official directory are expected and are reported as no-match evidence rather than entity collisions."
+  },
+  "counts": {
+    "normalizedExactNameGroupsReviewed": 50,
+    "rowsInExactNameGroups": 112,
+    "materialCandidates": 4,
+    "reviewRequired": 4,
+    "confirmedSameEntity": 1,
+    "misassignedDuplicate": 1,
+    "sameParkRenameOrDuplicate": 2,
+    "sameWikidataIdGroups": 1,
+    "sameSourceUrlSetGroupsAcrossDistinctEntities": 0,
+    "duplicateCommonsSha1Groups": 0,
+    "noMatchExactNameGroups": 48,
+    "nearNameNoMatchPairs": 3
+  },
+  "candidates": [
+    {
+      "id": "oceade-park-versus-attraction",
+      "kind": "parkVsAttractionAndSameWikidata",
+      "entities": [
+        {
+          "collection": "parks",
+          "id": "q2004257",
+          "file": "src/content/parks/ocade-q2004257.json",
+          "name": "Océade",
+          "wikidataId": "Q2004257"
+        },
+        {
+          "collection": "attractions",
+          "id": "q2004257",
+          "file": "src/content/attractions/ocade-q2004257.json",
+          "name": "Océade",
+          "parkId": "q994229",
+          "wikidataId": "Q2004257"
+        }
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q2004257",
+        "https://perspective.brussels/sites/default/files/01_rie_pras_-_part_i_ii.1_20211209_nl.pdf",
+        "https://www.vrt.be/vrtnws/nl/2018/10/05/markante-plekken-waterpretpark-oceade-in-brussel/"
+      ],
+      "confidence": "confirmed",
+      "disposition": "duplicate",
+      "recommendedCanonicalAction": "Keep the standalone park q2004257 as the canonical Océade entity; remove or merge the Bruparck child-attraction duplicate only after coordinator approval, preserving its history/sources on the park.",
+      "workerReviewReconciled": "reports/belgium-audit/parks/q2004257.json: standalone park and Bruparck child attraction represent the same Wikidata entity."
+    },
+    {
+      "id": "bumballoon-misassigned-plopsaqua",
+      "kind": "misassignedAttraction",
+      "entities": [
+        {
+          "collection": "attractions",
+          "id": "bumballoon",
+          "file": "src/content/attractions/bumballoon.json",
+          "name": "Bumballoon",
+          "parkId": "q1414854"
+        },
+        {
+          "collection": "attractions",
+          "id": "q123412508",
+          "file": "src/content/attractions/q123412508-q123412508.json",
+          "name": "Bumballoon",
+          "parkId": "q17636865",
+          "wikidataId": "Q123412508"
+        }
+      ],
+      "evidenceUrls": [
+        "https://www.plopsa.com/en/plopsaland-belgium/attractions",
+        "https://www.plopsa.com/en/plopsaland-belgium/park-map",
+        "https://www.plopsa.com/en/plopsaqua-de-panne/attractions"
+      ],
+      "confidence": "high",
+      "disposition": "reviewRequired",
+      "recommendedCanonicalAction": "Retain bumballoon at Plopsaland Belgium. Merge/delete the q123412508 record after verifying whether its Wikidata item needs relinking; it is not in the Plopsaqua De Panne official attraction inventory.",
+      "workerReviewReconciled": "reports/belgium-audit/parks/q17636865.json: explicitly recorded as a misassigned duplicate requiring merge/delete approval."
+    },
+    {
+      "id": "bobbejaanland-dreamcatcher",
+      "kind": "sameParkRenameOrDuplicate",
+      "entities": [
+        {
+          "collection": "attractions",
+          "id": "q179712",
+          "file": "src/content/attractions/dream-catcher-q179712.json",
+          "name": "Dream Catcher",
+          "parkId": "q888402",
+          "wikidataId": "Q179712"
+        },
+        {
+          "collection": "attractions",
+          "id": "bobbejaanland-dreamcatcher",
+          "file": "src/content/attractions/dreamcatcher-bobbejaanland.json",
+          "name": "Dreamcatcher",
+          "parkId": "q888402"
+        }
+      ],
+      "evidenceUrls": [
+        "https://www.bobbejaanland.be/parkactiviteiten/attracties/dreamcatcher",
+        "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf"
+      ],
+      "confidence": "high",
+      "disposition": "reviewRequired",
+      "recommendedCanonicalAction": "Likely one attraction under spacing/styling variation. Keep Wikidata-backed q179712 as canonical and merge the park-slug record after history/image/reference comparison.",
+      "workerReviewReconciled": "Bobbejaanland worker reported four duplicate/rename or transformed-installation pairs requiring merge decisions."
+    },
+    {
+      "id": "bobbejaanland-revolution",
+      "kind": "sameParkRenameOrDuplicate",
+      "entities": [
+        {
+          "collection": "attractions",
+          "id": "q137556764",
+          "file": "src/content/attractions/revolution-q137556764.json",
+          "name": "Revolution",
+          "parkId": "q888402",
+          "wikidataId": "Q137556764"
+        },
+        {
+          "collection": "attractions",
+          "id": "q1920801",
+          "file": "src/content/attractions/revolution-q1920801.json",
+          "name": "(R)evolution",
+          "parkId": "q888402",
+          "wikidataId": "Q1920801"
+        }
+      ],
+      "evidenceUrls": [
+        "https://www.bobbejaanland.be/parkactiviteiten/attracties/revolution",
+        "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf"
+      ],
+      "confidence": "high",
+      "disposition": "reviewRequired",
+      "recommendedCanonicalAction": "Likely a pre-/post-renaming record for one installation, but two distinct Wikidata IDs prevent automatic merge. Verify the Wikidata subjects and model/history before selecting a canonical entity and recording any rename history.",
+      "workerReviewReconciled": "Bobbejaanland worker reported transformed/rename pairs; no shared ride-model file is changed by this report."
+    }
+  ],
+  "noMatchCategories": {
+    "genericActivityOrAmenityLabels": [
+      "4d cinema",
+      "bowling",
+      "binnenspeeltuin",
+      "buitenspeeltuin",
+      "klimmuur",
+      "ligweide",
+      "botsauto s",
+      "carrousel",
+      "chateaux gonflables",
+      "trampolines",
+      "klimtoren",
+      "schommel",
+      "piratenboot",
+      "speeltuin",
+      "karting",
+      "plaine de jeux",
+      "trampoline",
+      "klimvulkaan",
+      "springkasteel",
+      "mini golf",
+      "de glijbaan",
+      "het ballenbad",
+      "monorail",
+      "octopus",
+      "oldtimers",
+      "tornado",
+      "self service",
+      "plopsaqua shop"
+    ],
+    "sameBrandedNameAtSeparateConfirmedParks": [
+      "4x4 adventure",
+      "balloon race",
+      "wave swinger",
+      "dinosplash",
+      "de konijntjes",
+      "de valtoren",
+      "de vliegende fietsen",
+      "disco slide",
+      "niagara",
+      "de dansende fonteinen",
+      "de kikkers",
+      "het vlot",
+      "k3 disco",
+      "de swingboom",
+      "sky drop",
+      "wild river",
+      "storm op zee",
+      "f c de kampioenen cafe"
+    ],
+    "historicalOrSeparateSameParkComponents": ["doolhof", "hangbrug"],
+    "nearNameButDistinctCurrentInstallations": [
+      "free fall/tree fall",
+      "binnenspeeltuin/buitenspeeltuin",
+      "kondaa/kondaala"
+    ],
+    "disposition": "no automatic merge or relation; park IDs, official inventory context, or explicitly separate ordinal records distinguish all listed groups."
+  },
+  "workerReviewItemsReconciled": [
+    {
+      "parkId": "q888402",
+      "issue": "Four duplicate/rename or transformed-installation pairs require merge decisions.",
+      "action": "Two exact-name pairs (Dream Catcher and Revolution) are individual candidates above; remaining transformed candidates need the worker's source ledger before action."
+    },
+    {
+      "parkId": "q17636865",
+      "issue": "Misassigned q123412508 Bumballoon duplicates the Plopsaland Belgium record.",
+      "action": "Candidate above; merge/delete remains review-gated."
+    },
+    {
+      "parkId": "q2004257",
+      "issue": "Standalone park and Bruparck child attraction represent the same Wikidata entity.",
+      "action": "Candidate above; delete/merge remains review-gated."
+    }
+  ],
+  "notFound": [
+    "No duplicate Commons SHA-1 groups among 102 image records.",
+    "No same complete source-URL set across distinct in-scope entities after treating expected same-park directory reuse as non-duplicative.",
+    "No additional same-Wikidata-ID collision beyond Océade."
+  ],
+  "noContentChanges": true
+}
