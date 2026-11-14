@@ -4,15 +4,32 @@
   "draft": false,
   "name": "Madsby Legepark",
   "status": "operating",
-  "address": { "countryCode": "DK", "locality": "Fredericia" },
+  "address": {
+    "countryCode": "DK",
+    "locality": "Fredericia"
+  },
   "timezone": "Europe/Copenhagen",
   "website": "https://madsbyparken.dk/da/madsby-legepark",
-  "administrativeRegionLevel1": { "name": "Southern Denmark", "wikidataId": "Q26061" },
   "sources": [
     {
       "name": "Madsby Legepark — official site",
       "url": "https://madsbyparken.dk/da/madsby-legepark"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/699656770",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
-  "history": []
+  "history": [],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Region of Southern Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Fredericia Municipality"
+    }
+  ]
 }

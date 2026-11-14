@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getPublishedCollection } from "../../../lib/data";
 import { getCountryName } from "../../../lib/countries";
+import { getParkSubdivision } from "../../../lib/entity-display";
 
 export async function getStaticPaths() {
   const parks = await getPublishedCollection("parks");
@@ -23,7 +24,7 @@ const parksInCountry = parks
   .sort((left, right) => left.data.name.localeCompare(right.data.name, "en"));
 
 const getSubdivision = (park: (typeof parksInCountry)[number]) =>
-  park.data.administrativeRegionLevel1?.name?.trim() || park.data.address.region?.trim() || "Unspecified";
+  getParkSubdivision(park.data) || "Unspecified";
 
 const hasAnySubdivision = parksInCountry.some(
   (park) => getSubdivision(park) !== "Unspecified",

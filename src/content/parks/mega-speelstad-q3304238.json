@@ -10,20 +10,34 @@
     "streetAddress": "Voetbalstraat 16",
     "postalCode": "2275"
   },
-  "administrativeRegionLevel1": {
-    "name": "Flemish Region",
-    "wikidataId": "Q9337"
-  },
   "draft": false,
-  "geo": { "lat": 51.2621, "lng": 4.79506 },
+  "geo": {
+    "lat": 51.2621,
+    "lng": 4.79506
+  },
   "timezone": "Europe/Brussels",
   "website": "https://www.speelstad.be/",
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Vlaanderen" },
-    { "adminLevel": 6, "name": "Antwerpen" },
-    { "adminLevel": 7, "name": "Turnhout" },
-    { "adminLevel": 8, "name": "Lille" },
-    { "adminLevel": 9, "name": "Wechelderzande" }
+    {
+      "adminLevel": 4,
+      "name": "Flanders"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Antwerp"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Turnhout"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Lille"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Wechelderzande"
+    }
   ],
   "sources": [
     {
@@ -45,6 +59,11 @@
       "name": "Wikidata — Mega Speelstad",
       "url": "https://www.wikidata.org/wiki/Q3304238",
       "description": "CC0 structured-data record supporting coordinates."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/378151286",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": []

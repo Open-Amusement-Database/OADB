@@ -8,10 +8,6 @@
     "locality": "Jaunay-Marigny",
     "countryCode": "FR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Nouvelle-Aquitaine",
-    "wikidataId": "Q18678082"
-  },
   "draft": false,
   "website": "https://www.futuroscope.com/",
   "sources": [
@@ -19,6 +15,11 @@
       "name": "Futuroscope — History",
       "url": "https://scolaires.futuroscope.com/sites/default/files/2023-01/L%27histoire%20du%20Futuroscope%20-%20chronologie%20comment%C3%A9e.pdf",
       "description": "Official history with the May 31, 1987 public opening."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/270647360",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -30,5 +31,31 @@
   "imageIds": [
     "90c53f93-c57d-439d-bc01-81c7e8496deb"
   ],
-  "primaryImageId": "90c53f93-c57d-439d-bc01-81c7e8496deb"
+  "primaryImageId": "90c53f93-c57d-439d-bc01-81c7e8496deb",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Metropolitan France"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Nouvelle-Aquitaine"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Vienne"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Poitiers"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Jaunay-Marigny"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Jaunay-Clan"
+    }
+  ]
 }

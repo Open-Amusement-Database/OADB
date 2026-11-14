@@ -10,10 +10,6 @@
     "streetAddress": "Boulevard de l'Europe 100",
     "postalCode": "1300"
   },
-  "administrativeRegionLevel1": {
-    "name": "Wallonia",
-    "wikidataId": "Q231"
-  },
   "draft": false,
   "destinationId": "2d8c8857-0bbe-479e-8b3b-6867a84afb7c",
   "geo": {
@@ -47,11 +43,26 @@
     }
   ],
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Wallonie" },
-    { "adminLevel": 6, "name": "Brabant wallon" },
-    { "adminLevel": 7, "name": "Nivelles" },
-    { "adminLevel": 8, "name": "Wavre" },
-    { "adminLevel": 9, "name": "Limal" }
+    {
+      "adminLevel": 4,
+      "name": "Wallonia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Walloon Brabant"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Nivelles"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Wavre"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Limal"
+    }
   ],
   "sources": [
     {
@@ -93,6 +104,11 @@
       "name": "OpenStreetMap — Walibi Belgium site",
       "url": "https://www.openstreetmap.org/way/292839139",
       "description": "OpenStreetMap feature supporting the shared-site administrative hierarchy."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/292839139",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [

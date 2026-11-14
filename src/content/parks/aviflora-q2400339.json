@@ -15,14 +15,23 @@
     "lng": 3.25147033
   },
   "timezone": "Europe/Brussels",
-  "administrativeRegionLevel1": {
-    "name": "Flemish Region",
-    "wikidataId": "Q9337"
-  },
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Flanders" },
-    { "adminLevel": 6, "name": "West Flanders" },
-    { "adminLevel": 8, "name": "Ingelmunster" }
+    {
+      "adminLevel": 4,
+      "name": "Flanders"
+    },
+    {
+      "adminLevel": 6,
+      "name": "West Flanders"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Roeselare"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Ingelmunster"
+    }
   ],
   "sources": [
     {
@@ -44,6 +53,11 @@
       "name": "Wikidata — Q2400339",
       "url": "https://www.wikidata.org/wiki/Q2400339",
       "description": "Structured reference for the Aviflora entity and its coordinates."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1149291568",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [

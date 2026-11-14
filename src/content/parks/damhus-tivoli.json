@@ -9,10 +9,6 @@
     "countryCode": "DK"
   },
   "timezone": "Europe/Copenhagen",
-  "administrativeRegionLevel1": {
-    "name": "Capital Region of Denmark",
-    "wikidataId": "Q26073"
-  },
   "sources": [
     {
       "name": "Rødovre Kommune — Damhuskroen local plan history",
@@ -23,6 +19,11 @@
       "name": "Rødovre Arkiv — Damhus Tivoli",
       "url": "https://arkiv.dk/vis/6524452",
       "description": "Municipal archive collection identifies the now-closed park and covers 1947–1998."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/288670686",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -42,6 +43,16 @@
       "date": "1998",
       "kind": "closure",
       "description": "The park was closed by the end of the Rødovre Archive collection period; the exact final public operating date remains a review item."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Capital Region of Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Rødovre Municipality"
     }
   ]
 }

@@ -9,10 +9,6 @@
     "locality": "Frederiksberg",
     "countryCode": "DK"
   },
-  "administrativeRegionLevel1": {
-    "name": "Capital Region of Denmark",
-    "wikidataId": "Q26073"
-  },
   "timezone": "Europe/Copenhagen",
   "draft": false,
   "sources": [
@@ -25,6 +21,11 @@
       "name": "Lex — Alhambra",
       "url": "https://lex.dk/Alhambra_-_navn_p%C3%A5_variet%C3%A9er_o.l.",
       "description": "Established Danish reference corroborating the Frederiksberg identity and twelve-year operating history."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/4886334451",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -37,6 +38,16 @@
       "date": "1869",
       "kind": "closure",
       "description": "The establishment closed after twelve years; the site was subsequently redeveloped."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Capital Region of Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Frederiksberg Municipality"
     }
   ]
 }

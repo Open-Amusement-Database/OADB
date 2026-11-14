@@ -9,10 +9,6 @@
     "locality": "De Haan",
     "countryCode": "BE"
   },
-  "administrativeRegionLevel1": {
-    "name": "Flemish Region",
-    "wikidataId": "Q9337"
-  },
   "geo": {
     "lat": 51.2546904,
     "lng": 3.008289
@@ -20,13 +16,31 @@
   "timezone": "Europe/Brussels",
   "website": "https://www.desierk.be/",
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Flemish Region" },
-    { "adminLevel": 6, "name": "West Flanders" },
-    { "adminLevel": 7, "name": "Ostend" },
-    { "adminLevel": 8, "name": "De Haan" },
-    { "adminLevel": 9, "name": "Klemskerke" }
+    {
+      "adminLevel": 4,
+      "name": "Flanders"
+    },
+    {
+      "adminLevel": 6,
+      "name": "West Flanders"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Ostend"
+    },
+    {
+      "adminLevel": 8,
+      "name": "De Haan"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Klemskerke"
+    }
   ],
-  "tags": ["circus-themed playground", "children's family park"],
+  "tags": [
+    "circus-themed playground",
+    "children's family park"
+  ],
   "draft": false,
   "sources": [
     {
@@ -53,6 +67,11 @@
       "name": "OpenStreetMap — Familiepark De Sierk",
       "url": "https://www.openstreetmap.org/way/1085615632",
       "description": "Independent mapped theme-park feature with the Vosseslag 42 address in Klemskerke."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1085615632",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": []

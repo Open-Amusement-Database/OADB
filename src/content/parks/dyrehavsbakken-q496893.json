@@ -17,10 +17,6 @@
   "timezone": "Europe/Copenhagen",
   "website": "https://www.bakken.dk/",
   "wikipedia": "https://en.wikipedia.org/wiki/Dyrehavsbakken",
-  "administrativeRegionLevel1": {
-    "name": "Capital Region of Denmark",
-    "wikidataId": "Q26073"
-  },
   "sources": [
     {
       "name": "Bakken — official website",
@@ -36,6 +32,11 @@
       "name": "Wikidata — Dyrehavsbakken (Q496893)",
       "url": "https://www.wikidata.org/wiki/Q496893",
       "description": "CC0 structured data for the park's identity, 1583 inception, geographic coordinates, and Lyngby-Taarbæk Municipality context."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/340726418",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -46,6 +47,18 @@
     }
   ],
   "draft": false,
-  "imageIds": ["b37963de-513c-4f22-8c35-7ce811abe312"],
-  "primaryImageId": "b37963de-513c-4f22-8c35-7ce811abe312"
+  "imageIds": [
+    "b37963de-513c-4f22-8c35-7ce811abe312"
+  ],
+  "primaryImageId": "b37963de-513c-4f22-8c35-7ce811abe312",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Capital Region of Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Lyngby-Taarbæk Municipality"
+    }
+  ]
 }

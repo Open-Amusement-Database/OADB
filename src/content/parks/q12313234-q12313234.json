@@ -8,10 +8,6 @@
     "locality": "Odense",
     "countryCode": "DK"
   },
-  "administrativeRegionLevel1": {
-    "name": "Southern Denmark",
-    "wikidataId": "Q26061"
-  },
   "timezone": "Europe/Copenhagen",
   "draft": false,
   "sources": [
@@ -24,6 +20,11 @@
       "name": "Historiens Hus — Fyns Tivoli",
       "url": "https://odenseleksikon.dk/virksomheder/fyns-tivoli/",
       "description": "Odense municipal archive encyclopedia corroborating the standalone Fyns Tivoli identity and its end in 1993."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/26559274",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -38,6 +39,16 @@
       "date": "1993",
       "kind": "closure",
       "description": "After years of losses, Fyns Tivoli was put up for sale and ceased as a separate attraction; the land was acquired by Odense Zoo."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Region of Southern Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Odense Municipality"
     }
   ]
 }

@@ -14,6 +14,7 @@ type NominatimFeature = {
   properties?: {
     geocoding?: {
       admin?: Record<string, unknown>;
+      country_code?: string;
       osm_id?: number | string;
       osm_type?: string;
     };
@@ -76,7 +77,10 @@ async function saveCache(cache: Record<string, NominatimResponse>) {
   await writeFile(CACHE_PATH, `${JSON.stringify(cache, null, 2)}\n`, "utf8");
 }
 
-function parseLocation(response: NominatimResponse): OpenStreetMapLocation | undefined {
+function parseLocation(
+  response: NominatimResponse,
+  expectedCountryCode?: string,
+): OpenStreetMapLocation | undefined {
   const feature = response.features?.[0];
   const coordinates = feature?.geometry?.coordinates;
   const geocoding = feature?.properties?.geocoding;
@@ -85,6 +89,15 @@ function parseLocation(response: NominatimResponse): OpenStreetMapLocation | und
     typeof coordinates[0] !== "number" ||
     typeof coordinates[1] !== "number" ||
     !geocoding
+  ) {
+    return undefined;
+  }
+
+  const returnedCountryCode = geocoding.country_code?.trim().toUpperCase();
+  if (
+    expectedCountryCode &&
+    returnedCountryCode &&
+    returnedCountryCode !== expectedCountryCode.trim().toUpperCase()
   ) {
     return undefined;
   }
@@ -171,6 +184,7 @@ export function createOpenStreetMapLocationClient(options: ClientOptions = {}) {
         limit: "1",
         addressdetails: "1",
         layer: "address,poi",
+        "accept-language": "en",
       });
       if (input.address?.countryCode) {
         const countryCode = input.address.countryCode.trim().toUpperCase();
@@ -179,9 +193,23 @@ export function createOpenStreetMapLocationClient(options: ClientOptions = {}) {
         }
       }
       const searchResult = await request("search", searchParameters);
-      const searchedLocation = parseLocation(searchResult.response);
+      const searchedLocation = parseLocation(searchResult.response, input.address?.countryCode);
       if (searchedLocation) {
         return searchedLocation;
+      }
+
+      const localityQuery = [input.address?.locality, input.address?.countryCode]
+        .filter(Boolean)
+        .join(", ");
+      if (input.address?.locality) {
+        const localityParameters = new URLSearchParams(searchParameters);
+        localityParameters.set("q", localityQuery);
+        localityParameters.set("layer", "address");
+        const localityResult = await request("search", localityParameters);
+        const localityLocation = parseLocation(localityResult.response, input.address?.countryCode);
+        if (localityLocation) {
+          return localityLocation;
+        }
       }
 
       if (!input.geo) {
@@ -194,9 +222,36 @@ export function createOpenStreetMapLocationClient(options: ClientOptions = {}) {
         lon: String(input.geo.lng),
         addressdetails: "1",
         layer: "address",
+        "accept-language": "en",
       });
       const reverseResult = await request("reverse", reverseParameters);
-      const reversedLocation = parseLocation(reverseResult.response);
+      const reversedLocation = parseLocation(reverseResult.response, input.address?.countryCode);
+      return reversedLocation
+        ? {
+            ...reversedLocation,
+            geo: input.geo,
+            geoSource: "input",
+          }
+        : undefined;
+    },
+
+    async findAdministrativeHierarchy(
+      input: LocationLookupInput,
+    ): Promise<OpenStreetMapLocation | undefined> {
+      if (!input.geo) {
+        return this.findLocation(input);
+      }
+
+      const reverseParameters = new URLSearchParams({
+        format: "geocodejson",
+        lat: String(input.geo.lat),
+        lon: String(input.geo.lng),
+        addressdetails: "1",
+        layer: "address",
+        "accept-language": "en",
+      });
+      const reverseResult = await request("reverse", reverseParameters);
+      const reversedLocation = parseLocation(reverseResult.response, input.address?.countryCode);
       return reversedLocation
         ? {
             ...reversedLocation,

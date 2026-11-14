@@ -10,13 +10,32 @@
     "locality": "Bilzen-Hoeselt",
     "countryCode": "BE"
   },
-  "administrativeRegionLevel1": { "name": "Flemish Region", "wikidataId": "Q9337" },
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Flemish Region" },
-    { "adminLevel": 5, "name": "Limburg" },
-    { "adminLevel": 8, "name": "Bilzen-Hoeselt" }
+    {
+      "adminLevel": 4,
+      "name": "Flanders"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Limburg"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Tongeren"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Bilzen-Hoeselt"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Bilzen"
+    }
   ],
-  "geo": { "lat": 50.85965263333333, "lng": 5.509820933333334 },
+  "geo": {
+    "lat": 50.85965263333333,
+    "lng": 5.509820933333334
+  },
   "timezone": "Europe/Brussels",
   "website": "https://www.kinderrijck.be/",
   "sources": [
@@ -44,6 +63,11 @@
       "name": "OpenStreetMap — KinderRijck",
       "url": "https://www.openstreetmap.org/way/264828634",
       "description": "ODbL reference for the mapped visitor complex."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/264828634",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": []

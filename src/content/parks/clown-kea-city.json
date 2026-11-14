@@ -10,18 +10,33 @@
     "locality": "Tubize",
     "countryCode": "BE"
   },
-  "geo": { "lat": 50.7049906, "lng": 4.2101841 },
+  "geo": {
+    "lat": 50.7049906,
+    "lng": 4.2101841
+  },
   "timezone": "Europe/Brussels",
   "website": "https://www.clownkea.be/clown-kea-city/",
-  "administrativeRegionLevel1": {
-    "name": "Wallonia",
-    "wikidataId": "Q231"
-  },
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Wallonia" },
-    { "adminLevel": 6, "name": "Walloon Brabant" },
-    { "adminLevel": 7, "name": "Nivelles" },
-    { "adminLevel": 8, "name": "Tubize" }
+    {
+      "adminLevel": 4,
+      "name": "Wallonia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Walloon Brabant"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Nivelles"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Tubize"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Tubize"
+    }
   ],
   "sources": [
     {
@@ -43,6 +58,11 @@
       "name": "OpenStreetMap — Clown Kea City",
       "url": "https://www.openstreetmap.org/node/1291413983",
       "description": "ODbL geographic reference for the park's mapped location and stored coordinates."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/703022714",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": []

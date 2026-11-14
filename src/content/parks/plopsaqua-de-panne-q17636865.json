@@ -10,10 +10,6 @@
     "streetAddress": "De Pannelaan 68",
     "postalCode": "8660"
   },
-  "administrativeRegionLevel1": {
-    "name": "Flemish Region",
-    "wikidataId": "Q9337"
-  },
   "draft": false,
   "geo": {
     "lat": 51.0822,
@@ -58,11 +54,26 @@
     }
   ],
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Vlaanderen" },
-    { "adminLevel": 6, "name": "West-Vlaanderen" },
-    { "adminLevel": 7, "name": "Veurne" },
-    { "adminLevel": 8, "name": "De Panne" },
-    { "adminLevel": 9, "name": "Adinkerke" }
+    {
+      "adminLevel": 4,
+      "name": "Flanders"
+    },
+    {
+      "adminLevel": 6,
+      "name": "West Flanders"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Veurne"
+    },
+    {
+      "adminLevel": 8,
+      "name": "De Panne"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Adinkerke"
+    }
   ],
   "sources": [
     {
@@ -99,6 +110,11 @@
       "name": "PlopsaFansite — Plopsaqua attractions",
       "url": "https://plopsafansite.be/DePanne/Aqua/Attracties/",
       "description": "Independent secondary attraction directory used as a historical cross-check."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/406998109",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [

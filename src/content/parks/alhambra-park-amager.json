@@ -10,10 +10,6 @@
     "countryCode": "DK"
   },
   "timezone": "Europe/Copenhagen",
-  "administrativeRegionLevel1": {
-    "name": "Capital Region of Denmark",
-    "wikidataId": "Q26073"
-  },
   "sources": [
     {
       "name": "Tårnby Stads- og Lokalarkiv — Glemmer Du 1996",
@@ -24,14 +20,33 @@
       "name": "Lex — Alhambra",
       "url": "https://lex.dk/Alhambra_-_navn_p%C3%A5_variet%C3%A9er_o.l.",
       "description": "Established reference distinguishes Amager's Alhambra Park from the earlier Frederiksberg Alhambra and corroborates 1906–1916 operation."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/433863005",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
-    { "date": "1906", "kind": "publicOpening", "description": "Alhambra Park opened on Amager." },
+    {
+      "date": "1906",
+      "kind": "publicOpening",
+      "description": "Alhambra Park opened on Amager."
+    },
     {
       "date": "1916",
       "kind": "closure",
       "description": "Copenhagen Municipality acquired the Alhambra Park and Cyklist-Pavillonen grounds; the establishment was demolished."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Region of Southern Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Vejle Municipality"
     }
   ]
 }

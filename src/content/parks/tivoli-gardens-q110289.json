@@ -55,10 +55,6 @@
       ]
     }
   ],
-  "administrativeRegionLevel1": {
-    "name": "Capital Region of Denmark",
-    "wikidataId": "Q26073"
-  },
   "draft": false,
   "sources": [
     {
@@ -80,6 +76,11 @@
       "name": "Tivoli A/S — Annual Report 2025",
       "url": "https://cdn.tivoli.dk/media/5urnssxy/annual-report-2025.pdf",
       "description": "Reports 4.304 million visitor visits in 2025."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/340486398",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -89,6 +90,18 @@
       "description": "Tivoli Gardens opened to the public."
     }
   ],
-  "imageIds": ["220d98ae-28d3-4212-9758-72afd32c30f8"],
-  "primaryImageId": "220d98ae-28d3-4212-9758-72afd32c30f8"
+  "imageIds": [
+    "220d98ae-28d3-4212-9758-72afd32c30f8"
+  ],
+  "primaryImageId": "220d98ae-28d3-4212-9758-72afd32c30f8",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Capital Region of Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Copenhagen Municipality"
+    }
+  ]
 }

@@ -10,10 +10,6 @@
     "countryCode": "DK"
   },
   "timezone": "Europe/Copenhagen",
-  "administrativeRegionLevel1": {
-    "name": "Capital Region of Denmark",
-    "wikidataId": "Q26073"
-  },
   "sources": [
     {
       "name": "Ordbog over det danske Sprog — Dyrehave",
@@ -24,7 +20,22 @@
       "name": "Danskernes Historie Online — De fattiges Dyrehave",
       "url": "https://slaegtsbibliotek.dk/2025/948070.pdf",
       "description": "Historical study locates and describes the establishment and traces the name in nineteenth-century sources."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/25389617",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
-  "history": []
+  "history": [],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Capital Region of Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Copenhagen Municipality"
+    }
+  ]
 }

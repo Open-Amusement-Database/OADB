@@ -9,10 +9,6 @@
     "locality": "Kolding",
     "countryCode": "DK"
   },
-  "administrativeRegionLevel1": {
-    "name": "Southern Denmark",
-    "wikidataId": "Q26061"
-  },
   "timezone": "Europe/Copenhagen",
   "draft": false,
   "sources": [
@@ -25,6 +21,11 @@
       "name": "KoldingWiki — Alhambra",
       "url": "https://koldingwiki.dk/index.php?title=Alhambra",
       "description": "Local historical encyclopedia provides the building, operator and venue chronology and distinguishes this identity from the Copenhagen establishments."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/26559170",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -37,6 +38,16 @@
       "date": "1955",
       "kind": "closure",
       "description": "The property was sold at compulsory auction and demolished in 1955."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Region of Southern Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Kolding Municipality"
     }
   ]
 }

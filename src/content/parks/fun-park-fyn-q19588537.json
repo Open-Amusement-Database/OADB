@@ -10,15 +10,17 @@
     "locality": "Aarup",
     "countryCode": "DK"
   },
-  "administrativeRegionLevel1": {
-    "name": "Southern Denmark",
-    "wikidataId": "Q26061"
-  },
   "timezone": "Europe/Copenhagen",
   "website": "https://fynssommerland.dk/",
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Region Syddanmark" },
-    { "adminLevel": 7, "name": "Assens Municipality" }
+    {
+      "adminLevel": 4,
+      "name": "Region of Southern Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Assens Municipality"
+    }
   ],
   "draft": false,
   "sources": [
@@ -31,10 +33,19 @@
       "name": "Fyns Sommerland — tickets and opening hours",
       "url": "https://fynssommerland.dk/parken/billetter-aabningstider/",
       "description": "Official 2026 seasonal and Halloween opening information."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/4916331946",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
-    { "date": "1988", "kind": "publicOpening", "description": "Fyns Sommerland first opened." },
+    {
+      "date": "1988",
+      "kind": "publicOpening",
+      "description": "Fyns Sommerland first opened."
+    },
     {
       "date": "2006",
       "kind": "closure",

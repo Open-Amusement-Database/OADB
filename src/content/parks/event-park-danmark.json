@@ -16,10 +16,6 @@
   },
   "website": "https://eventparkdanmark.dk/",
   "areaHectares": 52,
-  "administrativeRegionLevel1": {
-    "name": "Central Denmark",
-    "wikidataId": "Q26586"
-  },
   "sources": [
     {
       "name": "Event Park Danmark — about the park",
@@ -41,6 +37,11 @@
       "name": "OpenStreetMap — Event Park Danmark way 992131509",
       "url": "https://www.openstreetmap.org/way/992131509",
       "description": "The mapped tourism=theme_park boundary supplies the OSM identity and park-centre geographic reference."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/129371731",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -48,6 +49,16 @@
       "date": "2019",
       "kind": "publicOpening",
       "description": "Event Park Danmark opened to guests in summer 2019."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Central Denmark Region"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Hedensted Municipality"
     }
   ]
 }

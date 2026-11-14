@@ -9,10 +9,6 @@
     "locality": "Valby",
     "countryCode": "DK"
   },
-  "administrativeRegionLevel1": {
-    "name": "Capital Region of Denmark",
-    "wikidataId": "Q26073"
-  },
   "timezone": "Europe/Copenhagen",
   "draft": false,
   "sources": [
@@ -25,6 +21,11 @@
       "name": "Valby Skakklub — history",
       "url": "https://valbyskakklub.dk/gammelValbySkakklub/klubben.html",
       "description": "Contemporary institutional history records use of Korups Have in 1935–1936, municipal purchase, and demolition in 1936; this conflicts with the archive's 1934 end date and is retained as an explicit closure-date conflict."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/2207047501",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -37,6 +38,16 @@
       "date": "1936",
       "kind": "closure",
       "description": "The municipality acquired and demolished the establishment in 1936; another local archive labels 1934 as its end date."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Capital Region of Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Copenhagen Municipality"
     }
   ]
 }

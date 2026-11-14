@@ -16,13 +16,23 @@
   },
   "timezone": "Europe/Brussels",
   "website": "https://www.foiredumidi.brussels/",
-  "administrativeRegionLevel1": {
-    "name": "Brussels-Capital Region",
-    "wikidataId": "Q240"
-  },
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Brussels-Capital Region" },
-    { "adminLevel": 8, "name": "City of Brussels" }
+    {
+      "adminLevel": 4,
+      "name": "Brussels-Capital"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Brussels-Capital"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Brussels"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Brussels"
+    }
   ],
   "sources": [
     {
@@ -39,6 +49,11 @@
       "name": "Wikidata — Q3074870",
       "url": "https://www.wikidata.org/wiki/Q3074870",
       "description": "Structured reference describing Midi Fair as an annual fair in Brussels."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/264016647",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [],

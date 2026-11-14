@@ -10,20 +10,39 @@
     "locality": "Coo-Stavelot",
     "countryCode": "BE"
   },
-  "administrativeRegionLevel1": {
-    "name": "Wallonia",
-    "wikidataId": "Q231"
-  },
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Wallonia" },
-    { "adminLevel": 6, "name": "Liège" },
-    { "adminLevel": 7, "name": "Verviers" },
-    { "adminLevel": 8, "name": "Stavelot" }
+    {
+      "adminLevel": 4,
+      "name": "Wallonia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Liège"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Verviers"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Stavelot"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Stavelot"
+    }
   ],
-  "geo": { "lat": 50.3951064, "lng": 5.873066 },
+  "geo": {
+    "lat": 50.3951064,
+    "lng": 5.873066
+  },
   "timezone": "Europe/Brussels",
   "website": "https://www.plopsa.com/en/plopsaland-ardennes",
-  "operation": [{ "organizationId": "plopsa-nv" }],
+  "operation": [
+    {
+      "organizationId": "plopsa-nv"
+    }
+  ],
   "sources": [
     {
       "name": "Plopsa — company information",
@@ -39,6 +58,11 @@
       "name": "OpenStreetMap — Plopsaland Ardennes",
       "url": "https://www.openstreetmap.org/way/1366078606",
       "description": "Geographic location and administrative context."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/168201396",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [

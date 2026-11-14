@@ -15,10 +15,6 @@
     "lng": 15.10361111
   },
   "website": "https://www.braendesgaardshaven.com/",
-  "administrativeRegionLevel1": {
-    "name": "Eastern Denmark",
-    "wikidataId": "Q131281582"
-  },
   "sources": [
     {
       "name": "Brændesgårdshaven — Haven",
@@ -39,6 +35,11 @@
       "name": "Lex — Brændesgårdshaven",
       "url": "https://lex.dk/Br%C3%A6ndesg%C3%A5rdshaven",
       "description": "Danish national encyclopaedia confirmation of the 1933 opening and Joboland rebrand history."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/956642713",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
@@ -61,5 +62,15 @@
       "description": "The new owners restored the original name."
     }
   ],
-  "draft": false
+  "draft": false,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Capital Region of Denmark"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Bornholm Regional Municipality"
+    }
+  ]
 }

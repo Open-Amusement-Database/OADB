@@ -10,24 +10,37 @@
     "locality": "Laeken",
     "countryCode": "BE"
   },
-  "administrativeRegionLevel1": {
-    "name": "Brussels-Capital Region",
-    "wikidataId": "Q240"
-  },
   "draft": false,
   "geo": {
     "lat": 50.8949477,
     "lng": 4.3384712
   },
   "timezone": "Europe/Brussels",
-  "imageIds": ["3ca25ca0-969e-4513-a3e2-bf45fef53396"],
+  "imageIds": [
+    "3ca25ca0-969e-4513-a3e2-bf45fef53396"
+  ],
   "primaryImageId": "3ca25ca0-969e-4513-a3e2-bf45fef53396",
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Brussels-Capital Region" },
-    { "adminLevel": 7, "name": "City of Brussels" },
-    { "adminLevel": 9, "name": "Laeken" }
+    {
+      "adminLevel": 4,
+      "name": "Brussels-Capital"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Brussels-Capital"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Brussels"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Laeken - Laken"
+    }
   ],
-  "tags": ["former leisure complex"],
+  "tags": [
+    "former leisure complex"
+  ],
   "history": [
     {
       "date": "1988",
@@ -65,6 +78,11 @@
       "name": "Mini-Europe — FAQ",
       "url": "https://www.minieurope.com/en/faq/",
       "description": "Official current Mini-Europe page still uses the Bruparck locality name and confirms Mini-Europe is independently operating."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/589145073",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ]
 }

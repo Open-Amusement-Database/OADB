@@ -10,16 +10,14 @@
     "streetAddress": "Gouverneur Verwilghensingel 70",
     "postalCode": "3500"
   },
-  "administrativeRegionLevel1": {
-    "name": "Flemish Region",
-    "wikidataId": "Q9337"
-  },
   "geo": {
     "lat": 50.9326711,
     "lng": 5.3625013
   },
   "timezone": "Europe/Brussels",
-  "imageIds": ["6fc7c123-c206-42d5-9839-bed8b381e976"],
+  "imageIds": [
+    "6fc7c123-c206-42d5-9839-bed8b381e976"
+  ],
   "primaryImageId": "6fc7c123-c206-42d5-9839-bed8b381e976",
   "website": "https://www.plopsa.com/nl/plopsa-indoor-hasselt",
   "ownership": [
@@ -70,11 +68,6 @@
       "description": "Official confirmation of the 24 December 2005 opening date."
     },
     {
-      "name": "OpenStreetMap contributors",
-      "url": "https://www.openstreetmap.org/way/43653497",
-      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
-    },
-    {
       "name": "IANA Time Zone Database — zone1970.tab",
       "url": "https://data.iana.org/time-zones/tzdb/zone1970.tab",
       "description": "Lists Belgium's Europe/Brussels time-zone identifier."
@@ -88,7 +81,38 @@
       "name": "Pretparken.be — 10 years of amusement-park history: 2005",
       "url": "https://www.pretparken.be/NL/article/973/10-jaar-pretparkgeschiedenis--2005",
       "description": "Independent historical source confirming the park opened in Hasselt in 2005."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/43653497",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
-  "draft": false
+  "draft": false,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Flanders"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Limburg"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Hasselt"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Hasselt"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Hasselt"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Godsheide"
+    }
+  ]
 }

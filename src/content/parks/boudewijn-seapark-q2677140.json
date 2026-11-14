@@ -10,16 +10,32 @@
     "locality": "Brugge (Sint-Michiels)",
     "countryCode": "BE"
   },
-  "administrativeRegionLevel1": {
-    "name": "Flemish Region",
-    "wikidataId": "Q9337"
-  },
   "administrativeHierarchy": [
-    { "adminLevel": 4, "name": "Flanders" },
-    { "adminLevel": 6, "name": "West Flanders" },
-    { "adminLevel": 8, "name": "Bruges" }
+    {
+      "adminLevel": 4,
+      "name": "Flanders"
+    },
+    {
+      "adminLevel": 6,
+      "name": "West Flanders"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Brugge"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Bruges"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Sint-Michiels"
+    }
   ],
-  "geo": { "lat": 51.1822903, "lng": 3.2148553 },
+  "geo": {
+    "lat": 51.1822903,
+    "lng": 3.2148553
+  },
   "timezone": "Europe/Brussels",
   "website": "https://www.boudewijnseapark.be/en/",
   "sources": [
@@ -32,6 +48,11 @@
       "name": "OpenStreetMap — Boudewijn Seapark",
       "url": "https://www.openstreetmap.org/way/314505987",
       "description": "Geographic location and administrative context."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/123554666",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [],

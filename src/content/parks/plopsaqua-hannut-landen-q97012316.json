@@ -10,11 +10,10 @@
     "streetAddress": "Rue de Landen 187",
     "postalCode": "4280"
   },
-  "administrativeRegionLevel1": {
-    "name": "Wallonia",
-    "wikidataId": "Q231"
+  "geo": {
+    "lat": 50.7070138,
+    "lng": 5.0805609
   },
-  "geo": { "lat": 50.7070138, "lng": 5.0805609 },
   "timezone": "Europe/Brussels",
   "website": "https://www.plopsa.com/nl/plopsaqua-hannut-landen",
   "history": [
@@ -46,11 +45,6 @@
       "description": "Independent municipal opening record."
     },
     {
-      "name": "OpenStreetMap contributors",
-      "url": "https://www.openstreetmap.org/way/884125602",
-      "description": "Coordinates and administrative hierarchy from OpenStreetMap, licensed under ODbL."
-    },
-    {
       "name": "IANA Time Zone Database — zone1970.tab",
       "url": "https://data.iana.org/time-zones/tzdb/zone1970.tab",
       "description": "Lists Belgium's Europe/Brussels time-zone identifier."
@@ -59,7 +53,34 @@
       "name": "Wikidata — Wallonia",
       "url": "https://www.wikidata.org/wiki/Q231",
       "description": "Identifies Wallonia as the first-level region."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/884125602",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
-  "draft": false
+  "draft": false,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Wallonia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Liège"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Waremme"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Hannut"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Avernas-le-Bauduin"
+    }
+  ]
 }

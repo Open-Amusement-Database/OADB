@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+
+import { getParkSubdivision } from "./entity-display";
+
+describe("getParkSubdivision", () => {
+  it("uses the country's first-level OSM administrative boundary", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "BE" },
+        administrativeHierarchy: [
+          { adminLevel: 4, name: "Flanders" },
+          { adminLevel: 6, name: "West Flanders" },
+        ],
+        administrativeRegionLevel1: { name: "Flemish Region" },
+      }),
+    ).toBe("Flanders");
+  });
+
+  it("skips country-like level 3 areas where level 4 is the first-level boundary", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "FR" },
+        administrativeHierarchy: [
+          { adminLevel: 3, name: "Metropolitan France" },
+          { adminLevel: 4, name: "Ile-de-France" },
+        ],
+      }),
+    ).toBe("Ile-de-France");
+  });
+
+  it("falls back to legacy location fields for countries not yet mapped", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "US", region: "California" },
+        administrativeHierarchy: [{ adminLevel: 4, name: "California" }],
+      }),
+    ).toBe("California");
+  });
+});

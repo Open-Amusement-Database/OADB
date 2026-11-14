@@ -4,11 +4,31 @@
   "draft": false,
   "name": "Cirkusland",
   "status": "seasonal",
-  "address": { "countryCode": "DK", "locality": "Slagelse Municipality" },
+  "address": {
+    "countryCode": "DK",
+    "locality": "Slagelse Municipality"
+  },
   "website": "https://www.arena.dk/cirkusland/underholdning",
-  "administrativeRegionLevel1": { "name": "Region Zealand", "wikidataId": "Q26589" },
   "sources": [
-    { "name": "Cirkusland — entertainment", "url": "https://www.arena.dk/cirkusland/underholdning" }
+    {
+      "name": "Cirkusland — entertainment",
+      "url": "https://www.arena.dk/cirkusland/underholdning"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/176483473",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    }
   ],
-  "history": []
+  "history": [],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Region Zealand"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Slagelse Municipality"
+    }
+  ]
 }

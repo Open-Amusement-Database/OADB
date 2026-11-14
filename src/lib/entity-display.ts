@@ -17,6 +17,17 @@ type ParkLocation = {
   administrativeRegionLevel1?: {
     name: string;
   };
+  administrativeHierarchy?: Array<{
+    adminLevel: number;
+    name: string;
+  }>;
+};
+
+const firstLevelAdminLevelByCountry: Record<string, number> = {
+  BE: 4,
+  DK: 4,
+  FR: 4,
+  NL: 4,
 };
 
 const statusLabels: Record<string, string> = {
@@ -80,7 +91,7 @@ export function getOperationLabel(history: HistoryEvent[], status: string): stri
 export function getParkLocationLabel(park: ParkLocation): string {
   const parts = [
     park.address.locality,
-    park.administrativeRegionLevel1?.name ?? park.address.region,
+    getParkSubdivision(park),
     getCountryName(park.address.countryCode),
   ];
 
@@ -93,4 +104,20 @@ export function getParkLocationLabel(park: ParkLocation): string {
         ) === index,
     )
     .join(", ");
+}
+
+export function getParkSubdivision(park: ParkLocation): string | undefined {
+  const countryCode = park.address.countryCode.toUpperCase();
+  const firstLevel = firstLevelAdminLevelByCountry[countryCode];
+  return (
+    (firstLevel === undefined
+      ? undefined
+      : park.administrativeHierarchy
+          ?.find((area) => area.adminLevel === firstLevel)
+          ?.name.trim()) ||
+    park.administrativeRegionLevel1?.name.trim() ||
+    park.address.region?.trim() ||
+    park.administrativeHierarchy?.[0]?.name.trim() ||
+    undefined
+  );
 }
