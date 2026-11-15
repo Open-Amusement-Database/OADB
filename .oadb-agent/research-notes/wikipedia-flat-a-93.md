@@ -1,0 +1,5 @@
+# Concorde at Playcenter — unresolved follow-up
+
+- Shared park `q9060830` remains draft with status operating and locality Unknown. Ownership excludes editing it here. Original São Paulo park closure is confirmed by https://blog.playcenter.com.br/playcenter-parque-de-diversoes/ and https://vejasp.abril.com.br/coluna/memoria/que-falta-faz-o-playcenter/ . Coordinator should assign correction, preserving ID and draft flag.
+- Installation-specific capacity, speed, dimensions and height restrictions not found in operator, local histories or German family reference https://kulturgut-volksfest.de/enzyklopaedie/bayernkurve/ . Seek original Playcenter brochure or technical sheet before adding catalog values.
+- No suitable Commons image in https://commons.wikimedia.org/wiki/Category:Playcenter or indexed Concorde / Grenoble 68 + Playcenter searches. Non-Commons photo lead (item 19): https://www.mvpavan.com.br/blog/2014/08/26/37-fotos-que-farao-voce-chorar-de-saudade-do-playcenter/ . Not an approved import candidate; revisit if licensed historical photographs become available.
