@@ -5,9 +5,13 @@
   "parkId": "q1358423",
   "name": "Booster Bike",
   "status": "operating",
-  "rideModel": { "rideModelId": "motorbike-coaster" },
+  "rideModel": {
+    "rideModelId": "motorbike-coaster"
+  },
   "capacity": {
-    "ridersPerCycle": 16
+    "ridersPerCycle": 16,
+    "ridersPerHour": 518,
+    "ridersPerHourMethod": "claimed"
   },
   "trajectory": {
     "guidance": [
@@ -17,8 +21,8 @@
     "trackMaterial": "steel",
     "supportMaterial": "steel",
     "metrics": {
-      "heightM": 15,
-      "maxSpeedKmh": 73
+      "heightM": 15.0,
+      "maxSpeedKmh": 73.0
     }
   },
   "sources": [
@@ -86,6 +90,11 @@
       "name": "Toverland — Magische Vallei",
       "url": "https://www.toverland.com/werelden/magische-vallei",
       "description": "Official world page identifies this area and lists its attractions."
+    },
+    {
+      "name": "Toverland — Booster Bike",
+      "url": "https://www.toverland.com/attracties/booster-bike",
+      "description": "Current official attraction page checked 2026-11-15: name, visitor experience, enclosing world, environment and listed access, capacity and technical specifications. Manufacturer/supplier is listed as Vekoma."
     }
   ],
   "history": [
@@ -95,5 +104,14 @@
       "description": "Opened at Toverland."
     }
   ],
-  "enclosingParkRegionId": "toverland-magische-vallei"
+  "enclosingParkRegionId": "toverland-magische-vallei",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 140,
+    "min": 140
+  }
 }

@@ -4,7 +4,90 @@
   "wikidataId": "Q19967396",
   "parkId": "q1358423",
   "name": "Maximus' Blitz Bahn",
-  "status": "operating",
+  "status": "removed",
   "description": "attraction in Toverland",
-  "draft": true
+  "draft": true,
+  "attractionType": "ride",
+  "enclosingParkRegionId": "toverland-wunderwald",
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
+  "sources": [
+    {
+      "name": "ToverlandFansite — Woudracer history",
+      "url": "https://toverlandfansite.nl/attractie-historie/woudracer",
+      "description": "Narrative history identifies the Wiegand Bobkart, opened in 2004, closed 27 October 2014, and replaced by a new installation opening 28 March 2015. The replacement retains a separate existing database identity."
+    },
+    {
+      "name": "Toverland — blog-neue-blitzbahn",
+      "url": "https://www.toverland.com/toverblog/blog-neue-blitzbahn",
+      "description": "2 April 2026: ETF Ride Systems swinging bobsled replaces Maximus’ Blitz Bahn, itself the 2015 replacement of Woudracer. Two-person swinging vehicles, self-controlled speed, retained route and canopy; final public name not announced."
+    },
+    {
+      "name": "Looopings — Final rides on Maximus’ Blitz Bahn",
+      "url": "https://www.looopings.nl/weblog/32752/Video-pretparkfans-nemen-op-feestelijke-wijze-afscheid-van-Maximus-Blitz-Bahn.html",
+      "description": "18 May 2026 eyewitness report confirms the final rides on Sunday 17 May, in Wunderwald."
+    },
+    {
+      "name": "Looopings — Maximus’ Blitz Bahn demolition",
+      "url": "https://www.looopings.nl/weblog/33122/Fotos-bobsleebaan-Toverland-wordt-gesloopt--attractie-maakt-plaats-voor-nieuw-concept.html",
+      "description": "22 June 2026 report with demolition-contractor photographs confirms old track cut up and removed and replacement works underway."
+    },
+    {
+      "name": "Wiegand — Maximus’ Blitz Bahn",
+      "url": "https://www.wiegandslide.com/wiegand-news/maximus-blitz-bahn-im-niederlaendischen-toverland-238.html",
+      "description": "28 April 2015 manufacturer report identifies the Toverland attraction as its Bobkart system and describes modernization of the former track."
+    }
+  ],
+  "history": [
+    {
+      "kind": "publicOpening",
+      "dateCandidates": [
+        {
+          "date": "2015-03-28",
+          "sources": [
+            {
+              "name": "ToverlandFansite — Woudracer history",
+              "url": "https://toverlandfansite.nl/attractie-historie/woudracer",
+              "description": "Narrative history identifies the Wiegand Bobkart, opened in 2004, closed 27 October 2014, and replaced by a new installation opening 28 March 2015. The replacement retains a separate existing database identity."
+            }
+          ]
+        },
+        {
+          "date": "2015-04-23",
+          "sources": [
+            {
+              "name": "Wiegand — Maximus’ Blitz Bahn",
+              "url": "https://www.wiegandslide.com/wiegand-news/maximus-blitz-bahn-im-niederlaendischen-toverland-238.html",
+              "description": "28 April 2015 manufacturer report identifies the Toverland attraction as its Bobkart system and describes modernization of the former track."
+            }
+          ]
+        }
+      ],
+      "description": "The fansite history gives 28 March; Wiegand’s contemporary report says reopened 23 April. A soft opening versus formal reopening distinction has not been established. Wiegand calls the works modernization, whereas Toverland’s 2026 retrospective calls it a replacement; the two existing database IDs are preserved."
+    },
+    {
+      "kind": "closure",
+      "date": "2026-05-17",
+      "temporary": false,
+      "statusAfter": "defunct",
+      "description": "Final rides before replacement."
+    },
+    {
+      "kind": "statusChange",
+      "date": "2026-06",
+      "previousStatus": "defunct",
+      "newStatus": "removed",
+      "description": "Old track and operator cabin removed; demolition documented by 22 June."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "wiegand-bobkart"
+  },
+  "trajectory": {
+    "lengthM": 525,
+    "metrics": {
+      "maxSpeedKmh": 40
+    }
+  }
 }

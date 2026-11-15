@@ -5,7 +5,6 @@
   "parkId": "q1358423",
   "name": "Scorpios",
   "status": "operating",
-  "description": "attraction in Toverland",
   "draft": true,
   "enclosingParkRegionId": "toverland-ithaka",
   "sources": [
@@ -13,6 +12,30 @@
       "name": "Toverland — Ithaka",
       "url": "https://www.toverland.com/werelden/ithaka",
       "description": "Official world page identifies this area and lists its attractions."
+    },
+    {
+      "name": "Toverland — Scorpios",
+      "url": "https://www.toverland.com/attracties/scorpios",
+      "description": "Current official attraction page checked 2026-11-15: name, visitor experience, enclosing world, environment and listed access, capacity and technical specifications. Manufacturer/supplier is listed as Metallbau Emmeln."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "metallbau-emmeln"
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120,
+    "min": 120
+  },
+  "capacity": {
+    "ridersPerHour": 600,
+    "ridersPerHourMethod": "claimed"
+  },
+  "trajectory": {
+    "metrics": {
+      "maxSpeedKmh": 42.0
+    }
+  },
+  "rideModel": "unknown"
 }

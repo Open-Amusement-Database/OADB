@@ -7,9 +7,13 @@
   "status": "operating",
   "description": "roller coaster at Toverland, Netherlands",
   "draft": true,
-  "rideModel": { "rideModelId": "wing-coaster" },
+  "rideModel": {
+    "rideModelId": "wing-coaster"
+  },
   "capacity": {
-    "ridersPerCycle": 24
+    "ridersPerCycle": 24,
+    "ridersPerHour": 1000,
+    "ridersPerHourMethod": "claimed"
   },
   "sources": [
     {
@@ -71,6 +75,11 @@
       "name": "Toverland — Avalon",
       "url": "https://www.toverland.com/werelden/avalon",
       "description": "Official world page identifies this area and lists its attractions."
+    },
+    {
+      "name": "Toverland — Fēnix",
+      "url": "https://www.toverland.com/attracties/fenix",
+      "description": "Current official attraction page checked 2026-11-15: name, visitor experience, enclosing world, environment and listed access, capacity and technical specifications. Manufacturer/supplier is listed as Bolliger & Mabillard."
     }
   ],
   "history": [
@@ -80,5 +89,22 @@
       "description": "Opened in Avalon."
     }
   ],
-  "enclosingParkRegionId": "toverland-avalon"
+  "enclosingParkRegionId": "toverland-avalon",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 132,
+    "max": 195,
+    "min": 132
+  },
+  "trajectory": {
+    "metrics": {
+      "maxSpeedKmh": 95.0,
+      "heightM": 40.0
+    },
+    "lengthM": 813.0
+  }
 }

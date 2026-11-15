@@ -5,9 +5,13 @@
   "parkId": "q1358423",
   "name": "Troy",
   "status": "operating",
-  "rideModel": { "rideModelId": "wooden-coaster" },
+  "rideModel": {
+    "rideModelId": "wooden-coaster"
+  },
   "capacity": {
-    "ridersPerCycle": 24
+    "ridersPerCycle": 24,
+    "ridersPerHour": 850,
+    "ridersPerHourMethod": "claimed"
   },
   "trajectory": {
     "guidance": [
@@ -17,8 +21,8 @@
     "trackMaterial": "wood",
     "supportMaterial": "wood",
     "metrics": {
-      "heightM": 35,
-      "maxSpeedKmh": 90
+      "heightM": 35.0,
+      "maxSpeedKmh": 90.0
     }
   },
   "sources": [
@@ -86,6 +90,11 @@
       "name": "Toverland — Ithaka",
       "url": "https://www.toverland.com/werelden/ithaka",
       "description": "Official world page identifies this area and lists its attractions."
+    },
+    {
+      "name": "Toverland — Troy",
+      "url": "https://www.toverland.com/attracties/troy",
+      "description": "Current official attraction page checked 2026-11-15: name, visitor experience, enclosing world, environment and listed access, capacity and technical specifications. Manufacturer/supplier is listed as Great Coaster International."
     }
   ],
   "history": [
@@ -95,5 +104,14 @@
       "description": "Opened in Ithaka."
     }
   ],
-  "enclosingParkRegionId": "toverland-ithaka"
+  "enclosingParkRegionId": "toverland-ithaka",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120,
+    "min": 120
+  },
+  "manufacturerIds": [
+    "great-coasters-international"
+  ]
 }

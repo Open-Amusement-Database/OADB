@@ -5,7 +5,9 @@
   "parkId": "q1358423",
   "name": "Dwervelwind",
   "status": "operating",
-  "rideModel": { "rideModelId": "spinning-coaster" },
+  "rideModel": {
+    "rideModelId": "spinning-coaster"
+  },
   "capacity": {
     "ridersPerHour": 815,
     "ridersPerHourMethod": "claimed"
@@ -14,12 +16,12 @@
     "guidance": [
       "track"
     ],
-    "lengthM": 462,
+    "lengthM": 462.0,
     "trackMaterial": "steel",
     "supportMaterial": "steel",
     "metrics": {
-      "heightM": 21,
-      "maxSpeedKmh": 75
+      "heightM": 21.0,
+      "maxSpeedKmh": 75.0
     }
   },
   "sources": [
@@ -82,6 +84,11 @@
       "name": "Toverland — Magische Vallei",
       "url": "https://www.toverland.com/werelden/magische-vallei",
       "description": "Official world page identifies this area and lists its attractions."
+    },
+    {
+      "name": "Toverland — Dwervelwind",
+      "url": "https://www.toverland.com/attracties/dwervelwind",
+      "description": "Current official attraction page checked 2026-11-15: name, visitor experience, enclosing world, environment and listed access, capacity and technical specifications. Manufacturer/supplier is listed as Mack Rides."
     }
   ],
   "history": [
@@ -91,5 +98,14 @@
       "description": "Opened in Magische Vallei."
     }
   ],
-  "enclosingParkRegionId": "toverland-magische-vallei"
+  "enclosingParkRegionId": "toverland-magische-vallei",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 120
+  }
 }

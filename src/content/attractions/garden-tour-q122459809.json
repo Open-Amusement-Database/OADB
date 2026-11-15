@@ -5,7 +5,6 @@
   "parkId": "q1358423",
   "name": "Garden Tour",
   "status": "operating",
-  "description": "amusement ride in Attractiepark Toverland, Netherlands",
   "draft": true,
   "enclosingParkRegionId": "toverland-avalon",
   "sources": [
@@ -13,6 +12,31 @@
       "name": "Toverland — Avalon",
       "url": "https://www.toverland.com/werelden/avalon",
       "description": "Official world page identifies this area and lists its attractions."
+    },
+    {
+      "name": "Toverland — Garden Tour",
+      "url": "https://www.toverland.com/attracties/garden-tour",
+      "description": "Current official attraction page checked 2026-11-15: name, visitor experience, enclosing world, environment and listed access, capacity and technical specifications. Manufacturer/supplier is listed as Metallbau Emmeln GmbH & Co.KG. Speed is approximately 5 km/h."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "metallbau-emmeln"
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 110
+  },
+  "capacity": {
+    "ridersPerHour": 480,
+    "ridersPerHourMethod": "claimed",
+    "trainsOrVehicles": 6
+  },
+  "rideModel": "unknown",
+  "trajectory": {
+    "lengthM": 131,
+    "metrics": {
+      "maxSpeedKmh": 5
+    }
+  }
 }

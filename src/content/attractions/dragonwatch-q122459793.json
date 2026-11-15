@@ -5,7 +5,6 @@
   "parkId": "q1358423",
   "name": "Dragonwatch",
   "status": "operating",
-  "description": "amusement ride in Attractiepark Toverland, Netherlands",
   "draft": true,
   "enclosingParkRegionId": "toverland-avalon",
   "sources": [
@@ -13,6 +12,47 @@
       "name": "Toverland — Avalon",
       "url": "https://www.toverland.com/werelden/avalon",
       "description": "Official world page identifies this area and lists its attractions."
+    },
+    {
+      "name": "Toverland — Dragonwatch",
+      "url": "https://www.toverland.com/attracties/dragonwatch",
+      "description": "Current official attraction page checked 2026-11-15: name, visitor experience, enclosing world, environment and listed access, capacity and technical specifications. Manufacturer/supplier is listed as Intamin Amusement Rides."
+    },
+    {
+      "name": "Intamin — Dragonwatch",
+      "url": "https://www.intamin.com/2023/07/05/dragonwatch/",
+      "description": "Manufacturer identifies Dragonwatch at Toverland as a Parachute Tower; installation opened 1 July 2023. Family reference does not imply every installation shares its dimensions or capacity. Riding height is approximately 20 m and maximum drop 17 m; the park’s 40 m figure describes overall structure height, not trajectory height."
+    }
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "heightRestrictionCm": {
+    "min": 80,
+    "minUnaccompanied": 120
+  },
+  "capacity": {
+    "ridersPerHour": 860,
+    "ridersPerHourMethod": "claimed",
+    "trainsOrVehicles": 6,
+    "seatsPerVehicle": 6,
+    "simultaneousRiders": 36
+  },
+  "rideModel": {
+    "rideModelId": "intamin-parachute-tower"
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 20,
+      "dropM": 17
+    }
+  },
+  "history": [
+    {
+      "kind": "publicOpening",
+      "date": "2023-07-01"
     }
   ]
 }

@@ -48,7 +48,12 @@
         {
           "name": "Toverland — Subscription terms and conditions, 21 March 2024",
           "url": "https://toverland.ams3.cdn.digitaloceanspaces.com/Bestanden/Voorwaarden/Algemene_voorwaarden_NL_DU_EN_FR.pdf?v=1739197132",
-          "description": "Currently linked from the official terms page; names Attractiepark Toverland B.V., KvK 14067923, in the conditions governing park admission, subscriptions and parking, corroborating the existing operator entity."
+          "description": "Previously linked subscription terms corroborating the operator; the current Dutch terms page now links Alle-talen_Abonnementvoorwaarden.pdf, checked 2026-11-15."
+        },
+        {
+          "name": "Toverland — Subscription terms, 21 March 2024",
+          "url": "https://toverland.ams3.cdn.digitaloceanspaces.com/Bestanden/Voorwaarden/Alle-talen_Abonnementvoorwaarden.pdf?v=1740650103",
+          "description": "Linked by the current official Dutch terms page on 2026-11-15. Names Attractiepark Toverland B.V., KvK 14067923, as the party governing park admission, subscriptions and parking; matches existing Toverland B.V. identity."
         }
       ]
     }
@@ -62,17 +67,38 @@
     {
       "date": "2004",
       "kind": "publicOpening",
-      "description": "The indoor themed world Wunderwald opened."
+      "description": "The second indoor world opened as Magic Forest, now Wunderwald."
     },
     {
       "date": "2007",
       "kind": "publicOpening",
-      "description": "The themed world Ithaka opened."
+      "description": "The Troy area, now Ithaka, opened."
     },
     {
-      "date": "2011",
       "kind": "publicOpening",
-      "description": "The themed world Magische Vallei opened."
+      "description": "Magische Vallei opening year is inconsistent across official sources; candidate dates retained.",
+      "dateCandidates": [
+        {
+          "date": "2011",
+          "sources": [
+            {
+              "name": "Toverland — over-toverland",
+              "url": "https://www.toverland.com/over-toverland",
+              "description": "Current overview retains a 2011 date for Magische Vallei, conflicting with the 2013 chronology in the park’s anniversary quiz and ride pages. This inconsistency is preserved rather than silently resolved."
+            }
+          ]
+        },
+        {
+          "date": "2013",
+          "sources": [
+            {
+              "name": "Toverland — jubileumquiz",
+              "url": "https://www.toverland.com/25/jubileumquiz",
+              "description": "The 2026 anniversary quiz explicitly dates arrival of the Dwervels in Magische Vallei to 18 April 2013; current attraction pages also give 2013 for the area’s new rides. This disagrees with the overview’s 2011 claim; distinction between previews and ceremonial opening is not established."
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "2018",
@@ -165,6 +191,31 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/609881742",
       "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Toverland — dit-is-toverland",
+      "url": "https://www.toverland.com/dit-is-toverland",
+      "description": "Current marketing page checked 2026-11-15 describes 25 hectares and six themed worlds. Area is the stated visitor-park figure, not the whole landholding or future resort."
+    },
+    {
+      "name": "Toverland — nieuwsbericht-bezoekersaantal2025",
+      "url": "https://www.toverland.com/pers/nieuws/nieuwsbericht-bezoekersaantal2025",
+      "description": "Official report of 1,137,000 visitors in 2025, checked 2026-11-15. Future resort investment is an announced development, not operating accommodation."
+    },
+    {
+      "name": "Toverland — over-toverland",
+      "url": "https://www.toverland.com/over-toverland",
+      "description": "Current overview retains a 2011 date for Magische Vallei, conflicting with the 2013 chronology in the park’s anniversary quiz and ride pages. This inconsistency is preserved rather than silently resolved."
+    },
+    {
+      "name": "Toverland — jubileumquiz",
+      "url": "https://www.toverland.com/25/jubileumquiz",
+      "description": "The 2026 anniversary quiz explicitly dates arrival of the Dwervels in Magische Vallei to 18 April 2013; current attraction pages also give 2013 for the area’s new rides. This disagrees with the overview’s 2011 claim; distinction between previews and ceremonial opening is not established."
+    },
+    {
+      "name": "Gelissen Group — Holding company",
+      "url": "https://gelissengroup.nl/",
+      "description": "Current group page checked 2026-11-15 describes Gelissen Group as the holding company of Toverland and Gepla. It does not establish the immediate legal shareholding chain or ultimate controlling entity; no direct ownership link is asserted."
     }
   ],
   "timezone": "Europe/Amsterdam",
@@ -180,10 +231,23 @@
           "description": "Reports 1,174,000 visitors in 2024."
         }
       ]
+    },
+    {
+      "year": 2025,
+      "visitors": 1137000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Toverland — nieuwsbericht-bezoekersaantal2025",
+          "url": "https://www.toverland.com/pers/nieuws/nieuwsbericht-bezoekersaantal2025",
+          "description": "Official report of 1,137,000 visitors in 2025, checked 2026-11-15. Future resort investment is an announced development, not operating accommodation."
+        }
+      ]
     }
   ],
   "imageIds": [
     "520fc00b-60c6-4ed2-9a85-b354949ed2f6"
   ],
-  "primaryImageId": "520fc00b-60c6-4ed2-9a85-b354949ed2f6"
+  "primaryImageId": "520fc00b-60c6-4ed2-9a85-b354949ed2f6",
+  "areaHectares": 25
 }
