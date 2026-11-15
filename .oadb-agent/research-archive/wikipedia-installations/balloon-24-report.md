@@ -58,3 +58,7 @@ Targeted editorial research only, not systematic extraction of another ride data
 - `git diff --check`: PASS.
 - Reviewed the attraction diff for preserved identity/draft, park scope, resolved manufacturer/model references, chronology, source precision, and separation of catalog and installation values.
 - Research limitations and image blocking are explicit above and in the backlog; the supported content subset is ready for coordinator review/commit.
+
+## Coordinated Commons retry
+
+2026-11-15: imported verified original from https://commons.wikimedia.org/wiki/File:Balloon_Race_Plopsaland.jpg after cooldown. 2015 view of the suspended balloon baskets at Plopsaland, visually inspected. Image ID `e3e7ff40-13de-4cd4-acbd-16d159c715b7`, record `src/content/images/e3e7ff40-13de-4cd4-acbd-16d159c715b7.json`, asset `public/uploads/e3e7ff40-13de-4cd4-acbd-16d159c715b7.jpg`; linked to the attraction. Importer reverified creator, supported license and SHA-1. Earlier rate-limit limitation is resolved.
