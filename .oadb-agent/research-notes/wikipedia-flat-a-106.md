@@ -1,0 +1,5 @@
+# Wizard’s Fury — unresolved follow-up
+
+- **Shared park status, outside assigned ownership:** `src/content/parks/wonderland-sydney-q8031906.json` currently says `status: operating`, `draft: true`. https://dictionaryofsydney.org/place/australias_wonderland confirms closure on April 26, 2004. Coordinator/park owner should correct status while preserving the draft flag.
+- **Specifications and official material:** no accessible original manual or park ride page found. https://www.wonderlandhistory.net/content/wizards_fury and Wayback fallback were inaccessible. Discovery leads claim 900 riders/hour and a 122 cm restriction (https://coasterpedia.net/wiki/Wizard%27s_Fury); neither was corroborated or applied. Recover dated official brochures/manuals before adding throughput, restrictions, dimensions or duration. Operator speed recollection is already qualified in the record.
+- **Park region:** Transylvania is a lead on https://coasterpedia.net/wiki/Wizard%27s_Fury, but no matching region record exists and accessible independent evidence did not establish the assignment. Park owner can confirm a dated map and create the shared region if needed.
