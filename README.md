@@ -18,6 +18,7 @@ Content collections live in `src/content/*` and are validated by Zod in `src/con
 - `rideModels`: manufacturer-specific model families and their child layouts, configurations,
   generations, and named variants
 - `attractions`: park-linked attractions, including roller coaster-specific fields
+- `shows`: park-linked productions, optionally linked to a theater or movie theater, with sourced performance runs
 - `taxonomy`: normalized lookup entries (elements, lift mechanisms, statuses, etc.)
 
 Key model rules:
@@ -25,6 +26,7 @@ Key model rules:
 - `id` is an internal immutable key used for references.
 - `slug` is the clean URL key. Attraction slugs are unique within a park and appear under
   `/parks/{parkSlug}/{attractionSlug}`.
+  Show slugs are also unique within a park and appear under `/parks/{parkSlug}/shows/{showSlug}`.
 - `wikidataId` (optional, `Q...`) can be stored on core entities.
 - Relationships are encoded once on the child or subject entity; reverse relationships are derived.
 - Content entities other than contributor profiles can list sources with a name and optional URL, description, and `imageId`. Use the
@@ -43,6 +45,21 @@ Key model rules:
 - Multi-course attractions may list named `courses`. Use official course names from available
   sources where possible; otherwise use clear identifiers such as `left`/`right` or color-based
   designations. Courses are embedded descriptions and do not receive independent IDs.
+- `attractionType` is optional: `ride`, `activity`, `exhibit`, `theater`, or `movieTheater`.
+  Classify the main visitor experience; an interactive scene remains an exhibit. Unknown types
+  stay unset. Theaters are venues; their productions live in `shows`, separately from attraction lists.
+- Shows require an immutable ID, slug, name and `parkId`. Optional `showFormat` is `live`
+  (performers are essential), `automated` (programmed physical figures, fountains or lights), or
+  `film` (a screened presentation, including effects). Optional `venueId` references an attraction
+  of type `theater` or `movieTheater` in the same park. Venue show lists are derived from that link.
+- A show is a production at a park. Optional lifecycle `status` is `planned`, `active` or `retired`;
+  active means part of the repertoire, not necessarily performing today. Optional `seasonal`
+  describes availability without promising an annual return. Ending a run does not retire a show.
+- Optional show `runs` contain a `label`, optional `startDate`/`endDate` (including partial dates),
+  `status` (`announced` plans or `confirmed` observed runs), and at least one source. A label can
+  identify a season whose dates are unknown. Record each documented return on the same production;
+  run dates belong here, while general production changes belong in `history`. Runs describe
+  engagement periods, not daily showtimes. An elapsed announced date never confirms occurrence.
 - Restaurants and shops set exactly one of `parkId` or `districtId`; the two parent references are
   mutually exclusive.
 - Parks and destinations embed `ownership` and `operation` records referencing organizations.
@@ -64,7 +81,7 @@ Key model rules:
 4. For a new attraction:
    - create file in `src/content/attractions`
    - set `parkId` to a valid park `id`
-   - if `type = rollerCoaster`, fill `coaster` details as available
+   - optionally classify `attractionType` and fill supported ride-model and trajectory details
 5. Images:
    - add an image record under `src/content/images` with an `id`, an uploaded image path,
      `licenseId`, and either `contributorId` or `attribution` text with an optional `attributionUrl`

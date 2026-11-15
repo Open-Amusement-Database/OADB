@@ -4,6 +4,7 @@ import { imageAttribution } from "../../../lib/image-attribution";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
+import ShowList from "../../../components/ShowList.astro";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
 import {
   getPublishedCollection,
@@ -72,6 +73,13 @@ const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.licenseId) : undefined;
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
+const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
+const venueShows = isTheater
+  ? (await getPublishedCollection("shows")).filter((show) => show.data.venueId === attraction.data.id)
+  : [];
+const attractionTypeLabels = {
+  ride: "Ride", activity: "Play / activity", exhibit: "Exhibit", theater: "Theater", movieTheater: "Movie theater",
+};
 ---
 
 <BaseLayout title={attraction.data.name} flush>
@@ -102,14 +110,15 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
         </a>
       </p>
     )}
-    <p class="mt-2">
+    {attraction.data.attractionType && <p class="mt-2">Type: {attractionTypeLabels[attraction.data.attractionType]}</p>}
+    {(!attraction.data.attractionType || attraction.data.attractionType === "ride" || knownRideModel) && <p class="mt-2">
       Ride model:{" "}
       {knownRideModel ? (
         <a href={`/ride-models/${knownRideModel.data.slug}`}>{knownRideModel.data.name}</a>
       ) : (
         <span class="text-slate-300">not recorded</span>
       )}
-    </p>
+    </p>}
     <p class="mt-2">
       Manufacturer{manufacturers.length === 1 ? "" : "s"}:{" "}
       {manufacturers.length > 0 ? (
@@ -125,6 +134,11 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
     </p>
     {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
   </section>
+
+  {isTheater && <section class="content-section" aria-labelledby="shows-heading">
+    <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows at this venue</h2>
+    {venueShows.length ? <ShowList shows={venueShows} parkSlug={park.data.slug} /> : <p class="meta-text">No productions recorded yet.</p>}
+  </section>}
 
   <section class="content-section" aria-labelledby="history-heading">
     <h2 id="history-heading" class="mb-4 text-xl font-semibold">History</h2>

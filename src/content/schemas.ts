@@ -674,6 +674,41 @@ const zPark = z
   .strict();
 
 const zAttractionEnvironment = z.enum(["indoor", "outdoor", "mixed"]);
+const zAttractionType = z.enum(["ride", "activity", "exhibit", "theater", "movieTheater"]);
+
+const zShowRun = z
+  .object({
+    label: z.string().min(1).max(240),
+    startDate: zHistoricalDate.optional(),
+    endDate: zHistoricalDate.optional(),
+    status: z.enum(["announced", "confirmed"]),
+    sources: z.array(zSourceRef).min(1).max(20),
+  })
+  .strict()
+  .refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
+    message: "Run endDate must be on or after startDate",
+    path: ["endDate"],
+  });
+
+const zShow = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    draft: zDraftFlag,
+    wikidataId: zWikidataId.optional(),
+    parkId: zEntityId,
+    venueId: zEntityId.optional(),
+    name: z.string().min(1),
+    description: z.string().max(5000).optional(),
+    showFormat: z.enum(["live", "automated", "film"]).optional(),
+    status: z.enum(["planned", "active", "retired"]).optional(),
+    seasonal: z.boolean().optional(),
+    runs: z.array(zShowRun).max(200).optional(),
+    ...zImageReferences,
+    sources: zSources,
+    history: zHistory,
+  })
+  .strict();
 
 const zAttractionCourse = z
   .object({
@@ -865,6 +900,7 @@ const zBaseAttraction = z
     enclosingParkRegionId: zEntityId.optional(),
     name: z.string().min(1),
     status: zAttractionStatus,
+    attractionType: zAttractionType.optional(),
     environment: zAttractionEnvironment.optional(),
     description: z.string().max(5000).optional(),
     wikipedia: zUrl.optional(),
@@ -904,6 +940,7 @@ export const parksSchema = zPark;
 export const parkRegionsSchema = zParkRegion;
 export const rideModelsSchema = zRideModel;
 export const attractionsSchema = zAttraction;
+export const showsSchema = zShow;
 export const taxonomySchema = zTaxonomyEntry;
 export type Source = z.infer<typeof zSourceRef>;
 export type HistoryEvent =
@@ -926,4 +963,7 @@ export type Park = z.infer<typeof parksSchema>;
 export type ParkRegion = z.infer<typeof parkRegionsSchema>;
 export type RideModel = z.infer<typeof rideModelsSchema>;
 export type Attraction = z.infer<typeof attractionsSchema>;
+export type AttractionType = z.infer<typeof zAttractionType>;
+export type Show = z.infer<typeof showsSchema>;
+export type ShowRun = z.infer<typeof zShowRun>;
 export type TaxonomyEntry = z.infer<typeof taxonomySchema>;

@@ -20,12 +20,13 @@ export function adminPathForEntry(entry: RepositoryEntry, entries: RepositoryEnt
   const slug = entrySlug(entry);
   if (!slug) return `/admin/${entry.collection}`;
 
-  if (entry.collection === "attractions") {
+  if (entry.collection === "attractions" || entry.collection === "shows") {
     const park = entries.find(
       (candidate) => candidate.collection === "parks" && candidate.data.id === entry.data.parkId,
     );
     const parkSlug = park && entrySlug(park);
-    if (parkSlug) return `/admin/parks/${segment(parkSlug)}/rides/${segment(slug)}`;
+    const section = entry.collection === "shows" ? "shows" : "rides";
+    if (parkSlug) return `/admin/parks/${segment(parkSlug)}/${section}/${segment(slug)}`;
   }
 
   return `/admin/${entry.collection}/${segment(slug)}`;
@@ -53,17 +54,18 @@ export function resolveAdminRoute(
   if (!collection) return undefined;
   if (parts.length === 2) return { collection };
 
-  if (collection === "parks" && parts.length === 5 && parts[3] === "rides") {
+  if (collection === "parks" && parts.length === 5 && ["rides", "shows"].includes(parts[3])) {
+    const childCollection = parts[3] === "shows" ? "shows" : "attractions";
     const park = entries.find(
       (entry) => entry.collection === "parks" && entrySlug(entry) === parts[2],
     );
     const entry = entries.find((candidate) => {
-      if (candidate.collection !== "attractions" || candidate.data.parkId !== park?.data.id)
+      if (candidate.collection !== childCollection || candidate.data.parkId !== park?.data.id)
         return false;
       const slug = entrySlug(candidate);
       return slug === parts[4];
     });
-    return entry ? { collection: "attractions", entry } : undefined;
+    return entry ? { collection: childCollection, entry } : undefined;
   }
 
   if (parts.length !== 3) return undefined;
