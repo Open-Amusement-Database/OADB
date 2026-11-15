@@ -92,3 +92,7 @@ The coordinator can commit the supported attraction and manufacturer records now
 - Preserved the verified Commons candidate for coordinated retry; made no further image download attempts.
 - Follow-up validation result is recorded below.
 - Follow-up `pnpm check`: **PASS**, exit 0; Astro checked 115 files with **0 errors, 0 warnings, 0 hints**; data validation passed for **6662 entries across 15 collections** at check time. Inspected the entire new organization and attraction follow-up diffs; `git diff --check` passed. No files staged or committed.
+
+## Coordinated Commons retry
+
+2026-11-15: imported verified original from https://commons.wikimedia.org/wiki/File:Balloon_Race.JPG after cooldown. Historical 2013 view with striped balloon envelopes, visually verified by the installation researcher. Image ID `9d697f8b-f418-421a-bd69-e1a1238b637a`, record `src/content/images/9d697f8b-f418-421a-bd69-e1a1238b637a.json`, asset `public/uploads/9d697f8b-f418-421a-bd69-e1a1238b637a.jpg`; linked to the attraction. Importer reverified creator, supported license and SHA-1. Earlier rate-limit limitation is resolved.
