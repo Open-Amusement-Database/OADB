@@ -1,0 +1,4 @@
+# Berserker unresolved research
+
+- Image import is coordinator-owned: https://commons.wikimedia.org/wiki/File:California%27s_Great_America_(14343145535).jpg. Indexed metadata: Berserker, Jeremy Thompson, May 28, 2014, CC BY 2.0, Flickr reviewed, 3648 × 2736 JPEG. Direct page retrieval failed; visual review and license verification remain necessary before import. No downloads or shared image records made.
+- https://www.greatamericaparks.com/great-america-rides/yukon-yahoo/ confirms the internal move and renaming but does not date them. Seek dated maps or announcements before dated history events. https://www.sixflags.com/cagreatamerica/attractions/berserker establishes only opening year. Exact opening day, speed, dimensions, vehicle count and throughput remain unverified; do not copy family maxima.
