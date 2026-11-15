@@ -1,0 +1,77 @@
+{
+  "id": "skycar-mysterious-island",
+  "slug": "skycar-mysterious-island",
+  "draft": false,
+  "parkId": "mysterious-island-zhuhai",
+  "name": "Skycar",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Skycar (云霄飞车) is an Intamin Accelerator Coaster at Mysterious Island in Zhuhai. Its hydraulic launch leads into a 34 m tower and a vertical loop. It opened in December 2005 and is reported standing but not operating; the last operating date has not been established.",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "capacity": {
+    "ridersPerHour": 680,
+    "ridersPerHourMethod": "claimed"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "hydraulicLaunch",
+      "gravity"
+    ],
+    "lengthM": 450,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 34,
+      "maxSpeedKmh": 91,
+      "inversionsCount": 1
+    }
+  },
+  "sources": [
+    {
+      "name": "Intamin — Skycar",
+      "url": "https://www.intamin.com/project/skycar/",
+      "description": "Manufacturer project page. HTML counter data-end-val values read 15 November 2026 give 450 m length, 91 km/h speed, 680 passengers/hour and 34 m height. The LSM Launch Coaster navigation category does not establish a conversion of this hydraulic installation."
+    },
+    {
+      "name": "onride.de — Accelerator Coaster installation history",
+      "url": "https://onride.de/viewtopic.php?t=20836",
+      "description": "German enthusiast chronology identifies Yunxiao Fenche / Skycar at Mysterious Island as an Intamin Accelerator Coaster with inversions, opened December 2005."
+    },
+    {
+      "name": "CoasterGallery — Accelerator Coaster",
+      "url": "https://www.coastergallery.com/CP/Top_Thrill_Dragster_10.html",
+      "description": "Identifies Skycar at Mysterious Island in Zhuhai as a 2005 Intamin Accelerator Coaster and describes the family as hydraulically launched."
+    },
+    {
+      "name": "China Weather — Ocean Spring Resort",
+      "url": "https://www.weather.com.cn/trip/jqpd/05/368127.shtml",
+      "description": "12 May 2008 account names 云霄飞车, describes a 91 km/h launch, 34 m tower and vertical 360-degree loop. Its 20-person capacity claim conflicts with German Wikipedia’s four four-seat cars, so no train seating count is adopted. The January 2006 opening date concerns the resort."
+    },
+    {
+      "name": "Richard Bannister — SBNO coasters",
+      "url": "https://www.bannister.org/coasters/sbno.htm",
+      "description": "Live enthusiast list read 15 November 2026 includes Skycar at Mysterious Island among coasters still standing but not operating. Does not establish the last operating day or permanent closure."
+    },
+    {
+      "name": "Wikipedia — Accelerator Coaster (English)",
+      "url": "https://en.wikipedia.org/wiki/Accelerator_Coaster",
+      "description": "Discovery list records 2005 opening and SBNO status. Manufacturer measurements are preferred to rounded table figures."
+    }
+  ],
+  "history": [
+    {
+      "kind": "publicOpening",
+      "date": "2005-12",
+      "statusAfter": "operating",
+      "description": "December 2005 opening reported in the German onride.de installation chronology; CoasterGallery corroborates the year."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-accelerator-coaster"
+  }
+}
