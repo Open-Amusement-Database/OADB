@@ -6,6 +6,9 @@ import { studioPhotoRecognition } from "./src/studio/server/vite-plugin-photo-re
 
 // https://astro.build/config
 export default defineConfig({
+  redirects: {
+    "/parks/efteling/pandavision": "/parks/efteling/shows/pandavision",
+  },
   vite: {
     optimizeDeps: {
       exclude: ["maplibre-gl"],

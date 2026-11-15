@@ -86,7 +86,7 @@ const attractionTypeLabels = {
   <EntityHero
     title={attraction.data.name}
     location={locationLabel}
-    operationLabel={operationLabel}
+    operationLabel={isTheater ? `Venue · ${operationLabel}` : operationLabel}
     imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
     attribution={primaryImage
       ? {
