@@ -28,13 +28,17 @@ Next actions
   image IDs to the park or rides. No image is preferable to an
   unverified/misidentified image. Keep exact Commons file-page URLs for
   suitable but unapplied candidates and document blockers.
-  Initial Commons check (2026-11-15): Rewind Racers photo at
-  https://commons.wikimedia.org/wiki/File:Adventure_City_-_52208477799.jpg
-  depicts the ride, but its CC BY 2.0 license is not in OADB's approved
-  importer catalog. The Site rejected it; no image record was committed.
-  Entrance image https://commons.wikimedia.org/wiki/File:Adventure_City_-_52207187992.jpg
-  is likewise CC BY 2.0. Continue searching for eligible alternatives;
-  do not substitute an unrelated identically named museum image.
+  Commons imports (2026-11-15): the CC BY 2.0 support added to main
+  is now included on this branch. Imported and linked:
+  - Adventure City entrance, primary park image:
+    https://commons.wikimedia.org/wiki/File:Adventure_City_-_52207187992.jpg
+    image ID 28571550-1f5f-4ee6-bcc1-c89da369cf5c
+  - Rewind Racers, primary attraction image:
+    https://commons.wikimedia.org/wiki/File:Adventure_City_-_52208477799.jpg
+    image ID 1d4e5a3b-7adb-4e54-9d61-ab68d696e009
+  OADB Research Tools verified creator, license, byte size and SHA-1.
+  Continue image searches for Rescue Ride, Balloon Race, Barnstormer
+  Planes and Freeway Coaster; do not use unrelated lookalike images.
 - Validate the draft records with pnpm check before marking the PR ready.
 - Keep Toverland out of scope until its separate uncommitted work is reconciled;
   recent committed research also covers Efteling, Phantasialand and Disneyland Paris.
@@ -45,6 +49,6 @@ Mode: bounded fallback, because subscription quota bucket, usage percentage
 and reset time were unavailable. Observed quota change: unknown.
 Scope: one park, five new draft attraction records; no schema changes.
 Validation: pnpm check NOT RUN — GitHub connector has no command execution.
-Images: not imported; Commons importer unavailable without repository shell.
+Images: two CC BY 2.0 originals imported and linked using the OADB Research Tools Site; other attraction images remain.
 Branch: codex/adventure-city-research-2026-11-15
 PR: https://github.com/frederikcreemers/oadb/pull/1 (draft; pending validation).
