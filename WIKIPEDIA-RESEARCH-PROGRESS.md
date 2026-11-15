@@ -1,6 +1,6 @@
 # Wikipedia ride installation research — paused checkpoint
 
-Saved 2026-11-15 at 22:45 UTC, at the user's request after their last quota reset. Resume only when the user returns after the quota reset. The research task remains incomplete. The user subsequently requested merging and pushing the completed subset now; 125 installation results are committed for this partial delivery. The research worktree remains active for the remaining work. Check the main/remote Git history for the delivery merge and push.
+Saved 2026-11-15 at 22:45 UTC, at the user's request after their last quota reset. Resume only when the user returns after the quota reset. The research task remains incomplete. The user subsequently requested merging and pushing the completed subset now; 125 installation results are committed for this partial delivery. The completed subset was merged into main at `8026307a6c1ed28ea6d6a5756fd77af99906a15c`, including the latest remote Adventure City work. A clean export of that exact merge passed `pnpm check` (6,794 entries, zero diagnostics) and `pnpm build` (9,454 pages). This checkpoint accompanies the requested push to origin/main. The research worktree remains active with ten unfinished content/image files for next-week resumption.
 
 ## Resume here
 
