@@ -82,3 +82,7 @@ Re-searched all organization records for Kawasho, 川鉄, JFE Shoji, Ito En, Ito
 - **ito-en / sponsor:** https://www.itoen.co.jp/company/profile/ explicitly equates 株式会社伊藤園 with ITO EN, LTD., established 1966-08-22 in Japan. https://www.parque-net.com/attraction/amigo_balloon.html directly credits that Japanese company as sponsor; no subsidiary or start date inferred.
 
 Organization relationship blocker removed from active notes. Opening date and Commons download remain unresolved. Follow-up `pnpm check` passed: 115 Astro files, zero errors/warnings/hints; 6,693 data entries across 15 collections validated. Reviewed both new organization records and the ride relationship additions; both organization IDs uniquely resolve. `git diff --check` passed. No staging or commits.
+
+## Coordinated Commons retry
+
+2026-11-15: imported visually verified Amigo Balloon original, Yanajin33, 2014-03-15, CC BY-SA3.0. Image018f9c09-71f7-43d5-9c6c-9bbbda64d808; src/content/images/018f9c09-71f7-43d5-9c6c-9bbbda64d808.json and public/uploads/018f9c09-71f7-43d5-9c6c-9bbbda64d808.jpg linked to ride. Canonical Commons source and checksum verified by importer. Earlier download blocker resolved.
