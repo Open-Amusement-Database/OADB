@@ -59,3 +59,7 @@ This was a single-attraction factual investigation, not systematic database extr
 `pnpm check` passed after the content write: Astro checked 115 files with zero errors/warnings/hints; data validation passed for 6,642 entries across 15 collections. Existing empty contributors-directory glob notice only. Reviewed the complete new-file diff for identity, evidence, chronological history and resolved references. Shared worktree status changed concurrently as other chats worked; only the three paths listed above belong to this assignment.
 
 Remaining limitation: image import blocked. Model conflict and unsupported specifications are explicitly documented in the record/report; no arbitrary factual selection was made. A manufacturer installation sheet would resolve the family conflict if later available.
+
+## Coordinated Commons retry
+
+2026-11-15: visually verified the 2021 photograph of the moving Inside Out gondolas. Imported https://commons.wikimedia.org/wiki/File:Inside_Out_Emotional_Whirlwind_in_motion.jpg as image 8f509cf4-90b9-4b09-ba2c-5d1e05279cca (Jeremy Thompson, CC BY 2.0). Added src/content/images/8f509cf4-90b9-4b09-ba2c-5d1e05279cca.json and public/uploads/8f509cf4-90b9-4b09-ba2c-5d1e05279cca.jpg, and linked the attraction. Importer verified original checksum and license; prior image-access blocker resolved.
