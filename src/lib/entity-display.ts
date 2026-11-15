@@ -1,7 +1,8 @@
 import { getCountryName } from "./countries";
 
 type HistoryEvent = {
-  date: string;
+  date?: string;
+  dateCandidates?: { date: string }[];
   kind: string;
   temporary?: boolean;
   plannedPublicOpeningDate?: string;
@@ -46,11 +47,19 @@ function yearOf(date?: string) {
 }
 
 export function getOperationLabel(history: HistoryEvent[], status: string): string {
-  const openingYear = history
-    .filter((event) => event.kind === "publicOpening")
-    .map((event) => yearOf(event.date))
-    .filter((year): year is string => Boolean(year))
-    .sort()[0];
+  const openingDisputed = history.some(
+    (event) => event.kind === "publicOpening" && event.dateCandidates,
+  );
+  const closureDisputed = history.some(
+    (event) => event.kind === "closure" && !event.temporary && event.dateCandidates,
+  );
+  const openingYear = openingDisputed
+    ? undefined
+    : history
+        .filter((event) => event.kind === "publicOpening")
+        .map((event) => yearOf(event.date))
+        .filter((year): year is string => Boolean(year))
+        .sort()[0];
 
   if (status === "operating" || status === "seasonal") {
     if (openingYear) {
@@ -69,12 +78,14 @@ export function getOperationLabel(history: HistoryEvent[], status: string): stri
     return statusLabels[status];
   }
 
-  const closureYear = history
-    .filter((event) => event.kind === "closure" && !event.temporary)
-    .map((event) => yearOf(event.date))
-    .filter((year): year is string => Boolean(year))
-    .sort()
-    .at(-1);
+  const closureYear = closureDisputed
+    ? undefined
+    : history
+        .filter((event) => event.kind === "closure" && !event.temporary)
+        .map((event) => yearOf(event.date))
+        .filter((year): year is string => Boolean(year))
+        .sort()
+        .at(-1);
 
   if (openingYear && closureYear) {
     return `Operated ${openingYear}–${closureYear}`;

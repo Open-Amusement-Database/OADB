@@ -70,6 +70,18 @@ const define = (
   folder: `src/content/${name}`,
   schema,
   ...options,
+  // Every collection except contributors supports history.
+  relationships: [
+    ...options.relationships,
+    ...(name === "contributors"
+      ? []
+      : [
+          {
+            path: "history.*.dateCandidates.*.sources.*.imageId",
+            collection: "images" as const,
+          },
+        ]),
+  ],
 });
 
 export const collections: Record<CollectionName, CollectionDefinition> = {
@@ -185,6 +197,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "stations.*.imageIds.*", collection: "images", multiple: true },
       { path: "stations.*.primaryImageId", collection: "images" },
       { path: "stations.*.sources.*.imageId", collection: "images" },
+      { path: "stations.*.history.*.dateCandidates.*.sources.*.imageId", collection: "images" },
       {
         path: "stations.*.history.*.contractorOrganizationIds.*",
         collection: "organizations",

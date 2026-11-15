@@ -94,9 +94,39 @@ const zAttractionStatus = z.enum([
   "underConstruction",
 ]);
 
+const zDateCandidates = z
+  .array(
+    z
+      .object({
+        date: zHistoricalDate,
+        sources: z.array(zSourceRef).min(1).max(20),
+      })
+      .strict(),
+  )
+  .min(2)
+  .max(20)
+  .refine(
+    (candidates) =>
+      new Set(candidates.map((candidate) => candidate.date)).size === candidates.length,
+    "Candidate dates must be distinct",
+  );
+
 const zHistoryEventBase = {
-  date: zHistoricalDate,
+  date: zHistoricalDate.optional(),
+  dateCandidates: zDateCandidates.optional(),
   description: z.string().max(2000).optional(),
+};
+
+const validateHistoryDate = (
+  event: { date?: string; dateCandidates?: z.infer<typeof zDateCandidates> },
+  context: z.RefinementCtx,
+) => {
+  if ((event.date !== undefined) === (event.dateCandidates !== undefined))
+    context.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["date"],
+      message: "Provide either a date or sourced candidate dates, but not both",
+    });
 };
 
 const zAnnouncedHistoryEvent = z
@@ -188,6 +218,7 @@ const zHistoryEvent = z
     zRelocationHistoryEvent,
   ])
   .superRefine((event, context) => {
+    validateHistoryDate(event, context);
     if (event.kind === "relocation" && !event.previousAddress && !event.newAddress)
       context.addIssue({
         code: z.ZodIssueCode.custom,
@@ -195,40 +226,42 @@ const zHistoryEvent = z
       });
   });
 
-const zAttractionLifecycleStatusHistoryEvent = z.discriminatedUnion("kind", [
-  z
-    .object({
-      ...zHistoryEventBase,
-      kind: z.literal("announced"),
-      plannedPublicOpeningDate: zHistoricalDate.optional(),
-      statusAfter: zAttractionStatus.optional(),
-    })
-    .strict(),
-  z
-    .object({
-      ...zHistoryEventBase,
-      kind: z.literal("constructionStarted"),
-      contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
-      statusAfter: zAttractionStatus.optional(),
-    })
-    .strict(),
-  z
-    .object({
-      ...zHistoryEventBase,
-      kind: z.literal("publicOpening"),
-      statusAfter: zAttractionStatus.optional(),
-    })
-    .strict(),
-  z
-    .object({
-      ...zHistoryEventBase,
-      kind: z.literal("closure"),
-      temporary: z.boolean().optional(),
-      expectedReopeningDate: zHistoricalDate.optional(),
-      statusAfter: zAttractionStatus.optional(),
-    })
-    .strict(),
-]);
+const zAttractionLifecycleStatusHistoryEvent = z
+  .discriminatedUnion("kind", [
+    z
+      .object({
+        ...zHistoryEventBase,
+        kind: z.literal("announced"),
+        plannedPublicOpeningDate: zHistoricalDate.optional(),
+        statusAfter: zAttractionStatus.optional(),
+      })
+      .strict(),
+    z
+      .object({
+        ...zHistoryEventBase,
+        kind: z.literal("constructionStarted"),
+        contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
+        statusAfter: zAttractionStatus.optional(),
+      })
+      .strict(),
+    z
+      .object({
+        ...zHistoryEventBase,
+        kind: z.literal("publicOpening"),
+        statusAfter: zAttractionStatus.optional(),
+      })
+      .strict(),
+    z
+      .object({
+        ...zHistoryEventBase,
+        kind: z.literal("closure"),
+        temporary: z.boolean().optional(),
+        expectedReopeningDate: zHistoricalDate.optional(),
+        statusAfter: zAttractionStatus.optional(),
+      })
+      .strict(),
+  ])
+  .superRefine(validateHistoryDate);
 
 const zRetrackHistoryEvent = z
   .object({
@@ -237,7 +270,8 @@ const zRetrackHistoryEvent = z
     contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
     retrackedLengthM: z.number().positive().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine(validateHistoryDate);
 
 const zTrainChangeHistoryEvent = z
   .object({
@@ -247,7 +281,8 @@ const zTrainChangeHistoryEvent = z
     previousTrainDescription: z.string().max(1000).optional(),
     newTrainDescription: z.string().max(1000).optional(),
   })
-  .strict();
+  .strict()
+  .superRefine(validateHistoryDate);
 
 const zAttractionStatusChangeHistoryEvent = z
   .object({
@@ -257,6 +292,7 @@ const zAttractionStatusChangeHistoryEvent = z
     newStatus: zAttractionStatus,
   })
   .strict()
+  .superRefine(validateHistoryDate)
   .refine(
     (event) => !event.previousStatus || event.previousStatus !== event.newStatus,
     "A status change must change the attraction status",

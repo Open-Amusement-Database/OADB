@@ -1,4 +1,5 @@
 ---
+import { getEntry } from "astro:content";
 import type { HistoryEvent } from "../content/schemas";
 import { faTrain } from "@fortawesome/free-solid-svg-icons";
 import FontAwesomeIcon from "./FontAwesomeIcon.astro";
@@ -19,9 +20,21 @@ type Props = {
 
 const { items, organizationNames = new Map<string, string>() } = Astro.props;
 
+// Candidate dates determine placement only; the timeline displays every alternative.
+const sortDate = (event: HistoryEvent) =>
+  event.date ?? event.dateCandidates?.map((candidate) => candidate.date).sort()[0] ?? "";
+const sourceImageIds = [...new Set(items.flatMap(({ event }) =>
+  event.dateCandidates?.flatMap((candidate) =>
+    candidate.sources.flatMap((source) => source.imageId ? [source.imageId] : []),
+  ) ?? [],
+))];
+const sourceImages = new Map(await Promise.all(sourceImageIds.map(async (id) =>
+  [id, (await getEntry("images", id))?.data.path] as const,
+)));
+
 const sortedItems = items
   .map((item, index) => ({ ...item, index }))
-  .sort((left, right) => left.event.date.localeCompare(right.event.date) || left.index - right.index);
+  .sort((left, right) => sortDate(left.event).localeCompare(sortDate(right.event)) || left.index - right.index);
 const primaryCount = sortedItems.filter((item) => !item.related).length;
 const relatedCount = sortedItems.length - primaryCount;
 
@@ -166,15 +179,42 @@ const getEventFacts = (event: HistoryEvent) => {
           >
             <span class="absolute -left-[0.4rem] top-1.5 size-3 rounded-full border-2 border-oadb-bg bg-oadb-mint ring-2 ring-slate-700" />
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <time class="text-sm font-semibold tabular-nums text-oadb-mint" datetime={item.event.date}>
-                {formatDate(item.event.date)}
-              </time>
+              {item.event.date ? (
+                <time class="text-sm font-semibold tabular-nums text-oadb-mint" datetime={item.event.date}>
+                  {formatDate(item.event.date)}
+                </time>
+              ) : (
+                <span class="text-sm font-semibold tabular-nums text-oadb-mint">
+                  {item.event.dateCandidates?.map((candidate) => formatDate(candidate.date)).join(" or ")} — disputed
+                </span>
+              )}
               {item.subject && (
                 <a class="text-sm font-medium" href={item.subject.href}>{item.subject.name}</a>
               )}
             </div>
             <h3 class="mt-1 text-base font-semibold">{getEventTitle(item.event)}</h3>
             {item.event.description && <p class="mt-1 text-slate-300">{item.event.description}</p>}
+            {item.event.dateCandidates && (
+              <details class="mt-2 text-sm text-slate-300">
+                <summary class="cursor-pointer">Sources for disputed dates</summary>
+                <ul class="mt-2 space-y-2">
+                  {item.event.dateCandidates.map((candidate) => (
+                    <li>
+                      <time class="font-semibold" datetime={candidate.date}>{formatDate(candidate.date)}</time>
+                      <ul class="ml-4 list-disc">
+                        {candidate.sources.map((source) => {
+                          const href = source.url ?? (source.imageId ? sourceImages.get(source.imageId) : undefined);
+                          return <li>
+                            {href ? <a href={href}>{source.name}</a> : source.name}
+                            {source.description && <span> — {source.description}</span>}
+                          </li>;
+                        })}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             {facts.length > 0 && (
               <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-400">
                 {facts.map((fact) => <li>{fact}</li>)}

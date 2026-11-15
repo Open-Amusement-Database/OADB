@@ -21,7 +21,7 @@ function unwrap(schema: AnySchema): { schema: AnySchema; optional: boolean } {
 
 function shapeOf(schema: AnySchema): Record<string, AnySchema> {
   const current = unwrap(schema).schema;
-  if (current._def.typeName === "ZodDiscriminatedUnion") {
+  if (["ZodUnion", "ZodDiscriminatedUnion"].includes(current._def.typeName)) {
     const options = [...current._def.options.values()] as AnySchema[];
     return Object.assign({}, ...options.map((option) => shapeOf(option)));
   }
@@ -108,6 +108,8 @@ function pathPattern(path: string) {
   return path.replace(/\.\d+(?=\.|$)/g, ".*");
 }
 function fieldTooltip(path: string) {
+  if (path.endsWith("history.*.dateCandidates"))
+    return "For a disputed date, leave Date empty and add at least two distinct dates with their sources.";
   switch (pathPattern(path)) {
     case "contributorId":
       return "Use this contributor's current name and URL for credit, instead of attribution text.";
@@ -550,7 +552,11 @@ function normalizeValue(schema: AnySchema, value: unknown): unknown {
           .filter(Boolean);
     return values.map((item) => normalizeValue(current._def.type, item));
   }
-  if (current._def.typeName === "ZodObject" && value && typeof value === "object")
+  if (
+    ["ZodObject", "ZodUnion", "ZodDiscriminatedUnion"].includes(current._def.typeName) &&
+    value &&
+    typeof value === "object"
+  )
     return normalizeRecord(current, value as FormValues);
   return value;
 }
@@ -585,6 +591,8 @@ export function normalizeRecord(schema: AnySchema, values: FormValues): Record<s
     if (handledUnionRoots.has(root)) continue;
     const childSchema = shape[root];
     if (!childSchema) continue;
+    // An emptied candidates editor switches the event back to its single date.
+    if (path === "dateCandidates" && Array.isArray(value) && value.length === 0) continue;
     if (path.includes(".")) setPath(output, path, value);
     else output[path] = normalizeValue(childSchema, value);
   }
@@ -712,7 +720,15 @@ function fieldsForShape(
                   : unionFields(definition, state, item, {}, `${semanticPath}.*`),
               newButtonLabel: `Add ${label(name).toLowerCase()}`,
               renderEntry: (entry) =>
-                String(entry.name ?? entry.date ?? Object.values(entry).find(Boolean) ?? "Entry"),
+                String(
+                  entry.name ??
+                    entry.date ??
+                    (Array.isArray(entry.dateCandidates)
+                      ? `${entry.dateCandidates.map((candidate) => candidate.date).join(" or ")} (disputed)`
+                      : undefined) ??
+                    Object.values(entry).find(Boolean) ??
+                    "Entry",
+                ),
             },
           ];
         return [
