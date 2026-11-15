@@ -99,6 +99,33 @@ describe("repository validation", () => {
     expect(inboundReferences(entries, "parks", "park")).toHaveLength(1);
   });
 
+  it("validates contributor references and protects credited profiles from deletion", () => {
+    const image: RepositoryEntry = {
+      collection: "images",
+      path: "src/content/images/photo.json",
+      data: {
+        id: "photo",
+        path: "/uploads/photo.jpg",
+        licenseId: "license",
+        contributorId: "github-123",
+      },
+    };
+    const contributor: RepositoryEntry = {
+      collection: "contributors",
+      path: "src/content/contributors/github-123.json",
+      data: { id: "github-123", name: "Photographer", url: "https://example.org" },
+    };
+    const creditIssues = (entries: RepositoryEntry[]) =>
+      validateRepository(entries).filter((issue) => issue.field === "contributorId");
+    expect(creditIssues([image])).toEqual([
+      expect.objectContaining({ message: "Unknown contributors ID 'github-123'" }),
+    ]);
+    expect(creditIssues([image, contributor])).toEqual([]);
+    expect(inboundReferences([image, contributor], "contributors", "github-123")).toEqual([
+      { entry: image, field: "contributorId" },
+    ]);
+  });
+
   it("serializes stable two-space JSON with a trailing newline", () => {
     expect(serializeRecord({ id: "x" })).toBe('{\n  "id": "x"\n}\n');
   });

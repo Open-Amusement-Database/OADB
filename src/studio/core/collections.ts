@@ -1,6 +1,7 @@
 import type { z } from "astro/zod";
 import {
   attractionsSchema,
+  contributorsSchema,
   destinationsSchema,
   districtsSchema,
   imagesSchema,
@@ -16,6 +17,7 @@ import {
 export const collectionNames = [
   "licenses",
   "images",
+  "contributors",
   "organizations",
   "destinations",
   "districts",
@@ -71,6 +73,12 @@ const define = (
 });
 
 export const collections: Record<CollectionName, CollectionDefinition> = {
+  contributors: define("contributors", "Contributors", "Contributor", contributorsSchema, {
+    filenameField: "id",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "url", "id"],
+    relationships: [],
+  }),
   licenses: define("licenses", "Licenses", "License", licensesSchema, {
     filenameField: "slug",
     titleFields: ["name", "shortName", "spdxId", "id"],
@@ -81,8 +89,9 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   images: define("images", "Images", "Image", imagesSchema, {
     filenameField: "id",
     titleFields: ["description", "attribution", "path", "id"],
-    searchFields: ["id", "path", "attribution", "description"],
+    searchFields: ["id", "path", "contributorId", "attribution", "description"],
     relationships: [
+      { path: "contributorId", collection: "contributors" },
       { path: "licenseId", collection: "licenses" },
       { path: "sources.*.imageId", collection: "images" },
     ],

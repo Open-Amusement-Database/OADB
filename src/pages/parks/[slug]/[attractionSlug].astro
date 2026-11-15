@@ -1,4 +1,6 @@
 ---
+import { getCollection } from "astro:content";
+import { imageAttribution } from "../../../lib/image-attribution";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
@@ -40,6 +42,10 @@ const [taxonomyLabelMap, images, licenses, rideModels, organizations] = await Pr
   getPublishedCollection("organizations"),
 ]);
 const imageById = new Map(images.map((image) => [image.data.id, image]));
+const contributors = images.some((image) => image.data.contributorId)
+  ? await getCollection("contributors")
+  : [];
+const contributorById = new Map(contributors.map((entry) => [entry.data.id, entry.data]));
 const licenseById = new Map(licenses.map((license) => [license.data.id, license]));
 const rideModelById = new Map(rideModels.map((rideModel) => [rideModel.data.id, rideModel]));
 const organizationById = new Map(organizations.map((organization) => [organization.data.id, organization]));
@@ -72,8 +78,7 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
     imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
     attribution={primaryImage
       ? {
-          name: primaryImage.data.attribution,
-          url: primaryImage.data.attributionUrl,
+          ...imageAttribution(primaryImage.data, contributorById),
           licenseName: primaryImageLicense?.data.name,
           licenseUrl: primaryImageLicense?.data.canonicalUrl,
         }

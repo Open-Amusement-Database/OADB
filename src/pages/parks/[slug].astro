@@ -1,4 +1,6 @@
 ---
+import { getCollection } from "astro:content";
+import { imageAttribution } from "../../lib/image-attribution";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EntityHero from "../../components/EntityHero.astro";
 import FontAwesomeIcon from "../../components/FontAwesomeIcon.astro";
@@ -58,6 +60,10 @@ const operators = (park.data.operation ?? [])
   .filter((operation) => Boolean(operation.organization));
 
 const imageById = new Map(images.map((image) => [image.data.id, image]));
+const contributors = images.some((image) => image.data.contributorId)
+  ? await getCollection("contributors")
+  : [];
+const contributorById = new Map(contributors.map((entry) => [entry.data.id, entry.data]));
 const licenseById = new Map(licenses.map((license) => [license.data.id, license]));
 const primaryImageId = park.data.primaryImageId ?? park.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
@@ -161,8 +167,7 @@ const historyItems = [
     imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
     attribution={primaryImage
       ? {
-          name: primaryImage.data.attribution,
-          url: primaryImage.data.attributionUrl,
+          ...imageAttribution(primaryImage.data, contributorById),
           licenseName: primaryImageLicense?.data.name,
           licenseUrl: primaryImageLicense?.data.canonicalUrl,
         }

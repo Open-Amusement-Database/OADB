@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import {
   attractionsSchema,
+  contributorsSchema,
   destinationsSchema,
   districtsSchema,
   imagesSchema,
@@ -16,6 +17,7 @@ import {
 export * from "./schemas";
 
 export const collections = {
+  contributors: defineCollection({ type: "data", schema: contributorsSchema }),
   organizations: defineCollection({ type: "data", schema: organizationsSchema }),
   licenses: defineCollection({ type: "data", schema: licensesSchema }),
   images: defineCollection({ type: "data", schema: imagesSchema }),

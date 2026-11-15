@@ -330,6 +330,14 @@ const zLicense = z
     history: zHistory,
   })
   .strict();
+const zContributor = z
+  .object({
+    id: zEntityId,
+    name: z.string().trim().min(1).max(240),
+    url: zUrl.refine((value) => /^https?:\/\//i.test(value), "Expected an HTTP or HTTPS URL"),
+  })
+  .strict();
+
 const zImage = z
   .object({
     id: zEntityId,
@@ -340,13 +348,18 @@ const zImage = z
       .regex(/^(?:public\/|\/)uploads\/.+$/, "Expected an uploaded image path")
       .refine((value) => !value.split("/").includes(".."), "Path cannot contain '..' segments"),
     description: z.string().min(1).max(500).optional(),
-    attribution: z.string().min(1).max(240),
+    contributorId: zEntityId.optional(),
+    attribution: z.string().trim().min(1).max(240).optional(),
     attributionUrl: zUrl.optional(),
     licenseId: zEntityId,
     sources: zSources,
     history: zHistory,
   })
-  .strict();
+  .strict()
+  .refine((image) => !!image.contributorId || !!image.attribution, {
+    message: "Choose a contributor or provide attribution text",
+    path: ["attribution"],
+  });
 
 const zImageReferences = {
   imageIds: z.array(zEntityId).max(50).optional(),
@@ -798,6 +811,7 @@ const zAttraction = zBaseAttraction;
 
 export const organizationsSchema = zOrganization;
 export const licensesSchema = zLicense;
+export const contributorsSchema = zContributor;
 export const imagesSchema = zImage;
 export const destinationsSchema = zDestination;
 export const districtsSchema = zDistrict;
@@ -816,6 +830,7 @@ export type HistoryEvent =
   | z.infer<typeof zAttractionStatusChangeHistoryEvent>;
 export type Organization = z.infer<typeof organizationsSchema>;
 export type License = z.infer<typeof licensesSchema>;
+export type Contributor = z.infer<typeof contributorsSchema>;
 export type Image = z.infer<typeof imagesSchema>;
 export type Accommodation = z.infer<typeof zAccommodation>;
 export type Waterpark = z.infer<typeof zWaterpark>;

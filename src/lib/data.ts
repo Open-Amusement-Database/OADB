@@ -12,8 +12,8 @@ export type RideModelEntry = CollectionEntry<"rideModels">;
 export type AttractionEntry = CollectionEntry<"attractions">;
 export type TaxonomyEntry = CollectionEntry<"taxonomy">;
 
-export function filterPublishedEntries<T extends { data: { draft?: boolean } }>(entries: T[]) {
-  return entries.filter((entry) => entry.data.draft !== true);
+export function filterPublishedEntries<T extends { data: object }>(entries: T[]) {
+  return entries.filter((entry) => !("draft" in entry.data) || entry.data.draft !== true);
 }
 
 export async function getPublishedCollection<C extends CollectionKey>(collection: C) {
