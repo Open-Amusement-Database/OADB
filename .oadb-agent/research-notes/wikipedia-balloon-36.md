@@ -1,0 +1,5 @@
+# Balloonride — KidZcity unresolved research
+
+- Manufacturer/model: Italian origin confirmed at https://kidzcity.nl/nl/actueel/kidzcity-bestaat-20-jaar; eight suspended baskets and rising/tilting motion at https://kidzcity.nl/nl/attracties/balloonride. Zamperla Balloon Race 8 is plausible, but no explicit attribution was found. Compare https://www.zamperla.com/product/samba-balloon8 and https://www.sartoriamusement.com/product/balloon-flight/. Obtain a manufacturer plate, purchasing/inspection document or explicit park/manufacturer attribution before mapping. Shared models already exist; no missing dependency.
+- Installation specifications: height, footprint, speed, throughput, duration and height limits unverified. Approximate child occupancy cannot establish an exact total. Next step: installation-specific operating/inspection sheet from park; do not transfer catalog maxima.
+- Images: indexed Commons searches for KidZcity/Balloonride found no eligible file; Commons API returned HTTP 403 and Special:Search was inaccessible. Recheck Commons when accessible, including ballonnenmolen. Official photos lack a verified Commons license and were not imported.
