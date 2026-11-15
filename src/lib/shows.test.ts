@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Show, ShowRun } from "../content/schemas";
-import { groupShows, showDateRange, showSection } from "./shows";
+import { groupShows, showDateRange, showSection, showsAtVenue } from "./shows";
 
 const today = "2026-11-15";
 const run = (dates: Partial<ShowRun> = {}): ShowRun => ({
@@ -189,5 +189,53 @@ describe("show grouping", () => {
     ]);
     expect(shows).toEqual(original);
     expect(groupShows([], today)).toEqual([]);
+  });
+});
+
+describe("venue-specific show lists", () => {
+  it("scopes dates and timing to each venue, with run locations overriding the default", () => {
+    const shows = [
+      {
+        data: {
+          name: "Moving show",
+          status: "active" as const,
+          venueId: "new",
+          runs: [
+            run({ venueId: "old", startDate: "2020", endDate: "2021" }),
+            run({ startDate: "2025" }),
+            run({ enclosingParkRegionId: "square", startDate: "2027", endDate: "2027" }),
+          ],
+        },
+      },
+    ];
+    const original = structuredClone(shows);
+    const old = showsAtVenue(shows, "old");
+    const current = showsAtVenue(shows, "new");
+    expect(old[0].data.runs).toHaveLength(1);
+    expect(showSection(old[0].data, today)).toBe("past");
+    expect(showDateRange(old[0].data)).toBe("2020 – 2021");
+    expect(current[0].data.runs).toHaveLength(1);
+    expect(showSection(current[0].data, today)).toBe("current");
+    expect(showsAtVenue(shows, "unrelated")).toEqual([]);
+    expect(shows).toEqual(original);
+  });
+
+  it("supports run-only venues without claiming an undated historical engagement is current", () => {
+    const shows = [
+      {
+        data: {
+          name: "Moving show",
+          status: "active" as const,
+          runs: [
+            run({ venueId: "old", startDate: "2000" }),
+            run({ venueId: "next", startDate: "2027", status: "announced" }),
+          ],
+        },
+      },
+    ];
+    expect(showSection(showsAtVenue(shows, "old")[0].data, today)).toBe("unknown");
+    expect(showSection(showsAtVenue(shows, "next")[0].data, today)).toBe("upcoming");
+    const legacy = [{ data: { name: "Resident", venueId: "venue", status: "active" as const } }];
+    expect(showSection(showsAtVenue(legacy, "venue")[0].data, today)).toBe("current");
   });
 });

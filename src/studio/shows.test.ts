@@ -102,6 +102,97 @@ describe("show and attraction schemas", () => {
   });
 });
 
+describe("show run locations", () => {
+  const area: RepositoryEntry = {
+    collection: "parkRegions",
+    path: "src/content/parkRegions/area.json",
+    data: { id: "area", slug: "area", name: "Area", parkId: "park" },
+  };
+
+  it("allows an optional venue or area independently of the show's default location", () => {
+    for (const location of [{}, { venueId: "theater" }, { enclosingParkRegionId: "area" }]) {
+      const data = { ...show, venueId: "theater", runs: [{ ...run, ...location }] };
+      expect(showsSchema.parse(data)).toMatchObject(data);
+      expect(validateRepository([park, venue, area, production(data)])).toEqual([]);
+    }
+    expect(
+      showsSchema.safeParse({
+        ...show,
+        runs: [{ ...run, venueId: "theater", enclosingParkRegionId: "area" }],
+      }).success,
+    ).toBe(false);
+  });
+
+  it("checks nested location existence and park membership and protects referenced places", () => {
+    for (const [field, target] of [
+      ["venueId", venue],
+      ["enclosingParkRegionId", area],
+    ] as const) {
+      const entry = production({ runs: [{ ...run, [field]: target.data.id }] });
+      expect(validateRepository([park, entry])).toContainEqual(
+        expect.objectContaining({
+          field: `runs.*.${field}`,
+          message: expect.stringContaining("Unknown"),
+        }),
+      );
+      expect(
+        validateRepository([
+          park,
+          { ...target, data: { ...target.data, parkId: "elsewhere" } },
+          entry,
+        ]),
+      ).toContainEqual(
+        expect.objectContaining({
+          field: `runs.*.${field}`,
+          message: "A show's location must belong to the same park",
+        }),
+      );
+      expect(inboundReferences([entry], target.collection, String(target.data.id))).toEqual([
+        { entry, field: `runs.*.${field}` },
+      ]);
+    }
+  });
+
+  it("edits nested locations using the parent show's park and preserves them on save", () => {
+    const otherVenue = { ...venue, data: { ...venue.data, id: "other-theater", parkId: "other" } };
+    const otherArea = { ...area, data: { ...area.data, id: "other-area", parkId: "other" } };
+    const data = {
+      ...show,
+      runs: [
+        { ...run, venueId: "theater" },
+        { ...run, enclosingParkRegionId: "area" },
+      ],
+    };
+    const state = {
+      entries: [park, venue, area, otherVenue, otherArea],
+      files: [],
+      revision: "test",
+      backend: {},
+    } as never;
+    const fields = schemaFields(collections.shows, state, data);
+    const runs = fields.find((field) => field.name === "runs")!;
+    if (runs.kind !== "array" || !Array.isArray(runs.of)) throw new Error("Expected run editor");
+    for (const [name, id, otherId] of [
+      ["venueId", "theater", "other-theater"],
+      ["enclosingParkRegionId", "area", "other-area"],
+    ]) {
+      const field = runs.of.find((field) => field.name === name)!;
+      if (field.kind !== "select" || typeof field.options !== "function")
+        throw new Error("Expected location selector");
+      expect(field.options({ data: {}, parentData: { parkId: "park" } } as never)).toEqual([
+        expect.objectContaining({ value: id }),
+      ]);
+      expect(field.options({ data: {}, parentData: { parkId: "other" } } as never)).toEqual([
+        expect.objectContaining({ value: otherId }),
+      ]);
+      expect(field.options({ data: {} } as never)).toEqual([]);
+    }
+    expect(showsSchema.parse(normalizeRecord(collections.shows.schema as never, data))).toEqual(
+      showsSchema.parse(data),
+    );
+  });
+});
+
 describe("show relationships", () => {
   it("accepts any same-park attraction as a venue, and rejects missing or wrong-park venues", () => {
     const entry = production({ venueId: "theater" });

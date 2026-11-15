@@ -727,7 +727,15 @@ const zEvent = z
   .strict();
 
 const zShowRun = zProgrammeRun
-  .extend({ eventId: zEntityId.optional() })
+  .extend({
+    eventId: zEntityId.optional(),
+    venueId: zEntityId.optional(),
+    enclosingParkRegionId: zEntityId.optional(),
+  })
+  .refine((run) => !run.venueId || !run.enclosingParkRegionId, {
+    message: "Choose a venue or an area for this run",
+    path: ["enclosingParkRegionId"],
+  })
   .refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
     message: "Run endDate must be on or after startDate",
     path: ["endDate"],

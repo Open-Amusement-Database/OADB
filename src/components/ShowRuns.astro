@@ -7,13 +7,22 @@ type Props = { runs: ShowRun[] };
 const { runs } = Astro.props;
 const events = runs.some((run) => run.eventId) ? await getPublishedCollection("events") : [];
 const eventNames = new Map(events.map((event) => [event.data.id, event.data.name]));
+const venues = runs.some((run) => run.venueId) ? await getPublishedCollection("attractions") : [];
+const regions = runs.some((run) => run.enclosingParkRegionId) ? await getPublishedCollection("parkRegions") : [];
+const parks = venues.length ? await getPublishedCollection("parks") : [];
+const parkSlugs = new Map(parks.map((park) => [park.data.id, park.data.slug]));
+const venueById = new Map(venues.map((venue) => [venue.data.id, venue.data]));
+const regionNames = new Map(regions.map((region) => [region.data.id, region.data.name]));
 const sortedRuns = [...runs].sort((a, b) =>
   (b.startDate ?? b.endDate ?? "").localeCompare(a.startDate ?? a.endDate ?? ""),
 );
 ---
 
 <ul class="space-y-4">
-  {sortedRuns.map((run) => (
+  {sortedRuns.map((run) => {
+    const venue = run.venueId ? venueById.get(run.venueId) : undefined;
+    const parkSlug = venue ? parkSlugs.get(venue.parkId) : undefined;
+    return (
     <li>
       <p class="font-medium">{run.label}</p>
       <p class="meta-text">
@@ -23,6 +32,8 @@ const sortedRuns = [...runs].sort((a, b) =>
         {" · "}{run.status === "announced" ? "Announced dates; occurrence not verified" : "Confirmed run"}
       </p>
       {run.eventId && eventNames.has(run.eventId) && <p class="meta-text">Event: {eventNames.get(run.eventId)}</p>}
+      {venue && <p class="meta-text">Venue: {parkSlug ? <a href={`/parks/${parkSlug}/${venue.slug}`}>{venue.name}</a> : venue.name}</p>}
+      {run.enclosingParkRegionId && regionNames.has(run.enclosingParkRegionId) && <p class="meta-text">Area: {regionNames.get(run.enclosingParkRegionId)}</p>}
       {run.scheduleNote && <p class="mt-1 text-sm">{run.scheduleNote}</p>}
       {run.scheduleUrl && <p class="mt-1 text-sm"><a href={run.scheduleUrl}>Official schedule</a></p>}
       <details class="mt-1">
@@ -30,5 +41,6 @@ const sortedRuns = [...runs].sort((a, b) =>
         <div class="mt-2"><SourceList sources={run.sources} /></div>
       </details>
     </li>
-  ))}
+    );
+  })}
 </ul>

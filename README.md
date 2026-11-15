@@ -65,6 +65,12 @@ Key model rules:
   identify a season whose dates are unknown. Record each documented return on the same production;
   run dates belong here, while general production changes belong in `history`. Runs describe
   engagement periods, not daily showtimes. An elapsed announced date never confirms occurrence.
+- Show runs may set either `venueId` or `enclosingParkRegionId`, referencing a location in the show's
+  park. A run location replaces the entire show-level location for that engagement; a run area does
+  not inherit the default venue. Omitting both uses the show-level default. For a moving production
+  with unknown locations in some periods, leave the show-level location unset and locate only the
+  supported runs. Keep location evidence in the run's sources. Venue pages derive their show lists,
+  date ranges and timing from the runs at that venue; the full production remains on its show page.
 - Events represent named time-limited programmes, whether recurring or one-off. Required `parkIds`
   lists participating parks; one programme may cover several parks. Optional `themes` supports
   `winter`, `christmas`, `halloween`, and `music`, in combination. Leave it unset when none applies.

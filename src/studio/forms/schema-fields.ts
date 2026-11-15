@@ -130,6 +130,10 @@ function fieldTooltip(path: string) {
       return "Events this offering belongs to. Membership does not establish dates or participation in every edition.";
     case "runs.*.eventId":
       return "Optional event for this run. It must include the show's park; source show dates independently.";
+    case "runs.*.venueId":
+      return "Same-park attraction hosting this run. Overrides the show's location; choose a venue or an area, not both.";
+    case "runs.*.enclosingParkRegionId":
+      return "Same-park area for this run. Overrides the show's location. Leave both run locations empty to use the show's default.";
     case "runs.*.scheduleNote":
       return "Explain selected days or exceptions within the overall run window.";
     case "runs.*.scheduleUrl":
@@ -174,7 +178,8 @@ function relationOptions(state: StudioState, relation: RelationshipDefinition, d
     )
     .filter((entry) => !relation.taxonomyKind || entry.data.kind === relation.taxonomyKind)
     .filter((entry) =>
-      relation.path !== "venueId" || relation.collection !== "attractions"
+      !["venueId", "runs.*.venueId"].includes(relation.path) ||
+      relation.collection !== "attractions"
         ? true
         : entry.data.parkId === data?.parkId,
     )
@@ -679,7 +684,11 @@ function fieldsForShape(
     if (relation) {
       const isImageRelation = relation.collection === "images";
       const isRegionRelation = relation.collection === "parkRegions";
-      const isShowVenue = definition.name === "shows" && semanticPath === "venueId";
+      const isRunLocation =
+        definition.name === "shows" &&
+        ["runs.*.venueId", "runs.*.enclosingParkRegionId"].includes(semanticPath);
+      const isShowVenue =
+        definition.name === "shows" && ["venueId", "runs.*.venueId"].includes(semanticPath);
       const displayName =
         semanticPath === "imageIds"
           ? "Attached images"
@@ -694,7 +703,8 @@ function fieldsForShape(
           multiple: typeName(schema) === "ZodArray",
           options:
             isImageRelation || isRegionRelation || isShowVenue
-              ? ({ data }) => relationOptions(state, relation, data)
+              ? ({ data, parentData }) =>
+                  relationOptions(state, relation, isRunLocation ? parentData : data)
               : relationOptions(state, relation),
           ...(isImageRelation ? { reloadOnChangeOf: ["__newImages"] } : {}),
           ...(isShowVenue ? { reloadOnChangeOf: ["parkId"] } : {}),

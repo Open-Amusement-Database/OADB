@@ -104,16 +104,17 @@ export function validateRepository(
             field: relation.path,
             message: `'${value}' is not taxonomy kind '${relation.taxonomyKind}'`,
           });
+        else if (
+          entry.collection === "shows" &&
+          ["venueId", "runs.*.venueId", "runs.*.enclosingParkRegionId"].includes(relation.path) &&
+          target.data.parkId !== entry.data.parkId
+        )
+          issues.push({
+            path: entry.path,
+            field: relation.path,
+            message: "A show's location must belong to the same park",
+          });
       }
-    }
-    if (entry.collection === "shows" && typeof entry.data.venueId === "string") {
-      const venue = ids.get("attractions")!.get(entry.data.venueId);
-      if (venue && venue.data.parkId !== entry.data.parkId)
-        issues.push({
-          path: entry.path,
-          field: "venueId",
-          message: "A show's venue must belong to the same park",
-        });
     }
     const imageIds = Array.isArray(entry.data.imageIds) ? entry.data.imageIds : [];
     if (

@@ -2,6 +2,30 @@ import type { Show } from "../content/schemas";
 
 type ShowTiming = Pick<Show, "status" | "seasonal" | "runs">;
 
+export function showsAtVenue<T extends { data: Pick<Show, "venueId" | "status" | "runs"> }>(
+  shows: T[],
+  venueId: string,
+): T[] {
+  return shows.flatMap((show) => {
+    const isDefaultVenue = show.data.venueId === venueId;
+    const runs = show.data.runs?.filter((run) =>
+      run.venueId ? run.venueId === venueId : !run.enclosingParkRegionId && isDefaultVenue,
+    );
+    if (!isDefaultVenue && !runs?.length) return [];
+    return [
+      {
+        ...show,
+        data: {
+          ...show.data,
+          runs,
+          // Being active elsewhere does not establish an ongoing run at an old venue.
+          status: !isDefaultVenue && show.data.status === "active" ? undefined : show.data.status,
+        },
+      },
+    ];
+  });
+}
+
 function formatShowDate(date: string) {
   if (date.length === 4) return date;
   return new Intl.DateTimeFormat("en-GB", {

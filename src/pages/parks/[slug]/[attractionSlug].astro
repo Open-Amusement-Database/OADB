@@ -5,6 +5,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import ShowList from "../../../components/ShowList.astro";
+import { showsAtVenue } from "../../../lib/shows";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
 import {
   getPublishedCollection,
@@ -74,7 +75,7 @@ const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.lic
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
 const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
-const venueShows = (await getPublishedCollection("shows")).filter((show) => show.data.venueId === attraction.data.id);
+const venueShows = showsAtVenue(await getPublishedCollection("shows"), attraction.data.id);
 const attractionTypeLabels = {
   ride: "Ride", activity: "Play / activity", exhibit: "Exhibit", theater: "Theater", movieTheater: "Movie theater",
 };

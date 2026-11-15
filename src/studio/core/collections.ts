@@ -274,6 +274,8 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "venueId", collection: "attractions" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "runs.*.eventId", collection: "events" },
+      { path: "runs.*.venueId", collection: "attractions" },
+      { path: "runs.*.enclosingParkRegionId", collection: "parkRegions" },
       { path: "runs.*.sources.*.imageId", collection: "images" },
       ...commonPlaceRelationships(),
     ],
