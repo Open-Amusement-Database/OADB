@@ -8,7 +8,10 @@
   "trajectory": {
     "guidance": [
       "track"
-    ]
+    ],
+    "metrics": {
+      "inversionsCount": 3
+    }
   },
   "sources": [
     {
@@ -30,7 +33,35 @@
       "name": "Disneyland Paris — Disney Village",
       "url": "https://www.disneylandparis.com/en-int/destinations/disney-village",
       "description": "Official description of Disney Village as a retail, dining, and entertainment district."
+    },
+    {
+      "name": "Disneyland Paris — accessibility map, March 2026",
+      "url": "https://brochure.disneylandparis.com/HCP/EN/awds/common/data/catalogue.pdf",
+      "description": "Attraction identity, experience type and enclosing area. Map edition visually checked 2026-11-15; not a daily operating calendar."
+    },
+    {
+      "name": "Julie Ears — extinct Disneyland Paris attractions",
+      "url": "https://julieears.com/en/guides/disneyland-paris-extinct-attractions/",
+      "description": "Historical review updated October 7, 2026; former experiences, locations and replacements. Approximate dates remain approximate; no speculative causes imported."
+    },
+    {
+      "name": "Disneyland Paris — Avengers Campus",
+      "url": "https://news.disneylandparis.com/en/avengers-campus/",
+      "description": "Official campus overview checked November 15, 2026; describes the live acts and states Flight Force has three inversions and a 120 cm minimum height. Does not independently establish each act’s current performance schedule."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2022",
+      "kind": "renameOrRebrand",
+      "previousName": "Rock ’n’ Roller Coaster avec Aerosmith",
+      "newName": "Avengers Assemble: Flight Force",
+      "description": "Existing coaster transformed for Avengers Campus."
+    }
+  ],
+  "enclosingParkRegionId": "dlp-avengers-campus",
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 120
+  }
 }
