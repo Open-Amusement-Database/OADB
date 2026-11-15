@@ -4,6 +4,7 @@ import {
   inboundReferences,
   serializeRecord,
   validateRepository,
+  validateAttractionRideModels,
   type RepositoryEntry,
 } from "./repository";
 
@@ -14,6 +15,37 @@ describe("collection registry", () => {
       expect(definition.folder).toBe(`src/content/${definition.name}`);
       expect(definition.schema).toBeDefined();
     }
+  });
+});
+
+describe("ride-model evidence precision", () => {
+  const model = (id: string, parentRideModelId?: string): RepositoryEntry => ({
+    collection: "rideModels",
+    path: `src/content/rideModels/${id}.json`,
+    data: { id, ...(parentRideModelId ? { parentRideModelId } : {}) },
+  });
+  const ride = (rideModelId: string, customConfiguration?: true): RepositoryEntry => ({
+    collection: "attractions",
+    path: "src/content/attractions/ride.json",
+    data: { rideModel: { rideModelId, ...(customConfiguration ? { customConfiguration } : {}) } },
+  });
+
+  it("keeps a supported family valid when standardized variants are later added", () => {
+    const entries = [model("family"), ride("family")];
+    expect(validateAttractionRideModels(entries)).toEqual([]);
+    expect(validateAttractionRideModels([...entries, model("variant", "family")])).toEqual([]);
+  });
+
+  it("accepts an exact variant or a proven custom installation", () => {
+    const entries = [model("family"), model("variant", "family")];
+    expect(validateAttractionRideModels([...entries, ride("variant")])).toEqual([]);
+    expect(validateAttractionRideModels([...entries, ride("family", true)])).toEqual([]);
+  });
+
+  it("still rejects a custom flag on a model with no standardized children", () => {
+    expect(validateAttractionRideModels([model("family"), ride("family", true)])).toEqual([
+      expect.objectContaining({ field: "rideModel.customConfiguration" }),
+    ]);
   });
 });
 

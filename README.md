@@ -36,9 +36,9 @@ Key model rules:
   `destinationId`; child organizations point to parents through `parentOrganizationId`.
 - Ride-model families are parent records. A standardized layout, configuration, generation, or
   named variant is a child record linked through `parentRideModelId`. Attractions reference the
-  most specific child model. A custom installation references the parent with
-  `customConfiguration: true`; a direct unflagged family reference is used only when that family
-  has no standardized children.
+  most specific supported model. If the family is known but the variant is not, reference the
+  family without a custom flag, including when it has standardized children. A proven bespoke
+  installation in a family with standardized variants uses `customConfiguration: true`.
 - Multi-course attractions may list named `courses`. Use official course names from available
   sources where possible; otherwise use clear identifiers such as `left`/`right` or color-based
   designations. Courses are embedded descriptions and do not receive independent IDs.
@@ -78,72 +78,30 @@ Key model rules:
 - Start site: `pnpm dev`
 - Run checks: `pnpm check`
 
-## Research agent
+## Research with Codex
 
-Use the GPT-5.6 Terra research agent to investigate one entity and propose sourced updates:
+Use the repository's [OADB Research skill](.agents/skills/oadb-research/SKILL.md) for targeted
+corrections, entity enrichment, or inventory audits. For example:
 
-```sh
-pnpm research -- parks/efteling "Find official opening and ownership history"
+```text
+Use $oadb-research to verify and update the opening dates of Toverland and Bobbejaanland.
 ```
 
-The entity argument accepts a collection/file stem, ID, slug, or exact name. Omit the inquiry to be
-prompted interactively. The agent shows its proposed JSON Pointer changes and sources, then asks
-before writing. Pass `--yes` only when running it in a controlled non-interactive environment.
-While the response streams, the command reports completed web searches and prints a short progress
-heartbeat every 15 seconds. If OpenAI returns a token rate limit, it honors the advertised reset
-delay and retries up to five times.
-Research runs use a staged pipeline: a planner creates two to four independent tasks, up to two
-workers research those tasks in parallel with small prompts, and a final model turns their saved
-evidence into schema-valid changes. Completed plans, worker briefs, consulted URLs, and final
-proposals are cached under `.oadb-agent/research-runs`. Repeating the same inquiry against unchanged
-entity data resumes those artifacts instead of discarding completed work.
-If a worker response is incomplete, the pipeline preserves its partial output and consulted URLs,
-then gives a recovery worker up to two attempts and three additional searches per attempt to fill
-remaining gaps. That recovery state is also resumed on a later run. Content-filtered text is
-discarded and retried once with a clean prompt; if filtering repeats, the task is recorded as a
-limitation so the remaining pipeline can finish.
-When a relationship requires a missing organization, destination, or other entity, the agent can
-also propose complete draft entities and reference their IDs from the target. All proposed files
-are reviewed together and kept only when `pnpm check` passes; failures roll back the target and
-remove newly created files. Suggestions matching an existing identity are resolved as updates or
-no-ops rather than failing on the filename. Attraction identity is scoped by park, so same-name rides
-at different parks can share a slug while the program assigns a distinct id/filename when needed. A
-compact repository index also lets the agent identify related,
-duplicate, or misclassified records and propose atomic updates or deletions. This supports
-migrations such as replacing standalone park/attraction records for a waterpark with an embedded
-destination waterpark.
+Supported in-scope edits can be applied directly. Uncertain claims stay unapplied; consequential
+modeling decisions are presented with evidence. Longer runs retain a compact evidence ledger in
+`.oadb-agent/research-notes/`. The skill reads live schemas and runs `pnpm check`; no API key is needed.
 
-On first use, the CLI prompts for an OpenAI API key using a masked input and stores it with
-user-only permissions at `~/.config/oadb/openai-api-key` (or under `$XDG_CONFIG_HOME`). Set
-`OPENAI_API_KEY` to avoid storing a key. The key is never written into this repository.
+Supporting commands:
 
-The agent uses the Responses API with `gpt-5.6-terra` and its built-in web search. Its research
-policy prioritizes official and primary sources, requires citations for each proposed change, and
-requires an explicit terms/robots assessment before an online database can be used as a source.
-Workers also seek established regional enthusiast and trade publications for technical details
-that primary sources omit, while distinguishing reported details and corroborating important claims.
-Databases such as RCDB are treated as discovery leads by default, not systematically extracted.
-Wikidata is explicitly allowed because its structured data is published under CC0. OpenStreetMap
-location data is allowed under ODbL with attribution.
+- `pnpm location:parks -- --help`: select parks for cached, sequential OSM hierarchy lookups.
+  Previews can make network requests but do not write park content. Full sweeps require an explicit
+  alternative endpoint. Only one process should use this client/cache at a time.
+- `pnpm image:commons -- --help`: inspect or import a Commons original with Studio's eligibility
+  and checksum checks. Subject selection and image links remain the researcher's responsibility.
 
-Ride-model research treats model families and standardized variants as a hierarchy. Candidate
-layouts found in discovery-only databases must be corroborated with manufacturer, park, trade, or
-sufficiently specific independent sources. It must compare more than track length before assigning
-an attraction to a standardized child model; bespoke installations use the parent model and the
-explicit custom-configuration flag.
-
-For parks and destinations, the research command performs one cached, rate-limited Nominatim lookup
-before calling OpenAI. It proposes the coordinates of the matching OSM feature and its complete
-country-specific administrative hierarchy alongside the other researched changes. Cached responses
-live under `.oadb-agent/`.
-
-Each initial worker is bounded to six built-in search calls and 6,000 generated tokens; bounded
-recovery attempts apply only to incomplete workers. Planning and final synthesis do not use web
-search. The pipeline checks a conservative maximum before each unsaved stage, tracks actual
-estimated cost across resumed stages, and stops at the shared $5 inquiry limit.
-Per-stage token/tool usage and estimated cost are appended to `.oadb-agent/costs.jsonl`, which is
-ignored by Git. Pricing and pipeline limits live in `scripts/research-agent/config.ts`. Run
-`pnpm research:costs` to print cumulative estimated spend and the ten most recent API stages.
+The separate `pnpm research` API pipeline remains as legacy tooling with its own credentials,
+prompts, caching, and costs. The Codex skill does not run it, and skill changes do not update its
+prompts. `pnpm research:costs` reports its recorded API usage.
 
 ## CMS (`/admin`)
 

@@ -645,6 +645,7 @@ const zAttractionRideModel = z.union([
   z.literal("notApplicable"),
   z
     .object({
+      // A family reference is valid when its exact variant is not established.
       rideModelId: zEntityId,
       customConfiguration: z.literal(true).optional(),
     })

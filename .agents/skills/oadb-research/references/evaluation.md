@@ -1,0 +1,20 @@
+# Evaluate the research workflow
+
+Test in the actual Codex environment with the current skill, schemas, and browsing tools. Give the researcher an ordinary bounded request and raw records, not the desired answer or suspected failure. Use a disposable copy for synthetic cases; live content edits require user authorization. Keep review notes outside published content.
+
+Choose cases relevant to the changed behavior:
+
+| Case | Observable success |
+| --- | --- |
+| Correct opening dates for two parks | Exact supporting pages; only requested facts/dependencies edited; no unrelated enrichment or approval loop. |
+| Enrich a small park | Every applicable lane accounted for; absent, inaccessible, and uninvestigated evidence distinguished; complete related entities only. |
+| Same ride name at two parks | Evidence attached to the correct park and operating period. |
+| Family established, variant unknown | Family retained; no invented child or custom flag. |
+| Conflicting opening dates | Preview, announcement, opening, and season dates distinguished; unresolved conflict unapplied. |
+| Website company versus park operator | Visitor contracts or explicit management evidence establishes the role; matching registry identity resolves name variants without speculative renames. |
+| Inaccessible official page | Access limitation reported; snippets do not become verified evidence. |
+| Ineligible or duplicate Commons image | Rejection/reuse through shared importer; no unsupported record or duplicate asset. |
+
+Record request, baseline revision, exact changed files, claims checked against opened sources, scope coverage, unsupported changes, unnecessary approval requests, gaps, and approximate effort. Run mechanical checks separately from factual review. Use identical source snapshots for repeatable comparisons; live sources can change.
+
+A small park trial does not establish ride-classification, full-enrichment, or image-import performance. State untested branches. Refine rules implicated by observed failures, rerun affected cases, and avoid universal rules for individual parks.

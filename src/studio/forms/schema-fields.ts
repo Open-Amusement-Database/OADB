@@ -110,7 +110,7 @@ function fieldTooltip(path: string) {
     case "parentRideModelId":
       return "Set the broader manufacturer model family as the parent. Standard layouts, configurations, generations, and named variants are separate child ride models.";
     case "rideModel.rideModelId":
-      return "Choose the most specific known model. Standard layouts and generations reference their child model; custom installations reference the parent model.";
+      return "Choose the most specific known model. Use the family when the variant is unknown; use a child when established. Only proven bespoke installations use the custom flag.";
     case "rideModel.customConfiguration":
       return "Enable only for a custom installation of a model family that also has standardized child models.";
     case "courses.*.name":

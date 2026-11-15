@@ -4,6 +4,7 @@ import { collectionNames } from "../src/studio/core/collections";
 import {
   parseEntryPath,
   validateRepository,
+  validateAttractionRideModels,
   type JsonRecord,
   type RepositoryEntry,
   type RepositoryIssue,
@@ -48,38 +49,6 @@ function validateRideModelHierarchy(entries: RepositoryEntry[]): RepositoryIssue
       seen.add(parentId);
       current = models.get(parentId);
     }
-  }
-  return issues;
-}
-
-function validateAttractionRideModels(entries: RepositoryEntry[]): RepositoryIssue[] {
-  const parentModelIds = new Set(
-    entries
-      .filter((entry) => entry.collection === "rideModels")
-      .map((entry) => entry.data.parentRideModelId)
-      .filter((id): id is string => typeof id === "string"),
-  );
-  const issues: RepositoryIssue[] = [];
-  for (const entry of entries.filter((entry) => entry.collection === "attractions")) {
-    const assignment = entry.data.rideModel;
-    if (!assignment || typeof assignment !== "object" || Array.isArray(assignment)) continue;
-    const rideModelId = (assignment as JsonRecord).rideModelId;
-    if (typeof rideModelId !== "string") continue;
-    const custom = (assignment as JsonRecord).customConfiguration === true;
-    const hasChildModels = parentModelIds.has(rideModelId);
-    if (custom && !hasChildModels)
-      issues.push({
-        path: entry.path,
-        field: "rideModel.customConfiguration",
-        message: "A custom configuration must reference a ride model with standardized children",
-      });
-    if (!custom && hasChildModels)
-      issues.push({
-        path: entry.path,
-        field: "rideModel.rideModelId",
-        message:
-          "Reference a specific child ride model, or mark a custom installation with customConfiguration",
-      });
   }
   return issues;
 }

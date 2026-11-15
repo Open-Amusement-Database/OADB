@@ -18,15 +18,17 @@ Attraction identity is park-scoped, but IDs and filenames remain globally unique
 Classify each attraction as one of:
 
 - **Exact variant**: evidence supports a standardized layout, configuration, generation, size, or named variant.
-- **Model family**: manufacturer and family are supported, but no exact variant is established or the installation is bespoke.
+- **Model family**: manufacturer and family are supported, but no exact variant or custom configuration is established. Reference the family without `customConfiguration`, even when standardized children exist.
 - **Custom in a standardized family**: the family offers standardized children, evidence supports a bespoke installation, and the attraction should reference the parent with `customConfiguration: true`.
 - **Conflicting**: credible evidence disagrees about manufacturer, family, or variant.
 - **Unresolved**: no adequately supported manufacturer/model mapping was found.
 
-Represent a broad manufacturer product family as a parent ride model. Represent standardized layouts, configurations, generations, sizes, and named variants as child ride models linked through `parentRideModelId`; never create a child for each bespoke installation. Reference the most specific supported child. A family with no standardized variants references the family directly without `customConfiguration`.
+Represent a broad manufacturer product family as a parent ride model. Represent standardized layouts, configurations, generations, sizes, and named variants as child ride models linked through `parentRideModelId`; never create a child for each bespoke installation. Reference the most specific supported model. Set `customConfiguration: true` only with affirmative evidence of a bespoke installation in a family with standardized children. Unknown variant does not mean custom. A family without standardized variants references the family directly without the flag.
 
 Track length alone corroborates but does not prove a standardized layout. Cross-check geometry/elements, dimensions, capacity, opening context, installation history, and manufacturer material. A specialist database designation such as an RCDB layout is a discovery lead until eligible evidence confirms it.
 
 ## Complete the branch
 
-For an audit, create a **ledger** containing every in-scope non-draft attraction, including records with no existing `rideModelId` or manufacturer clue. Record current mapping, candidates considered, fingerprint, evidence quality, classification, proposed mapping, and residual uncertainty. The audit is complete only when every row is classified; report conflicting and unresolved rows rather than silently omitting them.
+For an audit, create a **ledger** containing every attraction in the requested population, including records with no existing `rideModel` or manufacturer clue; include drafts when requested and otherwise state the published-only boundary. Record current mapping, candidates considered, fingerprint, evidence quality, classification, proposed mapping, and residual uncertainty. The audit is complete only when every row is classified; report conflicting and unresolved rows rather than silently omitting them.
+
+For full attraction enrichment also cover public identity and park/district, current status, opening/closure/relocation and modification history, manufacturer roles, supported technical specifications and units, official links, and Commons images. Model-only assignments cover classification and dependencies. Distinguish installation specifications from catalog maxima or other variants. Use the evidence outcomes in `SKILL.md` for missing or inaccessible information.
