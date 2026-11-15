@@ -18,7 +18,9 @@ Content collections live in `src/content/*` and are validated by Zod in `src/con
 - `rideModels`: manufacturer-specific model families and their child layouts, configurations,
   generations, and named variants
 - `attractions`: park-linked attractions, including roller coaster-specific fields
-- `shows`: park-linked productions, optionally linked to a theater or movie theater, with sourced performance runs
+- `shows`: park-linked productions, optionally located at an attraction or in a park region, with sourced performance runs
+- `events`: named visitor programmes spanning one or more parks, with sourced runs
+- `parkRegions`: named areas within parks, including useful distinct seasonal areas
 - `taxonomy`: normalized lookup entries (elements, lift mechanisms, statuses, etc.)
 
 Key model rules:
@@ -51,7 +53,10 @@ Key model rules:
 - Shows require an immutable ID, slug, name and `parkId`. Optional `showFormat` is `live`
   (performers are essential), `automated` (programmed physical figures, fountains or lights), or
   `film` (a screened presentation, including effects). Optional `venueId` references an attraction
-  of type `theater` or `movieTheater` in the same park. Venue show lists are derived from that link.
+  in the same park, including theaters and rides used for entertainment. Venue show lists are derived
+  from that link. Alternatively, `enclosingParkRegionId` locates an act in a same-park area. Set at
+  most one: a venue supplies its enclosing area. Either reference may be omitted. Optional
+  `presentationMode` is `fixed`, `roaming`, or `parade`, independent of the show's format.
 - A show is a production at a park. Optional lifecycle `status` is `planned`, `active` or `retired`;
   active means part of the repertoire, not necessarily performing today. Optional `seasonal`
   describes availability without promising an annual return. Ending a run does not retire a show.
@@ -60,6 +65,24 @@ Key model rules:
   identify a season whose dates are unknown. Record each documented return on the same production;
   run dates belong here, while general production changes belong in `history`. Runs describe
   engagement periods, not daily showtimes. An elapsed announced date never confirms occurrence.
+- Events represent named time-limited programmes, whether recurring or one-off. Required `parkIds`
+  lists participating parks; one programme may cover several parks. Optional `themes` supports
+  `winter`, `christmas`, `halloween`, and `music`, in combination. Leave it unset when none applies.
+  Reuse one event record across documented returns, with embedded `runs` following the same dated,
+  sourced, announced/confirmed structure as show runs; do not create annual edition entities.
+- Show runs may reference an `eventId` that includes their park. Source show dates independently:
+  event dates do not establish that a show performs for the entire event. Both event and show runs
+  accept optional `scheduleNote` and `scheduleUrl` for selected days, exceptions and an official
+  calendar. Date windows never imply daily operation.
+- Park regions may have sourced `aliases` for seasonal names of the same place. A seasonal retheme
+  alone does not create a new geographical area. Use a distinct region when a temporary area has a
+  useful separate identity; optional `seasonal` describes its availability. A temporary stage needs
+  an attraction record only when its own venue identity/history is useful; otherwise locate acts in
+  the region and describe the stage.
+- Attractions and park regions may list `eventIds` for events they belong to. Each event must include
+  their park. These links support discovery, not dates or participation in every edition. Do not
+  associate every permanent ride with an event just because it stays open during it. Shows link to
+  events on their runs instead. No reverse lists are stored on events.
 - Restaurants and shops set exactly one of `parkId` or `districtId`; the two parent references are
   mutually exclusive.
 - Parks and destinations embed `ownership` and `operation` records referencing organizations.

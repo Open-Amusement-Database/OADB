@@ -1,9 +1,12 @@
 ---
+import { getPublishedCollection } from "../lib/data";
 import type { ShowRun } from "../content/schemas";
 import SourceList from "./SourceList.astro";
 
 type Props = { runs: ShowRun[] };
 const { runs } = Astro.props;
+const events = runs.some((run) => run.eventId) ? await getPublishedCollection("events") : [];
+const eventNames = new Map(events.map((event) => [event.data.id, event.data.name]));
 const sortedRuns = [...runs].sort((a, b) =>
   (b.startDate ?? b.endDate ?? "").localeCompare(a.startDate ?? a.endDate ?? ""),
 );
@@ -19,6 +22,9 @@ const sortedRuns = [...runs].sort((a, b) =>
         {run.endDate ? <time datetime={run.endDate}>{run.endDate}</time> : "present"}
         {" · "}{run.status === "announced" ? "Announced dates; occurrence not verified" : "Confirmed run"}
       </p>
+      {run.eventId && eventNames.has(run.eventId) && <p class="meta-text">Event: {eventNames.get(run.eventId)}</p>}
+      {run.scheduleNote && <p class="mt-1 text-sm">{run.scheduleNote}</p>}
+      {run.scheduleUrl && <p class="mt-1 text-sm"><a href={run.scheduleUrl}>Official schedule</a></p>}
       <details class="mt-1">
         <summary class="cursor-pointer text-sm">Sources</summary>
         <div class="mt-2"><SourceList sources={run.sources} /></div>

@@ -74,9 +74,7 @@ const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.lic
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
 const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
-const venueShows = isTheater
-  ? (await getPublishedCollection("shows")).filter((show) => show.data.venueId === attraction.data.id)
-  : [];
+const venueShows = (await getPublishedCollection("shows")).filter((show) => show.data.venueId === attraction.data.id);
 const attractionTypeLabels = {
   ride: "Ride", activity: "Play / activity", exhibit: "Exhibit", theater: "Theater", movieTheater: "Movie theater",
 };
@@ -135,7 +133,7 @@ const attractionTypeLabels = {
     {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
   </section>
 
-  {isTheater && <section class="content-section" aria-labelledby="shows-heading">
+  {(isTheater || venueShows.length > 0) && <section class="content-section" aria-labelledby="shows-heading">
     <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows at this venue</h2>
     {venueShows.length ? <ShowList shows={venueShows} parkSlug={park.data.slug} timezone={park.data.timezone} /> : <p class="meta-text">No productions recorded yet.</p>}
   </section>}

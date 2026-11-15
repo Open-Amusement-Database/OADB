@@ -117,13 +117,29 @@ function fieldTooltip(path: string) {
     case "showFormat":
       return "Live: performers are essential. Automated: programmed physical figures, fountains or lights. Film: a screened presentation, including effects.";
     case "venueId":
-      return "Optional theater or movie theater in this park. The venue's show list is derived from this reference.";
+      return "Optional attraction in this park, including a theater or carousel. The venue supplies the enclosing area; its show list is derived from this reference.";
+    case "presentationMode":
+      return "Fixed location, roaming act, or parade. Leave unknown modes empty.";
+    case "aliases":
+      return "Other sourced names for the same place, including seasonal names.";
+    case "themes":
+      return "Optional themes; an event can have several, or none of these.";
+    case "parkIds":
+      return "Parks participating in this event; a programme may span several parks.";
+    case "eventIds":
+      return "Events this offering belongs to. Membership does not establish dates or participation in every edition.";
+    case "runs.*.eventId":
+      return "Optional event for this run. It must include the show's park; source show dates independently.";
+    case "runs.*.scheduleNote":
+      return "Explain selected days or exceptions within the overall run window.";
+    case "runs.*.scheduleUrl":
+      return "Official programme calendar or schedule, when available.";
     case "seasonal":
-      return "A seasonal production may return for several runs; this does not promise an annual return.";
+      return "A seasonal place or production may return; this does not promise an annual return.";
     case "runs":
       return "Record sourced engagements, not daily showtimes. Dates may be partial or unknown; a season label is enough. Keep run dates here rather than duplicating them in history.";
     case "runs.*.status":
-      return "Announced dates are plans. Confirmed dates document an observed run. Passing an announced date does not confirm that the show took place.";
+      return "Announced dates are plans. Confirmed dates document an observed run. Passing an announced date does not confirm that the programme took place.";
     case "contributorId":
       return "Use this contributor's current name and URL for credit, instead of attribution text.";
     case "attribution":
@@ -160,8 +176,7 @@ function relationOptions(state: StudioState, relation: RelationshipDefinition, d
     .filter((entry) =>
       relation.path !== "venueId" || relation.collection !== "attractions"
         ? true
-        : ["theater", "movieTheater"].includes(String(entry.data.attractionType)) &&
-          entry.data.parkId === data?.parkId,
+        : entry.data.parkId === data?.parkId,
     )
     .map((entry) => ({
       value: String(entry.data.id),
@@ -743,6 +758,8 @@ function fieldsForShape(
       }
       case "ZodArray": {
         const item = unwrap(schema._def.type).schema;
+        if (item._def.typeName === "ZodEnum")
+          return [{ ...common, kind: "select", multiple: true, options: enumValues(item) }];
         if (["ZodObject", "ZodUnion", "ZodDiscriminatedUnion"].includes(item._def.typeName))
           return [
             {
@@ -782,8 +799,10 @@ function fieldsForShape(
         return [
           {
             ...common,
-            kind: name === "description" || name === "notes" ? "textarea" : "text",
-            ...(name === "description" || name === "notes" ? { allowNewlines: true } : {}),
+            kind: ["description", "notes", "scheduleNote"].includes(name) ? "textarea" : "text",
+            ...(["description", "notes", "scheduleNote"].includes(name)
+              ? { allowNewlines: true }
+              : {}),
           },
         ];
     }

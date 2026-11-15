@@ -103,9 +103,9 @@ describe("show and attraction schemas", () => {
 });
 
 describe("show relationships", () => {
-  it("accepts a same-park theater or cinema, and rejects missing, wrong-type or wrong-park venues", () => {
+  it("accepts any same-park attraction as a venue, and rejects missing or wrong-park venues", () => {
     const entry = production({ venueId: "theater" });
-    for (const type of ["theater", "movieTheater"])
+    for (const type of ["theater", "movieTheater", "ride"])
       expect(
         validateRepository([
           park,
@@ -113,11 +113,7 @@ describe("show relationships", () => {
           entry,
         ]),
       ).toEqual([]);
-    for (const target of [
-      undefined,
-      { ...venue, data: { ...venue.data, attractionType: "ride" } },
-      { ...venue, data: { ...venue.data, parkId: "elsewhere" } },
-    ]) {
+    for (const target of [undefined, { ...venue, data: { ...venue.data, parkId: "elsewhere" } }]) {
       const issues = validateRepository([park, ...(target ? [target] : []), entry]);
       expect(issues).toContainEqual(
         expect.objectContaining({ path: entry.path, field: "venueId" }),
@@ -219,6 +215,7 @@ describe("show editing in Studio", () => {
       throw new Error("Expected dynamic venue selector");
     expect(field.options({ data: { parkId: "park" } } as never)).toEqual([
       { value: "theater", label: "Theater" },
+      { value: "ride", label: "Theater" },
     ]);
     expect(field.options({ data: { parkId: "other" } } as never)).toEqual([
       { value: "other-theater", label: "Theater" },

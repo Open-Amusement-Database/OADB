@@ -26,6 +26,7 @@ const groups = groupShows(shows, today);
             <p class="mt-1 text-sm text-slate-300">{showDateRange(show)}</p>
             <p class="meta-text">
               {show.showFormat === "live" ? "Live performance" : show.showFormat === "automated" ? "Automated show" : show.showFormat === "film" ? "Film presentation" : "Show"}
+              {show.presentationMode && ` · ${show.presentationMode === "fixed" ? "Fixed location" : show.presentationMode === "roaming" ? "Roaming act" : "Parade"}`}
               {show.status === "planned" && " · Planned"}
               {show.status === "retired" && " · Retired"}
             </p>

@@ -30,6 +30,10 @@ const zSlugLike = z
 
 const zEntityId = zSlugLike;
 const zEntitySlug = zSlugLike;
+const zEventIds = z
+  .array(zEntityId)
+  .max(50)
+  .refine((ids) => new Set(ids).size === ids.length, "Event references must be unique");
 const zWikidataId = z.string().regex(/^Q\d+$/, "Expected Wikidata QID (Q123)");
 const zDraftFlag = z.boolean().default(false);
 
@@ -581,6 +585,9 @@ const zParkRegion = z
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
     parkId: zEntityId,
+    aliases: z.array(z.string().min(1).max(240)).max(30).optional(),
+    seasonal: z.boolean().optional(),
+    eventIds: zEventIds.optional(),
     enclosingParkRegionId: zEntityId.optional(),
     description: z.string().max(5000).optional(),
     website: zUrl.optional(),
@@ -676,15 +683,51 @@ const zPark = z
 const zAttractionEnvironment = z.enum(["indoor", "outdoor", "mixed"]);
 const zAttractionType = z.enum(["ride", "activity", "exhibit", "theater", "movieTheater"]);
 
-const zShowRun = z
+const zProgrammeRun = z
   .object({
     label: z.string().min(1).max(240),
     startDate: zHistoricalDate.optional(),
     endDate: zHistoricalDate.optional(),
     status: z.enum(["announced", "confirmed"]),
+    scheduleNote: z.string().max(2000).optional(),
+    scheduleUrl: zUrl.optional(),
     sources: z.array(zSourceRef).min(1).max(20),
   })
-  .strict()
+  .strict();
+
+const zEventRun = zProgrammeRun.refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
+  message: "Run endDate must be on or after startDate",
+  path: ["endDate"],
+});
+
+const zEvent = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    draft: zDraftFlag,
+    wikidataId: zWikidataId.optional(),
+    name: z.string().min(1),
+    parkIds: z
+      .array(zEntityId)
+      .min(1)
+      .max(50)
+      .refine((ids) => new Set(ids).size === ids.length, "Participating parks must be unique"),
+    description: z.string().max(5000).optional(),
+    themes: z
+      .array(z.enum(["winter", "christmas", "halloween", "music"]))
+      .max(4)
+      .refine((themes) => new Set(themes).size === themes.length, "Event themes must be unique")
+      .optional(),
+    website: zUrl.optional(),
+    runs: z.array(zEventRun).max(200).optional(),
+    ...zImageReferences,
+    sources: zSources,
+    history: zHistory,
+  })
+  .strict();
+
+const zShowRun = zProgrammeRun
+  .extend({ eventId: zEntityId.optional() })
   .refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
     message: "Run endDate must be on or after startDate",
     path: ["endDate"],
@@ -698,9 +741,11 @@ const zShow = z
     wikidataId: zWikidataId.optional(),
     parkId: zEntityId,
     venueId: zEntityId.optional(),
+    enclosingParkRegionId: zEntityId.optional(),
     name: z.string().min(1),
     description: z.string().max(5000).optional(),
     showFormat: z.enum(["live", "automated", "film"]).optional(),
+    presentationMode: z.enum(["fixed", "roaming", "parade"]).optional(),
     status: z.enum(["planned", "active", "retired"]).optional(),
     seasonal: z.boolean().optional(),
     runs: z.array(zShowRun).max(200).optional(),
@@ -708,7 +753,11 @@ const zShow = z
     sources: zSources,
     history: zHistory,
   })
-  .strict();
+  .strict()
+  .refine((show) => !show.venueId || !show.enclosingParkRegionId, {
+    message: "Choose a venue or an area; a venue supplies its own enclosing area",
+    path: ["enclosingParkRegionId"],
+  });
 
 const zAttractionCourse = z
   .object({
@@ -898,6 +947,7 @@ const zBaseAttraction = z
     wikidataId: zWikidataId.optional(),
     parkId: zEntityId,
     enclosingParkRegionId: zEntityId.optional(),
+    eventIds: zEventIds.optional(),
     name: z.string().min(1),
     status: zAttractionStatus,
     attractionType: zAttractionType.optional(),
@@ -941,6 +991,7 @@ export const parkRegionsSchema = zParkRegion;
 export const rideModelsSchema = zRideModel;
 export const attractionsSchema = zAttraction;
 export const showsSchema = zShow;
+export const eventsSchema = zEvent;
 export const taxonomySchema = zTaxonomyEntry;
 export type Source = z.infer<typeof zSourceRef>;
 export type HistoryEvent =
@@ -966,4 +1017,6 @@ export type Attraction = z.infer<typeof attractionsSchema>;
 export type AttractionType = z.infer<typeof zAttractionType>;
 export type Show = z.infer<typeof showsSchema>;
 export type ShowRun = z.infer<typeof zShowRun>;
+export type ParkEvent = z.infer<typeof eventsSchema>;
+export type EventRun = z.infer<typeof zEventRun>;
 export type TaxonomyEntry = z.infer<typeof taxonomySchema>;

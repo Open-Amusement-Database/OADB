@@ -4,6 +4,7 @@ import {
   contributorsSchema,
   destinationsSchema,
   districtsSchema,
+  eventsSchema,
   imagesSchema,
   licensesSchema,
   organizationsSchema,
@@ -30,6 +31,7 @@ export const collectionNames = [
   "rideModels",
   "attractions",
   "shows",
+  "events",
   "taxonomy",
 ] as const;
 
@@ -184,10 +186,11 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   parkRegions: define("parkRegions", "Park regions", "Park region", parkRegionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "wikidataId", "parkId", "description"],
+    searchFields: ["name", "aliases", "slug", "id", "wikidataId", "parkId", "description"],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
+      { path: "eventIds.*", collection: "events", multiple: true },
       ...commonPlaceRelationships(),
     ],
     presentation: { sections: ["Identity", "Location", "Content", "Images", "History"] },
@@ -209,6 +212,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
+      { path: "eventIds.*", collection: "events", multiple: true },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
       { path: "companiesInvolved.*.orgId", collection: "organizations", multiple: true },
       { path: "rideModel.rideModelId", collection: "rideModels" },
@@ -264,15 +268,36 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   shows: define("shows", "Shows", "Show", showsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "parkId", "showFormat"],
+    searchFields: ["name", "slug", "id", "parkId", "showFormat", "presentationMode", "description"],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "venueId", collection: "attractions" },
+      { path: "enclosingParkRegionId", collection: "parkRegions" },
+      { path: "runs.*.eventId", collection: "events" },
       { path: "runs.*.sources.*.imageId", collection: "images" },
       ...commonPlaceRelationships(),
     ],
     presentation: {
       sections: ["Identity", "Park", "Venue", "Runs", "Images", "History"],
+      tabs: [
+        { name: "Main details" },
+        { name: "Runs", fields: ["runs"] },
+        { name: "History", fields: ["history"] },
+        { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
+      ],
+    },
+  }),
+  events: define("events", "Events", "Event", eventsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id", "parkIds", "themes", "description"],
+    relationships: [
+      { path: "parkIds.*", collection: "parks", multiple: true },
+      { path: "runs.*.sources.*.imageId", collection: "images" },
+      ...commonPlaceRelationships(),
+    ],
+    presentation: {
+      sections: ["Identity", "Parks", "Programme", "Runs", "Images", "History"],
       tabs: [
         { name: "Main details" },
         { name: "Runs", fields: ["runs"] },

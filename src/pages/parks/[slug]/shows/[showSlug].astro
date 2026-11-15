@@ -24,13 +24,15 @@ export async function getStaticPaths() {
 }
 
 const { park, show } = Astro.props;
-const [attractions, images, licenses, organizations] = await Promise.all([
+const [attractions, images, licenses, organizations, regions] = await Promise.all([
   getPublishedCollection("attractions"),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
   getPublishedCollection("organizations"),
+  getPublishedCollection("parkRegions"),
 ]);
 const venue = attractions.find((entry) => entry.data.id === show.data.venueId);
+const region = regions.find((entry) => entry.data.id === (venue?.data.enclosingParkRegionId ?? show.data.enclosingParkRegionId));
 const primaryImageId = show.data.primaryImageId ?? show.data.imageIds?.[0];
 const primaryImage = images.find((entry) => entry.data.id === primaryImageId);
 const license = licenses.find((entry) => entry.data.id === primaryImage?.data.licenseId);
@@ -57,7 +59,8 @@ const format = show.data.showFormat === "live" ? "Live performance"
   <section class="content-section" aria-label="Show details">
     <p>Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a></p>
     {venue && <p class="mt-2">Venue: <a href={`/parks/${park.data.slug}/${venue.data.slug}`}>{venue.data.name}</a></p>}
-    <p class="meta-text mt-2">{format}{show.data.seasonal && " · Seasonal"}</p>
+    {region && <p class="mt-2">Area: {region.data.name}</p>}
+    <p class="meta-text mt-2">{format}{show.data.presentationMode && ` · ${show.data.presentationMode === "fixed" ? "Fixed location" : show.data.presentationMode === "roaming" ? "Roaming act" : "Parade"}`}{show.data.seasonal && " · Seasonal"}</p>
     {show.data.description && <p class="mt-3">{show.data.description}</p>}
   </section>
   <section class="content-section" aria-labelledby="runs-heading">

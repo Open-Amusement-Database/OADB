@@ -88,6 +88,16 @@ export function validateRepository(
             field: relation.path,
             message: `Unknown ${relation.collection} ID '${value}'`,
           });
+        else if (
+          relation.collection === "events" &&
+          typeof entry.data.parkId === "string" &&
+          (!Array.isArray(target.data.parkIds) || !target.data.parkIds.includes(entry.data.parkId))
+        )
+          issues.push({
+            path: entry.path,
+            field: relation.path,
+            message: "The event must include this entity's park",
+          });
         else if (relation.taxonomyKind && target.data.kind !== relation.taxonomyKind)
           issues.push({
             path: entry.path,
@@ -98,12 +108,6 @@ export function validateRepository(
     }
     if (entry.collection === "shows" && typeof entry.data.venueId === "string") {
       const venue = ids.get("attractions")!.get(entry.data.venueId);
-      if (venue && !["theater", "movieTheater"].includes(String(venue.data.attractionType)))
-        issues.push({
-          path: entry.path,
-          field: "venueId",
-          message: "A show's venue must be a theater or movieTheater",
-        });
       if (venue && venue.data.parkId !== entry.data.parkId)
         issues.push({
           path: entry.path,

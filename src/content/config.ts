@@ -4,6 +4,7 @@ import {
   contributorsSchema,
   destinationsSchema,
   districtsSchema,
+  eventsSchema,
   imagesSchema,
   licensesSchema,
   organizationsSchema,
@@ -32,5 +33,6 @@ export const collections = {
   rideModels: defineCollection({ type: "data", schema: rideModelsSchema }),
   attractions: defineCollection({ type: "data", schema: attractionsSchema }),
   shows: defineCollection({ type: "data", schema: showsSchema }),
+  events: defineCollection({ type: "data", schema: eventsSchema }),
   taxonomy: defineCollection({ type: "data", schema: taxonomySchema }),
 };
