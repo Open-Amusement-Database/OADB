@@ -1,0 +1,7 @@
+# Weather Balloons, Darien Lake — unresolved
+
+- Current status: live listing https://www.sixflags.com/darienlake/attractions/wallys-weather-balloons and official-linked 2026 map https://media.qrtiger.com/files/2026/03/six-flags-darien-lake-2026-park-map.pdf conflicts with a visitor removal claim https://www.reddit.com/r/rollercoasters/comments/1tgthr4/six_flags_darien_lake_is_a_disaster_today/ . Obtain a dated park statement or on-site evidence distinguishing maintenance disassembly from permanent removal before changing status or dating closure.
+- Variant and history: https://en.wikipedia.org/wiki/Balloon_Race_(ride) labels this 8 Samba; https://en.wikipedia.org/wiki/Six_Flags_Darien_Lake gives opening and rename years. Find installation documents, contemporary brochures or dated photos to confirm eight vehicles and secondary history. Family mapping applied without catalog capacity/dimensions.
+- Current rider rules/specifications: full official ADA PDF https://www.sixflags.com/sites/default/files/docs/park/ada-guidelines/sfdl_ada-guidelines.pdf returned 404 and older CloudFront copy returned 502. Obtain current accessible guide to verify companion exceptions, load limits and capacity. Historical companion rules are labeled in record.
+
+- Final rename: Weather Balloons → Wally’s Weather Balloons is retained without a date in description/sources. Obtain a contemporary dated source before adding a history event; the schema requires a date and the prior name’s 2007–2011 range does not establish 2012.
