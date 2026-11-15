@@ -1,4 +1,5 @@
 import type { StudioState } from "./app";
+import { contributorsSchema, type Contributor } from "../content/schemas";
 import { githubRecognitionHeaders } from "./backends/github";
 import { collections, entryTitle } from "./core/collections";
 import { setEditorDirty } from "./core/dirty-state";
@@ -88,6 +89,7 @@ export function openPhotoContribution(
   state: StudioState,
   onSaved: () => Promise<void>,
   onClose: () => void = () => {},
+  defaultContributor?: Contributor,
 ) {
   const dialog = element("dialog", undefined, "photo-contribution");
   dialog.setAttribute("aria-labelledby", "photo-heading");
@@ -118,6 +120,39 @@ export function openPhotoContribution(
   credit.autocomplete = "name";
   const creditLabel = element("label", "Photographer / credit");
   creditLabel.append(credit);
+  const contributors = new Map(
+    state.entries
+      .filter((entry) => entry.collection === "contributors")
+      .flatMap((entry) => {
+        const parsed = contributorsSchema.safeParse(entry.data);
+        return parsed.success ? [[parsed.data.id, parsed.data] as const] : [];
+      }),
+  );
+  if (defaultContributor && !contributors.has(defaultContributor.id))
+    contributors.set(defaultContributor.id, defaultContributor);
+  const contributor = element("select");
+  contributor.append(new Option("Enter credit manually", ""));
+  for (const profile of contributors.values())
+    contributor.append(new Option(profile.name, profile.id));
+  contributor.value = defaultContributor?.id ?? "";
+  const contributorLabel = element("label", "Credit contributor");
+  contributorLabel.hidden = !contributors.size;
+  contributorLabel.append(contributor);
+  const profileLink = element("a");
+  profileLink.target = "_blank";
+  profileLink.rel = "noopener noreferrer";
+  const updateCredit = () => {
+    const profile = contributors.get(contributor.value);
+    creditLabel.hidden = !!profile;
+    credit.required = !profile;
+    profileLink.hidden = !profile;
+    if (profile) {
+      profileLink.textContent = `Photos credited to ${profile.name}`;
+      profileLink.href = profile.url;
+    }
+  };
+  contributor.onchange = updateCredit;
+  updateCredit();
   const license = element("select");
   license.required = true;
   license.append(new Option("Choose a license…", ""));
@@ -162,6 +197,8 @@ export function openPhotoContribution(
       "Up to 20 photos. Location suggests nearby parks; you can always search. Photos are resized to JPEG before saving.",
       "field-help",
     ),
+    contributorLabel,
+    profileLink,
     creditLabel,
     licenseLabel,
     rightsLabel,
@@ -410,7 +447,12 @@ export function openPhotoContribution(
     setBusy(true);
     status.textContent = "Saving photos and their assignments…";
     try {
-      const changes = await photoChangeSet(state, photos, credit.value, license.value);
+      const changes = await photoChangeSet(
+        state,
+        photos,
+        contributors.get(contributor.value) ?? credit.value,
+        license.value,
+      );
       await state.backend.commit(changes);
       committed = true;
       setEditorDirty(false);

@@ -1,4 +1,5 @@
 import type { StudioState } from "./app";
+import { contributorsSchema, type Contributor } from "../content/schemas";
 import type { ChangeSet, FileChange } from "./core/backend";
 import { collections } from "./core/collections";
 import { serializeRecord, validateRepository, type RepositoryEntry } from "./core/repository";
@@ -52,14 +53,30 @@ export function nearbyParks(entries: RepositoryEntry[], location: PhotoLocation)
 export async function photoChangeSet(
   state: StudioState,
   photos: PhotoContribution[],
-  attribution: string,
+  credit: string | Contributor,
   licenseId: string,
 ): Promise<ChangeSet> {
   if (!photos.length || photos.length > 20) throw new Error("Choose between 1 and 20 photos.");
   const encoder = new TextEncoder();
   const changes: FileChange[] = [];
   const updated = new Map<string, RepositoryEntry>();
-  const images: RepositoryEntry[] = [];
+  const createdEntries: RepositoryEntry[] = [];
+  if (typeof credit !== "string") {
+    const profile = contributorsSchema.parse(credit);
+    const exists = state.entries.some(
+      (entry) => entry.collection === "contributors" && entry.data.id === profile.id,
+    );
+    if (!exists) {
+      const path = `${collections.contributors.folder}/${profile.id}.json`;
+      createdEntries.push({ collection: "contributors", path, data: profile });
+      changes.push({
+        action: "write",
+        path,
+        data: encoder.encode(serializeRecord(profile)),
+        expectedRevision: null,
+      });
+    }
+  }
   const ids = new Set<string>();
   for (const photo of photos) {
     if (ids.has(photo.id)) throw new Error("The batch contains a duplicate photo.");
@@ -73,14 +90,16 @@ export async function photoChangeSet(
     const image = collections.images.schema.parse({
       id: photo.id,
       path: `/uploads/${photo.id}.jpg`,
-      attribution: attribution.trim(),
+      ...(typeof credit === "string"
+        ? { attribution: credit.trim() }
+        : { contributorId: credit.id }),
       licenseId,
       ...(photo.description.trim() && { description: photo.description.trim() }),
       sources: [],
       history: [],
     }) as Record<string, unknown>;
     const imagePath = `src/content/images/${photo.id}.json`;
-    images.push({ collection: "images", path: imagePath, data: image });
+    createdEntries.push({ collection: "images", path: imagePath, data: image });
     changes.push(
       {
         action: "write",
@@ -110,7 +129,9 @@ export async function photoChangeSet(
     });
   }
   const changedPaths = new Set(changes.map((change) => change.path));
-  const entries = state.entries.map((entry) => updated.get(entry.path) ?? entry).concat(images);
+  const entries = state.entries
+    .map((entry) => updated.get(entry.path) ?? entry)
+    .concat(createdEntries);
   const issues = validateRepository(
     entries,
     new Set([...state.files.map((file) => file.path), ...changedPaths]),

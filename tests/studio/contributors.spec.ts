@@ -80,4 +80,10 @@ test("GitHub users can create and update their contributor profile", async ({ pa
   await page.getByRole("button", { name: "Review & save" }).click();
   await expect.poll(() => JSON.parse(files.get(profilePath)!).name).toBe("Updated credit");
   expect(files.size).toBe(1);
+  await expect(page.getByRole("button", { name: "Review & save" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Contribute photos" }).click();
+  await expect(page.getByLabel("Credit contributor")).toHaveValue("github-123");
+  await expect(
+    page.getByRole("link", { name: "Photos credited to Updated credit" }),
+  ).toHaveAttribute("href", "https://photos.example");
 });

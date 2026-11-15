@@ -58,13 +58,20 @@ function contributePhotos() {
   if (!state || photoContributionOpen) return;
   photoContributionOpen = true;
   navigate("/admin/contribute");
-  void import("./photo-contribution")
-    .then(({ openPhotoContribution }) => {
-      openPhotoContribution(state!, refresh, () => {
-        photoContributionOpen = false;
-        navigate("/admin");
-        applyRoute();
-      });
+  const currentState = state;
+  void Promise.all([import("./photo-contribution"), import("./contributors")])
+    .then(async ([{ openPhotoContribution }, { currentContributor }]) => {
+      const current = await currentContributor(currentState);
+      openPhotoContribution(
+        currentState,
+        refresh,
+        () => {
+          photoContributionOpen = false;
+          navigate("/admin");
+          applyRoute();
+        },
+        current?.profile,
+      );
     })
     .catch((error) => {
       photoContributionOpen = false;

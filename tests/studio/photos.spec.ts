@@ -5,7 +5,7 @@ const png = Buffer.from(
   "base64",
 );
 
-async function openContribution(page: Page) {
+async function openContribution(page: Page, withContributor = false) {
   await page.goto("/admin/contribute");
   await page.addScriptTag({
     type: "module",
@@ -25,11 +25,70 @@ async function openContribution(page: Page) {
     const backend = new MemoryBackend(Object.fromEntries(entries.map(entry => [entry.path, JSON.stringify(entry.data)])));
     window.photoBackend = backend;
     const snapshot = await backend.connect();
-    openPhotoContribution({backend, ...snapshot, entries}, async () => {});
+    const profile = ${withContributor ? JSON.stringify({ id: "github-123", name: "Profile photographer", url: "https://photos.example" }) : "undefined"};
+    openPhotoContribution({backend, ...snapshot, entries}, async () => {}, () => {}, profile);
   `,
   });
   await expect(page.getByRole("dialog")).toBeVisible();
 }
+
+test("photo uploads use the default profile and create it with the batch", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openContribution(page, true);
+  await expect(page.getByLabel("Credit contributor")).toHaveValue("github-123");
+  await expect(page.getByLabel("Photographer / credit")).toBeHidden();
+  await expect(
+    page.getByRole("link", { name: "Photos credited to Profile photographer" }),
+  ).toHaveAttribute("href", "https://photos.example");
+  await page
+    .getByLabel("Choose photos", { exact: true })
+    .setInputFiles("tests/studio/fixtures/gps.jpg");
+  await page.getByLabel("License for these photos").selectOption("cc-by-4-0");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Save 1 photo", exact: true }).click();
+  await expect(page.getByText("1 photo saved. You can close this window.")).toBeVisible();
+  const saved = await page.evaluate(async () => {
+    const backend = (window as any).photoBackend;
+    const read = async (path: string) =>
+      JSON.parse(new TextDecoder().decode((await backend.read(path)).data));
+    return {
+      profile: await read("src/content/contributors/github-123.json"),
+      image: await read((await backend.list("src/content/images/"))[0].path),
+    };
+  });
+  expect(saved.profile).toEqual({
+    id: "github-123",
+    name: "Profile photographer",
+    url: "https://photos.example",
+  });
+  expect(saved.image.contributorId).toBe("github-123");
+  expect(saved.image.attribution).toBeUndefined();
+});
+
+test("a signed-in contributor can credit another photographer manually", async ({ page }) => {
+  await openContribution(page, true);
+  await page.getByLabel("Credit contributor").selectOption("");
+  await expect(page.getByLabel("Photographer / credit")).toBeVisible();
+  await page.getByLabel("Photographer / credit").fill("Other photographer");
+  await page
+    .getByLabel("Choose photos", { exact: true })
+    .setInputFiles("tests/studio/fixtures/gps.jpg");
+  await page.getByLabel("License for these photos").selectOption("cc-by-4-0");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Save 1 photo", exact: true }).click();
+  await expect(page.getByText("1 photo saved. You can close this window.")).toBeVisible();
+  const saved = await page.evaluate(async () => {
+    const backend = (window as any).photoBackend;
+    const path = (await backend.list("src/content/images/"))[0].path;
+    return {
+      image: JSON.parse(new TextDecoder().decode((await backend.read(path)).data)),
+      contributors: await backend.list("src/content/contributors/"),
+    };
+  });
+  expect(saved.image.attribution).toBe("Other photographer");
+  expect(saved.image.contributorId).toBeUndefined();
+  expect(saved.contributors).toHaveLength(0);
+});
 
 test("mobile batch upload assigns photos and saves image records with their subjects", async ({
   page,

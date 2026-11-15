@@ -149,6 +149,10 @@ Photos are converted to JPEG, limited to 2400 pixels on the longest side, and st
 of embedded metadata after reading GPS locally. HEIC/HEIF conversion loads only when
 needed. Credit and license apply to the batch. Saving adds the image files, image
 records, and subject relationships in one backend commit and preserves primary images.
+GitHub uploads default to your contributor profile; your first batch creates the profile in the
+same commit if you have not saved it yet. You can select another saved contributor or enter a
+manual credit. Image editors also offer a searchable contributor selector. Commons imports keep
+the original creator's attribution rather than crediting the person importing the file.
 
 For optional AI subject suggestions, set `OPENAI_API_KEY` in your local `.env` or in
 Netlify's runtime environment. `OPENAI_PHOTO_MODEL` defaults to `gpt-6.1-terra` and can

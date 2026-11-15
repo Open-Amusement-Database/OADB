@@ -3,6 +3,8 @@ import type { CollectionDefinition, RelationshipDefinition } from "../core/colle
 import { entryTitle, collections } from "../core/collections";
 import type { StudioState } from "../app";
 import { importCommonsImage, type CommonsImageImport } from "../commons";
+import { imagesSchema, type Image } from "../../content/schemas";
+import { imageAttribution } from "../../lib/image-attribution";
 
 type AnySchema = { _def: Record<string, any>; safeParse(value: unknown): any };
 
@@ -107,6 +109,10 @@ function pathPattern(path: string) {
 }
 function fieldTooltip(path: string) {
   switch (pathPattern(path)) {
+    case "contributorId":
+      return "Use this contributor's current name and URL for credit, instead of attribution text.";
+    case "attribution":
+      return "Required when no contributor is selected. Preserve the creator's credit for imported images.";
     case "parentRideModelId":
       return "Set the broader manufacturer model family as the parent. Standard layouts, configurations, generations, and named variants are separate child ride models.";
     case "rideModel.rideModelId":
@@ -210,7 +216,7 @@ function relatedCreationField(
 
 type PendingImageUpload = {
   file: File;
-  metadata: Record<string, unknown>;
+  metadata: Image;
   previewUrl: string;
 };
 
@@ -245,6 +251,8 @@ function commonsImportField(onImported?: (image: CommonsImageImport) => void): F
           context.setValue(imported);
           for (const [name, value] of Object.entries(imported.metadata))
             context.form.field(name)?.setValue(value);
+          // Commons supplies the original creator's credit, not the signed-in contributor's.
+          context.form.field("contributorId")?.setValue("");
           onImported?.(imported);
           const preview = document.createElement("img");
           if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -329,7 +337,17 @@ function imageCreationField(state: StudioState): FieldDescriptor {
           const title = document.createElement("strong");
           title.textContent = pending.file.name;
           const attribution = document.createElement("span");
-          attribution.textContent = String(pending.metadata.attribution);
+          attribution.textContent = imageAttribution(
+            pending.metadata,
+            new Map(
+              state.entries
+                .filter((entry) => entry.collection === "contributors")
+                .map((entry) => [
+                  String(entry.data.id),
+                  { name: String(entry.data.name), url: String(entry.data.url) },
+                ]),
+            ),
+          ).name;
           details.append(title, attribution);
           const actions = document.createElement("div");
           actions.className = "pending-image-actions";
@@ -383,9 +401,20 @@ function imageCreationField(state: StudioState): FieldDescriptor {
               imageFile = imported.file;
             }),
             {
+              name: "contributorId",
+              displayName: "Contributor",
+              kind: "select",
+              options: relationOptions(state, {
+                path: "contributorId",
+                collection: "contributors",
+              }),
+              placeholder: "Search contributors…",
+              tooltip: fieldTooltip("contributorId"),
+            },
+            {
               name: "attribution",
               displayName: "Attribution",
-              tooltip: "Required credit for the photographer, creator, or source.",
+              tooltip: fieldTooltip("attribution"),
             },
             { name: "attributionUrl", displayName: "Attribution URL", type: "url" },
             {
@@ -406,7 +435,8 @@ function imageCreationField(state: StudioState): FieldDescriptor {
               kind: "message",
               message: ({ data }) => {
                 if (!imageFile) return "Choose an image file.";
-                if (!String(data.attribution ?? "").trim()) return "Attribution is required.";
+                if (!data.contributorId && !String(data.attribution ?? "").trim())
+                  return "Choose a contributor or provide attribution text.";
                 if (!String(data.licenseId ?? "").trim()) return "A license is required.";
                 return "The image and metadata will be added with the parent record.";
               },
@@ -424,17 +454,20 @@ function imageCreationField(state: StudioState): FieldDescriptor {
             const commonsImport = values.__commonsImage as CommonsImageImport | undefined;
             const extension =
               imageFile.name.match(/\.(avif|gif|jpe?g|png|webp)$/i)?.[0].toLowerCase() ?? ".jpg";
-            const metadata = collections.images.schema.parse({
+            const metadata = imagesSchema.parse({
               id,
               draft: true,
               path: `/uploads/${id}${extension}`,
-              attribution: String(values.attribution ?? "").trim(),
+              ...(values.contributorId ? { contributorId: String(values.contributorId) } : {}),
+              ...(String(values.attribution ?? "").trim()
+                ? { attribution: String(values.attribution).trim() }
+                : {}),
               ...(typeof values.attributionUrl === "string" && values.attributionUrl
                 ? { attributionUrl: values.attributionUrl }
                 : {}),
               licenseId: String(values.licenseId ?? ""),
               ...(commonsImport ? { sources: commonsImport.metadata.sources } : {}),
-            }) as Record<string, unknown>;
+            });
             pendingImages.push({
               file: imageFile,
               metadata,

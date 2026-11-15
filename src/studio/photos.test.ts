@@ -45,13 +45,14 @@ const entries: RepositoryEntry[] = [
     },
   },
 ];
-async function state(): Promise<StudioState> {
+async function state(extraEntries: RepositoryEntry[] = []): Promise<StudioState> {
+  const allEntries = entries.concat(extraEntries);
   const backend = new MemoryBackend({
-    ...Object.fromEntries(entries.map((entry) => [entry.path, JSON.stringify(entry.data)])),
+    ...Object.fromEntries(allEntries.map((entry) => [entry.path, JSON.stringify(entry.data)])),
     "public/uploads/existing.jpg": "bytes",
   });
   const snapshot = await backend.connect();
-  return { backend, ...snapshot, entries };
+  return { backend, ...snapshot, entries: allEntries };
 }
 function photo(id: string): PhotoContribution {
   return {
@@ -64,6 +65,55 @@ function photo(id: string): PhotoContribution {
 }
 
 describe("photo contributions", () => {
+  const profile = {
+    id: "github-123",
+    name: "Photographer",
+    url: "https://github.com/photographer",
+  };
+  const profilePath = "src/content/contributors/github-123.json";
+
+  it("creates a first-time contributor and their photos in one transaction", async () => {
+    const repository = await state();
+    const changes = await photoChangeSet(
+      repository,
+      [photo("one"), photo("two")],
+      profile,
+      license.id,
+    );
+    expect(changes.changes.filter((change) => change.path === profilePath)).toHaveLength(1);
+    await repository.backend.commit(changes);
+    const read = async (path: string) =>
+      JSON.parse(new TextDecoder().decode((await repository.backend.read(path)).data));
+    expect(await read(profilePath)).toEqual(profile);
+    for (const id of ["one", "two"]) {
+      const saved = await read(`src/content/images/${id}.json`);
+      expect(saved.contributorId).toBe(profile.id);
+      expect(saved.attribution).toBeUndefined();
+      expect(saved.attributionUrl).toBeUndefined();
+    }
+  });
+
+  it("references an existing profile without overwriting its details", async () => {
+    const currentProfile = { ...profile, name: "Custom name", url: "https://photos.example" };
+    const repository = await state([
+      { collection: "contributors", path: profilePath, data: currentProfile },
+    ]);
+    const changes = await photoChangeSet(repository, [photo("one")], profile, license.id);
+    expect(changes.changes.some((change) => change.path === profilePath)).toBe(false);
+    await repository.backend.commit(changes);
+    expect(
+      JSON.parse(new TextDecoder().decode((await repository.backend.read(profilePath)).data)),
+    ).toEqual(currentProfile);
+  });
+
+  it("does not create a contributor when the photo batch is invalid", async () => {
+    const repository = await state();
+    await expect(photoChangeSet(repository, [photo("one")], profile, "missing")).rejects.toThrow(
+      "Unknown licenses",
+    );
+    expect(await repository.backend.list("src/content/contributors/")).toEqual([]);
+  });
+
   it("saves a batch atomically to the correct collection, preserving existing images and primary", async () => {
     const repository = await state();
     const changes = await photoChangeSet(
