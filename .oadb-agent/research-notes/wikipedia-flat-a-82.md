@@ -1,0 +1,5 @@
+# Unresolved follow-up: Kennywood Bayern Kurve
+
+- Image import is coordinator-owned. Candidate https://commons.wikimedia.org/wiki/File:Bayern_Kurve_Day_1.jpg has metadata naming Breemik08, own work, CC BY 3.0, 3264 × 2448. File-page date is September 19, 2009, while EXIF says August 22, 2009. Preview and original web opens failed; coordinator must visually confirm subject and importer eligibility before linking. No image downloaded or imported.
+- Installation-specific speed, capacity, height/length, cycle time and height restrictions were not adequately verified. General specifications at https://en.wikipedia.org/wiki/Bayern_Kurve are not Kennywood measurements. Next step: obtain a contemporary Kennywood ride guide or technical sheet; do not copy generic maximum-speed claims.
+- Pre-1994 provenance remains unresolved: https://bayernkurveblog.blogspot.com/2020/ claims a Miracle Strip origin but this was not independently corroborated. Earlier Kennywood same-name units have conflicting dates in discovery sources. Next step: consult park archives/dated newspapers before assigning earlier history to this installation or adding distinct predecessors.
