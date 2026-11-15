@@ -34,7 +34,9 @@ For every changed fact retain the exact HTTP(S) URL and what it supports. Distin
 
 Wikidata (CC0) and OpenStreetMap (ODbL with attribution) are approved sources. Before systematically extracting another database, inspect reuse terms and `robots.txt` and record the access/reuse decision separately from factual sources. Restricted databases, Google Maps, and business listings may guide discovery; corroborate values with eligible sources. Access permission and data-reuse permission are separate questions.
 
-For multi-entity or extended research, keep one concise ledger in `.oadb-agent/research-notes/<run>.md`, or the user's requested location. Record scope, entity/field, current and candidate values, supporting URLs and short evidence summaries, decisions, and remaining work. Research-only requests allow scratch notes but no content or asset edits. For a small correction the final report can be the ledger. Preserve useful evidence, not a transcript of every search.
+Maintain `.oadb-agent/research-notes/<scope>.md`, or the user's requested location, as a research backlog. Read the existing notes and current records before adding work. Keep only unresolved questions, unapplied findings, or blocked decisions whose evidence or limitation is not already clearly documented in the database. Each item identifies the entity/field or missing entity, the gap, supporting URLs and brief evidence, and a concrete next step or unblock condition. Reuse the scope's existing file across runs.
+
+After applying findings, remove notes covered by record fields, histories, date candidates, or source descriptions. A sourced disagreement can be fully documented without choosing a winner; retain a follow-up only for a specific outstanding gap beyond that documentation. Remove completed items rather than accumulating a completed-work log. Research-only requests allow notes but no content or asset edits, so their unapplied findings remain in the backlog. Keep temporary audit coverage, access/reuse decisions, and evaluation reports separately from the active backlog; preserve useful past reports in `.oadb-agent/research-archive/` when needed.
 
 Check relevant primary sources, alternate/local names, and a targeted independent or historical fallback before declaring `notFound`. Continue when a concrete unresolved lead remains; repeated equivalent searches are not progress. Distinguish these outcomes:
 
@@ -54,12 +56,12 @@ Apply when identity is clear, eligible evidence supports the value, the live mod
 - Preserve immutable IDs and existing `draft` flags. New complete records use stable IDs/slugs and `draft: false` unless requested otherwise; never publish placeholders to satisfy references.
 - Reuse related entities. Store schema-defined immutable ID relationships on the child/subject; derive reverse links and respect taxonomy `kind` filters.
 - Keep current state at top level and supported transitions in chronological `history`, with only supported date precision. Preserve useful existing information unless evidence supersedes it.
-- Add or merge only sources supporting applied changes. Describe claim coverage using existing source descriptions or event sources. Keep access-policy notes and unresolved candidates in the ledger.
+- Attach sources to supported facts and documented uncertainty. Use the live model's date candidates and source descriptions to preserve competing claims without asserting a single truth. Keep evidence that cannot yet be represented in the research backlog.
 - Re-read affected records before editing. Reconcile concurrent changes rather than replaying stale whole-file replacements.
-- Ordinary edits use the diff and evidence ledger as the review artifact. Present exact before/after values and dependencies for unresolved decisions; full JSON is needed only when it makes a new record or modeling change reviewable.
+- Ordinary edits use the diff and record-level sources as the review artifact. Present exact before/after values and dependencies for unresolved decisions; full JSON is needed only when it makes a new record or modeling change reviewable.
 
 ## Finish and report
 
 Run `pnpm check` after content or model changes, plus focused tests for changed behavior. Correct mechanical failures within scope; leave uncertain semantics for review. Inspect the diff for identity, scope, reference integrity, evidence, and image provenance. Passing schema checks verifies structure, not factual truth.
 
-Account for every requested entity and fact with a supported outcome or explicit limitation. Report applied changes, evidence/ledger location, checks, and unresolved work. Do not call a partial or blocked audit complete. Commit or push only when requested.
+Account for every requested entity and fact with a supported outcome or explicit limitation. Reconcile the backlog against the final records, then report applied changes, evidence locations, checks, and remaining next steps. An empty backlog means no undocumented follow-up remains from this scope, not that every historical uncertainty is settled. Do not call a partial or blocked audit complete. Commit or push only when requested.
