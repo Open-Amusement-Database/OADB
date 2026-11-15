@@ -1,0 +1,6 @@
+# Hypersonic XLC / Thrust Air 2000 unresolved research
+
+Checked 2026-11-15.
+
+- **Hypersonic XLC (q1640820), Commons image:** candidate https://commons.wikimedia.org/wiki/File:PKD-Hypersonic_XLC.jpg has inspected metadata identifying Chris Hagerman, own work, 2005-06-14, CC BY-SA 3.0 (also GFDL), 1024 × 768 JPEG, 352197 bytes, stated SHA-1 `51e5ac36494d428736902dd57f91f093cdc995b8`. The original and thumbnail could not be fetched by the web tool, so actual-image inspection and byte verification remain blocked. The coordinator owns downloads/imports and shared image records. Next step: inspect the image, run the supported verification/import service when available, and attach the resulting image ID to q1640820. Category searched: https://commons.wikimedia.org/wiki/Category:HyperSonic_XLC.
+- **Hypersonic XLC, fabrication role:** Wikipedia identifies Intermountain Lift as fabricator and links https://web.archive.org/web/20141108130751/http://intermountainlift.com/amusement.htm; both the archive and https://intermountainlift.com/amusement.htm were inaccessible. No matching organization record exists. Next step: recover the manufacturer's project list and have the coordinator resolve the shared organization dependency before adding a company-role reference. S&S manufacture is independently established and applied.
