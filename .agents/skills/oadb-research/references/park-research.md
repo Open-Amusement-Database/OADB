@@ -13,7 +13,7 @@
 
 Build a **ledger** before concluding the research:
 
-1. Start with official park and operator pages, maps, accessibility guides, press releases, annual reports, and archived versions.
+1. Start with official park and operator pages, maps, accessibility guides, press releases, annual reports, and archived versions. For inventory audits, locate the official blog or news/press archive and review recent dated announcements for upcoming and seasonal attractions missing from visitor lists. Follow relevant projects through later updates; use linked official social accounts when they fill a discovery gap, and record inaccessible channels.
 2. Search local-language news, government/planning records, tourism bodies, trade press, and established regional enthusiast sources for omitted history and former entities.
 3. For inventory audits, reconcile the repository against at least the current official attraction list or map and a historical/discovery source. Track renamed, relocated, seasonal, closed, and removed attractions explicitly.
 4. Search districts, restaurants, shops, hotels, and other amenities only to the depth required by the request; do not turn an attraction audit into an unbounded estate census.
