@@ -1,0 +1,5 @@
+# The Wild Bull — unresolved research
+
+- Installation-specific dimensions, speed, capacity, height restrictions and exact opening/closing days: not found in park, local retrospective or German manufacturer-history searches. Do not copy family catalog maxima. Next step: obtain a contemporary park guide or the Charlotte News article of March 22, 1979 cited by https://coasterpedia.net/wiki/Wild_Bull (discovery lead only).
+- Post-removal fate and any earlier installation: no corroborated relocation or scrapping history found. Next step: consult park archives or disposal records. Removed status does not assert destruction.
+- Commons image: no suitable Wild Bull file found in exact-name/Carowinds/Bayern searches or https://commons.wikimedia.org/wiki/Category:Carowinds and https://commons.wikimedia.org/wiki/Category:Amusement_rides_at_Carowinds. Historical photo lead https://carowindsearlyyears.com/wildbull_80.html was inaccessible; https://www.imaginerding.com/2015/10/26/carowinds-attraction-tombstones/ has a memorial image, not a verified Commons asset. Next step: locate a licensed historical ride photo. Shared imports remain coordinator-owned.
