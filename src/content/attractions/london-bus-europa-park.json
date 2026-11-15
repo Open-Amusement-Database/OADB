@@ -1,0 +1,78 @@
+{
+  "id": "london-bus-europa-park",
+  "slug": "london-bus-europa-park",
+  "draft": false,
+  "parkId": "q159144",
+  "name": "London Bus",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A red London Routemaster-themed family ride in Europa-Park’s England area. The bus moves vertically on rotating arms beside a London-style building. The park lists a two-minute ride and requires adult accompaniment for children under six years old or under 120 cm.",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-crazy-bus"
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120
+  },
+  "capacity": {
+    "simultaneousRiders": 24,
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 24,
+    "ridersPerHour": 400,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Europa-Park publishes 24 seats, a two-minute ride and theoretical throughput of 400 people per hour. Ride duration excludes any unreported loading time."
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 7
+    }
+  },
+  "sources": [
+    {
+      "name": "Europa-Park — London Bus",
+      "url": "https://www.europapark.de/de/freizeitpark/attraktionen/london-bus",
+      "description": "Official current attraction page checked 15 November 2026: England area, Zamperla, opening year 2008, 7 m height, two-minute ride, 24 seats, theoretical 400 riders/hour, and adult accompaniment below age six or 120 cm. Current attraction and season listing supports operating status."
+    },
+    {
+      "name": "Park World — Europa-Park strengthens English offering",
+      "url": "https://parkworld-online.com/europa-park-strengthens-english-offering/",
+      "description": "Contemporary report dated 1 June 2008 identifies a themed Zamperla Crazy Bus, with a red Routemaster vehicle beside a London-style building. Supports family mapping; does not establish Park Model versus Trailer Model chassis. Full article retrieved directly after browser fetch failed."
+    },
+    {
+      "name": "Europa-Park — Saisonstart im Europa-Park mit Englischem Fest",
+      "url": "https://presse.europapark.com/de/presse/nachricht/datum/2008/03/13/saisonstart-im-europa-park-mit-englischem-fest/?type=2",
+      "description": "Official 2008 release identifies London Bus and Crazy Taxi as season-start additions, the opening celebration on 15–16 March and a press preview on 13 March."
+    },
+    {
+      "name": "onride — Großer Bericht zur Presseeröffnung: Europa Park 2008",
+      "url": "https://onride.de/forum/-2/groszer-bericht-zur-presseeroffnung-europa-park-2008-42808",
+      "description": "Eyewitness report posted 14 March 2008 dates the press event to 13 March, describes ribbon cutting and guest rides on London Bus, and places the new attractions on the former Baron William’s Mystery Hall site."
+    },
+    {
+      "name": "Eichwälder local press archive — Heute Saisonstart im Europa-Park",
+      "url": "https://www.eichwaelder.de/eichwald04-2008presse-03.html",
+      "description": "Preserved news item dated 15 March 2008 says the park opened that morning and London Bus and Crazy Taxi were new that day, corroborating public opening separately from the press event."
+    },
+    {
+      "name": "epfriends — London Bus",
+      "url": "https://epfriends.de/index.php?thread/211-london-bus/",
+      "description": "German park enthusiast community data sheet identifies Crazy Bus, one gondola and 24 seats, matching official park capacity and manufacturer information."
+    }
+  ],
+  "history": [
+    {
+      "date": "2008-03-13",
+      "kind": "pressOpening",
+      "description": "Presented and ridden at the season press event, documented by the official release and the contemporary onride eyewitness report."
+    },
+    {
+      "date": "2008-03-15",
+      "kind": "publicOpening",
+      "statusAfter": "operating",
+      "description": "Opened to the public with the 2008 season in the expanded England area. The official opening-weekend release and same-day local news corroborate this date."
+    }
+  ]
+}
