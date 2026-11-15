@@ -1,0 +1,4 @@
+# Timber Tower unresolved findings
+
+- **Commons image awaiting coordinator:** https://commons.wikimedia.org/wiki/File:Timbertower.jpg — WillMcC, photographed August 2007, transferred from English Wikipedia by Kafuffle/CommonsHelper, CC BY-SA 2.5 Generic, 1024 × 768 JPEG, reported 195270 bytes. File-page metadata inspected; actual pixels and original checksum still need verification. Coordinator owns downloads/imports and image linking after the reported HTTP 429 clears. No image IDs or assets added here.
+- **Post-removal fate:** removal in 2012 is supported, but scrapping versus storage or relocation has not been independently verified. https://www.coaster101.com/2017/05/07/review-230-foot-tall-drop-line-dollywood/ establishes removal and successor foundation reuse only. A Coasterpedia discovery result says scrapped, but was not adopted. Seek disposal records, manufacturer statement or contemporary removal reporting before asserting a destination or scrapping.
