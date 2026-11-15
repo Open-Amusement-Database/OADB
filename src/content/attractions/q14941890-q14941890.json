@@ -3,7 +3,7 @@
   "slug": "fibis-bubble-swirl",
   "wikidataId": "Q14941890",
   "parkId": "q391162",
-  "name": "Fibi's Bubble Swirl",
+  "name": "Bubble Swirl",
   "status": "operating",
   "draft": true,
   "enclosingParkRegionId": "walibi-holland-walibi-play-land",
@@ -12,6 +12,89 @@
       "name": "Walibi Holland — Walibi Play Land",
       "url": "https://www.walibi.nl/nl/park/Zones/walibi-play-land",
       "description": "Official zone page names the area and lists the attractions within it."
+    },
+    {
+      "name": "Walibi Holland — Bubble Swirl",
+      "url": "https://www.walibi.nl/nl/park/attracties/bubble-swirl",
+      "description": "Official page checked 2026-11-15: current name, operating lineup, Walibi Play Land, balloon ride, no accompanied minimum height and 105 cm unaccompanied minimum. Operating is lifecycle status, not same-day availability."
+    },
+    {
+      "name": "Walibi24 — Bubble Swirl",
+      "url": "https://walibi24.nl/parkinformatie/attracties/walibi-play-land/fibis-bubble-swirl/",
+      "description": "Local history identifies SBF Visa Wonder Flight 8, 2000 opening as Elmer’s Weather Balloons, Bonte Ballonnen in 2005, Fibi’s Bubble Swirl in 2011 and Bubble Swirl in 2026. Reports eight four-person gondolas, approximate five-metre installation height, about three-minute ride and theoretical 640 riders/hour. Exact opening day and manufacturer installation documentation not established."
+    },
+    {
+      "name": "Pretparken.be — Fibi’s Bubble Swirl, Walibi Holland",
+      "url": "https://www.pretparken.be/NL/Attractie/3090/fibis-bubble-swirl",
+      "description": "Corroborates SBF Visa Wonder Flight 8, eight four-passenger gondolas, 2000 opening and 2005/2011 renames; explicitly distinguishes this installation from Zamperla rides at other Walibi parks. The enthusiast accounts are not assumed fully independent."
+    },
+    {
+      "name": "SBF-VISA Group — Family rides",
+      "url": "https://www.sbfvisagroup.com/rides/family-rides/",
+      "description": "Manufacturer lists Wonder Flight. Confirms family existence, not the Walibi installation or its historical variant."
+    },
+    {
+      "name": "Looopings — Walibi Holland geeft vijf attracties een andere naam",
+      "url": "https://www.looopings.nl/weblog/32257/Walibi-Holland-geeft-vijf-attracties-een-andere-naam-themagebied-wordt-getransformeerd.html",
+      "description": "Report published 2026-04-05 confirms completed rename to Bubble Swirl, repainting and Australian theming during the preceding winter. Publication date is not treated as the rename date."
+    },
+    {
+      "name": "Wikipedia — Bubble Swirl",
+      "url": "https://nl.wikipedia.org/wiki/Bubble_Swirl",
+      "description": "Corroborates SBF Visa, 2000 opening, eight four-seat gondolas and reported five-metre height/640 riders per hour. Its Bonte Ballonnen 2000–2010 range omits the original Elmer name documented by local histories, which are preferred. Text dates Fibi rename to late 2010, whereas its own table and local histories use the 2011 operating season."
+    },
+    {
+      "name": "SBF-VISA Group — Wonder Flight brochure",
+      "url": "https://www.sbfvisa.com/resources/Wonder-flight_New.pdf",
+      "description": "Manufacturer brochure, visually inspected 2026-11-15: eight-vehicle/32-seat configuration and illustrated radial-arm/tilting assembly corroborate the Wonder Flight 8 designation and eight four-person gondolas reported for this installation by local specialist histories. Catalog dimensions are not assumed to describe this 2000 installation; its historical model code remains unverified."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "wikipedia": "https://nl.wikipedia.org/wiki/Bubble_Swirl",
+  "description": "A balloon-themed children's ride in Walibi Play Land, identified by Dutch enthusiast sources as an SBF Visa Wonder Flight 8. Eight gondolas rise, fall and rotate around the centre and can spin individually. Each accommodates up to four children. The installation is reportedly about five metres tall. Riders below 105 cm require an adult companion; the park specifies no accompanied minimum height.",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 105
+  },
+  "capacity": {
+    "trainsOrVehicles": 8,
+    "seatsPerVehicle": 4,
+    "ridersPerHour": 640,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Secondary sources report four children per gondola and theoretical throughput of about 640 riders/hour; mixed adult/child capacity may differ."
+  },
+  "history": [
+    {
+      "kind": "publicOpening",
+      "date": "2000",
+      "description": "Opened as Elmer’s Weather Balloons in Bugs Bunny Wereld at Six Flags Holland, according to local histories."
+    },
+    {
+      "kind": "renameOrRebrand",
+      "date": "2005",
+      "previousName": "Elmer's Weather Balloons",
+      "newName": "Bonte Ballonnen",
+      "description": "Renamed for the Walibi World period after removal of Looney Tunes branding."
+    },
+    {
+      "kind": "renameOrRebrand",
+      "date": "2011",
+      "previousName": "Bonte Ballonnen",
+      "newName": "Fibi's Bubble Swirl",
+      "description": "Operating-season date used by local histories; Dutch Wikipedia places preparatory rename in late 2010. Rethemed around W.A.B. character Fibi."
+    },
+    {
+      "kind": "renameOrRebrand",
+      "date": "2026",
+      "previousName": "Fibi's Bubble Swirl",
+      "newName": "Bubble Swirl",
+      "description": "Renamed and repainted with Australian theming during the preceding winter; completed work reported on 5 April 2026."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-wonder-flight-8"
+  }
 }
