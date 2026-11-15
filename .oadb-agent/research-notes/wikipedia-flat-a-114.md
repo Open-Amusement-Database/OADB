@@ -1,0 +1,5 @@
+# Bulgy the Whale — unresolved work
+
+- **Manufacturer/model:** Eyerly / Bulgy the Whale is the lead in https://en.wikipedia.org/wiki/Santa_Cruz_Beach_Boardwalk and https://en.wikipedia.org/wiki/Bulgy_the_Whale . No installation-specific primary corroboration found; model remains unknown. Obtain a park equipment list, builder plate or archival purchase record. Reuse the Freddie the Fish owner’s shared Eyerly organization/model once supported; these dependencies were absent when checked.
+- **Machine continuity and relocation:** Date disagreement is documented in the attraction sources. Still unclear whether 1973 concerns replacement equipment, and when/where the within-park move occurred. Compare archival purchase/inventory records with https://memories.beachboardwalk.com/bulgy-2010/ and https://blog.beachboardwalk.com/nadm-kiddie-land/ before adding dated history.
+- **Specifications:** No supported installation vehicle count, seats, capacity, cycle duration, speed or dimensions found. Obtain installation operations manual or park fact sheet. Do not copy model-wide specifications or Wikipedia’s implausible eight-riders-per-hour claim.

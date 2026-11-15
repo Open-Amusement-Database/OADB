@@ -1,0 +1,88 @@
+{
+  "id": "storm-runner-hersheypark",
+  "slug": "storm-runner-hersheypark",
+  "draft": false,
+  "parkId": "q3107826",
+  "name": "Storm Runner",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Storm Runner is an Intamin hydraulic launch roller coaster in Hersheypark’s Pioneer Frontier area. It accelerates from rest to 72 mph in two seconds, climbs a 150-foot top hat and follows a course with three inversions, including a cobra loop and flying snake dive. It opened in 2004 and has a dual-loading station with switch tracks.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Storm_Runner",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "hydraulicLaunch",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 792.48,
+    "metrics": {
+      "heightM": 45.72,
+      "maxSpeedKmh": 115.872,
+      "inversionsCount": 3
+    }
+  },
+  "sources": [
+    {
+      "name": "Hersheypark — Storm Runner",
+      "url": "https://www.hersheypark.com/things-to-do/rides-and-attractions/storm-runner",
+      "description": "Current official ride listing checked 2026-11-15: name, Pioneer Frontier, 72 mph launch in two seconds, 2,600-foot length and one-minute advertised ride time. Lists 180 feet as ride height; the 2026 maintenance article explicitly identifies the top hat as 150 feet, used for heightM."
+    },
+    {
+      "name": "Hersheypark — Winter Maintenance on Storm Runner",
+      "url": "https://stories.hersheypa.com/winter-maintenance-on-storm-runner-at-hersheypark/",
+      "description": "Published 2026-02-07; checked 2026-11-15. Confirms continued hydraulic launch, 150-foot top hat, 2004 debut, cobra loop and flying snake dive. Current hydraulic evidence takes precedence over the generic LSM category on Intamin’s project page."
+    },
+    {
+      "name": "Intamin — Storm Runner",
+      "url": "https://www.intamin.com/project/storm-runner/",
+      "description": "Manufacturer project confirms Intamin installation. Page has zero-valued unpopulated specifications and an LSM Launch Coaster breadcrumb; neither establishes installation specifications or a conversion."
+    },
+    {
+      "name": "Theme Park Archive — Storm Runner",
+      "url": "https://www.themeparkarchive.com/parks/hersheypark/storm-runner",
+      "description": "Opened installation profile corroborates Accelerator Coaster family, May 8, 2004 opening, three inversions, 150-foot top hat and 2,600-foot track."
+    },
+    {
+      "name": "Hersheypark — Coaster History",
+      "url": "https://stories.hersheypa.com/hersheypark-coaster-history/",
+      "description": "Official history dated 2019-07-23 confirms 2004 introduction, hydraulic launch to 72 mph in two seconds, and dual-loading station with switch tracks."
+    },
+    {
+      "name": "Wikipedia — Storm Runner",
+      "url": "https://en.wikipedia.org/wiki/Storm_Runner",
+      "description": "Historical account documents 2020 non-operation awaiting maintenance parts delayed by COVID-19 and return during 2021, citing PennLive and the park’s reopening announcement. Reopening is retained at year precision. German prose says May 6, 2004 while its infobox and English, French and Dutch pages say May 8; May 8 is independently corroborated by Theme Park Archive."
+    }
+  ],
+  "history": [
+    {
+      "date": "2004-05-08",
+      "kind": "publicOpening",
+      "description": "Opened to the public at Hersheypark.",
+      "statusAfter": "operating"
+    },
+    {
+      "date": "2020",
+      "kind": "closure",
+      "temporary": true,
+      "description": "Did not operate for the 2020 season while awaiting maintenance parts delayed by the COVID-19 pandemic.",
+      "statusAfter": "sbno"
+    },
+    {
+      "date": "2021",
+      "kind": "statusChange",
+      "previousStatus": "sbno",
+      "newStatus": "operating",
+      "description": "Returned to operation during the 2021 season."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-accelerator-coaster"
+  }
+}

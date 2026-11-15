@@ -1,0 +1,27 @@
+# Atlantic City Polercoaster — unapplied research
+
+Checked 2026-11-15. Discovery: https://en.wikipedia.org/wiki/Polercoaster
+
+## Parent venue and publication remain blocked
+
+No existing attraction matches this proposal. The only matching Atlantic City park is Steel Pier (`q1455092`), which is a different venue. The Boardwalk is a location, and the former Sands casino is a historical site; neither establishes a park parent for this attraction. No separate public name for the proposed entertainment complex was established. No content record was created.
+
+The [NJEDA board memorandum, 2017-04-13, PDF pages 26–32](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/04132017_agenda.pdf) identifies applicant ACB Ownership, LLC; a 1.32-acre site comprising Block 48, Lots 13, 18 and 19 by the Boardwalk and Martin Luther King Boulevard; and an approximately 110,000-square-foot entertainment complex. PolerCoaster was its main attraction, with a proposed 350-foot (106.68 m) tower incorporating a Giant Drop. Icon Attractions was the proposed management company. A preliminary Hasbro license dated 2016-12-23 did not establish a final park brand. Construction was projected for May 2017, with opening before Memorial Day 2019; these are intentions, not completed events.
+
+The live attraction schema requires `parkId`. Its statuses have no explicit cancelled/unbuilt value; a future representation must preserve the distinction between an unbuilt proposal and a closed operating attraction. Unblock condition: a supported parent venue identity and suitable status interpretation, or separately authorized support for standalone/unbuilt projects. No schema change is proposed or applied in this assignment.
+
+## Dates, status and specifications remain unapplied
+
+- [PhillyVoice, 2015-05-28](https://www.phillyvoice.com/vertical-roller-coaster-ac-boardwalk/) reported Wallack's discussions, conditional on incentives and approvals. It relays Philadelphia Business Journal reporting and is not an independent second origin.
+- [PhillyVoice, 2015-12-26](https://www.phillyvoice.com/350-foot-polercoaster-approved-atlantic-city-boardwalk/) reported CRDA approval earlier that month and located the planned complex on former Sands land. It gives the same 350-foot proposed height.
+- [Route 40, 2018-03-21](https://rtforty.com/the-polercoaster-is-behind-schedule/) reported an untouched site and schedule slippage; its current page contains unrelated injected-looking advertising, so only the clearly identified article was used.
+- [Federal court order, 2025-02-19, pages 2–3](https://law.justia.com/cases/federal/district-courts/florida/flmdce/6:2022cv02338/408959/121/) confirms that neither the Atlantic City nor Orlando project was completed. This supports unbuilt status by that date, not a specific cancellation date or cause. No later construction/opening evidence was found in the 2026 check.
+- [Atlantic City council minutes, 2019-10-16, PDF page 87, Resolution 593](https://www.acnj.gov/_Content/pdf/minutes/2019-10-16-Council-Minutes.pdf) were verified by visually inspecting the scanned original after text extraction failed. The adopted resolution supports a long-term tax exemption, subject to further approvals. It describes ACB Ownership Limited Liability Company's proposal on MLK Boulevard just off the Boardwalk, an approximately 325-foot (99.06 m) tower above street level with coaster track, and a possible two-car drop ride. This differs from the 2017 350-foot proposal; no supported explanation establishes a design revision versus a measurement-datum difference. Next step if a single dimension is needed: compare dated project drawings and their height datums. Until then retain both dated proposal values.
+
+No actual opening, closure, relocation or modification occurred in the supported history. Final track length, speed, inversion count, capacity, trains, duration and rider restrictions were not established for this installation. Generic Polercoaster catalog statistics and Orlando's Skyscraper dimensions cannot fill these fields. Next step after resolving representation: retain proposal dates explicitly and seek final project drawings or manufacturer specifications; do not infer a cancellation date from US Thrill Rides' bankruptcy or Orlando's land sale.
+
+## Manufacturer/model and links
+
+The court order distinguishes US Thrillrides/Polercoaster LLC's concept, marketing and intellectual-property role from physical manufacture. It places Intamin and Celtic Engineering in Atlantic City project discussions during 2015–2016. This supports involvement, not a completed installation or a confirmed final Atlantic City manufacturing contract. Family: Polercoaster; exact variant unresolved. `intamin` already exists. No Polercoaster ride-model or US Thrillrides organization record was found; shared dependencies were left untouched. They are not needed until a representable attraction exists.
+
+Official-link candidates: https://www.usthrillrides.com/ and https://martin-vleminckx.com/ride/polercoaster/ (redirects to https://mvrides.com/ride/polercoaster/). Page content could not be verified through the available fetches; the latter is a current family-product lead, not evidence of the Atlantic City contract. No installation-specific official website was found. Unblock condition: an archived project/manufacturer announcement or final contract identifying supplier and configuration.

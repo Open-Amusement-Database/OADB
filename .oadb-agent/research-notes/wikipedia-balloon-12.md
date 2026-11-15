@@ -1,0 +1,3 @@
+# Blowfish Balloon Race — unresolved findings
+
+- **Commons subject verification/download:** No ride-named image surfaced. https://commons.wikimedia.org/wiki/Category:Mermaid_Lagoon includes possible indoor views: https://commons.wikimedia.org/wiki/File:Tokyo_DisneySea_Mermaid_Lagoon_Interior_View_201306.jpg (Wing1990hk, CC BY 3.0, 2013-06-07) and https://commons.wikimedia.org/wiki/File:Tokyo_DisneySea_(24811743701).jpg (Laika ac, CC BY-SA 2.0). File pages read, connector verified the first original’s metadata/checksum, but local importer returned HTTP 429 and image viewing failed. Retry download and visually confirm this ride is identifiable before import. Subject fit is not yet established; no asset written.

@@ -5,36 +5,57 @@
   "parkId": "q1832013",
   "name": "El Volador",
   "status": "operating",
-  "description": "Swinging gondola ride with 40 seats, a 16 m height, and 60-degree tilt.",
+  "description": "El Volador is a HUSS Topple Tower on the Mexicoplein at Bellewaerde Park. Its circular 40-seat gondola rotates as it rises, before the tower rocks from side to side. Bellewaerde advertises a height of 16 m and a tilt of 60 degrees. Opened in 2005, it was the first Topple Tower to welcome riders and replaced Dancing Queen.",
   "heightRestrictionCm": {
     "min": 120,
     "max": 195
   },
   "capacity": {
-    "simultaneousRiders": 40
+    "simultaneousRiders": 40,
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 40,
+    "notes": "One circular gondola. The current park page lists capacity as “420 riders” without a time unit; its educational sheet gives 500 riders/hour and a 90-second ride. These do not establish current hourly throughput or cycle time."
   },
   "tags": [
     "family",
     "swing ride"
   ],
-  "rideModel": { "rideModelId": "huss-topple-tower" },
+  "rideModel": {
+    "rideModelId": "huss-topple-tower"
+  },
   "sources": [
     {
       "name": "Bellewaerde Park — El Volador",
       "url": "https://www.bellewaerde.be/park/nl/het-park/attracties/el-volador",
-      "description": "Official page for the attraction’s current description, access thresholds, and published technical facts."
+      "description": "Current official Dutch page, checked 2026-11-15: active attraction listing, Mexicoplein, 40 seats, 16 m, advertised 60-degree tilt and 120–195 cm access range. Its 2007 construction-year claim conflicts with the official educational sheet and corroborated 2005 opening; not used as a lifecycle event. “420 riders” has no time unit."
     },
     {
       "name": "Bellewaerde — Attractions and technology",
       "url": "https://www.bellewaerde.be/content/dam/blw/nl/algemeen/documenten/educatieve-fiches/attracties-en-technologie.pdf",
-      "description": "Official educational document identifying El Volador as a HUSS Topple Tower."
+      "description": "Official educational sheet, pp. 2–3: Topple Tower, 2005 construction, first installation, 16 m, one 40-seat gondola, 9 rpm gondola rotation and 0.5 rpm base rotation. Its 500 riders/hour, 90-second ride, 130 cm minimum and 48-degree tilt differ from current visitor information; not assumed to describe the current programme. This document names the model but does not identify HUSS by name."
+    },
+    {
+      "name": "HUSS Park Attractions — Topple Tower (German)",
+      "url": "https://www.hussrides.com/de/family-rides/topple-tower/",
+      "description": "Manufacturer product page identifies Bellewaerde among installations and describes the rotating 40-passenger gondola and counter-rotating tilting tower. Supports manufacturer/model mapping; catalog dimensions and theoretical throughput are not installation-specific."
+    },
+    {
+      "name": "InterPark — Bellewaerde, Belgium (2019-03-04)",
+      "url": "https://interpark.co.uk/park-reports/bellewaerde-belgium/",
+      "description": "Trade retrospective identifies El Volador as a HUSS world-premiere attraction in the Mexico area which debuted in 2005, corroborating the year in the park educational sheet."
+    },
+    {
+      "name": "Pretparken.be — Prototypes in België! Deel 1: Bellewaerde (2013-11-06)",
+      "url": "https://www.pretparken.be/NL/article/1277/Prototypes-in-Belgi---Deel-1---Bellewaerde",
+      "description": "Belgian enthusiast editorial identifies the 2005 HUSS Topple Tower and its replacement of Dancing Queen; reports early operational teething problems without a precise long-term closure or modification chronology."
     }
   ],
   "history": [
     {
-      "date": "2007",
-      "kind": "constructionFinished",
-      "description": "Official attraction page lists construction year 2007."
+      "date": "2005",
+      "kind": "publicOpening",
+      "statusAfter": "operating",
+      "description": "Opened on the Mexicoplein as the first operating Topple Tower, replacing Dancing Queen. The year is corroborated by Bellewaerde’s educational sheet, InterPark and the Belgian enthusiast retrospective. The current visitor page instead labels construction as 2007; that unsupported later construction claim is retained in its source description."
     }
   ],
   "wikidataId": "Q2661800",
@@ -42,5 +63,11 @@
     "metrics": {
       "heightM": 16
     }
-  }
+  },
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "huss-park-attractions"
+  ],
+  "wikipedia": "https://nl.wikipedia.org/wiki/El_Volador"
 }

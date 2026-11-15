@@ -1,0 +1,4 @@
+# Kingda Ka — unresolved follow-up
+
+- **Commons image (coordinator-owned):** Candidate https://commons.wikimedia.org/wiki/File:Kingda_Ka.jpg, own work by Dusso Janladde dated 2006-09-23, CC BY-SA 3.0 available, 3888 × 2592 JPEG, 6.8 MB. Metadata inspected; actual image was not returned by web tools and no computer-use browser is available. Coordinator must visually inspect, verify via importer after the reported HTTP 429 clears, import/reuse and attach image IDs. No image files or records changed here.
+- **Other company relationships:** No existing Stengel or Stakotra record was found. Designer/fabricator leads in https://en.wikipedia.org/wiki/Kingda_Ka were not turned into shared organizations without ownership. Obtain primary project references and let the shared-entity owner add these if desired; Intamin manufacture is already independently confirmed and applied.

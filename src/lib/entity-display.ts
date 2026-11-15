@@ -26,6 +26,7 @@ type ParkLocation = {
 
 const firstLevelAdminLevelByCountry: Record<string, number> = {
   BE: 4,
+  CN: 4,
   DK: 4,
   FR: 4,
   NL: 4,

@@ -1,0 +1,4 @@
+# Topple Tower — Marineland follow-up
+
+- **Precise dates/disposal:** Recover contemporary reporting to narrow final operation and dismantling: https://accessniagara.com/blog/2012/05/15/topple-tower-ride-at-marineland-wont-be-open-this-year/ and https://web.archive.org/web/20170815030001/http://www.niagarafallsreview.ca/2014/07/24/marineland-opens-up-about-kiska were inaccessible. Record already preserves the closure distinction and removal window; obtain disposal evidence before asserting scrapping or a relocation.
+- **Commons image:** No suitable Marineland-specific image found. Generic candidate https://commons.wikimedia.org/wiki/File:Toppel_Tower.jpg has metadata identifying only a Topple Tower (Vanorsouw, CC BY-SA 3.0, 2012-08-06). Coordinator may inspect visually; do not link unless Marineland identity is confirmed. No image imported.

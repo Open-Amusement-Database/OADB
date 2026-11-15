@@ -5,5 +5,60 @@
   "parkId": "q377592",
   "name": "Le Cheval de Troie",
   "status": "operating",
-  "draft": false
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Zierer Flying Carpet in the La Grèce area of Parc Astérix, originally known as Le Tapis Volant. Its large passenger platform swings back and forth and travels in complete circles while the riders remain upright.",
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-flying-carpet"
+  },
+  "heightRestrictionCm": {
+    "min": 140
+  },
+  "capacity": {
+    "ridersPerCycle": 40,
+    "notes": "Published hourly capacities disagree: Freizeitpark-Welt lists 1,300 riders/hour, while Park Roller Coaster lists 650. No hourly value is selected."
+  },
+  "sources": [
+    {
+      "name": "Parc Astérix — Le Cheval de Troie",
+      "url": "https://www.parcasterix.fr/attractions/sensations-fortes/cheval-troie",
+      "description": "Official attraction page checked 2026-11-15: current public name and active attraction listing, La Grèce setting, and minimum height of 1.40 m. Describes flight at more than 12 m; this promotional wording is not treated as an exact engineering height."
+    },
+    {
+      "name": "Pretparken.be — Le cheval de Troie",
+      "url": "https://www.pretparken.be/NL/Attractie/542/",
+      "description": "Dutch enthusiast source explicitly identifies manufacturer Zierer and model Flying Carpet, describes circular motion and quotes 12 m maximum height and 140 cm minimum rider height. Supports model-family classification, not a separate standardized variant."
+    },
+    {
+      "name": "Freizeitpark-Welt — Le Cheval de Troie",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/parc_asterix/attraktionen/le-cheval-de-troie-r303",
+      "description": "German specialist source identifies Zierer Fliegender Teppich, 1989, and 40 passengers per gondola. Reports 11.5 m ride height and 1,300 riders/hour, differing from other publications. Calls it a former fairground installation without identifying a prior owner or location; no relocation is inferred."
+    },
+    {
+      "name": "Julieears — Le Cheval de Troie",
+      "url": "https://parc-asterix.julieears.com/attractions/le-cheval-de-troie/",
+      "description": "French independent guide corroborates opening in 1989, Zierer manufacturer, and 40 seats. The opening year is retained without assuming the exact day of the park opening."
+    },
+    {
+      "name": "Park Roller Coaster — Le Cheval de Troie",
+      "url": "https://www.parkrollercoaster.com/-zone--le-cheval-de-troie-parc-ast%C3%A9rix.html",
+      "description": "Lists Zierer Flying Carpet, 1989, 40 passengers, 12 m height and 650 riders/hour. Its 1.13 min duration notation is ambiguous and its 3.2 positive g claim lacks independent corroboration; neither is applied. Some descriptive text resembles the German specialist account and is not counted as independent corroboration."
+    },
+    {
+      "name": "French Wikipedia — Parc Astérix",
+      "url": "https://fr.wikipedia.org/wiki/Parc_Ast%C3%A9rix",
+      "description": "Historical-name lead: identifies the former Tapis Volant name and links renaming to development of the Greek area. The associated 1989 year article reports a 1994 rename, but independent dating has not been established; no dated rename event is asserted."
+    }
+  ],
+  "history": [
+    {
+      "date": "1989",
+      "kind": "publicOpening",
+      "description": "Opened at Parc Astérix in 1989; the precise attraction opening day is not established by the corroborating sources."
+    }
+  ]
 }

@@ -1,0 +1,5 @@
+# Bayern Kurve — Kings Island: unresolved research
+
+- Speed: https://kicentral.com/parkhistory/past-attractions/bayern-kurve/ reports 55 mph, but no contemporary Kings Island specification was found. https://peterayoung.com/2014/04/06/the-wonderland-years-wizards-fury/ recalls 50 km/h in Australia, a different operating context. Obtain a Kings Island manual or contemporary ride sheet before assigning a numeric speed. Other dimensions, throughput, cycle time and height restrictions also remain unverified for this installation.
+- Serial identity: https://en.wikipedia.org/wiki/Bayern_Kurve speculates that the ride was replaced by/before 1981. Kings Island Central instead describes theming removal for 1980. Do not create a second installation without serial-number or procurement evidence; inspect contemporary maintenance/purchase records if available.
+- Image: no Kings Island-specific Commons File candidate found in searches for Bayern Kurve/Bayern Curve and Wizard’s Fury, or the Kings Island and Bayern Kurve categories. Category results depict other installations. Seek a freely licensed historic photograph; coordinator owns any future import.

@@ -1,0 +1,99 @@
+{
+  "id": "rita-alton-towers",
+  "slug": "rita-alton-towers",
+  "draft": false,
+  "wikidataId": "Q751928",
+  "parkId": "q443909",
+  "name": "Rita",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Rita is an Intamin Accelerator Coaster in the Dark Forest at Alton Towers. It opened on 1 April 2005 as Rita - Queen of Speed in Ug Land. A hydraulic launch sends its trains through banked turns and airtime hills on a figure-of-eight layout without inversions. In 2010 it was renamed Rita and rethemed to an abandoned raceway overtaken by the Dark Forest.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Rita_(roller_coaster)",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "heightRestrictionCm": {
+    "min": 140
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 20,
+    "cycleTimeSeconds": 25,
+    "ridersPerHour": 1150,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Vehicles are trains, each with five four-seat cars. Duration and throughput are advertised park figures; duration is not a dispatch interval. Intamin lists 1,100 riders per hour."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "hydraulicLaunch",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 647,
+    "metrics": {
+      "heightM": 18.4,
+      "maxSpeedKmh": 100,
+      "inversionsCount": 0,
+      "maxGForce": 4.7
+    }
+  },
+  "history": [
+    {
+      "kind": "constructionStarted",
+      "date": "2004-09",
+      "description": "Groundwork began in Ug Land."
+    },
+    {
+      "kind": "publicOpening",
+      "date": "2005-04-01",
+      "statusAfter": "operating",
+      "description": "Opened as Rita - Queen of Speed in Ug Land with a motor-racing theme."
+    },
+    {
+      "kind": "renameOrRebrand",
+      "date": "2010-03-20",
+      "previousName": "Rita - Queen of Speed",
+      "newName": "Rita",
+      "description": "Renamed and rethemed for Dark Forest, with weathered raceway scenery and a revised launch soundtrack."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Alton Towers — Rita",
+      "url": "https://www.altontowers.com/explore/theme-park/rides-attractions/rita/",
+      "description": "Official inventory checked 2026-11-15: Dark Forest, Intamin Accelerator, hydraulic launch, 2005 opening, 647 m length, 18.4 m height, 100 km/h, 4.7 G, 25 seconds, 1,150 riders/hour and 140 cm minimum. Full indexed page text available; direct retrieval returned 403. Park values adopted with manufacturer disagreement retained below."
+    },
+    {
+      "name": "Intamin — Rita Queen of Speed",
+      "url": "https://www.intamin.com/project/rita-queen-of-speed/",
+      "description": "Manufacturer project confirms identity. HTML counter data-end-val attributes give 640 m length, 98 km/h, 1,100 riders/hour and 21 m height. These differ from park figures. Text-only rendering shows zero before animation. Present LSM Launch Coaster website category does not establish a conversion; the park explicitly describes hydraulic propulsion."
+    },
+    {
+      "name": "TowersTimes — Rita",
+      "url": "https://www.towerstimes.co.uk/theme-park/dark-forest/rita/",
+      "description": "Local specialist confirms Intamin Accelerator family, actual 1 April 2005 opening, 2004 work, 20 riders per train and 2010 rename/retheme. Alternative figures are 640 m, 21 m, about 98 km/h, 1,040 riders/hour and 49 seconds; not substituted for official park figures."
+    },
+    {
+      "name": "TowersStreet — Rita",
+      "url": "https://towersstreet.com/theme-park/ride/rita/",
+      "description": "Corroborates opening and racing theme; dates Dark Forest rename to 20 March 2010. Also records brief Camilla - Queen of Speed publicity name in 2005, July 2012 launch-cable incident and 2016 protective walkway replacement. These do not establish a propulsion conversion or relocation."
+    },
+    {
+      "name": "Alton Towers Almanac — Rita specifications",
+      "url": "https://old.towersalmanac.com/features/rita/ritaspecs.html",
+      "description": "Construction-era account supports September 2004 groundwork, two five-car trains with two rows of two riders per car, 140 cm minimum and 4.7 G. Its 647 m length and 18.4 m height corroborate the park listing. Its 2.3-second acceleration differs from the current park claim of 2.5 seconds."
+    },
+    {
+      "name": "Wikipedia — Rita",
+      "url": "https://en.wikipedia.org/wiki/Rita_(roller_coaster)",
+      "description": "English, German, French and Dutch editions checked for identity, steel construction and zero inversions. They agree on 1 April 2005 opening and Intamin identity. German/French/Dutch dimensions differ from English/park figures. No conversion inferred."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-accelerator-coaster"
+  }
+}

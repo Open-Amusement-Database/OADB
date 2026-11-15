@@ -1,0 +1,9 @@
+# queue-250 — Vliegende Bus, Julianatoren
+
+Checked 2026-11-15. Remaining gaps:
+
+- **Manufacturer/model — unresolved.** https://fr.wikipedia.org/wiki/Koningin_Juliana_Toren says Zamperla Crazy Bus without an installation citation. https://www.zamperla.com/product/crazy-bus confirms the family but not this customer. Dutch/local enthusiast and Italian manufacturer-language searches did not corroborate it. Next: park technical sheet, supplier reference or manufacturer plate. Reuse existing `zamperla` / `zamperla-crazy-bus` if confirmed.
+- **Opening/history — notFound.** https://www.commissiemer.nl/docs/mer/p20/p2021/2021-02sn.pdf (13 November 2007, figure 2.1/page 12) proves presence, not opening. No supported relocation/modification/closure dates found. Next: park archives or pre-2007 brochures.
+- **Specifications/restrictions — blocked/notFound.** https://www.julianatoren.nl/pretpark/attracties/vliegende-bus/ shows 70–175 cm in indexed text but these appear to be generic height-filter controls, not ride limits. Direct Dutch/English/German fetches failed. No installation capacity, dimensions, speed or duration confirmed. Next: attraction information sign or technical sheet; do not copy catalogue maxima.
+- **Current status — live access blocked.** Official indexed listing and 2024 map include the ride. Operating denotes catalogue/lifecycle status, not same-day operation. Recheck the official attraction page when live access works.
+- **Commons — no suitable candidate verified; some inspection blocked.** https://commons.wikimedia.org/wiki/Category:Julianatoren has 19 files and a coaster subcategory. Exact ride-name searches found no ride-specific file. Several generic 2012 file pages returned cache misses. Next: visually inspect category when access allows. No image recommended/imported; coordinator owns imports.

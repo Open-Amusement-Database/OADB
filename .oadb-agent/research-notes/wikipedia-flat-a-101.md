@@ -1,0 +1,4 @@
+# Sierra Twist — unresolved research
+
+- Installation specifications: no sufficiently supported capacity, speed, track dimensions, cycle time or throughput found. Coasterpedia lists a 42-inch minimum height without a directly attributable source: https://coasterpedia.net/wiki/Sierra_Twist . Do not copy family catalog maxima into this installation. Next step: obtain a historical Six Flags ride guide, operating manual or legible restriction sign for Sierra/Swiss Twist before adding numeric values.
+- High Sierra Territory relationship: the area is supported by the former operations supervisor’s account (https://www.kevinupthegrove.com/blog/szya8heggcel45z-bbdms-br7t5-z42pa-5ypn4-2t4t2-rwzra-rxs8f-tsfkk), but no matching park-region record exists. Area name is retained in prose. Coordinator may assign region creation separately if needed; this chat does not own shared park/area records.

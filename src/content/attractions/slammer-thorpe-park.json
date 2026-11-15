@@ -1,0 +1,109 @@
+{
+  "id": "slammer-thorpe-park",
+  "slug": "slammer-thorpe-park",
+  "draft": false,
+  "parkId": "q2301819",
+  "name": "Slammer",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Slammer was an S&S Sky Swatter at Thorpe Park. Two groups of 24 riders faced each other across a rotating arm, turning upside down in both directions. It opened in March 2005, was permanently retired in May 2017 and remained standing until its removal in early 2025.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Sky_Swatter#Slammer",
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "rideModel": {
+    "rideModelId": "s-and-s-sky-swatter"
+  },
+  "capacity": {
+    "simultaneousRiders": 48,
+    "ridersPerCycle": 48,
+    "notes": "Two opposing seating platforms, each carrying 24 riders."
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 32.004
+    }
+  },
+  "sources": [
+    {
+      "name": "Ride Entertainment \u2014 Thorpe Park Enjoys a Season of S&S-Powered Thrills!",
+      "url": "https://rideentertainment.com/thorpe-park-enjoys-a-season-of-ss-powered-thrills/",
+      "description": "2005 supplier press release identifies Slammer as an S&S Sky Swatter, with two groups of 24 riders and dynamic ride height 105 ft (32.004 m)."
+    },
+    {
+      "name": "Attractions Management \u2014 Fault slams Slammer shut",
+      "url": "https://www.attractionsmanagement.com/index.cfm?codeID=10739&pagetype=news",
+      "description": "13 April 2005 report gives opening 28 March 2005, temporary closure 29 March, S&S Arrow manufacturer/designer and speed above 30 mph; the speed is a lower bound, not an exact maximum."
+    },
+    {
+      "name": "Parkerlebnis \u2014 Slammer in Thorpe Park ist Geschichte",
+      "url": "https://www.parkerlebnis.de/slammer-thorpe-park-geschlossen-2017_42604.html",
+      "description": "5 May 2017 report instead dates opening to 26 March 2005; confirms Sky Swat by S&S Power and permanent closure announcement."
+    },
+    {
+      "name": "Thorpe Park \u2014 Heritage",
+      "url": "https://www.thorpepark.com/about-thorpe-park/heritage/",
+      "description": "Official retrospective confirms name, park, Sky Swatter type, opening year 2005 and permanent closure in 2017."
+    },
+    {
+      "name": "RideRater \u2014 Slammer ride leaving Thorpe Park",
+      "url": "https://riderater.co.uk/6499/slammer-ride-leaving-thorpe-park/",
+      "description": "4 May 2017 report quotes the park confirming permanent retirement after previously announcing closure throughout 2017; this did not establish physical removal."
+    },
+    {
+      "name": "Theme Park Guide \u2014 Thorpe Park Slammer Removal Complete",
+      "url": "https://www.themeparkguide.co.uk/news-page/Thorpe-Park-Slammer-Removal-Complete",
+      "description": "16 March 2025 on-site report confirms completed removal of the ride structure and air compressor. Year precision used because the report provides only an upper bound on demolition completion."
+    }
+  ],
+  "history": [
+    {
+      "kind": "publicOpening",
+      "dateCandidates": [
+        {
+          "date": "2005-03-26",
+          "sources": [
+            {
+              "name": "Parkerlebnis \u2014 Slammer in Thorpe Park ist Geschichte",
+              "url": "https://www.parkerlebnis.de/slammer-thorpe-park-geschlossen-2017_42604.html",
+              "description": "5 May 2017 report instead dates opening to 26 March 2005; confirms Sky Swat by S&S Power and permanent closure announcement."
+            }
+          ]
+        },
+        {
+          "date": "2005-03-28",
+          "sources": [
+            {
+              "name": "Attractions Management \u2014 Fault slams Slammer shut",
+              "url": "https://www.attractionsmanagement.com/index.cfm?codeID=10739&pagetype=news",
+              "description": "13 April 2005 report gives opening 28 March 2005, temporary closure 29 March, S&S Arrow manufacturer/designer and speed above 30 mph; the speed is a lower bound, not an exact maximum."
+            }
+          ]
+        }
+      ],
+      "statusAfter": "operating",
+      "description": "Sources disagree on the opening day; both support March 2005."
+    },
+    {
+      "kind": "closure",
+      "date": "2005-03-29",
+      "temporary": true,
+      "description": "Technical fault caused a temporary closure, reported by Attractions Management on 13 April 2005."
+    },
+    {
+      "kind": "closure",
+      "date": "2017-05-04",
+      "temporary": false,
+      "statusAfter": "sbno",
+      "description": "Permanent retirement announced following an existing closure. This is not asserted as the last passenger operating day. The structure remained standing."
+    },
+    {
+      "kind": "statusChange",
+      "date": "2025",
+      "previousStatus": "sbno",
+      "newStatus": "removed",
+      "description": "Removal was complete by the 16 March 2025 Theme Park Guide report."
+    }
+  ]
+}

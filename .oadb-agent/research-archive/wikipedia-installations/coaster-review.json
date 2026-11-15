@@ -1,0 +1,879 @@
+{
+  "checkedDate": "2026-11-15",
+  "worktree": "/Users/frederik/.codex/worktrees/wikipedia-ride-installations/oadb",
+  "scope": "Read-only review of 27 research reports and their current content; no content edits or commits.",
+  "readinessMeaning": "ready means scoped files can be committed with recorded nonblocking limitations; it does not mean coordinator-owned images or all optional enrichments are complete. notReady identifies corrections or already-supported missing dependencies requiring follow-up.",
+  "validation": {
+    "pnpmCheck": "passed: 115 Astro files, 0 errors/warnings/hints; 6731 entries across 15 collections",
+    "log": "/tmp/oadb-coaster-review-check.log",
+    "identity": "No duplicate Wikidata IDs or exact normalized same-park/name candidates among the reviewed attractions and current database.",
+    "relationships": "All currently stored park/manufacturer/model/company references resolve.",
+    "diffCheck": "Scoped git diff --check passed."
+  },
+  "limitations": [
+    "Review read the report, backlog and content for each key; selected source claims were independently reopened. It did not repeat every worker's entire research.",
+    "All 27 reports delegate Commons visual verification/import to coordinator. Missing images remain task follow-up, not a reason to reject otherwise supported content.",
+    "Snapshots include exact relative paths and SHA-256 values. Recheck files changed after this review before staging.",
+    "Unknown Robin model, conflicting dimensions, uncertain historical dates and unsupported company leads are legitimate documented omissions; do not invent fields merely for completeness."
+  ],
+  "reviews": [
+    {
+      "key": "free-fly-50",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/tranan-skara-sommarland.json",
+        "src/content/rideModels/s-and-s-free-fly.json",
+        ".oadb-agent/research-notes/wikipedia-free-fly-50.md",
+        ".oadb-agent/research-archive/wikipedia-installations/free-fly-50-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/tranan-skara-sommarland.json": "b2daac3d19b2c66b5f051ddd42e437446daac0029d0fedd49f98cf2c07abc9ab",
+        "src/content/rideModels/s-and-s-free-fly.json": "a2aac089729c4d979d5c8034ae296f802940cff87c1932d2496b4c698f0c86dc",
+        ".oadb-agent/research-notes/wikipedia-free-fly-50.md": "5d7e487116e1d7db787f0c893f1d13817f49e2805e3bfe7e772a266723081e51",
+        ".oadb-agent/research-archive/wikipedia-installations/free-fly-50-report.md": "8c9f7a5bfcb60f1c37c8f83aeb02aee07512fba4e965aed1540531ce69f36f33"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/tranan-skara-sommarland.json",
+          "id": "tranan-skara-sommarland",
+          "parkId": "q2800195",
+          "name": "Tranan"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "companiesInvolved",
+          "issue": "Ride Centerline's primary project list includes this ride with marked engineering responsibilities; relationship absent.",
+          "action": "Coordinator can inspect the listed responsibility columns and source the organization before adding a narrowly supported designer role. Treat older pre-company projects as personnel experience rather than automatically backdating company credits.",
+          "sources": [
+            "https://ridecenterline.com/wp-content/uploads/2016/10/RCLRideList-2016.pdf"
+          ]
+        },
+        {
+          "blocking": false,
+          "field": "companiesInvolved",
+          "issue": "OCEM's structural-steelwork portfolio lists Tranan among its projects, but the precise installation-specific fabrication scope is not explicit.",
+          "action": "Seek OCEM project documentation before adding a builder/supplier relationship; current S&S manufacturer mapping is valid.",
+          "sources": [
+            "https://ocemmarchetti.it/leisure-industry/"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thrust-51",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/hypersonic-xlc-q1640820.json",
+        "src/content/rideModels/s-and-s-thrust-air-2000.json",
+        ".oadb-agent/research-notes/wikipedia-thrust-51.md",
+        ".oadb-agent/research-archive/wikipedia-installations/thrust-51-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/hypersonic-xlc-q1640820.json": "645f19f5dcb1620eb76d8b5d02015fa3e5333baac8940a76921c2d80b6448a9b",
+        "src/content/rideModels/s-and-s-thrust-air-2000.json": "1d4075b69bb20e635775e427a6de2e40e58854e68d9bf9d2e445c519f8c0d78d",
+        ".oadb-agent/research-notes/wikipedia-thrust-51.md": "a8896572e725e5bab29bbcd8c5cde657f418e6f7977ec890fdf8a8888369d9a3",
+        ".oadb-agent/research-archive/wikipedia-installations/thrust-51-report.md": "cb5e34216dc0a284e5da3da8133a15166ad1cb0e7574db598d055fd81787a5f7"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/hypersonic-xlc-q1640820.json",
+          "id": "q1640820",
+          "parkId": "q2720654",
+          "name": "Hypersonic XLC"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "thrust-52",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/do-dodonpa-q30930493.json",
+        "src/content/attractions/dodonpa-q1234462.json",
+        ".oadb-agent/research-notes/wikipedia-thrust-52.md",
+        ".oadb-agent/research-archive/wikipedia-installations/thrust-52-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/do-dodonpa-q30930493.json": "39a62e08518cc99a1b9713d3f400d0c83978b44cf28b394bc91177b7038ce3fb",
+        "src/content/attractions/dodonpa-q1234462.json": "a5b4a442a7dde2dc20d133e233709994754d545db47fb7cea446aebf18911e34",
+        ".oadb-agent/research-notes/wikipedia-thrust-52.md": "35313976edd10b56b6c5f947a59c4a88a98c588dafe20b233236f5c0bfe87828",
+        ".oadb-agent/research-archive/wikipedia-installations/thrust-52-report.md": "1764f4aa1f26859ac19ac3fd3b5f1e6a41dcac9d1721c169c16c31842faefd56"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/do-dodonpa-q30930493.json",
+          "id": "q30930493",
+          "parkId": "q1192174",
+          "name": "Do-Dodonpa"
+        },
+        {
+          "file": "src/content/attractions/dodonpa-q1234462.json",
+          "id": "q1234462",
+          "parkId": "q1192174",
+          "name": "Dodonpa"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "el-loco-53",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/crazy-bird-happy-valley-tianjin.json",
+        "src/content/rideModels/s-and-s-el-loco.json",
+        ".oadb-agent/research-notes/wikipedia-el-loco-53.md",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-53-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/crazy-bird-happy-valley-tianjin.json": "71841f6a6b18a85f96c6010afc467c51c963b91db7dc180cf2cbf0b324d76e4d",
+        "src/content/rideModels/s-and-s-el-loco.json": "a73a7e7da338aa5643d03439765f98d3389464cf23c95f89f29e2aeed2c733f5",
+        ".oadb-agent/research-notes/wikipedia-el-loco-53.md": "9e0a2352f5699302ade121b10f431c00e4296f9679641328677f8aa192d21f83",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-53-report.md": "7572eb902dd63ca5616c68922201e47866602678c3b73221e14c8fea194556fb"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/crazy-bird-happy-valley-tianjin.json",
+          "id": "crazy-bird-happy-valley-tianjin",
+          "parkId": "q14505646",
+          "name": "Crazy Bird"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "companiesInvolved",
+          "issue": "Ride Centerline's primary project list includes this ride with marked engineering responsibilities; relationship absent.",
+          "action": "Coordinator can inspect the listed responsibility columns and source the organization before adding a narrowly supported designer role. Treat older pre-company projects as personnel experience rather than automatically backdating company credits.",
+          "sources": [
+            "https://ridecenterline.com/wp-content/uploads/2016/10/RCLRideList-2016.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "el-loco-54",
+      "status": "notReady",
+      "files": [
+        "src/content/attractions/el-loco-adventuredome.json",
+        ".oadb-agent/research-notes/wikipedia-el-loco-54.md",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-54-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/el-loco-adventuredome.json": "ac1064e672262477d28277630d79216eb01077ac13526bd3bf5b379f9a55775e",
+        ".oadb-agent/research-notes/wikipedia-el-loco-54.md": "1390a8f41271697fe8747458dd9d451d3c064e886855e5667d98e2392801a732",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-54-report.md": "75a129b8b3bd1fd0092a5b9cdff1e2422429b4858158f89b024036c135597fba"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/el-loco-adventuredome.json",
+          "id": "el-loco-adventuredome",
+          "parkId": "q379978",
+          "name": "El Loco"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": true,
+          "field": "history[2019 reopening].date",
+          "issue": "2019-08 is inferred from a report published August 5; the opened reports establish reopening by that date, not necessarily within August.",
+          "action": "Use year precision with 'reopened by 5 August' in the description, or recover a source explicitly dating reopening to August.",
+          "sources": [
+            "https://news3lv.com/news/local/four-months-after-a-double-amputee-fell-from-el-loco-roller-coaster-ride-re-opens",
+            "https://www.ktnv.com/news/el-loco-roller-coaster-re-opens-after-womans-fall-in-march"
+          ]
+        },
+        {
+          "blocking": false,
+          "field": "companiesInvolved",
+          "issue": "Ride Centerline's primary project list includes this ride with marked engineering responsibilities; relationship absent.",
+          "action": "Coordinator can inspect the listed responsibility columns and source the organization before adding a narrowly supported designer role. Treat older pre-company projects as personnel experience rather than automatically backdating company credits.",
+          "sources": [
+            "https://ridecenterline.com/wp-content/uploads/2016/10/RCLRideList-2016.pdf"
+          ]
+        },
+        {
+          "blocking": false,
+          "field": "capacity.cycleTimeSeconds",
+          "issue": "This field contains advertised ride duration; other reviewed workers retain the same kind of figure only in notes. The schema does not define cycle boundaries.",
+          "action": "Use a consistent interpretation across records. Do not derive dispatch throughput from these durations. This is an ambiguity advisory, not an established factual error.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "key": "el-loco-55",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/green-lantern-coaster-warner-bros-movie-world.json",
+        ".oadb-agent/research-notes/wikipedia-el-loco-55.md",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-55-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/green-lantern-coaster-warner-bros-movie-world.json": "7ecd6eeef0136b69367a844f66286dc0c857c1700df0d6dde8984d948f6ae520",
+        ".oadb-agent/research-notes/wikipedia-el-loco-55.md": "7885c42ec98d0a72b9fc1e4a29d656f35ae1cfa3423b25f30b85a05dd935175c",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-55-report.md": "a1c8d60472ae13793abc0f132be85c76b42bf41c8ae4dffe23bcc1b7491706fc"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/green-lantern-coaster-warner-bros-movie-world.json",
+          "id": "q3116098",
+          "parkId": "q1417567",
+          "name": "Green Lantern Coaster"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "companiesInvolved",
+          "issue": "Ride Centerline's primary project list includes this ride with marked engineering responsibilities; relationship absent.",
+          "action": "Coordinator can inspect the listed responsibility columns and source the organization before adding a narrowly supported designer role. Treat older pre-company projects as personnel experience rather than automatically backdating company credits.",
+          "sources": [
+            "https://ridecenterline.com/wp-content/uploads/2016/10/RCLRideList-2016.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "el-loco-56",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/mumbo-jumbo-flamingo-land.json",
+        ".oadb-agent/research-notes/wikipedia-el-loco-56.md",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-56-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/mumbo-jumbo-flamingo-land.json": "23187fc56f1c30a71008d32642a4fe660ffdaa0df5db216d5c1e9e212fa1808b",
+        ".oadb-agent/research-notes/wikipedia-el-loco-56.md": "e1ad905d51a56edae6e64865dd4f6d41990f555cdcd33dfff90f64fe3c227ec9",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-56-report.md": "926942dee7b45527b6f2a74e9c6dbed87157ac1be95bc1240d0d47c5a94f4b78"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/mumbo-jumbo-flamingo-land.json",
+          "id": "mumbo-jumbo-flamingo-land",
+          "parkId": "q114525",
+          "name": "Mumbo Jumbo"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "companiesInvolved",
+          "issue": "Ride Centerline's primary project list was re-opened and visually inspected; the Mumbo Jumbo row marks track, structure and train responsibilities. The notes still await column inspection.",
+          "action": "Resolve Ride Centerline organization and add a designer relationship with these specific responsibilities once organization identity is sourced; do not infer broader manufacturer responsibility.",
+          "sources": [
+            "https://ridecenterline.com/wp-content/uploads/2016/10/RCLRideList-2016.pdf",
+            "https://ridecenterline.com/Contact_Us.html"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "el-loco-57",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/steel-hawg-q3497779.json",
+        ".oadb-agent/research-notes/wikipedia-el-loco-57.md",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-57-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/steel-hawg-q3497779.json": "b4b1fe8a4ebac7538d6de1628522f08a43cf293bfa3f0778337a89b54f11b2c9",
+        ".oadb-agent/research-notes/wikipedia-el-loco-57.md": "b2cb08778841994c93f07904fb91cb7321592215b23584578841a993aca83cec",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-57-report.md": "8436be955873d3be2f15ca9f57b0effa637529060b0de15f2cb6b2b4910468ca"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/steel-hawg-q3497779.json",
+          "id": "q3497779",
+          "parkId": "q3150104",
+          "name": "Steel Hawg"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "companiesInvolved",
+          "issue": "Ride Centerline's primary project list includes this ride with marked engineering responsibilities; relationship absent.",
+          "action": "Coordinator can inspect the listed responsibility columns and source the organization before adding a narrowly supported designer role. Treat older pre-company projects as personnel experience rather than automatically backdating company credits.",
+          "sources": [
+            "https://ridecenterline.com/wp-content/uploads/2016/10/RCLRideList-2016.pdf"
+          ]
+        },
+        {
+          "blocking": false,
+          "field": "capacity.cycleTimeSeconds",
+          "issue": "This field contains advertised ride duration; other reviewed workers retain the same kind of figure only in notes. The schema does not define cycle boundaries.",
+          "action": "Use a consistent interpretation across records. Do not derive dispatch throughput from these durations. This is an ambiguity advisory, not an established factual error.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "key": "el-loco-58",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/timber-drop-q3528731.json",
+        "src/content/organizations/atelier-artistique-du-beton.json",
+        ".oadb-agent/research-notes/wikipedia-el-loco-58.md",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-58-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/timber-drop-q3528731.json": "a184684f87ccc9da632f6b937c3103bf2f9f16191f4b012f7d27973d7c6f9e4a",
+        "src/content/organizations/atelier-artistique-du-beton.json": "141cab146ac2b439587610ba4fdd3262eb019969372b9994142644500d74d669",
+        ".oadb-agent/research-notes/wikipedia-el-loco-58.md": "343c89c0ec6de688a735d3737b94434d302cc7a7056f8430cb2463fd6fc599ec",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-58-report.md": "9376572386b15453d55ab40943af7cd7296ab6c29990168f1d1ecf329dc8a4b2"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/timber-drop-q3528731.json",
+          "id": "q3528731",
+          "parkId": "q950545",
+          "name": "Timber Drop"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "companiesInvolved",
+          "issue": "Ride Centerline's primary project list includes this ride with marked engineering responsibilities; relationship absent.",
+          "action": "Coordinator can inspect the listed responsibility columns and source the organization before adding a narrowly supported designer role. Treat older pre-company projects as personnel experience rather than automatically backdating company credits.",
+          "sources": [
+            "https://ridecenterline.com/wp-content/uploads/2016/10/RCLRideList-2016.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "el-loco-59",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/twist-coaster-robin-yomiuriland.json",
+        "src/content/organizations/sansei-technologies.json",
+        ".oadb-agent/research-notes/wikipedia-el-loco-59.md",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-59-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/twist-coaster-robin-yomiuriland.json": "c1e4fc3b30399d926a3ddf99b45360936cd4cb741f5d7da60bf0f3aedaf9b190",
+        "src/content/organizations/sansei-technologies.json": "4df0e611d58d07b9fcef57150a390163eb9253bf44fdf239bdd27802a626e246",
+        ".oadb-agent/research-notes/wikipedia-el-loco-59.md": "fd1fa3e7d9ce04490825a4a28941889346182f68aac593b216d14f21914d5d8d",
+        ".oadb-agent/research-archive/wikipedia-installations/el-loco-59-report.md": "ce9bffacd0d23e92b46947f6898f3c08adeb9875b4fbf28bed39725282f72655"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/twist-coaster-robin-yomiuriland.json",
+          "id": "twist-coaster-robin-yomiuriland",
+          "parkId": "q1046970",
+          "name": "Twist Coaster Robin"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "accelerator-64",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/desert-race-q833115.json",
+        "src/content/rideModels/intamin-accelerator-coaster.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-64.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-64-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/desert-race-q833115.json": "bdca130552bc370b575516f0e4776f9ab511b328018c4fb4b8b7c898eac529ad",
+        "src/content/rideModels/intamin-accelerator-coaster.json": "548995b22f59353a5df8877adeafadf58358de48bc1e35d8d2362c64e60a8cf3",
+        ".oadb-agent/research-notes/wikipedia-accelerator-64.md": "39800146aee78199729223361654f8c41ce56157d97170a629323386ed8b0cb7",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-64-report.md": "d735799d3d635a773ebf4ccbc64744f2fa9854ca0e5966087d8ecd97788e356b"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/desert-race-q833115.json",
+          "id": "q833115",
+          "parkId": "q702179",
+          "name": "Desert Race"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "accelerator-65",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/formula-rossa-q25002.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-65.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-65-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/formula-rossa-q25002.json": "eea561900a3269414870747a9ddc4d582ea8b2f76e0f11e780e113e970a4bb72",
+        ".oadb-agent/research-notes/wikipedia-accelerator-65.md": "d9e8eaf93d650fa967d086569f4c978e9285399558f20044ff597053e16b0f7c",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-65-report.md": "2b00e07ab16f51ca01efbdea3449028b19e60c6669b5d3945ae9eca6519b088c"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/formula-rossa-q25002.json",
+          "id": "q25002",
+          "parkId": "q673656",
+          "name": "Formula Rossa"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "accelerator-66",
+      "status": "notReady",
+      "files": [
+        "src/content/attractions/furius-baco-portaventura-park.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-66.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-66-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/furius-baco-portaventura-park.json": "dc1a6b4ccad8e937f528ec523edaff6ae681b0a17499a7d1601dc9465904fb95",
+        ".oadb-agent/research-notes/wikipedia-accelerator-66.md": "c0f4cd181ce4f1b03b5d3baf288e896d03a5a2948cf653a618b5b6039dc3aa1b",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-66-report.md": "ab5607b8ac53a8db7eceda1aff1058caa68540673f9b0a0f9eb339709c5f6e56"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/furius-baco-portaventura-park.json",
+          "id": "furius-baco-portaventura-park",
+          "parkId": "q58051219",
+          "name": "Furius Baco"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": true,
+          "field": "rideModel",
+          "issue": "Installation-specific Intamin Wing Coaster mapping is supported but the shared model and attraction reference are missing.",
+          "action": "Create/reuse an Intamin Wing Coaster family, distinct from B&M wing-coaster, and link this attraction.",
+          "sources": [
+            "https://www.intamin.com/product/wing-coaster/",
+            "https://www.intamin.com/project/furius-baco/"
+          ]
+        },
+        {
+          "blocking": true,
+          "field": "companiesInvolved",
+          "issue": "The opened construction retrospective identifies Ride Construction Services as assembler; the relationship is deferred solely for shared ownership.",
+          "action": "Coordinator should resolve/create RCS organization and add the supported builder relationship. Keep Stengel separately unresolved until corroborated.",
+          "sources": [
+            "https://www.pafans.com/actualidad/2025/la-construccion-de-furius-baco-90568"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "accelerator-67",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/matugani-q134966734.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-67.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-67-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/matugani-q134966734.json": "f4736cdc0b32eeda2f20708bfd2831367d97248aa0221440cf113baa470fe171",
+        ".oadb-agent/research-notes/wikipedia-accelerator-67.md": "4d4fd016ffd095e7ddf37e6741abf74a07ca6b159be3dcab65966141f1c0a4d0",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-67-report.md": "48c17c9a2a5b609ead21785926a30465577f5af7182f2b1c75b879458e8e848e"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/matugani-q134966734.json",
+          "id": "q134966734",
+          "parkId": "q105806364",
+          "name": "Matugani"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "research notes",
+          "issue": "Backlog still says Kanonen is operating; accelerator-79 has already corrected that record to removed.",
+          "action": "Remove this resolved Kanonen correction item; retain the remaining Yuta/image follow-ups.",
+          "sources": [
+            "https://www.coaster101.com/2025/06/25/20-in-2025-kanonen-matugani/"
+          ],
+          "resolvedByCoordinator": true,
+          "resolution": "Coordinator applied correction during review; reviewed revised file."
+        }
+      ]
+    },
+    {
+      "key": "accelerator-68",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/kingda-ka-six-flags-great-adventure.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-68.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-68-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/kingda-ka-six-flags-great-adventure.json": "b1eb2f01d697d69c9ce0f51bb9494abae20113abaa13896d4c85794fa0d14710",
+        ".oadb-agent/research-notes/wikipedia-accelerator-68.md": "7ac4b0c33951d000a4d794a24f385153042335cf79560faeb91d70056cd14cb5",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-68-report.md": "0fc0a6260faba394cc06da9892fe97120dcc7fedc1dfac3cba2b8ade242b43b1"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/kingda-ka-six-flags-great-adventure.json",
+          "id": "kingda-ka-six-flags-great-adventure",
+          "parkId": "q1064760",
+          "name": "Kingda Ka"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "accelerator-69",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/rita-alton-towers.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-69.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-69-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/rita-alton-towers.json": "8872f9319ae6562315fa1c0149291a573b5007e2e416beba26699c4e72a8b0ea",
+        ".oadb-agent/research-notes/wikipedia-accelerator-69.md": "ccb4fa024f769bb3dfa2f60c64f820c2f7a0870f16fb4a4581edc9bec6d882d0",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-69-report.md": "728a506a8d5a4dc60d1d7f1f872a2ea5a33b674e71a914ba206282d0d1b01ada"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/rita-alton-towers.json",
+          "id": "rita-alton-towers",
+          "parkId": "q443909",
+          "name": "Rita"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "capacity.cycleTimeSeconds",
+          "issue": "This field contains advertised ride duration; other reviewed workers retain the same kind of figure only in notes. The schema does not define cycle boundaries.",
+          "action": "Use a consistent interpretation across records. Do not derive dispatch throughput from these durations. This is an ambiguity advisory, not an established factual error.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "key": "accelerator-70",
+      "status": "notReady",
+      "files": [
+        "src/content/attractions/thundervolt-playland-vancouver.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-70.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-70-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/thundervolt-playland-vancouver.json": "c1009182182ff4cf3ae0859be84a1f661a83995fe96f0c8fac81efec4e639178",
+        ".oadb-agent/research-notes/wikipedia-accelerator-70.md": "1cb5f0a6f946820c961937eb95d072fca0b1d07dfe16a0174bcfaa86c39520ef",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-70-report.md": "67dc53ba120d240f23524af6efb2aae149d13edcf51b5a6e27ff8c4a23f5a58b"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/thundervolt-playland-vancouver.json",
+          "id": "thundervolt-playland-vancouver",
+          "parkId": "q3392121",
+          "name": "ThunderVolt"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": true,
+          "field": "rideModel",
+          "issue": "Current Zamperla Lightning Launch mapping is supported, but no model/reference has been added.",
+          "action": "Create/reuse one Zamperla Lightning Launch family and link the current configuration; preserve historical Intamin attribution in history/role notes.",
+          "sources": [
+            "https://www.zamperla.com/news/pne-lightning-launch"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "accelerator-71",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/skycar-mysterious-island.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-71.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-71-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/skycar-mysterious-island.json": "765a8018ba8b6ef25df484330e8b07c29475708f9557affa9981870e0cba4bf5",
+        ".oadb-agent/research-notes/wikipedia-accelerator-71.md": "79da67c8ecca284a134210f27239ea1e0a67e4e2475c4003379932aef45b1235",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-71-report.md": "a14730315aa66a2d15eab071eaa14625b698034a1a6e62098ff08ae46599b2c3"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/skycar-mysterious-island.json",
+          "id": "skycar-mysterious-island",
+          "parkId": "mysterious-island-zhuhai",
+          "name": "Skycar"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "accelerator-72",
+      "status": "notReady",
+      "files": [
+        "src/content/attractions/speed-monster-tusenfryd.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-72.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-72-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/speed-monster-tusenfryd.json": "a5aaec1b687b3819c607b2725aba2d93b8639d30a5d3d61b9051bac2638360df",
+        ".oadb-agent/research-notes/wikipedia-accelerator-72.md": "54eec455df7a6a07569a6e9eb064071ee9572acc6e0d8faffcc92dd3b5f61866",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-72-report.md": "4f9e412ffbb10db1438fe0acffd77884906246e554a849301995884f9ebcaccd"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/speed-monster-tusenfryd.json",
+          "id": "speed-monster-tusenfryd",
+          "parkId": "q2581206",
+          "name": "SpeedMonster"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": true,
+          "field": "companiesInvolved",
+          "issue": "Opened field-report evidence identifies Stengel engineering and Ride Construction Service erection, but shared organization ownership prevented applying roles.",
+          "action": "Coordinator should resolve/create the organizations and add supported designer/builder relationships, using the report already read by this worker. Reviewer's independent URL retry returned 502.",
+          "sources": [
+            "http://www.coastersandmore.de/rides/speedmonster/speedmonster.shtml"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "accelerator-73",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/stealth-thorpe-park.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-73.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-73-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/stealth-thorpe-park.json": "76e638d5e295c11d25716bcecf089e2976aea8ac9b4af7765892f14fda99a985",
+        ".oadb-agent/research-notes/wikipedia-accelerator-73.md": "0bafc6d5113d59c412c4d8b5c7c1711c6d917087498efbc1ea77c74ebad9bc53",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-73-report.md": "965aaf1bc2c66ff0f24ed6e0e4490f8ba61551b92e3791f6713467eccd61a370"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/stealth-thorpe-park.json",
+          "id": "stealth-thorpe-park",
+          "parkId": "q2301819",
+          "name": "Stealth"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "accelerator-74",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/storm-runner-hersheypark.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-74.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-74-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/storm-runner-hersheypark.json": "9410c25f12fe529eb6667ce2d7b7b141fad2755684d86ffb26814c7eba926568",
+        ".oadb-agent/research-notes/wikipedia-accelerator-74.md": "e4edbdb0fbdee042df87261cc38b95344a21b6b364c960f1d54afc3f2f16886f",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-74-report.md": "324589ea5d60d9697dbaac5d528279c389a05cc6607f362d619bafd20323ce16"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/storm-runner-hersheypark.json",
+          "id": "storm-runner-hersheypark",
+          "parkId": "q3107826",
+          "name": "Storm Runner"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "accelerator-75",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/superman-escape-warner-bros-movie-world.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-75.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-75-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/superman-escape-warner-bros-movie-world.json": "8709448808d8b574f362798680b16a2be9a7893ee095670c4cbc86a98c26eacd",
+        ".oadb-agent/research-notes/wikipedia-accelerator-75.md": "ada5f6123dfb4e3fb4644a0cedd9665b74d5a51cba3f92a683c04d31ddfa677e",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-75-report.md": "045dfc7367f7d1df9a179491c9bcaa988afdcc6edea5823f5876da919b3d69bb"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/superman-escape-warner-bros-movie-world.json",
+          "id": "q258188",
+          "parkId": "q1417567",
+          "name": "Superman Escape"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "key": "accelerator-76",
+      "status": "notReady",
+      "files": [
+        "src/content/attractions/top-thrill-dragster-q1189847.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-76.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-76-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/top-thrill-dragster-q1189847.json": "1c575608d172c0dc8c0b45b487804126149a30ed35d52bd4796e6cf122f49b9d",
+        ".oadb-agent/research-notes/wikipedia-accelerator-76.md": "c294007e49104740baf63e636efa53719050323a3bc89537665fd8df4b151942",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-76-report.md": "7840a2c990598934791d53cd8d497986245892a9d07cde2dbefb9f82bed8c81f"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/top-thrill-dragster-q1189847.json",
+          "id": "q1189847",
+          "parkId": "q859230",
+          "name": "Top Thrill 2"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": true,
+          "field": "rideModel",
+          "issue": "Current Zamperla Lightning Launch mapping is supported, but no model/reference has been added.",
+          "action": "Create/reuse one Zamperla Lightning Launch family and link the current configuration; preserve historical Intamin attribution in history/role notes.",
+          "sources": [
+            "https://www.zamperla.com/news/lightning-launch-at-cedar-point"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "accelerator-77",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/xcelerator-knotts-berry-farm.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-77.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-77-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/xcelerator-knotts-berry-farm.json": "9a29e752e3715a31c2991d766799d102e2ffc01ff5e20a6d40d1403e9da83c2f",
+        ".oadb-agent/research-notes/wikipedia-accelerator-77.md": "2c50bebfa48b5d5fff4e10d3fe10d804ffa64f0fc18ce4b5b157033e23c39ae9",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-77-report.md": "47ae303a3807092ae81b0224cd9eace009cae95d9223cb85341a45aca4c7e781"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/xcelerator-knotts-berry-farm.json",
+          "id": "xcelerator-knotts-berry-farm",
+          "parkId": "q1207585",
+          "name": "Xcelerator"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "history[2004 closure].date",
+          "issue": "2004-06-02 is the source publication date; its text says the rides had already closed, without dating the closure.",
+          "action": "Reduce to 2004-06 with a 'closed by June 2' description, unless an independently dated closure source is recovered.",
+          "sources": [
+            "https://www.ultimaterollercoaster.com/news/archives/2004/stories/060204_01.shtml"
+          ],
+          "resolvedByCoordinator": true,
+          "resolution": "Coordinator applied correction during review; reviewed revised file."
+        }
+      ]
+    },
+    {
+      "key": "accelerator-78",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/zaturn-space-world.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-78.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-78-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/zaturn-space-world.json": "c41e330f5fce43b19d69cb1155ddcf5b3b652d57493f934c87a2422c172dcf8f",
+        ".oadb-agent/research-notes/wikipedia-accelerator-78.md": "a023946f35fb6aa9674c8d51273a308eff381e9cf1acd596a4e3584e49a79892",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-78-report.md": "3d6bd404f459de7263ac47e06c114d3994ed42f60d49b0bb2c0687bce095d63d"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/zaturn-space-world.json",
+          "id": "zaturn-space-world",
+          "parkId": "q168754",
+          "name": "Zaturn"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "shared park q168754",
+          "issue": "Space World still has operating status despite the sourced 2017 closure; this is outside the ride worker's files.",
+          "action": "Assign the park correction separately; keep the scoped Zaturn commit separate.",
+          "sources": [
+            "https://www.data-max.co.jp/article/21122"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "accelerator-79",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/kanonen-q546991.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-79.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-79-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/kanonen-q546991.json": "9f6886430316d8ef63fcc84fa398bdcd4a2e5eac3aa9fd1e00791c7a1104be0e",
+        ".oadb-agent/research-notes/wikipedia-accelerator-79.md": "fa03278d6271407c405c35a50acacc2cdd3f018ec1f19b72f88cd735aa036836",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-79-report.md": "2ae0413b3cd7f2c8a36c366f1c0d5b5f146d1431246d90cdb680ef1b3b7e3863"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/kanonen-q546991.json",
+          "id": "q546991",
+          "parkId": "q1413270",
+          "name": "Kanonen"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "research notes; historical capacity/history",
+          "issue": "The parallel Matugani report recovered the ACE opening article and Coastersandmore report that Kanonen notes still call inaccessible.",
+          "action": "Reconcile with accelerator-67: original Liseberg two 16-seat trains and the 2023-05-20 destination opening now have cited evidence. Re-read the sources and enrich original-era capacity/relocation history where appropriate, then remove stale access gaps.",
+          "sources": [
+            "https://higherlogicdownload.s3.amazonaws.com/ACEONLINE/7b159721-f2d7-4afc-8d7e-0199fe2b5ad4_file.pdf",
+            "http://www.coastersandmore.de/rides/kanonen/kanonen_eng.shtml"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "accelerator-80",
+      "status": "ready",
+      "files": [
+        "src/content/attractions/senzafiato-miragica.json",
+        ".oadb-agent/research-notes/wikipedia-accelerator-80.md",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-80-report.md"
+      ],
+      "sha256": {
+        "src/content/attractions/senzafiato-miragica.json": "dc0387869551f9b8463a4b4540a033c7c72960b2cb8358e90800c4db9ce5075b",
+        ".oadb-agent/research-notes/wikipedia-accelerator-80.md": "066424dfeaeec99a373b310d79d9efa46c4a2d6d7fd5b217cc360c3d6fe6780c",
+        ".oadb-agent/research-archive/wikipedia-installations/accelerator-80-report.md": "82a4a36814df72bf2052b681c001e0bb3651703a296bbd03c3e6ae3dd4fed10f"
+      },
+      "identities": [
+        {
+          "file": "src/content/attractions/senzafiato-miragica.json",
+          "id": "senzafiato-miragica",
+          "parkId": "q3315857",
+          "name": "Senzafiato"
+        }
+      ],
+      "issues": [
+        {
+          "blocking": false,
+          "field": "shared park q3315857",
+          "issue": "Miragica still has operating status despite sourced final 2018 season and 2019 non-operation.",
+          "action": "Assign the park correction separately, preserving draft flag.",
+          "sources": [
+            "https://www.theparks.it/miragica-la-terra-dei-giganti-p1100/notizie/2019/12/che-fine-ha-fatto-miragica-la-risposta-della-propr-n2465/"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,19 @@ import { describe, expect, it } from "vitest";
 import { getParkSubdivision } from "./entity-display";
 
 describe("getParkSubdivision", () => {
+  it("groups mainland Chinese parks by province rather than country", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "CN" },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: "China" },
+          { adminLevel: 4, name: "Guangdong" },
+          { adminLevel: 5, name: "Zhuhai" },
+        ],
+      }),
+    ).toBe("Guangdong");
+  });
+
   it("uses the country's first-level OSM administrative boundary", () => {
     expect(
       getParkSubdivision({

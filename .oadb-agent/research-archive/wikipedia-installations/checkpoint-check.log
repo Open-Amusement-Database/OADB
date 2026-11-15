@@ -1,0 +1,19 @@
+
+> oadb@0.0.1 check /Users/frederik/.codex/worktrees/wikipedia-ride-installations/oadb
+> astro check && pnpm validate:data
+
+23:45:02 [content] Syncing content
+23:45:02 [WARN] [glob-loader] No files found matching "**/*{.json,.yaml,.yml,.toml},!**/_*/**/*{.json,.yaml,.yml,.toml},!**/_*{.json,.yaml,.yml,.toml}" in directory "src/content/contributors"
+23:45:02 [content] Synced content
+23:45:02 [types] Generated 730ms
+23:45:02 [check] Getting diagnostics for Astro files in /Users/frederik/.codex/worktrees/wikipedia-ride-installations/oadb...
+Result (115 files):
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+> oadb@0.0.1 validate:data /Users/frederik/.codex/worktrees/wikipedia-ride-installations/oadb
+> tsx scripts/validate-data.ts
+
+Data validation passed (6792 entries across 15 collections).

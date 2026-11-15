@@ -1,0 +1,93 @@
+{
+  "id": "speed-monster-tusenfryd",
+  "slug": "speed-monster-tusenfryd",
+  "draft": false,
+  "wikidataId": "Q1478147",
+  "parkId": "q2581206",
+  "name": "SpeedMonster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "SpeedMonster is an Intamin hydraulic-launch roller coaster in TusenFryd’s Route 66 area. Its hillside course passes around the park’s entrance escalators through a Norwegian Loop, which turns riders upside down twice, followed later by a corkscrew. Two racing-car-themed trains each carry 12 riders.",
+  "wikipedia": "https://en.wikipedia.org/wiki/SpeedMonster",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "heightRestrictionCm": {
+    "min": 140
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 12,
+    "ridersPerHour": 700,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Two trains, each with three four-seat cars. Manufacturer quotes a maximum capacity of 700 riders per hour."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "hydraulicLaunch",
+      "gravity"
+    ],
+    "lengthM": 690,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 31,
+      "maxSpeedKmh": 90,
+      "inversionsCount": 3
+    }
+  },
+  "sources": [
+    {
+      "name": "TusenFryd — SpeedMonster",
+      "url": "https://www.tusenfryd.no/opplevelser/attraksjoner/speedmonster",
+      "description": "Current official attraction page checked 2026-11-15: name, operating visitor offer, Route 66 area, 140 cm minimum height, 90 km/h and three inversions. Advertises 0–90 km/h in two seconds."
+    },
+    {
+      "name": "Intamin — Speed Monster",
+      "url": "https://www.intamin.com/project/speed-monster/",
+      "description": "Manufacturer project page confirms identity; HTML counter end values give 690 m length, 700 riders/hour, 90 km/h and 31 m height. Its LSM Launch Coaster navigation category does not establish a conversion from the documented hydraulic launch."
+    },
+    {
+      "name": "Coastersandmore — Speed Monster: Powerrausch am Felshang",
+      "url": "http://www.coastersandmore.de/rides/speedmonster/speedmonster.shtml",
+      "description": "Detailed field report with technical-director interview confirms Intamin Accelerator family, hydraulic mechanism, 23 April 2006 opening, late-2005 construction, two 12-seat trains, steel structure and Norwegian Loop/corkscrew layout. Gives 30 m track height versus manufacturer’s 31 m, and describes the high point as 40 m above the entrance. Reports 4.5 g and 85 km/h launch, nearly 90 km/h later in the course. Credits Stengel with refining the Intamin-designed Norwegian Loop and Ride Construction Service with erecting the steel structure in two weeks."
+    }
+  ],
+  "history": [
+    {
+      "kind": "constructionStarted",
+      "date": "2005",
+      "description": "Foundation work began in late summer 2005; steel erection followed at the end of October, according to the technical director’s account in Coastersandmore."
+    },
+    {
+      "kind": "constructionFinished",
+      "date": "2005-12",
+      "description": "Installation work was completed in early December, before heavy winter snowfall; commissioning continued before opening."
+    },
+    {
+      "kind": "publicOpening",
+      "date": "2006-04-23",
+      "statusAfter": "operating",
+      "description": "Opened to the public at TusenFryd."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-accelerator-coaster"
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "ingenieurbuero-stengel",
+      "role": "designer",
+      "notes": "Engineering refinement of the Norwegian Loop, originally conceived by Intamin designers, according to Coastersandmore."
+    },
+    {
+      "orgId": "ride-construction-service-worldwide",
+      "role": "builder",
+      "notes": "Erected the steel structure on the hillside in two weeks during the 2005 installation, according to Coastersandmore."
+    }
+  ]
+}

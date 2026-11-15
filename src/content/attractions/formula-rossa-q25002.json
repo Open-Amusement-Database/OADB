@@ -4,7 +4,155 @@
   "wikidataId": "Q25002",
   "parkId": "q673656",
   "name": "Formula Rossa",
-  "status": "operating",
-  "description": "roller coaster at Ferrari World in Abu Dhabi, United Arab Emirates",
-  "draft": true
+  "status": "sbno",
+  "description": "Formula Rossa (فورمولا روسا) is an Intamin hydraulic-launch steel roller coaster in the Racing Zone at Ferrari World Abu Dhabi. Its Formula One-themed trains launch from the park building onto an outdoor circuit. The park describes acceleration to 240 km/h in 4.9 seconds, a height of 52 m and a ride lasting 92 seconds. Riders wear protective goggles. The ride is closed for maintenance as of November 2026.",
+  "draft": true,
+  "attractionType": "ride",
+  "environment": "mixed",
+  "wikipedia": "https://en.wikipedia.org/wiki/Formula_Rossa",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "heightRestrictionCm": {
+    "min": 140,
+    "max": 195
+  },
+  "capacity": {
+    "seatsPerVehicle": 16,
+    "ridersPerHour": 625,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Vehicle means a complete train. Park World described four 16-seat trains in 2010; the current train inventory is unverified. Throughput is Intamin’s published project capacity."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "hydraulicLaunch",
+      "gravity"
+    ],
+    "lengthM": 2074,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 52,
+      "maxSpeedKmh": 240,
+      "inversionsCount": 0,
+      "maxGForce": 4.8
+    }
+  },
+  "sources": [
+    {
+      "name": "Ferrari World Abu Dhabi — Formula Rossa",
+      "url": "https://www.ferrariworldabudhabi.com/en/rides/formula-rossa",
+      "description": "Official ride page, checked 2026-11-15: Racing Zone; 240 km/h, 52 m, 4.8 g; riders 140–195 cm tall and protective goggles. The dedicated ride-availability page supplies current status."
+    },
+    {
+      "name": "Ferrari World Abu Dhabi — Ride information",
+      "url": "https://www.ferrariworldabudhabi.com/en/park-overview/rides-information",
+      "description": "Checked 2026-11-15: Formula Rossa is closed for maintenance with no reopening date. The Arabic version independently displays the same park notice."
+    },
+    {
+      "name": "Ferrari World Abu Dhabi — Formula Rossa (Arabic)",
+      "url": "https://www.ferrariworldabudhabi.com/ar/rides/formula-rossa",
+      "description": "Official Arabic identity فورمولا روسا; Racing Zone; 240 km/h in 4.9 seconds, 52 m and 4.8 g; 140–195 cm restriction. Checked 2026-11-15."
+    },
+    {
+      "name": "Ferrari World Abu Dhabi — Formula Rossa facts",
+      "url": "https://www.ferrariworldabudhabi.com/en/rides/formula-rossa/worlds-fastest-rollercoaster",
+      "description": "Official page gives 92-second ride duration, protective goggles, 240 km/h, 52 m and 4.8 g."
+    },
+    {
+      "name": "Intamin — Formula Rossa",
+      "url": "https://www.intamin.com/project/formula-rosso/",
+      "description": "Manufacturer project page, checked 2026-11-15. Published project specifications give length 2,074 m, speed 240 km/h and capacity 625 passengers/hour. Its 45 m height conflicts with the park’s 52 m, which is used here. The LSM Launch Coaster navigation category is not evidence of a conversion: Intamin’s own ride videos identify hydraulic launch and Highspeed Accelerator."
+    },
+    {
+      "name": "Intamin — Formula Rossa: Ferrari World, Abu Dhabi",
+      "url": "https://www.youtube.com/watch?v=zcyefiY1uuI",
+      "description": "Official manufacturer video published 2016-12-15. Description calls the ride Highspeed Accelerator without Inversions, supporting Accelerator family and zero inversions."
+    },
+    {
+      "name": "Intamin — Hydraulic Launch Coaster Formula Rossa",
+      "url": "https://www.youtube.com/watch?v=CUuR8fo8SMY",
+      "description": "Official manufacturer video published 2017-10-06 explicitly identifies hydraulic launch in the title; its generic product link points to the current LSM category."
+    },
+    {
+      "name": "Park World — Ferrari World Abu Dhabi",
+      "url": "https://parkworld-online.com/ferrari-world-abu-dhabi/",
+      "description": "Owen Ralph, 2010-12-05: firsthand ride report and interviews describe the indoor-to-outdoor circuit, hydraulic launch, four 16-seat trains and water cooling of running gear between rides. It also gives a 92-second ride duration. No evidence of a subsequent launch conversion found."
+    },
+    {
+      "name": "Guinness World Records — Formula Rossa steel-coaster speed record",
+      "url": "https://www.guinnessworldrecords.com/world-records/79301-fastest-roller-coaster-made-from-steel",
+      "description": "Historical record entry confirms public opening on 2010-11-04, steel construction, 240 km/h and 52 m. Used for historical facts, not the current world speed ranking."
+    },
+    {
+      "name": "Theme Park Insider — The world’s fastest roller coaster is back",
+      "url": "https://www.themeparkinsider.com/flume/202412/10629/",
+      "description": "Robert Niles, 2024-12-23: reports reopening that day after closure in January, and identifies the hydraulic-launch Intamin Accelerator coaster."
+    },
+    {
+      "name": "The National — Formula Rossa reopens after 11-month closure",
+      "url": "https://www.thenationalnews.com/lifestyle/things-to-do/2024/12/24/formula-rossa-reopens-ferrari-world-abu-dhabi/",
+      "description": "Published 2024-12-24, updated 2024-12-28: reports January closure for refurbishment and reopening on Tuesday (2024-12-24), one day later than Theme Park Insider’s contemporaneous report. Both dates retained as candidates."
+    },
+    {
+      "name": "Screamscape — Ferrari World news",
+      "url": "https://screamscape.com/html/ferrari_world.htm",
+      "description": "Report dated 2026-08-09 says Formula Rossa closed around 2026-05-12 for maintenance and had not reopened. Closure recorded at month precision because the report qualifies the day; current park notice corroborates continued closure."
+    }
+  ],
+  "history": [
+    {
+      "kind": "publicOpening",
+      "date": "2010-11-04",
+      "statusAfter": "operating",
+      "description": "Opened to the public at Ferrari World Abu Dhabi."
+    },
+    {
+      "kind": "closure",
+      "date": "2024-01",
+      "temporary": true,
+      "statusAfter": "sbno",
+      "description": "Closed for refurbishment; contemporary reopening reports identify January without a precise closure day."
+    },
+    {
+      "kind": "statusChange",
+      "dateCandidates": [
+        {
+          "date": "2024-12-23",
+          "sources": [
+            {
+              "name": "Theme Park Insider — The world’s fastest roller coaster is back",
+              "url": "https://www.themeparkinsider.com/flume/202412/10629/",
+              "description": "Robert Niles, 2024-12-23: reports reopening that day after closure in January, and identifies the hydraulic-launch Intamin Accelerator coaster."
+            }
+          ]
+        },
+        {
+          "date": "2024-12-24",
+          "sources": [
+            {
+              "name": "The National — Formula Rossa reopens after 11-month closure",
+              "url": "https://www.thenationalnews.com/lifestyle/things-to-do/2024/12/24/formula-rossa-reopens-ferrari-world-abu-dhabi/",
+              "description": "Published 2024-12-24, updated 2024-12-28: reports January closure for refurbishment and reopening on Tuesday (2024-12-24), one day later than Theme Park Insider’s contemporaneous report. Both dates retained as candidates."
+            }
+          ]
+        }
+      ],
+      "previousStatus": "sbno",
+      "newStatus": "operating",
+      "description": "Reopened after the long refurbishment closure. Theme Park Insider reports 23 December; The National reports Tuesday, 24 December."
+    },
+    {
+      "kind": "closure",
+      "date": "2026-05",
+      "temporary": true,
+      "statusAfter": "sbno",
+      "description": "Closed for maintenance around 12 May according to Screamscape. Ferrari World still lists the ride as closed for maintenance on 15 November 2026, without a reopening date."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-accelerator-coaster"
+  }
 }

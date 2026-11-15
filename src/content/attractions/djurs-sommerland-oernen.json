@@ -4,24 +4,82 @@
   "parkId": "q593464",
   "name": "Ørnen",
   "status": "removed",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "huss-topple-tower"
+  },
   "sources": [
     {
       "name": "Djurs Sommerland — history",
-      "url": "https://djurssommerland.dk/om-djurs-sommerland/succeshistorien-om-djurs-sommerland/"
+      "url": "https://djurssommerland.dk/om-djurs-sommerland/succeshistorien-om-djurs-sommerland/",
+      "description": "Official Danish history lists Ørnen under 2006 and explicitly states that it was taken down in 2018; lists Tigeren under 2019. Checked 2026-11-15."
+    },
+    {
+      "name": "Djurs Sommerland — history (English)",
+      "url": "https://djurssommerland.dk/en/about-djurs-sommerland/the-djurs-sommerland-success-story/",
+      "description": "Official English version explicitly identifies 2018 as the closure year, while the Danish version specifies removal. Neither gives a last operating day."
+    },
+    {
+      "name": "InterPark — Djurs Sommerland, Denmark",
+      "url": "https://interpark.co.uk/features/djurs-sommerland-denmark/",
+      "description": "Trade feature identifies Ørnen as a HUSS Topple Tower added in 2006 and closed in 2018."
+    },
+    {
+      "name": "Parkerlebnis — Djurs Sommerland schließt Topple Tower Ørnen",
+      "url": "https://www.parkerlebnis.de/djurs-sommerland-topple-tower-oernen-geschlossen_64934.html",
+      "description": "Report published 21 August 2018 says Ørnen had already been dismantled for the 2019 attraction. Publication date is an upper bound, not the exact closure or removal date. Its possible relocation was then unknown."
+    },
+    {
+      "name": "Themeparkfreaks — Djurs Sommerland sloopt attractie Ørnen",
+      "url": "https://themeparkfreaks.eu/2018/08/djurs-sommerland-sloopt-attractie-ornen/",
+      "description": "Contemporary report of 21 August 2018 describes dismantling underway for Tigeren, identifies HUSS and the 2006 opening. It cites the park; not treated as an independent origin for the same announcement."
+    },
+    {
+      "name": "Freizeitpark-Welt — Ørnen",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/djurs_sommerland/djurs_sommerland_start.php?attractionid=r937",
+      "description": "Installation-specific editorial report identifies HUSS Topple Tower, bird decoration, 40 riders per gondola, 800 riders/hour and 120–195 cm rider limits. Reports dismantling mid-season 2018. Its 16 m ride-height figure is not applied because the measurement basis is unclear."
+    },
+    {
+      "name": "HUSS Park Attractions — Topple Tower",
+      "url": "https://www.hussrides.com/en/family-rides/topple-tower/",
+      "description": "Manufacturer confirms model family, rotating and tilting motion, 40 passengers and 120–195 cm passenger-size range. Current catalog height, swing angle and theoretical 1000 riders/hour are model specifications, not substituted for this historical installation."
     }
   ],
   "history": [
     {
       "date": "2006",
       "kind": "publicOpening",
-      "statusAfter": "operating"
+      "statusAfter": "operating",
+      "description": "Opened in 2006 according to the park history; the exact public opening day has not been established."
     },
     {
       "date": "2018",
       "kind": "closure",
-      "statusAfter": "removed"
+      "statusAfter": "defunct",
+      "description": "Closed in 2018 according to the official English park history. The exact last operating day is not established; contemporary August reports already describe dismantling."
+    },
+    {
+      "date": "2018-08",
+      "kind": "statusChange",
+      "previousStatus": "defunct",
+      "newStatus": "removed",
+      "description": "Dismantled to make room for Tigeren. Reports published on 21 August describe removal as underway or already complete; the park confirms the 2018 removal year. August records the documented dismantling period, not a precisely established completion day. No subsequent relocation is confirmed."
     }
   ],
-  "draft": false
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Ørnen was an eagle-themed HUSS Topple Tower at Djurs Sommerland. Its circular gondola rotated around a tilting tower. Opened in 2006, it closed and was dismantled in 2018 to make room for Tigeren, which opened in 2019.",
+  "manufacturerIds": [
+    "huss-park-attractions"
+  ],
+  "heightRestrictionCm": {
+    "min": 120,
+    "max": 195
+  },
+  "capacity": {
+    "simultaneousRiders": 40,
+    "ridersPerHour": 800,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Freizeitpark-Welt reports 40 riders per gondola and 800 riders per hour for this installation; the latter is a published capacity, not measured throughput."
+  }
 }
