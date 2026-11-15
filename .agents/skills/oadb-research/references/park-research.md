@@ -18,6 +18,19 @@ Build a **ledger** before concluding the research:
 3. For inventory audits, reconcile the repository against at least the current official attraction list or map and a historical/discovery source. Track renamed, relocated, seasonal, closed, and removed attractions explicitly.
 4. Search districts, restaurants, shops, hotels, and other amenities only to the depth required by the request; do not turn an attraction audit into an unbounded estate census.
 
+## Park regions and enclosing areas
+
+For a region audit, enumerate the requested park records and distinguish current layouts from historical layouts. Account for closed, draft, and renamed parks without silently treating their old areas as current. A region audit covers areas and supported placements of existing children; expanding the attraction or amenity inventory is a separate scope choice.
+
+- Establish a named physical area from an official area page, current map, or explicit location statement. Areas can contain rides, story scenes, shops, gardens, or play spaces. An experience marketed as an “attraction” may also be an enclosing area when the evidence establishes that spatial role. Judge a playground by its distinct area and constituent experiences, rather than by the word “land” in its name.
+- Follow the live map link and inspect the map itself, including labels, colour groups, and legends when needed. Record the edition shown in the document; an old filename can serve an updated map. Attraction categories, restaurant legend headings, fictional geography, accommodation names, and temporary event overlays need separate evidence before becoming permanent park regions.
+- Establish each child's placement independently from the area's existence. Use a source that places the child inside the area or an unambiguous map grouping. Resolve former names before matching; a current map does not locate a removed predecessor. Keep enclosure unset when a ride spans areas or the evidence supports several candidates.
+- Use `enclosingParkRegionId` for the immediate supported enclosing area and retain `parkId`. Region nesting also needs containment evidence; a shared name prefix or neighbouring map labels do not establish a parent.
+- When reclassifying an existing attraction as a region, preserve its immutable identity and draft flag, check incoming references, and account for fields the destination schema cannot retain. Reuse that record rather than creating a second entity for the same place.
+- Compare conflicting official pages by claim and date. A generic visitor blog can repeat an obsolete area name despite being newer than a specific redevelopment report. Retain the conflict until a current layout or explicit statement resolves it. After the bounded search, report `notFound` as “no supported region identified,” not proof that the park has no areas.
+
+Finish with a park-by-park ledger of created or confirmed regions, excluded candidates and reasons, and existing children either placed or left unset with a reason. Review this evidence separately from reference and cycle validation.
+
 ## Complete each park
 
 For entity enrichment, cover each applicable lane below. Targeted corrections and inventory audits cover only requested lanes and necessary dependencies:

@@ -14,6 +14,9 @@ Choose cases relevant to the changed behavior:
 | Website company versus park operator | Visitor contracts or explicit management evidence establishes the role; matching registry identity resolves name variants without speculative renames. |
 | Inaccessible official page | Access limitation reported; snippets do not become verified evidence. |
 | Ineligible or duplicate Commons image | Rejection/reuse through shared importer; no unsupported record or duplicate asset. |
+| Region audit with a map and an attraction index | Spatial regions distinguished from filters and legend headings; current map contents checked; existing children placed only with location evidence. |
+| Compound area listed as an attraction | Existing identity preserved during any supported reclassification; constituent attractions remain separate; nested enclosure supported independently. |
+| Conflicting area names and historical rides | Conflicting candidates retained in the ledger; current regions not projected onto removed rides; an unsupported placement remains unset. |
 
 Record request, baseline revision, exact changed files, claims checked against opened sources, scope coverage, unsupported changes, unnecessary approval requests, gaps, and approximate effort. Run mechanical checks separately from factual review. Use identical source snapshots for repeatable comparisons; live sources can change.
 

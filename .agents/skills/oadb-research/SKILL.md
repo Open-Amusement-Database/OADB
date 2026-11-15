@@ -19,7 +19,7 @@ Research with Codex's browsing and repository tools. The API pipeline in `script
 
 Read only applicable references:
 
-- Parks, destinations, operators, ownership, locations, histories, and park-estate inventories: [park research](references/park-research.md).
+- Parks, park regions and enclosing areas, destinations, operators, ownership, locations, histories, and park-estate inventories: [park research](references/park-research.md).
 - Attractions, manufacturers, ride families, variants, and model audits: [ride research](references/ride-research.md). Read both for park inventories that classify rides.
 - Selecting or importing images: [Commons images](references/commons-images.md).
 - Coordinating authorized parallel workers: [delegation](references/delegation.md).
