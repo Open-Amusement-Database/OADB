@@ -4,7 +4,128 @@
   "wikidataId": "Q30930493",
   "parkId": "q1192174",
   "name": "Do-Dodonpa",
-  "status": "operating",
-  "description": "roller coaster",
-  "draft": true
+  "status": "removed",
+  "description": "Do-Dodonpa (ド・ドドンパ) was a compressed-air-launched roller coaster at Fuji-Q Highland. It opened on 15 July 2017 as a rebuild of Dodonpa, which had opened on 21 December 2001. The rebuild replaced the original 52 m tower with a 39.7 m-diameter vertical loop, approximately 49 m above ground, and increased the launch to 180 km/h in 1.56 seconds. S&S Worldwide manufactured the ride; S&S and Sansei Technologies designed it, and Sansei carried out construction. Operation stopped in August 2021, and permanent closure was announced on 13 March 2024. A June 2026 site report documents dismantling with the loop still standing.",
+  "draft": true,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "wikipedia": "https://en.wikipedia.org/wiki/Do-Dodonpa",
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "s-s-worldwide",
+      "role": "designer",
+      "notes": "Co-designer with Sansei Technologies, as identified in the June 2024 government investigation."
+    },
+    {
+      "orgId": "sansei-technologies",
+      "role": "designer",
+      "notes": "Role in the rebuilt Do-Dodonpa identified by the June 2024 MLIT investigation."
+    },
+    {
+      "orgId": "sansei-technologies",
+      "role": "builder",
+      "notes": "Role in the rebuilt Do-Dodonpa identified by the June 2024 MLIT investigation."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "capacity": {
+    "trainsOrVehicles": 4,
+    "seatsPerVehicle": 8,
+    "notes": "Four trains, each with a seatless lead car and four two-seat passenger cars; eight passengers per train. Figures describe the final operating configuration."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "pneumaticLaunch",
+      "gravity"
+    ],
+    "lengthM": 1244,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 49,
+      "maxSpeedKmh": 180,
+      "inversionsCount": 1
+    }
+  },
+  "sources": [
+    {
+      "name": "Fuji Kyuko — Do-Dodonpa opening announcement, 15 July 2017",
+      "url": "https://prtimes.jp/main/html/rd/p/000000716.000001110.html",
+      "description": "Official same-day confirmation of opening and rebuild: 1,244 m length, 180 km/h in 1.56 seconds, approximately 49 m loop summit, 39.7 m loop diameter, eight riders, 130 cm minimum height and replacement of the 52 m tower."
+    },
+    {
+      "name": "MLIT — Yamanashi coaster accident investigation, June 2024",
+      "url": "https://www.mlit.go.jp/report/press/content/001749602.pdf",
+      "description": "Report pp. 1–2 identifies S&S Worldwide and Sansei as designers, S&S as manufacturer and Sansei as construction contractor; confirms four eight-seat trains with seatless lead cars, pneumatic launch and 1,244 m track. Wheel carriers were changed progressively from November 2019 through March 2021."
+    },
+    {
+      "name": "Fuji Kyuko — permanent closure decision, 13 March 2024",
+      "url": "https://www.fujikyu.co.jp/soumu/investors/pdf/202403tokubetsu.pdf",
+      "description": "Official decision to end operation after suspension since August 2021; company reports that a practical means of eliminating injury and rollback-stop risks could not be established with the manufacturer. This announcement is not evidence of completed demolition."
+    },
+    {
+      "name": "MUZINE / Television Yamanashi — suspension report, 23 August 2021",
+      "url": "https://muzine.biz/news/1245/",
+      "description": "Contemporary local report states operation had been suspended since 12 August 2021."
+    },
+    {
+      "name": "Fuji Kyuko / Fuji-Q Highland — Dodonpa renewal notice, 12 September 2016",
+      "url": "https://prtimes.jp/a/?c=1110&f=d1110-595-pdf-0.pdf&r=595",
+      "description": "Documents predecessor opening on 21 December 2001, original 172 km/h launch in 1.8 seconds and planned suspension after 2 October 2016 for rebuilding."
+    },
+    {
+      "name": "Neoami — Fuji-Q Highland site report, 17 June 2026",
+      "url": "https://netanker.hatenablog.jp/entry/2026/06/17/100000",
+      "description": "First-hand local enthusiast report with photographs states dismantling had progressed and only the loop remained. Supports removed status with a surviving structure, not an exact demolition date."
+    },
+    {
+      "name": "Wikipedia — Thrust Air 2000",
+      "url": "https://en.wikipedia.org/wiki/Thrust_Air_2000",
+      "description": "Identifies Dodonpa / Do-Dodonpa as the Fuji-Q installation of the historical Thrust Air 2000 family. The operator opening release and MLIT report corroborate continuity through the 2017 rebuild and its retained pneumatic-launch system; this is not one of the newer Air Launch catalog layouts."
+    }
+  ],
+  "history": [
+    {
+      "kind": "renameOrRebrand",
+      "date": "2017-07-15",
+      "previousName": "Dodonpa",
+      "newName": "Do-Dodonpa",
+      "description": "The rebuilt coaster received its new name and a vertical loop in place of the original tower."
+    },
+    {
+      "kind": "publicOpening",
+      "date": "2017-07-15",
+      "statusAfter": "operating",
+      "description": "Opened after reconstruction of Dodonpa, the predecessor that debuted on 21 December 2001 and stopped operating in October 2016."
+    },
+    {
+      "kind": "trainChange",
+      "date": "2019-11",
+      "description": "A progressive change to the trains’ wheel carriers began in November 2019 and continued through March 2021, according to the government investigation."
+    },
+    {
+      "kind": "closure",
+      "date": "2021-08-12",
+      "temporary": true,
+      "statusAfter": "sbno",
+      "description": "Operation suspended amid reports of rider injuries; the coaster did not reopen."
+    },
+    {
+      "kind": "closure",
+      "date": "2024-03-13",
+      "temporary": false,
+      "statusAfter": "defunct",
+      "description": "Fuji Kyuko formally decided to end operation permanently. Dismantling followed; a June 2026 site report records the surviving loop."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "s-and-s-thrust-air-2000"
+  }
 }

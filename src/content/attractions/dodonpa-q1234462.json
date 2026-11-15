@@ -4,7 +4,74 @@
   "wikidataId": "Q1234462",
   "parkId": "q1192174",
   "name": "Dodonpa",
-  "status": "operating",
-  "description": "amusement ride",
-  "draft": true
+  "status": "defunct",
+  "description": "Dodonpa (ドドンパ) was the original configuration of the S&S Thrust Air 2000 roller coaster at Fuji-Q Highland, operating from 21 December 2001 until 2 October 2016. Its compressed-air launch reached 172 km/h in 1.8 seconds, and the course included a 52 m vertical tower. The coaster was rebuilt as Do-Dodonpa, opening on 15 July 2017 with a vertical loop replacing the tower and a faster launch. These original specifications describe the pre-2017 ride.",
+  "draft": true,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "wikipedia": "https://en.wikipedia.org/wiki/Do-Dodonpa",
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "rideModel": {
+    "rideModelId": "s-and-s-thrust-air-2000"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "pneumaticLaunch",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 1189,
+    "metrics": {
+      "heightM": 52,
+      "maxSpeedKmh": 172,
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Fuji Kyuko / Fuji-Q Highland — Dodonpa renewal notice, 12 September 2016",
+      "url": "https://prtimes.jp/a/?c=1110&f=d1110-595-pdf-0.pdf&r=595",
+      "description": "Documents predecessor opening on 21 December 2001, original 172 km/h launch in 1.8 seconds and planned suspension after 2 October 2016 for rebuilding."
+    },
+    {
+      "name": "Fuji Kyuko — Do-Dodonpa opening announcement, 15 July 2017",
+      "url": "https://prtimes.jp/main/html/rd/p/000000716.000001110.html",
+      "description": "Official same-day confirmation of opening and rebuild: 1,244 m length, 180 km/h in 1.56 seconds, approximately 49 m loop summit, 39.7 m loop diameter, eight riders, 130 cm minimum height and replacement of the 52 m tower."
+    },
+    {
+      "name": "MLIT — Yamanashi coaster accident investigation, June 2024",
+      "url": "https://www.mlit.go.jp/report/press/content/001749602.pdf",
+      "description": "Report pp. 1–2 identifies S&S Worldwide and Sansei as designers, S&S as manufacturer and Sansei as construction contractor; confirms four eight-seat trains with seatless lead cars, pneumatic launch and 1,244 m track. Wheel carriers were changed progressively from November 2019 through March 2021."
+    },
+    {
+      "name": "Wikipedia — Thrust Air 2000",
+      "url": "https://en.wikipedia.org/wiki/Thrust_Air_2000",
+      "description": "Identifies Dodonpa / Do-Dodonpa as the Fuji-Q installation of the historical Thrust Air 2000 family. The operator opening release and MLIT report corroborate continuity through the 2017 rebuild and its retained pneumatic-launch system; this is not one of the newer Air Launch catalog layouts."
+    },
+    {
+      "name": "X-Thrill — Do-Dodonpa",
+      "url": "https://xthrill.static.jp/park/fujiq_highland/do_dodonpa.html",
+      "description": "Japanese enthusiast report confirms the original Dodonpa stopped operating on 2 October 2016 and reopened after rebuilding as Do-Dodonpa on 15 July 2017."
+    }
+  ],
+  "history": [
+    {
+      "kind": "publicOpening",
+      "date": "2001-12-21",
+      "statusAfter": "operating",
+      "description": "Opened as Dodonpa with a pneumatic launch and vertical tower."
+    },
+    {
+      "kind": "closure",
+      "date": "2016-10-02",
+      "temporary": false,
+      "statusAfter": "defunct",
+      "description": "Final operating day of the original Dodonpa configuration. The coaster was rebuilt, rather than relocated, and reopened as Do-Dodonpa on 15 July 2017."
+    }
+  ]
 }
