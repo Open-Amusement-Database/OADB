@@ -151,6 +151,10 @@ export class GitHubBackend implements ContentBackend {
     );
   }
 
+  async currentUser(): Promise<{ id: number; login: string; html_url: string }> {
+    return this.request(`${REST}/user`);
+  }
+
   private async loadContentBlobs() {
     const pending = [...this.files.values()].filter(
       (file) =>

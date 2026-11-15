@@ -8,6 +8,7 @@ Content collections live in `src/content/*` and are validated by Zod in `src/con
 
 - `organizations`: legal and operating entities
 - `images`: repository-hosted image metadata referenced by place entities
+- `contributors`: reusable image credits with an immutable ID, display name, and public URL
 - `destinations`: travel destinations that group parks and can embed accommodations and waterparks,
   classified as `shared-site` or `resort`
 - `districts`: admission-free entertainment districts linked to a destination
@@ -26,9 +27,9 @@ Key model rules:
   `/parks/{parkSlug}/{attractionSlug}`.
 - `wikidataId` (optional, `Q...`) can be stored on core entities.
 - Relationships are encoded once on the child or subject entity; reverse relationships are derived.
-- Every entity can list sources with a name and optional URL, description, and `imageId`. Use the
+- Content entities other than contributor profiles can list sources with a name and optional URL, description, and `imageId`. Use the
   image reference for physical sources such as signs or ride plaques.
-- Every entity has a chronological `history` of typed events. Opening, closure, ownership, and
+- Content entities other than contributor profiles have a chronological `history` of typed events. Opening, closure, ownership, and
   naming changes belong there; top-level entity fields describe only the current state.
 - Historical dates use the most precise supported ISO form available: `YYYY-MM-DD`, `YYYY-MM`, or
   `YYYY`.
@@ -66,7 +67,9 @@ Key model rules:
    - if `type = rollerCoaster`, fill `coaster` details as available
 5. Images:
    - add an image record under `src/content/images` with an `id`, an uploaded image path,
-     attribution, and optional attribution/license URLs and license name
+     `licenseId`, and either `contributorId` or `attribution` text with an optional `attributionUrl`
+   - contributor references use the profile's current name and URL, taking precedence over any
+     legacy text credit; profile edits update those credits on the next site build
    - add its ID to a place's `imageIds` array
    - optionally set `primaryImageId` to one of that entity's `imageIds`
 6. Run validation:
@@ -106,7 +109,7 @@ prompts. `pnpm research:costs` reports its recorded API usage.
 ## CMS (`/admin`)
 
 OADB Studio is a repository-specific CMS built with vanilla TypeScript and
-[Declarative Forms](https://wolfoo2931.github.io/declarative-forms/). It supports all nine content
+[Declarative Forms](https://wolfoo2931.github.io/declarative-forms/). It supports all content
 collections, searchable ID relationships, nested record modals, Zod and cross-record validation,
 guarded deletion, and atomic image upload/attachment.
 
@@ -126,6 +129,12 @@ Choose **Connect GitHub** in a deployed Studio. Authentication uses Netlify's Gi
 and the token stays in `sessionStorage`. Editors must have direct write access. Each save creates
 one atomic commit on `main`; a changed head is shown as a conflict and is never overwritten.
 Open-authoring forks and pull requests are not supported in this version.
+
+Choose **My contributor profile** to edit the public name and URL used for your image credits.
+New profiles default to your GitHub username and profile URL. The immutable `github-{account ID}`
+identifier keeps the profile linked if your GitHub username changes; saved custom details are
+never replaced by GitHub defaults. Profiles have no slug or draft state. Local editors can manage
+profiles through the **Contributors** collection.
 
 ### Quick photo contributions
 

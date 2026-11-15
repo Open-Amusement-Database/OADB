@@ -44,7 +44,11 @@ function publicImagePath(path: string) {
 }
 
 function initialRecord(collection: CollectionName) {
-  return { id: crypto.randomUUID(), draft: true, ...(collection !== "images" && { slug: "" }) };
+  return {
+    id: crypto.randomUUID(),
+    draft: true,
+    ...(collections[collection].filenameField === "slug" && { slug: "" }),
+  };
 }
 
 function pendingEntry(
@@ -80,9 +84,10 @@ export function openEditor(
   collection: CollectionName,
   previous: RepositoryEntry | undefined,
   onSaved: () => Promise<void>,
+  defaults?: Record<string, unknown>,
 ) {
   const definition = collections[collection];
-  const original = previous?.data ?? initialRecord(collection);
+  const original = previous?.data ?? defaults ?? initialRecord(collection);
   let directImageFile: File | undefined;
   let current: Record<string, unknown> = original;
   const evaluate = (values: FormValues) => {

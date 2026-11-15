@@ -180,7 +180,7 @@ function relatedCreationField(
         const initial = {
           id: crypto.randomUUID(),
           draft: true,
-          ...(target.name !== "images" && { slug: "" }),
+          ...(target.filenameField === "slug" && { slug: "" }),
         };
         const child = new DeclarativeForm({
           fields: schemaFields(target, state, initial).filter(
@@ -585,6 +585,8 @@ function fieldsForShape(
       defaultValue: initial[path],
       ...(tooltip ? { tooltip } : {}),
     };
+    if (name === "id" && definition.name === "contributors")
+      return [{ ...common, kind: "computed", compute: () => initial[path] }];
     if (name === "id")
       return [
         { ...common, tooltip: "Immutable identifier. New entries receive a UUID automatically." },

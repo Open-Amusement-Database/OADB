@@ -31,6 +31,21 @@ describe("GitHubBackend", () => {
     expect(snapshot.files[0]?.revision).toBe("blob-1");
   });
 
+  it("reads the signed-in account using the connected token", async () => {
+    const backend = new GitHubBackend();
+    Object.assign(backend, { token: "account-token" });
+    const user = { id: 123, login: "photographer", html_url: "https://github.com/photographer" };
+    const fetchMock = vi.fn(async () => Response.json(user));
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await backend.currentUser()).toEqual(user);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.github.com/user",
+      expect.objectContaining({
+        headers: expect.objectContaining({ authorization: "Bearer account-token" }),
+      }),
+    );
+  });
+
   it("sends one atomic createCommitOnBranch mutation", async () => {
     const backend = new GitHubBackend("owner", "repo");
     Object.assign(backend as object, {

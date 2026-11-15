@@ -6,6 +6,7 @@ import {
   requestRepositoryHandlePermission,
 } from "./backends/browser-filesystem";
 import type { ContentBackend, ContentFileInfo } from "./core/backend";
+import { GitHubBackend } from "./backends/github";
 import { adminPathForEntry, resolveAdminRoute } from "./core/admin-routes";
 import { collectionNames, collections, entryTitle, type CollectionName } from "./core/collections";
 import { installBeforeUnloadGuard } from "./core/dirty-state";
@@ -121,7 +122,7 @@ function render() {
     <div class="studio-shell">
       <aside class="sidebar"><div class="brand">OADB Studio</div><button id="contribute-photos">Contribute photos</button><nav class="collection-nav">
         ${collectionNames.map((name) => `<button data-collection="${name}" class="${name === activeCollection ? "active" : ""}">${collections[name].label} <span class="badge">${state!.entries.filter((entry) => entry.collection === name).length}</span></button>`).join("")}
-      </nav><button id="disconnect" class="secondary">Disconnect</button></aside>
+      </nav>${state.backend instanceof GitHubBackend ? '<button id="contributor-profile" class="secondary">My contributor profile</button>' : ""}<button id="disconnect" class="secondary">Disconnect</button></aside>
       <section class="content">
         <div class="toolbar"><input id="search" type="search" value="${escape(query)}" placeholder="Search ${collections[activeCollection].label.toLowerCase()}"><label><input id="drafts" type="checkbox" ${draftsOnly ? "checked" : ""}> Drafts</label><button id="new-entry">New</button></div>
         <div class="entry-list">${
@@ -192,6 +193,22 @@ function render() {
       openEditor(state!, activeCollection, undefined, refresh),
     );
   document.querySelector<HTMLButtonElement>("#contribute-photos")!.onclick = contributePhotos;
+  document
+    .querySelector<HTMLButtonElement>("#contributor-profile")
+    ?.addEventListener("click", async (event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      button.disabled = true;
+      try {
+        const { openContributorProfile } = await import("./contributors");
+        await openContributorProfile(state!, refresh);
+      } catch (error) {
+        window.alert(
+          error instanceof Error ? error.message : "Could not open your contributor profile.",
+        );
+      } finally {
+        button.disabled = false;
+      }
+    });
   document
     .querySelector<HTMLButtonElement>("#edit-entry")
     ?.addEventListener(
@@ -289,8 +306,4 @@ void restoreLocalRepository();
 window.addEventListener("popstate", () => applyRoute());
 document
   .querySelector<HTMLButtonElement>("#connect-github")
-  ?.addEventListener(
-    "click",
-    () =>
-      void import("./backends/github").then(({ GitHubBackend }) => connect(new GitHubBackend())),
-  );
+  ?.addEventListener("click", () => void connect(new GitHubBackend()));
