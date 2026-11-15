@@ -109,6 +109,27 @@ describe("Wikimedia Commons imports", () => {
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
+  it.each([
+    "https://creativecommons.org/licenses/by/2.0/",
+    "http://creativecommons.org/licenses/by/2.0/",
+    "https://creativecommons.org/licenses/by/2.0/deed.en",
+  ])("imports CC BY 2.0 images with license URL %s", async (licenseUrl) => {
+    const imported = await importCommonsImage(
+      "https://commons.wikimedia.org/wiki/File:Example.jpg",
+      mockFetch({
+        extmetadata: {
+          Artist: { value: "Example photographer" },
+          UsageTerms: { value: "Creative Commons Attribution 2.0 Generic" },
+          LicenseUrl: { value: licenseUrl },
+        },
+      }),
+    );
+
+    expect(imported.metadata.licenseId).toBe("cc-by-2-0");
+    expect(imported.metadata.attribution).toBe("Example photographer");
+    expect(imported.file.size).toBe(imageBytes.byteLength);
+  });
+
   it("blocks unsupported licenses and mismatched downloads", async () => {
     await expect(
       importCommonsImage(
