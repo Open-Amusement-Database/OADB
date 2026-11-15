@@ -102,7 +102,7 @@ async function run() {
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
   const issues = [
-    // Includes registered references and park-region same-park/nesting validation.
+    // Includes registered references, candidate-date images, and park-region containment checks.
     ...validateRepository(entries, repositoryPaths),
     ...validateRideModelHierarchy(entries),
     ...validateAttractionRideModels(entries),

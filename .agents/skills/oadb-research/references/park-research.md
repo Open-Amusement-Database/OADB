@@ -11,7 +11,7 @@
 
 ## Search the estate
 
-Build a **ledger** before concluding the research:
+Track coverage during research; reconcile remaining work into the backlog using `SKILL.md`:
 
 1. Start with official park and operator pages, maps, accessibility guides, press releases, annual reports, and archived versions. For inventory audits, locate the official blog or news/press archive and review recent dated announcements for upcoming and seasonal attractions missing from visitor lists. Follow relevant projects through later updates; use linked official social accounts when they fill a discovery gap, and record inaccessible channels.
 2. Search local-language news, government/planning records, tourism bodies, trade press, and established regional enthusiast sources for omitted history and former entities.
@@ -59,6 +59,6 @@ When ownership or operation is in scope, research it even when the brand makes t
 
 ## Complete the branch
 
-Account for every entity in the requested scope as confirmed, corrected, newly proposed, conflicting, or unresolved. For inventory audits, include repository-only and source-only records in the ledger, explain mismatches, and avoid treating a missing official listing as proof of removal without corroboration.
+Account for every entity in the requested scope as confirmed, corrected, newly proposed, conflicting, or unresolved. For inventory audits, include repository-only and source-only records in the working coverage, explain mismatches, and avoid treating a missing official listing as proof of removal without corroboration.
 
 For scripted hierarchy updates, run `pnpm location:parks -- --help`. Select explicit park file stems and preview before `--apply`. `--all` requires an explicit alternative endpoint. A dry run still uses the network/cache; only content writes are suppressed.

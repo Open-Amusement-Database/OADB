@@ -10,7 +10,8 @@ Choose cases relevant to the changed behavior:
 | Enrich a small park | Every applicable lane accounted for; absent, inaccessible, and uninvestigated evidence distinguished; complete related entities only. |
 | Same ride name at two parks | Evidence attached to the correct park and operating period. |
 | Family established, variant unknown | Family retained; no invented child or custom flag. |
-| Conflicting opening dates | Preview, announcement, opening, and season dates distinguished; unresolved conflict unapplied. |
+| Conflicting opening dates | Preview, announcement, opening, and season dates distinguished; supported alternatives preserved with sources where the live model permits, without inventing a definitive date. |
+| Resume research with stale notes | Compare notes with current records; remove applied findings and already documented uncertainty, retain undocumented gaps with evidence and next steps, and preserve unapplied findings in research-only work. |
 | Website company versus park operator | Visitor contracts or explicit management evidence establishes the role; matching registry identity resolves name variants without speculative renames. |
 | Inaccessible official page | Access limitation reported; snippets do not become verified evidence. |
 | Ineligible or duplicate Commons image | Rejection/reuse through shared importer; no unsupported record or duplicate asset. |

@@ -90,9 +90,12 @@ corrections, entity enrichment, or inventory audits. For example:
 Use $oadb-research to verify and update the opening dates of Toverland and Bobbejaanland.
 ```
 
-Supported in-scope edits can be applied directly. Uncertain claims stay unapplied; consequential
-modeling decisions are presented with evidence. Longer runs retain a compact evidence ledger in
-`.oadb-agent/research-notes/`. The skill reads live schemas and runs `pnpm check`; no API key is needed.
+Supported in-scope edits can be applied directly. Sources and supported alternatives are documented
+in the database; consequential modeling decisions are presented with evidence. Markdown files in
+`.oadb-agent/research-notes/` hold unresolved research gaps and next steps not already documented in
+the database. Notes are pruned as findings are recorded; past reports belong in
+`.oadb-agent/research-archive/`. Both directories are local and git-ignored. The skill reads live
+schemas and runs `pnpm check` after content or model changes; no API key is needed.
 
 Supporting commands:
 
