@@ -6,5 +6,84 @@
   "parkId": "q3150104",
   "name": "Steel Hawg",
   "status": "operating",
-  "description": "roller coaster"
+  "description": "Steel Hawg is an outdoor steel roller coaster at Indiana Beach in Monticello, Indiana. It opened on July 5, 2008 as the first S&S Worldwide El Loco. Its compact layout includes a 111-degree drop, an outward-banked turn, a dive loop and a downward heartline roll. Individual cars seat four riders. Alan Schilke led the ride design for S&S.",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "wikipedia": "https://en.wikipedia.org/wiki/Steel_Hawg",
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "seatsPerVehicle": 4,
+    "cycleTimeSeconds": 60,
+    "notes": "The park advertises a one-minute ride; Park World reported 65 seconds in 2008. This is ride duration, not a measured dispatch interval."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 29.26,
+      "maxSpeedKmh": 51.5,
+      "steepestDropDeg": 111,
+      "inversionsCount": 2
+    }
+  },
+  "history": [
+    {
+      "kind": "announced",
+      "date": "2007-11",
+      "plannedPublicOpeningDate": "2008-05",
+      "description": "Announced for a mid-May 2008 debut with a proposed 120-degree drop. The park now specifies a 111-degree drop."
+    },
+    {
+      "kind": "constructionStarted",
+      "date": "2008",
+      "description": "Construction began early in the year on the former preferred parking lot at the north side of the park, near Hoosier Hurricane and the log flume."
+    },
+    {
+      "kind": "publicOpening",
+      "date": "2008-07-05",
+      "statusAfter": "operating",
+      "description": "Opened after the originally planned mid-May debut was delayed."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Indiana Beach \u2014 Steel Hawg",
+      "url": "https://www.indianabeach.com/rides/steel-hawg/",
+      "description": "Official listing checked November 15, 2026 supports identity/current operating inventory, steel construction, 111-degree drop, two inversions, named elements, one-minute duration and 48-inch minimum height (rounded to 122 cm). Advertised 32 mph is stored as 51.5 km/h; older sources give 41 mph. No speed modification is inferred."
+    },
+    {
+      "name": "Ultimate Rollercoaster \u2014 Steel Hawg announcement (November 28, 2007)",
+      "url": "https://www.ultimaterollercoaster.com/news/stories/20071128_01.shtml",
+      "description": "Contemporary park announcement identifies S&S Worldwide as designer/manufacturer, 96-foot height (29.26 m), north-side site and planned mid-May 2008 opening. Proposed 120-degree drop is superseded by the current park specification."
+    },
+    {
+      "name": "Park World \u2014 Steel Hawg (August 27, 2008)",
+      "url": "https://parkworld-online.com/steel-hawg/",
+      "description": "Contemporary profile with park and S&S statements identifies the first El Loco, four-person cars, Alan Schilke design role and outdoor layout. Reports 41 mph, 65 seconds, 1,384-foot length, 100-foot height and 120-degree drop. These conflict with current park/reference figures: length is unset, height uses the 96-foot announcement corroborated by the historical account, and speed/duration/drop use the current park page."
+    },
+    {
+      "name": "NewsPlusNotes \u2014 A Blast From The Past: Steel Hawg (November 1, 2012)",
+      "url": "https://newsplusnotes.blogspot.com/2012/11/a-blast-from-past-steel-hawg-at-indiana.html",
+      "description": "Historical account with construction photographs supports early-2008 construction on the former preferred parking lot, 96-foot height and actual July 5, 2008 opening after delay from May. Its repeated 120-degree drop is not adopted."
+    },
+    {
+      "name": "Wikipedia \u2014 Steel Hawg",
+      "url": "https://en.wikipedia.org/wiki/Steel_Hawg",
+      "description": "English and French articles cross-checked for opening date, first El Loco identity and chain lift. Both agree on approximately 29.3 m, two inversions and 111 degrees but repeat 41 mph/66 km/h rather than the current park speed."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "s-and-s-el-loco"
+  }
 }

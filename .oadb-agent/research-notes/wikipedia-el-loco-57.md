@@ -1,0 +1,3 @@
+# Steel Hawg unresolved handoffs
+
+- Commons candidate: https://commons.wikimedia.org/wiki/File:Steel_Hawg_26.jpg. Indexed metadata: Jeremy Thompson, July 9, 2008, CC BY 2.0, 2112 × 2816 JPEG, 3.46 MB. Flickr source https://www.flickr.com/photos/rollercoasterphilosophy/3246902562; license reviewed December 16, 2012. Category https://commons.wikimedia.org/wiki/Category:Steel_Hawg contains 43 files. Direct file-page fetch failed; actual-image visual verification, binary verification and import remain with coordinator after reported HTTP 429 clears. No downloads/imports or shared image records changed. Compare overview alternatives before final selection.
