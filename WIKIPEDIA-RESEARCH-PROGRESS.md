@@ -1,30 +1,30 @@
 # Wikipedia ride installation research — paused checkpoint
 
-Saved 2026-11-15 at 22:45 UTC, at the user's request after their last quota reset. Resume only when the user returns after the quota reset. The task is incomplete; the worktree has not been merged or archived.
+Saved 2026-11-15 at 22:45 UTC, at the user's request after their last quota reset. Resume only when the user returns after the quota reset. The research task remains incomplete. The user subsequently requested merging and pushing the completed subset now; 125 installation results are committed for this partial delivery. The research worktree remains active for the remaining work. Check the main/remote Git history for the delivery merge and push.
 
 ## Resume here
 
 1. Read this checkpoint, `AGENTS.md`, and `.agents/skills/oadb-research/SKILL.md`. Use the existing worktree `/Users/frederik/.codex/worktrees/wikipedia-ride-installations/oadb`, branch `codex/wikipedia-ride-installations`. Inspect `git status` before edits. Preserve all partial records and existing IDs/draft flags.
 2. Read `.oadb-agent/research-archive/wikipedia-installations/checkpoint-state.json`. It contains all 163 chat IDs, latest turn snapshots and summaries, error details, source leads, worker prompt, and shared ownership. `inventory.json` is the dispatch registry. Re-poll existing chats before sending follow-ups; resume the 38 failed chats rather than creating duplicates. Prioritize shared model owners before dependent rides. A completed chat still requires source/diff review, dependency resolution, and a separate commit.
-3. Review the 10 completed but uncommitted installations listed below. Their reports are present. Review partial edits from failed chats before resuming them. `uncommitted-files.json` records all 29 content/image files present at pause with SHA-256 hashes. These files remain in the worktree, uncommitted; they are not disposable scratch files. The checkpoint commit records documentation only.
+3. All 125 completed installation results are now committed, including the 10 reviewed after the pause request. Review partial edits from failed chats before resuming them. `uncommitted-files.json` records all 10 remaining content/image files present at pause with SHA-256 hashes. These files remain in the worktree, uncommitted; they are not disposable scratch files. The original checkpoint commit records documentation only; ten subsequent commits contain the additional completed results.
 4. Recover the supporting agents' unfinished work described below. `flat-a-inventory.json` is an older saved version; do not assume the later in-memory enumeration was persisted. Resolve the Condor queue-297 duplicate before more dispatches.
 5. Continue the combined queue by subtracting every dispatched key in `inventory.json`, not by trusting its older `pending` statuses. Preserve stable queue IDs. Research quarantined identities and additional named-model pages separately. Keep one exclusive owner for each shared model/organization and one sequential Commons importer. The next uncreated Condor keys are 279–284 and 286–296. Queue 285 already has a chat. Queue 297 is a duplicate candidate described below.
-6. As each installation is reviewed, validate and commit only its exact files; force-add its ignored research notes/report where needed. Original user authorization includes these commits and eventual merge into main. After every requested installation is accounted for and all supported work is applied, run final validation, merge into main while preserving unrelated main-checkout edits, and archive the managed worktree using the Codex app tool. That finish criterion has not been reached.
+6. As each installation is reviewed, validate and commit only its exact files; force-add its ignored research notes/report where needed. The user authorized an interim merge/push of completed work. Continue committing reviewed work separately after resumption. Archive the managed worktree using the Codex app tool only after every requested installation is accounted for and all remaining supported work is validated and merged. That finish criterion has not been reached.
 
 ## Scope and current state
 
 The user requested all Wikipedia ride models, including roller coasters, and listed current/former installations. Check major-language translations, especially manufacturer home languages and enthusiast communities. Create one Codex chat per distinct installation, research/add/enrich OADB as fully as evidence allows, commit each result, then merge and remove the worktree after all work is complete.
 
 - 163 installation chats checked individually with `wait_threads`; no active turns remained.
-- 125 latest turns completed: 115 installation results committed, 10 awaiting review/commit.
+- 125 latest turns completed: 125 installation results committed; none of the completed chats await their base-result commit.
 - 38 latest turns failed: 37 usage-limit failures; queue-247 returned `Bad Request`. Partial files are preserved. The quota error said November 22, 2026, 8:12 PM; the tool did not identify its timezone.
 - Three supporting agents stopped: two failed at quota; flat-models-A was interrupted for this checkpoint.
 - Combined queue on disk: 3,406 entries, 139 quarantined leads, 116 previously excluded dispatched/reserved installations, 60 duplicate groups, 13 new-model candidates, 23 manufacturer comparison candidates, and 17 excluded installation comparators. Another 47 queue entries have since been dispatched and are in the registry. Thus 3,359 combined queue entries are not yet dispatched, before further deduplication/reconciliation. These are research leads, not verified database additions.
-- Original 116 assignments are committed except `el-loco-54`. Later 47 assignments are all uncommitted.
+- All original 116 assignments are committed. Of the later 47 assignments, nine are committed and 38 failed chats retain any partial work.
 - Last validation at pause: `pnpm check` passed, 115 Astro files with zero errors/warnings/hints; 6,792 data entries across 15 collections. Log: `.oadb-agent/research-archive/wikipedia-installations/checkpoint-check.log`.
-- Branch head before checkpoint documentation: `4d60a3dc951f8cbde5de46218e9fda03bd8483ac`. Main remains at `1931b17c`. No push performed.
+- Branch head before checkpoint documentation: `4d60a3dc951f8cbde5de46218e9fda03bd8483ac`. Local main was at `1931b17c`; refreshed remote main is `f2e187ba` with Adventure City research. Both are included in the requested interim integration.
 
-## Uncommitted completed chats
+## Additional completed results included in the interim delivery
 
 `el-loco-54` (El Loco, Adventuredome); `queue-117` (Jambore); `queue-118` (Ali Baba, Waldameer); `queue-119` (La Balsita Loca / Balsa Locabb, Xetulul); `queue-120` (Cheval de Troie); `queue-121` (London Bus); `queue-122` (Quantum); `queue-123` (Vertigum); `queue-124` (La Diligence); `queue-242` (Der lustige Papagei).
 
@@ -34,11 +34,11 @@ Reports use `.oadb-agent/research-archive/wikipedia-installations/<key>-report.m
 
 | Owner | Scope and resume condition |
 | --- | --- |
-| queue-117 | HUSS Rainbow family; record written, awaiting review. |
-| queue-118 | A.R.M. organization and Ali Baba family; records written, awaiting review. |
-| queue-120 | Zierer Flying Carpet family; record written, awaiting review. |
-| queue-121 | Zamperla Crazy Bus family and supported variants; records written, awaiting review. |
-| queue-122 | Fabbri organization and Aladdin's Ride family; records written, awaiting review. |
+| queue-117 | HUSS Rainbow family; record committed. |
+| queue-118 | A.R.M. organization and Ali Baba family; records committed. |
+| queue-120 | Zierer Flying Carpet family; record committed. |
+| queue-121 | Zamperla Crazy Bus family and supported variants; records committed. |
+| queue-122 | Fabbri organization and Aladdin's Ride family; records committed. |
 | queue-285 | HUSS Condor family/generations/variants; quota failed before completion. Other Condor chats depend on this owner. |
 | `/root/enumerate_flat_models_a` | Interrupted. Disk inventory still has 1,181 rows/33 models; agent reported about 1,234 raw/~1,208 deduplicated rows in memory. Recover final enumeration first, then six Ride Centerline relationships. No visible six-ride edits were present at pause. |
 | `/root/enumerate_flat_models_b` | Quota failed. Owns combined queue and final-A reconciliation; explicit alias/quarantine corrections and additional named-model enumeration remain. |
@@ -79,7 +79,7 @@ All audit artifacts are in `.oadb-agent/research-archive/wikipedia-installations
 
 ## Chat inventory
 
-“Committed” means the installation's reviewed base result is committed; later image/dependency follow-ups can still remain. “Completed / review” is not yet committed. Chat IDs are the stable handles for `wait_threads` and `send_message_to_thread`. Report availability does not imply completion.
+“Committed” means the installation's reviewed base result is committed; later image/dependency follow-ups can still remain. Chat IDs are the stable handles for `wait_threads` and `send_message_to_thread`. Report availability does not imply completion.
 
 | Key | Installation | Latest turn / commit state | Report | Chat ID |
 | --- | --- | --- | --- | --- |
@@ -136,7 +136,7 @@ All audit artifacts are in `.oadb-agent/research-archive/wikipedia-installations
 | thrust-51 | Hypersonic XLC — Kings Dominion | Committed | Present | `01a1de1b-0eeb-7462-9630-0083a5696e69` |
 | thrust-52 | Do-Dodonpa — Fuji-Q Highland | Committed | Present | `01a1de1b-19c7-7272-9a1b-2adaa5a7a6d6` |
 | el-loco-53 | Crazy Bird — Happy Valley Tianjin | Committed | Present | `01a1de1b-2310-7f73-aa44-44fc6e446f74` |
-| el-loco-54 | El Loco — Adventuredome | Completed / review | Present | `01a1de1b-2bcb-75f1-a44f-ad5964e5d41c` |
+| el-loco-54 | El Loco — Adventuredome | Committed | Present | `01a1de1b-2bcb-75f1-a44f-ad5964e5d41c` |
 | el-loco-55 | Green Lantern Coaster — Warner Bros. Movie World | Committed | Present | `01a1de1b-3539-7911-8b05-f62cccbc2d58` |
 | el-loco-56 | Mumbo Jumbo — Flamingo Land | Committed | Present | `01a1de1b-3e0a-7381-97d6-778473713287` |
 | el-loco-57 | Steel Hawg — Indiana Beach | Committed | Present | `01a1de1b-487d-7230-859f-744c68e36ae8` |
@@ -199,16 +199,16 @@ All audit artifacts are in `.oadb-agent/research-archive/wikipedia-installations
 | flat-a-114 | Bulgy the Whale — Santa Cruz Beach Boardwalk | Committed | Present | `01a1e0a8-7723-7fb1-859f-a7bd7f3060dc` |
 | flat-a-115 | Bulgy the Whale — Tinkertown | Committed | Present | `01a1e0a8-8708-7640-b947-09eb3cc64496` |
 | flat-a-116 | Guppies — Wyandot Lake | Committed | Present | `01a1e0a9-0ab4-7320-9c4b-7aa3ffd56c0c` |
-| queue-117 | Jambore — Cavallino Matto | Completed / review | Present | `01a1e0b0-02a4-7e32-bf35-2e2e1ac168ab` |
-| queue-118 | Ali Baba — Waldameer Park | Completed / review | Present | `01a1e0b0-0d88-71f0-9cc8-3c4b80ae8fbd` |
-| queue-119 | Balsa Locabb — Xetulul | Completed / review | Present | `01a1e0b0-17bd-7543-a407-26b1e45ac8bb` |
-| queue-120 | Cheval de Troie / Le Tapis Volant — Parc Astérix | Completed / review | Present | `01a1e0b0-2869-7a02-9eff-72ef7eaab6c0` |
-| queue-121 | London Bus — Europa-Park | Completed / review | Present | `01a1e0b0-32a2-7f80-97ee-7d0b21730533` |
-| queue-122 | Quantum — Thorpe Park | Completed / review | Present | `01a1e0b0-4710-7af2-903a-5d541388dc8b` |
-| queue-123 | Vertigum — Terra Mítica | Completed / review | Present | `01a1e0b0-5969-7c10-b8ea-e1a6e79ec387` |
-| queue-124 | La diligence — Parc Bagatelle | Completed / review | Present | `01a1e0b0-77e3-72d3-b5b2-70b5807de45c` |
+| queue-117 | Jambore — Cavallino Matto | Committed | Present | `01a1e0b0-02a4-7e32-bf35-2e2e1ac168ab` |
+| queue-118 | Ali Baba — Waldameer Park | Committed | Present | `01a1e0b0-0d88-71f0-9cc8-3c4b80ae8fbd` |
+| queue-119 | Balsa Locabb — Xetulul | Committed | Present | `01a1e0b0-17bd-7543-a407-26b1e45ac8bb` |
+| queue-120 | Cheval de Troie / Le Tapis Volant — Parc Astérix | Committed | Present | `01a1e0b0-2869-7a02-9eff-72ef7eaab6c0` |
+| queue-121 | London Bus — Europa-Park | Committed | Present | `01a1e0b0-32a2-7f80-97ee-7d0b21730533` |
+| queue-122 | Quantum — Thorpe Park | Committed | Present | `01a1e0b0-4710-7af2-903a-5d541388dc8b` |
+| queue-123 | Vertigum — Terra Mítica | Committed | Present | `01a1e0b0-5969-7c10-b8ea-e1a6e79ec387` |
+| queue-124 | La diligence — Parc Bagatelle | Committed | Present | `01a1e0b0-77e3-72d3-b5b2-70b5807de45c` |
 | queue-241 | Crazy Bus — Energylandia | Failed / partial work | Present | `01a1e0b1-44dd-79a0-938f-a29d3c156d82` |
-| queue-242 | Der lustige Papagei — Phantasialand | Completed / review | Present | `01a1e0b1-5254-7d23-aa7e-229d47dcd75a` |
+| queue-242 | Der lustige Papagei — Phantasialand | Committed | Present | `01a1e0b1-5254-7d23-aa7e-229d47dcd75a` |
 | queue-243 | Dream Catcher / Zwunka — Attractiepark Slagharen | Failed / partial work | Missing | `01a1e0b1-5ee5-7e21-89a6-6d020ca7c62f` |
 | queue-244 | Fliegender Teppich — Tekiřdag Park | Failed / partial work | Missing | `01a1e0b1-6b59-70f2-9d98-54e09bb1c8f3` |
 | queue-245 | Flygande Mattan — Gröna Lund | Failed / partial work | Present | `01a1e0b1-7636-7980-b139-903596d074c2` |
