@@ -14,6 +14,11 @@ const GRAPHQL = "https://api.github.com/graphql";
 const AUTH = "https://api.netlify.com/auth";
 const TOKEN_KEY = "oadb-studio.github-token";
 
+export function githubRecognitionHeaders(): Record<string, string> {
+  const token = sessionStorage.getItem(TOKEN_KEY);
+  return token ? { authorization: `Bearer ${token}` } : {};
+}
+
 interface GitHubTreeItem {
   path: string;
   type: string;
@@ -74,6 +79,7 @@ export class GitHubBackend implements ContentBackend {
   private head = "";
   private files = new Map<string, ContentFileInfo>();
   private blobs = new Map<string, Uint8Array>();
+  private contentBlobsLoading?: Promise<void>;
 
   constructor(
     private readonly owner = "frederikcreemers",
@@ -175,7 +181,12 @@ export class GitHubBackend implements ContentBackend {
     path = normalizeContentPath(path);
     const file = this.files.get(path);
     if (!file) throw new Error(`File not found: ${path}`);
-    if (!this.blobs.has(path) && path.startsWith("src/content/")) await this.loadContentBlobs();
+    if (!this.blobs.has(path) && path.startsWith("src/content/")) {
+      this.contentBlobsLoading ??= this.loadContentBlobs().finally(() => {
+        this.contentBlobsLoading = undefined;
+      });
+      await this.contentBlobsLoading;
+    }
     if (!this.blobs.has(path)) {
       const blob = (await this.request(
         `${REST}/repos/${this.owner}/${this.repository}/git/blobs/${file.revision}`,

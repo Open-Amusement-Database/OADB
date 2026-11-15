@@ -73,6 +73,57 @@ describe("GitHubBackend", () => {
     expect(body.variables.input.fileChanges.additions).toHaveLength(1);
   });
 
+  it("shares the content download across concurrent repository reads", async () => {
+    const backend = new GitHubBackend("owner", "repo");
+    Object.assign(backend, {
+      token: "token",
+      files: new Map([
+        ["src/content/parks/a.json", { path: "src/content/parks/a.json", revision: "a", size: 2 }],
+        ["src/content/parks/b.json", { path: "src/content/parks/b.json", revision: "b", size: 2 }],
+      ]),
+    });
+    const fetchMock = vi.fn(async () =>
+      Response.json({
+        data: {
+          repository: {
+            b0: { text: '{"id":"a"}' },
+            b1: { text: '{"id":"b"}' },
+          },
+        },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const results = await Promise.all([
+      backend.read("src/content/parks/a.json"),
+      backend.read("src/content/parks/b.json"),
+    ]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(results.map((result) => JSON.parse(new TextDecoder().decode(result.data)).id)).toEqual([
+      "a",
+      "b",
+    ]);
+  });
+
+  it("allows retrying the shared content download after a failed request", async () => {
+    const backend = new GitHubBackend("owner", "repo");
+    Object.assign(backend, {
+      token: "token",
+      files: new Map([
+        ["src/content/parks/a.json", { path: "src/content/parks/a.json", revision: "a", size: 2 }],
+      ]),
+    });
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Network failed"))
+      .mockResolvedValueOnce(Response.json({ data: { repository: { b0: { text: "{}" } } } }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(backend.read("src/content/parks/a.json")).rejects.toThrow("Network failed");
+    await expect(backend.read("src/content/parks/a.json")).resolves.toMatchObject({
+      revision: "a",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it("rejects stale heads before writing", async () => {
     const backend = new GitHubBackend();
     Object.assign(backend as object, { token: "token", head: "new-head", files: new Map() });

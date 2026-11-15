@@ -51,6 +51,25 @@ let activeCollection: CollectionName = "parks";
 let selected: RepositoryEntry | undefined;
 let query = "";
 let draftsOnly = false;
+let photoContributionOpen = false;
+
+function contributePhotos() {
+  if (!state || photoContributionOpen) return;
+  photoContributionOpen = true;
+  navigate("/admin/contribute");
+  void import("./photo-contribution")
+    .then(({ openPhotoContribution }) => {
+      openPhotoContribution(state!, refresh, () => {
+        photoContributionOpen = false;
+        navigate("/admin");
+        applyRoute();
+      });
+    })
+    .catch((error) => {
+      photoContributionOpen = false;
+      window.alert(error instanceof Error ? error.message : "Could not open photo contribution.");
+    });
+}
 
 function navigate(path: string, replace = false) {
   if (location.pathname === path) return;
@@ -59,6 +78,12 @@ function navigate(path: string, replace = false) {
 
 function applyRoute(replaceInvalid = false) {
   if (!state) return;
+  if (location.pathname.replace(/\/$/, "") === "/admin/contribute") {
+    selected = undefined;
+    render();
+    contributePhotos();
+    return;
+  }
   const route = resolveAdminRoute(location.pathname, state.entries);
   if (!route) {
     activeCollection = "parks";
@@ -94,7 +119,7 @@ function render() {
     });
   document.querySelector("#studio")!.innerHTML = `
     <div class="studio-shell">
-      <aside class="sidebar"><div class="brand">OADB Studio</div><nav class="collection-nav">
+      <aside class="sidebar"><div class="brand">OADB Studio</div><button id="contribute-photos">Contribute photos</button><nav class="collection-nav">
         ${collectionNames.map((name) => `<button data-collection="${name}" class="${name === activeCollection ? "active" : ""}">${collections[name].label} <span class="badge">${state!.entries.filter((entry) => entry.collection === name).length}</span></button>`).join("")}
       </nav><button id="disconnect" class="secondary">Disconnect</button></aside>
       <section class="content">
@@ -166,6 +191,7 @@ function render() {
     void import("./editor").then(({ openEditor }) =>
       openEditor(state!, activeCollection, undefined, refresh),
     );
+  document.querySelector<HTMLButtonElement>("#contribute-photos")!.onclick = contributePhotos;
   document
     .querySelector<HTMLButtonElement>("#edit-entry")
     ?.addEventListener(

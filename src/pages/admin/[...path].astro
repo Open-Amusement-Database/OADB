@@ -22,6 +22,7 @@ export async function getStaticPaths() {
     )
   ).flat();
   const paths = new Set(collectionNames.map((collection) => collection as string));
+  paths.add("contribute");
   for (const entry of entries) paths.add(adminPathForEntry(entry, entries).replace(/^\/admin\//, ""));
   return [...paths].map((path) => ({ params: { path } }));
 }

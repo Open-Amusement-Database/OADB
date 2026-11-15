@@ -127,6 +127,35 @@ and the token stays in `sessionStorage`. Editors must have direct write access. 
 one atomic commit on `main`; a changed head is shown as a conflict and is never overwritten.
 Open-authoring forks and pull requests are not supported in this version.
 
+### Quick photo contributions
+
+Open `/admin/contribute` (bookmark it on your phone), or choose **Contribute photos**
+in Studio. On mobile, connect GitHub with an account that can write to this repository.
+Choose up to 20 photos, review the GPS-based park suggestions, and assign each photo
+to the park itself, a ride, restaurant, or shop. **Use this park for all photos**
+speeds up a batch from one visit. Search remains available when GPS is absent.
+Hotels and individual pools are not selectable in this first version.
+
+Photos are converted to JPEG, limited to 2400 pixels on the longest side, and stripped
+of embedded metadata after reading GPS locally. HEIC/HEIF conversion loads only when
+needed. Credit and license apply to the batch. Saving adds the image files, image
+records, and subject relationships in one backend commit and preserves primary images.
+
+For optional AI subject suggestions, set `OPENAI_API_KEY` in your local `.env` or in
+Netlify's runtime environment. `OPENAI_PHOTO_MODEL` defaults to `gpt-6.1-terra` and can
+select another image-capable Responses API model supporting structured outputs.
+Restart the dev server after changing `.env`; redeploy after configuring Netlify.
+The key stays on the server. **Suggest subject with AI** sends the prepared photo and
+the selected park's inventory to OpenAI with `store: false`; **Use suggestion** applies
+the result for review. Manual assignment works without an API key.
+
+The recognition endpoint is a Netlify function; the rest of the site stays static.
+The Astro dev server serves the same handler during local development.
+It checks the connected GitHub account's write permission on `frederikcreemers/oadb`
+before spending the API allowance. Loopback requests in local development may use it
+without GitHub authentication; LAN and production requests require GitHub. If deploying
+a fork, update the repository in both the GitHub backend and recognition handler.
+
 ### Wikidata lookup endpoint
 
 Admin-side lookup endpoint:

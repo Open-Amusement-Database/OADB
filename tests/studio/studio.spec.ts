@@ -11,7 +11,8 @@ test("Studio is a static, keyboard-accessible entry point", async ({ page }) => 
 test("resource deep links load the Studio", async ({ page }) => {
   for (const path of [
     "/admin/parks/walibi-belgium",
-    "/admin/parks/walibi-belgium/rides/pulsar-walibi-belgium",
+    "/admin/parks/walibi-belgium/rides/pulsar",
+    "/admin/contribute",
   ]) {
     await page.goto(path);
     await expect(page).toHaveTitle("OADB Admin");
@@ -30,6 +31,7 @@ test("pending park images synchronize relationship fields and keep saving enable
         import('/src/studio/editor.ts'),
         import('/src/studio/backends/memory.ts'),
       ]);
+      const { default: license } = await import('/src/content/licenses/cc-by-4-0.json');
       const data = {
         id: 'test-park',
         slug: 'test-park',
@@ -45,7 +47,7 @@ test("pending park images synchronize relationship fields and keep saving enable
         backend: new MemoryBackend(),
         revision: '1',
         files: [],
-        entries: [entry],
+        entries: [entry, { collection: 'licenses', path: 'src/content/licenses/cc-by-4-0.json', data: license }],
       };
       openEditor(state, 'parks', entry, async () => {});
     `,
@@ -59,6 +61,8 @@ test("pending park images synchronize relationship fields and keep saving enable
     buffer: Buffer.from("image bytes"),
   });
   await page.getByRole("textbox", { name: "Attribution ?", exact: true }).fill("Test photographer");
+  await page.getByRole("textbox", { name: "Search licenses…", exact: true }).click();
+  await page.getByText("Creative Commons Attribution 4.0 International", { exact: true }).click();
   await page.getByRole("button", { name: "Add to pending changes" }).click();
 
   const attached = page.locator("dl-select[multiple]:visible");
