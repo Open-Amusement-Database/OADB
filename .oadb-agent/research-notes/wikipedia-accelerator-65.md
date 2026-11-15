@@ -1,0 +1,3 @@
+# Formula Rossa unresolved work
+
+- **Commons image handoff — q25002:** Preferred candidate https://commons.wikimedia.org/wiki/File:Formula_Rossa_coaster.jpg — Jazon88, own work, CC BY-SA 3.0, 4000 × 3000, 6,655,336 bytes; EXIF capture 2011-03-11, watermark removed by Hasenläufer in 2017. Commons identifies Formula Rossa. File page/provenance inspected; web image opens did not expose a visible image and the in-app browser was unavailable, so visual subject verification remains for the coordinator. No download/import attempted under this assignment’s ownership restriction and reported HTTP 429 service issue. Next step: inspect the pixels, verify with the Commons importer, reuse/import and link its image ID if suitable.
