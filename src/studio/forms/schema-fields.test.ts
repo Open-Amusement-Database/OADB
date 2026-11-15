@@ -367,11 +367,12 @@ describe("schema form coverage", () => {
       expect(fields.find((field) => field.name === name)?.tab, name).toBe("Images");
   });
 
-  it("splits attraction access, history, and images into dedicated tabs", () => {
+  it("splits attraction access, stations, history, and images into dedicated tabs", () => {
     const fields = schemaFields(collections.attractions, emptyState, {});
     expect([...new Set(fields.map((field) => field.tab))]).toEqual([
       "Main details",
       "Access & capacity",
+      "Stations",
       "History",
       "Images",
     ]);

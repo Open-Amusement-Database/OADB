@@ -182,6 +182,24 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
       { path: "companiesInvolved.*.orgId", collection: "organizations", multiple: true },
       { path: "rideModel.rideModelId", collection: "rideModels" },
+      { path: "stations.*.imageIds.*", collection: "images", multiple: true },
+      { path: "stations.*.primaryImageId", collection: "images" },
+      { path: "stations.*.sources.*.imageId", collection: "images" },
+      {
+        path: "stations.*.history.*.contractorOrganizationIds.*",
+        collection: "organizations",
+        multiple: true,
+      },
+      {
+        path: "stations.*.history.*.previousOwnerOrganizationIds.*",
+        collection: "organizations",
+        multiple: true,
+      },
+      {
+        path: "stations.*.history.*.newOwnerOrganizationIds.*",
+        collection: "organizations",
+        multiple: true,
+      },
       {
         path: "trajectory.elements.*.elementId",
         collection: "taxonomy",
@@ -195,6 +213,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
         "Park",
         "Ride model",
         "Courses",
+        "Stations",
         "Environment",
         "Links",
         "Trajectory",
@@ -205,6 +224,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       tabs: [
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity"] },
+        { name: "Stations", fields: ["stations"] },
         { name: "History", fields: ["history"] },
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
       ],

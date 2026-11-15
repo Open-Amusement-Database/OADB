@@ -774,6 +774,29 @@ const zTrajectory = z
     "Trajectory must contain at least one field",
   );
 
+const zAttractionStation = z
+  .object({
+    name: z.string().min(1).max(240),
+    status: zAttractionStatus.optional(),
+    ...zImageReferences,
+    sources: zSources.optional(),
+    history: z
+      .array(
+        z.union([
+          zHistoryEvent,
+          zAttractionLifecycleStatusHistoryEvent,
+          zAttractionStatusChangeHistoryEvent,
+        ]),
+      )
+      .max(200)
+      .optional(),
+  })
+  .strict()
+  .refine(
+    (station) => !station.primaryImageId || station.imageIds?.includes(station.primaryImageId),
+    { message: "Primary image must also be present in imageIds", path: ["primaryImageId"] },
+  );
+
 const zBaseAttraction = z
   .object({
     id: zEntityId,
@@ -787,6 +810,7 @@ const zBaseAttraction = z
     description: z.string().max(5000).optional(),
     wikipedia: zUrl.optional(),
     courses: zAttractionCourses.optional(),
+    stations: z.array(zAttractionStation).max(100).optional(),
     manufacturerIds: z.array(zEntityId).max(10).optional(),
     companiesInvolved: z.array(zCompanyRole).max(30).optional(),
     rideModel: zAttractionRideModel.optional(),
