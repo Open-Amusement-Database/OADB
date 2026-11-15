@@ -63,3 +63,5 @@ Commons park category https://commons.wikimedia.org/wiki/Category:Walygator_Gran
 - `git diff --check`: passed.
 - Reviewed the complete new JSON with `git diff --no-index /dev/null ...`, confirming identity, immutable references, supported date precision, source attribution and absence of catalog specifications copied into the installation.
 - Notes contain only actionable outstanding work; seating uncertainty is already fully documented in the record.
+
+Coordinator image follow-up: inspected the Commons File:Balloons_USA.jpg page and actual image; clear USA-themed balloons establish subject fit. Imported the verified original with the repository CLI, linked image 7c511d22-9aec-49dd-9d21-dfc9327e860a and preserved Brice57w / CC BY-SA 4.0 attribution, photographed 2022-05-01. Asset: public/uploads/7c511d22-9aec-49dd-9d21-dfc9327e860a.jpg. Resolved the prior access/import backlog.
