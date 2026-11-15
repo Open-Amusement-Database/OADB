@@ -1,0 +1,5 @@
+# Balloon Race — Knoebels: unresolved research
+
+- Exact variant and total capacity: Zamperla Balloon Race family is established by the January 2018 Amusement Today report (https://amusementtoday.com/backissues/AT-JANUARY-2018-LowFinal.pdf#page=16). Coasterpedia discovery lead https://coasterpedia.net/wiki/Balloon_Race_(Knoebels) reports 32 per cycle, but no independent installation-specific vehicle count was established. Next step: locate a park specification, registration, or countable overall photograph before assigning Balloon Race 8 or total capacity.
+- Rider height restrictions: https://knoebels.com/rides/ displays 42 inches; https://knoebels.com/ride/balloon-race/ renders 0 inches to ride alone. Neither value applied. Next step: verify a current park rider guide or posted sign that distinguishes accompanied and solo restrictions.
+- Commons image: no Knoebels Balloon Race image located through exact-name Commons search, https://commons.wikimedia.org/wiki/Category:Knoebels and https://commons.wikimedia.org/wiki/Category:Balloon_Race_(ride). Next step: revisit when a correctly identified, eligible image is uploaded; do not substitute another installation.
