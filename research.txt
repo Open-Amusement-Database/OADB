@@ -1,35 +1,54 @@
 OADB weekly research handoff
 Updated: 2026-11-15
 
-Starting point
-This is the initial handoff; no scheduled research run has been completed.
-Read AGENTS.md and .agents/skills/oadb-research/SKILL.md before researching,
-then load the skill references relevant to the selected park and its inventory.
-The scheduled task's saved instructions define its cadence and usage budget.
+Current stop
+Adventure City (src/content/parks/adventure-city-q44043.json, Q44043).
+First bounded batch added draft records for Rescue Ride, Balloon Race,
+Barnstormer Planes, Freeway Coaster, and Rewind Racers; enriched the park's
+official website and postal address. Official attraction inventory:
+https://www.adventurecity.com/attractions/
+Official address: https://www.adventurecity.com/contact-us/
+Individual attraction source URLs are stored in each new record.
 
-Suggested first target
-Adventure City: src/content/parks/adventure-city-q44043.json (Q44043).
-At initialization this is a sparse draft with identity, operating status, and
-city/country only. Those existing factual values still require verification.
-Resolve its official website and identity, then follow the park research
-checklist and reconcile its attraction inventory against sourced evidence.
-Inspect current records and open research PRs first; choose another poorly
-covered park if this target has since been researched or is already underway.
+Next actions
+- Reconcile remaining Adventure City attractions against the official list:
+  Crank 'n' Roll, Express Train, Crazy Bus, Carousel, Drop Zone,
+  Giggle Wheel, Petting Farm, Mount Adventurous, Thomas the Tank Engine
+  Creative Play, Arcade, Stage 39, and Fog Factory.
+- Research park operation/ownership, opening history, OSM administrative
+  hierarchy and coordinates, timezone, and eligible Commons images.
+- Verify ride manufacturer/model classifications with eligible evidence.
+- Search Wikimedia Commons for suitable images of Adventure City itself and
+  the five rides added in PR #1: Rescue Ride, Balloon Race, Barnstormer
+  Planes, Freeway Coaster, and Rewind Racers. Use current/former names,
+  inspect each File: page and the image for subject fit, and apply the
+  OADB skill's license, attribution, format and checksum requirements.
+  Download/import eligible originals using the approved importer (or
+  verified equivalent), reuse existing image records, and link returned
+  image IDs to the park or rides. No image is preferable to an
+  unverified/misidentified image. Keep exact Commons file-page URLs for
+  suitable but unapplied candidates and document blockers.
+  Commons imports (2026-11-15): the CC BY 2.0 support added to main
+  is now included on this branch. Imported and linked:
+  - Adventure City entrance, primary park image:
+    https://commons.wikimedia.org/wiki/File:Adventure_City_-_52207187992.jpg
+    image ID 28571550-1f5f-4ee6-bcc1-c89da369cf5c
+  - Rewind Racers, primary attraction image:
+    https://commons.wikimedia.org/wiki/File:Adventure_City_-_52208477799.jpg
+    image ID 1d4e5a3b-7adb-4e54-9d61-ab68d696e009
+  OADB Research Tools verified creator, license, byte size and SHA-1.
+  Continue image searches for Rescue Ride, Balloon Race, Barnstormer
+  Planes and Freeway Coaster; do not use unrelated lookalike images.
+- Validate the draft records with pnpm check before marking the PR ready.
+- Keep Toverland out of scope until its separate uncommitted work is reconciled;
+  recent committed research also covers Efteling, Phantasialand and Disneyland Paris.
+- Inspect latest main and open research PRs before the next batch.
 
-Coordination
-Toverland research was in progress in an uncommitted local checkout when this
-file was initialized. Choose another park until that work is reconciled with
-the repository. Recent committed work also covers Efteling, Phantasialand, and
-Disneyland Paris; inspect their coverage before repeating those investigations.
-
-Next handoff
-Update this file with the entity and step where the run stopped, unresolved
-questions, useful source URLs, blockers, and concrete next actions. Remove
-resolved items; keep applied evidence in the content records. Include the
-latest run's starting/final quota readings and reset window, validation result,
-and branch or PR reference. Report unavailable measurements explicitly.
-
-Latest run
-Research: not started.
-Quota: not measured for a scheduled run.
-Validation: not run for this handoff-only change.
+Latest run (2026-11-15)
+Mode: bounded fallback, because subscription quota bucket, usage percentage
+and reset time were unavailable. Observed quota change: unknown.
+Scope: one park, five new draft attraction records; no schema changes.
+Validation: pnpm check NOT RUN — GitHub connector has no command execution.
+Images: two CC BY 2.0 originals imported and linked using the OADB Research Tools Site; other attraction images remain.
+Branch: codex/adventure-city-research-2026-11-15
+PR: https://github.com/frederikcreemers/oadb/pull/1 (draft; pending validation).
