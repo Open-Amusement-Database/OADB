@@ -63,3 +63,7 @@ Re-read the target namespace, shared dependencies and status immediately before 
 `pnpm check` passed after the content write: Astro 115 files, 0 errors, 0 warnings, 0 hints; data validation passed, 6643 entries across 15 collections. There was a separate empty-contributors glob notice. An earlier unprivileged run failed on generated-cache permissions because the requested worktree is outside the chat writable root; rerunning with approved worktree access succeeded.
 
 The supported subset is applied. Three explicit follow-ups remain: original image import rate limit, independent confirmation of 12 balloons / 48 total, and corroboration of May 14 opening precision. No missing shared dependency blocks the record: `zamperla`, `zamperla-balloon-race`, and optional future `zamperla-balloon-race-12` already exist. Coordinator owns staging, commits and cleanup.
+
+## Coordinated Commons retry
+
+2026-11-15: imported verified original from https://commons.wikimedia.org/wiki/File:Big_Easy_Balloons_Great_America.jpg after cooldown. 2022 view of Big Easy Balloons, visually verified by the installation researcher. Image ID `abbda23a-0f4c-408e-8d63-8bd99caab001`, record `src/content/images/abbda23a-0f4c-408e-8d63-8bd99caab001.json`, asset `public/uploads/abbda23a-0f4c-408e-8d63-8bd99caab001.jpg`; linked to the attraction. Importer reverified creator, supported license and SHA-1. Earlier rate-limit limitation is resolved.
