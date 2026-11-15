@@ -1,0 +1,5 @@
+# Whales — unresolved research
+
+- **Manufacturer/model:** Eyerly Bulgy the Whale is the candidate in https://en.wikipedia.org/wiki/Bulgy_the_Whale and https://en.wikipedia.org/wiki/DelGrosso%27s_Park. The installation citation leads to https://www.mydelgrossopark.com/amusement-park-rides/whales/, which confirms eight single-seat cars and a hilly track but no manufacturer. Obtain a park inspection record or manufacturer plate before assigning the shared Eyerly model; matching a general description is insufficient.
+- **Dates/history and additional specifications:** Opening date, relocations, modifications, dimensions, speed and cycle time remain unverified. Official ride page and https://www.mydelgrossopark.com/our-history/ do not supply these. Check historical brochures or Pennsylvania inspection records; do not treat article coverage dates as opening dates.
+- **Commons image:** No suitable File URL located by targeted searches. Category fetches failed and Commons search API returned HTTP 403. Coordinator owns import; retry Commons search when accessible, then inspect subject and license. No image downloaded or imported.
