@@ -34,13 +34,17 @@ export async function getStaticPaths() {
 }
 
 const { attraction, park } = Astro.props;
-const [taxonomyLabelMap, images, licenses, rideModels, organizations] = await Promise.all([
+const [taxonomyLabelMap, images, licenses, rideModels, organizations, parkRegions] = await Promise.all([
   getTaxonomyLabelMap(),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
   getPublishedCollection("rideModels"),
   getPublishedCollection("organizations"),
+  getPublishedCollection("parkRegions"),
 ]);
+const parkRegion = parkRegions.find(
+  ({ data }) => data.id === attraction.data.enclosingParkRegionId && data.parkId === park.data.id,
+);
 const imageById = new Map(images.map((image) => [image.data.id, image]));
 const contributors = images.some((image) => image.data.contributorId)
   ? await getCollection("contributors")
@@ -90,6 +94,14 @@ const operationLabel = getOperationLabel(attraction.data.history, attraction.dat
     <p class="mt-2">
       Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
     </p>
+    {parkRegion && (
+      <p class="mt-2">
+        Park region:{" "}
+        <a href={`/parks/${park.data.slug}/rides?region=${encodeURIComponent(parkRegion.data.id)}`}>
+          {parkRegion.data.name}
+        </a>
+      </p>
+    )}
     <p class="mt-2">
       Ride model:{" "}
       {knownRideModel ? (
