@@ -12,15 +12,77 @@
     {
       "name": "Phantasialand — Der lustige Papagei",
       "url": "https://www.phantasialand.de/de/themenpark/einzigartige-attraktionen/der-lustige-papagei/",
-      "description": "Official experience page checked 2026-11-15; supports identity, visitor experience and area. Day-specific availability can vary."
+      "description": "Official page checked 2026-11-15; confirms current offering in Fantasy, parrot theme, forward/backward motion, 90 cm unaccompanied threshold and four people (at most two adults) per row. Day-specific availability can vary."
     },
     {
       "name": "Phantasialand — current height restrictions",
       "url": "https://www.phantasialand.de/de/themenpark/attraktionen/uebersicht-winter/",
       "description": "Official height table, checked 2026-11-15. Stored values cover heights only; additional age, health and supervision requirements remain in the linked park rules."
+    },
+    {
+      "name": "ParcPlaza — Phantasialand dévoile ses nouveautés 2010",
+      "url": "https://www.parcplaza.net/2010/03/phantasialand-devoile-ses-nouveautes.html",
+      "description": "Contemporary announcement published 2010-03-20 explicitly names Zamperla Crazy Bus; supports manufacturer/model, not opening date."
+    },
+    {
+      "name": "RideOnBlog — Phantasialand Saisonstart 2010",
+      "url": "https://www.rideonblog.com/vor-ort/phantasialand/2010/01-april",
+      "description": "First-hand report explicitly dated 2010-04-01 describes Papagei as immediately available, distinguishing the still-future Würmling Express. Supports opening on the season-opening day."
+    },
+    {
+      "name": "Phantasialand press release — season 2010 (Freizeitpark-Welt)",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/phantasialand/news/phantasialand-startet-die-saison-2010-n1937",
+      "description": "Park press release reproduced 2010-04-01 corroborates 2010 opening context."
+    },
+    {
+      "name": "Freizeitpark-Welt — Der lustige Papagei",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/phantasialand/attraktionen/der-lustige-papagei-r899",
+      "description": "Installation article confirms Zamperla Crazy Bus and 2010; reports 7 m ride height, 24 riders per gondola and 480/hour. Hourly capacity treated as estimated, not measured throughput."
+    },
+    {
+      "name": "Christian Solar — Der lustige Papagei",
+      "url": "https://www.solars.de/cgi-bin/p.pl/parks/freizeitparks/phantasialand/der_lustige_papagei.html",
+      "description": "German enthusiast account corroborates Zamperla, 2010, 7 m and covered parrot-shaped gondola. Text licensed CC BY-SA 4.0."
+    },
+    {
+      "name": "Zamperla — Crazy Bus",
+      "url": "https://www.zamperla.com/product/crazy-bus",
+      "description": "Manufacturer confirms family, bidirectional rotation and themed bodies. Current catalog dimensions, duration and restrictions are not assumed to describe this installation."
+    },
+    {
+      "name": "Dutch Wikipedia — Der lustige Papagei",
+      "url": "https://nl.wikipedia.org/wiki/Der_lustige_Papagei",
+      "description": "Park-scoped identity; reports 24 riders per cycle and approximately 480/hour, citing Freizeitpark-Welt, so not independent technical evidence."
     }
   ],
   "heightRestrictionCm": {
     "minUnaccompanied": 90
-  }
+  },
+  "description": "A parrot-themed Zamperla Crazy Bus in the Fantasy area. Its covered gondola carries children and accompanying adults up and down in forward and backward rotations.",
+  "wikipedia": "https://nl.wikipedia.org/wiki/Der_lustige_Papagei",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-crazy-bus"
+  },
+  "capacity": {
+    "ridersPerCycle": 24,
+    "ridersPerHour": 480,
+    "ridersPerHourMethod": "estimated",
+    "notes": "Published installation capacity; actual throughput depends on loading. The park allows four people per row, including at most two adults."
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 7
+    }
+  },
+  "history": [
+    {
+      "kind": "publicOpening",
+      "date": "2010-04-01",
+      "statusAfter": "operating",
+      "description": "Opened for the 2010 season with the expansion of children’s attractions in Fantasy, documented by RideOnBlog’s first-hand opening-day report and the contemporary park press release."
+    }
+  ]
 }
