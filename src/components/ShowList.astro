@@ -1,24 +1,39 @@
 ---
 import type { ShowEntry } from "../lib/data";
+import { groupShows, showDateRange } from "../lib/shows";
 import ShowRuns from "./ShowRuns.astro";
 
-type Props = { shows: ShowEntry[]; parkSlug: string };
-const { shows, parkSlug } = Astro.props;
-const sortedShows = [...shows].sort((a, b) => a.data.name.localeCompare(b.data.name, "en"));
+type Props = { shows: ShowEntry[]; parkSlug: string; timezone?: string };
+const { shows, parkSlug, timezone = "UTC" } = Astro.props;
+const today = new Intl.DateTimeFormat("en-CA", {
+  timeZone: timezone,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+const groups = groupShows(shows, today);
 ---
 
-<ul class="space-y-6">
-  {sortedShows.map(({ data: show }) => (
-    <li>
-      <a class="text-lg font-semibold" href={`/parks/${parkSlug}/shows/${show.slug}`}>{show.name}</a>
-      <p class="meta-text">
-        {show.showFormat === "live" ? "Live performance" : show.showFormat === "automated" ? "Automated show" : show.showFormat === "film" ? "Film presentation" : "Show"}
-        {show.seasonal && " · Seasonal"}
-        {show.status === "planned" && " · Planned"}
-        {show.status === "retired" && " · Retired"}
-      </p>
-      {show.description && <p class="mt-1">{show.description}</p>}
-      {!!show.runs?.length && <div class="mt-3"><ShowRuns runs={show.runs} /></div>}
-    </li>
+<p class="meta-text mb-4">As of <time datetime={today}>{today}</time>. Run periods do not indicate daily showtimes.</p>
+<div class="space-y-8">
+  {groups.map((group) => (
+    <section aria-label={group.title}>
+      <h3 class="mb-3 text-lg font-semibold">{group.title}</h3>
+      <ul class="space-y-6">
+        {group.shows.map(({ data: show }) => (
+          <li>
+            <a class="text-lg font-semibold" href={`/parks/${parkSlug}/shows/${show.slug}`}>{show.name}</a>
+            <p class="mt-1 text-sm text-slate-300">{showDateRange(show)}</p>
+            <p class="meta-text">
+              {show.showFormat === "live" ? "Live performance" : show.showFormat === "automated" ? "Automated show" : show.showFormat === "film" ? "Film presentation" : "Show"}
+              {show.status === "planned" && " · Planned"}
+              {show.status === "retired" && " · Retired"}
+            </p>
+            {show.description && <p class="mt-1">{show.description}</p>}
+            {!!show.runs?.length && <div class="mt-3"><ShowRuns runs={show.runs} /></div>}
+          </li>
+        ))}
+      </ul>
+    </section>
   ))}
-</ul>
+</div>

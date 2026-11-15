@@ -240,7 +240,7 @@ const historyItems = [
 
   {showsForPark.length > 0 && <section aria-labelledby="shows-heading" class="content-section">
     <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows</h2>
-    <ShowList shows={showsForPark} parkSlug={park.data.slug} />
+    <ShowList shows={showsForPark} parkSlug={park.data.slug} timezone={park.data.timezone} />
   </section>}
 
   <section aria-labelledby="history-heading" class="content-section">

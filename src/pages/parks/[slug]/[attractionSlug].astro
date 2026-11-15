@@ -137,7 +137,7 @@ const attractionTypeLabels = {
 
   {isTheater && <section class="content-section" aria-labelledby="shows-heading">
     <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows at this venue</h2>
-    {venueShows.length ? <ShowList shows={venueShows} parkSlug={park.data.slug} /> : <p class="meta-text">No productions recorded yet.</p>}
+    {venueShows.length ? <ShowList shows={venueShows} parkSlug={park.data.slug} timezone={park.data.timezone} /> : <p class="meta-text">No productions recorded yet.</p>}
   </section>}
 
   <section class="content-section" aria-labelledby="history-heading">
