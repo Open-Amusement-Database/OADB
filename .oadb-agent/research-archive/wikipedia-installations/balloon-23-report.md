@@ -48,3 +48,7 @@ The two research paths are ignored by `.gitignore:22` and need explicit inclusio
 ## Checks
 
 Initial write and `pnpm check` were blocked by sandbox EPERM in the assigned worktree; no record was written by that attempt. Retried with authorized worktree write access. `pnpm check` passed: Astro checked 115 files with 0 errors, 0 warnings and 0 hints; data validation passed for 6,655 entries across 15 collections. Existing empty-contributors glob notice is informational. Reviewed the new-record diff, immutable dependency IDs, source support, scope, absence of image claims, and concurrent status; `git diff --check` passed. Research files were reread and backlog contains only the two concrete unresolved tasks. No staging, commits or cleanup performed.
+
+## Coordinated Commons retry
+
+2026-11-15: verified photograph shows the suspended balloon baskets at PortAventura. Imported https://commons.wikimedia.org/wiki/File:PortAventura_Kids_Playground.JPG as image 394ab405-81de-46aa-9c83-c4eeb615a3c3 (Andy C, CC BY 3.0; 2009-05-15). Added src/content/images/394ab405-81de-46aa-9c83-c4eeb615a3c3.json and public/uploads/394ab405-81de-46aa-9c83-c4eeb615a3c3.jpg and linked the ride. Importer verified checksum/license; prior image blocker resolved.
