@@ -1,0 +1,3 @@
+# Top Thrill 2 — unresolved work
+
+- **Commons image import:** Candidate https://commons.wikimedia.org/wiki/File:Top_Thrill_2_2.jpg — Erik Drost, 2024-10-18, CC BY 2.0, Flickr source https://www.flickr.com/photos/edrost88/54103464738/, 5503 × 8256, 6.99 MB. Metadata describes the new vertical spike from the front. Original/visual verification and import are pending with the coordinator: image tool is reported rate-limited, browser unavailable and web image viewing unsuccessful. On recovery inspect the actual image, run the verified importer, and add the resulting image ID if suitable. No asset downloaded or image record created here.
