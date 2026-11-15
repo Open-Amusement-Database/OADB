@@ -5,14 +5,127 @@
   "parkId": "q1414854",
   "name": "Balloon Race",
   "status": "operating",
-  "rideModel": "unknown",
-  "description": "amusement ride in Plopsaland De Panne, Belgium",
+  "rideModel": {
+    "rideModelId": "zamperla-balloon-race-8"
+  },
+  "description": "Balloon Race is an outdoor family ride in the Samson & Marie Kermisplein at Plopsaland Belgium in De Panne. Its eight balloon-shaped baskets hang from a rotating structure that rises and tilts. The Zamperla Balloon Race 8 opened at the park in 2001 and has occupied several positions within the park. Riders below 120 cm must be accompanied.",
   "sources": [
     {
       "name": "Plopsa — Balloon Race",
       "url": "https://www.plopsa.com/nl/plopsaland-belgium/attracties/balloon-race",
-      "description": "Official attraction page."
+      "description": "Current official page, checked 2026-11-15: public name, operating attraction offering, Samson & Marie theme and Kermisplein location; riders under 120 cm require accompaniment. Lifecycle status does not imply continuous daily operation."
+    },
+    {
+      "name": "PlopsaFansite — Balloon Race",
+      "url": "https://plopsafansite.be/DePanne/Attracties/034/",
+      "description": "Local enthusiast ride history: Zamperla manufacturer; eight balloons; four people per basket; opening in 2001 initially on Dorpsplein, move to Kermisplein in 2002, move near the former Groot Theater entrance in 2008, and return described as 2010."
+    },
+    {
+      "name": "Freizeitpark-Welt — Balloon Race at Plopsaland Belgium",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/plopsaland/attraktionen/balloon-race-r808",
+      "description": "Independent visited-park editorial account identifies Zamperla and the smaller eight-gondola Balloon Race. Its two-people-per-gondola entry conflicts with PlopsaFansite’s four; no installation seating total is asserted."
+    },
+    {
+      "name": "Zamperla — Field Reference Manual No. 4 (1993), Balloon Race 8",
+      "url": "https://s3.amazonaws.com/appforest_uf/f1533049088775x903259628219530000/Field%20Reference%20Manual%20%234%201993.pdf#page=4",
+      "description": "Manufacturer sheet dated June 1991, PDF page 4 visually inspected: eight suspended baskets on a lifting and tilting rotating structure. Supports the Balloon Race 8 variant with the two installation-specific eight-balloon accounts and the Commons photograph. Catalog performance and capacity are not substituted for operating specifications."
+    },
+    {
+      "name": "PlopsaFansite — First years of Plopsaland",
+      "url": "https://plopsafansite.be/DePanne/Dossiers/Geschiedenis/1/",
+      "description": "Retrospective describes Balloon Race as a 2001 addition, initially on Dorpsplein. The 31 March season-opening date is not treated as a confirmed ride-opening day."
+    },
+    {
+      "name": "PlopsaFansite — De Draaimolen",
+      "url": "https://plopsafansite.be/DePanne/Attracties/070/",
+      "description": "Related attraction history places the small carousel on Balloon Race’s former site through 2010, closing 9 January 2011; says Balloon Race returned after the 2010 season. Supports 2011 as a competing date for the return relocation."
+    },
+    {
+      "name": "Plopsaland environmental impact report — Non-technical summary (August 2016)",
+      "url": "https://www.milieuinfo.be/dms/d/d/workspace/SpacesStore/774fb833-d8bb-4031-98e2-9f22308c6cee/Niet%20technische%20samenvatting.pdf",
+      "description": "Table on printed page 16, PA30, describes outdoor powered gondolas rotating and moving up and down without rider control. Its Bouwjaar entry is 1986, which is not the 2001 park-opening year. Whether this describes an older machine or a table error is unverified; no pre-Plopsaland provenance is inferred."
+    },
+    {
+      "name": "Italian Wikipedia — Plopsaland Belgium",
+      "url": "https://it.wikipedia.org/wiki/Plopsaland_Belgium",
+      "description": "Translation cross-check lists Zamperla Balloon Race but gives 2000, without a ride-specific citation. The more detailed Dutch local history supports 2001, also listed by Dutch, English and French Wikipedia. The isolated 2000 claim is retained here without overriding that evidence."
+    },
+    {
+      "name": "Wikimedia Commons — Balloon Race Plopsaland",
+      "url": "https://commons.wikimedia.org/wiki/File:Balloon_Race_Plopsaland.jpg",
+      "description": "Eliedion photograph dated 2015-12-30. Metadata and thumbnail inspected: suspended balloon baskets and central lifting/tilting assembly corroborate the Balloon Race design, distinct from rider-spun Samba Balloon. Original download was HTTP 429; no image imported."
     }
   ],
-  "draft": false
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120
+  },
+  "capacity": {
+    "trainsOrVehicles": 8,
+    "notes": "PlopsaFansite reports four passengers per basket; Freizeitpark-Welt lists two. Eight baskets are corroborated by both. Installation seating capacity and hourly throughput are not asserted pending operator confirmation."
+  },
+  "history": [
+    {
+      "date": "2001",
+      "kind": "publicOpening",
+      "description": "Opened at Plopsaland, initially on Dorpsplein, according to PlopsaFansite’s ride history and retrospective."
+    },
+    {
+      "date": "2002",
+      "kind": "relocation",
+      "previousAddress": {
+        "full": "Dorpsplein, Plopsaland, De Panne",
+        "countryCode": "BE"
+      },
+      "newAddress": {
+        "full": "Kermisplein, Plopsaland, De Panne",
+        "countryCode": "BE"
+      },
+      "description": "Moved within the park to Kermisplein after Stuntpiloot moved away, according to PlopsaFansite."
+    },
+    {
+      "date": "2008",
+      "kind": "relocation",
+      "newAddress": {
+        "full": "Former Groot Theater entrance, Plopsaland, De Panne",
+        "countryCode": "BE"
+      },
+      "description": "Moved within the park near the then entrance of the Groot Theater during the carousel rearrangement, according to PlopsaFansite."
+    },
+    {
+      "kind": "relocation",
+      "dateCandidates": [
+        {
+          "date": "2010",
+          "sources": [
+            {
+              "name": "PlopsaFansite — Balloon Race",
+              "url": "https://plopsafansite.be/DePanne/Attracties/034/",
+              "description": "Dates the return during the rearrangement of Kermisplein to 2010."
+            }
+          ]
+        },
+        {
+          "date": "2011",
+          "sources": [
+            {
+              "name": "PlopsaFansite — De Draaimolen",
+              "url": "https://plopsafansite.be/DePanne/Attracties/070/",
+              "description": "Says Balloon Race returned after the 2010 season, when the occupying carousel closed on 9 January 2011."
+            }
+          ]
+        }
+      ],
+      "newAddress": {
+        "full": "Kermisplein, Plopsaland, De Panne",
+        "countryCode": "BE"
+      },
+      "description": "Returned to its former Kermisplein position. The same local publication gives conflicting timing: 2010 on the ride page, after the 2010 season on the displaced carousel’s page."
+    }
+  ]
 }
