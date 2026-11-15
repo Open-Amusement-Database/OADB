@@ -1,0 +1,35 @@
+OADB weekly research handoff
+Updated: 2026-11-15
+
+Starting point
+This is the initial handoff; no scheduled research run has been completed.
+Read AGENTS.md and .agents/skills/oadb-research/SKILL.md before researching,
+then load the skill references relevant to the selected park and its inventory.
+The scheduled task's saved instructions define its cadence and usage budget.
+
+Suggested first target
+Adventure City: src/content/parks/adventure-city-q44043.json (Q44043).
+At initialization this is a sparse draft with identity, operating status, and
+city/country only. Those existing factual values still require verification.
+Resolve its official website and identity, then follow the park research
+checklist and reconcile its attraction inventory against sourced evidence.
+Inspect current records and open research PRs first; choose another poorly
+covered park if this target has since been researched or is already underway.
+
+Coordination
+Toverland research was in progress in an uncommitted local checkout when this
+file was initialized. Choose another park until that work is reconciled with
+the repository. Recent committed work also covers Efteling, Phantasialand, and
+Disneyland Paris; inspect their coverage before repeating those investigations.
+
+Next handoff
+Update this file with the entity and step where the run stopped, unresolved
+questions, useful source URLs, blockers, and concrete next actions. Remove
+resolved items; keep applied evidence in the content records. Include the
+latest run's starting/final quota readings and reset window, validation result,
+and branch or PR reference. Report unavailable measurements explicitly.
+
+Latest run
+Research: not started.
+Quota: not measured for a scheduled run.
+Validation: not run for this handoff-only change.
