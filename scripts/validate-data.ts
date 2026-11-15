@@ -102,7 +102,8 @@ async function run() {
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
   const issues = [
-    // Registry checks include station references and images cited by candidate dates.
+    // Shared Studio/CLI checks include show venues (type and park), run sources,
+    // station references and images cited by candidate dates.
     ...validateRepository(entries, repositoryPaths),
     ...validateRideModelHierarchy(entries),
     ...validateAttractionRideModels(entries),

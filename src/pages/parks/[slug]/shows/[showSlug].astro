@@ -1,0 +1,75 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import EntityHero from "../../../../components/EntityHero.astro";
+import HistoryTimeline from "../../../../components/HistoryTimeline.astro";
+import ShowRuns from "../../../../components/ShowRuns.astro";
+import SourceList from "../../../../components/SourceList.astro";
+import { getPublishedCollection, imagePathToPublicUrl } from "../../../../lib/data";
+import { imageAttribution } from "../../../../lib/image-attribution";
+
+export async function getStaticPaths() {
+  const [parks, shows] = await Promise.all([
+    getPublishedCollection("parks"),
+    getPublishedCollection("shows"),
+  ]);
+  const parkById = new Map(parks.map((park) => [park.data.id, park]));
+  return shows.flatMap((show) => {
+    const park = parkById.get(show.data.parkId);
+    return park ? [{
+      params: { slug: park.data.slug, showSlug: show.data.slug },
+      props: { park, show },
+    }] : [];
+  });
+}
+
+const { park, show } = Astro.props;
+const [attractions, images, licenses, organizations] = await Promise.all([
+  getPublishedCollection("attractions"),
+  getPublishedCollection("images"),
+  getPublishedCollection("licenses"),
+  getPublishedCollection("organizations"),
+]);
+const venue = attractions.find((entry) => entry.data.id === show.data.venueId);
+const primaryImageId = show.data.primaryImageId ?? show.data.imageIds?.[0];
+const primaryImage = images.find((entry) => entry.data.id === primaryImageId);
+const license = licenses.find((entry) => entry.data.id === primaryImage?.data.licenseId);
+const contributors = primaryImage?.data.contributorId ? await getCollection("contributors") : [];
+const contributorById = new Map(contributors.map((entry) => [entry.data.id, entry.data]));
+const organizationNames = new Map(organizations.map((entry) => [entry.data.id, entry.data.name]));
+const format = show.data.showFormat === "live" ? "Live performance"
+  : show.data.showFormat === "automated" ? "Automated show"
+  : show.data.showFormat === "film" ? "Film presentation" : "Show";
+---
+
+<BaseLayout title={show.data.name} flush>
+  <EntityHero
+    title={show.data.name}
+    location={park.data.name}
+    operationLabel={show.data.status === "retired" ? "Retired production" : show.data.status === "planned" ? "Planned production" : show.data.seasonal ? "Seasonal production" : "Show"}
+    imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
+    attribution={primaryImage ? {
+      ...imageAttribution(primaryImage.data, contributorById),
+      licenseName: license?.data.name,
+      licenseUrl: license?.data.canonicalUrl,
+    } : undefined}
+  />
+  <section class="content-section" aria-label="Show details">
+    <p>Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a></p>
+    {venue && <p class="mt-2">Venue: <a href={`/parks/${park.data.slug}/${venue.data.slug}`}>{venue.data.name}</a></p>}
+    <p class="meta-text mt-2">{format}{show.data.seasonal && " · Seasonal"}</p>
+    {show.data.description && <p class="mt-3">{show.data.description}</p>}
+  </section>
+  <section class="content-section" aria-labelledby="runs-heading">
+    <h2 id="runs-heading" class="mb-4 text-xl font-semibold">Performance runs</h2>
+    {show.data.runs?.length ? <ShowRuns runs={show.data.runs} /> : <p class="meta-text">No performance runs recorded yet.</p>}
+  </section>
+  {!!show.data.history.length && <section class="content-section" aria-labelledby="history-heading">
+    <h2 id="history-heading" class="mb-4 text-xl font-semibold">Production history</h2>
+    <HistoryTimeline items={show.data.history.map((event) => ({ event }))} organizationNames={organizationNames} />
+  </section>}
+  {!!show.data.sources.length && <section class="content-section" aria-labelledby="sources-heading">
+    <h2 id="sources-heading" class="mb-4 text-xl font-semibold">Sources</h2>
+    <SourceList sources={show.data.sources} />
+  </section>}
+</BaseLayout>

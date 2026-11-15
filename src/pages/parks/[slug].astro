@@ -7,6 +7,7 @@ import FontAwesomeIcon from "../../components/FontAwesomeIcon.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import ParkMap from "../../components/ParkMap.astro";
 import RideCard from "../../components/RideCard.astro";
+import ShowList from "../../components/ShowList.astro";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
   faBluesky,
@@ -37,14 +38,16 @@ export async function getStaticPaths() {
 
 const { park } = Astro.props;
 
-const [organizations, attractions, images, licenses] = await Promise.all([
+const [organizations, attractions, images, licenses, shows] = await Promise.all([
   getPublishedCollection("organizations"),
   getPublishedCollection("attractions"),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
+  getPublishedCollection("shows"),
 ]);
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
+const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
 const sortedAttractionsForPark = attractionsForPark.sort((left, right) =>
   sortAttractionsByName(left.data, right.data),
 );
@@ -234,6 +237,11 @@ const historyItems = [
       {park.data.name}, {addressLines.join(", ")}
     </address>
   </section>
+
+  {showsForPark.length > 0 && <section aria-labelledby="shows-heading" class="content-section">
+    <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows</h2>
+    <ShowList shows={showsForPark} parkSlug={park.data.slug} />
+  </section>}
 
   <section aria-labelledby="history-heading" class="content-section">
     <h2 id="history-heading" class="mb-4 text-xl font-semibold">History</h2>

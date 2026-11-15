@@ -10,6 +10,7 @@ export type ShopEntry = CollectionEntry<"shops">;
 export type ParkEntry = CollectionEntry<"parks">;
 export type RideModelEntry = CollectionEntry<"rideModels">;
 export type AttractionEntry = CollectionEntry<"attractions">;
+export type ShowEntry = CollectionEntry<"shows">;
 export type TaxonomyEntry = CollectionEntry<"taxonomy">;
 
 export function filterPublishedEntries<T extends { data: object }>(entries: T[]) {

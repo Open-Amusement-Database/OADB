@@ -11,6 +11,7 @@ import {
   rideModelsSchema,
   restaurantsSchema,
   shopsSchema,
+  showsSchema,
   taxonomySchema,
 } from "../../content/schemas";
 
@@ -26,6 +27,7 @@ export const collectionNames = [
   "parks",
   "rideModels",
   "attractions",
+  "shows",
   "taxonomy",
 ] as const;
 
@@ -238,6 +240,26 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity"] },
         { name: "Stations", fields: ["stations"] },
+        { name: "History", fields: ["history"] },
+        { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
+      ],
+    },
+  }),
+  shows: define("shows", "Shows", "Show", showsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id", "parkId", "showFormat"],
+    relationships: [
+      { path: "parkId", collection: "parks" },
+      { path: "venueId", collection: "attractions" },
+      { path: "runs.*.sources.*.imageId", collection: "images" },
+      ...commonPlaceRelationships(),
+    ],
+    presentation: {
+      sections: ["Identity", "Park", "Venue", "Runs", "Images", "History"],
+      tabs: [
+        { name: "Main details" },
+        { name: "Runs", fields: ["runs"] },
         { name: "History", fields: ["history"] },
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
       ],

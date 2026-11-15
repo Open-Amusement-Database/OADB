@@ -111,6 +111,18 @@ function fieldTooltip(path: string) {
   if (path.endsWith("history.*.dateCandidates"))
     return "For a disputed date, leave Date empty and add at least two distinct dates with their sources.";
   switch (pathPattern(path)) {
+    case "attractionType":
+      return "Classify the main visitor experience. Interactivity does not change an exhibit into an activity. Leave unknown types empty.";
+    case "showFormat":
+      return "Live: performers are essential. Automated: programmed physical figures, fountains or lights. Film: a screened presentation, including effects.";
+    case "venueId":
+      return "Optional theater or movie theater in this park. The venue's show list is derived from this reference.";
+    case "seasonal":
+      return "A seasonal production may return for several runs; this does not promise an annual return.";
+    case "runs":
+      return "Record sourced engagements, not daily showtimes. Dates may be partial or unknown; a season label is enough. Keep run dates here rather than duplicating them in history.";
+    case "runs.*.status":
+      return "Announced dates are plans. Confirmed dates document an observed run. Passing an announced date does not confirm that the show took place.";
     case "contributorId":
       return "Use this contributor's current name and URL for credit, instead of attribution text.";
     case "attribution":
@@ -137,6 +149,12 @@ function relationOptions(state: StudioState, relation: RelationshipDefinition, d
   const persisted = state.entries
     .filter((entry) => entry.collection === relation.collection)
     .filter((entry) => !relation.taxonomyKind || entry.data.kind === relation.taxonomyKind)
+    .filter((entry) =>
+      relation.path !== "venueId" || relation.collection !== "attractions"
+        ? true
+        : ["theater", "movieTheater"].includes(String(entry.data.attractionType)) &&
+          entry.data.parkId === data?.parkId,
+    )
     .map((entry) => ({
       value: String(entry.data.id),
       label: entryTitle(collections[entry.collection], entry.data),
@@ -619,7 +637,10 @@ function fieldsForShape(
     const relation =
       relationFor(definition, semanticPath) ??
       (typeName(schema) === "ZodArray" ? relationFor(definition, `${semanticPath}.*`) : undefined);
-    const tooltip = fieldTooltip(semanticPath);
+    const tooltip =
+      definition.name === "shows" && semanticPath === "status"
+        ? "Production lifecycle: active means part of the repertoire, including between seasonal runs. It does not mean performing today."
+        : fieldTooltip(semanticPath);
     const common = {
       name: path,
       displayName: label(path),
@@ -634,6 +655,7 @@ function fieldsForShape(
       ];
     if (relation) {
       const isImageRelation = relation.collection === "images";
+      const isShowVenue = definition.name === "shows" && semanticPath === "venueId";
       const displayName =
         semanticPath === "imageIds"
           ? "Attached images"
@@ -646,14 +668,19 @@ function fieldsForShape(
           displayName,
           kind: "select",
           multiple: typeName(schema) === "ZodArray",
-          options: isImageRelation
-            ? ({ data }) => relationOptions(state, relation, data)
-            : relationOptions(state, relation),
-          ...(isImageRelation ? { reloadOnChangeOf: ["__newImages"] } : {}),
+          options:
+            isImageRelation || isShowVenue
+              ? ({ data }) => relationOptions(state, relation, data)
+              : relationOptions(state, relation),
+          ...(isImageRelation
+            ? { reloadOnChangeOf: ["__newImages"] }
+            : isShowVenue
+              ? { reloadOnChangeOf: ["parkId"] }
+              : {}),
           placeholder: `Search ${collections[relation.collection].label.toLowerCase()}…`,
         },
       ];
-      if (!semanticPath.includes("*") && relation.collection !== "images")
+      if (!semanticPath.includes("*") && relation.collection !== "images" && !isShowVenue)
         fields.push(relatedCreationField(state, relation, path));
       return fields;
     }
@@ -722,6 +749,7 @@ function fieldsForShape(
               renderEntry: (entry) =>
                 String(
                   entry.name ??
+                    entry.label ??
                     entry.date ??
                     (Array.isArray(entry.dateCandidates)
                       ? `${entry.dateCandidates.map((candidate) => candidate.date).join(" or ")} (disputed)`

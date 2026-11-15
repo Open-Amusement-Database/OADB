@@ -1,0 +1,22 @@
+---
+import type { Source } from "../content/schemas";
+import { getPublishedCollection, imagePathToPublicUrl } from "../lib/data";
+
+type Props = { sources: Source[] };
+const { sources } = Astro.props;
+const images = sources.some((source) => source.imageId)
+  ? await getPublishedCollection("images")
+  : [];
+const imageById = new Map(images.map((image) => [image.data.id, image.data]));
+---
+
+<ul class="space-y-2 text-sm text-slate-300">
+  {sources.map((source) => {
+    const image = source.imageId ? imageById.get(source.imageId) : undefined;
+    const href = source.url ?? (image ? imagePathToPublicUrl(image.path) : undefined);
+    return <li>
+      {href ? <a href={href}>{source.name}</a> : source.name}
+      {source.description && <span> — {source.description}</span>}
+    </li>;
+  })}
+</ul>

@@ -1,0 +1,28 @@
+---
+import type { ShowRun } from "../content/schemas";
+import SourceList from "./SourceList.astro";
+
+type Props = { runs: ShowRun[] };
+const { runs } = Astro.props;
+const sortedRuns = [...runs].sort((a, b) =>
+  (b.startDate ?? b.endDate ?? "").localeCompare(a.startDate ?? a.endDate ?? ""),
+);
+---
+
+<ul class="space-y-4">
+  {sortedRuns.map((run) => (
+    <li>
+      <p class="font-medium">{run.label}</p>
+      <p class="meta-text">
+        {run.startDate ? <time datetime={run.startDate}>{run.startDate}</time> : "Start date unknown"}
+        {" — "}
+        {run.endDate ? <time datetime={run.endDate}>{run.endDate}</time> : "End date unknown"}
+        {" · "}{run.status === "announced" ? "Announced dates; occurrence not verified" : "Confirmed run"}
+      </p>
+      <details class="mt-1">
+        <summary class="cursor-pointer text-sm">Sources</summary>
+        <div class="mt-2"><SourceList sources={run.sources} /></div>
+      </details>
+    </li>
+  ))}
+</ul>
