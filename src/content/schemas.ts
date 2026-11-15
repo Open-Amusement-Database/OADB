@@ -537,9 +537,31 @@ const zDistrict = z
   })
   .strict();
 
+const zParkRegion = z
+  .object({
+    id: zEntityId,
+    slug: zEntitySlug,
+    draft: zDraftFlag,
+    wikidataId: zWikidataId.optional(),
+    name: z.string().min(1),
+    parkId: zEntityId,
+    enclosingParkRegionId: zEntityId.optional(),
+    description: z.string().max(5000).optional(),
+    website: zUrl.optional(),
+    sources: zSources,
+    history: zHistory,
+    ...zImageReferences,
+  })
+  .strict()
+  .refine((region) => region.enclosingParkRegionId !== region.id, {
+    message: "A park region cannot enclose itself",
+    path: ["enclosingParkRegionId"],
+  });
+
 const zRestaurantOrShopParent = {
   parkId: zEntityId.optional(),
   districtId: zEntityId.optional(),
+  enclosingParkRegionId: zEntityId.optional(),
 };
 
 const hasExactlyOneParent = (entity: { parkId?: string; districtId?: string }) =>
@@ -804,6 +826,7 @@ const zBaseAttraction = z
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     parkId: zEntityId,
+    enclosingParkRegionId: zEntityId.optional(),
     name: z.string().min(1),
     status: zAttractionStatus,
     environment: zAttractionEnvironment.optional(),
@@ -842,6 +865,7 @@ export const districtsSchema = zDistrict;
 export const restaurantsSchema = zRestaurant;
 export const shopsSchema = zShop;
 export const parksSchema = zPark;
+export const parkRegionsSchema = zParkRegion;
 export const rideModelsSchema = zRideModel;
 export const attractionsSchema = zAttraction;
 export const taxonomySchema = zTaxonomyEntry;
@@ -863,6 +887,7 @@ export type District = z.infer<typeof districtsSchema>;
 export type Restaurant = z.infer<typeof restaurantsSchema>;
 export type Shop = z.infer<typeof shopsSchema>;
 export type Park = z.infer<typeof parksSchema>;
+export type ParkRegion = z.infer<typeof parkRegionsSchema>;
 export type RideModel = z.infer<typeof rideModelsSchema>;
 export type Attraction = z.infer<typeof attractionsSchema>;
 export type TaxonomyEntry = z.infer<typeof taxonomySchema>;

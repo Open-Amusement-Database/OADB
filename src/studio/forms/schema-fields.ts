@@ -98,6 +98,7 @@ function typeName(schema: AnySchema) {
   return unwrap(schema).schema._def.typeName as string;
 }
 function label(name: string) {
+  if (name === "enclosingParkRegionId") return "Enclosing area";
   return name
     .split(".")
     .at(-1)!
@@ -113,6 +114,8 @@ function fieldTooltip(path: string) {
       return "Use this contributor's current name and URL for credit, instead of attribution text.";
     case "attribution":
       return "Required when no contributor is selected. Preserve the creator's credit for imported images.";
+    case "enclosingParkRegionId":
+      return "Optionally choose the area within the same park that contains this region or place.";
     case "parentRideModelId":
       return "Set the broader manufacturer model family as the parent. Standard layouts, configurations, generations, and named variants are separate child ride models.";
     case "rideModel.rideModelId":
@@ -134,6 +137,11 @@ function enumValues(schema: AnySchema): string[] {
 function relationOptions(state: StudioState, relation: RelationshipDefinition, data?: FormValues) {
   const persisted = state.entries
     .filter((entry) => entry.collection === relation.collection)
+    .filter(
+      (entry) =>
+        relation.collection !== "parkRegions" ||
+        (Boolean(data?.parkId) && entry.data.parkId === data?.parkId && entry.data.id !== data?.id),
+    )
     .filter((entry) => !relation.taxonomyKind || entry.data.kind === relation.taxonomyKind)
     .map((entry) => ({
       value: String(entry.data.id),
@@ -626,6 +634,7 @@ function fieldsForShape(
       ];
     if (relation) {
       const isImageRelation = relation.collection === "images";
+      const isRegionRelation = relation.collection === "parkRegions";
       const displayName =
         semanticPath === "imageIds"
           ? "Attached images"
@@ -638,10 +647,12 @@ function fieldsForShape(
           displayName,
           kind: "select",
           multiple: typeName(schema) === "ZodArray",
-          options: isImageRelation
-            ? ({ data }) => relationOptions(state, relation, data)
-            : relationOptions(state, relation),
+          options:
+            isImageRelation || isRegionRelation
+              ? ({ data }) => relationOptions(state, relation, data)
+              : relationOptions(state, relation),
           ...(isImageRelation ? { reloadOnChangeOf: ["__newImages"] } : {}),
+          ...(isRegionRelation ? { reloadOnChangeOf: ["parkId", "id"] } : {}),
           placeholder: `Search ${collections[relation.collection].label.toLowerCase()}…`,
         },
       ];

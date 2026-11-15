@@ -8,6 +8,7 @@ import {
   licensesSchema,
   organizationsSchema,
   parksSchema,
+  parkRegionsSchema,
   rideModelsSchema,
   restaurantsSchema,
   shopsSchema,
@@ -24,6 +25,7 @@ export const collectionNames = [
   "restaurants",
   "shops",
   "parks",
+  "parkRegions",
   "rideModels",
   "attractions",
   "taxonomy",
@@ -130,6 +132,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     searchFields: ["name", "slug", "id"],
     relationships: [
       { path: "parkId", collection: "parks" },
+      { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "districtId", collection: "districts" },
       ...imageRelationships(),
     ],
@@ -141,6 +144,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     searchFields: ["name", "slug", "id"],
     relationships: [
       { path: "parkId", collection: "parks" },
+      { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "districtId", collection: "districts" },
       ...imageRelationships(),
     ],
@@ -163,6 +167,17 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       ],
     },
   }),
+  parkRegions: define("parkRegions", "Park regions", "Park region", parkRegionsSchema, {
+    filenameField: "slug",
+    titleFields: ["name", "id"],
+    searchFields: ["name", "slug", "id", "wikidataId", "parkId", "description"],
+    relationships: [
+      { path: "parkId", collection: "parks" },
+      { path: "enclosingParkRegionId", collection: "parkRegions" },
+      ...commonPlaceRelationships(),
+    ],
+    presentation: { sections: ["Identity", "Location", "Content", "Images", "History"] },
+  }),
   rideModels: define("rideModels", "Ride models", "Ride model", rideModelsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
@@ -179,6 +194,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     searchFields: ["name", "slug", "id", "wikipedia"],
     relationships: [
       { path: "parkId", collection: "parks" },
+      { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
       { path: "companiesInvolved.*.orgId", collection: "organizations", multiple: true },
       { path: "rideModel.rideModelId", collection: "rideModels" },

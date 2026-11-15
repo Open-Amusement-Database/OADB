@@ -118,6 +118,7 @@ export function validateRepository(
         });
     }
   }
+  issues.push(...validateParkRegionHierarchy(entries));
   return issues;
 }
 
@@ -158,6 +159,44 @@ export function validateAttractionRideModels(entries: RepositoryEntry[]): Reposi
         field: "rideModel.customConfiguration",
         message: "A custom configuration must reference a ride model with standardized children",
       });
+  }
+  return issues;
+}
+
+function validateParkRegionHierarchy(entries: RepositoryEntry[]): RepositoryIssue[] {
+  const regions = new Map(
+    entries
+      .filter((entry) => entry.collection === "parkRegions" && typeof entry.data.id === "string")
+      .map((entry) => [entry.data.id as string, entry]),
+  );
+  const issues: RepositoryIssue[] = [];
+  for (const entry of entries) {
+    const enclosingId = entry.data.enclosingParkRegionId;
+    if (typeof enclosingId !== "string") continue;
+    const enclosing = regions.get(enclosingId);
+    if (enclosing && (!entry.data.parkId || enclosing.data.parkId !== entry.data.parkId))
+      issues.push({
+        path: entry.path,
+        field: "enclosingParkRegionId",
+        message: "Enclosing area must belong to the same park",
+      });
+    if (entry.collection !== "parkRegions") continue;
+    const seen = new Set([entry.data.id]);
+    let current: RepositoryEntry | undefined = enclosing;
+    while (current) {
+      if (seen.has(current.data.id)) {
+        // Direct self-references are already reported by the schema.
+        if (enclosingId !== entry.data.id)
+          issues.push({
+            path: entry.path,
+            field: "enclosingParkRegionId",
+            message: "Park-region enclosing areas must not contain a cycle",
+          });
+        break;
+      }
+      seen.add(current.data.id);
+      current = regions.get(String(current.data.enclosingParkRegionId));
+    }
   }
   return issues;
 }
