@@ -2,11 +2,12 @@
 type Props = {
   href: string;
   imageUrl?: string;
+  imageLicenseId?: string;
   name: string;
   subtitle?: string;
 };
 
-const { href, imageUrl, name, subtitle } = Astro.props;
+const { href, imageUrl, imageLicenseId, name, subtitle } = Astro.props;
 ---
 
 <article class="group min-w-0">
@@ -17,7 +18,9 @@ const { href, imageUrl, name, subtitle } = Astro.props;
           <img
             src={imageUrl}
             alt=""
-            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+            class:list={["h-full w-full", imageLicenseId === "cc-by-nd-2-0"
+              ? "object-contain"
+              : "object-cover transition duration-300 group-hover:scale-[1.03]"]}
             loading="lazy"
           />
         ) : (

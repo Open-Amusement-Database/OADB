@@ -54,10 +54,13 @@ function installationHref(attraction: (typeof installations)[number]) {
     : `/parks/${attraction.data.parkId}/${attraction.data.slug}`;
 }
 
-function installationImageUrl(attraction: (typeof installations)[number]) {
+function installationImageProps(attraction: (typeof installations)[number]) {
   const imageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
   const image = imageId ? imageById.get(imageId) : undefined;
-  return image ? imagePathToPublicUrl(image.data.path) : undefined;
+  return {
+    imageUrl: image ? imagePathToPublicUrl(image.data.path) : undefined,
+    imageLicenseId: image?.data.licenseId,
+  };
 }
 ---
 
@@ -111,7 +114,7 @@ function installationImageUrl(attraction: (typeof installations)[number]) {
         {currentInstallations.map((attraction) => (
           <RideCard
             href={installationHref(attraction)}
-            imageUrl={installationImageUrl(attraction)}
+            {...installationImageProps(attraction)}
             name={attraction.data.name}
             subtitle={installationSubtitle(attraction)}
           />
@@ -132,7 +135,7 @@ function installationImageUrl(attraction: (typeof installations)[number]) {
             {rides.map((attraction) => (
               <RideCard
                 href={installationHref(attraction)}
-                imageUrl={installationImageUrl(attraction)}
+                {...installationImageProps(attraction)}
                 name={attraction.data.name}
                 subtitle={installationSubtitle(attraction)}
               />

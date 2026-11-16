@@ -144,6 +144,7 @@ const featuredAttractions = sortedAttractionsForPark.slice(0, 6).map((attraction
   const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
   return {
     attraction,
+    imageLicenseId: attractionImage?.data.licenseId,
     imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
   };
 });
@@ -210,10 +211,11 @@ const historyItems = [
         </div>
         {featuredAttractions.length > 0 ? (
           <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
-            {featuredAttractions.map(({ attraction, imageUrl }) => (
+            {featuredAttractions.map(({ attraction, imageUrl, imageLicenseId }) => (
               <RideCard
                 href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                 imageUrl={imageUrl}
+                imageLicenseId={imageLicenseId}
                 name={attraction.data.name}
               />
             ))}

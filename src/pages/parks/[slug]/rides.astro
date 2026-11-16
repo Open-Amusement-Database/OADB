@@ -66,6 +66,7 @@ const { current: currentRides, sections: rideSections } = splitRidesByStatus(par
               <RideCard
                 href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                 imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
+                imageLicenseId={attractionImage?.data.licenseId}
                 name={attraction.data.name}
               />
             </div>
@@ -91,6 +92,7 @@ const { current: currentRides, sections: rideSections } = splitRidesByStatus(par
                   <RideCard
                     href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                     imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
+                    imageLicenseId={attractionImage?.data.licenseId}
                     name={attraction.data.name}
                   />
                 </div>

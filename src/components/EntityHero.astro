@@ -15,12 +15,15 @@ type Props = {
 };
 
 const { title, location, operationLabel, imageUrl, attribution } = Astro.props;
+// Keep NoDerivs photos complete and separate from the decorative title overlay.
+const unmodifiedImage = attribution?.licenseUrl === "https://creativecommons.org/licenses/by-nd/2.0/";
 ---
 
 <header class="entity-hero -mx-4 sm:mx-0">
-  <div class="relative h-[clamp(20rem,54vh,35rem)] overflow-hidden bg-slate-900 sm:rounded-b-2xl">
+  {imageUrl && unmodifiedImage && <img src={imageUrl} alt={title} class="h-auto w-full" />}
+  <div class:list={["relative overflow-hidden bg-slate-900 sm:rounded-b-2xl", unmodifiedImage ? "h-56" : "h-[clamp(20rem,54vh,35rem)]"]}>
     {
-      imageUrl ? (
+      imageUrl && !unmodifiedImage ? (
         <img src={imageUrl} alt={title} class="h-full w-full object-cover" />
       ) : (
         <div
