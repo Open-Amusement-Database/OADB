@@ -26,7 +26,16 @@ const parkAttractions = attractions
   .filter((attraction) => attraction.data.parkId === park.data.id)
   .sort((left, right) => sortAttractionsByName(left.data, right.data));
 
-const { current: currentRides, sections: rideSections } = splitRidesByStatus(parkAttractions);
+const { current, sections } = splitRidesByStatus(parkAttractions);
+const currentRides = current.filter(({ data }) => data.status === "operating");
+const rideSections = [
+  {
+    id: "seasonal-rides",
+    title: "Seasonal attractions",
+    rides: current.filter(({ data }) => data.status === "seasonal"),
+  },
+  ...sections,
+];
 ---
 
 <BaseLayout title={`${park.data.name} attractions`}>
