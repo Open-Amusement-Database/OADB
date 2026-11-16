@@ -1,0 +1,239 @@
+---
+import type { CollectionEntry } from "astro:content";
+import "maplibre-gl/dist/maplibre-gl.css";
+
+type Props = {
+  countryCode: string;
+  countryName: string;
+  parks: Pick<CollectionEntry<"parks">["data"], "name" | "slug" | "status" | "geo">[];
+};
+
+const { countryCode, countryName, parks } = Astro.props;
+const mapParks = parks.map(({ name, slug, status, geo }) => ({ name, slug, status, geo }));
+const hasPlannedParks = parks.some((park) => park.status === "planned");
+const initialParks = parks.filter((park) => park.status !== "defunct" && park.status !== "planned");
+const mappedCount = initialParks.filter((park) => park.geo).length;
+const missingCount = initialParks.length - mappedCount;
+---
+
+<section
+  class="glass-card mt-6"
+  aria-labelledby="country-map-title"
+  data-country-map
+  data-country-code={countryCode.toLowerCase()}
+  data-parks={JSON.stringify(mapParks)}
+>
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+    <h2 id="country-map-title" class="text-xl font-semibold">Parks on the map</h2>
+    <div class="flex flex-wrap gap-x-5 gap-y-3">
+      <label class="flex cursor-pointer items-center gap-2 text-sm">
+        <input type="checkbox" class="size-4 accent-teal-400" data-include-defunct disabled />
+        Include defunct parks
+      </label>
+      {hasPlannedParks && (
+        <label class="flex cursor-pointer items-center gap-2 text-sm">
+          <input type="checkbox" class="size-4 accent-amber-400" data-include-planned disabled />
+          Include planned parks
+        </label>
+      )}
+    </div>
+  </div>
+  <div class="relative">
+    <div
+      class="h-80 overflow-hidden rounded-xl bg-slate-900 sm:h-[28rem]"
+      data-map-canvas
+      role="region"
+      aria-label={`Map of parks in ${countryName}`}
+    >
+    </div>
+    <p
+      class="pointer-events-none absolute inset-x-4 top-4 rounded-lg bg-slate-950/90 p-3 text-sm text-slate-200"
+      data-map-status
+      role="status"
+    >
+      Loading map…
+    </p>
+  </div>
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-300">
+    <p data-map-count aria-live="polite">
+      {mappedCount} {mappedCount === 1 ? "park" : "parks"} on the map.
+      {missingCount > 0 && ` ${missingCount} without coordinates; see the list below.`}
+    </p>
+    <div class="flex flex-wrap gap-x-4 gap-y-2">
+      <p class="flex items-center gap-2" data-defunct-legend hidden>
+        <span class="inline-block size-3 rounded-full border border-white bg-slate-500"></span>
+        Defunct parks
+      </p>
+      {hasPlannedParks && (
+        <p class="flex items-center gap-2" data-planned-legend hidden>
+          <span class="inline-block size-3 rounded-full border border-white bg-amber-500"></span>
+          Planned parks
+        </p>
+      )}
+    </div>
+  </div>
+  <noscript><p class="meta-text mt-2">Enable JavaScript to explore the map. All parks are listed below.</p></noscript>
+</section>
+
+<script>
+  import type { CollectionEntry } from "astro:content";
+
+  type Park = Pick<CollectionEntry<"parks">["data"], "name" | "slug" | "status" | "geo">;
+  type CountryOutline = {
+    type: "FeatureCollection";
+    features: {
+      type: "Feature";
+      properties: Record<string, unknown>;
+      geometry:
+        | { type: "Polygon"; coordinates: number[][][] }
+        | { type: "MultiPolygon"; coordinates: number[][][][] };
+    }[];
+  };
+
+  const initializeMap = async (section: HTMLElement) => {
+    const canvas = section.querySelector<HTMLElement>("[data-map-canvas]")!;
+    const status = section.querySelector<HTMLElement>("[data-map-status]")!;
+    const toggle = section.querySelector<HTMLInputElement>("[data-include-defunct]")!;
+    const plannedToggle = section.querySelector<HTMLInputElement>("[data-include-planned]");
+    const count = section.querySelector<HTMLElement>("[data-map-count]")!;
+    const legend = section.querySelector<HTMLElement>("[data-defunct-legend]")!;
+    const plannedLegend = section.querySelector<HTMLElement>("[data-planned-legend]");
+    const parks: Park[] = JSON.parse(section.dataset.parks ?? "[]");
+
+    try {
+      const { Map, Marker, NavigationControl, Popup, LngLatBounds } = await import("maplibre-gl");
+      const response = await fetch(`/parks/countries/${section.dataset.countryCode}.geo.json`);
+      const outline: CountryOutline | undefined = response.ok
+        ? await response.json()
+        : undefined;
+      const bounds = new LngLatBounds();
+      for (const feature of outline?.features ?? []) {
+        const polygons = feature.geometry.type === "Polygon"
+          ? [feature.geometry.coordinates]
+          : feature.geometry.coordinates;
+        for (const polygon of polygons) {
+          for (const [lng, lat] of polygon[0]) bounds.extend([lng, lat]);
+        }
+      }
+      for (const park of parks) {
+        if (park.geo) bounds.extend([park.geo.lng, park.geo.lat]);
+      }
+      if (bounds.isEmpty()) {
+        status.textContent = "No map locations available yet. See the park list below.";
+        return;
+      }
+
+      const map = new Map({
+        container: canvas,
+        style: import.meta.env.PUBLIC_MAP_STYLE_URL ?? "https://tiles.openfreemap.org/styles/liberty",
+        bounds,
+        fitBoundsOptions: { padding: 32, maxZoom: 10 },
+        cooperativeGestures: true,
+        attributionControl: { compact: true },
+      });
+      map.addControl(new NavigationControl({ showCompass: false }), "top-right");
+      map.once("error", () => {
+        status.hidden = false;
+        status.textContent = "Some map details could not be loaded. All parks are listed below.";
+      });
+      map.once("load", () => {
+        status.hidden = Boolean(outline?.features.length);
+        status.textContent = "Country outline unavailable. Showing park locations.";
+        if (outline) {
+          map.addSource("country-outline", {
+            type: "geojson",
+            data: outline,
+            attribution: 'Country outlines: <a href="https://github.com/mledoze/countries">world-countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)',
+          });
+          map.addLayer({
+            id: "country-fill",
+            type: "fill",
+            source: "country-outline",
+            paint: { "fill-color": "#0d9488", "fill-opacity": 0.08 },
+          });
+          map.addLayer({
+            id: "country-border",
+            type: "line",
+            source: "country-outline",
+            paint: { "line-color": "#0f766e", "line-width": 2 },
+          });
+        }
+      });
+
+      const markers = parks.flatMap((park) => {
+        if (!park.geo) return [];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "country-park-marker";
+        button.dataset.status = park.status;
+        button.setAttribute("aria-label", `${park.name} (${park.status})`);
+        button.title = `${park.name} (${park.status})`;
+
+        const content = document.createElement("div");
+        content.className = "country-park-popup";
+        const link = document.createElement("a");
+        link.href = `/parks/${park.slug}`;
+        link.textContent = park.name;
+        const detail = document.createElement("p");
+        detail.textContent = park.status;
+        content.append(link, detail);
+        const marker = new Marker({ element: button })
+          .setLngLat([park.geo.lng, park.geo.lat])
+          .setPopup(new Popup({ offset: 12 }).setDOMContent(content));
+        return [{ park, marker }];
+      });
+
+      const updateMarkers = () => {
+        const isVisible = (park: Park) =>
+          (park.status !== "defunct" || toggle.checked) &&
+          (park.status !== "planned" || plannedToggle?.checked === true);
+        const visible = parks.filter(isVisible);
+        const mapped = visible.filter((park) => park.geo).length;
+        const missing = visible.length - mapped;
+        for (const { park, marker } of markers) {
+          if (isVisible(park)) marker.addTo(map);
+          else marker.remove();
+        }
+        count.textContent = `${mapped} ${mapped === 1 ? "park" : "parks"} on the map.` +
+          (missing ? ` ${missing} without coordinates; see the list below.` : "");
+        legend.hidden = !toggle.checked;
+        if (plannedLegend) plannedLegend.hidden = !plannedToggle?.checked;
+      };
+      toggle.disabled = false;
+      toggle.addEventListener("change", updateMarkers);
+      if (plannedToggle) {
+        plannedToggle.disabled = false;
+        plannedToggle.addEventListener("change", updateMarkers);
+      }
+      updateMarkers();
+      new ResizeObserver(() => {
+        map.resize();
+        map.fitBounds(bounds, { padding: 32, maxZoom: 10, duration: 0 });
+      }).observe(canvas);
+    } catch {
+      status.hidden = false;
+      status.textContent = "The map could not be loaded. All parks are listed below.";
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-country-map]").forEach(initializeMap);
+</script>
+
+<style is:global>
+  .country-park-marker {
+    width: 20px;
+    height: 20px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #0d9488;
+    box-shadow: 0 1px 5px #0008;
+    cursor: pointer;
+  }
+  .country-park-marker[data-status="defunct"] { background: #64748b; }
+  .country-park-marker[data-status="planned"] { background: #f59e0b; }
+  .country-park-marker:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }
+  .country-park-popup { color: #334155; padding: 4px; }
+  .country-park-popup a { color: #0369a1; font-weight: 600; }
+  .country-park-popup p { margin-top: 4px; text-transform: capitalize; }
+  [data-country-map] .maplibregl-popup-close-button { color: #334155; }
+</style>

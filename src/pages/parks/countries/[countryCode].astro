@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import CountryMap from "../../../components/CountryMap.astro";
 import { getPublishedCollection } from "../../../lib/data";
 import { getCountryName } from "../../../lib/countries";
 import { getParkSubdivision } from "../../../lib/entity-display";
@@ -54,6 +55,12 @@ const toAnchorId = (value: string) =>
   <p class="meta-text mt-2">
     {countryCodeParam} · {parksInCountry.length} {parksInCountry.length === 1 ? "park" : "parks"}
   </p>
+
+  <CountryMap
+    countryCode={countryCodeParam}
+    countryName={countryName}
+    parks={parksInCountry.map((park) => park.data)}
+  />
 
   {parksInCountry.length === 0 ? (
     <section class="glass-card mt-6">
