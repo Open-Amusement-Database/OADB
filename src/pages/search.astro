@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EntitySearch from "../components/EntitySearch.astro";
+---
+
+<BaseLayout title="Search">
+  <h1 class="text-3xl font-bold sm:text-4xl">Search OADB</h1>
+  <p class="meta-text mt-2">Find parks, attractions, shows, organizations, and ride models by name or location.</p>
+  <div class="mt-6 max-w-2xl"><EntitySearch large inlineResults /></div>
+  <noscript><p class="mt-4">Search requires JavaScript. You can also <a href="/parks">browse parks by country</a>.</p></noscript>
+</BaseLayout>

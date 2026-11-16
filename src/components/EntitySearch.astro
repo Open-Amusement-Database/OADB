@@ -1,0 +1,142 @@
+---
+type Props = {
+  large?: boolean;
+  inlineResults?: boolean;
+};
+const { large = false, inlineResults = false } = Astro.props;
+---
+
+<div class="entity-search relative w-full text-left" data-inline-results={String(inlineResults)}>
+  <form role="search">
+    <label class="relative block">
+      <span class="sr-only">Search OADB</span>
+      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+      </span>
+      <input type="search" class:list={["input-field pl-12", large ? "py-5 text-lg sm:text-xl" : "py-2.5 text-sm"]} placeholder={large ? "Search parks, rides, and more…" : "Search OADB…"} autocomplete="off" />
+    </label>
+  </form>
+  <div data-search-panel hidden={!inlineResults} class:list={[
+    "search-panel rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl",
+    inlineResults ? "mt-4" : "absolute inset-x-0 top-full z-50 mt-2 max-h-[60vh] overflow-y-auto",
+  ]}>
+    <p data-search-status role="status" class="meta-text px-3 py-2">Start typing to search.</p>
+    <button data-search-retry type="button" class="m-3 rounded-lg border border-slate-600 px-3 py-2" hidden>Retry search</button>
+    <ul data-search-results aria-label="Search results"></ul>
+    {!inlineResults && <a data-search-more href="/search" class="block border-t border-slate-800 px-3 py-3 text-sm" hidden>See more results</a>}
+  </div>
+</div>
+
+<script>
+  import { searchEntries, type SearchEntry } from "../lib/search";
+  let indexPromise: Promise<SearchEntry[]> | undefined;
+
+  function loadIndex() {
+    // Only called for a non-empty query; share both pending and completed loads.
+    return indexPromise ??= fetch("/search-index.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Search index unavailable");
+        return response.json() as Promise<SearchEntry[]>;
+      })
+      .catch((error) => {
+        indexPromise = undefined;
+        throw error;
+      });
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>(".entity-search")) {
+    const input = root.querySelector<HTMLInputElement>("input")!;
+    const status = root.querySelector<HTMLParagraphElement>("[data-search-status]")!;
+    const results = root.querySelector<HTMLUListElement>("[data-search-results]")!;
+    const retry = root.querySelector<HTMLButtonElement>("[data-search-retry]")!;
+    const panel = root.querySelector<HTMLDivElement>("[data-search-panel]")!;
+    const inlineResults = root.dataset.inlineResults === "true";
+    const more = root.querySelector<HTMLAnchorElement>("[data-search-more]");
+    const limit = inlineResults ? 30 : 8;
+    let revision = 0;
+    async function search() {
+      const currentRevision = ++revision;
+      const query = input.value.trim();
+      results.replaceChildren();
+      retry.hidden = true;
+      if (more) more.hidden = true;
+      panel.hidden = !inlineResults && !query;
+      if (!query) {
+        status.textContent = "Start typing to search.";
+        return;
+      }
+      status.textContent = "Searching…";
+      try {
+        const entries = await loadIndex();
+        if (currentRevision !== revision) return;
+        const matches = searchEntries(entries, query);
+        if (more && matches.length > limit) {
+          more.href = `/search?q=${encodeURIComponent(query)}`;
+          more.hidden = false;
+        }
+        status.textContent = matches.length === 0 ? "No results. Try another name or location."
+          : matches.length > limit ? `${matches.length} results. Showing the first ${limit}; refine your search to see more.`
+          : `${matches.length} ${matches.length === 1 ? "result" : "results"}.`;
+        for (const entry of matches.slice(0, limit)) {
+          const item = document.createElement("li");
+          item.className = "border-t border-slate-800 first:border-0";
+          const link = document.createElement("a");
+          link.href = entry.url;
+          link.className = "block rounded-lg px-3 py-3 font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400";
+          link.textContent = entry.name;
+          const context = document.createElement("span");
+          context.className = "meta-text mt-1 block font-normal";
+          context.textContent = [entry.type, entry.context].filter(Boolean).join(" · ");
+          link.append(context);
+          item.append(link);
+          results.append(item);
+        }
+      } catch {
+        if (currentRevision !== revision) return;
+        status.textContent = "Search could not load. Please try again.";
+        retry.hidden = false;
+      }
+    }
+
+    input.addEventListener("input", () => { void search(); });
+    retry.addEventListener("click", () => {
+      input.focus();
+      void search();
+    });
+    root.querySelector("form")!.addEventListener("submit", (event) => {
+      event.preventDefault();
+      void search();
+    });
+
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !inlineResults) {
+        input.focus();
+        panel.hidden = true;
+      }
+      if (event.key === "ArrowDown" && event.target === input && !panel.hidden) {
+        const firstResult = results.querySelector("a");
+        if (firstResult) {
+          event.preventDefault();
+          firstResult.focus();
+        }
+      }
+    });
+    input.addEventListener("focus", () => {
+      if (input.value.trim() && status.textContent !== "Start typing to search.") panel.hidden = false;
+    });
+    root.addEventListener("focusout", (event) => {
+      if (!inlineResults && !root.contains(event.relatedTarget as Node | null)) panel.hidden = true;
+    });
+    document.addEventListener("click", (event) => {
+      if (!inlineResults && !root.contains(event.target as Node)) panel.hidden = true;
+    });
+    // A results-page URL carries a query the user has already submitted.
+    if (inlineResults) {
+      const query = new URLSearchParams(location.search).get("q");
+      if (query?.trim()) {
+        input.value = query;
+        void search();
+      }
+    }
+  }
+</script>
