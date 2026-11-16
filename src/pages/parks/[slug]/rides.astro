@@ -33,6 +33,10 @@ const parkRegionOptions = parkRegions.map(({ data }) => {
   }
   return { data, label: names.join(" › ") };
 }).sort((left, right) => left.label.localeCompare(right.label, "en"));
+const areaOptionGroups = [
+  { label: "Areas", options: parkRegionOptions.filter(({ data }) => data.status !== "former") },
+  { label: "Former areas", options: parkRegionOptions.filter(({ data }) => data.status === "former") },
+];
 const imageById = new Map(images.map((image) => [image.data.id, image]));
 const parkAttractions = attractions
   .filter((attraction) => attraction.data.parkId === park.data.id)
@@ -66,8 +70,14 @@ const rideSections = [
         <label for="region">Park area</label>
         <select id="region" name="region" class="rounded border border-slate-700 bg-slate-900 px-3 py-2">
           <option value="">All areas</option>
-          {parkRegionOptions.map(({ data, label }) => (
-            <option value={data.id} data-parent-id={data.enclosingParkRegionId}>{label}</option>
+          {areaOptionGroups.filter(({ options }) => options.length > 0).map(({ label, options }) => (
+            <optgroup label={label}>
+              {options.map(({ data, label }) => (
+                <option value={data.id} data-parent-id={data.enclosingParkRegionId} data-status={data.status}>
+                  {label}{data.status === "former" && " (Former area)"}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
         <button type="submit" class="rounded border border-slate-700 px-3 py-2">Filter</button>
@@ -151,7 +161,9 @@ const rideSections = [
     const summary = list.querySelector<HTMLElement>("#region-summary")!;
     summary.hidden = false;
     summary.textContent = region
-      ? "Showing attractions in this area, including any nested areas."
+      ? region.dataset.status === "former"
+        ? "Showing attractions recorded in this former area, including any nested areas."
+        : "Showing attractions in this area, including any nested areas."
       : "This park area is not available at this park.";
     list.querySelector<HTMLElement>("#clear-region")!.hidden = false;
 

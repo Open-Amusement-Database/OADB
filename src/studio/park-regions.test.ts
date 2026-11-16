@@ -34,6 +34,18 @@ const sprookjesbos = region("sprookjesbos", "efteling", "marerijk");
 const base = [park("efteling"), marerijk, sprookjesbos];
 
 describe("park regions", () => {
+  it("keeps area status optional and independent of seasonality or known closure dates", () => {
+    const schema = collections.parkRegions.schema;
+    expect(schema.parse(marerijk.data)).not.toHaveProperty("status");
+    for (const status of ["current", "former"]) {
+      const parsed = schema.parse({ ...marerijk.data, status, seasonal: true });
+      expect(parsed).toMatchObject({ status, seasonal: true, history: [] });
+    }
+    expect(schema.safeParse({ ...marerijk.data, status: "closed" }).success).toBe(false);
+    const historical = { ...sprookjesbos, data: { ...sprookjesbos.data, status: "former" } };
+    expect(validateRepository([park("efteling"), marerijk, historical])).toEqual([]);
+  });
+
   it("supports top-level and nested regions without requiring an enclosing area", () => {
     expect(validateRepository(base)).toEqual([]);
     expect(

@@ -668,6 +668,8 @@ function fieldsForShape(
     const tooltip =
       definition.name === "shows" && semanticPath === "status"
         ? "Production lifecycle: active means part of the repertoire, including between seasonal runs. It does not mean performing today."
+        : definition.name === "parkRegions" && semanticPath === "status"
+          ? "Whether this named area still exists. Former areas remain available for historical locations. Leave empty if unclassified; seasonal or temporary closure does not make an area former."
         : fieldTooltip(semanticPath);
     const common = {
       name: path,

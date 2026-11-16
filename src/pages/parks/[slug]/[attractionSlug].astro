@@ -107,6 +107,7 @@ const attractionTypeLabels = {
         <a href={`/parks/${park.data.slug}/rides?region=${encodeURIComponent(parkRegion.data.id)}`}>
           {parkRegion.data.name}
         </a>
+        {parkRegion.data.status === "former" && <span class="meta-text"> · Former area</span>}
       </p>
     )}
     {attraction.data.attractionType && <p class="mt-2">Type: {attractionTypeLabels[attraction.data.attractionType]}</p>}

@@ -12,7 +12,7 @@ const regions = runs.some((run) => run.enclosingParkRegionId) ? await getPublish
 const parks = venues.length ? await getPublishedCollection("parks") : [];
 const parkSlugs = new Map(parks.map((park) => [park.data.id, park.data.slug]));
 const venueById = new Map(venues.map((venue) => [venue.data.id, venue.data]));
-const regionNames = new Map(regions.map((region) => [region.data.id, region.data.name]));
+const regionById = new Map(regions.map((region) => [region.data.id, region.data]));
 const sortedRuns = [...runs].sort((a, b) =>
   (b.startDate ?? b.endDate ?? "").localeCompare(a.startDate ?? a.endDate ?? ""),
 );
@@ -21,6 +21,7 @@ const sortedRuns = [...runs].sort((a, b) =>
 <ul class="space-y-4">
   {sortedRuns.map((run) => {
     const venue = run.venueId ? venueById.get(run.venueId) : undefined;
+    const region = run.enclosingParkRegionId ? regionById.get(run.enclosingParkRegionId) : undefined;
     const parkSlug = venue ? parkSlugs.get(venue.parkId) : undefined;
     return (
     <li>
@@ -33,7 +34,7 @@ const sortedRuns = [...runs].sort((a, b) =>
       </p>
       {run.eventId && eventNames.has(run.eventId) && <p class="meta-text">Event: {eventNames.get(run.eventId)}</p>}
       {venue && <p class="meta-text">Venue: {parkSlug ? <a href={`/parks/${parkSlug}/${venue.slug}`}>{venue.name}</a> : venue.name}</p>}
-      {run.enclosingParkRegionId && regionNames.has(run.enclosingParkRegionId) && <p class="meta-text">Area: {regionNames.get(run.enclosingParkRegionId)}</p>}
+      {region && <p class="meta-text">Area: {region.name}{region.status === "former" && " · Former area"}</p>}
       {run.scheduleNote && <p class="mt-1 text-sm">{run.scheduleNote}</p>}
       {run.scheduleUrl && <p class="mt-1 text-sm"><a href={run.scheduleUrl}>Official schedule</a></p>}
       <details class="mt-1">

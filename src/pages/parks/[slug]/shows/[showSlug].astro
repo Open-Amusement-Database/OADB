@@ -59,7 +59,7 @@ const format = show.data.showFormat === "live" ? "Live performance"
   <section class="content-section" aria-label="Show details">
     <p>Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a></p>
     {venue && <p class="mt-2">Venue: <a href={`/parks/${park.data.slug}/${venue.data.slug}`}>{venue.data.name}</a></p>}
-    {region && <p class="mt-2">Area: {region.data.name}</p>}
+    {region && <p class="mt-2">Area: {region.data.name}{region.data.status === "former" && <span class="meta-text"> · Former area</span>}</p>}
     <p class="meta-text mt-2">{format}{show.data.presentationMode && ` · ${show.data.presentationMode === "fixed" ? "Fixed location" : show.data.presentationMode === "roaming" ? "Roaming act" : "Parade"}`}{show.data.seasonal && " · Seasonal"}</p>
     {show.data.description && <p class="mt-3">{show.data.description}</p>}
   </section>

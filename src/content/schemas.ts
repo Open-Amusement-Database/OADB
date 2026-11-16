@@ -585,6 +585,7 @@ const zParkRegion = z
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
     parkId: zEntityId,
+    status: z.enum(["current", "former"]).optional(),
     aliases: z.array(z.string().min(1).max(240)).max(30).optional(),
     seasonal: z.boolean().optional(),
     eventIds: zEventIds.optional(),
