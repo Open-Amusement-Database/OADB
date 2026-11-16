@@ -98,6 +98,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     relationships: [],
   }),
   licenses: define("licenses", "Licenses", "License", licensesSchema, {
+    // License version is optional; unversioned licenses use their canonical URL.
     filenameField: "slug",
     titleFields: ["name", "shortName", "spdxId", "id"],
     searchFields: ["name", "shortName", "spdxId", "slug", "id", "canonicalUrl"],

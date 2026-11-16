@@ -361,7 +361,7 @@ const zLicense = z
     name: z.string().min(1).max(200),
     shortName: z.string().min(1).max(80),
     kind: z.enum(["license", "publicDomainDedication", "publicDomainMark"]),
-    version: z.string().min(1).max(40),
+    version: z.string().min(1).max(40).optional(),
     spdxId: z.string().min(1).max(100).optional(),
     canonicalUrl: zUrl,
     requiresAttribution: z.boolean(),
