@@ -18,9 +18,21 @@ const [attractions, images, regions] = await Promise.all([
   getPublishedCollection("images"),
   getPublishedCollection("parkRegions"),
 ]);
-const parkRegions = regions
-  .filter(({ data }) => data.parkId === park.data.id)
-  .sort((left, right) => left.data.name.localeCompare(right.data.name, "en"));
+const parkRegions = regions.filter(({ data }) => data.parkId === park.data.id);
+const regionById = new Map(parkRegions.map(({ data }) => [data.id, data]));
+const parkRegionOptions = parkRegions.map(({ data }) => {
+  const names = [data.name];
+  const seen = new Set([data.id]);
+  let parentId = data.enclosingParkRegionId;
+  while (parentId && !seen.has(parentId)) {
+    const parent = regionById.get(parentId);
+    if (!parent) break;
+    seen.add(parentId);
+    names.unshift(parent.name);
+    parentId = parent.enclosingParkRegionId;
+  }
+  return { data, label: names.join(" › ") };
+}).sort((left, right) => left.label.localeCompare(right.label, "en"));
 const imageById = new Map(images.map((image) => [image.data.id, image]));
 const parkAttractions = attractions
   .filter((attraction) => attraction.data.parkId === park.data.id)
@@ -51,11 +63,11 @@ const rideSections = [
 
     {parkRegions.length > 0 && (
       <form method="get" class="mt-6 flex flex-wrap items-center gap-3">
-        <label for="region">Park region</label>
+        <label for="region">Park area</label>
         <select id="region" name="region" class="rounded border border-slate-700 bg-slate-900 px-3 py-2">
-          <option value="">All regions</option>
-          {parkRegions.map(({ data }) => (
-            <option value={data.id} data-parent-id={data.enclosingParkRegionId}>{data.name}</option>
+          <option value="">All areas</option>
+          {parkRegionOptions.map(({ data, label }) => (
+            <option value={data.id} data-parent-id={data.enclosingParkRegionId}>{label}</option>
           ))}
         </select>
         <button type="submit" class="rounded border border-slate-700 px-3 py-2">Filter</button>
@@ -63,7 +75,7 @@ const rideSections = [
     )}
     <p id="region-summary" class="meta-text mt-3" hidden></p>
     <p id="clear-region" class="mt-2" hidden><a href={`/parks/${park.data.slug}/rides`}>View all attractions</a></p>
-    <noscript><p class="meta-text mt-3">Enable JavaScript to filter by park region. All attractions are shown below.</p></noscript>
+    <noscript><p class="meta-text mt-3">Enable JavaScript to filter by park area. All attractions are shown below.</p></noscript>
 
     <div data-ride-section="current">
       <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
@@ -133,14 +145,14 @@ const rideSections = [
       }
     }
     if (select) select.value = region ? regionId : "";
-    const heading = region ? `Attractions in ${region.text}` : "Park region unavailable";
+    const heading = region ? `Attractions in ${region.text}` : "Park area unavailable";
     list.querySelector("#rides-heading")!.textContent = heading;
     document.title = `${heading} · ${list.dataset.parkName} | OADB`;
     const summary = list.querySelector<HTMLElement>("#region-summary")!;
     summary.hidden = false;
     summary.textContent = region
-      ? "Showing attractions in this region, including any nested areas."
-      : "This park region is not available at this park.";
+      ? "Showing attractions in this area, including any nested areas."
+      : "This park area is not available at this park.";
     list.querySelector<HTMLElement>("#clear-region")!.hidden = false;
 
     let total = 0;
