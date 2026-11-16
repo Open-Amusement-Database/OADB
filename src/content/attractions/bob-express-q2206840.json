@@ -7,17 +7,38 @@
   "name": "Bob Express",
   "status": "operating",
   "description": "A powered family roller coaster that completes two laps of its 520-metre course and reaches 36 km/h.",
-  "heightRestrictionCm": { "min": 120, "minUnaccompanied": 140, "max": 195 },
-  "trajectory": {
-    "guidance": ["track"],
-    "propulsion": ["onboardMotor"],
-    "lengthM": 520,
-    "metrics": { "maxSpeedKmh": 36 }
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 140,
+    "max": 195
   },
-  "manufacturerIds": ["mack-rides"],
-  "companiesInvolved": [{ "orgId": "mack-rides", "role": "manufacturer" }],
-  "rideModel": { "rideModelId": "mack-powered-coaster" },
-  "imageIds": ["5d69ded2-7f41-416c-b7a2-78c407b29bd9"],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "lengthM": 520,
+    "metrics": {
+      "maxSpeedKmh": 36
+    }
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "mack-rides",
+      "role": "manufacturer"
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "mack-powered-coaster"
+  },
+  "imageIds": [
+    "5d69ded2-7f41-416c-b7a2-78c407b29bd9"
+  ],
   "primaryImageId": "5d69ded2-7f41-416c-b7a2-78c407b29bd9",
   "sources": [
     {
@@ -36,5 +57,6 @@
       "description": "Specialist attraction record identifying Bob Express as a Mack powered coaster."
     }
   ],
-  "history": []
+  "history": [],
+  "attractionType": "ride"
 }

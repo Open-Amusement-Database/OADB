@@ -7,14 +7,25 @@
   "name": "Horse Pedalo",
   "status": "operating",
   "description": "A human-powered horse-themed monorail approximately 250 metres long and four metres above the ground.",
-  "heightRestrictionCm": { "min": 80, "minUnaccompanied": 140 },
-  "trajectory": {
-    "guidance": ["track"],
-    "propulsion": ["humanPowered"],
-    "lengthM": 250,
-    "metrics": { "heightM": 4 }
+  "heightRestrictionCm": {
+    "min": 80,
+    "minUnaccompanied": 140
   },
-  "rideModel": { "rideModelId": "vekoma-cycle-monorail" },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "humanPowered"
+    ],
+    "lengthM": 250,
+    "metrics": {
+      "heightM": 4
+    }
+  },
+  "rideModel": {
+    "rideModelId": "vekoma-cycle-monorail"
+  },
   "sources": [
     {
       "name": "Bobbejaanland — detailed attraction accessibility guide",
@@ -27,5 +38,6 @@
       "description": "Specialist record identifying the ride as a Vekoma Cycle Monorail."
     }
   ],
-  "history": []
+  "history": [],
+  "attractionType": "ride"
 }

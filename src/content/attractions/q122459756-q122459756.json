@@ -6,15 +6,21 @@
   "name": "Wickie Coaster",
   "status": "operating",
   "rideModel": "unknown",
-  "manufacturerIds": ["zierer"],
+  "manufacturerIds": [
+    "zierer"
+  ],
   "capacity": {
     "trainsOrVehicles": 1,
     "seatsPerVehicle": 20,
     "notes": "One 20-seat train."
   },
   "trajectory": {
-    "guidance": ["track"],
-    "propulsion": ["frictionWheelDrive"],
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "frictionWheelDrive"
+    ],
     "lengthM": 222,
     "trackMaterial": "steel",
     "metrics": {
@@ -48,5 +54,6 @@
       "description": "Rethemed from Piet Piraat to Wickie de Viking."
     }
   ],
-  "draft": false
+  "draft": false,
+  "attractionType": "ride"
 }

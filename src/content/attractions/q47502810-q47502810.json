@@ -7,9 +7,20 @@
   "name": "Monorail",
   "status": "operating",
   "description": "A two-station elevated transport ride offering views across the park.",
-  "heightRestrictionCm": { "minUnaccompanied": 120 },
-  "trajectory": { "guidance": ["track"], "propulsion": ["onboardMotor"] },
-  "rideModel": { "rideModelId": "schwarzkopf-monorail" },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ]
+  },
+  "rideModel": {
+    "rideModelId": "schwarzkopf-monorail"
+  },
   "sources": [
     {
       "name": "Bobbejaanland — detailed attraction accessibility guide",
@@ -22,5 +33,6 @@
       "description": "Specialist attraction record identifying the ride as a Schwarzkopf monorail."
     }
   ],
-  "history": []
+  "history": [],
+  "attractionType": "ride"
 }

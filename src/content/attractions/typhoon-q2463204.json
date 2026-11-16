@@ -7,11 +7,22 @@
   "name": "Typhoon",
   "status": "operating",
   "description": "A roller coaster reaching 80 km/h, with a 25-metre drop and four inversions.",
-  "rideModel": { "rideModelId": "euro-fighter-670-8" },
-  "heightRestrictionCm": { "min": 125, "minUnaccompanied": 140 },
+  "rideModel": {
+    "rideModelId": "euro-fighter-670-8"
+  },
+  "heightRestrictionCm": {
+    "min": 125,
+    "minUnaccompanied": 140
+  },
   "trajectory": {
-    "guidance": ["track"],
-    "metrics": { "dropM": 25, "maxSpeedKmh": 80, "inversionsCount": 4 }
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "dropM": 25,
+      "maxSpeedKmh": 80,
+      "inversionsCount": 4
+    }
   },
   "sources": [
     {
@@ -35,5 +46,6 @@
       "description": "Technical attraction overview identifying Typhoon as the unique Euro-Fighter 670/8 installation."
     }
   ],
-  "history": []
+  "history": [],
+  "attractionType": "ride"
 }

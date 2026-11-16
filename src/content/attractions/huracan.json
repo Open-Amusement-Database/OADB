@@ -6,20 +6,28 @@
   "name": "Huracan",
   "status": "operating",
   "description": "Family roller coaster.",
-  "rideModel": { "rideModelId": "zierer-force-coaster", "customConfiguration": true },
+  "rideModel": {
+    "rideModelId": "zierer-force-coaster",
+    "customConfiguration": true
+  },
   "heightRestrictionCm": {
     "min": 100,
     "minUnaccompanied": 120
   },
   "trajectory": {
-    "guidance": ["track"],
+    "guidance": [
+      "track"
+    ],
     "lengthM": 500,
     "metrics": {
       "heightM": 15,
       "maxSpeedKmh": 50
     }
   },
-  "tags": ["family coaster", "indoor outdoor"],
+  "tags": [
+    "family coaster",
+    "indoor outdoor"
+  ],
   "sources": [
     {
       "name": "Bellewaerde Park — Huracan",
@@ -44,5 +52,6 @@
       "description": "Official attraction page lists construction year 2013."
     }
   ],
-  "wikidataId": "Q3947495"
+  "wikidataId": "Q3947495",
+  "attractionType": "ride"
 }

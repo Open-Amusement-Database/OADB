@@ -7,9 +7,22 @@
   "name": "Naga Bay",
   "status": "operating",
   "description": "A spinning roller coaster lasting approximately one and a half minutes and reaching 55 km/h.",
-  "rideModel": { "rideModelId": "maurer-spinning-coaster-sc-3000" },
-  "heightRestrictionCm": { "min": 120, "minUnaccompanied": 140, "max": 195 },
-  "trajectory": { "guidance": ["track"], "metrics": { "maxSpeedKmh": 55 } },
+  "rideModel": {
+    "rideModelId": "maurer-spinning-coaster-sc-3000"
+  },
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 140,
+    "max": 195
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 55
+    }
+  },
   "sources": [
     {
       "name": "Bobbejaanland — detailed attraction accessibility guide",
@@ -27,5 +40,6 @@
       "description": "Contemporary trade coverage identifying Bobbejaanland's new Maurer coaster as an SC3000 model."
     }
   ],
-  "history": []
+  "history": [],
+  "attractionType": "ride"
 }
