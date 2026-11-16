@@ -3,6 +3,19 @@ import { describe, expect, it } from "vitest";
 import { getParkSubdivision } from "./entity-display";
 
 describe("getParkSubdivision", () => {
+  it("groups Georgian parks by region, including Tbilisi's regional boundary", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "GE" },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: "Georgia" },
+          { adminLevel: 4, name: "Tbilisi" },
+          { adminLevel: 10, name: "Mtatsminda District" },
+        ],
+      }),
+    ).toBe("Tbilisi");
+  });
+
   it("groups mainland Chinese parks by province rather than country", () => {
     expect(
       getParkSubdivision({
