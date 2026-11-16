@@ -354,10 +354,11 @@ describe("schema form coverage", () => {
     });
   });
 
-  it("splits park editing into ordered main, history, and image tabs", () => {
+  it("splits park editing into ordered main, water parks, history, and image tabs", () => {
     const fields = schemaFields(collections.parks, emptyState, {});
     expect([...new Set(fields.map((field) => field.tab))]).toEqual([
       "Main details",
+      "Water parks",
       "History",
       "Images",
     ]);
@@ -367,11 +368,12 @@ describe("schema form coverage", () => {
       expect(fields.find((field) => field.name === name)?.tab, name).toBe("Images");
   });
 
-  it("splits attraction access, stations, history, and images into dedicated tabs", () => {
+  it("splits attraction access, locations, stations, history, and images into dedicated tabs", () => {
     const fields = schemaFields(collections.attractions, emptyState, {});
     expect([...new Set(fields.map((field) => field.tab))]).toEqual([
       "Main details",
       "Access & capacity",
+      "Locations",
       "Stations",
       "History",
       "Images",

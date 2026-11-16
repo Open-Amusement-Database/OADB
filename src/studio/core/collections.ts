@@ -274,6 +274,10 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       tabs: [
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity"] },
+        {
+          name: "Locations",
+          fields: ["__locationsMap", "location", "entranceLocation", "exitLocation"],
+        },
         { name: "Stations", fields: ["stations"] },
         { name: "History", fields: ["history"] },
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },

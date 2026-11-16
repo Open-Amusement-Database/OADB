@@ -1,4 +1,35 @@
 @import "declarative-forms/styles.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+oadb-location-map {
+  display: block;
+  min-width: 0;
+}
+.location-map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.location-map-toolbar[hidden] {
+  display: none;
+}
+.location-map-toolbar button[aria-pressed="true"] {
+  background: var(--location-color, #166534);
+  color: white;
+}
+.location-map-canvas {
+  height: 360px;
+  width: 100%;
+  border: 1px solid #b8c0b7;
+  border-radius: 0.5rem;
+}
+.location-map-status {
+  font-size: 0.9rem;
+}
+.location-map-canvas .maplibregl-ctrl {
+  color-scheme: light;
+}
 
 :root {
   color-scheme: light dark;

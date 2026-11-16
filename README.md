@@ -172,6 +172,21 @@ Local editing requires a Chromium-based browser and the File System Access API. 
 repository, detects externally changed files, creates backups before writes, and attempts rollback
 if a multi-file save fails.
 
+### Attraction locations
+
+Attractions optionally store `location`, `entranceLocation`, and `exitLocation`, each as
+`{ "lat": 52.1, "lng": 4.3 }` in decimal degrees. Each point can be set independently.
+The attraction editor's **Locations** tab provides a shared map with three draggable markers,
+coordinate inputs, and a clear action. Select a point and click the map to place it. New points
+start with the map centered on the parent park, without saving that center as a location.
+
+Studio uses `PUBLIC_MAP_STYLE_URL` when configured, otherwise OpenFreeMap's Liberty street map.
+Set `PUBLIC_MAP_SATELLITE_STYLE_URL` to a MapLibre-compatible satellite style JSON URL to enable
+the **Map / Satellite** toggle. Its style must include the imagery provider's attribution and
+use a browser-safe access token if required. These public URLs are included in the client bundle.
+Restart the development server or rebuild the deployment after changing them. Coordinate editing
+remains available if imagery cannot load.
+
 ### GitHub editing
 
 Choose **Connect GitHub** in a deployed Studio. Authentication uses Netlify's GitHub OAuth service

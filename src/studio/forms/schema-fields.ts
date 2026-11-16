@@ -5,6 +5,7 @@ import type { StudioState } from "../app";
 import { importCommonsImage, type CommonsImageImport } from "../commons";
 import { imagesSchema, type Image } from "../../content/schemas";
 import { imageAttribution } from "../../lib/image-attribution";
+import { attractionLocationsField, locationFields } from "./attraction-locations";
 
 type AnySchema = { _def: Record<string, any>; safeParse(value: unknown): any };
 
@@ -582,7 +583,7 @@ function setPath(target: Record<string, unknown>, path: string, value: unknown) 
 }
 
 function normalizeValue(schema: AnySchema, value: unknown): unknown {
-  const current = unwrap(schema).schema;
+  const { schema: current, optional } = unwrap(schema);
   if (value === "" || value === undefined || value === null) return undefined;
   if (current._def.typeName === "ZodNumber")
     return typeof value === "number" ? value : Number(value);
@@ -596,6 +597,9 @@ function normalizeValue(schema: AnySchema, value: unknown): unknown {
           .split(",")
           .map((part) => part.trim())
           .filter(Boolean);
+    // Empty controls mean "not supplied" for optional lists that require items
+    // when present (such as attraction courses and trajectory guidance).
+    if (optional && values.length === 0 && current._def.minLength?.value > 0) return undefined;
     return values.map((item) => normalizeValue(current._def.type, item));
   }
   if (
@@ -670,7 +674,7 @@ function fieldsForShape(
         ? "Production lifecycle: active means part of the repertoire, including between seasonal runs. It does not mean performing today."
         : definition.name === "parkRegions" && semanticPath === "status"
           ? "Whether this named area still exists. Former areas remain available for historical locations. Leave empty if unclassified; seasonal or temporary closure does not make an area former."
-        : fieldTooltip(semanticPath);
+          : fieldTooltip(semanticPath);
     const common = {
       name: path,
       displayName: label(path),
@@ -854,6 +858,26 @@ export function schemaFields(
       0,
       imageFileField(),
       commonsImportField(onImageImported),
+    );
+  }
+  if (definition.name === "attractions") {
+    for (const { name, label } of locationFields) {
+      for (const [coordinate, title] of [
+        ["lat", "latitude"],
+        ["lng", "longitude"],
+      ]) {
+        const field = fields.find((field) => field.name === `${name}.${coordinate}`);
+        if (field) {
+          field.displayName = `${label} ${title}`;
+          field.tooltip =
+            "Optional decimal degrees. Set both latitude and longitude, or leave both empty.";
+        }
+      }
+    }
+    fields.splice(
+      fields.findIndex((field) => field.name === "location.lat"),
+      0,
+      attractionLocationsField(state.entries),
     );
   }
   if (definition.relationships.some((relation) => relation.path === "imageIds.*")) {
