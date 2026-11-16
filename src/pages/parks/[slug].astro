@@ -26,6 +26,7 @@ import { faGlobe, faLink } from "@fortawesome/free-solid-svg-icons";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 import { getCountryName } from "../../lib/countries";
 import { sortAttractionsByName } from "../../lib/attractions";
+import { waterparksForPark } from "../../lib/waterparks";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
 export async function getStaticPaths() {
@@ -38,13 +39,16 @@ export async function getStaticPaths() {
 
 const { park } = Astro.props;
 
-const [organizations, attractions, images, licenses, shows] = await Promise.all([
+const [organizations, attractions, images, licenses, shows, destinations] = await Promise.all([
   getPublishedCollection("organizations"),
   getPublishedCollection("attractions"),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
   getPublishedCollection("shows"),
+  getPublishedCollection("destinations"),
 ]);
+const destination = destinations.find(({ data }) => data.id === park.data.destinationId);
+const waterparks = waterparksForPark(park.data, destination?.data);
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
 const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
@@ -150,6 +154,13 @@ const featuredAttractions = sortedAttractionsForPark.slice(0, 6).map((attraction
 });
 const historyItems = [
   ...park.data.history.map((event) => ({ event })),
+  ...waterparks.flatMap((waterpark) =>
+    (waterpark.history ?? []).map((event) => ({
+      event,
+      related: true,
+      subject: { name: waterpark.name, href: "#waterparks-heading" },
+    })),
+  ),
   ...attractionsForPark.flatMap((attraction) =>
     attraction.data.history.map((event) => ({
       event,
@@ -239,6 +250,21 @@ const historyItems = [
       {park.data.name}, {addressLines.join(", ")}
     </address>
   </section>
+
+  {waterparks.length > 0 && <section aria-labelledby="waterparks-heading" class="content-section">
+    <h2 id="waterparks-heading" class="mb-4 text-xl font-semibold">Water parks</h2>
+    <ul class="space-y-4">
+      {waterparks.map((waterpark) => (
+        <li>
+          <h3 class="text-lg font-semibold">
+            {waterpark.website ? <a href={waterpark.website}>{waterpark.name}</a> : waterpark.name}
+          </h3>
+          {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status)}</p>}
+          {waterpark.description && <p class="mt-1">{waterpark.description}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>}
 
   {showsForPark.length > 0 && <section aria-labelledby="shows-heading" class="content-section">
     <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows</h2>

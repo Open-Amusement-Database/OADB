@@ -102,7 +102,8 @@ async function run() {
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
   const issues = [
-    // Shared checks cover references, event park membership, show/run locations, candidate-date images, and park-region containment.
+    // Registry relationships include nested water-park images/history and amenity destinations.
+    // Shared checks also cover event membership, show/run locations and park-region containment.
     ...validateRepository(entries, repositoryPaths),
     ...validateRideModelHierarchy(entries),
     ...validateAttractionRideModels(entries),

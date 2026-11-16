@@ -4,6 +4,7 @@ import CountryMap from "../../../components/CountryMap.astro";
 import { getPublishedCollection } from "../../../lib/data";
 import { getCountryName } from "../../../lib/countries";
 import { getParkSubdivision } from "../../../lib/entity-display";
+import { hasWaterpark } from "../../../lib/waterparks";
 
 export async function getStaticPaths() {
   const parks = await getPublishedCollection("parks");
@@ -16,7 +17,11 @@ export async function getStaticPaths() {
   }));
 }
 
-const parks = await getPublishedCollection("parks");
+const [parks, destinations] = await Promise.all([
+  getPublishedCollection("parks"),
+  getPublishedCollection("destinations"),
+]);
+const destinationById = new Map(destinations.map(({ data }) => [data.id, data]));
 const countryCodeParam = Astro.params.countryCode?.toUpperCase() ?? "";
 const countryName = getCountryName(countryCodeParam);
 
@@ -59,7 +64,10 @@ const toAnchorId = (value: string) =>
   <CountryMap
     countryCode={countryCodeParam}
     countryName={countryName}
-    parks={parksInCountry.map((park) => park.data)}
+    parks={parksInCountry.map(({ data }) => ({
+      ...data,
+      hasWaterpark: hasWaterpark(data, destinationById.get(data.destinationId ?? "")),
+    }))}
   />
 
   {parksInCountry.length === 0 ? (

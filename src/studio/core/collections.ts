@@ -130,7 +130,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     filenameField: "slug",
     titleFields: ["name", "id"],
     searchFields: ["name", "slug", "id"],
-    relationships: commonPlaceRelationships(),
+    relationships: [...commonPlaceRelationships(), ...waterparkRelationships()],
     presentation: {
       sections: ["Identity", "Location", "Relationships", "Content"],
       modalArrays: ["accommodations", "waterparks"],
@@ -151,6 +151,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "districtId", collection: "districts" },
+      { path: "destinationId", collection: "destinations" },
       ...imageRelationships(),
     ],
     presentation: { sections: ["Identity", "Location", "Images"] },
@@ -163,6 +164,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "districtId", collection: "districts" },
+      { path: "destinationId", collection: "destinations" },
       ...imageRelationships(),
     ],
     presentation: { sections: ["Identity", "Location", "Images"] },
@@ -174,11 +176,14 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     relationships: [
       { path: "destinationId", collection: "destinations" },
       ...commonPlaceRelationships(),
+      ...waterparkRelationships(),
     ],
     presentation: {
       sections: ["Identity", "Location", "Links", "Organizations", "Images", "History"],
+      modalArrays: ["waterparks"],
       tabs: [
         { name: "Main details" },
+        { name: "Water parks", fields: ["waterparks"] },
         { name: "History", fields: ["history"] },
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
       ],
@@ -187,7 +192,16 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   parkRegions: define("parkRegions", "Park regions", "Park region", parkRegionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "aliases", "slug", "id", "wikidataId", "parkId", "status", "description"],
+    searchFields: [
+      "name",
+      "aliases",
+      "slug",
+      "id",
+      "wikidataId",
+      "parkId",
+      "status",
+      "description",
+    ],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
@@ -340,6 +354,14 @@ function commonPlaceRelationships(): RelationshipDefinition[] {
     { path: "history.*.newOwnerOrganizationIds.*", collection: "organizations", multiple: true },
     { path: "history.*.manufacturerOrganizationId", collection: "organizations" },
   ];
+}
+
+function waterparkRelationships(): RelationshipDefinition[] {
+  return [
+    ...imageRelationships(),
+    ...commonPlaceRelationships().filter((relation) => relation.path.startsWith("history.")),
+    { path: "history.*.dateCandidates.*.sources.*.imageId", collection: "images" as const },
+  ].map((relation) => ({ ...relation, path: `waterparks.*.${relation.path}` }));
 }
 
 export function entryTitle(definition: CollectionDefinition, value: Record<string, unknown>) {

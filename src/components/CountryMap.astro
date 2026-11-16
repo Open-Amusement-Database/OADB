@@ -5,11 +5,13 @@ import "maplibre-gl/dist/maplibre-gl.css";
 type Props = {
   countryCode: string;
   countryName: string;
-  parks: Pick<CollectionEntry<"parks">["data"], "name" | "slug" | "status" | "geo">[];
+  parks: (Pick<CollectionEntry<"parks">["data"], "name" | "slug" | "status" | "geo"> & {
+    hasWaterpark?: boolean;
+  })[];
 };
 
 const { countryCode, countryName, parks } = Astro.props;
-const mapParks = parks.map(({ name, slug, status, geo }) => ({ name, slug, status, geo }));
+const mapParks = parks.map(({ name, slug, status, geo, hasWaterpark }) => ({ name, slug, status, geo, hasWaterpark }));
 const hasPlannedParks = parks.some((park) => park.status === "planned");
 const initialParks = parks.filter((park) => park.status !== "defunct" && park.status !== "planned");
 const mappedCount = initialParks.filter((park) => park.geo).length;
@@ -26,6 +28,10 @@ const missingCount = initialParks.length - mappedCount;
   <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
     <h2 id="country-map-title" class="text-xl font-semibold">Parks on the map</h2>
     <div class="flex flex-wrap gap-x-5 gap-y-3">
+      <label class="flex cursor-pointer items-center gap-2 text-sm">
+        <input type="checkbox" class="size-4 accent-teal-400" data-with-waterpark disabled />
+        With a water park
+      </label>
       <label class="flex cursor-pointer items-center gap-2 text-sm">
         <input type="checkbox" class="size-4 accent-teal-400" data-include-defunct disabled />
         Include defunct parks
@@ -78,7 +84,9 @@ const missingCount = initialParks.length - mappedCount;
 <script>
   import type { CollectionEntry } from "astro:content";
 
-  type Park = Pick<CollectionEntry<"parks">["data"], "name" | "slug" | "status" | "geo">;
+  type Park = Pick<CollectionEntry<"parks">["data"], "name" | "slug" | "status" | "geo"> & {
+    hasWaterpark?: boolean;
+  };
   type CountryOutline = {
     type: "FeatureCollection";
     features: {
@@ -95,6 +103,7 @@ const missingCount = initialParks.length - mappedCount;
     const status = section.querySelector<HTMLElement>("[data-map-status]")!;
     const toggle = section.querySelector<HTMLInputElement>("[data-include-defunct]")!;
     const plannedToggle = section.querySelector<HTMLInputElement>("[data-include-planned]");
+    const waterparkToggle = section.querySelector<HTMLInputElement>("[data-with-waterpark]")!;
     const count = section.querySelector<HTMLElement>("[data-map-count]")!;
     const legend = section.querySelector<HTMLElement>("[data-defunct-legend]")!;
     const plannedLegend = section.querySelector<HTMLElement>("[data-planned-legend]");
@@ -186,7 +195,8 @@ const missingCount = initialParks.length - mappedCount;
       const updateMarkers = () => {
         const isVisible = (park: Park) =>
           (park.status !== "defunct" || toggle.checked) &&
-          (park.status !== "planned" || plannedToggle?.checked === true);
+          (park.status !== "planned" || plannedToggle?.checked === true) &&
+          (!waterparkToggle.checked || park.hasWaterpark === true);
         const visible = parks.filter(isVisible);
         const mapped = visible.filter((park) => park.geo).length;
         const missing = visible.length - mapped;
@@ -201,6 +211,8 @@ const missingCount = initialParks.length - mappedCount;
       };
       toggle.disabled = false;
       toggle.addEventListener("change", updateMarkers);
+      waterparkToggle.disabled = false;
+      waterparkToggle.addEventListener("change", updateMarkers);
       if (plannedToggle) {
         plannedToggle.disabled = false;
         plannedToggle.addEventListener("change", updateMarkers);

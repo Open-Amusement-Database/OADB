@@ -481,13 +481,27 @@ const zAccommodation = z
   })
   .strict();
 
+const zParkStatus = z.enum(["operating", "seasonal", "closed", "defunct", "planned"]);
+
 const zWaterpark = z
   .object({
+    id: zEntityId.optional(),
+    wikidataId: zWikidataId.optional(),
+    draft: z.boolean().optional(),
     name: z.string().min(1),
-    website: zUrl,
+    status: zParkStatus.optional(),
+    description: z.string().max(5000).optional(),
+    website: zUrl.optional(),
+    sources: zSources.optional(),
+    history: zHistory.optional(),
     ...zImageReferences,
   })
-  .strict();
+  .strict()
+  .refine(
+    (waterpark) =>
+      !waterpark.primaryImageId || waterpark.imageIds?.includes(waterpark.primaryImageId),
+    { message: "Primary image must also be present in imageIds", path: ["primaryImageId"] },
+  );
 
 const zOrganization = z
   .object({
@@ -605,11 +619,15 @@ const zParkRegion = z
 const zRestaurantOrShopParent = {
   parkId: zEntityId.optional(),
   districtId: zEntityId.optional(),
+  destinationId: zEntityId.optional(),
   enclosingParkRegionId: zEntityId.optional(),
 };
 
-const hasExactlyOneParent = (entity: { parkId?: string; districtId?: string }) =>
-  Number(Boolean(entity.parkId)) + Number(Boolean(entity.districtId)) === 1;
+const hasExactlyOneParent = (entity: {
+  parkId?: string;
+  districtId?: string;
+  destinationId?: string;
+}) => [entity.parkId, entity.districtId, entity.destinationId].filter(Boolean).length === 1;
 
 const zRestaurant = z
   .object({
@@ -624,7 +642,7 @@ const zRestaurant = z
     ...zImageReferences,
   })
   .strict()
-  .refine(hasExactlyOneParent, "Exactly one of parkId or districtId is required");
+  .refine(hasExactlyOneParent, "Exactly one of parkId, districtId or destinationId is required");
 
 const zShop = z
   .object({
@@ -639,9 +657,7 @@ const zShop = z
     ...zImageReferences,
   })
   .strict()
-  .refine(hasExactlyOneParent, "Exactly one of parkId or districtId is required");
-
-const zParkStatus = z.enum(["operating", "seasonal", "closed", "defunct", "planned"]);
+  .refine(hasExactlyOneParent, "Exactly one of parkId, districtId or destinationId is required");
 
 const zPark = z
   .object({
@@ -652,6 +668,7 @@ const zPark = z
     name: z.string().min(1),
     destinationId: zEntityId.optional(),
     status: zParkStatus,
+    waterparks: z.array(zWaterpark).max(100).optional(),
     address: zAddress,
     geo: zGeo.optional(),
     timezone: z.string().min(1).optional(),
