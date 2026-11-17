@@ -5,14 +5,24 @@
   "parkId": "q110289",
   "name": "Mælkevejen",
   "status": "operating",
-  "manufacturerIds": ["mack-rides"],
+  "manufacturerIds": [
+    "mack-rides"
+  ],
   "rideModel": "unknown",
-  "capacity": { "trainsOrVehicles": 10, "ridersPerCycle": 38 },
+  "capacity": {
+    "trainsOrVehicles": 10,
+    "ridersPerCycle": 38
+  },
   "sources": [
     {
       "name": "Tivoli Gardens — The Milky Way Express",
       "url": "https://www.tivoli.dk/en/rides/the-milky-way-express",
       "description": "Official current ride page; credits Mack, gives 38 passengers, nine cars plus locomotive, and a 2019 build year; describes it as the new and improved Odin Express."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1101529769",
+      "description": "Center of the mapped way for Mælkevejen. Matched by name and park location. OpenStreetMap data is available under the ODbL."
     }
   ],
   "history": [
@@ -23,5 +33,9 @@
       "newName": "Mælkevejen",
       "description": "Tivoli describes Mælkevejen as the new and improved version of Odin Express."
     }
-  ]
+  ],
+  "location": {
+    "lat": 55.6724882,
+    "lng": 12.5680613
+  }
 }

@@ -5,15 +5,30 @@
   "parkId": "q110289",
   "name": "Fyrtårnet",
   "status": "operating",
-  "manufacturerIds": ["zamperla"],
+  "manufacturerIds": [
+    "zamperla"
+  ],
   "rideModel": "unknown",
-  "trajectory": { "metrics": { "heightM": 1.5 } },
+  "trajectory": {
+    "metrics": {
+      "heightM": 1.5
+    }
+  },
   "sources": [
     {
       "name": "Tivoli Gardens — The Lighthouse",
       "url": "https://www.tivoli.dk/en/rides/the-lighthouse",
       "description": "Official current ride page; credits Zamperla, gives 1.5 m, and states a 2010 build year."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/724216968",
+      "description": "Center of the mapped way for Fyrtårnet. Matched by name and park location. OpenStreetMap data is available under the ODbL."
     }
   ],
-  "history": []
+  "history": [],
+  "location": {
+    "lat": 55.6747362,
+    "lng": 12.5689484
+  }
 }

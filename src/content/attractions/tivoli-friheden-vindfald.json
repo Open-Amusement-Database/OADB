@@ -5,10 +5,23 @@
   "parkId": "q3529963",
   "name": "Vindfald",
   "status": "operating",
-  "manufacturerIds": ["gerstlauer-amusement-rides"],
-  "companiesInvolved": [{ "orgId": "gerstlauer-amusement-rides", "role": "manufacturer" }],
-  "rideModel": { "rideModelId": "euro-fighter", "customConfiguration": true },
-  "heightRestrictionCm": { "min": 125, "max": 195 },
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "gerstlauer-amusement-rides",
+      "role": "manufacturer"
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "euro-fighter",
+    "customConfiguration": true
+  },
+  "heightRestrictionCm": {
+    "min": 125,
+    "max": 195
+  },
   "capacity": {
     "trainsOrVehicles": 2,
     "seatsPerVehicle": 8,
@@ -16,11 +29,19 @@
     "ridersPerHourMethod": "claimed"
   },
   "trajectory": {
-    "guidance": ["track"],
-    "propulsion": ["chainLift", "gravity"],
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
     "lengthM": 300,
     "trackMaterial": "steel",
-    "metrics": { "heightM": 23, "maxSpeedKmh": 72 }
+    "metrics": {
+      "heightM": 23,
+      "maxSpeedKmh": 72
+    }
   },
   "sources": [
     {
@@ -37,6 +58,11 @@
       "name": "Gerstlauer — Euro-Fighter",
       "url": "https://www.gerstlauer-rides.de/en/products/roller-coasters/euro-fighter",
       "description": "Official manufacturer family page confirms the matching vertical lift, beyond-vertical drop and eight-seat double-row vehicles, while documenting customized layouts alongside standard examples."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1378266723",
+      "description": "Center of the mapped way for Vindfald. Matched by name and park location. OpenStreetMap data is available under the ODbL."
     }
   ],
   "history": [
@@ -46,5 +72,9 @@
       "statusAfter": "operating",
       "description": "The official page describes Vindfald as the park's 2024 novelty."
     }
-  ]
+  ],
+  "location": {
+    "lat": 56.1357643,
+    "lng": 10.1979545
+  }
 }

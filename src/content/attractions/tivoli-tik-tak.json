@@ -5,16 +5,37 @@
   "parkId": "q110289",
   "name": "Tik Tak",
   "status": "operating",
-  "manufacturerIds": ["mondial-rides"],
-  "companiesInvolved": [{ "orgId": "mondial-rides", "role": "manufacturer" }],
-  "rideModel": { "rideModelId": "mondial-shake" },
-  "capacity": { "trainsOrVehicles": 20, "ridersPerCycle": 40 },
+  "manufacturerIds": [
+    "mondial-rides"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "mondial-rides",
+      "role": "manufacturer"
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "mondial-shake"
+  },
+  "capacity": {
+    "trainsOrVehicles": 20,
+    "ridersPerCycle": 40
+  },
   "sources": [
     {
       "name": "Tivoli Gardens — Tik Tak",
       "url": "https://www.tivoli.dk/en/rides/tik-tak",
       "description": "Official current ride page; credits Mondial, gives 20 gondolas, 40 passengers, and a 2018 build year."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/653186035",
+      "description": "Center of the mapped way for Tik Tak. Matched by name and park location. OpenStreetMap data is available under the ODbL."
     }
   ],
-  "history": []
+  "history": [],
+  "location": {
+    "lat": 55.6725629,
+    "lng": 12.5677985
+  }
 }

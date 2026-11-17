@@ -6,13 +6,30 @@
   "name": "Hjertekig",
   "status": "operating",
   "rideModel": "unknown",
-  "heightRestrictionCm": { "min": 110, "minUnaccompanied": 150, "max": 195 },
-  "trajectory": { "metrics": { "heightM": 65 } },
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 150,
+    "max": 195
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 65
+    }
+  },
   "sources": [
     {
       "name": "Tivoli Friheden — all attractions",
       "url": "https://friheden.dk/oplev-friheden/forlystelser"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/8507784624",
+      "description": "OpenStreetMap node coordinates for Hjertekig. Matched by name and park location. OpenStreetMap data is available under the ODbL."
     }
   ],
-  "history": []
+  "history": [],
+  "location": {
+    "lat": 56.1354353,
+    "lng": 10.1971612
+  }
 }

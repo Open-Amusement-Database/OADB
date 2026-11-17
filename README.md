@@ -176,6 +176,8 @@ if a multi-file save fails.
 
 Attractions optionally store `location`, `entranceLocation`, and `exitLocation`, each as
 `{ "lat": 52.1, "lng": 4.3 }` in decimal degrees. Each point can be set independently.
+Coordinates that cite OpenStreetMap are © OpenStreetMap contributors and are available under the
+[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 The attraction editor's **Locations** tab provides a shared map with three draggable markers,
 coordinate inputs, and a clear action. Select a point and click the map to place it. New points
 start with the map centered on the parent park, without saving that center as a location.
