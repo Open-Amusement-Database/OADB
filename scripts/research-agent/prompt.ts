@@ -263,7 +263,10 @@ Patch rules:
 - valueJson must be a JSON-encoded string containing the value, or null for remove.
 - Never change /id, /draft, or /sources. The program merges the returned sources automatically.
 - Only propose values accepted by the supplied TypeScript/Zod schema.
-- Keep history oldest-to-newest. Use retrack and trainChange only when those events apply.
+- Keep history oldest-to-newest. Record sourced state transitions in changes using schema-valid
+  dot-separated field paths and oldValue/newValue. Omit unknown values; null means a field was
+  absent. Use a title and description for narrative events and physical changes without a matching
+  field. Keep the latest known state on the main record; research corrections are not historical events.
 
 Suggested-entity rules:
 - Put each proposed related entity in suggestedEntities as complete JSON accepted by its collection

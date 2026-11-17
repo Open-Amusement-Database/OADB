@@ -237,6 +237,11 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "stations.*.sources.*.imageId", collection: "images" },
       { path: "stations.*.history.*.dateCandidates.*.sources.*.imageId", collection: "images" },
       { path: "stations.*.history.*.sources.*.imageId", collection: "images" },
+      {
+        path: "trajectory.elements.*.elementId",
+        collection: "taxonomy",
+        taxonomyKind: "trajectoryElement",
+      },
       ...commonPlaceRelationships(),
     ],
     presentation: {

@@ -265,7 +265,7 @@ describe("show editing in Studio", () => {
       showFormat: "live",
       seasonal: true,
       runs: [run, { ...run, label: "Earlier season", startDate: undefined, endDate: undefined }],
-      history: [{ date: "2025", kind: "announced" }],
+      history: [{ date: "2025", title: "Announced" }],
     };
     const state = { entries: [park, venue], files: [], revision: "test", backend: {} } as never;
     const fields = schemaFields(collections.shows, state, data);

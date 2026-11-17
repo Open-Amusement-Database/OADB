@@ -1,4 +1,6 @@
 import type { APIRoute } from "astro";
+import type { HistoryEvent } from "../content/schemas";
+import { historicalNames } from "../lib/history-display";
 import { getPublishedCollection } from "../lib/data";
 import { getParkLocationLabel } from "../lib/entity-display";
 import { getCountryName } from "../lib/countries";
@@ -19,20 +21,12 @@ export const GET: APIRoute = async () => {
   const entries: SearchEntry[] = [];
 
   function add(
-    data: { name: string; history: { kind: string; previousName?: string; newName?: string }[] },
+    data: { name: string; history: HistoryEvent[] },
     url: string,
     type: string,
     context: string,
   ) {
-    const aliases = [
-      ...new Set(
-        data.history
-          .flatMap((event) =>
-            event.kind === "renameOrRebrand" ? [event.previousName, event.newName] : [],
-          )
-          .filter((name): name is string => Boolean(name) && name !== data.name),
-      ),
-    ];
+    const aliases = historicalNames(data.history, data.name);
     entries.push({ name: data.name, url, type, context, ...(aliases.length ? { aliases } : {}) });
   }
 

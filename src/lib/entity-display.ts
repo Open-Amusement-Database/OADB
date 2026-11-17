@@ -1,12 +1,6 @@
 import { getCountryName } from "./countries";
 
-type HistoryEvent = {
-  date?: string;
-  dateCandidates?: { date: string }[];
-  kind: string;
-  temporary?: boolean;
-  plannedPublicOpeningDate?: string;
-};
+import type { HistoryEvent } from "../content/schemas";
 
 type ParkLocation = {
   name?: string;
@@ -49,55 +43,36 @@ function yearOf(date?: string) {
 }
 
 export function getOperationLabel(history: HistoryEvent[], status: string): string {
-  const openingDisputed = history.some(
-    (event) => event.kind === "publicOpening" && event.dateCandidates,
+  const transitions = history.flatMap((event) =>
+    (event.changes ?? [])
+      .filter((change) => change.path === "status")
+      .map((change) => ({ event, status: change.newValue })),
   );
-  const closureDisputed = history.some(
-    (event) => event.kind === "closure" && !event.temporary && event.dateCandidates,
+  const openings = transitions.filter(
+    ({ status }) => status === "operating" || status === "seasonal",
   );
-  const openingYear = openingDisputed
+  const closures = transitions.filter(({ status }) => status === "defunct" || status === "closed");
+  const openingYear = openings.some(({ event }) => event.dateCandidates)
     ? undefined
-    : history
-        .filter((event) => event.kind === "publicOpening")
-        .map((event) => yearOf(event.date))
+    : openings
+        .map(({ event }) => yearOf(event.date))
         .filter((year): year is string => Boolean(year))
         .sort()[0];
-
-  if (status === "operating" || status === "seasonal") {
-    if (openingYear) {
-      return `${status === "seasonal" ? "Seasonal operation" : "Operating"} since ${openingYear}`;
-    }
-    return statusLabels[status];
-  }
-
-  if (status === "planned" || status === "underConstruction") {
-    const plannedYear = history
-      .map((event) => yearOf(event.plannedPublicOpeningDate))
-      .find((year): year is string => Boolean(year));
-    if (plannedYear) {
-      return `Planned opening ${plannedYear}`;
-    }
-    return statusLabels[status];
-  }
-
-  const closureYear = closureDisputed
+  const closureYear = closures.some(({ event }) => event.dateCandidates)
     ? undefined
-    : history
-        .filter((event) => event.kind === "closure" && !event.temporary)
-        .map((event) => yearOf(event.date))
+    : closures
+        .map(({ event }) => yearOf(event.date))
         .filter((year): year is string => Boolean(year))
         .sort()
         .at(-1);
-
-  if (openingYear && closureYear) {
-    return `Operated ${openingYear}–${closureYear}`;
-  }
-  if (openingYear) {
-    return `Opened ${openingYear} · ${statusLabels[status] ?? status}`;
-  }
-  if (closureYear) {
-    return `Closed ${closureYear}`;
-  }
+  if (status === "operating" || status === "seasonal")
+    return openingYear
+      ? `${status === "seasonal" ? "Seasonal operation" : "Operating"} since ${openingYear}`
+      : statusLabels[status];
+  if (status === "planned" || status === "underConstruction") return statusLabels[status];
+  if (openingYear && closureYear) return `Operated ${openingYear}–${closureYear}`;
+  if (openingYear) return `Opened ${openingYear} · ${statusLabels[status] ?? status}`;
+  if (closureYear) return `Closed ${closureYear}`;
   return statusLabels[status] ?? status;
 }
 

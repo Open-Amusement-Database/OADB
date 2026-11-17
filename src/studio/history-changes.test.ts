@@ -117,6 +117,23 @@ describe("field-based history", () => {
     ).toBe(false);
   });
 
+  it("validates localized dictionary paths using the dictionary key schema", () => {
+    const taxonomy = {
+      id: "element",
+      slug: "element",
+      draft: false,
+      kind: "trajectoryElement",
+      name: { en: "Loop" },
+    };
+    const withPath = (path: string) =>
+      collections.taxonomy.schema.safeParse({
+        ...taxonomy,
+        history: [{ date: "2000", changes: [{ path, newValue: "Vertical loop" }] }],
+      });
+    expect(withPath("name.en-GB").success).toBe(true);
+    expect(withPath("name.not-a-locale").success).toBe(false);
+  });
+
   it("validates and protects references inside historical objects and arrays", () => {
     const entry: RepositoryEntry = {
       collection: "parks",

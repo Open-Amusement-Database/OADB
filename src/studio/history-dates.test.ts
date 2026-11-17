@@ -16,29 +16,17 @@ const candidates = [
   { date: "1968", sources: [{ name: "Station history", url: "https://example.com/station" }] },
   { date: "1969", sources: [{ name: "Railway history", imageId: "map" }] },
 ];
-const event = { kind: "publicOpening", dateCandidates: candidates };
+const event = { title: "Opened to the public", dateCandidates: candidates };
 const variants = [
-  { kind: "announced" },
-  { kind: "constructionStarted" },
-  { kind: "constructionFinished" },
-  { kind: "pressOpening" },
-  { kind: "limitedPreviews" },
-  { kind: "publicOpening" },
-  { kind: "closure" },
-  { kind: "ownershipChange", newOwnerOrganizationIds: ["owner"] },
-  { kind: "renameOrRebrand", previousName: "Old", newName: "New" },
-  { kind: "relocation", newAddress: { countryCode: "NL", locality: "Kaatsheuvel" } },
-  { kind: "announced", statusAfter: "planned" },
-  { kind: "constructionStarted", statusAfter: "underConstruction" },
-  { kind: "publicOpening", statusAfter: "operating" },
-  { kind: "closure", statusAfter: "removed" },
-  { kind: "retrack" },
-  { kind: "trainChange" },
-  { kind: "statusChange", newStatus: "removed" },
+  { title: "Announced" },
+  { description: "Construction finished." },
+  { changes: [{ path: "name", oldValue: "Old", newValue: "New" }] },
+  { changes: [{ path: "status", newValue: "operating" }] },
+  { changes: [{ path: "trajectory.lengthM", oldValue: 100, newValue: 200 }] },
 ];
 
 describe("sourced candidate history dates", () => {
-  it.each(variants)("requires exactly one date representation for $kind", (variant) => {
+  it.each(variants)("requires exactly one date representation for $title", (variant) => {
     const parse = (dates: object) =>
       collections.attractions.schema.safeParse({
         ...attraction,
@@ -62,7 +50,7 @@ describe("sourced candidate history dates", () => {
       expect(
         collections.attractions.schema.safeParse({
           ...attraction,
-          history: [{ kind: "publicOpening", dateCandidates }],
+          history: [{ title: "Opened to the public", dateCandidates }],
         }).success,
       ).toBe(false);
     }
@@ -139,10 +127,10 @@ describe("sourced candidate history dates", () => {
     expect(disputed.history).toEqual([event]);
     const resolved = normalizeRecord(schema as never, {
       ...attraction,
-      history: [{ kind: "publicOpening", date: "1969", dateCandidates: [] }],
+      history: [{ title: "Opened to the public", date: "1969", dateCandidates: [] }],
     });
     expect(schema.safeParse(resolved).success).toBe(true);
-    expect(resolved.history).toEqual([{ kind: "publicOpening", date: "1969" }]);
+    expect(resolved.history).toEqual([{ title: "Opened to the public", date: "1969" }]);
   });
 
   it("validates candidate source image references and prevents deletion of cited images", () => {
@@ -174,15 +162,25 @@ describe("sourced candidate history dates", () => {
   });
 
   it("does not turn a candidate or a later reopening into a definitive opening summary", () => {
-    expect(getOperationLabel([event], "operating")).toBe("Operating");
-    expect(getOperationLabel([event, { kind: "publicOpening", date: "1999" }], "operating")).toBe(
-      "Operating",
-    );
-    expect(getOperationLabel([{ kind: "closure", dateCandidates: candidates }], "removed")).toBe(
-      "Removed",
-    );
-    expect(getOperationLabel([{ kind: "publicOpening", date: "1969" }], "operating")).toBe(
-      "Operating since 1969",
-    );
+    const opening = { ...event, changes: [{ path: "status", newValue: "operating" }] };
+    expect(getOperationLabel([opening], "operating")).toBe("Operating");
+    expect(
+      getOperationLabel(
+        [opening, { date: "1999", changes: [{ path: "status", newValue: "operating" }] }],
+        "operating",
+      ),
+    ).toBe("Operating");
+    expect(
+      getOperationLabel(
+        [{ dateCandidates: candidates, changes: [{ path: "status", newValue: "defunct" }] }],
+        "removed",
+      ),
+    ).toBe("Removed");
+    expect(
+      getOperationLabel(
+        [{ date: "1969", changes: [{ path: "status", newValue: "operating" }] }],
+        "operating",
+      ),
+    ).toBe("Operating since 1969");
   });
 });

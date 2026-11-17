@@ -40,7 +40,7 @@ export function historyFieldSchemas(schema: z.ZodTypeAny, path: string): z.ZodTy
   }
   if (current._def.typeName === "ZodArray" && /^\d+$/.test(head))
     return historyFieldSchemas(current._def.type, tail.join("."));
-  if (current._def.typeName === "ZodRecord")
+  if (current._def.typeName === "ZodRecord" && current._def.keyType.safeParse(head).success)
     return historyFieldSchemas(current._def.valueType, tail.join("."));
   return [];
 }
@@ -65,7 +65,7 @@ export function historyFieldPaths(schema: z.ZodTypeAny, prefix = ""): string[] {
 }
 
 // Validate each history against its subject, including embedded stations and water parks.
-export function withHistoryValidation<T extends z.ZodTypeAny>(schema: T) {
+export function withHistoryValidation<T extends z.ZodTypeAny>(schema: T): z.ZodEffects<T> {
   return schema.superRefine((record, context) => {
     function visit(value: unknown, subjectSchema: z.ZodTypeAny, prefix: (string | number)[]) {
       if (!value || typeof value !== "object") return;

@@ -234,84 +234,51 @@ describe("schema form coverage", () => {
     }
   });
 
-  it("uses nested modal records for discriminated history events", () => {
+  it("uses nested modal records for field-based history", () => {
     const history = schemaFields(collections.attractions, emptyState, {}).find(
       (field) => field.name === "history",
     );
-    expect(history?.kind).toBe("array");
-    if (history?.kind === "array") {
-      expect(history.of.some((field) => field.name === "kind" && field.kind === "select")).toBe(
-        true,
-      );
-      expect(
-        history.of.some((field) => field.name === "newStatus" && field.kind === "select"),
-      ).toBe(true);
-      expect(
-        history.of.some((field) => field.name === "statusAfter" && field.kind === "select"),
-      ).toBe(true);
-    }
+    expect(history).toMatchObject({
+      kind: "array",
+      of: expect.arrayContaining([expect.objectContaining({ name: "changes", kind: "array" })]),
+    });
   });
 
-  it("supports historical attraction status changes", () => {
+  it("supports historical status changes on attractions and parks", () => {
+    const history = [
+      { date: "2002", changes: [{ path: "status", oldValue: "operating", newValue: "seasonal" }] },
+    ];
     const attraction = {
-      id: "seasonal-attraction",
-      slug: "seasonal-attraction",
+      id: "ride",
+      slug: "ride",
       draft: true,
-      parkId: "test-park",
-      name: "Seasonal attraction",
+      parkId: "park",
+      name: "Ride",
       status: "removed",
-      history: [
-        {
-          date: "2002",
-          kind: "statusChange",
-          newStatus: "seasonal",
-        },
-      ],
+      history,
     };
-
+    const park = {
+      id: "park",
+      slug: "park",
+      draft: true,
+      name: "Park",
+      status: "seasonal",
+      address: { countryCode: "NL", locality: "Example" },
+      history,
+    };
     expect(collections.attractions.schema.safeParse(attraction).success).toBe(true);
+    expect(collections.parks.schema.safeParse(park).success).toBe(true);
     expect(
       collections.attractions.schema.safeParse({
         ...attraction,
         history: [
           {
             date: "2002",
-            kind: "statusChange",
-            previousStatus: "seasonal",
-            newStatus: "seasonal",
+            changes: [{ path: "status", oldValue: "seasonal", newValue: "seasonal" }],
           },
         ],
       }).success,
     ).toBe(false);
-  });
-
-  it("attaches resulting statuses to attraction lifecycle events only", () => {
-    const lifecycleEvent = {
-      date: "2002",
-      kind: "publicOpening",
-      statusAfter: "seasonal",
-    };
-    const attraction = {
-      id: "seasonal-attraction",
-      slug: "seasonal-attraction",
-      draft: true,
-      parkId: "test-park",
-      name: "Seasonal attraction",
-      status: "removed",
-      history: [lifecycleEvent],
-    };
-    const park = {
-      id: "seasonal-park",
-      slug: "seasonal-park",
-      draft: true,
-      name: "Seasonal park",
-      status: "seasonal",
-      address: { countryCode: "NL", locality: "Test" },
-      history: [lifecycleEvent],
-    };
-
-    expect(collections.attractions.schema.safeParse(attraction).success).toBe(true);
-    expect(collections.parks.schema.safeParse(park).success).toBe(false);
   });
 
   it("offers inline image creation for parks and organizations", () => {

@@ -123,7 +123,7 @@ const zHistoryChange = z
       .min(1)
       .max(300)
       .regex(
-        /^[A-Za-z][A-Za-z0-9]*(?:\.(?:[A-Za-z][A-Za-z0-9]*|\d+))*$/,
+        /^[A-Za-z][A-Za-z0-9_-]*(?:\.(?:[A-Za-z][A-Za-z0-9_-]*|\d+))*$/,
         "Expected a dot-separated field path",
       )
       .refine(

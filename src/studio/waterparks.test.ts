@@ -20,7 +20,13 @@ const facility = {
   imageIds: ["photo"],
   primaryImageId: "photo",
   sources: [{ name: "Map", imageId: "map" }],
-  history: [{ date: "1999", kind: "constructionStarted", contractorOrganizationIds: ["builder"] }],
+  history: [
+    {
+      date: "1999",
+      title: "Construction started",
+      sources: [{ name: "Construction photo", imageId: "building" }],
+    },
+  ],
 };
 
 describe("water-park facilities", () => {
@@ -118,7 +124,7 @@ describe("water-park facilities", () => {
         "waterparks.*.imageIds.*",
         "waterparks.*.primaryImageId",
         "waterparks.*.sources.*.imageId",
-        "waterparks.*.history.*.contractorOrganizationIds.*",
+        "waterparks.*.history.*.sources.*.imageId",
       ]);
       expect(inboundReferences([entry], "images", "photo")).toHaveLength(2);
     },

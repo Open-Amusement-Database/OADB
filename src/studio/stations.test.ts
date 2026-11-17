@@ -18,14 +18,12 @@ const station = {
   primaryImageId: "photo",
   sources: [{ name: "Historic map", imageId: "map" }],
   history: [
-    { date: "1984", kind: "publicOpening" },
+    { date: "1984", changes: [{ path: "status", newValue: "operating" }] },
     {
       date: "1999",
-      kind: "renameOrRebrand",
-      previousName: "East Station",
-      newName: "Old Station",
+      changes: [{ path: "name", oldValue: "East Station", newValue: "Old Station" }],
     },
-    { date: "2009", kind: "closure", statusAfter: "removed" },
+    { date: "2009", changes: [{ path: "status", newValue: "removed" }] },
   ],
 };
 
@@ -45,7 +43,12 @@ describe("attraction stations", () => {
     expect(
       schema.safeParse({
         ...attraction,
-        stations: [{ name: "Station", history: [{ date: "2020", kind: "retrack" }] }],
+        stations: [
+          {
+            name: "Station",
+            history: [{ date: "2020", changes: [{ path: "trajectory.lengthM", newValue: 100 }] }],
+          },
+        ],
       }).success,
     ).toBe(false);
   });
@@ -66,7 +69,7 @@ describe("attraction stations", () => {
         expect.objectContaining({
           name: "history",
           kind: "array",
-          of: expect.arrayContaining([expect.objectContaining({ name: "kind", kind: "select" })]),
+          of: expect.arrayContaining([expect.objectContaining({ name: "changes", kind: "array" })]),
         }),
       ]),
     });
@@ -83,12 +86,14 @@ describe("attraction stations", () => {
           {
             ...station,
             history: [
-              { date: "1983", kind: "constructionStarted", contractorOrganizationIds: ["builder"] },
+              {
+                date: "1983",
+                title: "Construction started",
+                sources: [{ name: "Construction photo", imageId: "building" }],
+              },
               {
                 date: "1990",
-                kind: "ownershipChange",
-                previousOwnerOrganizationIds: ["old-owner"],
-                newOwnerOrganizationIds: ["new-owner"],
+                changes: [{ path: "imageIds", oldValue: ["old-photo"], newValue: ["new-photo"] }],
               },
             ],
           },
@@ -101,12 +106,12 @@ describe("attraction stations", () => {
       "stations.*.imageIds.*",
       "stations.*.primaryImageId",
       "stations.*.sources.*.imageId",
-      "stations.*.history.*.contractorOrganizationIds.*",
-      "stations.*.history.*.previousOwnerOrganizationIds.*",
-      "stations.*.history.*.newOwnerOrganizationIds.*",
+      "stations.*.history.*.sources.*.imageId",
+      "stations.0.history.1.changes.0.oldValue.*",
+      "stations.0.history.1.changes.0.newValue.*",
     ]);
     const targets: RepositoryEntry[] = [
-      ...["photo", "map"].map((id) => ({
+      ...["photo", "map", "building", "old-photo", "new-photo"].map((id) => ({
         collection: "images" as const,
         path: `src/content/images/${id}.json`,
         data: { id },

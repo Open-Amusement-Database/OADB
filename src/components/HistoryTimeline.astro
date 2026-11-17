@@ -1,5 +1,12 @@
 ---
 import { getEntry } from "astro:content";
+import {
+  formatHistoryChange,
+  formatHistoryDate as formatDate,
+  historyEventTitle as getEventTitle,
+} from "../lib/history-display";
+import { collections, entryTitle } from "../studio/core/collections";
+import { historyReferences } from "../studio/core/history-references";
 import type { HistoryEvent } from "../content/schemas";
 import { faTrain } from "@fortawesome/free-solid-svg-icons";
 import FontAwesomeIcon from "./FontAwesomeIcon.astro";
@@ -23,130 +30,62 @@ const { items, organizationNames = new Map<string, string>() } = Astro.props;
 // Candidate dates determine placement only; the timeline displays every alternative.
 const sortDate = (event: HistoryEvent) =>
   event.date ?? event.dateCandidates?.map((candidate) => candidate.date).sort()[0] ?? "";
-const sourceImageIds = [...new Set(items.flatMap(({ event }) =>
-  event.dateCandidates?.flatMap((candidate) =>
-    candidate.sources.flatMap((source) => source.imageId ? [source.imageId] : []),
-  ) ?? [],
-))];
-const sourceImages = new Map(await Promise.all(sourceImageIds.map(async (id) =>
-  [id, (await getEntry("images", id))?.data.path] as const,
-)));
+const sourceImageIds = [
+  ...new Set(
+    items.flatMap(({ event }) =>
+      [
+        ...(event.sources ?? []),
+        ...(event.dateCandidates?.flatMap((candidate) => candidate.sources) ?? []),
+      ].flatMap((source) => (source.imageId ? [source.imageId] : [])),
+    ),
+  ),
+];
+const relationships = [
+  ...new Map(
+    Object.values(collections)
+      .flatMap((definition) => definition.relationships)
+      .map((relation) => [`${relation.path}:${relation.collection}`, relation]),
+  ).values(),
+];
+const references = historyReferences({ history: items.map(({ event }) => event) }, relationships);
+const referenceNames = new Map(organizationNames);
+await Promise.all(
+  references.map(async ({ relation, value }) => {
+    if (referenceNames.has(value)) return;
+    const entry = await getEntry(relation.collection, value);
+    if (entry) referenceNames.set(value, entryTitle(collections[relation.collection], entry.data));
+  }),
+);
+const sourceImages = new Map(
+  await Promise.all(
+    sourceImageIds.map(async (id) => [id, (await getEntry("images", id))?.data.path] as const),
+  ),
+);
 
 const sortedItems = items
   .map((item, index) => ({ ...item, index }))
-  .sort((left, right) => sortDate(left.event).localeCompare(sortDate(right.event)) || left.index - right.index);
+  .sort(
+    (left, right) =>
+      sortDate(left.event).localeCompare(sortDate(right.event)) || left.index - right.index,
+  );
 const primaryCount = sortedItems.filter((item) => !item.related).length;
 const relatedCount = sortedItems.length - primaryCount;
 
-const formatDate = (date: string) => {
-  const [year, month, day] = date.split("-").map(Number);
-  if (!month) return String(year);
-
-  return new Intl.DateTimeFormat("en", {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "long",
-    ...(day ? { day: "numeric" as const } : {}),
-  }).format(new Date(Date.UTC(year!, month - 1, day ?? 1)));
-};
-
-const organizationList = (ids: string[] | undefined) =>
-  ids?.map((id) => organizationNames.get(id) ?? id).join(", ");
-
-const formatStatus = (status: string) =>
-  status.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (letter) => letter.toUpperCase());
-
-const getEventTitle = (event: HistoryEvent) => {
-  switch (event.kind) {
-    case "announced":
-      return "Announced";
-    case "constructionStarted":
-      return "Construction started";
-    case "constructionFinished":
-      return "Construction finished";
-    case "pressOpening":
-      return "Press opening";
-    case "limitedPreviews":
-      return "Limited previews began";
-    case "publicOpening":
-      return "Opened to the public";
-    case "closure":
-      return event.temporary ? "Temporarily closed" : "Closed";
-    case "ownershipChange":
-      return "Ownership changed";
-    case "renameOrRebrand":
-      return "Renamed or rebranded";
-    case "retrack":
-      return "Retracked";
-    case "trainChange":
-      return "Trains changed";
-    case "statusChange":
-      return "Status changed";
-  }
-};
-
 const getEventFacts = (event: HistoryEvent) => {
-  const facts: string[] = [];
-
-  switch (event.kind) {
-    case "announced":
-      if (event.plannedPublicOpeningDate) {
-        facts.push(`Planned opening: ${formatDate(event.plannedPublicOpeningDate)}`);
-      }
-      break;
-    case "constructionStarted":
-    case "constructionFinished": {
-      const contractors = organizationList(event.contractorOrganizationIds);
-      if (contractors) facts.push(`Contractor${event.contractorOrganizationIds?.length === 1 ? "" : "s"}: ${contractors}`);
-      break;
-    }
-    case "limitedPreviews":
-      if (event.endDate) facts.push(`Ended: ${formatDate(event.endDate)}`);
-      break;
-    case "closure":
-      if (event.expectedReopeningDate) {
-        facts.push(`Expected reopening: ${formatDate(event.expectedReopeningDate)}`);
-      }
-      break;
-    case "ownershipChange": {
-      const previousOwners = organizationList(event.previousOwnerOrganizationIds);
-      const newOwners = organizationList(event.newOwnerOrganizationIds);
-      if (previousOwners) facts.push(`Previous owner${event.previousOwnerOrganizationIds?.length === 1 ? "" : "s"}: ${previousOwners}`);
-      if (newOwners) facts.push(`New owner${event.newOwnerOrganizationIds.length === 1 ? "" : "s"}: ${newOwners}`);
-      break;
-    }
-    case "renameOrRebrand":
-      facts.push(`${event.previousName} → ${event.newName}`);
-      break;
-    case "retrack": {
-      const contractors = organizationList(event.contractorOrganizationIds);
-      if (contractors) facts.push(`Contractor${event.contractorOrganizationIds?.length === 1 ? "" : "s"}: ${contractors}`);
-      if (event.retrackedLengthM) facts.push(`${event.retrackedLengthM} m of track`);
-      break;
-    }
-    case "trainChange":
-      if (event.manufacturerOrganizationId) {
-        facts.push(
-          `Manufacturer: ${organizationNames.get(event.manufacturerOrganizationId) ?? event.manufacturerOrganizationId}`,
-        );
-      }
-      if (event.previousTrainDescription) facts.push(`Previous trains: ${event.previousTrainDescription}`);
-      if (event.newTrainDescription) facts.push(`New trains: ${event.newTrainDescription}`);
-      break;
-    case "statusChange":
-      facts.push(
-        event.previousStatus
-          ? `${event.previousStatus} → ${event.newStatus}`
-          : `New status: ${event.newStatus}`,
-      );
-      break;
-  }
-
-  if ("statusAfter" in event && event.statusAfter)
-    facts.push(`Status after: ${formatStatus(event.statusAfter)}`);
-
-  return facts;
+  const title = getEventTitle(event);
+  if (
+    event.changes?.length === 1 &&
+    event.changes[0].path === "status" &&
+    ["Opened to the public", "Temporarily closed", "Closed"].includes(title)
+  )
+    return [];
+  return (
+    event.changes
+      ?.map((change) => formatHistoryChange(change, referenceNames))
+      .filter((fact) => fact.replace(/\.$/, "") !== title) ?? []
+  );
 };
+
 ---
 
 <div class="relative" data-history-timeline>
@@ -194,6 +133,17 @@ const getEventFacts = (event: HistoryEvent) => {
             </div>
             <h3 class="mt-1 text-base font-semibold">{getEventTitle(item.event)}</h3>
             {item.event.description && <p class="mt-1 text-slate-300">{item.event.description}</p>}
+            {item.event.sources && (
+              <details class="mt-2 text-sm text-slate-300">
+                <summary class="cursor-pointer">Sources</summary>
+                <ul class="mt-2 space-y-1">
+                  {item.event.sources.map((source) => {
+                    const href = source.url ?? (source.imageId ? sourceImages.get(source.imageId) : undefined);
+                    return <li>{href ? <a href={href}>{source.name}</a> : source.name}{source.description && <span> — {source.description}</span>}</li>;
+                  })}
+                </ul>
+              </details>
+            )}
             {item.event.dateCandidates && (
               <details class="mt-2 text-sm text-slate-300">
                 <summary class="cursor-pointer">Sources for disputed dates</summary>

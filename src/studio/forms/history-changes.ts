@@ -23,9 +23,22 @@ export function historyChangesField(
     kind: "custom",
     reloadOnChangeOf: ["path"],
     render(context) {
+      if (!context.element.dataset.initialized) {
+        context.element.dataset.initialized = "true";
+        const initial = context.field.defaultValue;
+        context.setValue(typeof initial === "function" ? initial(context) : initial);
+        return;
+      }
       const path = String(context.data.path ?? "");
-      if (context.element.dataset.path === path && context.element.firstChild) return;
+      const fingerprint = JSON.stringify(context.data[side]) ?? "unknown";
+      if (
+        context.element.dataset.path === path &&
+        context.element.dataset.value === fingerprint &&
+        context.element.firstChild
+      )
+        return;
       context.element.dataset.path = path;
+      context.element.dataset.value = fingerprint;
       context.element.replaceChildren();
       const schema = subject && historyFieldSchemas(subject, path)[0];
       const field = schema && unwrapHistorySchema(schema);
@@ -50,7 +63,10 @@ export function historyChangesField(
       const complex = ["ZodArray", "ZodObject", "ZodRecord", "ZodUnion"].includes(type ?? "");
       const input = document.createElement(complex ? "textarea" : "input");
       input.setAttribute("aria-label", side === "oldValue" ? "Previous value" : "New value");
-      if (input instanceof HTMLInputElement) input.type = type === "ZodNumber" ? "number" : "text";
+      if (input instanceof HTMLInputElement) {
+        input.type = type === "ZodNumber" ? "number" : "text";
+        if (type === "ZodNumber") input.step = "any";
+      }
       input.value =
         value === undefined || value === null
           ? ""
@@ -100,7 +116,9 @@ export function historyChangesField(
       function update() {
         input.hidden = mode.value !== "value";
         if (mode.value !== "value") {
-          context.setValue(mode.value === "absent" ? null : undefined);
+          const next = mode.value === "absent" ? null : undefined;
+          context.element.dataset.value = JSON.stringify(next) ?? "unknown";
+          context.setValue(next);
           return;
         }
         try {
@@ -113,9 +131,11 @@ export function historyChangesField(
                   : undefined
                 : input.value;
           input.setCustomValidity("");
+          context.element.dataset.value = JSON.stringify(next) ?? "unknown";
           context.setValue(next);
         } catch {
           input.setCustomValidity("Enter valid JSON");
+          context.element.dataset.value = JSON.stringify(input.value);
           context.setValue(input.value);
         }
       }
@@ -130,6 +150,13 @@ export function historyChangesField(
     kind: "array",
     newButtonLabel: "Add change",
     renderEntry: (change) => String(change.path ?? "Field change"),
+    // The generic array editor treats null as an empty default; preserve absent vs unknown.
+    mapFieldsOnEdit: (fields, entry) =>
+      fields.map((field) =>
+        field.name === "oldValue" || field.name === "newValue"
+          ? { ...field, defaultValue: () => entry[field.name] }
+          : field,
+      ),
     of: [
       {
         name: "path",
