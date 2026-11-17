@@ -10,7 +10,9 @@
     "trainsOrVehicles": 4
   },
   "trajectory": {
-    "guidance": ["track"],
+    "guidance": [
+      "track"
+    ],
     "trackMaterial": "wood",
     "metrics": {
       "heightM": 12.6,
@@ -27,10 +29,18 @@
   "history": [
     {
       "date": "1914",
-      "kind": "publicOpening",
-      "description": "Opened as the Mountain Coaster; Tivoli's history identifies it as the ride now known as the Roller Coaster."
+      "description": "Opened as the Mountain Coaster; Tivoli's history identifies it as the ride now known as the Roller Coaster.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
-  "imageIds": ["a508568e-ac2a-4eab-9f4c-43307497cbb0"],
+  "imageIds": [
+    "a508568e-ac2a-4eab-9f4c-43307497cbb0"
+  ],
   "primaryImageId": "a508568e-ac2a-4eab-9f4c-43307497cbb0"
 }

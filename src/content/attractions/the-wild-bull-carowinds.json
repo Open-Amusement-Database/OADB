@@ -48,17 +48,26 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1979",
-      "statusAfter": "operating",
-      "description": "Opened as part of the original County Fair expansion."
+      "description": "Opened as part of the original County Fair expansion.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "1998",
-      "temporary": false,
-      "statusAfter": "removed",
-      "description": "Closed and removed for Top Gun: The Jet Coaster, which opened in 1999 and later became Afterburn."
+      "description": "Closed and removed for Top Gun: The Jet Coaster, which opened in 1999 and later became Afterburn.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

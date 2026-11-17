@@ -30,14 +30,24 @@
   "history": [
     {
       "date": "1999",
-      "kind": "publicOpening",
-      "statusAfter": "seasonal"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
     },
     {
       "date": "2020-02-02",
-      "kind": "closure",
-      "statusAfter": "removed",
-      "description": "The final winter season ended; later editions used a different outdoor arrangement."
+      "description": "The final winter season ended; later editions used a different outdoor arrangement.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "eventIds": [

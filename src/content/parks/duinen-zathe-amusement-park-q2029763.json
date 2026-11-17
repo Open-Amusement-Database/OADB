@@ -45,23 +45,28 @@
   "history": [
     {
       "date": "2002",
-      "kind": "relocation",
-      "previousAddress": {
-        "streetAddress": "Boerestreek",
-        "locality": "Appelscha",
-        "region": "Fryslân",
-        "countryCode": "NL",
-        "full": "Boerestreek, Appelscha, Netherlands"
-      },
-      "newAddress": {
-        "streetAddress": "Noorder Es 1",
-        "postalCode": "8426 GW",
-        "locality": "Appelscha",
-        "region": "Fryslân",
-        "countryCode": "NL",
-        "full": "Noorder Es 1, 8426 GW Appelscha, Netherlands"
-      },
-      "description": "The park relocated from Boerestreek to Noorder Es in Appelscha."
+      "description": "The park relocated from Boerestreek to Noorder Es in Appelscha.",
+      "title": "Relocated",
+      "changes": [
+        {
+          "path": "address",
+          "oldValue": {
+            "streetAddress": "Boerestreek",
+            "locality": "Appelscha",
+            "region": "Fryslân",
+            "countryCode": "NL",
+            "full": "Boerestreek, Appelscha, Netherlands"
+          },
+          "newValue": {
+            "streetAddress": "Noorder Es 1",
+            "postalCode": "8426 GW",
+            "locality": "Appelscha",
+            "region": "Fryslân",
+            "countryCode": "NL",
+            "full": "Noorder Es 1, 8426 GW Appelscha, Netherlands"
+          }
+        }
+      ]
     }
   ],
   "imageIds": [

@@ -23,10 +23,15 @@
   "history": [
     {
       "date": "1992-04-12",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "dateCandidates": [
         {
           "date": "2004-09-05",
@@ -49,7 +54,14 @@
           ]
         }
       ],
-      "description": "Independent account gives the final operating day; Disney Archives gives the following day as closure. Both date conventions retained."
+      "description": "Independent account gives the final operating day; Disney Archives gives the following day as closure. Both date conventions retained.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

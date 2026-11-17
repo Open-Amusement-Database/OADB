@@ -93,23 +93,38 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2006",
-      "statusAfter": "operating",
-      "description": "Contemporary Dollymania reporting and subsequent AP coverage confirm opening; precise public opening day not established."
+      "description": "Contemporary Dollymania reporting and subsequent AP coverage confirm opening; precise public opening day not established.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2010",
-      "statusAfter": "sbno",
-      "description": "COASTER-net (6 June 2011) reports no operation since autumn 2010. The ride remained standing throughout 2011; AP corroborates that season’s closure."
+      "description": "COASTER-net (6 June 2011) reports no operation since autumn 2010. The ride remained standing throughout 2011; AP corroborates that season’s closure.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2012",
-      "previousStatus": "sbno",
-      "newStatus": "removed",
-      "description": "Removal announced following the February settlement before the 24 March season opening; Coaster101 later confirms removal in 2012. This is the Wikipedia tables’ 2012 endpoint, not the last operating year. Drop Line reused the foundation and queue in 2017."
+      "description": "Removal announced following the February settlement before the 24 March season opening; Coaster101 later confirms removal in 2012. This is the Wikipedia tables’ 2012 endpoint, not the last operating year. Drop Line reused the foundation and queue in 2017.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "manufacturerIds": [

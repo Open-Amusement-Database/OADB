@@ -17,19 +17,35 @@
   "history": [
     {
       "date": "1980-06-15",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2005",
-      "kind": "closure",
-      "statusAfter": "defunct",
-      "description": "Withdrawn by the end of the season, after already being out of use for several months."
+      "description": "Withdrawn by the end of the season, after already being out of use for several months.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2009-01",
-      "kind": "statusChange",
-      "newStatus": "removed",
-      "description": "Pond and lighthouse removed for Station de Oost."
+      "description": "Pond and lighthouse removed for Station de Oost.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "attractionType": "activity"

@@ -57,8 +57,14 @@
   "environment": "outdoor",
   "history": [
     {
-      "kind": "publicOpening",
-      "date": "2018"
+      "date": "2018",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "capacity": {
@@ -66,10 +72,14 @@
     "cycleTimeSeconds": 300
   },
   "trajectory": {
-    "guidance": ["track"],
+    "guidance": [
+      "track"
+    ],
     "metrics": {
       "heightM": 4
     }
   },
-  "manufacturerIds": ["sbf-visa-group"]
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ]
 }

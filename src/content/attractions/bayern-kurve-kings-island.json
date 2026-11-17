@@ -50,15 +50,25 @@
   "history": [
     {
       "date": "1973",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened in Oktoberfest."
+      "description": "Opened in Oktoberfest.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1982",
-      "kind": "closure",
-      "temporary": false,
-      "description": "Final season at Kings Island; subsequently removed and transferred to Australia’s Wonderland."
+      "description": "Final season at Kings Island; subsequently removed and transferred to Australia’s Wonderland.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

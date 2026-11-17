@@ -81,61 +81,75 @@
   ],
   "history": [
     {
-      "kind": "announced",
       "date": "2000-08-01",
-      "description": "Paramount’s Kings Dominion announced the air-launched coaster for spring 2001."
+      "description": "Paramount’s Kings Dominion announced the air-launched coaster for spring 2001.",
+      "title": "Announced"
     },
     {
-      "kind": "relocation",
       "date": "2000",
-      "previousAddress": {
-        "locality": "Logan",
-        "region": "Utah",
-        "countryCode": "US"
-      },
-      "newAddress": {
-        "locality": "Doswell",
-        "region": "Virginia",
-        "countryCode": "US"
-      },
-      "description": "S&S transferred its Thrust Air 2000 prototype to Kings Dominion and modified the layout for the site. The prototype had been demonstrated at the Logan factory in late 1999."
+      "description": "S&S transferred its Thrust Air 2000 prototype to Kings Dominion and modified the layout for the site. The prototype had been demonstrated at the Logan factory in late 1999. Previous location: Logan, Utah, US. New location: Doswell, Virginia, US.",
+      "title": "Relocated"
     },
     {
-      "kind": "constructionStarted",
       "date": "2000",
-      "description": "Construction was underway by October 17; the park reported the first track delivery on October 2."
+      "description": "Construction was underway by October 17; the park reported the first track delivery on October 2.",
+      "title": "Construction started"
     },
     {
-      "kind": "publicOpening",
       "date": "2001-03-24",
-      "statusAfter": "operating",
-      "description": "Opened to the public at Kings Dominion."
+      "description": "Opened to the public at Kings Dominion.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2002",
-      "temporary": true,
-      "description": "The coaster remained closed for approximately the first three months of the season for modifications."
+      "description": "The coaster remained closed for approximately the first three months of the season for modifications.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2002-06-20",
-      "newStatus": "operating",
-      "description": "Reported reopening after modifications; the date is given by Wikipedia, citing a contemporary Ultimate Rollercoaster report."
+      "description": "Reported reopening after modifications; the date is given by Wikipedia, citing a contemporary Ultimate Rollercoaster report.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2007",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Final operating season. Historical reports agree on 2007; the exact last operating day has not been independently confirmed."
+      "description": "Final operating season. Historical reports agree on 2007; the exact last operating day has not been independently confirmed.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2008",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "Dismantled by the park’s March 22 opening day. The station and some foundations remained."
+      "description": "Dismantled by the park’s March 22 opening day. The station and some foundations remained.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

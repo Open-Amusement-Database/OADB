@@ -26,8 +26,14 @@
   "history": [
     {
       "date": "1969",
-      "kind": "publicOpening",
-      "description": "Efteling's steam railway began operating with locomotive Aagje."
+      "description": "Efteling's steam railway began operating with locomotive Aagje.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "draft": false,
@@ -35,7 +41,9 @@
     {
       "name": "Station Marerijk",
       "status": "operating",
-      "imageIds": ["704fa390-cb0b-4c84-a230-fba3effde140"],
+      "imageIds": [
+        "704fa390-cb0b-4c84-a230-fba3effde140"
+      ],
       "primaryImageId": "704fa390-cb0b-4c84-a230-fba3effde140",
       "sources": [
         {
@@ -62,21 +70,34 @@
       "history": [
         {
           "date": "1974",
-          "kind": "publicOpening",
-          "description": "Opened as Station St. Nicolaasplaets, replacing Station Sprookjesbos at a different location."
+          "description": "Opened as Station St. Nicolaasplaets, replacing Station Sprookjesbos at a different location.",
+          "title": "Opened to the public",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "operating"
+            }
+          ]
         },
         {
           "date": "1999",
-          "kind": "renameOrRebrand",
-          "previousName": "Station West",
-          "newName": "Station Marerijk"
+          "title": "Renamed",
+          "changes": [
+            {
+              "path": "name",
+              "oldValue": "Station West",
+              "newValue": "Station Marerijk"
+            }
+          ]
         }
       ]
     },
     {
       "name": "Station de Oost",
       "status": "operating",
-      "imageIds": ["dabb982a-c883-4458-9009-e81cc06d50d9"],
+      "imageIds": [
+        "dabb982a-c883-4458-9009-e81cc06d50d9"
+      ],
       "primaryImageId": "dabb982a-c883-4458-9009-e81cc06d50d9",
       "sources": [
         {
@@ -108,8 +129,14 @@
       "history": [
         {
           "date": "2009-12-12",
-          "kind": "publicOpening",
-          "description": "Opened to the public as the replacement for the nearby Station Ruigrijk platform."
+          "description": "Opened to the public as the replacement for the nearby Station Ruigrijk platform.",
+          "title": "Opened to the public",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "operating"
+            }
+          ]
         }
       ]
     },
@@ -135,7 +162,6 @@
       ],
       "history": [
         {
-          "kind": "publicOpening",
           "dateCandidates": [
             {
               "date": "1968",
@@ -158,13 +184,25 @@
               ]
             }
           ],
-          "description": "Sources disagree on the opening year. The railway history distinguishes construction in 1968 from passenger service in 1969."
+          "description": "Sources disagree on the opening year. The railway history distinguishes construction in 1968 from passenger service in 1969.",
+          "title": "Opened to the public",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "operating"
+            }
+          ]
         },
         {
           "date": "1974",
-          "kind": "closure",
-          "statusAfter": "defunct",
-          "description": "Passenger service ended when Station Marerijk opened at a different location."
+          "description": "Passenger service ended when Station Marerijk opened at a different location.",
+          "title": "Closed",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "defunct"
+            }
+          ]
         }
       ]
     },
@@ -191,15 +229,25 @@
       "history": [
         {
           "date": "1984",
-          "kind": "closure",
-          "statusAfter": "sbno",
-          "description": "Taken out of use after the railway was converted to a continuous circuit."
+          "description": "Taken out of use after the railway was converted to a continuous circuit.",
+          "title": "Closed",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "sbno"
+            }
+          ]
         },
         {
           "date": "1985",
-          "kind": "statusChange",
-          "newStatus": "removed",
-          "description": "The storm-damaged platform canopy was cleared and not rebuilt."
+          "description": "The storm-damaged platform canopy was cleared and not rebuilt.",
+          "title": "Status changed",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "removed"
+            }
+          ]
         }
       ]
     },
@@ -231,20 +279,36 @@
       "history": [
         {
           "date": "1984",
-          "kind": "publicOpening",
-          "description": "Opened as Station Oost."
+          "description": "Opened as Station Oost.",
+          "title": "Opened to the public",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "operating"
+            }
+          ]
         },
         {
           "date": "1999",
-          "kind": "renameOrRebrand",
-          "previousName": "Station Oost",
-          "newName": "Station Ruigrijk"
+          "title": "Renamed",
+          "changes": [
+            {
+              "path": "name",
+              "oldValue": "Station Oost",
+              "newValue": "Station Ruigrijk"
+            }
+          ]
         },
         {
           "date": "2009",
-          "kind": "closure",
-          "statusAfter": "removed",
-          "description": "The platform was removed and replaced by the nearby Station de Oost."
+          "description": "The platform was removed and replaced by the nearby Station de Oost.",
+          "title": "Closed",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "removed"
+            }
+          ]
         }
       ]
     },
@@ -271,19 +335,32 @@
       "history": [
         {
           "date": "1988",
-          "kind": "publicOpening",
-          "description": "Opened as an outdoor passenger halt near Fata Morgana."
+          "description": "Opened as an outdoor passenger halt near Fata Morgana.",
+          "title": "Opened to the public",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "operating"
+            }
+          ]
         },
         {
           "date": "1995",
-          "kind": "statusChange",
-          "newStatus": "removed",
-          "description": "The disused platform was removed for the Fata Morgana events complex; the last passenger service date remains uncertain."
+          "description": "The disused platform was removed for the Fata Morgana events complex; the last passenger service date remains uncertain.",
+          "title": "Status changed",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "removed"
+            }
+          ]
         }
       ]
     }
   ],
-  "imageIds": ["2862e835-52dc-480b-a5ae-f2d7da30b94d"],
+  "imageIds": [
+    "2862e835-52dc-480b-a5ae-f2d7da30b94d"
+  ],
   "primaryImageId": "2862e835-52dc-480b-a5ae-f2d7da30b94d",
   "attractionType": "ride",
   "heightRestrictionCm": {

@@ -12,17 +12,31 @@
       "url": "https://www.eftepedia.nl/lemma/Kinder_Winter_Wonderland"
     }
   ],
-  "eventIds": ["efteling-winter-efteling"],
+  "eventIds": [
+    "efteling-winter-efteling"
+  ],
   "description": "Former seasonal indoor play attraction, first installed in 1999. Moved between temporary locations; its components joined IJspaleis in winter 2013–2014.",
   "history": [
     {
       "date": "1999",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2013",
-      "kind": "closure",
-      "description": "Ceased as a separate attraction; components transferred to IJspaleis."
+      "description": "Ceased as a separate attraction; components transferred to IJspaleis.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

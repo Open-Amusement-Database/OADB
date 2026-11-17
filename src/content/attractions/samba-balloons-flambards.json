@@ -65,26 +65,30 @@
   "history": [
     {
       "date": "2023",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Introduced as the replacement for the separate Balloon Race, after the delivery delay reported in March. Coasterpedia reports 29 April, citing a prior park announcement; actual first-day operation was not independently verified."
+      "description": "Introduced as the replacement for the separate Balloon Race, after the delivery delay reported in March. Coasterpedia reports 29 April, citing a prior park announcement; actual first-day operation was not independently verified.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2024",
-      "kind": "closure",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Final operating season at Flambards. The park announced immediate permanent closure on 4 November; the precise final operating day for Samba Balloons is not established."
+      "description": "Final operating season at Flambards. The park announced immediate permanent closure on 4 November; the precise final operating day for Samba Balloons is not established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2025",
-      "kind": "relocation",
-      "newAddress": {
-        "locality": "South Woodham Ferrers",
-        "region": "Essex",
-        "countryCode": "GB"
-      },
-      "description": "Coasterpedia reports reopening at Marsh Farm as Balloon Ride in 2025. This is the reported destination opening year, not a verified transport date. The current Marsh Farm website corroborates a Balloon Ride there but does not independently document its Flambards origin."
+      "description": "Coasterpedia reports reopening at Marsh Farm as Balloon Ride in 2025. This is the reported destination opening year, not a verified transport date. The current Marsh Farm website corroborates a Balloon Ride there but does not independently document its Flambards origin. New location: South Woodham Ferrers, Essex, GB.",
+      "title": "Relocated"
     }
   ]
 }

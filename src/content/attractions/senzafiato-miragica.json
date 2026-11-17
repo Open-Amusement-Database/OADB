@@ -85,28 +85,30 @@
   "history": [
     {
       "date": "2009-04-03",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened with Miragica."
+      "description": "Opened with Miragica.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2018",
-      "kind": "closure",
-      "statusAfter": "sbno",
-      "description": "Closed with the park after its final operating season."
+      "description": "Closed with the park after its final operating season.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
       "date": "2024",
-      "kind": "relocation",
-      "previousAddress": {
-        "locality": "Molfetta",
-        "countryCode": "IT"
-      },
-      "newAddress": {
-        "locality": "Vancouver",
-        "countryCode": "CA"
-      },
-      "description": "Reopened at Playland as ThunderVolt following Zamperla refurbishment with a replacement LSM launch and Lightning train. The exact removal date from Miragica is not established."
+      "description": "Reopened at Playland as ThunderVolt following Zamperla refurbishment with a replacement LSM launch and Lightning train. The exact removal date from Miragica is not established. Previous location: Molfetta, IT. New location: Vancouver, CA.",
+      "title": "Relocated"
     }
   ]
 }

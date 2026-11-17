@@ -56,23 +56,37 @@
   "history": [
     {
       "date": "2003",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened near the south entrance. Contemporary coverage identifies a new HUSS Booster; the entrance had moved downhill to create space."
+      "description": "Opened near the south entrance. Contemporary coverage identifies a new HUSS Booster; the entrance had moved downhill to create space.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2016",
-      "kind": "closure",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Final operating season at Linnanmäki. Closure was announced for season end; an exact last ride date is not independently established."
+      "description": "Final operating season at Linnanmäki. Closure was announced for season end; an exact last ride date is not independently established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2017",
-      "kind": "statusChange",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "Removal was complete by the 2017 season, when Magia occupied the site. This dates the confirmed replacement state, not a precise dismantling day."
+      "description": "Removal was complete by the 2017 season, when Magia occupied the site. This dates the confirmed replacement state, not a precise dismantling day.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

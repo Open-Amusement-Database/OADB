@@ -70,14 +70,19 @@
   "history": [
     {
       "date": "2008-03-13",
-      "kind": "pressOpening",
-      "description": "Presented and ridden at the season press event, documented by the official release and the contemporary onride eyewitness report."
+      "description": "Presented and ridden at the season press event, documented by the official release and the contemporary onride eyewitness report.",
+      "title": "Press opening"
     },
     {
       "date": "2008-03-15",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened to the public with the 2008 season in the expanded England area. The official opening-weekend release and same-day local news corroborate this date."
+      "description": "Opened to the public with the 2008 season in the expanded England area. The official opening-weekend release and same-day local news corroborate this date.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "location": {

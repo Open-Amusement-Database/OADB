@@ -104,20 +104,28 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2010-11-04",
-      "statusAfter": "operating",
-      "description": "Opened to the public at Ferrari World Abu Dhabi."
+      "description": "Opened to the public at Ferrari World Abu Dhabi.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2024-01",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Closed for refurbishment; contemporary reopening reports identify January without a precise closure day."
+      "description": "Closed for refurbishment; contemporary reopening reports identify January without a precise closure day.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "dateCandidates": [
         {
           "date": "2024-12-23",
@@ -140,16 +148,26 @@
           ]
         }
       ],
-      "previousStatus": "sbno",
-      "newStatus": "operating",
-      "description": "Reopened after the long refurbishment closure. Theme Park Insider reports 23 December; The National reports Tuesday, 24 December."
+      "description": "Reopened after the long refurbishment closure. Theme Park Insider reports 23 December; The National reports Tuesday, 24 December.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2026-05",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Closed for maintenance around 12 May according to Screamscape. Ferrari World still lists the ride as closed for maintenance on 15 November 2026, without a reopening date."
+      "description": "Closed for maintenance around 12 May according to Screamscape. Ferrari World still lists the ride as closed for maintenance on 15 November 2026, without a reopening date.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     }
   ],
   "rideModel": {

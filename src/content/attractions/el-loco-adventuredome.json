@@ -81,26 +81,42 @@
   ],
   "history": [
     {
-      "kind": "announced",
       "date": "2013-02-07",
-      "plannedPublicOpeningDate": "2013-12",
-      "description": "MGM announced the custom S&S coaster as a replacement for Rim Runner, initially targeting December 2013."
+      "description": "MGM announced the custom S&S coaster as a replacement for Rim Runner, initially targeting December 2013. Planned public opening: 2013-12.",
+      "title": "Announced"
     },
     {
-      "kind": "publicOpening",
       "date": "2014-02-18",
-      "description": "Opened at Adventuredome; the park issued its opening release the following day."
+      "description": "Opened at Adventuredome; the park issued its opening release the following day.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2019-03-25",
-      "temporary": true,
-      "description": "Closed after a rider fell from the moving coaster, pending investigation and testing."
+      "description": "Closed after a rider fell from the moving coaster, pending investigation and testing.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "publicOpening",
       "date": "2019",
-      "description": "Reopened by August 5 following inspection, recertification, revised operator rules and changes to lap-restraint sensors, as reported by KSNV and KTNV."
+      "description": "Reopened by August 5 following inspection, recertification, revised operator rules and changes to lap-restraint sensors, as reported by KSNV and KTNV.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "rideModel": {

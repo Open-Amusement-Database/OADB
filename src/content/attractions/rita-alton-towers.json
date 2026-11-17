@@ -43,22 +43,32 @@
   },
   "history": [
     {
-      "kind": "constructionStarted",
       "date": "2004-09",
-      "description": "Groundwork began in Ug Land."
+      "description": "Groundwork began in Ug Land.",
+      "title": "Construction started"
     },
     {
-      "kind": "publicOpening",
       "date": "2005-04-01",
-      "statusAfter": "operating",
-      "description": "Opened as Rita - Queen of Speed in Ug Land with a motor-racing theme."
+      "description": "Opened as Rita - Queen of Speed in Ug Land with a motor-racing theme.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2010-03-20",
-      "previousName": "Rita - Queen of Speed",
-      "newName": "Rita",
-      "description": "Renamed and rethemed for Dark Forest, with weathered raceway scenery and a revised launch soundtrack."
+      "description": "Renamed and rethemed for Dark Forest, with weathered raceway scenery and a revised launch soundtrack.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Rita - Queen of Speed",
+          "newValue": "Rita"
+        }
+      ]
     }
   ],
   "sources": [

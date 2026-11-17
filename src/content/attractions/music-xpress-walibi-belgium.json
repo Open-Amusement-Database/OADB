@@ -29,20 +29,37 @@
   "history": [
     {
       "date": "1995",
-      "kind": "publicOpening",
-      "description": "Opened as Walibi Express."
+      "description": "Opened as Walibi Express.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2012",
-      "kind": "renameOrRebrand",
-      "previousName": "Walibi Express",
-      "newName": "Music Xpress",
-      "description": "Refurbished with the W.A.B. and The SkunX music theme."
+      "description": "Refurbished with the W.A.B. and The SkunX music theme.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Walibi Express",
+          "newValue": "Music Xpress"
+        }
+      ]
     },
     {
       "date": "2017",
-      "kind": "closure",
-      "description": "Closed permanently."
+      "description": "Closed permanently.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "attractionType": "ride"

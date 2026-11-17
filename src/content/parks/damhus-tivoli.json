@@ -29,20 +29,37 @@
   "history": [
     {
       "date": "1934",
-      "kind": "publicOpening",
-      "description": "A seasonal amusement park opened in Damhuskroen's garden."
+      "description": "A seasonal amusement park opened in Damhuskroen's garden.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1936",
-      "kind": "renameOrRebrand",
-      "previousName": "Seasonal mobile amusement park at Damhuskroen",
-      "newName": "Damhus Tivoli",
-      "description": "The Stephansen family developed the site into a permanent tivoli."
+      "description": "The Stephansen family developed the site into a permanent tivoli.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Seasonal mobile amusement park at Damhuskroen",
+          "newValue": "Damhus Tivoli"
+        }
+      ]
     },
     {
       "date": "1998",
-      "kind": "closure",
-      "description": "The park was closed by the end of the Rødovre Archive collection period; the exact final public operating date remains a review item."
+      "description": "The park was closed by the end of the Rødovre Archive collection period; the exact final public operating date remains a review item.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "administrativeHierarchy": [

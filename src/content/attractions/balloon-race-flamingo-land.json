@@ -8,7 +8,9 @@
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "A Zamperla Balloon Race family ride in Riverside One, with balloon-themed, four-seat gondolas that rise and rotate around a central structure.",
-  "manufacturerIds": ["zamperla"],
+  "manufacturerIds": [
+    "zamperla"
+  ],
   "heightRestrictionCm": {
     "minUnaccompanied": 107
   },
@@ -57,7 +59,6 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "dateCandidates": [
         {
           "date": "1987",
@@ -80,7 +81,14 @@
           ]
         }
       ],
-      "description": "Sources disagree on the opening year. Both claims are retained pending direct historical evidence; neither establishes an exact opening day."
+      "description": "Sources disagree on the opening year. Both claims are retained pending direct historical evidence; neither establishes an exact opening day.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "rideModel": {

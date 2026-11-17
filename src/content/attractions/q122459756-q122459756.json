@@ -43,15 +43,26 @@
   "history": [
     {
       "date": "2005",
-      "kind": "publicOpening",
-      "description": "Opened as De Piratenbaan."
+      "description": "Opened as De Piratenbaan.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2013",
-      "kind": "renameOrRebrand",
-      "previousName": "De Piratenbaan",
-      "newName": "Wickie Coaster",
-      "description": "Rethemed from Piet Piraat to Wickie de Viking."
+      "description": "Rethemed from Piet Piraat to Wickie de Viking.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "De Piratenbaan",
+          "newValue": "Wickie Coaster"
+        }
+      ]
     }
   ],
   "draft": false,

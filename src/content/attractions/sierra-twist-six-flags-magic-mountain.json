@@ -64,16 +64,26 @@
   "history": [
     {
       "date": "1973",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened as Swiss Twist."
+      "description": "Opened as Swiss Twist.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1993",
-      "kind": "renameOrRebrand",
-      "previousName": "Swiss Twist",
-      "newName": "Sierra Twist",
-      "description": "Renamed with the High Sierra Territory makeover."
+      "description": "Renamed with the High Sierra Territory makeover.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Swiss Twist",
+          "newValue": "Sierra Twist"
+        }
+      ]
     },
     {
       "dateCandidates": [
@@ -103,15 +113,25 @@
           ]
         }
       ],
-      "kind": "closure",
-      "temporary": false,
-      "description": "Permanently closed before removal. Accounts differ on the final operating year; the November 2007 report announced removal but did not establish the last day of operation."
+      "description": "Permanently closed before removal. Accounts differ on the final operating year; the November 2007 report announced removal but did not establish the last day of operation.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2008",
-      "kind": "statusChange",
-      "newStatus": "removed",
-      "description": "Removed from the park. A September 17, 2008 contemporary account described the removal as recent; later histories place it in 2008."
+      "description": "Removed from the park. A September 17, 2008 contemporary account described the removal as recent; later histories place it in 2008.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

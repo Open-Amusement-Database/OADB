@@ -19,16 +19,26 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2004",
-      "description": "Temporary rented installation."
+      "description": "Temporary rented installation.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2004",
-      "temporary": false,
-      "statusAfter": "removed",
-      "description": "Rental lasted about one month; precise dates not verified."
+      "description": "Rental lasted about one month; precise dates not verified.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "rideModel": "unknown"

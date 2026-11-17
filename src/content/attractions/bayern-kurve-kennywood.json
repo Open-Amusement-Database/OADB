@@ -48,33 +48,60 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1994",
-      "description": "This Bayern Kurve installation opened at Kennywood."
+      "description": "This Bayern Kurve installation opened at Kennywood.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2004",
-      "temporary": true,
-      "description": "Final operating season before the 2005–2008 refurbishment hiatus."
+      "description": "Final operating season before the 2005–2008 refurbishment hiatus.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "publicOpening",
       "date": "2009",
-      "description": "Returned following refurbishment."
+      "description": "Returned following refurbishment.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2020",
-      "temporary": false,
-      "description": "Final operating season. Kennywood announced permanent retirement on November 3, 2020."
+      "description": "Final operating season. Kennywood announced permanent retirement on November 3, 2020.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2021",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "By June 2021, the ride was reported sold to California’s Great America to supply spare parts for Berserker."
+      "description": "By June 2021, the ride was reported sold to California’s Great America to supply spare parts for Berserker.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

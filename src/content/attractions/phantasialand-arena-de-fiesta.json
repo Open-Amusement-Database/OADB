@@ -31,7 +31,6 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "dateCandidates": [
         {
           "date": "1972",
@@ -53,20 +52,37 @@
           ]
         }
       ],
-      "description": "Historical venue continuity is unclear: inflatable dolphin hall (1972) versus permanent dolphin building (1976). Conversion to an ice theatre in 1997 is separately documented."
+      "description": "Historical venue continuity is unclear: inflatable dolphin hall (1972) versus permanent dolphin building (1976). Conversion to an ice theatre in 1997 is separately documented.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "1992",
-      "previousName": "Delfinarium",
-      "newName": "Aqua-Theater"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Delfinarium",
+          "newValue": "Aqua-Theater"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "1997",
-      "previousName": "Aqua-Theater",
-      "newName": "Arena de Fiesta",
-      "description": "Converted to an ice-show venue."
+      "description": "Converted to an ice-show venue.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Aqua-Theater",
+          "newValue": "Arena de Fiesta"
+        }
+      ]
     }
   ],
   "location": {

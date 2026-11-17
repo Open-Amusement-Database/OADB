@@ -21,8 +21,8 @@
     "trackMaterial": "steel",
     "supportMaterial": "steel",
     "metrics": {
-      "heightM": 15.0,
-      "maxSpeedKmh": 73.0
+      "heightM": 15,
+      "maxSpeedKmh": 73
     }
   },
   "sources": [
@@ -105,8 +105,14 @@
   "history": [
     {
       "date": "2004",
-      "kind": "publicOpening",
-      "description": "Opened at Toverland."
+      "description": "Opened at Toverland.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "enclosingParkRegionId": "toverland-magische-vallei",

@@ -13,17 +13,27 @@
   "environment": "outdoor",
   "history": [
     {
-      "kind": "publicOpening",
-      "date": "2011"
+      "date": "2011",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
-  "manufacturerIds": ["zierer"],
+  "manufacturerIds": [
+    "zierer"
+  ],
   "capacity": {
     "ridersPerCycle": 8,
     "cycleTimeSeconds": 120
   },
   "trajectory": {
-    "guidance": ["track"],
+    "guidance": [
+      "track"
+    ],
     "metrics": {
       "heightM": 11
     }

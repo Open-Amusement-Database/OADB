@@ -99,63 +99,107 @@
   ],
   "history": [
     {
-      "kind": "announced",
       "date": "2001-12-17",
-      "plannedPublicOpeningDate": "2002-05"
+      "title": "Announced",
+      "description": "Planned public opening: 2002-05."
     },
     {
-      "kind": "publicOpening",
       "date": "2002-06-22",
-      "statusAfter": "operating"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2004",
-      "temporary": true,
-      "description": "Temporarily closed for restraint modifications by the June 2 news report. The report does not establish the exact closure day."
+      "description": "Temporarily closed for restraint modifications by the June 2 news report. The report does not establish the exact closure day.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2004-06",
-      "newStatus": "operating",
-      "description": "Reopened with modified restraints."
+      "description": "Reopened with modified restraints.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2009-09-16",
-      "temporary": true,
-      "description": "Closed after a launch-cable failure injured two riders."
+      "description": "Closed after a launch-cable failure injured two riders.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2010-04-26",
-      "newStatus": "operating",
-      "description": "Reopened after safety modifications."
+      "description": "Reopened after safety modifications.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2022-03",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Closed with a mechanical problem."
+      "description": "Closed with a mechanical problem.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2023-11-07",
-      "previousStatus": "sbno",
-      "newStatus": "operating"
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2026-07",
-      "temporary": true,
-      "description": "Summer closure reported by Screamscape."
+      "description": "Summer closure reported by Screamscape.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2026",
-      "newStatus": "operating",
-      "description": "Reported reopened by September 7; exact reopening day unspecified."
+      "description": "Reported reopened by September 7; exact reopening day unspecified.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "rideModel": {

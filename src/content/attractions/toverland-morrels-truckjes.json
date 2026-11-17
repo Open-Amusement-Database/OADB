@@ -8,7 +8,9 @@
   "attractionType": "ride",
   "environment": "indoor",
   "enclosingParkRegionId": "toverland-land-van-toos",
-  "manufacturerIds": ["sbf-visa-group"],
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
   "heightRestrictionCm": {
     "minUnaccompanied": 90
   },
@@ -51,23 +53,33 @@
   "history": [
     {
       "date": "2018-07-07",
-      "kind": "renameOrRebrand",
-      "previousName": "Truckparcours",
-      "newName": "Truukjes"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Truckparcours",
+          "newValue": "Truukjes"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2026-03-28",
-      "previousName": "Truukjes",
-      "newName": "Morrels Truckjes",
-      "description": "Reopened after replacement of the track, control system, vehicles and scenery; park describes renewal of the existing attraction."
+      "description": "Reopened after replacement of the track, control system, vehicles and scenery; park describes renewal of the existing attraction.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Truukjes",
+          "newValue": "Morrels Truckjes"
+        }
+      ]
     }
   ],
   "trajectory": {
     "metrics": {
-      "maxSpeedKmh": 6.0
+      "maxSpeedKmh": 6
     },
-    "lengthM": 55.0
+    "lengthM": 55
   },
   "rideModel": "unknown",
   "location": {

@@ -17,7 +17,9 @@
     "minUnaccompanied": 130
   },
   "trajectory": {
-    "guidance": ["track"],
+    "guidance": [
+      "track"
+    ],
     "lengthM": 622,
     "trackMaterial": "wood",
     "metrics": {
@@ -32,10 +34,17 @@
   "history": [
     {
       "date": "2004",
-      "kind": "publicOpening",
-      "statusAfter": "operating"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
-  "imageIds": ["13b57b16-e169-4658-b22d-e5fd55fd3cec"],
+  "imageIds": [
+    "13b57b16-e169-4658-b22d-e5fd55fd3cec"
+  ],
   "primaryImageId": "13b57b16-e169-4658-b22d-e5fd55fd3cec"
 }

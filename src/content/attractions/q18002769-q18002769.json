@@ -8,7 +8,9 @@
   "status": "sbno",
   "rideModel": "unknown",
   "description": "A 12-metre-high and 32-metre-long water slide ridden in a rubber boat.",
-  "imageIds": ["6679ae62-2b59-46ca-9001-4de41159e5e6"],
+  "imageIds": [
+    "6679ae62-2b59-46ca-9001-4de41159e5e6"
+  ],
   "primaryImageId": "6679ae62-2b59-46ca-9001-4de41159e5e6",
   "heightRestrictionCm": {
     "min": 100,
@@ -39,11 +41,15 @@
   ],
   "history": [
     {
-      "kind": "closure",
       "date": "2026-07",
       "description": "Closed for coating repairs; the park subsequently confirmed it would not reopen during the 2026 season.",
-      "temporary": true,
-      "statusAfter": "sbno"
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     }
   ],
   "attractionType": "ride",

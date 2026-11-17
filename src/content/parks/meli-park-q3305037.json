@@ -44,20 +44,37 @@
   "history": [
     {
       "date": "1935-04-21",
-      "kind": "publicOpening",
-      "description": "Opened as the bee-themed Palais des abeilles in Adinkerke."
+      "description": "Opened as the bee-themed Palais des abeilles in Adinkerke.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1952",
-      "kind": "renameOrRebrand",
-      "previousName": "Meli",
-      "newName": "Meli Park",
-      "description": "The leisure-park identity was introduced after the 1952 reconstruction and expansion."
+      "description": "The leisure-park identity was introduced after the 1952 reconstruction and expansion.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Meli",
+          "newValue": "Meli Park"
+        }
+      ]
     },
     {
       "date": "1999-10-03",
-      "kind": "closure",
-      "description": "The Meli Park identity closed after its sale to Studio 100 and the Vlaamse Media Maatschappij; the site was transformed and reopened as Plopsaland in 2000."
+      "description": "The Meli Park identity closed after its sale to Studio 100 and the Vlaamse Media Maatschappij; the site was transformed and reopened as Plopsaland in 2000.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "sources": [

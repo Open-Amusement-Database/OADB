@@ -105,35 +105,42 @@
   ],
   "history": [
     {
-      "kind": "constructionStarted",
       "date": "2023",
-      "description": "Construction at Playland began on the former Corkscrew site using the former Senzafiato coaster from Miragica."
+      "description": "Construction at Playland began on the former Corkscrew site using the former Senzafiato coaster from Miragica.",
+      "title": "Construction started"
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2023-11-22",
-      "previousName": "Senzafiato",
-      "newName": "ThunderVolt",
-      "description": "PNE announced the name for the rebuilt coaster."
+      "description": "PNE announced the name for the rebuilt coaster.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Senzafiato",
+          "newValue": "ThunderVolt"
+        }
+      ]
     },
     {
-      "kind": "trainChange",
       "date": "2024",
-      "manufacturerOrganizationId": "zamperla",
-      "previousTrainDescription": "Intamin train used at Miragica.",
-      "newTrainDescription": "Zamperla Lightning train with three cars and 12 seats.",
-      "description": "The rebuild also replaced the original hydraulic launch with an LSM system."
+      "description": "The rebuild also replaced the original hydraulic launch with an LSM system. Previous trains: Intamin train used at Miragica. New trains: Zamperla Lightning train with three cars and 12 seats. Train manufacturer: Zamperla.",
+      "title": "Trains changed"
     },
     {
-      "kind": "pressOpening",
       "date": "2024-07-05",
-      "description": "Media preview before public opening."
+      "description": "Media preview before public opening.",
+      "title": "Press opening"
     },
     {
-      "kind": "publicOpening",
       "date": "2024-07-06",
-      "statusAfter": "operating",
-      "description": "Public opening at Playland following relocation and rebuilding."
+      "description": "Public opening at Playland following relocation and rebuilding.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "rideModel": {

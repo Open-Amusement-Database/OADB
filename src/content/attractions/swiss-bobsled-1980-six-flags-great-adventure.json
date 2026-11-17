@@ -48,15 +48,26 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1980",
-      "statusAfter": "operating",
-      "description": "Replaced the park’s original Swiss Bob."
+      "description": "Replaced the park’s original Swiss Bob.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "1991",
-      "description": "Dismantled after the season for the Batman Stunt Arena; never rebuilt at the park."
+      "description": "Dismantled after the season for the Batman Stunt Arena; never rebuilt at the park.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

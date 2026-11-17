@@ -23,25 +23,46 @@
   "history": [
     {
       "date": "1980",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1989",
-      "kind": "closure",
-      "statusAfter": "removed",
-      "description": "Removed from the playground for the Volk van Laaf redevelopment."
+      "description": "Removed from the playground for the Volk van Laaf redevelopment.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     },
     {
       "date": "2023-04",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Returned temporarily to the Anton Pieckplein."
+      "description": "Returned temporarily to the Anton Pieckplein.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2023-08-01",
-      "kind": "closure",
-      "statusAfter": "defunct",
-      "description": "Stopped operating; subsequent repairs were unsuccessful and the ride components were removed."
+      "description": "Stopped operating; subsequent repairs were unsuccessful and the ride components were removed.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "slug": "efteling-fietsmolen",

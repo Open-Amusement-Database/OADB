@@ -33,19 +33,36 @@
   "history": [
     {
       "date": "1947",
-      "kind": "publicOpening",
-      "description": "The amusement park opened under the name Karolinelund."
+      "description": "The amusement park opened under the name Karolinelund.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1972",
-      "kind": "renameOrRebrand",
-      "previousName": "Karolinelund",
-      "newName": "Tivoliland"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Karolinelund",
+          "newValue": "Tivoliland"
+        }
+      ]
     },
     {
       "date": "2010",
-      "kind": "closure",
-      "description": "Tivoliland had its final season; the site later reopened as a public park."
+      "description": "Tivoliland had its final season; the site later reopened as a public park.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "administrativeHierarchy": [

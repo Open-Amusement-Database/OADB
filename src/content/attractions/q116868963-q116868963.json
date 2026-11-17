@@ -47,29 +47,49 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1991",
-      "description": "Opened as Indiana River with an unfinished interior; the remaining theming was completed for the official opening on 22 May 1992."
+      "description": "Opened as Indiana River with an unfinished interior; the remaining theming was completed for the official opening on 22 May 1992.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2022-11-06",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Final rides under the Indiana River name before refurbishment and retheming."
+      "description": "Final rides under the Indiana River name before refurbishment and retheming.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2023",
-      "previousName": "Indiana River",
-      "newName": "Terra Magma",
-      "description": "The existing log flume was rethemed: the water course was retained while the story and scenery were renewed. Reopened in 2023 as Terra Magma."
+      "description": "The existing log flume was rethemed: the water course was retained while the story and scenery were renewed. Reopened in 2023 as Terra Magma.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Indiana River",
+          "newValue": "Terra Magma"
+        }
+      ]
     },
     {
-      "kind": "publicOpening",
       "date": "2023",
-      "statusAfter": "operating",
-      "description": "Reopened as Terra Magma after refurbishment of the continuing former Indiana River installation."
+      "description": "Reopened as Terra Magma after refurbishment of the continuing former Indiana River installation.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "attractionType": "ride",

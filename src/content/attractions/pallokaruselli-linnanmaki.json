@@ -62,41 +62,47 @@
   "history": [
     {
       "date": "1997",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened in Satulaakso at Linnanmäki. Year supported by Finnish historical accounts and the 2002 visitor guide; exact opening day not established."
+      "description": "Opened in Satulaakso at Linnanmäki. Year supported by Finnish historical accounts and the 2002 visitor guide; exact opening day not established.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1998",
-      "kind": "relocation",
-      "newAddress": {
-        "full": "Apollo’s former site, Satulaakso, Linnanmäki, Helsinki",
-        "countryCode": "FI"
-      },
-      "description": "Moved one level higher in Satulaakso to the site vacated by Apollo, according to Huvipuisto.Net."
+      "description": "Moved one level higher in Satulaakso to the site vacated by Apollo, according to Huvipuisto.Net. New location: Apollo’s former site, Satulaakso, Linnanmäki, Helsinki, FI.",
+      "title": "Relocated"
     },
     {
       "date": "2001",
-      "kind": "relocation",
-      "newAddress": {
-        "full": "Beside Panoraama, Linnanmäki, Helsinki",
-        "countryCode": "FI"
-      },
-      "description": "Moved from Satulaakso to High Chaparral’s former site beside Panoraama; confirmed in the contemporary 28 April 2001 report."
+      "description": "Moved from Satulaakso to High Chaparral’s former site beside Panoraama; confirmed in the contemporary 28 April 2001 report. New location: Beside Panoraama, Linnanmäki, Helsinki, FI.",
+      "title": "Relocated"
     },
     {
       "date": "2015",
-      "kind": "closure",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Last operating season according to Finnish historical and enthusiast accounts. Exact final operating day not established."
+      "description": "Last operating season according to Finnish historical and enthusiast accounts. Exact final operating day not established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2016",
-      "kind": "statusChange",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "Removed by the season in which Poppis and Propelli occupied the redeveloped area. This dates the established replacement state; dismantling may have occurred during winter 2015/16."
+      "description": "Removed by the season in which Poppis and Propelli occupied the redeveloped area. This dates the established replacement state; dismantling may have occurred during winter 2015/16.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

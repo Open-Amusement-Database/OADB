@@ -30,15 +30,26 @@
   "history": [
     {
       "date": "1962",
-      "kind": "renameOrRebrand",
-      "previousName": "Odense ZOO-Tivoli",
-      "newName": "Fyns Tivoli",
-      "description": "The tivoli was separated from the zoo and continued as Fyns Tivoli A/S."
+      "description": "The tivoli was separated from the zoo and continued as Fyns Tivoli A/S.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Odense ZOO-Tivoli",
+          "newValue": "Fyns Tivoli"
+        }
+      ]
     },
     {
       "date": "1993",
-      "kind": "closure",
-      "description": "After years of losses, Fyns Tivoli was put up for sale and ceased as a separate attraction; the land was acquired by Odense Zoo."
+      "description": "After years of losses, Fyns Tivoli was put up for sale and ceased as a separate attraction; the land was acquired by Odense Zoo.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "administrativeHierarchy": [

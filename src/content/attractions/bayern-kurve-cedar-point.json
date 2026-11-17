@@ -43,15 +43,26 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1970",
-      "statusAfter": "operating",
-      "description": "Opened as part of the centennial expansion on Million Dollar Midway."
+      "description": "Opened as part of the centennial expansion on Million Dollar Midway.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "1984",
-      "description": "Closed after the 1984 season and was removed from Cedar Point. Insiders of the Point reports relocation to Valleyfair for the 1985 season; WildCat took over the former site."
+      "description": "Closed after the 1984 season and was removed from Cedar Point. Insiders of the Point reports relocation to Valleyfair for the 1985 season; WildCat took over the former site.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

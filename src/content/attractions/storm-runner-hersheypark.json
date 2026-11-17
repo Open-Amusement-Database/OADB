@@ -68,23 +68,37 @@
   "history": [
     {
       "date": "2004-05-08",
-      "kind": "publicOpening",
       "description": "Opened to the public at Hersheypark.",
-      "statusAfter": "operating"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2020",
-      "kind": "closure",
-      "temporary": true,
       "description": "Did not operate for the 2020 season while awaiting maintenance parts delayed by the COVID-19 pandemic.",
-      "statusAfter": "sbno"
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
       "date": "2021",
-      "kind": "statusChange",
-      "previousStatus": "sbno",
-      "newStatus": "operating",
-      "description": "Returned to operation during the 2021 season."
+      "description": "Returned to operation during the 2021 season.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "rideModel": {

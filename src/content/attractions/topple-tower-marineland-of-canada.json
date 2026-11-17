@@ -81,19 +81,22 @@
   ],
   "history": [
     {
-      "kind": "announced",
       "date": "2006-02",
-      "plannedPublicOpeningDate": "2006-05-20",
-      "description": "Announced for the 2006 season; proposed opening was not achieved."
+      "description": "Announced for the 2006 season; proposed opening was not achieved. Planned public opening: 2006-05-20.",
+      "title": "Announced"
     },
     {
-      "kind": "publicOpening",
       "date": "2007",
-      "statusAfter": "operating",
-      "description": "Park World reported operation after delays in September 2007."
+      "description": "Park World reported operation after delays in September 2007.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "dateCandidates": [
         {
           "date": "2011",
@@ -126,15 +129,26 @@
           ]
         }
       ],
-      "statusAfter": "sbno",
-      "description": "English and French give 2011 as the final operating/closure year; German gives 2012 and Dutch specifically says SBNO since 2012. These may represent the last operating season and first full idle season respectively. Neither is a removal date; exact final operation is unverified."
+      "description": "English and French give 2011 as the final operating/closure year; German gives 2012 and Dutch specifically says SBNO since 2012. These may represent the last operating season and first full idle season respectively. Neither is a removal date; exact final operation is unverified.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2019",
-      "previousStatus": "sbno",
-      "newStatus": "removed",
-      "description": "Reported removed by May 2019 after still being described as standing idle in August 2018. The year records the documented removed state; dismantling may have occurred in late 2018 or early 2019. No substantiated relocation destination was found."
+      "description": "Reported removed by May 2019 after still being described as standing idle in August 2018. The year records the documented removed state; dismantling may have occurred in late 2018 or early 2019. No substantiated relocation destination was found.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "companiesInvolved": [

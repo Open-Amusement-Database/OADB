@@ -5,8 +5,15 @@
   "parkId": "q110289",
   "name": "Hotel Hikari",
   "status": "operating",
-  "manufacturerIds": ["gosetto"],
-  "companiesInvolved": [{ "orgId": "gosetto", "role": "manufacturer" }],
+  "manufacturerIds": [
+    "gosetto"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "gosetto",
+      "role": "manufacturer"
+    }
+  ],
   "rideModel": "unknown",
   "sources": [
     {
@@ -18,8 +25,14 @@
   "history": [
     {
       "date": "2026",
-      "kind": "publicOpening",
-      "description": "Listed by Tivoli as a current ride built in 2026."
+      "description": "Listed by Tivoli as a current ride built in 2026.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }

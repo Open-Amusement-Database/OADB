@@ -25,14 +25,24 @@
   "history": [
     {
       "date": "1932-05-16",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Rutschebanen arrived at Bakken."
+      "description": "Rutschebanen arrived at Bakken.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "trajectory": {
-    "guidance": ["track"],
-    "propulsion": ["chainLift", "gravity"],
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
     "lengthM": 852,
     "trackMaterial": "wood",
     "metrics": {
@@ -44,6 +54,8 @@
     "ridersPerCycle": 20,
     "notes": "Official page says up to three trains operate and each carries 20 people."
   },
-  "imageIds": ["aa1b76e8-9412-4deb-be87-892c7b9150c0"],
+  "imageIds": [
+    "aa1b76e8-9412-4deb-be87-892c7b9150c0"
+  ],
   "primaryImageId": "aa1b76e8-9412-4deb-be87-892c7b9150c0"
 }

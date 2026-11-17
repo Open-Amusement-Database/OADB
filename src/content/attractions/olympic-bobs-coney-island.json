@@ -39,7 +39,6 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "dateCandidates": [
         {
           "date": "1968",
@@ -62,13 +61,25 @@
           ]
         }
       ],
-      "description": "Reports disagree on whether the first Coney Island season was 1968 or 1969."
+      "description": "Reports disagree on whether the first Coney Island season was 1968 or 1969.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "1969",
-      "temporary": false,
-      "description": "Final season at Coney Island; did not return in 1970. Exact last operating day and removal date are not established."
+      "description": "Final season at Coney Island; did not return in 1970. Exact last operating day and removal date are not established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "rideModel": {

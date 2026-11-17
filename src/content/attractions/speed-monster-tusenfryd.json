@@ -64,20 +64,25 @@
   ],
   "history": [
     {
-      "kind": "constructionStarted",
       "date": "2005",
-      "description": "Foundation work began in late summer 2005; steel erection followed at the end of October, according to the technical director’s account in Coastersandmore."
+      "description": "Foundation work began in late summer 2005; steel erection followed at the end of October, according to the technical director’s account in Coastersandmore.",
+      "title": "Construction started"
     },
     {
-      "kind": "constructionFinished",
       "date": "2005-12",
-      "description": "Installation work was completed in early December, before heavy winter snowfall; commissioning continued before opening."
+      "description": "Installation work was completed in early December, before heavy winter snowfall; commissioning continued before opening.",
+      "title": "Construction finished"
     },
     {
-      "kind": "publicOpening",
       "date": "2006-04-23",
-      "statusAfter": "operating",
-      "description": "Opened to the public at TusenFryd."
+      "description": "Opened to the public at TusenFryd.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "rideModel": {

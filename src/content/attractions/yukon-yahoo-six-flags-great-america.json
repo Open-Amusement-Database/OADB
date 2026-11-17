@@ -45,12 +45,16 @@
   "history": [
     {
       "date": "1976",
-      "kind": "publicOpening",
-      "description": "Opened as Yukon Yahoo in Yukon Territory."
+      "description": "Opened as Yukon Yahoo in Yukon Territory.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
-      "temporary": false,
       "dateCandidates": [
         {
           "date": "1990",
@@ -73,7 +77,14 @@
           ]
         }
       ],
-      "description": "Reported as closed in 1990 by the former-attractions list; the park-history account gives approximately 1991 as the final season. These may reflect a final season/removal distinction, but no exact closure date is established."
+      "description": "Reported as closed in 1990 by the former-attractions list; the park-history account gives approximately 1991 as the final season. These may reflect a final season/removal distinction, but no exact closure date is established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

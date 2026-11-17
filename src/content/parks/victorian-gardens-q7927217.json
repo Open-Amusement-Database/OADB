@@ -28,14 +28,26 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2003",
-      "description": "Opened to the public in summer 2003, according to the official park history."
+      "description": "Opened to the public in summer 2003, according to the official park history.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2019",
-      "description": "Final operating season. The park did not open for 2020 because of COVID-19 restrictions and never reopened. This date represents the end of public operation; the exact last operating day and date of the permanent-closure decision are not established."
+      "description": "Final operating season. The park did not open for 2020 because of COVID-19 restrictions and never reopened. This date represents the end of public operation; the exact last operating day and date of the permanent-closure decision are not established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

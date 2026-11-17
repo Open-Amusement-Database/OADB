@@ -97,17 +97,26 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2005",
-      "statusAfter": "operating",
-      "description": "Opened at Liseberg. The official park history confirms 2005; Swedish Wikipedia reports 23 April."
+      "description": "Opened at Liseberg. The official park history confirms 2005; Swedish Wikipedia reports 23 April.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2016",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Closed at Liseberg before removal for Valkyria. Swedish Wikipedia reports the final ride on 30 December 2016; SVT corroborates the final operating year."
+      "description": "Closed at Liseberg before removal for Valkyria. Swedish Wikipedia reports the final ride on 30 December 2016; SVT corroborates the final operating year.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

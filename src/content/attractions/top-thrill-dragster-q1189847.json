@@ -52,61 +52,86 @@
   },
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2003-05-04",
-      "description": "Opened as Top Thrill Dragster, built by Intamin with a hydraulic launch."
+      "description": "Opened as Top Thrill Dragster, built by Intamin with a hydraulic launch.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2021-08-15",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Closed after a detached train component struck a guest waiting in line. The original Top Thrill Dragster configuration did not reopen."
+      "description": "Closed after a detached train component struck a guest waiting in line. The original Top Thrill Dragster configuration did not reopen.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "announced",
       "date": "2022-09-06",
-      "description": "Cedar Point announced the retirement of the original Top Thrill Dragster experience and plans for a reimagined attraction."
+      "description": "Cedar Point announced the retirement of the original Top Thrill Dragster experience and plans for a reimagined attraction.",
+      "title": "Announced"
     },
     {
-      "kind": "announced",
       "date": "2023-08-01",
-      "plannedPublicOpeningDate": "2024",
-      "description": "Cedar Point and Zamperla announced Top Thrill 2, combining the retained top hat with a new vertical spike and three LSM launches."
+      "description": "Cedar Point and Zamperla announced Top Thrill 2, combining the retained top hat with a new vertical spike and three LSM launches. Planned public opening: 2024.",
+      "title": "Announced"
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2024-05-04",
-      "previousName": "Top Thrill Dragster",
-      "newName": "Top Thrill 2",
-      "description": "The rebuilt ride opened to the public under its new name."
+      "description": "The rebuilt ride opened to the public under its new name.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Top Thrill Dragster",
+          "newValue": "Top Thrill 2"
+        }
+      ]
     },
     {
-      "kind": "trainChange",
       "date": "2024-05-04",
-      "manufacturerOrganizationId": "zamperla",
-      "previousTrainDescription": "Intamin dragster-themed trains.",
-      "newTrainDescription": "Three Zamperla Lightning trains, each seating 20 riders in five cars.",
-      "description": "New trains entered public service with the LSM conversion."
+      "description": "New trains entered public service with the LSM conversion. Previous trains: Intamin dragster-themed trains. New trains: Three Zamperla Lightning trains, each seating 20 riders in five cars. Train manufacturer: Zamperla.",
+      "title": "Trains changed"
     },
     {
-      "kind": "publicOpening",
       "date": "2024-05-04",
-      "statusAfter": "operating",
-      "description": "Public opening of Top Thrill 2 following previews."
+      "description": "Public opening of Top Thrill 2 following previews.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2024-05-11",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Closed for modifications to its vehicles. On August 23, Cedar Point confirmed that it would remain closed for the rest of 2024."
+      "description": "Closed for modifications to its vehicles. On August 23, Cedar Point confirmed that it would remain closed for the rest of 2024.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "publicOpening",
       "date": "2025-05-03",
-      "statusAfter": "operating",
-      "description": "Reopened following vehicle modifications; weather delayed opening until the evening."
+      "description": "Reopened following vehicle modifications; weather delayed opening until the evening.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "sources": [

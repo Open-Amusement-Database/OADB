@@ -61,16 +61,29 @@
   "history": [
     {
       "date": "1938",
-      "kind": "publicOpening",
-      "description": "The Faaij family opened Familiepark Drievliet to the public."
+      "description": "The Faaij family opened Familiepark Drievliet to the public.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2024-03-28",
-      "kind": "ownershipChange",
-      "newOwnerOrganizationIds": [
-        "looping-experiences"
-      ],
-      "description": "Looping Group announced its acquisition of Drievliet B.V."
+      "description": "Looping Group announced its acquisition of Drievliet B.V.",
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "newValue": [
+            {
+              "organizationId": "looping-experiences"
+            }
+          ]
+        }
+      ]
     }
   ],
   "imageIds": [

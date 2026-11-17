@@ -52,15 +52,25 @@
   "history": [
     {
       "date": "1976",
-      "kind": "publicOpening",
-      "description": "Pony Express opened at Bobbejaanland with horse-themed vehicles."
+      "description": "Pony Express opened at Bobbejaanland with horse-themed vehicles.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1996",
-      "kind": "closure",
-      "temporary": false,
-      "statusAfter": "removed",
-      "description": "Pony Express was removed from Bobbejaanland; its roof remained for many more years."
+      "description": "Pony Express was removed from Bobbejaanland; its roof remained for many more years.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

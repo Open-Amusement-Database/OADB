@@ -63,13 +63,25 @@
   "history": [
     {
       "date": "1956",
-      "kind": "publicOpening",
-      "description": "Aviflora opened as a leisure park combining fauna and flora."
+      "description": "Aviflora opened as a leisure park combining fauna and flora.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2015",
-      "kind": "closure",
-      "description": "The family and animal park closed after bankruptcy."
+      "description": "The family and animal park closed after bankruptcy.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "draft": false

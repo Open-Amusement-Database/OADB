@@ -13,19 +13,35 @@
   "history": [
     {
       "date": "1953-08-08",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1988",
-      "kind": "closure",
-      "statusAfter": "defunct",
-      "description": "The pool ceased operating after the 1988 season."
+      "description": "The pool ceased operating after the 1988 season.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "1996",
-      "kind": "statusChange",
-      "newStatus": "removed",
-      "description": "The pool and most associated buildings were demolished."
+      "description": "The pool and most associated buildings were demolished.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "slug": "efteling-zwembad",

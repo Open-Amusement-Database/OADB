@@ -86,13 +86,17 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2005",
-      "statusAfter": "operating",
-      "description": "Opened at Walibi Lorraine as Tang’Or, on the former Sismic Panic site."
+      "description": "Opened at Walibi Lorraine as Tang’Or, on the former Sismic Panic site.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "dateCandidates": [
         {
           "date": "2010",
@@ -135,20 +139,31 @@
           ]
         }
       ],
-      "statusAfter": "sbno",
-      "description": "The last public operating year is disputed. French Wikipedia gives 2010 and German Wikipedia 2012; English Wikipedia gives 2013. Dutch Wikipedia and a September 2013 visitor report describe a brief 2013 reopening after prolonged closure. May 2013 press coverage documents repairs and a planned reopening; by September the ride was again reported SBNO. None establishes the exact final operating day."
+      "description": "The last public operating year is disputed. French Wikipedia gives 2010 and German Wikipedia 2012; English Wikipedia gives 2013. Dutch Wikipedia and a September 2013 visitor report describe a brief 2013 reopening after prolonged closure. May 2013 press coverage documents repairs and a planned reopening; by September the ride was again reported SBNO. None establishes the exact final operating day.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2014",
-      "previousStatus": "sbno",
-      "newStatus": "removed",
-      "description": "Dismantled from its operating site; retained in backstage storage. Removal is distinct from closure and from subsequent shipment abroad."
+      "description": "Dismantled from its operating site; retained in backstage storage. Removal is distinct from closure and from subsequent shipment abroad.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ]
     },
     {
-      "kind": "announced",
       "date": "2015-10-27",
-      "description": "Waly’Gazette’s park visit, relayed by ParcPlaza, reported sale to a park under construction in Vietnam while the dismantled attraction was still backstage. The shipment date is not established. Reassembly in Vietnam was reported by June 2017; no exact relocation date is asserted."
+      "description": "Waly’Gazette’s park visit, relayed by ParcPlaza, reported sale to a park under construction in Vietnam while the dismantled attraction was still backstage. The shipment date is not established. Reassembly in Vietnam was reported by June 2017; no exact relocation date is asserted.",
+      "title": "Announced"
     }
   ]
 }

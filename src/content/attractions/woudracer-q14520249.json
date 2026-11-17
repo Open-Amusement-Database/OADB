@@ -8,7 +8,9 @@
   "draft": false,
   "attractionType": "ride",
   "enclosingParkRegionId": "toverland-wunderwald",
-  "manufacturerIds": ["josef-wiegand"],
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
   "sources": [
     {
       "name": "ToverlandFansite — Woudracer history",
@@ -38,15 +40,25 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
-      "date": "2004"
+      "date": "2004",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2014-10-27",
-      "temporary": false,
-      "statusAfter": "removed",
-      "description": "Final operation before demolition and replacement by Maximus’ Blitz Bahn."
+      "description": "Final operation before demolition and replacement by Maximus’ Blitz Bahn.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "rideModel": {

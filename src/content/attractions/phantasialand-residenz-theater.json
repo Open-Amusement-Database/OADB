@@ -32,22 +32,38 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1977",
-      "description": "Venue opened as Scala."
+      "description": "Venue opened as Scala.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "1998",
-      "previousName": "Scala",
-      "newName": "Schauspielhaus",
-      "description": "Interior converted in 1998; exterior followed in 1999."
+      "description": "Interior converted in 1998; exterior followed in 1999.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Scala",
+          "newValue": "Schauspielhaus"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2025",
-      "previousName": "Schauspielhaus",
-      "newName": "Residenz Theater"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Schauspielhaus",
+          "newValue": "Residenz Theater"
+        }
+      ]
     }
   ],
   "heightRestrictionCm": {

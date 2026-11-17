@@ -49,15 +49,25 @@
   "history": [
     {
       "date": "1974-07",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened near the Giant Wheel; moved into Fun Fair in 1975."
+      "description": "Opened near the Giant Wheel; moved into Fun Fair in 1975.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1979",
-      "kind": "closure",
-      "temporary": false,
-      "description": "Final operating season for the original unit. Removed afterward and replaced by a separate ride for 1980; the exact dismantling date is not established."
+      "description": "Final operating season for the original unit. Removed afterward and replaced by a separate ride for 1980; the exact dismantling date is not established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }

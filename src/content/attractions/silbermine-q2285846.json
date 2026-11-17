@@ -27,12 +27,17 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1984",
-      "description": "Opened."
+      "description": "Opened.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "dateCandidates": [
         {
           "date": "2013",
@@ -55,7 +60,14 @@
           ]
         }
       ],
-      "description": "Last-operation accounts disagree; demolition was underway by February 2014."
+      "description": "Last-operation accounts disagree; demolition was underway by February 2014.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "enclosingParkRegionId": "phantasialand-silver-city"

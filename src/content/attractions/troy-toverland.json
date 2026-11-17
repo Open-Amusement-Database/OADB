@@ -14,13 +14,15 @@
     "ridersPerHourMethod": "claimed"
   },
   "trajectory": {
-    "guidance": ["track"],
+    "guidance": [
+      "track"
+    ],
     "lengthM": 1077,
     "trackMaterial": "wood",
     "supportMaterial": "wood",
     "metrics": {
-      "heightM": 35.0,
-      "maxSpeedKmh": 90.0
+      "heightM": 35,
+      "maxSpeedKmh": 90
     }
   },
   "sources": [
@@ -103,8 +105,14 @@
   "history": [
     {
       "date": "2007",
-      "kind": "publicOpening",
-      "description": "Opened in Ithaka."
+      "description": "Opened in Ithaka.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "enclosingParkRegionId": "toverland-ithaka",
@@ -114,8 +122,12 @@
     "minUnaccompanied": 120,
     "min": 120
   },
-  "manufacturerIds": ["great-coasters-international"],
-  "imageIds": ["eb70ff73-789c-5b92-aca4-200777ee7003"],
+  "manufacturerIds": [
+    "great-coasters-international"
+  ],
+  "imageIds": [
+    "eb70ff73-789c-5b92-aca4-200777ee7003"
+  ],
   "primaryImageId": "eb70ff73-789c-5b92-aca4-200777ee7003",
   "location": {
     "lat": 51.3963228,

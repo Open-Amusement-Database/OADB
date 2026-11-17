@@ -45,21 +45,37 @@
   "history": [
     {
       "date": "1933",
-      "kind": "publicOpening",
-      "description": "Brændesgårdshaven opened to the public."
+      "description": "Brændesgårdshaven opened to the public.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1998",
-      "kind": "renameOrRebrand",
-      "previousName": "Brændesgårdshaven",
-      "newName": "Joboland"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Brændesgårdshaven",
+          "newValue": "Joboland"
+        }
+      ]
     },
     {
       "date": "2015",
-      "kind": "renameOrRebrand",
-      "previousName": "Joboland",
-      "newName": "Brændesgårdshaven",
-      "description": "The new owners restored the original name."
+      "description": "The new owners restored the original name.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Joboland",
+          "newValue": "Brændesgårdshaven"
+        }
+      ]
     }
   ],
   "draft": false,

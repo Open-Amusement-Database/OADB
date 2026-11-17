@@ -86,82 +86,154 @@
   "history": [
     {
       "date": "1971-05-21",
-      "kind": "publicOpening",
-      "description": "Opened as the agricultural educational park De Flevohof."
+      "description": "Opened as the agricultural educational park De Flevohof.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1991",
-      "kind": "closure",
-      "description": "De Flevohof was declared bankrupt and closed for a full year."
+      "description": "De Flevohof was declared bankrupt and closed for a full year.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "1992",
-      "kind": "ownershipChange",
-      "newOwnerOrganizationIds": [
-        "walibi-group"
-      ],
-      "description": "Walibi Group acquired De Flevohof."
+      "description": "Walibi Group acquired De Flevohof.",
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "newValue": [
+            {
+              "organizationId": "walibi-group"
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "1994-05-07",
-      "kind": "publicOpening",
-      "description": "Reopened after redevelopment as Walibi Flevo."
+      "description": "Reopened after redevelopment as Walibi Flevo.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1994-05-07",
-      "kind": "renameOrRebrand",
-      "previousName": "De Flevohof",
-      "newName": "Walibi Flevo"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "De Flevohof",
+          "newValue": "Walibi Flevo"
+        }
+      ]
     },
     {
       "date": "1998",
-      "kind": "ownershipChange",
-      "previousOwnerOrganizationIds": [
-        "walibi-group"
-      ],
-      "newOwnerOrganizationIds": [
-        "premier-parks"
-      ],
-      "description": "Premier Parks acquired Walibi Group and later renamed itself Six Flags."
+      "description": "Premier Parks acquired Walibi Group and later renamed itself Six Flags.",
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "oldValue": [
+            {
+              "organizationId": "walibi-group"
+            }
+          ],
+          "newValue": [
+            {
+              "organizationId": "premier-parks"
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "2000",
-      "kind": "renameOrRebrand",
-      "previousName": "Walibi Flevo",
-      "newName": "Six Flags Holland"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Walibi Flevo",
+          "newValue": "Six Flags Holland"
+        }
+      ]
     },
     {
       "date": "2004",
-      "kind": "ownershipChange",
-      "previousOwnerOrganizationIds": [
-        "premier-parks"
-      ],
-      "newOwnerOrganizationIds": [
-        "star-parks"
-      ],
-      "description": "The European Six Flags parks were acquired by StarParks."
+      "description": "The European Six Flags parks were acquired by StarParks.",
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "oldValue": [
+            {
+              "organizationId": "premier-parks"
+            }
+          ],
+          "newValue": [
+            {
+              "organizationId": "star-parks"
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "2005",
-      "kind": "renameOrRebrand",
-      "previousName": "Six Flags Holland",
-      "newName": "Walibi World"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Six Flags Holland",
+          "newValue": "Walibi World"
+        }
+      ]
     },
     {
       "date": "2006",
-      "kind": "ownershipChange",
-      "previousOwnerOrganizationIds": [
-        "star-parks"
-      ],
-      "newOwnerOrganizationIds": [
-        "compagnie-des-alpes"
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "oldValue": [
+            {
+              "organizationId": "star-parks"
+            }
+          ],
+          "newValue": [
+            {
+              "organizationId": "compagnie-des-alpes"
+            }
+          ]
+        }
       ]
     },
     {
       "date": "2011",
-      "kind": "renameOrRebrand",
-      "previousName": "Walibi World",
-      "newName": "Walibi Holland"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Walibi World",
+          "newValue": "Walibi Holland"
+        }
+      ]
     }
   ],
   "imageIds": [

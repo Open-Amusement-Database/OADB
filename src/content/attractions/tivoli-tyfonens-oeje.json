@@ -5,8 +5,15 @@
   "parkId": "q110289",
   "name": "Tyfonens Øje",
   "status": "operating",
-  "manufacturerIds": ["sbf-visa-group"],
-  "companiesInvolved": [{ "orgId": "sbf-visa-group", "role": "manufacturer" }],
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "sbf-visa-group",
+      "role": "manufacturer"
+    }
+  ],
   "rideModel": "unknown",
   "sources": [
     {
@@ -18,8 +25,14 @@
   "history": [
     {
       "date": "2026",
-      "kind": "publicOpening",
-      "description": "Listed by Tivoli as a current ride built in 2026."
+      "description": "Listed by Tivoli as a current ride built in 2026.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }

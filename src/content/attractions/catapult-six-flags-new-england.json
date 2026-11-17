@@ -27,26 +27,48 @@
   "history": [
     {
       "date": "2006",
-      "kind": "publicOpening",
-      "description": "Opened as Catapult after relocation from Six Flags AstroWorld, where the equipment had operated as SWAT."
+      "description": "Opened as Catapult after relocation from Six Flags AstroWorld, where the equipment had operated as SWAT.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2008",
-      "kind": "publicOpening",
-      "description": "Returned after refurbishment of its restraint system, reversing an earlier plan to remove the ride."
+      "description": "Returned after refurbishment of its restraint system, reversing an earlier plan to remove the ride.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2012",
-      "kind": "closure",
-      "statusAfter": "defunct",
-      "description": "Last operating season; the exact final operating day has not been established."
+      "description": "Last operating season; the exact final operating day has not been established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2013-03",
-      "kind": "statusChange",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "Removed before the 2013 operating season."
+      "description": "Removed before the 2013 operating season.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "rideModel": {

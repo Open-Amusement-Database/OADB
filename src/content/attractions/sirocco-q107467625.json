@@ -45,34 +45,56 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1988",
-      "description": "Opened as Monsieur Cannibale."
+      "description": "Opened as Monsieur Cannibale.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2021-09-05",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Final rides as Monsieur Cannibale before conversion to the World of Sindbad theme."
+      "description": "Final rides as Monsieur Cannibale before conversion to the World of Sindbad theme.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2022-01-26",
-      "previousName": "Monsieur Cannibale",
-      "newName": "Sirocco",
-      "description": "The existing spinning ride reopened with a Sindbad theme and trading-boat vehicles in place of the cooking-pot theme."
+      "description": "The existing spinning ride reopened with a Sindbad theme and trading-boat vehicles in place of the cooking-pot theme.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Monsieur Cannibale",
+          "newValue": "Sirocco"
+        }
+      ]
     },
     {
-      "kind": "publicOpening",
       "date": "2022-01-26",
-      "statusAfter": "operating",
-      "description": "Reopened after refurbishment and retheming as Sirocco; the original ride opened in 1988."
+      "description": "Reopened after refurbishment and retheming as Sirocco; the original ride opened in 1988.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "draft": false,
   "enclosingParkRegionId": "efteling-wereld-van-sindbad",
-  "imageIds": ["5ba612c8-ed56-4471-899d-cdada7d2d1ea"],
+  "imageIds": [
+    "5ba612c8-ed56-4471-899d-cdada7d2d1ea"
+  ],
   "primaryImageId": "5ba612c8-ed56-4471-899d-cdada7d2d1ea",
   "attractionType": "ride",
   "location": {

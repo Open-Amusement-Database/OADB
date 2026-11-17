@@ -21,15 +21,25 @@
   "environment": "outdoor",
   "history": [
     {
-      "kind": "publicOpening",
-      "date": "2019"
+      "date": "2019",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2025",
-      "temporary": false,
-      "statusAfter": "removed",
-      "description": "Final season; physical sets subsequently dispersed, as documented in October 2026."
+      "description": "Final season; physical sets subsequently dispersed, as documented in October 2026.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "rideModel": "notApplicable",

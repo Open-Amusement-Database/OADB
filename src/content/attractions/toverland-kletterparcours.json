@@ -26,20 +26,35 @@
   "environment": "outdoor",
   "history": [
     {
-      "kind": "publicOpening",
-      "date": "2004"
+      "date": "2004",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2018-07-07",
-      "previousName": "Survival Parcours",
-      "newName": "Kletterparcours"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Survival Parcours",
+          "newValue": "Kletterparcours"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2025-11-02",
-      "temporary": false,
-      "statusAfter": "removed"
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "rideModel": "notApplicable",

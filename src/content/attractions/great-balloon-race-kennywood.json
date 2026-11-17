@@ -44,25 +44,31 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "1990",
-      "description": "Opened at Kennywood as Great Balloon Race, replacing Monongahela Monster according to Coasterpedia, citing More Kennywood Memories, p. 128."
+      "description": "Opened at Kennywood as Great Balloon Race, replacing Monongahela Monster according to Coasterpedia, citing More Kennywood Memories, p. 128.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "1994",
-      "temporary": false,
-      "description": "Final operating year at Kennywood reported by Coasterpedia, before removal and relocation in 1995. The exact final operating day has not been established."
+      "description": "Final operating year at Kennywood reported by Coasterpedia, before removal and relocation in 1995. The exact final operating day has not been established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
-      "kind": "relocation",
       "date": "1995",
-      "newAddress": {
-        "locality": "Ligonier",
-        "region": "Pennsylvania",
-        "countryCode": "US"
-      },
-      "description": "Removed from Kennywood and relocated to Idlewild, as reported by the Kennywood timeline and local-history account."
+      "description": "Removed from Kennywood and relocated to Idlewild, as reported by the Kennywood timeline and local-history account. New location: Ligonier, Pennsylvania, US.",
+      "title": "Relocated"
     }
   ]
 }

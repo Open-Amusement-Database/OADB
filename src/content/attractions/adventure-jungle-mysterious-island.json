@@ -61,17 +61,26 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2006-01",
-      "statusAfter": "operating",
-      "description": "The Chinese safety case study records entry into service after inspection in January 2006; the exact first public operating day is not established."
+      "description": "The Chinese safety case study records entry into service after inspection in January 2006; the exact first public operating day is not established.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2010-12-16",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Inspectors ordered immediate cessation after finding broken base-ring fasteners. On 8 April 2011 a further assessment found additional cracks and required the ride to remain stopped pending repairs and inspection. This is an enforced shutdown date, not a verified final passenger ride or removal date."
+      "description": "Inspectors ordered immediate cessation after finding broken base-ring fasteners. On 8 April 2011 a further assessment found additional cracks and required the ride to remain stopped pending repairs and inspection. This is an enforced shutdown date, not a verified final passenger ride or removal date.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     }
   ]
 }

@@ -22,17 +22,27 @@
   ],
   "history": [
     {
-      "kind": "closure",
       "date": "1999",
       "description": "Final visitor trips; the boat remained inactive in the lake until removal in 2008.",
-      "statusAfter": "sbno"
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2008",
       "description": "Boat removed from Bobbejaanland and transported for sale.",
-      "previousStatus": "sbno",
-      "newStatus": "removed"
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

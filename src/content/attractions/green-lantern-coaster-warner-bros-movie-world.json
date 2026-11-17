@@ -78,26 +78,41 @@
   "history": [
     {
       "date": "2011-12-16",
-      "kind": "limitedPreviews",
-      "description": "Soft opening before the official launch on 23 December."
+      "description": "Soft opening before the official launch on 23 December.",
+      "title": "Limited previews began"
     },
     {
       "date": "2011-12-23",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Official opening of Green Lantern Coaster."
+      "description": "Official opening of Green Lantern Coaster.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2015-03-15",
-      "kind": "closure",
-      "temporary": true,
-      "description": "Closed following a derailment involving a failed wheel assembly. S&S subsequently redesigned components and the ride underwent testing."
+      "description": "Closed following a derailment involving a failed wheel assembly. S&S subsequently redesigned components and the ride underwent testing.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
       "date": "2015-12",
-      "kind": "statusChange",
-      "newStatus": "operating",
-      "description": "Reopened following wheel-system changes and testing. Parkz reported on 19 December that the ride had reopened during that week."
+      "description": "Reopened following wheel-system changes and testing. Parkz reported on 19 December that the ride had reopened during that week.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "rideModel": {

@@ -115,39 +115,53 @@
   ],
   "history": [
     {
-      "kind": "announced",
       "date": "2004-09-29",
-      "description": "Six Flags announced Kingda Ka as the principal ride of the new Golden Kingdom area for spring 2005."
+      "description": "Six Flags announced Kingda Ka as the principal ride of the new Golden Kingdom area for spring 2005.",
+      "title": "Announced"
     },
     {
-      "kind": "constructionStarted",
       "date": "2004",
-      "description": "Photographs document foundations and initial tower supports during autumn 2004."
+      "description": "Photographs document foundations and initial tower supports during autumn 2004.",
+      "title": "Construction started"
     },
     {
-      "kind": "pressOpening",
       "date": "2005-05-19",
-      "description": "Media and invited riders experienced the coaster before public opening."
+      "description": "Media and invited riders experienced the coaster before public opening.",
+      "title": "Press opening"
     },
     {
-      "kind": "publicOpening",
       "date": "2005-05-21",
-      "statusAfter": "operating",
-      "description": "Opened to the public as the world’s tallest and fastest roller coaster."
+      "description": "Opened to the public as the world’s tallest and fastest roller coaster.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2024-11-10",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Final rides. Six Flags publicly confirmed permanent retirement on November 14."
+      "description": "Final rides. Six Flags publicly confirmed permanent retirement on November 14.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2025-02-28",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "Tower felled by controlled demolition following track dismantling that began in January. Site cleanup continued through April 2025."
+      "description": "Tower felled by controlled demolition following track dismantling that began in January. Site cleanup continued through April 2025.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "rideModel": {

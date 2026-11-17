@@ -30,15 +30,25 @@
   "history": [
     {
       "date": "2002",
-      "kind": "publicOpening",
-      "statusAfter": "seasonal",
-      "description": "Introduced for Winter Efteling 2002–2003 and operated exclusively during the winter event."
+      "description": "Introduced for Winter Efteling 2002–2003 and operated exclusively during the winter event.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
     },
     {
       "date": "2020-02-02",
-      "kind": "closure",
-      "statusAfter": "removed",
-      "description": "Its final Winter Efteling season ended; the course was not rebuilt for later editions."
+      "description": "Its final Winter Efteling season ended; the course was not rebuilt for later editions.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "draft": false,

@@ -66,36 +66,54 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2014-03-19",
-      "statusAfter": "operating",
-      "description": "Opening documented by an opening-day eyewitness."
+      "description": "Opening documented by an opening-day eyewitness.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2014-03-19",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Operation suspended after the rollback collision, initially pending investigation; the ride never reopened."
+      "description": "Operation suspended after the rollback collision, initially pending investigation; the ride never reopened.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "retrack",
       "date": "2015",
-      "description": "Eyewitness updates in April and August document replacement track after the first drop and before the twist dive, plus a shallower first drop. No measured revised angle is established."
+      "description": "Eyewitness updates in April and August document replacement track after the first drop and before the twist dive, plus a shallower first drop. No measured revised angle is established.",
+      "title": "Retracked"
     },
     {
-      "kind": "closure",
       "date": "2016-01-12",
-      "temporary": false,
-      "statusAfter": "sbno",
-      "description": "The park announced removal without reopening, according to the contemporaneously updated eyewitness report."
+      "description": "The park announced removal without reopening, according to the contemporaneously updated eyewitness report.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2016",
-      "previousStatus": "sbno",
-      "newStatus": "removed",
-      "description": "Dismantling was nearly complete during a late-February visit reported in March; a later trade retrospective confirms demolition in 2016."
+      "description": "Dismantling was nearly complete during a late-February visit reported in March; a later trade retrospective confirms demolition in 2016.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "manufacturerIds": [

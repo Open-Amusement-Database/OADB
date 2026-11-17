@@ -66,21 +66,36 @@
   "history": [
     {
       "date": "1999",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened at Skyline Park."
+      "description": "Opened at Skyline Park.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2016",
-      "kind": "closure",
-      "temporary": false,
-      "description": "Final operating season; replacement parts were no longer available."
+      "description": "Final operating season; replacement parts were no longer available.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2017",
-      "kind": "statusChange",
-      "newStatus": "removed",
-      "description": "Dismantled by the report published on 10 March 2017; components were reported as stored. The report date is not an exact removal date."
+      "description": "Dismantled by the report published on 10 March 2017; components were reported as stored. The report date is not an exact removal date.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "manufacturerIds": [

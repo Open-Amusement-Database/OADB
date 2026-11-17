@@ -51,16 +51,29 @@
   "history": [
     {
       "date": "1923",
-      "kind": "publicOpening",
-      "description": "C.N.A. Loos established Plaswijckpark."
+      "description": "C.N.A. Loos established Plaswijckpark.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1937",
-      "kind": "ownershipChange",
-      "newOwnerOrganizationIds": [
-        "stichting-plaswijckpark"
-      ],
-      "description": "Loos sold the park to Stichting Plaswijckpark."
+      "description": "Loos sold the park to Stichting Plaswijckpark.",
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "newValue": [
+            {
+              "organizationId": "stichting-plaswijckpark"
+            }
+          ]
+        }
+      ]
     }
   ],
   "imageIds": [

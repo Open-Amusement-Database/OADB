@@ -17,13 +17,24 @@
   "history": [
     {
       "date": "2000",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2015-10",
-      "kind": "statusChange",
       "description": "Building demolished; not an established final performance date.",
-      "newStatus": "removed"
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }

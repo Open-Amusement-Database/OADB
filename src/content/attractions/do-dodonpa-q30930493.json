@@ -10,7 +10,9 @@
   "attractionType": "ride",
   "environment": "outdoor",
   "wikipedia": "https://en.wikipedia.org/wiki/Do-Dodonpa",
-  "manufacturerIds": ["s-s-worldwide"],
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
   "companiesInvolved": [
     {
       "orgId": "s-s-worldwide",
@@ -37,8 +39,13 @@
     "notes": "Four trains, each with a seatless lead car and four two-seat passenger cars; eight passengers per train. Figures describe the final operating configuration."
   },
   "trajectory": {
-    "guidance": ["track"],
-    "propulsion": ["pneumaticLaunch", "gravity"],
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "pneumaticLaunch",
+      "gravity"
+    ],
     "lengthM": 1244,
     "trackMaterial": "steel",
     "metrics": {
@@ -96,49 +103,96 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2001-12-21",
-      "statusAfter": "operating",
-      "description": "Opened as Dodonpa, an S&S Thrust Air 2000 compressed-air-launched steel coaster. Original configuration: 1,189 m of track, a 52 m vertical tower, no inversions, and a launch to 172 km/h in 1.8 seconds."
+      "description": "Opened as Dodonpa, an S&S Thrust Air 2000 compressed-air-launched steel coaster. Original configuration: 1,189 m of track, a 52 m vertical tower, no inversions, and a launch to 172 km/h in 1.8 seconds.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2016-10-02",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Final operation as Dodonpa before a temporary closure for reconstruction; the coaster reopened as Do-Dodonpa on 15 July 2017."
+      "description": "Final operation as Dodonpa before a temporary closure for reconstruction; the coaster reopened as Do-Dodonpa on 15 July 2017.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "renameOrRebrand",
       "date": "2017-07-15",
-      "previousName": "Dodonpa",
-      "newName": "Do-Dodonpa",
-      "description": "Rebuilt and renamed Do-Dodonpa. The original 52 m vertical tower was replaced by a 39.7 m-diameter vertical loop reaching approximately 49 m above ground, changing the inversion count from zero to one. Track length increased from 1,189 m to 1,244 m. The retained pneumatic-launch system was upgraded from 172 km/h in 1.8 seconds to 180 km/h in 1.56 seconds. The rebuilt trains carried eight passengers."
+      "description": "Rebuilt and renamed Do-Dodonpa. The original 52 m vertical tower was replaced by a 39.7 m-diameter vertical loop reaching approximately 49 m above ground, changing the inversion count from zero to one. Track length increased from 1,189 m to 1,244 m. The retained pneumatic-launch system was upgraded from 172 km/h in 1.8 seconds to 180 km/h in 1.56 seconds. The rebuilt trains carried eight passengers.",
+      "title": "Rebuilt and renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Dodonpa",
+          "newValue": "Do-Dodonpa"
+        },
+        {
+          "path": "trajectory.lengthM",
+          "oldValue": 1189,
+          "newValue": 1244
+        },
+        {
+          "path": "trajectory.metrics.heightM",
+          "oldValue": 52,
+          "newValue": 49
+        },
+        {
+          "path": "trajectory.metrics.maxSpeedKmh",
+          "oldValue": 172,
+          "newValue": 180
+        },
+        {
+          "path": "trajectory.metrics.inversionsCount",
+          "oldValue": 0,
+          "newValue": 1
+        }
+      ]
     },
     {
-      "kind": "publicOpening",
       "date": "2017-07-15",
-      "statusAfter": "operating",
-      "description": "Reopened after reconstruction as Do-Dodonpa; the same coaster originally opened as Dodonpa on 21 December 2001."
+      "description": "Reopened after reconstruction as Do-Dodonpa; the same coaster originally opened as Dodonpa on 21 December 2001.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "trainChange",
       "date": "2019-11",
-      "description": "A progressive change to the trains’ wheel carriers began in November 2019 and continued through March 2021, according to the government investigation."
+      "description": "A progressive change to the trains’ wheel carriers began in November 2019 and continued through March 2021, according to the government investigation.",
+      "title": "Trains changed"
     },
     {
-      "kind": "closure",
       "date": "2021-08-12",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Operation suspended amid reports of rider injuries; the coaster did not reopen."
+      "description": "Operation suspended amid reports of rider injuries; the coaster did not reopen.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2024-03-13",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Fuji Kyuko formally decided to end operation permanently. Dismantling followed; a June 2026 site report records the surviving loop."
+      "description": "Fuji Kyuko formally decided to end operation permanently. Dismantling followed; a June 2026 site report records the surviving loop.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "rideModel": {

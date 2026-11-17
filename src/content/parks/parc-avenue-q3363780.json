@@ -12,29 +12,58 @@
   "history": [
     {
       "date": "1990-06-16",
-      "kind": "publicOpening",
-      "description": "Opened as Aérocity."
+      "description": "Opened as Aérocity.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2002",
-      "kind": "closure",
-      "description": "Closed following bankruptcy."
+      "description": "Closed following bankruptcy.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2008",
-      "kind": "renameOrRebrand",
-      "previousName": "Aérocity",
-      "newName": "Parc Avenue"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Aérocity",
+          "newValue": "Parc Avenue"
+        }
+      ]
     },
     {
       "date": "2008",
-      "kind": "publicOpening",
-      "description": "Reopened under a new operator as Parc Avenue."
+      "description": "Reopened under a new operator as Parc Avenue.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2014-12",
-      "kind": "closure",
-      "description": "Closed definitively in December 2014."
+      "description": "Closed definitively in December 2014.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "sources": [

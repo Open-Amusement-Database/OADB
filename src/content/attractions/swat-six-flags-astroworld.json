@@ -45,26 +45,31 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2003",
-      "statusAfter": "operating",
-      "description": "Debuted in 2003 and was operating by June 2 according to a firsthand trip report; exact opening day is not established."
+      "description": "Debuted in 2003 and was operating by June 2 according to a firsthand trip report; exact opening day is not established.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2005-10-30",
-      "statusAfter": "defunct",
-      "description": "AstroWorld permanently closed. This is the park closure date and end of SWAT’s installation there, not a verified date of its last dispatched ride."
+      "description": "AstroWorld permanently closed. This is the park closure date and end of SWAT’s installation there, not a verified date of its last dispatched ride.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
-      "kind": "relocation",
       "date": "2006",
-      "newAddress": {
-        "locality": "Agawam",
-        "region": "Massachusetts",
-        "countryCode": "US"
-      },
-      "description": "Transferred to Six Flags New England and reopened as Catapult for the 2006 season. Year refers to the documented destination debut; the precise transport date is not established. Catapult is a separate park-scoped identity."
+      "description": "Transferred to Six Flags New England and reopened as Catapult for the 2006 season. Year refers to the documented destination debut; the precise transport date is not established. Catapult is a separate park-scoped identity. New location: Agawam, Massachusetts, US.",
+      "title": "Relocated"
     }
   ],
   "rideModel": {

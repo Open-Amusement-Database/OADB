@@ -21,12 +21,24 @@
   "history": [
     {
       "date": "1985-04-04",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2019-09-01",
-      "kind": "closure",
-      "description": "The Bob ran its final rides and was permanently closed."
+      "description": "The Bob ran its final rides and was permanently closed.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "draft": false,

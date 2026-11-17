@@ -37,25 +37,46 @@
   "history": [
     {
       "date": "1952",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1979",
-      "kind": "closure",
-      "description": "The original outdoor depiction was replaced by the dragon."
+      "description": "The original outdoor depiction was replaced by the dragon.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "1999-04-17",
-      "kind": "publicOpening",
-      "description": "The palace-based depiction opened."
+      "description": "The palace-based depiction opened.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2026-03-08",
-      "kind": "closure",
-      "temporary": true,
-      "expectedReopeningDate": "2027",
-      "statusAfter": "planned",
-      "description": "The palace show closed; a new depiction is planned for 2027."
+      "description": "The palace show closed; a new depiction is planned for 2027. Expected reopening: 2027.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "planned"
+        }
+      ]
     }
   ],
   "enclosingParkRegionId": "q1753796",

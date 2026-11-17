@@ -4,8 +4,13 @@
   "parkId": "q593464",
   "name": "Midgårdsormen",
   "status": "planned",
-  "manufacturerIds": ["intamin"],
-  "rideModel": { "rideModelId": "intamin-hot-racer", "customConfiguration": true },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-hot-racer",
+    "customConfiguration": true
+  },
   "heightRestrictionCm": {
     "min": 120
   },
@@ -35,9 +40,14 @@
   "history": [
     {
       "date": "2026-07-07",
-      "kind": "announced",
-      "plannedPublicOpeningDate": "2027",
-      "statusAfter": "planned"
+      "title": "Announced",
+      "description": "Planned public opening: 2027.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "planned"
+        }
+      ]
     }
   ],
   "draft": false

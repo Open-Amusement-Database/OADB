@@ -28,11 +28,15 @@
   "history": [
     {
       "date": "2019-11-17",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "active"
+        }
+      ]
     },
     {
-      "kind": "closure",
-      "description": "Official wording says from April 1; the independent schedule lists no shows from April 2. The last-performance/effective-closure distinction is not resolved.",
       "dateCandidates": [
         {
           "date": "2026-04-01",
@@ -53,6 +57,14 @@
               "description": "October 31, 2026 programme lists Animation Celebration without performances since April 2, 2026 and no return date; building remains standing. Official show notice instead says from April 1."
             }
           ]
+        }
+      ],
+      "description": "Official wording says from April 1; the independent schedule lists no shows from April 2. The last-performance/effective-closure distinction is not resolved.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "retired"
         }
       ]
     }

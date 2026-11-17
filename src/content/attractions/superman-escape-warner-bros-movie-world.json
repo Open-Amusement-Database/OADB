@@ -104,20 +104,30 @@
   "history": [
     {
       "date": "2005-10",
-      "kind": "constructionFinished",
-      "description": "Track construction was completed in October, followed by theming and landscaping before opening."
+      "description": "Track construction was completed in October, followed by theming and landscaping before opening.",
+      "title": "Construction finished"
     },
     {
       "date": "2005-12-26",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Superman Escape opened to the public on Boxing Day."
+      "description": "Superman Escape opened to the public on Boxing Day.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2026-11-02",
-      "kind": "closure",
-      "temporary": true,
-      "description": "Temporary maintenance closure. The official schedule checked on 15 November 2026 lists maintenance through 10 December 2026; a completed reopening has not yet been confirmed."
+      "description": "Temporary maintenance closure. The official schedule checked on 15 November 2026 lists maintenance through 10 December 2026; a completed reopening has not yet been confirmed.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     }
   ],
   "location": {

@@ -47,22 +47,37 @@
   "history": [
     {
       "date": "2006",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Opened in 2006 according to the park history; the exact public opening day has not been established."
+      "description": "Opened in 2006 according to the park history; the exact public opening day has not been established.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2018",
-      "kind": "closure",
-      "statusAfter": "defunct",
-      "description": "Closed in 2018 according to the official English park history. The exact last operating day is not established; contemporary August reports already describe dismantling."
+      "description": "Closed in 2018 according to the official English park history. The exact last operating day is not established; contemporary August reports already describe dismantling.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2018-08",
-      "kind": "statusChange",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "Dismantled to make room for Tigeren. Reports published on 21 August describe removal as underway or already complete; the park confirms the 2018 removal year. August records the documented dismantling period, not a precisely established completion day. No subsequent relocation is confirmed."
+      "description": "Dismantled to make room for Tigeren. Reports published on 21 August describe removal as underway or already complete; the park confirms the 2018 removal year. August records the documented dismantling period, not a precisely established completion day. No subsequent relocation is confirmed.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "draft": false,

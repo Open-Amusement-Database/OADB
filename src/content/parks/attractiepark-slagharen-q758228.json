@@ -65,16 +65,29 @@
   "history": [
     {
       "date": "1963",
-      "kind": "publicOpening",
-      "description": "Opened at Pentecost as Shetland Ponypark Slagharen."
+      "description": "Opened at Pentecost as Shetland Ponypark Slagharen.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2012",
-      "kind": "ownershipChange",
-      "newOwnerOrganizationIds": [
-        "parques-reunidos"
-      ],
-      "description": "Attractie- & Vakantiepark Slagharen was sold to Parques Reunidos."
+      "description": "Attractie- & Vakantiepark Slagharen was sold to Parques Reunidos.",
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "newValue": [
+            {
+              "organizationId": "parques-reunidos"
+            }
+          ]
+        }
+      ]
     }
   ],
   "imageIds": [

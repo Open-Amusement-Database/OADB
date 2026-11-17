@@ -56,23 +56,37 @@
   "history": [
     {
       "date": "1991",
-      "kind": "publicOpening",
-      "statusAfter": "operating",
-      "description": "Introduced as a new balloon ride in the park’s 1991 leaflet; Coasterpedia corroborates the opening year."
+      "description": "Introduced as a new balloon ride in the park’s 1991 leaflet; Coasterpedia corroborates the opening year.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2022",
-      "kind": "closure",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Final operating season reported by Coasterpedia and corroborated by the summer 2022 park promotion. Exact final operating day is not established."
+      "description": "Final operating season reported by Coasterpedia and corroborated by the summer 2022 park promotion. Exact final operating day is not established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
       "date": "2023",
-      "kind": "statusChange",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "The Packet confirmed on 28 March that the original Balloon Race was already completely removed when the park reopened for 2023. This dates the confirmed removed state, not the dismantling day; the removal may have occurred during winter 2022/23."
+      "description": "The Packet confirmed on 28 March that the original Balloon Race was already completely removed when the park reopened for 2023. This dates the confirmed removed state, not the dismantling day; the removal may have occurred during winter 2022/23.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "rideModel": {

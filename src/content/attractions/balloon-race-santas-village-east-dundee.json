@@ -61,24 +61,38 @@
   ],
   "history": [
     {
-      "kind": "closure",
       "date": "2005",
-      "temporary": true,
-      "statusAfter": "sbno",
-      "description": "Stopped operating with the original park after its 2005 season; the original ride subsequently returned in 2011."
+      "description": "Stopped operating with the original park after its 2005 season; the original ride subsequently returned in 2011.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2011",
       "description": "Reopened as an original Santa’s Village ride in the revived AZoosment Park, confirmed in Amusement Today’s July 2011 report. This is a reopening, not the ride’s initial installation.",
-      "previousStatus": "sbno",
-      "newStatus": "operating"
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2020",
-      "temporary": true,
-      "description": "The amusement park did not operate during the 2020 pandemic season. A May 2021 local report identified Balloon Race among the rides scheduled to return."
+      "description": "The amusement park did not operate during the 2020 pandemic season. A May 2021 local report identified Balloon Race among the rides scheduled to return.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     }
   ],
   "location": {

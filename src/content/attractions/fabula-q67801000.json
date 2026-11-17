@@ -46,26 +46,48 @@
   "history": [
     {
       "date": "2002-03-28",
-      "kind": "publicOpening",
-      "description": "The cinema opened to the public as PandaDroom. The ceremonial opening by Prince Bernhard followed on 19 June 2002."
+      "description": "The cinema opened to the public as PandaDroom. The ceremonial opening by Prince Bernhard followed on 19 June 2002.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2019-11-04",
-      "kind": "closure",
-      "temporary": true,
-      "description": "The cinema closed for conversion after the final PandaDroom performances on 3 November."
+      "description": "The cinema closed for conversion after the final PandaDroom performances on 3 November.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     },
     {
       "date": "2019-12-06",
-      "kind": "renameOrRebrand",
-      "previousName": "PandaDroom",
-      "newName": "Fabula",
-      "description": "The refurbished cinema reopened to the general public under the Fabula name with a new presentation. This dates the public relaunch; some new branding had already appeared during the preceding works."
+      "description": "The refurbished cinema reopened to the general public under the Fabula name with a new presentation. This dates the public relaunch; some new branding had already appeared during the preceding works.",
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "PandaDroom",
+          "newValue": "Fabula"
+        }
+      ]
     },
     {
       "date": "2019-12-06",
-      "kind": "publicOpening",
-      "description": "Public reopening of the existing cinema after refurbishment, with renewed projection, speakers and screen while retaining its 4D effects. The Fabula presentation debuted following earlier passholder previews."
+      "description": "Public reopening of the existing cinema after refurbishment, with renewed projection, speakers and screen while retaining its 4D effects. The Fabula presentation debuted following earlier passholder previews.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "draft": false,

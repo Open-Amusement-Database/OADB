@@ -10,12 +10,24 @@
   "environment": "outdoor",
   "history": [
     {
-      "kind": "publicOpening",
-      "date": "2018"
+      "date": "2018",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
-      "date": "2026-10-25"
+      "date": "2026-10-25",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "capacity": {
@@ -44,7 +56,9 @@
       "description": "Mapped node point for Mini Jet; matched by park-scoped name, official ride URL or Wikidata identity. This pin identifies the former installation site; retained OSM tagging does not establish current operation. Coordinates © OpenStreetMap contributors, licensed under ODbL. Checked against cached November 2026 OSM audit results on 17 November 2026."
     }
   ],
-  "manufacturerIds": ["sartori-rides"],
+  "manufacturerIds": [
+    "sartori-rides"
+  ],
   "location": {
     "lat": 52.9575858,
     "lng": 6.3354679

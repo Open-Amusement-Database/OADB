@@ -174,78 +174,132 @@
     {
       "date": "1975-07-26",
       "description": "Opened as Walibi.",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1998-03",
       "description": "Premier Parks acquired a controlling interest in Walibi S.A.",
-      "kind": "ownershipChange",
-      "previousOwnerOrganizationIds": [
-        "walibi-group"
-      ],
-      "newOwnerOrganizationIds": [
-        "premier-parks"
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "oldValue": [
+            {
+              "organizationId": "walibi-group"
+            }
+          ],
+          "newValue": [
+            {
+              "organizationId": "premier-parks"
+            }
+          ]
+        }
       ]
     },
     {
       "date": "2001",
-      "kind": "renameOrRebrand",
-      "previousName": "Walibi",
-      "newName": "Six Flags Belgium"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Walibi",
+          "newValue": "Six Flags Belgium"
+        }
+      ]
     },
     {
       "date": "2004-04",
       "description": "Palamon acquired Six Flags' European park division and established it as StarParks.",
-      "kind": "ownershipChange",
-      "previousOwnerOrganizationIds": [
-        "premier-parks"
-      ],
-      "newOwnerOrganizationIds": [
-        "star-parks"
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "oldValue": [
+            {
+              "organizationId": "premier-parks"
+            }
+          ],
+          "newValue": [
+            {
+              "organizationId": "star-parks"
+            }
+          ]
+        }
       ]
     },
     {
       "date": "2005",
-      "kind": "renameOrRebrand",
-      "previousName": "Six Flags Belgium",
-      "newName": "Walibi Belgium"
+      "title": "Renamed",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Six Flags Belgium",
+          "newValue": "Walibi Belgium"
+        }
+      ]
     },
     {
       "date": "2006-05-23",
       "description": "Compagnie des Alpes acquired Walibi Belgium from StarParks.",
-      "kind": "ownershipChange",
-      "previousOwnerOrganizationIds": [
-        "star-parks"
-      ],
-      "newOwnerOrganizationIds": [
-        "compagnie-des-alpes"
+      "title": "Ownership changed",
+      "changes": [
+        {
+          "path": "ownership",
+          "oldValue": [
+            {
+              "organizationId": "star-parks"
+            }
+          ],
+          "newValue": [
+            {
+              "organizationId": "compagnie-des-alpes"
+            }
+          ]
+        }
       ]
     },
     {
       "date": "2017",
       "description": "Announced a €100 million investment plan to transform 75% of the park with new themed worlds and ten new attractions.",
-      "kind": "announced"
+      "title": "Announced"
     },
     {
       "date": "2018",
       "description": "Began the park-wide transformation plan with Exotic World and Tiki-Waka.",
-      "kind": "constructionStarted"
+      "title": "Construction started"
     },
     {
       "date": "2021-07-15",
       "description": "Closed after severe flooding affected Walibi Belgium and Aqualibi, with water reaching up to 1.5 metres in some areas.",
-      "kind": "closure",
-      "temporary": true
+      "title": "Temporarily closed"
     },
     {
       "date": "2023-12-16",
       "description": "Held its first winter opening, launching the inaugural Walibi Winter season.",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2025",
       "description": "Opened Dock World, including the family coaster Mecalodon, for the park's 50th-anniversary season.",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }

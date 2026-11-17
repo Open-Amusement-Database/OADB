@@ -40,15 +40,20 @@
   },
   "history": [
     {
-      "kind": "pressOpening",
       "date": "2011-07-01",
-      "description": "Inauguration evening for invited guests, documented by Fraispfan and Coasters World."
+      "description": "Inauguration evening for invited guests, documented by Fraispfan and Coasters World.",
+      "title": "Press opening"
     },
     {
-      "kind": "publicOpening",
       "date": "2011-07-02",
       "description": "Public opening reported on the day by PARKS Trip.",
-      "statusAfter": "operating"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "sources": [

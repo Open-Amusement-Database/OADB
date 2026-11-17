@@ -21,7 +21,6 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "dateCandidates": [
         {
           "date": "1963",
@@ -44,10 +43,16 @@
           ]
         }
       ],
-      "description": "Reported first operation and the reported official opening year differ; the distinction is unresolved."
+      "description": "Reported first operation and the reported official opening year differ; the distinction is unresolved.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "dateCandidates": [
         {
           "date": "1986",
@@ -71,7 +76,13 @@
         }
       ],
       "description": "Sources disagree on when the structure disappeared. The final year of passenger operation is not established.",
-      "newStatus": "removed"
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "attractionType": "ride"

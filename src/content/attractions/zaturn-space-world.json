@@ -76,24 +76,38 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "date": "2006-04-29",
-      "statusAfter": "operating",
-      "description": "Opened at Space World as Magnum Booster Zaturn."
+      "description": "Opened at Space World as Magnum Booster Zaturn.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "date": "2017-12-31",
-      "temporary": false,
-      "statusAfter": "defunct",
-      "description": "Closed with Space World at the end of its final operating season."
+      "description": "Closed with Space World at the end of its final operating season.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     },
     {
-      "kind": "statusChange",
       "date": "2018",
-      "previousStatus": "defunct",
-      "newStatus": "removed",
-      "description": "Dismantled at Space World and subsequently transferred to Golden City in Russia."
+      "description": "Dismantled at Space World and subsequently transferred to Golden City in Russia.",
+      "title": "Status changed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "rideModel": {

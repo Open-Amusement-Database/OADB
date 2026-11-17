@@ -26,11 +26,15 @@
   "history": [
     {
       "date": "1970",
-      "kind": "publicOpening"
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
-      "statusAfter": "defunct",
       "dateCandidates": [
         {
           "date": "1982",
@@ -53,7 +57,14 @@
           ]
         }
       ],
-      "description": "Sources differ between final operating year and first year out of use."
+      "description": "Sources differ between final operating year and first year out of use.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "attractionType": "exhibit"

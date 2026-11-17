@@ -48,7 +48,6 @@
   ],
   "history": [
     {
-      "kind": "publicOpening",
       "dateCandidates": [
         {
           "date": "1973",
@@ -76,10 +75,16 @@
           ]
         }
       ],
-      "description": "Reported opening years differ. No contemporary park announcement was located to resolve the discrepancy."
+      "description": "Reported opening years differ. No contemporary park announcement was located to resolve the discrepancy.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "kind": "closure",
       "dateCandidates": [
         {
           "date": "1980",
@@ -112,8 +117,14 @@
           ]
         }
       ],
-      "temporary": false,
-      "description": "Local history explicitly calls 1980 the final season; the Wikipedia park table gives 1981. Dismantling date and later operating location have not been established."
+      "description": "Local history explicitly calls 1980 the final season; the Wikipedia park table gives 1981. Dismantling date and later operating location have not been established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }
