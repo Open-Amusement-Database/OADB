@@ -17,6 +17,7 @@ import {
   type RepositoryIssue,
 } from "./core/repository";
 import { STUDIO_HMR_CLIENT_EVENT } from "./vite-plugin-admin-hmr";
+import { mountParkLocations } from "./park-locations";
 
 installBeforeUnloadGuard();
 import.meta.hot?.send(STUDIO_HMR_CLIENT_EVENT);
@@ -53,6 +54,7 @@ let selected: RepositoryEntry | undefined;
 let query = "";
 let draftsOnly = false;
 let photoContributionOpen = false;
+let parkLocations: ReturnType<typeof mountParkLocations> | undefined;
 
 function contributePhotos() {
   if (!state || photoContributionOpen) return;
@@ -86,6 +88,25 @@ function navigate(path: string, replace = false) {
 
 function applyRoute(replaceInvalid = false) {
   if (!state) return;
+  if (parkLocations) {
+    if (!parkLocations.canLeave()) {
+      navigate("/admin/locations", true);
+      return;
+    }
+    parkLocations.dispose();
+    parkLocations = undefined;
+  }
+  if (location.pathname.replace(/\/$/, "") === "/admin/locations") {
+    parkLocations = mountParkLocations(
+      document.querySelector<HTMLElement>("#studio")!,
+      state,
+      () => {
+        navigate("/admin");
+        applyRoute();
+      },
+    );
+    return;
+  }
   if (location.pathname.replace(/\/$/, "") === "/admin/contribute") {
     selected = undefined;
     render();
@@ -127,7 +148,7 @@ function render() {
     });
   document.querySelector("#studio")!.innerHTML = `
     <div class="studio-shell">
-      <aside class="sidebar"><div class="brand">OADB Studio</div><button id="contribute-photos">Contribute photos</button><nav class="collection-nav">
+      <aside class="sidebar"><div class="brand">OADB Studio</div><button id="contribute-photos">Contribute photos</button><button id="add-locations">Add missing locations</button><nav class="collection-nav">
         ${collectionNames.map((name) => `<button data-collection="${name}" class="${name === activeCollection ? "active" : ""}">${collections[name].label} <span class="badge">${state!.entries.filter((entry) => entry.collection === name).length}</span></button>`).join("")}
       </nav>${state.backend instanceof GitHubBackend ? '<button id="contributor-profile" class="secondary">My contributor profile</button>' : ""}<button id="disconnect" class="secondary">Disconnect</button></aside>
       <section class="content">
@@ -200,6 +221,10 @@ function render() {
       openEditor(state!, activeCollection, undefined, refresh),
     );
   document.querySelector<HTMLButtonElement>("#contribute-photos")!.onclick = contributePhotos;
+  document.querySelector<HTMLButtonElement>("#add-locations")!.onclick = () => {
+    navigate("/admin/locations");
+    applyRoute();
+  };
   document
     .querySelector<HTMLButtonElement>("#contributor-profile")
     ?.addEventListener("click", async (event) => {

@@ -1,4 +1,4 @@
-import type { FieldDescriptor, FormValues, RenderContext } from "declarative-forms";
+import type { FieldDescriptor, FormValues } from "declarative-forms";
 import type { Map as LocationMap, Marker } from "maplibre-gl";
 import type { RepositoryEntry } from "../core/repository";
 
@@ -30,10 +30,17 @@ function pointFromForm(data: FormValues, name: LocationField) {
   return locationPoint(data[`${name}.lat`], data[`${name}.lng`]);
 }
 
-type MapElement = HTMLElement & { sync: (data: FormValues) => void; dispose: () => void };
+type MapElement = HTMLElement & {
+  sync: (data: FormValues, resetSelection?: boolean) => void;
+  dispose: () => void;
+};
 
-function createMap(context: RenderContext, entries: RepositoryEntry[]): MapElement {
-  // The form library owns mounting; the element owns WebGL and observer cleanup.
+export function createLocationMap(
+  initialData: FormValues,
+  entries: RepositoryEntry[],
+  onChange: (name: LocationField, point?: Point) => void,
+): MapElement {
+  // The element owns WebGL and observer cleanup when its host removes it.
   if (!customElements.get("oadb-location-map")) {
     customElements.define(
       "oadb-location-map",
@@ -60,7 +67,7 @@ function createMap(context: RenderContext, entries: RepositoryEntry[]): MapEleme
   status.setAttribute("role", "status");
   status.textContent = "Loading map…";
   const views = document.createElement("div");
-  views.className = "location-map-toolbar";
+  views.className = "location-map-toolbar location-map-views";
   views.setAttribute("role", "group");
   views.setAttribute("aria-label", "Map view");
   wrapper.append(toolbar, hint, views, canvas, status);
@@ -69,7 +76,7 @@ function createMap(context: RenderContext, entries: RepositoryEntry[]): MapEleme
     import.meta.env.PUBLIC_MAP_STYLE_URL || "https://tiles.openfreemap.org/styles/liberty";
   const satelliteStyle = import.meta.env.PUBLIC_MAP_SATELLITE_STYLE_URL;
   let active: LocationField = "location";
-  let data = context.data;
+  let data = initialData;
   let map: LocationMap | undefined;
   let destroyed = false;
   let starting = false;
@@ -88,7 +95,7 @@ function createMap(context: RenderContext, entries: RepositoryEntry[]): MapEleme
     for (const [field, button] of buttons)
       button.setAttribute("aria-pressed", String(field === name));
     const label = locationFields.find((field) => field.name === name)!.label.toLowerCase();
-    hint.textContent = `Click the map to place the ${label} location, or drag its marker. Coordinates can also be entered below.`;
+    hint.textContent = `Click the map to place the ${label} location, or drag its marker.`;
     clear.textContent = `Clear ${label} location`;
     clear.disabled =
       !data[`${name}.lat`] &&
@@ -105,10 +112,15 @@ function createMap(context: RenderContext, entries: RepositoryEntry[]): MapEleme
     return element;
   };
   const writePoint = (name: LocationField, point?: Point) => {
-    // Set the pair together before notifying validation and dirty-state tracking.
-    context.form.field(`${name}.lat`)?.setValue(point ? Number(point.lat.toFixed(7)) : "");
-    context.form.field(`${name}.lng`)?.setValue(point ? Number(point.lng.toFixed(7)) : "");
-    void context.form.update();
+    onChange(
+      name,
+      point
+        ? {
+            lat: Number(point.lat.toFixed(7)),
+            lng: Number(point.lng.toFixed(7)),
+          }
+        : undefined,
+    );
   };
   for (const field of locationFields) {
     const element = button(field.label, () => {
@@ -148,8 +160,9 @@ function createMap(context: RenderContext, entries: RepositoryEntry[]): MapEleme
     views.hidden = true;
   }
 
-  wrapper.sync = (values) => {
+  wrapper.sync = (values, resetSelection = false) => {
     data = values;
+    if (resetSelection) active = "location";
     park.disabled = !parkPoint();
     select(active);
     for (const [name, marker] of markers) {
@@ -190,7 +203,7 @@ function createMap(context: RenderContext, entries: RepositoryEntry[]): MapEleme
         canvas.dataset.ready = "true";
       });
       map.on("error", () => {
-        status.textContent = "Map imagery could not load. You can still edit coordinates below.";
+        status.textContent = "Map imagery could not load.";
       });
       for (const field of locationFields) {
         const marker = new Marker({ color: field.color, draggable: true });
@@ -217,13 +230,14 @@ function createMap(context: RenderContext, entries: RepositoryEntry[]): MapEleme
         markers.set(field.name, marker);
       }
       for (const child of views.children) (child as HTMLButtonElement).disabled = false;
-      wrapper.sync(context.form.getValues());
+      wrapper.sync(data);
     } catch {
-      status.textContent = "The map could not be loaded. Enter coordinates below instead.";
+      status.textContent = "The map could not be loaded.";
     }
   });
   visibility.observe(canvas);
   wrapper.dispose = () => {
+    if (destroyed) return;
     destroyed = true;
     visibility.disconnect();
     resize.disconnect();
@@ -241,7 +255,15 @@ export function attractionLocationsField(entries: RepositoryEntry[]): FieldDescr
     render(context) {
       const existing = context.element.firstElementChild as MapElement | null;
       if (existing) existing.sync(context.data);
-      else context.element.append(createMap(context, entries));
+      else
+        context.element.append(
+          createLocationMap(context.data, entries, (name, point) => {
+            // Set the pair together before notifying validation and dirty-state tracking.
+            context.form.field(`${name}.lat`)?.setValue(point?.lat ?? "");
+            context.form.field(`${name}.lng`)?.setValue(point?.lng ?? "");
+            void context.form.update();
+          }),
+        );
     },
   };
 }

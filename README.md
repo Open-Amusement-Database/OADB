@@ -187,6 +187,15 @@ use a browser-safe access token if required. These public URLs are included in t
 Restart the development server or rebuild the deployment after changing them. Coordinate editing
 remains available if imagery cannot load.
 
+For a park-wide pass, choose **Add missing locations** in Studio (or open `/admin/locations`).
+Choose a park, place the current attraction's marker, optionally place its entrance and exit,
+then choose **Save & next**. Only attractions without a location are queued, including drafts.
+**Skip** leaves the record unchanged; skipped attractions can be revisited at the end.
+Each save uses the connected repository backend and keeps the map open for the next attraction.
+Local location saves validate the attraction and check that its file has not changed externally,
+without rereading the rest of the repository. Other local editing workflows retain repository-wide
+conflict checks; reconnect to pick up external edits to unrelated records.
+
 ### GitHub editing
 
 Choose **Connect GitHub** in a deployed Studio. Authentication uses Netlify's GitHub OAuth service

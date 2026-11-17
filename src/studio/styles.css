@@ -30,6 +30,83 @@ oadb-location-map {
 .location-map-canvas .maplibregl-ctrl {
   color-scheme: light;
 }
+.park-locations {
+  color-scheme: light;
+  max-width: 90rem;
+  margin: auto;
+  padding: 1.5rem;
+}
+.park-locations-header,
+.park-locations-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.park-locations-header {
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.park-locations-header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+.park-locations h2 {
+  margin: 0.75rem 0 0.25rem;
+}
+.park-locations p {
+  margin: 0.5rem 0;
+}
+.park-locations-park {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.park-locations-park select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.6rem;
+  background: white;
+  color: #17211b;
+}
+.park-locations .location-map-canvas {
+  height: max(280px, calc(100dvh - 27rem));
+  grid-column: 1 / -1;
+}
+.park-locations oadb-location-map {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+.park-locations oadb-location-map > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.park-locations .location-map-toolbar {
+  margin: 0;
+}
+.park-locations .location-map-views {
+  grid-column: 2;
+  grid-row: 1;
+}
+@media (max-width: 700px) {
+  .park-locations {
+    padding: 1rem;
+  }
+  .park-locations oadb-location-map {
+    display: block;
+  }
+  .park-locations .location-map-toolbar,
+  .park-locations oadb-location-map > p {
+    margin-bottom: 0.5rem;
+  }
+}
+.park-locations [hidden] {
+  display: none;
+}
+#locations-error {
+  color: #a32626;
+}
 
 :root {
   color-scheme: light dark;
@@ -68,7 +145,8 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.sidebar #contribute-photos {
+.sidebar #contribute-photos,
+.sidebar #add-locations {
   width: 100%;
   margin-bottom: 0.75rem;
 }

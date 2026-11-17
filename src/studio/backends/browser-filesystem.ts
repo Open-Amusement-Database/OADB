@@ -227,11 +227,18 @@ export class BrowserFileSystemBackend implements ContentBackend {
     return { data, revision: await sha256(data) };
   }
 
-  async commit(input: ChangeSet): Promise<CommitResult> {
+  async commit(
+    input: ChangeSet,
+    options?: { conflictScope: "changed-files" },
+  ): Promise<CommitResult> {
     if (!this.root || !this.snapshot) throw new Error("The local repository is not connected.");
     const changeSet = validateChangeSet(input);
-    const currentFiles = await this.list();
-    const currentRevision = await snapshotRevision(currentFiles);
+    // Location-only edits do not depend on other records. Keep that opt-in local
+    // to this backend; ordinary editing still checks the entire repository.
+    const changedFilesOnly = options?.conflictScope === "changed-files";
+    const currentRevision = changedFilesOnly
+      ? this.snapshot.revision
+      : await snapshotRevision(await this.list());
     if (currentRevision !== changeSet.baseRevision) throw new ContentConflictError();
 
     const backups = new Map<string, Uint8Array | null>();
@@ -278,7 +285,20 @@ export class BrowserFileSystemBackend implements ContentBackend {
       );
     }
 
-    const files = await this.list();
+    let files: ContentFileInfo[];
+    if (changedFilesOnly) {
+      const updated = new Map(this.snapshot.files.map((file) => [file.path, file]));
+      for (const change of changeSet.changes) {
+        if (change.action === "delete") updated.delete(change.path);
+        else
+          updated.set(change.path, {
+            path: change.path,
+            revision: await sha256(change.data),
+            size: change.data.byteLength,
+          });
+      }
+      files = [...updated.values()].sort((a, b) => a.path.localeCompare(b.path));
+    } else files = await this.list();
     this.snapshot = { revision: await snapshotRevision(files), files };
     return this.snapshot;
   }

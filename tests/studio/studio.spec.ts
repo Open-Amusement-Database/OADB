@@ -13,6 +13,7 @@ test("resource deep links load the Studio", async ({ page }) => {
     "/admin/parks/walibi-belgium",
     "/admin/parks/walibi-belgium/rides/pulsar",
     "/admin/contribute",
+    "/admin/locations",
   ]) {
     await page.goto(path);
     await expect(page).toHaveTitle("OADB Admin");
