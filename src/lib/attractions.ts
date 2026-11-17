@@ -1,4 +1,18 @@
-import type { Attraction } from "../content/schemas";
+import type { Attraction, AttractionType } from "../content/schemas";
+
+export const attractionTypeLabels = {
+  ride: "Ride",
+  activity: "Play / activity",
+  exhibit: "Exhibit",
+  theater: "Theater",
+  movieTheater: "Movie theater",
+} satisfies Record<AttractionType, string>;
+
+export const defaultAttractionType = "ride";
+
+export function attractionListType({ attractionType, rideModel }: Attraction) {
+  return attractionType ?? (typeof rideModel === "object" ? "ride" : "unclassified");
+}
 
 export const sortAttractionsByName = (left: Attraction, right: Attraction) =>
   left.name.localeCompare(right.name, "en");

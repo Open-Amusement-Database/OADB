@@ -1,7 +1,13 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import AttractionTypeSelect from "../../../components/AttractionTypeSelect.astro";
 import RideCard from "../../../components/RideCard.astro";
-import { sortAttractionsByName, splitRidesByStatus } from "../../../lib/attractions";
+import {
+  attractionListType,
+  defaultAttractionType,
+  sortAttractionsByName,
+  splitRidesByStatus,
+} from "../../../lib/attractions";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../../lib/data";
 
 export async function getStaticPaths() {
@@ -44,6 +50,9 @@ const parkAttractions = attractions
 
 const { current, sections } = splitRidesByStatus(parkAttractions);
 const currentRides = current.filter(({ data }) => data.status === "operating");
+const defaultCount = (entries: typeof parkAttractions) =>
+  entries.filter(({ data }) => attractionListType(data) === defaultAttractionType).length;
+const currentCount = defaultCount(currentRides);
 const rideSections = [
   {
     id: "seasonal-rides",
@@ -62,38 +71,42 @@ const rideSections = [
         <h1 id="rides-heading" class="text-3xl font-bold sm:text-4xl">Attractions</h1>
         <p class="meta-text mt-2">Attractions recorded at {park.data.name}.</p>
       </div>
-      <p id="rides-count" class="meta-text" aria-live="polite">{parkAttractions.length} attractions</p>
+      <p id="rides-count" class="meta-text" aria-live="polite">{defaultCount(parkAttractions)} attractions</p>
     </div>
 
-    {parkRegions.length > 0 && (
-      <form method="get" class="mt-6 flex flex-wrap items-center gap-3">
-        <label for="region">Park area</label>
-        <select id="region" name="region" class="rounded border border-slate-700 bg-slate-900 px-3 py-2">
-          <option value="">All areas</option>
-          {areaOptionGroups.filter(({ options }) => options.length > 0).map(({ label, options }) => (
-            <optgroup label={label}>
-              {options.map(({ data, label }) => (
-                <option value={data.id} data-parent-id={data.enclosingParkRegionId} data-status={data.status}>
-                  {label}{data.status === "former" && " (Former area)"}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-        <button type="submit" class="rounded border border-slate-700 px-3 py-2">Filter</button>
-      </form>
-    )}
+    <form method="get" class="mt-6 flex flex-wrap items-center gap-3">
+      <AttractionTypeSelect />
+      {parkRegions.length > 0 && (
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="region">Park area</label>
+          <select id="region" name="region" class="rounded border border-slate-700 bg-slate-900 px-3 py-2">
+            <option value="">All areas</option>
+            {areaOptionGroups.filter(({ options }) => options.length > 0).map(({ label, options }) => (
+              <optgroup label={label}>
+                {options.map(({ data, label }) => (
+                  <option value={data.id} data-parent-id={data.enclosingParkRegionId} data-status={data.status}>
+                    {label}{data.status === "former" && " (Former area)"}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+      )}
+      <button type="submit" class="rounded border border-slate-700 px-3 py-2">Filter</button>
+    </form>
     <p id="region-summary" class="meta-text mt-3" hidden></p>
-    <p id="clear-region" class="mt-2" hidden><a href={`/parks/${park.data.slug}/rides`}>View all attractions</a></p>
-    <noscript><p class="meta-text mt-3">Enable JavaScript to filter by park area. All attractions are shown below.</p></noscript>
+    <p id="clear-region" class="mt-2" hidden><a href={`/parks/${park.data.slug}/rides`}>Clear park area</a></p>
+    <noscript><p class="meta-text mt-3">Enable JavaScript to change the attraction filters.</p></noscript>
 
     <div data-ride-section="current">
-      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4" hidden={currentCount === 0}>
         {currentRides.map((attraction) => {
           const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
           const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
+          const type = attractionListType(attraction.data);
           return (
-            <div data-ride-region={attraction.data.enclosingParkRegionId ?? ""} class="min-w-0">
+            <div data-attraction-type={type} data-ride-region={attraction.data.enclosingParkRegionId ?? ""} class="min-w-0" hidden={type !== defaultAttractionType}>
               <RideCard
                 href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                 imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
@@ -104,22 +117,25 @@ const rideSections = [
           );
         })}
       </div>
-      <p id="no-current-rides" class="meta-text mt-8" hidden={currentRides.length > 0}>No currently operating attractions recorded.</p>
+      <p id="no-current-rides" class="meta-text mt-8" hidden={currentCount > 0}>No currently operating attractions match these filters.</p>
     </div>
 
-    {rideSections.map(({ id, title, rides }) =>
-      rides.length > 0 ? (
-        <section data-ride-section={id} aria-labelledby={id} class="mt-12 border-t border-slate-800/80 pt-8">
+    {rideSections.map(({ id, title, rides }) => {
+      if (rides.length === 0) return null;
+      const count = defaultCount(rides);
+      return (
+        <section data-ride-section={id} aria-labelledby={id} class="mt-12 border-t border-slate-800/80 pt-8" hidden={count === 0}>
           <div class="flex flex-wrap items-baseline justify-between gap-4">
             <h2 id={id} class="text-2xl font-semibold">{title}</h2>
-            <p data-section-count class="meta-text">{rides.length} attractions</p>
+            <p data-section-count class="meta-text">{count} attractions</p>
           </div>
           <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
             {rides.map((attraction) => {
               const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
               const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
+              const type = attractionListType(attraction.data);
               return (
-                <div data-ride-region={attraction.data.enclosingParkRegionId ?? ""} class="min-w-0">
+                <div data-attraction-type={type} data-ride-region={attraction.data.enclosingParkRegionId ?? ""} class="min-w-0" hidden={type !== defaultAttractionType}>
                   <RideCard
                     href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                     imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
@@ -131,19 +147,26 @@ const rideSections = [
             })}
           </div>
         </section>
-      ) : null,
-    )}
+      );
+    })}
   </div>
 </BaseLayout>
 
 <script>
+  import { defaultAttractionType } from "../../../lib/attractions";
+
   const list = document.querySelector<HTMLElement>("#rides-list")!;
-  const regionId = new URLSearchParams(window.location.search).get("region");
+  const params = new URLSearchParams(window.location.search);
+  const typeSelect = list.querySelector<HTMLSelectElement>('select[name="type"]')!;
+  typeSelect.value = params.get("type") ?? defaultAttractionType;
+  if (!typeSelect.value) typeSelect.value = defaultAttractionType;
+  const regionId = params.get("region");
+  const includedIds = new Set<string>();
   if (regionId) {
     const select = list.querySelector<HTMLSelectElement>("#region");
     const regions = Array.from(select?.options ?? []).filter((option) => option.value);
     const region = regions.find((option) => option.value === regionId);
-    const includedIds = new Set(region ? [regionId] : []);
+    if (region) includedIds.add(regionId);
     // Follow containment so a region also includes rides in its smaller areas.
     let previousSize = 0;
     while (includedIds.size !== previousSize) {
@@ -166,23 +189,28 @@ const rideSections = [
         : "Showing attractions in this area, including any nested areas."
       : "This park area is not available at this park.";
     list.querySelector<HTMLElement>("#clear-region")!.hidden = false;
-
-    let total = 0;
-    for (const section of list.querySelectorAll<HTMLElement>("[data-ride-section]")) {
-      let count = 0;
-      for (const card of section.querySelectorAll<HTMLElement>("[data-ride-region]")) {
-        card.hidden = !includedIds.has(card.dataset.rideRegion!);
-        if (!card.hidden) count++;
-      }
-      total += count;
-      if (section.dataset.rideSection === "current") {
-        section.querySelector<HTMLElement>("#no-current-rides")!.hidden = count > 0;
-        section.querySelector<HTMLElement>(".grid")!.hidden = count === 0;
-      } else {
-        section.hidden = count === 0;
-        section.querySelector("[data-section-count]")!.textContent = `${count} attractions`;
-      }
-    }
-    list.querySelector("#rides-count")!.textContent = `${total} attractions`;
+    const clearUrl = new URL(window.location.href);
+    clearUrl.searchParams.delete("region");
+    list.querySelector<HTMLAnchorElement>("#clear-region a")!.href = clearUrl.href;
   }
+
+  let total = 0;
+  for (const section of list.querySelectorAll<HTMLElement>("[data-ride-section]")) {
+    let count = 0;
+    for (const card of section.querySelectorAll<HTMLElement>("[data-attraction-type]")) {
+      const matchesType = typeSelect.value === "all" || card.dataset.attractionType === typeSelect.value;
+      const matchesRegion = !regionId || includedIds.has(card.dataset.rideRegion!);
+      card.hidden = !matchesType || !matchesRegion;
+      if (!card.hidden) count++;
+    }
+    total += count;
+    if (section.dataset.rideSection === "current") {
+      section.querySelector<HTMLElement>("#no-current-rides")!.hidden = count > 0;
+      section.querySelector<HTMLElement>(".grid")!.hidden = count === 0;
+    } else {
+      section.hidden = count === 0;
+      section.querySelector("[data-section-count]")!.textContent = `${count} attractions`;
+    }
+  }
+  list.querySelector("#rides-count")!.textContent = `${total} attractions`;
 </script>

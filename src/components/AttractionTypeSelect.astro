@@ -1,0 +1,14 @@
+---
+import { attractionTypeLabels, defaultAttractionType } from "../lib/attractions";
+---
+
+<div class="flex flex-wrap items-center gap-3">
+  <label for="attraction-type">Attraction type</label>
+  <select id="attraction-type" name="type" class="rounded border border-slate-700 bg-slate-900 px-3 py-2">
+    {Object.entries(attractionTypeLabels).map(([type, label]) => (
+      <option value={type} selected={type === defaultAttractionType}>{label}</option>
+    ))}
+    <option value="unclassified">Unclassified</option>
+    <option value="all">All types</option>
+  </select>
+</div>

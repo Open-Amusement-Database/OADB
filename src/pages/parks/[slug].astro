@@ -25,7 +25,7 @@ import {
 import { faGlobe, faLink } from "@fortawesome/free-solid-svg-icons";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 import { getCountryName } from "../../lib/countries";
-import { sortAttractionsByName } from "../../lib/attractions";
+import { attractionListType, sortAttractionsByName } from "../../lib/attractions";
 import { waterparksForPark } from "../../lib/waterparks";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
@@ -143,15 +143,18 @@ const directionsUrl = new URL("https://www.google.com/maps/dir/");
 directionsUrl.searchParams.set("api", "1");
 directionsUrl.searchParams.set("destination", directionsDestination);
 
-const featuredAttractions = sortedAttractionsForPark.slice(0, 6).map((attraction) => {
-  const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
-  const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
-  return {
-    attraction,
-    imageLicenseId: attractionImage?.data.licenseId,
-    imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
-  };
-});
+const featuredRides = sortedAttractionsForPark
+  .filter(({ data }) => attractionListType(data) === "ride")
+  .slice(0, 6)
+  .map((attraction) => {
+    const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
+    const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
+    return {
+      attraction,
+      imageLicenseId: attractionImage?.data.licenseId,
+      imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
+    };
+  });
 const historyItems = [
   ...park.data.history.map((event) => ({ event })),
   ...waterparks.flatMap((waterpark) =>
@@ -217,12 +220,12 @@ const historyItems = [
     >
       <div>
         <div class="flex items-baseline justify-between gap-4">
-          <h2 id="attractions-heading" class="text-xl font-semibold">Attractions</h2>
-          <a class="shrink-0 text-sm" href={`/parks/${park.data.slug}/rides`}>Show all</a>
+          <h2 id="attractions-heading" class="text-xl font-semibold">Rides</h2>
+          <a class="shrink-0 text-sm" href={`/parks/${park.data.slug}/rides`}>View full list</a>
         </div>
-        {featuredAttractions.length > 0 ? (
+        {featuredRides.length > 0 ? (
           <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
-            {featuredAttractions.map(({ attraction, imageUrl, imageLicenseId }) => (
+            {featuredRides.map(({ attraction, imageUrl, imageLicenseId }) => (
               <RideCard
                 href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                 imageUrl={imageUrl}
@@ -232,7 +235,7 @@ const historyItems = [
             ))}
           </div>
         ) : (
-          <p class="meta-text mt-3">No attractions recorded yet.</p>
+          <p class="meta-text mt-3">No rides recorded yet.</p>
         )}
       </div>
 
