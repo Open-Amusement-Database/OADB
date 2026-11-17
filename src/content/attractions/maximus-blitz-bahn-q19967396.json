@@ -9,9 +9,7 @@
   "draft": false,
   "attractionType": "ride",
   "enclosingParkRegionId": "toverland-wunderwald",
-  "manufacturerIds": [
-    "josef-wiegand"
-  ],
+  "manufacturerIds": ["josef-wiegand"],
   "sources": [
     {
       "name": "ToverlandFansite — Woudracer history",
@@ -45,6 +43,24 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-04-02",
+      "title": "Closure announced",
+      "description": "The operator announced final rides and a farewell event on 17 May 2026, before replacement works beginning on 18 May. The planned date is the advertised final operating day, not a premature change of operating status.",
+      "changes": [
+        {
+          "path": "plannedClosureDate",
+          "newValue": "2026-05-17"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Toverland — blog-neue-blitzbahn",
+          "url": "https://www.toverland.com/toverblog/blog-neue-blitzbahn",
+          "description": "2 April 2026: ETF Ride Systems swinging bobsled replaces Maximus’ Blitz Bahn, itself the 2015 replacement of Woudracer. Two-person swinging vehicles, self-controlled speed, retained route and canopy; final public name not announced."
+        }
+      ]
+    },
     {
       "dateCandidates": [
         {
@@ -85,6 +101,11 @@
         {
           "path": "status",
           "newValue": "defunct"
+        },
+        {
+          "path": "plannedClosureDate",
+          "oldValue": "2026-05-17",
+          "newValue": null
         }
       ]
     },
@@ -110,10 +131,7 @@
       "maxSpeedKmh": 40
     }
   },
-  "imageIds": [
-    "9078fc43-7e7b-4b91-b81b-5aebe806ff56",
-    "434c9453-4ee9-4f71-8c3a-d9ba1ded1943"
-  ],
+  "imageIds": ["9078fc43-7e7b-4b91-b81b-5aebe806ff56", "434c9453-4ee9-4f71-8c3a-d9ba1ded1943"],
   "primaryImageId": "9078fc43-7e7b-4b91-b81b-5aebe806ff56",
   "location": {
     "lat": 51.3974007,

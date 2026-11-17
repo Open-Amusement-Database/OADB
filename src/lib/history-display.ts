@@ -17,6 +17,7 @@ const statusText: Record<string, string> = {
 };
 const labels: Record<string, string> = {
   name: "Name",
+  plannedClosureDate: "Planned closure",
   ownership: "Ownership",
   operation: "Operator",
   location: "Location",
@@ -100,6 +101,15 @@ export function formatHistoryChange(
   const label = historyFieldLabel(path);
   const before = oldValue === undefined ? undefined : valueText(oldValue, path, names);
   const after = newValue === undefined ? undefined : valueText(newValue, path, names);
+  if (path === "plannedClosureDate") {
+    if (newValue === null) return "Closure plan cleared.";
+    if (typeof newValue === "string")
+      return typeof oldValue === "string"
+        ? `Planned closure updated from ${formatHistoryDate(oldValue)} to ${formatHistoryDate(newValue)}.`
+        : `Closure planned for ${formatHistoryDate(newValue)}.`;
+    if (typeof oldValue === "string")
+      return `Previously planned closure: ${formatHistoryDate(oldValue)}.`;
+  }
   if (path === "name" && typeof newValue === "string")
     return typeof oldValue === "string"
       ? `Renamed from “${oldValue}” to “${newValue}”.`
@@ -139,6 +149,7 @@ export function formatHistoryChange(
 export function historyEventTitle(event: HistoryEvent): string {
   if (event.title) return event.title;
   const paths = event.changes?.map((change) => change.path) ?? [];
+  if (paths.length === 1 && paths[0] === "plannedClosureDate") return "Closure plan updated";
   if (paths.length === 1 && paths[0] === "name") return "Renamed";
   if (paths.length === 1 && paths[0] === "ownership") return "Ownership changed";
   if (paths.length === 1 && paths[0] === "status")

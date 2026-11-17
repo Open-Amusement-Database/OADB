@@ -6,9 +6,7 @@
   "name": "Star Wars Hyperspace Mountain",
   "status": "operating",
   "trajectory": {
-    "guidance": [
-      "track"
-    ]
+    "guidance": ["track"]
   },
   "sources": [
     {
@@ -46,10 +44,24 @@
     {
       "date": "2026-08-16",
       "description": "Space Mountain: De la Terre à la Lune reinterpretation announced; refurbishment closure planned for the end of 2027.",
-      "title": "Announced"
+      "title": "Refurbishment closure announced",
+      "changes": [
+        {
+          "path": "plannedClosureDate",
+          "newValue": "2027"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Disneyland Paris — Space Mountain: De la Terre à la Lune project",
+          "url": "https://news.disneylandparis.com/en/blast-to-the-past-for-space-mountain-de-la-terre-a-la-lune-a-fresh-new-take-on-an-original-disneyland-paris-classic/",
+          "description": "August 16, 2026 announcement: current Hyperspace Mountain scheduled to close at the end of 2027 for a new interpretation of the original theme. Future name is not the current operating identity."
+        }
+      ]
     }
   ],
   "wikidataId": "Q507026",
   "enclosingParkRegionId": "dlp-discoveryland",
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "plannedClosureDate": "2027"
 }

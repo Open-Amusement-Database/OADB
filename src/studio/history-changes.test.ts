@@ -16,6 +16,39 @@ const parse = (history: unknown[]) =>
   collections.attractions.schema.safeParse({ ...ride, history });
 
 describe("field-based history", () => {
+  it("supports optional closure plans without changing operating status", () => {
+    expect(collections.attractions.schema.parse(ride)).not.toHaveProperty("plannedClosureDate");
+    for (const date of ["2027", "2027-01", "2027-01-03"]) {
+      const record = {
+        ...ride,
+        plannedClosureDate: date,
+        history: [
+          { date: "2026-06-01", changes: [{ path: "plannedClosureDate", newValue: date }] },
+        ],
+      };
+      expect(collections.attractions.schema.parse(record)).toMatchObject({
+        status: "operating",
+        plannedClosureDate: date,
+      });
+      expect(normalizeRecord(collections.attractions.schema as never, record)).toEqual(record);
+    }
+    expect(
+      parse([{ date: "2026", changes: [{ path: "plannedClosureDate", newValue: "after winter" }] }])
+        .success,
+    ).toBe(false);
+    expect(
+      collections.attractions.schema.safeParse({ ...ride, plannedClosureDate: "2027-13" }).success,
+    ).toBe(false);
+    const fields = schemaFields(
+      collections.attractions,
+      { entries: [], files: [], revision: "test", backend: {} } as never,
+      ride,
+    );
+    expect(fields.find((field) => field.name === "plannedClosureDate")).toMatchObject({
+      tab: "History",
+    });
+  });
+
   it("accepts combined changes without an event type", () => {
     expect(
       parse([

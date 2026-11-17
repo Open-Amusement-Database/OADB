@@ -7,9 +7,7 @@
   "status": "removed",
   "attractionType": "ride",
   "environment": "outdoor",
-  "manufacturerIds": [
-    "huss-park-attractions"
-  ],
+  "manufacturerIds": ["huss-park-attractions"],
   "rideModel": {
     "rideModelId": "huss-booster-original"
   },
@@ -77,6 +75,24 @@
       ]
     },
     {
+      "date": "2016-09-16",
+      "title": "Closure plan reported",
+      "description": "A contemporary report says the park announced retirement at the end of the 2016 season and identifies 23 October as the season’s final opening day. This is the reported plan, not independent confirmation of the ride’s exact last passenger operation. The existing observed closure retains year precision.",
+      "changes": [
+        {
+          "path": "plannedClosureDate",
+          "newValue": "2016-10-23"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ParkErlebnis — Linnanmäki schließt Kieppi zum Ende der Saison 2016",
+          "url": "https://www.parkerlebnis.de/linnanmaeki-kieppi-2016-schliessung_32191.html",
+          "description": "16 September 2016 report of the park’s closure announcement: final season 2016, with park closing day 23 October. As this was an advance announcement, the record retains year precision."
+        }
+      ]
+    },
+    {
       "date": "2017",
       "description": "Removal was complete by the 2017 season, when Magia occupied the site. This dates the confirmed replacement state, not a precise dismantling day.",
       "title": "Status changed",
@@ -85,6 +101,11 @@
           "path": "status",
           "oldValue": "defunct",
           "newValue": "removed"
+        },
+        {
+          "path": "plannedClosureDate",
+          "oldValue": "2016-10-23",
+          "newValue": null
         }
       ]
     }

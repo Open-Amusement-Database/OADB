@@ -12,9 +12,7 @@
     "minUnaccompanied": 120
   },
   "trajectory": {
-    "guidance": [
-      "track"
-    ],
+    "guidance": ["track"],
     "lengthM": 1035,
     "trackMaterial": "wood",
     "metrics": {
@@ -46,7 +44,7 @@
     {
       "name": "Walibi Belgium — Future Festival World attraction",
       "url": "https://walibibelgium.prezly.com/walibi-belgium-onthult-zijn-toekomstige-topattractie",
-      "description": "Official announcement of Loup-Garou’s final operating date and its planned RMC hybrid-coaster transformation for 2028."
+      "description": "Initial operator announcement: 2026 is the final season in the current form; RMC conversion works start in January 2027, with reopening planned for 2028. The exact 3 January final operating day is established separately by the current operator home page, not by this release."
     },
     {
       "name": "Walibi Belgium — Loup-Garou",
@@ -72,17 +70,29 @@
   "history": [
     {
       "date": "2026-06-01",
-      "description": "Walibi announced that Loup-Garou's current wooden-coaster form will have its final operating day on 3 January 2027. Rocky Mountain Construction will transform it into a 49 m-high, 106 km/h hybrid coaster with 1,231 m of track for Festival World, planned to open in 2028. Planned public opening: 2028.",
-      "title": "Announced"
+      "description": "Walibi announced that Loup-Garou's current wooden-coaster form would finish after its final 2026 season, with conversion works starting in January 2027. Rocky Mountain Construction will transform it into a 49 m-high, 106 km/h hybrid coaster with 1,231 m of track for Festival World, planned to open in 2028. The initial release supports month precision for the closure plan; the current operator home page separately confirms 3 January 2027 as the advertised final operating day. The date that this exact day was first announced is not established.",
+      "title": "Closure and transformation announced",
+      "changes": [
+        {
+          "path": "plannedClosureDate",
+          "newValue": "2027-01"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Walibi Belgium — Future Festival World attraction",
+          "url": "https://walibibelgium.prezly.com/walibi-belgium-onthult-zijn-toekomstige-topattractie",
+          "description": "Initial operator announcement: 2026 is the final season in the current form; RMC conversion works start in January 2027, with reopening planned for 2028. The exact 3 January final operating day is established separately by the current operator home page, not by this release."
+        }
+      ]
     }
   ],
-  "imageIds": [
-    "dd4ca5e4-39e4-44ab-82d3-7c1dd6787bf8"
-  ],
+  "imageIds": ["dd4ca5e4-39e4-44ab-82d3-7c1dd6787bf8"],
   "primaryImageId": "dd4ca5e4-39e4-44ab-82d3-7c1dd6787bf8",
   "attractionType": "ride",
   "location": {
     "lat": 50.7010291,
     "lng": 4.5909045
-  }
+  },
+  "plannedClosureDate": "2027-01-03"
 }

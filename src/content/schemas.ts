@@ -843,6 +843,7 @@ const zBaseAttraction = z
     eventIds: zEventIds.optional(),
     name: z.string().min(1),
     status: zAttractionStatus,
+    plannedClosureDate: zHistoricalDate.optional(),
     attractionType: zAttractionType.optional(),
     environment: zAttractionEnvironment.optional(),
     description: z.string().max(5000).optional(),

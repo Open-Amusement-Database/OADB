@@ -56,6 +56,24 @@
       ]
     },
     {
+      "date": "2021-08-30",
+      "title": "Retheming closure announced",
+      "description": "The operator announced 5 September as the final day for Monsieur Cannibale rides, with conversion work starting on 6 September. The planned date is the advertised final operating day; the closure and later Sirocco reopening are separate events.",
+      "changes": [
+        {
+          "path": "plannedClosureDate",
+          "newValue": "2021-09-05"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Efteling — Farewell to Monsieur Cannibale",
+          "url": "https://www.efteling.com/nl/blog/tips/20210830-afscheid-monsieur-cannibale-avonturen-doolhof",
+          "description": "Official farewell report documenting the final rides through 5 September 2021 and the conversion into Sirocco."
+        }
+      ]
+    },
+    {
       "date": "2021-09-05",
       "description": "Final rides as Monsieur Cannibale before conversion to the World of Sindbad theme.",
       "title": "Temporarily closed",
@@ -63,6 +81,11 @@
         {
           "path": "status",
           "newValue": "sbno"
+        },
+        {
+          "path": "plannedClosureDate",
+          "oldValue": "2021-09-05",
+          "newValue": null
         }
       ]
     },
@@ -92,9 +115,7 @@
   ],
   "draft": false,
   "enclosingParkRegionId": "efteling-wereld-van-sindbad",
-  "imageIds": [
-    "5ba612c8-ed56-4471-899d-cdada7d2d1ea"
-  ],
+  "imageIds": ["5ba612c8-ed56-4471-899d-cdada7d2d1ea"],
   "primaryImageId": "5ba612c8-ed56-4471-899d-cdada7d2d1ea",
   "attractionType": "ride",
   "location": {

@@ -5,6 +5,31 @@ import { getOperationLabel } from "./entity-display";
 import type { HistoryEvent } from "../content/schemas";
 
 describe("human-readable field changes", () => {
+  it("renders closure announcements, rescheduling and clearing without claiming actual closure", () => {
+    const announcement = {
+      date: "2026-11-17",
+      changes: [{ path: "plannedClosureDate", newValue: "2027-01-03" }],
+    };
+    expect(formatHistoryChange(announcement.changes[0])).toBe(
+      "Closure planned for January 3, 2027.",
+    );
+    expect(formatHistoryChange({ path: "plannedClosureDate", newValue: "2027" })).toBe(
+      "Closure planned for 2027.",
+    );
+    expect(
+      formatHistoryChange({
+        path: "plannedClosureDate",
+        oldValue: "2027-01-03",
+        newValue: "2027-02",
+      }),
+    ).toBe("Planned closure updated from January 3, 2027 to February 2027.");
+    expect(
+      formatHistoryChange({ path: "plannedClosureDate", oldValue: "2027-01-03", newValue: null }),
+    ).toBe("Closure plan cleared.");
+    expect(historyEventTitle(announcement)).toBe("Closure plan updated");
+    expect(getOperationLabel([announcement], "operating")).toBe("Operating");
+  });
+
   it("renders the migrated Dodonpa rebuild with names, directions and units", () => {
     const ride = JSON.parse(
       readFileSync("src/content/attractions/do-dodonpa-q30930493.json", "utf8"),

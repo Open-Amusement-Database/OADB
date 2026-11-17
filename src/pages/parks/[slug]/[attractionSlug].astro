@@ -8,6 +8,7 @@ import ShowList from "../../../components/ShowList.astro";
 import { attractionTypeLabels } from "../../../lib/attractions";
 import { showsAtVenue } from "../../../lib/shows";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
+import { formatHistoryDate } from "../../../lib/history-display";
 import {
   getPublishedCollection,
   getTaxonomyLabelMap,
@@ -130,6 +131,9 @@ const venueShows = showsAtVenue(await getPublishedCollection("shows"), attractio
         <span class="text-slate-300">not recorded</span>
       )}
     </p>
+    {attraction.data.plannedClosureDate && <p class="mt-2">
+      Planned closure: <time datetime={attraction.data.plannedClosureDate}>{formatHistoryDate(attraction.data.plannedClosureDate)}</time>
+    </p>}
     {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
   </section>
 

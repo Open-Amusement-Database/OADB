@@ -266,7 +266,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
           fields: ["__locationsMap", "location", "entranceLocation", "exitLocation"],
         },
         { name: "Stations", fields: ["stations"] },
-        { name: "History", fields: ["history"] },
+        { name: "History", fields: ["plannedClosureDate", "history"] },
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
       ],
     },

@@ -114,6 +114,8 @@ function fieldTooltip(path: string) {
   if (path.endsWith("history.*.dateCandidates"))
     return "For a disputed date, leave Date empty and add at least two distinct dates with their sources.";
   switch (pathPattern(path)) {
+    case "plannedClosureDate":
+      return "Announced closure date (YYYY, YYYY-MM or YYYY-MM-DD). It may be the advertised final operating day; preserve the source’s wording in history. Clear it once the plan is resolved. This does not change operating status.";
     case "attractionType":
       return "Classify the main visitor experience. Interactivity does not change an exhibit into an activity. Leave unknown types empty.";
     case "showFormat":

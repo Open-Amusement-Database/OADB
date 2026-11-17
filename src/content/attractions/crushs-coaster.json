@@ -6,9 +6,7 @@
   "name": "Crush's Coaster",
   "status": "sbno",
   "trajectory": {
-    "guidance": [
-      "track"
-    ]
+    "guidance": ["track"]
   },
   "sources": [
     {
@@ -79,6 +77,24 @@
   ],
   "history": [
     {
+      "date": "2026-06-24",
+      "title": "Refurbishment closure announced",
+      "description": "Disneyland Paris announced a temporary closure from 7 September 2026 for extensive technical refurbishment, with reopening targeted for summer 2027.",
+      "changes": [
+        {
+          "path": "plannedClosureDate",
+          "newValue": "2026-09-07"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Crush’s Coaster refurbishment announcement",
+          "url": "https://news.disneylandparis.com/en/crushs-coaster-refurbishment-beginning-in-september-2026/",
+          "description": "Official notice of future refurbishment from September 7, 2026."
+        }
+      ]
+    },
+    {
       "date": "2026-09-07",
       "description": "Extended refurbishment; announced reopening window is summer 2027, not a confirmed exact day. Expected reopening: 2027.",
       "title": "Temporarily closed",
@@ -86,6 +102,11 @@
         {
           "path": "status",
           "newValue": "sbno"
+        },
+        {
+          "path": "plannedClosureDate",
+          "oldValue": "2026-09-07",
+          "newValue": null
         }
       ]
     }

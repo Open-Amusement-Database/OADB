@@ -19,6 +19,13 @@ test("renders renamed rides and retains their searchable former names", async ({
   );
 });
 
+test("shows a future closure plan while the ride remains operating", async ({ page }) => {
+  await page.goto("/parks/walibi-belgium/loup-garou");
+  await expect(page.getByText("Planned closure: January 3, 2027", { exact: true })).toBeVisible();
+  await expect(page.getByText("Operating", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Closure planned for January 2027.", { exact: true })).toBeVisible();
+});
+
 test("edits typed historical values without replaying changes onto the main record", async ({
   page,
 }) => {

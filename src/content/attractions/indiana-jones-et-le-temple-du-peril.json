@@ -6,9 +6,7 @@
   "name": "Indiana Jones et le Temple du Péril",
   "status": "operating",
   "trajectory": {
-    "guidance": [
-      "track"
-    ]
+    "guidance": ["track"]
   },
   "sources": [
     {
@@ -51,7 +49,20 @@
     {
       "date": "2026-10-26",
       "description": "Refurbishment scheduled to begin January 4, 2027 and last several months.",
-      "title": "Announced"
+      "title": "Refurbishment closure announced",
+      "changes": [
+        {
+          "path": "plannedClosureDate",
+          "newValue": "2027-01-04"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Disneyland Paris — Indiana Jones renovation 2027",
+          "url": "https://news.disneylandparis.com/indiana-jones-et-le-temple-du-peril-renovation-2027/",
+          "description": "October 26, 2026 announcement of a renovation beginning January 4, 2027; future closure does not change present status."
+        }
+      ]
     }
   ],
   "wikidataId": "Q1571282",
@@ -60,5 +71,6 @@
   "location": {
     "lat": 48.8720694,
     "lng": 2.7718663
-  }
+  },
+  "plannedClosureDate": "2027-01-04"
 }
