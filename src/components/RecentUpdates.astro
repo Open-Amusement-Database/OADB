@@ -1,0 +1,86 @@
+---
+import { getPublishedCollection } from "../lib/data";
+import { formatHistoryChange, formatHistoryDate, historyEventTitle } from "../lib/history-display";
+import { recentHistoryUpdates, type HistorySubject } from "../lib/recent-updates";
+import { collectionNames, collections, entryTitle } from "../studio/core/collections";
+import type { HistoryEvent } from "../content/schemas";
+
+// Contributors have no history. All other collections participate, including
+// embedded water parks, stations, and show/event runs.
+const records = (await Promise.all(
+  collectionNames.filter((name) => name !== "contributors").map(async (collection) =>
+    (await getPublishedCollection(collection)).map(({ data }) => ({ collection, data })),
+  ),
+)).flat();
+const parks = new Map(records.filter(({ collection }) => collection === "parks")
+  .map(({ data }) => [data.id, data as { name: string; slug: string }]));
+const names = new Map(records.map(({ collection, data }) => [data.id, entryTitle(collections[collection], data)]));
+const subjects: HistorySubject[] = [];
+
+function addSubject(data: Record<string, unknown>, name: string, href?: string) {
+  if (data.draft === true) return;
+  if (Array.isArray(data.history)) subjects.push({ name, href, history: data.history as HistoryEvent[] });
+  for (const key of ["waterparks", "stations", "runs"]) {
+    const children = data[key];
+    if (!Array.isArray(children)) continue;
+    for (const child of children) {
+      addSubject(child, typeof child.name === "string" ? `${child.name} · ${name}` : name, href);
+    }
+  }
+}
+
+for (const { collection, data } of records) {
+  const park = "parkId" in data && typeof data.parkId === "string" ? parks.get(data.parkId) : undefined;
+  if ("parkId" in data && data.parkId && !park) continue;
+  let href: string | undefined;
+  if ("slug" in data && typeof data.slug === "string") {
+    if (collection === "parks") href = `/parks/${data.slug}`;
+    else if (collection === "organizations") href = `/organizations/${data.slug}`;
+    else if (collection === "rideModels") href = `/ride-models/${data.slug}`;
+    else if (collection === "attractions" && park) href = `/parks/${park.slug}/${data.slug}`;
+    else if (collection === "shows" && park) href = `/parks/${park.slug}/shows/${data.slug}`;
+  }
+  const name = "name" in data && typeof data.name === "object"
+    ? data.name.en ?? Object.values(data.name)[0]
+    : entryTitle(collections[collection], data);
+  addSubject(data, park ? `${name} · ${park.name}` : name, href);
+}
+
+const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0, 10));
+---
+
+<section aria-labelledby="recent-updates-heading" class="glass-card min-w-0">
+  <h2 id="recent-updates-heading" class="text-xl font-semibold">Recent updates</h2>
+  {updates.length ? (
+    <ol class="mt-4 divide-y divide-slate-800">
+      {updates.map(({ subject, event }) => {
+        const title = historyEventTitle(event);
+        const detail = event.description ?? event.changes
+          ?.map((change) => formatHistoryChange(change, names))
+          .filter((fact) => fact.replace(/\.$/, "") !== title)
+          .join(" ");
+        const source = (event.sources ?? event.dateCandidates?.flatMap((candidate) => candidate.sources))
+          ?.find((source) => source.url);
+        return (
+          <li class="py-4 first:pt-0 last:pb-0">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs">
+              {event.date ? (
+                <time datetime={event.date} class="font-medium text-oadb-mint">{formatHistoryDate(event.date)}</time>
+              ) : (
+                <span class="font-medium text-oadb-mint">
+                  {event.dateCandidates?.map(({ date }) => formatHistoryDate(date)).join(" or ")} — disputed
+                </span>
+              )}
+              {source && <a href={source.url}>Source</a>}
+            </div>
+            <p class="mt-1 text-sm font-medium">
+              {subject.href ? <a href={subject.href}>{subject.name}</a> : <span>{subject.name}</span>}
+            </p>
+            <h3 class="mt-1 text-sm font-semibold">{title}</h3>
+            {detail && <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-300">{detail}</p>}
+          </li>
+        );
+      })}
+    </ol>
+  ) : <p class="meta-text mt-4">No recent history recorded yet.</p>}
+</section>

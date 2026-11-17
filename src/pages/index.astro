@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EntitySearch from "../components/EntitySearch.astro";
+import RecentUpdates from "../components/RecentUpdates.astro";
 import { getAllData } from "../lib/data";
 
 const { organizations, destinations, districts, parks, attractions } = await getAllData();
@@ -43,7 +44,8 @@ const { organizations, destinations, districts, parks, attractions } = await get
     </dl>
   </section>
 
-  <section aria-labelledby="quick-links-heading" class="glass-card mt-6">
+  <div class="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_2fr]">
+  <section aria-labelledby="quick-links-heading" class="glass-card">
     <h2 id="quick-links-heading" class="text-xl font-semibold">Quick links</h2>
     <ul class="mt-4 space-y-2">
       <li><a href="/parks">Browse parks directory</a></li>
@@ -51,4 +53,6 @@ const { organizations, destinations, districts, parks, attractions } = await get
       <li><a href="/admin/api/wikidata?q=efteling&type=park">Test Wikidata lookup endpoint</a></li>
     </ul>
   </section>
+  <RecentUpdates />
+  </div>
 </BaseLayout>
