@@ -4,14 +4,33 @@
   "parkId": "q747322",
   "name": "De Windjager",
   "status": "operating",
-  "attractionType": "activity",
-  "description": "An interactive indoor attraction about wind.",
+  "attractionType": "ride",
+  "description": "A trackless dark ride about the use of wind in the Netherlands. Rotating vehicles travel through scenes of historic windmills and modern wind energy.",
   "draft": false,
   "sources": [
     {
       "name": "Madurodam — operator information",
       "url": "https://www.madurodam.nl/nl/attractie-de-windjager",
       "description": "Identifies this attraction and describes the experience."
+    },
+    {
+      "name": "ETF Ride Systems — De Windjager",
+      "url": "https://www.etfridesystems.com/catching-the-wind-in-madurodams-newest-etf-attraction/",
+      "description": "Manufacturer identifies its Multi Mover vehicles and describes De Windjager as a trackless dark ride. The July 2025 opening report confirms it opened, rather than merely being announced."
+    }
+  ],
+  "environment": "indoor",
+  "manufacturerIds": [
+    "etf-ride-systems"
+  ],
+  "rideModel": {
+    "rideModelId": "multi-mover"
+  },
+  "history": [
+    {
+      "date": "2025",
+      "kind": "publicOpening",
+      "statusAfter": "operating"
     }
   ]
 }
