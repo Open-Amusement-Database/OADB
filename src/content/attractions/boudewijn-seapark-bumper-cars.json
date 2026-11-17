@@ -4,7 +4,7 @@
   "draft": false,
   "parkId": "q2677140",
   "name": "Bumper cars",
-  "status": "operating",
+  "status": "seasonal",
   "rideModel": "unknown",
   "sources": [
     {
@@ -15,6 +15,16 @@
       "name": "Boudewijn Seapark — rider height requirements",
       "url": "https://www.boudewijnseapark.be/park/buitenspeeltuin/botsautos/",
       "description": "Official rider height requirements."
+    },
+    {
+      "name": "Boudewijn Seapark — seasonal ride availability",
+      "url": "https://www.boudewijnseapark.be/park/buitenspeeltuin/botsautos/",
+      "description": "The operator’s ride-specific page explicitly states that this outdoor attraction closes during the winter season. This is seasonal operation, not permanent closure. Checked 17 November 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/182973404",
+      "description": "Center of the mapped way for Botsauto's; matched by park-scoped name, official ride URL or Wikidata identity. Coordinates © OpenStreetMap contributors, licensed under ODbL. Checked against cached November 2026 OSM audit results on 17 November 2026."
     }
   ],
   "history": [],
@@ -22,5 +32,9 @@
   "heightRestrictionCm": {
     "min": 100,
     "minUnaccompanied": 135
+  },
+  "location": {
+    "lat": 51.1800985,
+    "lng": 3.2129221
   }
 }

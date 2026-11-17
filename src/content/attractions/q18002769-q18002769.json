@@ -5,12 +5,10 @@
   "wikidataId": "Q18002769",
   "parkId": "q888402",
   "name": "Big Bang",
-  "status": "operating",
+  "status": "sbno",
   "rideModel": "unknown",
   "description": "A 12-metre-high and 32-metre-long water slide ridden in a rubber boat.",
-  "imageIds": [
-    "6679ae62-2b59-46ca-9001-4de41159e5e6"
-  ],
+  "imageIds": ["6679ae62-2b59-46ca-9001-4de41159e5e6"],
   "primaryImageId": "6679ae62-2b59-46ca-9001-4de41159e5e6",
   "heightRestrictionCm": {
     "min": 100,
@@ -32,9 +30,22 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/143055835",
       "description": "Center of the mapped way for Big Bang. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Current operating-status evidence",
+      "url": "https://www.nieuws365.be/binnenland/deze-populaire-attractie-in-bobbejaanland-gaat-niet-meer-open",
+      "description": "The 29 August 2026 report quotes a park spokesperson: coating damage keeps Big Bang closed for the rest of 2026 after a closure beginning in July. This is an extended repair closure, not removal; no reopening date is established. Checked 17 November 2026."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "kind": "closure",
+      "date": "2026-07",
+      "description": "Closed for coating repairs; the park subsequently confirmed it would not reopen during the 2026 season.",
+      "temporary": true,
+      "statusAfter": "sbno"
+    }
+  ],
   "attractionType": "ride",
   "location": {
     "lat": 51.2009851,

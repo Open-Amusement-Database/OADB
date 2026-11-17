@@ -5,11 +5,9 @@
   "wikidataId": "Q96139701",
   "parkId": "q888402",
   "name": "Kettingmolen",
-  "status": "operating",
+  "status": "sbno",
   "description": "A classic chair-swing carousel.",
-  "manufacturerIds": [
-    "zierer"
-  ],
+  "manufacturerIds": ["zierer"],
   "rideModel": {
     "rideModelId": "zierer-wave-swinger-48"
   },
@@ -32,12 +30,26 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/1564554352",
       "description": "OpenStreetMap node coordinates for Kettingmolen. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Current operating-status evidence",
+      "url": "https://www.looopings.nl/weblog/33804/Bobbejaanland-start-werkzaamheden-voor-nieuw-themagebied-eerste-attracties-zijn-al-weg.html",
+      "description": "The 6 September report confirms the Kettingmolen was dismantled for Nickelodeon works. Later reports say it is being retained for refurbishment and relocation. It is not presently a confirmed operating installation; the temporary inactive status does not mean it was scrapped. Checked 17 November 2026."
+    },
+    {
+      "name": "Former coordinate retained as evidence",
+      "url": "https://www.looopings.nl/weblog/33804/Bobbejaanland-start-werkzaamheden-voor-nieuw-themagebied-eerste-attracties-zijn-al-weg.html",
+      "description": "The previous location pin (51.1998879, 4.904881) identifies the former Wondergarden installation site. It is omitted from the main location while the ride is being relocated and a new exact installation point is unverified. The former OSM object remains cited among the sources."
     }
   ],
-  "history": [],
-  "attractionType": "ride",
-  "location": {
-    "lat": 51.1998879,
-    "lng": 4.904881
-  }
+  "history": [
+    {
+      "kind": "closure",
+      "date": "2026-09-01",
+      "description": "Closed with Wondergarden; retained for refurbishment or relocation. No confirmed reopening date.",
+      "temporary": true,
+      "statusAfter": "sbno"
+    }
+  ],
+  "attractionType": "ride"
 }

@@ -8,7 +8,7 @@
   "status": "operating",
   "rideModel": "unknown",
   "environment": "indoor",
-  "description": "An indoor water ride created in 2023 by transforming the former Indiana River attraction.",
+  "description": "An indoor log flume that opened as Indiana River in 1991. The ride was rethemed and renamed Terra Magma in 2023, retaining its water course while replacing the story and scenery.",
   "heightRestrictionCm": {
     "min": 100,
     "minUnaccompanied": 140
@@ -27,15 +27,49 @@
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/28058916",
-      "description": "Center of the mapped way for Terra Magma. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+      "description": "Center of the mapped way for Terra Magma, the continuing former Indiana River installation. Coordinates © OpenStreetMap contributors, licensed under ODbL."
+    },
+    {
+      "name": "Bobbejaanland Nostalgie — Indiana River",
+      "url": "https://bjlnostalgie.be/attractie/indiana-river/",
+      "description": "Documents first operation in 1991, completed theming and official opening on 22 May 1992, final old-theme operation on 6 November 2022, and retention of the physical ride during the 2023 retheme to Terra Magma."
+    },
+    {
+      "name": "Wikidata — consolidated identity provenance",
+      "url": "https://www.wikidata.org/wiki/Q13732331",
+      "description": "Identity provenance for the consolidated Indiana River record. The former OADB ID q13732331 was merged into q116868963; checked 17 November 2026."
+    },
+    {
+      "name": "Riebedebie — Indiana River becomes Terra Magma",
+      "url": "https://www.riebedebie.be/nl/nieuws/indiana-river-krijgt-een-nieuw-jasje%C2%A0in-bobbejaanland-in-lichtaart",
+      "description": "2023 announcement explicitly confirms retention of the ride course and replacement of the story and scenery."
     }
   ],
   "history": [
     {
+      "kind": "publicOpening",
+      "date": "1991",
+      "description": "Opened as Indiana River with an unfinished interior; the remaining theming was completed for the official opening on 22 May 1992."
+    },
+    {
+      "kind": "closure",
+      "date": "2022-11-06",
+      "temporary": true,
+      "statusAfter": "sbno",
+      "description": "Final rides under the Indiana River name before refurbishment and retheming."
+    },
+    {
       "kind": "renameOrRebrand",
       "date": "2023",
       "previousName": "Indiana River",
-      "newName": "Terra Magma"
+      "newName": "Terra Magma",
+      "description": "The existing log flume was rethemed: the water course was retained while the story and scenery were renewed. Reopened in 2023 as Terra Magma."
+    },
+    {
+      "kind": "publicOpening",
+      "date": "2023",
+      "statusAfter": "operating",
+      "description": "Reopened as Terra Magma after refurbishment of the continuing former Indiana River installation."
     }
   ],
   "attractionType": "ride",

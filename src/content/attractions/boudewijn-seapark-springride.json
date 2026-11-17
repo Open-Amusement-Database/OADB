@@ -4,7 +4,7 @@
   "draft": false,
   "parkId": "q2677140",
   "name": "SpringRide",
-  "status": "operating",
+  "status": "sbno",
   "rideModel": "unknown",
   "sources": [
     {
@@ -25,9 +25,22 @@
       "name": "Boudewijn Seapark — rider height requirements",
       "url": "https://www.boudewijnseapark.be/park/buitenspeeltuin/springride/",
       "description": "Official rider height requirements."
+    },
+    {
+      "name": "Boudewijn Seapark — SpringRide maintenance closure",
+      "url": "https://www.boudewijnseapark.be/park/buitenspeeltuin/springride/",
+      "description": "The current operator page explicitly states that SpringRide is temporarily out of use for technical maintenance. VRT reported the initial closure on 7 April 2026; no reopening is confirmed. Checked 17 November 2026."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "kind": "closure",
+      "date": "2026-04-07",
+      "description": "Closed following the reported incident. The current operator page continues to state technical maintenance; no reopening date confirmed.",
+      "temporary": true,
+      "statusAfter": "sbno"
+    }
+  ],
   "attractionType": "ride",
   "location": {
     "lat": 51.1802084,

@@ -5,7 +5,7 @@
   "parkId": "q733234",
   "name": "Sirocco",
   "status": "operating",
-  "description": "amusement ride in Efteling, Netherlands",
+  "description": "A spinning-cup ride themed as trading boats caught in a storm at sea. It opened in 1988 as Monsieur Cannibale and reopened after retheming as Sirocco on 26 January 2022.",
   "sources": [
     {
       "name": "Efteling — Een terugblik op het jaar 2022",
@@ -31,19 +31,48 @@
       "name": "Efteling — Sirocco access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/sirocco",
       "description": "Children under 100 cm must ride with a companion. Checked 17 November 2026."
+    },
+    {
+      "name": "Efteling — Farewell to Monsieur Cannibale",
+      "url": "https://www.efteling.com/nl/blog/tips/20210830-afscheid-monsieur-cannibale-avonturen-doolhof",
+      "description": "Official farewell report documenting the final rides through 5 September 2021 and the conversion into Sirocco."
+    },
+    {
+      "name": "Wikidata — consolidated identity provenance",
+      "url": "https://www.wikidata.org/wiki/Q972211",
+      "description": "Identity provenance for the consolidated Monsieur Cannibale record. The former OADB ID q972211 was merged into q107467625; checked 17 November 2026."
     }
   ],
   "history": [
     {
+      "kind": "publicOpening",
+      "date": "1988",
+      "description": "Opened as Monsieur Cannibale."
+    },
+    {
+      "kind": "closure",
+      "date": "2021-09-05",
+      "temporary": true,
+      "statusAfter": "sbno",
+      "description": "Final rides as Monsieur Cannibale before conversion to the World of Sindbad theme."
+    },
+    {
+      "kind": "renameOrRebrand",
       "date": "2022-01-26",
-      "kind": "publicOpening"
+      "previousName": "Monsieur Cannibale",
+      "newName": "Sirocco",
+      "description": "The existing spinning ride reopened with a Sindbad theme and trading-boat vehicles in place of the cooking-pot theme."
+    },
+    {
+      "kind": "publicOpening",
+      "date": "2022-01-26",
+      "statusAfter": "operating",
+      "description": "Reopened after refurbishment and retheming as Sirocco; the original ride opened in 1988."
     }
   ],
   "draft": false,
   "enclosingParkRegionId": "efteling-wereld-van-sindbad",
-  "imageIds": [
-    "5ba612c8-ed56-4471-899d-cdada7d2d1ea"
-  ],
+  "imageIds": ["5ba612c8-ed56-4471-899d-cdada7d2d1ea"],
   "primaryImageId": "5ba612c8-ed56-4471-899d-cdada7d2d1ea",
   "attractionType": "ride",
   "location": {

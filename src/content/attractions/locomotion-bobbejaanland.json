@@ -4,7 +4,7 @@
   "draft": false,
   "parkId": "q888402",
   "name": "Locomotion",
-  "status": "operating",
+  "status": "sbno",
   "rideModel": "unknown",
   "environment": "indoor",
   "description": "A children's vehicle carousel in Kinderland.",
@@ -22,12 +22,26 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/9391402559",
       "description": "OpenStreetMap node coordinates for Locomotion. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Current operating-status evidence",
+      "url": "https://www.looopings.nl/weblog/34095/Toch-geen-afscheid-Bobbejaanland-geeft-zeldzame-treinattractie-een-nieuwe-plek.html",
+      "description": "The park reversed its original removal decision: the ride was dismantled after 1 September and a move to Desperado City was announced on 9 September. An announcement of return is not a confirmed reopening; last verified state is out of service awaiting relocation. Checked 17 November 2026."
+    },
+    {
+      "name": "Former coordinate retained as evidence",
+      "url": "https://www.looopings.nl/weblog/34095/Toch-geen-afscheid-Bobbejaanland-geeft-zeldzame-treinattractie-een-nieuwe-plek.html",
+      "description": "The previous location pin (51.1995207, 4.9047136) identifies the former Wondergarden installation site. It is omitted from the main location while the ride is being relocated and a new exact installation point is unverified. The former OSM object remains cited among the sources."
     }
   ],
-  "history": [],
-  "attractionType": "ride",
-  "location": {
-    "lat": 51.1995207,
-    "lng": 4.9047136
-  }
+  "history": [
+    {
+      "kind": "closure",
+      "date": "2026-09-01",
+      "description": "Closed with Wondergarden; retained for refurbishment or relocation. No confirmed reopening date.",
+      "temporary": true,
+      "statusAfter": "sbno"
+    }
+  ],
+  "attractionType": "ride"
 }

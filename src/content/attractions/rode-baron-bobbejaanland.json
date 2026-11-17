@@ -4,7 +4,7 @@
   "draft": false,
   "parkId": "q888402",
   "name": "Rode Baron",
-  "status": "operating",
+  "status": "sbno",
   "rideModel": "unknown",
   "description": "A children's carousel with aircraft-shaped vehicles.",
   "heightRestrictionCm": {
@@ -21,12 +21,26 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/9391402558",
       "description": "OpenStreetMap node coordinates for De Rode Baron. Matched by reviewed local spelling or name variant. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Current operating-status evidence",
+      "url": "https://www.looopings.nl/weblog/34098/Bobbejaanland-verplaatst-nog-een-klassieke-attractie-filmpje-hint-op-terugkeer-in-2027.html",
+      "description": "The 10 September report describes the park’s announced move from Wondergarden to Adventure Valley, with a video hinting at a 2027 return. The ride is closed awaiting relocation; no reopening has been confirmed. Checked 17 November 2026."
+    },
+    {
+      "name": "Former coordinate retained as evidence",
+      "url": "https://www.looopings.nl/weblog/34098/Bobbejaanland-verplaatst-nog-een-klassieke-attractie-filmpje-hint-op-terugkeer-in-2027.html",
+      "description": "The previous location pin (51.1995504, 4.9044527) identifies the former Wondergarden installation site. It is omitted from the main location while the ride is being relocated and a new exact installation point is unverified. The former OSM object remains cited among the sources."
     }
   ],
-  "history": [],
-  "attractionType": "ride",
-  "location": {
-    "lat": 51.1995504,
-    "lng": 4.9044527
-  }
+  "history": [
+    {
+      "kind": "closure",
+      "date": "2026-09-01",
+      "description": "Closed with Wondergarden; retained for refurbishment or relocation. No confirmed reopening date.",
+      "temporary": true,
+      "statusAfter": "sbno"
+    }
+  ],
+  "attractionType": "ride"
 }

@@ -5,14 +5,12 @@
   "parkId": "q1192174",
   "name": "Do-Dodonpa",
   "status": "removed",
-  "description": "Do-Dodonpa (ド・ドドンパ) was a compressed-air-launched roller coaster at Fuji-Q Highland. It opened on 15 July 2017 as a rebuild of Dodonpa, which had opened on 21 December 2001. The rebuild replaced the original 52 m tower with a 39.7 m-diameter vertical loop, approximately 49 m above ground, and increased the launch to 180 km/h in 1.56 seconds. S&S Worldwide manufactured the ride; S&S and Sansei Technologies designed it, and Sansei carried out construction. Operation stopped in August 2021, and permanent closure was announced on 13 March 2024. A June 2026 site report documents dismantling with the loop still standing.",
+  "description": "Do-Dodonpa (ド・ドドンパ) was a compressed-air-launched roller coaster at Fuji-Q Highland. It originally opened as Dodonpa on 21 December 2001 and reopened after reconstruction as Do-Dodonpa on 15 July 2017. The rebuild replaced the original 52 m tower with a 39.7 m-diameter vertical loop, approximately 49 m above ground, and increased the launch to 180 km/h in 1.56 seconds. S&S Worldwide manufactured the ride; S&S and Sansei Technologies designed it, and Sansei carried out construction. Operation stopped in August 2021, and permanent closure was announced on 13 March 2024. A June 2026 site report documents dismantling with the loop still standing.",
   "draft": true,
   "attractionType": "ride",
   "environment": "outdoor",
   "wikipedia": "https://en.wikipedia.org/wiki/Do-Dodonpa",
-  "manufacturerIds": [
-    "s-s-worldwide"
-  ],
+  "manufacturerIds": ["s-s-worldwide"],
   "companiesInvolved": [
     {
       "orgId": "s-s-worldwide",
@@ -39,13 +37,8 @@
     "notes": "Four trains, each with a seatless lead car and four two-seat passenger cars; eight passengers per train. Figures describe the final operating configuration."
   },
   "trajectory": {
-    "guidance": [
-      "track"
-    ],
-    "propulsion": [
-      "pneumaticLaunch",
-      "gravity"
-    ],
+    "guidance": ["track"],
+    "propulsion": ["pneumaticLaunch", "gravity"],
     "lengthM": 1244,
     "trackMaterial": "steel",
     "metrics": {
@@ -89,21 +82,44 @@
       "name": "Wikipedia — Thrust Air 2000",
       "url": "https://en.wikipedia.org/wiki/Thrust_Air_2000",
       "description": "Identifies Dodonpa / Do-Dodonpa as the Fuji-Q installation of the historical Thrust Air 2000 family. The operator opening release and MLIT report corroborate continuity through the 2017 rebuild and its retained pneumatic-launch system; this is not one of the newer Air Launch catalog layouts."
+    },
+    {
+      "name": "X-Thrill — Do-Dodonpa",
+      "url": "https://xthrill.static.jp/park/fujiq_highland/do_dodonpa.html",
+      "description": "Japanese enthusiast report confirms the original Dodonpa stopped operating on 2 October 2016 and reopened after rebuilding as Do-Dodonpa on 15 July 2017."
+    },
+    {
+      "name": "Wikidata — consolidated identity provenance",
+      "url": "https://www.wikidata.org/wiki/Q1234462",
+      "description": "Identity provenance for the consolidated Dodonpa record. The former OADB ID q1234462 was merged into q30930493; checked 17 November 2026."
     }
   ],
   "history": [
+    {
+      "kind": "publicOpening",
+      "date": "2001-12-21",
+      "statusAfter": "operating",
+      "description": "Opened as Dodonpa, an S&S Thrust Air 2000 compressed-air-launched steel coaster. Original configuration: 1,189 m of track, a 52 m vertical tower, no inversions, and a launch to 172 km/h in 1.8 seconds."
+    },
+    {
+      "kind": "closure",
+      "date": "2016-10-02",
+      "temporary": true,
+      "statusAfter": "sbno",
+      "description": "Final operation as Dodonpa before a temporary closure for reconstruction; the coaster reopened as Do-Dodonpa on 15 July 2017."
+    },
     {
       "kind": "renameOrRebrand",
       "date": "2017-07-15",
       "previousName": "Dodonpa",
       "newName": "Do-Dodonpa",
-      "description": "The rebuilt coaster received its new name and a vertical loop in place of the original tower."
+      "description": "Rebuilt and renamed Do-Dodonpa. The original 52 m vertical tower was replaced by a 39.7 m-diameter vertical loop reaching approximately 49 m above ground, changing the inversion count from zero to one. Track length increased from 1,189 m to 1,244 m. The retained pneumatic-launch system was upgraded from 172 km/h in 1.8 seconds to 180 km/h in 1.56 seconds. The rebuilt trains carried eight passengers."
     },
     {
       "kind": "publicOpening",
       "date": "2017-07-15",
       "statusAfter": "operating",
-      "description": "Opened after reconstruction of Dodonpa, the predecessor that debuted on 21 December 2001 and stopped operating in October 2016."
+      "description": "Reopened after reconstruction as Do-Dodonpa; the same coaster originally opened as Dodonpa on 21 December 2001."
     },
     {
       "kind": "trainChange",
