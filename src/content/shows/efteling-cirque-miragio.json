@@ -3,13 +3,23 @@
   "slug": "efteling-cirque-miragio",
   "parkId": "q733234",
   "name": "Cirque Miragio",
-  "description": "Musical acrobatic show in a spiegeltent, announced for Winter Efteling 2026–2027 on the Warme Winter Weide.",
+  "description": "Musical and acrobatic show about the Evil Queen after Snow White’s story, performed in a mirror tent on the Warme Winter Weide.",
   "draft": false,
   "sources": [
     {
       "name": "Efteling — Winter Efteling 2026–2027",
       "url": "https://www.efteling.com/nl/blog/nieuws/nieuwe-show-schaatsbaan-en-attractie-op-de-warme-winter-weide",
-      "description": "8 October 2026; identifies this new seasonal offering, its park location and the season beginning 16 November 2026. Checked 15 November; opening has not yet occurred."
+      "description": "8 October 2026 announcement identifies the new daily show, its location and the dates of the winter programme."
+    },
+    {
+      "name": "Efteling — Winter Efteling begins",
+      "url": "https://www.efteling.com/nl/blog/eten-en-drinken/deze-winter-efteling-smaakt-naar-meer",
+      "description": "Opening-day update on 16 November 2026 describes Cirque Miragio playing at the winter site."
+    },
+    {
+      "name": "Efteling — Cirque Miragio",
+      "url": "https://www.efteling.com/nl/park/shows/cirque-miragio",
+      "description": "Identifies the live show in the Spiegeltent on the Warme Winter Weide."
     }
   ],
   "history": [
@@ -18,9 +28,14 @@
       "kind": "announced",
       "plannedPublicOpeningDate": "2026-11-16",
       "description": "Announced for the Winter Efteling season, scheduled from 16 November 2026 through 31 January 2027."
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "publicOpening",
+      "description": "Debuted at the start of Winter Efteling 2026–2027."
     }
   ],
-  "status": "planned",
+  "status": "active",
   "showFormat": "live",
   "presentationMode": "fixed",
   "seasonal": true,
@@ -28,16 +43,44 @@
   "runs": [
     {
       "label": "Winter 2026–2027",
-      "status": "announced",
+      "status": "confirmed",
+      "startDate": "2026-11-16",
+      "endDate": "2027-01-31",
+      "eventId": "efteling-winter-efteling",
+      "scheduleNote": "Efteling schedules daily performances. Check the park calendar for showtimes.",
+      "scheduleUrl": "https://www.efteling.com/nl/park/openingstijden",
       "sources": [
         {
           "name": "Efteling — Winter programme 2026–2027",
           "url": "https://www.efteling.com/nl/blog/nieuws/nieuwe-show-schaatsbaan-en-attractie-op-de-warme-winter-weide",
           "description": "Announcement dated 2026-10-08; checked 2026-11-15."
+        },
+        {
+          "name": "Efteling — Cirque Miragio",
+          "url": "https://www.efteling.com/nl/park/shows/cirque-miragio",
+          "description": "Identifies the live show in the Spiegeltent on the Warme Winter Weide."
+        },
+        {
+          "name": "Efteling opening calendar — November 2026",
+          "url": "https://www.efteling.com/service/cached/getpoiinfo/nl/2026/11",
+          "description": "Calendar entries for Cirque Miragio, checked on 17 November 2026."
+        },
+        {
+          "name": "Efteling opening calendar — December 2026",
+          "url": "https://www.efteling.com/service/cached/getpoiinfo/nl/2026/12",
+          "description": "Calendar entries for Cirque Miragio, checked on 17 November 2026."
+        },
+        {
+          "name": "Efteling opening calendar — January 2027",
+          "url": "https://www.efteling.com/service/cached/getpoiinfo/nl/2027/1",
+          "description": "Calendar entries for Cirque Miragio, checked on 17 November 2026."
+        },
+        {
+          "name": "Efteling — Winter Efteling begins",
+          "url": "https://www.efteling.com/nl/blog/eten-en-drinken/deze-winter-efteling-smaakt-naar-meer",
+          "description": "Opening-day update on 16 November 2026 describes Cirque Miragio playing at the winter site."
         }
-      ],
-      "eventId": "efteling-winter-efteling",
-      "scheduleNote": "Announced winter programme; individual engagement dates not separately specified."
+      ]
     }
   ]
 }
