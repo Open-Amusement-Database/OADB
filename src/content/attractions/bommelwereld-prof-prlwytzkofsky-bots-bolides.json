@@ -12,10 +12,16 @@
     {
       "name": "Bommelwereld — operator information",
       "url": "https://bommelwereld.nl/attracties/bots-bolides/",
-      "description": "Identifies this attraction and describes the experience. Gives the rider height rule. The operator’s icon specifies riders under 150 cm."
+      "description": "The operator’s text excludes visitors below 95 cm. The accompanying height pictogram puts the upper boundary below 150 cm and uses a strict greater-than sign for its 95 cm boundary."
+    },
+    {
+      "name": "bommelwereld.nl",
+      "url": "https://bommelwereld.nl/wp-content/uploads/2025/09/toegang-boven95-onder150.svg",
+      "description": "Height pictogram used on the official ride page. The upper boundary is explicitly less than 150 cm."
     }
   ],
   "heightRestrictionCm": {
-    "min": 95
+    "min": 95,
+    "max": 149
   }
 }

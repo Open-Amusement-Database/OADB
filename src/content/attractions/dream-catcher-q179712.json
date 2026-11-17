@@ -1,19 +1,38 @@
 {
   "id": "q179712",
-  "slug": "dream-catcher",
+  "slug": "dreamcatcher",
   "wikidataId": "Q179712",
   "parkId": "q888402",
-  "name": "Dream Catcher",
+  "name": "Dreamcatcher",
   "status": "operating",
   "rideModel": "unknown",
-  "description": "amusement ride",
+  "description": "A suspended roller coaster with a 600-metre course, a ride time of nearly three minutes and a maximum speed of 45 km/h.",
   "draft": false,
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Bobbejaanland — attraction classification evidence",
+      "name": "Bobbejaanland — Dreamcatcher",
       "url": "https://www.bobbejaanland.be/parkactiviteiten/attracties/dreamcatcher",
-      "description": "Official page describes the suspended roller coaster. Possible duplicate of the separately recorded Dreamcatcher installation remains to reconcile."
+      "description": "Official attraction page."
+    },
+    {
+      "name": "Bobbejaanland — detailed attraction accessibility guide",
+      "url": "https://www.bobbejaanland.be/content/dam/bjl/files/personen-met-een-beperking/Bobbejaanland_gedetailleerd%20overzicht%20attracties.pdf",
+      "description": "Official ride description and rider restrictions."
     }
-  ]
+  ],
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 130
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 600,
+    "metrics": {
+      "maxSpeedKmh": 45
+    }
+  },
+  "history": []
 }

@@ -5,7 +5,7 @@
   "name": "Monorail",
   "status": "seasonal",
   "attractionType": "ride",
-  "description": "An elevated pedal ride.",
+  "description": "An elevated pedal ride with two seats per vehicle.",
   "draft": false,
   "sources": [
     {
@@ -13,5 +13,14 @@
       "url": "https://www.linnaeushof.nl/park/buitenspeeltuin/monorail/",
       "description": "Identifies this attraction and describes the experience."
     }
-  ]
+  ],
+  "environment": "outdoor",
+  "capacity": {
+    "seatsPerVehicle": 2
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  }
 }

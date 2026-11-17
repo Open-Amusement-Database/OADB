@@ -5,7 +5,7 @@
   "parkId": "q1957525",
   "name": "Dolle Pier",
   "status": "operating",
-  "description": "amusement ride in DippieDoe, Netherlands",
+  "description": "An outdoor family coaster themed as a steam train. The park names SBF Visa as the builder.",
   "draft": false,
   "enclosingParkRegionId": "dippiedoe-buitenhaven",
   "sources": [
@@ -41,6 +41,29 @@
     "lng": 5.4348694
   },
   "heightRestrictionCm": {
+    "min": 95,
     "minUnaccompanied": 120
-  }
+  },
+  "environment": "outdoor",
+  "history": [
+    {
+      "kind": "publicOpening",
+      "date": "2018"
+    }
+  ],
+  "capacity": {
+    "ridersPerCycle": 22,
+    "cycleTimeSeconds": 300
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "heightM": 4
+    }
+  },
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ]
 }

@@ -13,10 +13,15 @@
 
 Track coverage during research; reconcile remaining work into the backlog using `SKILL.md`:
 
-1. Start with official park and operator pages, maps, accessibility guides, press releases, annual reports, and archived versions. For inventory audits, locate the official blog or news/press archive and review recent dated announcements for upcoming and seasonal attractions missing from visitor lists. Follow relevant projects through later updates; use linked official social accounts when they fill a discovery gap, and record inaccessible channels.
+1. Start with official park and operator pages, maps, accessibility guides, press releases, annual reports, and archived versions.
 2. Search local-language news, government/planning records, tourism bodies, trade press, and established regional enthusiast sources for omitted history and former entities.
-3. For inventory audits, reconcile the repository against at least the current official attraction list or map and a historical/discovery source. Track renamed, relocated, seasonal, closed, and removed attractions explicitly.
-4. Search districts, restaurants, shops, hotels, and other amenities only to the depth required by the request; do not turn an attraction audit into an unbounded estate census.
+3. Search districts, restaurants, shops, hotels, and other amenities to the depth required by the request.
+
+## Reconcile the attraction inventory
+
+1. Build a roster for each park from the official attraction directory and a complementary source such as the current visitor map, accessibility guide, or height chart. If an official source is missing or inaccessible, use the best available fallback and record the gap. Check seasonal programmes, entertainment, and games pages when those experiences are in scope. Review recent dated operator news for openings, replacements, and seasonal attractions that visitor lists may omit. Follow announcements through later updates and use linked official social accounts when they fill a gap. For historical scope, use sources from the relevant period.
+2. Compare the roster with all OADB records for the park, including drafts and historical entries. Match by identity, local and former names, and operating period. Account for each unmatched entry in either direction as a missing record, rename, relocation, replacement, status discrepancy, exclusion with a reason, or unresolved lead. Corroborate closures and removals independently of a listing's omission.
+3. Once every candidate has an outcome, fill the requested fields for the reconciled population. Archive the park, scope, date checked, source URLs and editions when available, and coverage gaps with the audit report. Carry unresolved leads and supported additions outside the assignment into the existing backlog. When prioritizing parks for a broader audit, use recorded coverage to find operating parks whose rosters have never been checked, including parks with existing attractions.
 
 ## Park regions and enclosing areas
 
@@ -59,6 +64,6 @@ When ownership or operation is in scope, research it even when the brand makes t
 
 ## Complete the branch
 
-Account for every entity in the requested scope as confirmed, corrected, newly proposed, conflicting, or unresolved. For inventory audits, include repository-only and source-only records in the working coverage, explain mismatches, and avoid treating a missing official listing as proof of removal without corroboration.
+Account for every entity in the requested scope as confirmed, corrected, newly proposed, conflicting, or unresolved.
 
 For scripted hierarchy updates, run `pnpm location:parks -- --help`. Select explicit park file stems and preview before `--apply`. `--all` requires an explicit alternative endpoint. A dry run still uses the network/cache; only content writes are suppressed.
