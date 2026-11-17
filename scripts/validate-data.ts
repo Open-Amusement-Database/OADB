@@ -102,7 +102,7 @@ async function run() {
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
   const issues = [
-    // Registry relationships include nested water-park images/history and amenity destinations.
+    // Registry relationships also validate old/new history values, including nested subjects.
     // Shared checks also cover event membership, show/run locations and park-region containment.
     ...validateRepository(entries, repositoryPaths),
     ...validateRideModelHierarchy(entries),

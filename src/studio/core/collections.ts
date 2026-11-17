@@ -82,6 +82,7 @@ const define = (
     ...(name === "contributors"
       ? []
       : [
+          { path: "history.*.sources.*.imageId", collection: "images" as const },
           {
             path: "history.*.dateCandidates.*.sources.*.imageId",
             collection: "images" as const,
@@ -235,26 +236,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "stations.*.primaryImageId", collection: "images" },
       { path: "stations.*.sources.*.imageId", collection: "images" },
       { path: "stations.*.history.*.dateCandidates.*.sources.*.imageId", collection: "images" },
-      {
-        path: "stations.*.history.*.contractorOrganizationIds.*",
-        collection: "organizations",
-        multiple: true,
-      },
-      {
-        path: "stations.*.history.*.previousOwnerOrganizationIds.*",
-        collection: "organizations",
-        multiple: true,
-      },
-      {
-        path: "stations.*.history.*.newOwnerOrganizationIds.*",
-        collection: "organizations",
-        multiple: true,
-      },
-      {
-        path: "trajectory.elements.*.elementId",
-        collection: "taxonomy",
-        taxonomyKind: "trajectoryElement",
-      },
+      { path: "stations.*.history.*.sources.*.imageId", collection: "images" },
       ...commonPlaceRelationships(),
     ],
     presentation: {
@@ -349,22 +331,14 @@ function commonPlaceRelationships(): RelationshipDefinition[] {
     ...imageRelationships(),
     { path: "ownership.*.organizationId", collection: "organizations", multiple: true },
     { path: "operation.*.organizationId", collection: "organizations", multiple: true },
-    { path: "history.*.contractorOrganizationIds.*", collection: "organizations", multiple: true },
-    {
-      path: "history.*.previousOwnerOrganizationIds.*",
-      collection: "organizations",
-      multiple: true,
-    },
-    { path: "history.*.newOwnerOrganizationIds.*", collection: "organizations", multiple: true },
-    { path: "history.*.manufacturerOrganizationId", collection: "organizations" },
   ];
 }
 
 function waterparkRelationships(): RelationshipDefinition[] {
   return [
     ...imageRelationships(),
-    ...commonPlaceRelationships().filter((relation) => relation.path.startsWith("history.")),
     { path: "history.*.dateCandidates.*.sources.*.imageId", collection: "images" as const },
+    { path: "history.*.sources.*.imageId", collection: "images" as const },
   ].map((relation) => ({ ...relation, path: `waterparks.*.${relation.path}` }));
 }
 

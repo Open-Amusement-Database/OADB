@@ -1,4 +1,5 @@
 import { collections, type CollectionName } from "./collections";
+import { historyReferences, valuesAtPath } from "./history-references";
 
 export type JsonRecord = Record<string, unknown>;
 export interface RepositoryEntry {
@@ -10,17 +11,6 @@ export interface RepositoryIssue {
   path: string;
   field?: string;
   message: string;
-}
-
-function valuesAtPath(value: unknown, segments: string[]): unknown[] {
-  if (!segments.length) return [value];
-  if (segments[0] === "*")
-    return Array.isArray(value)
-      ? value.flatMap((item) => valuesAtPath(item, segments.slice(1)))
-      : [];
-  return value && typeof value === "object"
-    ? valuesAtPath((value as JsonRecord)[segments[0]], segments.slice(1))
-    : [];
 }
 
 export function serializeRecord(value: JsonRecord) {
@@ -116,6 +106,21 @@ export function validateRepository(
           });
       }
     }
+    for (const reference of historyReferences(
+      entry.data,
+      collections[entry.collection].relationships,
+    )) {
+      const target = ids.get(reference.relation.collection)?.get(reference.value);
+      if (
+        !target ||
+        (reference.relation.taxonomyKind && target.data.kind !== reference.relation.taxonomyKind)
+      )
+        issues.push({
+          path: entry.path,
+          field: reference.field,
+          message: `Unknown or incompatible historical ${reference.relation.collection} ID '${reference.value}'`,
+        });
+    }
     const imageIds = Array.isArray(entry.data.imageIds) ? entry.data.imageIds : [];
     if (
       typeof entry.data.primaryImageId === "string" &&
@@ -147,15 +152,20 @@ export function inboundReferences(
   targetCollection: CollectionName,
   targetId: string,
 ) {
-  return entries.flatMap((entry) =>
-    collections[entry.collection].relationships
+  return entries.flatMap((entry) => [
+    ...collections[entry.collection].relationships
       .filter(
         (relation) =>
           relation.collection === targetCollection &&
           valuesAtPath(entry.data, relation.path.split(".")).includes(targetId),
       )
       .map((relation) => ({ entry, field: relation.path })),
-  );
+    ...historyReferences(entry.data, collections[entry.collection].relationships)
+      .filter(
+        ({ relation, value }) => relation.collection === targetCollection && value === targetId,
+      )
+      .map(({ field }) => ({ entry, field })),
+  ]);
 }
 
 export function validateAttractionRideModels(entries: RepositoryEntry[]): RepositoryIssue[] {

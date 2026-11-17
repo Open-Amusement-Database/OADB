@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { historyValueSchema, withHistoryValidation } from "./history";
 
 const zHistoricalDate = z
   .string()
@@ -115,206 +116,78 @@ const zDateCandidates = z
     "Candidate dates must be distinct",
   );
 
-const zHistoryEventBase = {
-  date: zHistoricalDate.optional(),
-  dateCandidates: zDateCandidates.optional(),
-  description: z.string().max(2000).optional(),
-};
-
-const validateHistoryDate = (
-  event: { date?: string; dateCandidates?: z.infer<typeof zDateCandidates> },
-  context: z.RefinementCtx,
-) => {
-  if ((event.date !== undefined) === (event.dateCandidates !== undefined))
-    context.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ["date"],
-      message: "Provide either a date or sourced candidate dates, but not both",
-    });
-};
-
-const zAnnouncedHistoryEvent = z
+const zHistoryChange = z
   .object({
-    ...zHistoryEventBase,
-    kind: z.literal("announced"),
-    plannedPublicOpeningDate: zHistoricalDate.optional(),
+    path: z
+      .string()
+      .min(1)
+      .max(300)
+      .regex(
+        /^[A-Za-z][A-Za-z0-9]*(?:\.(?:[A-Za-z][A-Za-z0-9]*|\d+))*$/,
+        "Expected a dot-separated field path",
+      )
+      .refine(
+        (path) =>
+          !path
+            .split(".")
+            .some((part) =>
+              ["id", "history", "constructor", "prototype", "__proto__"].includes(part),
+            ),
+        "History cannot change immutable IDs or history itself",
+      ),
+    oldValue: historyValueSchema.optional(),
+    newValue: historyValueSchema.optional(),
   })
-  .strict();
-
-const zConstructionHistoryEvent = (kind: "constructionStarted" | "constructionFinished") =>
-  z
-    .object({
-      ...zHistoryEventBase,
-      kind: z.literal(kind),
-      contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
-    })
-    .strict();
-
-const zPressOpeningHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("pressOpening"),
-  })
-  .strict();
-
-const zLimitedPreviewsHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("limitedPreviews"),
-    endDate: zHistoricalDate.optional(),
-  })
-  .strict();
-
-const zPublicOpeningHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("publicOpening"),
-  })
-  .strict();
-
-const zClosureHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("closure"),
-    temporary: z.boolean().optional(),
-    expectedReopeningDate: zHistoricalDate.optional(),
-  })
-  .strict();
-
-const zOwnershipChangeHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("ownershipChange"),
-    previousOwnerOrganizationIds: z.array(zEntityId).max(20).optional(),
-    newOwnerOrganizationIds: z.array(zEntityId).min(1).max(20),
-  })
-  .strict();
-
-const zRenameOrRebrandHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("renameOrRebrand"),
-    previousName: z.string().min(1).max(240),
-    newName: z.string().min(1).max(240),
-  })
-  .strict();
-
-const zRelocationHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("relocation"),
-    previousAddress: zAddress.optional(),
-    newAddress: zAddress.optional(),
-  })
-  .strict();
-
-const zHistoryEvent = z
-  .discriminatedUnion("kind", [
-    zAnnouncedHistoryEvent,
-    zConstructionHistoryEvent("constructionStarted"),
-    zConstructionHistoryEvent("constructionFinished"),
-    zPressOpeningHistoryEvent,
-    zLimitedPreviewsHistoryEvent,
-    zPublicOpeningHistoryEvent,
-    zClosureHistoryEvent,
-    zOwnershipChangeHistoryEvent,
-    zRenameOrRebrandHistoryEvent,
-    zRelocationHistoryEvent,
-  ])
-  .superRefine((event, context) => {
-    validateHistoryDate(event, context);
-    if (event.kind === "relocation" && !event.previousAddress && !event.newAddress)
+  .strict()
+  .superRefine((change, context) => {
+    if (change.oldValue === undefined && change.newValue === undefined)
       context.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "A relocation needs a previous or new address",
+        message: "Provide at least one known value",
+      });
+    if (
+      change.oldValue !== undefined &&
+      change.newValue !== undefined &&
+      JSON.stringify(change.oldValue) === JSON.stringify(change.newValue)
+    )
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "A history change must change the value",
       });
   });
 
-const zAttractionLifecycleStatusHistoryEvent = z
-  .discriminatedUnion("kind", [
-    z
-      .object({
-        ...zHistoryEventBase,
-        kind: z.literal("announced"),
-        plannedPublicOpeningDate: zHistoricalDate.optional(),
-        statusAfter: zAttractionStatus.optional(),
-      })
-      .strict(),
-    z
-      .object({
-        ...zHistoryEventBase,
-        kind: z.literal("constructionStarted"),
-        contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
-        statusAfter: zAttractionStatus.optional(),
-      })
-      .strict(),
-    z
-      .object({
-        ...zHistoryEventBase,
-        kind: z.literal("publicOpening"),
-        statusAfter: zAttractionStatus.optional(),
-      })
-      .strict(),
-    z
-      .object({
-        ...zHistoryEventBase,
-        kind: z.literal("closure"),
-        temporary: z.boolean().optional(),
-        expectedReopeningDate: zHistoricalDate.optional(),
-        statusAfter: zAttractionStatus.optional(),
-      })
-      .strict(),
-  ])
-  .superRefine(validateHistoryDate);
-
-const zRetrackHistoryEvent = z
+const zHistoryEvent = z
   .object({
-    ...zHistoryEventBase,
-    kind: z.literal("retrack"),
-    contractorOrganizationIds: z.array(zEntityId).max(20).optional(),
-    retrackedLengthM: z.number().positive().optional(),
+    date: zHistoricalDate.optional(),
+    dateCandidates: zDateCandidates.optional(),
+    title: z.string().trim().min(1).max(240).optional(),
+    description: z.string().trim().min(1).max(5000).optional(),
+    sources: z.array(zSourceRef).min(1).max(20).optional(),
+    changes: z.array(zHistoryChange).min(1).max(100).optional(),
   })
   .strict()
-  .superRefine(validateHistoryDate);
-
-const zTrainChangeHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("trainChange"),
-    manufacturerOrganizationId: zEntityId.optional(),
-    previousTrainDescription: z.string().max(1000).optional(),
-    newTrainDescription: z.string().max(1000).optional(),
-  })
-  .strict()
-  .superRefine(validateHistoryDate);
-
-const zAttractionStatusChangeHistoryEvent = z
-  .object({
-    ...zHistoryEventBase,
-    kind: z.literal("statusChange"),
-    previousStatus: zAttractionStatus.optional(),
-    newStatus: zAttractionStatus,
-  })
-  .strict()
-  .superRefine(validateHistoryDate)
-  .refine(
-    (event) => !event.previousStatus || event.previousStatus !== event.newStatus,
-    "A status change must change the attraction status",
-  );
+  .superRefine((event, context) => {
+    if ((event.date !== undefined) === (event.dateCandidates !== undefined))
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["date"],
+        message: "Provide either a date or sourced candidate dates, but not both",
+      });
+    if (!event.title && !event.description && !event.changes?.length)
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Describe the event or record its changes",
+      });
+    const paths = event.changes?.map((change) => change.path) ?? [];
+    if (new Set(paths).size !== paths.length)
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["changes"],
+        message: "Each field can change only once in an event",
+      });
+  });
 
 const zHistory = z.array(zHistoryEvent).max(200).default([]);
-const zAttractionHistory = z
-  .array(
-    z.union([
-      zHistoryEvent,
-      zAttractionLifecycleStatusHistoryEvent,
-      zRetrackHistoryEvent,
-      zTrainChangeHistoryEvent,
-      zAttractionStatusChangeHistoryEvent,
-    ]),
-  )
-  .max(200)
-  .default([]);
 
 const zLocalizedString = z
   .record(
@@ -948,16 +821,7 @@ const zAttractionStation = z
     status: zAttractionStatus.optional(),
     ...zImageReferences,
     sources: zSources.optional(),
-    history: z
-      .array(
-        z.union([
-          zHistoryEvent,
-          zAttractionLifecycleStatusHistoryEvent,
-          zAttractionStatusChangeHistoryEvent,
-        ]),
-      )
-      .max(200)
-      .optional(),
+    history: zHistory.optional(),
   })
   .strict()
   .refine(
@@ -1001,34 +865,30 @@ const zBaseAttraction = z
     ...zImageReferences,
     tags: zTagList,
     sources: zSources,
-    history: zAttractionHistory,
+    history: zHistory,
   })
   .strict();
 
 const zAttraction = zBaseAttraction;
 
-export const organizationsSchema = zOrganization;
-export const licensesSchema = zLicense;
+export const organizationsSchema = withHistoryValidation(zOrganization);
+export const licensesSchema = withHistoryValidation(zLicense);
 export const contributorsSchema = zContributor;
-export const imagesSchema = zImage;
-export const destinationsSchema = zDestination;
-export const districtsSchema = zDistrict;
-export const restaurantsSchema = zRestaurant;
-export const shopsSchema = zShop;
-export const parksSchema = zPark;
-export const parkRegionsSchema = zParkRegion;
-export const rideModelsSchema = zRideModel;
-export const attractionsSchema = zAttraction;
-export const showsSchema = zShow;
-export const eventsSchema = zEvent;
-export const taxonomySchema = zTaxonomyEntry;
+export const imagesSchema = withHistoryValidation(zImage);
+export const destinationsSchema = withHistoryValidation(zDestination);
+export const districtsSchema = withHistoryValidation(zDistrict);
+export const restaurantsSchema = withHistoryValidation(zRestaurant);
+export const shopsSchema = withHistoryValidation(zShop);
+export const parksSchema = withHistoryValidation(zPark);
+export const parkRegionsSchema = withHistoryValidation(zParkRegion);
+export const rideModelsSchema = withHistoryValidation(zRideModel);
+export const attractionsSchema = withHistoryValidation(zAttraction);
+export const showsSchema = withHistoryValidation(zShow);
+export const eventsSchema = withHistoryValidation(zEvent);
+export const taxonomySchema = withHistoryValidation(zTaxonomyEntry);
 export type Source = z.infer<typeof zSourceRef>;
-export type HistoryEvent =
-  | z.infer<typeof zHistoryEvent>
-  | z.infer<typeof zAttractionLifecycleStatusHistoryEvent>
-  | z.infer<typeof zRetrackHistoryEvent>
-  | z.infer<typeof zTrainChangeHistoryEvent>
-  | z.infer<typeof zAttractionStatusChangeHistoryEvent>;
+export type HistoryChange = z.infer<typeof zHistoryChange>;
+export type HistoryEvent = z.infer<typeof zHistoryEvent>;
 export type Organization = z.infer<typeof organizationsSchema>;
 export type License = z.infer<typeof licensesSchema>;
 export type Contributor = z.infer<typeof contributorsSchema>;

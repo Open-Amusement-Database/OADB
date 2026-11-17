@@ -6,6 +6,7 @@ import { importCommonsImage, type CommonsImageImport } from "../commons";
 import { imagesSchema, type Image } from "../../content/schemas";
 import { imageAttribution } from "../../lib/image-attribution";
 import { attractionLocationsField, locationFields } from "./attraction-locations";
+import { historyChangesField } from "./history-changes";
 
 type AnySchema = { _def: Record<string, any>; safeParse(value: unknown): any };
 
@@ -584,6 +585,7 @@ function setPath(target: Record<string, unknown>, path: string, value: unknown) 
 
 function normalizeValue(schema: AnySchema, value: unknown): unknown {
   const { schema: current, optional } = unwrap(schema);
+  if (current._def.typeName === "ZodLazy") return value;
   if (value === "" || value === undefined || value === null) return undefined;
   if (current._def.typeName === "ZodNumber")
     return typeof value === "number" ? value : Number(value);
@@ -648,7 +650,12 @@ export function normalizeRecord(schema: AnySchema, values: FormValues): Record<s
   }
   for (const [key, childSchema] of Object.entries(shape)) {
     if (handledUnionRoots.has(key)) continue;
-    if (output[key] && typeof output[key] === "object" && !Array.isArray(output[key]))
+    if (
+      typeName(childSchema) !== "ZodLazy" &&
+      output[key] &&
+      typeof output[key] === "object" &&
+      !Array.isArray(output[key])
+    )
       output[key] = normalizeRecord(childSchema, flatten(output[key] as Record<string, unknown>));
   }
   return output;
@@ -675,6 +682,8 @@ function fieldsForShape(
         : definition.name === "parkRegions" && semanticPath === "status"
           ? "Whether this named area still exists. Former areas remain available for historical locations. Leave empty if unclassified; seasonal or temporary closure does not make an area former."
           : fieldTooltip(semanticPath);
+    if (semanticPath.endsWith("history.*.changes"))
+      return [historyChangesField(definition, state, semanticPath, path)];
     const common = {
       name: path,
       displayName: label(path),
