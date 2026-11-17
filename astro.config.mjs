@@ -8,6 +8,7 @@ import { studioPhotoRecognition } from "./src/studio/server/vite-plugin-photo-re
 export default defineConfig({
   redirects: {
     "/parks/efteling/pandavision": "/parks/efteling/shows/pandavision",
+    "/parks/efteling/vogelrok": "/parks/efteling/vogel-rok",
   },
   vite: {
     optimizeDeps: {
