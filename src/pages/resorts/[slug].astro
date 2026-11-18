@@ -1,0 +1,158 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
+import { imageAttribution } from "../../lib/image-attribution";
+import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
+
+export async function getStaticPaths() {
+  const destinations = await getPublishedCollection("destinations");
+  return destinations
+    .filter(({ data }) => data.kind === "resort")
+    .map((resort) => ({ params: { slug: resort.data.slug }, props: { resort } }));
+}
+
+const { resort } = Astro.props;
+const [parks, districts, restaurants, shops, images, licenses] = await Promise.all([
+  getPublishedCollection("parks"),
+  getPublishedCollection("districts"),
+  getPublishedCollection("restaurants"),
+  getPublishedCollection("shops"),
+  getPublishedCollection("images"),
+  getPublishedCollection("licenses"),
+]);
+const imageById = new Map(images.map(({ data }) => [data.id, data]));
+const licenseById = new Map(licenses.map(({ data }) => [data.id, data]));
+const contributors = images.some(({ data }) => data.contributorId) ? await getCollection("contributors") : [];
+const contributorById = new Map(contributors.map(({ data }) => [data.id, data]));
+const resortParks = parks.filter(({ data }) => data.destinationId === resort.data.id);
+const resortDistricts = districts.filter(({ data }) => data.destinationId === resort.data.id);
+const parkById = new Map(resortParks.map(({ data }) => [data.id, data]));
+const districtById = new Map(resortDistricts.map(({ data }) => [data.id, data]));
+
+type Facility = {
+  name: string;
+  href?: string;
+  detail?: string;
+  description?: string;
+  imageId?: string;
+  parent?: { name: string; href?: string };
+};
+
+function parentFor(facility: { parkId?: string; districtId?: string }) {
+  const park = facility.parkId ? parkById.get(facility.parkId) : undefined;
+  if (park) return { name: park.name, href: `/parks/${park.slug}` };
+  const district = facility.districtId ? districtById.get(facility.districtId) : undefined;
+  if (district) return { name: district.name, href: district.website };
+}
+
+function belongsToResort(facility: { destinationId?: string; parkId?: string; districtId?: string }) {
+  return facility.destinationId === resort.data.id || Boolean(parentFor(facility));
+}
+
+const accommodationLabels = { hotel: "Hotel", "holiday-village": "Holiday village", campsite: "Campsite" };
+const groups: { id: string; title: string; facilities: Facility[] }[] = [
+  {
+    id: "parks", title: "Parks",
+    facilities: resortParks.map(({ data }) => ({
+      name: data.name, href: `/parks/${data.slug}`,
+      detail: getOperationLabel(data.history, data.status),
+      imageId: data.primaryImageId ?? data.imageIds?.[0],
+    })),
+  },
+  {
+    id: "water-parks", title: "Water parks",
+    facilities: [
+      ...(resort.data.waterparks ?? []).filter((waterpark) => !waterpark.draft).map((waterpark) => ({
+        name: waterpark.name, href: waterpark.website, description: waterpark.description,
+        detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status) : undefined,
+      })),
+      ...resortParks.flatMap(({ data }) => (data.waterparks ?? [])
+        .filter((waterpark) => !waterpark.draft)
+        .map((waterpark) => ({
+          name: waterpark.name, href: waterpark.website, description: waterpark.description,
+          detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status) : undefined,
+          parent: { name: data.name, href: `/parks/${data.slug}` },
+        }))),
+    ],
+  },
+  {
+    id: "accommodations", title: "Places to stay",
+    facilities: (resort.data.accommodations ?? []).map((accommodation) => ({
+      name: accommodation.name, href: accommodation.website, detail: accommodationLabels[accommodation.type],
+      imageId: accommodation.primaryImageId ?? accommodation.imageIds?.[0],
+    })),
+  },
+  {
+    id: "districts", title: "Entertainment districts",
+    facilities: resortDistricts.map(({ data }) => ({ name: data.name, href: data.website })),
+  },
+  {
+    id: "restaurants", title: "Food & drink",
+    facilities: restaurants.filter(({ data }) => belongsToResort(data)).map(({ data }) => ({
+      name: data.name, href: data.website, parent: parentFor(data),
+    })),
+  },
+  {
+    id: "shops", title: "Shops",
+    facilities: shops.filter(({ data }) => belongsToResort(data)).map(({ data }) => ({
+      name: data.name, href: data.website, parent: parentFor(data),
+    })),
+  },
+].filter((group) => group.facilities.length > 0);
+for (const group of groups) group.facilities.sort((left, right) => left.name.localeCompare(right.name));
+const location = resort.data.address
+  ? getParkLocationLabel({ address: resort.data.address, administrativeHierarchy: resort.data.administrativeHierarchy })
+  : undefined;
+---
+
+<BaseLayout title={resort.data.name} description={`Explore the parks and facilities recorded at ${resort.data.name}.`}>
+  <header>
+    <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-oadb-mint">Resort</p>
+    <h1 class="text-3xl font-bold sm:text-4xl">{resort.data.name}</h1>
+    {location && <p class="meta-text mt-2">{location}</p>}
+    {resort.data.website && <p class="mt-3"><a href={resort.data.website}>Official resort website</a></p>}
+    <p class="meta-text mt-4">Explore the parks, places to stay, and other facilities recorded at this resort.</p>
+  </header>
+
+  {groups.length > 0 ? (
+    <>
+      <nav aria-label="Resort facilities" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-b border-slate-700 pb-4 text-sm">
+        {groups.map((group) => <a href={`#${group.id}`}>{group.title} ({group.facilities.length})</a>)}
+      </nav>
+      {groups.map((group) => (
+        <section id={group.id} aria-labelledby={`${group.id}-heading`} class="content-section scroll-mt-6">
+          <h2 id={`${group.id}-heading`} class="mb-4 text-xl font-semibold">{group.title}</h2>
+          <ul class="grid gap-4 sm:grid-cols-2">
+            {group.facilities.map((facility) => {
+              const image = facility.imageId ? imageById.get(facility.imageId) : undefined;
+              const license = image ? licenseById.get(image.licenseId) : undefined;
+              const credit = image ? imageAttribution(image, contributorById) : undefined;
+              return (
+              <li class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
+                {image && <figure class="mb-3">
+                  <a href={facility.href} tabindex="-1" aria-hidden="true">
+                    <img
+                      src={imagePathToPublicUrl(image.path)}
+                      alt=""
+                      loading="lazy"
+                      class:list={["aspect-[4/3] w-full rounded-lg bg-slate-950", license?.canonicalUrl.includes("/by-nd/") ? "object-contain" : "object-cover"]}
+                    />
+                  </a>
+                  <figcaption class="mt-2 text-xs text-slate-400">
+                    Image: {credit?.url ? <a href={credit.url}>{credit.name}</a> : credit?.name}
+                    {license && <> · <a href={license.canonicalUrl}>{license.name}</a></>}
+                  </figcaption>
+                </figure>}
+                <h3 class="text-lg font-semibold">{facility.href ? <a href={facility.href}>{facility.name}</a> : facility.name}</h3>
+                {facility.detail && <p class="meta-text mt-1">{facility.detail}</p>}
+                {facility.parent && <p class="meta-text mt-1">At {facility.parent.href ? <a href={facility.parent.href}>{facility.parent.name}</a> : facility.parent.name}</p>}
+                {facility.description && <p class="mt-2 text-sm text-slate-300">{facility.description}</p>}
+              </li>
+            );})}
+          </ul>
+        </section>
+      ))}
+    </>
+  ) : <p class="meta-text mt-6">No facilities recorded yet.</p>}
+</BaseLayout>

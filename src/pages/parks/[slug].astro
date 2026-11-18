@@ -49,6 +49,16 @@ const [organizations, attractions, images, licenses, shows, destinations] = awai
 ]);
 const destination = destinations.find(({ data }) => data.id === park.data.destinationId);
 const waterparks = waterparksForPark(park.data, destination?.data);
+const sharedSiteVenues = destination?.data.kind === "shared-site"
+  ? [
+      ...(await getPublishedCollection("parks"))
+        .filter(({ data }) => data.destinationId === destination.data.id && data.id !== park.data.id)
+        .map(({ data }) => ({ name: data.name, href: `/parks/${data.slug}` })),
+      ...(destination.data.waterparks ?? [])
+        .filter((waterpark) => !waterpark.draft)
+        .map((waterpark) => ({ name: waterpark.name, href: waterpark.website })),
+    ].sort((left, right) => left.name.localeCompare(right.name))
+  : [];
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
 const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
@@ -191,6 +201,21 @@ const historyItems = [
         }
       : undefined}
   />
+
+  {destination?.data.kind === "resort" ? (
+    <p class="mt-4 text-sm text-slate-300 sm:text-base">
+      Part of <a href={`/resorts/${destination.data.slug}`}>{destination.data.name}</a>
+    </p>
+  ) : sharedSiteVenues.length > 0 && (
+    <p class="mt-4 text-sm text-slate-300 sm:text-base">
+      Shares a location with {sharedSiteVenues.map((venue, index) => (
+        <>
+          {index > 0 && (index === sharedSiteVenues.length - 1 ? " and " : ", ")}
+          {venue.href ? <a href={venue.href}>{venue.name}</a> : venue.name}
+        </>
+      ))}
+    </p>
+  )}
 
   {parkLinks.length > 0 && (
     <section aria-label="Park links" class="content-section">

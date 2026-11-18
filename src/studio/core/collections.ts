@@ -138,7 +138,12 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     filenameField: "slug",
     titleFields: ["name", "id"],
     searchFields: ["name", "slug", "id"],
-    relationships: [...commonPlaceRelationships(), ...waterparkRelationships()],
+    relationships: [
+      ...commonPlaceRelationships(),
+      ...waterparkRelationships(),
+      { path: "accommodations.*.imageIds.*", collection: "images", multiple: true },
+      { path: "accommodations.*.primaryImageId", collection: "images" },
+    ],
     presentation: {
       sections: ["Identity", "Location", "Relationships", "Content"],
       modalArrays: ["accommodations", "waterparks"],
