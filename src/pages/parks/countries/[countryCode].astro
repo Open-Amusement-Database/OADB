@@ -4,7 +4,6 @@ import CountryMap from "../../../components/CountryMap.astro";
 import { getPublishedCollection } from "../../../lib/data";
 import { getCountryName } from "../../../lib/countries";
 import { getParkSubdivision } from "../../../lib/entity-display";
-import { hasWaterpark } from "../../../lib/waterparks";
 
 export async function getStaticPaths() {
   const parks = await getPublishedCollection("parks");
@@ -17,11 +16,7 @@ export async function getStaticPaths() {
   }));
 }
 
-const [parks, destinations] = await Promise.all([
-  getPublishedCollection("parks"),
-  getPublishedCollection("destinations"),
-]);
-const destinationById = new Map(destinations.map(({ data }) => [data.id, data]));
+const parks = await getPublishedCollection("parks");
 const countryCodeParam = Astro.params.countryCode?.toUpperCase() ?? "";
 const countryName = getCountryName(countryCodeParam);
 
@@ -52,17 +47,11 @@ function parkLocation(park: (typeof parksInCountry)[number]) {
     <a href="/parks">Parks</a> / {countryName}
   </p>
   <h1 class="mt-2 text-3xl font-bold sm:text-4xl">{countryName}</h1>
-  <p class="meta-text mt-2">
-    {countryCodeParam} · {parksInCountry.length} {parksInCountry.length === 1 ? "park" : "parks"}
-  </p>
 
   <CountryMap
     countryCode={countryCodeParam}
     countryName={countryName}
-    parks={parksInCountry.map(({ data }) => ({
-      ...data,
-      hasWaterpark: hasWaterpark(data, destinationById.get(data.destinationId ?? "")),
-    }))}
+    parks={parksInCountry.map(({ data }) => data)}
   />
 
   {parksInCountry.length === 0 ? (
