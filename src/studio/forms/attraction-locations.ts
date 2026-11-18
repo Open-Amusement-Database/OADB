@@ -184,7 +184,7 @@ export function createLocationMap(
     starting = true;
     visibility.disconnect();
     try {
-      const { Map: MapLibre, Marker, NavigationControl } = await import("maplibre-gl");
+      const { Map: MapLibre, Marker, NavigationControl } = await import("../../lib/maplibre");
       if (destroyed) return;
       const initial =
         locationFields.map(({ name }) => pointFromForm(data, name)).find(Boolean) ?? parkPoint();

@@ -52,7 +52,7 @@ const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.pro
     if (container.dataset.mapReady) return;
     container.dataset.mapReady = "true";
 
-    const { Map, Marker, NavigationControl, Popup } = await import("maplibre-gl");
+    const { Map, Marker, NavigationControl, Popup } = await import("../lib/maplibre");
     const latitude = Number(container.dataset.latitude);
     const longitude = Number(container.dataset.longitude);
     const parkName = container.dataset.parkName ?? "the park";

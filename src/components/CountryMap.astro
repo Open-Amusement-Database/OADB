@@ -76,7 +76,7 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
     const parks: Park[] = JSON.parse(section.dataset.parks ?? "[]");
 
     try {
-      const { Map, Marker, NavigationControl, Popup, LngLatBounds } = await import("maplibre-gl");
+      const { Map, Marker, NavigationControl, Popup, LngLatBounds } = await import("../lib/maplibre");
       const response = await fetch(`/parks/countries/${section.dataset.countryCode}.geo.json`);
       const outline: CountryOutline | undefined = response.ok
         ? await response.json()
