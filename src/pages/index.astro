@@ -4,7 +4,7 @@ import HomeHero from "../components/HomeHero.astro";
 import RecentUpdates from "../components/RecentUpdates.astro";
 import { getAllData, imagePathToPublicUrl } from "../lib/data";
 
-const { organizations, destinations, districts, parks, attractions, images, licenses } = await getAllData();
+const { images, licenses } = await getAllData();
 const constructionImage = images.find(({ data }) => data.id === "7a55c1b2-73c4-49e1-a9c8-0e60245b1be1")?.data;
 const constructionLicense = licenses.find(({ data }) => data.id === constructionImage?.licenseId)?.data;
 ---
@@ -80,41 +80,7 @@ const constructionLicense = licenses.find(({ data }) => data.id === construction
     </div>
   </section>
 
-  <section aria-labelledby="overview-heading" class="glass-card mt-6">
-    <h2 id="overview-heading" class="text-xl font-semibold">Current data overview</h2>
-    <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      <div class="rounded-xl bg-slate-900/60 p-3">
-        <dt class="meta-text">Organizations</dt>
-        <dd class="text-2xl font-semibold">{organizations.length}</dd>
-      </div>
-      <div class="rounded-xl bg-slate-900/60 p-3">
-        <dt class="meta-text">Destinations</dt>
-        <dd class="text-2xl font-semibold">{destinations.length}</dd>
-      </div>
-      <div class="rounded-xl bg-slate-900/60 p-3">
-        <dt class="meta-text">Parks</dt>
-        <dd class="text-2xl font-semibold">{parks.length}</dd>
-      </div>
-      <div class="rounded-xl bg-slate-900/60 p-3">
-        <dt class="meta-text">Entertainment districts</dt>
-        <dd class="text-2xl font-semibold">{districts.length}</dd>
-      </div>
-      <div class="rounded-xl bg-slate-900/60 p-3">
-        <dt class="meta-text">Attractions</dt>
-        <dd class="text-2xl font-semibold">{attractions.length}</dd>
-      </div>
-    </dl>
-  </section>
-
-  <div class="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_2fr]">
-  <section aria-labelledby="quick-links-heading" class="glass-card">
-    <h2 id="quick-links-heading" class="text-xl font-semibold">Quick links</h2>
-    <ul class="mt-4 space-y-2">
-      <li><a href="/parks">Browse parks directory</a></li>
-      <li><a href="/admin">Open content admin interface</a></li>
-      <li><a href="/admin/api/wikidata?q=efteling&type=park">Test Wikidata lookup endpoint</a></li>
-    </ul>
-  </section>
-  <RecentUpdates />
+  <div class="mt-6">
+    <RecentUpdates />
   </div>
 </BaseLayout>

@@ -1,9 +1,9 @@
 ---
-import { getPublishedCollection } from "../lib/data";
+import { getPublishedCollection, imagePathToPublicUrl } from "../lib/data";
 import { formatHistoryChange, formatHistoryDate, historyEventTitle } from "../lib/history-display";
 import { recentHistoryUpdates, type HistorySubject } from "../lib/recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
-import type { HistoryEvent } from "../content/schemas";
+import type { HistoryEvent, Image, License, Park } from "../content/schemas";
 
 // Contributors have no history. All other collections participate, including
 // embedded water parks, stations, and show/event runs.
@@ -13,18 +13,29 @@ const records = (await Promise.all(
   ),
 )).flat();
 const parks = new Map(records.filter(({ collection }) => collection === "parks")
-  .map(({ data }) => [data.id, data as { name: string; slug: string }]));
+  .map(({ data }) => [data.id, data as Park]));
 const names = new Map(records.map(({ collection, data }) => [data.id, entryTitle(collections[collection], data)]));
 const subjects: HistorySubject[] = [];
+const licenses = new Map(records.filter(({ collection }) => collection === "licenses")
+  .map(({ data }) => [data.id, data as License]));
+const images = new Map(records.filter(({ collection }) => collection === "images")
+  .map(({ data }) => [data.id, data as Image] as const)
+  .filter(([, image]) => licenses.has(image.licenseId)));
 
-function addSubject(data: Record<string, unknown>, name: string, href?: string) {
+function subjectImageId(data: Record<string, unknown>) {
+  const candidates = [data.primaryImageId, ...(Array.isArray(data.imageIds) ? data.imageIds : [])];
+  return candidates.find((id): id is string => typeof id === "string" && images.has(id));
+}
+
+function addSubject(data: Record<string, unknown>, name: string, href?: string, fallbackImageId?: string) {
   if (data.draft === true) return;
-  if (Array.isArray(data.history)) subjects.push({ name, href, history: data.history as HistoryEvent[] });
+  const imageId = subjectImageId(data) ?? fallbackImageId;
+  if (Array.isArray(data.history)) subjects.push({ name, href, imageId, history: data.history as HistoryEvent[] });
   for (const key of ["waterparks", "stations", "runs"]) {
     const children = data[key];
     if (!Array.isArray(children)) continue;
     for (const child of children) {
-      addSubject(child, typeof child.name === "string" ? `${child.name} · ${name}` : name, href);
+      addSubject(child, typeof child.name === "string" ? `${child.name} · ${name}` : name, href, imageId);
     }
   }
 }
@@ -43,7 +54,7 @@ for (const { collection, data } of records) {
   const name = "name" in data && typeof data.name === "object"
     ? data.name.en ?? Object.values(data.name)[0]
     : entryTitle(collections[collection], data);
-  addSubject(data, park ? `${name} · ${park.name}` : name, href);
+  addSubject(data, park ? `${name} · ${park.name}` : name, href, park ? subjectImageId(park) : undefined);
 }
 
 const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0, 10));
@@ -54,6 +65,10 @@ const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0,
   {updates.length ? (
     <ol class="mt-4 divide-y divide-slate-800">
       {updates.map(({ subject, event }) => {
+        const image = subject.imageId ? images.get(subject.imageId) : undefined;
+        const license = image ? licenses.get(image.licenseId) : undefined;
+        const imageUrl = image ? imagePathToPublicUrl(image.path) : undefined;
+        const unmodifiedImage = license?.canonicalUrl.includes("/by-nd/");
         const title = historyEventTitle(event);
         const detail = event.description ?? event.changes
           ?.map((change) => formatHistoryChange(change, names))
@@ -62,7 +77,21 @@ const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0,
         const source = (event.sources ?? event.dateCandidates?.flatMap((candidate) => candidate.sources))
           ?.find((source) => source.url);
         return (
-          <li class="py-4 first:pt-0 last:pb-0">
+          <li class="flex items-start gap-4 py-4 first:pt-0 last:pb-0 sm:gap-5">
+            {image && imageUrl && license && (
+              <div class="w-24 shrink-0 sm:w-40">
+                <img
+                  src={import.meta.env.PROD ? `/.netlify/images?url=${encodeURIComponent(imageUrl)}&w=320` : imageUrl}
+                  alt=""
+                  width="320"
+                  height="240"
+                  loading="lazy"
+                  decoding="async"
+                  class:list={["aspect-[4/3] w-full rounded-lg bg-slate-900", unmodifiedImage ? "object-contain" : "object-cover"]}
+                />
+              </div>
+            )}
+            <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs">
               {event.date ? (
                 <time datetime={event.date} class="font-medium text-oadb-mint">{formatHistoryDate(event.date)}</time>
@@ -78,6 +107,7 @@ const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0,
             </p>
             <h3 class="mt-1 text-sm font-semibold">{title}</h3>
             {detail && <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-300">{detail}</p>}
+            </div>
           </li>
         );
       })}

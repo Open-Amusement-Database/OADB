@@ -3,6 +3,7 @@ import type { HistoryEvent } from "../content/schemas";
 export type HistorySubject = {
   name: string;
   href?: string;
+  imageId?: string;
   history: HistoryEvent[];
 };
 
