@@ -374,4 +374,14 @@ describe("schema form coverage", () => {
     expect(fields[uploadIndex]?.kind).toBe("file");
     expect(fields[commonsIndex]?.kind).toBe("custom");
   });
+
+  it("lets editors approve and revoke hero suitability in the Image tab", () => {
+    const fields = schemaFields(collections.images, emptyState, {});
+    expect(fields.find((field) => field.name === "suitableHeroImage")?.tab).toBe("Image");
+    for (const suitableHeroImage of [true, false]) {
+      expect(
+        normalizeRecord(collections.images.schema, { suitableHeroImage }).suitableHeroImage,
+      ).toBe(suitableHeroImage);
+    }
+  });
 });

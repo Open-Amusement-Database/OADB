@@ -152,6 +152,8 @@ function fieldTooltip(path: string) {
       return "Use this contributor's current name and URL for credit, instead of attribution text.";
     case "attribution":
       return "Required when no contributor is selected. Preserve the creator's credit for imported images.";
+    case "suitableHeroImage":
+      return "Approve a sharp landscape photo for large hero backgrounds. Check wide and mobile crops, composition, and permission to crop. Unchecked images are excluded.";
     case "enclosingParkRegionId":
       return "Optionally choose the area within the same park that contains this region or place.";
     case "parentRideModelId":

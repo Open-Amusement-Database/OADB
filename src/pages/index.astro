@@ -1,21 +1,83 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import EntitySearch from "../components/EntitySearch.astro";
+import HomeHero from "../components/HomeHero.astro";
 import RecentUpdates from "../components/RecentUpdates.astro";
-import { getAllData } from "../lib/data";
+import { getAllData, imagePathToPublicUrl } from "../lib/data";
 
-const { organizations, destinations, districts, parks, attractions } = await getAllData();
+const { organizations, destinations, districts, parks, attractions, images, licenses } = await getAllData();
+const constructionImage = images.find(({ data }) => data.id === "7a55c1b2-73c4-49e1-a9c8-0e60245b1be1")?.data;
+const constructionLicense = licenses.find(({ data }) => data.id === constructionImage?.licenseId)?.data;
 ---
 
-<BaseLayout title="Home">
-  <section class="relative py-12 text-center sm:py-24" aria-labelledby="hero-heading">
-    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-oadb-mint">Open Amusement Database</p>
-    <h1 id="hero-heading" class="mx-auto mt-5 max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">A world of parks.<br /><span class="text-sky-300">A new ride to discover.</span></h1>
-    <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-      Explore amusement parks, discover their attractions, and uncover the stories behind your favorite rides.
-    </p>
-    <div class="relative z-10 mx-auto mt-8 max-w-2xl"><EntitySearch large /></div>
-    <p class="meta-text mt-4">Looking for inspiration? <a href="/parks">Browse parks by country</a></p>
+<BaseLayout title="Home" hideHeader>
+  <HomeHero />
+
+  <section aria-labelledby="about-heading" class="mt-10">
+    <h2 id="about-heading" class="text-xl font-semibold">What’s this?</h2>
+    <p class="mt-2 text-base leading-relaxed text-slate-300">OADB is an open database of amusement parks and attractions around the world.</p>
+    <aside aria-labelledby="construction-heading" class="relative isolate mt-4 rounded-xl border border-amber-400/40 bg-amber-400/10 p-4 pb-10 sm:pb-4">
+      {constructionImage && (
+        <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-xl" aria-hidden="true">
+          <img
+            src={imagePathToPublicUrl(constructionImage.path)}
+            alt=""
+            width="4032"
+            height="2196"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-y-0 right-0 h-full w-full object-cover object-[left_70%] opacity-50 sm:w-1/2 sm:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/20"></div>
+        </div>
+      )}
+      <div class="sm:pr-28">
+        <h3 id="construction-heading" class="font-semibold text-amber-200">Still under construction</h3>
+        <p class="mt-1 max-w-2xl text-sm leading-relaxed text-slate-200">This is a very early version of OADB. Information may be incomplete or incorrect, and features are still taking shape.</p>
+      </div>
+        {constructionImage && constructionLicense && (
+          <details class="absolute bottom-1 right-3 z-10 text-xs leading-relaxed text-slate-300">
+            <summary class="ml-auto min-h-8 w-fit cursor-pointer rounded px-2 py-1.5 hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Photo credit</summary>
+            <p class="absolute bottom-full right-0 mb-1 w-64 max-w-[calc(100vw-6rem)] rounded-lg border border-slate-700 bg-slate-950 p-3 shadow-lg">
+              <a href={constructionImage.attributionUrl}>Mean Streak refurbishment, 2017</a>
+              {" — "}{constructionImage.attribution}{" · "}
+              <a href={constructionLicense.canonicalUrl}>{constructionLicense.shortName}</a>
+              {" · Displayed with cropping and a dark overlay."}
+            </p>
+          </details>
+        )}
+    </aside>
+    <div class="mt-4 grid gap-3 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <div class="flex items-center gap-3">
+          <svg class="h-5 w-5 shrink-0 text-oadb-mint" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18" />
+          </svg>
+          <h3 class="font-semibold">Comprehensive</h3>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">A growing source of information on parks and attractions around the world, bringing together ride details, park histories, and more.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <div class="flex items-center gap-3">
+          <svg class="h-5 w-5 shrink-0 text-oadb-mint" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="8" r="3" />
+            <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2" />
+          </svg>
+          <h3 class="font-semibold">Community-driven</h3>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">Spotted something incorrect, have information to add, or an idea to make OADB better? Your contributions are welcome.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <div class="flex items-center gap-3">
+          <svg class="h-5 w-5 shrink-0 text-oadb-mint" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" />
+          </svg>
+          <h3 class="font-semibold">Openly reusable</h3>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">Use the data in your own apps, research, or projects, building on a shared resource instead of starting your own database from scratch.</p>
+      </div>
+    </div>
   </section>
 
   <section aria-labelledby="overview-heading" class="glass-card mt-6">

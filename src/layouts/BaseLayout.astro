@@ -6,9 +6,10 @@ type Props = {
   title: string;
   description?: string;
   flush?: boolean;
+  hideHeader?: boolean;
 };
 
-const { title, description = "Open Amusement Database", flush = false } = Astro.props;
+const { title, description = "Open Amusement Database", flush = false, hideHeader = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,7 +27,7 @@ const { title, description = "Open Amusement Database", flush = false } = Astro.
     >
       Skip to main content
     </a>
-    <header class="border-b border-slate-800/80">
+    {!hideHeader && <header class="border-b border-slate-800/80">
       <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <a href="/" class="shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">
           <img
@@ -46,7 +47,7 @@ const { title, description = "Open Amusement Database", flush = false } = Astro.
           <div class="min-w-0 flex-1 sm:w-56 sm:flex-none"><EntitySearch /></div>
         </nav>
       </div>
-    </header>
+    </header>}
     <main
       id="main-content"
       class:list={[

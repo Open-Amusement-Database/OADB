@@ -2,6 +2,28 @@
 
 OADB is an Astro site where all structured data is stored as versioned JSON files in this repository.
 
+## Home hero photos
+
+Images can opt into hero backgrounds with the optional `suitableHeroImage` boolean, editable in
+Studio's **Image** tab. Missing or false values are excluded. The initial visual and dimension review
+of all 352 images approved 62; decisions and oriented dimensions are in
+[`reports/hero-image-review.json`](reports/hero-image-review.json). The flag is editorial approval for
+a landscape background, not an automatic dimension check. New or replacement photos need a fresh
+composition review before approval.
+
+The home page includes published, approved images with published licenses, excluding NoDerivatives
+licenses. A deterministic shuffle seeded by the current **UTC date** picks up to five photos in the
+browser. Visitors using the same deployed collection and date see the same set; the selection changes
+at midnight UTC, including on pages left open. This needs no Netlify function, database, scheduled
+build, or daily deployment. Changes to the approved collection become available with the next normal
+site build/deploy. The date comes from the visitor's clock.
+
+Decorative photos crossfade every 15 seconds without carousel controls. Reduced-motion preference
+and hidden-tab handling stop automatic rotation. Credits and license links follow the visible photo. Production
+uses [Netlify Image CDN](https://docs.netlify.com/build/image-cdn/overview/) to resize only the requested
+photos; development and failed CDN requests fall back to the original uploads. Without JavaScript,
+the logo, title, search field, and plain background remain available.
+
 ## Data structure
 
 Content collections live in `src/content/*` and are validated by Zod in `src/content/config.ts`.

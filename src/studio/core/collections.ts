@@ -115,7 +115,14 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "licenseId", collection: "licenses" },
       { path: "sources.*.imageId", collection: "images" },
     ],
-    presentation: { sections: ["Image", "Rights", "Sources"] },
+    presentation: {
+      sections: ["Image", "Rights", "Sources"],
+      tabs: [
+        { name: "Image", fields: ["id", "draft", "path", "description", "suitableHeroImage"] },
+        { name: "Rights", fields: ["contributorId", "attribution", "attributionUrl", "licenseId"] },
+        { name: "Sources", fields: ["sources", "history"] },
+      ],
+    },
   }),
   organizations: define("organizations", "Organizations", "Organization", organizationsSchema, {
     filenameField: "slug",
