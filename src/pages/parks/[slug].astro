@@ -211,68 +211,79 @@ const historyItems = [
     </section>
   )}
 
-  <section aria-labelledby="attractions-heading" class="content-section">
-    <div
-      class:list={[
-        "grid gap-6",
-        park.data.geo && "md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:items-stretch",
-      ]}
-    >
-      <div>
-        <div class="flex items-baseline justify-between gap-4">
-          <h2 id="attractions-heading" class="text-xl font-semibold">Rides</h2>
-          <a class="shrink-0 text-sm" href={`/parks/${park.data.slug}/rides`}>View full list</a>
-        </div>
-        {featuredRides.length > 0 ? (
-          <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
-            {featuredRides.map(({ attraction, imageUrl, imageLicenseId }) => (
-              <RideCard
-                href={`/parks/${park.data.slug}/${attraction.data.slug}`}
-                imageUrl={imageUrl}
-                imageLicenseId={imageLicenseId}
-                name={attraction.data.name}
-              />
-            ))}
+  <div id="park-tabs" class="flex gap-2 border-b border-slate-700 pt-6" aria-label="Park sections">
+    <a id="attractions-tab" href="#attractions-panel" aria-controls="attractions-panel" class="park-tab">Attractions</a>
+    <a id="shows-tab" href="#shows-panel" aria-controls="shows-panel" class="park-tab">Shows &amp; Entertainment</a>
+  </div>
+
+  <div id="attractions-panel">
+    <section aria-labelledby="attractions-heading" class="content-section">
+      <div
+        class:list={[
+          "grid gap-6",
+          park.data.geo && "md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:items-stretch",
+        ]}
+      >
+        <div>
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 id="attractions-heading" class="text-xl font-semibold">Rides</h2>
+            <a class="shrink-0 text-sm" href={`/parks/${park.data.slug}/rides`}>View full list</a>
           </div>
-        ) : (
-          <p class="meta-text mt-3">No rides recorded yet.</p>
+          {featuredRides.length > 0 ? (
+            <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
+              {featuredRides.map(({ attraction, imageUrl, imageLicenseId }) => (
+                <RideCard
+                  href={`/parks/${park.data.slug}/${attraction.data.slug}`}
+                  imageUrl={imageUrl}
+                  imageLicenseId={imageLicenseId}
+                  name={attraction.data.name}
+                />
+              ))}
+            </div>
+          ) : (
+            <p class="meta-text mt-3">No rides recorded yet.</p>
+          )}
+        </div>
+
+        {park.data.geo && (
+          <ParkMap
+            addressLines={addressLines}
+            directionsUrl={directionsUrl.toString()}
+            latitude={park.data.geo.lat}
+            longitude={park.data.geo.lng}
+            parkName={park.data.name}
+          />
         )}
       </div>
+      <address class="sr-only">
+        {park.data.name}, {addressLines.join(", ")}
+      </address>
+    </section>
 
-      {park.data.geo && (
-        <ParkMap
-          addressLines={addressLines}
-          directionsUrl={directionsUrl.toString()}
-          latitude={park.data.geo.lat}
-          longitude={park.data.geo.lng}
-          parkName={park.data.name}
-        />
-      )}
-    </div>
-    <address class="sr-only">
-      {park.data.name}, {addressLines.join(", ")}
-    </address>
+    {waterparks.length > 0 && <section aria-labelledby="waterparks-heading" class="content-section">
+      <h2 id="waterparks-heading" class="mb-4 text-xl font-semibold">Water parks</h2>
+      <ul class="space-y-4">
+        {waterparks.map((waterpark) => (
+          <li>
+            <h3 class="text-lg font-semibold">
+              {waterpark.website ? <a href={waterpark.website}>{waterpark.name}</a> : waterpark.name}
+            </h3>
+            {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status)}</p>}
+            {waterpark.description && <p class="mt-1">{waterpark.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>}
+  </div>
+
+  <section id="shows-panel" aria-labelledby="shows-heading" class="content-section">
+    <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows &amp; Entertainment</h2>
+    {showsForPark.length > 0 ? (
+      <ShowList shows={showsForPark} parkSlug={park.data.slug} timezone={park.data.timezone} />
+    ) : (
+      <p class="meta-text">No shows or entertainment recorded yet.</p>
+    )}
   </section>
-
-  {waterparks.length > 0 && <section aria-labelledby="waterparks-heading" class="content-section">
-    <h2 id="waterparks-heading" class="mb-4 text-xl font-semibold">Water parks</h2>
-    <ul class="space-y-4">
-      {waterparks.map((waterpark) => (
-        <li>
-          <h3 class="text-lg font-semibold">
-            {waterpark.website ? <a href={waterpark.website}>{waterpark.name}</a> : waterpark.name}
-          </h3>
-          {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status)}</p>}
-          {waterpark.description && <p class="mt-1">{waterpark.description}</p>}
-        </li>
-      ))}
-    </ul>
-  </section>}
-
-  {showsForPark.length > 0 && <section aria-labelledby="shows-heading" class="content-section">
-    <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows</h2>
-    <ShowList shows={showsForPark} parkSlug={park.data.slug} timezone={park.data.timezone} />
-  </section>}
 
   <section aria-labelledby="history-heading" class="content-section">
     <h2 id="history-heading" class="mb-4 text-xl font-semibold">History</h2>
@@ -317,3 +328,84 @@ const historyItems = [
   </section>
 
 </BaseLayout>
+
+<style>
+  .park-tab {
+    border-bottom: 2px solid transparent;
+    padding: 0.75rem;
+    color: var(--color-slate-300);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .park-tab:hover,
+  .park-tab[aria-selected="true"] {
+    color: var(--color-sky-300);
+    border-bottom-color: var(--color-sky-400);
+  }
+
+  .park-tab:focus-visible {
+    outline: 2px solid var(--color-sky-400);
+    outline-offset: -2px;
+    border-radius: 0.25rem;
+  }
+</style>
+
+<script>
+  const tabList = document.querySelector<HTMLElement>("#park-tabs")!;
+  const tabs = Array.from(tabList.querySelectorAll<HTMLAnchorElement>("a"));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")!)!);
+
+  // Both sections remain available as ordinary anchor destinations without JavaScript.
+  tabList.setAttribute("role", "tablist");
+  tabs.forEach((tab, index) => {
+    tab.setAttribute("role", "tab");
+    panels[index].setAttribute("role", "tabpanel");
+    panels[index].setAttribute("aria-labelledby", tab.id);
+    panels[index].tabIndex = 0;
+  });
+
+  const selectTab = (index: number) => {
+    tabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[tabIndex].hidden = !selected;
+    });
+  };
+
+  const selectHashTab = () => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    const index = panels.findIndex((panel) => target && panel.contains(target));
+    if (index !== -1) selectTab(index);
+  };
+
+  const activateTab = (index: number) => {
+    selectTab(index);
+    window.history.replaceState(null, "", tabs[index].hash);
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", (event) => {
+      event.preventDefault();
+      activateTab(index);
+    });
+    tab.addEventListener("keydown", (event) => {
+      const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
+        : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length
+        : event.key === "Home" ? 0
+        : event.key === "End" ? tabs.length - 1
+        : event.key === " " ? index
+        : undefined;
+      if (next === undefined) return;
+      event.preventDefault();
+      activateTab(next);
+      tabs[next].focus();
+    });
+  });
+
+  selectTab(0);
+  selectHashTab();
+  window.addEventListener("hashchange", selectHashTab);
+</script>
