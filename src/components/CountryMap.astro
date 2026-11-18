@@ -140,6 +140,8 @@ const missingCount = initialParks.length - mappedCount;
         cooperativeGestures: true,
         attributionControl: { compact: true },
       });
+      // Keep the padded overview reachable without letting the map drift away.
+      map.setMaxBounds(map.getBounds());
       map.addControl(new NavigationControl({ showCompass: false }), "top-right");
       map.once("error", () => {
         status.hidden = false;
@@ -219,8 +221,11 @@ const missingCount = initialParks.length - mappedCount;
       }
       updateMarkers();
       new ResizeObserver(() => {
+        // Recalculate the overview for the new aspect ratio before constraining it.
+        map.setMaxBounds(null);
         map.resize();
         map.fitBounds(bounds, { padding: 32, maxZoom: 10, duration: 0 });
+        map.setMaxBounds(map.getBounds());
       }).observe(canvas);
     } catch {
       status.hidden = false;
