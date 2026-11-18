@@ -55,7 +55,7 @@ Requests to fill, enrich, correct, or update authorize routine supported edits. 
 
 Apply when identity is clear, eligible evidence supports the value, the live model represents it, and references resolve. Leave uncertain fields untouched and continue independent work. Report uncertainty instead of asking the user to choose a factual truth. Ask only for material scope/modeling choices, merges/deletions, or schema changes outside existing authorization; prepare the concrete affected subset first.
 
-- Preserve immutable IDs and existing `draft` flags. New complete records use stable IDs/slugs and `draft: false` unless requested otherwise; never publish placeholders to satisfy references.
+- Preserve immutable IDs. Preserve existing `draft` flags except when publishing a park under the [publishability criteria](references/park-research.md#assess-publishability). New parks use the same criteria; other new complete records use stable IDs/slugs and `draft: false` unless requested otherwise. Never publish placeholders to satisfy references.
 - Reuse related entities. Store schema-defined immutable ID relationships on the child/subject; derive reverse links and respect taxonomy `kind` filters.
 - Keep current state at top level and supported transitions in chronological `history`, with only supported date precision. Preserve useful existing information unless evidence supersedes it.
 - Attach sources to supported facts and documented uncertainty. Use the live model's date candidates and source descriptions to preserve competing claims without asserting a single truth. Keep evidence that cannot yet be represented in the research backlog.
@@ -63,6 +63,8 @@ Apply when identity is clear, eligible evidence supports the value, the live mod
 - Ordinary edits use the diff and record-level sources as the review artifact. Present exact before/after values and dependencies for unresolved decisions; full JSON is needed only when it makes a new record or modeling change reviewable.
 
 ## Finish and report
+
+After a full park enrichment, assess [publishability](references/park-research.md#assess-publishability) and apply the publication decision within the request's edit scope before final validation. Include the decision and any publication blockers in the report.
 
 Run `pnpm check` after content or model changes, plus focused tests for changed behavior. Correct mechanical failures within scope; leave uncertain semantics for review. Inspect the diff for identity, scope, reference integrity, evidence, and image provenance. Passing schema checks verifies structure, not factual truth.
 

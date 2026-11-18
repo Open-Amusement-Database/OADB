@@ -52,15 +52,25 @@ For entity enrichment, cover each applicable lane below. Targeted corrections an
 
 Use the evidence outcomes in `SKILL.md` for each in-scope lane. Existing nonempty fields are not automatically confirmed. Missing optional evidence can remain unresolved while independent supported changes are applied.
 
-For a new published park, treat country and administrative hierarchy as a publication gate; unrelated corrections to existing records do not require completing geography. Set `address.countryCode` to the sourced ISO 3166-1 alpha-2 code and require the applicable first-level boundary in `administrativeHierarchy`. Resolve placeholders such as `ZZ` and unknown hierarchies before publishing a new park. When the jurisdiction has no applicable first-level division, record `notApplicable` instead of inventing one.
-
 When OpenStreetMap supplies a hierarchy, store it in `administrativeHierarchy` and remove the legacy `administrativeRegionLevel1` field. A fixed English label prevents one boundary from being split into groups such as `Vlaanderen`, `Flanders`, and `Flemish Region`. Keep the OSM feature URL in `sources`, identify OpenStreetMap contributors, and state that the hierarchy is ODbL data. Reuse this evidence for an in-scope destination at the same verified location. Report out-of-scope inconsistencies rather than silently expanding the assignment.
-
-Before publishing the first park in a country, verify the country's first-level OSM boundary semantics and ensure `firstLevelAdminLevelByCountry` in `src/lib/entity-display.ts` maps that country to the correct `admin_level`. Add a focused grouping test with the mapping.
 
 The public `nominatim.openstreetmap.org` service is suitable only for interactive lookups and small, bounded one-off audits. Before using it, read its current usage policy. Use one machine and one sequential worker, send the repository's identifying User-Agent, make no more than one request per second, cache every response, and do not repeat cached queries. Do not use the public endpoint for a recurring job, a large systematic sweep, a grid query, or a complete-area extraction; use a self-hosted Nominatim instance, an OSM extract, or another provider whose reuse and access terms have been approved. Record the chosen service and compliance decision in the audit report.
 
 When ownership or operation is in scope, research it even when the brand makes the relationship seem obvious. Prefer the immediate legal entities, add an ultimate parent when supported, and create only complete related organization records. A name mentioned only in limitations does not complete the lane.
+
+## Assess publishability
+
+A park is **publishable** when the researched record is trustworthy and useful as a public park page. This is an editorial judgment using the existing `draft` flag, not a new content field. After a full park enrichment, check all of these criteria against the final records and evidence:
+
+- **Identity and status:** the park is unambiguously identified, its name and current status are supported, and its identity is distinct from a resort, another park, or a predecessor. Planned and former parks can qualify when represented accurately.
+- **Geography:** sourced coordinates and a real `address.countryCode` are present, with the applicable first-level boundary in `administrativeHierarchy`. Resolve placeholders such as `ZZ` and unknown hierarchies. When the jurisdiction has no applicable first-level division, document `notApplicable`. Before publishing the first park in a country, verify its OSM boundary semantics and ensure `firstLevelAdminLevelByCountry` in `src/lib/entity-display.ts` uses the correct `admin_level`; add a focused grouping test if the mapping changes.
+- **Research coverage:** every applicable lane in “Complete each park” has an evidence outcome, including a Commons search; none remains `notInvestigated`. Reconcile attraction and amenity inventories only when included in the assignment. A park-only enrichment does not require an exhaustive estate inventory.
+- **Evidence and integrity:** factual claims have eligible supporting sources, references resolve to the intended entities, and included images have verified provenance. Resolve gaps or contradictions that would materially misidentify or misrepresent the park. Optional facts may remain absent or explicitly uncertain after the prescribed search: unavailable attendance, area, exact historical dates, legal ownership details, or a suitable Commons image need not block publication. Explain why each remaining limitation is nonblocking; schema validity or an empty backlog alone is insufficient.
+- **Validation:** the final diff has been reviewed and `pnpm check` passes with the proposed publication change.
+
+For a full park enrichment that authorizes content edits, set `draft: false` when these criteria pass, including for an existing draft, without a separate confirmation. Keep a new or existing draft at `draft: true` if a criterion fails, and retain concrete publication blockers in the research backlog. If validation fails after changing the flag, resolve it before leaving a previously draft park published. Preserve an explicit user instruction to keep the park in draft. Research-only runs report readiness without changing content; targeted corrections and partial audits preserve existing publication state. An already published park with gaps remains published unless unpublishing was requested; report the gaps.
+
+Report the publication decision, a brief rationale, and remaining blockers or nonblocking limitations. Keep the assessment in the final report or existing audit artifact, and only unresolved actionable follow-ups in the backlog.
 
 ## Complete the branch
 

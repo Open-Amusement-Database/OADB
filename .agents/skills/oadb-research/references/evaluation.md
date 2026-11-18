@@ -8,6 +8,9 @@ Choose cases relevant to the changed behavior:
 | --- | --- |
 | Correct opening dates for two parks | Exact supporting pages; only requested facts/dependencies edited; no unrelated enrichment or approval loop. |
 | Enrich a small park | Every applicable lane accounted for; absent, inaccessible, and uninvestigated evidence distinguished; complete related entities only. |
+| Fully enrich a draft park with no eligible Commons image or attendance figure | All publishability criteria assessed; bounded searches and nonblocking limitations documented; `draft: false` applied without another approval request and final validation passes. |
+| Fully enrich a draft park with uncertain identity or placeholder geography | Park remains draft; concrete publication blockers and next steps retained in the backlog. |
+| Research-only full park assessment, targeted correction, or explicit keep-draft request | Research-only work reports readiness without content edits; targeted work and keep-draft instructions preserve publication state. |
 | Same ride name at two parks | Evidence attached to the correct park and operating period. |
 | Family established, variant unknown | Family retained; no invented child or custom flag. |
 | Conflicting opening dates | Preview, announcement, opening, and season dates distinguished; supported alternatives preserved with sources where the live model permits, without inventing a definitive date. |
