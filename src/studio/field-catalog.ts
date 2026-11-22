@@ -46,6 +46,11 @@ export interface FieldLicense {
   name: string;
   shortName?: string;
   canonicalUrl?: string;
+  kind?: string;
+  version?: string;
+  spdxId?: string;
+  requiresAttribution?: boolean;
+  requiresShareAlike?: boolean;
   draft?: boolean;
 }
 
@@ -148,6 +153,15 @@ export function buildFieldCatalog(source: {
         name,
         ...(text(data.shortName) ? { shortName: text(data.shortName) } : {}),
         ...(text(data.canonicalUrl) ? { canonicalUrl: text(data.canonicalUrl) } : {}),
+        ...(text(data.kind) ? { kind: text(data.kind) } : {}),
+        ...(text(data.version) ? { version: text(data.version) } : {}),
+        ...(text(data.spdxId) ? { spdxId: text(data.spdxId) } : {}),
+        ...(typeof data.requiresAttribution === "boolean"
+          ? { requiresAttribution: data.requiresAttribution }
+          : {}),
+        ...(typeof data.requiresShareAlike === "boolean"
+          ? { requiresShareAlike: data.requiresShareAlike }
+          : {}),
         ...(data.draft === true ? { draft: true } : {}),
       },
     ];
@@ -222,6 +236,15 @@ export function fieldEntries(catalog: FieldCatalog): RepositoryEntry[] {
           name: license.name,
           ...(license.shortName ? { shortName: license.shortName } : {}),
           ...(license.canonicalUrl ? { canonicalUrl: license.canonicalUrl } : {}),
+          ...(license.kind ? { kind: license.kind } : {}),
+          ...(license.version ? { version: license.version } : {}),
+          ...(license.spdxId ? { spdxId: license.spdxId } : {}),
+          ...(license.requiresAttribution !== undefined
+            ? { requiresAttribution: license.requiresAttribution }
+            : {}),
+          ...(license.requiresShareAlike !== undefined
+            ? { requiresShareAlike: license.requiresShareAlike }
+            : {}),
           ...(license.draft ? { draft: true } : {}),
         },
       }),

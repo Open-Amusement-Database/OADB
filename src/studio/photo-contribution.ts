@@ -4,6 +4,7 @@ import { githubRecognitionHeaders } from "./backends/github";
 import { collections, entryTitle } from "./core/collections";
 import { setEditorDirty } from "./core/dirty-state";
 import type { RepositoryEntry } from "./core/repository";
+import { photoPermissionChoices } from "./photo-licenses";
 import { preparePhoto, recognitionImage } from "./photo-files";
 import {
   nearbyParks,
@@ -154,33 +155,65 @@ export function openPhotoContribution(
   };
   contributor.onchange = updateCredit;
   updateCredit();
-  const license = element("select");
-  license.required = true;
-  license.append(new Option("Choose a license…", ""));
-  for (const entry of licenses)
-    license.append(
-      new Option(String(entry.data.shortName ?? entry.data.name), String(entry.data.id)),
-    );
-  const licenseLabel = element("label", "License for these photos");
-  const licenseLink = element("a", "Read the selected license");
+  const { featured, others } = photoPermissionChoices(licenses);
+  const licenseGroup = `photo-license-${crypto.randomUUID()}`;
+  const licenseChoice = element("fieldset", undefined, "photo-licenses");
+  const licenseOptions = element("div", undefined, "photo-license-options");
+  const otherLicenses = element("div", undefined, "photo-license-options");
+  otherLicenses.hidden = featured.length > 0;
+  const licenseLink = element("a", "Read this license");
   licenseLink.target = "_blank";
   licenseLink.rel = "noopener noreferrer";
   licenseLink.hidden = true;
-  license.onchange = () => {
-    const entry = licenses.find((entry) => entry.data.id === license.value);
+  const selectedLicense = () =>
+    licenseChoice.querySelector<HTMLInputElement>('input[type="radio"]:checked')?.value ?? "";
+  const updateLicenseLink = () => {
+    const entry = licenses.find((entry) => entry.data.id === selectedLicense());
     const url = entry?.data.canonicalUrl;
-    licenseLink.hidden = typeof url !== "string" || !/^https?:\/\//.test(url);
-    if (!licenseLink.hidden) licenseLink.href = String(url);
+    const name = entry?.data.shortName ?? entry?.data.name;
+    licenseLink.hidden = !entry || typeof url !== "string" || !/^https?:\/\//.test(String(url));
+    if (!licenseLink.hidden && typeof name === "string") {
+      licenseLink.href = String(url);
+      licenseLink.textContent = `Read ${name}`;
+    }
   };
-  licenseLabel.append(license, licenseLink);
+  const licenseOption = (entry: RepositoryEntry, text: string, required = false) => {
+    const input = element("input");
+    input.type = "radio";
+    input.name = licenseGroup;
+    input.value = String(entry.data.id);
+    input.required = required;
+    input.onchange = updateLicenseLink;
+    const label = element("label", undefined, "photo-license-option");
+    label.append(input, element("span", text));
+    return label;
+  };
+  featured.forEach(({ entry, summary }, index) =>
+    licenseOptions.append(licenseOption(entry, summary, index === 0)),
+  );
+  otherLicenses.append(element("p", "Specific licenses", "field-help"));
+  for (const entry of others)
+    otherLicenses.append(
+      licenseOption(entry, String(entry.data.shortName ?? entry.data.name), featured.length === 0),
+    );
+  const showAllLicenses = button("Show all license options", () => {
+    otherLicenses.hidden = false;
+    showAllLicenses.hidden = true;
+  });
+  showAllLicenses.hidden = !others.length || !featured.length;
+  licenseChoice.append(
+    element("legend", "What can people do with these photos?"),
+    element("p", "Your name is shown with every photo.", "field-help"),
+    licenseOptions,
+    showAllLicenses,
+    otherLicenses,
+    licenseLink,
+  );
   const rights = element("input");
   rights.type = "checkbox";
   rights.required = true;
   const rightsLabel = element("label", undefined, "photo-rights");
-  rightsLabel.append(
-    rights,
-    document.createTextNode("I can contribute these photos under the selected license."),
-  );
+  rightsLabel.append(rights, document.createTextNode("I can share these photos this way."));
   const save = element("button", "Save photos");
   save.type = "submit";
   const footer = element("footer", undefined, "photo-footer");
@@ -201,7 +234,7 @@ export function openPhotoContribution(
     contributorLabel,
     profileLink,
     creditLabel,
-    licenseLabel,
+    licenseChoice,
     rightsLabel,
   );
   footer.append(status, save);
@@ -453,7 +486,7 @@ export function openPhotoContribution(
         state,
         photos,
         contributors.get(contributor.value) ?? credit.value,
-        license.value,
+        selectedLicense(),
       );
       await state.backend.commit(changes);
       committed = true;

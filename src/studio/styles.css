@@ -198,7 +198,7 @@ button:disabled {
   gap: 0.4rem;
   font-weight: 600;
 }
-.photo-contribution input:not([type="checkbox"]),
+.photo-contribution input:not([type="checkbox"]):not([type="radio"]),
 .photo-contribution select {
   width: 100%;
   min-width: 0;
@@ -209,10 +209,34 @@ button:disabled {
   color: #17211b;
   font-size: 1rem;
 }
+.photo-licenses {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.photo-licenses legend {
+  font-weight: 600;
+  padding: 0;
+}
+.photo-license-options {
+  display: grid;
+  gap: 0.65rem;
+}
+.photo-contribution .photo-license-option,
 .photo-contribution .photo-rights {
   display: flex;
   align-items: start;
+  gap: 0.65rem;
   font-weight: 400;
+}
+.photo-license-option input {
+  margin-top: 0.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
 }
 .photo-rights input {
   margin-top: 0.2rem;

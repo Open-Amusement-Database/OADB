@@ -52,6 +52,10 @@ const source = {
         name: "CC BY 4.0",
         shortName: "CC BY 4.0",
         canonicalUrl: "https://creativecommons.org/licenses/by/4.0/",
+        kind: "license",
+        version: "4.0",
+        requiresAttribution: true,
+        requiresShareAlike: false,
         draft: false,
       },
     },
@@ -71,9 +75,13 @@ describe("field catalog", () => {
       path: "src/content/attractions/ride-file.json",
       data: { draft: true, status: "operating", parkId: "park" },
     });
-    expect(entries.find((entry) => entry.data.id === "cc-by-4-0")?.data.shortName).toBe(
-      "CC BY 4.0",
-    );
+    expect(entries.find((entry) => entry.data.id === "cc-by-4-0")?.data).toMatchObject({
+      shortName: "CC BY 4.0",
+      kind: "license",
+      version: "4.0",
+      requiresAttribution: true,
+      requiresShareAlike: false,
+    });
     expect(entries.some((entry) => entry.data.id === "district-cafe")).toBe(false);
   });
 
