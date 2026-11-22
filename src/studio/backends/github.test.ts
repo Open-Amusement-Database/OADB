@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ContentConflictError } from "../core/backend";
-import { GitHubBackend } from "./github";
+import { FieldGitHubBackend, GitHubBackend } from "./github";
 
 describe("GitHubBackend", () => {
   beforeEach(() => {
@@ -137,6 +137,63 @@ describe("GitHubBackend", () => {
       revision: "a",
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("reads one content file without the tree or the content query", async () => {
+    const backend = new GitHubBackend("owner", "repo");
+    Object.assign(backend, { token: "token" });
+    const fetchMock = vi.fn(async (url: string) => {
+      if (String(url).endsWith("/missing.json?ref=main"))
+        return new Response("missing", { status: 404 });
+      return Response.json({
+        type: "file",
+        sha: "blob-9",
+        size: 2,
+        content: btoa("{}"),
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(backend.readPath("src/content/parks/missing.json")).resolves.toBeUndefined();
+    await expect(backend.readPath("src/content/parks/a.json")).resolves.toMatchObject({
+      revision: "blob-9",
+    });
+    expect(fetchMock.mock.calls.map((call) => String(call[0]))).toEqual([
+      "https://api.github.com/repos/owner/repo/contents/src/content/parks/missing.json?ref=main",
+      "https://api.github.com/repos/owner/repo/contents/src/content/parks/a.json?ref=main",
+    ]);
+  });
+
+  it("can commit the prepared files without reloading the repository", async () => {
+    const backend = new FieldGitHubBackend("owner", "repo");
+    Object.assign(backend, {
+      token: "token",
+      head: "head-1",
+      files: new Map([
+        [
+          "src/content/parks/a.json",
+          { path: "src/content/parks/a.json", revision: "blob-1", size: 2 },
+        ],
+      ]),
+    });
+    const fetchMock = vi.fn(async () =>
+      Response.json({ data: { createCommitOnBranch: { commit: { oid: "head-2" } } } }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await backend.commit({
+      message: "Update park",
+      baseRevision: "head-1",
+      changes: [
+        {
+          action: "write",
+          path: "src/content/parks/a.json",
+          data: new TextEncoder().encode("{}"),
+          expectedRevision: "blob-1",
+        },
+      ],
+    });
+    expect(result.revision).toBe("head-2");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe("https://api.github.com/graphql");
   });
 
   it("rejects stale heads before writing", async () => {

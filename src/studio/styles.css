@@ -322,6 +322,28 @@ button:disabled {
   margin: 15vh auto;
   padding: 2rem;
 }
+.field-welcome {
+  margin: max(1.5rem, env(safe-area-inset-top)) auto 2rem;
+  padding: 1.25rem;
+}
+.field-welcome h1 {
+  font-size: clamp(2.4rem, 12vw, 4rem);
+}
+.field-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+.field-actions button {
+  width: 100%;
+  min-height: 3rem;
+  font-size: 1rem;
+}
+.field-note {
+  color: #3d4a42;
+}
+.welcome a {
+  color: #166534;
+}
 .eyebrow {
   margin: 0;
   color: #28724a;

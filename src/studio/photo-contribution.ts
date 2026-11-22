@@ -90,6 +90,7 @@ export function openPhotoContribution(
   onSaved: () => Promise<void>,
   onClose: () => void = () => {},
   defaultContributor?: Contributor,
+  options?: { beforeSave?: (photos: PhotoContribution[]) => Promise<void> },
 ) {
   const dialog = element("dialog", undefined, "photo-contribution");
   dialog.setAttribute("aria-labelledby", "photo-heading");
@@ -447,6 +448,7 @@ export function openPhotoContribution(
     setBusy(true);
     status.textContent = "Saving photos and their assignments…";
     try {
+      await options?.beforeSave?.(photos);
       const changes = await photoChangeSet(
         state,
         photos,

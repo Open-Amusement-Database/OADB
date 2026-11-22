@@ -73,6 +73,14 @@ function encodeBase64(data: Uint8Array) {
   return btoa(binary);
 }
 
+function decodeBase64(content: string) {
+  return Uint8Array.from(atob(content.replace(/\s/g, "")), (character) => character.charCodeAt(0));
+}
+
+export function githubSessionPresent() {
+  return Boolean(sessionStorage.getItem(TOKEN_KEY));
+}
+
 export class GitHubBackend implements ContentBackend {
   readonly name = "GitHub";
   private token = "";
@@ -123,9 +131,14 @@ export class GitHubBackend implements ContentBackend {
     return result.data;
   }
 
-  async connect(): Promise<BackendSnapshot> {
+  async authenticate() {
+    if (this.token) return;
     this.token = sessionStorage.getItem(TOKEN_KEY) ?? (await authorizeWithNetlify());
     sessionStorage.setItem(TOKEN_KEY, this.token);
+  }
+
+  async connect(): Promise<BackendSnapshot> {
+    await this.authenticate();
     const reference = (await this.request(
       `${REST}/repos/${this.owner}/${this.repository}/git/ref/heads/${encodeURIComponent(this.branch)}`,
     )) as { object: { sha: string } };
@@ -181,6 +194,56 @@ export class GitHubBackend implements ContentBackend {
     }
   }
 
+  /** Current branch head, without listing or downloading the tree. */
+  async refreshHead() {
+    await this.authenticate();
+    const reference = (await this.request(
+      `${REST}/repos/${this.owner}/${this.repository}/git/ref/heads/${encodeURIComponent(this.branch)}`,
+    )) as { object: { sha: string } };
+    this.head = reference.object.sha;
+    return this.head;
+  }
+
+  /** One file from the branch. Missing files return undefined. Does not use the content GraphQL query. */
+  async readPath(path: string): Promise<{ data: Uint8Array; revision: string } | undefined> {
+    await this.authenticate();
+    path = normalizeContentPath(path);
+    const encoded = path.split("/").map(encodeURIComponent).join("/");
+    const response = await fetch(
+      `${REST}/repos/${this.owner}/${this.repository}/contents/${encoded}?ref=${encodeURIComponent(this.branch)}`,
+      {
+        headers: {
+          accept: "application/vnd.github+json",
+          authorization: `Bearer ${this.token}`,
+          "x-github-api-version": "2022-11-28",
+        },
+      },
+    );
+    if (response.status === 404) return undefined;
+    if (!response.ok)
+      throw new Error(`GitHub request failed (${response.status}): ${await response.text()}`);
+    const body = (await response.json()) as {
+      sha?: string;
+      size?: number;
+      content?: string;
+      type?: string;
+    };
+    if (Array.isArray(body) || body.type === "dir" || typeof body.sha !== "string")
+      throw new Error(`${path} is not a file.`);
+    const data =
+      typeof body.content === "string" ? decodeBase64(body.content) : await this.readBlob(body.sha);
+    this.files.set(path, { path, revision: body.sha, size: body.size ?? data.byteLength });
+    this.blobs.set(path, data);
+    return { data, revision: body.sha };
+  }
+
+  private async readBlob(sha: string) {
+    const blob = (await this.request(
+      `${REST}/repos/${this.owner}/${this.repository}/git/blobs/${sha}`,
+    )) as { content: string };
+    return decodeBase64(blob.content);
+  }
+
   async read(path: string) {
     path = normalizeContentPath(path);
     const file = this.files.get(path);
@@ -195,17 +258,12 @@ export class GitHubBackend implements ContentBackend {
       const blob = (await this.request(
         `${REST}/repos/${this.owner}/${this.repository}/git/blobs/${file.revision}`,
       )) as { content: string };
-      this.blobs.set(
-        path,
-        Uint8Array.from(atob(blob.content.replace(/\s/g, "")), (character) =>
-          character.charCodeAt(0),
-        ),
-      );
+      this.blobs.set(path, decodeBase64(blob.content));
     }
     return { data: this.blobs.get(path)!, revision: file.revision };
   }
 
-  async commit(input: ChangeSet): Promise<CommitResult> {
+  async commit(input: ChangeSet, options?: { reload?: boolean }): Promise<CommitResult> {
     const changeSet = validateChangeSet(input);
     if (changeSet.baseRevision !== this.head) throw new ContentConflictError();
     for (const change of changeSet.changes) {
@@ -218,7 +276,7 @@ export class GitHubBackend implements ContentBackend {
         throw new ContentConflictError(`${change.path} changed since it was loaded.`);
     }
     const query = `mutation($input:CreateCommitOnBranchInput!){createCommitOnBranch(input:$input){commit{oid committedDate}}}`;
-    await this.graphql(query, {
+    const committed = await this.graphql(query, {
       input: {
         branch: {
           repositoryNameWithOwner: `${this.owner}/${this.repository}`,
@@ -236,11 +294,25 @@ export class GitHubBackend implements ContentBackend {
         },
       },
     });
+    if (options?.reload === false) {
+      const oid = committed.createCommitOnBranch?.commit?.oid;
+      if (typeof oid !== "string" || !oid)
+        throw new Error("GitHub did not return the saved commit.");
+      this.head = oid;
+      return { revision: oid, files: [...this.files.values()] };
+    }
     return this.connect();
   }
 
   async disconnect() {
     sessionStorage.removeItem(TOKEN_KEY);
     this.token = "";
+  }
+}
+
+/** Saves to GitHub without listing the tree or downloading every content file. */
+export class FieldGitHubBackend extends GitHubBackend {
+  override async commit(input: ChangeSet): Promise<CommitResult> {
+    return super.commit(input, { reload: false });
   }
 }

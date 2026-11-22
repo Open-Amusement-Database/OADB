@@ -71,10 +71,20 @@ function mapValues(data: Record<string, unknown>) {
   return values;
 }
 
-export function mountParkLocations(root: HTMLElement, state: StudioState, onClose: () => void) {
+export function mountParkLocations(
+  root: HTMLElement,
+  state: StudioState,
+  onClose: () => void,
+  options?: {
+    beforeSave?: (entry: RepositoryEntry) => Promise<void>;
+    closeLabel?: string;
+    conflictMessage?: string;
+  },
+) {
+  const closeLabel = options?.closeLabel ?? "Back to admin";
   root.innerHTML = `
     <section class="park-locations">
-      <header class="park-locations-header"><h1>Add missing locations</h1><button class="secondary" id="locations-close">Back to admin</button></header>
+      <header class="park-locations-header"><h1>Add missing locations</h1><button class="secondary" id="locations-close">${closeLabel}</button></header>
       <div class="park-locations-park"><label for="locations-park">Park</label><select id="locations-park"><option value="">Choose a park</option></select></div>
       <p id="locations-progress" role="status">Choose a park to start locating its attractions.</p>
       <h2 id="locations-attraction"></h2>
@@ -196,12 +206,14 @@ export function mountParkLocations(root: HTMLElement, state: StudioState, onClos
     save.textContent = "Saving…";
     error.textContent = "";
     try {
+      await options?.beforeSave?.(current);
       await saveAttractionLocations(state, current, draft);
       next();
     } catch (cause) {
       error.textContent =
         cause instanceof Error && cause.name === "ContentConflictError"
-          ? "The repository changed. Your locations have not been saved. Keep these coordinates and reconnect before trying again."
+          ? (options?.conflictMessage ??
+            "The repository changed. Your locations have not been saved. Keep these coordinates and reconnect before trying again.")
           : cause instanceof Error
             ? cause.message
             : "Could not save locations. Please try again.";
