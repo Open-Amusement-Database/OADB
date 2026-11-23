@@ -75,14 +75,48 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/1011446599",
       "description": "OpenStreetMap node coordinates for Big Thunder Mountain. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Big Thunder Mountain — Wikipédia (FR)",
+      "url": "https://fr.wikipedia.org/wiki/Big_Thunder_Mountain",
+      "description": "Parc Disneyland section: opened 12 April 1992 with the park; Vekoma custom mine train; minimum height 1.02 m."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "1992-04-12",
+      "description": "Opened on the park's opening day in Frontierland.",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Big Thunder Mountain — Wikipédia (FR)",
+          "url": "https://fr.wikipedia.org/wiki/Big_Thunder_Mountain",
+          "description": "Paris opening date."
+        }
+      ]
+    },
+    {
+      "date": "2016-12-17",
+      "description": "Reopened after an extended refurbishment with new effects.",
+      "title": "Reopened after refurbishment",
+      "sources": [
+        {
+          "name": "Big Thunder Mountain — Wikipédia (FR)",
+          "url": "https://fr.wikipedia.org/wiki/Big_Thunder_Mountain",
+          "description": "Reopening after November 2015 closure."
+        }
+      ]
+    }
+  ],
   "enclosingParkRegionId": "dlp-frontierland",
   "attractionType": "ride",
   "manufacturerIds": ["vekoma"],
   "rideModel": {
-    "rideModelId": "vekoma-mine-train"
+    "rideModelId": "vekoma-mine-train",
+    "customConfiguration": true
+  },
+  "heightRestrictionCm": {
+    "min": 102
   },
   "imageIds": [
     "34431d33-31b6-5113-a036-acce14826cd0"
