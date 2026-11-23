@@ -15,9 +15,35 @@
       "name": "Parc Astérix — October 2026 visitor map",
       "url": "https://www.parcasterix.fr/sites/default/files/2026-10/pa26-plan-pslp-accueil.pdf",
       "description": "Peur sur le Parc 2026 map, inspected 2026-11-18. Permanent attractions 1–41 and four Halloween experiences; confirms inventory and rider-height table. Seasonal overlays are not permanent ride replacements."
+    },
+    {
+      "name": "Wikipedia — Parc Astérix (French)",
+      "url": "https://fr.wikipedia.org/wiki/Parc_Ast%C3%A9rix",
+      "description": "Park area inventory listing manufacturers and opening years. Checked 2026-11-23."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "1989",
+      "title": "Opened as Les Chaises Volantes",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Rethemed as L'Envol d'Ibis",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "L'Envol d'Ibis"
+        }
+      ]
+    }
+  ],
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Chair-swing carousel over an Egyptian water garden, formerly Les Chaises Volantes.",
@@ -26,5 +52,8 @@
     "minUnaccompanied": 120,
     "min": 120
   },
-  "rideModel": "unknown"
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "zierer"
+  ]
 }
