@@ -3,24 +3,67 @@
   "slug": "dennlys-park",
   "wikidataId": "Q3023222",
   "name": "Dennlys Park",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "11 rue du Moulin de la Tour",
+    "postalCode": "62560",
     "locality": "Dennebrœucq",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "full": "11 rue du Moulin de la Tour, 62560 Dennebrœucq, France"
   },
-  "administrativeRegionLevel1": {
-    "name": "Hauts-de-France",
-    "wikidataId": "Q18677767"
+  "geo": {
+    "lat": 50.5705556,
+    "lng": 2.1541667
   },
   "draft": true,
+  "website": "https://www.dennlys-parc.com/",
   "socials": {
     "facebook": "https://www.facebook.com/198796153596386"
   },
   "sources": [
     {
-      "name": "Dennlys Park — additional official social links",
-      "url": "http://www.dennlys-parc.com",
-      "description": "Official website links or structured page metadata identify the facebook accounts recorded in socials.  Checked 2026-11-18."
+      "name": "Dennlys Parc — Accès",
+      "url": "https://www.dennlys-parc.com/pages/acces.php",
+      "description": "Official access page with current street address and visitor contact information. Checked 2026-11-23."
+    },
+    {
+      "name": "Dennlys Parc — Conditions générales de vente",
+      "url": "https://www.dennlys-parc.fr/pages/cgv.php",
+      "description": "Official terms name the operating company SAS Le Moulin de la Tour at the same Dennebrœucq address."
+    },
+    {
+      "name": "French Wikipedia — Dennlys Parc",
+      "url": "https://fr.wikipedia.org/wiki/Dennlys_Parc",
+      "description": "Corroborates 1983 opening as Le Moulin de la Tour and 1998 rename to Dennlys Parc."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3023222",
+      "description": "CC0 coordinates for the park."
+    }
+  ],
+  "history": [
+    {
+      "date": "1983",
+      "title": "Opened to the public",
+      "description": "Gérard Crunelle acquired the Moulin de la Tour site and opened it as a leisure park.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Renamed Dennlys Parc",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Le Moulin de la Tour",
+          "newValue": "Dennlys Park"
+        }
+      ]
     }
   ]
 }
