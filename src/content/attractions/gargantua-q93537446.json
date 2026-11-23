@@ -4,7 +4,33 @@
   "wikidataId": "Q93537446",
   "parkId": "q667541",
   "name": "Gargantua",
-  "status": "operating",
-  "description": "dark ride in Mirapolis",
-  "draft": false
+  "status": "removed",
+  "attractionType": "exhibit",
+  "description": "Giant Gargantua statue and landmark station for the Mirapolis Express panoramic train.",
+  "draft": false,
+  "sources": [
+    {
+      "name": "Wikidata — Gargantua (Mirapolis)",
+      "url": "https://www.wikidata.org/wiki/Q93537446",
+      "description": "Structured identity for the Mirapolis landmark."
+    },
+    {
+      "name": "Wikidata — Mirapolis",
+      "url": "https://fr.wikipedia.org/wiki/Mirapolis",
+      "description": "French Wikipedia describes the second Mirapolis Express station at the foot of the Gargantua statue; checked 2026-11-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [{ "path": "status", "newValue": "operating" }]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when Mirapolis closed and was demolished.",
+      "changes": [{ "path": "status", "newValue": "removed" }]
+    }
+  ]
 }
