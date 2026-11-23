@@ -5,7 +5,7 @@
   "parkId": "q3341433",
   "name": "Alpina Blitz",
   "status": "operating",
-  "description": "Roller coaster in Dolancourt, France",
+  "description": "Mack Rides coaster in Village Suisse with a 33 m drop, 83 km/h top speed and 4.3 G. Minimum height 130 cm.",
   "draft": false,
   "location": {
     "lat": 48.2617608,
@@ -13,9 +13,29 @@
   },
   "sources": [
     {
+      "name": "Nigloland — Alpina Blitz",
+      "url": "https://www.nigloland.fr/attractions/alpina-blitz/",
+      "description": "Mack Rides grand huit; 83 km/h; 4.3 G; Village Suisse. Official attraction page checked 2026-11-23 from cached Nigloland download."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/relation/7901100",
       "description": "Center of the mapped relation for Alpina Blitz. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "trajectory": {
+    "metrics": {
+      "dropM": 33,
+      "maxSpeedKmh": 83,
+      "maxGForce": 4.3
+    }
+  }
 }

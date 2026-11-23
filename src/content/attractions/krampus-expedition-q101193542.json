@@ -5,7 +5,19 @@
   "parkId": "q3341433",
   "name": "Krampus Expedition",
   "status": "operating",
-  "description": "water coaster located at Nigloland",
+  "description": "Mack Rides water coaster in Village Suisse with an 80 km/h run and up to 4 G. Minimum height 110 cm; riders may get wet.",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "heightRestrictionCm": {
+    "min": 110
+  },
+  "trajectory": {
+    "metrics": {
+      "maxSpeedKmh": 80,
+      "maxGForce": 4
+    }
+  },
   "draft": false,
   "location": {
     "lat": 48.2615285,
@@ -13,9 +25,16 @@
   },
   "sources": [
     {
+      "name": "Nigloland — Krampus Expedition",
+      "url": "https://www.nigloland.fr/attractions/krampus-expedition/",
+      "description": "Water coaster; official Nigloland listing. Official attraction page checked 2026-11-23 from cached Nigloland download."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/6025426742",
       "description": "OpenStreetMap node coordinates for Krampus Expédition. Matched by name and park location. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor"
 }

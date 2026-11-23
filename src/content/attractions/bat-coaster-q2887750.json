@@ -4,6 +4,61 @@
   "wikidataId": "Q2887750",
   "parkId": "q3341433",
   "name": "Bat Coaster",
-  "status": "operating",
-  "draft": false
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Pinfari XP56 inverted coaster in Nigloland's Rock'n Roll area from 2002 until 2006, when Alpina Blitz later occupied the site.",
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 140
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 350,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 20,
+      "maxSpeedKmh": 61.2,
+      "maxGForce": 4,
+      "inversionsCount": 2
+    }
+  },
+  "draft": false,
+  "sources": [
+    {
+      "name": "French Wikipedia — Bat Coaster",
+      "url": "https://fr.wikipedia.org/wiki/Bat_Coaster",
+      "description": "Documents Pinfari XP56 inverted coaster at Nigloland (2002–2006), Rock'n Roll zone, 350 m, 20 m, 61.2 km/h, two inversions, 120 cm minimum."
+    }
+  ],
+  "history": [
+    {
+      "date": "2002-03-30",
+      "title": "Opened to the public",
+      "description": "Opened at Nigloland in the Rock'n Roll area.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Removed",
+      "description": "Removed from the park; the site was later used by Alpina Blitz (2014).",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
 }
