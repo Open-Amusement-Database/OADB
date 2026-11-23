@@ -5,11 +5,32 @@
   "parkId": "q377592",
   "name": "Toutatis",
   "status": "operating",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "lsmLaunch"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 51,
+      "maxSpeedKmh": 110
+    }
+  },
   "sources": [
     {
       "name": "Parc Astérix — Toutatis",
       "url": "https://www.parcasterix.fr/attractions/sensations-fortes/toutatis",
-      "description": "Official attraction page: public identity, experience, themed location and current rider-height information. Checked 2026-11-18."
+      "description": "Official attraction page with 51 m height, 110 km/h speed, and airtime statistics. Checked 2026-11-18."
+    },
+    {
+      "name": "Wikipedia — Parc Astérix (French)",
+      "url": "https://fr.wikipedia.org/wiki/Parc_Ast%C3%A9rix",
+      "description": "Intamin multi-launch coaster in Festival Toutatis, opened 2023. Checked 2026-11-23."
     },
     {
       "name": "Parc Astérix — October 2026 visitor map",
@@ -17,7 +38,18 @@
       "description": "Peur sur le Parc 2026 map, inspected 2026-11-18. Permanent attractions 1–41 and four Halloween experiences; confirms inventory and rider-height table. Seasonal overlays are not permanent ride replacements."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2023",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Multi-launch steel roller coaster in the Festival Toutatis area, themed as a ritual of courage dedicated to the Gaulish god.",
