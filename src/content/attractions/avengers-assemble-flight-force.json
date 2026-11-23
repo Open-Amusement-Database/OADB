@@ -10,8 +10,16 @@
       "track"
     ],
     "metrics": {
-      "inversionsCount": 3
-    }
+      "inversionsCount": 3,
+      "heightM": 24.4,
+      "maxSpeedKmh": 91.7
+    },
+    "propulsion": [
+      "lsmLaunch",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 996
   },
   "sources": [
     {
@@ -47,19 +55,44 @@
     {
       "name": "Disneyland Paris — Avengers Campus",
       "url": "https://news.disneylandparis.com/en/avengers-campus/",
-      "description": "Official campus overview checked November 15, 2026; describes the live acts and states Flight Force has three inversions and a 120 cm minimum height. Does not independently establish each act’s current performance schedule."
+      "description": "Official overview checked 2026-11-23: three inversions, 120 cm minimum height, Iron Man Audio-Animatronic, Captain Marvel mission and July 20 opening (2022 from the official timeline). Advertises 0–60 mph (about 96.6 km/h) in under three seconds. Retained as an official promotional claim; the main speed field uses the 91.7 km/h reported by RCDB and DiscoverTheMagic. The press page provides no measurement method to resolve the difference."
     },
     {
       "name": "Disneyland Paris News — History",
       "url": "https://news.disneylandparis.com/en/history/",
-      "description": "Official resort timeline recording the 16 March 2002 opening-day coaster as Rock ’n’ Roller Coaster avec Aerosmith and the 2022 Marvel Avengers Campus milestone."
+      "description": "Official timeline checked 2026-11-23: Walt Disney Studios Park opened on 2002-03-16 and Marvel Avengers Campus opened on 2022-07-20. The coaster’s original name and opening date are independently supported by DiscoverTheMagic."
+    },
+    {
+      "name": "Coastersandmore — Rock ’n’ Roller Coaster in den Walt Disney Studios Paris",
+      "url": "http://www.coastersandmore.de/rides/rrcpar/rrcmain.shtml",
+      "description": "Contemporary reporting with Imagineer Stefan Hellwig; checked 2026-11-23. Identifies Vekoma track and LSM launch, an approximately 50 m launch section, 24-seat trains, separate loading/unloading, and five original trains with at most four operating. Historical equipment details are not a current fleet inventory."
+    },
+    {
+      "name": "DiscoverTheMagic — Behind the Magic: Rock ’n’ Roller Coaster",
+      "url": "https://www.discoverthemagic.nl/nieuws/behind-the-magic-rock-n-roller-coaster-disneyland-paris",
+      "description": "Historical article checked 2026-11-23: Vekoma, adapted LSM Coaster, 24.4 m height, 1,037.2 m length, 91.7 km/h, 70 seconds and 1,838 riders/hour; also documents 2010 lighting and 2016 launch/control upgrades. Height is adopted; ED92’s 24 m is compatible with rounding. Speed and duration agree with RCDB, although independent provenance is unproven. The 1,037.2 m length is not preferred over RCDB’s installation-specific 996 m; possible confusion with the 1,037 m model designation remains a hypothesis. Historical throughput is preserved here; the main field uses the Flight Force-era 1,800/hour claim. The refurbishment paragraph calls the motor induction-based, unlike its LSM model label and the contemporary engineering report."
+    },
+    {
+      "name": "ED92 — Avengers Assemble: Flight Force technical data",
+      "url": "https://www.ed92.org/en/avengers-assemble-flight-force-technical-data/",
+      "description": "2022 overview checked 2026-11-23: steel construction, LSM launch, 24 riders in 12 rows and claimed 1,800 riders/hour. Also reports 24 m height, 1,125 m track, 96 km/h in 2.8 seconds and 5 g. Prefer RCDB’s 996 m track figure because it explicitly distinguishes installation length from model designation; ED92 provides no measurement provenance for 1,125 m. Prefer 91.7 km/h and 70 seconds from RCDB/DiscoverTheMagic; ED92’s “1,22 minutes” is ambiguous and is not converted to 82 seconds. These choices are editorial judgments, not proof that ED92’s alternatives are wrong. The 2.8-second launch and 5 g remain attributed claims. Dates the former theme’s last operating day to 2019-09-01."
+    },
+    {
+      "name": "Disneyland Paris — Avengers Assemble: Flight Force",
+      "url": "https://www.disneylandparis.com/en-usd/attractions/disney-adventure-world/avengers-assemble-flight-force",
+      "description": "Official attraction page checked 2026-11-23; public identity and Marvel mission."
+    },
+    {
+      "name": "Roller Coaster DataBase — Avengers Assemble: Flight Force",
+      "url": "https://rcdb.com/1444.htm",
+      "description": "Checked 2026-11-23. Preferred reported values: track length 3,267.7 ft (996 m rounded), speed 57 mph (91.7 km/h rounded), height 80 ft (24.4 m rounded) and duration 1:10 (70 seconds). RCDB separates track length from its “1,037m (Disney)” model designation, making 996 m the preferred installation figure over the alternatives. Speed and duration agree with historical DiscoverTheMagic reporting; shared provenance cannot be excluded. Duration is carried forward as the reported coaster ride time, not a measured current end-to-end experience. No underlying engineering measurements are published here; values are selected with moderate confidence, not treated as certified specifications."
     }
   ],
   "history": [
     {
       "date": "2002-03-16",
       "title": "Opened to the public",
-      "description": "Opened with Walt Disney Studios Park as Rock ’n’ Roller Coaster avec Aerosmith.",
+      "description": "Opened with Walt Disney Studios Park as Rock ’n’ Roller Coaster avec Aerosmith. The original installation had five 24-seat trains, with up to four in service and one available for maintenance. Loading and unloading used separate areas, and each train had its own synchronized music and lighting programme.",
       "changes": [
         {
           "path": "status",
@@ -69,17 +102,82 @@
           "path": "name",
           "newValue": "Rock ’n’ Roller Coaster avec Aerosmith"
         }
+      ],
+      "sources": [
+        {
+          "name": "Coastersandmore — Rock ’n’ Roller Coaster in den Walt Disney Studios Paris",
+          "url": "http://www.coastersandmore.de/rides/rrcpar/rrcmain.shtml"
+        },
+        {
+          "name": "DiscoverTheMagic — Behind the Magic: Rock ’n’ Roller Coaster",
+          "url": "https://www.discoverthemagic.nl/nieuws/behind-the-magic-rock-n-roller-coaster-disneyland-paris"
+        }
       ]
     },
     {
-      "date": "2022-07",
-      "description": "Rethemed coaster and renamed with the opening of Marvel Avengers Campus.",
-      "title": "Renamed",
+      "date": "2010-07",
+      "title": "Lighting upgraded",
+      "description": "Halogen lighting was replaced with LEDs during the Rock ’n’ Roller Coaster era.",
+      "sources": [
+        {
+          "name": "DiscoverTheMagic — Behind the Magic: Rock ’n’ Roller Coaster",
+          "url": "https://www.discoverthemagic.nl/nieuws/behind-the-magic-rock-n-roller-coaster-disneyland-paris"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Launch and controls refurbished",
+      "description": "A four-month refurbishment included work on the launch motor and modernization of operator consoles.",
+      "sources": [
+        {
+          "name": "DiscoverTheMagic — Behind the Magic: Rock ’n’ Roller Coaster",
+          "url": "https://www.discoverthemagic.nl/nieuws/behind-the-magic-rock-n-roller-coaster-disneyland-paris"
+        }
+      ]
+    },
+    {
+      "date": "2019-09-02",
+      "title": "Closed for Marvel transformation",
+      "description": "Rock ’n’ Roller Coaster’s final operating day was 1 September 2019; conversion work began the following day.",
+      "sources": [
+        {
+          "name": "ED92 — Avengers Assemble: Flight Force technical data",
+          "url": "https://www.ed92.org/en/avengers-assemble-flight-force-technical-data/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "underConstruction"
+        }
+      ]
+    },
+    {
+      "date": "2022-07-20",
+      "description": "Reopened as Avengers Assemble: Flight Force with Marvel Avengers Campus, introducing the Iron Man and Captain Marvel mission and Iron Man Audio-Animatronic.",
+      "title": "Reopened with Marvel theme",
       "changes": [
         {
           "path": "name",
           "oldValue": "Rock ’n’ Roller Coaster avec Aerosmith",
           "newValue": "Avengers Assemble: Flight Force"
+        },
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Disneyland Paris — Avengers Campus",
+          "url": "https://news.disneylandparis.com/en/avengers-campus/"
+        },
+        {
+          "name": "Disneyland Paris News — History",
+          "url": "https://news.disneylandparis.com/en/history/"
         }
       ]
     }
@@ -88,5 +186,20 @@
   "attractionType": "ride",
   "heightRestrictionCm": {
     "min": 120
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "rideModel": {
+    "rideModelId": "vekoma-lsm-coaster"
+  },
+  "environment": "indoor",
+  "description": "Indoor steel launched roller coaster in Marvel Avengers Campus, built by Vekoma. Riders join Iron Man and Captain Marvel on a space mission, with an Iron Man Audio-Animatronic in the preshow. The LSM launch leads into three inversions: a two-inversion rollover and a corkscrew.",
+  "capacity": {
+    "seatsPerVehicle": 24,
+    "ridersPerHour": 1800,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Vehicle means one 24-seat train (12 rows of two). The 70-second figure is reported coaster ride duration, not dispatch interval or total guest experience. Capacity is a claimed 1,800 riders/hour, not measured throughput; historical reporting gives 1,838/hour. Current fleet size is unverified.",
+    "cycleTimeSeconds": 70
   }
 }
