@@ -5,7 +5,7 @@
   "parkId": "q258524",
   "name": "Mahuka",
   "status": "operating",
-  "description": "steel roller coaster at Walibi Rhône-Alpes",
+  "description": "Mahuka, la nouveauté 2024 de l'univers Exotic Island, adrénaline garantie. Un manège à sensations fortes unique au parc Walibi Rhône-Alpes.",
   "draft": false,
   "location": {
     "lat": 45.6220094,
@@ -16,7 +16,33 @@
       "name": "Walibi Rhône-Alpes — official page",
       "url": "https://www.walibi.fr/fr/decouvrir-le-parc/attractions/sensations/mahuka",
       "description": "Official attraction page checked 2026-11-23."
+    },
+    {
+      "name": "Wikipedia — Walibi Rhône-Alpes (French)",
+      "url": "https://fr.wikipedia.org/wiki/Walibi_Rh%C3%B4ne-Alpes",
+      "description": "Park attraction inventory with manufacturers and opening years. Checked 2026-11-23."
     }
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-hot-racer"
+  },
+  "history": [
+    {
+      "date": "2024",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  }
 }
