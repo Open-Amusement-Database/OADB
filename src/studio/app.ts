@@ -64,15 +64,21 @@ function contributePhotos() {
   void Promise.all([import("./photo-contribution"), import("./contributors")])
     .then(async ([{ openPhotoContribution }, { currentContributor }]) => {
       const current = await currentContributor(currentState);
+      let openLocationsNext = false;
       openPhotoContribution(
         currentState,
         refresh,
         () => {
           photoContributionOpen = false;
-          navigate("/admin");
+          navigate(openLocationsNext ? "/admin/locations" : "/admin");
           applyRoute();
         },
         current?.profile,
+        {
+          onLocations: () => {
+            openLocationsNext = true;
+          },
+        },
       );
     })
     .catch((error) => {

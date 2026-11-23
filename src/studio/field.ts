@@ -131,7 +131,10 @@ async function openPhotos() {
     async () => {},
     () => {},
     profile,
-    { beforeSave: (photos) => prepareFieldPhotos(state!, photos) },
+    {
+      beforeSave: (photos) => prepareFieldPhotos(state!, photos),
+      onLocations: openLocations,
+    },
   );
 }
 

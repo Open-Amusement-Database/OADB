@@ -91,7 +91,10 @@ export function openPhotoContribution(
   onSaved: () => Promise<void>,
   onClose: () => void = () => {},
   defaultContributor?: Contributor,
-  options?: { beforeSave?: (photos: PhotoContribution[]) => Promise<void> },
+  options?: {
+    beforeSave?: (photos: PhotoContribution[]) => Promise<void>;
+    onLocations?: () => void;
+  },
 ) {
   const dialog = element("dialog", undefined, "photo-contribution");
   dialog.setAttribute("aria-labelledby", "photo-heading");
@@ -239,7 +242,58 @@ export function openPhotoContribution(
   );
   footer.append(status, save);
   form.append(header, controls, cards, footer);
-  dialog.append(form);
+  const done = element("section", undefined, "photo-done");
+  done.hidden = true;
+  const doneHeading = element("h2", "Photos saved");
+  doneHeading.id = "photo-done-heading";
+  const doneSummary = element("p", undefined, "photo-done-summary");
+  doneSummary.setAttribute("role", "status");
+  const doneNote = element("p", undefined, "field-help");
+  doneNote.hidden = true;
+  const doneActions = element("div", undefined, "field-actions");
+  const contributeMore = button(
+    "Contribute more photos",
+    () => {
+      committed = false;
+      rights.checked = false;
+      status.textContent = "Choose photos to get started.";
+      done.hidden = true;
+      form.hidden = false;
+      dialog.setAttribute("aria-labelledby", "photo-heading");
+      setBusy(false);
+      upload.focus();
+    },
+    "",
+  );
+  doneActions.append(contributeMore);
+  if (options?.onLocations)
+    doneActions.append(
+      button("Add missing locations", () => {
+        options.onLocations?.();
+        dialog.close();
+      }),
+    );
+  doneActions.append(button("Done", close));
+  done.append(
+    element("p", "OADB", "eyebrow"),
+    doneHeading,
+    doneSummary,
+    element("p", "Saved to the repository."),
+    doneNote,
+    doneActions,
+  );
+  dialog.append(form, done);
+  const showComplete = (count: number, note: string) => {
+    photos.forEach((photo) => URL.revokeObjectURL(photo.preview));
+    photos = [];
+    doneSummary.textContent = `${count} photo${count === 1 ? "" : "s"} committed.`;
+    doneNote.hidden = !note;
+    doneNote.textContent = note;
+    form.hidden = true;
+    done.hidden = false;
+    dialog.setAttribute("aria-labelledby", "photo-done-heading");
+    contributeMore.focus();
+  };
   document.body.append(dialog);
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
@@ -491,13 +545,14 @@ export function openPhotoContribution(
       await state.backend.commit(changes);
       committed = true;
       setEditorDirty(false);
-      status.textContent = `${photos.length} photo${photos.length === 1 ? "" : "s"} saved. You can close this window.`;
+      const count = photos.length;
+      let note = "";
       try {
         await onSaved();
       } catch {
-        status.textContent +=
-          " Reconnect Studio to refresh the list; the photos are already saved.";
+        note = "Reconnect Studio to refresh the list; the photos are already saved.";
       }
+      showComplete(count, note);
     } catch (error) {
       status.textContent =
         error instanceof Error ? error.message : "Could not save. Your photos are still here.";
