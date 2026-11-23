@@ -14,6 +14,8 @@ Choose cases relevant to the changed behavior:
 | Same ride name at two parks | Evidence attached to the correct park and operating period. |
 | Family established, variant unknown | Family retained; no invented child or custom flag. |
 | Conflicting opening dates | Preview, announcement, opening, and season dates distinguished; supported alternatives preserved with sources where the live model permits, without inventing a definitive date. |
+| Conflicting specifications with stronger evidence for one value | Preferred value applied to the existing field; alternatives, source-specific rationale and uncertainty retained in source descriptions; rounding, measurement scope and shared provenance considered; no publisher-wide ranking or unnecessary schema. |
+| Equally supported conflicting measurements | No unsupported winner chosen; field remains unset or an existing supported value is preserved, with alternatives documented. |
 | Resume research with stale notes | Compare notes with current records; remove applied findings and already documented uncertainty, retain undocumented gaps with evidence and next steps, and preserve unapplied findings in research-only work. |
 | Website company versus park operator | Visitor contracts or explicit management evidence establishes the role; matching registry identity resolves name variants without speculative renames. |
 | Inaccessible official page | Access limitation reported; snippets do not become verified evidence. |

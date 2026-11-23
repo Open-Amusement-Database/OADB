@@ -46,19 +46,28 @@ Check relevant primary sources, alternate/local names, and a targeted independen
 - `notApplicable`: the fact does not apply; explain why.
 - `notFound`: relevant search paths were checked without adequate evidence; list them.
 - `blocked`: access or a dependency prevented verification; identify what is needed.
-- `conflicting`: credible evidence disagrees; retain candidates and the unresolved distinction.
+- `conflicting`: credible evidence disagrees; retain alternatives and distinguish a preferred reported value from a settled fact.
 - `notInvestigated`: in-scope work remains; the assignment is incomplete. Out-of-scope fields need no rows.
+
+## Resolve conflicting claims
+
+A disagreement alone does not require leaving the main field empty. Resolve each fact separately:
+
+1. Check whether candidates describe the same entity, operating period, units, and quantity. Distinguish rounding, historical changes, model specifications versus installation measurements, and ride duration versus dispatch interval before treating differences as contradictions.
+2. Weigh direct knowledge, measurement method, installation specificity, relevant date, and independent corroboration. Prefer evidence suited to the fact over a fixed publisher ranking: official promotional wording may be less useful for an exact measurement than documented technical reporting. Extra decimal places and repeated claims do not establish accuracy or independence.
+3. When one candidate has a defensible evidential advantage, store it as the preferred reported value in the existing main field. In source descriptions, identify the field, competing values and sources, why the selected value is preferred, and remaining uncertainty. Label inferred explanations as hypotheses.
+4. If no candidate deserves preference, leave the field unset or preserve an existing supported value while documenting the unresolved alternatives. Use existing date candidates where applicable. Prefer source descriptions over a new conflict schema unless a concrete consumer needs structured comparisons.
 
 ## Apply the supported subset
 
 Requests to fill, enrich, correct, or update authorize routine supported edits. Research, assessment, or proposal requests without application stay read-only. Solo and delegated work use this same policy within assigned ownership. Carry forward explicit authorization; do not request it again.
 
-Apply when identity is clear, eligible evidence supports the value, the live model represents it, and references resolve. Leave uncertain fields untouched and continue independent work. Report uncertainty instead of asking the user to choose a factual truth. Ask only for material scope/modeling choices, merges/deletions, or schema changes outside existing authorization; prepare the concrete affected subset first.
+Apply when identity is clear, eligible evidence supports the value, the live model represents it, and references resolve. Apply the conflict-resolution rules above and continue independent work when a field remains unresolved. Report uncertainty instead of asking the user to choose a factual truth. Ask only for material scope/modeling choices, merges/deletions, or schema changes outside existing authorization; prepare the concrete affected subset first.
 
 - Preserve immutable IDs. Preserve existing `draft` flags except when publishing a park under the [publishability criteria](references/park-research.md#assess-publishability). New parks use the same criteria; other new complete records use stable IDs/slugs and `draft: false` unless requested otherwise. Never publish placeholders to satisfy references.
 - Reuse related entities. Store schema-defined immutable ID relationships on the child/subject; derive reverse links and respect taxonomy `kind` filters.
 - Keep current state at top level and supported transitions in chronological `history`, with only supported date precision. Preserve useful existing information unless evidence supersedes it.
-- Attach sources to supported facts and documented uncertainty. Use the live model's date candidates and source descriptions to preserve competing claims without asserting a single truth. Keep evidence that cannot yet be represented in the research backlog.
+- Attach sources to supported facts and documented uncertainty. Keep evidence that cannot yet be represented in the research backlog.
 - Re-read affected records before editing. Reconcile concurrent changes rather than replaying stale whole-file replacements.
 - Ordinary edits use the diff and record-level sources as the review artifact. Present exact before/after values and dependencies for unresolved decisions; full JSON is needed only when it makes a new record or modeling change reviewable.
 
