@@ -7,18 +7,43 @@
   "status": "operating",
   "attractionType": "ride",
   "environment": "outdoor",
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-wave-swinger"
+  },
+  "heightRestrictionCm": {
+    "min": 105,
+    "minUnaccompanied": 125
+  },
   "sources": [
     {
       "name": "Parc du Petit Prince — Attractions",
       "url": "https://www.parcdupetitprince.com/attractions",
       "description": "Official attractions grid lists Les Chaises Volantes with visitor height information; no per-ride URL. Checked 2026-11-23."
+    },
+    {
+      "name": "Parc du Petit Prince — height chart PDF",
+      "url": "https://www.parcdupetitprince.com/content/medias/R2/M5WB/original.pdf",
+      "description": "Official chart lists Les Chaises Volantes at 105 cm accompanied / 125 cm unaccompanied; checked 2026-11-23."
+    },
+    {
+      "name": "ZIERER — Wellenflieger",
+      "url": "https://www.zierer.com/produkte/wellenflieger",
+      "description": "Manufacturer product page for the Wave Swinger family installed at amusement parks; checked 2026-11-23."
+    },
+    {
+      "name": "ZIERER — Product Catalogue 2022",
+      "url": "https://www.zierer.com/fileadmin/user_upload/www.zierer.com/Downloads/ZIERER_Product_Catalogue_2022.pdf",
+      "description": "Catalogue Wave Swinger 40 variant specifies 11.9 m operating height and 40 riders per cycle, matching published Petit Prince specs; checked 2026-11-23."
     }
   ],
   "history": [
     {
       "date": "2014-07-01",
       "title": "Opened with the park",
-      "description": "Opening-day wave-swinger reported in secondary trade sources; manufacturer not yet linked pending a Zierer primary citation.",
+      "description": "Opened with the 1 July 2014 park inauguration.",
       "changes": [
         {
           "path": "status",
