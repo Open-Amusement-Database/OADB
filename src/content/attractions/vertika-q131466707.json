@@ -5,7 +5,11 @@
   "parkId": "q3212567",
   "name": "Vertika",
   "status": "operating",
-  "description": "roller coaster at La Récré des 3 Curés, France",
+  "description": "Euro-Fighter Gerstlauer de 31 m avec looping traversé par une vrille : montée, chute et pointe à 83 km/h sur 440 m de rails pour huit passagers.",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 130,
+    "max": 195
+  },
   "draft": false,
   "location": {
     "lat": 48.4704513,
@@ -13,11 +17,24 @@
   },
   "sources": [
     {
+      "name": "La Récré des 3 Curés — Vertika",
+      "url": "https://www.larecredes3cures.com/parc-et-attractions/attractions-et-jeux/le-vertika/",
+      "description": "Official attraction page; checked 2026-11-23."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/992581949",
       "description": "Center of the mapped way for Vertika. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "French Wikipedia — La Récré des 3 Curés",
+      "url": "https://fr.wikipedia.org/wiki/La_R%C3%A9cr%C3%A9_des_3_Cur%C3%A9s",
+      "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
     }
   ],
   "attractionType": "ride",
-  "environment": "outdoor"
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ]
 }
