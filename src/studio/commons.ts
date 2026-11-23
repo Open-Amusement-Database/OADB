@@ -1,5 +1,7 @@
 const commonsHost = "commons.wikimedia.org";
 const commonsApi = `https://${commonsHost}/w/api.php`;
+const commonsUserAgent =
+  "OADB/0.1 (https://github.com/frederikcreemers/oadb; Wikimedia Commons image import)";
 const supportedMimeTypes: Record<string, string> = {
   "image/avif": ".avif",
   "image/gif": ".gif",
@@ -8,6 +10,74 @@ const supportedMimeTypes: Record<string, string> = {
   "image/webp": ".webp",
 };
 const maximumImageSize = 15 * 1024 * 1024;
+/** Minimum gap between Commons API/upload requests in this process. */
+const defaultMinIntervalMs = 1_000;
+const defaultMaxRetries = 5;
+const retryableStatuses = new Set([429, 503]);
+
+export interface CommonsFetchOptions {
+  /** Floor between Commons requests (default 1000). Set 0 in tests. */
+  minIntervalMs?: number;
+  /** Attempts after the first try for 429/503 (default 5). */
+  maxRetries?: number;
+  sleep?: (ms: number) => Promise<void>;
+}
+
+let nextCommonsRequestAt = 0;
+let commonsRequestChain: Promise<void> = Promise.resolve();
+
+function defaultSleep(ms: number) {
+  return new Promise<void>((resolve) => setTimeout(resolve, ms));
+}
+
+function retryAfterMs(response: Response, attempt: number) {
+  const header = response.headers.get("retry-after");
+  if (header) {
+    const asSeconds = Number(header);
+    if (Number.isFinite(asSeconds) && asSeconds >= 0) return asSeconds * 1_000;
+    const asDate = Date.parse(header);
+    if (Number.isFinite(asDate)) return Math.max(0, asDate - Date.now());
+  }
+  const exponential = Math.min(60_000, 1_000 * 2 ** attempt);
+  return exponential + Math.floor(Math.random() * 250);
+}
+
+async function fetchCommons(
+  input: string | URL | Request,
+  init: RequestInit | undefined,
+  fetcher: typeof fetch,
+  options: CommonsFetchOptions = {},
+) {
+  const minIntervalMs = options.minIntervalMs ?? defaultMinIntervalMs;
+  const maxRetries = options.maxRetries ?? defaultMaxRetries;
+  const sleep = options.sleep ?? defaultSleep;
+  const headers = new Headers(init?.headers);
+  if (!headers.has("User-Agent")) headers.set("User-Agent", commonsUserAgent);
+  if (!headers.has("Api-User-Agent")) headers.set("Api-User-Agent", commonsUserAgent);
+
+  const run = async () => {
+    let lastResponse: Response | undefined;
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      const waitMs = Math.max(0, nextCommonsRequestAt - Date.now());
+      if (waitMs > 0) await sleep(waitMs);
+      const response = await fetcher(input, { ...init, headers });
+      nextCommonsRequestAt = Date.now() + minIntervalMs;
+      lastResponse = response;
+      if (!retryableStatuses.has(response.status)) return response;
+      if (attempt === maxRetries) return response;
+      await sleep(retryAfterMs(response, attempt));
+    }
+    return lastResponse!;
+  };
+
+  // Serialize Commons traffic so parallel Studio/script imports stay polite.
+  const scheduled = commonsRequestChain.then(run, run);
+  commonsRequestChain = scheduled.then(
+    () => undefined,
+    () => undefined,
+  );
+  return scheduled;
+}
 const commonsLicenseIds = new Map([
   ["/licenses/by-sa/2.0", "cc-by-sa-2-0"],
   ["/licenses/by-sa/3.0", "cc-by-sa-3-0"],
@@ -162,6 +232,7 @@ async function sha1(data: Uint8Array) {
 export async function importCommonsImage(
   input: string,
   fetcher: typeof fetch = fetch,
+  options: CommonsFetchOptions = {},
 ): Promise<CommonsImageImport> {
   const title = commonsFileTitle(input.trim());
   const endpoint = new URL(commonsApi);
@@ -176,9 +247,7 @@ export async function importCommonsImage(
     iiextmetadatafilter:
       "Artist|Credit|ImageDescription|LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired|Copyrighted|Restrictions",
   }).toString();
-  const response = await fetcher(endpoint, {
-    headers: { "Api-User-Agent": "OADB Studio/0.1 (https://github.com/frederik/oadb)" },
-  });
+  const response = await fetchCommons(endpoint, undefined, fetcher, options);
   if (!response.ok)
     throw new CommonsImportError(`Wikimedia Commons returned HTTP ${response.status}.`);
   const payload = (await response.json()) as CommonsApiResponse;
@@ -209,7 +278,7 @@ export async function importCommonsImage(
   if (!info.url || !info.descriptionurl || !info.sha1 || !info.width || !info.height)
     throw new CommonsImportError("The Commons file metadata is incomplete.");
 
-  const download = await fetcher(info.url);
+  const download = await fetchCommons(info.url, undefined, fetcher, options);
   if (!download.ok)
     throw new CommonsImportError(`The image download returned HTTP ${download.status}.`);
   const bytes = new Uint8Array(await download.arrayBuffer());

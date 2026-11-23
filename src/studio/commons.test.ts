@@ -53,6 +53,8 @@ function mockFetch(overrides: Record<string, unknown> = {}) {
   ) as unknown as typeof fetch;
 }
 
+const fastOptions = { minIntervalMs: 0, sleep: async () => undefined };
+
 describe("Wikimedia Commons imports", () => {
   it("accepts and normalizes Commons file URLs", () => {
     expect(
@@ -87,6 +89,7 @@ describe("Wikimedia Commons imports", () => {
     const imported = await importCommonsImage(
       "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
       fetcher,
+      fastOptions,
     );
 
     expect(imported.file.name).toBe("walibi-belgium-entree.jpg");
@@ -107,6 +110,44 @@ describe("Wikimedia Commons imports", () => {
     expect(imported.licenseUrl).toBe("https://creativecommons.org/licenses/by-sa/3.0");
     expect(imported.description).toBe("The Walibi Belgium entrance");
     expect(fetcher).toHaveBeenCalledTimes(2);
+    const firstCall = vi.mocked(fetcher).mock.calls[0];
+    const firstHeaders = new Headers((firstCall?.[1] as RequestInit | undefined)?.headers);
+    expect(firstHeaders.get("User-Agent")).toMatch(/^OADB\//);
+    expect(firstHeaders.get("Api-User-Agent")).toMatch(/^OADB\//);
+  });
+
+  it("retries Commons 429 responses using Retry-After before succeeding", async () => {
+    let apiAttempts = 0;
+    const sleeps: number[] = [];
+    const fetcher = vi.fn(async (input: string | URL | Request) => {
+      if (String(input).startsWith("https://commons.wikimedia.org/w/api.php")) {
+        apiAttempts += 1;
+        if (apiAttempts === 1)
+          return new Response("rate limited", {
+            status: 429,
+            headers: { "retry-after": "2" },
+          });
+        return new Response(JSON.stringify(apiPayload()), {
+          headers: { "content-type": "application/json" },
+        });
+      }
+      return new Response(imageBytes, { headers: { "content-type": "image/jpeg" } });
+    });
+
+    const imported = await importCommonsImage(
+      "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
+      fetcher as unknown as typeof fetch,
+      {
+        minIntervalMs: 0,
+        sleep: async (ms) => {
+          sleeps.push(ms);
+        },
+      },
+    );
+
+    expect(imported.sha1).toBe(imageSha1);
+    expect(apiAttempts).toBe(2);
+    expect(sleeps).toContain(2_000);
   });
 
   it.each([
@@ -123,6 +164,7 @@ describe("Wikimedia Commons imports", () => {
           LicenseUrl: { value: licenseUrl },
         },
       }),
+      fastOptions,
     );
 
     expect(imported.metadata.licenseId).toBe("cc-by-2-0");
@@ -141,6 +183,7 @@ describe("Wikimedia Commons imports", () => {
             LicenseUrl: { value: "https://creativecommons.org/licenses/by-nc/4.0/" },
           },
         }),
+        fastOptions,
       ),
     ).rejects.toThrow("license is not supported");
 
@@ -148,6 +191,7 @@ describe("Wikimedia Commons imports", () => {
       importCommonsImage(
         "https://commons.wikimedia.org/wiki/File:Example.jpg",
         mockFetch({ sha1: "0000000000000000000000000000000000000000" }),
+        fastOptions,
       ),
     ).rejects.toThrow("checksum does not match");
   });
