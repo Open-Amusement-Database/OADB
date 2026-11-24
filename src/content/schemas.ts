@@ -613,6 +613,10 @@ const zEvent = z
       .max(50)
       .refine((ids) => new Set(ids).size === ids.length, "Participating parks must be unique"),
     description: z.string().max(5000).optional(),
+    recurrence: z.enum(["annual", "oneOff"]).optional(),
+    finalEditionYear: z.number().int().min(1).max(9999)
+      .describe("Year the known final edition ends; omit when no final edition is established.")
+      .optional(),
     themes: z
       .array(z.enum(["winter", "christmas", "halloween", "music"]))
       .max(4)

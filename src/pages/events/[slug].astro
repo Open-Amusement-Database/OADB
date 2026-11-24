@@ -7,7 +7,7 @@ import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import SourceList from "../../components/SourceList.astro";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 import { imageAttribution } from "../../lib/image-attribution";
-import { editionParticipants, eventDateRange, newestEventRuns, unassignedParticipants, type EventParticipant } from "../../lib/events";
+import { editionParticipants, eventDateRange, eventEditionSummary, newestEventRuns, unassignedParticipants, type EventParticipant } from "../../lib/events";
 
 export async function getStaticPaths() {
   const [events, parks] = await Promise.all([
@@ -66,6 +66,7 @@ const organizationNames = new Map(organizations.map(({ data }) => [data.id, data
     <ul class="flex flex-wrap gap-x-4 gap-y-2">
       {parks.map(({ data: park }) => <li><a href={`/parks/${park.slug}#events-panel`}>{park.name} events</a></li>)}
     </ul>
+    <p class="meta-text mt-3">{eventEditionSummary(event.data)}</p>
     {event.data.description && <p class="mt-3">{event.data.description}</p>}
     {event.data.website && <p class="mt-3"><a href={event.data.website}>Official event website</a></p>}
   </section>

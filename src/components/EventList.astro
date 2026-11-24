@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { eventDateRange, newestEventRuns } from "../lib/events";
+import { eventDateRange, eventEditionSummary, newestEventRuns } from "../lib/events";
 
 type Props = { events: CollectionEntry<"events">[] };
 const events = Astro.props.events.map(({ data: event }) => ({
@@ -29,7 +29,7 @@ const events = Astro.props.events.map(({ data: event }) => ({
         return (
           <li class="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
             <h3 class="text-lg font-semibold"><a href={`/events/${event.slug}`}>{event.name}</a></h3>
-            <p class="meta-text mt-1">{editions.length} recorded {editions.length === 1 ? "edition" : "editions"}</p>
+            <p class="meta-text mt-1">{eventEditionSummary(event)}</p>
             {latest ? <>
               <p class="meta-text mt-2">Latest recorded edition · {latest.label}</p>
               <p class="mt-1">{eventDateRange(latest)}</p>

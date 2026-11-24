@@ -315,7 +315,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   events: define("events", "Events", "Event", eventsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "parkIds", "themes", "description"],
+    searchFields: ["name", "slug", "id", "parkIds", "themes", "recurrence", "description"],
     relationships: [
       { path: "parkIds.*", collection: "parks", multiple: true },
       { path: "runs.*.sources.*.imageId", collection: "images" },
@@ -325,7 +325,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       sections: ["Identity", "Parks", "Programme", "Runs", "Images", "History"],
       tabs: [
         { name: "Main details" },
-        { name: "Runs", fields: ["runs"] },
+        { name: "Runs", fields: ["recurrence", "finalEditionYear", "runs"] },
         { name: "History", fields: ["history"] },
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
       ],

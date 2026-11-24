@@ -65,6 +65,8 @@ describe("event programmes", () => {
   it("supports multi-park recurring programmes and optional themes and schedules", () => {
     const data = {
       ...event.data,
+      recurrence: "annual",
+      finalEditionYear: 2027,
       themes: ["winter", "christmas"],
       runs: [
         run,
@@ -80,7 +82,11 @@ describe("event programmes", () => {
     };
     expect(eventsSchema.parse(data)).toMatchObject(data);
     expect(eventsSchema.parse(event.data)).not.toHaveProperty("runs");
+    expect(eventsSchema.parse(event.data)).not.toHaveProperty("recurrence");
+    expect(eventsSchema.parse(event.data)).not.toHaveProperty("finalEditionYear");
     for (const invalid of [
+      { recurrence: "weekly" },
+      { finalEditionYear: 2026.5 },
       { parkIds: [] },
       { parkIds: ["park", "park"] },
       { themes: ["winter", "winter"] },
@@ -164,9 +170,12 @@ describe("event programmes", () => {
   });
 
   it("round-trips programmes through Studio with searchable references and theme choices", () => {
-    const data = { ...event.data, themes: ["winter", "christmas"], runs: [run] };
+    const data = { ...event.data, recurrence: "annual", finalEditionYear: 2027, themes: ["winter", "christmas"], runs: [run] };
     const state = { entries: [...parks, event], files: [], revision: "test", backend: {} } as never;
     const fields = schemaFields(collections.events, state, data);
+    expect(fields.find((field) => field.name === "recurrence")).toMatchObject({
+      kind: "select", options: ["annual", "oneOff"],
+    });
     expect(fields.find((field) => field.name === "parkIds")).toMatchObject({
       kind: "select",
       multiple: true,

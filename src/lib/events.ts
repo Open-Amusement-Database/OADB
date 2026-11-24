@@ -1,4 +1,4 @@
-import type { EventRun } from "../content/schemas";
+import type { EventRun, ParkEvent } from "../content/schemas";
 import { formatHistoryDate } from "./history-display";
 
 type RunDates = Pick<EventRun, "startDate" | "endDate">;
@@ -20,6 +20,32 @@ function dateBounds(date: string) {
   if (day) return { first: date, last: date };
   const lastDay = new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
   return { first: `${date}-01`, last: `${date}-${lastDay}` };
+}
+
+export function eventEditionSummary(
+  event: Pick<ParkEvent, "runs" | "recurrence" | "finalEditionYear">,
+  today = new Date().toISOString().slice(0, 10),
+) {
+  const runs = event.runs ?? [];
+  if (!runs.length) return "No editions recorded";
+  if (event.recurrence === "oneOff" && runs.length === 1) {
+    const run = runs[0];
+    return run.status === "confirmed" && (!run.startDate || dateBounds(run.startDate).first <= today)
+      ? "Occurred once" : "One-off event announced";
+  }
+
+  const count = `${runs.length} recorded ${event.recurrence === "annual" ? "annual " : ""}${runs.length === 1 ? "edition" : "editions"}`;
+  if (event.recurrence !== "annual") return count;
+  // Missing historical dates must not turn the earliest dated record into a debut.
+  if (runs.some((run) => !run.startDate)) return event.finalEditionYear
+    ? `${count} · final edition ${event.finalEditionYear}` : count;
+  const firstYear = runs.map((run) => run.startDate!.slice(0, 4)).sort()[0];
+  const latestDate = runs.map((run) => run.endDate ?? run.startDate!).sort().at(-1)!;
+  const cutoff = `${Number(today.slice(0, 4)) - 2}${today.slice(4)}`;
+  const ended = event.finalEditionYear !== undefined || dateBounds(latestDate).last < cutoff;
+  return ended
+    ? `${count} between ${firstYear} and ${event.finalEditionYear ?? latestDate.slice(0, 4)}`
+    : `${count} since ${firstYear}`;
 }
 
 // Require definite overlap at the recorded precision. A single known endpoint
