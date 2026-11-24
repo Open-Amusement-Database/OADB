@@ -3,24 +3,58 @@ import type { CollectionEntry } from "astro:content";
 import { eventDateRange, newestEventRuns } from "../lib/events";
 
 type Props = { events: CollectionEntry<"events">[] };
-const events = [...Astro.props.events].sort((a, b) => a.data.name.localeCompare(b.data.name, "en"));
+const events = Astro.props.events.map(({ data: event }) => ({
+  event, editions: newestEventRuns(event.runs ?? []),
+})).sort((a, b) => {
+  const latestA = a.editions[0];
+  const latestB = b.editions[0];
+  return (latestB?.startDate ?? latestB?.endDate ?? "")
+    .localeCompare(latestA?.startDate ?? latestA?.endDate ?? "") ||
+    a.event.name.localeCompare(b.event.name, "en");
+});
 ---
 
 {events.length ? (
-  <ul class="grid gap-4 sm:grid-cols-2">
-    {events.map(({ data: event }) => {
-      const latest = newestEventRuns(event.runs ?? [])[0];
-      return (
-        <li class="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
-          <h3 class="text-lg font-semibold"><a href={`/events/${event.slug}`}>{event.name}</a></h3>
-          {latest ? <>
-            <p class="meta-text mt-2">Latest recorded edition · {latest.label}</p>
-            <p class="mt-1">{eventDateRange(latest)}</p>
-            <p class="meta-text mt-1">{latest.status === "announced" ? "Announced edition" : "Confirmed edition"}</p>
-          </> : <p class="meta-text mt-2">No edition dates recorded yet.</p>}
-          {event.description && <p class="mt-3 text-sm text-slate-300">{event.description}</p>}
-        </li>
-      );
-    })}
-  </ul>
+  <div data-event-list>
+    <label class="mb-4 flex items-center gap-3 text-sm">
+      Sort events
+      <select class="rounded border border-slate-700 bg-slate-900 px-3 py-2">
+        <option value="recent">Most recent edition</option>
+        <option value="alphabetic">Alphabetic</option>
+      </select>
+    </label>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {events.map(({ event, editions }) => {
+        const latest = editions[0];
+        return (
+          <li class="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
+            <h3 class="text-lg font-semibold"><a href={`/events/${event.slug}`}>{event.name}</a></h3>
+            <p class="meta-text mt-1">{editions.length} recorded {editions.length === 1 ? "edition" : "editions"}</p>
+            {latest ? <>
+              <p class="meta-text mt-2">Latest recorded edition · {latest.label}</p>
+              <p class="mt-1">{eventDateRange(latest)}</p>
+              <p class="meta-text mt-1">{latest.status === "announced" ? "Announced edition" : "Confirmed edition"}</p>
+            </> : <p class="meta-text mt-2">No edition dates recorded yet.</p>}
+            {event.description && <p class="mt-3 text-sm text-slate-300">{event.description}</p>}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 ) : <p class="meta-text">No events recorded yet.</p>}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-event-list]").forEach((root) => {
+    const select = root.querySelector("select")!;
+    const list = root.querySelector("ul")!;
+    const recentOrder = Array.from(list.children);
+    select.addEventListener("change", () => {
+      const ordered = select.value === "alphabetic"
+        ? [...recentOrder].sort((a, b) =>
+          (a.querySelector("h3")?.textContent ?? "").localeCompare(b.querySelector("h3")?.textContent ?? "", "en"),
+        )
+        : recentOrder;
+      list.replaceChildren(...ordered);
+    });
+  });
+</script>

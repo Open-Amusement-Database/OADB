@@ -70,7 +70,7 @@ const organizationNames = new Map(organizations.map(({ data }) => [data.id, data
     {event.data.website && <p class="mt-3"><a href={event.data.website}>Official event website</a></p>}
   </section>
   <section class="content-section" aria-labelledby="editions-heading">
-    <h2 id="editions-heading" class="text-2xl font-semibold">Editions</h2>
+    <h2 id="editions-heading" class="text-2xl font-semibold">Recorded editions ({editions.length})</h2>
     <p class="meta-text mt-2">Latest recorded edition first. Dates cover the event period; activities may run on selected days.</p>
     {editions.length ? <>
       <nav aria-label="Event editions" class="mt-4 flex flex-wrap gap-3">
