@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { eventDateRange, newestEventRuns } from "../lib/events";
+
+type Props = { events: CollectionEntry<"events">[] };
+const events = [...Astro.props.events].sort((a, b) => a.data.name.localeCompare(b.data.name, "en"));
+---
+
+{events.length ? (
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {events.map(({ data: event }) => {
+      const latest = newestEventRuns(event.runs ?? [])[0];
+      return (
+        <li class="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
+          <h3 class="text-lg font-semibold"><a href={`/events/${event.slug}`}>{event.name}</a></h3>
+          {latest ? <>
+            <p class="meta-text mt-2">Latest recorded edition · {latest.label}</p>
+            <p class="mt-1">{eventDateRange(latest)}</p>
+            <p class="meta-text mt-1">{latest.status === "announced" ? "Announced edition" : "Confirmed edition"}</p>
+          </> : <p class="meta-text mt-2">No edition dates recorded yet.</p>}
+          {event.description && <p class="mt-3 text-sm text-slate-300">{event.description}</p>}
+        </li>
+      );
+    })}
+  </ul>
+) : <p class="meta-text">No events recorded yet.</p>}

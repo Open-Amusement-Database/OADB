@@ -47,6 +47,7 @@ for (const { collection, data } of records) {
   if ("slug" in data && typeof data.slug === "string") {
     if (collection === "parks") href = `/parks/${data.slug}`;
     else if (collection === "organizations") href = `/organizations/${data.slug}`;
+    else if (collection === "events") href = `/events/${data.slug}`;
     else if (collection === "rideModels") href = `/ride-models/${data.slug}`;
     else if (collection === "attractions" && park) href = `/parks/${park.slug}/${data.slug}`;
     else if (collection === "shows" && park) href = `/parks/${park.slug}/shows/${data.slug}`;

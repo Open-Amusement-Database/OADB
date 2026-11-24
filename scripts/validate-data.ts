@@ -103,7 +103,8 @@ async function run() {
   );
   const issues = [
     // Registry relationships also validate old/new history values, including nested subjects.
-    // Shared checks also cover event membership, show/run locations and park-region containment.
+    // Shared checks also cover event membership (including dated appearances), show/run locations
+    // and park-region containment.
     ...validateRepository(entries, repositoryPaths),
     ...validateRideModelHierarchy(entries),
     ...validateAttractionRideModels(entries),

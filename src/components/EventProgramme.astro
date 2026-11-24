@@ -1,0 +1,44 @@
+---
+import type { EventParticipant } from "../lib/events";
+import { eventDateRange } from "../lib/events";
+import SourceList from "./SourceList.astro";
+
+type Props = { participants: EventParticipant[]; multipleParks: boolean };
+const { participants, multipleParks } = Astro.props;
+const groups = [
+  { kind: "Show", title: "Shows & entertainment" },
+  { kind: "Attraction", title: "Rides & activities" },
+  { kind: "Area", title: "Areas" },
+].map((group) => ({
+  ...group,
+  items: participants.filter((item) => item.kind === group.kind)
+    .sort((a, b) => a.name.localeCompare(b.name, "en")),
+})).filter((group) => group.items.length);
+---
+
+<div class="mt-5 space-y-6">
+  {groups.map((group) => <div>
+    <h3 class="mb-3 text-lg font-semibold">{group.title}</h3>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {group.items.map((item) => <li class="rounded-lg border border-slate-700 p-4">
+        <h4 class="font-semibold">{item.href ? <a href={item.href}>{item.name}</a> : item.name}</h4>
+        {multipleParks && <p class="meta-text mt-1">{item.parkName}</p>}
+        {item.runs.length ? <ul class="mt-2 space-y-3">
+          {item.runs.map((run) => <li>
+            <p class="text-sm">{run.label}</p>
+            <p class="meta-text">{eventDateRange(run)} · {run.status === "announced" ? "Announced" : "Confirmed"}</p>
+            {run.scheduleNote && <p class="mt-1 text-sm text-slate-300">{run.scheduleNote}</p>}
+            {run.scheduleUrl && <p class="mt-1 text-sm"><a href={run.scheduleUrl}>Official schedule</a></p>}
+            <details class="mt-2 text-sm">
+              <summary class="cursor-pointer">Sources</summary>
+              <div class="mt-2"><SourceList sources={run.sources} /></div>
+            </details>
+          </li>)}
+        </ul> : <>
+          <p class="meta-text mt-2">Associated with this event; edition dates not recorded.</p>
+          {item.description && <p class="mt-2 text-sm text-slate-300">{item.description}</p>}
+        </>}
+      </li>)}
+    </ul>
+  </div>)}
+</div>

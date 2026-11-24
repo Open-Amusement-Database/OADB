@@ -89,6 +89,25 @@ const zSourceRef = z
 
 const zSources = z.array(zSourceRef).max(80).default([]);
 
+const zProgrammeRun = z
+  .object({
+    label: z.string().min(1).max(240),
+    startDate: zHistoricalDate.optional(),
+    endDate: zHistoricalDate.optional(),
+    status: z.enum(["announced", "confirmed"]),
+    scheduleNote: z.string().max(2000).optional(),
+    scheduleUrl: zUrl.optional(),
+    sources: z.array(zSourceRef).min(1).max(20),
+  })
+  .strict();
+
+const zEventAppearance = zProgrammeRun
+  .extend({ eventId: zEntityId })
+  .refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
+    message: "Appearance endDate must be on or after startDate",
+    path: ["endDate"],
+  });
+
 const zAttractionStatus = z.enum([
   "operating",
   "seasonal",
@@ -477,6 +496,7 @@ const zParkRegion = z
     aliases: z.array(z.string().min(1).max(240)).max(30).optional(),
     seasonal: z.boolean().optional(),
     eventIds: zEventIds.optional(),
+    eventAppearances: z.array(zEventAppearance).max(200).optional(),
     enclosingParkRegionId: zEntityId.optional(),
     description: z.string().max(5000).optional(),
     website: zUrl.optional(),
@@ -574,18 +594,6 @@ const zPark = z
 
 const zAttractionEnvironment = z.enum(["indoor", "outdoor", "mixed"]);
 const zAttractionType = z.enum(["ride", "activity", "exhibit", "theater", "movieTheater"]);
-
-const zProgrammeRun = z
-  .object({
-    label: z.string().min(1).max(240),
-    startDate: zHistoricalDate.optional(),
-    endDate: zHistoricalDate.optional(),
-    status: z.enum(["announced", "confirmed"]),
-    scheduleNote: z.string().max(2000).optional(),
-    scheduleUrl: zUrl.optional(),
-    sources: z.array(zSourceRef).min(1).max(20),
-  })
-  .strict();
 
 const zEventRun = zProgrammeRun.refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
   message: "Run endDate must be on or after startDate",
@@ -842,6 +850,7 @@ const zBaseAttraction = z
     entranceLocation: zGeo.optional(),
     exitLocation: zGeo.optional(),
     eventIds: zEventIds.optional(),
+    eventAppearances: z.array(zEventAppearance).max(200).optional(),
     name: z.string().min(1),
     status: zAttractionStatus,
     plannedClosureDate: zHistoricalDate.optional(),
@@ -909,5 +918,6 @@ export type AttractionType = z.infer<typeof zAttractionType>;
 export type Show = z.infer<typeof showsSchema>;
 export type ShowRun = z.infer<typeof zShowRun>;
 export type ParkEvent = z.infer<typeof eventsSchema>;
+export type EventAppearance = z.infer<typeof zEventAppearance>;
 export type EventRun = z.infer<typeof zEventRun>;
 export type TaxonomyEntry = z.infer<typeof taxonomySchema>;

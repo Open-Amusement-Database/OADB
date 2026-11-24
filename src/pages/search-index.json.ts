@@ -9,12 +9,13 @@ import type { SearchEntry } from "../lib/search";
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  const [parks, attractions, shows, organizations, rideModels] = await Promise.all([
+  const [parks, attractions, shows, organizations, rideModels, events] = await Promise.all([
     getPublishedCollection("parks"),
     getPublishedCollection("attractions"),
     getPublishedCollection("shows"),
     getPublishedCollection("organizations"),
     getPublishedCollection("rideModels"),
+    getPublishedCollection("events"),
   ]);
   const parkById = new Map(parks.map(({ data }) => [data.id, data]));
   const organizationById = new Map(organizations.map(({ data }) => [data.id, data]));
@@ -52,6 +53,14 @@ export const GET: APIRoute = async () => {
         "Show",
         `${park.name} · ${getParkLocationLabel(park)}`,
       );
+  }
+  for (const { data } of events) {
+    const participatingParks = data.parkIds.flatMap((id) => {
+      const park = parkById.get(id);
+      return park ? [park.name] : [];
+    });
+    if (participatingParks.length)
+      add(data, `/events/${data.slug}`, "Event", participatingParks.join(" · "));
   }
   for (const { data } of organizations) {
     add(

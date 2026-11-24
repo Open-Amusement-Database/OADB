@@ -219,6 +219,8 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "eventIds.*", collection: "events", multiple: true },
+      { path: "eventAppearances.*.eventId", collection: "events" },
+      { path: "eventAppearances.*.sources.*.imageId", collection: "images" },
       ...commonPlaceRelationships(),
     ],
     presentation: { sections: ["Identity", "Location", "Content", "Images", "History"] },
@@ -241,6 +243,8 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "eventIds.*", collection: "events", multiple: true },
+      { path: "eventAppearances.*.eventId", collection: "events" },
+      { path: "eventAppearances.*.sources.*.imageId", collection: "images" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
       { path: "companiesInvolved.*.orgId", collection: "organizations", multiple: true },
       { path: "rideModel.rideModelId", collection: "rideModels" },
@@ -273,6 +277,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       tabs: [
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity"] },
+        { name: "Events", fields: ["eventIds", "eventAppearances"] },
         {
           name: "Locations",
           fields: ["__locationsMap", "location", "entranceLocation", "exitLocation"],

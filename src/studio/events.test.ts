@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eventsSchema, showsSchema, parkRegionsSchema } from "../content/schemas";
+import { attractionsSchema, eventsSchema, showsSchema, parkRegionsSchema } from "../content/schemas";
 import { collections, type CollectionName } from "./core/collections";
 import { inboundReferences, validateRepository, type RepositoryEntry } from "./core/repository";
 import { normalizeRecord, schemaFields } from "./forms/schema-fields";
@@ -36,6 +36,32 @@ const run = {
 const region = record("parkRegions", { id: "area", slug: "area", name: "Area", parkId: "park" });
 
 describe("event programmes", () => {
+  it("supports optional dated appearances without requiring duplicate event-wide links", () => {
+    for (const collection of ["attractions", "parkRegions"] as const) {
+      const schema = collection === "attractions" ? attractionsSchema : parkRegionsSchema;
+      const data = { id: "participant", slug: "participant", name: "Participant", parkId: "park",
+        ...(collection === "attractions" ? { status: "seasonal" } : {}) };
+      const participant = record(collection, { ...data, eventAppearances: [{ ...run, eventId: "winter" }] });
+      expect(schema.parse(data)).not.toHaveProperty("eventAppearances");
+      expect(validateRepository([...parks, event, participant])).toEqual([]);
+      expect(validateRepository([...parks, participant])).toContainEqual(
+        expect.objectContaining({ field: "eventAppearances.*.eventId", message: "Unknown events ID 'winter'" }),
+      );
+      expect(validateRepository([...parks, { ...event, data: { ...event.data, parkIds: ["other"] } }, participant])).toContainEqual(
+        expect.objectContaining({ field: "eventAppearances.*.eventId", message: "The event must include this entity's park" }),
+      );
+      expect(inboundReferences([participant], "events", "winter")).toHaveLength(1);
+      for (const invalid of [{ eventId: undefined }, { endDate: "2020" }, { sources: [] }])
+        expect(schema.safeParse({ ...data, eventAppearances: [{ ...run, eventId: "winter", ...invalid }] }).success).toBe(false);
+      const withImage = record(collection, { ...data,
+        eventAppearances: [{ ...run, eventId: "winter", sources: [{ name: "Photo", imageId: "photo" }] }] });
+      expect(validateRepository([...parks, event, withImage])).toContainEqual(
+        expect.objectContaining({ field: "eventAppearances.*.sources.*.imageId" }),
+      );
+      expect(schema.parse(normalizeRecord(schema as never, participant.data))).toEqual(schema.parse(participant.data));
+    }
+  });
+
   it("supports multi-park recurring programmes and optional themes and schedules", () => {
     const data = {
       ...event.data,

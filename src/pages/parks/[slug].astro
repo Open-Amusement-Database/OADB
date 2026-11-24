@@ -8,6 +8,7 @@ import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import ParkMap from "../../components/ParkMap.astro";
 import RideCard from "../../components/RideCard.astro";
 import ShowList from "../../components/ShowList.astro";
+import EventList from "../../components/EventList.astro";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
   faBluesky,
@@ -39,13 +40,14 @@ export async function getStaticPaths() {
 
 const { park } = Astro.props;
 
-const [organizations, attractions, images, licenses, shows, destinations] = await Promise.all([
+const [organizations, attractions, images, licenses, shows, destinations, events] = await Promise.all([
   getPublishedCollection("organizations"),
   getPublishedCollection("attractions"),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
   getPublishedCollection("shows"),
   getPublishedCollection("destinations"),
+  getPublishedCollection("events"),
 ]);
 const destination = destinations.find(({ data }) => data.id === park.data.destinationId);
 const waterparks = waterparksForPark(park.data, destination?.data);
@@ -61,6 +63,7 @@ const sharedSiteVenues = destination?.data.kind === "shared-site"
   : [];
 
 const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
+const eventsForPark = events.filter(({ data }) => data.parkIds.includes(park.data.id));
 const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
 const sortedAttractionsForPark = attractionsForPark.sort((left, right) =>
   sortAttractionsByName(left.data, right.data),
@@ -236,9 +239,10 @@ const historyItems = [
     </section>
   )}
 
-  <div id="park-tabs" class="flex gap-2 border-b border-slate-700 pt-6" aria-label="Park sections">
+  <div id="park-tabs" class="flex gap-2 overflow-x-auto border-b border-slate-700 pt-6" aria-label="Park sections">
     <a id="attractions-tab" href="#attractions-panel" aria-controls="attractions-panel" class="park-tab">Attractions</a>
     <a id="shows-tab" href="#shows-panel" aria-controls="shows-panel" class="park-tab">Shows &amp; Entertainment</a>
+    <a id="events-tab" href="#events-panel" aria-controls="events-panel" class="park-tab">Events</a>
   </div>
 
   <div id="attractions-panel">
@@ -310,6 +314,11 @@ const historyItems = [
     )}
   </section>
 
+  <section id="events-panel" aria-labelledby="events-heading" class="content-section">
+    <h2 id="events-heading" class="mb-4 text-xl font-semibold">Events</h2>
+    <EventList events={eventsForPark} />
+  </section>
+
   <section aria-labelledby="history-heading" class="content-section">
     <h2 id="history-heading" class="mb-4 text-xl font-semibold">History</h2>
     <HistoryTimeline
@@ -356,6 +365,7 @@ const historyItems = [
 
 <style>
   .park-tab {
+    flex-shrink: 0;
     border-bottom: 2px solid transparent;
     padding: 0.75rem;
     color: var(--color-slate-300);
@@ -382,7 +392,7 @@ const historyItems = [
   const tabs = Array.from(tabList.querySelectorAll<HTMLAnchorElement>("a"));
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")!)!);
 
-  // Both sections remain available as ordinary anchor destinations without JavaScript.
+  // All sections remain available as ordinary anchor destinations without JavaScript.
   tabList.setAttribute("role", "tablist");
   tabs.forEach((tab, index) => {
     tab.setAttribute("role", "tab");
