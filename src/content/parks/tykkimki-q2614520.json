@@ -3,16 +3,14 @@
   "slug": "tykkimaki",
   "wikidataId": "Q2614520",
   "name": "Tykkimäki",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "Kanuunakuja 2",
+    "postalCode": "45200",
     "locality": "Kouvola",
     "countryCode": "FI"
   },
-  "administrativeRegionLevel1": {
-    "name": "Kymenlaakso",
-    "wikidataId": "Q5698"
-  },
-  "draft": true,
+  "draft": false,
   "destinationId": "tykkimaki-site",
   "sources": [
     {
@@ -24,6 +22,36 @@
       "name": "Tykkimäki — official social accounts",
       "url": "https://www.tykkimaki.fi/",
       "description": "Official website links the facebook, instagram, tiktok, youtube accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "Tykkimäki — anniversary",
+      "url": "https://www.tykkimaki.fi/tykkimaen-huvipuisto-40v/",
+      "description": "Park first opened in May 1986; 2026 new coaster."
+    },
+    {
+      "name": "Tykkimäki — media",
+      "url": "https://www.tykkimaki.fi/info/medialle/",
+      "description": "Park address; separate Actionpark in Kouvola."
+    },
+    {
+      "name": "Tykkimäki — opening hours",
+      "url": "https://www.tykkimaki.fi/info/aukioloajat/",
+      "description": "Seasonal operation."
+    },
+    {
+      "name": "OpenStreetMap contributors — park",
+      "url": "https://www.openstreetmap.org/relation/14723388",
+      "description": "Park relation representative center, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Kymenlaakso",
+      "url": "https://www.openstreetmap.org/relation/2102313",
+      "description": "First-level administrative region, admin level 4, ODbL."
+    },
+    {
+      "name": "Tykkimäki — current attraction directory",
+      "url": "https://www.tykkimaki.fi/huvipuisto/huvipuistolaitteet-ja-turvarajat/",
+      "description": "Operator lists the named attraction and describes height limits."
     }
   ],
   "socials": {
@@ -31,5 +59,64 @@
     "instagram": "https://www.instagram.com/tykkimaki",
     "tiktok": "https://www.tiktok.com/@tykkimaki_official",
     "youtube": "https://www.youtube.com/user/kustijakerttu"
-  }
+  },
+  "geo": {
+    "lat": 60.8830712,
+    "lng": 26.7729731
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Kymenlaakso"
+    }
+  ],
+  "timezone": "Europe/Helsinki",
+  "website": "https://www.tykkimaki.fi/",
+  "primaryImageId": "9747a97b-5d22-40ea-97b1-1da2515946ad",
+  "imageIds": [
+    "9747a97b-5d22-40ea-97b1-1da2515946ad"
+  ],
+  "operation": [
+    {
+      "organizationId": "tykkimaen-vapaa-aikakeskus-oy",
+      "effectiveFrom": "2000",
+      "effectiveTo": "2023",
+      "sources": [
+        {
+          "name": "Kouvola city — 2021 decision",
+          "url": "https://www.kouvola.fi/wp-content/uploads/2021/04/Kaupunginhallitus_19-4-2021_Erikseen-julkaistava-asia-146.pdf",
+          "description": "Company operated park before merger."
+        },
+        {
+          "name": "Huvipuistot.fi — history",
+          "url": "https://huvipuistot.fi/kohde/tykkimaki/",
+          "description": "Merger in 2023."
+        }
+      ]
+    },
+    {
+      "organizationId": "kymen-seudun-osuuskauppa",
+      "sources": [
+        {
+          "name": "KSO — invoices",
+          "url": "https://kymenseudunosuuskauppa.fi/tietoa-meista/laskutusosoitteet",
+          "description": "Identifies current park business as a cooperative unit."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1986-05",
+      "title": "Park opened"
+    },
+    {
+      "date": "2021",
+      "title": "Cooperative acquired the operating company"
+    },
+    {
+      "date": "2023",
+      "title": "Operating company merged into cooperative"
+    }
+  ]
 }

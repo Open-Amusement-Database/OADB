@@ -4,9 +4,9 @@
   "draft": false,
   "parkId": "q10516500",
   "name": "Musikexpressen",
-  "status": "defunct",
+  "status": "removed",
   "attractionType": "ride",
-  "description": "Historic park ride; the historical park guide and Coasterpedia both name it.",
+  "description": "Reverchon Matterhorn ride formerly Disco Jet at Gröna Lund and Tykkimäki, later Musikexpressen at Äventyrslandet; ultimate hardware fate is unconfirmed.",
   "sources": [
     {
       "name": "Kika & Fika — Halmstad Äventyrsland",
@@ -22,19 +22,67 @@
       "name": "Historical ride identity",
       "url": "https://coasterpedia.net/wiki/Musikexpressen",
       "description": "Identifies this physical ride and its former Gröna Lund placement."
+    },
+    {
+      "name": "Huvipuisto.net — Tykkimäki history",
+      "url": "https://www.huvipuisto.net/tykkimaki.html",
+      "description": "Identifies Disco Jet 1976–86 Gröna Lund, 1992 Wasalandia, 1995–98 Tykkimäki and later Äventyrslandet Musikexpressen; periods between included travelling use; ultimate fate is not established."
     }
   ],
   "history": [
     {
       "date": "1976",
-      "title": "Opened as Disco Jet at Gröna Lund",
-      "sources": [
+      "title": "Opened at Gröna Lund as Disco Jet",
+      "changes": [
         {
-          "name": "Historical ride identity",
-          "url": "https://coasterpedia.net/wiki/Musikexpressen",
-          "description": "Identifies this physical ride and its former Gröna Lund placement."
+          "path": "parkId",
+          "newValue": "q260304"
+        },
+        {
+          "path": "name",
+          "newValue": "Disco Jet"
         }
       ]
+    },
+    {
+      "date": "1992",
+      "title": "Operated at Wasalandia",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3566486"
+        }
+      ]
+    },
+    {
+      "date": "1995",
+      "title": "Opened at Tykkimäki",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2614520"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Final Tykkimäki season before returning to the travelling circuit"
+    },
+    {
+      "title": "Operating at Äventyrslandet as Musikexpressen",
+      "description": "Documented there in 2022 after travelling use; its first season at this park is not established.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q10516500"
+        },
+        {
+          "path": "name",
+          "oldValue": "Disco Jet",
+          "newValue": "Musikexpressen"
+        }
+      ],
+      "date": "2022"
     }
   ]
 }
