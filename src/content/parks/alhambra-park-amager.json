@@ -5,8 +5,8 @@
   "name": "Alhambra Park",
   "status": "defunct",
   "address": {
-    "locality": "Amager",
-    "region": "Copenhagen",
+    "locality": "Copenhagen",
+    "streetAddress": "Gerbrandsvej",
     "countryCode": "DK"
   },
   "timezone": "Europe/Copenhagen",
@@ -22,20 +22,47 @@
       "description": "Established reference distinguishes Amager's Alhambra Park from the earlier Frederiksberg Alhambra and corroborates 1906–1916 operation."
     },
     {
-      "name": "OpenStreetMap contributors",
-      "url": "https://www.openstreetmap.org/way/433863005",
-      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+      "name": "Ama’røsten — Gerbrandskolen’s local history project",
+      "url": "https://amageroestlokaludvalg.kk.dk/sites/default/files/2021-12/amaroesten_98.pdf",
+      "description": "The former park occupied the modern school site between Amagerbrogade, Amsterdamvej, Grækenlandsvej and Gerbrandsvej. The account identifies its historical rides."
+    },
+    {
+      "name": "Dines Bogø — Alhambra Park",
+      "url": "https://www.lokalhistorier.dk/Amager_Bladet/20120306_Alhambra_Park/",
+      "description": "Local historian documents Carl Rasmussen’s opening on 3 June 1906, the entertainment buildings and a later proposal for a larger ride."
+    },
+    {
+      "name": "AmagerNyt — Amagers Tivoli, Alhambra",
+      "url": "https://amagernyt.dk/2020/10/23/amagers-tivoli-alhambra/",
+      "description": "A period postcard identifies the small kurebane and the music pavilion on the island in the artificial lake."
+    },
+    {
+      "name": "Fremad Amager — club history",
+      "url": "https://fremad-amager-statistik.dk/?p=15528",
+      "description": "The club’s origin account identifies the Cyklistpavillon entertainment establishment, its carousel, theater and bowling."
+    },
+    {
+      "name": "OpenStreetMap contributors — Gerbrandskolen",
+      "url": "https://www.openstreetmap.org/way/436604611",
+      "description": "Approximate site of the historical park, based on the present school polygon. ODbL."
     }
   ],
   "history": [
     {
-      "date": "1906",
-      "description": "Alhambra Park opened on Amager.",
+      "date": "1906-06-03",
+      "description": "Carl Rasmussen opened the amusement park beside his existing Cyklistpavillon.",
       "title": "Opened to the public",
       "changes": [
         {
           "path": "status",
           "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Dines Bogø — Alhambra Park",
+          "url": "https://www.lokalhistorier.dk/Amager_Bladet/20120306_Alhambra_Park/",
+          "description": "Local historian documents Carl Rasmussen’s opening on 3 June 1906, the entertainment buildings and a later proposal for a larger ride."
         }
       ]
     },
@@ -54,11 +81,15 @@
   "administrativeHierarchy": [
     {
       "adminLevel": 4,
-      "name": "Region of Southern Denmark"
+      "name": "Capital Region of Denmark"
     },
     {
       "adminLevel": 7,
-      "name": "Vejle Municipality"
+      "name": "Copenhagen Municipality"
     }
-  ]
+  ],
+  "geo": {
+    "lat": 55.64775,
+    "lng": 12.61651
+  }
 }
