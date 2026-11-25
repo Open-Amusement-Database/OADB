@@ -5,8 +5,8 @@
   "parkId": "q1413270",
   "name": "Helix",
   "status": "operating",
-  "description": "roller coaster at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Launched steel roller coaster. The park lists it for summer and Halloween.",
+  "draft": false,
   "imageIds": [
     "4440d20d-691c-56d9-8f3b-6ab092bb2763"
   ],
@@ -20,6 +20,48 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1249526191",
       "description": "Center of the mapped way for Helix. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Helix",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/helix",
+      "description": "Current park directory; seasonal availability: Sommar och Halloween. Rider requirements: Minst 130 cm Minst 7 år. Lists 1,381 m of track and a 52 m elevation difference."
+    },
+    {
+      "name": "Liseberg historical archive — Helix",
+      "url": "https://lisepedia.liseberg.se/attraktioner/helix",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "history": [
+    {
+      "date": "2014",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Helix",
+          "url": "https://lisepedia.liseberg.se/attraktioner/helix",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 1381,
+    "trackMaterial": "steel",
+    "metrics": {
+      "maxSpeedKmh": 100,
+      "inversionsCount": 7,
+      "maxGForce": 4.3
+    }
+  }
 }

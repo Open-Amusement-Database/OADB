@@ -5,8 +5,8 @@
   "parkId": "q1413270",
   "name": "Cyklonen",
   "status": "operating",
-  "description": "amusement park ride at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Children’s spinning ride. The park lists it for summer, Halloween and Christmas.",
+  "draft": false,
   "location": {
     "lat": 57.6955461,
     "lng": 11.9942312
@@ -16,6 +16,42 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/219469721",
       "description": "Center of the mapped way for Cyklonen. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Cyklonen",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/cyklonen",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 110 cm eller 90 cm i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Cyklonen",
+      "url": "https://lisepedia.liseberg.se/attraktioner/cyklonen",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "enclosingParkRegionId": "liseberg-kaninlandet",
+  "history": [
+    {
+      "date": "2013",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Cyklonen",
+          "url": "https://lisepedia.liseberg.se/attraktioner/cyklonen",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 270,
+    "ridersPerHourMethod": "claimed"
+  }
 }

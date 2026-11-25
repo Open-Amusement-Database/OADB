@@ -5,8 +5,8 @@
   "parkId": "q1413270",
   "name": "Lisebergbanan",
   "status": "operating",
-  "description": "roller coaster at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Steel roller coaster. The park lists it for summer and Halloween.",
+  "draft": false,
   "location": {
     "lat": 57.6943412,
     "lng": 11.9918424
@@ -16,6 +16,52 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/41623364",
       "description": "Center of the mapped way for Lisebergbanan. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Lisebergbanan",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/lisebergbanan",
+      "description": "Current park directory; seasonal availability: Sommar och Halloween. Rider requirements: Minst 130 cm eller 110 cm i vuxens sällskap. Lists 22 seats per train, but its total conflicts with its train count."
+    },
+    {
+      "name": "Liseberg historical archive — Lisebergbanan",
+      "url": "https://lisepedia.liseberg.se/attraktioner/lisebergbanan",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 130
+  },
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Lisebergbanan",
+          "url": "https://lisepedia.liseberg.se/attraktioner/lisebergbanan",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 1340,
+    "trackGaugeMm": 800,
+    "metrics": {
+      "maxSpeedKmh": 80,
+      "steepestDropDeg": 36
+    }
+  },
+  "capacity": {
+    "seatsPerVehicle": 22
+  }
 }

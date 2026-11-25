@@ -25,18 +25,72 @@
     {
       "name": "Coasterpedia — Lilla Pariserhjulet",
       "url": "https://coasterpedia.net/wiki/Lilla_Pariserhjulet",
-      "description": "Lists Liseberg 1950–56 then Gröna Lund 1957–2024, conflicting with operator claim Gröna Lund premiere 1931; identity and 2025 move are supported, early timeline unresolved."
+      "description": "Corrected 2026-08-19: identifies the 1931 Gröna Lund wheel, its temporary 1950–56 Liseberg stay, return to Gröna Lund, and 2025 Skara relocation, reconciling both park histories."
+    },
+    {
+      "name": "Liseberg — Lilla pariserhjulet",
+      "url": "https://lisepedia.liseberg.se/attraktioner/lilla-pariserhjulet",
+      "description": "Confirms Liseberg 1950–1956 and joint operation with Gröna Lund, who supplied it because of space constraints."
+    },
+    {
+      "name": "Gröna Lund — historical wheel",
+      "url": "https://historia.gronalund.com/attraktioner/lilla-pariserhjulet/",
+      "description": "Identifies the same children’s wheel as opening in 1931 and notes 1993 refurbishment."
     }
   ],
   "history": [
     {
       "date": "1931",
-      "title": "Opened as Lilla Pariserhjulet at Gröna Lund",
-      "sources": [
+      "title": "Opened at Gröna Lund",
+      "changes": [
         {
-          "name": "Historical ride identity",
-          "url": "https://news.cision.com/se/skara-sommarland/r/fritt-fall--houdini-och-lilla-pariserhjulet---tre-nya-attraktioner-till-skara-sommarland-2025%2Cc4071859",
-          "description": "Identifies this physical ride and its former Gröna Lund placement."
+          "path": "parkId",
+          "newValue": "q260304"
+        },
+        {
+          "path": "name",
+          "newValue": "Lilla Pariserhjulet"
+        }
+      ]
+    },
+    {
+      "date": "1950",
+      "title": "Temporarily relocated to Liseberg",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1413270",
+          "oldValue": "q260304"
+        }
+      ]
+    },
+    {
+      "date": "1956",
+      "title": "Final Liseberg season"
+    },
+    {
+      "date": "1957",
+      "title": "Returned to Gröna Lund",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q260304",
+          "oldValue": "q1413270"
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Refurbished"
+    },
+    {
+      "date": "2025",
+      "title": "Opened at Skara Sommarland",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2800195",
+          "oldValue": "q260304"
         }
       ]
     }

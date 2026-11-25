@@ -5,8 +5,8 @@
   "parkId": "q1413270",
   "name": "Fisketuren",
   "status": "operating",
-  "description": "amusement park ride at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Rotating fishing-boat ride. The park lists it for summer, autumn, Halloween and Christmas.",
+  "draft": false,
   "location": {
     "lat": 57.694381,
     "lng": 11.9945499
@@ -16,6 +16,42 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/127184047",
       "description": "Center of the mapped way for Fisketuren. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Fisketuren",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/fisketuren",
+      "description": "Current park directory; seasonal availability: Sommar, Höst, Halloween och Jul. Rider requirements: Minst 110 cm eller 90 cm i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Fisketuren",
+      "url": "https://lisepedia.liseberg.se/attraktioner/fisketuren",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "history": [
+    {
+      "date": "1988",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Fisketuren",
+          "url": "https://lisepedia.liseberg.se/attraktioner/fisketuren",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "simultaneousRiders": 32,
+    "trainsOrVehicles": 16,
+    "seatsPerVehicle": 2
+  }
 }

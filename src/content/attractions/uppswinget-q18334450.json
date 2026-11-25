@@ -5,8 +5,8 @@
   "parkId": "q1413270",
   "name": "Uppswinget",
   "status": "operating",
-  "description": "amusement park ride at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Swing ride. The park lists it for summer and Halloween.",
+  "draft": false,
   "location": {
     "lat": 57.6946375,
     "lng": 11.992204
@@ -16,6 +16,39 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/233404562",
       "description": "Center of the mapped way for Uppswinget. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Uppswinget",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/uppswinget",
+      "description": "Current park directory; seasonal availability: Sommar och Halloween. Rider requirements: Minst 140 cm."
+    },
+    {
+      "name": "Liseberg historical archive — Uppswinget",
+      "url": "https://lisepedia.liseberg.se/attraktioner/uppswinget",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 140
+  },
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "history": [
+    {
+      "date": "2007",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Uppswinget",
+          "url": "https://lisepedia.liseberg.se/attraktioner/uppswinget",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerCycle": 32
+  }
 }

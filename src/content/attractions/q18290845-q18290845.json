@@ -5,7 +5,7 @@
   "parkId": "q1413270",
   "name": "Högspänningen",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 57.6954904,
     "lng": 11.9936616
@@ -15,6 +15,52 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/relation/11310620",
       "description": "Center of the mapped relation for Högspänningen. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Högspänningen",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/hogspanningen",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 130 cm eller 90 cm i vuxens sällskap. Directory identifies Bertazzon, whereas the park historical archive identifies Metallbau Emmeln; Emmeln is preferred because the installation-specific archive identifies it as Flying Wheels, which is listed in Emmeln’s own product catalog and corroborated by a specialist."
+    },
+    {
+      "name": "Liseberg historical archive — Högspänningen",
+      "url": "https://lisepedia.liseberg.se/attraktioner/hogspanningen",
+      "description": "Operator historical account for this attraction, format, and reported opening period. Archive specifies Metallbau Emmeln and 380 riders per hour; the current directory instead reports Bertazzon and 1,140 per hour, likely a copied specification but the cause is unverified."
+    },
+    {
+      "name": "Metallbau Emmeln — tower rides",
+      "url": "https://rides.metallbau-emmeln.de/tower-rides.html",
+      "description": "Manufacturer lists Flying Wheels in its product catalog, supporting the park archive identification."
+    },
+    {
+      "name": "Pretparken.be — Högspänningen",
+      "url": "https://pretparken.be/NL/Attractie/5003/",
+      "description": "Independent specialist attributes this installation to Metallbau Emmeln."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "description": "Flying Wheels. The park lists it for summer, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 130
+  },
+  "enclosingParkRegionId": "liseberg-kaninlandet",
+  "history": [
+    {
+      "date": "2013",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Högspänningen",
+          "url": "https://lisepedia.liseberg.se/attraktioner/hogspanningen",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "metallbau-emmeln"
+  ],
+  "rideModel": {
+    "rideModelId": "metallbau-emmeln-flying-wheels"
+  }
 }

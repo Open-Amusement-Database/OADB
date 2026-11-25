@@ -24,10 +24,58 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/499093053",
       "description": "Park-scoped attraction match. Coordinates from the centre of the mapped feature. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Göteborgs-Posten — tracing Nyckelpigan",
+      "url": "https://www.gp.se/nyheter/goteborg/jakten-pa-nyckelpigan-lisebergs-barndomsklassiker.e528ce5a-4269-4200-bb44-a380a5f2d606",
+      "description": "Reporter visits this same coaster at Mondo Verde; opened as Lilla bergbanan in Liseberg in 1977, renamed Cirkusexpressen in 1986, ran to 2008, relocated here in 2009."
     }
   ],
   "location": {
     "lat": 50.8865302,
     "lng": 6.0306229
-  }
+  },
+  "history": [
+    {
+      "date": "1977",
+      "title": "Opened at Liseberg as Lilla bergbanan",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1413270"
+        },
+        {
+          "path": "name",
+          "newValue": "Lilla bergbanan"
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Renamed Cirkusexpressen",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Cirkusexpressen",
+          "oldValue": "Lilla bergbanan"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Last season at Liseberg"
+    },
+    {
+      "date": "2009",
+      "title": "Opened at Mondo Verde",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2784579",
+          "oldValue": "q1413270"
+        }
+      ],
+      "description": "The later Mondo Verde name Treno is not assigned to the opening year; the ride was previously called Wilde Tijger."
+    }
+  ]
 }

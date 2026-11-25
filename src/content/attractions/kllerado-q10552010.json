@@ -5,6 +5,49 @@
   "parkId": "q1413270",
   "name": "Kållerado",
   "status": "operating",
-  "description": "amusement park ride at Liseberg in Göteborg, Sweden",
-  "draft": true
+  "description": "River rapids. The park lists it for summer.",
+  "draft": false,
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Liseberg — Kållerado",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/kallerado",
+      "description": "Current park directory; seasonal availability: Sommar. Rider requirements: Minst 130 cm eller 110 cm i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Kållerado",
+      "url": "https://lisepedia.liseberg.se/attraktioner/kallerado",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 130
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "history": [
+    {
+      "date": "1997",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Kållerado",
+          "url": "https://lisepedia.liseberg.se/attraktioner/kallerado",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "lengthM": 560
+  },
+  "capacity": {
+    "trainsOrVehicles": 28,
+    "seatsPerVehicle": 9
+  }
 }

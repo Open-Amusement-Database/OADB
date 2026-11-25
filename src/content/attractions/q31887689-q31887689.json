@@ -5,7 +5,7 @@
   "parkId": "q1413270",
   "name": "Blomsterkarusellen",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 57.693865,
     "lng": 11.9919293
@@ -15,6 +15,42 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/613388049",
       "description": "Center of the mapped way for Blomsterkarusellen. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Blomsterkarusellen",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/blomsterkarusellen",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 110 cm eller ingen begränsning i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Blomsterkarusellen",
+      "url": "https://lisepedia.liseberg.se/attraktioner/blomsterkarusellen",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "description": "Two-storey carousel. The park lists it for summer, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "bertazzon-3b"
+  ],
+  "enclosingParkRegionId": "liseberg-luna-park",
+  "history": [
+    {
+      "date": "2016",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Blomsterkarusellen",
+          "url": "https://lisepedia.liseberg.se/attraktioner/blomsterkarusellen",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 1140,
+    "ridersPerHourMethod": "claimed"
+  }
 }

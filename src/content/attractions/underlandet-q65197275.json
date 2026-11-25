@@ -5,5 +5,48 @@
   "parkId": "q1413270",
   "name": "Underlandet",
   "status": "operating",
-  "draft": true
+  "draft": false,
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Liseberg — Underlandet",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/underlandet",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 130 cm eller 90 cm i vuxens sällskap Minst 8 år eller 2 år i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Underlandet",
+      "url": "https://lisepedia.liseberg.se/attraktioner/underlandet",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
+    }
+  ],
+  "description": "Dark ride. The park lists it for summer, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 130
+  },
+  "manufacturerIds": [
+    "gosetto"
+  ],
+  "enclosingParkRegionId": "liseberg-kaninlandet",
+  "history": [
+    {
+      "date": "2021",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Underlandet",
+          "url": "https://lisepedia.liseberg.se/attraktioner/underlandet",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "simultaneousRiders": 72,
+    "trainsOrVehicles": 18,
+    "seatsPerVehicle": 4
+  },
+  "trajectory": {
+    "lengthM": 202
+  }
 }

@@ -3,10 +3,10 @@
   "slug": "hanghai",
   "wikidataId": "Q18331043",
   "parkId": "q1413270",
-  "name": "Hanghai",
+  "name": "HangHai",
   "status": "operating",
-  "description": "amusement park ride at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Mega Disk’O. The park lists it for summer and Halloween.",
+  "draft": false,
   "location": {
     "lat": 57.6925152,
     "lng": 11.9929324
@@ -16,6 +16,41 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/170086988",
       "description": "Center of the mapped way for Hanghai. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — HangHai",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/hanghai",
+      "description": "Current park directory; seasonal availability: Sommar och Halloween. Rider requirements: Minst 130 cm."
+    },
+    {
+      "name": "Liseberg historical archive — Hanghai",
+      "url": "https://lisepedia.liseberg.se/attraktioner/hanghai",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "history": [
+    {
+      "date": "2009",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Hanghai",
+          "url": "https://lisepedia.liseberg.se/attraktioner/hanghai",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 1000,
+    "ridersPerHourMethod": "claimed",
+    "ridersPerCycle": 40
+  }
 }

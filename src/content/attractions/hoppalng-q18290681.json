@@ -5,7 +5,7 @@
   "parkId": "q1413270",
   "name": "Hoppalång",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 57.6958963,
     "lng": 11.9935562
@@ -15,6 +15,42 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/219469708",
       "description": "Center of the mapped way for Hoppalång. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Hoppalång",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/hoppalang",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 90 cm eller ingen begränsning i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Hoppalång",
+      "url": "https://lisepedia.liseberg.se/attraktioner/hoppalang",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "description": "Children’s jumping carousel. The park lists it for summer, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 90
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "enclosingParkRegionId": "liseberg-kaninlandet",
+  "history": [
+    {
+      "date": "2013",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Hoppalång",
+          "url": "https://lisepedia.liseberg.se/attraktioner/hoppalang",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 410,
+    "ridersPerHourMethod": "claimed"
+  }
 }

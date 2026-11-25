@@ -5,8 +5,8 @@
   "parkId": "q1413270",
   "name": "Slänggungan",
   "status": "operating",
-  "description": "amusement park ride at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Wave Swinger 56 chair swing. The park lists it for summer, Halloween and Christmas. The current installation replaced an older chair swing in 2018.",
+  "draft": false,
   "location": {
     "lat": 57.6931153,
     "lng": 11.9935071
@@ -16,6 +16,47 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/119259952",
       "description": "Center of the mapped way for Slänggungan. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Slänggungan",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/slanggungan",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 120 cm."
+    },
+    {
+      "name": "Liseberg historical archive — Slänggungan",
+      "url": "https://lisepedia.liseberg.se/attraktioner/slanggungan",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
+    },
+    {
+      "name": "Zierer — Slänggungan at Liseberg",
+      "url": "https://www.zierer.com/en/news-trade-shows/news-detail/new-zierer-wave-swinger-with-56-seats-debuted-in-liseberg-sweden",
+      "description": "Manufacturer confirms the new 56-seat Wave Swinger debuted in late April 2018 and replaced the old ride."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-wave-swinger-56"
+  },
+  "history": [
+    {
+      "date": "2018",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Slänggungan",
+          "url": "https://lisepedia.liseberg.se/attraktioner/slanggungan",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerCycle": 56
+  }
 }

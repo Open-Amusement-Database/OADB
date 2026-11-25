@@ -1,0 +1,55 @@
+{
+  "id": "liseberg-loke",
+  "slug": "liseberg-loke",
+  "parkId": "q1413270",
+  "name": "Loke",
+  "status": "operating",
+  "draft": false,
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Liseberg — Loke",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/loke",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 130 cm Minst 7 år."
+    },
+    {
+      "name": "Liseberg historical archive — Loke",
+      "url": "https://lisepedia.liseberg.se/attraktioner/loke",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
+    }
+  ],
+  "description": "Gyro Swing. The park lists it for summer, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "history": [
+    {
+      "date": "2017",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Loke",
+          "url": "https://lisepedia.liseberg.se/attraktioner/loke",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 900,
+    "ridersPerHourMethod": "claimed",
+    "ridersPerCycle": 40,
+    "cycleTimeSeconds": 100
+  },
+  "trajectory": {
+    "metrics": {
+      "maxSpeedKmh": 100
+    }
+  },
+  "rideModel": {
+    "rideModelId": "intamin-gyro-swing"
+  }
+}

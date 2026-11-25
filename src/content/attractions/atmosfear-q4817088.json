@@ -5,8 +5,8 @@
   "parkId": "q1413270",
   "name": "AtmosFear",
   "status": "operating",
-  "description": "drop tower at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Free-fall tower. The park lists it for summer.",
+  "draft": false,
   "location": {
     "lat": 57.6953455,
     "lng": 11.990777
@@ -16,6 +16,40 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/relation/3240972",
       "description": "Center of the mapped relation for AtmosFear. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — AtmosFear",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/atmosfear",
+      "description": "Current park directory; seasonal availability: Sommar. Rider requirements: Minst 140 cm."
+    },
+    {
+      "name": "Liseberg historical archive — AtmosFear",
+      "url": "https://lisepedia.liseberg.se/attraktioner/atmosfear",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 140
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "history": [
+    {
+      "date": "2011",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — AtmosFear",
+          "url": "https://lisepedia.liseberg.se/attraktioner/atmosfear",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 600,
+    "ridersPerHourMethod": "claimed"
+  }
 }

@@ -5,7 +5,7 @@
   "parkId": "q1413270",
   "name": "Hissningen",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 57.6950881,
     "lng": 11.9945987
@@ -15,6 +15,42 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/219335131",
       "description": "Center of the mapped way for Hissningen. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Hissningen",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/hissningen",
+      "description": "Current park directory; seasonal availability: Sommar, Höst, Halloween och Jul. Rider requirements: Minst 110 cm eller 90 cm i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Hissningen",
+      "url": "https://lisepedia.liseberg.se/attraktioner/hissningen",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "description": "Family drop tower. The park lists it for summer, autumn, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "history": [
+    {
+      "date": "2013",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Hissningen",
+          "url": "https://lisepedia.liseberg.se/attraktioner/hissningen",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 480,
+    "ridersPerHourMethod": "claimed"
+  }
 }

@@ -5,7 +5,7 @@
   "parkId": "q1413270",
   "name": "Kaninlandsbanan",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 57.6951286,
     "lng": 11.9936186
@@ -15,6 +15,43 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/11978172069",
       "description": "OpenStreetMap node coordinates for Kaninlandsbanan. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Kaninlandsbanan",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/kaninlandsbanan",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 130 cm eller 90 cm i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Kaninlandsbanan",
+      "url": "https://lisepedia.liseberg.se/attraktioner/kaninlandsbanan",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "description": "Pedal-powered elevated railway. The park lists it for summer, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 130
+  },
+  "manufacturerIds": [
+    "etf-ride-systems"
+  ],
+  "enclosingParkRegionId": "liseberg-kaninlandet",
+  "history": [
+    {
+      "date": "2013",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Kaninlandsbanan",
+          "url": "https://lisepedia.liseberg.se/attraktioner/kaninlandsbanan",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 500,
+    "ridersPerHourMethod": "claimed"
+  }
 }

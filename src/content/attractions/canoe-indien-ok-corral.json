@@ -16,10 +16,51 @@
       "name": "Wikipedia (French)",
       "url": "https://fr.wikipedia.org/wiki/OK_Corral_(Bouches-du-Rh%C3%B4ne)",
       "description": "French Wikipedia park article corroborates Canoë Indien among OK Corral attractions; checked 2026-11-23."
+    },
+    {
+      "name": "Canoé Indien — ride history",
+      "url": "https://coasterpedia.net/wiki/Cano%C3%A9_Indien",
+      "description": "Identifies the same Zierer ride as former Liseberg Ormen Långe, operating 1980–1989 and reopening at OK Corral in 1992."
     }
   ],
   "environment": "outdoor",
   "manufacturerIds": [
     "zierer"
+  ],
+  "history": [
+    {
+      "date": "1980",
+      "title": "Opened as Ormen Långe at Liseberg",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1413270"
+        },
+        {
+          "path": "name",
+          "newValue": "Ormen Långe"
+        }
+      ]
+    },
+    {
+      "date": "1989",
+      "title": "Final Liseberg season"
+    },
+    {
+      "date": "1992",
+      "title": "Opened as Canoë Indien at OK Corral",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3349991",
+          "oldValue": "q1413270"
+        },
+        {
+          "path": "name",
+          "newValue": "Canoë Indien",
+          "oldValue": "Ormen Långe"
+        }
+      ]
+    }
   ]
 }

@@ -3,10 +3,10 @@
   "slug": "jukebox",
   "wikidataId": "Q10541115",
   "parkId": "q1413270",
-  "name": "Jukebox",
+  "name": "JukeBox",
   "status": "operating",
-  "description": "amusement park ride at Liseberg in Göteborg, Sweden",
-  "draft": true,
+  "description": "Rotating ride with car-shaped gondolas. The park lists it for summer, Halloween and Christmas. The current Gerstlauer installation replaced the 1993 ride in 2012.",
+  "draft": false,
   "location": {
     "lat": 57.693782,
     "lng": 11.9942939
@@ -16,6 +16,46 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/126771772",
       "description": "Center of the mapped way for JukeBox. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — JukeBox",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/jukebox",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 110 cm."
+    },
+    {
+      "name": "Liseberg historical archive — Jukebox",
+      "url": "https://lisepedia.liseberg.se/attraktioner/jukebox",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
+    },
+    {
+      "name": "Liseberg — 2012 season news",
+      "url": "https://www.mynewsdesk.com/se/liseberg/pressreleases/gott-om-nyheter-paa-liseberg-754174",
+      "description": "Park announcement reports the new JukeBox for the 2012 season."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 110
+  },
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "history": [
+    {
+      "date": "2012",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Jukebox",
+          "url": "https://lisepedia.liseberg.se/attraktioner/jukebox",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerCycle": 50,
+    "trainsOrVehicles": 25,
+    "seatsPerVehicle": 2
+  }
 }

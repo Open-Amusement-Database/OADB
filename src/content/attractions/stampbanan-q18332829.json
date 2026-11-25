@@ -5,7 +5,7 @@
   "parkId": "q1413270",
   "name": "Stampbanan",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 57.6959179,
     "lng": 11.9937712
@@ -15,6 +15,43 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/219469717",
       "description": "Center of the mapped way for Stampbanan. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Stampbanan",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/stampbanan",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 110 cm eller 90 cm i vuxens sällskap."
+    },
+    {
+      "name": "Liseberg historical archive — Stampbanan",
+      "url": "https://lisepedia.liseberg.se/attraktioner/stampbanan",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "description": "Children’s roller coaster. The park lists it for summer, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "preston-barbieri"
+  ],
+  "enclosingParkRegionId": "liseberg-kaninlandet",
+  "history": [
+    {
+      "date": "2013",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Stampbanan",
+          "url": "https://lisepedia.liseberg.se/attraktioner/stampbanan",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 280,
+    "ridersPerHourMethod": "claimed"
+  }
 }

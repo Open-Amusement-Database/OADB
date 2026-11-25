@@ -5,7 +5,7 @@
   "parkId": "q1413270",
   "name": "Mechanica",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 57.6928937,
     "lng": 11.9942088
@@ -15,6 +15,42 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/306814849",
       "description": "Center of the mapped way for Mechanica. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Liseberg — Mechanica",
+      "url": "https://www.liseberg.se/lisebergsparken/attraktioner/mechanica",
+      "description": "Current park directory; seasonal availability: Sommar, Halloween och Jul. Rider requirements: Minst 140 cm Minst 10 år."
+    },
+    {
+      "name": "Liseberg historical archive — Mechanica",
+      "url": "https://lisepedia.liseberg.se/attraktioner/mechanica",
+      "description": "Operator historical account for this attraction, format, and reported opening period."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "description": "Star Shape spinning ride. The park lists it for summer, Halloween and Christmas.",
+  "heightRestrictionCm": {
+    "min": 140,
+    "max": 195
+  },
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Opened current attraction",
+      "sources": [
+        {
+          "name": "Liseberg historical archive — Mechanica",
+          "url": "https://lisepedia.liseberg.se/attraktioner/mechanica",
+          "description": "Operator historical account for this attraction, format, and reported opening period."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 350,
+    "ridersPerHourMethod": "claimed"
+  }
 }
