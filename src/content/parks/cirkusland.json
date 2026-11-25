@@ -6,7 +6,9 @@
   "status": "seasonal",
   "address": {
     "countryCode": "DK",
-    "locality": "Slagelse Municipality"
+    "locality": "Slagelse",
+    "postalCode": "4200",
+    "streetAddress": "Årslevvej 6A"
   },
   "website": "https://www.arena.dk/cirkusland/underholdning",
   "sources": [
@@ -15,17 +17,50 @@
       "url": "https://www.arena.dk/cirkusland/underholdning"
     },
     {
-      "name": "OpenStreetMap contributors",
-      "url": "https://www.openstreetmap.org/way/176483473",
-      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
-    },
-    {
       "name": "Dit Slagelse — Cirkusland summer programme",
       "url": "https://dit-slagelse.dk/cirkusland-i-slagelse-aabner-i-sommerferien/",
       "description": "The 24 June 2024 local programme announcement identifies facebook.com/cirkusland as the park’s programme page. Checked 2026-11-18; does not establish current posting activity."
+    },
+    {
+      "name": "Cirkus Arena — October season and admission",
+      "url": "https://www.stadium.arena.dk/cirkusland/praktisk-info",
+      "description": "Cirkusland operated for selected dates in autumn 2026 at Årslevvej 6A outside Slagelse."
+    },
+    {
+      "name": "Cirkus Arena — programme and venues",
+      "url": "https://www.arena.dk/cirkusland/spoergsmaal-svar",
+      "description": "The official venue and programme lists distinguish Cirkus Landino from the performances within it."
+    },
+    {
+      "name": "International Entertainment ApS — annual report",
+      "url": "https://regnskaber.cvrapi.dk/03635493/amNsb3VkczovLzAzLzNiLzhiLzg2L2JjLzk5MjgtNDc5Zi04YjZkLWZmNTM3NTJhNzM5Ng.pdf",
+      "description": "The operator identifies both the touring Cirkus Arena and its separate Cirkusland park on company property."
+    },
+    {
+      "name": "Cirkus i Danmark — contemporary circus news, 2009",
+      "url": "https://www.cirkus-dk.dk/htm/dk/nyheder2009.htm",
+      "description": "Accounts of the winter quarters’ opening, the 2009 summer season and former rocket simulator and ghost house."
+    },
+    {
+      "name": "OpenStreetMap contributors — Cirkusland",
+      "url": "https://www.openstreetmap.org/way/176483473",
+      "description": "Approximate centre of the mapped park. ODbL."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2006",
+      "title": "Winter quarters began receiving visitors",
+      "description": "Public visits began during winter holidays before the later summer circus programme.",
+      "sources": [
+        {
+          "name": "Cirkus i Danmark — contemporary circus news, 2009",
+          "url": "https://www.cirkus-dk.dk/htm/dk/nyheder2009.htm",
+          "description": "Accounts of the winter quarters’ opening, the 2009 summer season and former rocket simulator and ghost house."
+        }
+      ]
+    }
+  ],
   "administrativeHierarchy": [
     {
       "adminLevel": 4,
@@ -38,5 +73,22 @@
   ],
   "socials": {
     "facebook": "https://www.facebook.com/cirkusland"
-  }
+  },
+  "geo": {
+    "lat": 55.45334,
+    "lng": 11.342821
+  },
+  "timezone": "Europe/Copenhagen",
+  "operation": [
+    {
+      "organizationId": "international-entertainment-aps",
+      "sources": [
+        {
+          "name": "International Entertainment ApS — annual report",
+          "url": "https://regnskaber.cvrapi.dk/03635493/amNsb3VkczovLzAzLzNiLzhiLzg2L2JjLzk5MjgtNDc5Zi04YjZkLWZmNTM3NTJhNzM5Ng.pdf",
+          "description": "The operator identifies both the touring Cirkus Arena and its separate Cirkusland park on company property."
+        }
+      ]
+    }
+  ]
 }
