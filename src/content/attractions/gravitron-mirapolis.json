@@ -2,37 +2,194 @@
   "id": "gravitron-mirapolis",
   "slug": "gravitron-mirapolis",
   "draft": false,
-  "parkId": "q667541",
+  "parkId": "q15196871",
   "name": "Gravitron",
-  "status": "removed",
+  "status": "seasonal",
   "attractionType": "ride",
-  "description": "Vekoma Gravitron operating 1988–1989; relocated to Alton Towers.",
+  "description": "Vekoma Gravitron previously at Mirapolis, Alton Towers, Flamingo Land and Pleasure Island; returned to Barry Island. Sources disagree on its final Alton season.",
   "sources": [
     {
       "name": "Wikidata — Mirapolis",
       "url": "https://fr.wikipedia.org/wiki/Mirapolis",
       "description": "Historical roster reference; checked 2026-11-23."
+    },
+    {
+      "name": "TowersTimes — Gravitron",
+      "url": "https://www.towerstimes.co.uk/history/past-rides/gravitron/",
+      "description": "Traces Barry Island, Alton Towers, Pleasure Island and Flamingo Land. Describes three seasons at Alton, through 1992; Coasterpedia reports 1990–1991."
+    },
+    {
+      "name": "Coasterpedia — Gravitron",
+      "url": "https://coasterpedia.net/wiki/Gravitron_%28Barry_Island%29",
+      "description": "Traces Barry Island 1986–87, Mirapolis 1988–89, Alton, Flamingo Land, Pleasure Island and return to Barry Island. Reports Alton 1990–91; TowersTimes reports through 1992."
+    },
+    {
+      "name": "Barry Island Pleasure Park — ride directory",
+      "url": "https://www.barryislandpleasurepark.wales/rides-and-attractions/",
+      "description": "Current operator directory lists Gravitron; checked 25 November 2026."
     }
   ],
   "history": [
     {
-      "date": "1988",
-      "title": "Opened to the public",
+      "date": "1986",
+      "title": "Operating at Barry Island",
       "changes": [
         {
-          "path": "status",
-          "newValue": "operating"
+          "path": "parkId",
+          "newValue": "q15196871"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Gravitron",
+          "url": "https://coasterpedia.net/wiki/Gravitron_%28Barry_Island%29",
+          "description": "Traces Barry Island 1986–87, Mirapolis 1988–89, Alton, Flamingo Land, Pleasure Island and return to Barry Island. Reports Alton 1990–91; TowersTimes reports through 1992."
         }
       ]
     },
     {
-      "date": "1991",
-      "title": "Closed",
-      "description": "Removed when the park closed.",
+      "date": "1988",
+      "title": "Moved to Mirapolis",
       "changes": [
         {
-          "path": "status",
-          "newValue": "removed"
+          "path": "parkId",
+          "oldValue": "q15196871",
+          "newValue": "q667541"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Gravitron",
+          "url": "https://coasterpedia.net/wiki/Gravitron_%28Barry_Island%29",
+          "description": "Traces Barry Island 1986–87, Mirapolis 1988–89, Alton, Flamingo Land, Pleasure Island and return to Barry Island. Reports Alton 1990–91; TowersTimes reports through 1992."
+        }
+      ]
+    },
+    {
+      "date": "1990",
+      "title": "Moved to Alton Towers",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q667541",
+          "newValue": "q443909"
+        }
+      ],
+      "sources": [
+        {
+          "name": "TowersTimes — Gravitron",
+          "url": "https://www.towerstimes.co.uk/history/past-rides/gravitron/",
+          "description": "Traces Barry Island, Alton Towers, Pleasure Island and Flamingo Land. Describes three seasons at Alton, through 1992; Coasterpedia reports 1990–1991."
+        },
+        {
+          "name": "Coasterpedia — Gravitron",
+          "url": "https://coasterpedia.net/wiki/Gravitron_%28Barry_Island%29",
+          "description": "Traces Barry Island 1986–87, Mirapolis 1988–89, Alton, Flamingo Land, Pleasure Island and return to Barry Island. Reports Alton 1990–91; TowersTimes reports through 1992."
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Reported at Flamingo Land; Alton final year disputed",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q443909",
+          "newValue": "q114525"
+        }
+      ],
+      "sources": [
+        {
+          "name": "TowersTimes — Gravitron",
+          "url": "https://www.towerstimes.co.uk/history/past-rides/gravitron/",
+          "description": "Traces Barry Island, Alton Towers, Pleasure Island and Flamingo Land. Describes three seasons at Alton, through 1992; Coasterpedia reports 1990–1991."
+        },
+        {
+          "name": "Coasterpedia — Gravitron",
+          "url": "https://coasterpedia.net/wiki/Gravitron_%28Barry_Island%29",
+          "description": "Traces Barry Island 1986–87, Mirapolis 1988–89, Alton, Flamingo Land, Pleasure Island and return to Barry Island. Reports Alton 1990–91; TowersTimes reports through 1992."
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Operated at Pleasure Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q114525",
+          "newValue": "q3392187"
+        }
+      ],
+      "sources": [
+        {
+          "name": "TowersTimes — Gravitron",
+          "url": "https://www.towerstimes.co.uk/history/past-rides/gravitron/",
+          "description": "Traces Barry Island, Alton Towers, Pleasure Island and Flamingo Land. Describes three seasons at Alton, through 1992; Coasterpedia reports 1990–1991."
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "title": "Operated at Flamingo Land",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3392187",
+          "newValue": "q114525"
+        }
+      ],
+      "sources": [
+        {
+          "name": "TowersTimes — Gravitron",
+          "url": "https://www.towerstimes.co.uk/history/past-rides/gravitron/",
+          "description": "Traces Barry Island, Alton Towers, Pleasure Island and Flamingo Land. Describes three seasons at Alton, through 1992; Coasterpedia reports 1990–1991."
+        },
+        {
+          "name": "Coasterpedia — Gravitron",
+          "url": "https://coasterpedia.net/wiki/Gravitron_%28Barry_Island%29",
+          "description": "Traces Barry Island 1986–87, Mirapolis 1988–89, Alton, Flamingo Land, Pleasure Island and return to Barry Island. Reports Alton 1990–91; TowersTimes reports through 1992."
+        }
+      ]
+    },
+    {
+      "date": "1995",
+      "title": "Returned to Pleasure Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q114525",
+          "newValue": "q3392187"
+        }
+      ],
+      "sources": [
+        {
+          "name": "TowersTimes — Gravitron",
+          "url": "https://www.towerstimes.co.uk/history/past-rides/gravitron/",
+          "description": "Traces Barry Island, Alton Towers, Pleasure Island and Flamingo Land. Describes three seasons at Alton, through 1992; Coasterpedia reports 1990–1991."
+        },
+        {
+          "name": "Coasterpedia — Gravitron",
+          "url": "https://coasterpedia.net/wiki/Gravitron_%28Barry_Island%29",
+          "description": "Traces Barry Island 1986–87, Mirapolis 1988–89, Alton, Flamingo Land, Pleasure Island and return to Barry Island. Reports Alton 1990–91; TowersTimes reports through 1992."
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Returned to Barry Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3392187",
+          "newValue": "q15196871"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Gravitron",
+          "url": "https://coasterpedia.net/wiki/Gravitron_%28Barry_Island%29",
+          "description": "Traces Barry Island 1986–87, Mirapolis 1988–89, Alton, Flamingo Land, Pleasure Island and return to Barry Island. Reports Alton 1990–91; TowersTimes reports through 1992."
         }
       ]
     }
