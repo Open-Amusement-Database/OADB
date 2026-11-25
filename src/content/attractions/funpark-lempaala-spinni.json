@@ -2,20 +2,61 @@
   "id": "funpark-lempaala-spinni",
   "slug": "funpark-lempaala-spinni",
   "draft": false,
-  "name": "Spinni",
-  "parkId": "q11860171",
+  "name": "Hurja Hyrrä",
+  "parkId": "q111659694",
   "attractionType": "ride",
-  "status": "removed",
+  "status": "seasonal",
   "sources": [
     {
       "name": "Huvipuisto.Net — Funpark and successor venues",
       "url": "https://www.huvipuisto.net/funpark.html",
       "description": "2012 on-site visitor photographs, ride inventory and operator history. Identifies the rides transferred to Oulu or sold for event hire."
+    },
+    {
+      "name": "Vauhtipuisto — ride directory",
+      "url": "https://www.vauhtipuisto.fi/laitteet/",
+      "description": "Official current directory names and describes the experience."
+    },
+    {
+      "name": "Huvipuisto.net — Vauhtipuisto history",
+      "url": "https://www.huvipuisto.net/vauhtipuisto.html",
+      "description": "Finnish park historian documents historical dates and identity; some illustrations depict similar equipment and are not treated as proof."
     }
   ],
-  "description": "Sold to Vauhtipuisto.",
-  "environment": "indoor",
+  "description": "Previously Spinni at Funpark Lempäälä.",
+  "environment": "outdoor",
   "manufacturerIds": [
     "eos-rides"
-  ]
+  ],
+  "history": [
+    {
+      "date": "2012",
+      "title": "Opened at Funpark",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q11860171"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Opened at Vauhtipuisto",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q11860171",
+          "newValue": "q111659694"
+        },
+        {
+          "path": "name",
+          "oldValue": "Spinni",
+          "newValue": "Hurja Hyrrä"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 110
+  }
 }

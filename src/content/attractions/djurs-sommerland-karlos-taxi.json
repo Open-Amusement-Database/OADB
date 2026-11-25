@@ -2,11 +2,11 @@
   "id": "djurs-sommerland-karlos-taxi",
   "slug": "djurs-sommerland-karlos-taxi",
   "draft": false,
-  "parkId": "q593464",
-  "name": "Karlo’s Taxi",
-  "status": "removed",
+  "parkId": "q111659694",
+  "name": "Mato Mainio",
+  "status": "seasonal",
   "attractionType": "ride",
-  "description": "Former SBF Visa family roller coaster relocated to Finland.",
+  "description": "Previously Karlo’s Taxi at Djurs Sommerland.",
   "sources": [
     {
       "name": "Freizeitpark-Welt — Karlo’s Taxi",
@@ -17,19 +17,61 @@
       "name": "Coaster Archives — Karlo’s Taxi",
       "url": "https://coasterarchives.com/coasters/karlos-taxi-djurs-sommerland/",
       "description": "Reports removal after 2014 and move to Vauhtipuisto; other same-named historical coaster lead remains unresolved."
+    },
+    {
+      "name": "Vauhtipuisto — ride directory",
+      "url": "https://www.vauhtipuisto.fi/laitteet/",
+      "description": "Official current directory names and describes the experience."
+    },
+    {
+      "name": "Huvipuisto.net — Vauhtipuisto history",
+      "url": "https://www.huvipuisto.net/vauhtipuisto.html",
+      "description": "Finnish park historian documents historical dates and identity; some illustrations depict similar equipment and are not treated as proof."
+    },
+    {
+      "name": "Vauhtipuisto — park history",
+      "url": "https://www.vauhtipuisto.fi/historiikki/",
+      "description": "Park history states 2014 for major additions including Mato Mainio, while Finnish ride historian dates its arrival to 2015; previous Djurs operating season reported as 2014. The 2015 arrival is retained pending further dated evidence."
     }
   ],
   "history": [
     {
       "date": "2000",
-      "title": "Opened"
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q593464"
+        }
+      ]
     },
     {
       "date": "2014",
       "title": "Last season at Djurs Sommerland"
+    },
+    {
+      "date": "2015",
+      "title": "Opened at Vauhtipuisto",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q593464",
+          "newValue": "q111659694"
+        },
+        {
+          "path": "name",
+          "oldValue": "Karlo’s Taxi",
+          "newValue": "Mato Mainio"
+        }
+      ]
     }
   ],
   "manufacturerIds": [
     "sbf-visa-group"
-  ]
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 110
+  }
 }
