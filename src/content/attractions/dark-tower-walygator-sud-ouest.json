@@ -17,6 +17,11 @@
       "name": "French Wikipedia — Walygator Sud-Ouest",
       "url": "https://fr.wikipedia.org/wiki/Walygator_Sud-Ouest",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "Lord Park — Dark Tower",
+      "url": "https://lord-park.com/attractions/dark-tower/",
+      "description": "Identifies the HUSS Shot’n Drop as the physical tower transferred from Felifonte to Walygator Sud-Ouest, with a French opening in 2019."
     }
   ],
   "heightRestrictionCm": {
@@ -25,5 +30,33 @@
   "manufacturerIds": [
     "huss-park-attractions"
   ],
-  "description": "Prenez de la hauteur sur cette tour de 50 mètres avant de plonger dans une chute libre vertigineuse de 40 mètres."
+  "description": "Prenez de la hauteur sur cette tour de 50 mètres avant de plonger dans une chute libre vertigineuse de 40 mètres.",
+  "rideModel": {
+    "rideModelId": "huss-shot-n-drop"
+  },
+  "history": [
+    {
+      "date": "2019",
+      "title": "Former Torre Radio Felifonte opened in France",
+      "sources": [
+        {
+          "name": "Lord Park — Dark Tower",
+          "url": "https://lord-park.com/attractions/dark-tower/",
+          "description": "Identifies the HUSS Shot’n Drop as the physical tower transferred from Felifonte to Walygator Sud-Ouest, with a French opening in 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3068102",
+          "newValue": "q2677029"
+        },
+        {
+          "path": "name",
+          "oldValue": "Torre Radio Felifonte",
+          "newValue": "Dark Tower"
+        }
+      ]
+    }
+  ]
 }
