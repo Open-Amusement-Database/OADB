@@ -2,15 +2,93 @@
   "id": "q21396189",
   "slug": "campos-eliseos",
   "wikidataId": "Q21396189",
-  "name": "Campos Elíseos",
-  "status": "operating",
+  "name": "Camps Elisis",
+  "status": "defunct",
   "address": {
-    "locality": "Dreta de l'Eixample",
-    "countryCode": "ES"
+    "countryCode": "ES",
+    "locality": "Barcelona"
   },
-  "administrativeRegionLevel1": {
-    "name": "Catalonia",
-    "wikidataId": "Q5705"
+  "draft": false,
+  "sources": [
+    {
+      "name": "Barcelona municipal television — Camps Elisis",
+      "url": "https://beteve.cat/historia/camps-elisis-primer-parc-atraccions-barcelona/",
+      "description": "Reports opening on 10 April 1853, the site limits, area of nearly eight hectares, owner Josep de Salamanca, architect Josep Oriol Mestres, facilities and the park closure in 1873. The theatre survived the rest of the park."
+    },
+    {
+      "name": "Càtedra Josep Termes — municipal commemorative plaque",
+      "url": "https://www.cerclejoseptermes.cat/ca/noticies/2023/03/01/en-record-del-jardi-dels-camps-elisis-de-barcelona-1853-1872",
+      "description": "The university history chair dates the gardens to 1853–1872. Sources agree on the exact opening but differ by a year on closure."
+    },
+    {
+      "name": "OpenStreetMap contributors — Passatge dels Camps Elisis",
+      "url": "https://www.openstreetmap.org/way/300664625",
+      "description": "Representative point on today’s passage through the former gardens; historical bounds are documented by Barcelona municipal television. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Catalonia",
+      "url": "https://www.openstreetmap.org/relation/349053",
+      "description": "Autonomous community administrative boundary, level 4. ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 41.3940755,
+    "lng": 2.1641032
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Catalonia"
+    }
+  ],
+  "timezone": "Europe/Madrid",
+  "areaHectares": 8,
+  "history": [
+    {
+      "date": "1853-04-10",
+      "title": "Pleasure gardens opened beside Passeig de Gràcia",
+      "sources": [
+        {
+          "name": "Barcelona municipal television — Camps Elisis",
+          "url": "https://beteve.cat/historia/camps-elisis-primer-parc-atraccions-barcelona/",
+          "description": "Reports opening on 10 April 1853, the site limits, area of nearly eight hectares, owner Josep de Salamanca, architect Josep Oriol Mestres, facilities and the park closure in 1873. The theatre survived the rest of the park."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1862",
+      "title": "Josep Anselm Clavé leased the gardens",
+      "sources": [
+        {
+          "name": "Barcelona municipal television — Camps Elisis",
+          "url": "https://beteve.cat/historia/camps-elisis-primer-parc-atraccions-barcelona/",
+          "description": "Reports opening on 10 April 1853, the site limits, area of nearly eight hectares, owner Josep de Salamanca, architect Josep Oriol Mestres, facilities and the park closure in 1873. The theatre survived the rest of the park."
+        }
+      ]
+    },
+    {
+      "date": "1873",
+      "title": "Amusement park closed; theatre survived",
+      "sources": [
+        {
+          "name": "Barcelona municipal television — Camps Elisis",
+          "url": "https://beteve.cat/historia/camps-elisis-primer-parc-atraccions-barcelona/",
+          "description": "Reports opening on 10 April 1853, the site limits, area of nearly eight hectares, owner Josep de Salamanca, architect Josep Oriol Mestres, facilities and the park closure in 1873. The theatre survived the rest of the park."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
