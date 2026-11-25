@@ -1,0 +1,59 @@
+{
+  "id": "magicland-cagliostro",
+  "slug": "magicland-cagliostro",
+  "parkId": "q509529",
+  "name": "Cagliostro",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "draft": false,
+  "description": "Indoor spinning coaster.",
+  "sources": [
+    {
+      "name": "MagicLand — 2026 park map",
+      "url": "https://magicland.it/Content/Media/Mappa/Mappa_PARCO_2026_WEB.pdf",
+      "description": "Official 2026 map visually inspected: 33 numbered locations, themed areas and ride restrictions."
+    },
+    {
+      "name": "MagicLand — attractions",
+      "url": "https://magicland.it/it/il-parco/attrazioni",
+      "description": "Current operator directory describes attractions and notes winter closures; seasonal schedules vary."
+    },
+    {
+      "name": "Cagliostro technical reference",
+      "url": "https://www.pretparken.be/NL/Attractie/4420/Cagliostro",
+      "description": "Ride manufacturer and technical facts; 430 m confirmed by operator anniversary release."
+    },
+    {
+      "name": "MagicLand — 10th anniversary release",
+      "url": "https://magicland.it/Content/Media/ComunicatiStampa/ComunicatiStampa_agosto2021.pdf",
+      "description": "Operator dates public opening 26 May 2011 and documents Shock, Cagliostro, Mystika and other attractions."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120,
+    "max": 195
+  },
+  "manufacturerIds": [
+    "maurer-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "maurer-spinning-coaster-sc-3000"
+  },
+  "environment": "indoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 430,
+    "metrics": {
+      "heightM": 17,
+      "maxSpeedKmh": 58,
+      "inversionsCount": 0
+    }
+  }
+}
