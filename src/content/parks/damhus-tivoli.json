@@ -6,7 +6,8 @@
   "status": "defunct",
   "address": {
     "locality": "Rødovre",
-    "countryCode": "DK"
+    "countryCode": "DK",
+    "streetAddress": "Roskildevej 244"
   },
   "timezone": "Europe/Copenhagen",
   "sources": [
@@ -24,6 +25,26 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/288670686",
       "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Rødovre Arkiv — Damhus Tivoli carousel",
+      "url": "https://arkiv.dk/vis/7365415",
+      "description": "The record shows a park carousel and gives 2013 as the end of the park beside Damhuskroen."
+    },
+    {
+      "name": "Magasinet KBH — Damhus Tivoli truet på livet",
+      "url": "https://www.magasinetkbh.dk/indhold/damhus-tivoli-truet-pa-livet",
+      "description": "March 2013 contemporary account identifies Crazy Bus and the proposal to close the park."
+    },
+    {
+      "name": "Rødovre Kommune — Damhus redevelopment",
+      "url": "https://www.mynewsdesk.com/dk/roedovrekommune/pressreleases/nye-boliger-og-stor-legeplads-taet-ved-damhussoeen-1274838",
+      "description": "Municipality confirms the former amusement site was abandoned before approval for housing and a playground."
+    },
+    {
+      "name": "OpenStreetMap contributors — Damhus Kroen",
+      "url": "https://www.openstreetmap.org/node/3766429781",
+      "description": "Approximate location alongside the former amusement grounds in the inn garden. ODbL."
     }
   ],
   "history": [
@@ -51,13 +72,30 @@
       ]
     },
     {
-      "date": "1998",
-      "description": "The park was closed by the end of the Rødovre Archive collection period; the exact final public operating date remains a review item.",
+      "date": "2013",
+      "description": "The local archive dates the end of the park to 2013. Contemporary coverage still described it as threatened in March; the exact final day is unknown.",
       "title": "Closed",
       "changes": [
         {
           "path": "status",
           "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Rødovre Arkiv — Damhus Tivoli carousel",
+          "url": "https://arkiv.dk/vis/7365415",
+          "description": "The record shows a park carousel and gives 2013 as the end of the park beside Damhuskroen."
+        },
+        {
+          "name": "Magasinet KBH — Damhus Tivoli truet på livet",
+          "url": "https://www.magasinetkbh.dk/indhold/damhus-tivoli-truet-pa-livet",
+          "description": "March 2013 contemporary account identifies Crazy Bus and the proposal to close the park."
+        },
+        {
+          "name": "Rødovre Kommune — Damhus redevelopment",
+          "url": "https://www.mynewsdesk.com/dk/roedovrekommune/pressreleases/nye-boliger-og-stor-legeplads-taet-ved-damhussoeen-1274838",
+          "description": "Municipality confirms the former amusement site was abandoned before approval for housing and a playground."
         }
       ]
     }
@@ -71,5 +109,9 @@
       "adminLevel": 7,
       "name": "Rødovre Municipality"
     }
-  ]
+  ],
+  "geo": {
+    "lat": 55.6729,
+    "lng": 12.47388
+  }
 }
