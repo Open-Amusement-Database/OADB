@@ -4,9 +4,9 @@
   "wikidataId": "Q137557166",
   "parkId": "q587612",
   "name": "Vertigo",
-  "status": "operating",
-  "description": "Roller coaster in Parque de Atracciones de Madrid",
-  "draft": true,
+  "status": "seasonal",
+  "description": "Wild mouse coaster formerly the left-hand track of Bobbejaanland’s twin-track Speedy Bob; the other track remains there.",
+  "draft": false,
   "location": {
     "lat": 40.4115017,
     "lng": -3.7512871
@@ -16,6 +16,82 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/2320539321",
       "description": "OpenStreetMap node coordinates for Vértigo. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Parque de Atracciones — themed area",
+      "url": "https://www.parquedeatracciones.es/planea-tu-visita/areas-tematicas/naturaleza",
+      "description": "Official area description."
+    },
+    {
+      "name": "Parque de Atracciones — attractions guide",
+      "url": "https://www.parquedeatracciones.es/content/dam/pam/files/ATTRACTIONS.pdf",
+      "description": "Park attraction and area guide; current operating days vary."
+    },
+    {
+      "name": "Pretparken.be — Speedy Bob left track",
+      "url": "https://www.pretparken.be/NL/Attractie/64/speedy-bob-links",
+      "description": "Identifies the left track moved from Bobbejaanland to Madrid; the right track remains in Bobbejaanland."
+    },
+    {
+      "name": "Coasterpedia — Vértigo",
+      "url": "https://coasterpedia.net/wiki/V%C3%A9rtigo_%28Parque_de_Atracciones_de_Madrid%29",
+      "description": "Identifies prior Speedy Bob placement and reported dates; distinguishes other surviving track."
     }
+  ],
+  "attractionType": "ride",
+  "enclosingParkRegionId": "pam-naturaleza",
+  "history": [
+    {
+      "date": "1998",
+      "title": "Opened as Speedy Bob left track",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q888402"
+        },
+        {
+          "path": "name",
+          "newValue": "Speedy Bob"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Pretparken.be — Speedy Bob left track",
+          "url": "https://www.pretparken.be/NL/Attractie/64/speedy-bob-links",
+          "description": "Identifies the left track moved from Bobbejaanland to Madrid; the right track remains in Bobbejaanland."
+        },
+        {
+          "name": "Coasterpedia — Vértigo",
+          "url": "https://coasterpedia.net/wiki/V%C3%A9rtigo_%28Parque_de_Atracciones_de_Madrid%29",
+          "description": "Identifies prior Speedy Bob placement and reported dates; distinguishes other surviving track."
+        }
+      ]
+    },
+    {
+      "date": "2009-05-15",
+      "title": "Opened in Madrid as Vértigo",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q888402",
+          "newValue": "q587612"
+        },
+        {
+          "path": "name",
+          "oldValue": "Speedy Bob",
+          "newValue": "Vértigo"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Vértigo",
+          "url": "https://coasterpedia.net/wiki/V%C3%A9rtigo_%28Parque_de_Atracciones_de_Madrid%29",
+          "description": "Identifies prior Speedy Bob placement and reported dates; distinguishes other surviving track."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "mack-rides"
   ]
 }
