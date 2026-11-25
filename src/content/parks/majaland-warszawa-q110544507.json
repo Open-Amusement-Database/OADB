@@ -5,12 +5,80 @@
   "name": "Majaland Warszawa",
   "status": "operating",
   "address": {
+    "streetAddress": "Przelotowa 1",
+    "postalCode": "05-462",
     "locality": "Góraszka",
     "countryCode": "PL"
   },
-  "administrativeRegionLevel1": {
-    "name": "Masovian Voivodeship",
-    "wikidataId": "Q54169"
+  "draft": false,
+  "website": "https://majaland.pl/warsaw",
+  "geo": {
+    "lat": 52.18228,
+    "lng": 21.28367
   },
-  "draft": true
+  "timezone": "Europe/Warsaw",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Masovian Voivodeship"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Otwock County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "gmina Wiązowna"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "majaland-warsaw",
+      "sources": [
+        {
+          "name": "Majaland — current park terms",
+          "url": "https://majaland.pl/regulamin-parku",
+          "description": "Names Warsaw park company, KRS 0000753273."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2022-04-30",
+      "title": "Official public opening"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Majaland — Warsaw",
+      "url": "https://majaland.pl/warsaw",
+      "description": "Current park calendar and attractions."
+    },
+    {
+      "name": "Plopsa — public opening",
+      "url": "https://plopsanews.com/de/pressemitteilungen/video-nieuw-plopsa-park-majaland-warsaw-officieel-geopend",
+      "description": "30 April 2022 public presentation/opening; 1 May had previously been announced."
+    },
+    {
+      "name": "iOtwock — address and opening",
+      "url": "https://iotwock.info/artykul/otwarcie-majaland-warszawa-n1303246",
+      "description": "Przelotowa 1, 05-462 Góraszka; official 2026 page displays 05-642 apparently in error."
+    },
+    {
+      "name": "Episodia — future transition",
+      "url": "https://episodia.com/en",
+      "description": "Current brand Majaland; gradual transition from spring 2027 planned."
+    },
+    {
+      "name": "OpenStreetMap contributors — Majaland Warsaw",
+      "url": "https://www.openstreetmap.org/way/885555333",
+      "description": "Named park polygon and adjacent building way 887625275 match official street address; mean polygon vertices. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Masovian Voivodeship",
+      "url": "https://www.openstreetmap.org/relation/130935",
+      "description": "OSM level 4 name:en; Otwock County relation 2694646 and gmina Wiązowna 2695156. ODbL."
+    }
+  ]
 }
