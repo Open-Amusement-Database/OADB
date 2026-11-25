@@ -17,6 +17,16 @@
       "name": "French Wikipedia — Walygator Sud-Ouest",
       "url": "https://fr.wikipedia.org/wiki/Walygator_Sud-Ouest",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "Oakwood Theme Park — historical inventory",
+      "url": "https://en.wikipedia.org/wiki/Oakwood_Theme_Park",
+      "description": "Historical ride roster, park chronology, previous ride names and movements following closure."
+    },
+    {
+      "name": "Nation.Cymru — former Oakwood rides in France",
+      "url": "https://nation.cymru/culture/oakwood-theme-park-rides-are-resurrected-in-france/",
+      "description": "Traces Speed to Walygator Sud-Ouest. Its prospective location for Treetops was superseded by the Grand Est project."
     }
   ],
   "heightRestrictionCm": {
@@ -25,5 +35,56 @@
   "manufacturerIds": [
     "gerstlauer-amusement-rides"
   ],
-  "description": "Préparez-vous à vivre de nouvelles sensations fortes à Walygator Sud-Ouest avec TITAN, notre nouveau roller-coaster ! Du haut de ses 35 mètres, TITAN vous propulse jusqu’à 95 km/h et 4,5 G sur un parcours de 600 mètres, ponctué de 2 inversions et d’un impressionnant angle vertical de 97°. Des chiffres qui annoncent des sensations légendaires. Mais pour comprendre réellement TITAN… il faudra monter à bord ! TITAN, la nouvelle légende à sensations fortes n’attend plus que vous !"
+  "description": "Préparez-vous à vivre de nouvelles sensations fortes à Walygator Sud-Ouest avec TITAN, notre nouveau roller-coaster ! Du haut de ses 35 mètres, TITAN vous propulse jusqu’à 95 km/h et 4,5 G sur un parcours de 600 mètres, ponctué de 2 inversions et d’un impressionnant angle vertical de 97°. Des chiffres qui annoncent des sensations légendaires. Mais pour comprendre réellement TITAN… il faudra monter à bord ! TITAN, la nouvelle légende à sensations fortes n’attend plus que vous !",
+  "history": [
+    {
+      "date": "2006-04-13",
+      "title": "Opened as Speed at Oakwood",
+      "sources": [
+        {
+          "name": "Oakwood Theme Park — historical inventory",
+          "url": "https://en.wikipedia.org/wiki/Oakwood_Theme_Park",
+          "description": "Historical ride roster, park chronology, previous ride names and movements following closure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3347870"
+        },
+        {
+          "path": "name",
+          "newValue": "Speed: No Limits"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Reopened in France as Titan",
+      "sources": [
+        {
+          "name": "Walygator Sud-Ouest — Titan",
+          "url": "https://www.walygatorparc.com/sudouest/mecanique/titan/",
+          "description": "French operator advertises the installed Gerstlauer roller coaster under its current name."
+        },
+        {
+          "name": "Nation.Cymru — former Oakwood rides in France",
+          "url": "https://nation.cymru/culture/oakwood-theme-park-rides-are-resurrected-in-france/",
+          "description": "Traces Speed to Walygator Sud-Ouest. Its prospective location for Treetops was superseded by the Grand Est project."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2677029",
+          "oldValue": "q3347870"
+        },
+        {
+          "path": "name",
+          "newValue": "Titan",
+          "oldValue": "Speed: No Limits"
+        }
+      ]
+    }
+  ]
 }
