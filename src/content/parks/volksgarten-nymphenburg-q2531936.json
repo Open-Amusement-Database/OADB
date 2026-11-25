@@ -1,12 +1,88 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q2531936",
   "slug": "volksgarten-nymphenburg",
   "wikidataId": "Q2531936",
   "name": "Volksgarten Nymphenburg",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Munich",
     "countryCode": "DE"
-  }
+  },
+  "geo": {
+    "lat": 48.156,
+    "lng": 11.5125
+  },
+  "timezone": "Europe/Berlin",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Germany"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Bavaria"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Munich"
+    }
+  ],
+  "areaHectares": 6,
+  "wikipedia": "https://de.wikipedia.org/wiki/Volksgarten_Nymphenburg",
+  "sources": [
+    {
+      "name": "Bayerischer Rundfunk — opening anniversary",
+      "url": "https://www.br.de/radio/bayern2/sendungen/kalenderblatt/volksgarten-nymphenburg-eroeffnet-100.html",
+      "description": "Historical account identifies the park and its opening on 15 May 1890."
+    },
+    {
+      "name": "Geschichte und G’schichten — Volksgartenstraße",
+      "url": "https://stadtgeschichte-muenchen.de/strassen/quellen/dokumente/volksgartenstrasse.pdf",
+      "description": "Historical account locates the former park and states it closed in January 1916; describes former attractions."
+    },
+    {
+      "name": "Gemeinde Münsing — Mitteilungsblatt 1/2021",
+      "url": "https://www.muensing.de/fileadmin/Gemeinde/Dateien/Mitteilungsblatt/ma_1-21.pdf",
+      "description": "Historical account reports a park area of 60,000 square metres."
+    },
+    {
+      "name": "Wikidata — Volksgarten Nymphenburg",
+      "url": "https://www.wikidata.org/wiki/Q2531936",
+      "description": "Approximate historical site coordinates, precision 0.001 degrees; location corroborated by historical account. This is not a precise entrance."
+    },
+    {
+      "name": "OpenStreetMap contributors — Bavaria",
+      "url": "https://www.openstreetmap.org/relation/2145268",
+      "description": "Current state boundary, admin_level 4 and English name Bavaria. ODbL data."
+    },
+    {
+      "name": "OpenStreetMap contributors — Munich",
+      "url": "https://www.openstreetmap.org/relation/62428",
+      "description": "Current city boundary, admin_level 6 and English name Munich. ODbL data; the historical site is in the modern city."
+    }
+  ],
+  "history": [
+    {
+      "date": "1890-05-15",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1916-01",
+      "title": "Closed",
+      "description": "Historical account reports closure in January 1916; the park was later demolished.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
