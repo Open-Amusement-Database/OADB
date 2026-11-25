@@ -6,6 +6,7 @@ describe("getParkSubdivision", () => {
   it.each([
     ["AT", "Austria", "Burgenland"],
     ["CH", "Switzerland", "Valais"],
+    ["NO", "Norway", "Akershus"],
     ["PL", "Poland", "Lubusz Voivodeship"],
     ["SE", "Sweden", "Halland County"],
   ])("groups %s parks by their first-level boundary", (countryCode, country, subdivision) => {
