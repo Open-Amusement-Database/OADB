@@ -24,6 +24,11 @@
       "name": "Theme Park Tribune — COTALAND in 2022",
       "url": "https://www.themeparktribune.com/vekoma-tilt-coaster-planned-for-2023-at-cotaland-in-austin/",
       "description": "Identifies the Texas Wildcat already at COTALAND, tracing the installation back to Lightwater Valley."
+    },
+    {
+      "name": "Coasterpedia — Texas Wildcat",
+      "url": "https://coasterpedia.net/wiki/Texas_Wildcat",
+      "description": "Physical coaster at Bobbejaanland 1976–81, Manning’s 1983–86, then Lightwater Valley from 1987; CC BY-SA contributors."
     }
   ],
   "attractionType": "ride",
@@ -32,6 +37,27 @@
     "schwarzkopf-gmbh"
   ],
   "history": [
+    {
+      "date": "1983",
+      "title": "Wild Cat opened at Manning’s",
+      "sources": [
+        {
+          "name": "Coasterpedia — Texas Wildcat",
+          "url": "https://coasterpedia.net/wiki/Texas_Wildcat",
+          "description": "Physical coaster at Bobbejaanland 1976–81, Manning’s 1983–86, then Lightwater Valley from 1987; CC BY-SA contributors."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "mannings-amusements-felixstowe"
+        },
+        {
+          "path": "name",
+          "newValue": "Wild Cat"
+        }
+      ]
+    },
     {
       "date": "1987",
       "title": "Rat Ride opened at Lightwater Valley",
@@ -50,11 +76,13 @@
       "changes": [
         {
           "path": "parkId",
-          "newValue": "q1850562"
+          "newValue": "q1850562",
+          "oldValue": "mannings-amusements-felixstowe"
         },
         {
           "path": "name",
-          "newValue": "Rat Ride"
+          "newValue": "Rat Ride",
+          "oldValue": "Wild Cat"
         }
       ]
     },
