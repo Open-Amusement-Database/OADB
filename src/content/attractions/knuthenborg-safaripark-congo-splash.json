@@ -20,11 +20,43 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/relation/18514036",
       "description": "Center of the mapped relation for Congo Splash. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "ABC Rides — Congo Splash service",
+      "url": "https://www.abc-rides.net/post/annual-services-completed-ready-for-the-2021-season",
+      "description": "Manufacturer identifies installation as its flume ride, operating since spring 2014, with 16 m drop."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2014",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "location": {
     "lat": 54.8187286,
     "lng": 11.5124001
+  },
+  "attractionType": "ride",
+  "enclosingParkRegionId": "knuthenborg-safaripark-limpopoland",
+  "manufacturerIds": [
+    "abc-rides"
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "metrics": {
+      "dropM": 16
+    }
   }
 }

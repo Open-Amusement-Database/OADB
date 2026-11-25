@@ -10,7 +10,9 @@
     "minUnaccompanied": 125
   },
   "description": "Family roller coaster in Limpopoland.",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "gerstlauer-bob-coaster"
+  },
   "sources": [
     {
       "name": "Knuthenborg Safaripark — Limpopoland",
@@ -20,11 +22,37 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1303322867",
       "description": "Center of the mapped way for Kampala Express. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Smart Rides — 2017 projects",
+      "url": "https://www.smartrides.de/kopie-von-projekte",
+      "description": "Identifies Kampala Express as Gerstlauer Bob Coaster."
+    },
+    {
+      "name": "CoasterClub Denmark — 2017 footage",
+      "url": "https://www.youtube.com/watch?v=_G_owf3LREE",
+      "description": "June 2017 footage confirms operating after planned May debut."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2017",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "location": {
     "lat": 54.8182432,
     "lng": 11.5130258
-  }
+  },
+  "attractionType": "ride",
+  "enclosingParkRegionId": "knuthenborg-safaripark-limpopoland",
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ]
 }
