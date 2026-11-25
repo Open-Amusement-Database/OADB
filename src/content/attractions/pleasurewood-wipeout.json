@@ -19,11 +19,47 @@
       "name": "Pleasurewood Hills — current ride availability",
       "url": "https://pleasurewoodhills.com/ride/waveswinger/",
       "description": "November 2026 operator banner identifies Wipeout as temporarily unavailable. Its removal is not announced."
+    },
+    {
+      "name": "Mitchell Library — Glasgow Garden Festival",
+      "url": "https://www.theglasgowstory.com/image/?inum=TGSA00510&t=2",
+      "description": "Local collection identifies the Coca-Cola Roller at the 1988 exhibition."
+    },
+    {
+      "name": "After the Garden Festival — Coca-Cola Roller",
+      "url": "https://www.glasgowgardenfestival.org/object_record/coca-cola-roller/",
+      "description": "Identifies the Glasgow coaster with the ride subsequently relocated to the American Adventure and Pleasurewood Hills."
     }
   ],
   "attractionType": "ride",
   "status": "seasonal",
   "history": [
+    {
+      "date": "1988",
+      "title": "Operated at the Glasgow Garden Festival",
+      "sources": [
+        {
+          "name": "Mitchell Library — Glasgow Garden Festival",
+          "url": "https://www.theglasgowstory.com/image/?inum=TGSA00510&t=2",
+          "description": "Local collection identifies the Coca-Cola Roller at the 1988 exhibition."
+        },
+        {
+          "name": "After the Garden Festival — Coca-Cola Roller",
+          "url": "https://www.glasgowgardenfestival.org/object_record/coca-cola-roller/",
+          "description": "Identifies the Glasgow coaster with the ride subsequently relocated to the American Adventure and Pleasurewood Hills."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "glasgow-garden-festival"
+        },
+        {
+          "path": "name",
+          "newValue": "Coca-Cola Roller"
+        }
+      ]
+    },
     {
       "date": "1989",
       "title": "Operated as The Missile",
@@ -42,11 +78,13 @@
       "changes": [
         {
           "path": "parkId",
-          "newValue": "q2842839"
+          "newValue": "q2842839",
+          "oldValue": "glasgow-garden-festival"
         },
         {
           "path": "name",
-          "newValue": "The Missile"
+          "newValue": "The Missile",
+          "oldValue": "Coca-Cola Roller"
         }
       ]
     },
