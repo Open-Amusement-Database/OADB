@@ -22,6 +22,16 @@
       "name": "French Wikipedia — Kingoland",
       "url": "https://fr.wikipedia.org/wiki/Kingoland",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "Park Erlebnis — Gold Rush 2020",
+      "url": "https://www.parkerlebnis.de/kingoland-das-ist-die-neue-achterbahn-gold-rush_113345.html",
+      "description": "Identifies Gold Rush as former Python at Gulliver’s Milton Keynes; article incorrectly says the park closed in 2018, but ride departure is independently established."
+    },
+    {
+      "name": "Coasterpedia — Gold Rush",
+      "url": "https://coasterpedia.net/wiki/Gold_Rush_(Kingoland)",
+      "description": "Reports former Python opening 2003 and Gold Rush at Kingoland 20 June 2020."
     }
   ],
   "manufacturerIds": [
@@ -30,5 +40,37 @@
   "heightRestrictionCm": {
     "min": 95
   },
-  "description": "Montagnes russes assises Pinfari inaugurées en 2020, ex-Python à Gulliver's Milton Keynes."
+  "description": "Montagnes russes assises Pinfari inaugurées en 2020, ex-Python à Gulliver's Milton Keynes.",
+  "history": [
+    {
+      "date": "2003",
+      "title": "Python at Gulliver’s Land",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3120770"
+        },
+        {
+          "path": "name",
+          "newValue": "Python"
+        }
+      ]
+    },
+    {
+      "date": "2020-06-20",
+      "title": "Opened at Kingoland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3120770",
+          "newValue": "q20669792"
+        },
+        {
+          "path": "name",
+          "oldValue": "Python",
+          "newValue": "Gold Rush"
+        }
+      ]
+    }
+  ]
 }
