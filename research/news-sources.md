@@ -1,12 +1,17 @@
 # OADB news sources
 
-The daily news watch covers parks in Belgium and the Netherlands. The links below are starting points for finding announcements. Cite the individual article, release, or public post when it supports a change.
+Follow OADB-relevant stories about parks worldwide, regardless of the source's language or home country. Use local-language sources when checking a story. Cite the individual article, release, or public post when it supports a change.
+
+Include draft parks in the search. Add verified facts and sources to their draft records, and keep unresolved leads in the research backlog. Preserve each park's draft status during news updates.
 
 | Source | Coverage | Where to check |
 | --- | --- | --- |
 | Looopings | Independent reporting across European parks, including smaller Belgian and Dutch parks | [Latest stories](https://www.looopings.nl/) |
+| Backseaters | Dutch-language reporting on parks, events, ride manufacturers, and industry announcements worldwide | [Article RSS feed](https://backseaters.nl/feed/) · [News listing](https://backseaters.nl/) |
+| Blooloop | Global attractions industry reporting, including US park projects, ride announcements, and shows | [News RSS feed](https://blooloop.com/feeds/news.rss) · [News listing](https://blooloop.com/news/) |
+| Themepark Magic | Follow up park news shared on the page. Check material claims against park announcements, permit filings, or other firsthand evidence and cite what supports the edit. If the feed is unavailable, mark coverage as incomplete and retry on the next run. | [Facebook page](https://www.facebook.com/themeparkmagic1/) |
 | Efteling newsroom | Official announcements, including opening dates and seasonal programmes | [Press releases](https://www.efteling.com/nl/pers/) |
 | Efteling Blog | Park updates, refurbishments, shows, and reopenings | [RSS feed](https://www.efteling.com/nl/blog/rss) · [Blog](https://www.efteling.com/nl/blog) |
-| Plopsa News | Operator announcements for Plopsa parks in Belgium and the Netherlands | [Newsroom](https://www.plopsanews.com/nl) |
+| Plopsa News | Operator announcements for Plopsa parks | [Newsroom](https://www.plopsanews.com/nl) |
 | Walibi Belgium | Walibi Belgium and Aqualibi attractions and events | [Newsroom](https://walibibelgium.prezly.com/nl) |
 | Attractiepark Toverland | Park announcements, construction updates, shows, and events | [Press releases](https://www.toverland.com/pers/persberichten) · [Official YouTube channel](https://www.youtube.com/attractieparktoverland) |
