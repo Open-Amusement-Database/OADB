@@ -9,6 +9,16 @@
       "name": "Lightwater Valley — Flying Cutlass",
       "url": "https://lightwatervalley.co.uk/rides/view/flying-cutlass",
       "description": "Operator’s attraction page identifies the experience and its admission conditions."
+    },
+    {
+      "name": "Coasterpedia — installation history",
+      "url": "https://coasterpedia.net/wiki/Flying_Cutlass",
+      "description": "Reports the named Loudoun and Lightwater placements and dates."
+    },
+    {
+      "name": "Amusement Today — Lightwater 2011",
+      "url": "https://amusementtoday.com/backissues/at_june_2011_web.pdf",
+      "description": "Contemporary report of Loudoun ride acquisition for Lightwater Valley; confirms new pirate area."
     }
   ],
   "attractionType": "ride",
@@ -16,5 +26,37 @@
     "min": 110
   },
   "enclosingParkRegionId": "lightwater-valley-skeleton-cove",
-  "status": "seasonal"
+  "status": "seasonal",
+  "history": [
+    {
+      "date": "2003",
+      "title": "Operated at Loudoun Castle",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q15242976"
+        },
+        {
+          "path": "name",
+          "newValue": "HMS Flora MacDougal"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Opened at Lightwater Valley",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q15242976",
+          "newValue": "q1850562"
+        },
+        {
+          "path": "name",
+          "oldValue": "HMS Flora MacDougal",
+          "newValue": "Flying Cutlass"
+        }
+      ]
+    }
+  ]
 }
