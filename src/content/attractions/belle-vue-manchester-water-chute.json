@@ -2,15 +2,67 @@
   "id": "belle-vue-manchester-water-chute",
   "slug": "belle-vue-manchester-water-chute",
   "draft": false,
-  "parkId": "q4883720",
-  "name": "Water Chute",
+  "parkId": "q578703",
+  "name": "Vikingar",
   "sources": [
     {
       "name": "Manchester History — Belle Vue timeline",
       "url": "https://manchesterhistory.net/bellevue/timeline.html",
       "description": "David Boardman’s chronology, based on Robert Nicholls’s local history, distinguishes additions to the zoo and fair and the site’s phased closure."
+    },
+    {
+      "name": "Pleasure Beach Database — Vikingar",
+      "url": "https://www.pbdb.co.uk/rides/vikingar/",
+      "description": "Documents transfer of the Belle Vue Water Chute to Blackpool for 1979, replacement of its wooden structure by steel, later Vikingar name, and closure reported as 2003."
+    },
+    {
+      "name": "RideRater — Blackpool timeline",
+      "url": "https://riderater.co.uk/8783/blackpool-pleasure-beach-a-complete-timeline/",
+      "description": "Independently reports relocation from Belle Vue and 1979 Blackpool opening."
     }
   ],
   "attractionType": "ride",
-  "status": "defunct"
+  "status": "defunct",
+  "description": "The former Belle Vue Water Chute was rebuilt with a steel structure at Blackpool in 1979 and later rethemed as Vikingar.",
+  "history": [
+    {
+      "date": "1957",
+      "title": "Water Chute at Belle Vue",
+      "sources": [
+        {
+          "name": "Pleasure Beach Database — Vikingar",
+          "url": "https://www.pbdb.co.uk/rides/vikingar/",
+          "description": "Documents transfer of the Belle Vue Water Chute to Blackpool for 1979, replacement of its wooden structure by steel, later Vikingar name, and closure reported as 2003."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q4883720"
+        },
+        {
+          "path": "name",
+          "newValue": "Water Chute"
+        }
+      ]
+    },
+    {
+      "date": "1979",
+      "title": "Rebuilt and opened at Blackpool",
+      "sources": [
+        {
+          "name": "Pleasure Beach Database — Vikingar",
+          "url": "https://www.pbdb.co.uk/rides/vikingar/",
+          "description": "Documents transfer of the Belle Vue Water Chute to Blackpool for 1979, replacement of its wooden structure by steel, later Vikingar name, and closure reported as 2003."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q4883720",
+          "newValue": "q578703"
+        }
+      ]
+    }
+  ]
 }

@@ -4,9 +4,9 @@
   "wikidataId": "Q2071673",
   "parkId": "q578703",
   "name": "Infusion",
-  "status": "operating",
+  "status": "seasonal",
   "description": "inverted steel roller coaster at Blackpool Pleasure Beach, Lancashire, England",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 53.7898478,
     "lng": -3.0574975
@@ -16,6 +16,95 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/566474290",
       "description": "Center of the mapped way for Infusion. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Pleasure Beach Resort — 2026 park map",
+      "url": "https://www.blackpoolpleasurebeach.com/app/uploads/2026/05/Park-Map_2026_MAP.pdf",
+      "description": "2026 operator map identifies current rides and park amenities."
+    },
+    {
+      "name": "Pleasure Beach Resort — rides directory",
+      "url": "https://www.blackpoolpleasurebeach.com/rides/",
+      "description": "Official park ride and attraction descriptions; River Caves listing predates its temporary closure."
+    },
+    {
+      "name": "Pleasure Beach Database — Infusion",
+      "url": "https://www.pbdb.co.uk/rides/infusion/",
+      "description": "Reports former Southport Traumatizer and 2007 opening at Blackpool."
+    },
+    {
+      "name": "Bournemouth University — Thrills and spills",
+      "url": "https://eprints.bournemouth.ac.uk/24663/3/Thrills%20and%20spills.pdf",
+      "description": "Independent published research confirms the Southport Traumatizer transfer and Blackpool Infusion name."
+    },
+    {
+      "name": "Pleasure Beach Resort — height restrictions",
+      "url": "https://www.blackpoolpleasurebeach.com/height-restrictions/",
+      "description": "Current park height selector distinguishes solo and accompanied minima; Infusion maximum 200 cm."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "history": [
+    {
+      "date": "1999",
+      "title": "Opened as Traumatizer at Southport",
+      "sources": [
+        {
+          "name": "Pleasure Beach Database — Infusion",
+          "url": "https://www.pbdb.co.uk/rides/infusion/",
+          "description": "Reports former Southport Traumatizer and 2007 opening at Blackpool."
+        },
+        {
+          "name": "Bournemouth University — Thrills and spills",
+          "url": "https://eprints.bournemouth.ac.uk/24663/3/Thrills%20and%20spills.pdf",
+          "description": "Independent published research confirms the Southport Traumatizer transfer and Blackpool Infusion name."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3338999"
+        },
+        {
+          "path": "name",
+          "newValue": "Traumatizer"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Reopened as Infusion at Blackpool",
+      "sources": [
+        {
+          "name": "Pleasure Beach Database — Infusion",
+          "url": "https://www.pbdb.co.uk/rides/infusion/",
+          "description": "Reports former Southport Traumatizer and 2007 opening at Blackpool."
+        },
+        {
+          "name": "Bournemouth University — Thrills and spills",
+          "url": "https://eprints.bournemouth.ac.uk/24663/3/Thrills%20and%20spills.pdf",
+          "description": "Independent published research confirms the Southport Traumatizer transfer and Blackpool Infusion name."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3338999",
+          "newValue": "q578703"
+        },
+        {
+          "path": "name",
+          "oldValue": "Traumatizer",
+          "newValue": "Infusion"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 132,
+    "max": 200
+  }
 }
