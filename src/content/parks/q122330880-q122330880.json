@@ -5,12 +5,89 @@
   "name": "Karls Erlebnis-Dorf Elstal",
   "status": "operating",
   "address": {
+    "streetAddress": "Zur Döberitzer Heide 1",
+    "postalCode": "14641",
     "locality": "Wustermark",
     "countryCode": "DE"
   },
-  "administrativeRegionLevel1": {
-    "name": "Brandenburg",
-    "wikidataId": "Q1208"
+  "draft": false,
+  "website": "https://karls.de/elstal/",
+  "geo": {
+    "lat": 52.531959,
+    "lng": 12.996676
   },
-  "draft": true
+  "timezone": "Europe/Berlin",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Brandenburg"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Landkreis Havelland"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Wustermark"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "karls-tourismus",
+      "sources": [
+        {
+          "name": "UVP report — Karls Elstal",
+          "url": "https://www.uvp-verbund.de/documents-ige-ng/igc_bb/F26E4A5A-C853-441D-A656-DE67063015D0/III_01_Umweltvertr%C3%A4glichkeitsuntersuchung_UVP-Bericht_19.09.10.pdf",
+          "description": "Names Karls Tourismus GmbH and Karls Markt OHG as operating the existing Erlebnis-Dorf."
+        }
+      ]
+    },
+    {
+      "organizationId": "karls-markt",
+      "sources": [
+        {
+          "name": "UVP report — Karls Elstal",
+          "url": "https://www.uvp-verbund.de/documents-ige-ng/igc_bb/F26E4A5A-C853-441D-A656-DE67063015D0/III_01_Umweltvertr%C3%A4glichkeitsuntersuchung_UVP-Bericht_19.09.10.pdf",
+          "description": "Names both companies as operating the existing Erlebnis-Dorf."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Karls — opening times",
+      "url": "https://karls.de/oeffnungszeiten/",
+      "description": "Elstal opens daily, attractions subject to individual schedules."
+    },
+    {
+      "name": "Karls — Elstal 2026 park plan",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/a970eb62-236d-11f1-96c4-52544d1a2c37/els_dorfkarten_dinlang_8seitig_zickzack_1.pdf",
+      "description": "Park identity, address, locations and attractions."
+    },
+    {
+      "name": "Brandenburg state government — Elstal",
+      "url": "https://www.brandenburg.de/sixcms/detail.php?id=233309",
+      "description": "Dates opening to 2014."
+    },
+    {
+      "name": "OpenStreetMap contributors — Elstal",
+      "url": "https://www.openstreetmap.org/way/265501835",
+      "description": "Named park way at official address and operator; approximate mean polygon vertices. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Wustermark",
+      "url": "https://www.openstreetmap.org/relation/1240551",
+      "description": "Municipality in Havelland 62413 and Brandenburg 62504; Wikidata P131 corroborates. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2014",
+      "title": "Erlebnis-Dorf Elstal opened"
+    }
+  ],
+  "imageIds": [
+    "394cba16-94e4-4ac3-8fdf-f4075ce8eb7d"
+  ],
+  "primaryImageId": "394cba16-94e4-4ac3-8fdf-f4075ce8eb7d"
 }
