@@ -1,12 +1,139 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q19962434",
   "slug": "freizeitpark-kirchhorst",
   "wikidataId": "Q19962434",
   "name": "Freizeitpark Kirchhorst",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Steller Straße 49",
+    "postalCode": "30916",
     "locality": "Isernhagen",
     "countryCode": "DE"
-  }
+  },
+  "geo": {
+    "lat": 52.45081,
+    "lng": 9.92652
+  },
+  "timezone": "Europe/Berlin",
+  "wikipedia": "https://de.wikipedia.org/wiki/Freizeitpark_Kirchhorst",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Lower Saxony"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Region Hannover"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Isernhagen"
+    }
+  ],
+  "areaHectares": 10,
+  "operation": [
+    {
+      "organizationId": "freizeitpark-kirchhorst-bembom-brothers",
+      "notes": "Final reported operator; exact operating dates not independently established.",
+      "sources": [
+        {
+          "name": "Coola Irrgang — Freizeitpark Kirchhorst",
+          "url": "https://coola.irrgang.eu/freizeitpark-kirchhorst/",
+          "description": "Identifies Freizeitpark Kirchhorst Bembom Brothers GmbH as final operator."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hannover.de — Der verwunschene Freizeitpark",
+      "url": "https://www.hannover.de/Kultur-Freizeit/Geschichte-Geschichten/Echt-hann%C3%B6versch/Zehn-Dinge/Zehn-Geheimnisse-aus-Hannover/Der-verwunschene-Freizeitpark-in-Kirchhorst",
+      "description": "Former park, site address, 1971 opening, 1977 expansion from approximately 8 to 10 hectares and name change; describes rides and later use of site. Its opening name Blumenland conflicts with other sources reporting Blumenhof."
+    },
+    {
+      "name": "Neue Presse — Freizeitpark Kirchhorst",
+      "url": "https://www.neuepresse.de/lokales/hannover/freizeitpark-kirchhorst-matthias-brodowy-und-der-geist-der-monsterkrake-SCW6VIRYS5BUPNKM7FWJVMHTJQ.html",
+      "description": "First-person retrospective states park closed in autumn 1985."
+    },
+    {
+      "name": "Coola Irrgang — Freizeitpark Kirchhorst",
+      "url": "https://coola.irrgang.eu/freizeitpark-kirchhorst/",
+      "description": "Quotes a 1984 park brochure and reports 1986 closure and Blumenhof opening name; conflicting closure year retained as candidate."
+    },
+    {
+      "name": "OpenStreetMap — former park site",
+      "url": "https://www.openstreetmap.org/way/102471796",
+      "description": "OpenStreetMap contributors, ODbL. Coordinates approximate the centroid of the mapped former park brownfield, not an entrance."
+    },
+    {
+      "name": "OpenStreetMap — Lower Saxony",
+      "url": "https://www.openstreetmap.org/relation/62771",
+      "description": "OpenStreetMap contributors, ODbL. State boundary and English name; admin level 4."
+    },
+    {
+      "name": "OpenStreetMap — Region Hannover",
+      "url": "https://www.openstreetmap.org/relation/62764",
+      "description": "OpenStreetMap contributors, ODbL. Administrative region level 6."
+    },
+    {
+      "name": "OpenStreetMap — Isernhagen",
+      "url": "https://www.openstreetmap.org/relation/1612937",
+      "description": "OpenStreetMap contributors, ODbL. Municipality at level 8; Wikidata P131 chain connects the park with Isernhagen and Region Hannover."
+    }
+  ],
+  "history": [
+    {
+      "date": "1971",
+      "title": "Opened",
+      "description": "Opened under a name reported as Blumenhof or Blumenland.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1977",
+      "title": "Renamed Wunderland and expanded",
+      "description": "The site was expanded from approximately 8 to 10 hectares."
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1985",
+          "sources": [
+            {
+              "name": "Neue Presse — Matthias Brodowy",
+              "url": "https://www.neuepresse.de/lokales/hannover/freizeitpark-kirchhorst-matthias-brodowy-und-der-geist-der-monsterkrake-SCW6VIRYS5BUPNKM7FWJVMHTJQ.html",
+              "description": "Retrospective says autumn 1985."
+            }
+          ]
+        },
+        {
+          "date": "1986",
+          "sources": [
+            {
+              "name": "Coola Irrgang — Freizeitpark Kirchhorst",
+              "url": "https://coola.irrgang.eu/freizeitpark-kirchhorst/",
+              "description": "Reports closure in 1986."
+            }
+          ]
+        }
+      ],
+      "title": "Closed permanently",
+      "description": "Accounts differ on the closure year; 1985 may indicate the final operating season and 1986 the closure, but this is not verified.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "5855fbc0-0bff-43fd-8eca-8a363f7c3b73"
+  ],
+  "primaryImageId": "5855fbc0-0bff-43fd-8eca-8a363f7c3b73"
 }
