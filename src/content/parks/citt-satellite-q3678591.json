@@ -3,8 +3,9 @@
   "slug": "citta-satellite",
   "wikidataId": "Q3678591",
   "name": "Città Satellite",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Via del Laghetto",
     "locality": "Limbiate",
     "countryCode": "IT"
   },
@@ -12,5 +13,129 @@
     "name": "Lombardy",
     "wikidataId": "Q1210"
   },
-  "draft": true
+  "draft": false,
+  "geo": {
+    "lat": 45.5916112,
+    "lng": 9.1063087
+  },
+  "timezone": "Europe/Rome",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Lombardy"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Municipality of Limbiate — planning report",
+      "url": "https://trasparenza.comune.limbiate.mb.it/lodovico/PGT_Pubblicato/1.%20DOCUMENTO%20DI%20PIANO/1.%20Relazione/%2845%29%28Limbiate%29DdP.pdf",
+      "description": "Identifies Greenland with Città Satellite, dates origins to 1964–1965, reports 2002 seizure and another closure in summer 2008, and describes abandonment."
+    },
+    {
+      "name": "Court-appointed property appraisal — Città Satellite",
+      "url": "https://astetribunali24.ilsole24ore.com/wp-content/uploads/2025/03/4-RGE-269-2021-perizia-Arch.-Vincenzo-Roberto-Aprile-rettifica.pdf",
+      "description": "Property appraisal records derelict Montagne Russe, the scenic railway tracks and station, shooting gallery, model-car track and unused restaurants. The inspection describes an earlier condition and does not prove they remain standing today."
+    },
+    {
+      "name": "Prima Monza — site back at auction",
+      "url": "https://primamonza.it/attualita/citta-satellite-torna-allasta/",
+      "description": "March 2025 report says the 2024 provisional buyer did not complete the purchase and the derelict site returned to auction; no amusement-park reopening."
+    },
+    {
+      "name": "VareseNews — former Greenland",
+      "url": "https://www.varesenews.it/2024/06/aggiudicazione-provvisoria-per-lex-greenland-di-limbiate-un-nuovo-capitolo-per-lex-citta-satellite/1973763/",
+      "description": "Calls Greenland and Città Satellite the same park, but reports final closure in 2002; the municipal report describes a further 2008 closure."
+    },
+    {
+      "name": "Sempione News — Greenland",
+      "url": "https://www.sempionenews.it/cronaca/greenland-in-primavera-nuove-attrazioni/",
+      "description": "Reports final closure in 2009; conflicts with the municipal account of 2002 seizure and summer 2008 closure. No exact final closure date is settled."
+    },
+    {
+      "name": "OpenStreetMap contributors — Città Satellite",
+      "url": "https://www.openstreetmap.org/way/1020667555",
+      "description": "Way tagged Q3678591 and disused theme park, geometry midpoint 45.5916112, 9.1063087; ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Lombardy",
+      "url": "https://www.openstreetmap.org/relation/44879",
+      "description": "Administrative level 4; ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1965",
+      "title": "Città Satellite opened",
+      "description": "Municipality places creation in 1964–1965; 1965 is the reported opening year.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Municipality of Limbiate — planning report",
+          "url": "https://trasparenza.comune.limbiate.mb.it/lodovico/PGT_Pubblicato/1.%20DOCUMENTO%20DI%20PIANO/1.%20Relazione/%2845%29%28Limbiate%29DdP.pdf",
+          "description": "Identifies Greenland with Città Satellite, dates origins to 1964–1965, reports 2002 seizure and another closure in summer 2008, and describes abandonment."
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Judicial seizure",
+      "description": "Municipality records seizure in 2002 but also a later closure in summer 2008.",
+      "sources": [
+        {
+          "name": "Municipality of Limbiate — planning report",
+          "url": "https://trasparenza.comune.limbiate.mb.it/lodovico/PGT_Pubblicato/1.%20DOCUMENTO%20DI%20PIANO/1.%20Relazione/%2845%29%28Limbiate%29DdP.pdf",
+          "description": "Identifies Greenland with Città Satellite, dates origins to 1964–1965, reports 2002 seizure and another closure in summer 2008, and describes abandonment."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Park closed during ownership dispute",
+      "description": "Municipality reports a further closure in summer 2008; other accounts report final closure in 2002 or 2009, so the definitive end date is uncertain.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Municipality of Limbiate — planning report",
+          "url": "https://trasparenza.comune.limbiate.mb.it/lodovico/PGT_Pubblicato/1.%20DOCUMENTO%20DI%20PIANO/1.%20Relazione/%2845%29%28Limbiate%29DdP.pdf",
+          "description": "Identifies Greenland with Città Satellite, dates origins to 1964–1965, reports 2002 seizure and another closure in summer 2008, and describes abandonment."
+        },
+        {
+          "name": "VareseNews — former Greenland",
+          "url": "https://www.varesenews.it/2024/06/aggiudicazione-provvisoria-per-lex-greenland-di-limbiate-un-nuovo-capitolo-per-lex-citta-satellite/1973763/",
+          "description": "Calls Greenland and Città Satellite the same park, but reports final closure in 2002; the municipal report describes a further 2008 closure."
+        },
+        {
+          "name": "Sempione News — Greenland",
+          "url": "https://www.sempionenews.it/cronaca/greenland-in-primavera-nuove-attrazioni/",
+          "description": "Reports final closure in 2009; conflicts with the municipal account of 2002 seizure and summer 2008 closure. No exact final closure date is settled."
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Former site held by Parco Giochi Groane",
+      "description": "Local reporting identifies Parco Giochi Groane as site owner during the proposed redevelopment; a fishing lake reopened, not the former amusement park. Later ownership is not established.",
+      "sources": [
+        {
+          "name": "Prima Monza — 2021 fishing lake",
+          "url": "https://primamonza.it/altro/a-citta-satellite-riapre-il-laghetto-per-pescare/",
+          "description": "Reports the landowner and lake activity during the redevelopment proposal."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "2d1ed6a6-7bc0-46ba-a12d-7a9b6c1126fb"
+  ],
+  "primaryImageId": "2d1ed6a6-7bc0-46ba-a12d-7a9b6c1126fb"
 }
