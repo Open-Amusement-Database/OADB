@@ -9,11 +9,48 @@
       "name": "Lightwater Valley — Monkey Drop",
       "url": "https://lightwatervalley.co.uk/rides/view/monkey-drop",
       "description": "Operator’s attraction page identifies the experience and its admission conditions."
+    },
+    {
+      "name": "Coasterpedia — Monkey Drop",
+      "url": "https://coasterpedia.net/wiki/Monkey_Drop",
+      "description": "Identifies the physical Monkey Jump at Fantasy Island, 2001–2020, at Lightwater Valley from 2021."
     }
   ],
   "attractionType": "ride",
   "heightRestrictionCm": {
     "min": 110
   },
-  "status": "seasonal"
+  "status": "seasonal",
+  "history": [
+    {
+      "date": "2001",
+      "title": "Opened as Monkey Jump at Fantasy Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5434306"
+        },
+        {
+          "path": "name",
+          "newValue": "Monkey Jump"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Reopened as Monkey Drop at Lightwater Valley",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5434306",
+          "newValue": "q1850562"
+        },
+        {
+          "path": "name",
+          "oldValue": "Monkey Jump",
+          "newValue": "Monkey Drop"
+        }
+      ]
+    }
+  ]
 }
