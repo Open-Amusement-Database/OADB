@@ -3,14 +3,133 @@
   "slug": "smart-park",
   "wikidataId": "Q60967671",
   "name": "Smart Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Eckerö",
-    "countryCode": "FI"
+    "countryCode": "FI",
+    "streetAddress": "Eckerövägen 388",
+    "postalCode": "22270"
   },
-  "administrativeRegionLevel1": {
-    "name": "Åland",
-    "wikidataId": "Q5689"
+  "draft": false,
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors — Smart Park",
+      "url": "https://www.openstreetmap.org/way/849735306",
+      "description": "Mapped amusement park site. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Åland Islands",
+      "url": "https://www.openstreetmap.org/relation/2375170",
+      "description": "Finnish regional boundary at administrative level 4. ODbL."
+    },
+    {
+      "name": "Huvipuisto.Net — Smart Park",
+      "url": "https://www.huvipuisto.net/smartpark.html",
+      "description": "Documents the operating seasons, succession of operators and the 2024 visitor inventory, including three carousels whose individual names are unknown."
+    },
+    {
+      "name": "Ålands Radio — interview with the operator",
+      "url": "https://alandsradio.ax/nyheter/smartpark-och-leklandet-i-konkurs-vad-gick-snett",
+      "description": "Former operator Mattias Eriksson describes closure after bankruptcy and the two separate businesses."
+    },
+    {
+      "name": "Mäklarhuset Åland — bankruptcy estate sale",
+      "url": "https://www.maklarhuset.ax/objekt-till-salu/familjeparken-smartpark",
+      "description": "September 2026 sale listing for the former park in Kyrkoby. The sale covers multiple properties with a combined area of 11.6 hectares."
+    },
+    {
+      "name": "Government of Åland — grant decision",
+      "url": "https://www.regeringen.ax/sites/default/files/attachments/protocol/Beslutslista%202025-01-07%20webben.pdf",
+      "description": "Identifies Leklandet Åland Ab and the December 2024 bankruptcy."
+    }
+  ],
+  "geo": {
+    "lat": 60.212688,
+    "lng": 19.604978
   },
-  "draft": true
+  "timezone": "Europe/Helsinki",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Åland Islands"
+    }
+  ],
+  "areaHectares": 7,
+  "operation": [
+    {
+      "organizationId": "krutbyn-ab",
+      "effectiveFrom": "2015",
+      "effectiveTo": "2017",
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Smart Park",
+          "url": "https://www.huvipuisto.net/smartpark.html",
+          "description": "Documents the operating seasons, succession of operators and the 2024 visitor inventory, including three carousels whose individual names are unknown."
+        }
+      ]
+    },
+    {
+      "organizationId": "leklandet-aland-ab",
+      "effectiveFrom": "2017",
+      "effectiveTo": "2024",
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Smart Park",
+          "url": "https://www.huvipuisto.net/smartpark.html",
+          "description": "Documents the operating seasons, succession of operators and the 2024 visitor inventory, including three carousels whose individual names are unknown."
+        },
+        {
+          "name": "Government of Åland — grant decision",
+          "url": "https://www.regeringen.ax/sites/default/files/attachments/protocol/Beslutslista%202025-01-07%20webben.pdf",
+          "description": "Identifies Leklandet Åland Ab and the December 2024 bankruptcy."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Smart Park opened in Eckerö",
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Smart Park",
+          "url": "https://www.huvipuisto.net/smartpark.html",
+          "description": "Documents the operating seasons, succession of operators and the 2024 visitor inventory, including three carousels whose individual names are unknown."
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Park taken over by the operator of Leklandet",
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Smart Park",
+          "url": "https://www.huvipuisto.net/smartpark.html",
+          "description": "Documents the operating seasons, succession of operators and the 2024 visitor inventory, including three carousels whose individual names are unknown."
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Closed after the summer season",
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Smart Park",
+          "url": "https://www.huvipuisto.net/smartpark.html",
+          "description": "Documents the operating seasons, succession of operators and the 2024 visitor inventory, including three carousels whose individual names are unknown."
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Bankruptcy estate offered the property and equipment for sale",
+      "sources": [
+        {
+          "name": "Mäklarhuset Åland — bankruptcy estate sale",
+          "url": "https://www.maklarhuset.ax/objekt-till-salu/familjeparken-smartpark",
+          "description": "September 2026 sale listing for the former park in Kyrkoby. The sale covers multiple properties with a combined area of 11.6 hectares."
+        }
+      ]
+    }
+  ]
 }
