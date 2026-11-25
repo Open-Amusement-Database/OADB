@@ -6,22 +6,119 @@
   "status": "operating",
   "address": {
     "locality": "San Bartolomé de Tirajana",
-    "countryCode": "ES"
+    "countryCode": "ES",
+    "streetAddress": "Barranco del Águila, s/n",
+    "postalCode": "35100"
   },
-  "administrativeRegionLevel1": {
-    "name": "Canary Islands",
-    "wikidataId": "Q5813"
-  },
-  "draft": true,
+  "draft": false,
   "socials": {
     "facebook": "https://www.facebook.com/SiouxCityGranCanaria",
     "instagram": "https://www.instagram.com/parquesiouxcitygc"
   },
   "sources": [
     {
-      "name": "Sioux City Park — official social accounts",
+      "name": "Sioux City Park — official park map",
+      "url": "https://www.siouxcitypark.com/wp-content/uploads/2025/01/mapa-sioux-city.png",
+      "description": "Numbered site plan identifies themed sets, museums, ranch, general store, saloon, restaurant and play area."
+    },
+    {
+      "name": "Sioux City Park — current show schedule",
+      "url": "https://www.siouxcitypark.com/shows/",
+      "description": "Weekday and weekend schedules distinguish the street shows, theatre performances, Mexican bandits and children’s entertainment."
+    },
+    {
+      "name": "Sioux City Park — privacy policy",
       "url": "https://www.siouxcitypark.com/privacy-policy/",
-      "description": "Official website links the facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Names Servicios Zoológicos Integrales S.L., tax ID B35987908, trading as Sioux City Park."
+    },
+    {
+      "name": "Sioux City Park — park and film history",
+      "url": "https://www.siouxcitypark.com/peliculas/",
+      "description": "Dates the western film-set park to 1972."
+    },
+    {
+      "name": "Gran Canaria Tourism — Sioux City Park",
+      "url": "https://www.grancanaria.com/turismo/en/with-the-family/gran-canaria-8-parks-and-1-island/sioux-city-park-canon-del-aguila/",
+      "description": "Tourist-board account of the film-set village, museums, horse riding, livestock and specialist performances."
+    },
+    {
+      "name": "Tourinews — park announcement on filming",
+      "url": "https://www.tourinews.es/destinos-turismo/gran-canaria-parque-tematico-mas-antiguo-rodaje-internacional_4469276_102.html",
+      "description": "Reports 1971 construction, 1972 opening, and temporary closure to visitors from June 2022 for filming and renovations."
+    },
+    {
+      "name": "Sioux City Park — restaurant",
+      "url": "https://www.siouxcitypark.com/restaurante/",
+      "description": "Operator menu for its American restaurant."
+    },
+    {
+      "name": "OpenStreetMap contributors — Sioux City Park",
+      "url": "https://www.openstreetmap.org/way/136149651",
+      "description": "Mapped park boundary and approximate centre. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Canary Islands",
+      "url": "https://www.openstreetmap.org/relation/349048",
+      "description": "First-level autonomous community boundary. ODbL."
+    }
+  ],
+  "website": "https://www.siouxcitypark.com/",
+  "geo": {
+    "lat": 27.787079,
+    "lng": -15.534704
+  },
+  "timezone": "Atlantic/Canary",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Canary Islands"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "servicios-zoologicos-integrales",
+      "sources": [
+        {
+          "name": "Sioux City Park — privacy policy",
+          "url": "https://www.siouxcitypark.com/privacy-policy/",
+          "description": "Names Servicios Zoológicos Integrales S.L., tax ID B35987908, trading as Sioux City Park."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1972",
+      "title": "Western town opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Sioux City Park — park and film history",
+          "url": "https://www.siouxcitypark.com/peliculas/",
+          "description": "Dates the western film-set park to 1972."
+        },
+        {
+          "name": "Tourinews — park announcement on filming",
+          "url": "https://www.tourinews.es/destinos-turismo/gran-canaria-parque-tematico-mas-antiguo-rodaje-internacional_4469276_102.html",
+          "description": "Reports 1971 construction, 1972 opening, and temporary closure to visitors from June 2022 for filming and renovations."
+        }
+      ]
+    },
+    {
+      "date": "2022-06",
+      "title": "Temporary filming and refurbishment closure",
+      "sources": [
+        {
+          "name": "Tourinews — park announcement on filming",
+          "url": "https://www.tourinews.es/destinos-turismo/gran-canaria-parque-tematico-mas-antiguo-rodaje-internacional_4469276_102.html",
+          "description": "Reports 1971 construction, 1972 opening, and temporary closure to visitors from June 2022 for filming and renovations."
+        }
+      ]
     }
   ]
 }
