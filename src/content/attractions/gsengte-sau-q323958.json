@@ -1,10 +1,41 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q323958",
   "slug": "gsengte-sau",
   "wikidataId": "Q323958",
   "parkId": "q520675",
   "name": "G’sengte Sau",
   "status": "operating",
-  "description": "Gerstlauer bobsled roller coaster at Erlebnispark Tripsdrill"
+  "description": "Gerstlauer bobsled roller coaster at Erlebnispark Tripsdrill",
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Tripsdrill — 2026 park map",
+      "url": "https://tripsdrill.de/fileadmin/Erlebnispark/Parkplan_Erlebnispark/2026_Website_Parkplan_mit_Legende.jpg",
+      "description": "Official map labels the attraction and includes it in ride safety table."
+    },
+    {
+      "name": "Manufacturer — Tripsdrill coaster",
+      "url": "https://www.gerstlauer-rides.de/unternehmen/geschichte",
+      "description": "Manufacturer history identifies G’sengte Sau in 1998; regional technical article https://epub.sub.uni-hamburg.de/epub/volltexte/2015/47784/pdf/ZARTBITTER_Ball_2015.pdf identifies Bobsled Coaster."
+    }
+  ],
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "bobsled-coaster"
+  },
+  "history": [
+    {
+      "date": "1998",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
