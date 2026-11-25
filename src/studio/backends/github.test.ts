@@ -175,7 +175,7 @@ describe("GitHubBackend", () => {
         ],
       ]),
     });
-    const fetchMock = vi.fn(async () =>
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL) =>
       Response.json({ data: { createCommitOnBranch: { commit: { oid: "head-2" } } } }),
     );
     vi.stubGlobal("fetch", fetchMock);
