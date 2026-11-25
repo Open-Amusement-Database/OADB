@@ -2,9 +2,87 @@
   "id": "q7537977",
   "slug": "freestyle",
   "wikidataId": "Q7537977",
-  "parkId": "q940673",
+  "parkId": "q845460",
   "name": "Freestyle",
   "status": "operating",
-  "description": "roller coaster",
-  "draft": true
+  "description": "Stand-up roller coaster formerly SkyRider at Canada’s Wonderland, moved to Cavallino Matto as Freestyle.",
+  "draft": false,
+  "sources": [
+    {
+      "name": "Cavallino Matto — attraction directory",
+      "url": "https://www.cavallinomatto.it/index.php/attrazioni/",
+      "description": "Official park attraction directory, checked 25 November 2026; seasonal schedules vary."
+    },
+    {
+      "name": "Canada’s Wonderland — SkyRider 2014",
+      "url": "https://www.newswire.ca/news-releases/canadas-wonderland-retires-iconic-stand-up-roller-coaster-skyrider-after-29-years-515206951.html",
+      "description": "Original operator dates SkyRider to May 1985 and closure September 1, 2014."
+    },
+    {
+      "name": "ParksTrip — Freestyle",
+      "url": "https://www.parkstrip.fr/2015/04/freestyle-un-stand-up-coaster-sexhibe.html",
+      "description": "Identifies Freestyle as the Togo SkyRider relocated from Canada’s Wonderland for 2015."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 140
+  },
+  "attractionType": "ride",
+  "history": [
+    {
+      "date": "1985-05",
+      "title": "Opened as SkyRider at Canada’s Wonderland",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q940673"
+        },
+        {
+          "path": "name",
+          "newValue": "SkyRider"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada’s Wonderland — SkyRider 2014",
+          "url": "https://www.newswire.ca/news-releases/canadas-wonderland-retires-iconic-stand-up-roller-coaster-skyrider-after-29-years-515206951.html",
+          "description": "Original operator dates SkyRider to May 1985 and closure September 1, 2014."
+        }
+      ]
+    },
+    {
+      "date": "2014-09-01",
+      "title": "Closed at Canada’s Wonderland",
+      "sources": [
+        {
+          "name": "Canada’s Wonderland — SkyRider 2014",
+          "url": "https://www.newswire.ca/news-releases/canadas-wonderland-retires-iconic-stand-up-roller-coaster-skyrider-after-29-years-515206951.html",
+          "description": "Original operator dates SkyRider to May 1985 and closure September 1, 2014."
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Reopened as Freestyle",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q940673",
+          "newValue": "q845460"
+        },
+        {
+          "path": "name",
+          "oldValue": "SkyRider",
+          "newValue": "Freestyle"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ParksTrip — Freestyle",
+          "url": "https://www.parkstrip.fr/2015/04/freestyle-un-stand-up-coaster-sexhibe.html",
+          "description": "Identifies Freestyle as the Togo SkyRider relocated from Canada’s Wonderland for 2015."
+        }
+      ]
+    }
+  ]
 }
