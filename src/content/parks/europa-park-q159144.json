@@ -5,14 +5,12 @@
   "name": "Europa-Park",
   "status": "operating",
   "address": {
+    "streetAddress": "Europa-Park-Straße 2",
+    "postalCode": "77977",
     "locality": "Rust",
     "countryCode": "DE"
   },
-  "administrativeRegionLevel1": {
-    "name": "Baden-Württemberg",
-    "wikidataId": "Q985"
-  },
-  "draft": true,
+  "draft": false,
   "imageIds": [
     "e97617db-8d3c-5fe1-afa4-44d92085830f"
   ],
@@ -30,6 +28,82 @@
       "name": "Europa-Park — official social accounts",
       "url": "https://www.europapark.de/de/social-media-channels",
       "description": "Official social directory / media website identifies the facebook, instagram, x, tiktok, youtube, linkedin accounts. Checked 2026-11-18."
+    },
+    {
+      "name": "OpenStreetMap contributors — Europa-Park",
+      "url": "https://www.openstreetmap.org/way/33076717",
+      "description": "Named theme-park way, matching Wikidata Q159144 and address. The coordinates are its approximate polygon centroid; OpenStreetMap data is ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — administrative hierarchy",
+      "url": "https://www.openstreetmap.org/relation/453000",
+      "description": "Rust municipality; surrounding Ortenaukreis relation 62624, Regierungsbezirk Freiburg 2106112 and Baden-Württemberg 62611. ODbL. Wikidata P131 chain corroborates hierarchy."
+    },
+    {
+      "name": "Europa-Park — about",
+      "url": "https://www.europapark.de/de/freizeitpark/infos/ueber-europa-park",
+      "description": "Official opening date, family history and current status."
+    },
+    {
+      "name": "MACK Group — park facts",
+      "url": "https://mack.group/de/presse-medien/pressemitteilungen/2024-01-19/der-europa-park-in-stichworten-12",
+      "description": "Official park opening and owner; 134 hectares includes broader estate and is not asserted as park area."
+    },
+    {
+      "name": "Europa-Park — official attraction overview",
+      "url": "https://www.europapark.de/de/freizeitpark/alle-attraktionen-des-europa-park",
+      "description": "Current attractions checked 2026-11-25."
+    }
+  ],
+  "geo": {
+    "lat": 48.265738,
+    "lng": 7.720036
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Baden-Württemberg"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Regierungsbezirk Freiburg"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Ortenaukreis"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Rust"
+    }
+  ],
+  "timezone": "Europe/Berlin",
+  "website": "https://www.europapark.de/",
+  "wikipedia": "https://de.wikipedia.org/wiki/Europa-Park",
+  "destinationId": "europa-park-erlebnis-resort",
+  "operation": [
+    {
+      "organizationId": "europa-park-gmbh-co-mack-kg",
+      "sources": [
+        {
+          "name": "MACK Group — park facts",
+          "url": "https://mack.group/de/presse-medien/pressemitteilungen/2024-01-19/der-europa-park-in-stichworten-12",
+          "description": "Identifies company and Mack family as park owner/operator."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1975-07-12",
+      "title": "Opened",
+      "description": "Founded by Franz and Roland Mack.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
