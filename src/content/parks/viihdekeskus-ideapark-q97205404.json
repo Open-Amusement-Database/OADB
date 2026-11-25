@@ -6,22 +6,106 @@
   "status": "operating",
   "address": {
     "locality": "Lempäälä",
-    "countryCode": "FI"
+    "countryCode": "FI",
+    "streetAddress": "Ideaparkinkatu 4",
+    "postalCode": "37570"
   },
-  "administrativeRegionLevel1": {
-    "name": "Pirkanmaa",
-    "wikidataId": "Q5701"
-  },
-  "draft": true,
+  "draft": false,
   "socials": {
     "facebook": "https://www.facebook.com/viihdekeskusideapark",
     "instagram": "https://www.instagram.com/viihdekeskusideapark"
   },
   "sources": [
     {
-      "name": "Viihdekeskus Ideapark — official social accounts",
+      "name": "OpenStreetMap contributors — Viihdekeskus Ideapark",
+      "url": "https://www.openstreetmap.org/node/12476503104",
+      "description": "Second-floor entertainment premises within the Lempäälä mall. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Pirkanmaa",
+      "url": "https://www.openstreetmap.org/relation/1701741",
+      "description": "Finnish regional boundary at administrative level 4. ODbL."
+    },
+    {
+      "name": "Viihdekeskus Ideapark — visitor directory",
       "url": "https://viihdekeskusideapark.fi/",
-      "description": "Official website links the facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Operator advertises indoor karting, minigolf, bowling, arcade, Skidipark play centre and bookable sauna suites."
+    },
+    {
+      "name": "City of Tampere — annual review of subsidiaries",
+      "url": "https://www.tampere.fi/sites/default/files/2022-05/raportti_tytar_ja_osakkuusyhtioiden_toiminnasta_2019.pdf",
+      "description": "Details the sale of the Särkänniemi Zones equipment and brand rights to Koy Ideapark Ab in 2020."
+    },
+    {
+      "name": "Yle — interview on the closure of Särkänniemi Zones",
+      "url": "https://yle.fi/a/3-11412357",
+      "description": "FunZones Oy operated the centre opened in spring 2018, with Tampereen Särkänniemi Oy as majority shareholder."
+    },
+    {
+      "name": "Huvipuisto.Net — Funpark and successor venues",
+      "url": "https://www.huvipuisto.net/funpark.html",
+      "description": "2012 on-site visitor photographs, ride inventory and operator history. Identifies the rides transferred to Oulu or sold for event hire."
+    }
+  ],
+  "geo": {
+    "lat": 61.3609741,
+    "lng": 23.7968249
+  },
+  "timezone": "Europe/Helsinki",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Pirkanmaa"
+    }
+  ],
+  "website": "https://viihdekeskusideapark.fi/",
+  "operation": [
+    {
+      "organizationId": "funzones-oy",
+      "effectiveFrom": "2018",
+      "effectiveTo": "2020",
+      "sources": [
+        {
+          "name": "Yle — interview on the closure of Särkänniemi Zones",
+          "url": "https://yle.fi/a/3-11412357",
+          "description": "FunZones Oy operated the centre opened in spring 2018, with Tampereen Särkänniemi Oy as majority shareholder."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2018",
+      "title": "Zones by Särkänniemi opened in the former Funpark premises",
+      "sources": [
+        {
+          "name": "Yle — interview on the closure of Särkänniemi Zones",
+          "url": "https://yle.fi/a/3-11412357",
+          "description": "FunZones Oy operated the centre opened in spring 2018, with Tampereen Särkänniemi Oy as majority shareholder."
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Koy Ideapark Ab acquired the equipment and the Zones brand licence",
+      "sources": [
+        {
+          "name": "City of Tampere — annual review of subsidiaries",
+          "url": "https://www.tampere.fi/sites/default/files/2022-05/raportti_tytar_ja_osakkuusyhtioiden_toiminnasta_2019.pdf",
+          "description": "Details the sale of the Särkänniemi Zones equipment and brand rights to Koy Ideapark Ab in 2020."
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Viihdekeskus Ideapark replaced the ride line-up with a new entertainment concept",
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Funpark and successor venues",
+          "url": "https://www.huvipuisto.net/funpark.html",
+          "description": "2012 on-site visitor photographs, ride inventory and operator history. Identifies the rides transferred to Oulu or sold for event hire."
+        }
+      ]
     }
   ]
 }
