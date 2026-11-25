@@ -3,16 +3,18 @@
   "slug": "puuhamaa",
   "wikidataId": "Q3411066",
   "name": "Puuhamaa",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
-    "locality": "Janakkala",
+    "streetAddress": "Vähikkäläntie 11",
+    "postalCode": "12400",
+    "locality": "Tervakoski",
     "countryCode": "FI"
   },
   "administrativeRegionLevel1": {
     "name": "Kanta-Häme",
     "wikidataId": "Q5695"
   },
-  "draft": true,
+  "draft": false,
   "socials": {
     "facebook": "https://www.facebook.com/puuhamaa",
     "instagram": "https://www.instagram.com/huvipuisto_puuhamaa",
@@ -24,6 +26,101 @@
       "name": "Puuhamaa — official social accounts",
       "url": "https://www.puuhamaa.fi/",
       "description": "Official website links the facebook, instagram, tiktok, youtube accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "Puuhamaa — activities",
+      "url": "https://www.puuhamaa.fi/aktiviteetit/",
+      "description": "Official current activities directory, checked 25 November 2026."
+    },
+    {
+      "name": "Puuhamaa — park map",
+      "url": "https://www.puuhamaa.fi/wp-content/uploads/2024/12/Kartta2023.jpg",
+      "description": "Official map, apparently from 2023, identifying named facilities; compare against current directory."
+    },
+    {
+      "name": "Huvipuisto.Net — Puuhamaa",
+      "url": "https://huvipuisto.net/puuhamaa.html",
+      "description": "Independent historical inventory, identifies current attractions, prior names and transfers from Wasalandia."
+    },
+    {
+      "name": "Puuhamaa — contact",
+      "url": "https://www.puuhamaa.fi/yhteystiedot-ja-palaute/",
+      "description": "Official park address and Puuharyhmä Oyj contact."
+    },
+    {
+      "name": "OpenStreetMap contributors — Puuhamaa",
+      "url": "https://www.openstreetmap.org/way/37572026",
+      "description": "Park outline bounding-box midpoint. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Kanta-Häme",
+      "url": "https://www.openstreetmap.org/relation/1473990",
+      "description": "County administrative boundary, level 4. ODbL."
+    },
+    {
+      "name": "Puuhamaa — historical photograph",
+      "url": "https://commons.wikimedia.org/wiki/File:Puuhamaa_in_July_1986_Sc10_C.jpg",
+      "description": "Image depicts slides in July 1986; it is historical, not a current park view."
+    },
+    {
+      "name": "Janakkala regional society — 1985 publication",
+      "url": "https://janakkalaseura.fi/wp-content/uploads/2023/11/1985-150.pdf",
+      "description": "Contemporary 1985 local publication says park opened in 1984 and lists a train among new attractions for 1985."
+    }
+  ],
+  "website": "https://www.puuhamaa.fi/",
+  "timezone": "Europe/Helsinki",
+  "geo": {
+    "lat": 60.8078707,
+    "lng": 24.6132601
+  },
+  "operation": [
+    {
+      "organizationId": "puuharyhma-oyj",
+      "sources": [
+        {
+          "name": "Puuhamaa — contact",
+          "url": "https://www.puuhamaa.fi/yhteystiedot-ja-palaute/",
+          "description": "Official park address and Puuharyhmä Oyj contact."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "58be9350-3fa4-4849-b351-cb1761ed4e15"
+  ],
+  "primaryImageId": "58be9350-3fa4-4849-b351-cb1761ed4e15",
+  "waterparks": [
+    {
+      "id": "puuhamaa-vesipuisto",
+      "name": "Vesipuisto",
+      "status": "seasonal",
+      "draft": false,
+      "sources": [
+        {
+          "name": "Puuhamaa — activities",
+          "url": "https://www.puuhamaa.fi/aktiviteetit/",
+          "description": "Official current activities directory, checked 25 November 2026."
+        },
+        {
+          "name": "Puuhamaa — park map",
+          "url": "https://www.puuhamaa.fi/wp-content/uploads/2024/12/Kartta2023.jpg",
+          "description": "Official map, apparently from 2023, identifying named facilities; compare against current directory."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1984",
+      "title": "Puuhamaa opened",
+      "sources": [
+        {
+          "name": "Janakkala regional society — 1985 publication",
+          "url": "https://janakkalaseura.fi/wp-content/uploads/2023/11/1985-150.pdf",
+          "description": "Contemporary 1985 local publication says park opened in 1984 and lists a train among new attractions for 1985."
+        }
+      ]
     }
   ]
 }
