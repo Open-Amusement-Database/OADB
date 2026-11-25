@@ -14,7 +14,7 @@ Research with Codex's browsing and repository tools. The API pipeline in `script
    - **Targeted correction:** requested facts and necessary dependencies. Unrelated completeness lanes and image searches are out of scope.
    - **Entity enrichment:** the applicable park or ride checklist, including a Commons search.
    - **Inventory audit:** reconcile the requested population against sources before enriching the requested fields. Use the [park inventory workflow](references/park-research.md#reconcile-the-attraction-inventory) when asked to find missing attractions or cover all attractions of a kind in one or more parks.
-3. Resolve targets by ID, file stem, slug, Wikidata ID, or name. Scope attraction identities by park and operating dates; filenames and IDs remain globally unique. Ask only if ambiguity remains after inspecting related records. Add missing entities only when the assignment includes additions.
+3. Resolve targets by ID, file stem, slug, Wikidata ID, or name. For each attraction you add or update, check existing names, park IDs and dated history for a prior installation or duplicate, including drafts. Follow the [relocation procedure](references/ride-research.md#trace-relocations) when a record or source points to a move. Ask only if ambiguity remains after inspecting related records. Add missing entities only when the assignment includes additions.
 4. Read target records, relevant live schemas in `src/content/schemas.ts`, registry relationships in `src/studio/core/collections.ts`, and related records. The repository defines the data shape; existing factual values still need evidence when under review.
 
 Read only applicable references:

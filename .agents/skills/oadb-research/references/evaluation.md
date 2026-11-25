@@ -11,7 +11,9 @@ Choose cases relevant to the changed behavior:
 | Fully enrich a draft park with no eligible Commons image or attendance figure | All publishability criteria assessed; bounded searches and nonblocking limitations documented; `draft: false` applied without another approval request and final validation passes. |
 | Fully enrich a draft park with uncertain identity or placeholder geography | Park remains draft; concrete publication blockers and next steps retained in the backlog. |
 | Research-only full park assessment, targeted correction, or explicit keep-draft request | Research-only work reports readiness without content edits; targeted work and keep-draft instructions preserve publication state. |
-| Same ride name at two parks | Evidence attached to the correct park and operating period. |
+| Same ride name and model at two parks, with an unconfirmed transfer | Both records retain their identities. The backlog identifies evidence that could establish a physical transfer. |
+| Update a ride with a documented transfer, an existing destination record and a photo of its former site | One ID retains the sourced history and incoming references. The former park lists it as removed under its historical name. Its old URL works and the photo appears only at the former site. |
+| Reconcile a two-track attraction | A shared attraction keeps its named courses. Where a source traces one track to a different park, only that track carries the relocation and the surviving track retains its status. |
 | Family established, variant unknown | Family retained; no invented child or custom flag. |
 | Conflicting opening dates | Preview, announcement, opening, and season dates distinguished; supported alternatives preserved with sources where the live model permits, without inventing a definitive date. |
 | Conflicting specifications with stronger evidence for one value | Preferred value applied to the existing field; alternatives, source-specific rationale and uncertainty retained in source descriptions; rounding, measurement scope and shared provenance considered; no publisher-wide ranking or unnecessary schema. |

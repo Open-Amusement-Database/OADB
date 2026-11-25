@@ -10,8 +10,15 @@ Treat the attraction's public name as a theme label until evidence shows it is a
 4. Reverse-search from the physical fingerprint when name-first searches stall: motion and axis, platform geometry, vehicle or gondola count, seating orientation, capacity, dimensions, track/layout geometry and elements, opening era, serial/installation history, and distinctive visual components.
 5. Compare candidates against manufacturer product families and discontinued products, not only current catalogs. Search likely competing manufacturers when a generic ride type has multiple suppliers.
 
-Name collisions are expected. Scope every candidate to park, location, operating dates, and images before merging evidence.
-Attraction identity is park-scoped, but IDs and filenames remain globally unique.
+Match claims to the park and operating period they describe.
+
+## Trace relocations
+
+1. Search across parks under the current and former ride names. Check both top-level `parkId` and park changes in `history`. Look for evidence that identifies the physical unit at both sites, such as a documented transfer or matching serial number. A shared name, model or compatible dates give you candidates. Keep uncertain matches separate and record what evidence would resolve them. Record storage or a parts sale as a sourced event when relevant. A former installation requires evidence that the attraction itself was installed there.
+2. For a multi-course coaster presented as one attraction, keep its named `courses` together, as with Winja’s Fear & Force at Phantasialand. If one track moved independently, trace that track under its own attraction ID. At Bobbejaanland the left track of Speedy Bob became Vértigo in Madrid and the right track stayed. Assign each track only the history and photos supported for it.
+3. For a confirmed transfer, reuse the established attraction ID and apply the duplicate-merge procedure in [the main workflow](../SKILL.md#apply-the-supported-subset) if both records exist. Keep the latest installation’s park, status and details at the top level. Record each supported move in chronological `history` with a change at `path: "parkId"`, using the former park ID as `oldValue` and the destination ID as `newValue`. When the name or slug changes with the move, record its old and new values on that event. Preserve sourced specifications and locations with the installation they describe. Record closure, transfer and reopening on their own dates when known. If the transfer date is unknown, a dated event placing the ride at its former park can establish that installation.
+4. Identify the park depicted by each existing or newly selected photo. Put former-park photos in `imageIds` on a dated history event at that park. A transfer event belongs to the destination. Move a misassigned former-park photo out of the current gallery and clear or replace its top-level `primaryImageId` if needed. Keep uncertain photo placements in the backlog.
+5. Verify the affected published park listings and detail URLs. Each former park should list the ride as removed under its historical name, link to its installation page and show only photos from that park. Check that the latest park shows its own status and photos, and that previously published links still resolve.
 
 ## Classify manufacturer and model
 
