@@ -17,6 +17,16 @@
       "name": "French Wikipedia — Le Fleury",
       "url": "https://fr.wikipedia.org/wiki/Le_Fleury",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "Tivoli A/S — Nye millionforlystelser på vej",
+      "url": "https://via.ritzau.dk/pressemeddelelse/13566491/nye-millionforlystelser-pa-vej-til-tivoli-i-kobenhavn?publisherId=13559183",
+      "description": "Operator explicitly distinguishes the Mack replacement for Odinexpressen and the replacement for Karavanen."
+    },
+    {
+      "name": "Parkerlebnis — Le Fleury’s 2020 attractions",
+      "url": "https://www.parkerlebnis.de/le-fleury-drei-neue-attraktionen-2020_113375.html",
+      "description": "Identifies the 1999–2018 Karavanen coaster and its August 2020 opening as Le Bayou Express."
     }
   ],
   "description": "Un coaster qui vient compléter les 2 attractions sur rail du parc. Permet de vivre des premières émotions grâce à leur premier envol… tout en douceur !",
@@ -26,5 +36,61 @@
   },
   "manufacturerIds": [
     "zierer"
+  ],
+  "history": [
+    {
+      "date": "1999",
+      "title": "First season at Tivoli Gardens",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q110289"
+        },
+        {
+          "path": "name",
+          "newValue": "Karavanen"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tivoli A/S — Nye millionforlystelser på vej",
+          "url": "https://via.ritzau.dk/pressemeddelelse/13566491/nye-millionforlystelser-pa-vej-til-tivoli-i-kobenhavn?publisherId=13559183",
+          "description": "Operator explicitly distinguishes the Mack replacement for Odinexpressen and the replacement for Karavanen."
+        },
+        {
+          "name": "Parkerlebnis — Le Fleury’s 2020 attractions",
+          "url": "https://www.parkerlebnis.de/le-fleury-drei-neue-attraktionen-2020_113375.html",
+          "description": "Identifies the 1999–2018 Karavanen coaster and its August 2020 opening as Le Bayou Express."
+        }
+      ]
+    },
+    {
+      "date": "2020-08",
+      "title": "Opened after relocation",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q110289",
+          "newValue": "q51880358"
+        },
+        {
+          "path": "name",
+          "oldValue": "Karavanen",
+          "newValue": "Le Bayou Express"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tivoli A/S — Nye millionforlystelser på vej",
+          "url": "https://via.ritzau.dk/pressemeddelelse/13566491/nye-millionforlystelser-pa-vej-til-tivoli-i-kobenhavn?publisherId=13559183",
+          "description": "Operator explicitly distinguishes the Mack replacement for Odinexpressen and the replacement for Karavanen."
+        },
+        {
+          "name": "Parkerlebnis — Le Fleury’s 2020 attractions",
+          "url": "https://www.parkerlebnis.de/le-fleury-drei-neue-attraktionen-2020_113375.html",
+          "description": "Identifies the 1999–2018 Karavanen coaster and its August 2020 opening as Le Bayou Express."
+        }
+      ]
+    }
   ]
 }
