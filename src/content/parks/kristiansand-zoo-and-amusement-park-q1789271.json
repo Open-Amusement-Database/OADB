@@ -2,17 +2,15 @@
   "id": "q1789271",
   "slug": "kristiansand-zoo-and-amusement-park",
   "wikidataId": "Q1789271",
-  "name": "Kristiansand Zoo and Amusement Park",
+  "name": "Kristiansand Dyrepark",
   "status": "operating",
   "address": {
+    "streetAddress": "Dyreparkveien 1",
+    "postalCode": "4636",
     "locality": "Kristiansand",
     "countryCode": "NO"
   },
-  "administrativeRegionLevel1": {
-    "name": "Agder",
-    "wikidataId": "Q2729021"
-  },
-  "draft": true,
+  "draft": false,
   "socials": {
     "facebook": "https://www.facebook.com/Dyreparken",
     "instagram": "https://www.instagram.com/dyreparkenkrs",
@@ -31,6 +29,82 @@
       "name": "Kristiansand Zoo and Amusement Park — official social accounts",
       "url": "https://www.dyreparken.no/",
       "description": "Official website links the facebook, instagram, linkedin, other, tiktok, youtube accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "Dyreparken — official opening",
+      "url": "https://www.dyreparken.no/historie/offisiell-apning/",
+      "description": "Official inauguration 25 June 1966."
+    },
+    {
+      "name": "Dyreparken — trial year",
+      "url": "https://www.dyreparken.no/historie/provearet/",
+      "description": "Visitors admitted in an unadvertised trial year in 1965 before official opening."
+    },
+    {
+      "name": "Dyreparken — current experiences",
+      "url": "https://www.dyreparken.no/hva-skjer-i-kristiansand/",
+      "description": "Current park and entertainment inventory."
+    },
+    {
+      "name": "Kristiansand Dyrepark AS — 2025 annual report",
+      "url": "https://www.dyreparken.no/content/uploads/2026/06/Arsberetninger-Kristiansand-Dyrepark-2025.pdf",
+      "description": "Current park operator and parent."
+    },
+    {
+      "name": "OpenStreetMap contributors — Dyreparken",
+      "url": "https://www.openstreetmap.org/way/69166520",
+      "description": "Bounded park way matches Wikidata Q1789271; bounding-box midpoint. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Agder",
+      "url": "https://www.openstreetmap.org/relation/10155517",
+      "description": "Agder first-level county boundary, admin level 4. ODbL."
     }
-  ]
+  ],
+  "website": "https://www.dyreparken.no/",
+  "geo": {
+    "lat": 58.1858805,
+    "lng": 8.1432185
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Agder"
+    }
+  ],
+  "timezone": "Europe/Oslo",
+  "destinationId": "dyreparken-resort",
+  "operation": [
+    {
+      "organizationId": "kristiansand-dyrepark-as",
+      "sources": [
+        {
+          "name": "Kristiansand Dyrepark AS — 2025 annual report",
+          "url": "https://www.dyreparken.no/content/uploads/2026/06/Arsberetninger-Kristiansand-Dyrepark-2025.pdf",
+          "description": "Explicitly identifies the company as operator of Dyreparken and Badelandet."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1965",
+      "title": "Trial visits begin",
+      "description": "The park admitted paying visitors during an unadvertised trial year."
+    },
+    {
+      "date": "1966-06-25",
+      "title": "Official opening",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "c9740e82-feac-4671-aaed-ca2d49ff4a75"
+  ],
+  "primaryImageId": "c9740e82-feac-4671-aaed-ca2d49ff4a75"
 }
