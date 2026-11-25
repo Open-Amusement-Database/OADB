@@ -1,17 +1,110 @@
 {
   "id": "centro-park-piratenschiff",
-  "slug": "centro-park-piratenschiff",
+  "slug": "kolmarden-sjorovarskeppet",
   "draft": false,
-  "parkId": "q895689",
-  "name": "Piratenschiff",
-  "status": "removed",
+  "parkId": "q1938567",
+  "name": "Sjörövarskeppet",
+  "status": "seasonal",
   "attractionType": "ride",
-  "description": "Huss swinging ship installed in 2001.",
+  "description": "HUSS swinging ship formerly Piratenschiff at CentrO Park, Oberhausen, relocated to Kolmården. At least 120 cm and seven years old to ride. Operator lists it reopening in 2027.",
   "sources": [
     {
       "name": "Historical account — Piratenschiff",
       "url": "https://www.freizeitpark-welt.de/freizeitparks/centro_park/",
       "description": "Historical identification and attraction type; park ceased operation after 2015 and was dismantled subsequently."
+    },
+    {
+      "name": "Kolmården — Sjörövarskeppet",
+      "url": "https://www.kolmarden.com/parken/attraktioner/sjorovarskeppet",
+      "description": "Identifies Marine World, minimum 120 cm and seven years, and 15 m highest point."
+    },
+    {
+      "name": "Kolmården — ride directory",
+      "url": "https://www.kolmarden.com/attraktioner",
+      "description": "Current directory checked 25 November 2026. Safari, Sjörövarskeppet and Skalmans Luftballonger are listed reopening in 2027; other schedules vary."
+    },
+    {
+      "name": "Pretparken — Sjörövarskeppet",
+      "url": "https://pretparken.be/NL/Attractie/6409/Sj%C3%B6r%C3%B6varskeppet",
+      "description": "Identifies CentrO Park Piratenschiff 2001–2010 as this same HUSS ship moved to Kolmården in 2011."
+    }
+  ],
+  "enclosingParkRegionId": "kolmarden-marine-world",
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "rideModel": {
+    "rideModelId": "huss-pirate-ship"
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 15
+    }
+  },
+  "history": [
+    {
+      "date": "2001",
+      "title": "Opened as Piratenschiff at CentrO Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q895689"
+        },
+        {
+          "path": "name",
+          "newValue": "Piratenschiff"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Pretparken — Sjörövarskeppet",
+          "url": "https://pretparken.be/NL/Attractie/6409/Sj%C3%B6r%C3%B6varskeppet",
+          "description": "Identifies CentrO Park Piratenschiff 2001–2010 as this same HUSS ship moved to Kolmården in 2011."
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Final season at CentrO Park",
+      "description": "The identified ship operated at CentrO Park until 2010 before its move to Kolmården.",
+      "sources": [
+        {
+          "name": "Pretparken — Sjörövarskeppet",
+          "url": "https://pretparken.be/NL/Attractie/6409/Sj%C3%B6r%C3%B6varskeppet",
+          "description": "Identifies CentrO Park Piratenschiff 2001–2010 as this same HUSS ship moved to Kolmården in 2011."
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Reopened at Kolmården",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q895689",
+          "newValue": "q1938567"
+        },
+        {
+          "path": "name",
+          "oldValue": "Piratenschiff",
+          "newValue": "Sjörövarskeppet"
+        },
+        {
+          "path": "slug",
+          "oldValue": "centro-park-piratenschiff",
+          "newValue": "kolmarden-sjorovarskeppet"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Pretparken — Sjörövarskeppet",
+          "url": "https://pretparken.be/NL/Attractie/6409/Sj%C3%B6r%C3%B6varskeppet",
+          "description": "Identifies CentrO Park Piratenschiff 2001–2010 as this same HUSS ship moved to Kolmården in 2011."
+        }
+      ]
     }
   ]
 }

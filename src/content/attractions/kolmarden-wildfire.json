@@ -1,0 +1,154 @@
+{
+  "id": "kolmarden-wildfire",
+  "slug": "kolmarden-wildfire",
+  "draft": false,
+  "parkId": "q1938567",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "name": "Wildfire",
+  "description": "A terrain wooden roller coaster with three inversions. The park reports a 49 m first drop and a 57 m overall elevation difference. The park advertises a ride duration of approximately 120 seconds.",
+  "manufacturerIds": [
+    "rocky-mountain-construction"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "vekoma",
+      "role": "supplier",
+      "notes": "Power and control systems, as RMC’s European representative."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 24,
+    "ridersPerHour": 960,
+    "ridersPerHourMethod": "claimed"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 1265,
+    "trackMaterial": "mixed",
+    "supportMaterial": "wood",
+    "metrics": {
+      "dropM": 49,
+      "maxSpeedKmh": 115,
+      "steepestDropDeg": 83,
+      "inversionsCount": 3,
+      "maxGForce": 4
+    }
+  },
+  "primaryImageId": "cb5ed0a3-e062-469e-a292-51971a796795",
+  "imageIds": [
+    "cb5ed0a3-e062-469e-a292-51971a796795"
+  ],
+  "sources": [
+    {
+      "name": "Kolmården — current ride directory",
+      "url": "https://www.kolmarden.com/attraktioner",
+      "description": "Lists ride and says it opens again in 2027, indicating seasonal operation. Current restrictions shown include accompanying age requirements."
+    },
+    {
+      "name": "Kolmården — Wildfire",
+      "url": "https://www.kolmarden.com/parken/attraktioner/wildfire",
+      "description": "Current operator figures: length 1,265 m, 115 km/h, 57 m height difference, 83-degree drop, 4 g, two 24-seat trains, 120 s ride and claimed capacity; 120 cm minimum. Height difference is not assigned as structural height."
+    },
+    {
+      "name": "Kolmården — opening release",
+      "url": "https://mb.cision.com/Main/413/2036410/533556.pdf",
+      "description": "28 June 2016 public opening; first drop 49 m, 3 inversions. The release used rounded 1,300 m and 113 km/h, superseded by current operator figures."
+    },
+    {
+      "name": "Svenskt Trä — Wildfire design and construction",
+      "url": "https://www.svenskttra.se/publikationer/tidningen-tra/2016-4/wildfire/",
+      "description": "2016 construction account identifies designer Alan Schilke and manufacturer Rocky Mountain Construction; describes wooden structure."
+    },
+    {
+      "name": "Amusement Today — May 2014",
+      "url": "https://amusementtoday.com/backissues/at_may_2014_web.pdf",
+      "description": "Planning report identifies Vekoma as supplier of electrical and control systems."
+    },
+    {
+      "name": "Rocky Mountain Construction — Wildfire",
+      "url": "https://rockymtnconstruction.com/roller-coaster/wildfire/",
+      "description": "The manufacturer identifies its Topper Track design, a chain lift, three inversions and a layout engineered for the terrain at Kolmården."
+    },
+    {
+      "name": "Wikidata — Wildfire",
+      "url": "https://www.wikidata.org/wiki/Q18379750",
+      "description": "Wikidata identity for the Kolmården installation (CC0)."
+    }
+  ],
+  "history": [
+    {
+      "date": "2016-06-28",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Kolmården — opening release",
+          "url": "https://mb.cision.com/Main/413/2036410/533556.pdf",
+          "description": "28 June 2016 public opening; first drop 49 m, 3 inversions. The release used rounded 1,300 m and 113 km/h, superseded by current operator figures."
+        }
+      ]
+    },
+    {
+      "date": "2016-10",
+      "title": "Operation suspended after the building permit was overturned",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "SVT Öst — Wildfire permit decision",
+          "url": "https://www.svt.se/nyheter/lokalt/ost/omstridda-wildfire-oppnar-igen",
+          "description": "The ride stopped operating after the building permit was overturned in October 2016; the municipality adopted a detailed plan in June 2017."
+        }
+      ]
+    },
+    {
+      "date": "2017-06-20",
+      "title": "Reopened after approval of the new plan",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "seasonal"
+        }
+      ],
+      "sources": [
+        {
+          "name": "SVT Öst — Wildfire permit decision",
+          "url": "https://www.svt.se/nyheter/lokalt/ost/omstridda-wildfire-oppnar-igen",
+          "description": "The ride stopped operating after the building permit was overturned in October 2016; the municipality adopted a detailed plan in June 2017."
+        },
+        {
+          "name": "Kolmården — Wildfire reopening",
+          "url": "https://www.mynewsdesk.com/se/kolmardens_djurpark/documents/nu-oeppnar-berg-och-dalbanan-wildfire-312126",
+          "description": "The operator announced the resumption of rides on 20 June 2017 after adoption of the new plan."
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "rmc-topper-track"
+  },
+  "wikidataId": "Q18379750"
+}

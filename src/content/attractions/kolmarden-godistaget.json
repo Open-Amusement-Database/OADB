@@ -1,0 +1,86 @@
+{
+  "id": "kolmarden-godistaget",
+  "slug": "kolmarden-godistaget",
+  "draft": false,
+  "parkId": "q1938567",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "name": "Godiståget",
+  "enclosingParkRegionId": "kolmarden-bamses-varld",
+  "description": "Bamse-themed family coaster in Bamses Värld. Children aged 4 or older and at least 100 cm may ride with an adult; riding alone requires age 6 and 120 cm.",
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-force-190"
+  },
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 120,
+    "max": 195
+  },
+  "capacity": {
+    "ridersPerHour": 700,
+    "ridersPerHourMethod": "claimed"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "lengthM": 190,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 8,
+      "maxSpeedKmh": 40,
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Kolmården — current ride directory",
+      "url": "https://www.kolmarden.com/attraktioner",
+      "description": "Lists ride and says it opens again in 2027, indicating seasonal operation. Current restrictions shown include accompanying age requirements."
+    },
+    {
+      "name": "Kolmården — Godiståget",
+      "url": "https://www.kolmarden.com/parken/attraktioner/godistaget",
+      "description": "Operator describes Bamses Värld location, 190 m, 8 m, 40 km/h, 700 riders/hour claimed, and accompanying height and age rules. Directory specifies 195 cm maximum."
+    },
+    {
+      "name": "Kolmården — Bamses Värld announcement",
+      "url": "https://www.mynewsdesk.com/se/kolmardens_djurpark/pressreleases/bamseinvestering-till-kolmaardens-50-aarsjubileum-970796",
+      "description": "Original park announcement identifies Zierer as manufacturer and names the coaster in new 2015 themed area."
+    },
+    {
+      "name": "Pretparken.be — Godiståget",
+      "url": "https://www.pretparken.be/NL/Attractie/6408/Godist-get",
+      "description": "Documents 2015 opening and identifies Zierer Force 190 variant."
+    },
+    {
+      "name": "Sveriges Radio — safety pause",
+      "url": "https://www.sverigesradio.se/artikel/efter-dodsolyckan-pa-grona-lund-kolmarden-stanger-populara-attraktionen",
+      "description": "Reports precautionary closure on 26 June 2023 after an accident at another park; current operator listing establishes it resumed."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Opened in Bamses Värld",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2023-06-26",
+      "title": "Precautionary closure",
+      "description": "Temporarily closed for checks after the Gröna Lund accident; the current park directory lists the ride again."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "kolmarden-delfinexpressen",
+  "slug": "kolmarden-delfinexpressen",
+  "draft": false,
+  "parkId": "q1938567",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "name": "Delfinexpressen",
+  "enclosingParkRegionId": "kolmarden-marine-world",
+  "description": "A family roller coaster in Marine World. Children aged 4 or older and at least 95 cm may ride with an adult; riding alone requires age 8 and 120 cm.",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "rideModel": {
+    "rideModelId": "junior-coaster-335m"
+  },
+  "heightRestrictionCm": {
+    "min": 95,
+    "minUnaccompanied": 120
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "lengthM": 335,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 13,
+      "maxSpeedKmh": 50
+    }
+  },
+  "sources": [
+    {
+      "name": "Kolmården — current ride directory",
+      "url": "https://www.kolmarden.com/attraktioner",
+      "description": "Lists ride and says it opens again in 2027, indicating seasonal operation. Current restrictions shown include accompanying age requirements."
+    },
+    {
+      "name": "Kolmården — Delfinexpressen",
+      "url": "https://www.kolmarden.com/parken/attraktioner/delfinexpressen",
+      "description": "Operator describes 335 m, 13 m, 50 km/h and accompanying height and age restrictions."
+    },
+    {
+      "name": "Kolmården — park history",
+      "url": "https://www.kolmarden.com/parken/om-kolmarden",
+      "description": "Documents the coaster’s 2009 opening in Marine World."
+    },
+    {
+      "name": "Pretparken.be — Delfinexpressen",
+      "url": "https://www.pretparken.be/NL/Attractie/6407/Delfinexpressen",
+      "description": "Family coaster identification; Vekoma 335 m model matches operator length and manufacturer model."
+    },
+    {
+      "name": "Vekoma — Delfinexpressen reference",
+      "url": "https://www.vekoma.com/references/family-coaster-335-6",
+      "description": "Manufacturer identifies this Kolmården installation as Family Coaster 335."
+    }
+  ],
+  "history": [
+    {
+      "date": "2009",
+      "title": "Opened in Marine World",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
