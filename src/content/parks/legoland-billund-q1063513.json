@@ -29,19 +29,39 @@
       "description": "Official current attraction inventory."
     },
     {
-      "name": "OpenStreetMap contributors",
-      "url": "https://www.openstreetmap.org/node/26559022",
-      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
-    },
-    {
       "name": "Legoland Billund — official social accounts",
       "url": "https://www.legoland.dk/en/",
       "description": "Official website links the facebook, instagram, linkedin, youtube accounts recorded in socials. Checked 2026-11-18."
+    },
+    {
+      "name": "OpenStreetMap contributors — LEGOLAND boundary",
+      "url": "https://www.openstreetmap.org/way/34963526",
+      "description": "Matched by name, website, park classification and Wikidata; coordinates are the bounded way midpoint. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Billund Municipality",
+      "url": "https://www.openstreetmap.org/relation/1801753",
+      "description": "Wikidata Q1063513 P131 identifies Q27875 and its P402 identifies this administrative level 7 boundary. ODbL."
+    },
+    {
+      "name": "LEGOLAND Billund — anniversary press release",
+      "url": "https://via.ritzau.dk/pressemeddelelse/12937658/legoland-fylder-50-ar-den-7-juni?publisherId=12878818",
+      "description": "Opening on 7 June 1968."
+    },
+    {
+      "name": "LEGOLAND Billund — terms and conditions",
+      "url": "https://www.legoland.dk/en/security-and-regulations/terms-and-conditions/",
+      "description": "Current visitor contract identifies LEGOLAND ApS and its Merlin group affiliation."
+    },
+    {
+      "name": "LEGO Group — 2005 annual report",
+      "url": "https://www.lego.com/cdn/cs/aboutus/assets/blt6eacf5a8b7af1359/Annual_Report_2005_ENG.pdf",
+      "description": "Documents sale of four LEGOLAND parks to Merlin in July 2005."
     }
   ],
   "history": [
     {
-      "date": "1968",
+      "date": "1968-06-07",
       "description": "The LEGO Group opened the first LEGOLAND park in Billund.",
       "title": "Opened to the public",
       "changes": [
@@ -50,6 +70,11 @@
           "newValue": "operating"
         }
       ]
+    },
+    {
+      "date": "2005-07",
+      "title": "LEGOLAND parks sold to Merlin Entertainments Group",
+      "description": "LEGO Group annual report describes sale of the four LEGOLAND parks to Merlin Entertainments Group."
     }
   ],
   "draft": false,
@@ -72,5 +97,23 @@
     "instagram": "https://www.instagram.com/legolandbillund",
     "linkedin": "https://www.linkedin.com/company/legoland-billund-resort",
     "youtube": "https://www.youtube.com/channel/UCpeYoADJY5uwoy2WQFiKHKg"
-  }
+  },
+  "geo": {
+    "lat": 55.73593665,
+    "lng": 9.12533425
+  },
+  "timezone": "Europe/Copenhagen",
+  "destinationId": "legoland-billund-resort",
+  "operation": [
+    {
+      "organizationId": "legoland-aps",
+      "sources": [
+        {
+          "name": "Billund Municipality — LEGOLAND environmental approval",
+          "url": "https://www.welcome2billund.dk/media/cumooalt/legoland-rutsjebane-llb2-mgk-gaeldende-2024-12-10.pdf",
+          "description": "Names LEGOLAND ApS as operator of the amusement park, CVR 36887613. Operator confirmed by current visitor terms."
+        }
+      ]
+    }
+  ]
 }
