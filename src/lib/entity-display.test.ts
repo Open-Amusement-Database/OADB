@@ -3,6 +3,21 @@ import { describe, expect, it } from "vitest";
 import { getParkSubdivision } from "./entity-display";
 
 describe("getParkSubdivision", () => {
+  it.each([
+    ["AT", "Austria", "Burgenland"],
+    ["CH", "Switzerland", "Valais"],
+  ])("groups %s parks by their first-level boundary", (countryCode, country, subdivision) => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: country },
+          { adminLevel: 4, name: subdivision },
+        ],
+      }),
+    ).toBe(subdivision);
+  });
+
   it("groups German parks by federal state", () => {
     expect(
       getParkSubdivision({
