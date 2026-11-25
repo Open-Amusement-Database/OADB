@@ -2,11 +2,11 @@
   "id": "familienland-roller-coaster",
   "slug": "familienland-roller-coaster",
   "draft": false,
-  "parkId": "q135976896",
-  "name": "Roller Coaster",
-  "status": "removed",
+  "parkId": "q7048071",
+  "name": "Cyclon",
+  "status": "seasonal",
   "attractionType": "ride",
-  "description": "Former coaster sold to Finland to make way for Big Bang.",
+  "description": "Previously Roller Coaster at Familienland and subsequently at Wasalandia; at Nokkakivi since 2016.",
   "sources": [
     {
       "name": "MeinBezirk — Big Bang opening",
@@ -17,6 +17,16 @@
       "name": "Themeparkfreaks — Cyclon",
       "url": "https://themeparkfreaks.eu/2023/06/uitgelicht-cyclon-nokkakivi-park/",
       "description": "Reports 2000–2012 at Familienland, then Wasalandia and Nokkakivi; do not infer current global status from former site record."
+    },
+    {
+      "name": "Nokkakivi — Cyclon",
+      "url": "https://www.nokkakivi.fi/laitteet",
+      "description": "Current operating ride."
+    },
+    {
+      "name": "Nokkakivi history",
+      "url": "https://www.huvipuisto.net/nokkakivi.html",
+      "description": "Familienland 2000–2012, two Wasalandia seasons, Nokkakivi from 2016."
     }
   ],
   "history": [
@@ -27,6 +37,39 @@
     {
       "date": "2012",
       "title": "Closed at Familienland"
+    },
+    {
+      "date": "2014",
+      "title": "Opened at Wasalandia",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q135976896",
+          "newValue": "q3566486"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Opened as Cyclon at Nokkakivi",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3566486",
+          "newValue": "q7048071"
+        }
+      ]
     }
+  ],
+  "imageIds": [
+    "6fa544d8-9215-43fc-aa4d-7ba5e0770526"
+  ],
+  "primaryImageId": "6fa544d8-9215-43fc-aa4d-7ba5e0770526",
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 120
+  },
+  "manufacturerIds": [
+    "interpark-amusements"
   ]
 }
