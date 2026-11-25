@@ -5,7 +5,9 @@
   "parkId": "q496893",
   "name": "Tidsmaskinen",
   "status": "operating",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "nebulaz"
+  },
   "sources": [
     {
       "name": "Bakken — Guide til forlystelser 2026",
@@ -16,11 +18,36 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/349690023",
       "description": "Center of the mapped way for Tidsmaskinen. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Bakken — current attractions",
+      "url": "https://www.bakken.dk/forlystelser/alle-forlystelser/",
+      "description": "Current directory identifies the attraction and describes its operation."
+    },
+    {
+      "name": "Pretparken.be — Tidsmaskinen",
+      "url": "https://www.pretparken.be/NL/Attraction.Asp?AttractieID=7383&ParkID=146",
+      "description": "Identifies installation as Zamperla NebulaZ opened 2021."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2021",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "location": {
     "lat": 55.7764414,
     "lng": 12.5740964
-  }
+  },
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "zamperla"
+  ]
 }
