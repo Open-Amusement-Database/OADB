@@ -31,8 +31,64 @@
   "attractionType": "ride",
   "history": [
     {
+      "date": "1999",
+      "title": "Debuted as the travelling Cyberspace",
+      "sources": [
+        {
+          "name": "Freizeitparktests — Sky Spin removed",
+          "url": "https://www.freizeitparktests.de/2026/03/24/skyline-park-der-maurer-spinning-coaster-verlaesst-den-skyline-park/",
+          "description": "Documents the original German travelling coaster Cyberspace, its run as Whirlwind at Camelot, and the July 2013 opening in Germany."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Cyberspace"
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "title": "Opened as Whirlwind at Camelot",
+      "sources": [
+        {
+          "name": "Freizeitparktests — Sky Spin removed",
+          "url": "https://www.freizeitparktests.de/2026/03/24/skyline-park-der-maurer-spinning-coaster-verlaesst-den-skyline-park/",
+          "description": "Documents the original German travelling coaster Cyberspace, its run as Whirlwind at Camelot, and the July 2013 opening in Germany."
+        },
+        {
+          "name": "Camelot Theme Park — visitor leaflet",
+          "url": "https://www.yumpu.com/en/document/view/26612065/camelot-theme-park-days-out-leaflets",
+          "description": "Operator brochure advertises Knightmare, Whirlwind, live jousting and Merlin’s entertainment."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2934740"
+        },
+        {
+          "path": "name",
+          "newValue": "Whirlwind",
+          "oldValue": "Cyberspace"
+        }
+      ]
+    },
+    {
       "date": "2013-07-06",
-      "title": "Opened at Skyline Park"
+      "title": "Opened at Skyline Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1695355",
+          "oldValue": "q2934740"
+        },
+        {
+          "path": "name",
+          "newValue": "Sky Spin",
+          "oldValue": "Whirlwind"
+        }
+      ]
     },
     {
       "date": "2025",
@@ -42,5 +98,11 @@
       "date": "2026",
       "title": "Dismantled and sold"
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "maurer-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "maurer-spinning-coaster"
+  }
 }
