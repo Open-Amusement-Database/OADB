@@ -6,7 +6,8 @@
   "status": "defunct",
   "address": {
     "locality": "Odense",
-    "countryCode": "DK"
+    "countryCode": "DK",
+    "streetAddress": "Langelinie"
   },
   "timezone": "Europe/Copenhagen",
   "draft": false,
@@ -25,9 +26,52 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/26559274",
       "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Odense Stadsarkiv — new carousel and 1953 season",
+      "url": "https://arkiv.dk/vis/1211097",
+      "description": "The 1953 photograph and its caption document the children’s carousel, Ferris wheel, fun house and hall of mirrors."
+    },
+    {
+      "name": "Odense Stadsarkiv — Fyns Tivoli",
+      "url": "https://arkiv.dk/soeg?ValgteArkiverIds=234&searchString=Tivoli%2C+Odense%2FFyns",
+      "description": "Archive catalogue distinguishes the early roller coaster from a later replacement and includes 1973 testing photographs."
+    },
+    {
+      "name": "RCDB — Jaguar, with period newspaper evidence",
+      "url": "https://rcdb.com/20227.htm",
+      "description": "Identifies the successor wild mouse as Jaguar. The record discusses conflicting opening evidence, so no exact opening date is assigned."
+    },
+    {
+      "name": "Danskernes Historie Online — Odense Zoo and Tivoli",
+      "url": "https://slaegtsbibliotek.dk/931107.pdf",
+      "description": "Local historical account describes bumper cars and carousels on the Tivoli grounds."
+    },
+    {
+      "name": "Wikidata — Fyns Tivoli",
+      "url": "https://www.wikidata.org/wiki/Q12313234",
+      "description": "Approximate former amusement park position on the Langelinie side of the river."
     }
   ],
   "history": [
+    {
+      "date": "1949-05-01",
+      "title": "Opened as Odense Zoo-Tivoli",
+      "description": "Christian Jensen opened the entertainment grounds across the river from the zoo in partnership with the Lind brothers.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Historiens Hus — Fyns Tivoli",
+          "url": "https://odenseleksikon.dk/virksomheder/fyns-tivoli/",
+          "description": "Odense municipal archive encyclopedia corroborating the standalone Fyns Tivoli identity and its end in 1993."
+        }
+      ]
+    },
     {
       "date": "1962",
       "description": "The tivoli was separated from the zoo and continued as Fyns Tivoli A/S.",
@@ -61,5 +105,9 @@
       "adminLevel": 7,
       "name": "Odense Municipality"
     }
-  ]
+  ],
+  "geo": {
+    "lat": 55.3785,
+    "lng": 10.3714
+  }
 }
