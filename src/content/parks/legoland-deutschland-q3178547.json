@@ -1,11 +1,13 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3178547",
   "slug": "legoland-deutschland",
   "wikidataId": "Q3178547",
   "name": "Legoland Deutschland",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "LEGOLAND Allee 1",
+    "postalCode": "89312",
     "locality": "Günzburg",
     "countryCode": "DE"
   },
@@ -20,6 +22,93 @@
       "name": "Legoland Deutschland — additional official social links",
       "url": "https://www.legoland.de/",
       "description": "Official website links or structured page metadata identify the facebook, instagram, youtube, tiktok accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "LEGOLAND Deutschland — opening hours",
+      "url": "https://www.legoland.de/besuch-planen/besuch-planen/oeffnungszeiten/",
+      "description": "Regular season and WinterWonder dates, with breaks between them, support seasonal status; checked 2026-11-25."
+    },
+    {
+      "name": "LEGOLAND Deutschland — facts",
+      "url": "https://www.legoland.de/ueber-legoland/presse/daten-fakten/fakten-aus-der-legoland-deutschland-welt/",
+      "description": "Official facts confirm 17 May 2002 opening in Günzburg."
+    },
+    {
+      "name": "LEGOLAND Deutschland — ticket terms",
+      "url": "https://www.legoland.de/rechtliches/internetbuchungsbedingungen-agb/",
+      "description": "Identifies LEGOLAND Deutschland Freizeitpark GmbH as LEGOLAND Park ticket contracting company."
+    },
+    {
+      "name": "LEGOLAND Deutschland — imprint",
+      "url": "https://www.legoland.de/rechtliches/impressum/",
+      "description": "Official company and visitor address."
+    },
+    {
+      "name": "LEGOLAND Deutschland — 2026 opening",
+      "url": "https://www.legoland.de/ueber-legoland/presse/pressemitteilungen/opening-2026/",
+      "description": "Describes the resort containing LEGOLAND Park, Feriendorf and neighbouring PEPPA PIG Park as distinct facilities."
+    },
+    {
+      "name": "OpenStreetMap contributors — LEGOLAND park",
+      "url": "https://www.openstreetmap.org/way/163415311",
+      "description": "Park polygon centre approximately 48.42423, 10.30199; OSM data under ODbL. Administrative boundary labels are from OSM relations 2145268, 17657, 62664 and 964472."
+    },
+    {
+      "name": "Merlin Entertainments — 2008 annual review",
+      "url": "https://www.merlinentertainments.biz/media/1235/merlin-annual-review-2008.pdf",
+      "description": "Reports the acquisition of the LEGOLAND parks in 2005; the local site was one of the existing parks."
     }
-  ]
+  ],
+  "geo": {
+    "lat": 48.42423,
+    "lng": 10.30199
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Bavaria"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Swabia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Landkreis Günzburg"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Günzburg"
+    }
+  ],
+  "destinationId": "legoland-deutschland-resort",
+  "timezone": "Europe/Berlin",
+  "website": "https://www.legoland.de/",
+  "operation": [
+    {
+      "organizationId": "legoland-deutschland-freizeitpark",
+      "notes": "Visitor ticket terms identify the local contracting company for the park."
+    }
+  ],
+  "history": [
+    {
+      "date": "2002-05-17",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "LEGOLAND parks acquired by Merlin",
+      "description": "Merlin acquired the LEGOLAND parks business, including the Günzburg park."
+    }
+  ],
+  "imageIds": [
+    "0016a483-b3fa-4962-af51-01c9adc93d3b"
+  ],
+  "primaryImageId": "0016a483-b3fa-4962-af51-01c9adc93d3b"
 }
