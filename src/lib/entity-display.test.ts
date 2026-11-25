@@ -8,6 +8,7 @@ describe("getParkSubdivision", () => {
     ["CH", "Switzerland", "Valais"],
     ["ES", "Spain", "Catalonia"],
     ["FI", "Finland", "South Ostrobothnia"],
+    ["GB", "United Kingdom", "England"],
     ["IT", "Italy", "Calabria"],
     ["NO", "Norway", "Akershus"],
     ["PL", "Poland", "Lubusz Voivodeship"],
