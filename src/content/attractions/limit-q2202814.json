@@ -1,10 +1,10 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q2202814",
   "slug": "limit",
   "wikidataId": "Q2202814",
   "parkId": "q702179",
-  "name": "Limit",
+  "name": "Toxic Garden",
   "status": "operating",
   "description": "steel roller coaster located at Heide Park Resort, Germany",
   "location": {
@@ -16,6 +16,55 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/10917549056",
       "description": "OpenStreetMap node coordinates for Toxic Garden. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Heide Park — Toxic Garden",
+      "url": "https://www.heide-park.de/entdecken/attraktionen-shows-entertainment/attraktionsuebersicht/toxic-garden-heide-park-resort/",
+      "description": "Official attraction page, current listing checked 2026-11-25. Park identifies the same installation as former Limit, opening 1999, re-themed 2023, Vekoma; 662 m, 80 km/h, five inversions and 30 m in its fact table (elsewhere the page says up to 33 m)."
+    }
+  ],
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "heightRestrictionCm": {
+    "min": 130,
+    "max": 195
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 662,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 30,
+      "maxSpeedKmh": 80,
+      "inversionsCount": 5
+    }
+  },
+  "history": [
+    {
+      "date": "1999",
+      "title": "Opened as Limit",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Rethemed as Toxic Garden",
+      "description": "The park reports track adjustments and a retheme of Limit.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Limit",
+          "newValue": "Toxic Garden"
+        }
+      ]
     }
   ]
 }

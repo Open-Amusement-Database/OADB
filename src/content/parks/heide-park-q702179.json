@@ -1,11 +1,13 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q702179",
   "slug": "heide-park",
   "wikidataId": "Q702179",
   "name": "Heide Park",
   "status": "operating",
   "address": {
+    "streetAddress": "Heide Park 1",
+    "postalCode": "29614",
     "locality": "Soltau",
     "countryCode": "DE"
   },
@@ -20,6 +22,126 @@
       "name": "Heide Park — additional official social links",
       "url": "https://www.heide-park.de/",
       "description": "Official website links or structured page metadata identify the youtube, instagram, facebook, tiktok accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "Heide Park — opening hours",
+      "url": "https://www.heide-park.de/planen/besuch-planen/offnungszeiten/",
+      "description": "Seasonal calendar confirms operating park."
+    },
+    {
+      "name": "Heide Park — facts",
+      "url": "https://www.heide-park.de/media/mpyfk4jr/referatspaket.pdf",
+      "description": "19 August 1978 opening and company identity."
+    },
+    {
+      "name": "OpenStreetMap contributors — Heide Park",
+      "url": "https://www.openstreetmap.org/way/28865933",
+      "description": "Park polygon matched by Wikidata ID; midpoint of its bounding box. ODbL data."
+    },
+    {
+      "name": "OpenStreetMap contributors — Soltau",
+      "url": "https://www.openstreetmap.org/relation/1809016",
+      "description": "Current municipality hierarchy via Wikidata Q504754; ODbL data."
+    },
+    {
+      "name": "Heide Park World — ownership history",
+      "url": "https://www.heide-park-world.de/infos/unternehmen",
+      "description": "Chronology of Tussauds and Merlin group acquisitions; ownership of land may differ."
     }
-  ]
+  ],
+  "destinationId": "heide-park-resort",
+  "geo": {
+    "lat": 53.02482465,
+    "lng": 9.8790085
+  },
+  "timezone": "Europe/Berlin",
+  "website": "https://www.heide-park.de/",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Germany"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Lower Saxony"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Heidekreis"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Soltau"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "heide-park-soltau-gmbh",
+      "sources": [
+        {
+          "name": "Heide Park — park facts",
+          "url": "https://www.heide-park.de/media/mpyfk4jr/referatspaket.pdf",
+          "description": "Park company and location."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "merlin-entertainments",
+      "notes": "Group owner through Heide-Park Soltau GmbH; real estate may be held separately.",
+      "sources": [
+        {
+          "name": "Heide Park — privacy policy",
+          "url": "https://www.heide-park.de/informationen-daten/datenschutz/",
+          "description": "Operator is subsidiary of Merlin Entertainments Limited."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1978-08-19",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Acquired by The Tussauds Group",
+      "description": "Tussauds acquired Heide Park from the Tiemann family; some reporting dates the transaction to 2001.",
+      "sources": [
+        {
+          "name": "JUVE — Madame Tussauds kauft Freizeitpark",
+          "url": "https://www.juve.de/markt-und-management/madame-tussauds-kauft-freizeitpark/",
+          "description": "1 February 2002 reports completed acquisition."
+        },
+        {
+          "name": "Heide Park World — 2001",
+          "url": "https://www.heide-park-world.de/historie/chronik/saison2001",
+          "description": "Reports a November 2001 sale; transaction timing may differ from effective control."
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Joined Merlin Entertainments",
+      "description": "Merlin acquired The Tussauds Group, which included Heide Park.",
+      "sources": [
+        {
+          "name": "Merlin — 2008 annual review",
+          "url": "https://www.merlinentertainments.biz/media/1235/merlin-annual-review-2008.pdf",
+          "description": "Group acquisition in 2007."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "323e5069-9460-4cf3-a118-8073583d3e72"
+  ],
+  "primaryImageId": "323e5069-9460-4cf3-a118-8073583d3e72"
 }

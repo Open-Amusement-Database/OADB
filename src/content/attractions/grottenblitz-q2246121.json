@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q2246121",
   "slug": "grottenblitz",
   "wikidataId": "Q2246121",
@@ -16,6 +16,29 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/129229968",
       "description": "Center of the mapped way for Grottenblitz. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Heide Park — Grottenblitz",
+      "url": "https://www.heide-park.de/entdecken/attraktionen-shows-entertainment/attraktionsuebersicht/grottenblitz/",
+      "description": "Official attraction page, current listing checked 2026-11-25. Operator gives manufacturer, installation dimensions and speed."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 370,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 6,
+      "maxSpeedKmh": 45
+    }
+  },
+  "rideModel": {
+    "rideModelId": "mack-powered-coaster"
+  }
 }
