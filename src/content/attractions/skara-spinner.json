@@ -21,18 +21,116 @@
       "name": "Coasterpedia — Skara Sommarland",
       "url": "https://coasterpedia.net/wiki/Skara_Sommarland",
       "description": "Specialist ride listing identifies manufacturer."
+    },
+    {
+      "name": "Historical account — Speedy",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/centro_park/",
+      "description": "Historical identification and attraction type; park ceased operation after 2015 and was dismantled subsequently."
+    },
+    {
+      "name": "Pretparken.be — Spinner",
+      "url": "https://www.pretparken.be/NL/Attractie/4844/Spinner",
+      "description": "Identifies Maurer spinning wild mouse, 2001–10 CentrO.Park placement, Skara 2011, 300 m, 11 m, 36 km/h and four-seat cars."
+    },
+    {
+      "name": "Skara Sommarland — 2011 press release",
+      "url": "https://mb.cision.com/wpyfs/00/00/00/00/00/14/77/45/wkr0005.pdf",
+      "description": "12 April 2011 announces Spinner for park opening on 2 June; announcement is not by itself proof of that exact opening date."
+    },
+    {
+      "name": "Eyewitness 2011 visit",
+      "url": "https://www.bannister.org/coasters/trips/2011/0813.htm",
+      "description": "13 August 2011 visit identifies Spinner at Skara as relocated from CentrO.Park; confirms operation by that date."
+    },
+    {
+      "name": "Coaster enthusiast video — Spinner",
+      "url": "https://www.youtube.com/watch?v=Gj-iQlCSjS0",
+      "description": "Ride review also reports earlier traveling operation as Spinning Maus; exact dates are not verified."
+    },
+    {
+      "name": "Specialist history and lift",
+      "url": "https://coasterpedia.net/wiki/Spinner_(Skara_Sommarland)",
+      "description": "Identifies former Speedy, chain lift and the 2011 relocation; 2 June opening date is consistent with the park announcement but is not independently confirmed by the announcement."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2001",
+      "title": "Opened at CentrO.Park",
+      "description": "Operated in Oberhausen as Speedy through the 2010 season. Some specialist reports identify an earlier traveling period as Spinning Maus, but its dates are not established.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q895689"
+        },
+        {
+          "path": "name",
+          "newValue": "Speedy"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "imageIds": [
+        "6def731e-0fa4-4b45-9269-520bbc098f81"
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Moved to Skara Sommarland",
+      "description": "Relocated and renamed Spinner; open by an August 2011 eyewitness visit.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q895689",
+          "newValue": "q2800195"
+        },
+        {
+          "path": "name",
+          "oldValue": "Speedy",
+          "newValue": "Spinner"
+        },
+        {
+          "path": "slug",
+          "oldValue": "centro-park-speedy",
+          "newValue": "skara-spinner"
+        }
+      ]
+    }
+  ],
   "enclosingParkRegionId": "skara-tivoli",
   "heightRestrictionCm": {
     "min": 120,
-    "max": 195
+    "max": 195,
+    "minUnaccompanied": 140
   },
   "manufacturerIds": [
     "maurer-rides"
   ],
   "rideModel": {
     "rideModelId": "maurer-spinning-coaster"
+  },
+  "environment": "outdoor",
+  "description": "A Maurer spinning wild mouse coaster with four-seat cars. It operated as Speedy at CentrO.Park in Oberhausen before moving to Skara Sommarland for the 2011 season.",
+  "capacity": {
+    "seatsPerVehicle": 4,
+    "notes": "The park states a maximum total weight of 300 kg per car."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 300,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 11,
+      "maxSpeedKmh": 36,
+      "inversionsCount": 0
+    }
   }
 }

@@ -17,8 +17,130 @@
       "name": "Gröna Lund — 2026 new attractions",
       "url": "https://www.mynewsdesk.com/se/grona_lunds_tivoli/pressreleases/spindeln-k-pop-bumpers-och-k-street-fullt-av-nyheter-naer-groena-lund-oeppnar-foer-saesongen-25-april-3444809",
       "description": "Announces K-pop Bumpers for the temporary 2026 K-street; not proof of a 2027 installation."
+    },
+    {
+      "name": "European Attractions & Parks — K-street and new rides",
+      "url": "https://www.eap-magazin.de/Article/Opening-of-%E2%80%9CK-street%E2%80%9D-and-Two-New-Rides-at-Groena-Lund.html",
+      "description": "Explicitly identifies this ride at Gröna Lund Winter Wonderland in 2022, Skara as BadringsBumpers from 2023, and Gröna Lund as K-pop Bumpers in 2026."
+    },
+    {
+      "name": "Skara Sommarland — Badringsbumpers announcement",
+      "url": "https://www.mynewsdesk.com/se/sommarland/pressreleases/badringsbumpers-aarets-nyhet-paa-skara-sommarland-3252708",
+      "description": "Skara’s 2023 release names Sela Group as manufacturer and describes 15 bumper cars on a 250 m² floor beside Restaurang Bryggan."
     }
   ],
-  "history": [],
-  "description": "Bumper attraction in the temporary 2026 K-street area; availability after 2026 is unconfirmed."
+  "history": [
+    {
+      "date": "2022",
+      "title": "Disco Bumpers at Gröna Lund’s Winter Wonderland",
+      "sources": [
+        {
+          "name": "European Attractions & Parks — K-street and new rides",
+          "url": "https://www.eap-magazin.de/Article/Opening-of-%E2%80%9CK-street%E2%80%9D-and-Two-New-Rides-at-Groena-Lund.html",
+          "description": "Explicitly identifies this ride at Gröna Lund Winter Wonderland in 2022, Skara as BadringsBumpers from 2023, and Gröna Lund as K-pop Bumpers in 2026."
+        },
+        {
+          "name": "Gröna Lund — 2022 park history",
+          "url": "https://historia.gronalund.com/ar-for-ar/2020-talet/2022-2/",
+          "description": "The park names the joystick-controlled winter ride Disco Bumpers and identifies its rink on a pontoon during Winter Wonderland."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q260304"
+        },
+        {
+          "path": "name",
+          "newValue": "Disco Bumpers"
+        }
+      ]
+    },
+    {
+      "date": "2023-06-03",
+      "title": "Opened at Skara Sommarland as BadringsBumpers",
+      "sources": [
+        {
+          "name": "Skara Sommarland — Badringsbumpers announcement",
+          "url": "https://www.mynewsdesk.com/se/sommarland/pressreleases/badringsbumpers-aarets-nyhet-paa-skara-sommarland-3252708",
+          "description": "Skara’s 2023 release names Sela Group as manufacturer and describes 15 bumper cars on a 250 m² floor beside Restaurang Bryggan."
+        },
+        {
+          "name": "European Attractions & Parks — K-street and new rides",
+          "url": "https://www.eap-magazin.de/Article/Opening-of-%E2%80%9CK-street%E2%80%9D-and-Two-New-Rides-at-Groena-Lund.html",
+          "description": "Explicitly identifies this ride at Gröna Lund Winter Wonderland in 2022, Skara as BadringsBumpers from 2023, and Gröna Lund as K-pop Bumpers in 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q260304",
+          "newValue": "q2800195"
+        },
+        {
+          "path": "name",
+          "newValue": "BadringsBumpers",
+          "oldValue": "Disco Bumpers"
+        },
+        {
+          "path": "slug",
+          "newValue": "skara-badringsbumpers"
+        },
+        {
+          "path": "description",
+          "newValue": "Round bumper cars with twin joystick controls on a 250 m² floor beside Restaurang Bryggan."
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "trainsOrVehicles": 15
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "sela-group"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Returned to Gröna Lund as K-pop Bumpers",
+      "sources": [
+        {
+          "name": "European Attractions & Parks — K-street and new rides",
+          "url": "https://www.eap-magazin.de/Article/Opening-of-%E2%80%9CK-street%E2%80%9D-and-Two-New-Rides-at-Groena-Lund.html",
+          "description": "Explicitly identifies this ride at Gröna Lund Winter Wonderland in 2022, Skara as BadringsBumpers from 2023, and Gröna Lund as K-pop Bumpers in 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2800195",
+          "newValue": "q260304"
+        },
+        {
+          "path": "name",
+          "oldValue": "BadringsBumpers",
+          "newValue": "K-pop Bumpers"
+        },
+        {
+          "path": "slug",
+          "oldValue": "skara-badringsbumpers",
+          "newValue": "grona-k-pop-bumpers"
+        }
+      ]
+    }
+  ],
+  "description": "Bumper attraction in the temporary 2026 K-street area, formerly BadringsBumpers at Skara Sommarland. Availability after 2026 is unconfirmed.",
+  "manufacturerIds": [
+    "sela-group"
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "capacity": {
+    "ridersPerCycle": 10
+  }
 }

@@ -7,6 +7,8 @@ import { studioPhotoRecognition } from "./src/studio/server/vite-plugin-photo-re
 // https://astro.build/config
 export default defineConfig({
   redirects: {
+    "/parks/skara-sommarland/skara-sune-kaos-pa-campingen":
+      "/parks/skara-sommarland/shows/skara-sune-kaos-pa-campingen",
     "/parks/mirapolis/pirat-mirapolis": "/parks/mirapolis/bateau-pirate-mirapolis",
     "/parks/mirapolis/gabarots-mirapolis": "/parks/mirapolis/caravelles-mirapolis",
     "/parks/efteling/pandavision": "/parks/efteling/shows/pandavision",

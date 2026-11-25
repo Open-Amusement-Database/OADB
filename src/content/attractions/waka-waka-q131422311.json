@@ -5,7 +5,7 @@
   "parkId": "q2800195",
   "name": "Waka Waka",
   "status": "seasonal",
-  "description": "A ProSlide raft water slide.",
+  "description": "A raft slide for two or three riders; the park describes a ride time of about 20 seconds.",
   "draft": false,
   "attractionType": "ride",
   "enclosingParkRegionId": "skara-vattenparken",
@@ -19,6 +19,11 @@
       "name": "ProSlide — Skara Sommarland",
       "url": "https://www.proslide.com/projects/skara-sommerland/",
       "description": "Manufacturer identifies its Skara Sommarland installations and partnership since 2012."
+    },
+    {
+      "name": "ProSlide — 2025 Water Ride Planner",
+      "url": "https://www.proslide.com/wp-content/uploads/dlm_uploads/2025/04/2025-ProSlide-WRP-reduced-file-size.pdf",
+      "description": "Identifies Waka Waka at Skara as FlyingSAUCER 30."
     }
   ],
   "manufacturerIds": [
@@ -26,5 +31,30 @@
   ],
   "heightRestrictionCm": {
     "min": 120
-  }
+  },
+  "rideModel": {
+    "rideModelId": "proslide-flyingsaucer-30"
+  },
+  "trajectory": {
+    "lengthM": 210,
+    "metrics": {
+      "dropM": 23
+    }
+  },
+  "capacity": {
+    "seatsPerVehicle": 3
+  },
+  "history": [
+    {
+      "date": "2019",
+      "title": "Opened at Skara Sommarland",
+      "sources": [
+        {
+          "name": "Pretparken.be — Vattenparken",
+          "url": "https://www.pretparken.be/NL/Attractie/3639/Vattenparken",
+          "description": "Independent park guide reports installation years and identifies Splashing Hill’s builder and slides."
+        }
+      ]
+    }
+  ]
 }

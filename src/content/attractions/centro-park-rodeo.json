@@ -1,17 +1,85 @@
 {
   "id": "centro-park-rodeo",
-  "slug": "centro-park-rodeo",
+  "slug": "skara-rodeo",
   "draft": false,
-  "parkId": "q895689",
+  "parkId": "q2800195",
   "name": "Rodeo",
   "status": "removed",
   "attractionType": "ride",
-  "description": "Huss Breakdance ride installed in 2001.",
+  "description": "HUSS Break Dance previously at CentrO Park and relocated to Skara Sommarland in 2011; removed in 2021.",
   "sources": [
     {
       "name": "Historical account — Rodeo",
       "url": "https://www.freizeitpark-welt.de/freizeitparks/centro_park/",
       "description": "Historical identification and attraction type; park ceased operation after 2015 and was dismantled subsequently."
+    },
+    {
+      "name": "Coasterpedia — Skara Sommarland",
+      "url": "https://coasterpedia.net/wiki/Skara_Sommarland",
+      "description": "reported scrapped; specialist listing, exact dates and subsequent disposition need further corroboration."
+    },
+    {
+      "name": "Parkerlebnis — Rodeo transfer",
+      "url": "https://www.parkerlebnis.de/skara-sommarland-schliessung-attraktion-unfall_128761.html",
+      "description": "Identifies this HUSS Break Dance as operating at CentrO Park 2001–2010 and Skara 2011–2021."
+    },
+    {
+      "name": "Göteborgs-Posten — removal",
+      "url": "https://www.gp.se/nyheter/vastsverige/anstalld-traffad-av-attraktion-pa-skara-sommarland-ford-till-sjukhus.bce839d8-2dae-4d00-b754-15ef7d6bb601",
+      "description": "Reports the ride was removed in autumn 2021."
+    }
+  ],
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "rideModel": {
+    "rideModelId": "huss-break-dance"
+  },
+  "history": [
+    {
+      "date": "2001",
+      "title": "Opened at CentrO Park",
+      "sources": [
+        {
+          "name": "Parkerlebnis — Rodeo transfer",
+          "url": "https://www.parkerlebnis.de/skara-sommarland-schliessung-attraktion-unfall_128761.html",
+          "description": "Identifies this HUSS Break Dance as operating at CentrO Park 2001–2010 and Skara 2011–2021."
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Moved to Skara Sommarland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q895689",
+          "newValue": "q2800195"
+        },
+        {
+          "path": "slug",
+          "oldValue": "centro-park-rodeo",
+          "newValue": "skara-rodeo"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parkerlebnis — Rodeo transfer",
+          "url": "https://www.parkerlebnis.de/skara-sommarland-schliessung-attraktion-unfall_128761.html",
+          "description": "Identifies this HUSS Break Dance as operating at CentrO Park 2001–2010 and Skara 2011–2021."
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Removed",
+      "sources": [
+        {
+          "name": "Göteborgs-Posten — removal",
+          "url": "https://www.gp.se/nyheter/vastsverige/anstalld-traffad-av-attraktion-pa-skara-sommarland-ford-till-sjukhus.bce839d8-2dae-4d00-b754-15ef7d6bb601",
+          "description": "Reports the ride was removed in autumn 2021."
+        }
+      ]
     }
   ]
 }

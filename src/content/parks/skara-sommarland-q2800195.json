@@ -49,7 +49,7 @@
     {
       "name": "OpenStreetMap contributors — Skara Sommarland",
       "url": "https://www.openstreetmap.org/way/173120728",
-      "description": "Park polygon Q2800195; representative mean of mapped vertices, ODbL."
+      "description": "OSM theme-park footprint Q2800195. Coordinates are the representative mean of its vertices. Nominatim supplies the containing county, municipality and district. © OpenStreetMap contributors, ODbL."
     },
     {
       "name": "OpenStreetMap contributors — Västra Götaland County",
@@ -60,6 +60,26 @@
       "name": "Skara Sommarland — campsite sale",
       "url": "https://news.cision.com/se/skara-sommarland/r/storaffar-inom-besoksnaringen--parks-and-resorts-gor-gemensam-satsning-med-first-camp-pa-skara-somma%2Cc3943897",
       "description": "2024 camping business sold to First Camp while Parks & Resorts continues to operate the park."
+    },
+    {
+      "name": "Skara Sommarland — 40th anniversary",
+      "url": "https://www.mynewsdesk.com/se/sommarland/pressreleases/40-aarsfirande-skara-sommarland-oeppnar-25-maj-3323801",
+      "description": "The operator gives the first public opening as 7 May 1984 and names Expedition X as its 2024 acrobatic adventure show."
+    },
+    {
+      "name": "Parks & Resorts Scandinavia — 2024 consolidated accounts",
+      "url": "https://parksandresorts.com/assets/uploads/2025/05/PRS-%C3%A5rsredovisning-2024.pdf",
+      "description": "Skara Sommarland section reports 257,831 guests in 2024 and gives 210,869 for 2023. The direct operator figures are used for these years."
+    },
+    {
+      "name": "Svenska Nöjesparksföreningen — Branschrapport 2023–2025",
+      "url": "https://visita.se/app/uploads/2026/04/Branschrapport_2023-2025_Webb.pdf",
+      "description": "The 2025 park-information table on page 6 records 205,845 guests and 76 opening days at Skara Sommarland."
+    },
+    {
+      "name": "Skara Sommarland — directions",
+      "url": "https://www.sommarland.se/hitta-hit",
+      "description": "Visitor postal address in Axvall and directions to the park and adjoining First Camp site."
     }
   ],
   "geo": {
@@ -71,6 +91,14 @@
     {
       "adminLevel": 4,
       "name": "Västra Götaland County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Skara kommun"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Skärvs distrikt"
     }
   ],
   "website": "https://www.sommarland.se/",
@@ -102,14 +130,74 @@
   ],
   "annualAttendance": [
     {
+      "year": 2020,
+      "visitors": 0,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Parks & Resorts — 2021 results",
+          "url": "https://www.mynewsdesk.com/se/parks-and-resorts/pressreleases/2021-gav-aaterhaemtning-foer-parks-and-resorts-parker-3180802",
+          "description": "The group reports zero park guests in 2020 and 230,327 in 2021 after the June reopening under capacity restrictions."
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "visitors": 230327,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Parks & Resorts — 2021 results",
+          "url": "https://www.mynewsdesk.com/se/parks-and-resorts/pressreleases/2021-gav-aaterhaemtning-foer-parks-and-resorts-parker-3180802",
+          "description": "The group reports zero park guests in 2020 and 230,327 in 2021 after the June reopening under capacity restrictions."
+        }
+      ]
+    },
+    {
       "year": 2022,
       "visitors": 276223,
       "method": "reported",
       "sources": [
         {
-          "name": "Skara Sommarland — 2022 season",
-          "url": "https://www.mynewsdesk.com/se/sommarland/regions/skara",
-          "description": "Operator reports 276,223 visitors in 2022."
+          "name": "Parks & Resorts — 2022 results",
+          "url": "https://www.mynewsdesk.com/se/parks-and-resorts/pressreleases/gott-resultat-2022-banar-vaeg-foer-framtida-investeringar-i-parks-and-resorts-parker-3258892",
+          "description": "The group reports 276,223 guests at Skara Sommarland in 2022 and 230,327 in 2021."
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "visitors": 210869,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Parks & Resorts Scandinavia — 2024 consolidated accounts",
+          "url": "https://parksandresorts.com/assets/uploads/2025/05/PRS-%C3%A5rsredovisning-2024.pdf",
+          "description": "Skara Sommarland section reports 257,831 guests in 2024 and gives 210,869 for 2023. The direct operator figures are used for these years."
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "visitors": 257831,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Parks & Resorts Scandinavia — 2024 consolidated accounts",
+          "url": "https://parksandresorts.com/assets/uploads/2025/05/PRS-%C3%A5rsredovisning-2024.pdf",
+          "description": "Skara Sommarland section reports 257,831 guests in 2024 and gives 210,869 for 2023. The direct operator figures are used for these years."
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "visitors": 205845,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Svenska Nöjesparksföreningen — Branschrapport 2023–2025",
+          "url": "https://visita.se/app/uploads/2026/04/Branschrapport_2023-2025_Webb.pdf",
+          "description": "The 2025 park-information table on page 6 records 205,845 guests and 76 opening days at Skara Sommarland."
         }
       ]
     }
@@ -120,13 +208,41 @@
   "primaryImageId": "2daaffef-e62c-4ec9-a248-e6712a48a4f3",
   "history": [
     {
-      "date": "1984",
+      "date": "1984-05-07",
       "title": "Skara Sommarland opened",
       "sources": [
+        {
+          "name": "Skara Sommarland — 40th anniversary",
+          "url": "https://www.mynewsdesk.com/se/sommarland/pressreleases/40-aarsfirande-skara-sommarland-oeppnar-25-maj-3323801",
+          "description": "The operator gives the first public opening as 7 May 1984 and names Expedition X as its 2024 acrobatic adventure show."
+        },
         {
           "name": "Skara Sommarland — about",
           "url": "https://www.sommarland.se/om-skara-sommarland",
           "description": "Official 1984 opening, seasonal operation and Parks & Resorts ownership since 2001."
+        },
+        {
+          "name": "IF Metall Västra Skaraborg — Skara park and Köpstaden",
+          "url": "https://www.ifmetall.se/globalassets/avdelningar/vastra-skaraborg/resurser/dokument/tidning/medlemsnytt-4-2017.pdf",
+          "description": "A local history accompanying the union’s visit identifies founder Bert Karlsson and dates his departure to 1993."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "description": "Bert Karlsson founded the park."
+    },
+    {
+      "date": "1993",
+      "title": "Founder Bert Karlsson left the park",
+      "sources": [
+        {
+          "name": "IF Metall Västra Skaraborg — Skara park and Köpstaden",
+          "url": "https://www.ifmetall.se/globalassets/avdelningar/vastra-skaraborg/resurser/dokument/tidning/medlemsnytt-4-2017.pdf",
+          "description": "A local history accompanying the union’s visit identifies founder Bert Karlsson and dates his departure to 1993."
         }
       ]
     },
@@ -138,6 +254,41 @@
           "name": "Skara Sommarland — about",
           "url": "https://www.sommarland.se/om-skara-sommarland",
           "description": "Official 1984 opening, seasonal operation and Parks & Resorts ownership since 2001."
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "The park remained closed for the entire season",
+      "sources": [
+        {
+          "name": "Parks & Resorts — 2021 results",
+          "url": "https://www.mynewsdesk.com/se/parks-and-resorts/pressreleases/2021-gav-aaterhaemtning-foer-parks-and-resorts-parker-3180802",
+          "description": "The group reports zero park guests in 2020 and 230,327 in 2021 after the June reopening under capacity restrictions."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "2021-06",
+      "title": "Reopened with restricted capacity",
+      "sources": [
+        {
+          "name": "Parks & Resorts — 2021 results",
+          "url": "https://www.mynewsdesk.com/se/parks-and-resorts/pressreleases/2021-gav-aaterhaemtning-foer-parks-and-resorts-parker-3180802",
+          "description": "The group reports zero park guests in 2020 and 230,327 in 2021 after the June reopening under capacity restrictions."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "seasonal"
         }
       ]
     },
