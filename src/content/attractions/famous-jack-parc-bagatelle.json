@@ -22,6 +22,11 @@
       "name": "French Wikipedia — Parc Bagatelle",
       "url": "https://fr.wikipedia.org/wiki/Parc_Bagatelle",
       "description": "Wikipedia attraction table documents manufacturer and ride type; checked 2026-11-23."
+    },
+    {
+      "name": "Coasterpedia — Famous Jack",
+      "url": "https://coasterpedia.net/wiki/Famous_Jack",
+      "description": "Identifies Mouse Trap at Pleasurewood 2000–2005 as the same coaster reopened as Ragondingue at Bagatelle 25 April 2006; CC BY-SA contributors."
     }
   ],
   "location": {
@@ -33,5 +38,41 @@
     "min": 110,
     "minUnaccompanied": 130
   },
-  "rideModel": "unknown"
+  "rideModel": "unknown",
+  "history": [
+    {
+      "date": "2000-08",
+      "title": "Opened at Pleasurewood Hills as Mouse Trap",
+      "sources": [
+        {
+          "name": "Coasterpedia — Famous Jack",
+          "url": "https://coasterpedia.net/wiki/Famous_Jack",
+          "description": "Identifies Mouse Trap at Pleasurewood 2000–2005 as the same coaster reopened as Ragondingue at Bagatelle 25 April 2006; CC BY-SA contributors."
+        }
+      ]
+    },
+    {
+      "date": "2006-04-25",
+      "title": "Moved to Bagatelle as Ragondingue",
+      "sources": [
+        {
+          "name": "Coasterpedia — Famous Jack",
+          "url": "https://coasterpedia.net/wiki/Famous_Jack",
+          "description": "Identifies Mouse Trap at Pleasurewood 2000–2005 as the same coaster reopened as Ragondingue at Bagatelle 25 April 2006; CC BY-SA contributors."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3392192",
+          "newValue": "q3363781"
+        },
+        {
+          "path": "name",
+          "oldValue": "Mouse Trap",
+          "newValue": "Ragondingue"
+        }
+      ]
+    }
+  ]
 }
