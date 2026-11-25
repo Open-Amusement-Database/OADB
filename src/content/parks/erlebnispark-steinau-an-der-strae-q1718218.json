@@ -3,16 +3,14 @@
   "slug": "erlebnispark-steinau-an-der-strasse-steinau-an-der-strasse-2",
   "wikidataId": "Q1718218",
   "name": "Erlebnispark Steinau an der Straße",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "Thalhof 1",
+    "postalCode": "36396",
     "locality": "Steinau an der Straße",
     "countryCode": "DE"
   },
-  "administrativeRegionLevel1": {
-    "name": "Hesse",
-    "wikidataId": "Q1199"
-  },
-  "draft": true,
+  "draft": false,
   "socials": {
     "facebook": "https://www.facebook.com/ErlebnisparkSteinau"
   },
@@ -21,6 +19,78 @@
       "name": "Erlebnispark Steinau an der Straße — official social accounts",
       "url": "https://www.erlebnispark-steinau.de/",
       "description": "Official website links the facebook accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "Wikidata — alternate item for Erlebnispark Steinau",
+      "url": "https://www.wikidata.org/wiki/Q140050406",
+      "description": "Lists the same park name, Thalhof site and official website as Q1718218. Both items describe the same venue in Steinau an der Straße."
+    },
+    {
+      "name": "Erlebnispark Steinau — park history",
+      "url": "https://erlebnispark-steinau.de/der-park/wir-ihr/ueber-uns/entstehung",
+      "description": "Official chronology records 1994 reopening and original rides."
+    },
+    {
+      "name": "Erlebnispark Steinau — 2025 press kit",
+      "url": "https://www.erlebnispark-steinau.de/images/presse/pressemappe2025.pdf",
+      "description": "The family bought the former Thalhof in 1993; park area is 15 ha, separately from 10 ha parking and expansion space."
+    },
+    {
+      "name": "Steinau municipality — park",
+      "url": "https://www.steinau.eu/erlebnispark-steinau-03308.html",
+      "description": "Local authority identifies the park near Steinau and reports approximately 25 ha including estate land; press kit explicitly separates 15 ha visitor park and 10 ha ancillary land."
+    },
+    {
+      "name": "Erlebnispark Steinau — seasonal hours",
+      "url": "https://erlebnispark-steinau.de/?id=2&start=50&view=category",
+      "description": "Current official page describes 2027 seasonal operation and winter closure; checked 2026-11-25."
+    },
+    {
+      "name": "Erlebnispark Steinau — legal imprint and park rules",
+      "url": "https://www.erlebnispark-steinau.de/impressum",
+      "description": "Company, park address and responsible managing partner; visitor park rules name the same company at https://erlebnispark-steinau.de/besuch-planen/wissenswertes/parkordnung."
+    },
+    {
+      "name": "OpenStreetMap contributors — park and Hesse boundary",
+      "url": "https://www.openstreetmap.org/way/63111826",
+      "description": "Matched park polygon, address and Q1718218; centre estimated from polygon nodes. Hesse is named in English and admin_level 4 in https://www.openstreetmap.org/relation/62650. OSM data under ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 50.296195,
+    "lng": 9.4861
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Hesse"
+    }
+  ],
+  "timezone": "Europe/Berlin",
+  "website": "https://erlebnispark-steinau.de/",
+  "areaHectares": 15,
+  "operation": [
+    {
+      "organizationId": "erlebnispark-steinau-gmbh",
+      "notes": "The company issues the park’s visitor rules and operates at the park address."
+    }
+  ],
+  "history": [
+    {
+      "date": "1993",
+      "title": "Thalhof acquired by the Zwermann family",
+      "description": "The family acquired the former Thalhof estate, formerly a leisure, animal and botanical park."
+    },
+    {
+      "date": "1994",
+      "title": "Reopened as Erlebnispark Steinau",
+      "description": "The park reopened with Luna-Loop and the Steinau-Express park train.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
     }
   ]
 }
