@@ -6,7 +6,7 @@
   "status": "removed",
   "attractionType": "ride",
   "draft": false,
-  "description": "Lang Wheels Caterpillar; removed in the 1970s.",
+  "description": "Lang Wheels Caterpillar previously at Lovett’s Redcar 1963–67, then Seaton Carew from 1969; removed in the 1970s.",
   "sources": [
     {
       "name": "Coasterpedia contributors — Fairworld Seaton Carew",
@@ -17,9 +17,25 @@
       "name": "Hartlepool Mail — 1970 fairground",
       "url": "https://www.hartlepoolmail.co.uk/news/fancy-a-ride-on-the-mad-mouse-big-dipper-seaton-carew-1970s-style-388656",
       "description": "Historical advertisement names Mad Mouse, caterpillar, Golden Gallopers, ghost train and Grand Prix dodgems."
+    },
+    {
+      "name": "Coasterpedia contributors — Lovett’s Amusement Park",
+      "url": "https://coasterpedia.net/wiki/Lovett%27s_Amusement_Park",
+      "description": "Reported chronology and former ride roster; CC BY-SA."
     }
   ],
   "history": [
+    {
+      "date": "1963",
+      "title": "At Lovett’s Redcar",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Lovett’s Amusement Park",
+          "url": "https://coasterpedia.net/wiki/Lovett%27s_Amusement_Park",
+          "description": "Reported chronology and former ride roster; CC BY-SA."
+        }
+      ]
+    },
     {
       "date": "1969",
       "title": "Opened or first reported",
@@ -28,6 +44,13 @@
           "name": "Coasterpedia contributors — Fairworld Seaton Carew",
           "url": "https://coasterpedia.net/wiki/Fairworld_Seaton_Carew",
           "description": "Historical ride roster and reported 1991 closure, CC BY-SA."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "lovetts-amusement-park-redcar",
+          "newValue": "fairworld-seaton-carew"
         }
       ]
     }
