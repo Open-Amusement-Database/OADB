@@ -2,16 +2,76 @@
   "id": "cricket-st-thomas-tvs-family-favourites",
   "slug": "cricket-st-thomas-tvs-family-favourites",
   "draft": false,
-  "parkId": "cricket-st-thomas-wildlife-park",
-  "name": "TV’s Family Favourites",
+  "parkId": "watermouth-castle-theme-park",
+  "name": "Big River Ride",
   "sources": [
     {
       "name": "Dunblobbin — TV’s Family Favourites",
       "url": "https://www.dunblobbin.com/tvff",
       "description": "Photographs, ride scenes, July 1995 opening and closure following the 1998 sale."
+    },
+    {
+      "name": "Watermouth Castle — attractions",
+      "url": "https://www.watermouthcastle.com/attractions/",
+      "description": "Current attraction directory and ride operation by day type."
+    },
+    {
+      "name": "Coasterpedia — Big River Ride",
+      "url": "https://coasterpedia.net/wiki/Big_River_Ride_(Watermouth_Castle)",
+      "description": "Identifies former TV’s Family Favourites at Cricket St Thomas 1995–1998 and current placement from 2001; CC BY-SA contributors."
     }
   ],
   "attractionType": "ride",
-  "description": "Indoor boat ride past scenes from British television series.",
-  "status": "defunct"
+  "description": "Previously TV’s Family Favourites at Cricket St Thomas; relocated and reconfigured as an outdoor boat ride.",
+  "status": "seasonal",
+  "manufacturerIds": [
+    "wgh-transportation-engineering"
+  ],
+  "history": [
+    {
+      "date": "1995",
+      "title": "Opened as TV’s Family Favourites at Cricket St Thomas",
+      "sources": [
+        {
+          "name": "Coasterpedia — Big River Ride",
+          "url": "https://coasterpedia.net/wiki/Big_River_Ride_(Watermouth_Castle)",
+          "description": "Identifies former TV’s Family Favourites at Cricket St Thomas 1995–1998 and current placement from 2001; CC BY-SA contributors."
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Closed at Cricket St Thomas",
+      "sources": [
+        {
+          "name": "Coasterpedia — Big River Ride",
+          "url": "https://coasterpedia.net/wiki/Big_River_Ride_(Watermouth_Castle)",
+          "description": "Identifies former TV’s Family Favourites at Cricket St Thomas 1995–1998 and current placement from 2001; CC BY-SA contributors."
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Opened at Watermouth Castle as Big River Ride",
+      "sources": [
+        {
+          "name": "Coasterpedia — Big River Ride",
+          "url": "https://coasterpedia.net/wiki/Big_River_Ride_(Watermouth_Castle)",
+          "description": "Identifies former TV’s Family Favourites at Cricket St Thomas 1995–1998 and current placement from 2001; CC BY-SA contributors."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "cricket-st-thomas-wildlife-park",
+          "newValue": "watermouth-castle-theme-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "TV’s Family Favourites",
+          "newValue": "Big River Ride"
+        }
+      ]
+    }
+  ]
 }
