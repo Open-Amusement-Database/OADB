@@ -22,6 +22,11 @@
       "name": "French Wikipedia — Kingoland",
       "url": "https://fr.wikipedia.org/wiki/Kingoland",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "Huvipuisto.Net — Wasalandia history",
+      "url": "https://www.huvipuisto.net/wasalandia.html",
+      "description": "Park history and dated attraction inventory, with former operator and staff contributions."
     }
   ],
   "manufacturerIds": [
@@ -30,5 +35,74 @@
   "heightRestrictionCm": {
     "min": 120
   },
-  "description": "Super Spin Zamperla (zone Amérindienne)."
+  "description": "Zamperla Super Spin formerly Superspin at Wasalandia, then Noitarumpu at an independent site in Oulu before its move to Kingoland.",
+  "history": [
+    {
+      "date": "2007",
+      "title": "Superspin opened at Wasalandia",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3566486"
+        },
+        {
+          "path": "name",
+          "newValue": "Superspin"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Wasalandia history",
+          "url": "https://www.huvipuisto.net/wasalandia.html",
+          "description": "Park history and dated attraction inventory, with former operator and staff contributions."
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Noitarumpu operated independently in Oulu",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Superspin",
+          "newValue": "Noitarumpu"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Wasalandia history",
+          "url": "https://www.huvipuisto.net/wasalandia.html",
+          "description": "Park history and dated attraction inventory, with former operator and staff contributions."
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Tomahawk at Kingoland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3566486",
+          "newValue": "q20669792"
+        },
+        {
+          "path": "name",
+          "oldValue": "Noitarumpu",
+          "newValue": "Tomahawk"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Wasalandia history",
+          "url": "https://www.huvipuisto.net/wasalandia.html",
+          "description": "Park history and dated attraction inventory, with former operator and staff contributions."
+        },
+        {
+          "name": "Official source",
+          "url": "https://kingoland.com/attractions/",
+          "description": "Checked 2026-11-23: Tomahawk"
+        }
+      ]
+    }
+  ]
 }
