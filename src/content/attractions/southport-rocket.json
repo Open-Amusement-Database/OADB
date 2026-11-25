@@ -1,0 +1,81 @@
+{
+  "id": "southport-rocket",
+  "slug": "southport-rocket",
+  "name": "Rocket",
+  "parkId": "q3338999",
+  "status": "sbno",
+  "attractionType": "ride",
+  "draft": false,
+  "description": "Pinfari coaster formerly Crazy Train at Codona’s and Gulliver’s World; reported standing but not operating at Southport in 2026.",
+  "sources": [
+    {
+      "name": "Themeparkfreaks — Southport 2026",
+      "url": "https://themeparkfreaks.eu/2026/05/adventure-coast-southport-heeft-nieuwe-achtbaan-geopend/",
+      "description": "Reports Rocket has been out of use since 2022 and previously operated as Crazy Train at Gulliver’s."
+    },
+    {
+      "name": "Coasterpedia — Rocket",
+      "url": "https://coasterpedia.net/wiki/Rocket_(Adventure_Coast_Southport)",
+      "description": "Documents 2003–2014 Codona’s, 2015–2018 Gulliver’s, 2021 Southport and photographic standing-but-not-operating evidence in May 2026."
+    },
+    {
+      "name": "Warrington Worldwide — 2018",
+      "url": "https://www.warrington-worldwide.co.uk/2018/09/15/passengers-trapped-on-roller-coaster-coaster-ride-at-gullivers-world/",
+      "description": "Contemporary report confirms Crazy Train at Gulliver’s in September 2018."
+    }
+  ],
+  "history": [
+    {
+      "date": "2003",
+      "title": "Opened at Codona’s",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5140329"
+        },
+        {
+          "path": "name",
+          "newValue": "Crazy Train"
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Moved to Gulliver’s World",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5140329",
+          "newValue": "q5617791"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Opened at Southport",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5617791",
+          "newValue": "q3338999"
+        },
+        {
+          "path": "name",
+          "oldValue": "Crazy Train",
+          "newValue": "Rocket"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Stopped operating",
+      "description": "Reported out of service since 2022 and still standing in 2026.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ]
+}
