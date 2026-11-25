@@ -11,8 +11,8 @@
     "countryCode": "DK"
   },
   "geo": {
-    "lat": 55.8963,
-    "lng": 11.6106
+    "lat": 55.89642695,
+    "lng": 11.6051691
   },
   "website": "https://sommerlandsj.dk/",
   "sources": [
@@ -33,11 +33,6 @@
       "url": "https://www.wikidata.org/wiki/Q12336409"
     },
     {
-      "name": "OpenStreetMap contributors",
-      "url": "https://www.openstreetmap.org/node/957941534",
-      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
-    },
-    {
       "name": "Sommerland Sjælland — official social accounts",
       "url": "https://sommerlandsj.dk/da/page/forside",
       "description": "Official website links the facebook, instagram, youtube accounts recorded in socials. Checked 2026-11-18."
@@ -46,6 +41,31 @@
       "name": "Sommerland Sjælland — additional official social links",
       "url": "https://sommerlandsj.dk/da/page/forside",
       "description": "Official website links or structured page metadata identify the linkedin accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "OpenStreetMap contributors — park boundary",
+      "url": "https://www.openstreetmap.org/relation/1396941",
+      "description": "Matched by name, website and Wikidata; coordinates are the bounding-box midpoint. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — municipality",
+      "url": "https://www.openstreetmap.org/relation/2180212",
+      "description": "Odsherred Municipality, administrative level 7; Wikidata Q12336409 P131 identifies Q1425064, whose P402 identifies this boundary. ODbL."
+    },
+    {
+      "name": "Sommerland Sjælland — holiday houses",
+      "url": "https://sommerlandsj.dk/da/page/feriehus",
+      "description": "Accommodation associated with the park."
+    },
+    {
+      "name": "Sommerland Sjælland — prices and hours",
+      "url": "https://sommerlandsj.dk/da/page/priser-og-tider",
+      "description": "Current seasonal operation and admission."
+    },
+    {
+      "name": "Sommerland Sjælland — press kit",
+      "url": "https://sommerlandsj.dk/da/page/presse-kit",
+      "description": "Reports purchase in 2006; detailed official history gives 2007, preferred for its more specific chronological account."
     }
   ],
   "history": [
@@ -58,6 +78,11 @@
           "newValue": "operating"
         }
       ]
+    },
+    {
+      "date": "2007",
+      "title": "Mette and Kåre Dyvekær bought the park",
+      "description": "The detailed official history states 2007; the official press kit says 2006."
     }
   ],
   "draft": false,
@@ -76,5 +101,19 @@
     "instagram": "https://www.instagram.com/sommerlandsj",
     "youtube": "https://www.youtube.com/channel/UCEanPKQz2n9Hn_ciJhPIoMg",
     "linkedin": "https://www.linkedin.com/company/sommerlandsj"
-  }
+  },
+  "timezone": "Europe/Copenhagen",
+  "destinationId": "sommerland-sjaelland-resort",
+  "operation": [
+    {
+      "organizationId": "sommerland-sjaelland-as",
+      "sources": [
+        {
+          "name": "Sommerland Sjælland A/S — annual report",
+          "url": "https://regnskaber.cvrapi.dk/xhtml/71098467/amNsb3VkczovLzAzLzUxLzA5Lzc0LzEzLzY1ODgtNDU5ZS1iYTU0LTRiMDM0NzVmMzZkMg.pdf",
+          "description": "The company operates the park."
+        }
+      ]
+    }
+  ]
 }
