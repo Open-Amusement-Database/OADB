@@ -61,9 +61,45 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/153805381",
       "description": "Center of the mapped way for Le Voyage en Montgolfières. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Wikidata — Parc de la Toison d'or",
+      "url": "https://fr.wikipedia.org/wiki/Parc_de_la_Toison_d%27or",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
   ],
   "history": [
+    {
+      "date": "1990",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q3364227"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "zamperla"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
     {
       "date": "1994",
       "description": "Opened at Nigloland after acquisition from Parc de la Toison d’Or in Dijon in 1993, according to Niglofans; 1994 is independently corroborated by Parkerlebnis and Airtime News. The exact transport and opening dates are not established.",
@@ -72,6 +108,25 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "oldValue": "q3364227",
+          "newValue": "q3341433"
+        },
+        {
+          "path": "name",
+          "oldValue": "Manège montgolfière",
+          "newValue": "Les Montgolfières"
+        },
+        {
+          "path": "slug",
+          "oldValue": "montgolfieres-toison-dor",
+          "newValue": "montgolfieres-nigloland"
+        },
+        {
+          "path": "description",
+          "oldValue": "Zamperla Balloon Race relocated to Nigloland in 1993."
         }
       ]
     },

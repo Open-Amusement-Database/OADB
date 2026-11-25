@@ -22,6 +22,16 @@
       "name": "French Wikipedia — Kingoland",
       "url": "https://fr.wikipedia.org/wiki/Kingoland",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "fr.wikipedia.org — Apollo Steamrocket",
+      "url": "https://fr.wikipedia.org/wiki/2014_dans_les_parcs_de_loisirs",
+      "description": "Identifies the former OK Corral Pinfari as the 2014 Kingoland installation."
+    },
+    {
+      "name": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/OK_Corral_(Bouches-du-Rh%C3%B4ne)",
+      "description": "French Wikipedia documents Montagnes du Grand Canyon as a former OK Corral roller coaster."
     }
   ],
   "manufacturerIds": [
@@ -30,5 +40,45 @@
   "heightRestrictionCm": {
     "min": 110
   },
-  "description": "Montagnes russes assises Pinfari, anciennement Montagnes du Grand Canyon à OK Corral."
+  "description": "Montagnes russes assises Pinfari, anciennement Montagnes du Grand Canyon à OK Corral.",
+  "history": [
+    {
+      "date": "2014",
+      "title": "Installed at Kingoland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3349991",
+          "newValue": "q20669792"
+        },
+        {
+          "path": "name",
+          "oldValue": "Montagnes du Grand Canyon",
+          "newValue": "Apollo Steamrocket"
+        },
+        {
+          "path": "slug",
+          "oldValue": "montagnes-du-grand-canyon-ok-corral",
+          "newValue": "apollo-steamrocket-kingoland"
+        },
+        {
+          "path": "manufacturerIds",
+          "oldValue": [
+            "pinfari"
+          ]
+        },
+        {
+          "path": "environment",
+          "oldValue": "outdoor"
+        }
+      ],
+      "sources": [
+        {
+          "name": "fr.wikipedia.org — Apollo Steamrocket",
+          "url": "https://fr.wikipedia.org/wiki/2014_dans_les_parcs_de_loisirs",
+          "description": "Identifies the former OK Corral Pinfari as the 2014 Kingoland installation."
+        }
+      ]
+    }
+  ]
 }

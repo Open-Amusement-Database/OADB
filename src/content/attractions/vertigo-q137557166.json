@@ -3,7 +3,7 @@
   "slug": "vertigo",
   "wikidataId": "Q137557166",
   "parkId": "q587612",
-  "name": "Vertigo",
+  "name": "Vértigo",
   "status": "seasonal",
   "description": "Wild mouse coaster formerly the left-hand track of Bobbejaanland’s twin-track Speedy Bob; the other track remains there.",
   "draft": false,
@@ -43,7 +43,7 @@
   "history": [
     {
       "date": "1998",
-      "title": "Opened as Speedy Bob left track",
+      "title": "Speedy Bob opened with two mirrored tracks",
       "changes": [
         {
           "path": "parkId",
@@ -51,7 +51,15 @@
         },
         {
           "path": "name",
-          "newValue": "Speedy Bob"
+          "newValue": "Speedy Bob (left track)"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "slug",
+          "newValue": "speedy-bob-left-track"
         }
       ],
       "sources": [
@@ -68,6 +76,23 @@
       ]
     },
     {
+      "date": "2008",
+      "title": "Final Bobbejaanland season for the left track",
+      "sources": [
+        {
+          "name": "Pretparken.be — Speedy Bob left track",
+          "url": "https://www.pretparken.be/NL/Attractie/64/speedy-bob-links",
+          "description": "Identifies the left track moved from Bobbejaanland to Madrid; the right track remains in Bobbejaanland."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
       "date": "2009-05-15",
       "title": "Opened in Madrid as Vértigo",
       "changes": [
@@ -78,8 +103,17 @@
         },
         {
           "path": "name",
-          "oldValue": "Speedy Bob",
+          "oldValue": "Speedy Bob (left track)",
           "newValue": "Vértigo"
+        },
+        {
+          "path": "slug",
+          "oldValue": "speedy-bob-left-track",
+          "newValue": "vertigo"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
         }
       ],
       "sources": [

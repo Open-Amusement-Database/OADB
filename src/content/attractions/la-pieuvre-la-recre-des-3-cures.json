@@ -17,6 +17,16 @@
       "name": "French Wikipedia — La Récré des 3 Curés",
       "url": "https://fr.wikipedia.org/wiki/La_R%C3%A9cr%C3%A9_des_3_Cur%C3%A9s",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "fr.wikipedia.org — La Pieuvre",
+      "url": "https://fr.wikipedia.org/wiki/Walibi_Rh%C3%B4ne-Alpes",
+      "description": "The Schwarzkopf ride moved from Zygofolis to Walibi Rhône-Alpes, then reopened in Brittany after refurbishment."
+    },
+    {
+      "name": "Wikidata — Zygofolis",
+      "url": "https://fr.wikipedia.org/wiki/Zygofolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
   ],
   "manufacturerIds": [
@@ -25,5 +35,78 @@
   "description": "Parc et attractions Découvrir le parc Attractions et jeux Restauration et boutique Préparez votre arrivée Localisation et Accès Horaires et calendriers Plans et foire aux questions Accessibilité PSH Entreprises et groupes Séminaire et Entreprise Groupe et CSE Location de salle Camping 4 étoiles Découvrez le camping de la Récré Hébergements Activités et animations Services et équipements Brest 2027 : Où dormir pendant les fêtes maritimes ? Informations et formalités Les alentours Tarifs & billetterie Mon compte Nous",
   "heightRestrictionCm": {
     "minUnaccompanied": 100
-  }
+  },
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q3576402"
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Installed as Pieuvre des Caraïbes",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q258524"
+        },
+        {
+          "path": "name",
+          "newValue": "Pieuvre des Caraïbes"
+        },
+        {
+          "path": "slug",
+          "newValue": "la-pieuvre-la-recre-des-3-cures",
+          "oldValue": "monstre-zygofolis"
+        },
+        {
+          "path": "description",
+          "oldValue": "Anton Schwarzkopf Monster octopus ride; later Walibi Rhône-Alpes and La Récré des 3 Curés."
+        }
+      ]
+    },
+    {
+      "date": "2012",
+      "title": "Installed at La Récré des 3 Curés",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q258524",
+          "newValue": "q3212567"
+        },
+        {
+          "path": "name",
+          "oldValue": "Pieuvre des Caraïbes",
+          "newValue": "La Pieuvre"
+        }
+      ],
+      "sources": [
+        {
+          "name": "fr.wikipedia.org — La Pieuvre",
+          "url": "https://fr.wikipedia.org/wiki/Walibi_Rh%C3%B4ne-Alpes",
+          "description": "The Schwarzkopf ride moved from Zygofolis to Walibi Rhône-Alpes, then reopened in Brittany after refurbishment."
+        }
+      ]
+    }
+  ]
 }

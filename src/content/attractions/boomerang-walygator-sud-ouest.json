@@ -17,6 +17,16 @@
       "name": "French Wikipedia — Walygator Sud-Ouest",
       "url": "https://fr.wikipedia.org/wiki/Walygator_Sud-Ouest",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "fr.wikipedia.org — Boomerang",
+      "url": "https://fr.wikipedia.org/wiki/Boomerang_(parcs_Walibi)",
+      "description": "Traces the Zygofolis coaster to Walibi Aquitaine in 1992."
+    },
+    {
+      "name": "Wikidata — Zygofolis",
+      "url": "https://fr.wikipedia.org/wiki/Zygofolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
   ],
   "heightRestrictionCm": {
@@ -25,5 +35,74 @@
   "manufacturerIds": [
     "vekoma"
   ],
-  "description": "Osez le Boomerang ! Cette montagne russe inversée vous propulse à pleine vitesse à travers des boucles et des vrilles vertigineuses. Les pieds dans le vide, enchaînez les loopings pour une dose d’adrénaline pure. Sensations garanties!"
+  "description": "Osez le Boomerang ! Cette montagne russe inversée vous propulse à pleine vitesse à travers des boucles et des vrilles vertigineuses. Les pieds dans le vide, enchaînez les loopings pour une dose d’adrénaline pure. Sensations garanties!",
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q3576402"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "boomerang-coaster"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Installed at Walygator Sud-Ouest",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3576402",
+          "newValue": "q2677029"
+        },
+        {
+          "path": "slug",
+          "oldValue": "boomerang-zygofolis",
+          "newValue": "boomerang-walygator-sud-ouest"
+        },
+        {
+          "path": "description",
+          "oldValue": "Vekoma Boomerang shuttle coaster; relocated to Walygator Sud-Ouest."
+        }
+      ],
+      "sources": [
+        {
+          "name": "fr.wikipedia.org — Boomerang",
+          "url": "https://fr.wikipedia.org/wiki/Boomerang_(parcs_Walibi)",
+          "description": "Traces the Zygofolis coaster to Walibi Aquitaine in 1992."
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "boomerang-coaster"
+  }
 }

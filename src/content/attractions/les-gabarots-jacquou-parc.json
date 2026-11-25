@@ -12,6 +12,16 @@
       "name": "Jacquou Parc — attractions",
       "url": "https://jacquouparc.fr/attractions/les-gabarots/",
       "description": "Official attraction page; checked 2026-11-23."
+    },
+    {
+      "name": "coasterpedia.net — Les gabarots",
+      "url": "https://coasterpedia.net/wiki/Gabarots",
+      "description": "Identifies the Mack Sea Storm as the former Mirapolis unit; the Jacquou opening date is unknown."
+    },
+    {
+      "name": "Wikidata — Mirapolis",
+      "url": "https://fr.wikipedia.org/wiki/Mirapolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
   ],
   "manufacturerIds": [
@@ -21,5 +31,79 @@
   "heightRestrictionCm": {
     "min": 105,
     "minUnaccompanied": 120
+  },
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q667541"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "mack-sea-storm-ride"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "mack-rides"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Documented at Jacquou Parc",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q667541",
+          "newValue": "q118530818"
+        },
+        {
+          "path": "name",
+          "oldValue": "Caravelles",
+          "newValue": "Les gabarots"
+        },
+        {
+          "path": "slug",
+          "oldValue": "caravelles-mirapolis",
+          "newValue": "les-gabarots-jacquou-parc"
+        },
+        {
+          "path": "description",
+          "oldValue": "A Mack ride with boat-shaped gondolas, later installed at Jacquou Parc as Les Gabarots."
+        }
+      ],
+      "sources": [
+        {
+          "name": "coasterpedia.net — Les gabarots",
+          "url": "https://coasterpedia.net/wiki/Gabarots",
+          "description": "Identifies the Mack Sea Storm as the former Mirapolis unit; the Jacquou opening date is unknown."
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "mack-sea-storm-ride"
   }
 }

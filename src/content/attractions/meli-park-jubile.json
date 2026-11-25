@@ -1,30 +1,26 @@
 {
   "id": "meli-park-jubile",
-  "slug": "meli-park-jubile",
-  "draft": false,
-  "parkId": "q3305037",
+  "slug": "jubile",
+  "wikidataId": "Q124472546",
+  "parkId": "q6124403",
   "name": "Jubilé",
-  "status": "removed",
-  "environment": "outdoor",
-  "description": "A removed steel Pinfari Zyklon Z40 roller coaster that was relocated to Selva Mágica after leaving the park.",
-  "rideModel": "unknown",
-  "trajectory": {
-    "guidance": [
-      "track"
-    ],
-    "propulsion": [
-      "chainLift"
-    ],
-    "trackMaterial": "steel",
-    "metrics": {
-      "inversionsCount": 0
-    }
+  "status": "defunct",
+  "draft": false,
+  "location": {
+    "lat": 20.7244861,
+    "lng": -103.3118191
   },
-  "imageIds": [
-    "525761bb-e89f-48d6-91d1-1e081a05a05a"
-  ],
-  "primaryImageId": "525761bb-e89f-48d6-91d1-1e081a05a05a",
   "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1313085168",
+      "description": "Center of the mapped way for Jubilé. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "coasterpedia.net — Jubilé",
+      "url": "https://coasterpedia.net/wiki/Jubil%C3%A9",
+      "description": "Dates the Selva Mágica installation to July 2000 and records its closure by 2025."
+    },
     {
       "name": "Coasterpedia — Jubilé",
       "url": "https://coasterpedia.net/wiki/Jubil%C3%A9",
@@ -39,6 +35,11 @@
       "name": "Wikimedia Commons — MeliparkJubile",
       "url": "https://commons.wikimedia.org/wiki/File:MeliparkJubile.jpg",
       "description": "1995 photograph directly depicting Jubilé at Meli Park."
+    },
+    {
+      "name": "www.bannister.org — Jubilé",
+      "url": "https://www.bannister.org/coasters/parks/selva_magica.htm",
+      "description": "Firsthand rider lists Jubilé at Selva Mágica as defunct."
     }
   ],
   "history": [
@@ -50,7 +51,14 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q3305037"
         }
+      ],
+      "imageIds": [
+        "525761bb-e89f-48d6-91d1-1e081a05a05a"
       ]
     },
     {
@@ -63,7 +71,65 @@
           "newValue": "defunct"
         }
       ]
+    },
+    {
+      "date": "2000-07",
+      "title": "Installed at Selva Mágica",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3305037",
+          "newValue": "q6124403"
+        },
+        {
+          "path": "slug",
+          "oldValue": "meli-park-jubile",
+          "newValue": "jubile"
+        },
+        {
+          "path": "trajectory",
+          "oldValue": {
+            "guidance": [
+              "track"
+            ],
+            "propulsion": [
+              "chainLift"
+            ],
+            "trackMaterial": "steel",
+            "metrics": {
+              "inversionsCount": 0
+            }
+          }
+        },
+        {
+          "path": "description",
+          "oldValue": "A removed steel Pinfari Zyklon Z40 roller coaster that was relocated to Selva Mágica after leaving the park."
+        },
+        {
+          "path": "environment",
+          "oldValue": "outdoor"
+        }
+      ],
+      "sources": [
+        {
+          "name": "coasterpedia.net — Jubilé",
+          "url": "https://coasterpedia.net/wiki/Jubil%C3%A9",
+          "description": "Dates the Selva Mágica installation to July 2000 and records its closure by 2025."
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Documented as closed by 2025",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
-  "attractionType": "ride"
+  "rideModel": "unknown",
+  "attractionType": "ride",
+  "environment": "outdoor"
 }

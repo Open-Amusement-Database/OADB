@@ -58,13 +58,96 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/5782866376",
       "description": "OpenStreetMap node coordinates for Balloon Race. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Coasterpedia — Balloon Race (Idlewild & SoakZone)",
+      "url": "https://coasterpedia.net/wiki/Balloon_Race_(Idlewild_%26_SoakZone)",
+      "description": "Secondary historical record identifies Zamperla and the Balloon Race product, Kennywood operation in 1990–1994, and subsequent operation at Idlewild from 1995. Calls the Kennywood ride Great Balloon Race and cites Charles J. Jacques Jr., More Kennywood Memories, p. 128, for its 1990 addition replacing Monongahela Monster. Its capacity and height restrictions describe Idlewild and are not applied to Kennywood."
+    },
+    {
+      "name": "Wikipedia — Kennywood park timeline",
+      "url": "https://en.wikipedia.org/wiki/Kennywood#Park_timeline",
+      "description": "Secondary timeline records Great Balloon Race opening in 1990 and moving to Idlewild Park in 1995. The relocation year is distinct from the 1994 closure year reported by Coasterpedia."
+    },
+    {
+      "name": "The Duquesne Hunky — Kennywood On Our Minds",
+      "url": "https://duquesnehunky.com/2014/08/08/kennywood-on-our-minds/",
+      "description": "Local-history article published August 8, 2014 lists Great Balloon Race in 1990, removal in 1995, and relocation to Idlewild. Its timeline may share an origin with Wikipedia and is not counted as independent primary corroboration."
+    },
+    {
+      "name": "Kennywood — Attractions",
+      "url": "https://www.kennywood.com/discover-the-park/attractions",
+      "description": "Official current inventory checked November 15, 2026 does not list Great Balloon Race or Balloon Race; consistent with the sourced historical removal, but not evidence for its precise date."
+    },
+    {
+      "name": "Idlewild — Balloon Race",
+      "url": "https://www.idlewild.com/discover-the-park/attractions/balloon-race/",
+      "description": "Official current page checked November 15, 2026 confirms a Balloon Race at Idlewild with eight gondolas. It does not establish the relocation date or specifications during the earlier Kennywood installation; current restrictions and gondola count are not copied to this historical record."
+    },
+    {
+      "name": "Wikipedia — Zamperla",
+      "url": "https://en.wikipedia.org/wiki/Zamperla",
+      "description": "The installation table calls Idlewild’s Balloon Race a Samba Balloon, conflicting with Coasterpedia’s Balloon Race designation for the unit formerly at Kennywood. Neither model identification has installation-specific primary confirmation. The table’s 1991 Idlewild opening claim is not adopted; it differs from the documented Kennywood operation and 1995 relocation."
     }
   ],
   "history": [
     {
+      "date": "1990",
+      "description": "Opened at Kennywood as Great Balloon Race, replacing Monongahela Monster according to Coasterpedia, citing More Kennywood Memories, p. 128.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q2028841"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "zamperla"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "description": "Final operating year at Kennywood reported by Coasterpedia, before removal and relocation in 1995. The exact final operating day has not been established.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
       "date": "1995",
       "description": "Reported relocation of the former Kennywood Great Balloon Race to Idlewild. Coasterpedia and Wikipedia give Kennywood operation as 1990–1994. Previous location: West Mifflin, Pennsylvania, US. New location: Ligonier, Pennsylvania, US.",
-      "title": "Relocated"
+      "title": "Relocated",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2028841",
+          "newValue": "q3147882"
+        },
+        {
+          "path": "name",
+          "oldValue": "Great Balloon Race",
+          "newValue": "Balloon Race"
+        },
+        {
+          "path": "slug",
+          "oldValue": "great-balloon-race-kennywood",
+          "newValue": "idlewild-balloon-race"
+        },
+        {
+          "path": "description",
+          "oldValue": "Great Balloon Race was a balloon-themed Zamperla ride at Kennywood in West Mifflin, Pennsylvania. Historical accounts place its operation at Kennywood from 1990 through 1994 and its relocation to Idlewild in 1995."
+        }
+      ]
     },
     {
       "date": "1995",

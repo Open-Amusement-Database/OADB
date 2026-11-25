@@ -50,9 +50,75 @@
       "name": "Dictionary of Sydney — Australia’s Wonderland",
       "url": "https://dictionaryofsydney.org/place/australias_wonderland",
       "description": "Records park operation from December 7, 1985 to April 26, 2004. Corroborates the former park context, not the ride’s last operating date. Checked November 15, 2026."
+    },
+    {
+      "name": "Kings Island — A Look Back at 50 Years of Fun and Memories",
+      "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island",
+      "description": "Official retrospective confirms the 1973 addition. April 18 is the expansion-completion announcement, not an established ride opening day."
+    },
+    {
+      "name": "Kings Island Central — Bayern Kurve",
+      "url": "https://kicentral.com/parkhistory/past-attractions/bayern-kurve/",
+      "description": "Park-specific history supports manufacturer, model, location, seating, 1973 opening, 1980 theming changes and 1982 final season followed by removal. Checked 2026-11-15."
+    },
+    {
+      "name": "Peter Young — The Wonderland Years: Wizard’s Fury",
+      "url": "https://peterayoung.com/2014/04/06/the-wonderland-years-wizards-fury/",
+      "description": "Former Wonderland operator’s column, originally published in the Central Western Daily on 2014-03-18, corroborates transfer from Kings Island and inclusion in Wonderland’s 1985 opening lineup. Its speed recollection concerns Australia."
+    },
+    {
+      "name": "Kulturgut Volksfest — Bayernkurve",
+      "url": "https://kulturgut-volksfest.de/enzyklopaedie/bayernkurve/",
+      "description": "German historical research identifies the Schwarzkopf family and its coupled rail-guided bobs, distinct from related Mack designs."
     }
   ],
   "history": [
+    {
+      "date": "1973",
+      "description": "Opened in Oktoberfest.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q953752"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "schwarzkopf-bayern-kurve"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "schwarzkopf-gmbh"
+          ]
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "description": "Final season at Kings Island; subsequently removed and transferred to Australia’s Wonderland.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
     {
       "date": "1985",
       "description": "Opened at Australia’s Wonderland after operating as Bayern Kurve at Kings Island from 1973 through 1982.",
@@ -61,6 +127,38 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "oldValue": "q953752",
+          "newValue": "q8031906"
+        },
+        {
+          "path": "name",
+          "oldValue": "Bayern Kurve",
+          "newValue": "Wizard’s Fury"
+        },
+        {
+          "path": "slug",
+          "oldValue": "bayern-kurve-kings-island",
+          "newValue": "wizards-fury-wonderland-sydney"
+        },
+        {
+          "path": "capacity",
+          "oldValue": {
+            "simultaneousRiders": 32,
+            "trainsOrVehicles": 16,
+            "seatsPerVehicle": 2,
+            "notes": "Sixteen coupled two-seat cars."
+          }
+        },
+        {
+          "path": "description",
+          "oldValue": "A Schwarzkopf bobsled ride in Kings Island’s Oktoberfest area. Its coupled cars circled a banked track. The ride reopened at Australia’s Wonderland as Wizard’s Fury in 1985. Much of its original Alpine theming was removed for the 1980 season."
+        },
+        {
+          "path": "environment",
+          "oldValue": "outdoor"
         }
       ]
     },

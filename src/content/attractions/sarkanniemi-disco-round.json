@@ -12,16 +12,78 @@
       "name": "Huvipuisto.net — Särkänniemi historical rides",
       "url": "https://www.huvipuisto.net/sarkanniemi.html",
       "description": "1989–1992. Previously at Liseberg in 1986–1988 and rented to Särkänniemi; subsequent traveling history requires identification."
+    },
+    {
+      "name": "huvipuisto.net — Disco Round",
+      "url": "https://huvipuisto.net/sarkanniemi.html",
+      "description": "Documents the former Liseberg Disco Round hired by Särkänniemi."
+    },
+    {
+      "name": "Liseberg — historical archive",
+      "url": "https://lisepedia.liseberg.se/attraktioner/discoround",
+      "description": "Liseberg historical archive gives operating years 1986–1988. The archive names the ride manufacturer."
+    },
+    {
+      "name": "SVT — former Liseberg attractions",
+      "url": "https://www.svt.se/nyheter/lokalt/vast/kommer-du-ihag-de-har-attraktionerna-pa-liseberg",
+      "description": "Names former park attraction and its operating period."
     }
   ],
   "history": [
     {
+      "date": "1986",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1413270"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-maschinenfabrik"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1988",
+      "title": "Final operating season"
+    },
+    {
       "date": "1989",
-      "title": "Opened at Särkänniemi"
+      "title": "Opened at Särkänniemi",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1413270",
+          "newValue": "q961917"
+        },
+        {
+          "path": "name",
+          "oldValue": "Discoround",
+          "newValue": "Disco Round"
+        },
+        {
+          "path": "slug",
+          "oldValue": "liseberg-historic-discoround",
+          "newValue": "sarkanniemi-disco-round"
+        }
+      ],
+      "sources": [
+        {
+          "name": "huvipuisto.net — Disco Round",
+          "url": "https://huvipuisto.net/sarkanniemi.html",
+          "description": "Documents the former Liseberg Disco Round hired by Särkänniemi."
+        }
+      ]
     },
     {
       "date": "1992",
       "title": "Last operating season at Särkänniemi"
     }
+  ],
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
   ]
 }

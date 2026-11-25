@@ -1,15 +1,23 @@
 {
   "id": "q96291275",
-  "slug": "niagara",
-  "wikidataId": "Q96291275",
-  "parkId": "q888402",
-  "name": "Bobby Drop",
-  "status": "removed",
-  "rideModel": "unknown",
+  "slug": "le-niagara-la-recre-des-3-cures",
   "draft": false,
-  "description": "Former spinning raft ride at Bobbejaanland, operating from 1999 until 2008. It subsequently moved to La Récré des 3 Curés as Niagara.",
+  "parkId": "q3212567",
+  "name": "Le Niagara",
+  "status": "operating",
   "attractionType": "ride",
+  "environment": "outdoor",
   "sources": [
+    {
+      "name": "Official source",
+      "url": "https://www.larecredes3cures.com/parc-et-attractions/attractions-et-jeux/niagara/",
+      "description": "Checked 2026-11-23: Le Niagara"
+    },
+    {
+      "name": "pretparken.be — Le Niagara",
+      "url": "https://pretparken.be/NL/article/1605/Nostalgiereisgids-voor-Lichtaartrelicten",
+      "description": "Traces the Bobbejaanland spinning raft ride to La Récré des 3 Curés."
+    },
     {
       "name": "Bobbejaanland Nostalgie — Bobby Drop",
       "url": "https://bjlnostalgie.be/attractie/bobby-drop/",
@@ -21,7 +29,25 @@
       "description": "Identifies Bobby Drop’s removal from Bobbejaanland and subsequent operation as Niagara at La Récré des 3 Curés."
     }
   ],
+  "description": "Parc et attractions Découvrir le parc Attractions et jeux Restauration et boutique Préparez votre arrivée Localisation et Accès Horaires et calendriers Plans et foire aux questions Accessibilité PSH Entreprises et groupes Séminaire et Entreprise Groupe et CSE Location de salle Camping 4 étoiles Découvrez le camping de la Récré Hébergements Activités et animations Services et équipements Brest 2027 : Où dormir pendant les fêtes maritimes ? Informations et formalités Les alentours Tarifs & billetterie Mon compte Nous",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 100
+  },
   "history": [
+    {
+      "date": "1999-05",
+      "title": "Opened as Bobby Drop",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q888402"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "2008",
       "description": "Final year at Bobbejaanland as Bobby Drop; later relocated to France.",
@@ -32,6 +58,40 @@
           "newValue": "removed"
         }
       ]
+    },
+    {
+      "date": "2009",
+      "title": "Installed at La Récré des 3 Curés",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q888402",
+          "newValue": "q3212567"
+        },
+        {
+          "path": "name",
+          "oldValue": "Bobby Drop",
+          "newValue": "Le Niagara"
+        },
+        {
+          "path": "slug",
+          "oldValue": "niagara",
+          "newValue": "le-niagara-la-recre-des-3-cures"
+        },
+        {
+          "path": "description",
+          "oldValue": "Former spinning raft ride at Bobbejaanland, operating from 1999 until 2008. It subsequently moved to La Récré des 3 Curés as Niagara."
+        }
+      ],
+      "sources": [
+        {
+          "name": "pretparken.be — Le Niagara",
+          "url": "https://pretparken.be/NL/article/1605/Nostalgiereisgids-voor-Lichtaartrelicten",
+          "description": "Traces the Bobbejaanland spinning raft ride to La Récré des 3 Curés."
+        }
+      ]
     }
-  ]
+  ],
+  "rideModel": "unknown",
+  "wikidataId": "Q96291275"
 }

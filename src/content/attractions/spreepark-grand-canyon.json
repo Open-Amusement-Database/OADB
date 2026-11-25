@@ -11,6 +11,84 @@
       "name": "Berliner Spreepark — final park map",
       "url": "https://berliner-spreepark.de/ehemalige-attraktionen",
       "description": "The historical archive reproduces the 2001 map and provides the key as well as an inventory of earlier attractions."
+    },
+    {
+      "name": "berliner-spreepark.de — Grand Canyon",
+      "url": "https://berliner-spreepark.de/project/grand-canyon",
+      "description": "Documents purchase from Mirapolis, construction in 1994 and opening in 1995."
+    },
+    {
+      "name": "Wikidata — Mirapolis",
+      "url": "https://fr.wikipedia.org/wiki/Mirapolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q667541"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "mack-rides"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1995",
+      "title": "Installed at Spreepark",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q667541",
+          "newValue": "q314045"
+        },
+        {
+          "path": "name",
+          "oldValue": "La Descente des Rapides",
+          "newValue": "Grand Canyon"
+        },
+        {
+          "path": "slug",
+          "oldValue": "descente-des-rapides-mirapolis",
+          "newValue": "spreepark-grand-canyon"
+        },
+        {
+          "path": "description",
+          "oldValue": "Mack Rides log-flume circuit sponsored by Fujifilm."
+        }
+      ],
+      "sources": [
+        {
+          "name": "berliner-spreepark.de — Grand Canyon",
+          "url": "https://berliner-spreepark.de/project/grand-canyon",
+          "description": "Documents purchase from Mirapolis, construction in 1994 and opening in 1995."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "mack-rides"
   ]
 }

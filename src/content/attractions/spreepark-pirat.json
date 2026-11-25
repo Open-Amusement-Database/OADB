@@ -11,6 +11,90 @@
       "name": "Berliner Spreepark — final park map",
       "url": "https://berliner-spreepark.de/ehemalige-attraktionen",
       "description": "The historical archive reproduces the 2001 map and provides the key as well as an inventory of earlier attractions."
+    },
+    {
+      "name": "berliner-spreepark.de — Pirat",
+      "url": "https://berliner-spreepark.de/project/schiffsschaukel-pirat",
+      "description": "The 2001 Berlin ship was Le Bateau pirate at Mirapolis; it succeeded a different ship in Berlin."
+    },
+    {
+      "name": "Wikidata — Mirapolis",
+      "url": "https://fr.wikipedia.org/wiki/Mirapolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q667541"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-park-attractions"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-pirate-ship"
+          }
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Installed at Spreepark",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q667541",
+          "newValue": "q314045"
+        },
+        {
+          "path": "name",
+          "oldValue": "Le Bateau pirate",
+          "newValue": "Pirat"
+        },
+        {
+          "path": "slug",
+          "oldValue": "bateau-pirate-mirapolis",
+          "newValue": "spreepark-pirat"
+        },
+        {
+          "path": "description",
+          "oldValue": "Huss swinging-ship ride in the adventure zone."
+        }
+      ],
+      "sources": [
+        {
+          "name": "berliner-spreepark.de — Pirat",
+          "url": "https://berliner-spreepark.de/project/schiffsschaukel-pirat",
+          "description": "The 2001 Berlin ship was Le Bateau pirate at Mirapolis; it succeeded a different ship in Berlin."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "huss-park-attractions"
   ]
 }

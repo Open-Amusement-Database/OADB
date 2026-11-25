@@ -1,20 +1,41 @@
 {
   "id": "q19974052",
-  "slug": "rio-grande",
+  "slug": "drakkar-walygator-sud-ouest",
   "draft": false,
-  "wikidataId": "Q19974052",
-  "parkId": "q489313",
-  "name": "Rio Grande",
-  "status": "removed",
-  "rideModel": "unknown",
+  "parkId": "q2677029",
+  "name": "Drakkar",
+  "status": "operating",
+  "attractionType": "ride",
   "environment": "outdoor",
   "sources": [
+    {
+      "name": "Walygator Sud-Ouest — Parc Attractions",
+      "url": "https://www.walygatorparc.com/sudouest/mecanique/drakkar/",
+      "description": "Official attraction page; checked 2026-11-23."
+    },
+    {
+      "name": "French Wikipedia — Walygator Sud-Ouest",
+      "url": "https://fr.wikipedia.org/wiki/Walygator_Sud-Ouest",
+      "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "fr.wikipedia.org — Drakkar",
+      "url": "https://fr.wikipedia.org/wiki/Groupe_Walibi",
+      "description": "Identifies Drakkar as the Rio Grande log flume transferred from Walibi Belgium to Walibi Aquitaine."
+    },
     {
       "name": "Walibi Belgium — History of Walibi Belgium and Aqualibi",
       "url": "https://www.walibi.be/fr/a-propos-Walibi/notre-histoire",
       "description": "Official park history documenting Rio Grande’s 1978 opening and its departure from Walibi Belgium in 1994."
     }
   ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "manufacturerIds": [
+    "reverchon-industries"
+  ],
+  "description": "Embarquez pour une expédition viking à bord du Drakkar ! Ce parcours en bûches vous propose une balade tranquille avant de conclure par une descente spectaculaire de 12 mètres, couronnée d&#039;un grand splash rafraîchissant. L&#039;aventure parfaite pour partager des sensations en famille !",
   "history": [
     {
       "date": "1978",
@@ -24,6 +45,14 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q489313"
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
         }
       ]
     },
@@ -37,7 +66,36 @@
           "newValue": "defunct"
         }
       ]
+    },
+    {
+      "date": "1996",
+      "title": "Installed at Walygator Sud-Ouest",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q489313",
+          "newValue": "q2677029"
+        },
+        {
+          "path": "name",
+          "oldValue": "Rio Grande",
+          "newValue": "Drakkar"
+        },
+        {
+          "path": "slug",
+          "oldValue": "rio-grande",
+          "newValue": "drakkar-walygator-sud-ouest"
+        }
+      ],
+      "sources": [
+        {
+          "name": "fr.wikipedia.org — Drakkar",
+          "url": "https://fr.wikipedia.org/wiki/Groupe_Walibi",
+          "description": "Identifies Drakkar as the Rio Grande log flume transferred from Walibi Belgium to Walibi Aquitaine."
+        }
+      ]
     }
   ],
-  "attractionType": "ride"
+  "rideModel": "unknown",
+  "wikidataId": "Q19974052"
 }

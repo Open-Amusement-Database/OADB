@@ -23,6 +23,16 @@
       "name": "Walibi Holland — rider height requirements",
       "url": "https://www.walibi.nl/nl/park/attracties/drako",
       "description": "Official rider height requirements."
+    },
+    {
+      "name": "nl.letsgodigital.org — Drako",
+      "url": "https://nl.letsgodigital.org/pretparken-attractieparken/walibi-drako-achtbaan/",
+      "description": "Traces Tarzungle to Flevohof as Keverbaan and its later names including Drako."
+    },
+    {
+      "name": "Wikidata — Zygofolis",
+      "url": "https://fr.wikipedia.org/wiki/Zygofolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
   ],
   "attractionType": "ride",
@@ -33,5 +43,73 @@
   "heightRestrictionCm": {
     "min": 90,
     "minUnaccompanied": 120
-  }
+  },
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q3576402"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "zierer"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Installed at Walibi Holland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3576402",
+          "newValue": "q391162"
+        },
+        {
+          "path": "name",
+          "oldValue": "Tarzungle",
+          "newValue": "Keverbaan"
+        },
+        {
+          "path": "slug",
+          "oldValue": "tarzungle-zygofolis",
+          "newValue": "drako"
+        },
+        {
+          "path": "description",
+          "oldValue": "Zierer junior coaster; relocated to Walibi Holland."
+        }
+      ],
+      "sources": [
+        {
+          "name": "nl.letsgodigital.org — Drako",
+          "url": "https://nl.letsgodigital.org/pretparken-attractieparken/walibi-drako-achtbaan/",
+          "description": "Traces Tarzungle to Flevohof as Keverbaan and its later names including Drako."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "zierer"
+  ]
 }

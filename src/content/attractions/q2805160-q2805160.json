@@ -22,6 +22,16 @@
       "name": "Walibi Holland — rider height requirements",
       "url": "https://www.walibi.nl/nl/park/attracties/super-swing",
       "description": "Official rider height requirements."
+    },
+    {
+      "name": "www.pretparken.be — Super Swing",
+      "url": "https://www.pretparken.be/NL/Attractie/226/Super-Swing",
+      "description": "Identifies the Zygofolis swing ride acquired for Flevohof as Wave Swinger."
+    },
+    {
+      "name": "Wikidata — Zygofolis",
+      "url": "https://fr.wikipedia.org/wiki/Zygofolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
   ],
   "attractionType": "ride",
@@ -32,5 +42,73 @@
   "heightRestrictionCm": {
     "min": 100,
     "minUnaccompanied": 120
-  }
+  },
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q3576402"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "zierer"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Installed at Walibi Holland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3576402",
+          "newValue": "q391162"
+        },
+        {
+          "path": "name",
+          "oldValue": "Swingo",
+          "newValue": "Wave Swinger"
+        },
+        {
+          "path": "slug",
+          "oldValue": "swingo-zygofolis",
+          "newValue": "super-swing"
+        },
+        {
+          "path": "description",
+          "oldValue": "Zierer wave swinger; relocated to Walibi Holland."
+        }
+      ],
+      "sources": [
+        {
+          "name": "www.pretparken.be — Super Swing",
+          "url": "https://www.pretparken.be/NL/Attractie/226/Super-Swing",
+          "description": "Identifies the Zygofolis swing ride acquired for Flevohof as Wave Swinger."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "zierer"
+  ]
 }

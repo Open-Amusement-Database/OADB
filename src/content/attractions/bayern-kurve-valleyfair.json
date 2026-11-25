@@ -38,13 +38,96 @@
       "name": "Kulturgut Volksfest — Bayernkurve",
       "url": "https://kulturgut-volksfest.de/enzyklopaedie/bayernkurve/",
       "description": "German historical research documents the Schwarzkopf family and coupled rail-guided bobs, distinct from Mack designs. Used for mechanics and family identification, not installation-specific speed or dimensions."
+    },
+    {
+      "name": "Cedar Point — Timeline 1970–1999",
+      "url": "https://www.sixflags.com/blog/media-center/cedar-point-timeline-1970-1999",
+      "description": "Official park history confirms the 1970 centennial opening. Checked November 15, 2026."
+    },
+    {
+      "name": "Insiders of the Point — Bayern Kurve",
+      "url": "https://www.insidersofthepoint.com/bayern-kurve.html",
+      "description": "Historical account updated May 1, 2025: Schwarzkopf Bayern Kurve, Million Dollar Midway location, outdoor bobsled theme, opening May 23, 1970, closure September 16, 1984, relocation to Valleyfair for 1985 and replacement by WildCat. History retains year precision because exact days are not independently corroborated. Checked November 15, 2026."
+    },
+    {
+      "name": "Insiders of the Point — Who Built Cedar Point’s Rides?",
+      "url": "https://www.insidersofthepoint.com/who-built-cedar-points-rides.html",
+      "description": "Lists Bayern Kurve (1970–1984) under Anton Schwarzkopf; same publisher as the ride history."
+    },
+    {
+      "name": "Kulturgut Volksfest — Bayernkurve",
+      "url": "https://kulturgut-volksfest.de/enzyklopaedie/bayernkurve/",
+      "description": "German historical account supports Schwarzkopf’s rail-guided bobsled family and distinguishes it from Mack designs. Catalog specifications are not verified Cedar Point operating specifications."
+    },
+    {
+      "name": "Cedar Point — French Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Cedar_Point",
+      "description": "Former attractions list corroborates Schwarzkopf and the 1970–1984 operating years."
     }
   ],
   "history": [
     {
+      "date": "1970",
+      "description": "Opened as part of the centennial expansion on Million Dollar Midway.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q859230"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "schwarzkopf-bayern-kurve"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "schwarzkopf-gmbh"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
+      "date": "1984",
+      "description": "Closed after the 1984 season and was removed from Cedar Point. Insiders of the Point reports relocation to Valleyfair for the 1985 season; WildCat took over the former site.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
       "date": "1985",
       "description": "Transferred from Cedar Point to Valleyfair for the 1985 season after closing at Cedar Point in 1984. Previous location: Sandusky, Ohio, US. New location: Shakopee, Minnesota, US.",
-      "title": "Relocated"
+      "title": "Relocated",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q859230",
+          "newValue": "q3553873"
+        },
+        {
+          "path": "slug",
+          "oldValue": "bayern-kurve-cedar-point",
+          "newValue": "bayern-kurve-valleyfair"
+        },
+        {
+          "path": "description",
+          "oldValue": "Bayern Kurve was a Schwarzkopf bobsled-themed ride on Cedar Point’s Million Dollar Midway. Its cars travelled around a banked circular track against Alpine scenery. It operated from 1970 through 1984 before being moved to Valleyfair for the 1985 season. WildCat subsequently occupied its former site."
+        }
+      ]
     },
     {
       "date": "1985",

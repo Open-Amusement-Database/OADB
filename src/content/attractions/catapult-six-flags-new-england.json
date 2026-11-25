@@ -7,7 +7,7 @@
   "status": "removed",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "A former S&S Sky Swatter at Six Flags New England. Its rotating arm lifted riders between two towers and turned them upside down in both directions. The equipment previously operated as SWAT at Six Flags AstroWorld; this record covers only its New England installation.",
+  "description": "A former S&S Sky Swatter at Six Flags New England. Its rotating arm lifted riders between two towers and turned them upside down in both directions. The equipment previously operated as SWAT at Six Flags AstroWorld.",
   "manufacturerIds": [
     "s-s-worldwide"
   ],
@@ -22,9 +22,76 @@
       "name": "The Roller Coaster Blog — Catapult to be removed from Six Flags New England",
       "url": "https://therollercoasterblog111.blogspot.com/2013/03/catapult-to-be-removed-from-six-flags.html",
       "description": "Contemporary report published 2013-03-04; read 2026-11-15. Reports park confirmation of removal, identifies S&S Sky Swat, and corroborates relocation from AstroWorld in 2006. Its speculation about another relocation is not adopted."
+    },
+    {
+      "name": "Six Flags AstroWorld — Two New Thrill Rides Announced (via Ultimate Rollercoaster)",
+      "url": "https://www.ultimaterollercoaster.com/news/archives/2003/stories/020703_01.shtml",
+      "description": "Park announcement published February 7, 2003: SWAT by S&S Power Inc., first installation, intended spring debut in Mexicana, forward/backward vertical rotation and 105-foot ride height (32.004 m). March 8 is the park season opening, not an established SWAT opening date. Checked 2026-11-15."
+    },
+    {
+      "name": "Richard Bannister — Six Flags Astroworld, June 2, 2003",
+      "url": "https://www.bannister.org/coasters/trips/2003/0602.htm",
+      "description": "Firsthand trip report observes friends riding the new SWAT, identifies S&S and calls it the first installation of this design. Confirms actual operation by June 2, 2003. Retrieved directly after web-reader errors."
+    },
+    {
+      "name": "Houston Chronicle — AstroWorld took Houston on the ride of a lifetime",
+      "url": "https://www.chron.com/local/history/culture-scene/article/AstroWorld-took-Houston-on-the-ride-of-a-lifetime-8310350.php",
+      "description": "Historical photo caption dated June 17, 2003 shows guests riding SWAT and identifies it as a new attraction. Corroborates actual operation in 2003."
+    },
+    {
+      "name": "Texas State Historical Association — Astroworld",
+      "url": "https://www.tshaonline.org/handbook/entries/astroworld",
+      "description": "Documents permanent park closure on October 30, 2005 and subsequent dismantling and clearance. Supports the end of this park-scoped installation; not evidence of a final SWAT dispatch on that day."
+    },
+    {
+      "name": "Wikipedia — Sky Swatter",
+      "url": "https://en.wikipedia.org/wiki/Sky_Swatter",
+      "description": "Identifies SWAT as the first Sky Swatter, operated at AstroWorld in 2003–2005, subsequently relocated to Six Flags New England as Catapult for 2006. Family specifications are not copied as installation measurements. Manufacturer/model identity is corroborated by the 2003 park announcement and firsthand trip report. Checked 2026-11-15."
     }
   ],
   "history": [
+    {
+      "date": "2003",
+      "description": "Debuted in 2003 and was operating by June 2 according to a firsthand trip report; exact opening day is not established.",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q432237"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "s-and-s-sky-swatter"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "s-s-worldwide"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
+      "date": "2005-10-30",
+      "description": "AstroWorld permanently closed. This is the park closure date and end of SWAT’s installation there, not a verified date of its last dispatched ride.",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
     {
       "date": "2006",
       "description": "Opened as Catapult after relocation from Six Flags AstroWorld, where the equipment had operated as SWAT.",
@@ -33,6 +100,33 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "oldValue": "q432237",
+          "newValue": "q846548"
+        },
+        {
+          "path": "name",
+          "oldValue": "SWAT",
+          "newValue": "Catapult"
+        },
+        {
+          "path": "slug",
+          "oldValue": "swat-six-flags-astroworld",
+          "newValue": "catapult-six-flags-new-england"
+        },
+        {
+          "path": "trajectory",
+          "oldValue": {
+            "metrics": {
+              "heightM": 32.004
+            }
+          }
+        },
+        {
+          "path": "description",
+          "oldValue": "SWAT was the first S&S Power Sky Swatter installation, operating at Six Flags AstroWorld in Houston from 2003 until the park closed in 2005. Its arm rotated riders head over heels in both directions between two towers. The park announced it for the Mexicana section. After AstroWorld closed, the equipment moved to Six Flags New England and reopened as Catapult in 2006.."
         }
       ]
     },

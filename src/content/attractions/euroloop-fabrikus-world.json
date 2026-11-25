@@ -17,6 +17,26 @@
       "name": "French Wikipedia — Fabrikus World",
       "url": "https://fr.wikipedia.org/wiki/Fabrikus_World",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "www.fabrikusworld.com — Euroloop",
+      "url": "https://www.fabrikusworld.com/roller-coaster-euroloop/",
+      "description": "The operator dates the new installation at Europark in Vias to 2004."
+    },
+    {
+      "name": "Berliner Spreepark — final park map",
+      "url": "https://berliner-spreepark.de/ehemalige-attraktionen",
+      "description": "The historical archive reproduces the 2001 map and provides the key as well as an inventory of earlier attractions."
+    },
+    {
+      "name": "www.fabrikusworld.com — Mega-Loop",
+      "url": "https://www.fabrikusworld.com/roller-coaster-euroloop/",
+      "description": "The current operator traces this Vekoma coaster from Mirapolis to Berlin and Vias."
+    },
+    {
+      "name": "Wikidata — Mirapolis",
+      "url": "https://fr.wikipedia.org/wiki/Mirapolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
   ],
   "manufacturerIds": [
@@ -26,5 +46,98 @@
   "heightRestrictionCm": {
     "min": 140,
     "minUnaccompanied": 140
-  }
+  },
+  "history": [
+    {
+      "date": "1988",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q667541"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Installed at Spreepark",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q667541",
+          "newValue": "q314045"
+        },
+        {
+          "path": "name",
+          "oldValue": "Miralooping",
+          "newValue": "Mega-Loop"
+        },
+        {
+          "path": "slug",
+          "oldValue": "miralooping-mirapolis",
+          "newValue": "spreepark-mega-loop"
+        },
+        {
+          "path": "description",
+          "oldValue": "Vekoma steel looping coaster; relocated to Spreepark after the park closed."
+        }
+      ],
+      "sources": [
+        {
+          "name": "www.fabrikusworld.com — Mega-Loop",
+          "url": "https://www.fabrikusworld.com/roller-coaster-euroloop/",
+          "description": "The current operator traces this Vekoma coaster from Mirapolis to Berlin and Vias."
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "Installed at Fabrikus World",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q314045",
+          "newValue": "q3060716"
+        },
+        {
+          "path": "name",
+          "oldValue": "Mega-Loop",
+          "newValue": "Euroloop"
+        },
+        {
+          "path": "slug",
+          "oldValue": "spreepark-mega-loop",
+          "newValue": "euroloop-fabrikus-world"
+        }
+      ],
+      "sources": [
+        {
+          "name": "www.fabrikusworld.com — Euroloop",
+          "url": "https://www.fabrikusworld.com/roller-coaster-euroloop/",
+          "description": "The operator dates the new installation at Europark in Vias to 2004."
+        }
+      ]
+    }
+  ]
 }

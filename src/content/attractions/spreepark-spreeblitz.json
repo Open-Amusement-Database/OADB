@@ -11,6 +11,93 @@
       "name": "Berliner Spreepark — final park map",
       "url": "https://berliner-spreepark.de/ehemalige-attraktionen",
       "description": "The historical archive reproduces the 2001 map and provides the key as well as an inventory of earlier attractions."
+    },
+    {
+      "name": "berliner-spreepark.de — Spreeblitz",
+      "url": "https://berliner-spreepark.de/project/achterbahn-spreeblitz",
+      "description": "The Spreepark archive identifies the same Mack coaster at Mirapolis and Berlin."
+    },
+    {
+      "name": "Wikidata — Mirapolis",
+      "url": "https://fr.wikipedia.org/wiki/Mirapolis",
+      "description": "Historical roster reference; checked 2026-11-23."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q667541"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "mack-powered-coaster"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "mack-rides"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Closed",
+      "description": "Removed when the park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Installed at Spreepark",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q667541",
+          "newValue": "q314045"
+        },
+        {
+          "path": "name",
+          "oldValue": "Dragon des Sortilèges",
+          "newValue": "Spreeblitz"
+        },
+        {
+          "path": "slug",
+          "oldValue": "dragon-des-sortileges-mirapolis",
+          "newValue": "spreepark-spreeblitz"
+        },
+        {
+          "path": "description",
+          "oldValue": "Mack Rides powered coaster; relocated to Spreepark."
+        }
+      ],
+      "sources": [
+        {
+          "name": "berliner-spreepark.de — Spreeblitz",
+          "url": "https://berliner-spreepark.de/project/achterbahn-spreeblitz",
+          "description": "The Spreepark archive identifies the same Mack coaster at Mirapolis and Berlin."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "mack-powered-coaster"
+  }
 }
