@@ -3,14 +3,74 @@
   "slug": "universal-studios-germany",
   "wikidataId": "Q111377115",
   "name": "Universal Studios Germany",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Krefeld",
     "countryCode": "DE"
   },
-  "administrativeRegionLevel1": {
-    "name": "North Rhine-Westphalia",
-    "wikidataId": "Q1198"
+  "draft": false,
+  "geo": {
+    "lat": 51.291,
+    "lng": 6.545
   },
-  "draft": true
+  "timezone": "Europe/Berlin",
+  "wikipedia": "https://de.wikipedia.org/wiki/Universal_Studios_Germany",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Germany"
+    },
+    {
+      "adminLevel": 4,
+      "name": "North Rhine-Westphalia"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Regierungsbezirk Düsseldorf"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Krefeld"
+    }
+  ],
+  "sources": [
+    {
+      "name": "City of Krefeld — administrative report 1999–2004",
+      "url": "https://www.krefeld.de/C1257CBD001F275F/html/E91EF5026A908C7AC125841E00444EA5/%24File/verwaltungsbericht_99-04.pdf",
+      "description": "Pages 154–155 identify the applicant, the 12 September 2002 application for an approximately 88-hectare site between four named roads and the subsequent abandonment of the site decision. The project never reached operation."
+    },
+    {
+      "name": "Westfälischer Anzeiger — the unbuilt Universal Studios project",
+      "url": "https://www.wa.de/nordrhein-westfalen/universal-studios-in-nrw-ein-freizeitpark-der-nie-gebaut-wurde-93745416.html",
+      "description": "Retrospective confirms the Krefeld project was never built."
+    },
+    {
+      "name": "OpenStreetMap contributors — proposed site vicinity",
+      "url": "https://www.openstreetmap.org/#map=15/51.291/6.545",
+      "description": "Approximate point within the four road boundaries described in the city planning report: A44, Oberschlesienstraße, Hückelsmaystraße and Anrather Straße. There was no visitor entrance. OpenStreetMap data are licensed under ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Krefeld",
+      "url": "https://www.openstreetmap.org/relation/62748",
+      "description": "Present-day municipal boundary and administrative hierarchy from OSM relation tags and Wikidata administrative containment. OpenStreetMap data are licensed under ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2002-09-12",
+      "title": "Development application submitted",
+      "description": "Universal Studios Germany Development GmbH applied to develop the Internationales Freizeit- und Entertainmentcenter on approximately 88 hectares in southern Krefeld.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "planned"
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "title": "Investment decision shelved",
+      "description": "The city reports that the investor put the project on hold in mid-2003. The land was subsequently marketed for other uses and the park was never built."
+    }
+  ]
 }
