@@ -10,10 +10,62 @@
       "name": "Cavallino Matto — attraction directory",
       "url": "https://www.cavallinomatto.it/index.php/attrazioni/",
       "description": "Official park attraction directory, checked 25 November 2026; seasonal schedules vary."
+    },
+    {
+      "name": "Tuttiparchi — Miragica attraction guide",
+      "url": "https://www.tuttiparchi.net/tutti-i-parchi/item/miragica-terra-dei-giganti-molfetta.html",
+      "description": "Historical directory describes the named attractions and their ride types."
+    },
+    {
+      "name": "Court-appointed bankruptcy valuation, 2021",
+      "url": "https://astetribunali24.ilsole24ore.com/wp-content/uploads/2021/12/SN_PERIZIA-IMMOBILI-e-BENI-MOBILI-FALL-186-2020-rev.-01.pdf",
+      "description": "Pages 27–28 inventory ride equipment after the park closed; this does not establish its later fate."
+    },
+    {
+      "name": "Cavallino Matto historical ride list",
+      "url": "https://it.wikipedia.org/wiki/Cavallino_Matto",
+      "description": "Identifies Masai as former Kappaò at Miragica, and dates its arrival to 2022."
     }
   ],
   "draft": false,
   "heightRestrictionCm": {
     "min": 105
-  }
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "history": [
+    {
+      "date": "2009",
+      "title": "At Miragica",
+      "description": "Operated as Kappaò.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3315857"
+        },
+        {
+          "path": "name",
+          "newValue": "Kappaò"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "At Cavallino Matto",
+      "description": "The former Miragica ride was installed at Cavallino Matto.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3315857",
+          "newValue": "q845460"
+        },
+        {
+          "path": "name",
+          "oldValue": "Kappaò",
+          "newValue": "Masai"
+        }
+      ]
+    }
+  ]
 }
