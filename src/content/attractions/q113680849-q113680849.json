@@ -2,7 +2,7 @@
   "id": "q113680849",
   "slug": "wilde-maus-toverland",
   "wikidataId": "Q113680849",
-  "parkId": "q1358423",
+  "parkId": "q1454963",
   "name": "Wilde Maus",
   "status": "removed",
   "draft": false,
@@ -15,6 +15,21 @@
       "name": "CoasterGallery — Toverland history",
       "url": "https://www.coastergallery.com/europe/toverland.html",
       "description": "Narrative park/photography page describes a rented Mack compact mobile Wild Mouse used for only one month in 2004. Exact first/last dates are not established here."
+    },
+    {
+      "name": "Themeparkblogger — 2011 visit to Sommerland Syd",
+      "url": "https://themeparkblogger.com/europe/denmark/sommerland-syd/an-afternoon-in-south-denmark/13381/",
+      "description": "Firsthand ride descriptions, photographs, temporary coaster sequence and subsequent relocation of Tornado to Bagatelle."
+    },
+    {
+      "name": "Nordkirmes — Kinzler Wilde Maus",
+      "url": "https://nordkirmes.net/forum/thread/18178-wilde-maus-kinzler/",
+      "description": "Identifies the right-hand track at Toverland in 2004, Sommerland Syd in 2010, and Geiselwind in 2011; reports later conversion to the travelling Wilde Maus XXL."
+    },
+    {
+      "name": "RCDB — Wilde Maus at Sommerland Syd",
+      "url": "https://rcdb.com/9257.htm",
+      "description": "Corroborates Toverland, Sommerland Syd and Geiselwind temporary placements."
     }
   ],
   "history": [
@@ -39,7 +54,49 @@
           "newValue": "removed"
         }
       ]
+    },
+    {
+      "date": "2010",
+      "title": "Temporary installation at Sommerland Syd",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1358423",
+          "newValue": "q12336411"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Temporary installation at Geiselwind",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q12336411",
+          "newValue": "q1454963"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2012",
+      "title": "Returned to travelling operation and rebuilt",
+      "description": "The reported 2011/12 rebuilding as Wilde Maus XXL means Geiselwind is the last represented park, not the current touring location.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
-  "rideModel": "unknown"
+  "rideModel": "unknown",
+  "description": "Kinzler travelling Mack Wild Mouse, temporarily installed at Toverland in 2004, Sommerland Syd in 2010 and Geiselwind in 2011; later rebuilt and toured as Wilde Maus XXL. Geiselwind is the last represented park placement."
 }
