@@ -24,6 +24,7 @@ describe("getParkSubdivision", () => {
 
   it.each<[string, number, string]>([
     ["EE", 6, "Harju County"],
+    ["IE", 6, "County Waterford"],
     ["LV", 5, "Riga"],
   ])("groups %s parks at administrative level %i", (countryCode, level, name) => {
     expect(
