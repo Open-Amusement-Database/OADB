@@ -3,10 +3,109 @@
   "slug": "celtworld",
   "wikidataId": "Q16956306",
   "name": "Celtworld",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Tramore",
     "countryCode": "IE"
   },
-  "draft": true
+  "draft": false,
+  "geo": {
+    "lat": 52.1612,
+    "lng": -7.1476
+  },
+  "timezone": "Europe/Dublin",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 6,
+      "name": "County Waterford"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "celtworld-limited",
+      "effectiveFrom": "1992-06",
+      "effectiveTo": "1995-09",
+      "sources": [
+        {
+          "name": "Oireachtas Committee of Public Accounts — 1995 accounts, section 2.4.2",
+          "url": "https://archive.oireachtas.ie/1997/REPORT_19971106_1.html",
+          "description": "The indoor Tramore project opened in June 1992 and ceased trading in September 1995."
+        },
+        {
+          "name": "Companies Registration Office — company filings",
+          "url": "https://cro.ie/wp-content/uploads/2024/04/OTHER_07JAN05_Ef.pdf.pdf",
+          "description": "Records Celtworld Limited under Irish company number 166401."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1992-06",
+      "title": "Indoor mythology centre opened in Tramore",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Oireachtas Committee of Public Accounts — 1995 accounts, section 2.4.2",
+          "url": "https://archive.oireachtas.ie/1997/REPORT_19971106_1.html",
+          "description": "The indoor Tramore project opened in June 1992 and ceased trading in September 1995."
+        }
+      ]
+    },
+    {
+      "date": "1995-09",
+      "title": "Celtworld ceased trading",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Oireachtas Committee of Public Accounts — 1995 accounts, section 2.4.2",
+          "url": "https://archive.oireachtas.ie/1997/REPORT_19971106_1.html",
+          "description": "The indoor Tramore project opened in June 1992 and ceased trading in September 1995."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Oireachtas Committee of Public Accounts — 1995 accounts, section 2.4.2",
+      "url": "https://archive.oireachtas.ie/1997/REPORT_19971106_1.html",
+      "description": "The indoor Tramore project opened in June 1992 and ceased trading in September 1995."
+    },
+    {
+      "name": "Des Cowman — Celtworld, Decies no. 46 (Autumn 1992), pp. 69–70",
+      "url": "https://filedn.eu/l40P8k9DAsNmBi2WfVocwS0/Historical%20Newspapers%2C%20Books%20%26%20Journals/Decies/Decies%20XLVI%20-%201993.pdf",
+      "description": "Firsthand 1992 account of the rotating auditorium, interactive display room and exit through the gift shop."
+    },
+    {
+      "name": "RTÉ Archives — report broadcast 25 April 1997",
+      "url": "https://www.rte.ie/archives/2017/0424/869888-celtworld-to-become-dinosaur-park/",
+      "description": "Reports the closure of the Irish mythology attraction and a later proposal to use the building as a dinosaur park."
+    },
+    {
+      "name": "Companies Registration Office — company filings",
+      "url": "https://cro.ie/wp-content/uploads/2024/04/OTHER_07JAN05_Ef.pdf.pdf",
+      "description": "Records Celtworld Limited under Irish company number 166401."
+    },
+    {
+      "name": "Wikidata — Celtworld",
+      "url": "https://www.wikidata.org/wiki/Q16956306",
+      "description": "Approximate location of the former attraction in Tramore."
+    },
+    {
+      "name": "OpenStreetMap contributors — County Waterford",
+      "url": "https://www.openstreetmap.org/relation/283426",
+      "description": "Irish county administrative boundary at level 6. ODbL."
+    }
+  ]
 }
