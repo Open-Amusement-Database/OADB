@@ -2,18 +2,94 @@
   "id": "varde-sommerland-colorado-express",
   "slug": "varde-sommerland-colorado-express",
   "draft": false,
-  "parkId": "varde-sommerland",
-  "name": "Colorado Express",
-  "status": "removed",
-  "rideModel": "unknown",
+  "parkId": "q1884087",
+  "name": "Achterbahn",
+  "status": "seasonal",
+  "rideModel": {
+    "rideModelId": "zierer-tivoli-large"
+  },
   "sources": [
     {
       "name": "Captain Coaster — Colorado Express at Varde Sommerland",
       "url": "https://captaincoaster.com/en/coasters/4285/colorado-express-varde-sommerland",
       "description": "Ride database identifying the named Varde Sommerland roller coaster, its 2002 closure and relocation."
+    },
+    {
+      "name": "Magic Park — attraction directory",
+      "url": "https://www.magic-park.de/park-erkunden",
+      "description": "Official directory names and describes the attraction; checked 2026-11-25."
+    },
+    {
+      "name": "Magic Park — winter 2026 park plan",
+      "url": "https://www.magic-park.de/images/MPV_Parkplan%20HP_WI2026.jpg",
+      "description": "Visually inspected official winter plan supports winter subset; seasonal coaster, log flume and rowboats absent from winter map."
+    },
+    {
+      "name": "T-Online — winter season",
+      "url": "https://bremen.t-online.de/region/bremen/id_101516686/magic-park-verden-oeffnet-zauberhafte-winterzeit-familientipp-fuer-bremer.html",
+      "description": "Coaster and log flume close for winter weather."
+    },
+    {
+      "name": "Freizeitpark-Welt — Achterbahn, Magic Park Verden",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/magic_verden/attraktionen/achterbahn-c211",
+      "description": "Identifies the Zierer Large Tivoli and both earlier locations."
+    },
+    {
+      "name": "RCDB — Colorado Express",
+      "url": "https://rcdb.com/1469.htm",
+      "description": "Identifies one physical coaster as Seeschlange at HANSA-PARK, Colorado Express at Varde, then Achterbahn at Magic Park Verden."
     }
   ],
   "history": [
+    {
+      "date": "1977",
+      "title": "Opened as Seeschlange at HANSA-PARK",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q571557"
+        },
+        {
+          "path": "name",
+          "newValue": "Seeschlange"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Freizeitpark-Welt — Achterbahn, Magic Park Verden",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/magic_verden/attraktionen/achterbahn-c211",
+          "description": "Identifies the Zierer Large Tivoli and both earlier locations."
+        },
+        {
+          "name": "RCDB — Colorado Express",
+          "url": "https://rcdb.com/1469.htm",
+          "description": "Identifies one physical coaster as Seeschlange at HANSA-PARK, Colorado Express at Varde, then Achterbahn at Magic Park Verden."
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Operated as Colorado Express at Varde Sommerland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q571557",
+          "newValue": "varde-sommerland"
+        },
+        {
+          "path": "name",
+          "oldValue": "Seeschlange",
+          "newValue": "Colorado Express"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Freizeitpark App — Die Eiserne Schlange",
+          "url": "https://www.freizeitparkapp.de/parks/deutschland/magic-park-verden/die-eiserne-schlange/",
+          "description": "Dates the Danish public operation to 1993–2002."
+        }
+      ]
+    },
     {
       "date": "2002",
       "description": "The ride closed with the park and was relocated.",
@@ -24,6 +100,38 @@
           "newValue": "removed"
         }
       ]
+    },
+    {
+      "date": "2003",
+      "title": "Reopened in Verden",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "varde-sommerland",
+          "newValue": "q1884087"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Freizeitpark-Welt — Achterbahn, Magic Park Verden",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/magic_verden/attraktionen/achterbahn-c211",
+          "description": "Identifies the Zierer Large Tivoli and both earlier locations."
+        },
+        {
+          "name": "RCDB — Colorado Express",
+          "url": "https://rcdb.com/1469.htm",
+          "description": "Identifies one physical coaster as Seeschlange at HANSA-PARK, Colorado Express at Varde, then Achterbahn at Magic Park Verden."
+        }
+      ]
     }
+  ],
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "zierer"
   ]
 }
