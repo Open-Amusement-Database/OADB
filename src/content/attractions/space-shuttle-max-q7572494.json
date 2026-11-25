@@ -6,7 +6,7 @@
   "name": "Space Shuttle Max",
   "status": "operating",
   "description": "roller coaster at Enchanted Kingdom in Santa Rosa, Laguna in the Philippines",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 14.2815042,
     "lng": 121.0943638
@@ -16,6 +16,51 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/4358669593",
       "description": "OpenStreetMap node coordinates for Space Shuttle. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Coasterpedia — Space Shuttle",
+      "url": "https://coasterpedia.net/wiki/Space_Shuttle_(Enchanted_Kingdom)",
+      "description": "Same Vekoma Boomerang operated at West Midland Safari Park 1985–1991 as Cobra, before Enchanted Kingdom; CC BY-SA contributors."
+    }
+  ],
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "history": [
+    {
+      "date": "1985",
+      "title": "Opened at West Midland Safari Park as Cobra",
+      "sources": [
+        {
+          "name": "Coasterpedia — Space Shuttle",
+          "url": "https://coasterpedia.net/wiki/Space_Shuttle_(Enchanted_Kingdom)",
+          "description": "Same Vekoma Boomerang operated at West Midland Safari Park 1985–1991 as Cobra, before Enchanted Kingdom; CC BY-SA contributors."
+        }
+      ]
+    },
+    {
+      "date": "1995",
+      "title": "Opened at Enchanted Kingdom",
+      "sources": [
+        {
+          "name": "Coasterpedia — Space Shuttle",
+          "url": "https://coasterpedia.net/wiki/Space_Shuttle_(Enchanted_Kingdom)",
+          "description": "Same Vekoma Boomerang operated at West Midland Safari Park 1985–1991 as Cobra, before Enchanted Kingdom; CC BY-SA contributors."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q7985928",
+          "newValue": "q5375375"
+        },
+        {
+          "path": "name",
+          "oldValue": "Cobra",
+          "newValue": "Space Shuttle Max"
+        }
+      ]
     }
   ]
 }
