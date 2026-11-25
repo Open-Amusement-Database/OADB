@@ -23,6 +23,11 @@
       "name": "Avonturenpark Hellendoorn — rider height requirements",
       "url": "https://www.avonturenpark.nl/attraction-detail/drakennest",
       "description": "Official rider height requirements."
+    },
+    {
+      "name": "Pretparken.be — Ciklón",
+      "url": "https://www.pretparken.be/NL/Attractie/3604/ciklon",
+      "description": "Identifies Ciklón at Isla Mágica in 2005–2016 as the ride relocated to Hellendoorn and renamed Drakennest in 2017."
     }
   ],
   "attractionType": "ride",
@@ -32,5 +37,53 @@
   },
   "heightRestrictionCm": {
     "min": 120
-  }
+  },
+  "history": [
+    {
+      "date": "2005",
+      "title": "Opened as Ciklón",
+      "description": "Operated at Isla Mágica in Quetzal through the 2016 season.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2961111"
+        },
+        {
+          "path": "name",
+          "newValue": "Ciklón"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Pretparken.be — Ciklón",
+          "url": "https://www.pretparken.be/NL/Attractie/3604/ciklon",
+          "description": "Identifies Ciklón at Isla Mágica in 2005–2016 as the ride relocated to Hellendoorn and renamed Drakennest in 2017."
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Relocated to Hellendoorn",
+      "description": "Reopened at Avonturenpark Hellendoorn as Drakennest.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2961111",
+          "newValue": "q2874483"
+        },
+        {
+          "path": "name",
+          "oldValue": "Ciklón",
+          "newValue": "Drakennest"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Pretparken.be — Ciklón",
+          "url": "https://www.pretparken.be/NL/Attractie/3604/ciklon",
+          "description": "Identifies Ciklón at Isla Mágica in 2005–2016 as the ride relocated to Hellendoorn and renamed Drakennest in 2017."
+        }
+      ]
+    }
+  ]
 }
