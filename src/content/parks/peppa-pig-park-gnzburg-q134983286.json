@@ -3,12 +3,14 @@
   "slug": "peppa-pig-park-gunzburg",
   "wikidataId": "Q134983286",
   "name": "Peppa Pig Park Günzburg",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "LEGOLAND Allee 1",
+    "postalCode": "89312",
     "locality": "Günzburg",
     "countryCode": "DE"
   },
-  "draft": true,
+  "draft": false,
   "socials": {
     "facebook": "https://www.facebook.com/PEPPAPIGParkGuenzburg",
     "instagram": "https://www.instagram.com/peppapigparkguenzburg",
@@ -19,6 +21,95 @@
       "name": "Peppa Pig Park Günzburg — official social accounts",
       "url": "https://www.peppapigpark.de/",
       "description": "Official website links the facebook, instagram, tiktok accounts recorded in socials. Checked 2026-11-18."
+    },
+    {
+      "name": "Peppa Pig Park — directions",
+      "url": "https://www.peppapigpark.de/en/plan-your-visit/before-you-visit/directions/",
+      "description": "Official navigation address and Bavarian location next to LEGOLAND Deutschland Resort."
+    },
+    {
+      "name": "Peppa Pig Park — operator",
+      "url": "https://www.peppapigpark.de/besuch-planen/informationen/kontakt/",
+      "description": "Official current contact page names LEGOLAND Deutschland Freizeitpark GmbH as park operator."
+    },
+    {
+      "name": "Peppa Pig Park — seasonal hours",
+      "url": "https://www.peppapigpark.de/besuch-planen/vor-dem-besuch/oeffnungszeiten/",
+      "description": "Lists the 2027 season, confirming seasonal operation; checked 2026-11-25."
+    },
+    {
+      "name": "Peppa Pig Park — opening press release",
+      "url": "https://peppapigpark.bubm.de/data/news/5/20240517_peppa_pig_park_eroeffnung.pdf",
+      "description": "Dated 17 May 2024: 1.6 hectare site, preview and scheduled public opening on 19 May; distinguishes the preview from public opening."
+    },
+    {
+      "name": "Günzburg city — park opens",
+      "url": "https://www.guenzburg.de/aktuelles/detail/guenzburg-ist-nun-die-heimat-eines-peppa-pig-parks/",
+      "description": "22 May 2024 city report confirms the park had opened; refers to a preview opening on 18 May."
+    },
+    {
+      "name": "OpenStreetMap contributors — park way",
+      "url": "https://www.openstreetmap.org/way/1423086473",
+      "description": "Park feature used for approximate centre coordinates. OpenStreetMap data are licensed under ODbL."
+    },
+    {
+      "name": "Peppa Pig Park — resort location",
+      "url": "https://peppapigpark.bubm.de/data/news/4/18042024_lld_ppp_eroeffnung_19052024.pdf",
+      "description": "18 April 2024 announcement identifies the independent park on the LEGOLAND Deutschland Resort site."
+    },
+    {
+      "name": "OpenStreetMap contributors — municipal boundary",
+      "url": "https://www.openstreetmap.org/relation/964472",
+      "description": "Present-day administrative hierarchy uses OSM boundary levels and English names where available, verified against the municipality’s Wikidata administrative chain (Q489685). OpenStreetMap data are licensed under ODbL."
+    }
+  ],
+  "destinationId": "legoland-deutschland-resort",
+  "geo": {
+    "lat": 48.42536,
+    "lng": 10.29722
+  },
+  "timezone": "Europe/Berlin",
+  "website": "https://www.peppapigpark.de/",
+  "areaHectares": 1.6,
+  "operation": [
+    {
+      "organizationId": "legoland-deutschland-freizeitpark",
+      "notes": "The official contact page identifies this company as park operator."
+    }
+  ],
+  "history": [
+    {
+      "date": "2024-05-19",
+      "title": "Opened to the public",
+      "description": "The first public season began after a preview on 17 May.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Germany"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Bavaria"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Swabia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Landkreis Günzburg"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Günzburg"
     }
   ]
 }
