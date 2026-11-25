@@ -2,9 +2,9 @@
   "id": "q10637406",
   "slug": "ponnykarusellen",
   "wikidataId": "Q10637406",
-  "parkId": "q1413270",
-  "name": "Ponnykarusellen",
-  "status": "removed",
+  "parkId": "q23926547",
+  "name": "Carousel",
+  "status": "seasonal",
   "description": "A Preston & Barbieri carousel that ran at Liseberg from 2010 to 2015 and later reopened at Funland on Hayling Island.",
   "draft": false,
   "manufacturerIds": [
@@ -21,12 +21,27 @@
       "name": "Park World — Funland purchases",
       "url": "https://content.yudu.com/web/69r/0Aiy7l/PWSept2017/html/24.html",
       "description": "2017 trade report describes Funland purchasing the Preston & Barbieri carousel from Liseberg and opening it there."
+    },
+    {
+      "name": "Funland — current ride directory",
+      "url": "https://funland.info/family-fun/",
+      "description": "Current official listing; relocation supported by other sources."
     }
   ],
   "history": [
     {
       "date": "2010",
-      "title": "Opened"
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1413270"
+        },
+        {
+          "path": "name",
+          "newValue": "Ponnykarusellen"
+        }
+      ]
     },
     {
       "date": "2015",
@@ -34,7 +49,19 @@
     },
     {
       "date": "2017",
-      "title": "Reopened at Funland Hayling Island"
+      "title": "Reopened at Funland Hayling Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1413270",
+          "newValue": "q23926547"
+        },
+        {
+          "path": "name",
+          "oldValue": "Ponnykarusellen",
+          "newValue": "Carousel"
+        }
+      ]
     }
   ]
 }
