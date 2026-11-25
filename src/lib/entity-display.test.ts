@@ -22,6 +22,22 @@ describe("getParkSubdivision", () => {
     ).toBe(subdivision);
   });
 
+  it.each<[string, number, string]>([
+    ["EE", 6, "Harju County"],
+    ["LV", 5, "Riga"],
+  ])("groups %s parks at administrative level %i", (countryCode, level, name) => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: "Country" },
+          { adminLevel: level, name },
+          { adminLevel: 8, name: "Local district" },
+        ],
+      }),
+    ).toBe(name);
+  });
+
   it("groups German parks by federal state", () => {
     expect(
       getParkSubdivision({
