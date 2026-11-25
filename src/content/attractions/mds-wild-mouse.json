@@ -16,6 +16,16 @@
       "name": "UK Funfairs TV — August 2026 visit",
       "url": "https://www.youtube.com/watch?v=y8Zd60EHtHg",
       "description": "Contemporary park visit documents Mine Train and new 2026 Wild Mouse and Freak Out."
+    },
+    {
+      "name": "Coasterpedia — Danter Wild Mouse",
+      "url": "https://coasterpedia.net/wiki/Wild_Mouse_(Danter_Attractions)",
+      "description": "Reports visits to Barry 2015 and 2019, Weston 2016–17, and M&D’s 2026; machine travels between events."
+    },
+    {
+      "name": "2016 Funland visit — Danter Wild Mouse",
+      "url": "https://www.youtube.com/watch?v=QdNG9wW2VSY",
+      "description": "Contemporary footage identifies Abie Danter’s Wild Mouse at Funland in 2016."
     }
   ],
   "trajectory": {
@@ -23,5 +33,52 @@
       "track"
     ],
     "trackMaterial": "steel"
-  }
+  },
+  "history": [
+    {
+      "date": "2015",
+      "title": "At Barry Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q15196871"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Visiting Funland at The Tropicana",
+      "description": "Returned in 2017; a travelling unit.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q15196871",
+          "newValue": "funland-tropicana-weston"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "At Barry Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "funland-tropicana-weston",
+          "newValue": "q15196871"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Visiting M&D’s",
+      "description": "The specialist history reports the 2026 M&D’s visit.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q15196871",
+          "newValue": "q6711809"
+        }
+      ]
+    }
+  ]
 }
