@@ -234,7 +234,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "manufacturerId", collection: "organizations" },
       { path: "parentRideModelId", collection: "rideModels" },
     ],
-    presentation: { sections: ["Identity", "Manufacturer", "Hierarchy", "Sources", "History"] },
+    presentation: { sections: ["Identity", "Manufacturer", "Materials", "Hierarchy", "Sources", "History"] },
   }),
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",

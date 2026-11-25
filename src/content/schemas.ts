@@ -690,6 +690,8 @@ const zAttractionCourses = z
     "Course names must be unique",
   );
 
+const zMaterial = z.enum(["steel", "wood", "mixed", "unknown"]);
+
 const zRideModel = z
   .object({
     id: zEntityId,
@@ -697,6 +699,8 @@ const zRideModel = z
     draft: zDraftFlag,
     name: z.string().min(1).max(240),
     manufacturerId: zEntityId,
+    trackMaterial: zMaterial.optional(),
+    supportMaterial: zMaterial.optional(),
     parentRideModelId: zEntityId.optional(),
     description: z.string().max(5000).optional(),
     sources: zSources,
@@ -753,8 +757,6 @@ const zCompanyRole = z
     notes: z.string().max(500).optional(),
   })
   .strict();
-
-const zMaterial = z.enum(["steel", "wood", "mixed", "unknown"]);
 
 const zTrajectoryGuidance = z.enum(["track", "trough", "cable", "programmed"]);
 

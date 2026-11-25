@@ -7,7 +7,7 @@ import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import ShowList from "../../../components/ShowList.astro";
 import { attractionInstallations } from "../../../lib/attraction-installations";
-import { attractionTypeLabels } from "../../../lib/attractions";
+import { attractionTypeLabels, rideMaterials } from "../../../lib/attractions";
 import { showsAtVenue } from "../../../lib/shows";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
 import { formatHistoryDate } from "../../../lib/history-display";
@@ -76,6 +76,8 @@ const knownRideModel =
   typeof attraction.data.rideModel === "object"
     ? rideModelById.get(attraction.data.rideModel.rideModelId)
     : undefined;
+const trajectory = attraction.data.trajectory;
+const { trackMaterial, supportMaterial } = rideMaterials(knownRideModel?.data, rideModelById, trajectory);
 const modelManufacturer = knownRideModel && organizationById.get(knownRideModel.data.manufacturerId);
 const manufacturers = [...new Set(attraction.data.manufacturerIds)]
   .filter((id) => id !== modelManufacturer?.data.id)
@@ -194,44 +196,44 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     />
   </section>
 
-  {attraction.data.trajectory && (
+  {(trajectory || trackMaterial || supportMaterial) && (
     <section class="content-section" aria-labelledby="trajectory-heading">
       <h2 id="trajectory-heading" class="text-xl font-semibold">Trajectory</h2>
       <ul class="mt-3 grid gap-2 sm:grid-cols-2">
-        <li>Guidance: {attraction.data.trajectory.guidance?.join(", ") ?? "not recorded"}</li>
-        <li>Propulsion: {attraction.data.trajectory.propulsion?.join(", ") ?? "not recorded"}</li>
-        {attraction.data.trajectory.lengthM !== undefined && (
-          <li>Length: {attraction.data.trajectory.lengthM} m</li>
+        {trajectory && <li>Guidance: {trajectory.guidance?.join(", ") ?? "not recorded"}</li>}
+        {trajectory && <li>Propulsion: {trajectory.propulsion?.join(", ") ?? "not recorded"}</li>}
+        {trajectory?.lengthM !== undefined && (
+          <li>Length: {trajectory?.lengthM} m</li>
         )}
-        <li>Track material: {attraction.data.trajectory.trackMaterial ?? "not recorded"}</li>
-        <li>Support material: {attraction.data.trajectory.supportMaterial ?? "not recorded"}</li>
-        {attraction.data.trajectory.metrics?.heightM !== undefined && (
-          <li>Height: {attraction.data.trajectory.metrics.heightM} m</li>
+        <li>Track material: {trackMaterial ?? "not recorded"}</li>
+        <li>Support material: {supportMaterial ?? "not recorded"}</li>
+        {trajectory?.metrics?.heightM !== undefined && (
+          <li>Height: {trajectory?.metrics.heightM} m</li>
         )}
-        {attraction.data.trajectory.metrics?.dropM !== undefined && (
-          <li>Drop: {attraction.data.trajectory.metrics.dropM} m</li>
+        {trajectory?.metrics?.dropM !== undefined && (
+          <li>Drop: {trajectory?.metrics.dropM} m</li>
         )}
-        {attraction.data.trajectory.metrics?.maxSpeedKmh !== undefined && (
-          <li>Maximum speed: {attraction.data.trajectory.metrics.maxSpeedKmh} km/h</li>
+        {trajectory?.metrics?.maxSpeedKmh !== undefined && (
+          <li>Maximum speed: {trajectory?.metrics.maxSpeedKmh} km/h</li>
         )}
-        {attraction.data.trajectory.metrics?.steepestDropDeg !== undefined && (
-          <li>Steepest drop: {attraction.data.trajectory.metrics.steepestDropDeg}°</li>
+        {trajectory?.metrics?.steepestDropDeg !== undefined && (
+          <li>Steepest drop: {trajectory?.metrics.steepestDropDeg}°</li>
         )}
-        {attraction.data.trajectory.metrics?.inversionsCount !== undefined && (
-          <li>Inversions: {attraction.data.trajectory.metrics.inversionsCount}</li>
+        {trajectory?.metrics?.inversionsCount !== undefined && (
+          <li>Inversions: {trajectory?.metrics.inversionsCount}</li>
         )}
-        {attraction.data.trajectory.metrics?.maxGForce !== undefined && (
-          <li>Maximum force: {attraction.data.trajectory.metrics.maxGForce} g</li>
+        {trajectory?.metrics?.maxGForce !== undefined && (
+          <li>Maximum force: {trajectory?.metrics.maxGForce} g</li>
         )}
-        {attraction.data.trajectory.trackGaugeMm !== undefined && (
-          <li>Track gauge: {attraction.data.trajectory.trackGaugeMm} mm</li>
+        {trajectory?.trackGaugeMm !== undefined && (
+          <li>Track gauge: {trajectory?.trackGaugeMm} mm</li>
         )}
       </ul>
-      {(attraction.data.trajectory.elements?.length ?? 0) > 0 && (
+      {(trajectory?.elements?.length ?? 0) > 0 && (
         <>
           <h3 class="mt-4 text-lg font-semibold">Elements</h3>
           <ul class="mt-2 space-y-1">
-            {attraction.data.trajectory.elements?.map((element) => (
+            {trajectory?.elements?.map((element) => (
               <li>
                 {(taxonomyLabelMap.get(element.elementId) ?? element.elementId) +
                   ` (${element.count ?? 1})`}

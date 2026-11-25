@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import RideCard from "../../components/RideCard.astro";
-import { sortAttractionsByName, splitRidesByStatus } from "../../lib/attractions";
+import { rideMaterials, sortAttractionsByName, splitRidesByStatus } from "../../lib/attractions";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
 export async function getStaticPaths() {
@@ -25,6 +25,7 @@ const modelById = new Map(rideModels.map((entry) => [entry.data.id, entry]));
 const organizationById = new Map(organizations.map((entry) => [entry.data.id, entry]));
 const parkById = new Map(parks.map((entry) => [entry.data.id, entry]));
 const imageById = new Map(images.map((entry) => [entry.data.id, entry]));
+const { trackMaterial, supportMaterial } = rideMaterials(rideModel.data, modelById);
 const manufacturer = organizationById.get(rideModel.data.manufacturerId);
 const parentModel = rideModel.data.parentRideModelId
   ? modelById.get(rideModel.data.parentRideModelId)
@@ -81,6 +82,12 @@ function installationImageProps(attraction: (typeof installations)[number]) {
   </div>
 
   {rideModel.data.description && <p class="mt-6 max-w-3xl text-slate-200">{rideModel.data.description}</p>}
+
+  {(trackMaterial || supportMaterial) && <section class="content-section" aria-labelledby="materials-heading">
+    <h2 id="materials-heading" class="text-xl font-semibold">Materials</h2>
+    {trackMaterial && <p class="mt-2">Track material: {trackMaterial}</p>}
+    {supportMaterial && <p class="mt-2">Support material: {supportMaterial}</p>}
+  </section>}
 
   <section class="content-section" aria-labelledby="hierarchy-heading">
     <h2 id="hierarchy-heading" class="text-xl font-semibold">Model hierarchy</h2>

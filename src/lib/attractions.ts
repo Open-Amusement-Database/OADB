@@ -1,4 +1,4 @@
-import type { Attraction, AttractionType } from "../content/schemas";
+import type { Attraction, AttractionType, RideModel } from "../content/schemas";
 
 export const attractionTypeLabels = {
   ride: "Ride",
@@ -41,4 +41,22 @@ export function splitRidesByStatus<T extends { data: Attraction }>(rides: T[]) {
   }));
 
   return { current, sections };
+}
+
+/** A family specification applies to its variants unless a more specific record supplies a value. */
+export function rideMaterials(
+  model: RideModel | undefined,
+  models: ReadonlyMap<string, { data: RideModel }>,
+  trajectory?: Attraction["trajectory"],
+) {
+  let trackMaterial = trajectory?.trackMaterial;
+  let supportMaterial = trajectory?.supportMaterial;
+  const visited = new Set<string>();
+  while (model && !visited.has(model.id) && (!trackMaterial || !supportMaterial)) {
+    visited.add(model.id);
+    trackMaterial ??= model.trackMaterial;
+    supportMaterial ??= model.supportMaterial;
+    model = model.parentRideModelId ? models.get(model.parentRideModelId)?.data : undefined;
+  }
+  return { trackMaterial, supportMaterial };
 }
