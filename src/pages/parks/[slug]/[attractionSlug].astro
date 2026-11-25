@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { imageAttribution } from "../../../lib/image-attribution";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import AttractionGallery from "../../../components/AttractionGallery.astro";
 import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import ShowList from "../../../components/ShowList.astro";
@@ -90,10 +91,21 @@ const installationImageIds = new Set([
   ...(attraction.data.imageIds ?? []),
   ...attraction.data.history.flatMap((event) => event.imageIds ?? []),
 ]);
-const [primaryImage, ...gallery] = [...installationImageIds]
-  .map((id) => id ? imageById.get(id) : undefined)
-  .filter((image) => image !== undefined);
-const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.licenseId) : undefined;
+const photos = [...installationImageIds].flatMap((id) => {
+  const image = id && imageById.get(id)?.data;
+  if (!image) return [];
+  const license = licenseById.get(image.licenseId)?.data;
+  return [{
+    url: imagePathToPublicUrl(image.path),
+    caption: image.description,
+    attribution: {
+      ...imageAttribution(image, contributorById),
+      licenseName: license?.name ?? image.licenseId,
+      licenseUrl: license?.canonicalUrl,
+    },
+  }];
+});
+const primaryImage = photos[0];
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
 const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
@@ -105,88 +117,69 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     title={attraction.data.name}
     location={locationLabel}
     operationLabel={isTheater ? `Venue · ${operationLabel}` : operationLabel}
-    imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
-    attribution={primaryImage
-      ? {
-          ...imageAttribution(primaryImage.data, contributorById),
-          licenseName: primaryImageLicense?.data.name,
-          licenseUrl: primaryImageLicense?.data.canonicalUrl,
-        }
-      : undefined}
+    imageUrl={primaryImage?.url}
+    attribution={primaryImage?.attribution}
   />
 
-  <section class="content-section" aria-labelledby="attraction-core-heading">
-    <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>
-    <p class="mt-2">
-      Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
-    </p>
-    {otherInstallations.length > 0 && <p class="mt-2">
-      Also recorded at {otherInstallations.map((other, index) => <span>
-        {index > 0 && " · "}{other.href
-          ? <a href={other.href}>{other.park} ({other.name})</a>
-          : <>{other.park} ({other.name})</>}
-      </span>)}
-    </p>}
-    {parkRegion && (
+  <div class:list={[photos.length > 1 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
+    <section class="content-section" aria-labelledby="attraction-core-heading">
+      <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>
       <p class="mt-2">
-        Park area:{" "}
-        <a href={`/parks/${park.data.slug}/rides?region=${encodeURIComponent(parkRegion.data.id)}`}>
-          {parkRegion.data.name}
-        </a>
-        {parkRegion.data.status === "former" && <span class="meta-text"> · Former area</span>}
+        Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
       </p>
-    )}
-    {attraction.data.attractionType && <p class="mt-2">Type: {attractionTypeLabels[attraction.data.attractionType]}</p>}
-    {(!attraction.data.attractionType || attraction.data.attractionType === "ride" || knownRideModel) && <p class="mt-2">
-      Ride model:{" "}
-      {knownRideModel ? (
-        <a href={`/ride-models/${knownRideModel.data.slug}`}>{knownRideModel.data.name}</a>
-      ) : (
-        <span class="text-slate-300">not recorded</span>
+      {otherInstallations.length > 0 && <p class="mt-2">
+        Also recorded at {otherInstallations.map((other, index) => <span>
+          {index > 0 && " · "}{other.href
+            ? <a href={other.href}>{other.park} ({other.name})</a>
+            : <>{other.park} ({other.name})</>}
+        </span>)}
+      </p>}
+      {parkRegion && (
+        <p class="mt-2">
+          Park area:{" "}
+          <a href={`/parks/${park.data.slug}/rides?region=${encodeURIComponent(parkRegion.data.id)}`}>
+            {parkRegion.data.name}
+          </a>
+          {parkRegion.data.status === "former" && <span class="meta-text"> · Former area</span>}
+        </p>
       )}
-    </p>}
-    {modelManufacturer && <p class="mt-2">
-      Ride model manufacturer: <a href={`/organizations/${modelManufacturer.data.slug}`}>{modelManufacturer.data.name}</a>
-    </p>}
-    {(!modelManufacturer || manufacturers.length > 0) && <p class="mt-2">
-      Manufacturer{manufacturers.length === 1 ? "" : "s"}:{" "}
-      {manufacturers.length > 0 ? (
-        manufacturers.map((manufacturer, index) => (
-          <span>
-            {index > 0 && ", "}
-            <a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a>
-          </span>
-        ))
-      ) : (
-        <span class="text-slate-300">not recorded</span>
-      )}
-    </p>}
-    {suppliers.map(({ organization, notes }) => <p class="mt-2">
-      Supplier: <a href={`/organizations/${organization.data.slug}`}>{organization.data.name}</a>
-      {notes && <span class="meta-text"> · {notes}</span>}
-    </p>)}
-    {attraction.data.plannedClosureDate && <p class="mt-2">
-      Planned closure: <time datetime={attraction.data.plannedClosureDate}>{formatHistoryDate(attraction.data.plannedClosureDate)}</time>
-    </p>}
-    {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
-  </section>
+      {attraction.data.attractionType && <p class="mt-2">Type: {attractionTypeLabels[attraction.data.attractionType]}</p>}
+      {(!attraction.data.attractionType || attraction.data.attractionType === "ride" || knownRideModel) && <p class="mt-2">
+        Ride model:{" "}
+        {knownRideModel ? (
+          <a href={`/ride-models/${knownRideModel.data.slug}`}>{knownRideModel.data.name}</a>
+        ) : (
+          <span class="text-slate-300">not recorded</span>
+        )}
+      </p>}
+      {modelManufacturer && <p class="mt-2">
+        Ride model manufacturer: <a href={`/organizations/${modelManufacturer.data.slug}`}>{modelManufacturer.data.name}</a>
+      </p>}
+      {(!modelManufacturer || manufacturers.length > 0) && <p class="mt-2">
+        Manufacturer{manufacturers.length === 1 ? "" : "s"}:{" "}
+        {manufacturers.length > 0 ? (
+          manufacturers.map((manufacturer, index) => (
+            <span>
+              {index > 0 && ", "}
+              <a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a>
+            </span>
+          ))
+        ) : (
+          <span class="text-slate-300">not recorded</span>
+        )}
+      </p>}
+      {suppliers.map(({ organization, notes }) => <p class="mt-2">
+        Supplier: <a href={`/organizations/${organization.data.slug}`}>{organization.data.name}</a>
+        {notes && <span class="meta-text"> · {notes}</span>}
+      </p>)}
+      {attraction.data.plannedClosureDate && <p class="mt-2">
+        Planned closure: <time datetime={attraction.data.plannedClosureDate}>{formatHistoryDate(attraction.data.plannedClosureDate)}</time>
+      </p>}
+      {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
+    </section>
 
-  {gallery.length > 0 && <section class="content-section" aria-labelledby="installation-photos">
-    <h2 id="installation-photos" class="mb-4 text-xl font-semibold">Photos at {park.data.name}</h2>
-    <div class="grid gap-6 sm:grid-cols-2">
-      {gallery.map(({ data }) => {
-        const credit = imageAttribution(data, contributorById);
-        const license = licenseById.get(data.licenseId)?.data;
-        return <figure>
-          <img src={imagePathToPublicUrl(data.path)} alt={`${attraction.data.name} at ${park.data.name}`} loading="lazy" class="h-auto max-w-full" />
-          <figcaption class="meta-text mt-2">
-            {credit.url ? <a href={credit.url}>{credit.name}</a> : credit.name}
-            {license && <> · <a href={license.canonicalUrl}>{license.name}</a></>}
-          </figcaption>
-        </figure>;
-      })}
-    </div>
-  </section>}
+    {photos.length > 1 && <AttractionGallery photos={photos} attractionName={attraction.data.name} />}
+  </div>
 
   {(isTheater || venueShows.length > 0) && <section class="content-section" aria-labelledby="shows-heading">
     <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows at this venue</h2>

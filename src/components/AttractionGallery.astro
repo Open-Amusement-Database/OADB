@@ -1,0 +1,72 @@
+---
+type Props = {
+  attractionName: string;
+  photos: {
+    url: string;
+    caption?: string;
+    attribution: { name: string; url?: string; licenseName: string; licenseUrl?: string };
+  }[];
+};
+
+const { attractionName, photos } = Astro.props;
+---
+
+<section class="content-section min-w-0" aria-labelledby="installation-photos">
+  <h2 id="installation-photos" class="mb-4 text-xl font-semibold">Images</h2>
+  <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+    {photos.map(({ url, caption, attribution }, index) => {
+      const label = `${attractionName}, image ${index + 1} of ${photos.length}`;
+      const Author = attribution.url ? "a" : "span";
+      const License = attribution.licenseUrl ? "a" : "span";
+      return <li>
+        <a href={url} data-photo aria-label={`Enlarge ${label}`} aria-haspopup="dialog"
+          class="block cursor-zoom-in overflow-hidden rounded-lg bg-slate-900 outline-offset-2 hover:ring-2 hover:ring-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400">
+          <img src={url} alt={caption ?? label} loading="lazy"
+            class:list={["aspect-[4/3] w-full", attribution.licenseUrl?.includes("/by-nd/") ? "object-contain" : "object-cover"]} />
+        </a>
+        <template>
+          <figure>
+            <img src={url} alt={caption ?? label} class="mx-auto max-h-[72dvh] max-w-full object-contain" />
+            <figcaption class="px-4 py-3 break-words">
+              {caption && <p class="mb-1 text-slate-100">{caption}</p>}
+              <p class="meta-text">
+                <Author href={attribution.url}>{attribution.name}</Author>
+                {" · "}
+                <License href={attribution.licenseUrl}>{attribution.licenseName}</License>
+              </p>
+            </figcaption>
+          </figure>
+        </template>
+      </li>;
+    })}
+  </ul>
+  <dialog id="attraction-lightbox" aria-label={`Images of ${attractionName}`}
+    class="m-auto max-h-[94dvh] max-w-[94vw] overflow-y-auto rounded-xl border border-slate-700 bg-slate-950 text-slate-100 shadow-2xl backdrop:bg-black/85">
+    <form method="dialog" class="flex justify-end p-1">
+      <button autofocus class="min-h-11 cursor-pointer rounded-lg px-4 text-sm hover:bg-slate-800 focus-visible:outline-sky-400">Close</button>
+    </form>
+    <div data-selected-photo></div>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#attraction-lightbox");
+  if (dialog) {
+    const selected = dialog.querySelector("[data-selected-photo]")!;
+    for (const link of dialog.parentElement!.querySelectorAll<HTMLAnchorElement>("[data-photo]")) {
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const template = link.nextElementSibling;
+        if (!(template instanceof HTMLTemplateElement)) return;
+        event.preventDefault();
+        selected.replaceChildren(template.content.cloneNode(true));
+        dialog.showModal();
+      });
+    }
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+    });
+  }
+</script>
