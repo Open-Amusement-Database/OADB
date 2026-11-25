@@ -5,6 +5,7 @@ Follow OADB-relevant stories about parks worldwide, regardless of the source's l
 | Source | Coverage | Where to check |
 | --- | --- | --- |
 | Looopings | Independent reporting across European parks, including smaller Belgian and Dutch parks | [Latest stories](https://www.looopings.nl/) |
+| Backseaters | Dutch-language reporting on parks, events, ride manufacturers, and industry announcements worldwide | [Article RSS feed](https://backseaters.nl/feed/) · [News listing](https://backseaters.nl/) |
 | Themepark Magic | Follow up park news shared on the page. Check material claims against park announcements, permit filings, or other firsthand evidence and cite what supports the edit. If the feed is unavailable, mark coverage as incomplete and retry on the next run. | [Facebook page](https://www.facebook.com/themeparkmagic1/) |
 | Efteling newsroom | Official announcements, including opening dates and seasonal programmes | [Press releases](https://www.efteling.com/nl/pers/) |
 | Efteling Blog | Park updates, refurbishments, shows, and reopenings | [RSS feed](https://www.efteling.com/nl/blog/rss) · [Blog](https://www.efteling.com/nl/blog) |
