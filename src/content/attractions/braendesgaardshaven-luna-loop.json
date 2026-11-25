@@ -5,7 +5,9 @@
   "parkId": "q6206829",
   "name": "Luna Loop",
   "status": "operating",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "sunkid-luna-loop"
+  },
   "sources": [
     {
       "name": "Brændesgårdshaven — current attraction directory",
@@ -15,11 +17,20 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/735287545",
       "description": "Center of the mapped way for Luna Loop. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Brændesgårdshaven — current attractions",
+      "url": "https://www.braendesgaardshaven.com/pages/forlystelser",
+      "description": "The new illustrated guide identifies 24 landside attraction entries, their formats and locations."
     }
   ],
   "history": [],
   "location": {
     "lat": 55.1290105,
     "lng": 15.1026468
-  }
+  },
+  "manufacturerIds": [
+    "sunkid-heege"
+  ],
+  "attractionType": "ride"
 }
