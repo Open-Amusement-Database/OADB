@@ -1,12 +1,141 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q895689",
   "slug": "centro-park",
   "wikidataId": "Q895689",
-  "name": "Centro-Park",
-  "status": "operating",
+  "name": "Abenteuer Park Oberhausen",
+  "status": "defunct",
   "address": {
     "locality": "Oberhausen",
     "countryCode": "DE"
-  }
+  },
+  "geo": {
+    "lat": 51.4917,
+    "lng": 6.87667
+  },
+  "timezone": "Europe/Berlin",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Germany"
+    },
+    {
+      "adminLevel": 4,
+      "name": "North Rhine-Westphalia"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Regierungsbezirk Düsseldorf"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Oberhausen"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "merlin-entertainments",
+      "effectiveFrom": "2011",
+      "effectiveTo": "2018",
+      "notes": "Group operated the park through the final 2015 season and surrendered its lease in 2018; the immediate legal operator is not established.",
+      "sources": [
+        {
+          "name": "Parkerlebnis — 2018 closure",
+          "url": "https://www.parkerlebnis.de/centro-park-oberhausen-2018-zukunft-freizeitpark_63750.html",
+          "description": "Reports Merlin as operator and lease return."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "City of Oberhausen — 2013 yearbook",
+      "url": "https://www.oberhausen.de/de/index/leben-in-oberhausen/jahrbuch/pdf-material/2013_oberhausen_jahrbuch.pdf",
+      "description": "Historical municipal account describes 2013 transformation of the former CentrO.Park into Abenteuer Antarktis."
+    },
+    {
+      "name": "Parkerlebnis — closure",
+      "url": "https://www.parkerlebnis.de/abenteuer-park-oberhausen-2016-geschlossen_22290.html",
+      "description": "2016 report details change of operator, 2012 closure, 2013 and 2014 incarnations and failure to reopen after 2015."
+    },
+    {
+      "name": "Parkerlebnis — 2018",
+      "url": "https://www.parkerlebnis.de/centro-park-oberhausen-2018-zukunft-freizeitpark_63750.html",
+      "description": "Confirms park remained closed and attractions dismantled."
+    },
+    {
+      "name": "City of Oberhausen — 2026",
+      "url": "https://www.oberhausen.de/de/index/rathaus/news/2026/09_september/30_jahre_westfield_centro_wichtiger_impulsgeber_fuer_oberhausen.php",
+      "description": "Present-day Neue Mitte includes a separate Karls Erlebnis-Dorf, confirming changed use."
+    },
+    {
+      "name": "Wikidata — Q895689",
+      "url": "https://www.wikidata.org/wiki/Q895689",
+      "description": "Approximate historical park location, precision 0.0001 degrees; OSM feature is now a different successor park."
+    },
+    {
+      "name": "OpenStreetMap contributors — Oberhausen",
+      "url": "https://www.openstreetmap.org/relation/62734",
+      "description": "Current administrative hierarchy via Wikidata Q2838. ODbL data."
+    },
+    {
+      "name": "Parkscout — Totgesagte leben länger",
+      "url": "https://www.parkscout.de/magazin/totgesagte-leben-laenger",
+      "description": "1996 park origin and 2001 takeover, with 2011 reopening."
+    }
+  ],
+  "history": [
+    {
+      "date": "1996",
+      "title": "Park established",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2012",
+      "title": "Closed for redevelopment",
+      "description": "Park did not operate in 2012 before reopening in 2013.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "2013-04-29",
+      "title": "Reopened as Sea Life Abenteuer Park",
+      "description": "Reopened as an outdoor area of the neighbouring aquarium.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Became Abenteuer Park Oberhausen",
+      "description": "The park became separately ticketed and expanded its rides."
+    },
+    {
+      "date": "2016",
+      "title": "Permanently closed",
+      "description": "Following the 2015 season the park did not reopen; proposed reopening did not happen.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "f45dc44c-2881-4b32-8dd1-9b352ba3c054"
+  ],
+  "primaryImageId": "f45dc44c-2881-4b32-8dd1-9b352ba3c054"
 }
