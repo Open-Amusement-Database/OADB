@@ -14,6 +14,16 @@
       "name": "Coasterpedia — Curry’s Fun Park Portrush",
       "url": "https://coasterpedia.net/wiki/Curry%27s_Fun_Park_Portrush",
       "description": "Portrush ride photographs and individual ride identities. Successive rides with the same advertised name are distinct."
+    },
+    {
+      "name": "The Isle of Thanet News — Pinball X",
+      "url": "https://theisleofthanetnews.com/2021/04/05/pinball-x-removal-and-plans-for-other-rides-to-go-in-storage-in-dreamland-social-distancing-rethink/",
+      "description": "Reports Dreamland sale and removal of Pinball X to Hastings in 2021."
+    },
+    {
+      "name": "Fairs N Parks NI — 2026 opening",
+      "url": "https://www.youtube.com/watch?v=Mur_ZPkagUA",
+      "description": "Firsthand Portrush opening identifies the relocated former Pinball X from Hastings."
     }
   ],
   "attractionType": "ride",
@@ -22,13 +32,43 @@
   ],
   "history": [
     {
-      "date": "2026",
-      "title": "Opened",
-      "sources": [
+      "date": "2018",
+      "title": "Opened as Pinball X at Dreamland",
+      "changes": [
         {
-          "name": "The Visit List — new Portrush coaster",
-          "url": "https://www.thevisitlist.com/news/northern-irelands-newest-rollercoaster-has-just-opened-at-currys-fun-park-portrush",
-          "description": "Reports opening of Spinning Coaster in 2026."
+          "path": "parkId",
+          "newValue": "q3039291"
+        },
+        {
+          "path": "name",
+          "newValue": "Pinball X"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Moved to Flamingo Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3039291",
+          "newValue": "flamingo-park-hastings"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Opened at Curry’s as Spinning Coaster",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "flamingo-park-hastings",
+          "newValue": "q4863939"
+        },
+        {
+          "path": "name",
+          "oldValue": "Pinball X",
+          "newValue": "Spinning Coaster"
         }
       ]
     }
