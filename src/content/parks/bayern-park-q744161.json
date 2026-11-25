@@ -1,11 +1,13 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q744161",
   "slug": "bayern-park",
   "wikidataId": "Q744161",
-  "name": "Bayern Park",
-  "status": "operating",
+  "name": "Bayern-Park",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "Fellbach 1",
+    "postalCode": "94419",
     "locality": "Reisbach",
     "countryCode": "DE"
   },
@@ -18,6 +20,85 @@
       "name": "Bayern Park — official social accounts",
       "url": "https://www.bayern-park.com/de/",
       "description": "Official website links the facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "Bayern-Park — 2026 press release",
+      "url": "https://www.bayern-park.com/fileadmin/user_upload/Dateien/Presse/Pressemitteilungen/Bayern-Park_Saison-Highlights2026.pdf",
+      "description": "Founding in 1985, 1991 name and current operation; reports around 450,000 visitors annually without a precise year."
+    },
+    {
+      "name": "Bayern-Park — opening times",
+      "url": "https://www.bayern-park.com/de/oeffnungszeiten/",
+      "description": "Official seasonal calendar; park is in winter recess."
+    },
+    {
+      "name": "OpenStreetMap contributors — Bayern-Park",
+      "url": "https://www.openstreetmap.org/way/104028483",
+      "description": "Named theme-park way with Wikidata Q744161; approximate polygon centroid. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Reisbach",
+      "url": "https://www.openstreetmap.org/relation/959902",
+      "description": "Municipality and surrounding relations 62707, 17593 and 2145268; hierarchy corroborated by Wikidata P131. ODbL."
     }
-  ]
+  ],
+  "geo": {
+    "lat": 48.527913,
+    "lng": 12.636583
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Bavaria"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Lower Bavaria"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Landkreis Dingolfing-Landau"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Reisbach"
+    }
+  ],
+  "timezone": "Europe/Berlin",
+  "website": "https://www.bayern-park.com/de/",
+  "wikipedia": "https://de.wikipedia.org/wiki/Bayern-Park",
+  "operation": [
+    {
+      "organizationId": "bayern-park-freizeitparadies",
+      "sources": [
+        {
+          "name": "Wiegand — reference",
+          "url": "https://www.wiegandslide.com/produkte/sommerrodelbahnen/referenzen.html?wgrls=316",
+          "description": "Names the park operator."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1985",
+      "title": "Founded as Vilstaler Wildpark",
+      "description": "The park traces its origin to the wildlife park founded in 1985.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Bayern-Park opened",
+      "description": "The wildlife park was inaugurated and renamed Bayern-Park."
+    }
+  ],
+  "imageIds": [
+    "c3db4abc-aa63-4cbc-bb5f-410b44556adb"
+  ],
+  "primaryImageId": "c3db4abc-aa63-4cbc-bb5f-410b44556adb"
 }
