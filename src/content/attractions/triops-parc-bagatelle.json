@@ -22,6 +22,16 @@
       "name": "French Wikipedia — Parc Bagatelle",
       "url": "https://fr.wikipedia.org/wiki/Parc_Bagatelle",
       "description": "Wikipedia attraction table documents manufacturer and ride type; checked 2026-11-23."
+    },
+    {
+      "name": "Amusement Today — 2012 park preview",
+      "url": "https://amusementtoday.com/backissues/at_may_2012.pdf",
+      "description": "Trade press identifies the Tornado transfer to Parc Bagatelle as Triops and reports the 2012 changes in Tinglev."
+    },
+    {
+      "name": "Themeparkblogger — 2011 visit to Sommerland Syd",
+      "url": "https://themeparkblogger.com/europe/denmark/sommerland-syd/an-afternoon-in-south-denmark/13381/",
+      "description": "Firsthand ride descriptions, photographs, temporary coaster sequence and subsequent relocation of Tornado to Bagatelle."
     }
   ],
   "location": {
@@ -36,5 +46,63 @@
   "manufacturerIds": [
     "vekoma"
   ],
-  "rideModel": "unknown"
+  "rideModel": "unknown",
+  "history": [
+    {
+      "date": "2005",
+      "title": "Opened as Tornado at Sommerland Syd",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1413270",
+          "newValue": "q12336411"
+        },
+        {
+          "path": "name",
+          "oldValue": "HangOver",
+          "newValue": "Tornado"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Richard Bannister — Sommerland Syd ride visits",
+          "url": "https://www.bannister.org/coasters/parks/sommerland_syd.htm",
+          "description": "Firsthand dated coaster visits document the Danish installations and distinguish the consecutive seasonal hires."
+        },
+        {
+          "name": "Themeparkblogger — 2011 visit to Sommerland Syd",
+          "url": "https://themeparkblogger.com/europe/denmark/sommerland-syd/an-afternoon-in-south-denmark/13381/",
+          "description": "Firsthand ride descriptions, photographs, temporary coaster sequence and subsequent relocation of Tornado to Bagatelle."
+        }
+      ]
+    },
+    {
+      "date": "2012",
+      "title": "Relocated to Parc Bagatelle as Triops",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q12336411",
+          "newValue": "q3363781"
+        },
+        {
+          "path": "name",
+          "oldValue": "Tornado",
+          "newValue": "Triops"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Amusement Today — 2012 park preview",
+          "url": "https://amusementtoday.com/backissues/at_may_2012.pdf",
+          "description": "Trade press identifies the Tornado transfer to Parc Bagatelle as Triops and reports the 2012 changes in Tinglev."
+        },
+        {
+          "name": "Themeparkblogger — 2011 visit to Sommerland Syd",
+          "url": "https://themeparkblogger.com/europe/denmark/sommerland-syd/an-afternoon-in-south-denmark/13381/",
+          "description": "Firsthand ride descriptions, photographs, temporary coaster sequence and subsequent relocation of Tornado to Bagatelle."
+        }
+      ]
+    }
+  ]
 }
