@@ -6,7 +6,7 @@
   "name": "Goldrusher",
   "status": "operating",
   "description": "roller coaster at Tatzmania Löffingen, Germany",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 47.9024532,
     "lng": 8.3428083
@@ -16,6 +16,27 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/971415913",
       "description": "Center of the mapped way for Goldrusher. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Tatzmania — all attractions",
+      "url": "https://www.tatzmania.com/attraktionen/",
+      "description": "Operator ride list and minimum rider heights."
+    },
+    {
+      "name": "RCDB — Gold Rusher",
+      "url": "https://rcdb.com/17273.htm",
+      "description": "Gerstlauer Bobsled Coaster 390/4, 390 metres long."
     }
+  ],
+  "attractionType": "ride",
+  "heightRestrictionCm": {
+    "min": 105,
+    "minUnaccompanied": 140
+  },
+  "rideModel": {
+    "rideModelId": "bobsled-coaster-390"
+  },
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
   ]
 }
