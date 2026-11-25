@@ -3,32 +3,125 @@
   "slug": "gardaland",
   "wikidataId": "Q1144922",
   "name": "Gardaland",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "Via Derna, 4",
+    "postalCode": "37014",
     "locality": "Castelnuovo del Garda",
     "countryCode": "IT"
   },
-  "administrativeRegionLevel1": {
-    "name": "Veneto",
-    "wikidataId": "Q1243"
-  },
-  "draft": true,
+  "draft": false,
   "waterparks": [
     {
       "id": "q108647000",
       "wikidataId": "Q108647000",
-      "draft": true,
+      "draft": false,
       "name": "Legoland Water Park",
       "status": "operating",
-      "description": "LEGO-themed water park inside Gardaland. Entry requires a combined park and water-park ticket or an upgrade.",
+      "description": "LEGO-themed water park inside Gardaland. Entry requires a combined park and water-park ticket or an upgrade. The official visitor directory identifies DUPLO Splash, Jungle Adventures (Jumbo Rapids, Crocodile Creek, Flamingo Falls), Jungle Oasis, Pirate Bay and LEGO Creation Island.",
       "website": "https://www.gardaland.it/en/explore-gardaland/legoland-water-park/",
       "sources": [
         {
           "name": "Gardaland Support — admission",
           "url": "https://support.gardaland.it/hc/en-us/articles/37374088116125-What-is-included-in-the-Park-entrance-ticket",
           "description": "Official support page confirms that LEGOLAND Water Park is inside Gardaland and requires a combined ticket or upgrade. Checked 2026-11-16."
+        },
+        {
+          "name": "Gardaland — company history",
+          "url": "https://www.gardaland.it/azienda/una-storia-di-successo/",
+          "description": "Water park opened in 2021."
+        },
+        {
+          "name": "Gardaland — attractions directory",
+          "url": "https://www.gardaland.it/esplora-gardaland/gardaland-park/attrazioni/",
+          "description": "Lists water park areas and slides."
         }
       ]
     }
-  ]
+  ],
+  "geo": {
+    "lat": 45.4560454,
+    "lng": 10.7128943
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Veneto"
+    }
+  ],
+  "timezone": "Europe/Rome",
+  "website": "https://www.gardaland.it/",
+  "operation": [
+    {
+      "organizationId": "gardaland-srl",
+      "sources": [
+        {
+          "name": "Gardaland — corporate organisational model",
+          "url": "https://www.gardaland.it/media/1xkci4iq/gardaland-srl_mog231.pdf",
+          "description": "Gardaland Srl manages the park and hotels."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gardaland — company history",
+      "url": "https://www.gardaland.it/en/company/a-success-story/",
+      "description": "Opening 19 July 1975, and Merlin acquisition in 2006."
+    },
+    {
+      "name": "Gardaland — corporate organisational model",
+      "url": "https://www.gardaland.it/media/1xkci4iq/gardaland-srl_mog231.pdf",
+      "description": "Gardaland Srl manages the park and hotels."
+    },
+    {
+      "name": "OpenStreetMap contributors — park",
+      "url": "https://www.openstreetmap.org/relation/6427935",
+      "description": "Gardaland boundary, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Veneto",
+      "url": "https://www.openstreetmap.org/relation/43648",
+      "description": "First-level administrative boundary, ODbL."
+    },
+    {
+      "name": "Gardaland — attraction directory",
+      "url": "https://www.gardaland.it/esplora-gardaland/gardaland-park/attrazioni/",
+      "description": "Current park attraction directory and descriptions."
+    },
+    {
+      "name": "Gardaland — 2026 accessibility guide",
+      "url": "https://www.gardaland.it/media/u2zdz11a/guida_accessibilit%C3%A0_2026_eng_web.pdf",
+      "description": "2026 attraction inventory and ride descriptions."
+    }
+  ],
+  "history": [
+    {
+      "date": "1975-07-19",
+      "title": "Gardaland opened",
+      "sources": [
+        {
+          "name": "Gardaland — company history",
+          "url": "https://www.gardaland.it/en/company/a-success-story/",
+          "description": "Opening date."
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Joined Merlin Entertainments",
+      "sources": [
+        {
+          "name": "Gardaland — company history",
+          "url": "https://www.gardaland.it/en/company/a-success-story/",
+          "description": "Acquisition by Merlin."
+        }
+      ]
+    }
+  ],
+  "destinationId": "gardaland-resort",
+  "imageIds": [
+    "8c211ee8-18b2-46fc-bb9d-661e7888ed00"
+  ],
+  "primaryImageId": "8c211ee8-18b2-46fc-bb9d-661e7888ed00"
 }
