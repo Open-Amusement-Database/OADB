@@ -4,7 +4,9 @@
   "parkId": "q125316",
   "name": "Vingesus",
   "status": "operating",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "technical-park-super-red-baron"
+  },
   "sources": [
     {
       "name": "Fårup Sommerland — Vingesus",
@@ -14,6 +16,16 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/230536051",
       "description": "Center of the mapped way for Vingesus. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Fårup Sommerland — current attraction directory",
+      "url": "https://www.faarupsommerland.dk/forlystelser/",
+      "description": "Official 2026 directory identifies and describes this attraction."
+    },
+    {
+      "name": "Freizeitpark-Welt — Vingesus",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/farup_sommerland/attraktionen/vingesus-r3095",
+      "description": "Installation identified as Technical Park Super Red Baron; the older Den Røde Baron stood at this location."
     }
   ],
   "draft": false,
@@ -40,5 +52,9 @@
   "location": {
     "lat": 57.269284,
     "lng": 9.6548579
-  }
+  },
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "technical-park"
+  ]
 }
