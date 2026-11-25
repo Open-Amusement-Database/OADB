@@ -34,6 +34,7 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   NL: 4,
   NO: 4,
   PL: 4,
+  PT: 6,
   SE: 4,
 };
 
@@ -111,7 +112,10 @@ export function getParkSubdivision(park: ParkLocation): string | undefined {
     (firstLevel === undefined
       ? undefined
       : park.administrativeHierarchy
-          ?.find((area) => area.adminLevel === firstLevel)
+          ?.find(
+            (area) =>
+              area.adminLevel === firstLevel || (countryCode === "PT" && area.adminLevel === 4),
+          )
           ?.name.trim()) ||
     park.administrativeRegionLevel1?.name.trim() ||
     park.address.region?.trim() ||

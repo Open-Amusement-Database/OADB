@@ -26,6 +26,8 @@ describe("getParkSubdivision", () => {
     ["EE", 6, "Harju County"],
     ["IE", 6, "County Waterford"],
     ["LV", 5, "Riga"],
+    ["PT", 4, "Madeira"],
+    ["PT", 6, "Lisbon"],
   ])("groups %s parks at administrative level %i", (countryCode, level, name) => {
     expect(
       getParkSubdivision({
