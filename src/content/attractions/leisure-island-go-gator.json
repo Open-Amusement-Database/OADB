@@ -1,0 +1,49 @@
+{
+  "id": "leisure-island-go-gator",
+  "slug": "leisure-island-go-gator",
+  "name": "Go Gator",
+  "parkId": "leisure-island-fun-park-canvey",
+  "status": "removed",
+  "attractionType": "ride",
+  "draft": false,
+  "sources": [
+    {
+      "name": "Coasterpedia — Go Gator",
+      "url": "https://coasterpedia.net/wiki/Go_Gator_%28Leisure_Island_Fun_Park%29",
+      "description": "Reports the 1988 Teignmouth installation and 2021 Canvey placement of this unit; source’s operating status is stale after park closure."
+    },
+    {
+      "name": "BBC — Leisure Island closure",
+      "url": "https://www.bbc.co.uk/news/articles/cd0j109jx8no",
+      "description": "Reports closure of the Canvey fair in 2025; subsequent fate of individual equipment is unconfirmed."
+    },
+    {
+      "name": "RCDB — Teignmouth Go-Gator",
+      "url": "https://rcdb.com/4472.htm",
+      "description": "Records the former pier installation."
+    }
+  ],
+  "history": [
+    {
+      "date": "1988",
+      "title": "Opened at Teignmouth Pier",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "teignmouth-grand-pier"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Installed at Leisure Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "teignmouth-grand-pier",
+          "newValue": "leisure-island-fun-park-canvey"
+        }
+      ]
+    }
+  ]
+}
