@@ -6,7 +6,7 @@
   "name": "Street Mission",
   "status": "operating",
   "description": "amusement ride at PortAventura Park, Spain",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 41.086363,
     "lng": 1.1605387
@@ -16,6 +16,29 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/750420031",
       "description": "Center of the mapped way for Street Mission. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "PortAventura World — Street Mission",
+      "url": "https://www.portaventuraworld.com/en/rides/street-mission",
+      "description": "Official attraction listing and area, checked 25 November 2026. Restrictions and live availability may vary."
     }
-  ]
+  ],
+  "enclosingParkRegionId": "portaventura-sesamoaventura",
+  "history": [
+    {
+      "date": "2019",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "PortAventura World — 2024 environmental statement",
+          "url": "https://media.portaventuraworld.com/mediaManager/file/252a783d4ebcd3779fb71dcfbf73cce4b91ec1e9842780fb5a15eadc80c7210a.pdf/2024_Environmental_statement_PAW_02062025_firma.pdf",
+          "description": "Operator timeline dates this attraction to 2019."
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120,
+    "min": 90
+  }
 }
