@@ -1,0 +1,59 @@
+{
+  "id": "marseillan-gotham",
+  "slug": "marseillan-gotham",
+  "name": "Gotham",
+  "parkId": "parc-attractions-marseillan-plage",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "draft": false,
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel"
+  },
+  "sources": [
+    {
+      "name": "Ici Sète — 2026 opening",
+      "url": "https://icisete.fr/evenement/ouverture-du-parc-dattractions-de-marseillan-plage-2026/",
+      "description": "Names Gotham among the 2026 park rides."
+    },
+    {
+      "name": "Parkerlebnis — Gotham transfer",
+      "url": "https://www.parkerlebnis.de/parc-dattractions-marseillan-plage-gotham-2021-neu_124288.html",
+      "description": "Reports Gotham as the former M&D’s Tornado, 1998–2020."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998",
+      "title": "Opened at M&D’s as Tornado",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q6711809"
+        },
+        {
+          "path": "name",
+          "newValue": "Tornado"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Opened at Marseillan-Plage as Gotham",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q6711809",
+          "newValue": "parc-attractions-marseillan-plage"
+        },
+        {
+          "path": "name",
+          "oldValue": "Tornado",
+          "newValue": "Gotham"
+        }
+      ]
+    }
+  ]
+}
