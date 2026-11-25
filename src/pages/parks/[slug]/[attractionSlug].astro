@@ -75,13 +75,16 @@ const knownRideModel =
   typeof attraction.data.rideModel === "object"
     ? rideModelById.get(attraction.data.rideModel.rideModelId)
     : undefined;
-const manufacturerIds = [
-  ...(knownRideModel ? [knownRideModel.data.manufacturerId] : []),
-  ...(attraction.data.manufacturerIds ?? []),
-].filter((id, index, ids) => ids.indexOf(id) === index);
-const manufacturers = manufacturerIds
+const modelManufacturer = knownRideModel && organizationById.get(knownRideModel.data.manufacturerId);
+const manufacturers = [...new Set(attraction.data.manufacturerIds)]
+  .filter((id) => id !== modelManufacturer?.data.id)
   .map((id) => organizationById.get(id))
   .filter((organization): organization is (typeof organizations)[number] => Boolean(organization));
+const suppliers = (attraction.data.companiesInvolved ?? []).flatMap((credit) => {
+  if (credit.role !== "supplier") return [];
+  const organization = organizationById.get(credit.orgId);
+  return organization ? [{ organization, notes: credit.notes }] : [];
+});
 const installationImageIds = new Set([
   attraction.data.primaryImageId,
   ...(attraction.data.imageIds ?? []),
@@ -142,7 +145,10 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
         <span class="text-slate-300">not recorded</span>
       )}
     </p>}
-    <p class="mt-2">
+    {modelManufacturer && <p class="mt-2">
+      Ride model manufacturer: <a href={`/organizations/${modelManufacturer.data.slug}`}>{modelManufacturer.data.name}</a>
+    </p>}
+    {(!modelManufacturer || manufacturers.length > 0) && <p class="mt-2">
       Manufacturer{manufacturers.length === 1 ? "" : "s"}:{" "}
       {manufacturers.length > 0 ? (
         manufacturers.map((manufacturer, index) => (
@@ -154,7 +160,11 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       ) : (
         <span class="text-slate-300">not recorded</span>
       )}
-    </p>
+    </p>}
+    {suppliers.map(({ organization, notes }) => <p class="mt-2">
+      Supplier: <a href={`/organizations/${organization.data.slug}`}>{organization.data.name}</a>
+      {notes && <span class="meta-text"> · {notes}</span>}
+    </p>)}
     {attraction.data.plannedClosureDate && <p class="mt-2">
       Planned closure: <time datetime={attraction.data.plannedClosureDate}>{formatHistoryDate(attraction.data.plannedClosureDate)}</time>
     </p>}

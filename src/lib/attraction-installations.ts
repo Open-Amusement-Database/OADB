@@ -18,6 +18,7 @@ const installationFields = new Set([
   "environment",
   "rideModel",
   "manufacturerIds",
+  "companiesInvolved",
   "location",
   "capacity",
   "trajectory",
