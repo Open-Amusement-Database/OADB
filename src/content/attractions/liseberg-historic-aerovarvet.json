@@ -1,10 +1,10 @@
 {
   "id": "liseberg-historic-aerovarvet",
   "slug": "liseberg-historic-aerovarvet",
-  "parkId": "q1413270",
-  "name": "Kulingen",
+  "parkId": "q3326929",
+  "name": "Iron Pick",
   "draft": false,
-  "status": "removed",
+  "status": "seasonal",
   "attractionType": "ride",
   "sources": [
     {
@@ -36,16 +36,39 @@
       "name": "Iron Pick — ride history",
       "url": "https://coasterpedia.net/wiki/Iron_Pick",
       "description": "Reports relocation to Movieland in 2010 and 2026 rename to Iron Pick."
+    },
+    {
+      "name": "Movieland — 2026 visitor map",
+      "url": "https://www.canevaworld.it/public/Mappa_A3_ML_2026.pdf",
+      "description": "Both sides of the official 2026 map visually inspected for numbered attractions, shows and amenities."
+    },
+    {
+      "name": "EuroAmusement Professional — Bugs Town",
+      "url": "https://www.eap-magazin.de/Nachricht/%E2%80%9EBugs-Town%E2%80%9C:-Der-neue-Themenbereich-im-Movieland-Park.html",
+      "description": "2026 trade report identifies the new land and distinguishes rethemed rides and new additions."
     }
   ],
   "history": [
     {
       "date": "1989",
-      "title": "Opened as Aerovarvet"
+      "title": "Opened as Aerovarvet",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1413270"
+        }
+      ]
     },
     {
       "date": "2002",
-      "title": "Rebuilt and renamed Kulingen"
+      "title": "Rebuilt and renamed Kulingen",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Aerovarvet",
+          "newValue": "Kulingen"
+        }
+      ]
     },
     {
       "date": "2008",
@@ -53,14 +76,48 @@
     },
     {
       "date": "2010",
-      "title": "Relocated to Movieland as BC-10 Airlines"
+      "title": "Relocated to Movieland as BC-10 Airlines",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1413270",
+          "newValue": "q3326929"
+        },
+        {
+          "path": "name",
+          "oldValue": "Kulingen",
+          "newValue": "BC-10 Airlines"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Themeparkblogger — Movieland",
+          "url": "https://themeparkblogger.de/europa/italien/movieland-park-de/hurra-ich-bin-wirklich-im-film/1445/",
+          "description": "Reports former Aerovarvet/Kulingen at Movieland as BC-10 Airlines."
+        }
+      ]
     },
     {
       "date": "2026",
-      "title": "Renamed Iron Pick"
+      "title": "Renamed Iron Pick",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "BC-10 Airlines",
+          "newValue": "Iron Pick"
+        }
+      ],
+      "sources": [
+        {
+          "name": "EuroAmusement Professional — Bugs Town",
+          "url": "https://www.eap-magazin.de/Nachricht/%E2%80%9EBugs-Town%E2%80%9C:-Der-neue-Themenbereich-im-Movieland-Park.html",
+          "description": "2026 trade report identifies the new land and distinguishes rethemed rides and new additions."
+        }
+      ]
     }
   ],
   "manufacturerIds": [
     "intamin"
-  ]
+  ],
+  "enclosingParkRegionId": "movieland-bugs-town"
 }
