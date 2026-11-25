@@ -3,6 +3,19 @@ import { describe, expect, it } from "vitest";
 import { getParkSubdivision } from "./entity-display";
 
 describe("getParkSubdivision", () => {
+  it("groups German parks by federal state", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "DE" },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: "Germany" },
+          { adminLevel: 4, name: "Bavaria" },
+          { adminLevel: 8, name: "Günzburg" },
+        ],
+      }),
+    ).toBe("Bavaria");
+  });
+
   it("groups Georgian parks by region, including Tbilisi's regional boundary", () => {
     expect(
       getParkSubdivision({
