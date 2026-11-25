@@ -1,0 +1,87 @@
+{
+  "id": "great-yarmouth-big-apple",
+  "slug": "great-yarmouth-big-apple",
+  "draft": false,
+  "parkId": "q3115993",
+  "name": "Big Apple Coaster",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "pinfari"
+  ],
+  "description": "Former Junior Apple and Mini Apple at Alton Towers; transferred to Great Yarmouth.",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 110
+  },
+  "trajectory": {
+    "lengthM": 138
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 24
+  },
+  "sources": [
+    {
+      "name": "Great Yarmouth Pleasure Beach — rides",
+      "url": "https://pleasure-beach.co.uk/explore-the-park/rides/",
+      "description": "Current official directory lists rides, restrictions, selected operating dates, capacities and manufacturers."
+    },
+    {
+      "name": "TowersStreet — Mini Apple",
+      "url": "https://towersstreet.com/theme-park/ride/mini-apple-rollercoaster/",
+      "description": "Alton archive records 1982–1997, prior names, transfer to Great Yarmouth in 1998 and Pinfari MB28."
+    }
+  ],
+  "history": [
+    {
+      "date": "1982",
+      "title": "Opened at Alton Towers",
+      "sources": [
+        {
+          "name": "TowersStreet — Mini Apple",
+          "url": "https://towersstreet.com/theme-park/ride/mini-apple-rollercoaster/",
+          "description": "Alton archive records 1982–1997, prior names, transfer to Great Yarmouth in 1998 and Pinfari MB28."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q443909"
+        },
+        {
+          "path": "name",
+          "newValue": "Junior Apple Coaster"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Opened at Great Yarmouth",
+      "sources": [
+        {
+          "name": "Great Yarmouth Pleasure Beach — rides",
+          "url": "https://pleasure-beach.co.uk/explore-the-park/rides/",
+          "description": "Current official directory lists rides, restrictions, selected operating dates, capacities and manufacturers."
+        },
+        {
+          "name": "TowersStreet — Mini Apple",
+          "url": "https://towersstreet.com/theme-park/ride/mini-apple-rollercoaster/",
+          "description": "Alton archive records 1982–1997, prior names, transfer to Great Yarmouth in 1998 and Pinfari MB28."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q443909",
+          "newValue": "q3115993"
+        },
+        {
+          "path": "name",
+          "oldValue": "Mini Apple Coaster",
+          "newValue": "Big Apple Coaster"
+        }
+      ]
+    }
+  ]
+}
