@@ -89,3 +89,36 @@ test("edits typed historical values without replaying changes onto the main reco
   expect(saved.trajectory.lengthM).toBe(1244);
   expect(saved.history[0].kind).toBeUndefined();
 });
+
+test("links a relocated track from the former park and keeps its sibling on the roster", async ({
+  page,
+}) => {
+  const former = "/parks/bobbejaanland/speedy-bob-left-track";
+  const current = "/parks/parque-de-atracciones-de-madrid/vertigo";
+  await page.goto("/parks/bobbejaanland/rides");
+  await expect(page.locator('[data-ride-section="removed-rides"]')).toContainText(
+    "Speedy Bob (left track)",
+  );
+  await expect(page.locator('a[href="/parks/bobbejaanland/speedy-bob"]')).toBeVisible();
+  await page.locator(`a[href="${former}"]`).click();
+  await expect(
+    page.getByRole("heading", { name: "Speedy Bob (left track)", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".entity-hero")).toContainText("Operated 1998–2008");
+  await expect(page.locator("[data-history-timeline]")).toContainText(
+    "Park changed from Bobbejaanland to Parque de Atracciones de Madrid",
+  );
+  await page.locator(`a[href="${current}"]`).click();
+  await expect(page.getByRole("heading", { name: "Vértigo", exact: true })).toBeVisible();
+  await expect(page.locator(`a[href="${former}"]`)).toBeVisible();
+});
+
+test("keeps the Plech wheel photograph on its historical installation page", async ({ page }) => {
+  const slug = "fraenkisches-wunderland-riesenrad";
+  const photo = "60dbde65-8f98-4215-8bbc-2e745e088ce6";
+  await page.goto(`/parks/frankisches-wunderland/${slug}`);
+  await expect(page.locator(".entity-hero img")).toHaveAttribute("src", new RegExp(photo));
+  await page.locator(`a[href="/parks/twinpigs/${slug}"]`).click();
+  await expect(page.getByRole("heading", { name: "Koło Młyńskie Far View" })).toBeVisible();
+  await expect(page.locator(`img[src*="${photo}"]`)).toHaveCount(0);
+});

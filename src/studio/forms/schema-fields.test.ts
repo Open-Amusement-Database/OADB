@@ -335,11 +335,12 @@ describe("schema form coverage", () => {
       expect(fields.find((field) => field.name === name)?.tab, name).toBe("Images");
   });
 
-  it("splits attraction access, locations, stations, history, and images into dedicated tabs", () => {
+  it("exposes installation photo selectors in the attraction History tab", () => {
     const fields = schemaFields(collections.attractions, emptyState, {});
     expect([...new Set(fields.map((field) => field.tab))]).toEqual([
       "Main details",
       "Access & capacity",
+      "Events",
       "Locations",
       "Stations",
       "History",
@@ -351,7 +352,12 @@ describe("schema form coverage", () => {
     expect(fields.find((field) => field.name === "capacity.ridersPerHour")?.tab).toBe(
       "Access & capacity",
     );
-    expect(fields.find((field) => field.name === "history")?.tab).toBe("History");
+    expect(fields.find((field) => field.name === "history")).toMatchObject({
+      tab: "History",
+      of: expect.arrayContaining([
+        expect.objectContaining({ name: "imageIds", kind: "select", multiple: true }),
+      ]),
+    });
     for (const name of ["__newImages", "imageIds", "primaryImageId"])
       expect(fields.find((field) => field.name === name)?.tab, name).toBe("Images");
   });

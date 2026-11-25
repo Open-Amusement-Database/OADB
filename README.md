@@ -61,6 +61,12 @@ Key model rules:
   `YYYY`.
 - Attractions point to parks through `parkId`; parks and districts point to destinations through
   `destinationId`; child organizations point to parents through `parentOrganizationId`.
+- Keep one attraction ID when a physical ride moves. Record the transfer as a `parkId` change
+  with the former and destination IDs. Record any change of name or slug on the same event so
+  each park can link to its installation. A track that moves independently can have its own record.
+- Attach installation photographs to a history event with `imageIds`. A transfer event belongs
+  to the destination park. For a photo of the former installation, use a dated event at the former park.
+  Top-level attraction photos illustrate the current installation.
 - Ride-model families are parent records. A standardized layout, configuration, generation, or
   named variant is a child record linked through `parentRideModelId`. Attractions reference the
   most specific supported model. If the family is known but the variant is not, reference the

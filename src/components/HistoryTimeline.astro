@@ -1,5 +1,5 @@
 ---
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import {
   formatHistoryChange,
   formatHistoryDate as formatDate,
@@ -49,11 +49,19 @@ const relationships = [
 ];
 const references = historyReferences({ history: items.map(({ event }) => event) }, relationships);
 const referenceNames = new Map(organizationNames);
+// References store entity IDs. Astro's entry keys can instead be historical filenames.
+const referencedCollections = new Set(
+  references.filter(({ value }) => !referenceNames.has(value)).map(({ relation }) => relation.collection),
+);
 await Promise.all(
-  references.map(async ({ relation, value }) => {
-    if (referenceNames.has(value)) return;
-    const entry = await getEntry(relation.collection, value);
-    if (entry) referenceNames.set(value, entryTitle(collections[relation.collection], entry.data));
+  [...referencedCollections].map(async (collection) => {
+    const ids = new Set(
+      references.filter(({ relation }) => relation.collection === collection).map(({ value }) => value),
+    );
+    const entries = await getCollection(collection, ({ data }) => ids.has(data.id));
+    for (const { data } of entries) {
+      referenceNames.set(data.id, entryTitle(collections[collection], data));
+    }
   }),
 );
 const sourceImages = new Map(
@@ -81,7 +89,8 @@ const getEventFacts = (event: HistoryEvent) => {
     return [];
   return (
     event.changes
-      ?.map((change) => formatHistoryChange(change, referenceNames))
+      ?.filter((change) => change.path !== "slug")
+      .map((change) => formatHistoryChange(change, referenceNames))
       .filter((fact) => fact.replace(/\.$/, "") !== title) ?? []
   );
 };

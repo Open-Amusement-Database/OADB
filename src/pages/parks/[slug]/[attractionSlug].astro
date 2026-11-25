@@ -5,6 +5,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import ShowList from "../../../components/ShowList.astro";
+import { attractionInstallations } from "../../../lib/attraction-installations";
 import { attractionTypeLabels } from "../../../lib/attractions";
 import { showsAtVenue } from "../../../lib/shows";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
@@ -17,27 +18,37 @@ import {
 
 export async function getStaticPaths() {
   const [parks, attractions] = await Promise.all([
-    getPublishedCollection("parks"),
+    getCollection("parks"),
     getPublishedCollection("attractions"),
   ]);
   const parkById = new Map(parks.map((park) => [park.data.id, park]));
 
   return attractions.flatMap((attraction) => {
-    const park = parkById.get(attraction.data.parkId);
-    if (!park) {
-      return [];
-    }
-
-    return [
-      {
-        params: { slug: park.data.slug, attractionSlug: attraction.data.slug },
-        props: { attraction, park },
+    const installations = attractionInstallations(attraction.data).flatMap((data) => {
+      const park = parkById.get(data.parkId);
+      return park ? [{ data, park }] : [];
+    });
+    return installations.filter(({ park }) => !park.data.draft).map(({ data, park }) => ({
+      params: { slug: park.data.slug, attractionSlug: data.slug },
+      props: {
+        attraction: { ...attraction, data },
+        park,
+        timeline: attraction.data.history,
+        otherInstallations: installations
+          .filter((other) => other.data.parkId !== data.parkId)
+          .map((other) => ({
+            name: other.data.name,
+            park: other.park.data.name,
+            href: other.park.data.draft
+              ? undefined
+              : `/parks/${other.park.data.slug}/${other.data.slug}`,
+          })),
       },
-    ];
+    }));
   });
 }
 
-const { attraction, park } = Astro.props;
+const { attraction, park, timeline, otherInstallations } = Astro.props;
 const [taxonomyLabelMap, images, licenses, rideModels, organizations, parkRegions] = await Promise.all([
   getTaxonomyLabelMap(),
   getPublishedCollection("images"),
@@ -71,13 +82,19 @@ const manufacturerIds = [
 const manufacturers = manufacturerIds
   .map((id) => organizationById.get(id))
   .filter((organization): organization is (typeof organizations)[number] => Boolean(organization));
-const primaryImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
-const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
+const installationImageIds = new Set([
+  attraction.data.primaryImageId,
+  ...(attraction.data.imageIds ?? []),
+  ...attraction.data.history.flatMap((event) => event.imageIds ?? []),
+]);
+const [primaryImage, ...gallery] = [...installationImageIds]
+  .map((id) => id ? imageById.get(id) : undefined)
+  .filter((image) => image !== undefined);
 const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.licenseId) : undefined;
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
 const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
-const venueShows = showsAtVenue(await getPublishedCollection("shows"), attraction.data.id);
+const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter(({ data }) => data.parkId === park.data.id), attraction.data.id);
 ---
 
 <BaseLayout title={attraction.data.name} flush>
@@ -100,6 +117,13 @@ const venueShows = showsAtVenue(await getPublishedCollection("shows"), attractio
     <p class="mt-2">
       Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
     </p>
+    {otherInstallations.length > 0 && <p class="mt-2">
+      Also recorded at {otherInstallations.map((other, index) => <span>
+        {index > 0 && " · "}{other.href
+          ? <a href={other.href}>{other.park} ({other.name})</a>
+          : <>{other.park} ({other.name})</>}
+      </span>)}
+    </p>}
     {parkRegion && (
       <p class="mt-2">
         Park area:{" "}
@@ -137,15 +161,32 @@ const venueShows = showsAtVenue(await getPublishedCollection("shows"), attractio
     {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
   </section>
 
+  {gallery.length > 0 && <section class="content-section" aria-labelledby="installation-photos">
+    <h2 id="installation-photos" class="mb-4 text-xl font-semibold">Photos at {park.data.name}</h2>
+    <div class="grid gap-6 sm:grid-cols-2">
+      {gallery.map(({ data }) => {
+        const credit = imageAttribution(data, contributorById);
+        const license = licenseById.get(data.licenseId)?.data;
+        return <figure>
+          <img src={imagePathToPublicUrl(data.path)} alt={`${attraction.data.name} at ${park.data.name}`} loading="lazy" class="h-auto max-w-full" />
+          <figcaption class="meta-text mt-2">
+            {credit.url ? <a href={credit.url}>{credit.name}</a> : credit.name}
+            {license && <> · <a href={license.canonicalUrl}>{license.name}</a></>}
+          </figcaption>
+        </figure>;
+      })}
+    </div>
+  </section>}
+
   {(isTheater || venueShows.length > 0) && <section class="content-section" aria-labelledby="shows-heading">
     <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows at this venue</h2>
     {venueShows.length ? <ShowList shows={venueShows} parkSlug={park.data.slug} timezone={park.data.timezone} /> : <p class="meta-text">No productions recorded yet.</p>}
   </section>}
 
   <section class="content-section" aria-labelledby="history-heading">
-    <h2 id="history-heading" class="mb-4 text-xl font-semibold">History</h2>
+    <h2 id="history-heading" class="mb-4 text-xl font-semibold">{otherInstallations.length ? "Ride history across parks" : "History"}</h2>
     <HistoryTimeline
-      items={attraction.data.history.map((event) => ({ event }))}
+      items={timeline.map((event) => ({ event }))}
       organizationNames={organizationNames}
     />
   </section>
