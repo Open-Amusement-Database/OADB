@@ -3,8 +3,10 @@
   "slug": "linnanmaki",
   "wikidataId": "Q1635596",
   "name": "Linnanmäki",
-  "status": "operating",
+  "status": "seasonal",
   "address": {
+    "streetAddress": "Tivolikuja 1",
+    "postalCode": "00510",
     "locality": "Helsinki",
     "countryCode": "FI"
   },
@@ -12,7 +14,7 @@
     "name": "Uusimaa",
     "wikidataId": "Q5711"
   },
-  "draft": true,
+  "draft": false,
   "socials": {
     "facebook": "https://www.facebook.com/linnanmaki",
     "instagram": "https://www.instagram.com/linnanmaki",
@@ -25,6 +27,72 @@
       "name": "Linnanmäki — official social accounts",
       "url": "https://www.linnanmaki.fi/",
       "description": "Official website links the facebook, instagram, linkedin, tiktok, youtube accounts recorded in socials.  Checked 2026-11-18."
+    },
+    {
+      "name": "Vuoristoradan Jarrumestarit — park history",
+      "url": "https://jarrumestarit.fi/en/historia/",
+      "description": "Historical account of park opening in 1950 and Children’s Day Foundation assuming operation in 1956."
+    },
+    {
+      "name": "OpenStreetMap contributors — Linnanmäki",
+      "url": "https://www.openstreetmap.org/way/140867205",
+      "description": "Park way bbox midpoint; OpenStreetMap ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Uusimaa",
+      "url": "https://www.openstreetmap.org/relation/37355",
+      "description": "First-level Uusimaa county boundary, admin level 4; OSM ODbL."
+    },
+    {
+      "name": "Linnanmäki — 2026 accessible guide",
+      "url": "https://www.linnanmaki.fi/wp-content/uploads/2026/06/Esteettomyysopas_Linnanmaki_2026-1.pdf",
+      "description": "2026 park map and ride list with height restrictions."
+    },
+    {
+      "name": "Linnanmäki — thank you for 2026",
+      "url": "https://www.linnanmaki.fi/en/front-page/",
+      "description": "Park confirms seasonal 2026 operation."
+    },
+    {
+      "name": "City of Helsinki — Linnanmäki",
+      "url": "https://historia.hel.fi/fi/ilmiot/tapahtumia-vuoden-ympari/helsinkilaisten-vappu",
+      "description": "City history gives public opening date 27 May 1950."
     }
-  ]
+  ],
+  "website": "https://www.linnanmaki.fi/",
+  "timezone": "Europe/Helsinki",
+  "geo": {
+    "lat": 60.1882452,
+    "lng": 24.9407399
+  },
+  "operation": [
+    {
+      "organizationId": "lasten-paivan-saatio",
+      "effectiveFrom": "1956",
+      "sources": [
+        {
+          "name": "Vuoristoradan Jarrumestarit — park history",
+          "url": "https://jarrumestarit.fi/en/historia/",
+          "description": "Historical account of park opening in 1950 and Children’s Day Foundation assuming operation in 1956."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1950-05-27",
+      "title": "Park opened",
+      "sources": [
+        {
+          "name": "City of Helsinki — Linnanmäki",
+          "url": "https://historia.hel.fi/fi/ilmiot/tapahtumia-vuoden-ympari/helsinkilaisten-vappu",
+          "description": "City history gives public opening date 27 May 1950."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "e8ae6edb-4818-4ed2-87aa-41837da451ff"
+  ],
+  "primaryImageId": "e8ae6edb-4818-4ed2-87aa-41837da451ff"
 }

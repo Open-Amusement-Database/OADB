@@ -1,10 +1,10 @@
 {
   "id": "liseberg-historic-blackfisken-1968",
   "slug": "liseberg-historic-blackfisken-1968",
-  "parkId": "q1413270",
-  "name": "Bläckfisken (1968)",
+  "parkId": "q1635596",
+  "name": "Mustekala",
   "draft": false,
-  "status": "removed",
+  "status": "defunct",
   "attractionType": "ride",
   "sources": [
     {
@@ -21,6 +21,11 @@
       "name": "Pretparken.be — Bläckfisken",
       "url": "https://www.pretparken.be/NL/Attraction.Asp?AttractieID=7608&ParkID=112",
       "description": "Identifies ride sold to Linnanmäki after Liseberg; sale date not specified."
+    },
+    {
+      "name": "Huvipuisto.Net — Linnanmäki Mustekala",
+      "url": "https://huvipuisto.net/lost.html",
+      "description": "Identifies Linnanmäki’s Mustekala 1979–83 as purchased secondhand from Liseberg; reports subsequent scrapping."
     }
   ],
   "history": [
@@ -31,9 +36,39 @@
     {
       "date": "1978",
       "title": "Final operating season"
+    },
+    {
+      "date": "1979",
+      "title": "Moved to Linnanmäki as Mustekala",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1413270",
+          "newValue": "q1635596"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Linnanmäki Mustekala",
+          "url": "https://huvipuisto.net/lost.html",
+          "description": "Identifies Linnanmäki’s Mustekala 1979–83 as purchased secondhand from Liseberg; reports subsequent scrapping."
+        }
+      ]
+    },
+    {
+      "date": "1983",
+      "title": "Final Linnanmäki season",
+      "sources": [
+        {
+          "name": "Huvipuisto.Net — Linnanmäki Mustekala",
+          "url": "https://huvipuisto.net/lost.html",
+          "description": "Identifies Linnanmäki’s Mustekala 1979–83 as purchased secondhand from Liseberg; reports subsequent scrapping."
+        }
+      ]
     }
   ],
   "manufacturerIds": [
     "schwarzkopf-gmbh"
-  ]
+  ],
+  "description": "Former Liseberg Bläckfisken (1968–78), moved to Linnanmäki as Mustekala for 1979–83 and reportedly scrapped."
 }
