@@ -102,7 +102,7 @@ async function run() {
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
   const issues = [
-    // Registry relationships also validate old/new history values, including nested subjects.
+    // Registry relationships validate event images and historical field values, including nested subjects.
     // Shared checks also cover event membership (including dated appearances), show/run locations
     // and park-region containment.
     ...validateRepository(entries, repositoryPaths),

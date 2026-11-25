@@ -82,6 +82,7 @@ const define = (
     ...(name === "contributors"
       ? []
       : [
+          { path: "history.*.imageIds.*", collection: "images" as const, multiple: true },
           { path: "history.*.sources.*.imageId", collection: "images" as const },
           {
             path: "history.*.dateCandidates.*.sources.*.imageId",
@@ -252,6 +253,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "stations.*.primaryImageId", collection: "images" },
       { path: "stations.*.sources.*.imageId", collection: "images" },
       { path: "stations.*.history.*.dateCandidates.*.sources.*.imageId", collection: "images" },
+      { path: "stations.*.history.*.imageIds.*", collection: "images", multiple: true },
       { path: "stations.*.history.*.sources.*.imageId", collection: "images" },
       {
         path: "trajectory.elements.*.elementId",
@@ -359,6 +361,7 @@ function commonPlaceRelationships(): RelationshipDefinition[] {
 function waterparkRelationships(): RelationshipDefinition[] {
   return [
     ...imageRelationships(),
+    { path: "history.*.imageIds.*", collection: "images" as const, multiple: true },
     { path: "history.*.dateCandidates.*.sources.*.imageId", collection: "images" as const },
     { path: "history.*.sources.*.imageId", collection: "images" as const },
   ].map((relation) => ({ ...relation, path: `waterparks.*.${relation.path}` }));

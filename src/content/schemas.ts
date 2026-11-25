@@ -179,6 +179,7 @@ const zHistoryEvent = z
   .object({
     date: zHistoricalDate.optional(),
     dateCandidates: zDateCandidates.optional(),
+    imageIds: z.array(zEntityId).max(50).optional(),
     title: z.string().trim().min(1).max(240).optional(),
     description: z.string().trim().min(1).max(5000).optional(),
     sources: z.array(zSourceRef).min(1).max(20).optional(),
