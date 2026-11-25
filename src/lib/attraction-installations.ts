@@ -1,0 +1,98 @@
+import type { Attraction, HistoryEvent } from "../content/schemas";
+
+function parkChange(event: HistoryEvent) {
+  return event.changes?.find((change) => change.path === "parkId");
+}
+
+function eventDate(event: HistoryEvent) {
+  return event.date ?? event.dateCandidates?.map((candidate) => candidate.date).sort()[0] ?? "";
+}
+
+// Event images illustrate an installation. Today's gallery, location and specifications may
+// describe a different park or even a rebuild. Only copy historical details recorded for this site.
+const installationFields = new Set([
+  "name",
+  "slug",
+  "enclosingParkRegionId",
+  "description",
+  "environment",
+  "rideModel",
+  "manufacturerIds",
+  "location",
+  "capacity",
+  "trajectory",
+  "heightRestrictionCm",
+]);
+
+function applyRecordedFields(
+  installation: Attraction,
+  event: HistoryEvent,
+  side: "newValue" | "oldValue",
+) {
+  for (const change of event.changes ?? []) {
+    if (installationFields.has(change.path) && change[side] !== undefined) {
+      // withHistoryValidation has checked these values against the corresponding attraction fields.
+      Object.assign(installation, { [change.path]: change[side] ?? undefined });
+    }
+  }
+}
+
+/** Project a single physical ride into the inventory of each park where it was installed. */
+export function attractionInstallations(ride: Attraction): Attraction[] {
+  const relocated = ride.history.some((event) => {
+    const move = parkChange(event);
+    return (
+      move &&
+      [move.oldValue, move.newValue].some((id) => typeof id === "string" && id !== ride.parkId)
+    );
+  });
+  if (!relocated) return [ride];
+
+  const events = [...ride.history].sort((left, right) =>
+    eventDate(left).localeCompare(eventDate(right)),
+  );
+  const firstMove = events.map(parkChange).find((move) => move !== undefined)!;
+  const initialPark = firstMove.oldValue ?? firstMove.newValue;
+  const installations = new Map<string, Attraction>();
+
+  function atPark(parkId: string, name: string) {
+    let installation = installations.get(parkId);
+    if (!installation) {
+      installation = {
+        id: ride.id,
+        draft: ride.draft,
+        parkId,
+        slug: ride.slug,
+        name,
+        status: "removed",
+        attractionType:
+          ride.attractionType ?? (typeof ride.rideModel === "object" ? "ride" : undefined),
+        sources: ride.sources,
+        history: [],
+      };
+      installations.set(parkId, installation);
+    }
+    return installation;
+  }
+
+  let installation = atPark(typeof initialPark === "string" ? initialPark : ride.parkId, ride.name);
+  for (const event of events) {
+    const move = parkChange(event);
+    if (typeof move?.oldValue === "string" && move.oldValue !== installation.parkId) {
+      installation = atPark(move.oldValue, ride.name);
+    }
+    const nextPark = move?.newValue;
+    if (typeof nextPark === "string" && nextPark !== installation.parkId) {
+      applyRecordedFields(installation, event, "oldValue");
+      installation = atPark(nextPark, installation.name);
+    }
+    applyRecordedFields(installation, event, "newValue");
+    installation.history.push(event);
+    if (event.imageIds?.length) {
+      installation.imageIds = [...new Set([...(installation.imageIds ?? []), ...event.imageIds])];
+    }
+  }
+  const current = installations.get(ride.parkId);
+  installations.set(ride.parkId, { ...ride, history: current?.history ?? [] });
+  return [...installations.values()];
+}

@@ -28,21 +28,16 @@ import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-displa
 import { getCountryName } from "../../lib/countries";
 import { attractionListType, sortAttractionsByName } from "../../lib/attractions";
 import { waterparksForPark } from "../../lib/waterparks";
-import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
+import { getParkAttractionPaths, getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
 export async function getStaticPaths() {
-  const parks = await getPublishedCollection("parks");
-  return parks.map((park) => ({
-    params: { slug: park.data.slug },
-    props: { park },
-  }));
+  return getParkAttractionPaths();
 }
 
-const { park } = Astro.props;
+const { park, parkAttractions } = Astro.props;
 
-const [organizations, attractions, images, licenses, shows, destinations, events] = await Promise.all([
+const [organizations, images, licenses, shows, destinations, events] = await Promise.all([
   getPublishedCollection("organizations"),
-  getPublishedCollection("attractions"),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
   getPublishedCollection("shows"),
@@ -62,10 +57,9 @@ const sharedSiteVenues = destination?.data.kind === "shared-site"
     ].sort((left, right) => left.name.localeCompare(right.name))
   : [];
 
-const attractionsForPark = attractions.filter((attraction) => attraction.data.parkId === park.data.id);
 const eventsForPark = events.filter(({ data }) => data.parkIds.includes(park.data.id));
 const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
-const sortedAttractionsForPark = attractionsForPark.sort((left, right) =>
+const sortedAttractionsForPark = parkAttractions.sort((left, right) =>
   sortAttractionsByName(left.data, right.data),
 );
 
@@ -168,6 +162,9 @@ const featuredRides = sortedAttractionsForPark
       imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
     };
   });
+const formerAttractions = sortedAttractionsForPark.filter(
+  ({ data }) => data.status === "removed" || data.status === "defunct",
+);
 const historyItems = [
   ...park.data.history.map((event) => ({ event })),
   ...waterparks.flatMap((waterpark) =>
@@ -177,7 +174,7 @@ const historyItems = [
       subject: { name: waterpark.name, href: "#waterparks-heading" },
     })),
   ),
-  ...attractionsForPark.flatMap((attraction) =>
+  ...parkAttractions.flatMap((attraction) =>
     attraction.data.history.map((event) => ({
       event,
       related: true,
@@ -266,11 +263,22 @@ const historyItems = [
                   imageUrl={imageUrl}
                   imageLicenseId={imageLicenseId}
                   name={attraction.data.name}
+                  subtitle={attraction.data.status === "removed" ? "Removed" : attraction.data.status === "defunct" ? "Defunct" : undefined}
                 />
               ))}
             </div>
           ) : (
             <p class="meta-text mt-3">No rides recorded yet.</p>
+          )}
+          {formerAttractions.length > 0 && (
+            <details class="mt-4">
+              <summary class="cursor-pointer">Removed or defunct attractions ({formerAttractions.length})</summary>
+              <ul class="mt-2 space-y-1">
+                {formerAttractions.map(({ data }) => (
+                  <li><a href={`/parks/${park.data.slug}/${data.slug}`}>{data.name}</a></li>
+                ))}
+              </ul>
+            </details>
           )}
         </div>
 

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AttractionTypeSelect from "../../../components/AttractionTypeSelect.astro";
+import { getOperationLabel } from "../../../lib/entity-display";
 import RideCard from "../../../components/RideCard.astro";
 import {
   attractionListType,
@@ -8,19 +9,14 @@ import {
   sortAttractionsByName,
   splitRidesByStatus,
 } from "../../../lib/attractions";
-import { getPublishedCollection, imagePathToPublicUrl } from "../../../lib/data";
+import { getParkAttractionPaths, getPublishedCollection, imagePathToPublicUrl } from "../../../lib/data";
 
 export async function getStaticPaths() {
-  const parks = await getPublishedCollection("parks");
-  return parks.map((park) => ({
-    params: { slug: park.data.slug },
-    props: { park },
-  }));
+  return getParkAttractionPaths();
 }
 
-const { park } = Astro.props;
-const [attractions, images, regions] = await Promise.all([
-  getPublishedCollection("attractions"),
+const { park, parkAttractions } = Astro.props;
+const [images, regions] = await Promise.all([
   getPublishedCollection("images"),
   getPublishedCollection("parkRegions"),
 ]);
@@ -44,9 +40,7 @@ const areaOptionGroups = [
   { label: "Former areas", options: parkRegionOptions.filter(({ data }) => data.status === "former") },
 ];
 const imageById = new Map(images.map((image) => [image.data.id, image]));
-const parkAttractions = attractions
-  .filter((attraction) => attraction.data.parkId === park.data.id)
-  .sort((left, right) => sortAttractionsByName(left.data, right.data));
+parkAttractions.sort((left, right) => sortAttractionsByName(left.data, right.data));
 
 const { current, sections } = splitRidesByStatus(parkAttractions);
 const currentRides = current.filter(({ data }) => data.status === "operating");
@@ -141,6 +135,7 @@ const rideSections = [
                     imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
                     imageLicenseId={attractionImage?.data.licenseId}
                     name={attraction.data.name}
+                    subtitle={id === "removed-rides" ? getOperationLabel(attraction.data.history, attraction.data.status) : undefined}
                   />
                 </div>
               );

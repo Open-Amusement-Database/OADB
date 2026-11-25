@@ -1,5 +1,7 @@
 import { getCollection, type CollectionEntry, type CollectionKey } from "astro:content";
 
+import { attractionInstallations } from "./attraction-installations";
+
 export type OrganizationEntry = CollectionEntry<"organizations">;
 export type LicenseEntry = CollectionEntry<"licenses">;
 export type ImageEntry = CollectionEntry<"images">;
@@ -88,9 +90,33 @@ export async function getParkBySlug(slug: string) {
   return parks.find((park) => park.data.slug === slug);
 }
 
+async function listAttractionInstallations() {
+  const rides = await getPublishedCollection("attractions");
+  return rides.flatMap((ride) =>
+    attractionInstallations(ride.data).map((data) => ({ ...ride, data })),
+  );
+}
+
+export async function getParkAttractionPaths() {
+  const [parks, installations] = await Promise.all([
+    getPublishedCollection("parks"),
+    listAttractionInstallations(),
+  ]);
+  const byPark = new Map<string, AttractionEntry[]>();
+  for (const installation of installations) {
+    const parkId = installation.data.parkId;
+    const entries = byPark.get(parkId) ?? [];
+    entries.push(installation);
+    byPark.set(parkId, entries);
+  }
+  return parks.map((park) => ({
+    params: { slug: park.data.slug },
+    props: { park, parkAttractions: byPark.get(park.data.id) ?? [] },
+  }));
+}
+
 export async function listAttractionsForPark(parkId: string) {
-  const attractions = await getPublishedCollection("attractions");
-  return attractions.filter((attraction) => attraction.data.parkId === parkId);
+  return (await listAttractionInstallations()).filter(({ data }) => data.parkId === parkId);
 }
 
 export async function getTaxonomyLabelMap() {
