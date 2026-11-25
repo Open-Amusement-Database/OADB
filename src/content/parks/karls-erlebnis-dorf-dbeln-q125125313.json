@@ -5,6 +5,8 @@
   "name": "Karls Erlebnis-Dorf Döbeln",
   "status": "operating",
   "address": {
+    "streetAddress": "Erdbeerstraße 1",
+    "postalCode": "04720",
     "locality": "Döbeln",
     "countryCode": "DE"
   },
@@ -12,5 +14,95 @@
     "name": "Saxony",
     "wikidataId": "Q1202"
   },
-  "draft": true
+  "draft": false,
+  "website": "https://karls.de/doebeln/",
+  "geo": {
+    "lat": 51.1531047,
+    "lng": 13.12536235
+  },
+  "timezone": "Europe/Berlin",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Germany"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Saxony"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Mittelsachsen"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Döbeln"
+    }
+  ],
+  "destinationId": "karls-doebeln-resort",
+  "operation": [
+    {
+      "organizationId": "karls-tourismus",
+      "sources": [
+        {
+          "name": "OpenStreetMap contributors — park",
+          "url": "https://www.openstreetmap.org/way/1067630169",
+          "description": "Park feature identifies Karls Tourismus as operator, ODbL."
+        },
+        {
+          "name": "Karls — imprint",
+          "url": "https://karls.de/impressum/",
+          "description": "Karls Tourismus GmbH is responsible for leisure and hotel services."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2024-03-23",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "2c413b6d-3ed5-4215-a504-610508ccb043"
+  ],
+  "primaryImageId": "2c413b6d-3ed5-4215-a504-610508ccb043",
+  "sources": [
+    {
+      "name": "Karls — Döbeln village",
+      "url": "https://karls.de/doebeln/",
+      "description": "Official destination and current offering."
+    },
+    {
+      "name": "Karls — opening press release",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/da64cfa6-00a9-11ef-b6a3-000000000000/pm_dobeln_.pdf",
+      "description": "Opening on 23 March 2024."
+    },
+    {
+      "name": "Karls — address",
+      "url": "https://scheunentor.karls.de/standort/erlebnis-dorf-doebeln",
+      "description": "Address and current experience directory."
+    },
+    {
+      "name": "OpenStreetMap contributors — park",
+      "url": "https://www.openstreetmap.org/way/1067630169",
+      "description": "Bounded park matched by Q125125313; bounding-box midpoint, ODbL."
+    },
+    {
+      "name": "Wikidata — park",
+      "url": "https://www.wikidata.org/wiki/Q125125313",
+      "description": "Administrative municipality Döbeln."
+    },
+    {
+      "name": "OpenStreetMap contributors — Döbeln",
+      "url": "https://www.openstreetmap.org/relation/415413",
+      "description": "Current administrative hierarchy, ODbL."
+    }
+  ]
 }
