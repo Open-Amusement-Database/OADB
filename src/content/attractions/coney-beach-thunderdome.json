@@ -2,15 +2,57 @@
   "id": "coney-beach-thunderdome",
   "slug": "coney-beach-thunderdome",
   "draft": false,
-  "parkId": "q5159577",
-  "name": "Thunderdome",
+  "parkId": "q5061653",
+  "name": "Thunderdome Waltzer",
   "sources": [
     {
       "name": "Coney Beach Pleasure Park — historical inventory",
       "url": "https://en.wikipedia.org/wiki/Coney_Beach_Pleasure_Park",
       "description": "Coordinates, range of attractions and history of the seaside fairground. Names used at different times are identified separately."
+    },
+    {
+      "name": "Coasterpedia — Thunderdome Waltzer",
+      "url": "https://coasterpedia.net/wiki/Thunderdome_Waltzer_(Blackpool_Central_Pier)",
+      "description": "Identifies 2016–2025 Coney Beach unit as 2026 Central Pier arrival; distinct from the John Armitage Thunderdome at Flambards."
+    },
+    {
+      "name": "Blackpool Pier Company — Central Pier rides",
+      "url": "https://www.blackpoolpiers.co.uk/rides-attractions/",
+      "description": "Current Central Pier directory names Waltzer."
     }
   ],
   "attractionType": "ride",
-  "status": "defunct"
+  "status": "seasonal",
+  "history": [
+    {
+      "date": "2016-11",
+      "title": "Opened at Coney Beach",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5159577"
+        },
+        {
+          "path": "name",
+          "newValue": "Thunderdome"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Moved to Blackpool Central Pier",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5159577",
+          "newValue": "q5061653"
+        },
+        {
+          "path": "name",
+          "oldValue": "Thunderdome",
+          "newValue": "Thunderdome Waltzer"
+        }
+      ]
+    }
+  ]
 }
