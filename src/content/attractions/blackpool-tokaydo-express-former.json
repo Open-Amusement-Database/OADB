@@ -2,8 +2,8 @@
   "id": "blackpool-tokaydo-express-former",
   "slug": "blackpool-tokaydo-express-former",
   "draft": false,
-  "parkId": "q578703",
-  "name": "Tokaydo Express",
+  "parkId": "q4959732",
+  "name": "Figure of Eight",
   "status": "removed",
   "attractionType": "ride",
   "sources": [
@@ -21,17 +21,65 @@
       "name": "Visit Fylde Coast — Blackpool history",
       "url": "https://www.visitfyldecoast.info/wp-content/uploads/2023/08/A-History-of-Blackpool-FINAL.pdf",
       "description": "Reports 1980 opening and sale to Brean after 1997 removal; subsequent installation requires additional evidence."
+    },
+    {
+      "name": "Brean Leisure Park — historical overview",
+      "url": "https://en.wikipedia.org/wiki/Brean_Leisure_Park",
+      "description": "Reports the former Blackpool Tokaydo Express operated as Figure of Eight at Brean from 1998–2001; local history independently confirms the 1997 sale to Brean."
     }
   ],
   "history": [
     {
       "date": "1980",
-      "title": "Opened at Blackpool",
+      "title": "Opened as Tokaydo Express at Blackpool",
       "sources": [
         {
           "name": "Pleasure Beach Resort — education pack",
           "url": "https://www.blackpoolpleasurebeach.com/app/uploads/2024/01/Education-Pack.pdf",
           "description": "Operator historical timeline dates attractions and former rides."
+        },
+        {
+          "name": "RideRater — Blackpool historical timeline",
+          "url": "https://riderater.co.uk/8783/blackpool-pleasure-beach-a-complete-timeline/",
+          "description": "Historical timeline of rides and park developments."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q578703"
+        },
+        {
+          "path": "name",
+          "newValue": "Tokaydo Express"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Operated at Brean as Figure of Eight",
+      "sources": [
+        {
+          "name": "Brean Leisure Park — historical overview",
+          "url": "https://en.wikipedia.org/wiki/Brean_Leisure_Park",
+          "description": "Reports the former Blackpool Tokaydo Express operated as Figure of Eight at Brean from 1998–2001; local history independently confirms the 1997 sale to Brean."
+        },
+        {
+          "name": "Visit Fylde Coast — Blackpool history",
+          "url": "https://www.visitfyldecoast.info/wp-content/uploads/2023/08/A-History-of-Blackpool-FINAL.pdf",
+          "description": "Reports 1980 opening and sale to Brean after 1997 removal; subsequent installation requires additional evidence."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q578703",
+          "newValue": "q4959732"
+        },
+        {
+          "path": "name",
+          "oldValue": "Tokaydo Express",
+          "newValue": "Figure of Eight"
         }
       ]
     }
