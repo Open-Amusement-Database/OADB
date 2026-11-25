@@ -26,6 +26,7 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   DE: 4,
   DK: 4,
   EE: 6,
+  ES: 4,
   FI: 4,
   FR: 4,
   GE: 4,
