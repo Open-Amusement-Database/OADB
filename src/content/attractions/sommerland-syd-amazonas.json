@@ -2,15 +2,68 @@
   "id": "sommerland-syd-amazonas",
   "slug": "sommerland-syd-amazonas",
   "draft": false,
-  "name": "Amazonas",
-  "parkId": "q12336411",
+  "name": "Diamond River",
+  "parkId": "q7514811",
   "attractionType": "ride",
-  "status": "defunct",
+  "status": "operating",
   "sources": [
     {
       "name": "Themeparkblogger — 2011 visit to Sommerland Syd",
       "url": "https://themeparkblogger.com/europe/denmark/sommerland-syd/an-afternoon-in-south-denmark/13381/",
       "description": "Firsthand ride descriptions, photographs, temporary coaster sequence and subsequent relocation of Tornado to Bagatelle."
+    },
+    {
+      "name": "Legendia — current attraction directory",
+      "url": "https://www.legendia.pl/atrakcje/atrakcje-legendii",
+      "description": "Names attraction in summer 2026 official directory."
+    },
+    {
+      "name": "Trips n Pics — 2016 new attractions",
+      "url": "https://www.trips-n-pics.com/news---archives-2016.html",
+      "description": "Directly identifies Diamond River as former Amazonas of Sommerland Syd."
+    },
+    {
+      "name": "Coasterpedia — Diamond River",
+      "url": "https://coasterpedia.net/wiki/Diamond_River",
+      "description": "Identifies Danish Amazonas as this relocated ride."
+    },
+    {
+      "name": "Theme Park 101 — 2026 walkthrough",
+      "url": "https://zolotube.com/watch?v=0k7jo2i2qfQ",
+      "description": "Places attraction in this area."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2011",
+      "title": "Operated at Sommerland Syd as Amazonas",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q12336411"
+        },
+        {
+          "path": "name",
+          "newValue": "Amazonas"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Reopened as Diamond River at Legendia",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q12336411",
+          "newValue": "q7514811"
+        },
+        {
+          "path": "name",
+          "oldValue": "Amazonas",
+          "newValue": "Diamond River"
+        }
+      ]
+    }
+  ],
+  "enclosingParkRegionId": "legendia-magical-mountains"
 }
