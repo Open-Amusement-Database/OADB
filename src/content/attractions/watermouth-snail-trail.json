@@ -1,12 +1,12 @@
 {
   "id": "watermouth-snail-trail",
   "slug": "watermouth-snail-trail",
-  "name": "Snail Trail Ride",
-  "parkId": "watermouth-castle-theme-park",
-  "status": "removed",
+  "name": "Journey to Alice’s Wonderland",
+  "parkId": "fairytale-farm-chipping-norton",
+  "status": "operating",
   "attractionType": "ride",
   "draft": false,
-  "description": "The original ride system was donated to Fairytale Farm in 2023 and extensively upgraded for Journey to Alice’s Wonderland in 2026.",
+  "description": "Former Watermouth Snail Trail system was donated in 2023 and extensively modified with new controls, sensors and motors for its 2026 Fairytale Farm installation.",
   "sources": [
     {
       "name": "Coasterpedia — Watermouth Castle",
@@ -17,6 +17,16 @@
       "name": "Fairytale Farm — Journey to Alice’s Wonderland",
       "url": "https://www.fairytalefarm.co.uk/2026/",
       "description": "Former Snail Trail ride system donated in 2023 and substantially rebuilt for Fairytale Farm’s 2026 Alice ride."
+    },
+    {
+      "name": "Fairytale Farm — explore",
+      "url": "https://www.fairytalefarm.co.uk/explore/",
+      "description": "Current seven zones and attractions, including the first ride open in 2026."
+    },
+    {
+      "name": "Fairytale Farm — Fairytale Festival 2026",
+      "url": "https://www.fairytalefarm.co.uk/events/fairytale-festival-2026/",
+      "description": "Current animal trail, play and Journey to Alice’s Wonderland."
     }
   ],
   "history": [
@@ -44,14 +54,27 @@
     },
     {
       "date": "2026",
-      "title": "Rebuilt as Journey to Alice’s Wonderland at Fairytale Farm",
+      "title": "Opened as Journey to Alice’s Wonderland at Fairytale Farm",
       "sources": [
         {
           "name": "Fairytale Farm — Journey to Alice’s Wonderland",
           "url": "https://www.fairytalefarm.co.uk/2026/",
           "description": "Former Snail Trail ride system donated in 2023 and substantially rebuilt for Fairytale Farm’s 2026 Alice ride."
         }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "watermouth-castle-theme-park",
+          "newValue": "fairytale-farm-chipping-norton"
+        },
+        {
+          "path": "name",
+          "oldValue": "Snail Trail Ride",
+          "newValue": "Journey to Alice’s Wonderland"
+        }
       ]
     }
-  ]
+  ],
+  "enclosingParkRegionId": "fairytale-farm-wonderland"
 }
