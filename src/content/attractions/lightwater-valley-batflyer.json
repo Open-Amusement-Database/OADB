@@ -2,15 +2,48 @@
   "id": "lightwater-valley-batflyer",
   "slug": "lightwater-valley-batflyer",
   "draft": false,
-  "parkId": "q1850562",
+  "parkId": "world-in-miniature-goonhavern",
   "name": "Batflyer",
   "sources": [
     {
       "name": "Lightwater Valley — historical inventory",
       "url": "https://en.wikipedia.org/wiki/Lightwater_Valley",
       "description": "Chronology and distinctions among former attractions, including the Viper relocation and separate runs of leased rides."
+    },
+    {
+      "name": "RCDB — Batflyer",
+      "url": "https://rcdb.com/2318.htm",
+      "description": "Confirms Batflyer moved to World in Miniature from Lightwater Valley and notes 2004 aerial presence without proof of operation."
+    },
+    {
+      "name": "Coasterpedia — Batflyer",
+      "url": "https://coasterpedia.net/wiki/Batflyer_%28World_in_Miniature%29",
+      "description": "Reports 1996–2002 Lightwater and 2003 onward Goonhavern placement; final operation date uncertain."
     }
   ],
   "attractionType": "ride",
-  "status": "removed"
+  "status": "removed",
+  "history": [
+    {
+      "date": "1996",
+      "title": "Opened at Lightwater Valley",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1850562"
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "title": "Moved to World in Miniature",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1850562",
+          "newValue": "world-in-miniature-goonhavern"
+        }
+      ]
+    }
+  ]
 }
