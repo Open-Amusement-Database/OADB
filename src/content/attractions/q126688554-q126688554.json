@@ -4,8 +4,8 @@
   "wikidataId": "Q126688554",
   "parkId": "q20971849",
   "name": "Na Fianna Force",
-  "status": "operating",
-  "draft": true,
+  "status": "seasonal",
+  "draft": false,
   "location": {
     "lat": 53.5476814,
     "lng": -6.4561618
@@ -15,6 +15,37 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1385138645",
       "description": "Center of the mapped way for Na Fianna Force. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Vekoma — Tír na nÓg opening",
+      "url": "https://www.vekoma.com/news/europes-longest-intertwining-coasters-officially-opened-at-emerald-park",
+      "description": "Identifies Na Fianna Force and manufacturer."
+    },
+    {
+      "name": "Emerald Park — Tír na nÓg official opening",
+      "url": "https://www.emeraldpark.ie/news/emerald-park-officially-opens-tir-na-nog/",
+      "description": "States reported track length, height, speed and minimum height."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "enclosingParkRegionId": "emerald-tir-na-nog",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "history": [
+    {
+      "date": "2024",
+      "title": "Opened in Tír na nÓg"
+    }
+  ],
+  "trajectory": {
+    "lengthM": 750,
+    "metrics": {
+      "heightM": 32,
+      "maxSpeedKmh": 90
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 120
+  }
 }
