@@ -9,8 +9,55 @@
       "name": "Camelot Theme Park — historical ride and show roster",
       "url": "https://en.wikipedia.org/wiki/Camelot_Theme_Park",
       "description": "Historical inventory of the park, including rides that went on to other British parks and to the continent."
+    },
+    {
+      "name": "The American Adventure — ride history",
+      "url": "https://en.wikipedia.org/wiki/The_American_Adventure_Theme_Park",
+      "description": "History of the rides and their reported subsequent locations. Dates relate to operation at Shipley."
     }
   ],
   "attractionType": "ride",
-  "status": "defunct"
+  "status": "defunct",
+  "history": [
+    {
+      "date": "1991",
+      "title": "Opened in Derbyshire as Canyon Trip",
+      "sources": [
+        {
+          "name": "The American Adventure — ride history",
+          "url": "https://en.wikipedia.org/wiki/The_American_Adventure_Theme_Park",
+          "description": "History of the rides and their reported subsequent locations. Dates relate to operation at Shipley."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2842839"
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "title": "Moved to Camelot as The Rack",
+      "sources": [
+        {
+          "name": "The American Adventure — ride history",
+          "url": "https://en.wikipedia.org/wiki/The_American_Adventure_Theme_Park",
+          "description": "History of the rides and their reported subsequent locations. Dates relate to operation at Shipley."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2934740",
+          "oldValue": "q2842839"
+        },
+        {
+          "path": "name",
+          "newValue": "The Rack",
+          "oldValue": "Canyon Trip"
+        }
+      ]
+    }
+  ]
 }
