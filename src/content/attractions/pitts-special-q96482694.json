@@ -6,7 +6,7 @@
   "name": "Pitts Special",
   "status": "operating",
   "description": "roller coaster at PowerPark, Finland",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 63.2304836,
     "lng": 22.8548517
@@ -16,6 +16,44 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/10749742043",
       "description": "OpenStreetMap node coordinates for Pitts Special. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "PowerPark — Pitts Special",
+      "url": "https://www.powerpark.fi/huvilaitteet/pitts-special/",
+      "description": "Official attraction description and listing."
+    },
+    {
+      "name": "Theme Parks EU — opening",
+      "url": "https://themeparks-eu.com/news/new-roller-coaster-pitts-special-opens-at-powerpark",
+      "description": "2020 opening and custom Infinity coaster by Gerstlauer."
+    },
+    {
+      "name": "Gerstlauer — awards",
+      "url": "https://www.gerstlauer-rides.de/unternehmen/auszeichnungen",
+      "description": "Manufacturer identifies Pitts Special as its Infinity Coaster."
+    },
+    {
+      "name": "PowerPark — height limits",
+      "url": "https://www.powerpark.fi/huvilaitteet/turvarajat/",
+      "description": "Official minimum and maximum heights."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "history": [
+    {
+      "date": "2020",
+      "title": "Opened"
+    }
+  ],
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "infinity-coaster",
+    "customConfiguration": true
+  },
+  "heightRestrictionCm": {
+    "min": 130,
+    "max": 195
+  }
 }
