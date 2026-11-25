@@ -22,6 +22,8 @@ Match claims to the park and operating period they describe.
 
 ## Classify manufacturer and model
 
+When a park credits several companies, check installation-specific sources for each role. Use `manufacturerIds` for documented ride manufacturers and `companiesInvolved` for roles such as supplier, designer or builder. A tender award identifies the contracted supplier. Assign component or manufacturing work when a source identifies who performed it. Preserve broader park credits in the source description.
+
 Classify each attraction as one of:
 
 - **Exact variant**: evidence supports a standardized layout, configuration, generation, size, or named variant.
