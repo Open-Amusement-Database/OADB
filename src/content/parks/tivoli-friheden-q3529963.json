@@ -11,8 +11,8 @@
     "countryCode": "DK"
   },
   "geo": {
-    "lat": 56.1362849,
-    "lng": 10.1979189
+    "lat": 56.13626325,
+    "lng": 10.198367
   },
   "website": "https://friheden.dk/",
   "operation": [
@@ -22,6 +22,11 @@
         {
           "name": "Tivoli Friheden — trading terms",
           "url": "https://shop.friheden.dk/handelsbetingelser"
+        },
+        {
+          "name": "Aarhus Kommune — park permit",
+          "url": "https://aarhus.dk/media/wkplwbtw/22102025-lt-midlertidig-vilkaarsaendring-vedr-saesonlaengden-2025-vvm-pligt.pdf",
+          "description": "Identifies operator as Tivoli Friheden A/S."
         }
       ]
     }
@@ -44,11 +49,6 @@
       "description": "Official current attraction directory; also gives the park's postal address and CVR number."
     },
     {
-      "name": "OpenStreetMap Nominatim — Tivoli Friheden",
-      "url": "https://nominatim.openstreetmap.org/ui/search.html?q=Tivoli+Friheden%2C+Aarhus",
-      "description": "ODbL geographic feature matching Q3529963; supplies the park-centre coordinates and administrative hierarchy."
-    },
-    {
       "name": "Tivoli Friheden — Wikidata item",
       "url": "https://www.wikidata.org/wiki/Q3529963",
       "description": "CC0 record confirming identity, official website and Aarhus location."
@@ -67,6 +67,21 @@
       "name": "Tivoli Friheden — official social accounts",
       "url": "https://friheden.dk/",
       "description": "Official website links the facebook, instagram, tiktok accounts recorded in socials. Checked 2026-11-18."
+    },
+    {
+      "name": "OpenStreetMap contributors — park way",
+      "url": "https://www.openstreetmap.org/way/143397006",
+      "description": "Name and Q3529963 match; coordinate is bounding-box centre of mapped park. ODbL."
+    },
+    {
+      "name": "Aarhus Kommune — 2026 opening",
+      "url": "https://deltag.aarhus.dk/node/2092",
+      "description": "Municipality confirms ride operation during 2026 season."
+    },
+    {
+      "name": "EuroAmusement Professional — 2025 ownership",
+      "url": "https://www.eap-magazin.de/Nachricht/Tivoli-Friheden%3A-Eigentuemerwechsel-nach-25-Jahren-1.html",
+      "description": "Reports 2025 transfer to local investors."
     }
   ],
   "history": [
@@ -92,6 +107,17 @@
           "newValue": "Tivoli Friheden"
         }
       ]
+    },
+    {
+      "date": "2025",
+      "title": "Acquired by new local investors",
+      "sources": [
+        {
+          "name": "EuroAmusement Professional — ownership",
+          "url": "https://www.eap-magazin.de/Nachricht/Tivoli-Friheden%3A-Eigentuemerwechsel-nach-25-Jahren-1.html",
+          "description": "Reports completed 2025 ownership change."
+        }
+      ]
     }
   ],
   "draft": false,
@@ -103,5 +129,25 @@
     "facebook": "https://www.facebook.com/TivoliFriheden",
     "instagram": "https://www.instagram.com/tivolifriheden",
     "tiktok": "https://www.tiktok.com/@tivolifriheden"
-  }
+  },
+  "timezone": "Europe/Copenhagen",
+  "ownership": [
+    {
+      "organizationId": "rutsjebanen-aps",
+      "effectiveFrom": "2025-09-15",
+      "notes": "Owns the operating company Tivoli Friheden A/S.",
+      "sources": [
+        {
+          "name": "CVRDB — Tivoli Friheden A/S",
+          "url": "https://cvrdb.dk/virksomhed/dk/tivoli-friheden-as/12503997",
+          "description": "CVR-derived company record gives Rutsjebanen ApS as registered owner from 15 September 2025."
+        },
+        {
+          "name": "EuroAmusement Professional — 2025 ownership",
+          "url": "https://www.eap-magazin.de/Nachricht/Tivoli-Friheden%3A-Eigentuemerwechsel-nach-25-Jahren-1.html",
+          "description": "Reports transfer to local investors."
+        }
+      ]
+    }
+  ]
 }
