@@ -5,12 +5,80 @@
   "name": "Majaland Praha",
   "status": "operating",
   "address": {
+    "streetAddress": "Ke Kopanině 421",
     "locality": "Tuchoměřice",
+    "postalCode": "252 67",
     "countryCode": "CZ"
   },
-  "administrativeRegionLevel1": {
-    "name": "Central Bohemian Region",
-    "wikidataId": "Q188399"
+  "draft": false,
+  "geo": {
+    "lat": 50.1261358,
+    "lng": 14.28416935
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Central Bohemian Region"
+    }
+  ],
+  "timezone": "Europe/Prague",
+  "sources": [
+    {
+      "name": "OpenStreetMap — venue",
+      "url": "https://www.openstreetmap.org/way/287709733",
+      "description": "Mapped venue, node or area midpoint. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap — region",
+      "url": "https://www.openstreetmap.org/relation/442397",
+      "description": "Central Bohemian Region, admin level 4. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Majaland — attraction directory",
+      "url": "https://pop.cz/majaland/atrakce/vsechny",
+      "description": "Current indoor and outdoor attractions; outdoor area closes seasonally."
+    },
+    {
+      "name": "Prague City Tourism — Majaland",
+      "url": "https://prague.eu/cs/objevujte/majaland-praha/",
+      "description": "Current venue, address and attractions."
+    }
+  ],
+  "website": "https://pop.cz/majaland/",
+  "operation": [
+    {
+      "organizationId": "majaland-praha",
+      "sources": [
+        {
+          "name": "Majaland — visitor rules",
+          "url": "https://pop.cz/files/majaland-navstevni-rad.pdf",
+          "description": "Names Majaland Praha s.r.o. as operator."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2021-12-27",
+      "title": "Majaland Praha opens",
+      "sources": [
+        {
+          "name": "PrahaIN — first visitors",
+          "url": "https://www.prahain.cz/zivot-v-praze/v-praze-otevrel-nejvetsi-kryty-zabavni-park-v-republice-1824.html",
+          "description": "Contemporary report says first visitors entered 27 December 2021."
+        }
+      ]
+    },
+    {
+      "date": "2024-05",
+      "title": "Outdoor Super Wings area opens",
+      "sources": [
+        {
+          "name": "POP Airport — outdoor expansion",
+          "url": "https://www.youtube.com/watch?v=JaB4HJ1rieE",
+          "description": "Operator May 2024 announcement identifies new outdoor attractions."
+        }
+      ]
+    }
+  ]
 }
