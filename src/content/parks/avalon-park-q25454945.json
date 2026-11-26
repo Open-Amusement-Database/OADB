@@ -5,12 +5,69 @@
   "name": "Avalon Park",
   "status": "operating",
   "address": {
-    "locality": "Miskolc",
+    "streetAddress": "Iglói út 15",
+    "locality": "Miskolctapolca",
+    "postalCode": "3519",
     "countryCode": "HU"
   },
-  "administrativeRegionLevel1": {
-    "name": "Miskolc",
-    "wikidataId": "Q102397"
+  "draft": false,
+  "geo": {
+    "lat": 48.06368895,
+    "lng": 20.7319527
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 6,
+      "name": "Borsod-Abaúj-Zemplén"
+    }
+  ],
+  "timezone": "Europe/Budapest",
+  "website": "https://avalonpark.hu/",
+  "operation": [
+    {
+      "organizationId": "avalon-park-kft",
+      "sources": [
+        {
+          "name": "Hell Energy — consolidated report",
+          "url": "https://bet.hu/newkibdata/129449775/HELL_ENERGY_2025_Konszolidalt_Kiegeszito_Melleklet.pdf",
+          "description": "Identifies park operator."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-06-14",
+      "title": "Maya playground opens",
+      "sources": [
+        {
+          "name": "Miskolci Napló — opening advertisement",
+          "url": "https://minap.hu/sites/default/files/miskolci-naplo/2025-09/minap01-12_20150613.pdf",
+          "description": "Announces playground opening 14 June 2015."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Avalon Park — official site",
+      "url": "https://avalonpark.hu/",
+      "description": "Year-round park; karting and play areas."
+    },
+    {
+      "name": "Miskolc municipality — Maya playground",
+      "url": "https://miskolc.hu/elet-a-varosban/turizmus/szerezz-elmenyt/kaland-es-elmeny/maya-jatszopark-es-maya-dzsungel-jatszohaz-avalon-park",
+      "description": "Playground and tubing slide."
+    },
+    {
+      "name": "OpenStreetMap — park",
+      "url": "https://www.openstreetmap.org/way/326618284",
+      "description": "Park footprint bounding-box midpoint; © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap — county",
+      "url": "https://www.openstreetmap.org/relation/22271",
+      "description": "Administrative level 6; © OpenStreetMap contributors, ODbL."
+    }
+  ]
 }
