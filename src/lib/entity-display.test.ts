@@ -21,6 +21,7 @@ describe("getParkSubdivision", () => {
     ["SK", "Slovakia", "Bratislava Region"],
     ["TR", "Türkiye", "Konya"],
     ["UA", "Ukraine", "Kyiv Oblast"],
+    ["US", "United States", "Alabama"],
     ["SE", "Sweden", "Halland County"],
   ])("groups %s parks by their first-level boundary", (countryCode, country, subdivision) => {
     expect(
@@ -125,9 +126,9 @@ describe("getParkSubdivision", () => {
   it("falls back to legacy location fields for countries not yet mapped", () => {
     expect(
       getParkSubdivision({
-        address: { countryCode: "US", region: "California" },
-        administrativeHierarchy: [{ adminLevel: 4, name: "California" }],
+        address: { countryCode: "CA", region: "Ontario" },
+        administrativeHierarchy: [{ adminLevel: 2, name: "Canada" }],
       }),
-    ).toBe("California");
+    ).toBe("Ontario");
   });
 });

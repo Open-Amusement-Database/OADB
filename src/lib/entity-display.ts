@@ -53,6 +53,7 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   SK: 4,
   TR: 4,
   UA: 4,
+  US: 4,
 };
 
 const statusLabels: Record<string, string> = {
