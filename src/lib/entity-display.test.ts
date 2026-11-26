@@ -5,14 +5,20 @@ import { getParkSubdivision } from "./entity-display";
 describe("getParkSubdivision", () => {
   it.each([
     ["AT", "Austria", "Burgenland"],
+    ["BA", "Bosnia and Herzegovina", "Republika Srpska"],
+    ["BG", "Bulgaria", "Sofia City"],
     ["CH", "Switzerland", "Valais"],
     ["CZ", "Czechia", "Prague"],
     ["ES", "Spain", "Catalonia"],
     ["FI", "Finland", "South Ostrobothnia"],
     ["GB", "United Kingdom", "England"],
+    ["HR", "Croatia", "Zadar County"],
     ["IT", "Italy", "Calabria"],
     ["NO", "Norway", "Akershus"],
     ["PL", "Poland", "Lubusz Voivodeship"],
+    ["RU", "Russia", "Saint Petersburg"],
+    ["SK", "Slovakia", "Bratislava Region"],
+    ["UA", "Ukraine", "Kyiv Oblast"],
     ["SE", "Sweden", "Halland County"],
   ])("groups %s parks by their first-level boundary", (countryCode, country, subdivision) => {
     expect(
@@ -28,6 +34,7 @@ describe("getParkSubdivision", () => {
 
   it.each<[string, number, string]>([
     ["EE", 6, "Harju County"],
+    ["HU", 6, "Heves"],
     ["IE", 6, "County Waterford"],
     ["LV", 5, "Riga"],
     ["PT", 4, "Madeira"],

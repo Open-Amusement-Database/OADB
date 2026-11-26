@@ -20,7 +20,9 @@ type ParkLocation = {
 
 const firstLevelAdminLevelByCountry: Record<string, number> = {
   AT: 4,
+  BA: 4,
   BE: 4,
+  BG: 4,
   CH: 4,
   CN: 4,
   CZ: 4,
@@ -32,6 +34,8 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   FR: 4,
   GB: 4,
   GE: 4,
+  HR: 4,
+  HU: 6,
   IE: 6,
   IT: 4,
   LV: 5,
@@ -39,7 +43,10 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   NO: 4,
   PL: 4,
   PT: 6,
+  RU: 4,
   SE: 4,
+  SK: 4,
+  UA: 4,
 };
 
 const statusLabels: Record<string, string> = {
