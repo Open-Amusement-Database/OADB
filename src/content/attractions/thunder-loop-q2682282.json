@@ -2,8 +2,8 @@
   "id": "q2682282",
   "slug": "thunder-loop",
   "wikidataId": "Q2682282",
-  "parkId": "q758228",
-  "name": "Thunder Loop",
+  "parkId": "q56064533",
+  "name": "Looping Star",
   "status": "removed",
   "draft": false,
   "attractionType": "ride",
@@ -27,12 +27,77 @@
       "name": "OpenStreetMap contributors — shared-site coordinate basis",
       "url": "https://www.openstreetmap.org/node/8827008918",
       "description": "Coordinate basis inherited from Gold Rush; used as an approximate former-site pin for Thunder Loop, not as evidence that this former attraction is still operating. Coordinates © OpenStreetMap contributors, licensed under ODbL."
+    },
+    {
+      "name": "Looopings — coaster seen in Kuwait",
+      "url": "https://www.looopings.nl/weblog/24034/Looping-Star-uit-Attractiepark-Slagharen-duikt-op-in-Koeweit.html",
+      "description": "Identifies the Slagharen coaster as the former Parko Paliatso ride, sold to Mellors and at Winter Wonderland Kuwait in 2023."
+    },
+    {
+      "name": "Coasterpedia — Looping Star",
+      "url": "https://coasterpedia.net/wiki/Looping_Star_%28Mellors_Group%29",
+      "description": "Documents 1979–2016 Slagharen, 2018–2023 Parko Paliatso and winter 2023 Kuwait; current touring location not confirmed."
     }
   ],
-  "imageIds": ["b96d4e02-151b-45ad-9d5d-cc0a645d97be"],
-  "primaryImageId": "b96d4e02-151b-45ad-9d5d-cc0a645d97be",
-  "location": {
-    "lat": 52.6243429,
-    "lng": 6.5620203
-  }
+  "history": [
+    {
+      "date": "1979",
+      "title": "Opened as Thunder Loop at Slagharen",
+      "imageIds": [
+        "b96d4e02-151b-45ad-9d5d-cc0a645d97be"
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q758228"
+        },
+        {
+          "path": "name",
+          "newValue": "Thunder Loop"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Thunder Loop transfer",
+          "url": "https://www.looopings.nl/weblog/24034/Looping-Star-uit-Attractiepark-Slagharen-duikt-op-in-Koeweit.html",
+          "description": "At Slagharen 1979–2016; image shows historical Slagharen placement."
+        }
+      ]
+    },
+    {
+      "date": "2018-04-01",
+      "title": "Opened at Parko Paliatso as Looping Star",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q758228",
+          "newValue": "q56064533"
+        },
+        {
+          "path": "name",
+          "oldValue": "Thunder Loop",
+          "newValue": "Looping Star"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Looping Star",
+          "url": "https://coasterpedia.net/wiki/Looping_Star_%28Mellors_Group%29",
+          "description": "Dates reopening in Cyprus 1 April 2018."
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Left Parko Paliatso for Kuwait",
+      "description": "Mellors Group acquired the ride and operated it at Winter Wonderland Kuwait in winter 2023; later touring status is not settled. Parko Paliatso remains the latest represented park.",
+      "sources": [
+        {
+          "name": "Looopings — Looping Star in Kuwait",
+          "url": "https://www.looopings.nl/weblog/24034/Looping-Star-uit-Attractiepark-Slagharen-duikt-op-in-Koeweit.html",
+          "description": "Confirms purchase, departure from Cyprus and Kuwait winter 2023 placement."
+        }
+      ]
+    }
+  ]
 }
