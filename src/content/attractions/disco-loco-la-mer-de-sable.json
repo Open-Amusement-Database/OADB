@@ -17,10 +17,81 @@
       "name": "French Wikipedia — La Mer de sable",
       "url": "https://fr.wikipedia.org/wiki/La_Mer_de_sable",
       "description": "Park attraction inventory documents manufacturer; checked 2026-11-23."
+    },
+    {
+      "name": "Looopings — Twister transfer",
+      "url": "https://www.looopings.nl/weblog/4745/Attractie-uit-failliet-pretpark-Yumble-duikt-op-in-Frankrijk.html",
+      "description": "Reports the 2015 Yumble Twister was acquired by La Mer de Sable."
+    },
+    {
+      "name": "Freizeitpark-Welt — Disco Loco",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/mer_de_sable/attraktionen/disco-loco-r1758",
+      "description": "Identifies Disco Loco as the former Yumble Twister, relocated in 2016."
+    },
+    {
+      "name": "De Ingenieur — Yumble opening report",
+      "url": "https://deingenieur.nl/artikelen/overdekt-attractiepark-yumble-klaar-voor-de-start",
+      "description": "Describes Twister at Yumble."
     }
   ],
   "description": "Black Jack a transformé cette plateforme en machine à vertige.",
   "manufacturerIds": [
     "zamperla"
+  ],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Operated as Twister at Yumble",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q23901528"
+        },
+        {
+          "path": "name",
+          "newValue": "Twister"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Twister transfer",
+          "url": "https://www.looopings.nl/weblog/4745/Attractie-uit-failliet-pretpark-Yumble-duikt-op-in-Frankrijk.html",
+          "description": "Reports the 2015 Yumble Twister was acquired by La Mer de Sable."
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Opened at La Mer de Sable",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q23901528",
+          "newValue": "q3210673"
+        },
+        {
+          "path": "name",
+          "oldValue": "Twister",
+          "newValue": "Disco Loco"
+        },
+        {
+          "path": "slug",
+          "oldValue": "twister",
+          "newValue": "disco-loco-la-mer-de-sable"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Twister transfer",
+          "url": "https://www.looopings.nl/weblog/4745/Attractie-uit-failliet-pretpark-Yumble-duikt-op-in-Frankrijk.html",
+          "description": "Reports the 2015 Yumble Twister was acquired by La Mer de Sable."
+        },
+        {
+          "name": "Freizeitpark-Welt — Disco Loco",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/mer_de_sable/attraktionen/disco-loco-r1758",
+          "description": "Identifies Disco Loco as the former Yumble Twister, relocated in 2016."
+        }
+      ]
+    }
   ]
 }
