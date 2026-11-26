@@ -13,11 +13,13 @@ describe("getParkSubdivision", () => {
     ["FI", "Finland", "South Ostrobothnia"],
     ["GB", "United Kingdom", "England"],
     ["HR", "Croatia", "Zadar County"],
+    ["IQ", "Iraq", "Erbil Governorate"],
     ["IT", "Italy", "Calabria"],
     ["NO", "Norway", "Akershus"],
     ["PL", "Poland", "Lubusz Voivodeship"],
     ["RU", "Russia", "Saint Petersburg"],
     ["SK", "Slovakia", "Bratislava Region"],
+    ["TR", "Türkiye", "Konya"],
     ["UA", "Ukraine", "Kyiv Oblast"],
     ["SE", "Sweden", "Halland County"],
   ])("groups %s parks by their first-level boundary", (countryCode, country, subdivision) => {
@@ -33,7 +35,11 @@ describe("getParkSubdivision", () => {
   });
 
   it.each<[string, number, string]>([
+    ["AD", 7, "Sant Julià de Lòria"],
+    ["AM", 4, "Yerevan"],
+    ["CY", 5, "Famagusta District"],
     ["EE", 6, "Harju County"],
+    ["LU", 6, "Canton Esch-sur-Alzette"],
     ["HU", 6, "Heves"],
     ["IE", 6, "County Waterford"],
     ["LV", 5, "Riga"],
