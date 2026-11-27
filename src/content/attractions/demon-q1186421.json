@@ -1,21 +1,98 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q1186421",
   "slug": "demon",
   "wikidataId": "Q1186421",
   "parkId": "q987756",
   "name": "Demon",
   "status": "operating",
-  "description": "roller coaster in California's Great America",
+  "description": "Steel looping coaster with two vertical loops and double corkscrews. Opened as Turn of the Century in 1976 and became Demon in 1980.",
   "location": {
-    "lat": 37.3939976,
-    "lng": -121.9740556
+    "lat": 37.3939363,
+    "lng": -121.9737385
   },
   "sources": [
     {
-      "name": "OpenStreetMap contributors",
+      "name": "Six Flags — Demon",
+      "url": "https://www.sixflags.com/cagreatamerica/attractions/demon",
+      "description": "Supports current description, status and any posted height or technical specifications. Official attraction detail checked November 27, 2026."
+    },
+    {
+      "name": "Six Flags — Rides & Attractions",
+      "url": "https://www.sixflags.com/cagreatamerica/attractions?type=rides",
+      "description": "Live operator directory and its linked current attraction pages, checked November 27, 2026."
+    },
+    {
+      "name": "National Roller Coaster Museum and Archives — Turn of the Century",
+      "url": "https://www.youtube.com/watch?v=U-jmV1kjH-4",
+      "description": "Museum identifies Arrow Development as manufacturer and documents the 1976 opening and 1980 conversion into Demon."
+    },
+    {
+      "name": "OpenStreetMap contributors — Demon",
       "url": "https://www.openstreetmap.org/way/723571469",
-      "description": "Center of the mapped way for Demon. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+      "description": "ODbL map data. Position is derived from the named attraction on the current OSM map."
+    },
+    {
+      "name": "California’s Great America — 2025 park map and guide",
+      "url": "https://media.qrtiger.com/files/2025/07/ga-25-0016-park-map-and-guide-digital_update.pdf",
+      "description": "Operator-issued map GA-25-0016 locates themed lands, venues, arcades, shops, dining and waterpark facilities. The date refers to the map edition, not a universal opening guarantee for 2027."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "1976-03-20",
+      "title": "Turn of the Century opened",
+      "description": "Steel looping coaster with two vertical loops and double corkscrews. Opened as Turn of the Century in 1976 and became Demon in 1980.",
+      "sources": [
+        {
+          "name": "GREATAMERICAparks.com — March 20, 1976 Santa Clara opening",
+          "url": "https://www.greatamericaparks.com/marriotts-great-america-santa-clara-opened-forty-five-years-ago-today/",
+          "description": "Historical archive with opening-day photographs places Marriott’s original Santa Clara opening on March 20, 1976."
+        }
+      ]
+    },
+    {
+      "date": "1980",
+      "title": "Turn of the Century became Demon",
+      "description": "Two vertical loops and a cave were added to the original layout.",
+      "sources": [
+        {
+          "name": "National Roller Coaster Museum and Archives — Turn of the Century",
+          "url": "https://www.youtube.com/watch?v=U-jmV1kjH-4",
+          "description": "Museum identifies Arrow Development as manufacturer and documents the 1976 opening and 1980 conversion into Demon."
+        },
+        {
+          "name": "Six Flags — Demon",
+          "url": "https://www.sixflags.com/cagreatamerica/attractions/demon",
+          "description": "Supports current description, status and any posted height or technical specifications. Official attraction detail checked November 27, 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Turn of the Century",
+          "newValue": "Demon"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "trajectory": {
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "inversionsCount": 4
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "enclosingParkRegionId": "californias-great-america-norcal-county-fair"
 }
