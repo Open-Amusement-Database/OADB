@@ -1,0 +1,87 @@
+{
+  "id": "fun-spot-orlando-liberty-swing",
+  "slug": "liberty-swing",
+  "name": "Liberty Swing",
+  "draft": false,
+  "parkId": "q23994724",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A 90-foot tower swing where riders choose seated or prone arrangements. The operator lists the ride as temporarily closed.",
+  "sources": [
+    {
+      "name": "Fun Spot America — live combined attractions directory and Orlando availability",
+      "url": "https://fun-spot.com/"
+    },
+    {
+      "name": "Fun Spot America — Liberty Swing temporary closure and 90-foot height",
+      "url": "https://fun-spot.com/liberty-swing/"
+    },
+    {
+      "name": "Coasterpedia — Liberty Swing history, A.R.M. Air Hawk model and earlier names",
+      "url": "https://coasterpedia.net/wiki/Liberty_Swing"
+    }
+  ],
+  "trajectory": {
+    "metrics": {
+      "heightM": 27.43
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "rideModel": {
+    "rideModelId": "arm-air-hawk"
+  },
+  "manufacturerIds": [
+    "arm-rides"
+  ],
+  "history": [
+    {
+      "date": "2021-05",
+      "title": "Opens as Sky Hawk",
+      "sources": [
+        {
+          "name": "Coasterpedia — Liberty Swing history, A.R.M. Air Hawk model and earlier names",
+          "url": "https://coasterpedia.net/wiki/Liberty_Swing"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Sky Hawk"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Liberty Swing temporarily closed on the live roster",
+      "sources": [
+        {
+          "name": "Fun Spot America — Liberty Swing temporary closure and 90-foot height",
+          "url": "https://fun-spot.com/liberty-swing/"
+        },
+        {
+          "name": "Fun Spot America — live combined attractions directory and Orlando availability",
+          "url": "https://fun-spot.com/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Liberty Swing",
+          "oldValue": "Sky Hawk"
+        },
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
