@@ -1,21 +1,106 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q85750107",
   "slug": "calico-river-rapids",
   "wikidataId": "Q85750107",
   "parkId": "q1207585",
   "name": "Calico River Rapids",
   "status": "operating",
-  "description": "River rapids ride",
+  "description": "Six-seat circular boats travel a whitewater channel. Originally Bigfoot Rapids, the same installation was rethemed in 2019.",
   "location": {
-    "lat": 33.8422555,
-    "lng": -118.0016181
+    "lat": 33.8425201,
+    "lng": -118.0013995
   },
   "sources": [
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/542394301",
       "description": "Center of the mapped way for Calico River Rapids. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Knott’s official attraction — Calico River Rapids",
+      "url": "https://www.sixflags.com/knotts/attractions/calico-river-rapids",
+      "description": "Current attraction identity and visitor rules checked November 27, 2026."
+    },
+    {
+      "name": "Knott’s — Current attraction directory",
+      "url": "https://www.sixflags.com/knotts/attractions",
+      "description": "Current located and named park experiences, checked November 27, 2026."
+    },
+    {
+      "name": "Knott’s — May 2026 park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/05/kb-26-0069-knott%27s-park-map-may.pdf",
+      "description": "Operator-issued guide KB-26-0069 identifies the four themed lands, placement, rides, venue and business roster. The August reopening supersedes its MonteZOOMa construction label."
+    },
+    {
+      "name": "Knott’s — Scheduled ride closures",
+      "url": "https://www.sixflags.com/knotts/scheduled-ride-closures",
+      "description": "Operator maintenance and temporary closure notices, checked November 27, 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Calico River Rapids",
+      "url": "https://www.openstreetmap.org/way/139070973",
+      "description": "ODbL. Matching feature or named installation used for representative location."
+    },
+    {
+      "name": "The Norwalk Patriot — Knott’s announcement of Calico River Rapids",
+      "url": "https://static1.squarespace.com/static/57df855ff7e0ab74193e26a8/t/5bf5d6fe88251b484bfd16ab/1542838025179/2018-11-23.pdf",
+      "description": "Quotes operator and identifies Garner Holt’s animatronics for refurbishment of the former Bigfoot Rapids."
+    },
+    {
+      "name": "Crescenta Valley Weekly — rapids reopening",
+      "url": "https://www.crescentavalleyweekly.com/leisure/05/23/2019/knotts-berry-farm-now-welcoming-expeditions-calico-river/",
+      "description": "Contemporary park field coverage identifies Intamin as original ride developer and verifies public operation under the 2019 name."
     }
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "1988",
+      "title": "Bigfoot Rapids opened",
+      "description": "The park added the raft ride in the wilderness area.",
+      "sources": [
+        {
+          "name": "Amusement Today — Knott’s centennial history",
+          "url": "https://amusementtoday.com/issues/2021/202107/assets/downloads/AT-JULY-2021i.pdf",
+          "description": "Opening timeline and direct reporting provide historic installations and operating dates. The 160-acre historical attribution has a broader scope than the present gated theme park."
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Rapids rethemed and reopened",
+      "description": "The original raft course received new effects, animatronics and a new name.",
+      "sources": [
+        {
+          "name": "Knott’s official attraction — Calico River Rapids",
+          "url": "https://www.sixflags.com/knotts/attractions/calico-river-rapids",
+          "description": "Current attraction identity and visitor rules checked November 27, 2026."
+        },
+        {
+          "name": "Amusement Today — Knott’s centennial history",
+          "url": "https://amusementtoday.com/issues/2021/202107/assets/downloads/AT-JULY-2021i.pdf",
+          "description": "Opening timeline and direct reporting provide historic installations and operating dates. The 160-acre historical attribution has a broader scope than the present gated theme park."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Bigfoot Rapids",
+          "newValue": "Calico River Rapids"
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "seatsPerVehicle": 6
+  },
+  "heightRestrictionCm": {
+    "min": 117
+  },
+  "enclosingParkRegionId": "knotts-ghost-town",
+  "manufacturerIds": [
+    "intamin"
   ]
 }

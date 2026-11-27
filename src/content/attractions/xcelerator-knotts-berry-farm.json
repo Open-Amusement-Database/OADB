@@ -4,11 +4,11 @@
   "draft": false,
   "wikidataId": "Q1477122",
   "parkId": "q1207585",
-  "name": "Xcelerator",
+  "name": "Xcelerator The Ride",
   "status": "operating",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Xcelerator is a steel roller coaster in the Boardwalk area of Knott’s Berry Farm. Intamin’s first Accelerator Coaster opened on June 22, 2002. A hydraulic launch accelerates its 1950s hot-rod-themed trains from rest to 82 mph in 2.3 seconds before a 205-foot top hat, vertical descent and overbanked turns. It reopened in November 2023 after an extended closure beginning in March 2022.",
+  "description": "Intamin launched steel coaster with a 205-foot top hat and a 90-degree descent.",
   "wikipedia": "https://en.wikipedia.org/wiki/Xcelerator",
   "manufacturerIds": [
     "intamin"
@@ -42,9 +42,9 @@
   },
   "sources": [
     {
-      "name": "Knott’s Berry Farm — Xcelerator",
+      "name": "Knott’s official attraction — Xcelerator The Ride",
       "url": "https://www.sixflags.com/knotts/attractions/xcelerator-the-ride-",
-      "description": "Checked November 15, 2026: official listing, Boardwalk location, hot-rod theme, 82 mph in 2.3 seconds, 205-foot height, 90-degree descent, 2,202-foot track and 52-inch minimum height. SI values are rounded conversions."
+      "description": "Current attraction identity and visitor rules checked November 27, 2026."
     },
     {
       "name": "Knott’s Berry Farm announcement, reproduced by Ultimate Rollercoaster",
@@ -95,6 +95,26 @@
       "name": "Wikipedia — Xcelerator (German)",
       "url": "https://de.wikipedia.org/wiki/Xcelerator",
       "description": "Supports steel track, zero inversions, Accelerator family and train configuration. French, Spanish and Dutch translations checked; Dutch SBNO claim is superseded by later documented reopenings."
+    },
+    {
+      "name": "Knott’s — Current attraction directory",
+      "url": "https://www.sixflags.com/knotts/attractions",
+      "description": "Current located and named park experiences, checked November 27, 2026."
+    },
+    {
+      "name": "Knott’s — May 2026 park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/05/kb-26-0069-knott%27s-park-map-may.pdf",
+      "description": "Operator-issued guide KB-26-0069 identifies the four themed lands, placement, rides, venue and business roster. The August reopening supersedes its MonteZOOMa construction label."
+    },
+    {
+      "name": "Knott’s — Scheduled ride closures",
+      "url": "https://www.sixflags.com/knotts/scheduled-ride-closures",
+      "description": "Operator maintenance and temporary closure notices, checked November 27, 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Xcelerator The Ride",
+      "url": "https://www.openstreetmap.org/way/111252264",
+      "description": "ODbL. Matching feature or named installation used for representative location."
     }
   ],
   "history": [
@@ -180,17 +200,6 @@
       ]
     },
     {
-      "date": "2026-07",
-      "description": "Summer closure reported by Screamscape.",
-      "title": "Temporarily closed",
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "sbno"
-        }
-      ]
-    },
-    {
       "date": "2026",
       "description": "Reported reopened by September 7; exact reopening day unspecified.",
       "title": "Status changed",
@@ -200,9 +209,25 @@
           "newValue": "operating"
         }
       ]
+    },
+    {
+      "date": "2026-07",
+      "description": "Summer closure reported by Screamscape.",
+      "title": "Temporarily closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
     }
   ],
   "rideModel": {
     "rideModelId": "intamin-accelerator-coaster"
-  }
+  },
+  "location": {
+    "lat": 33.8459294,
+    "lng": -118.000871
+  },
+  "enclosingParkRegionId": "knotts-boardwalk"
 }
