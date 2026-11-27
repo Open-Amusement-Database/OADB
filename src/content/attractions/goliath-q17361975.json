@@ -1,10 +1,174 @@
 {
-  "draft": true,
   "id": "q17361975",
   "slug": "goliath",
-  "wikidataId": "Q17361975",
-  "parkId": "q846548",
+  "draft": false,
   "name": "Goliath",
-  "status": "operating",
-  "description": "steel shuttle roller coaster at Six Flags New England, Agawam, Massachusetts, United States"
+  "parkId": "q846548",
+  "status": "removed",
+  "environment": "outdoor",
+  "attractionType": "ride",
+  "description": "Vekoma Giant Inverted Boomerang, moved from Valencia to Agawam and dismantled in New England after the 2019 operating season.",
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — Déjà Vu",
+      "url": "https://rcdb.com/748.htm",
+      "description": "Independently documents this installation’s manufacturer, configuration and chronological history."
+    },
+    {
+      "name": "Amusement Today — Six Flags New England relocated Goliath announcement",
+      "url": "https://www.amusementtoday.com/backissues/at_february_2012_web.pdf",
+      "description": "Explicitly identifies the same 2001–2011 Magic Mountain Vekoma shuttle as the 2012 receiving park ride."
+    },
+    {
+      "name": "Theme Parks and Entertainment — site account of Goliath removal",
+      "url": "https://www.themeparksandentertainment.com/2022/04/goliath-has-been-removed-from-six-flags.html",
+      "description": "Distinguishes last operation in 2019 and site removal by April 2022."
+    }
+  ],
+  "history": [
+    {
+      "date": "2001-08-25",
+      "title": "First verified installation",
+      "description": "Déjà Vu operated at this site as the same physical unit.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Déjà Vu",
+          "url": "https://rcdb.com/748.htm",
+          "description": "Independently documents this installation’s manufacturer, configuration and chronological history."
+        },
+        {
+          "name": "Amusement Today — Six Flags New England relocated Goliath announcement",
+          "url": "https://www.amusementtoday.com/backissues/at_february_2012_web.pdf",
+          "description": "Explicitly identifies the same 2001–2011 Magic Mountain Vekoma shuttle as the 2012 receiving park ride."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1515080"
+        },
+        {
+          "path": "name",
+          "newValue": "Déjà Vu"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "vekoma-giant-inverted-boomerang"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2011-10-16",
+      "title": "Valencia operation ended",
+      "description": "The shuttle was removed for the New England installation.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Déjà Vu",
+          "url": "https://rcdb.com/748.htm",
+          "description": "Independently documents this installation’s manufacturer, configuration and chronological history."
+        },
+        {
+          "name": "Amusement Today — Six Flags New England relocated Goliath announcement",
+          "url": "https://www.amusementtoday.com/backissues/at_february_2012_web.pdf",
+          "description": "Explicitly identifies the same 2001–2011 Magic Mountain Vekoma shuttle as the 2012 receiving park ride."
+        }
+      ]
+    },
+    {
+      "date": "2012-05-25",
+      "title": "Installation opened",
+      "description": "Goliath operated at this site as the same physical unit.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Déjà Vu",
+          "url": "https://rcdb.com/748.htm",
+          "description": "Independently documents this installation’s manufacturer, configuration and chronological history."
+        },
+        {
+          "name": "Amusement Today — Six Flags New England relocated Goliath announcement",
+          "url": "https://www.amusementtoday.com/backissues/at_february_2012_web.pdf",
+          "description": "Explicitly identifies the same 2001–2011 Magic Mountain Vekoma shuttle as the 2012 receiving park ride."
+        },
+        {
+          "name": "Theme Parks and Entertainment — site account of Goliath removal",
+          "url": "https://www.themeparksandentertainment.com/2022/04/goliath-has-been-removed-from-six-flags.html",
+          "description": "Distinguishes last operation in 2019 and site removal by April 2022."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q846548",
+          "oldValue": "q1515080"
+        },
+        {
+          "path": "name",
+          "newValue": "Goliath",
+          "oldValue": "Déjà Vu"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Last public operation in Agawam",
+      "description": "No public service in the 2020 or 2021 seasons.",
+      "sources": [
+        {
+          "name": "Theme Parks and Entertainment — site account of Goliath removal",
+          "url": "https://www.themeparksandentertainment.com/2022/04/goliath-has-been-removed-from-six-flags.html",
+          "description": "Distinguishes last operation in 2019 and site removal by April 2022."
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Coaster dismantled",
+      "description": "The coaster was gone by April 2022.",
+      "sources": [
+        {
+          "name": "Theme Parks and Entertainment — site account of Goliath removal",
+          "url": "https://www.themeparksandentertainment.com/2022/04/goliath-has-been-removed-from-six-flags.html",
+          "description": "Distinguishes last operation in 2019 and site removal by April 2022."
+        }
+      ]
+    }
+  ],
+  "wikidataId": "Q17361975",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "cableLift"
+    ],
+    "lengthM": 366.98,
+    "metrics": {
+      "heightM": 58.4,
+      "maxSpeedKmh": 105.57,
+      "inversionsCount": 3
+    }
+  },
+  "rideModel": {
+    "rideModelId": "vekoma-giant-inverted-boomerang"
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ]
 }

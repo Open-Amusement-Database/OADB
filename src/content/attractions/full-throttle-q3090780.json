@@ -1,21 +1,91 @@
 {
-  "draft": true,
   "id": "q3090780",
   "slug": "full-throttle",
-  "wikidataId": "Q3090780",
-  "parkId": "q1515080",
+  "draft": false,
   "name": "Full Throttle",
+  "parkId": "q1515080",
   "status": "operating",
-  "description": "roller coaster",
-  "location": {
-    "lat": 34.4241709,
-    "lng": -118.596814
-  },
+  "environment": "outdoor",
+  "attractionType": "ride",
+  "description": "Premier Rides launched coaster with a vertical loop, multiple launches and an exterior top-hat crossing above the loop.",
   "sources": [
+    {
+      "name": "Roller Coaster DataBase — Full Throttle",
+      "url": "https://rcdb.com/10948.htm",
+      "description": "Independently documents this installation’s manufacturer, configuration and chronological history."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/2921562164",
       "description": "OpenStreetMap node coordinates for Full Throttle. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Six Flags — October 6, 2026 Magic Mountain visitor map",
+      "url": "https://media.qrtiger.com/files/2026/10/sfmm-26-0075-park-map-web-update-(10-6-26).pdf",
+      "description": "Operator map / issue SFMM-26-0075. Visually checked October 2026 artwork, 38 numbered attractions, theater, dining, retail and games keys. May omit temporarily offline rides."
+    },
+    {
+      "name": "Six Flags — Full Throttle",
+      "url": "https://www.sixflags.com/magicmountain/attractions/full-throttle",
+      "description": "Operator’s individual attraction description and applicable visitor information."
+    },
+    {
+      "name": "Roller Coaster DataBase — Magic Mountain installations",
+      "url": "https://rcdb.com/4532.htm",
+      "description": "Independently cross-checks installation identity, manufacturer and opening year for individual roller coasters. Generic historical roster has older versions."
+    },
+    {
+      "name": "CoasterGallery — independent site photographs",
+      "url": "https://coastergallery.com/2005T/SFMM.html",
+      "description": "Site photographs and captions corroborate the structure and location of current and former roller coasters."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2013-06-22",
+      "title": "Attraction opened",
+      "description": "Premier Rides launched coaster with a vertical loop, multiple launches and an exterior top-hat crossing above the loop.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Magic Mountain installations",
+          "url": "https://rcdb.com/4532.htm",
+          "description": "Independently cross-checks installation identity, manufacturer and opening year for individual roller coasters. Generic historical roster has older versions."
+        },
+        {
+          "name": "Six Flags — Full Throttle",
+          "url": "https://www.sixflags.com/magicmountain/attractions/full-throttle",
+          "description": "Operator’s individual attraction description and applicable visitor information."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "lsmLaunch"
+    ],
+    "lengthM": 670.56,
+    "metrics": {
+      "heightM": 48.77,
+      "maxSpeedKmh": 112.65,
+      "inversionsCount": 2
+    }
+  },
+  "wikidataId": "Q3090780",
+  "location": {
+    "lat": 34.4241709,
+    "lng": -118.596814
+  },
+  "rideModel": {
+    "rideModelId": "premier-custom-launch-coaster"
+  },
+  "manufacturerIds": [
+    "premier-rides"
+  ],
+  "heightRestrictionCm": {
+    "min": 137
+  }
 }

@@ -1,21 +1,91 @@
 {
-  "draft": true,
   "id": "q56448915",
   "slug": "west-coast-racers",
-  "wikidataId": "Q56448915",
-  "parkId": "q1515080",
+  "draft": false,
   "name": "West Coast Racers",
+  "parkId": "q1515080",
   "status": "operating",
-  "description": "dueling steel roller coaster at Six Flags Magic Mountain in Valencia, California",
-  "location": {
-    "lat": 34.4222559,
-    "lng": -118.5996851
-  },
+  "environment": "outdoor",
+  "attractionType": "ride",
+  "description": "Premier Rides steel launched coaster configured for a synchronised racing experience using one continuous circuit.",
   "sources": [
+    {
+      "name": "Roller Coaster DataBase — West Coast Racers",
+      "url": "https://rcdb.com/16588.htm",
+      "description": "Independently documents this installation’s manufacturer, configuration and chronological history."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/9236918758",
       "description": "OpenStreetMap node coordinates for West Coast Racers. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Six Flags — October 6, 2026 Magic Mountain visitor map",
+      "url": "https://media.qrtiger.com/files/2026/10/sfmm-26-0075-park-map-web-update-(10-6-26).pdf",
+      "description": "Operator map / issue SFMM-26-0075. Visually checked October 2026 artwork, 38 numbered attractions, theater, dining, retail and games keys. May omit temporarily offline rides."
+    },
+    {
+      "name": "Six Flags — West Coast Racers",
+      "url": "https://www.sixflags.com/magicmountain/attractions/west-coast-racers",
+      "description": "Operator’s individual attraction description and applicable visitor information."
+    },
+    {
+      "name": "Roller Coaster DataBase — Magic Mountain installations",
+      "url": "https://rcdb.com/4532.htm",
+      "description": "Independently cross-checks installation identity, manufacturer and opening year for individual roller coasters. Generic historical roster has older versions."
+    },
+    {
+      "name": "CoasterGallery — independent site photographs",
+      "url": "https://coastergallery.com/2005T/SFMM.html",
+      "description": "Site photographs and captions corroborate the structure and location of current and former roller coasters."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2020-01-09",
+      "title": "Attraction opened",
+      "description": "Premier Rides steel launched coaster configured for a synchronised racing experience using one continuous circuit.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Magic Mountain installations",
+          "url": "https://rcdb.com/4532.htm",
+          "description": "Independently cross-checks installation identity, manufacturer and opening year for individual roller coasters. Generic historical roster has older versions."
+        },
+        {
+          "name": "Six Flags — West Coast Racers",
+          "url": "https://www.sixflags.com/magicmountain/attractions/west-coast-racers",
+          "description": "Operator’s individual attraction description and applicable visitor information."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "lsmLaunch"
+    ],
+    "lengthM": 1219.2,
+    "metrics": {
+      "maxSpeedKmh": 88.51,
+      "inversionsCount": 4
+    }
+  },
+  "wikidataId": "Q56448915",
+  "location": {
+    "lat": 34.4222559,
+    "lng": -118.5996851
+  },
+  "rideModel": {
+    "rideModelId": "premier-custom-launch-coaster"
+  },
+  "manufacturerIds": [
+    "premier-rides"
+  ],
+  "enclosingParkRegionId": "sfmm-the-underground",
+  "heightRestrictionCm": {
+    "min": 137
+  }
 }
