@@ -1,0 +1,70 @@
+{
+  "id": "seaworld-san-diego-tidal-twister",
+  "slug": "seaworld-san-diego-tidal-twister",
+  "name": "Tidal Twister",
+  "draft": false,
+  "parkId": "q1946237",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "Compact dueling coaster with a horizontal figure-eight layout.",
+  "sources": [
+    {
+      "name": "Skyline Attractions — installation performance dashboard",
+      "url": "https://skylineattractions.com/performance-dashboard/",
+      "description": "The original equipment manufacturer records 2019 installation and 2023 retirement at SeaWorld San Diego."
+    },
+    {
+      "name": "American Coaster Enthusiasts — Tidal Twister removal",
+      "url": "https://www.aceonline.org/news/652654/No-More-Tidal-Twister-at-SeaWorld-San-Diego.htm",
+      "description": "Documents removal of the Skywarp Horizon ride."
+    }
+  ],
+  "manufacturerIds": [
+    "skyline-attractions"
+  ],
+  "rideModel": {
+    "rideModelId": "skyline-skywarp-horizon"
+  },
+  "history": [
+    {
+      "date": "2019",
+      "title": "Opened to visitors",
+      "sources": [
+        {
+          "name": "Skyline Attractions — installation performance dashboard",
+          "url": "https://skylineattractions.com/performance-dashboard/",
+          "description": "The original equipment manufacturer records 2019 installation and 2023 retirement at SeaWorld San Diego."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Ride removed",
+      "sources": [
+        {
+          "name": "American Coaster Enthusiasts — Tidal Twister removal",
+          "url": "https://www.aceonline.org/news/652654/No-More-Tidal-Twister-at-SeaWorld-San-Diego.htm",
+          "description": "Documents removal of the Skywarp Horizon ride."
+        },
+        {
+          "name": "Skyline Attractions — installation performance dashboard",
+          "url": "https://skylineattractions.com/performance-dashboard/",
+          "description": "The original equipment manufacturer records 2019 installation and 2023 retirement at SeaWorld San Diego."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
