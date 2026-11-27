@@ -1,0 +1,327 @@
+{
+  "id": "magic-springs-big-bad-john",
+  "slug": "big-bad-john",
+  "name": "Big Bad John",
+  "draft": false,
+  "parkId": "q2372906",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "An Arrow mine train with three lift hills and a tunnel. It ran at Six Flags St. Louis and Dollywood before opening at Magic Springs.",
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-mine-train"
+  },
+  "heightRestrictionCm": {
+    "min": 107
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 715.98,
+    "trackMaterial": "steel",
+    "supportMaterial": "wood",
+    "metrics": {
+      "heightM": 9.75,
+      "dropM": 12.5,
+      "maxSpeedKmh": 59.55,
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "seatsPerVehicle": 30
+  },
+  "location": {
+    "lat": 34.519119,
+    "lng": -93.015254
+  },
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — Big Bad John",
+      "url": "https://rcdb.com/1452.htm",
+      "description": "Arrow mine train transfer from the second Six Flags St. Louis/Dollywood installation. The Magic Springs measurements are 2,349 ft, 32 ft high, 41 ft drop and 37 mph."
+    },
+    {
+      "name": "Roller Coaster DataBase — River King Mine Train",
+      "url": "https://rcdb.com/587.htm",
+      "description": "Correct of the two River King units. Opened June 1971, operated as River King Run-Away Mine Train from 1972 to 1983, last operated in 1987 and was standing idle in 1988."
+    },
+    {
+      "name": "Roller Coaster DataBase — Thunder Express",
+      "url": "https://rcdb.com/588.htm",
+      "description": "Dollywood installation, 1989–1998."
+    },
+    {
+      "name": "Magic Springs — Thrill rides",
+      "url": "https://magicsprings.com/rides-thrill/",
+      "description": "Official visitor description quotes 3,500 feet of track, 50 feet tall and 30 mph. RCDB differentiates the three installations and reports separate height/drop values, so its Magic Springs measurements are used for the trajectory."
+    },
+    {
+      "name": "Magic Springs — April 2026 illustrated map and ride legend",
+      "url": "https://magicsprings.com/wp-content/uploads/2026/04/Screenshot-2026-04-30-at-1.02.25-PM-scaled.png",
+      "description": "Current mapped locations, names and posted minimum or accompanied rider heights."
+    },
+    {
+      "name": "OpenStreetMap contributors — Big Bad John",
+      "url": "https://www.openstreetmap.org/way/800477855",
+      "description": "ODbL data. Coordinates are centered on the mapped attraction."
+    }
+  ],
+  "history": [
+    {
+      "date": "1971-06",
+      "title": "Opens as River King Mine Train",
+      "description": "The equipment is the River King circuit listed as RCDB 587. It is a distinct unit from the mine train that remained in St. Louis.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q261618"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "River King Mine Train"
+        },
+        {
+          "path": "slug",
+          "newValue": "river-king-mine-train"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — River King Mine Train",
+          "url": "https://rcdb.com/587.htm",
+          "description": "Correct of the two River King units. Opened June 1971, last operated in 1987 and was standing idle in 1988."
+        }
+      ]
+    },
+    {
+      "date": "1972",
+      "title": "Renamed River King Run-Away Mine Train",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "River King Mine Train",
+          "newValue": "River King Run-Away Mine Train"
+        },
+        {
+          "path": "slug",
+          "oldValue": "river-king-mine-train",
+          "newValue": "river-king-run-away-mine-train"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — River King Mine Train",
+          "url": "https://rcdb.com/587.htm",
+          "description": "Correct of the two River King units. Opened June 1971, operated as River King Run-Away Mine Train from 1972 to 1983, last operated in 1987 and was standing idle in 1988."
+        }
+      ]
+    },
+    {
+      "date": "1984",
+      "title": "Renamed River King Mine Train",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "River King Run-Away Mine Train",
+          "newValue": "River King Mine Train"
+        },
+        {
+          "path": "slug",
+          "oldValue": "river-king-run-away-mine-train",
+          "newValue": "river-king-mine-train"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — River King Mine Train",
+          "url": "https://rcdb.com/587.htm",
+          "description": "Correct of the two River King units. Opened June 1971, operated as River King Run-Away Mine Train from 1972 to 1983, last operated in 1987 and was standing idle in 1988."
+        }
+      ]
+    },
+    {
+      "date": "1988",
+      "title": "Idle at Six Flags St. Louis",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — River King Mine Train",
+          "url": "https://rcdb.com/587.htm",
+          "description": "Correct of the two River King units. Opened June 1971, last operated in 1987 and was standing idle in 1988."
+        }
+      ]
+    },
+    {
+      "date": "1989",
+      "title": "Leaves Six Flags St. Louis",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — River King Mine Train",
+          "url": "https://rcdb.com/587.htm",
+          "description": "Correct of the two River King units. Opened June 1971, last operated in 1987 and was standing idle in 1988."
+        },
+        {
+          "name": "Roller Coaster DataBase — Thunder Express",
+          "url": "https://rcdb.com/588.htm",
+          "description": "Dollywood installation, 1989–1998."
+        }
+      ]
+    },
+    {
+      "date": "1989",
+      "title": "Opens as Thunder Express",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q261618",
+          "newValue": "q530744"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "oldValue": "River King Mine Train",
+          "newValue": "Thunder Express"
+        },
+        {
+          "path": "slug",
+          "oldValue": "river-king-mine-train",
+          "newValue": "thunder-express"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Thunder Express",
+          "url": "https://rcdb.com/588.htm",
+          "description": "Dollywood installation, 1989–1998."
+        },
+        {
+          "name": "Roller Coaster DataBase — River King Mine Train",
+          "url": "https://rcdb.com/587.htm",
+          "description": "Correct of the two River King units. Opened June 1971, last operated in 1987 and was standing idle in 1988."
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Closes at Dollywood",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Thunder Express",
+          "url": "https://rcdb.com/588.htm",
+          "description": "Dollywood installation, 1989–1998."
+        },
+        {
+          "name": "Roller Coaster DataBase — Big Bad John",
+          "url": "https://rcdb.com/1452.htm",
+          "description": "Arrow mine train transfer from the second Six Flags St. Louis/Dollywood installation. The Magic Springs measurements are 2,349 ft, 32 ft high, 41 ft drop and 37 mph."
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Opens as Big Bad John",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q530744",
+          "newValue": "q2372906"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "oldValue": "Thunder Express",
+          "newValue": "Big Bad John"
+        },
+        {
+          "path": "slug",
+          "oldValue": "thunder-express",
+          "newValue": "big-bad-john"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "propulsion": [
+              "chainLift",
+              "gravity"
+            ],
+            "lengthM": 715.98,
+            "trackMaterial": "steel",
+            "supportMaterial": "wood",
+            "metrics": {
+              "heightM": 9.75,
+              "dropM": 12.5,
+              "maxSpeedKmh": 59.55,
+              "inversionsCount": 0
+            }
+          }
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 107
+          }
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "seatsPerVehicle": 30
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Big Bad John",
+          "url": "https://rcdb.com/1452.htm",
+          "description": "Arrow mine train transfer from the second Six Flags St. Louis/Dollywood installation. The Magic Springs measurements are 2,349 ft, 32 ft high, 41 ft drop and 37 mph."
+        },
+        {
+          "name": "Magic Springs — Thrill rides",
+          "url": "https://magicsprings.com/rides-thrill/"
+        }
+      ]
+    }
+  ]
+}
