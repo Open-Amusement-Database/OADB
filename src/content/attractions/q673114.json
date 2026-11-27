@@ -70,21 +70,70 @@
       "name": "OpenStreetMap contributors — Arkansas Twister",
       "url": "https://www.openstreetmap.org/way/800477857",
       "description": "ODbL data. Coordinates are centered on the mapped attraction."
+    },
+    {
+      "name": "State Archives of Florida — Visitors aboard Florida Hurricane during the Boardwalk and Baseball era",
+      "url": "https://www.floridamemory.com/items/show/93201"
+    },
+    {
+      "name": "Themetrains historical consist — Circus World train cars and Roaring Tiger",
+      "url": "https://www.themetrains.com/rbbb-circus-trains-roster-1977-1986-the-circus-world-theme-park-cars.htm",
+      "description": "Identifies Circus World site, its rail exhibits, 1978 expansion and Roaring Tiger."
+    },
+    {
+      "name": "State Archives of Florida — Carl Purcell’s Florida Hurricane photograph, 1989",
+      "url": "https://www.floridamemory.com/items/show/93195"
+    },
+    {
+      "name": "Circus World — original 1980 visitor map",
+      "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/circus-world-orlando-map-1980-001-2400x.jpg"
+    },
+    {
+      "name": "Circus World — original 1981 visitor map",
+      "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/circus-world-orlando-map-1981-001-2400x.jpg"
+    },
+    {
+      "name": "Circus World — original 1983 visitor map",
+      "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/circus-world-orlando-map-1983-001-2400x.jpg"
+    },
+    {
+      "name": "Boardwalk and Baseball — original park map and ride access legend",
+      "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/boardwalk-and-baseball-map-001-2400x.jpg",
+      "description": "1987–1990 artwork includes the distinct baseball and midway areas, the full 19 named major rides and unnamed children’s rides as a group."
+    },
+    {
+      "name": "Coasterpedia — Arkansas Twister history and newspaper references",
+      "url": "https://coasterpedia.net/wiki/Arkansas_Twister"
     }
   ],
   "history": [
     {
-      "date": "1978",
-      "title": "Opens as Florida Hurricane",
-      "description": "The Florida installation was also called Roaring Tiger and Michael Jackson’s Thrill Coaster. Exact alias dates are unresolved.",
+      "date": "1978-06-18",
+      "title": "Wooden coaster opens as Florida Hurricane",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Florida Hurricane installation",
+          "url": "https://rcdb.com/417.htm"
+        },
+        {
+          "name": "Themetrains historical consist — Circus World train cars and Roaring Tiger",
+          "url": "https://www.themetrains.com/rbbb-circus-trains-roster-1977-1986-the-circus-world-theme-park-cars.htm",
+          "description": "Identifies Circus World site, its rail exhibits, 1978 expansion and Roaring Tiger."
+        },
+        {
+          "name": "Circus World — original 1980 visitor map",
+          "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/circus-world-orlando-map-1980-001-2400x.jpg"
+        },
+        {
+          "name": "Coasterpedia — Arkansas Twister history and newspaper references",
+          "url": "https://coasterpedia.net/wiki/Arkansas_Twister"
+        }
+      ],
+      "description": "The 1980 map preserves the opening name. Later named The Roaring Tiger, with a reported short-lived Michael Jackson name.",
       "changes": [
         {
           "path": "parkId",
           "newValue": "q4931459"
-        },
-        {
-          "path": "status",
-          "newValue": "operating"
         },
         {
           "path": "name",
@@ -93,13 +142,103 @@
         {
           "path": "slug",
           "newValue": "florida-hurricane"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "propulsion": [
+              "chainLift",
+              "gravity"
+            ],
+            "lengthM": 1018.03,
+            "trackMaterial": "wood",
+            "metrics": {
+              "heightM": 28.96,
+              "dropM": 28.04,
+              "inversionsCount": 0
+            }
+          }
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "seatsPerVehicle": 24
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "michael-black-and-associates"
+          ]
         }
-      ],
+      ]
+    },
+    {
+      "date": "1981",
+      "title": "Name recorded as The Roaring Tiger",
       "sources": [
         {
-          "name": "Roller Coaster DataBase — Florida Hurricane",
-          "url": "https://rcdb.com/417.htm",
-          "description": "Tracks the Florida installation at one park site through several names and its connection to Arkansas Twister."
+          "name": "Themetrains historical consist — Circus World train cars and Roaring Tiger",
+          "url": "https://www.themetrains.com/rbbb-circus-trains-roster-1977-1986-the-circus-world-theme-park-cars.htm",
+          "description": "Identifies Circus World site, its rail exhibits, 1978 expansion and Roaring Tiger."
+        },
+        {
+          "name": "Circus World — original 1981 visitor map",
+          "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/circus-world-orlando-map-1981-001-2400x.jpg"
+        },
+        {
+          "name": "Circus World — original 1983 visitor map",
+          "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/circus-world-orlando-map-1983-001-2400x.jpg"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "The Roaring Tiger",
+          "oldValue": "Florida Hurricane"
+        },
+        {
+          "path": "slug",
+          "newValue": "the-roaring-tiger",
+          "oldValue": "florida-hurricane"
+        }
+      ]
+    },
+    {
+      "date": "1987",
+      "title": "Name recorded as Florida Hurricane",
+      "sources": [
+        {
+          "name": "State Archives of Florida — Visitors aboard Florida Hurricane during the Boardwalk and Baseball era",
+          "url": "https://www.floridamemory.com/items/show/93201"
+        },
+        {
+          "name": "Roller Coaster DataBase — Florida Hurricane installation",
+          "url": "https://rcdb.com/417.htm"
+        },
+        {
+          "name": "Boardwalk and Baseball — original park map and ride access legend",
+          "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/boardwalk-and-baseball-map-001-2400x.jpg",
+          "description": "1987–1990 artwork includes the distinct baseball and midway areas, the full 19 named major rides and unnamed children’s rides as a group."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Florida Hurricane",
+          "oldValue": "The Roaring Tiger"
+        },
+        {
+          "path": "slug",
+          "newValue": "florida-hurricane",
+          "oldValue": "the-roaring-tiger"
         }
       ]
     },

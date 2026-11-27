@@ -18,32 +18,360 @@
       "description": "September 2026 reports park closure and names Bullet among former attractions; the ride may have ceased earlier."
     },
     {
-      "name": "Coasterpedia — Bullet",
+      "name": "Coasterpedia — Bullet historical equipment chain",
       "url": "https://coasterpedia.net/wiki/Bullet_(Selva_M%C3%A1gica)",
-      "description": "Reports construction in 2013 and opening 20 December 2013; equipment disposition following park closure unconfirmed."
+      "description": "Dates 1985 Florida, 1988–89 German travel, 1991 Flamingo Land and 2013 Mexico."
+    },
+    {
+      "name": "Roller Coaster DataBase — 1982 Prater assembly",
+      "url": "https://rcdb.com/1110.htm"
+    },
+    {
+      "name": "Roller Coaster DataBase — Circus World — Wiener Looping installation",
+      "url": "https://rcdb.com/680.htm"
+    },
+    {
+      "name": "Roller Coaster DataBase — Selva Mágica Bullet and complete relocation chain",
+      "url": "https://rcdb.com/6574.htm"
+    },
+    {
+      "name": "Schwarzkopf Coaster Net — portable Shuttle Loop equipment history",
+      "url": "https://schwarzkopf-coaster.net/ESshuttleloopwienerloopingHF.htm",
+      "description": "Photo confirms 1982 Prater installation, no local approval according to this source, Florida operation, Goetzke/BHS overhaul and Flamingo Land."
+    },
+    {
+      "name": "Kulturgut Volksfest — Schwarzkopf ride archives",
+      "url": "https://kulturgut-volksfest.de/wp-content/uploads/sites/2/2023/07/Komet-5827-30.06.2024-100-Jahre-Anton-Schwarzkopf-einer-der-ganz-Grossen-.pdf"
+    },
+    {
+      "name": "El Informador — confirmation of Selva Mágica operating closure",
+      "url": "https://www.informador.mx/amp/jalisco/Selva-Magica-Confirman-cierre-de-operaciones-del-parque-liquidan-a-175-trabajadores-del-parque-20260901-0161.html",
+      "description": "Jalisco labor secretary and operating company confirm September 1, 2026 permanent park closure."
+    },
+    {
+      "name": "El Informador — Bullet recalled after Selva Mágica closure",
+      "url": "https://www.informador.mx/jalisco/selva-magica-cierra-los-juegos-y-otras-atracciones-que-se-quedaran-para-siempre-en-el-corazon-de-los-tapatios-20260902-0057.html",
+      "description": "Documents historical Bullet but does not establish its last operating day or removal date."
+    },
+    {
+      "name": "Circus World — original 1985 visitor map",
+      "url": "https://www.themetrains.com/images/rbbb-circus-train/circus-world-orlando/circus-world-orlando-map-1985-001-2400x.jpg"
     }
   ],
   "history": [
     {
-      "date": "1991",
-      "title": "Opened at Flamingo Land",
+      "date": "1982",
+      "title": "Prototype is installed at Wiener Prater",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — 1982 Prater assembly",
+          "url": "https://rcdb.com/1110.htm"
+        },
+        {
+          "name": "Schwarzkopf Coaster Net — portable Shuttle Loop equipment history",
+          "url": "https://schwarzkopf-coaster.net/ESshuttleloopwienerloopingHF.htm",
+          "description": "Photo confirms 1982 Prater installation, no local approval according to this source, Florida operation, Goetzke/BHS overhaul and Flamingo Land."
+        },
+        {
+          "name": "Coasterpedia — Bullet historical equipment chain",
+          "url": "https://coasterpedia.net/wiki/Bullet_(Selva_M%C3%A1gica)",
+          "description": "Dates 1985 Florida, 1988–89 German travel, 1991 Flamingo Land and 2013 Mexico."
+        }
+      ],
+      "description": "Dated photos establish physical assembly. The Schwarzkopf history says a local permit was never issued, whereas RCDB and the specialist catalog list operation. Public passenger operation remains disputed.",
       "changes": [
         {
           "path": "parkId",
-          "newValue": "q114525"
+          "newValue": "q3487269"
+        },
+        {
+          "path": "name",
+          "newValue": "Wiener Looping"
+        },
+        {
+          "path": "slug",
+          "newValue": "wiener-looping"
+        },
+        {
+          "path": "status",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Wiener Looping operates at Circus World",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Circus World — Wiener Looping installation",
+          "url": "https://rcdb.com/680.htm"
+        },
+        {
+          "name": "Coasterpedia — Bullet historical equipment chain",
+          "url": "https://coasterpedia.net/wiki/Bullet_(Selva_M%C3%A1gica)",
+          "description": "Dates 1985 Florida, 1988–89 German travel, 1991 Flamingo Land and 2013 Mexico."
+        },
+        {
+          "name": "Schwarzkopf Coaster Net — portable Shuttle Loop equipment history",
+          "url": "https://schwarzkopf-coaster.net/ESshuttleloopwienerloopingHF.htm",
+          "description": "Photo confirms 1982 Prater installation, no local approval according to this source, Florida operation, Goetzke/BHS overhaul and Flamingo Land."
+        },
+        {
+          "name": "Circus World — archival and contemporary-article reference index",
+          "url": "https://en.wikipedia.org/wiki/Circus_World_(theme_park)",
+          "description": "Used to discover the 1974, 1985 and 1986 references and to check names against photos and operator material."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q4931459",
+          "oldValue": "q3487269"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "sbno"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "schwarzkopf-gmbh"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "schwarzkopf-portable-shuttle-loop"
+          }
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "trackMaterial": "steel",
+            "propulsion": [
+              "frictionWheelLaunch"
+            ],
+            "metrics": {
+              "heightM": 39.93,
+              "maxSpeedKmh": 80.47,
+              "inversionsCount": 1
+            }
+          }
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "trainsOrVehicles": 1,
+            "seatsPerVehicle": 24
+          }
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Wiener Looping is out of operation at Circus World",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Circus World — Wiener Looping installation",
+          "url": "https://rcdb.com/680.htm"
+        },
+        {
+          "name": "Coasterpedia — Bullet historical equipment chain",
+          "url": "https://coasterpedia.net/wiki/Bullet_(Selva_M%C3%A1gica)",
+          "description": "Dates 1985 Florida, 1988–89 German travel, 1991 Flamingo Land and 2013 Mexico."
+        },
+        {
+          "name": "Schwarzkopf Coaster Net — portable Shuttle Loop equipment history",
+          "url": "https://schwarzkopf-coaster.net/ESshuttleloopwienerloopingHF.htm",
+          "description": "Photo confirms 1982 Prater installation, no local approval according to this source, Florida operation, Goetzke/BHS overhaul and Flamingo Land."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1988",
+      "title": "Goetzke acquires the coaster and BHS rebuilds it for German fairs",
+      "sources": [
+        {
+          "name": "Schwarzkopf Coaster Net — portable Shuttle Loop equipment history",
+          "url": "https://schwarzkopf-coaster.net/ESshuttleloopwienerloopingHF.htm",
+          "description": "Photo confirms 1982 Prater installation, no local approval according to this source, Florida operation, Goetzke/BHS overhaul and Flamingo Land."
+        },
+        {
+          "name": "Coasterpedia — Bullet historical equipment chain",
+          "url": "https://coasterpedia.net/wiki/Bullet_(Selva_M%C3%A1gica)",
+          "description": "Dates 1985 Florida, 1988–89 German travel, 1991 Flamingo Land and 2013 Mexico."
+        },
+        {
+          "name": "Kulturgut Volksfest — Schwarzkopf ride archives",
+          "url": "https://kulturgut-volksfest.de/wp-content/uploads/sites/2/2023/07/Komet-5827-30.06.2024-100-Jahre-Anton-Schwarzkopf-einer-der-ganz-Grossen-.pdf"
+        }
+      ],
+      "description": "It travelled as Shuttle Loop with a second drive. A showman’s itinerary is not represented as a single park installation."
+    },
+    {
+      "date": "1991",
+      "title": "Bullet opens at Flamingo Land",
+      "sources": [
+        {
+          "name": "Schwarzkopf Coaster Net — portable Shuttle Loop equipment history",
+          "url": "https://schwarzkopf-coaster.net/ESshuttleloopwienerloopingHF.htm",
+          "description": "Photo confirms 1982 Prater installation, no local approval according to this source, Florida operation, Goetzke/BHS overhaul and Flamingo Land."
+        },
+        {
+          "name": "Roller Coaster DataBase — Selva Mágica Bullet and complete relocation chain",
+          "url": "https://rcdb.com/6574.htm"
+        },
+        {
+          "name": "Coasterpedia — Bullet historical equipment chain",
+          "url": "https://coasterpedia.net/wiki/Bullet_(Selva_M%C3%A1gica)",
+          "description": "Dates 1985 Florida, 1988–89 German travel, 1991 Flamingo Land and 2013 Mexico."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q114525",
+          "oldValue": "q4931459"
+        },
+        {
+          "path": "name",
+          "newValue": "Bullet",
+          "oldValue": "Wiener Looping"
+        },
+        {
+          "path": "slug",
+          "newValue": "bullet",
+          "oldValue": "wiener-looping"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2005-09-25",
+      "title": "Flamingo Land’s Bullet ends public operation",
+      "sources": [
+        {
+          "name": "Coasterpedia — Bullet historical equipment chain",
+          "url": "https://coasterpedia.net/wiki/Bullet_(Selva_M%C3%A1gica)",
+          "description": "Dates 1985 Florida, 1988–89 German travel, 1991 Flamingo Land and 2013 Mexico."
+        },
+        {
+          "name": "Schwarzkopf Coaster Net — portable Shuttle Loop equipment history",
+          "url": "https://schwarzkopf-coaster.net/ESshuttleloopwienerloopingHF.htm",
+          "description": "Photo confirms 1982 Prater installation, no local approval according to this source, Florida operation, Goetzke/BHS overhaul and Flamingo Land."
+        },
+        {
+          "name": "Roller Coaster DataBase — Selva Mágica Bullet and complete relocation chain",
+          "url": "https://rcdb.com/6574.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
         }
       ]
     },
     {
       "date": "2013-12-20",
-      "title": "Opened at Selva Mágica",
+      "title": "Bullet opens at Selva Mágica",
+      "sources": [
+        {
+          "name": "Coasterpedia — Bullet historical equipment chain",
+          "url": "https://coasterpedia.net/wiki/Bullet_(Selva_M%C3%A1gica)",
+          "description": "Dates 1985 Florida, 1988–89 German travel, 1991 Flamingo Land and 2013 Mexico."
+        },
+        {
+          "name": "Roller Coaster DataBase — Selva Mágica Bullet and complete relocation chain",
+          "url": "https://rcdb.com/6574.htm"
+        }
+      ],
       "changes": [
         {
           "path": "parkId",
-          "oldValue": "q114525",
-          "newValue": "q6124403"
+          "newValue": "q6124403",
+          "oldValue": "q114525"
+        },
+        {
+          "path": "slug",
+          "newValue": "selva-magica-bullet",
+          "oldValue": "bullet"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "title": "Selva Mágica permanently ceases operating",
+      "sources": [
+        {
+          "name": "El Informador — confirmation of Selva Mágica operating closure",
+          "url": "https://www.informador.mx/amp/jalisco/Selva-Magica-Confirman-cierre-de-operaciones-del-parque-liquidan-a-175-trabajadores-del-parque-20260901-0161.html",
+          "description": "Jalisco labor secretary and operating company confirm September 1, 2026 permanent park closure."
+        },
+        {
+          "name": "El Informador — Bullet recalled after Selva Mágica closure",
+          "url": "https://www.informador.mx/jalisco/selva-magica-cierra-los-juegos-y-otras-atracciones-que-se-quedaran-para-siempre-en-el-corazon-de-los-tapatios-20260902-0057.html",
+          "description": "Documents historical Bullet but does not establish its last operating day or removal date."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
         }
       ]
     }
-  ]
+  ],
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
+  "rideModel": {
+    "rideModelId": "schwarzkopf-portable-shuttle-loop"
+  },
+  "description": "Schwarzkopf portable shuttle prototype installed at Prater, Circus World, Flamingo Land and Selva Mágica, with an intervening German fair circuit. The 1982 Vienna installation had disputed public operation. The Florida installation operated as Wiener Looping in 1985, before the Boardwalk and Baseball re-theme. The later Selva Mágica operation ended by the venue’s permanent September 2026 closure.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "frictionWheelLaunch"
+    ],
+    "metrics": {
+      "heightM": 39.93,
+      "maxSpeedKmh": 80.47,
+      "inversionsCount": 1
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 24
+  }
 }
