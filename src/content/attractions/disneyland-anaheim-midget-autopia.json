@@ -1,0 +1,155 @@
+{
+  "id": "disneyland-anaheim-midget-autopia",
+  "slug": "midget-autopia",
+  "name": "Midget Autopia",
+  "parkId": "walt-disney-municipal-park-marceline",
+  "status": "removed",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A small Arrow Development tracked car ride for children. Walt Disney donated the Disneyland installation to his hometown of Marceline, where it operated until 1977.",
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "rideModel": "unknown",
+  "sources": [
+    {
+      "name": "Disney A to Z — Midget Autopia",
+      "url": "https://d23.com/a-to-z/midget-autopia/",
+      "description": "Disney cites the Anaheim opening and closure and direct transfer to Walt Disney Municipal Park in Marceline."
+    },
+    {
+      "name": "Walt Disney Hometown Museum — Marceline and Walt Disney",
+      "url": "https://www.waltdisneymuseum.org/",
+      "description": "Museum timeline documents donation of Midget Autopia from Disneyland to Marceline in 1966."
+    },
+    {
+      "name": "Los Angeles Times — Disneyland’s long-lost Midget Autopia may roll again",
+      "url": "https://www.latimes.com/socal/daily-pilot/weekend/la-trb-disneyland-midget-autopia-missouri-20150730-story.html",
+      "description": "Marceline opening July 4, 1966 and final 1977 season."
+    },
+    {
+      "name": "Coasterpedia — Midget Autopia",
+      "url": "https://coasterpedia.net/wiki/Midget_Autopia"
+    }
+  ],
+  "history": [
+    {
+      "date": "1957-04-23",
+      "title": "Opens as Midget Autopia",
+      "sources": [
+        {
+          "name": "Disney A to Z — Midget Autopia",
+          "url": "https://d23.com/a-to-z/midget-autopia/",
+          "description": "Disney cites the Anaheim opening and closure and direct transfer to Walt Disney Municipal Park in Marceline."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q181185"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Midget Autopia"
+        },
+        {
+          "path": "slug",
+          "newValue": "midget-autopia"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "disneyland-anaheim-fantasyland"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arrow-development"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1966-04-03",
+      "title": "Anaheim installation closes",
+      "sources": [
+        {
+          "name": "Disney A to Z — Midget Autopia",
+          "url": "https://d23.com/a-to-z/midget-autopia/",
+          "description": "Disney cites the Anaheim opening and closure and direct transfer to Walt Disney Municipal Park in Marceline."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1966-07-04",
+      "title": "Opens as Midget Autopia",
+      "sources": [
+        {
+          "name": "Walt Disney Hometown Museum — Marceline and Walt Disney",
+          "url": "https://www.waltdisneymuseum.org/",
+          "description": "Museum timeline documents donation of Midget Autopia from Disneyland to Marceline in 1966."
+        },
+        {
+          "name": "Los Angeles Times — Disneyland’s long-lost Midget Autopia may roll again",
+          "url": "https://www.latimes.com/socal/daily-pilot/weekend/la-trb-disneyland-midget-autopia-missouri-20150730-story.html",
+          "description": "Marceline opening July 4, 1966 and final 1977 season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q181185",
+          "newValue": "walt-disney-municipal-park-marceline"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arrow-development"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1977",
+      "title": "Marceline ride closes",
+      "sources": [
+        {
+          "name": "Los Angeles Times — Disneyland’s long-lost Midget Autopia may roll again",
+          "url": "https://www.latimes.com/socal/daily-pilot/weekend/la-trb-disneyland-midget-autopia-missouri-20150730-story.html",
+          "description": "Marceline opening July 4, 1966 and final 1977 season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ]
+  }
+}

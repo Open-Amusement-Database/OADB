@@ -1,0 +1,140 @@
+{
+  "id": "disneyland-anaheim-tianas-bayou-adventure",
+  "slug": "tianas-bayou-adventure",
+  "name": "Tiana’s Bayou Adventure",
+  "parkId": "q181185",
+  "status": "operating",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "mixed",
+  "description": "A rebuilt presentation on the original Anaheim Splash Mountain log flume. Riders travel through bayou scenes themed to The Princess and the Frog before the final drop.",
+  "enclosingParkRegionId": "disneyland-anaheim-bayou-country",
+  "heightRestrictionCm": {
+    "min": 102
+  },
+  "manufacturerIds": [
+    "od-hopkins-associates"
+  ],
+  "rideModel": "unknown",
+  "sources": [
+    {
+      "name": "Disneyland Resort — Tiana’s Bayou Adventure",
+      "url": "https://disneyland.disney.go.com/attractions/disneyland/tianas-bayou-adventure/"
+    },
+    {
+      "name": "Disneyland Press Room — Tiana’s Bayou Adventure opening",
+      "url": "https://disneyexperiences.com/disneyland-press/release/tianas-bayou-adventure-attraction-debuts-at-disneyland-resort-nov-15-2024/",
+      "description": "Operator confirms Anaheim opening November 15, 2024 and distinguishes Florida’s separate attraction."
+    },
+    {
+      "name": "Disney A to Z — Splash Mountain",
+      "url": "https://d23.com/a-to-z/splash-mountain/",
+      "description": "Disney archive distinguishes the Anaheim July 17, 1989 opening from the Florida and Tokyo installations."
+    },
+    {
+      "name": "Los Angeles Times — Delayed Ride at Disneyland Is Already Making Quite a Splash",
+      "url": "https://www.latimes.com/archives/la-xpm-1989-04-30-fi-3163-story.html",
+      "description": "Contemporary coverage identifies Disney Imagineering and Hopkins’ involvement in the original flume."
+    },
+    {
+      "name": "Coasterpedia — Anaheim flume installation history",
+      "url": "https://coasterpedia.net/wiki/Splash_Mountain_(Disneyland)",
+      "description": "Records original Splash Mountain closure May 31, 2023, refurbishment and return."
+    }
+  ],
+  "history": [
+    {
+      "date": "1989-07-17",
+      "title": "Splash Mountain opens",
+      "sources": [
+        {
+          "name": "Disney A to Z — Splash Mountain",
+          "url": "https://d23.com/a-to-z/splash-mountain/",
+          "description": "Disney archive distinguishes the Anaheim July 17, 1989 opening from the Florida and Tokyo installations."
+        },
+        {
+          "name": "Los Angeles Times — Delayed Ride at Disneyland Is Already Making Quite a Splash",
+          "url": "https://www.latimes.com/archives/la-xpm-1989-04-30-fi-3163-story.html",
+          "description": "Contemporary coverage identifies Disney Imagineering and Hopkins’ involvement in the original flume."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Splash Mountain"
+        },
+        {
+          "path": "slug",
+          "newValue": "splash-mountain"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2023-05-31",
+      "title": "Last Splash Mountain operation",
+      "sources": [
+        {
+          "name": "Coasterpedia — Anaheim flume installation history",
+          "url": "https://coasterpedia.net/wiki/Splash_Mountain_(Disneyland)",
+          "description": "Records original Splash Mountain closure May 31, 2023, refurbishment and return."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2024-11-15",
+      "title": "Reopens as Tiana’s Bayou Adventure",
+      "sources": [
+        {
+          "name": "Disneyland Press Room — Tiana’s Bayou Adventure opening",
+          "url": "https://disneyexperiences.com/disneyland-press/release/tianas-bayou-adventure-attraction-debuts-at-disneyland-resort-nov-15-2024/",
+          "description": "Operator confirms Anaheim opening November 15, 2024 and distinguishes Florida’s separate attraction."
+        },
+        {
+          "name": "Coasterpedia — Anaheim flume installation history",
+          "url": "https://coasterpedia.net/wiki/Splash_Mountain_(Disneyland)",
+          "description": "Records original Splash Mountain closure May 31, 2023, refurbishment and return."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Splash Mountain",
+          "newValue": "Tiana’s Bayou Adventure"
+        },
+        {
+          "path": "slug",
+          "oldValue": "splash-mountain",
+          "newValue": "tianas-bayou-adventure"
+        },
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "gravity",
+      "waterCurrent"
+    ],
+    "metrics": {
+      "dropM": 15.24
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q181185",
   "slug": "disneyland-park-anaheim",
   "wikidataId": "Q181185",
@@ -21,6 +21,10 @@
   "destinationId": "disneyland-resort",
   "administrativeHierarchy": [
     {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
       "adminLevel": 4,
       "name": "California"
     },
@@ -37,6 +41,22 @@
     {
       "organizationId": "walt-disney-parks-and-resorts-us",
       "notes": "City of Anaheim identifies Walt Disney Parks and Resorts U.S., Inc. as the Disneyland Resort Project property owner and development-agreement counterparty; this attribution is for the resort project and does not establish title to every individual parcel, attraction, or concession."
+    },
+    {
+      "organizationId": "the-walt-disney-company",
+      "notes": "Ultimate parent of the Disneyland Resort project company; ownership and operation are distinguished.",
+      "sources": [
+        {
+          "name": "The Walt Disney Company FY2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000155/dis-20250927.htm",
+          "description": "Primary SEC filing distinguishing Disneyland Resort from its parks and describing the resort business."
+        },
+        {
+          "name": "The Walt Disney Company FY2025 Exhibit 21—Subsidiaries",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000155/fy2025_q4x10kxex21.htm",
+          "description": "Primary SEC filing listing Walt Disney Parks and Resorts U.S., Inc. as a U.S. subsidiary."
+        }
+      ]
     }
   ],
   "operation": [
@@ -47,6 +67,16 @@
   ],
   "history": [
     {
+      "date": "1954-04-02",
+      "title": "Disneyland ownership and financing agreement approved",
+      "sources": [
+        {
+          "name": "D23 — ABC and Disney Boards Approve Ownership and Financing Deal for Disneyland",
+          "url": "https://d23.com/this-day/abc-and-disney-boards-approve-ownership-and-financing-deal-for-disneyland/"
+        }
+      ]
+    },
+    {
       "date": "1955-07-18",
       "description": "Opened to the public in Anaheim following an invited opening on July 17, 1955.",
       "title": "Opened to the public",
@@ -55,12 +85,44 @@
           "path": "status",
           "newValue": "operating"
         }
+      ],
+      "sources": [
+        {
+          "name": "Disney A to Z — Disneyland",
+          "url": "https://d23.com/a-to-z/disneyland/",
+          "description": "Official opening attraction chronology includes invited opening July 17, 1955 and public opening July 18."
+        }
+      ]
+    },
+    {
+      "date": "1960-07-06",
+      "title": "Walt Disney Productions buys the remaining stake in Disneyland, Inc.",
+      "sources": [
+        {
+          "name": "The Walt Disney Company — investor fact book",
+          "url": "https://adisney.go.com/adownload/investorrelations/disney_fb04.pdf",
+          "description": "Records the July 6, 1960 acquisition of the remaining 34.5 percent of Disneyland, Inc. by Walt Disney Productions."
+        }
       ]
     },
     {
       "date": "2020-03-14",
       "description": "Closed as part of the Disneyland Resort COVID-19 closure.",
-      "title": "Temporarily closed"
+      "title": "Temporarily closed",
+      "sources": [
+        {
+          "name": "The Walt Disney Company 2020 Form 10-K",
+          "url": "https://investors.thewaltdisneycompany.com/files/doc_financials/2020/q4/dfd3e7f6-d917-4919-9956-b1cdc5a671d8.pdf",
+          "description": "Primary corporate filing confirming Disneyland Resort closed March 14, 2020."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ]
     },
     {
       "date": "2021-04-30",
@@ -69,7 +131,15 @@
       "changes": [
         {
           "path": "status",
+          "oldValue": "closed",
           "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Disneyland Resort Theme Parks Welcome Back Guests",
+          "url": "https://thewaltdisneycompany.com/news/disneyland-resort-theme-parks-welcome-back-guests/",
+          "description": "Official company announcement confirming Disneyland Park reopened to the public on April 30, 2021."
         }
       ]
     }
@@ -149,6 +219,65 @@
       "name": "Disneyland Park — official social directory",
       "url": "https://disneyland.disney.go.com/",
       "description": "Rendered official website identifies the instagram, facebook, x, tiktok, youtube accounts recorded in socials. Instagram, Facebook and X are shared Disneyland Resort accounts. TikTok and YouTube belong to the broader Disney Parks brand. Checked 2026-11-18."
+    },
+    {
+      "name": "Disneyland Resort — Disneyland Park attraction directory",
+      "url": "https://disneyland.disney.go.com/attractions/disneyland/",
+      "description": "Manually checked on November 27, 2026. Permanent experiences are distinguished from rotating offerings and seasonal overlay entries."
+    },
+    {
+      "name": "Disneyland Resort — Q4 FY26 official resort fact sheet",
+      "url": "https://disneyexperiences.com/app/uploads/sites/5/2026/11/DLR-Fact-Sheet-Q4FY26.pdf",
+      "description": "Official November 2026 resort profile distinguishes Anaheim Disneyland Park from Disney California Adventure and identifies notable current attractions."
+    },
+    {
+      "name": "City of Anaheim — DisneylandForward fact sheet",
+      "url": "https://www.anaheim.net/DocumentCenter/View/53059/DisneylandForward-fact-sheet",
+      "description": "The municipality distinguishes the Anaheim theme parks and reports Disneyland Park as about 100 acres."
+    },
+    {
+      "name": "Themed Entertainment Association and Storyland Studios — Global Experience Index 2025",
+      "url": "https://www.storylandstudios.com/wp-content/uploads/2026/10/TEA-Global-Experience-Index%E2%84%A2-2025.pdf",
+      "description": "North America table for Disneyland Park at Disneyland Resort in Anaheim gives 17,406,000 for 2025 and 17,337,000 for 2024. These are attendance estimates."
+    },
+    {
+      "name": "OpenStreetMap contributors — Disneyland Park",
+      "url": "https://www.openstreetmap.org/relation/5586855",
+      "description": "ODbL data. Disneyland theme park boundary relation identifies the Anaheim park (Q181185)."
+    },
+    {
+      "name": "OpenStreetMap contributors — California",
+      "url": "https://www.openstreetmap.org/relation/165475",
+      "description": "ODbL data. Administrative boundary at level 4."
+    },
+    {
+      "name": "OpenStreetMap contributors — Orange County",
+      "url": "https://www.openstreetmap.org/relation/396466",
+      "description": "ODbL data. Administrative boundary at level 6."
+    },
+    {
+      "name": "OpenStreetMap contributors — Anaheim",
+      "url": "https://www.openstreetmap.org/relation/253985",
+      "description": "ODbL data. Administrative boundary at level 8."
+    },
+    {
+      "name": "Disney Experiences — DisneylandForward What’s Next",
+      "url": "https://disneyexperiences.com/disneyland/whats-next/",
+      "description": "Confirms Tomorrowland development plans without an announced fixed opening date."
+    },
+    {
+      "name": "City of Anaheim — DisneylandForward Historic Resources Technical Report",
+      "url": "https://www.anaheim.net/DocumentCenter/View/51228/Appendix-D-2-Historic-Resources-Technical-Report",
+      "description": "Dated site inventory, period images, development history and locations from the municipal planning record."
+    },
+    {
+      "name": "D23 — ABC and Disney Boards Approve Ownership and Financing Deal for Disneyland",
+      "url": "https://d23.com/this-day/abc-and-disney-boards-approve-ownership-and-financing-deal-for-disneyland/"
+    },
+    {
+      "name": "The Walt Disney Company — investor fact book",
+      "url": "https://adisney.go.com/adownload/investorrelations/disney_fb04.pdf",
+      "description": "Records the July 6, 1960 acquisition of the remaining 34.5 percent of Disneyland, Inc. by Walt Disney Productions."
     }
   ],
   "socials": {
@@ -157,5 +286,37 @@
     "x": "https://x.com/disneyland",
     "tiktok": "https://www.tiktok.com/@disneyparks",
     "youtube": "https://www.youtube.com/DisneyParks"
-  }
+  },
+  "areaHectares": 40.47,
+  "wikipedia": "https://en.wikipedia.org/wiki/Disneyland",
+  "annualAttendance": [
+    {
+      "year": 2024,
+      "visitors": 17337000,
+      "method": "estimated",
+      "sources": [
+        {
+          "name": "Themed Entertainment Association and Storyland Studios — Global Experience Index 2025",
+          "url": "https://www.storylandstudios.com/wp-content/uploads/2026/10/TEA-Global-Experience-Index%E2%84%A2-2025.pdf",
+          "description": "North America table for Disneyland Park at Disneyland Resort in Anaheim gives 17,406,000 for 2025 and 17,337,000 for 2024. These are attendance estimates."
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "visitors": 17406000,
+      "method": "estimated",
+      "sources": [
+        {
+          "name": "Themed Entertainment Association and Storyland Studios — Global Experience Index 2025",
+          "url": "https://www.storylandstudios.com/wp-content/uploads/2026/10/TEA-Global-Experience-Index%E2%84%A2-2025.pdf",
+          "description": "North America table for Disneyland Park at Disneyland Resort in Anaheim gives 17,406,000 for 2025 and 17,337,000 for 2024. These are attendance estimates."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "b08aa616-0a13-4479-9489-1c58a3885569"
+  ],
+  "primaryImageId": "b08aa616-0a13-4479-9489-1c58a3885569"
 }
