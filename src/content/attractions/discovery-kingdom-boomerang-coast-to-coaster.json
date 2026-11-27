@@ -1,0 +1,104 @@
+{
+  "id": "discovery-kingdom-boomerang-coast-to-coaster",
+  "slug": "boomerang-coast-to-coaster",
+  "name": "Boomerang Coast-to-Coaster",
+  "parkId": "q2001885",
+  "draft": false,
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Vekoma shuttle coaster that traverses its loop and cobra roll in both directions. The park lists it among its scheduled ride closures.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "cableLift",
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 284.99,
+    "metrics": {
+      "heightM": 35.51,
+      "maxSpeedKmh": 75.64,
+      "inversionsCount": 3,
+      "maxGForce": 5.2
+    }
+  },
+  "rideModel": {
+    "rideModelId": "boomerang-coaster"
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "location": {
+    "lat": 38.1397199,
+    "lng": -122.23548
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — Boomerang",
+      "url": "https://rcdb.com/357.htm"
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — October 2026 visitor map",
+      "url": "https://media.qrtiger.com/files/2026/10/43x31-mapsign-2026-final_compressed_44.pdf",
+      "description": "October 2026 artwork linked directly from the official directions page. Factual attraction names, locations and rider requirements checked against the map."
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — scheduled ride closures",
+      "url": "https://www.sixflags.com/discoverykingdom/scheduled-ride-closures",
+      "description": "Checked November 27, 2026. The Ark, Boomerang, The Flash: Vertical Velocity, Monsoon Falls and Seaside Railway are listed as temporarily closed."
+    },
+    {
+      "name": "OpenStreetMap contributors — Boomerang Coast-to-Coaster",
+      "url": "https://www.openstreetmap.org/node/12475461487",
+      "description": "Mapped location of named feature. ODbL."
+    },
+    {
+      "name": "San Francisco Chronicle — March 1998 scheduled opening",
+      "url": "https://www.sfgate.com/news/article/marine-world-opens-again-new-rides-not-ready-3010550.php",
+      "description": "On March 27 the operator reported the coaster was not ready for guests. The precise public debut is therefore expressed as March 1998."
+    },
+    {
+      "name": "San Francisco Chronicle — Boomerang dimensions and operations",
+      "url": "https://www.sfgate.com/bayarea/article/Roller-Coaster-s-Terrifying-Stall-Riders-in-2912167.php",
+      "description": "Operator-era graphic lists 1,876 feet round trip and rounded 125-foot height. The track field uses the specialist’s single-track length and the documented model height."
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — Boomerang Coast-to-Coaster",
+      "url": "https://www.sixflags.com/discoverykingdom/attractions/boomerang-coast-coaster"
+    }
+  ],
+  "history": [
+    {
+      "date": "1998-03",
+      "title": "Opens to guests",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Boomerang",
+          "url": "https://rcdb.com/357.htm"
+        },
+        {
+          "name": "San Francisco Chronicle — March 1998 scheduled opening",
+          "url": "https://www.sfgate.com/news/article/marine-world-opens-again-new-rides-not-ready-3010550.php",
+          "description": "On March 27 the operator reported the coaster was not ready for guests. The precise public debut is therefore expressed as March 1998."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "simultaneousRiders": 28,
+    "trainsOrVehicles": 1
+  }
+}

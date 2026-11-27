@@ -1,0 +1,95 @@
+{
+  "id": "discovery-kingdom-dare-devil-chaos-coaster",
+  "slug": "dare-devil-chaos-coaster",
+  "name": "Dare Devil Chaos Coaster",
+  "parkId": "q2001885",
+  "draft": false,
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Larson’s tall circular-track Super Loop, with its vehicle propelled by the drive mechanism.",
+  "rideModel": {
+    "rideModelId": "larson-super-loop-22m"
+  },
+  "manufacturerIds": [
+    "larson-international"
+  ],
+  "sources": [
+    {
+      "name": "Coasterpedia — Vallejo ride inventory",
+      "url": "https://coasterpedia.net/wiki/Six_Flags_Discovery_Kingdom"
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — 2021 visitor map",
+      "url": "https://d1l3ozlfphqi6o.cloudfront.net/website/files/sfdk_park-map.pdf"
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — Dare Devil Chaos Coaster announcement",
+      "url": "https://www.prnewswire.com/news-releases/new-dare-devil-chaos-coaster-coming-to-six-flags-discovery-kingdom-in-2015-273016161.html"
+    },
+    {
+      "name": "Coasterpedia — Dare Devil Chaos Coaster removal and sale listing",
+      "url": "https://coasterpedia.net/wiki/Dare_Devil_Chaos_Coaster",
+      "description": "Documents removal and listing for sale in 2022. The actual last operating date is unresolved."
+    },
+    {
+      "name": "Amusement Today — 2015 new installation list",
+      "url": "https://amusementtoday.com/wp-content/uploads/2015/04/park_preview.pdf",
+      "description": "Lists the Vallejo model as Larson 22 m Giant Loop."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Opens to guests",
+      "sources": [
+        {
+          "name": "Coasterpedia — Dare Devil Chaos Coaster removal and sale listing",
+          "url": "https://coasterpedia.net/wiki/Dare_Devil_Chaos_Coaster",
+          "description": "Documents removal and listing for sale in 2022. The actual last operating date is unresolved."
+        },
+        {
+          "name": "Amusement Today — 2015 new installation list",
+          "url": "https://amusementtoday.com/wp-content/uploads/2015/04/park_preview.pdf",
+          "description": "Lists the Vallejo model as Larson 22 m Giant Loop."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Ride removed and offered for sale",
+      "sources": [
+        {
+          "name": "Coasterpedia — Dare Devil Chaos Coaster removal and sale listing",
+          "url": "https://coasterpedia.net/wiki/Dare_Devil_Chaos_Coaster",
+          "description": "Documents removal and listing for sale in 2022. The actual last operating date is unresolved."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "simultaneousRiders": 24
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "heightM": 22
+    }
+  },
+  "enclosingParkRegionId": "discovery-kingdom-oasis-plaza"
+}
