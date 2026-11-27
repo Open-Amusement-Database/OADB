@@ -1,0 +1,144 @@
+{
+  "id": "santa-cruz-boardwalk-great-auto-race",
+  "slug": "great-auto-race",
+  "name": "The Great Auto Race",
+  "parkId": "q3472599",
+  "status": "removed",
+  "draft": false,
+  "attractionType": "ride",
+  "description": "Arrow’s 1961 Autorama guided car course became The Great Auto Race in 1985 when new Morgan electric cars replaced the original combustion vehicles, using the same circuit.",
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Santa Cruz Beach Boardwalk Archives — Autorama and Great Auto Race continuity",
+      "url": "https://blog.beachboardwalk.com/nadm-autorama/"
+    },
+    {
+      "name": "Santa Cruz Beach Boardwalk — operator history timeline",
+      "url": "https://beachboardwalk.com/history-timeline/"
+    },
+    {
+      "name": "Santa Cruz Beach Boardwalk Archives — Logger’s Revenge construction and operation",
+      "url": "https://blog.beachboardwalk.com/nadm-loggers-revenge/"
+    },
+    {
+      "name": "Coasterpedia — Santa Cruz Beach Boardwalk",
+      "url": "https://coasterpedia.net/wiki/Santa_Cruz_Beach_Boardwalk",
+      "description": "Used as a secondary check for equipment specification and historical dates. Official sources supersede the site’s Freefall status."
+    }
+  ],
+  "history": [
+    {
+      "date": "1961-06",
+      "title": "Autorama opens with Arrow gas-powered cars",
+      "sources": [
+        {
+          "name": "Santa Cruz Beach Boardwalk Archives — Autorama and Great Auto Race continuity",
+          "url": "https://blog.beachboardwalk.com/nadm-autorama/"
+        },
+        {
+          "name": "Santa Cruz Beach Boardwalk — operator history timeline",
+          "url": "https://beachboardwalk.com/history-timeline/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Autorama"
+        },
+        {
+          "path": "slug",
+          "newValue": "autorama"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arrow-development"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Reopens as The Great Auto Race with Morgan cars",
+      "sources": [
+        {
+          "name": "Santa Cruz Beach Boardwalk Archives — Autorama and Great Auto Race continuity",
+          "url": "https://blog.beachboardwalk.com/nadm-autorama/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "The Great Auto Race",
+          "oldValue": "Autorama"
+        },
+        {
+          "path": "slug",
+          "newValue": "great-auto-race",
+          "oldValue": "autorama"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "d-h-morgan-manufacturing"
+          ],
+          "oldValue": [
+            "arrow-development"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Operation at Santa Cruz ends",
+      "sources": [
+        {
+          "name": "Santa Cruz Beach Boardwalk Archives — Autorama and Great Auto Race continuity",
+          "url": "https://blog.beachboardwalk.com/nadm-autorama/"
+        },
+        {
+          "name": "Santa Cruz Beach Boardwalk — operator history timeline",
+          "url": "https://beachboardwalk.com/history-timeline/"
+        },
+        {
+          "name": "Santa Cruz Beach Boardwalk Archives — Logger’s Revenge construction and operation",
+          "url": "https://blog.beachboardwalk.com/nadm-loggers-revenge/"
+        },
+        {
+          "name": "Coasterpedia — Santa Cruz Beach Boardwalk",
+          "url": "https://coasterpedia.net/wiki/Santa_Cruz_Beach_Boardwalk",
+          "description": "Used as a secondary check for equipment specification and historical dates. Official sources supersede the site’s Freefall status."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "lengthM": 670.56
+  },
+  "capacity": {
+    "trainsOrVehicles": 18,
+    "seatsPerVehicle": 2
+  },
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "d-h-morgan-manufacturing"
+  ]
+}
