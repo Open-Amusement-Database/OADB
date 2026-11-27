@@ -1,0 +1,108 @@
+{
+  "draft": false,
+  "id": "cp-huntington-train-enchanted-island",
+  "slug": "cp-huntington-train-enchanted-island",
+  "name": "C.P. Huntington Train",
+  "parkId": "q29096592",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "One-third-scale replica locomotive No. 245 pulls passenger coaches from Encanto Station on a seven-minute tour of the island. Children under 42 inches ride with an adult. The layout replaced Kiddieland’s earlier miniature railroad.",
+  "sources": [
+    {
+      "name": "Enchanted Island: Attractions",
+      "url": "https://www.enchantedisland.com/index.php/attractions",
+      "description": "Current ride directory with ride descriptions, access and height requirements, seasonal schedules, and opening and restoration details for the train, carousel and climbing wall. Height restrictions use the park’s posted inches, rounded to whole centimeters in structured fields."
+    },
+    {
+      "name": "Historic American Landscapes Survey: Encanto Park (HALS AZ-28)",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0700/az0716/data/az0716data.pdf",
+      "description": "National Park Service survey held by the Library of Congress documents the city site, its historic Kiddieland phase, current station and 1991 train, and the 2017 climbing wall. It reports a carousel brought from California in 1948 without identifying a California installation."
+    },
+    {
+      "name": "Arizona & Pacific Railroad: Encanto Park Enchanted Island Express",
+      "url": "https://arizonaandpacificrr.com/spot/encanto/encanto.html",
+      "description": "Photographic and specialist account identifies the original G-16 No. 516 and a G-12, the 1951 layout extension and the current 24-inch-gauge Chance C.P. Huntington No. 245. Gives a conflicting 1946 date for the original park; the city history and documented 1948 opening are preferred."
+    },
+    {
+      "name": "Chance Rides: C.P. Huntington technical sheet",
+      "url": "https://www.chancerides.com/wp-content/uploads/2016/06/cphuntington_specsheet.pdf",
+      "description": "The manufacturer identifies the 24-inch-gauge C.P. Huntington product and the legacy engine configuration. Manufacturer catalogue limits are not necessarily the Phoenix installation’s limits."
+    }
+  ],
+  "history": [
+    {
+      "date": "1991-11-05",
+      "title": "Installed for the Enchanted Island opening",
+      "description": "The new 24-inch-gauge C.P. Huntington replaced the earlier Kiddieland train.",
+      "sources": [
+        {
+          "name": "Enchanted Island: Attractions",
+          "url": "https://www.enchantedisland.com/index.php/attractions",
+          "description": "Current ride directory with ride descriptions, access and height requirements, seasonal schedules, and opening and restoration details for the train, carousel and climbing wall."
+        },
+        {
+          "name": "Historic American Landscapes Survey: Encanto Park (HALS AZ-28)",
+          "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0700/az0716/data/az0716data.pdf",
+          "description": "National Park Service survey held by the Library of Congress documents the city site, its historic Kiddieland phase, current station and 1991 train, and the 2017 climbing wall. It reports a carousel brought from California in 1948 without identifying a California installation."
+        },
+        {
+          "name": "Arizona & Pacific Railroad: Encanto Park Enchanted Island Express",
+          "url": "https://arizonaandpacificrr.com/spot/encanto/encanto.html",
+          "description": "Photographic and specialist account identifies the original G-16 No. 516 and a G-12, the 1951 layout extension and the current 24-inch-gauge Chance C.P. Huntington No. 245. Gives a conflicting 1946 date for the original park; the city history and documented 1948 opening are preferred."
+        },
+        {
+          "name": "PHOENIX Magazine: Treasured Island",
+          "url": "https://www.phoenixmag.com/2015/11/01/treasured-island/",
+          "description": "Uses the Nelson family and carousel preservation campaign recollections to date Kiddieland to 1948, describe the November 1986 closure and auction, and date reopening to November 5, 1991. Tracks the carousel through storage, restoration and donation to the city in 1998."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "4d1b530c-6f17-41c3-8246-315f25f95dc7"
+  ],
+  "primaryImageId": "4d1b530c-6f17-41c3-8246-315f25f95dc7",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 107
+  },
+  "capacity": {
+    "cycleTimeSeconds": 420,
+    "notes": "Operator’s advertised ride duration. Boarding and dispatch time can differ."
+  },
+  "stations": [
+    {
+      "name": "Encanto Station",
+      "sources": [
+        {
+          "name": "Historic American Landscapes Survey: Encanto Park (HALS AZ-28)",
+          "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0700/az0716/data/az0716data.pdf",
+          "description": "National Park Service survey held by the Library of Congress documents the city site, its historic Kiddieland phase, current station and 1991 train, and the 2017 climbing wall. It reports a carousel brought from California in 1948 without identifying a California installation."
+        },
+        {
+          "name": "Arizona & Pacific Railroad: Encanto Park Enchanted Island Express",
+          "url": "https://arizonaandpacificrr.com/spot/encanto/encanto.html",
+          "description": "Photographic and specialist account identifies the original G-16 No. 516 and a G-12, the 1951 layout extension and the current 24-inch-gauge Chance C.P. Huntington No. 245. Gives a conflicting 1946 date for the original park; the city history and documented 1948 opening are preferred."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "chance-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "chance-cp-huntington"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackGaugeMm": 609.6
+  }
+}
