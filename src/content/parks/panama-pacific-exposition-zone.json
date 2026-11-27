@@ -1,0 +1,67 @@
+{
+  "id": "panama-pacific-exposition-zone",
+  "slug": "panama-pacific-exposition-zone",
+  "name": "The Zone, Panama-Pacific International Exposition",
+  "draft": true,
+  "status": "defunct",
+  "address": {
+    "locality": "San Francisco",
+    "region": "California",
+    "countryCode": "US"
+  },
+  "timezone": "America/Los_Angeles",
+  "sources": [
+    {
+      "name": "National Park Service — Getting in the Zone",
+      "url": "https://www.nps.gov/articles/000/50-nifty-finds-4-getting-in-the-zone.htm",
+      "description": "Identifies the San Francisco exposition, its amusement zone, and the February 20 to December 4, 1915 fair dates."
+    },
+    {
+      "name": "Alameda Post — Neptune Beach, the Coney Island of the West",
+      "url": "https://alamedapost.com/history/neptune-beach-the-coney-island-of-the-west/",
+      "description": "Museum photographs and local research trace the original coaster and shooting gallery by water from the 1915 San Francisco exposition. The coaster was reconfigured to fit its new site."
+    },
+    {
+      "name": "Alameda Museum Quarterly, Winter 2012",
+      "url": "https://alamedamuseum.org/wp-content/uploads/2024/09/AlamedaMuseumQuarterlyWinter2012.pdf",
+      "description": "The museum identifies the Dentzel carousel purchased after the 1915 exposition and brought to Alameda."
+    }
+  ],
+  "history": [
+    {
+      "date": "1915-02-20",
+      "title": "The exposition opens",
+      "sources": [
+        {
+          "name": "National Park Service — Getting in the Zone",
+          "url": "https://www.nps.gov/articles/000/50-nifty-finds-4-getting-in-the-zone.htm",
+          "description": "Identifies the San Francisco exposition, its amusement zone, and the February 20 to December 4, 1915 fair dates."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1915-12-04",
+      "title": "The exposition closes",
+      "sources": [
+        {
+          "name": "National Park Service — Getting in the Zone",
+          "url": "https://www.nps.gov/articles/000/50-nifty-finds-4-getting-in-the-zone.htm",
+          "description": "Identifies the San Francisco exposition, its amusement zone, and the February 20 to December 4, 1915 fair dates."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
