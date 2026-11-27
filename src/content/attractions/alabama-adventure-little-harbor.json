@@ -1,0 +1,130 @@
+{
+  "id": "alabama-adventure-little-harbor",
+  "slug": "alabama-adventure-little-harbor",
+  "draft": false,
+  "parkId": "q3493652",
+  "name": "Little Harbor",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A classic Allan Herschell circular boat ride for small children, transferred from Gillian’s FunLand for the 2014 Alabama season.",
+  "manufacturerIds": [
+    "allan-herschell-company"
+  ],
+  "heightRestrictionCm": {
+    "max": 132
+  },
+  "sources": [
+    {
+      "name": "Alabama Adventure & Splash Adventure — Attractions",
+      "url": "https://alabamaadventure.com/attractions/",
+      "description": "Live directory describes the park’s ride offering and published height rules."
+    },
+    {
+      "name": "Amusement Today — May 2014 acquisition and ride additions",
+      "url": "https://www.amusementtoday.com/backissues/at_may_2014_web.pdf",
+      "description": "Page 17 reports Koch Parks, Inc. purchased the water park and 89 acres in March 2014 from General Attractions, LLC, which retained surrounding land."
+    },
+    {
+      "name": "Park World — Gillian’s Funland returns",
+      "url": "https://parkworld-online.com/gillians-funland-returns/",
+      "description": "The 2010 report identifies the Allan Herschell boat ride among five acquired from the former Kiddieland in Melrose Park. The 2014 Intermark sale report documents the onward move to Alabama."
+    },
+    {
+      "name": "Alabama Adventure & Splash Adventure — 2022 Rider Safety & ADA Guide",
+      "url": "https://alabamaadventure.com/wp-content/uploads/2022/05/2022-Rider-Safety-ADA-Guide.pdf",
+      "description": "Little Harbor is a slow circular boat ride with an upper height limit of 52 inches."
+    }
+  ],
+  "history": [
+    {
+      "date": "2009",
+      "title": "Documented at Kiddieland",
+      "sources": [
+        {
+          "name": "Park World — Gillian’s Funland returns",
+          "url": "https://parkworld-online.com/gillians-funland-returns/",
+          "description": "The 2010 report identifies the Allan Herschell boat ride among five acquired from the former Kiddieland in Melrose Park. The 2014 Intermark sale report documents the onward move to Alabama."
+        },
+        {
+          "name": "Coasterpedia — Kiddieland in Melrose Park",
+          "url": "https://coasterpedia.net/wiki/Kiddieland_(Melrose_Park,_Illinois)",
+          "description": "Names the Allan Herschell installation as Boats and identifies the 2010 move. The trade report independently documents the transfer."
+        }
+      ],
+      "description": "The boat ride was installed at Kiddieland before the park closed in 2009. The original opening date has not been verified.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q6404698"
+        },
+        {
+          "path": "name",
+          "newValue": "Boats"
+        },
+        {
+          "path": "slug",
+          "newValue": "boats-kiddieland"
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Opened at the new park",
+      "sources": [
+        {
+          "name": "Park World — Gillian’s Funland returns",
+          "url": "https://parkworld-online.com/gillians-funland-returns/",
+          "description": "The 2010 report identifies the Allan Herschell boat ride among five acquired from the former Kiddieland in Melrose Park. The 2014 Intermark sale report documents the onward move to Alabama."
+        }
+      ],
+      "description": "The after-closure purchase was for the Sea Isle City park.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "gillians-funland-sea-isle-city",
+          "oldValue": "q6404698"
+        },
+        {
+          "path": "name",
+          "oldValue": "Boats",
+          "newValue": "Boat Ride"
+        },
+        {
+          "path": "slug",
+          "oldValue": "boats-kiddieland",
+          "newValue": "boat-ride-gillians-funland"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Opened at the new park",
+      "sources": [
+        {
+          "name": "Amusement Today — May 2014 acquisition and ride additions",
+          "url": "https://www.amusementtoday.com/backissues/at_may_2014_web.pdf",
+          "description": "Page 17 reports Koch Parks, Inc. purchased the water park and 89 acres in March 2014 from General Attractions, LLC, which retained surrounding land."
+        }
+      ],
+      "description": "The older Sea Isle City public ride name is unconfirmed.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3493652",
+          "oldValue": "gillians-funland-sea-isle-city"
+        },
+        {
+          "path": "name",
+          "oldValue": "Boat Ride",
+          "newValue": "Little Harbor"
+        },
+        {
+          "path": "slug",
+          "oldValue": "boat-ride-gillians-funland",
+          "newValue": "alabama-adventure-little-harbor"
+        }
+      ]
+    }
+  ]
+}

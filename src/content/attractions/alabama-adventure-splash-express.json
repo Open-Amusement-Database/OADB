@@ -1,0 +1,108 @@
+{
+  "id": "alabama-adventure-splash-express",
+  "slug": "alabama-adventure-splash-express",
+  "draft": false,
+  "parkId": "q3493652",
+  "name": "Splash Express",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A Zamperla Rio Grande miniature railway, with a locomotive, passenger cars and caboose. The ride came from Gillian’s FunLand.",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 91
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Alabama Adventure & Splash Adventure — Attractions",
+      "url": "https://alabamaadventure.com/attractions/",
+      "description": "Live directory describes the park’s ride offering and published height rules."
+    },
+    {
+      "name": "Amusement Today — May 2014 acquisition and ride additions",
+      "url": "https://www.amusementtoday.com/backissues/at_may_2014_web.pdf",
+      "description": "Page 17 reports Koch Parks, Inc. purchased the water park and 89 acres in March 2014 from General Attractions, LLC, which retained surrounding land."
+    },
+    {
+      "name": "Amusement Today — November 2014 reopening interview",
+      "url": "https://amusementtoday.com/backissues/at_nov_2014_web.pdf",
+      "description": "Page 32 reports the May 17, 2014 reopening and describes the 2014 dry ride additions and restoration programme."
+    },
+    {
+      "name": "New Jersey — 2012 permitted ride list, Gillian’s Funland",
+      "url": "https://cdn.lawlytics.com/law-media/uploads/2297/131254/original/permitted_rides_2012.pdf?1612553481=",
+      "description": "New Jersey’s dated ride permits document the installed Fajume Wacky Worm, serial 124-01-05, and Zamperla Rio Grande Train, serial RG22F003US97, in Sea Isle City."
+    }
+  ],
+  "history": [
+    {
+      "date": "2012",
+      "title": "Rio Grande Train documented in Sea Isle City",
+      "sources": [
+        {
+          "name": "New Jersey — 2012 permitted ride list, Gillian’s Funland",
+          "url": "https://cdn.lawlytics.com/law-media/uploads/2297/131254/original/permitted_rides_2012.pdf?1612553481=",
+          "description": "New Jersey’s dated ride permits document the installed Fajume Wacky Worm, serial 124-01-05, and Zamperla Rio Grande Train, serial RG22F003US97, in Sea Isle City."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "gillians-funland-sea-isle-city"
+        },
+        {
+          "path": "name",
+          "newValue": "Rio Grande Train"
+        },
+        {
+          "path": "slug",
+          "newValue": "rio-grande-train-gillians-funland"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Opened at the new park",
+      "sources": [
+        {
+          "name": "Amusement Today — May 2014 acquisition and ride additions",
+          "url": "https://www.amusementtoday.com/backissues/at_may_2014_web.pdf",
+          "description": "Page 17 reports Koch Parks, Inc. purchased the water park and 89 acres in March 2014 from General Attractions, LLC, which retained surrounding land."
+        },
+        {
+          "name": "Amusement Today — November 2014 reopening interview",
+          "url": "https://amusementtoday.com/backissues/at_nov_2014_web.pdf",
+          "description": "Page 32 reports the May 17, 2014 reopening and describes the 2014 dry ride additions and restoration programme."
+        }
+      ],
+      "description": "The transfer and model are documented. The earlier public-facing name is uncertain.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3493652",
+          "oldValue": "gillians-funland-sea-isle-city"
+        },
+        {
+          "path": "name",
+          "oldValue": "Rio Grande Train",
+          "newValue": "Splash Express"
+        },
+        {
+          "path": "slug",
+          "oldValue": "rio-grande-train-gillians-funland",
+          "newValue": "alabama-adventure-splash-express"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "rio-grande-train"
+  }
+}
