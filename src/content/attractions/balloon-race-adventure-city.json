@@ -1,12 +1,12 @@
 {
   "id": "balloon-race-adventure-city",
   "slug": "balloon-race-adventure-city",
-  "draft": true,
+  "draft": false,
   "parkId": "q44043",
   "name": "Balloon Race",
   "status": "operating",
   "attractionType": "ride",
-  "description": "Eight balloon-shaped gondolas rise and spin; the park describes four riders per basket.",
+  "description": "Eight gondolas shaped as balloons rotate and rise. Each basket seats four people.",
   "sources": [
     {
       "name": "Adventure City – Balloon Race",
@@ -17,10 +17,85 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/624284535",
       "description": "Center of the mapped way for Balloon Ride. Matched by reviewed local spelling or name variant. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Adventure City — Balloon Race",
+      "url": "https://www.adventurecity.com/attractions/balloon-race/",
+      "description": "Current operator profile identifies the attraction and its visitor experience."
+    },
+    {
+      "name": "Adventure City — park attractions",
+      "url": "https://www.adventurecity.com/attractions/",
+      "description": "Operator directory, checked November 27, 2026. Lists 11 rides and six other activities, exhibits or entertainment venues."
+    },
+    {
+      "name": "Adventure City — attraction guidelines",
+      "url": "https://www.adventurecity.com/plan-your-visit/attraction-guidelines/",
+      "description": "Official ride restrictions, published in inches, and seating information. Metric height fields rounded to the nearest centimetre."
+    },
+    {
+      "name": "Coasterpedia — Balloon Race",
+      "url": "https://coasterpedia.net/wiki/Balloon_Race_(Adventure_City)",
+      "description": "Installation identification cross-checked against the official ride profile, historic reporting and manufacturer product configuration."
+    },
+    {
+      "name": "Zamperla — Field Reference Manual No. 4 (January 1993), Balloon Race 8 sheet",
+      "url": "https://s3.amazonaws.com/appforest_uf/f1533049088775x903259628219530000/Field%20Reference%20Manual%20%234%201993.pdf#page=4",
+      "description": "Manufacturer sheet dated June 1991, visually inspected on PDF page 4. Describes a rotating, lifting and tilting ride with suspended balloon baskets; the eight-car park model seats four adults per car, 32 total. It explicitly lists a park model with 12 balloons as another version. Historical catalog data, not installation-specific specifications."
+    },
+    {
+      "name": "Los Angeles Times — Just Their Size",
+      "url": "https://www.latimes.com/archives/la-xpm-1994-08-18-ol-28305-story.html",
+      "description": "Opening-period reporting with the Ansdell family identifies the rides, the former train site, provenance of the carousel and original themed buildings."
+    },
+    {
+      "name": "Los Angeles Times — The Road to Tiny Town",
+      "url": "https://www.latimes.com/archives/la-xpm-1999-sep-09-ca-8063-story.html",
+      "description": "Family account describes Hobby City founded in 1955, its passenger train installed in 1967 and Adventure City opening in August 1994."
     }
   ],
   "location": {
     "lat": 33.8153841,
     "lng": -117.9927085
+  },
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "1994-08",
+      "title": "Part of the opening park",
+      "description": "The period account identifies this attraction in the original line-up.",
+      "sources": [
+        {
+          "name": "Los Angeles Times — Just Their Size",
+          "url": "https://www.latimes.com/archives/la-xpm-1994-08-18-ol-28305-story.html",
+          "description": "Opening-period reporting with the Ansdell family identifies the rides, the former train site, provenance of the carousel and original themed buildings."
+        },
+        {
+          "name": "Los Angeles Times — The Road to Tiny Town",
+          "url": "https://www.latimes.com/archives/la-xpm-1999-sep-09-ca-8063-story.html",
+          "description": "Family account describes Hobby City founded in 1955, its passenger train installed in 1967 and Adventure City opening in August 1994."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 122
+  },
+  "capacity": {
+    "trainsOrVehicles": 8,
+    "seatsPerVehicle": 4,
+    "simultaneousRiders": 32
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-balloon-race-8"
   }
 }

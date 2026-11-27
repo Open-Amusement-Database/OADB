@@ -1,17 +1,88 @@
 {
   "id": "rescue-ride-adventure-city",
   "slug": "rescue-ride-adventure-city",
-  "draft": true,
+  "draft": false,
   "parkId": "q44043",
   "name": "Rescue Ride",
   "status": "operating",
   "attractionType": "ride",
-  "description": "Children ride emergency-themed vehicles along a winding road with fictional dispatcher calls.",
+  "description": "Emergency vehicles pass through a warehouse while visitors hear calls from a dispatcher. The original publicity called the ride 9-1-1.",
   "sources": [
     {
       "name": "Adventure City – Rescue Ride",
       "url": "https://www.adventurecity.com/attractions/rescue-ride/",
       "description": "Official current attraction page, checked 2026-11-15; supports name, presence in the attraction inventory and description."
+    },
+    {
+      "name": "Adventure City — Rescue Ride",
+      "url": "https://www.adventurecity.com/attractions/rescue-ride/",
+      "description": "Current operator profile identifies the attraction and its visitor experience."
+    },
+    {
+      "name": "Adventure City — park attractions",
+      "url": "https://www.adventurecity.com/attractions/",
+      "description": "Operator directory, checked November 27, 2026. Lists 11 rides and six other activities, exhibits or entertainment venues."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/624284541",
+      "description": "ODbL. Identified on the park site. Mapped point or midpoint of the feature."
+    },
+    {
+      "name": "Coasterpedia — Rescue Ride",
+      "url": "https://coasterpedia.net/wiki/Rescue_Ride",
+      "description": "Installation identification cross-checked against the official ride profile, historic reporting and manufacturer product configuration."
+    },
+    {
+      "name": "Zamperla — Convoy",
+      "url": "https://www.zamperla.com/product/convoy",
+      "description": "Official manufacturer product page and technical specifications."
+    },
+    {
+      "name": "Los Angeles Times — Just Their Size",
+      "url": "https://www.latimes.com/archives/la-xpm-1994-08-18-ol-28305-story.html",
+      "description": "Opening-period reporting with the Ansdell family identifies the rides, the former train site, provenance of the carousel and original themed buildings."
+    },
+    {
+      "name": "Los Angeles Times — The Road to Tiny Town",
+      "url": "https://www.latimes.com/archives/la-xpm-1999-sep-09-ca-8063-story.html",
+      "description": "Family account describes Hobby City founded in 1955, its passenger train installed in 1967 and Adventure City opening in August 1994."
     }
-  ]
+  ],
+  "environment": "mixed",
+  "history": [
+    {
+      "date": "1994-08",
+      "title": "Part of the opening park",
+      "description": "The period account identifies this attraction in the original line-up.",
+      "sources": [
+        {
+          "name": "Los Angeles Times — Just Their Size",
+          "url": "https://www.latimes.com/archives/la-xpm-1994-08-18-ol-28305-story.html",
+          "description": "Opening-period reporting with the Ansdell family identifies the rides, the former train site, provenance of the carousel and original themed buildings."
+        },
+        {
+          "name": "Los Angeles Times — The Road to Tiny Town",
+          "url": "https://www.latimes.com/archives/la-xpm-1999-sep-09-ca-8063-story.html",
+          "description": "Family account describes Hobby City founded in 1955, its passenger train installed in 1967 and Adventure City opening in August 1994."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "location": {
+    "lat": 33.8153686,
+    "lng": -117.9923743
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-convoy"
+  }
 }

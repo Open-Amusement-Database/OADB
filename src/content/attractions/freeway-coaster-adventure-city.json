@@ -1,12 +1,12 @@
 {
   "id": "freeway-coaster-adventure-city",
   "slug": "freeway-coaster-adventure-city",
-  "draft": true,
+  "draft": false,
   "parkId": "q44043",
   "name": "Freeway Coaster",
   "status": "operating",
   "attractionType": "ride",
-  "description": "A family roller coaster featuring dips, turns and a route through a large pepper tree.",
+  "description": "Custom family coaster built by E&F Miler Industries. Road signs and car-themed trains form part of its freeway theme. The original course wound around a mature pepper tree. In 1999, the ride was reported as Freeway Express.",
   "sources": [
     {
       "name": "Adventure City – Freeway Coaster",
@@ -17,10 +17,109 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/5895162817",
       "description": "OpenStreetMap node coordinates for Freeway Coaster. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Adventure City — Freeway Coaster",
+      "url": "https://www.adventurecity.com/attractions/freeway-coaster/",
+      "description": "Current operator profile identifies the attraction and its visitor experience."
+    },
+    {
+      "name": "Adventure City — park attractions",
+      "url": "https://www.adventurecity.com/attractions/",
+      "description": "Operator directory, checked November 27, 2026. Lists 11 rides and six other activities, exhibits or entertainment venues."
+    },
+    {
+      "name": "Adventure City — attraction guidelines",
+      "url": "https://www.adventurecity.com/plan-your-visit/attraction-guidelines/",
+      "description": "Official ride restrictions, published in inches, and seating information. Metric height fields rounded to the nearest centimetre."
+    },
+    {
+      "name": "Los Angeles Times — Just Their Size",
+      "url": "https://www.latimes.com/archives/la-xpm-1994-08-18-ol-28305-story.html",
+      "description": "Opening-period reporting with the Ansdell family identifies the rides, the former train site, provenance of the carousel and original themed buildings."
+    },
+    {
+      "name": "Los Angeles Times — The Road to Tiny Town",
+      "url": "https://www.latimes.com/archives/la-xpm-1999-sep-09-ca-8063-story.html",
+      "description": "Family account describes Hobby City founded in 1955, its passenger train installed in 1967 and Adventure City opening in August 1994."
+    },
+    {
+      "name": "Los Angeles Times — The Little Theme Park That Could",
+      "url": "https://www.latimes.com/archives/la-xpm-1999-sep-09-ca-8059-story.html",
+      "description": "A 1999 visit lists the original rides and new wild mouse, and identifies the footprint as 2.5 acres on the Stanton–Anaheim line."
+    },
+    {
+      "name": "Richard Bannister — Adventure City visits",
+      "url": "https://www.bannister.org/coasters/parks/adventure_city.htm",
+      "description": "Firsthand coaster visit notes and installation identifications for the original custom Miler coaster and its neighbors."
+    },
+    {
+      "name": "Los Angeles Times — Rewind Racers and its predecessor",
+      "url": "https://www.latimes.com/travel/deals/la-trb-rewind-racers-adventure-city-20140409-story.html",
+      "description": "Reports the Australian show operator, two Miler coaster installations and the park’s statement that its retired mouse would not be moved to another park."
+    },
+    {
+      "name": "CoasterGallery — Miler Coaster Company",
+      "url": "https://www.coastergallery.com/Manufacturer/Miler_Coaster_Company.html",
+      "description": "Carl Miler manufactured coasters in the 1950s and 1960s. His son Fred later restarted manufacture. The 1950s Wild Mouse belongs to the earlier maker."
+    },
+    {
+      "name": "Adventure City — Freeway Coaster layout and model limitations",
+      "url": "https://www.adventurecity.com/attractions/freeway-coaster/",
+      "description": "The operator describes a custom-made coaster. A specialist index identifies a standardized 16-foot outside spiral clockwise layout. Site theming and tree clearance alone do not resolve the underlying track variant; the family is retained."
     }
   ],
   "location": {
     "lat": 33.8151173,
     "lng": -117.9926566
+  },
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "1994-08",
+      "title": "Part of the opening park",
+      "description": "The period account identifies this attraction in the original line-up.",
+      "sources": [
+        {
+          "name": "Los Angeles Times — Just Their Size",
+          "url": "https://www.latimes.com/archives/la-xpm-1994-08-18-ol-28305-story.html",
+          "description": "Opening-period reporting with the Ansdell family identifies the rides, the former train site, provenance of the carousel and original themed buildings."
+        },
+        {
+          "name": "Los Angeles Times — The Road to Tiny Town",
+          "url": "https://www.latimes.com/archives/la-xpm-1999-sep-09-ca-8063-story.html",
+          "description": "Family account describes Hobby City founded in 1955, its passenger train installed in 1967 and Adventure City opening in August 1994."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 107
+  },
+  "capacity": {
+    "seatsPerVehicle": 2
+  },
+  "manufacturerIds": [
+    "e-and-f-miler-industries"
+  ],
+  "imageIds": [
+    "5d8aee0c-95da-428b-8d71-55044d34051f"
+  ],
+  "primaryImageId": "5d8aee0c-95da-428b-8d71-55044d34051f",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel"
+  },
+  "rideModel": {
+    "rideModelId": "ef-miler-family-coaster"
   }
 }
