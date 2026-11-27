@@ -1,0 +1,71 @@
+{
+  "id": "castle-park-tornado",
+  "slug": "tornado",
+  "parkId": "q2941462",
+  "name": "Tornado",
+  "draft": false,
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A small Zamperla powered coaster that was removed in 2001.",
+  "rideModel": {
+    "rideModelId": "zamperla-powered-coaster-tornado"
+  },
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — Tornado",
+      "url": "https://rcdb.com/393.htm",
+      "description": "Zamperla powered layout and July 2001 closure. No subsequent location is listed."
+    },
+    {
+      "name": "Coasterpedia — Castle Park history and roster",
+      "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+      "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+    }
+  ],
+  "history": [
+    {
+      "date": "2001-07",
+      "title": "Closes",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Tornado",
+          "url": "https://rcdb.com/393.htm",
+          "description": "Zamperla powered layout and July 2001 closure. No subsequent location is listed."
+        },
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "seatsPerVehicle": 20,
+    "trainsOrVehicles": 1
+  },
+  "enclosingParkRegionId": "castle-park-ride-park",
+  "manufacturerIds": [
+    "zamperla"
+  ]
+}
