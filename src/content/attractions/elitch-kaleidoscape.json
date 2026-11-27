@@ -1,0 +1,132 @@
+{
+  "id": "elitch-kaleidoscape",
+  "slug": "kaleidoscape",
+  "name": "Meow Wolf’s Kaleidoscape",
+  "parkId": "q3051155",
+  "attractionType": "ride",
+  "status": "operating",
+  "draft": false,
+  "description": "An indoor art dark ride created by Meow Wolf by reworking the existing Ghost Blasters II ride installation.",
+  "sources": [
+    {
+      "name": "Elitch Gardens, 2026 visitor map",
+      "url": "https://elitchgardens.com/wp-content/uploads/2026/06/Elitch-Gardens-2026-Park-Map.jpg",
+      "description": "2026 official dated site map and legend identify rides, venues, slides, KiddieLand, dining and park features. Artwork can also depict a structure that the legend excludes as an attraction."
+    },
+    {
+      "name": "Elitch Gardens, 2026 Park Accessibility Guide",
+      "url": "https://elitchgardens.com/wp-content/uploads/2026/03/2026-Park-Accessibility-Guide.pdf",
+      "description": "2026 operator guide documents ride names, operation, restraint and companion height limits, and water features."
+    },
+    {
+      "name": "Elitch Gardens, official park history",
+      "url": "https://elitchgardens.com/plan-a-visit/park-history/",
+      "description": "Operator chronology documents ownership succession, the two physical locations and selected ride and area openings."
+    },
+    {
+      "name": "Meow Wolf, Kaleidoscape",
+      "url": "https://meowwolf.com/ride",
+      "description": "Creative team and Elitch Gardens partner describes the present artist-created indoor dark ride."
+    },
+    {
+      "name": "Sally Dark Rides, Ghost Blasters II",
+      "url": "https://www.sallydarkrides.com/dark-rides/ghost-blasters-ii",
+      "description": "Original theming supplier confirms that Ghost Blasters II operated at Elitch Gardens."
+    },
+    {
+      "name": "Attractions Management, 2019 issue 2",
+      "url": "https://www.attractionsmanagement.com/pdf/AM_issue2_2019.pdf",
+      "description": "Opening-era coverage describes conversion of the existing Ghost Blasters dark ride to Kaleidoscape."
+    },
+    {
+      "name": "Dark Ride Database, Elitch Gardens Ghost Blasters",
+      "url": "https://darkridedatabase.com/rides/ghost-blasters-4/",
+      "description": "Installation record identifies Ghost Blasters II in 2008 and its later replacement by the Meow Wolf retheme."
+    }
+  ],
+  "history": [
+    {
+      "title": "Ghost Blasters II opens",
+      "sources": [
+        {
+          "name": "Sally Dark Rides, Ghost Blasters II",
+          "url": "https://www.sallydarkrides.com/dark-rides/ghost-blasters-ii",
+          "description": "Original theming supplier confirms that Ghost Blasters II operated at Elitch Gardens."
+        },
+        {
+          "name": "Dark Ride Database, Elitch Gardens Ghost Blasters",
+          "url": "https://darkridedatabase.com/rides/ghost-blasters-4/",
+          "description": "Installation record identifies Ghost Blasters II in 2008 and its later replacement by the Meow Wolf retheme."
+        }
+      ],
+      "date": "2008",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Ghost Blasters II"
+        },
+        {
+          "path": "slug",
+          "newValue": "ghost-blasters"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "sally-ghost-blasters"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Meow Wolf rethemes the ride as Kaleidoscape",
+      "sources": [
+        {
+          "name": "Elitch Gardens, official park history",
+          "url": "https://elitchgardens.com/plan-a-visit/park-history/",
+          "description": "Operator chronology documents ownership succession, the two physical locations and selected ride and area openings."
+        },
+        {
+          "name": "Meow Wolf, Kaleidoscape",
+          "url": "https://meowwolf.com/ride",
+          "description": "Creative team and Elitch Gardens partner describes the present artist-created indoor dark ride."
+        },
+        {
+          "name": "Attractions Management, 2019 issue 2",
+          "url": "https://www.attractionsmanagement.com/pdf/AM_issue2_2019.pdf",
+          "description": "Opening-era coverage describes conversion of the existing Ghost Blasters dark ride to Kaleidoscape."
+        }
+      ],
+      "date": "2019",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Meow Wolf’s Kaleidoscape",
+          "oldValue": "Ghost Blasters II"
+        },
+        {
+          "path": "slug",
+          "newValue": "kaleidoscape",
+          "oldValue": "ghost-blasters"
+        },
+        {
+          "path": "rideModel",
+          "newValue": "unknown",
+          "oldValue": {
+            "rideModelId": "sally-ghost-blasters"
+          }
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "environment": "indoor",
+  "rideModel": "unknown",
+  "heightRestrictionCm": {
+    "min": 76,
+    "minUnaccompanied": 107
+  }
+}
