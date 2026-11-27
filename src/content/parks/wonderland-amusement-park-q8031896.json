@@ -1,12 +1,115 @@
 {
   "draft": true,
   "id": "q8031896",
-  "slug": "wonderland-amusement-park-united-states-3",
+  "slug": "wonderland-amusement-park-san-diego",
   "wikidataId": "Q8031896",
-  "name": "Wonderland Amusement Park",
-  "status": "operating",
+  "name": "Wonderland Amusement Park (San Diego)",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Abbott Street and Voltaire Street",
+    "locality": "San Diego",
+    "region": "California",
     "countryCode": "US"
-  }
+  },
+  "timezone": "America/Los_Angeles",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "California"
+    },
+    {
+      "adminLevel": 6,
+      "name": "San Diego County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "San Diego"
+    }
+  ],
+  "areaHectares": 3.24,
+  "sources": [
+    {
+      "name": "City of San Diego — Ocean Beach historic context",
+      "url": "https://www.sandiego.gov/sites/default/files/legacy/planning-commission/pdf/pcreports/2013/pc13072part2.pdf",
+      "description": "Documents eight paved acres near Abbott Street and Voltaire Street, opening to the public in 1913, and storm-damage-era closure."
+    },
+    {
+      "name": "City of San Diego — historic preservation framework",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-11/attachment-1-phase-1-hcs-framework.pdf",
+      "description": "Names the distinct 1913–1916 Ocean Beach Wonderland Park and contrasting Belmont Park site."
+    },
+    {
+      "name": "San Diego History Center — early amusement park photographic archive",
+      "url": "https://sandiegohistory.org/collection/photographs/amuseparks/"
+    },
+    {
+      "name": "Ocean Beach Historical Society — Wonderland first opening",
+      "url": "https://obhistory.org/2013/05/24/wonderland-100-year-celebration/"
+    },
+    {
+      "name": "OpenStreetMap contributors — California",
+      "url": "https://www.openstreetmap.org/relation/165475",
+      "description": "Administrative boundary at level 4. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — San Diego County",
+      "url": "https://www.openstreetmap.org/relation/396482",
+      "description": "Administrative boundary at level 6. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — San Diego",
+      "url": "https://www.openstreetmap.org/relation/253832",
+      "description": "Administrative boundary at level 8. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1913-07-04",
+      "title": "Wonderland opens in Ocean Beach",
+      "sources": [
+        {
+          "name": "Ocean Beach Historical Society — Wonderland first opening",
+          "url": "https://obhistory.org/2013/05/24/wonderland-100-year-celebration/"
+        },
+        {
+          "name": "City of San Diego — Ocean Beach historic context",
+          "url": "https://www.sandiego.gov/sites/default/files/legacy/planning-commission/pdf/pcreports/2013/pc13072part2.pdf",
+          "description": "Documents eight paved acres near Abbott Street and Voltaire Street, opening to the public in 1913, and storm-damage-era closure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1916",
+      "title": "Wonderland closes",
+      "sources": [
+        {
+          "name": "City of San Diego — historic preservation framework",
+          "url": "https://www.sandiego.gov/sites/default/files/2026-11/attachment-1-phase-1-hcs-framework.pdf",
+          "description": "Names the distinct 1913–1916 Ocean Beach Wonderland Park and contrasting Belmont Park site."
+        },
+        {
+          "name": "City of San Diego — Ocean Beach historic context",
+          "url": "https://www.sandiego.gov/sites/default/files/legacy/planning-commission/pdf/pcreports/2013/pc13072part2.pdf",
+          "description": "Documents eight paved acres near Abbott Street and Voltaire Street, opening to the public in 1913, and storm-damage-era closure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
 }
