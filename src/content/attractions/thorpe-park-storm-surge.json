@@ -5,6 +5,66 @@
   "parkId": "q2301819",
   "history": [
     {
+      "date": "2004",
+      "title": "Storm Surge opened at Cypress Gardens",
+      "description": "The WhiteWater raft attraction was installed on the Adventure Grove midway.",
+      "sources": [
+        {
+          "name": "Cypress Gardens Adventure Park — original 2006 operating brochure and illustrated map",
+          "url": "https://newsplusnotes.blogspot.com/2009/04/sabrinas-brochure-spotlight-cypress.html",
+          "description": "Visually inspected operator maps and pamphlet scans. The 2006 Adventure Grove list has 39 named rides, and the brochure identifies Splash Island, gardens, entertainment, dining and shops."
+        },
+        {
+          "name": "Theme Park Review — November 26, 2004 Florida Preview Days",
+          "url": "https://www.themeparkreview.com/cypress2004/cypress1.htm",
+          "description": "Dated eyewitness visit and ride photographs verify 2004 previews and the early roller coaster roster."
+        },
+        {
+          "name": "Rides 4 U — Cypress Gardens equipment brokerage advertisement, March 2010",
+          "url": "https://amusementtoday.com/backissues/at_march_2010_web.pdf",
+          "description": "Photographed seller’s catalogue identifies advertised equipment and makers, including Starliner, spinning coaster, Double-Decker Carousel, Red Baron, bumper cars, pony carts, Hang Gliders and WhiteWater water rides. Sale listing alone does not establish a destination."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2397019"
+        },
+        {
+          "path": "name",
+          "newValue": "Storm Surge"
+        },
+        {
+          "path": "slug",
+          "newValue": "cypress-gardens-storm-surge"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "cypress-gardens-adventure-grove"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "whitewater-west"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "whitewater-spinning-rapids"
+          }
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "description",
+          "newValue": "WhiteWater circular raft flume on the Cypress Gardens Adventure Grove midway."
+        }
+      ]
+    },
+    {
       "date": "2011",
       "title": "Reopened at Thorpe Park",
       "changes": [
@@ -12,6 +72,11 @@
           "path": "parkId",
           "oldValue": "q2397019",
           "newValue": "q2301819"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "thorpe-park-amity",
+          "oldValue": "cypress-gardens-adventure-grove"
         }
       ],
       "sources": [
@@ -43,11 +108,32 @@
       "name": "Amusement Today — 2011 additions",
       "url": "https://www.amusementtoday.com/backissues/at_may_2011_web.pdf",
       "description": "Identifies the WhiteWater West Spinning Rapids ride as transferred from Cypress Gardens to Thorpe Park."
+    },
+    {
+      "name": "Cypress Gardens Adventure Park — original 2006 operating brochure and illustrated map",
+      "url": "https://newsplusnotes.blogspot.com/2009/04/sabrinas-brochure-spotlight-cypress.html",
+      "description": "Visually inspected operator maps and pamphlet scans. The 2006 Adventure Grove list has 39 named rides, and the brochure identifies Splash Island, gardens, entertainment, dining and shops."
+    },
+    {
+      "name": "Rides 4 U — Cypress Gardens equipment brokerage advertisement, March 2010",
+      "url": "https://amusementtoday.com/backissues/at_march_2010_web.pdf",
+      "description": "Photographed seller’s catalogue identifies advertised equipment and makers, including Starliner, spinning coaster, Double-Decker Carousel, Red Baron, bumper cars, pony carts, Hang Gliders and WhiteWater water rides. Sale listing alone does not establish a destination."
+    },
+    {
+      "name": "Thorpe Park — Storm Surge official page",
+      "url": "https://www.thorpepark.com/explore/theme-park/rides/storm-surge/",
+      "description": "Current operator ride directory and specifications."
     }
   ],
   "status": "seasonal",
   "attractionType": "ride",
   "draft": false,
   "enclosingParkRegionId": "thorpe-park-amity",
-  "description": "Spinning raft ride transferred from Cypress Gardens in Florida to Thorpe Park for 2011."
+  "description": "Spinning raft ride transferred from Cypress Gardens in Florida to Thorpe Park for 2011.",
+  "manufacturerIds": [
+    "whitewater-west"
+  ],
+  "rideModel": {
+    "rideModelId": "whitewater-spinning-rapids"
+  }
 }
