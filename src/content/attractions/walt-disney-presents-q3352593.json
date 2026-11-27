@@ -1,21 +1,91 @@
 {
-  "draft": true,
   "id": "q3352593",
   "slug": "walt-disney-presents",
-  "wikidataId": "Q3352593",
-  "parkId": "q1345090",
   "name": "Walt Disney Presents",
+  "draft": false,
+  "parkId": "q1345090",
   "status": "operating",
-  "description": "gallery at Disney's Hollywood Studios",
+  "attractionType": "exhibit",
+  "environment": "indoor",
+  "description": "A permanent exhibit of Walt Disney’s life and work with a screening room used for the One Man’s Dream film and selected previews.",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors — Walt Disney Presents",
+      "url": "https://www.openstreetmap.org/way/412885186",
+      "description": "Mapped geometry or point and place labels, ODbL."
+    },
+    {
+      "name": "Walt Disney World — Walt Disney Presents",
+      "url": "https://disneyworld.disney.go.com/attractions/hollywood-studios/walt-disney-presents/"
+    },
+    {
+      "name": "Walt Disney Archives via D23 — Walt Disney: One Man’s Dream exhibit and film",
+      "url": "https://d23.com/a-to-z/walt-disney-one-mans-dream/"
+    },
+    {
+      "name": "Walt Disney World — March 2023 park guide",
+      "url": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-services/services-standard-assets/ops-comm/wdw-csd/theme-park-collateral/park-maps/hollywood-studios/2023-03-23/DHS_0323_EN-KM.pdf"
+    },
+    {
+      "name": "TouringPlans — official public opening dates as independently catalogued",
+      "url": "https://touringplans.com/hollywood-studios/attractions/opening-dates"
+    }
+  ],
+  "enclosingParkRegionId": "hollywood-studios-pixar-plaza",
   "location": {
     "lat": 28.3572239,
     "lng": -81.5612242
   },
-  "sources": [
+  "history": [
     {
-      "name": "OpenStreetMap contributors",
-      "url": "https://www.openstreetmap.org/way/412885186",
-      "description": "Center of the mapped way for Walt Disney Presents. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+      "date": "2001-10-01",
+      "title": "Opens as Walt Disney: One Man’s Dream",
+      "sources": [
+        {
+          "name": "Walt Disney Archives via D23 — Walt Disney: One Man’s Dream exhibit and film",
+          "url": "https://d23.com/a-to-z/walt-disney-one-mans-dream/"
+        },
+        {
+          "name": "TouringPlans — official public opening dates as independently catalogued",
+          "url": "https://touringplans.com/hollywood-studios/attractions/opening-dates"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Walt Disney: One Man’s Dream"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Exhibit begins operating as Walt Disney Presents",
+      "sources": [
+        {
+          "name": "Walt Disney World — Walt Disney Presents",
+          "url": "https://disneyworld.disney.go.com/attractions/hollywood-studios/walt-disney-presents/"
+        },
+        {
+          "name": "TouringPlans — official public opening dates as independently catalogued",
+          "url": "https://touringplans.com/hollywood-studios/attractions/opening-dates"
+        },
+        {
+          "name": "Walt Disney World — March 2023 park guide",
+          "url": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-services/services-standard-assets/ops-comm/wdw-csd/theme-park-collateral/park-maps/hollywood-studios/2023-03-23/DHS_0323_EN-KM.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Walt Disney Presents",
+          "oldValue": "Walt Disney: One Man’s Dream"
+        }
+      ]
     }
-  ]
+  ],
+  "wikidataId": "Q3352593"
 }
