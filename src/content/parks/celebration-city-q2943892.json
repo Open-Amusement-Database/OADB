@@ -4,9 +4,87 @@
   "slug": "celebration-city",
   "wikidataId": "Q2943892",
   "name": "Celebration City",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Missouri",
+    "locality": "Branson",
+    "region": "Missouri",
     "countryCode": "US"
-  }
+  },
+  "timezone": "America/Chicago",
+  "sources": [
+    {
+      "name": "CoasterGallery — personal photographs of Celebration City",
+      "url": "https://www.coastergallery.com/2003T/CC.html",
+      "description": "Documents Branson USA from 1999 and reopening under the Celebration City name in May 2003."
+    },
+    {
+      "name": "Branson Courier — October 2008 closure announcement",
+      "url": "https://bransoncourier.com/?m=200810",
+      "description": "Quotes the Herschend statement terminating Celebration City on October 25, 2008."
+    },
+    {
+      "name": "Amusement Today — May 2012 North American new ride survey",
+      "url": "https://amusementtoday.com/backissues/at_may_2012.pdf",
+      "description": "Contemporary trade reporting identifies the Cliffhanger coaster from Celebration City and Zierer Tivoli from Wild Zone Adventures."
+    }
+  ],
+  "history": [
+    {
+      "date": "1999",
+      "title": "Branson USA opens",
+      "sources": [
+        {
+          "name": "CoasterGallery — personal photographs of Celebration City",
+          "url": "https://www.coastergallery.com/2003T/CC.html",
+          "description": "Documents Branson USA from 1999 and reopening under the Celebration City name in May 2003."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Branson USA"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2003-05",
+      "title": "Redeveloped park reopens as Celebration City",
+      "sources": [
+        {
+          "name": "CoasterGallery — personal photographs of Celebration City",
+          "url": "https://www.coastergallery.com/2003T/CC.html",
+          "description": "Documents Branson USA from 1999 and reopening under the Celebration City name in May 2003."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Celebration City",
+          "oldValue": "Branson USA"
+        }
+      ]
+    },
+    {
+      "date": "2008-10-25",
+      "title": "Final day of operation",
+      "sources": [
+        {
+          "name": "Branson Courier — October 2008 closure announcement",
+          "url": "https://bransoncourier.com/?m=200810",
+          "description": "Quotes the Herschend statement terminating Celebration City on October 25, 2008."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
 }
