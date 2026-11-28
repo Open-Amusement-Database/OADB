@@ -1,12 +1,132 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q6703568",
   "slug": "luna-park-pittsburgh",
   "wikidataId": "Q6703568",
   "name": "Luna Park, Pittsburgh",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Oakland",
-    "countryCode": "US"
-  }
+    "countryCode": "US",
+    "region": "Pennsylvania",
+    "locality": "Pittsburgh",
+    "streetAddress": "Baum Boulevard and North Craig Street"
+  },
+  "geo": {
+    "lat": 40.4533,
+    "lng": -79.9512
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Pennsylvania"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Allegheny County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Pittsburgh"
+    }
+  ],
+  "sources": [
+    {
+      "name": "The Ephemera Journal, manager J. P. Eckhardt’s letter and park photographs",
+      "url": "https://www.ephemerasociety.org/wp-content/uploads/2023/11/Ephemera-Journal-Vol-25-Issue-1.pdf",
+      "description": "Contemporary evidence for operation, named attractions and management in 1909. Describes seven acres of amusements."
+    },
+    {
+      "name": "Pittsburgh Post-Gazette archive, Where was Luna Park?",
+      "url": "https://newsinteractive.post-gazette.com/thedigs/2013/06/28/where-was-luna-park/",
+      "description": "Includes site photographs, sixteen-acre site, Frederick Ingersoll and live entertainment."
+    },
+    {
+      "name": "Historical overview and bibliography",
+      "url": "https://en.wikipedia.org/wiki/Luna_Park%2C_Pittsburgh",
+      "description": "Secondary inventory and original citations for this particular site."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q6703568",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/24763269",
+      "description": "Road beside the former Oakland park. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "U.S. Census Bureau geocoder",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-79.9512&y=40.4533&benchmark=Public_AR_Current&vintage=Current_Current&format=json&layers=all",
+      "description": "Administrative boundaries at the mapped site."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Luna_Park%2C_Pittsburgh",
+  "history": [
+    {
+      "date": "1905-06-05",
+      "title": "Opened to the public",
+      "sources": [
+        {
+          "name": "The Ephemera Journal, manager J. P. Eckhardt’s letter and park photographs",
+          "url": "https://www.ephemerasociety.org/wp-content/uploads/2023/11/Ephemera-Journal-Vol-25-Issue-1.pdf",
+          "description": "Contemporary evidence for operation, named attractions and management in 1909. Describes seven acres of amusements."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1908",
+      "title": "Management changed",
+      "sources": [
+        {
+          "name": "The Ephemera Journal, manager J. P. Eckhardt’s letter and park photographs",
+          "url": "https://www.ephemerasociety.org/wp-content/uploads/2023/11/Ephemera-Journal-Vol-25-Issue-1.pdf",
+          "description": "Contemporary evidence for operation, named attractions and management in 1909. Describes seven acres of amusements."
+        }
+      ]
+    },
+    {
+      "date": "1909",
+      "title": "Last operating season",
+      "sources": [
+        {
+          "name": "The Ephemera Journal, manager J. P. Eckhardt’s letter and park photographs",
+          "url": "https://www.ephemerasociety.org/wp-content/uploads/2023/11/Ephemera-Journal-Vol-25-Issue-1.pdf",
+          "description": "Contemporary evidence for operation, named attractions and management in 1909. Describes seven acres of amusements."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "areaHectares": 6.47,
+  "operation": [
+    {
+      "organizationId": "luna-park-amusement-company-pittsburgh",
+      "sources": [
+        {
+          "name": "The Ephemera Journal, manager J. P. Eckhardt’s letter and park photographs",
+          "url": "https://www.ephemerasociety.org/wp-content/uploads/2023/11/Ephemera-Journal-Vol-25-Issue-1.pdf",
+          "description": "Contemporary evidence for operation, named attractions and management in 1909. Describes seven acres of amusements."
+        }
+      ],
+      "effectiveFrom": "1905"
+    }
+  ]
 }
