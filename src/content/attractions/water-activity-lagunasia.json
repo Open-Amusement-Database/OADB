@@ -4,10 +4,10 @@
   "draft": false,
   "parkId": "q643755",
   "name": "Bumper Boats",
-  "status": "operating",
+  "status": "seasonal",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Electric bumper boats touring the lazy river and the centre pool.",
+  "description": "Electric bumper boats on the pool, run only in the pool-off season. The page says operation resumed on 2 October 2026.",
   "heightRestrictionCm": {
     "min": 120
   },
@@ -18,8 +18,25 @@
     {
       "name": "Lagunasia — バンパーボート (official)",
       "url": "https://www.lagunatenbosch.co.jp/lagunasia/attraction/detail/a21.html",
-      "description": "The attraction page titles this 「バンパーボート」. The directory still links it as ウォーターアクティビティ. 「電動ボートに乗って、流れるプールやセンタープールを周遊」. Height 120 cm and up. Closed in bad weather. Checked 2026-11-28."
+      "description": "Page title in the browser is ウォーターアクティビティ; the attraction name on the page is 「バンパーボート」. 「【プールオフ期限定】」 and 「2026年10月2日(金)運営再開」. Height 120 cm and up. Checked 2026-11-28."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2026-10-02",
+      "title": "Resumed for the pool-off season",
+      "sources": [
+        {
+          "name": "Lagunasia — バンパーボート (official)",
+          "url": "https://www.lagunatenbosch.co.jp/lagunasia/attraction/detail/a21.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
+    }
+  ]
 }
