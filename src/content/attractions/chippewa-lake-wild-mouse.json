@@ -4,10 +4,10 @@
   "slug": "chippewa-lake-wild-mouse",
   "draft": false,
   "attractionType": "ride",
-  "status": "defunct",
+  "status": "removed",
   "parkId": "q5101669",
   "rideModel": {
-    "rideModelId": "schiff-wild-mouse"
+    "rideModelId": "b-a-schiff-large-wild-mouse"
   },
   "history": [
     {
@@ -33,8 +33,13 @@
     },
     {
       "date": "1972",
-      "title": "Documented as Wild Mouse",
+      "title": "Same Wild Mouse opens at Chippewa Lake",
       "sources": [
+        {
+          "name": "Roller Coaster DataBase — Wild Mouse",
+          "url": "https://rcdb.com/694.htm",
+          "description": "B. A. Schiff Large variant and whole ride move from Geauga Lake. Reports 1972 opening with possible one-year uncertainty."
+        },
         {
           "name": "Geauga Lake installation history and photographic archive",
           "url": "https://coasterpedia.net/wiki/Geauga_Lake_%26_Wildwater_Kingdom",
@@ -47,7 +52,8 @@
           "newValue": "q5101669",
           "oldValue": "q3100026"
         }
-      ]
+      ],
+      "description": "RCDB links the installation to the same Geauga Lake machine and places transition around 1972."
     },
     {
       "date": "1978",
@@ -59,9 +65,37 @@
           "description": "Secondary inventory and original citations for this particular site."
         }
       ]
+    },
+    {
+      "date": "2013",
+      "title": "Remaining Wild Mouse removed",
+      "description": "The ride stood derelict onsite following closure. The structure was gone by 2013.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Wild Mouse",
+          "url": "https://rcdb.com/694.htm",
+          "description": "B. A. Schiff Large variant and whole ride move from Geauga Lake. Reports 1972 opening with possible one-year uncertainty."
+        },
+        {
+          "name": "Coaster101 — 2014 visit and surviving coaster structures",
+          "url": "https://www.coaster101.com/2014/04/08/chippewa-lake-park-gone-forgotten-part-ii/",
+          "description": "Firsthand account distinguishes different demolition dates for the Big Dipper and Wild Mouse."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
     }
   ],
   "sources": [
+    {
+      "name": "Roller Coaster DataBase — Wild Mouse",
+      "url": "https://rcdb.com/694.htm",
+      "description": "B. A. Schiff Large variant and whole ride move from Geauga Lake. Reports 1972 opening with possible one-year uncertainty."
+    },
     {
       "name": "Geauga Lake installation history and photographic archive",
       "url": "https://coasterpedia.net/wiki/Geauga_Lake_%26_Wildwater_Kingdom",
@@ -76,9 +110,34 @@
       "name": "Historical overview and bibliography",
       "url": "https://en.wikipedia.org/wiki/Geauga_Lake",
       "description": "Secondary inventory and original citations for this particular site."
+    },
+    {
+      "name": "Detroiturbex — photographed former rides and buildings",
+      "url": "https://detroiturbex.com/content/outside/oh_chippewa/index.html",
+      "description": "Dated photographs of park remains and clearance. Useful for demonstrating physical remnants and earlier structures."
+    },
+    {
+      "name": "Coaster101 — 2014 visit and surviving coaster structures",
+      "url": "https://www.coaster101.com/2014/04/08/chippewa-lake-park-gone-forgotten-part-ii/",
+      "description": "Firsthand account distinguishes different demolition dates for the Big Dipper and Wild Mouse."
     }
   ],
   "manufacturerIds": [
     "ba-schiff-and-associates"
-  ]
+  ],
+  "description": "B. A. Schiff Large Wild Mouse hybrid coaster. This same ride operated at Geauga Lake before opening at Chippewa Lake around 1972. The derelict structure was later dismantled.",
+  "enclosingParkRegionId": "chippewa-lake-midway",
+  "trajectory": {
+    "trackMaterial": "steel",
+    "supportMaterial": "wood",
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  }
 }
