@@ -1,10 +1,107 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3311879",
   "slug": "mickey-mouse-revue",
   "wikidataId": "Q3311879",
-  "parkId": "q206859",
+  "parkId": "q843997",
   "name": "Mickey Mouse Revue",
-  "status": "operating",
-  "description": "attraction type at Disney theme parks"
+  "status": "removed",
+  "description": "Audio-Animatronic musical presentation transferred from Magic Kingdom to the opening-day roster at Tokyo Disneyland. Both installations were replaced by Mickey’s PhilharMagic.",
+  "attractionType": "theater",
+  "sources": [
+    {
+      "name": "Disney A to Z — Mickey Mouse Revue",
+      "url": "https://d23.com/a-to-z/mickey-mouse-revue/",
+      "description": "The Disney archive identifies the move from Florida to Tokyo Disneyland, with both sets of exact dates."
+    },
+    {
+      "name": "FOX 13 Tampa Bay — Disney’s opening day roster and archives",
+      "url": "https://www.fox13news.com/news/what-attractions-were-open-when-magic-kingdom-debuted-in-1971",
+      "description": "Disney’s archives and communications supply the original operating installations."
+    }
+  ],
+  "history": [
+    {
+      "date": "1971-10-01",
+      "title": "Original Florida installation",
+      "description": "The show operated in the Magic Kingdom Fantasyland Theater through September 14, 1980.",
+      "sources": [
+        {
+          "name": "Disney A to Z — Mickey Mouse Revue",
+          "url": "https://d23.com/a-to-z/mickey-mouse-revue/",
+          "description": "The Disney archive identifies the move from Florida to Tokyo Disneyland, with both sets of exact dates."
+        },
+        {
+          "name": "FOX 13 Tampa Bay — Disney’s opening day roster and archives",
+          "url": "https://www.fox13news.com/news/what-attractions-were-open-when-magic-kingdom-debuted-in-1971",
+          "description": "Disney’s archives and communications supply the original operating installations."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1324340"
+        },
+        {
+          "path": "name",
+          "newValue": "Mickey Mouse Revue"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "magic-kingdom-castle-courtyard"
+        }
+      ]
+    },
+    {
+      "date": "1980-09-14",
+      "title": "Florida production closed",
+      "description": "Disney removed the Revue for shipment to Tokyo.",
+      "sources": [
+        {
+          "name": "Disney A to Z — Mickey Mouse Revue",
+          "url": "https://d23.com/a-to-z/mickey-mouse-revue/",
+          "description": "The Disney archive identifies the move from Florida to Tokyo Disneyland, with both sets of exact dates."
+        }
+      ]
+    },
+    {
+      "date": "1983-04-15",
+      "title": "Reopened at Tokyo Disneyland",
+      "description": "The transferred Audio-Animatronic show opened with Tokyo Disneyland.",
+      "sources": [
+        {
+          "name": "Disney A to Z — Mickey Mouse Revue",
+          "url": "https://d23.com/a-to-z/mickey-mouse-revue/",
+          "description": "The Disney archive identifies the move from Florida to Tokyo Disneyland, with both sets of exact dates."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q843997"
+        },
+        {
+          "path": "name",
+          "newValue": "Mickey Mouse Revue"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": null
+        }
+      ]
+    },
+    {
+      "date": "2009-05-25",
+      "title": "Tokyo production closed",
+      "description": "Tokyo discontinued the show ahead of Mickey’s PhilharMagic.",
+      "sources": [
+        {
+          "name": "Disney A to Z — Mickey Mouse Revue",
+          "url": "https://d23.com/a-to-z/mickey-mouse-revue/",
+          "description": "The Disney archive identifies the move from Florida to Tokyo Disneyland, with both sets of exact dates."
+        }
+      ]
+    }
+  ],
+  "environment": "indoor"
 }

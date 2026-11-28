@@ -5,17 +5,54 @@
   "parkId": "q1324340",
   "name": "The Many Adventures of Winnie the Pooh",
   "status": "operating",
-  "description": "dark ride at Disney theme parks themed after Disney's Winnie the Pooh",
-  "draft": true,
+  "description": "Family dark ride in honey-pot vehicles. Uses the former Mr. Toad building with a different ride experience.",
+  "draft": false,
   "location": {
-    "lat": 28.4199628,
-    "lng": -81.5803534
+    "lat": 28.42003,
+    "lng": -81.58031
   },
   "sources": [
     {
-      "name": "OpenStreetMap contributors",
+      "name": "OpenStreetMap contributors — The Many Adventures of Winnie the Pooh",
       "url": "https://www.openstreetmap.org/way/296376464",
-      "description": "Center of the mapped way for The Many Adventures of Winnie the Pooh. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+      "description": "Current feature cross-checked against the operator’s map. OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "Walt Disney World — The Many Adventures of Winnie the Pooh",
+      "url": "https://disneyworld.disney.go.com/attractions/magic-kingdom/many-adventures-of-winnie-the-pooh/",
+      "description": "Official current venue and rider rules for this installation."
+    },
+    {
+      "name": "Walt Disney World — September 2026 Magic Kingdom guide map",
+      "url": "https://r2-media.wdwnt.com/2026/09/MK-map-2026.pdf",
+      "description": "Operator-authored 2026 map. Verifies attraction, live entertainment, concessions, shops and numbered locations."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "history": [
+    {
+      "date": "1999-06-04",
+      "title": "The Many Adventures of Winnie the Pooh opened",
+      "description": "Opened to the public at Magic Kingdom.",
+      "sources": [
+        {
+          "name": "Walt Disney World — The Many Adventures of Winnie the Pooh",
+          "url": "https://disneyworld.disney.go.com/attractions/magic-kingdom/many-adventures-of-winnie-the-pooh/",
+          "description": "Official current venue and rider rules for this installation."
+        },
+        {
+          "name": "Walt Disney World — September 2026 Magic Kingdom guide map",
+          "url": "https://r2-media.wdwnt.com/2026/09/MK-map-2026.pdf",
+          "description": "Operator-authored 2026 map. Verifies attraction, live entertainment, concessions, shops and numbered locations."
+        },
+        {
+          "name": "OpenStreetMap contributors — The Many Adventures of Winnie the Pooh",
+          "url": "https://www.openstreetmap.org/way/296376464",
+          "description": "Current feature cross-checked against the operator’s map. OpenStreetMap data licensed ODbL."
+        }
+      ]
+    }
+  ],
+  "enclosingParkRegionId": "magic-kingdom-enchanted-forest",
+  "environment": "indoor"
 }
