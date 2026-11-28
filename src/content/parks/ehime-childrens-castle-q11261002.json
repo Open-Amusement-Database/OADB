@@ -4,13 +4,86 @@
   "wikidataId": "Q11261002",
   "name": "Ehime Children's Castle",
   "status": "operating",
+  "draft": false,
+  "tags": ["えひめこどもの城"],
+  "website": "https://www.i-kodomo.jp/",
   "address": {
+    "streetAddress": "108-1 Nishinocho Otsu",
+    "postalCode": "791-1135",
     "locality": "Matsuyama",
-    "countryCode": "JP"
+    "region": "Ehime Prefecture",
+    "countryCode": "JP",
+    "full": "〒791-1135 愛媛県松山市西野町乙108番地1"
   },
-  "administrativeRegionLevel1": {
-    "name": "Ehime Prefecture",
-    "wikidataId": "Q123376"
+  "geo": {
+    "lat": 33.759552,
+    "lng": 132.798248
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "areaHectares": 34.6,
+  "operation": [
+    {
+      "organizationId": "iyotetsu-sogo-kikaku",
+      "effectiveFrom": "2024-04-01",
+      "effectiveTo": "2029-03-31",
+      "notes": "Designated manager. The prefecture owns the children's welfare facility.",
+      "sources": [
+        {
+          "name": "Ehime Prefecture — designated-manager list",
+          "url": "https://www.pref.ehime.jp/page/7594.html"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Ehime Prefecture — designated-manager recruitment",
+      "url": "https://www.pref.ehime.jp/uploaded/attachment/41898.pdf",
+      "description": "Opened 平成10年10月24日. Address 松山市西野町乙108番地1, across Matsuyama 西野町 and Tobe 宮内. About 34.6 ha. A children's welfare facility under the Child Welfare Act. Checked 2026-11-28."
+    },
+    {
+      "name": "Ehime Children's Castle — group guide",
+      "url": "https://i-kodomo.jp/guide/group/pdf/guidance202608.pdf",
+      "description": "Hours 9:00–17:00. Closed Mondays, or the next day when Monday is a holiday, and 29 December through 1 January. Admission free. Ride rules and prices are in section 4. The contact line names 伊予鉄総合企画株式会社 as the designated manager. Checked 2026-11-28."
+    },
+    {
+      "name": "Geospatial Information Authority of Japan — address search",
+      "url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%BE%E5%B1%B1%E5%B8%82%E8%A5%BF%E9%87%8E%E7%94%BA%E4%B9%99108",
+      "description": "Lot point for 西野町乙108番地. A reverse geocode hits residential way 154658536 in 西野町 and returns postal 791-2191, which is not the address on the prefecture paper. Hierarchy follows Matsuyama. Checked 2026-11-28."
+    },
+    {
+      "name": "Wikimedia Commons search — えひめこどもの城",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%81%88%E3%81%B2%E3%82%81%E3%81%93%E3%81%A9%E3%82%82%E3%81%AE%E5%9F%8E",
+      "description": "Eleven files, including File:Kodomonosiro20220815 3.jpg. None attached in this pass. Checked 2026-11-28."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998-10-24",
+      "title": "Opened",
+      "description": "The prefecture's recruitment paper gives 平成10年10月24日 as the opening day.",
+      "sources": [
+        {
+          "name": "Ehime Prefecture — designated-manager recruitment",
+          "url": "https://www.pref.ehime.jp/uploaded/attachment/41898.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Ehime Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Matsuyama"
+    }
+  ]
 }
