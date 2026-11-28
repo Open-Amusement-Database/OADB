@@ -29,6 +29,16 @@
       "name": "DelGrosso’s Amusement Park — operator’s ride directory",
       "url": "https://www.mydelgrossopark.com/amusement-park-rides/",
       "description": "Operator lists the current rides in Tipton, Pennsylvania."
+    },
+    {
+      "name": "DelGrosso’s Park — Pharaoh’s Fury",
+      "url": "https://www.mydelgrossopark.com/amusement-park-rides/pharaohs-fury/",
+      "description": "Current operator ride description, operating policy and rider eligibility."
+    },
+    {
+      "name": "OpenStreetMap contributors — Pharaoh’s Fury",
+      "url": "https://www.openstreetmap.org/way/701702731",
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
     }
   ],
   "history": [
@@ -122,10 +132,33 @@
         },
         {
           "path": "enclosingParkRegionId",
-          "newValue": null,
+          "newValue": "delgrossos-midway",
           "oldValue": "cypress-gardens-adventure-grove"
+        },
+        {
+          "path": "location",
+          "newValue": {
+            "lat": 40.630189,
+            "lng": -78.292368
+          }
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 107,
+            "minUnaccompanied": 122
+          }
         }
       ]
     }
-  ]
+  ],
+  "enclosingParkRegionId": "delgrossos-midway",
+  "location": {
+    "lat": 40.630189,
+    "lng": -78.292368
+  },
+  "heightRestrictionCm": {
+    "min": 107,
+    "minUnaccompanied": 122
+  }
 }
