@@ -4,15 +4,24 @@
   "wikidataId": "Q11235188",
   "name": "Country Farm Tokyo German Village",
   "status": "operating",
+  "draft": false,
+  "tags": [
+    "東京ドイツ村"
+  ],
+  "website": "https://t-doitsumura.co.jp/",
   "address": {
+    "postalCode": "299-0204",
+    "streetAddress": "419 Nagayoshi",
     "locality": "Sodegaura",
-    "countryCode": "JP"
+    "region": "Chiba Prefecture",
+    "countryCode": "JP",
+    "full": "〒299-0204 千葉県袖ケ浦市永吉419"
   },
-  "administrativeRegionLevel1": {
-    "name": "Chiba Prefecture",
-    "wikidataId": "Q80011"
+  "geo": {
+    "lat": 35.405704,
+    "lng": 140.054489
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
   "socials": {
     "facebook": "https://www.facebook.com/Tokyo.doitsumura",
     "instagram": "https://www.instagram.com/tokyo_german_village_official",
@@ -20,11 +29,59 @@
     "youtube": "https://www.youtube.com/channel/UCMcd7MEQeGTyrCpaqVV_I7w",
     "x": "https://x.com/t_doitsu"
   },
+  "operation": [
+    {
+      "organizationId": "meiwa-kosan",
+      "notes": "The company profile names 明和興産株式会社 東京ドイツ村事業部 as the operator. The company's September 1965 founding is not the park's opening.",
+      "sources": [
+        {
+          "name": "Country Farm Tokyo German Village — company profile",
+          "url": "https://t-doitsumura.co.jp/company-profile/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Country Farm Tokyo German Village — official social accounts",
-      "url": "https://t-doitsumura.co.jp/",
-      "description": "Official website links the facebook, instagram, tiktok, youtube, x accounts recorded in socials. Checked 2026-11-18."
+      "name": "Country Farm Tokyo German Village — access",
+      "url": "https://t-doitsumura.co.jp/access/",
+      "description": "住所 〒299-0204 千葉県袖ケ浦市永吉419. Checked 2026-11-28."
+    },
+    {
+      "name": "Country Farm Tokyo German Village — company profile",
+      "url": "https://t-doitsumura.co.jp/company-profile/",
+      "description": "Operator 明和興産株式会社 東京ドイツ村事業部. Established 昭和40年9月. Same address. Checked 2026-11-28."
+    },
+    {
+      "name": "Country Farm Tokyo German Village — attraction list",
+      "url": "https://t-doitsumura.co.jp/attraction/",
+      "description": "20 listed attractions. Butaten Kids Coaster is stopped after an error with no restart date. Grass sled, Super Swinger and the trampoline were paused that day because surfaces were wet. Checked 2026-11-28."
+    },
+    {
+      "name": "Geospatial Information Authority of Japan — 永吉419",
+      "url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%A2%96%E3%82%B1%E6%B5%A6%E5%B8%82%E6%B0%B8%E5%90%89419",
+      "description": "Address point 35.405704, 140.054489, titled 千葉県袖ケ浦市永吉４１９番地."
+    },
+    {
+      "name": "Wikimedia Commons search — 東京ドイツ村",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E6%9D%B1%E4%BA%AC%E3%83%89%E3%82%A4%E3%83%84%E6%9D%91",
+      "description": "Files exist, including park overviews. None attached in this pass. Checked 2026-11-28."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/166094585",
+      "description": "Reverse geocode of the GSI address point hits tertiary way 166094585, not the park. Hierarchy is Chiba Prefecture and Sodegaura. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "history": [],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Chiba Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Sodegaura"
     }
   ]
 }
