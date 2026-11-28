@@ -72,6 +72,19 @@ describe("getParkSubdivision", () => {
     ).toBe("Bavaria");
   });
 
+  it("groups Japanese parks by prefecture", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "JP" },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: "Japan" },
+          { adminLevel: 4, name: "Chiba Prefecture" },
+          { adminLevel: 7, name: "Urayasu" },
+        ],
+      }),
+    ).toBe("Chiba Prefecture");
+  });
+
   it("groups Georgian parks by region, including Tbilisi's regional boundary", () => {
     expect(
       getParkSubdivision({
