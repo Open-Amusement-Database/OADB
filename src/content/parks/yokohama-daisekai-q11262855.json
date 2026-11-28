@@ -4,25 +4,74 @@
   "wikidataId": "Q11262855",
   "name": "Yokohama Daisekai",
   "status": "operating",
+  "draft": false,
+  "tags": ["横浜大世界"],
+  "website": "https://www.daska.jp/",
   "address": {
-    "locality": "Yamashitachō",
-    "countryCode": "JP"
+    "streetAddress": "97-4 Yamashitacho",
+    "postalCode": "231-0023",
+    "locality": "Yokohama",
+    "region": "Kanagawa Prefecture",
+    "countryCode": "JP",
+    "full": "〒231-0023 神奈川県横浜市中区山下町97番地4"
   },
-  "administrativeRegionLevel1": {
-    "name": "Kanagawa Prefecture",
-    "wikidataId": "Q127513"
+  "geo": {
+    "lat": 35.442383,
+    "lng": 139.648666
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
   "socials": {
     "x": "https://x.com/YokohamaDASKA",
-    "facebook": "https://www.facebook.com/yokohamadaisekai",
-    "instagram": "https://www.instagram.com/yokohamadaisekai"
+    "facebook": "https://www.facebook.com/yokohamadaisekai/",
+    "instagram": "https://www.instagram.com/yokohamadaisekai/"
   },
+  "operation": [
+    {
+      "organizationId": "yokohama-daisekai-co",
+      "notes": "The company was established on 24 July 2003. That date was not stated as the building's opening day.",
+      "sources": [
+        {
+          "name": "Yokohama Daisekai — company",
+          "url": "https://www.daska.jp/company"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Yokohama Daisekai — official social accounts",
-      "url": "https://www.daska.jp/",
-      "description": "Official website links the x, facebook, instagram accounts recorded in socials. Checked 2026-11-18."
+      "name": "Yokohama Daisekai — about",
+      "url": "https://www.daska.jp/about",
+      "description": "An indoor entertainment building in Yokohama Chinatown: play, shopping, food and relaxation. No opening date. Checked 2026-11-28."
+    },
+    {
+      "name": "Yokohama Daisekai — access",
+      "url": "https://www.daska.jp/access",
+      "description": "〒231-0023 横浜市中区山下町97, facing 天長門. Hours 10:00–21:00, varying by floor and day. Open every day. Checked 2026-11-28."
+    },
+    {
+      "name": "Geospatial Information Authority of Japan — address search",
+      "url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E5%B1%B1%E4%B8%8B%E7%94%BA97",
+      "description": "Lot point for 山下町97番地. A reverse geocode hits parking way 89950473 on 媽祖小路 and returns postal 231-0017. Hierarchy follows Naka Ward. Checked 2026-11-28."
+    },
+    {
+      "name": "Wikimedia Commons search — 横浜大世界",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E6%A8%AA%E6%B5%9C%E5%A4%A7%E4%B8%96%E7%95%8C",
+      "description": "Thirty-six files, including File:Yokohama Daisekai 01.JPG. None attached in this pass. Checked 2026-11-28."
+    }
+  ],
+  "history": [],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Kanagawa Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Yokohama"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Naka"
     }
   ]
 }
