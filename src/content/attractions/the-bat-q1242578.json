@@ -1,21 +1,157 @@
 {
-  "draft": true,
   "id": "q1242578",
   "slug": "the-bat",
-  "wikidataId": "Q1242578",
-  "parkId": "q953752",
   "name": "The Bat",
-  "status": "operating",
-  "description": "roller coaster",
-  "location": {
-    "lat": 39.3469558,
-    "lng": -84.2647859
-  },
+  "draft": false,
+  "parkId": "q953752",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Arrow suspended coaster originally opened as Top Gun, later Flight Deck. It is the second Kings Island coaster to use The Bat name.",
   "sources": [
+    {
+      "name": "Kings Island attraction page",
+      "url": "https://www.sixflags.com/kingsisland/attractions/the-bat"
+    },
+    {
+      "name": "Kings Island official 2026 accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+    },
+    {
+      "name": "Kings Island official 2026 park and Soak City maps",
+      "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+    },
+    {
+      "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+      "url": "https://kicentral.com/parkhistory/timeline/"
+    },
+    {
+      "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+      "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+    },
+    {
+      "name": "OpenStreetMap contributors — The Bat",
+      "url": "https://www.openstreetmap.org/way/96577065",
+      "description": "Mapped geometry or point and place labels, ODbL."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/96577060",
       "description": "Center of the mapped way for The Bat. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 716.89,
+    "metrics": {
+      "heightM": 23.77,
+      "maxSpeedKmh": 82.08,
+      "inversionsCount": 0
+    }
+  },
+  "rideModel": {
+    "rideModelId": "arrow-suspended-coaster"
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "enclosingParkRegionId": "kings-island-action-zone",
+  "location": {
+    "lat": 39.3475897,
+    "lng": -84.2652383
+  },
+  "history": [
+    {
+      "date": "1993",
+      "title": "Opens to the public",
+      "sources": [
+        {
+          "name": "Kings Island attraction page",
+          "url": "https://www.sixflags.com/kingsisland/attractions/the-bat"
+        },
+        {
+          "name": "Kings Island official 2026 accessibility guide",
+          "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+        },
+        {
+          "name": "Kings Island official 2026 park and Soak City maps",
+          "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Name recorded as Top Gun",
+      "sources": [
+        {
+          "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+          "url": "https://kicentral.com/parkhistory/timeline/"
+        },
+        {
+          "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+          "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Top Gun"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Name recorded as Flight Deck",
+      "sources": [
+        {
+          "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+          "url": "https://kicentral.com/parkhistory/timeline/"
+        },
+        {
+          "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+          "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Flight Deck"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Name recorded as The Bat",
+      "sources": [
+        {
+          "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+          "url": "https://kicentral.com/parkhistory/timeline/"
+        },
+        {
+          "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+          "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "The Bat"
+        }
+      ]
+    }
+  ],
+  "wikidataId": "Q1242578"
 }

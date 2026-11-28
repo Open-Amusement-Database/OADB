@@ -1,21 +1,134 @@
 {
-  "draft": true,
   "id": "q922374",
   "slug": "diamondback",
-  "wikidataId": "Q922374",
-  "parkId": "q953752",
   "name": "Diamondback",
-  "status": "operating",
-  "description": "steel roller coaster at Kings Island",
-  "location": {
-    "lat": 39.3401367,
-    "lng": -84.2673168
-  },
+  "draft": false,
+  "parkId": "q953752",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Steel hypercoaster built by Bolliger & Mabillard with an ending splashdown.",
   "sources": [
+    {
+      "name": "Kings Island attraction page",
+      "url": "https://www.sixflags.com/kingsisland/attractions/diamondback"
+    },
+    {
+      "name": "Kings Island official 2026 accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+    },
+    {
+      "name": "Kings Island official 2026 park and Soak City maps",
+      "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+    },
+    {
+      "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+      "url": "https://kicentral.com/parkhistory/timeline/"
+    },
+    {
+      "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+      "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+    },
+    {
+      "name": "FOX19 — October 16, 2026 official statement of Kings Island president on continued closures",
+      "url": "https://www.fox19.com/2026/10/16/kings-island-keeps-2-rides-closed-until-further-notice-after-deadly-georgia-incident/"
+    },
+    {
+      "name": "Kings Island — scheduled ride closures and operating information",
+      "url": "https://www.sixflags.com/kingsisland/scheduled-ride-closures"
+    },
+    {
+      "name": "Queue-Times — current park ride inventory and operating observations",
+      "url": "https://queue-times.com/en-US/parks/60/queue_times"
+    },
+    {
+      "name": "OpenStreetMap contributors — Diamondback",
+      "url": "https://www.openstreetmap.org/way/96577053",
+      "description": "Mapped geometry or point and place labels, ODbL."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/661288737",
       "description": "Center of the mapped way for Diamondback. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 1609.95,
+    "metrics": {
+      "heightM": 70.1,
+      "maxSpeedKmh": 128.75,
+      "inversionsCount": 0
+    }
+  },
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-hyper-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "enclosingParkRegionId": "kings-island-rivertown",
+  "location": {
+    "lat": 39.3421067,
+    "lng": -84.2674904
+  },
+  "history": [
+    {
+      "date": "2009-04-18",
+      "title": "Opens to the public",
+      "sources": [
+        {
+          "name": "Kings Island attraction page",
+          "url": "https://www.sixflags.com/kingsisland/attractions/diamondback"
+        },
+        {
+          "name": "Kings Island official 2026 accessibility guide",
+          "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+        },
+        {
+          "name": "Kings Island official 2026 park and Soak City maps",
+          "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "title": "Precautionary suspension of ride operations",
+      "sources": [
+        {
+          "name": "FOX19 — October 16, 2026 official statement of Kings Island president on continued closures",
+          "url": "https://www.fox19.com/2026/10/16/kings-island-keeps-2-rides-closed-until-further-notice-after-deadly-georgia-incident/"
+        },
+        {
+          "name": "Kings Island — scheduled ride closures and operating information",
+          "url": "https://www.sixflags.com/kingsisland/scheduled-ride-closures"
+        },
+        {
+          "name": "Queue-Times — current park ride inventory and operating observations",
+          "url": "https://queue-times.com/en-US/parks/60/queue_times"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "wikidataId": "Q922374"
 }

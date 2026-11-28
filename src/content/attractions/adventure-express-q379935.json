@@ -1,21 +1,97 @@
 {
-  "draft": true,
   "id": "q379935",
   "slug": "adventure-express",
-  "wikidataId": "Q379935",
-  "parkId": "q953752",
   "name": "Adventure Express",
-  "status": "operating",
-  "description": "amusement ride",
-  "location": {
-    "lat": 39.3447901,
-    "lng": -84.2643278
-  },
+  "draft": false,
+  "parkId": "q953752",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Arrow mine-train coaster rethemed with the Adventure Port area in 2023.",
   "sources": [
+    {
+      "name": "Kings Island attraction page",
+      "url": "https://www.sixflags.com/kingsisland/attractions/adventure-express"
+    },
+    {
+      "name": "Kings Island official 2026 accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+    },
+    {
+      "name": "Kings Island official 2026 park and Soak City maps",
+      "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+    },
+    {
+      "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+      "url": "https://kicentral.com/parkhistory/timeline/"
+    },
+    {
+      "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+      "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+    },
+    {
+      "name": "OpenStreetMap contributors — Adventure Express",
+      "url": "https://www.openstreetmap.org/way/96577064",
+      "description": "Mapped geometry or point and place labels, ODbL."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/648841143",
       "description": "Center of the mapped way for Adventure Express. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 900.07,
+    "metrics": {
+      "heightM": 19.2,
+      "maxSpeedKmh": 56.33,
+      "inversionsCount": 0
+    }
+  },
+  "rideModel": {
+    "rideModelId": "arrow-mine-train"
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "enclosingParkRegionId": "kings-island-adventure-port",
+  "location": {
+    "lat": 39.3444679,
+    "lng": -84.2648633
+  },
+  "history": [
+    {
+      "date": "1991",
+      "title": "Opens to the public",
+      "sources": [
+        {
+          "name": "Kings Island attraction page",
+          "url": "https://www.sixflags.com/kingsisland/attractions/adventure-express"
+        },
+        {
+          "name": "Kings Island official 2026 accessibility guide",
+          "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+        },
+        {
+          "name": "Kings Island official 2026 park and Soak City maps",
+          "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "wikidataId": "Q379935"
 }

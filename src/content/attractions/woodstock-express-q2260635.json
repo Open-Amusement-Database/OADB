@@ -1,21 +1,175 @@
 {
-  "draft": true,
   "id": "q2260635",
   "slug": "woodstock-express",
-  "wikidataId": "Q2260635",
-  "parkId": "q953752",
   "name": "Woodstock Express",
-  "status": "operating",
-  "description": "Wooden roller coaster",
-  "location": {
-    "lat": 39.3431217,
-    "lng": -84.2696265
-  },
+  "draft": false,
+  "parkId": "q953752",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "John Allen children’s wooden coaster, historically named Scooby Doo, Beastie and Fairly Odd Coaster.",
   "sources": [
+    {
+      "name": "Kings Island attraction page",
+      "url": "https://www.sixflags.com/kingsisland/attractions/woodstock-express"
+    },
+    {
+      "name": "Kings Island official 2026 accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+    },
+    {
+      "name": "Kings Island official 2026 park and Soak City maps",
+      "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+    },
+    {
+      "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+      "url": "https://kicentral.com/parkhistory/timeline/"
+    },
+    {
+      "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+      "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+    },
+    {
+      "name": "OpenStreetMap contributors — Woodstock Express",
+      "url": "https://www.openstreetmap.org/way/96577036",
+      "description": "Mapped geometry or point and place labels, ODbL."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/655418745",
       "description": "Center of the mapped way for Woodstock Express. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "wood",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 411.48,
+    "metrics": {
+      "heightM": 11.73,
+      "maxSpeedKmh": 56.33,
+      "inversionsCount": 0
+    }
+  },
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "philadelphia-toboggan-company"
+  ],
+  "enclosingParkRegionId": "kings-island-planet-snoopy",
+  "location": {
+    "lat": 39.3430568,
+    "lng": -84.2695907
+  },
+  "history": [
+    {
+      "date": "1972",
+      "title": "Name recorded as Scooby Doo",
+      "sources": [
+        {
+          "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+          "url": "https://kicentral.com/parkhistory/timeline/"
+        },
+        {
+          "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+          "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Scooby Doo"
+        }
+      ]
+    },
+    {
+      "date": "1972-04-29",
+      "title": "Opens to the public",
+      "sources": [
+        {
+          "name": "Kings Island attraction page",
+          "url": "https://www.sixflags.com/kingsisland/attractions/woodstock-express"
+        },
+        {
+          "name": "Kings Island official 2026 accessibility guide",
+          "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+        },
+        {
+          "name": "Kings Island official 2026 park and Soak City maps",
+          "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1980",
+      "title": "Name recorded as Beastie",
+      "sources": [
+        {
+          "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+          "url": "https://kicentral.com/parkhistory/timeline/"
+        },
+        {
+          "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+          "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Beastie"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Name recorded as Fairly Odd Coaster",
+      "sources": [
+        {
+          "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+          "url": "https://kicentral.com/parkhistory/timeline/"
+        },
+        {
+          "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+          "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Fairly Odd Coaster"
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Name recorded as Woodstock Express",
+      "sources": [
+        {
+          "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+          "url": "https://kicentral.com/parkhistory/timeline/"
+        },
+        {
+          "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+          "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Woodstock Express"
+        }
+      ]
+    }
+  ],
+  "wikidataId": "Q2260635"
 }
