@@ -17,6 +17,16 @@
       "name": "French Wikipedia — Papéa Parc",
       "url": "https://fr.wikipedia.org/wiki/Pap%C3%A9a_Parc",
       "description": "Park attraction inventory with manufacturer attributions; checked 2026-11-23."
+    },
+    {
+      "name": "Geauga Lake auction witness and transfer tracking",
+      "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
+      "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
+    },
+    {
+      "name": "CoasterGallery, Geauga Lake photographic archive",
+      "url": "https://www.coastergallery.com/2000T/sfo.html",
+      "description": "Site photographs and later locations of coasters."
     }
   ],
   "manufacturerIds": [
@@ -26,5 +36,70 @@
   "heightRestrictionCm": {
     "minUnaccompanied": 120,
     "min": 95
-  }
+  },
+  "rideModel": "unknown",
+  "history": [
+    {
+      "date": "2000",
+      "title": "Documented as Road Runner Express",
+      "sources": [
+        {
+          "name": "Geauga Lake auction witness and transfer tracking",
+          "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
+          "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3100026"
+        },
+        {
+          "path": "name",
+          "newValue": "Road Runner Express"
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "Documented as Beaver Land Mine Ride",
+      "sources": [
+        {
+          "name": "Geauga Lake auction witness and transfer tracking",
+          "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
+          "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Beaver Land Mine Ride",
+          "oldValue": "Road Runner Express"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Documented as Le Roller Coaster",
+      "sources": [
+        {
+          "name": "Geauga Lake auction witness and transfer tracking",
+          "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
+          "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3362986",
+          "oldValue": "q3100026"
+        },
+        {
+          "path": "name",
+          "newValue": "Le Roller Coaster",
+          "oldValue": "Beaver Land Mine Ride"
+        }
+      ]
+    }
+  ]
 }

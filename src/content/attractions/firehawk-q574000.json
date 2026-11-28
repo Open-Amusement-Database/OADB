@@ -1,10 +1,98 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q574000",
   "slug": "firehawk",
   "wikidataId": "Q574000",
   "parkId": "q953752",
   "name": "Firehawk",
-  "status": "operating",
-  "description": "amusement ride"
+  "status": "removed",
+  "description": "amusement ride",
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "vekoma-flying-dutchman"
+  },
+  "history": [
+    {
+      "date": "2001",
+      "title": "Documented as X-Flight",
+      "sources": [
+        {
+          "name": "Kings Island Central, Firehawk",
+          "url": "https://kicentral.com/parkhistory/past-attractions/firehawk/",
+          "description": "Contractor, move from Geauga, 2007 reopening and 2018 last season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3100026"
+        },
+        {
+          "path": "name",
+          "newValue": "X-Flight"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Documented as Firehawk",
+      "sources": [
+        {
+          "name": "Kings Island Central, Firehawk",
+          "url": "https://kicentral.com/parkhistory/past-attractions/firehawk/",
+          "description": "Contractor, move from Geauga, 2007 reopening and 2018 last season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q953752",
+          "oldValue": "q3100026"
+        },
+        {
+          "path": "name",
+          "newValue": "Firehawk",
+          "oldValue": "X-Flight"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Final Kings Island season",
+      "sources": [
+        {
+          "name": "Kings Island Central, Firehawk",
+          "url": "https://kicentral.com/parkhistory/past-attractions/firehawk/",
+          "description": "Contractor, move from Geauga, 2007 reopening and 2018 last season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Kings Island Central, Firehawk",
+      "url": "https://kicentral.com/parkhistory/past-attractions/firehawk/",
+      "description": "Contractor, move from Geauga, 2007 reopening and 2018 last season."
+    },
+    {
+      "name": "Geauga Lake operator brochures and contemporary season chronology",
+      "url": "https://www.rollercoasterfreak.com/Geauga_Lake/History.html",
+      "description": "Guide transcriptions identify rides, renames, relocations and opening dates."
+    },
+    {
+      "name": "CoasterGallery, Geauga Lake photographic archive",
+      "url": "https://www.coastergallery.com/2000T/sfo.html",
+      "description": "Site photographs and later locations of coasters."
+    }
+  ],
+  "manufacturerIds": [
+    "vekoma"
+  ]
 }
