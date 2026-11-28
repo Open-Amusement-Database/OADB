@@ -1,0 +1,85 @@
+{
+  "id": "conneaut-lake-wild-mouse",
+  "slug": "conneaut-lake-wild-mouse",
+  "draft": false,
+  "name": "Wild Mouse",
+  "parkId": "q5161353",
+  "description": "Former steel Wild Mouse on the midway.",
+  "status": "removed",
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "b-a-schiff-large-wild-mouse"
+  },
+  "manufacturerIds": [
+    "ba-schiff-and-associates"
+  ],
+  "enclosingParkRegionId": "conneaut-lake-midway",
+  "environment": "outdoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel"
+  },
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — Wild Mouse",
+      "url": "https://rcdb.com/1670.htm",
+      "description": "Coaster-specific chronology, manufacturer attribution and photographs when available."
+    },
+    {
+      "name": "Roller Coaster DataBase — Conneaut Lake Park",
+      "url": "https://rcdb.com/4590.htm",
+      "description": "Installations and 2025 Halloween ride opening, dates the historic park opening to August 15, 1892."
+    }
+  ],
+  "history": [
+    {
+      "date": "1961",
+      "title": "Wild Mouse opens",
+      "description": "The installation opens to the public.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Wild Mouse",
+          "url": "https://rcdb.com/1670.htm",
+          "description": "Coaster-specific chronology, manufacturer attribution and photographs when available."
+        },
+        {
+          "name": "Roller Coaster DataBase — Conneaut Lake Park",
+          "url": "https://rcdb.com/4590.htm",
+          "description": "Installations and 2025 Halloween ride opening, dates the historic park opening to August 15, 1892."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1990",
+      "title": "Wild Mouse closes",
+      "description": "Public operation ends.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Wild Mouse",
+          "url": "https://rcdb.com/1670.htm",
+          "description": "Coaster-specific chronology, manufacturer attribution and photographs when available."
+        },
+        {
+          "name": "Roller Coaster DataBase — Conneaut Lake Park",
+          "url": "https://rcdb.com/4590.htm",
+          "description": "Installations and 2025 Halloween ride opening, dates the historic park opening to August 15, 1892."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
