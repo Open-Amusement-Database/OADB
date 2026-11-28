@@ -3,14 +3,94 @@
   "slug": "kurashiki-tivoli-park",
   "wikidataId": "Q10855498",
   "name": "Kurashiki Tivoli Park",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
+    "countryCode": "JP",
+    "region": "Okayama Prefecture",
     "locality": "Kurashiki",
-    "countryCode": "JP"
+    "postalCode": "710-0813",
+    "streetAddress": "12-1 Kotobukicho",
+    "full": "岡山県倉敷市寿町12-1"
   },
-  "administrativeRegionLevel1": {
-    "name": "Okayama Prefecture",
-    "wikidataId": "Q132936"
+  "geo": {
+    "lat": 34.6032367,
+    "lng": 133.7643715
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "tivoli-japan",
+      "effectiveFrom": "1997-07-18",
+      "effectiveTo": "2008-12-31",
+      "sources": [
+        {
+          "name": "Coin-op Journal, September 1997 — Kurashiki Tivoli Park opening report",
+          "url": "https://elibrary.arcade-museum.com/magazines/j-coj/coin-op-journal--1997-09--22-9/coin-op-journal--1997-09--22-9-169.pdf",
+          "description": "チボリ・ジャパン was the project operator. Opening day 18 July 1997."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Coin-op Journal, September 1997 — Kurashiki Tivoli Park opening report",
+      "url": "https://elibrary.arcade-museum.com/magazines/j-coj/coin-op-journal--1997-09--22-9/coin-op-journal--1997-09--22-9-169.pdf",
+      "description": "Opened 平成9年7月18日. Address 岡山県倉敷市寿町12-1, beside JR Kurashiki Station. Site 12 hectares. 19 attraction facilities are mentioned; the priced list names 18. Checked 2026-11-28."
+    },
+    {
+      "name": "VISION OKAYAMA, 19 January 2009 issue",
+      "url": "https://www.visionokayama.jp/article/20090115/37470",
+      "description": "「倉敷チボリ公園」が、昨年12月31日で閉園し、11年半の歴史に幕を閉じた."
+    },
+    {
+      "name": "OpenStreetMap — Ario Kurashiki",
+      "url": "https://www.openstreetmap.org/relation/9159300",
+      "description": "Mall relation on the redeveloped site. Centre 34.6032367, 133.7643715. The park itself is no longer mapped."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/9159300",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1997-07-18",
+      "title": "Opened",
+      "description": "Coin-op Journal: オープン日 平成9年7月18日.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2008-12-31",
+      "title": "Closed",
+      "description": "VISION OKAYAMA, January 2009: closed on 31 December 2008.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Okayama Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Kurashiki"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Kotobukicho"
+    }
+  ]
 }
