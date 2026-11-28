@@ -1,0 +1,129 @@
+{
+  "id": "disneyland-anaheim-space-mountain",
+  "slug": "space-mountain",
+  "name": "Space Mountain",
+  "parkId": "q181185",
+  "status": "operating",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "An enclosed steel coaster in which riders travel through a darkened space-themed environment. Most track and the original trains were replaced in a 2003–2005 rebuild.",
+  "enclosingParkRegionId": "disneyland-anaheim-tomorrowland",
+  "heightRestrictionCm": {
+    "min": 102
+  },
+  "manufacturerIds": [
+    "walt-disney-imagineering"
+  ],
+  "rideModel": "unknown",
+  "sources": [
+    {
+      "name": "Disneyland Resort — Space Mountain",
+      "url": "https://disneyland.disney.go.com/attractions/disneyland/space-mountain/"
+    },
+    {
+      "name": "Disney A to Z — Space Mountain",
+      "url": "https://d23.com/a-to-z/space-mountain/"
+    },
+    {
+      "name": "Roller Coaster DataBase — Space Mountain",
+      "url": "https://rcdb.com/201.htm",
+      "description": "Anaheim coaster. Dynamic provided new track for all except the slowest sections, and the original twelve trains were replaced for reopening in 2005."
+    },
+    {
+      "name": "Coasterpedia — Disneyland Park installation inventory",
+      "url": "https://coasterpedia.net/wiki/Disneyland_Park_(USA)",
+      "description": "Specialist historical roster and dates, checked against operating and archival sources."
+    }
+  ],
+  "history": [
+    {
+      "date": "1977-05-27",
+      "title": "Opens to guests",
+      "sources": [
+        {
+          "name": "Disneyland Resort — Space Mountain",
+          "url": "https://disneyland.disney.go.com/attractions/disneyland/space-mountain/"
+        },
+        {
+          "name": "Disney A to Z — Space Mountain",
+          "url": "https://d23.com/a-to-z/space-mountain/"
+        },
+        {
+          "name": "Roller Coaster DataBase — Space Mountain",
+          "url": "https://rcdb.com/201.htm",
+          "description": "Anaheim coaster. Dynamic provided new track for all except the slowest sections, and the original twelve trains were replaced for reopening in 2005."
+        },
+        {
+          "name": "Coasterpedia — Disneyland Park installation inventory",
+          "url": "https://coasterpedia.net/wiki/Disneyland_Park_(USA)",
+          "description": "Specialist historical roster and dates, checked against operating and archival sources."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2003-04-10",
+      "title": "Closes for a major ride-system rebuild",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Space Mountain",
+          "url": "https://rcdb.com/201.htm",
+          "description": "Anaheim coaster. Dynamic provided new track for all except the slowest sections, and the original twelve trains were replaced for reopening in 2005."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2005-07-15",
+      "title": "Reopens with replacement trains and most track replaced",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Space Mountain",
+          "url": "https://rcdb.com/201.htm",
+          "description": "Anaheim coaster. Dynamic provided new track for all except the slowest sections, and the original twelve trains were replaced for reopening in 2005."
+        },
+        {
+          "name": "Disney A to Z — Space Mountain",
+          "url": "https://d23.com/a-to-z/space-mountain/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "seatsPerVehicle": 6
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 1054.3,
+    "metrics": {
+      "maxSpeedKmh": 51.5,
+      "inversionsCount": 0
+    },
+    "trackMaterial": "steel"
+  }
+}

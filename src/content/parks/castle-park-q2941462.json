@@ -1,24 +1,688 @@
 {
-  "draft": true,
   "id": "q2941462",
   "slug": "castle-park",
   "wikidataId": "Q2941462",
   "name": "Castle Park",
+  "draft": false,
   "status": "operating",
   "address": {
-    "locality": "California",
+    "streetAddress": "3500 Polk Street",
+    "locality": "Riverside",
+    "region": "California",
+    "postalCode": "92505",
     "countryCode": "US"
   },
+  "geo": {
+    "lat": 33.902741,
+    "lng": -117.467752
+  },
+  "timezone": "America/Los_Angeles",
+  "website": "https://castlepark.com/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Castle_Park_(amusement_park)",
   "socials": {
     "facebook": "https://www.facebook.com/CastleParkCA",
     "instagram": "https://www.instagram.com/castleparkrs",
     "tiktok": "https://www.tiktok.com/@castleparkrs"
   },
+  "areaHectares": 9.71,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "California"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Riverside County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Riverside"
+    }
+  ],
   "sources": [
     {
-      "name": "Castle Park — official social accounts",
+      "name": "Castle Park — Official home page",
       "url": "https://castlepark.com/",
-      "description": "Official website links the facebook, instagram, tiktok accounts recorded in socials.  Checked 2026-11-18."
+      "description": "November 2026 notice identifies the Ride Park pause, year-round arcade and miniature golf, and seasonal return of Buccaneer Cove."
+    },
+    {
+      "name": "Castle Park — Ride Park pause and operations FAQ",
+      "url": "https://castlepark.com/faqs/",
+      "description": "Officially confirms the Ride Park paused November 2, 2026, with no reopening date. Mini Golf and Arcade remain open; Buccaneer Cove remains seasonal."
+    },
+    {
+      "name": "Castle Park — Park identity and history",
+      "url": "https://castlepark.com/about/",
+      "description": "Official site identifies 3500 Polk Street and original founding in 1976."
+    },
+    {
+      "name": "Castle Park — Park map page",
+      "url": "https://castlepark.com/castle-park-map/",
+      "description": "Current live map page links a September 2026 illustration and a July 2025 edition."
+    },
+    {
+      "name": "OpenStreetMap contributors — Castle Amusement Park",
+      "url": "https://www.openstreetmap.org/way/44486515",
+      "description": "ODbL polygon. Coordinates are its centroid; official current operating notices supersede the old OSM hours."
+    },
+    {
+      "name": "OpenStreetMap contributors — California",
+      "url": "https://www.openstreetmap.org/relation/165475",
+      "description": "ODbL data, admin_level 4."
+    },
+    {
+      "name": "OpenStreetMap contributors — Riverside County",
+      "url": "https://www.openstreetmap.org/relation/396495",
+      "description": "ODbL data, admin_level 6."
+    },
+    {
+      "name": "OpenStreetMap contributors — Riverside city",
+      "url": "https://www.openstreetmap.org/relation/11051996",
+      "description": "ODbL data, admin_level 8."
+    },
+    {
+      "name": "Raincross Gazette — Castle Park at 50",
+      "url": "https://www.raincrossgazette.com/castle-park-at-50/",
+      "description": "Founding as Castle Park Golf-n-Fun in spring 1976, miniature golf and arcade, later additions and interviews with former Ogden management."
+    },
+    {
+      "name": "Lucky Strike Entertainment — July 31, 2025 acquisition announcement",
+      "url": "https://ir.luckystrikeent.com/news/news-details/2025/Lucky-Strike-Entertainment-Continues-Portfolio-Expansion-with-Acquisition-of-Two-Iconic-Water-Parks-and-Three-Landmark-Family-Entertainment-Centers/default.aspx",
+      "description": "Transaction announcement identifies Castle Park as a 24-acre park with annual attendance in excess of 250,000. The attendance figure has no reference year."
+    },
+    {
+      "name": "Lucky Strike Entertainment — Corporate history",
+      "url": "https://www.luckystrikeent.com/about-lucky-strike-entertainment",
+      "description": "The acquiring corporation identifies July 30, 2025 for Castle Park."
+    },
+    {
+      "name": "Lucky Strike Entertainment Corporation — 2026 annual report filed with the SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1840572/000110465926118478/tm2627704d2_ars.pdf",
+      "description": "Lists Castle Park among the company and subsidiaries’ operated location-based entertainment venues as of June 28, 2026."
+    },
+    {
+      "name": "California Employment Development Department — WARN Report 2026–2027",
+      "url": "https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn_report1.xlsx",
+      "description": "Riverside County entry received October 5, 2026 names AMF Bowling Centers, Inc. Castle Park at 3500 Polk Street. It establishes the legal employer at the site, with December 4 listed as the layoff effective date."
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "hurlbut-amusements",
+      "effectiveFrom": "1976",
+      "effectiveTo": "1999",
+      "sources": [
+        {
+          "name": "Los Angeles Times — Castle Amusement Park to Be Bought by Ogden",
+          "url": "https://www.latimes.com/archives/la-xpm-1999-may-29-fi-42157-story.html",
+          "description": "May 29, 1999 report names the seller as Hurlbut Amusements Inc."
+        },
+        {
+          "name": "Raincross Gazette — Castle Park at 50",
+          "url": "https://www.raincrossgazette.com/castle-park-at-50/",
+          "description": "Founding as Castle Park Golf-n-Fun in spring 1976, miniature golf and arcade, later additions and interviews with former Ogden management."
+        }
+      ],
+      "notes": "Bud Hurlbut founded and controlled the venture; Hurlbut Amusements Inc. was the reported seller."
+    },
+    {
+      "organizationId": "ogden-corporation",
+      "effectiveFrom": "1999",
+      "effectiveTo": "2000-05-31",
+      "sources": [
+        {
+          "name": "Los Angeles Times — Castle Amusement Park to Be Bought by Ogden",
+          "url": "https://www.latimes.com/archives/la-xpm-1999-may-29-fi-42157-story.html",
+          "description": "May 29, 1999 report names the seller as Hurlbut Amusements Inc."
+        },
+        {
+          "name": "Raincross Gazette — Castle Park at 50",
+          "url": "https://www.raincrossgazette.com/castle-park-at-50/",
+          "description": "Founding as Castle Park Golf-n-Fun in spring 1976, miniature golf and arcade, later additions and interviews with former Ogden management."
+        },
+        {
+          "name": "Ogden Corporation — June 2000 SEC release",
+          "url": "https://www.sec.gov/Archives/edgar/data/73902/000091205700027633/ex-99_a.txt",
+          "description": "Reports the sale of its theme parks-related division to Alfa Alfa Holdings effective May 31, 2000."
+        },
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        }
+      ]
+    },
+    {
+      "organizationId": "alfa-alfa-holdings",
+      "effectiveFrom": "2000",
+      "effectiveTo": "2002",
+      "sources": [
+        {
+          "name": "Ogden Corporation — June 2000 SEC release",
+          "url": "https://www.sec.gov/Archives/edgar/data/73902/000091205700027633/ex-99_a.txt",
+          "description": "Reports the sale of its theme parks-related division to Alfa Alfa Holdings effective May 31, 2000."
+        },
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        }
+      ],
+      "notes": "Group acquisition through the theme parks division and operation using Alfa SmartParks."
+    },
+    {
+      "organizationId": "palace-entertainment",
+      "effectiveFrom": "2002",
+      "effectiveTo": "2025-07-30",
+      "sources": [
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        },
+        {
+          "name": "Herschend — Completion of the Palace Entertainment U.S. attractions acquisition",
+          "url": "https://www.hfecorp.com/whats-new/herschend-completes-acquisition-of-palace-entertainments-us-attractions/",
+          "description": "Asserts the acquisition closed May 27, 2025."
+        },
+        {
+          "name": "Orange County Register — Castle Park and Raging Waters change owners again",
+          "url": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=cad308e1-f956-4a54-929e-d9cef3e7137e",
+          "description": "Identifies Castle Park in Herschend’s purchase and subsequent sale to Lucky Strike."
+        }
+      ],
+      "notes": "Group of U.S. attractions acquired from Alfa SmartParks and later included in the Herschend portfolio."
+    },
+    {
+      "organizationId": "parques-reunidos",
+      "effectiveFrom": "2007",
+      "effectiveTo": "2025-05-27",
+      "sources": [
+        {
+          "name": "MidOcean Partners — Sale of Palace Entertainment to Parques Reunidos",
+          "url": "https://www.midoceanpartners.com/news-media/2007-08-24-midocean-partners-announces-sale-of-palace-entertainment-to-parques-reunidos",
+          "description": "August 2007 seller announcement identifies transfer of Palace Entertainment to Parques Reunidos."
+        },
+        {
+          "name": "Herschend — Completion of the Palace Entertainment U.S. attractions acquisition",
+          "url": "https://www.hfecorp.com/whats-new/herschend-completes-acquisition-of-palace-entertainments-us-attractions/",
+          "description": "Asserts the acquisition closed May 27, 2025."
+        },
+        {
+          "name": "Orange County Register — Castle Park and Raging Waters change owners again",
+          "url": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=cad308e1-f956-4a54-929e-d9cef3e7137e",
+          "description": "Identifies Castle Park in Herschend’s purchase and subsequent sale to Lucky Strike."
+        }
+      ],
+      "notes": "Parent company of the U.S. portfolio during this period."
+    },
+    {
+      "organizationId": "herschend-family-entertainment",
+      "effectiveFrom": "2025-05-27",
+      "effectiveTo": "2025-07-30",
+      "sources": [
+        {
+          "name": "Herschend — Completion of the Palace Entertainment U.S. attractions acquisition",
+          "url": "https://www.hfecorp.com/whats-new/herschend-completes-acquisition-of-palace-entertainments-us-attractions/",
+          "description": "Asserts the acquisition closed May 27, 2025."
+        },
+        {
+          "name": "Orange County Register — Castle Park and Raging Waters change owners again",
+          "url": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=cad308e1-f956-4a54-929e-d9cef3e7137e",
+          "description": "Identifies Castle Park in Herschend’s purchase and subsequent sale to Lucky Strike."
+        },
+        {
+          "name": "Lucky Strike Entertainment — Corporate history",
+          "url": "https://www.luckystrikeent.com/about-lucky-strike-entertainment",
+          "description": "The acquiring corporation identifies July 30, 2025 for Castle Park."
+        }
+      ]
+    },
+    {
+      "organizationId": "lucky-strike-entertainment",
+      "effectiveFrom": "2025-07-30",
+      "sources": [
+        {
+          "name": "Lucky Strike Entertainment — Corporate history",
+          "url": "https://www.luckystrikeent.com/about-lucky-strike-entertainment",
+          "description": "The acquiring corporation identifies July 30, 2025 for Castle Park."
+        },
+        {
+          "name": "Lucky Strike Entertainment — July 31, 2025 acquisition announcement",
+          "url": "https://ir.luckystrikeent.com/news/news-details/2025/Lucky-Strike-Entertainment-Continues-Portfolio-Expansion-with-Acquisition-of-Two-Iconic-Water-Parks-and-Three-Landmark-Family-Entertainment-Centers/default.aspx",
+          "description": "Transaction announcement identifies Castle Park as a 24-acre park with annual attendance in excess of 250,000. The attendance figure has no reference year."
+        },
+        {
+          "name": "Lucky Strike Entertainment Corporation — 2026 annual report filed with the SEC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1840572/000110465926118478/tm2627704d2_ars.pdf",
+          "description": "Lists Castle Park among the company and subsidiaries’ operated location-based entertainment venues as of June 28, 2026."
+        }
+      ],
+      "notes": "Acquirer of the park business. Separate county title to land was not established."
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "hurlbut-amusements",
+      "effectiveFrom": "1976",
+      "effectiveTo": "1999",
+      "sources": [
+        {
+          "name": "Los Angeles Times — Castle Amusement Park to Be Bought by Ogden",
+          "url": "https://www.latimes.com/archives/la-xpm-1999-may-29-fi-42157-story.html",
+          "description": "May 29, 1999 report names the seller as Hurlbut Amusements Inc."
+        },
+        {
+          "name": "Raincross Gazette — Castle Park at 50",
+          "url": "https://www.raincrossgazette.com/castle-park-at-50/",
+          "description": "Founding as Castle Park Golf-n-Fun in spring 1976, miniature golf and arcade, later additions and interviews with former Ogden management."
+        }
+      ]
+    },
+    {
+      "organizationId": "ogden-corporation",
+      "effectiveFrom": "1999",
+      "effectiveTo": "2000",
+      "sources": [
+        {
+          "name": "Raincross Gazette — Castle Park at 50",
+          "url": "https://www.raincrossgazette.com/castle-park-at-50/",
+          "description": "Founding as Castle Park Golf-n-Fun in spring 1976, miniature golf and arcade, later additions and interviews with former Ogden management."
+        },
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        }
+      ]
+    },
+    {
+      "organizationId": "alfa-smartparks",
+      "effectiveFrom": "2000",
+      "effectiveTo": "2002",
+      "sources": [
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        },
+        {
+          "name": "Ogden Corporation — June 2000 SEC release",
+          "url": "https://www.sec.gov/Archives/edgar/data/73902/000091205700027633/ex-99_a.txt",
+          "description": "Reports the sale of its theme parks-related division to Alfa Alfa Holdings effective May 31, 2000."
+        }
+      ]
+    },
+    {
+      "organizationId": "palace-entertainment",
+      "effectiveFrom": "2002",
+      "effectiveTo": "2025-07-30",
+      "sources": [
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        },
+        {
+          "name": "California Department of Fair Employment and Housing — May 2017 announcement",
+          "url": "https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2017/06/Elgohary-PR20170510.pdf",
+          "description": "Identifies Festival Fun Parks, LLC doing business as Palace Entertainment."
+        },
+        {
+          "name": "Castle Park — Saw Mill Plunge and park transformation press release",
+          "url": "https://www.castlepark.com/content/dam/ctp/files/Castle-Park-Splash-is-Back.pdf",
+          "description": "April 2023 operator news with the 2023 refurbishment and Palace branding."
+        },
+        {
+          "name": "Orange County Register — Castle Park and Raging Waters change owners again",
+          "url": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=cad308e1-f956-4a54-929e-d9cef3e7137e",
+          "description": "Identifies Castle Park in Herschend’s purchase and subsequent sale to Lucky Strike."
+        }
+      ],
+      "notes": "Palace was the operator group. The immediate operator name Festival Fun Parks is separately documented in the 2020 court record."
+    },
+    {
+      "organizationId": "festival-fun-parks",
+      "sources": [
+        {
+          "name": "US District Court — Claar v. Centaur Holdings United States, Inc.",
+          "url": "https://www.casemine.com/judgement/us/63d0b07445e2e141ed1e14fc?target=amp_references",
+          "description": "The court identifies Festival Fun Parks LLC dba Castle Park at the premises of a January 2020 ride incident."
+        },
+        {
+          "name": "California Department of Fair Employment and Housing — May 2017 announcement",
+          "url": "https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2017/06/Elgohary-PR20170510.pdf",
+          "description": "Identifies Festival Fun Parks, LLC doing business as Palace Entertainment."
+        }
+      ],
+      "notes": "Legal operator named in the federal court record for January 2020. First and last dates using that entity at Castle Park are unverified."
+    },
+    {
+      "organizationId": "lucky-strike-entertainment",
+      "effectiveFrom": "2025-07-30",
+      "sources": [
+        {
+          "name": "Lucky Strike Entertainment — Corporate history",
+          "url": "https://www.luckystrikeent.com/about-lucky-strike-entertainment",
+          "description": "The acquiring corporation identifies July 30, 2025 for Castle Park."
+        },
+        {
+          "name": "Lucky Strike Entertainment Corporation — 2026 annual report filed with the SEC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1840572/000110465926118478/tm2627704d2_ars.pdf",
+          "description": "Lists Castle Park among the company and subsidiaries’ operated location-based entertainment venues as of June 28, 2026."
+        }
+      ],
+      "notes": "Operator group. Its subsidiaries are included in the consolidated filing."
+    },
+    {
+      "organizationId": "amf-bowling-centers",
+      "effectiveFrom": "2026-10-05",
+      "sources": [
+        {
+          "name": "California Employment Development Department — WARN Report 2026–2027",
+          "url": "https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn_report1.xlsx",
+          "description": "Riverside County entry received October 5, 2026 names AMF Bowling Centers, Inc. Castle Park at 3500 Polk Street. It establishes the legal employer at the site, with December 4 listed as the layoff effective date."
+        },
+        {
+          "name": "Lucky Strike Entertainment Corporation — 2026 10-K exhibit 21.1",
+          "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001840572/dbf031b7-e398-4f29-9102-19126448fed6.pdf",
+          "description": "The SEC filing’s subsidiary exhibit identifies AMF Bowling Centers, Inc. as a Virginia subsidiary of Lucky Strike Entertainment Corporation."
+        },
+        {
+          "name": "Lucky Strike Entertainment Corporation — 2026 annual report filed with the SEC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1840572/000110465926118478/tm2627704d2_ars.pdf",
+          "description": "Lists Castle Park among the company and subsidiaries’ operated location-based entertainment venues as of June 28, 2026."
+        }
+      ],
+      "notes": "Immediate legal employer identified by October 2026. The date is the first verified park-specific date, not a claimed appointment date."
+    }
+  ],
+  "waterparks": [
+    {
+      "id": "castle-park-buccaneer-cove",
+      "name": "Buccaneer Cove",
+      "status": "seasonal",
+      "draft": false,
+      "description": "Seasonal water playground with five slides, spray features and cabanas.",
+      "website": "https://castlepark.com/attractions/buccaneer-cove/",
+      "sources": [
+        {
+          "name": "Castle Park — Buccaneer Cove",
+          "url": "https://castlepark.com/attractions/buccaneer-cove/",
+          "description": "Four levels, five slides and spray features. Seasonal operation is May to September."
+        },
+        {
+          "name": "Castle Park — Ride Park pause and operations FAQ",
+          "url": "https://castlepark.com/faqs/",
+          "description": "Officially confirms the Ride Park paused November 2, 2026, with no reopening date. Mini Golf and Arcade remain open; Buccaneer Cove remains seasonal."
+        },
+        {
+          "name": "Amusement Today — October 2011 issue",
+          "url": "https://amusementtoday.com/backissues/at_october_2011_web.pdf",
+          "description": "Anniversary report documents the new Buccaneer Cove water attraction in the 2011 season."
+        }
+      ],
+      "history": [
+        {
+          "date": "2011",
+          "title": "Buccaneer Cove opens",
+          "sources": [
+            {
+              "name": "Amusement Today — October 2011 issue",
+              "url": "https://amusementtoday.com/backissues/at_october_2011_web.pdf",
+              "description": "Anniversary report documents the new Buccaneer Cove water attraction in the 2011 season."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1976",
+      "title": "Opens as Castle Park Golf-n-Fun",
+      "sources": [
+        {
+          "name": "Raincross Gazette — Castle Park at 50",
+          "url": "https://www.raincrossgazette.com/castle-park-at-50/",
+          "description": "Founding as Castle Park Golf-n-Fun in spring 1976, miniature golf and arcade, later additions and interviews with former Ogden management."
+        },
+        {
+          "name": "Castle Park — Park identity and history",
+          "url": "https://castlepark.com/about/",
+          "description": "Official site identifies 3500 Polk Street and original founding in 1976."
+        }
+      ],
+      "description": "Bud Hurlbut opened the castle arcade and four miniature golf courses.",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Castle Park Golf-n-Fun"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Ride Park opens",
+      "sources": [
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        },
+        {
+          "name": "Raincross Gazette — Castle Park at 50",
+          "url": "https://www.raincrossgazette.com/castle-park-at-50/",
+          "description": "Founding as Castle Park Golf-n-Fun in spring 1976, miniature golf and arcade, later additions and interviews with former Ogden management."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Castle Park Golf-n-Fun",
+          "newValue": "Castle Amusement Park"
+        }
+      ]
+    },
+    {
+      "date": "1999",
+      "title": "Hurlbut sells the business to Ogden",
+      "sources": [
+        {
+          "name": "Los Angeles Times — Castle Amusement Park to Be Bought by Ogden",
+          "url": "https://www.latimes.com/archives/la-xpm-1999-may-29-fi-42157-story.html",
+          "description": "May 29, 1999 report names the seller as Hurlbut Amusements Inc."
+        },
+        {
+          "name": "Raincross Gazette — Castle Park at 50",
+          "url": "https://www.raincrossgazette.com/castle-park-at-50/",
+          "description": "Founding as Castle Park Golf-n-Fun in spring 1976, miniature golf and arcade, later additions and interviews with former Ogden management."
+        },
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Ogden’s park division passes to Alfa",
+      "sources": [
+        {
+          "name": "Ogden Corporation — June 2000 SEC release",
+          "url": "https://www.sec.gov/Archives/edgar/data/73902/000091205700027633/ex-99_a.txt",
+          "description": "Reports the sale of its theme parks-related division to Alfa Alfa Holdings effective May 31, 2000."
+        },
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Castle Park name adopted",
+      "sources": [
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        },
+        {
+          "name": "Roller Coaster DataBase — Castle Park",
+          "url": "https://rcdb.com/4662.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Castle Amusement Park",
+          "newValue": "Castle Park"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Palace Entertainment takes over",
+      "sources": [
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Palace portfolio passes to Parques Reunidos",
+      "sources": [
+        {
+          "name": "MidOcean Partners — Sale of Palace Entertainment to Parques Reunidos",
+          "url": "https://www.midoceanpartners.com/news-media/2007-08-24-midocean-partners-announces-sale-of-palace-entertainment-to-parques-reunidos",
+          "description": "August 2007 seller announcement identifies transfer of Palace Entertainment to Parques Reunidos."
+        }
+      ]
+    },
+    {
+      "date": "2020-03-13",
+      "title": "Temporary pandemic closure",
+      "sources": [
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        },
+        {
+          "name": "Castle Park — April 9, 2021 reopening announcement",
+          "url": "https://www.castlepark.com/content/dam/ctp/files/media-center/CASTLE%20PARK%20REOPENING%20APRIL%209.pdf",
+          "description": "Distinguishes return of mini golf January 30, 2021 from the April 9 Ride Park reopening."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "2021-01-30",
+      "title": "Miniature golf reopens",
+      "sources": [
+        {
+          "name": "Castle Park — April 9, 2021 reopening announcement",
+          "url": "https://www.castlepark.com/content/dam/ctp/files/media-center/CASTLE%20PARK%20REOPENING%20APRIL%209.pdf",
+          "description": "Distinguishes return of mini golf January 30, 2021 from the April 9 Ride Park reopening."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2021-04-09",
+      "title": "Ride Park reopens",
+      "sources": [
+        {
+          "name": "Castle Park — April 9, 2021 reopening announcement",
+          "url": "https://www.castlepark.com/content/dam/ctp/files/media-center/CASTLE%20PARK%20REOPENING%20APRIL%209.pdf",
+          "description": "Distinguishes return of mini golf January 30, 2021 from the April 9 Ride Park reopening."
+        },
+        {
+          "name": "Coasterpedia — Castle Park history and roster",
+          "url": "https://coasterpedia.net/wiki/Castle_Park_(USA)",
+          "description": "Historic dates and equipment roster, including 1985 Ride Park, Ogden, Alfa SmartParks and Palace Entertainment. Its operating listing predates the November 2026 pause."
+        }
+      ]
+    },
+    {
+      "date": "2025-05-27",
+      "title": "Herschend acquisition closes",
+      "sources": [
+        {
+          "name": "Herschend — Completion of the Palace Entertainment U.S. attractions acquisition",
+          "url": "https://www.hfecorp.com/whats-new/herschend-completes-acquisition-of-palace-entertainments-us-attractions/",
+          "description": "Asserts the acquisition closed May 27, 2025."
+        },
+        {
+          "name": "Orange County Register — Castle Park and Raging Waters change owners again",
+          "url": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=cad308e1-f956-4a54-929e-d9cef3e7137e",
+          "description": "Identifies Castle Park in Herschend’s purchase and subsequent sale to Lucky Strike."
+        }
+      ]
+    },
+    {
+      "date": "2025-07-30",
+      "title": "Lucky Strike acquires Castle Park",
+      "sources": [
+        {
+          "name": "Lucky Strike Entertainment — Corporate history",
+          "url": "https://www.luckystrikeent.com/about-lucky-strike-entertainment",
+          "description": "The acquiring corporation identifies July 30, 2025 for Castle Park."
+        },
+        {
+          "name": "Lucky Strike Entertainment — July 31, 2025 acquisition announcement",
+          "url": "https://ir.luckystrikeent.com/news/news-details/2025/Lucky-Strike-Entertainment-Continues-Portfolio-Expansion-with-Acquisition-of-Two-Iconic-Water-Parks-and-Three-Landmark-Family-Entertainment-Centers/default.aspx",
+          "description": "Transaction announcement identifies Castle Park as a 24-acre park with annual attendance in excess of 250,000. The attendance figure has no reference year."
+        },
+        {
+          "name": "Orange County Register — Castle Park and Raging Waters change owners again",
+          "url": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=cad308e1-f956-4a54-929e-d9cef3e7137e",
+          "description": "Identifies Castle Park in Herschend’s purchase and subsequent sale to Lucky Strike."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "title": "Ride Park pauses for redevelopment",
+      "sources": [
+        {
+          "name": "Castle Park — Ride Park pause and operations FAQ",
+          "url": "https://castlepark.com/faqs/",
+          "description": "Officially confirms the Ride Park paused November 2, 2026, with no reopening date. Mini Golf and Arcade remain open; Buccaneer Cove remains seasonal."
+        },
+        {
+          "name": "Castle Park — Official home page",
+          "url": "https://castlepark.com/",
+          "description": "November 2026 notice identifies the Ride Park pause, year-round arcade and miniature golf, and seasonal return of Buccaneer Cove."
+        }
+      ],
+      "description": "Miniature golf and the renovated arcade remain open. Buccaneer Cove is scheduled to return with its seasonal operation. The operator has not announced a Ride Park reopening date or future ride roster."
     }
   ]
 }

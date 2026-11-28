@@ -1,0 +1,107 @@
+{
+  "id": "fun-spot-orlando-paratrooper",
+  "slug": "paratrooper",
+  "name": "Paratrooper",
+  "draft": false,
+  "parkId": "fun-spot-america-atlanta",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Hrubetz parachute-themed rotating ride that ran at Orlando before being reinstalled at the Atlanta park.",
+  "sources": [
+    {
+      "name": "Fun Spot America — 2015 Orlando map and ride directory",
+      "url": "https://fun-spot.com/wp-content/uploads/2015/04/Fun-Spot-America-Brochure.pdf"
+    },
+    {
+      "name": "Amusement Today — July 2013 expansion supplement with site plans and operator/manufacturer interviews",
+      "url": "https://www.amusementtoday.com/wp-content/uploads/2013/06/fun_spot_issue.pdf"
+    },
+    {
+      "name": "Coasterpedia — Hrubetz Paratrooper unit and both installations",
+      "url": "https://coasterpedia.net/wiki/Paratrooper_%28Fun_Spot_Atlanta%29"
+    },
+    {
+      "name": "Fun Spot America Atlanta — operator map",
+      "url": "https://funspotamericaatlanta.com/wp-content/uploads/2024/03/FS-ATL-Park-Map-2024_Inside.pdf"
+    },
+    {
+      "name": "Fun Spot America — final day at the Atlanta location",
+      "url": "https://funspotamericaatlanta.com/"
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "hrubetz-paratrooper"
+  },
+  "manufacturerIds": [
+    "frank-hrubetz-company"
+  ],
+  "history": [
+    {
+      "date": "2013",
+      "title": "Paratrooper moved within expanded Orlando park",
+      "sources": [
+        {
+          "name": "Amusement Today — July 2013 expansion supplement with site plans and operator/manufacturer interviews",
+          "url": "https://www.amusementtoday.com/wp-content/uploads/2013/06/fun_spot_issue.pdf"
+        },
+        {
+          "name": "Fun Spot America — 2015 Orlando map and ride directory",
+          "url": "https://fun-spot.com/wp-content/uploads/2015/04/Fun-Spot-America-Brochure.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q23994724"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Operating installation at Fun Spot America Atlanta",
+      "sources": [
+        {
+          "name": "Coasterpedia — Hrubetz Paratrooper unit and both installations",
+          "url": "https://coasterpedia.net/wiki/Paratrooper_%28Fun_Spot_Atlanta%29"
+        },
+        {
+          "name": "Fun Spot America Atlanta — operator map",
+          "url": "https://funspotamericaatlanta.com/wp-content/uploads/2024/03/FS-ATL-Park-Map-2024_Inside.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "fun-spot-america-atlanta",
+          "oldValue": "q23994724"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-02",
+      "title": "Atlanta park closes",
+      "sources": [
+        {
+          "name": "Fun Spot America — final day at the Atlanta location",
+          "url": "https://funspotamericaatlanta.com/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}

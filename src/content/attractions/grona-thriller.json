@@ -1,54 +1,374 @@
 {
   "id": "grona-thriller",
-  "slug": "grona-thriller",
+  "slug": "tsunami",
+  "name": "Tsunami",
+  "parkId": "isla-san-marcos-parque-tematico",
   "draft": false,
-  "parkId": "q260304",
-  "name": "Thriller",
   "status": "removed",
   "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A four-loop Schwarzkopf steel coaster that toured European fairs and moved through four fixed parks. It was last installed at the Aguascalientes fairgrounds. The state later dismantled and auctioned its remaining material as scrap.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "lengthM": 1120.14,
+    "metrics": {
+      "heightM": 35.05,
+      "maxSpeedKmh": 86.9,
+      "inversionsCount": 4,
+      "dropM": 29.87
+    }
+  },
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
   "sources": [
     {
-      "name": "Coasterpedia — Gröna Lund",
-      "url": "https://coasterpedia.net/wiki/Gr%C3%B6na_Lund",
-      "description": "Reported later at Six Flags AstroWorld, Six Flags Discovery Kingdom and Mexico as Tsunami; final disposition unknown. Specialist dates and fate need further corroboration."
+      "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+      "url": "https://rcdb.com/4214.htm"
     },
     {
-      "name": "Coasterpedia — Tsunami",
-      "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29",
-      "description": "Reported later at Six Flags AstroWorld, Six Flags Discovery Kingdom and Mexico as Tsunami; final disposition unknown."
+      "name": "Roller Coaster DataBase — Zonga in Vallejo",
+      "url": "https://rcdb.com/2264.htm"
+    },
+    {
+      "name": "Coasterpedia — Tsunami installation history",
+      "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+    },
+    {
+      "name": "Gobierno de Aguascalientes — 2021 scrap auction notice",
+      "url": "https://eservicios2.aguascalientes.gob.mx/servicios/sicaf2/Uploads/309482publicaci%C3%B3ndof31demayo2021informedegesti%C3%B3n.pdf",
+      "description": "Notice by the state controller explicitly lists remaining Tsunami coaster pieces and containers as scrap."
+    },
+    {
+      "name": "Gobierno de Aguascalientes — dismantling and packing contract",
+      "url": "https://eservicios2.aguascalientes.gob.mx/sop/geobras/UI/frmObrasTodas.aspx",
+      "description": "Contract FOES-0006-005-16 records dismantling and packing from March to April 2016."
+    },
+    {
+      "name": "El Sol del Centro — Tsunami removed and sold as scrap",
+      "url": "https://oem.com.mx/elsoldelcentro/local/tsunami-la-montana-rusa-de-la-feria-de-san-marcos-13615865"
+    },
+    {
+      "name": "Six Flags FY 2002 annual report filed with SEC — Zonga announcement",
+      "url": "https://www.sec.gov/Archives/edgar/vprr/0305/03056699.pdf"
+    },
+    {
+      "name": "El Heraldo de Aguascalientes — Tsunami scrap lot announcement",
+      "url": "https://www.heraldo.mx/tsunami-es-chatarra/"
     }
   ],
   "history": [
     {
-      "date": "1996",
-      "title": "Opened at Gröna Lund",
+      "date": "1986",
+      "title": "Begins touring as Thriller",
       "sources": [
         {
-          "name": "Coasterpedia — Gröna Lund",
-          "url": "https://coasterpedia.net/wiki/Gr%C3%B6na_Lund",
-          "description": "Reported later at Six Flags AstroWorld, Six Flags Discovery Kingdom and Mexico as Tsunami; final disposition unknown. Specialist dates and fate need further corroboration."
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
         }
       ]
     },
     {
       "date": "1996",
-      "title": "Last reported Gröna Lund season",
+      "title": "Operates as Thriller at Gröna Lund",
       "sources": [
         {
-          "name": "Coasterpedia — Gröna Lund",
-          "url": "https://coasterpedia.net/wiki/Gr%C3%B6na_Lund",
-          "description": "Reported later at Six Flags AstroWorld, Six Flags Discovery Kingdom and Mexico as Tsunami; final disposition unknown. Specialist dates and fate need further corroboration."
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q260304"
+        },
+        {
+          "path": "name",
+          "newValue": "Thriller"
+        },
+        {
+          "path": "slug",
+          "newValue": "grona-thriller"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Moves to Six Flags AstroWorld",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q432237",
+          "oldValue": "q260304"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Becomes Texas Tornado",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Texas Tornado",
+          "oldValue": "Thriller"
+        },
+        {
+          "path": "slug",
+          "newValue": "texas-tornado",
+          "oldValue": "thriller"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Opens as Texas Tornado in Houston",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "title": "Moves to Marine World in Vallejo",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Zonga in Vallejo",
+          "url": "https://rcdb.com/2264.htm"
+        },
+        {
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Six Flags FY 2002 annual report filed with SEC — Zonga announcement",
+          "url": "https://www.sec.gov/Archives/edgar/vprr/0305/03056699.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2001885",
+          "oldValue": "q432237"
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "title": "Becomes Zonga",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Zonga in Vallejo",
+          "url": "https://rcdb.com/2264.htm"
+        },
+        {
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Six Flags FY 2002 annual report filed with SEC — Zonga announcement",
+          "url": "https://www.sec.gov/Archives/edgar/vprr/0305/03056699.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Zonga",
+          "oldValue": "Texas Tornado"
+        },
+        {
+          "path": "slug",
+          "newValue": "zonga",
+          "oldValue": "texas-tornado"
+        }
+      ]
+    },
+    {
+      "date": "2003-04-25",
+      "title": "Opens as Zonga in Vallejo",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Zonga in Vallejo",
+          "url": "https://rcdb.com/2264.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Operating suspension at Vallejo",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Zonga in Vallejo",
+          "url": "https://rcdb.com/2264.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Moves to Isla San Marcos Parque Temático",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Roller Coaster DataBase — Zonga in Vallejo",
+          "url": "https://rcdb.com/2264.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "isla-san-marcos-parque-tematico",
+          "oldValue": "q2001885"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Becomes Tsunami",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Roller Coaster DataBase — Zonga in Vallejo",
+          "url": "https://rcdb.com/2264.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Tsunami",
+          "oldValue": "Zonga"
+        },
+        {
+          "path": "slug",
+          "newValue": "tsunami",
+          "oldValue": "zonga"
         }
       ]
     },
     {
       "date": "2008",
-      "title": "Opened as Tsunami at Isla San Marcos, Mexico",
+      "title": "Reopens as Tsunami in Aguascalientes",
       "sources": [
         {
-          "name": "Coasterpedia — Tsunami",
-          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29",
-          "description": "Reported later at Six Flags AstroWorld, Six Flags Discovery Kingdom and Mexico as Tsunami; final disposition unknown."
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        },
+        {
+          "name": "Coasterpedia — Tsunami installation history",
+          "url": "https://coasterpedia.net/wiki/Tsunami_%28Isla_San_Marcos_Parque_Tem%C3%A1tico%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "State completes dismantling contract",
+      "sources": [
+        {
+          "name": "Gobierno de Aguascalientes — dismantling and packing contract",
+          "url": "https://eservicios2.aguascalientes.gob.mx/sop/geobras/UI/frmObrasTodas.aspx",
+          "description": "Contract FOES-0006-005-16 records dismantling and packing from March to April 2016."
+        },
+        {
+          "name": "Roller Coaster DataBase — Tsunami — all four park installations",
+          "url": "https://rcdb.com/4214.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "State offers remaining coaster parts as scrap",
+      "sources": [
+        {
+          "name": "Gobierno de Aguascalientes — 2021 scrap auction notice",
+          "url": "https://eservicios2.aguascalientes.gob.mx/servicios/sicaf2/Uploads/309482publicaci%C3%B3ndof31demayo2021informedegesti%C3%B3n.pdf",
+          "description": "Notice by the state controller explicitly lists remaining Tsunami coaster pieces and containers as scrap."
+        },
+        {
+          "name": "El Sol del Centro — Tsunami removed and sold as scrap",
+          "url": "https://oem.com.mx/elsoldelcentro/local/tsunami-la-montana-rusa-de-la-feria-de-san-marcos-13615865"
         }
       ]
     }

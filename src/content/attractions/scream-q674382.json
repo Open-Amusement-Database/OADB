@@ -1,21 +1,92 @@
 {
-  "draft": true,
   "id": "q674382",
   "slug": "scream",
-  "wikidataId": "Q674382",
-  "parkId": "q1515080",
+  "draft": false,
   "name": "Scream!",
+  "parkId": "q1515080",
   "status": "operating",
-  "description": "steel roller coaster at the amusement park Six Flags Magic Mountain",
-  "location": {
-    "lat": 34.4285139,
-    "lng": -118.5985495
-  },
+  "environment": "outdoor",
+  "attractionType": "ride",
+  "description": "Bolliger & Mabillard floorless roller coaster.",
   "sources": [
+    {
+      "name": "Roller Coaster DataBase — Scream!",
+      "url": "https://rcdb.com/2169.htm",
+      "description": "Independently documents this installation’s manufacturer, configuration and chronological history."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/1223043009",
       "description": "OpenStreetMap node coordinates for Scream!. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Six Flags — October 6, 2026 Magic Mountain visitor map",
+      "url": "https://media.qrtiger.com/files/2026/10/sfmm-26-0075-park-map-web-update-(10-6-26).pdf",
+      "description": "Operator map / issue SFMM-26-0075. Visually checked October 2026 artwork, 38 numbered attractions, theater, dining, retail and games keys. May omit temporarily offline rides."
+    },
+    {
+      "name": "Six Flags — Scream!",
+      "url": "https://www.sixflags.com/magicmountain/attractions/scream",
+      "description": "Operator’s individual attraction description and applicable visitor information."
+    },
+    {
+      "name": "Roller Coaster DataBase — Magic Mountain installations",
+      "url": "https://rcdb.com/4532.htm",
+      "description": "Independently cross-checks installation identity, manufacturer and opening year for individual roller coasters. Generic historical roster has older versions."
+    },
+    {
+      "name": "CoasterGallery — independent site photographs",
+      "url": "https://coastergallery.com/2005T/SFMM.html",
+      "description": "Site photographs and captions corroborate the structure and location of current and former roller coasters."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2003-04-12",
+      "title": "Attraction opened",
+      "description": "Bolliger & Mabillard floorless roller coaster.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Magic Mountain installations",
+          "url": "https://rcdb.com/4532.htm",
+          "description": "Independently cross-checks installation identity, manufacturer and opening year for individual roller coasters. Generic historical roster has older versions."
+        },
+        {
+          "name": "Six Flags — Scream!",
+          "url": "https://www.sixflags.com/magicmountain/attractions/scream",
+          "description": "Operator’s individual attraction description and applicable visitor information."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift"
+    ],
+    "lengthM": 1214.63,
+    "metrics": {
+      "heightM": 45.72,
+      "maxSpeedKmh": 101.39,
+      "inversionsCount": 7
+    }
+  },
+  "wikidataId": "Q674382",
+  "location": {
+    "lat": 34.4285139,
+    "lng": -118.5985495
+  },
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-floorless-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "enclosingParkRegionId": "sfmm-screampunk-district",
+  "heightRestrictionCm": {
+    "min": 137
+  }
 }

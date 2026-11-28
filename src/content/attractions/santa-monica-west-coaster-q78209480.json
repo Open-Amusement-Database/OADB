@@ -1,10 +1,146 @@
 {
-  "draft": true,
   "id": "q78209480",
-  "slug": "santa-monica-west-coaster",
-  "wikidataId": "Q78209480",
+  "slug": "route-66-west-coaster",
+  "name": "Route 66 West Coaster",
   "parkId": "q2620204",
-  "name": "Santa Monica West Coaster",
   "status": "operating",
-  "description": "roller coaster"
+  "draft": false,
+  "attractionType": "ride",
+  "description": "A Morgan steel coaster with two helices that follows the edge of the pier. A later Route 66 re-theme added touring-car styling and roadside memorabilia.",
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Pacific Park — West Coaster",
+      "url": "https://pacpark.com/santa-monica-amusement-park/roller-coaster/"
+    },
+    {
+      "name": "Pacific Park — Route 66 centennial",
+      "url": "https://pacpark.com/route-66-day/",
+      "description": "Uses the Route 66 West Coaster name in June 2026 and confirms the touring-car and station theme."
+    },
+    {
+      "name": "Roller Coaster DataBase — West Coaster",
+      "url": "https://rcdb.com/434.htm"
+    },
+    {
+      "name": "OpenStreetMap contributors — West Coaster",
+      "url": "https://www.openstreetmap.org/way/742044133",
+      "description": "Mapped feature used to locate this installation. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "title": "West Coaster opens to the public",
+      "sources": [
+        {
+          "name": "Pacific Park — West Coaster",
+          "url": "https://pacpark.com/santa-monica-amusement-park/roller-coaster/"
+        },
+        {
+          "name": "Pacific Park — 30-year chronology, part one",
+          "url": "https://pacpark.com/30-years-of-fun-pacific-park-kicks-off-30th-anniversary-with-sp30tlights-part-1/"
+        },
+        {
+          "name": "Roller Coaster DataBase — West Coaster",
+          "url": "https://rcdb.com/434.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "dateCandidates": [
+        {
+          "date": "1996-05-25",
+          "sources": [
+            {
+              "name": "Roller Coaster DataBase — West Coaster",
+              "url": "https://rcdb.com/434.htm"
+            }
+          ]
+        },
+        {
+          "date": "1996-05-26",
+          "sources": [
+            {
+              "name": "Pacific Park — West Coaster",
+              "url": "https://pacpark.com/santa-monica-amusement-park/roller-coaster/"
+            },
+            {
+              "name": "Pacific Park — 30-year chronology, part one",
+              "url": "https://pacpark.com/30-years-of-fun-pacific-park-kicks-off-30th-anniversary-with-sp30tlights-part-1/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Route 66 re-theme in place",
+      "sources": [
+        {
+          "name": "Pacific Park — Route 66 re-theme implementation",
+          "url": "https://pacpark.com/wetzels-pretzels-selects-pacific-park-employee-to-accompany-their-rose-bowl-float/",
+          "description": "Confirms work on the existing coaster started in 2020 and new theming was in place by January 2022."
+        },
+        {
+          "name": "Pacific Park — Route 66 centennial",
+          "url": "https://pacpark.com/route-66-day/",
+          "description": "Uses the Route 66 West Coaster name in June 2026 and confirms the touring-car and station theme."
+        }
+      ],
+      "description": "Operator began the conversion in 2020; exact opening of the re-theme is unconfirmed.",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Route 66 West Coaster",
+          "oldValue": "Santa Monica West Coaster"
+        },
+        {
+          "path": "slug",
+          "newValue": "route-66-west-coaster",
+          "oldValue": "santa-monica-west-coaster"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "trackMaterial": "steel",
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 396.24,
+    "metrics": {
+      "heightM": 16.76,
+      "maxSpeedKmh": 56.33,
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "seatsPerVehicle": 6,
+    "trainsOrVehicles": 1,
+    "notes": "RCDB lists one five-car train and documents earlier four-car operation."
+  },
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "d-h-morgan-manufacturing"
+  ],
+  "location": {
+    "lat": 34.0082413,
+    "lng": -118.4976623
+  },
+  "wikidataId": "Q78209480",
+  "heightRestrictionCm": {
+    "min": 107
+  },
+  "imageIds": [
+    "69a895a1-c4de-42b9-9a8a-3426e1add0c4"
+  ],
+  "primaryImageId": "69a895a1-c4de-42b9-9a8a-3426e1add0c4"
 }

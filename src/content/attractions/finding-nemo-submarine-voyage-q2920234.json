@@ -1,10 +1,145 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q2920234",
   "slug": "finding-nemo-submarine-voyage",
   "wikidataId": "Q2920234",
-  "parkId": "q206859",
+  "parkId": "q181185",
   "name": "Finding Nemo Submarine Voyage",
   "status": "operating",
-  "description": "attraction at Disneyland"
+  "description": "Guests board the original eight Disneyland submarine hulls to travel along the lagoon and through enclosed scenes inspired by Finding Nemo. The hulls were refurbished and repowered for the 2007 reopening.",
+  "attractionType": "ride",
+  "environment": "mixed",
+  "enclosingParkRegionId": "disneyland-anaheim-tomorrowland",
+  "rideModel": "unknown",
+  "sources": [
+    {
+      "name": "Disneyland Resort — Finding Nemo Submarine Voyage",
+      "url": "https://disneyland.disney.go.com/attractions/disneyland/finding-nemo-submarine-voyage/"
+    },
+    {
+      "name": "Disney A to Z — Submarine Voyage",
+      "url": "https://d23.com/a-to-z/submarine-voyage/",
+      "description": "The original attraction opened June 6, 1959, was dedicated June 14 and closed September 7, 1998."
+    },
+    {
+      "name": "Disney A to Z — Finding Nemo Submarine Voyage",
+      "url": "https://d23.com/a-to-z/finding-nemo-submarine-voyage/",
+      "description": "Disney archive records June 11, 2007."
+    },
+    {
+      "name": "D23 — Celebrating 10 Years of Voyaging with Nemo",
+      "url": "https://d23.com/celebrating-10-years-of-voyaging-with-nemo/",
+      "description": "Disney confirms all eight original sub hulls continued in the Nemo retheme with new show and power systems."
+    },
+    {
+      "name": "Coasterpedia — Disneyland Park installation inventory",
+      "url": "https://coasterpedia.net/wiki/Disneyland_Park_(USA)",
+      "description": "Specialist historical roster and dates, checked against operating and archival sources."
+    }
+  ],
+  "history": [
+    {
+      "date": "1959-06-06",
+      "title": "Submarine Voyage opens",
+      "sources": [
+        {
+          "name": "Disney A to Z — Submarine Voyage",
+          "url": "https://d23.com/a-to-z/submarine-voyage/",
+          "description": "The original attraction opened June 6, 1959, was dedicated June 14 and closed September 7, 1998."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Submarine Voyage"
+        },
+        {
+          "path": "slug",
+          "newValue": "submarine-voyage"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1959-06-14",
+      "title": "Submarine Voyage dedicated",
+      "sources": [
+        {
+          "name": "Disney A to Z — Submarine Voyage",
+          "url": "https://d23.com/a-to-z/submarine-voyage/",
+          "description": "The original attraction opened June 6, 1959, was dedicated June 14 and closed September 7, 1998."
+        }
+      ]
+    },
+    {
+      "date": "1998-09-07",
+      "title": "Original Submarine Voyage closes",
+      "sources": [
+        {
+          "name": "Disney A to Z — Submarine Voyage",
+          "url": "https://d23.com/a-to-z/submarine-voyage/",
+          "description": "The original attraction opened June 6, 1959, was dedicated June 14 and closed September 7, 1998."
+        },
+        {
+          "name": "D23 — Celebrating 10 Years of Voyaging with Nemo",
+          "url": "https://d23.com/celebrating-10-years-of-voyaging-with-nemo/",
+          "description": "Disney confirms all eight original sub hulls continued in the Nemo retheme with new show and power systems."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2007-06-11",
+      "title": "Reopens as Finding Nemo Submarine Voyage",
+      "sources": [
+        {
+          "name": "Disney A to Z — Finding Nemo Submarine Voyage",
+          "url": "https://d23.com/a-to-z/finding-nemo-submarine-voyage/",
+          "description": "Disney archive records June 11, 2007."
+        },
+        {
+          "name": "D23 — Celebrating 10 Years of Voyaging with Nemo",
+          "url": "https://d23.com/celebrating-10-years-of-voyaging-with-nemo/",
+          "description": "Disney confirms all eight original sub hulls continued in the Nemo retheme with new show and power systems."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Submarine Voyage",
+          "newValue": "Finding Nemo Submarine Voyage"
+        },
+        {
+          "path": "slug",
+          "oldValue": "submarine-voyage",
+          "newValue": "finding-nemo-submarine-voyage"
+        },
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ]
+  },
+  "capacity": {
+    "trainsOrVehicles": 8
+  }
 }

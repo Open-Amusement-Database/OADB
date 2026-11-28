@@ -1,10 +1,68 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3281992",
   "slug": "maliboomer",
   "wikidataId": "Q3281992",
   "parkId": "q1229098",
   "name": "Maliboomer",
-  "status": "operating",
-  "description": "former attraction in Paradise Pier at Disney California Adventure"
+  "status": "removed",
+  "description": "A three-tower pneumatic launch ride on the original Paradise Pier.",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "dca-paradise-pier",
+  "sources": [
+    {
+      "name": "Yesterland — Maliboomer",
+      "url": "https://yesterland.com/maliboomer.html",
+      "description": "Documents the Anaheim installation, attraction history and changes described here."
+    },
+    {
+      "name": "Disneyland Resort — 2003 accessibility guide",
+      "url": "https://adisneyland.disney.go.com/media/dlr/content/eng/guestServices/disabilitiesListing/GuestsWithDisabilitiesSept03.pdf",
+      "description": "Early printed resort guide distinguishes the facilities on the California Adventure side of the esplanade."
+    }
+  ],
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "rideModel": {
+    "rideModelId": "s-and-s-tower-ride"
+  },
+  "history": [
+    {
+      "date": "2001-02-08",
+      "title": "Maliboomer opens",
+      "sources": [
+        {
+          "name": "Yesterland — Maliboomer",
+          "url": "https://yesterland.com/maliboomer.html",
+          "description": "Documents the Anaheim installation, attraction history and changes described here."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2010-09",
+      "title": "Maliboomer closes",
+      "sources": [
+        {
+          "name": "Yesterland — Maliboomer",
+          "url": "https://yesterland.com/maliboomer.html",
+          "description": "Documents the Anaheim installation, attraction history and changes described here."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,83 @@
+{
+  "id": "discovery-kingdom-road-runner-express",
+  "slug": "road-runner-express",
+  "name": "Road Runner Express",
+  "parkId": "q2001885",
+  "draft": false,
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A small Zamperla family coaster in Looney Tunes Seaport.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 80.01,
+    "metrics": {
+      "heightM": 3.96,
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "simultaneousRiders": 12,
+    "trainsOrVehicles": 1
+  },
+  "rideModel": {
+    "rideModelId": "zamperla-family-coaster-gravity-80std"
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "enclosingParkRegionId": "discovery-kingdom-looney-tunes-seaport",
+  "location": {
+    "lat": 38.137074,
+    "lng": -122.2344158
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 107
+  },
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — Road Runner Express",
+      "url": "https://rcdb.com/572.htm"
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — October 2026 visitor map",
+      "url": "https://media.qrtiger.com/files/2026/10/43x31-mapsign-2026-final_compressed_44.pdf",
+      "description": "October 2026 artwork linked directly from the official directions page. Factual attraction names, locations and rider requirements checked against the map."
+    },
+    {
+      "name": "OpenStreetMap contributors — Road Runner Express",
+      "url": "https://www.openstreetmap.org/node/12475461484",
+      "description": "Mapped location of named feature. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1999",
+      "title": "Opens to guests",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Road Runner Express",
+          "url": "https://rcdb.com/572.htm"
+        },
+        {
+          "name": "Six Flags Discovery Kingdom — October 2026 visitor map",
+          "url": "https://media.qrtiger.com/files/2026/10/43x31-mapsign-2026-final_compressed_44.pdf",
+          "description": "October 2026 artwork linked directly from the official directions page. Factual attraction names, locations and rider requirements checked against the map."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

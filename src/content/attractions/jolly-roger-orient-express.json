@@ -1,0 +1,172 @@
+{
+  "id": "jolly-roger-orient-express",
+  "slug": "orient-express",
+  "name": "Orient Express",
+  "parkId": "q15229708",
+  "status": "operating",
+  "draft": false,
+  "attractionType": "ride",
+  "description": "A small Wisdom steel coaster with a single helix. It moved from Santa Cruz to Palace Playland, then to Jolly Roger’s 30th Street park in Ocean City.",
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — Santa Cruz Orient Express",
+      "url": "https://rcdb.com/499.htm"
+    },
+    {
+      "name": "Roller Coaster DataBase — Palace Playland Orient Express",
+      "url": "https://rcdb.com/676.htm"
+    },
+    {
+      "name": "Roller Coaster DataBase — Jolly Roger Orient Express",
+      "url": "https://rcdb.com/22461.htm"
+    },
+    {
+      "name": "Jolly Roger Amusement Parks — 2026 group sales and 30th Street ride list",
+      "url": "https://jollyrogerpieroc.com/app/uploads/2026/02/jolly-roger-flyer-group-sales-2026.pdf",
+      "description": "List uses Oriental Express spelling for the 30th Street amusement park."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998",
+      "title": "Opens at Santa Cruz",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Santa Cruz Orient Express",
+          "url": "https://rcdb.com/499.htm"
+        },
+        {
+          "name": "Coasterpedia — Santa Cruz Beach Boardwalk",
+          "url": "https://coasterpedia.net/wiki/Santa_Cruz_Beach_Boardwalk",
+          "description": "Used as a secondary check for equipment specification and historical dates. Official sources supersede the site’s Freefall status."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3472599"
+        },
+        {
+          "path": "name",
+          "newValue": "Orient Express"
+        },
+        {
+          "path": "slug",
+          "newValue": "orient-express"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1999",
+      "title": "Santa Cruz installation closes",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Santa Cruz Orient Express",
+          "url": "https://rcdb.com/499.htm"
+        },
+        {
+          "name": "Coasterpedia — Santa Cruz Beach Boardwalk",
+          "url": "https://coasterpedia.net/wiki/Santa_Cruz_Beach_Boardwalk",
+          "description": "Used as a secondary check for equipment specification and historical dates. Official sources supersede the site’s Freefall status."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Reopens at Palace Playland",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Palace Playland Orient Express",
+          "url": "https://rcdb.com/676.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7126185",
+          "oldValue": "q3472599"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Palace Playland operation ends",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Palace Playland Orient Express",
+          "url": "https://rcdb.com/676.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Reopens at Jolly Roger in Ocean City",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Jolly Roger Orient Express",
+          "url": "https://rcdb.com/22461.htm"
+        },
+        {
+          "name": "Jolly Roger Amusement Parks — 2026 group sales and 30th Street ride list",
+          "url": "https://jollyrogerpieroc.com/app/uploads/2026/02/jolly-roger-flyer-group-sales-2026.pdf",
+          "description": "List uses Oriental Express spelling for the 30th Street amusement park."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q15229708",
+          "oldValue": "q7126185"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "trackMaterial": "steel",
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "ridersPerCycle": 14,
+    "notes": "One seven-car train with two seats per car."
+  },
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "wisdom-rides"
+  ]
+}

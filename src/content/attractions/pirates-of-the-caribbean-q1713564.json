@@ -5,8 +5,8 @@
   "parkId": "q181185",
   "name": "Pirates of the Caribbean",
   "status": "operating",
-  "description": "dark ride type at Disney theme parks",
-  "draft": true,
+  "description": "An indoor boat ride passing through pirate scenes, including caverns, a waterfront and a burning town.",
+  "draft": false,
   "location": {
     "lat": 33.8107923,
     "lng": -117.9215201
@@ -16,6 +16,62 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/824031784",
       "description": "Center of the mapped way for Pirates of the Caribbean. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Disneyland Resort — Pirates of the Caribbean",
+      "url": "https://disneyland.disney.go.com/attractions/disneyland/pirates-of-the-caribbean/"
+    },
+    {
+      "name": "Disney A to Z — Pirates of the Caribbean",
+      "url": "https://d23.com/a-to-z/pirates-of-the-caribbean/"
+    },
+    {
+      "name": "Coasterpedia — Disneyland Park installation inventory",
+      "url": "https://coasterpedia.net/wiki/Disneyland_Park_(USA)",
+      "description": "Specialist historical roster and dates, checked against operating and archival sources."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "indoor",
+  "enclosingParkRegionId": "disneyland-anaheim-new-orleans-square",
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "rideModel": "unknown",
+  "history": [
+    {
+      "date": "1967-03-18",
+      "title": "Opens to guests",
+      "sources": [
+        {
+          "name": "Disneyland Resort — Pirates of the Caribbean",
+          "url": "https://disneyland.disney.go.com/attractions/disneyland/pirates-of-the-caribbean/"
+        },
+        {
+          "name": "Disney A to Z — Pirates of the Caribbean",
+          "url": "https://d23.com/a-to-z/pirates-of-the-caribbean/"
+        },
+        {
+          "name": "Coasterpedia — Disneyland Park installation inventory",
+          "url": "https://coasterpedia.net/wiki/Disneyland_Park_(USA)",
+          "description": "Specialist historical roster and dates, checked against operating and archival sources."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "waterCurrent",
+      "gravity"
+    ]
+  }
 }

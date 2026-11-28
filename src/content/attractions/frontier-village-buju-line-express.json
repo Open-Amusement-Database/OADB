@@ -1,0 +1,111 @@
+{
+  "id": "frontier-village-buju-line-express",
+  "slug": "buju-line-express",
+  "draft": true,
+  "name": "BuJu Line Express",
+  "parkId": "burke-junction",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A passenger railway built at Burke Junction, using a former Frontier Village locomotive and five passenger cars.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardEngine"
+    ],
+    "trackGaugeMm": 762
+  },
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "rideModel": "unknown",
+  "sources": [
+    {
+      "name": "Remembering Frontier Village, Frontier Village Railroad, part II",
+      "url": "https://frontiervillage.net/pages/fvrr2.html",
+      "description": "Identifies locomotive Old No. 9 at Burke Junction in Cameron Park."
+    },
+    {
+      "name": "National Roller Coaster Museum and Archives, Frontier Village history",
+      "url": "https://rollercoastermuseum.org/blog/images-of-america-frontier-village",
+      "description": "Trade and museum account based on archival photographs. Identifies the 1973 sale to Rio Grande Industries, the September 28, 1980 closure, historical ride manufacturers and the Arrow train at Burke Junction."
+    },
+    {
+      "name": "SFGATE, Burke Junction owner interview, January 2018",
+      "url": "https://www.sfgate.com/bayarea/article/Frontier-Village-San-Jose-train-Burke-Junction-12522164.php",
+      "description": "The owner confirms the former Frontier Village locomotive and five cars, a 1981 purchase for Burke Junction, a restart under the Glasser family and the January 8, 2018 collision."
+    },
+    {
+      "name": "Sierra Community Access TV, Burke Junction Train Inaugural 2010",
+      "url": "https://vimeo.com/16856414",
+      "description": "Local event footage documents the train running at the Cameron Park site in August 2010."
+    },
+    {
+      "name": "Visit God’s Country, current Burke Junction venue directory",
+      "url": "https://visitgodscountry.com/venues/the-stage-at-burke-junction/",
+      "description": "Identifies the site as 3300 Coach Lane, Cameron Park, El Dorado County. Current event programming does not establish a public train service."
+    }
+  ],
+  "history": [
+    {
+      "date": "1981",
+      "title": "Arrow train acquired for Burke Junction",
+      "sources": [
+        {
+          "name": "SFGATE, Burke Junction owner interview, January 2018",
+          "url": "https://www.sfgate.com/bayarea/article/Frontier-Village-San-Jose-train-Burke-Junction-12522164.php",
+          "description": "The owner confirms the former Frontier Village locomotive and five cars, a 1981 purchase for Burke Junction, a restart under the Glasser family and the January 8, 2018 collision."
+        },
+        {
+          "name": "Remembering Frontier Village, Frontier Village Railroad, part II",
+          "url": "https://frontiervillage.net/pages/fvrr2.html",
+          "description": "Identifies locomotive Old No. 9 at Burke Junction in Cameron Park."
+        }
+      ],
+      "description": "A locomotive and five former Frontier Village passenger cars were acquired for a new track at the Cameron Park shopping center."
+    },
+    {
+      "date": "2010-08-21",
+      "title": "Burke Junction railroad returned to service",
+      "sources": [
+        {
+          "name": "Sierra Community Access TV, Burke Junction Train Inaugural 2010",
+          "url": "https://vimeo.com/16856414",
+          "description": "Local event footage documents the train running at the Cameron Park site in August 2010."
+        },
+        {
+          "name": "SFGATE, Burke Junction owner interview, January 2018",
+          "url": "https://www.sfgate.com/bayarea/article/Frontier-Village-San-Jose-train-Burke-Junction-12522164.php",
+          "description": "The owner confirms the former Frontier Village locomotive and five cars, a 1981 purchase for Burke Junction, a restart under the Glasser family and the January 8, 2018 collision."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018-01-08",
+      "title": "Train suspended after a collision at Burke Junction",
+      "sources": [
+        {
+          "name": "SFGATE, Burke Junction owner interview, January 2018",
+          "url": "https://www.sfgate.com/bayarea/article/Frontier-Village-San-Jose-train-Burke-Junction-12522164.php",
+          "description": "The owner confirms the former Frontier Village locomotive and five cars, a 1981 purchase for Burke Junction, a restart under the Glasser family and the January 8, 2018 collision."
+        }
+      ],
+      "description": "The owner discussed possible repair. Subsequent operation and equipment whereabouts remain unverified.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ]
+}

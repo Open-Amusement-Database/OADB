@@ -1,10 +1,67 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q5354486",
   "slug": "electronica",
   "wikidataId": "Q5354486",
   "parkId": "q1229098",
   "name": "ElecTRONica",
-  "status": "operating",
-  "description": "nighttime event at Disney California Adventure"
+  "status": "defunct",
+  "description": "A Tron-themed nighttime dance event held in Hollywood Pictures Backlot.",
+  "attractionType": "activity",
+  "environment": "mixed",
+  "enclosingParkRegionId": "dca-hollywood-land",
+  "sources": [
+    {
+      "name": "Historic California Adventure attractions — source index",
+      "url": "https://en.wikipedia.org/wiki/List_of_former_Disney_California_Adventure_attractions",
+      "description": "CC BY-SA historical index, cross-checked with dated maps, operator publications and individual accounts. Used to distinguish separate installations from rethemes and seasonal programs."
+    },
+    {
+      "name": "Yesterland — ElecTRONica",
+      "url": "https://www.yesterland.com/electronica.html",
+      "description": "Documents the run and closure of this evening program at California Adventure."
+    }
+  ],
+  "history": [
+    {
+      "date": "2010",
+      "title": "ElecTRONica opens",
+      "sources": [
+        {
+          "name": "Historic California Adventure attractions — source index",
+          "url": "https://en.wikipedia.org/wiki/List_of_former_Disney_California_Adventure_attractions",
+          "description": "CC BY-SA historical index, cross-checked with dated maps, operator publications and individual accounts. Used to distinguish separate installations from rethemes and seasonal programs."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2012-04-15",
+      "title": "Final season",
+      "sources": [
+        {
+          "name": "Historic California Adventure attractions — source index",
+          "url": "https://en.wikipedia.org/wiki/List_of_former_Disney_California_Adventure_attractions",
+          "description": "CC BY-SA historical index, cross-checked with dated maps, operator publications and individual accounts. Used to distinguish separate installations from rethemes and seasonal programs."
+        },
+        {
+          "name": "Yesterland — ElecTRONica",
+          "url": "https://www.yesterland.com/electronica.html",
+          "description": "Documents the run and closure of this evening program at California Adventure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
 }

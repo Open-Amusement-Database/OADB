@@ -1,21 +1,116 @@
 {
-  "draft": true,
   "id": "q618766",
   "slug": "apocalypse",
-  "wikidataId": "Q618766",
-  "parkId": "q1515080",
+  "draft": false,
   "name": "Apocalypse",
+  "parkId": "q1515080",
   "status": "operating",
-  "description": "amusement ride",
-  "location": {
-    "lat": 34.4211224,
-    "lng": -118.6001853
-  },
+  "environment": "outdoor",
+  "attractionType": "ride",
+  "description": "Custom Great Coasters International wooden roller coaster, originally Terminator Salvation: The Ride.",
   "sources": [
+    {
+      "name": "Roller Coaster DataBase — Apocalypse",
+      "url": "https://rcdb.com/4173.htm",
+      "description": "Independently documents this installation’s manufacturer, configuration and chronological history."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/1223043142",
       "description": "OpenStreetMap node coordinates for Apocalypse: The Ride. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Six Flags — October 6, 2026 Magic Mountain visitor map",
+      "url": "https://media.qrtiger.com/files/2026/10/sfmm-26-0075-park-map-web-update-(10-6-26).pdf",
+      "description": "Operator map / issue SFMM-26-0075. Visually checked October 2026 artwork, 38 numbered attractions, theater, dining, retail and games keys. May omit temporarily offline rides."
+    },
+    {
+      "name": "Six Flags — Apocalypse",
+      "url": "https://www.sixflags.com/magicmountain/attractions/apocalypse",
+      "description": "Operator’s individual attraction description and applicable visitor information."
+    },
+    {
+      "name": "Roller Coaster DataBase — Magic Mountain installations",
+      "url": "https://rcdb.com/4532.htm",
+      "description": "Independently cross-checks installation identity, manufacturer and opening year for individual roller coasters. Generic historical roster has older versions."
+    },
+    {
+      "name": "CoasterGallery — independent site photographs",
+      "url": "https://coastergallery.com/2005T/SFMM.html",
+      "description": "Site photographs and captions corroborate the structure and location of current and former roller coasters."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2009-05-23",
+      "title": "Attraction opened",
+      "description": "Custom Great Coasters International wooden roller coaster, originally Terminator Salvation: The Ride.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Magic Mountain installations",
+          "url": "https://rcdb.com/4532.htm",
+          "description": "Independently cross-checks installation identity, manufacturer and opening year for individual roller coasters. Generic historical roster has older versions."
+        },
+        {
+          "name": "Six Flags — Apocalypse",
+          "url": "https://www.sixflags.com/magicmountain/attractions/apocalypse",
+          "description": "Operator’s individual attraction description and applicable visitor information."
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Renamed Apocalypse",
+      "description": "Rethemed from the original Terminator Salvation ride without creating a new physical installation.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Magic Mountain ride history and equipment",
+          "url": "https://coasterpedia.net/wiki/Six_Flags_Magic_Mountain",
+          "description": "Specialist inventory and documentation of named ride configurations, installation dates and former names. Current operator map supersedes stale listings."
+        },
+        {
+          "name": "CoasterGallery — independent site photographs",
+          "url": "https://coastergallery.com/2005T/SFMM.html",
+          "description": "Site photographs and captions corroborate the structure and location of current and former roller coasters."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Apocalypse",
+          "oldValue": "Terminator Salvation: The Ride"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "wood",
+    "propulsion": [
+      "chainLift"
+    ],
+    "lengthM": 868.68,
+    "metrics": {
+      "heightM": 28.96,
+      "maxSpeedKmh": 80.47,
+      "inversionsCount": 0
+    }
+  },
+  "wikidataId": "Q618766",
+  "location": {
+    "lat": 34.4211224,
+    "lng": -118.6001853
+  },
+  "rideModel": {
+    "rideModelId": "great-coasters-international-wooden-coaster"
+  },
+  "manufacturerIds": [
+    "great-coasters-international"
+  ],
+  "enclosingParkRegionId": "sfmm-the-underground",
+  "heightRestrictionCm": {
+    "min": 122
+  }
 }

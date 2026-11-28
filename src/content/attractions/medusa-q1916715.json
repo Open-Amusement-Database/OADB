@@ -1,21 +1,105 @@
 {
-  "draft": true,
   "id": "q1916715",
   "slug": "medusa",
-  "wikidataId": "Q1916715",
-  "parkId": "q2001885",
   "name": "Medusa",
+  "parkId": "q2001885",
+  "draft": false,
   "status": "operating",
-  "description": "steel roller coaster located at Six Flags Discovery Kingdom in Vallejo, California",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A floorless coaster with seven track inversions and a lift overlooking the north side of the park.",
+  "wikidataId": "Q1916715",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 1200.0,
+    "metrics": {
+      "heightM": 45.72,
+      "maxSpeedKmh": 104.61,
+      "inversionsCount": 7,
+      "dropM": 45.72,
+      "maxGForce": 4.5
+    }
+  },
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-floorless-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
   "location": {
     "lat": 38.1404846,
     "lng": -122.2335437
   },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "imageIds": [
+    "5a6ec379-738b-41cc-bbc3-c11cc81d2589"
+  ],
+  "primaryImageId": "5a6ec379-738b-41cc-bbc3-c11cc81d2589",
   "sources": [
     {
-      "name": "OpenStreetMap contributors",
+      "name": "Roller Coaster DataBase — Medusa",
+      "url": "https://rcdb.com/617.htm"
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — October 2026 visitor map",
+      "url": "https://media.qrtiger.com/files/2026/10/43x31-mapsign-2026-final_compressed_44.pdf",
+      "description": "October 2026 artwork linked directly from the official directions page. Factual attraction names, locations and rider requirements checked against the map."
+    },
+    {
+      "name": "OpenStreetMap contributors — Medusa",
       "url": "https://www.openstreetmap.org/node/737115243",
-      "description": "OpenStreetMap node coordinates for Medusa. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+      "description": "Mapped location of named feature. ODbL."
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — Medusa",
+      "url": "https://www.sixflags.com/discoverykingdom/attractions/medusa"
+    },
+    {
+      "name": "NorCal Thrills — May 31, 2025 Medusa reopening",
+      "url": "https://norcalthrills.com/updates/sfdk/sfdk-update-05-31-2025/"
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2000-03-18",
+      "title": "Opens to guests",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Medusa",
+          "url": "https://rcdb.com/617.htm"
+        },
+        {
+          "name": "Six Flags Discovery Kingdom — October 2026 visitor map",
+          "url": "https://media.qrtiger.com/files/2026/10/43x31-mapsign-2026-final_compressed_44.pdf",
+          "description": "October 2026 artwork linked directly from the official directions page. Factual attraction names, locations and rider requirements checked against the map."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Reopens after refurbishment and repaint",
+      "sources": [
+        {
+          "name": "NorCal Thrills — park update index",
+          "url": "https://norcalthrills.com/updates/sfdk/"
+        }
+      ]
+    }
+  ],
+  "enclosingParkRegionId": "discovery-kingdom-oasis-plaza"
 }

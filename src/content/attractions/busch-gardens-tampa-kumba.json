@@ -4,24 +4,74 @@
   "draft": false,
   "parkId": "q2743812",
   "name": "Kumba",
-  "status": "defunct",
+  "status": "sbno",
   "attractionType": "ride",
   "sources": [
     {
       "name": "Screamscape — Busch Gardens Tampa",
       "url": "https://www.screamscape.com/html/busch_gardens_tampa.htm",
       "description": "The August 22, 2026 report confirms Kumba has permanently closed; the August 1 report gives August 2, 2026 as its final operating day. Checked November 16, 2026."
+    },
+    {
+      "name": "American Coaster Enthusiasts — 2022 Busch Gardens Tampa coaster event",
+      "url": "https://www.aceonline.org/events/EventDetails.aspx?id=1569692",
+      "description": "ACE event references verified coaster builders, ride types and reported dimensions for rides present in 2022."
+    },
+    {
+      "name": "Theme Park Tribune — July 14, 2026 Kumba announcement",
+      "url": "https://www.themeparktribune.com/kumba-closing-at-busch-gardens-tampa-bay/",
+      "description": "Reports official August 2 closing date and separate announced replacement Kumba’s Revenge without a model or opening date."
+    },
+    {
+      "name": "Attractions Magazine — November 2026 Tampa park investment and closures",
+      "url": "https://attractionsmagazine.com/busch-gardens-tampa-bay-improvements-united-parks-ceo/",
+      "description": "Confirms the completed Kumba closure, July Lion & Hyena Ridge opening and IAAPA statement on the Simbi Rush footprint."
+    },
+    {
+      "name": "Coasterpedia — Tampa attraction inventory cross-check",
+      "url": "https://coasterpedia.net/wiki/Busch_Gardens_Tampa",
+      "description": "Used as a corroborating pointer to unit and opening chronology. Compare named manufacturer evidence with official sources."
     }
   ],
   "history": [
     {
-      "date": "2026-08-02",
-      "description": "Permanent closure reported by Screamscape; confirmed after the event in its August 22, 2026 report.",
-      "title": "Closed",
+      "date": "1993-04-20",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Coasterpedia — Tampa attraction inventory cross-check",
+          "url": "https://coasterpedia.net/wiki/Busch_Gardens_Tampa",
+          "description": "Used as a corroborating pointer to unit and opening chronology. Compare named manufacturer evidence with official sources."
+        }
+      ],
       "changes": [
         {
           "path": "status",
-          "newValue": "defunct"
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-02",
+      "title": "Final operating day",
+      "sources": [
+        {
+          "name": "Theme Park Tribune — July 14, 2026 Kumba announcement",
+          "url": "https://www.themeparktribune.com/kumba-closing-at-busch-gardens-tampa-bay/",
+          "description": "Reports official August 2 closing date and separate announced replacement Kumba’s Revenge without a model or opening date."
+        },
+        {
+          "name": "Attractions Magazine — November 2026 Tampa park investment and closures",
+          "url": "https://attractionsmagazine.com/busch-gardens-tampa-bay-improvements-united-parks-ceo/",
+          "description": "Confirms the completed Kumba closure, July Lion & Hyena Ridge opening and IAAPA statement on the Simbi Rush footprint."
+        }
+      ],
+      "description": "Kumba’s Revenge was announced independently as a successor project.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
         }
       ]
     }
@@ -29,5 +79,23 @@
   "imageIds": [
     "ea920e2a-79de-57a6-b706-44d78acdde89"
   ],
-  "primaryImageId": "ea920e2a-79de-57a6-b706-44d78acdde89"
+  "primaryImageId": "ea920e2a-79de-57a6-b706-44d78acdde89",
+  "description": "The seated Bolliger & Mabillard steel coaster permanently ceased operating August 2, 2026. The structure remained standing at review.",
+  "environment": "outdoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 7
+    }
+  },
+  "enclosingParkRegionId": "busch-gardens-tampa-congo",
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-sitting-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ]
 }

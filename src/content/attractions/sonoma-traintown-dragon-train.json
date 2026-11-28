@@ -1,0 +1,145 @@
+{
+  "id": "sonoma-traintown-dragon-train",
+  "slug": "sonoma-traintown-dragon-train",
+  "name": "Dragon Roller Coaster",
+  "draft": false,
+  "parkId": "fiesta-village-colton",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "wisdom-double-spiral-coaster"
+  },
+  "manufacturerIds": [
+    "wisdom-rides"
+  ],
+  "description": "Wisdom double-spiral coaster that ran at Sonoma before Fiesta Village in Colton.",
+  "sources": [
+    {
+      "name": "American Coaster Enthusiasts — Southern California Holiday Party at Fiesta Village",
+      "url": "https://www.ridewithace.com/blogs/api-user/2020/01/13/ace-southern-california-socal-holiday-party",
+      "description": "Attendees rode the Wisdom double-spiral coaster in December 2019. It operated at Sonoma through 2014 and reopened in Colton in 2016."
+    },
+    {
+      "name": "Historic American Landscapes Survey — Sonoma TrainTown Railroad, HALS CA-61",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca3700/ca3790/data/ca3790data.pdf",
+      "description": "Landscape historian Janet Gracyk surveyed the property in July 2010 and interviewed the acting superintendent. Identifies the former rides, owner, park development and opening in fall 1968."
+    },
+    {
+      "name": "Sonoma Valley Sun — new Mine Train opens",
+      "url": "https://sonomasun.com/2015/07/20/traintown-opens-new-roller-coaster/",
+      "description": "Contemporary local reporting confirms the E&F Miler coaster replaced Dragon Train in July 2015."
+    },
+    {
+      "name": "Coaster Kings — 2017 Sonoma TrainTown site visit",
+      "url": "https://thecoasterkings.com/small-parks-norcal-cck-ccck-take-norcal-pt-4/",
+      "description": "Repeat visitor documents the former Chance Yo-Yo, its replacement with flying scooters, and the Colton transfer of the Dragon. The author attributes the scooters to Larson; the maker is disputed."
+    },
+    {
+      "name": "Fiesta Village Family Fun Park — final operating days",
+      "url": "https://www.fiestavillage.com/",
+      "description": "Colton operator’s closing letter gives its 1974 origin, last weekend and street address."
+    }
+  ],
+  "history": [
+    {
+      "date": "2010",
+      "title": "Dragon Train documented during the Sonoma site survey",
+      "sources": [
+        {
+          "name": "Historic American Landscapes Survey — Sonoma TrainTown Railroad, HALS CA-61",
+          "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca3700/ca3790/data/ca3790data.pdf",
+          "description": "Landscape historian Janet Gracyk surveyed the property in July 2010 and interviewed the acting superintendent. Identifies the former rides, owner, park development and opening in fall 1968."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Dragon Train"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "wisdom-rides"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "wisdom-double-spiral-coaster"
+          }
+        },
+        {
+          "path": "parkId",
+          "newValue": "q650576"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Final Sonoma season",
+      "sources": [
+        {
+          "name": "American Coaster Enthusiasts — Southern California Holiday Party at Fiesta Village",
+          "url": "https://www.ridewithace.com/blogs/api-user/2020/01/13/ace-southern-california-socal-holiday-party",
+          "description": "Attendees rode the Wisdom double-spiral coaster in December 2019. It operated at Sonoma through 2014 and reopened in Colton in 2016."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Reopens in Colton",
+      "sources": [
+        {
+          "name": "American Coaster Enthusiasts — Southern California Holiday Party at Fiesta Village",
+          "url": "https://www.ridewithace.com/blogs/api-user/2020/01/13/ace-southern-california-socal-holiday-party",
+          "description": "Attendees rode the Wisdom double-spiral coaster in December 2019. It operated at Sonoma through 2014 and reopened in Colton in 2016."
+        },
+        {
+          "name": "Coaster Kings — 2017 Sonoma TrainTown site visit",
+          "url": "https://thecoasterkings.com/small-parks-norcal-cck-ccck-take-norcal-pt-4/",
+          "description": "Repeat visitor documents the former Chance Yo-Yo, its replacement with flying scooters, and the Colton transfer of the Dragon. The author attributes the scooters to Larson; the maker is disputed."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "fiesta-village-colton",
+          "oldValue": "q650576"
+        },
+        {
+          "path": "name",
+          "newValue": "Dragon Roller Coaster",
+          "oldValue": "Dragon Train"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2019-12-07",
+      "title": "ACE club outing documented the Colton ride in service",
+      "sources": [
+        {
+          "name": "American Coaster Enthusiasts — Southern California Holiday Party at Fiesta Village",
+          "url": "https://www.ridewithace.com/blogs/api-user/2020/01/13/ace-southern-california-socal-holiday-party",
+          "description": "Attendees rode the Wisdom double-spiral coaster in December 2019. It operated at Sonoma through 2014 and reopened in Colton in 2016."
+        }
+      ]
+    }
+  ]
+}

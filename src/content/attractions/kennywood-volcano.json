@@ -1,0 +1,136 @@
+{
+  "id": "kennywood-volcano",
+  "slug": "volcano",
+  "name": "Volcano",
+  "parkId": "q2028841",
+  "draft": false,
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "HUSS Enterprise removed from Lake Compounce and reinstalled at Kennywood. Kennywood previously operated a separate Enterprise also called Volcano.",
+  "sources": [
+    {
+      "name": "Coasterpedia, individual Lake Compounce ride cross-checks",
+      "url": "https://coasterpedia.net/wiki/Lake_Compounce",
+      "description": "Secondary comparison for manufacturer or model claims and some former names. Direct park, government and trade sources used where available."
+    },
+    {
+      "name": "Coasterpedia, Kennywood equipment chronology",
+      "url": "https://coasterpedia.net/wiki/Kennywood",
+      "description": "Distinguishes 1978 and 2016 Volcano units. Identifies the first as parted out and the second as from Lake Compounce."
+    },
+    {
+      "name": "David Hahner, 2020 Volcano installation comparison",
+      "url": "https://www.youtube.com/watch?v=nw126M_IbFo",
+      "description": "The later Lake Compounce replacement was installed at Kennywood in 2016 and photographed onsite."
+    },
+    {
+      "name": "Kennywood Connection, historic Lost Kennywood attractions",
+      "url": "https://www.kpconnection.com/rides/past-rides/",
+      "description": "Dates Phantom Phlyer and names the 1997 replacement. Also traces Kennywood’s Wipeout and King Kahuna transfers."
+    }
+  ],
+  "history": [
+    {
+      "title": "Earliest documented placement",
+      "sources": [
+        {
+          "name": "Coasterpedia, individual Lake Compounce ride cross-checks",
+          "url": "https://coasterpedia.net/wiki/Lake_Compounce",
+          "description": "Secondary comparison for manufacturer or model claims and some former names. Direct park, government and trade sources used where available."
+        },
+        {
+          "name": "Coasterpedia, Kennywood equipment chronology",
+          "url": "https://coasterpedia.net/wiki/Kennywood",
+          "description": "Distinguishes 1978 and 2016 Volcano units. Identifies the first as parted out and the second as from Lake Compounce."
+        }
+      ],
+      "date": "1986",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3216454"
+        },
+        {
+          "path": "name",
+          "newValue": "Enterprise"
+        },
+        {
+          "path": "slug",
+          "newValue": "enterprise"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "title": "Ride begins operating after relocation",
+      "sources": [
+        {
+          "name": "Coasterpedia, Kennywood equipment chronology",
+          "url": "https://coasterpedia.net/wiki/Kennywood",
+          "description": "Distinguishes 1978 and 2016 Volcano units. Identifies the first as parted out and the second as from Lake Compounce."
+        },
+        {
+          "name": "David Hahner, 2020 Volcano installation comparison",
+          "url": "https://www.youtube.com/watch?v=nw126M_IbFo",
+          "description": "The later Lake Compounce replacement was installed at Kennywood in 2016 and photographed onsite."
+        },
+        {
+          "name": "Kennywood Connection, historic Lost Kennywood attractions",
+          "url": "https://www.kpconnection.com/rides/past-rides/",
+          "description": "Dates Phantom Phlyer and names the 1997 replacement. Also traces Kennywood’s Wipeout and King Kahuna transfers."
+        }
+      ],
+      "date": "2016",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2028841",
+          "oldValue": "q3216454"
+        },
+        {
+          "path": "name",
+          "newValue": "Volcano",
+          "oldValue": "Enterprise"
+        },
+        {
+          "path": "slug",
+          "newValue": "volcano",
+          "oldValue": "enterprise"
+        }
+      ]
+    },
+    {
+      "title": "Kennywood retires the later Volcano",
+      "sources": [
+        {
+          "name": "Coasterpedia, Kennywood equipment chronology",
+          "url": "https://coasterpedia.net/wiki/Kennywood",
+          "description": "Distinguishes 1978 and 2016 Volcano units. Identifies the first as parted out and the second as from Lake Compounce."
+        },
+        {
+          "name": "Kennywood Connection, historic Lost Kennywood attractions",
+          "url": "https://www.kpconnection.com/rides/past-rides/",
+          "description": "Dates Phantom Phlyer and names the 1997 replacement. Also traces Kennywood’s Wipeout and King Kahuna transfers."
+        }
+      ],
+      "date": "2020",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "huss-enterprise"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ]
+}

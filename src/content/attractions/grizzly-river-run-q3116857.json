@@ -1,21 +1,48 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3116857",
   "slug": "grizzly-river-run",
   "wikidataId": "Q3116857",
   "parkId": "q1229098",
   "name": "Grizzly River Run",
   "status": "operating",
-  "description": "attraction at Disney California Adventure",
+  "description": "A river rapids ride with circular rafts that descend through a reconstructed gold-mining landscape.",
   "location": {
-    "lat": 33.8071934,
-    "lng": -117.9206395
+    "lat": 33.807193,
+    "lng": -117.920639
   },
   "sources": [
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/3167856921",
       "description": "OpenStreetMap node coordinates for Grizzly River Run. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Disneyland Resort — 2003 accessibility guide",
+      "url": "https://adisneyland.disney.go.com/media/dlr/content/eng/guestServices/disabilitiesListing/GuestsWithDisabilitiesSept03.pdf",
+      "description": "Early printed resort guide distinguishes the facilities on the California Adventure side of the esplanade."
+    },
+    {
+      "name": "Disneyland Resort — Grizzly River Run",
+      "url": "https://disneyland.disney.go.com/attractions/disney-california-adventure/grizzly-river-run/",
+      "description": "Current Anaheim attraction and visitor information, including any stated admission height."
+    },
+    {
+      "name": "Installation history — Grizzly River Run",
+      "url": "https://en.wikipedia.org/wiki/Grizzly_River_Run",
+      "description": "Independent installation account identifies Intamin, consistent with the mapped Anaheim attraction."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "dca-grizzly-peak",
+  "heightRestrictionCm": {
+    "min": 107
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "rideModel": {
+    "rideModelId": "rapids-ride"
+  }
 }

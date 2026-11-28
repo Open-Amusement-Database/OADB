@@ -1,0 +1,64 @@
+{
+  "id": "sonoma-traintown-mine-train",
+  "slug": "sonoma-traintown-mine-train",
+  "name": "Mine Train Coaster",
+  "draft": false,
+  "attractionType": "ride",
+  "parkId": "q650576",
+  "status": "operating",
+  "description": "Custom steel family coaster with two helices and a double-up.",
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Sonoma TrainTown Railroad — current rides",
+      "url": "https://www.traintown.com/rides",
+      "description": "Lists the railway and all six other rides, their names and the minimum heights for accompanied and solo riders."
+    },
+    {
+      "name": "Sonoma Valley Sun — new Mine Train opens",
+      "url": "https://sonomasun.com/2015/07/20/traintown-opens-new-roller-coaster/",
+      "description": "Contemporary local reporting confirms the E&F Miler coaster replaced Dragon Train in July 2015."
+    },
+    {
+      "name": "Richard Bannister — Sonoma TrainTown field report, May 29, 2016",
+      "url": "https://www.bannister.org/coasters/trips/2016/0529.htm",
+      "description": "Firsthand inspection records the custom-designed Miler family coaster, two helices and a double-up."
+    }
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 91,
+    "min": 84
+  },
+  "manufacturerIds": [
+    "e-and-f-miler-industries"
+  ],
+  "rideModel": {
+    "rideModelId": "ef-miler-family-coaster",
+    "customConfiguration": true
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel"
+  },
+  "history": [
+    {
+      "date": "2015-07",
+      "title": "Opened to visitors",
+      "sources": [
+        {
+          "name": "Sonoma Valley Sun — new Mine Train opens",
+          "url": "https://sonomasun.com/2015/07/20/traintown-opens-new-roller-coaster/",
+          "description": "Contemporary local reporting confirms the E&F Miler coaster replaced Dragon Train in July 2015."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

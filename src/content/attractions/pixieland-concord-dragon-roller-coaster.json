@@ -1,0 +1,135 @@
+{
+  "id": "pixieland-concord-dragon-roller-coaster",
+  "slug": "dragon-roller-coaster",
+  "parkId": "q131366767",
+  "draft": false,
+  "name": "Dragon Roller Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Pixieland Amusement Park, current ride directory",
+      "url": "https://www.pixieland.com/rides",
+      "description": "Operator roster lists seven ticketed rides and the three named token-operated rides. Checked November 27, 2026."
+    },
+    {
+      "name": "California Carnival Co., operator Sam Johnston’s history",
+      "url": "https://californiacarnival.com/history",
+      "description": "His later company history identifies his acquisition of Pixieland in 1990, restoration of train and carousel and installation of four more rides in 1995. It distinguishes nearby Funderland and Funderwoods."
+    },
+    {
+      "name": "San Francisco Chronicle, Kiddie Wonderland, May 15, 1999",
+      "url": "https://www.sfgate.com/bayarea/article/Kiddie-Wonderland-Concord-amusement-park-3317785.php",
+      "description": "Dated visitor account and interviews identify the 1955 King Norman’s park, its 1970 move to Willow Pass Park, Midway of Fun operation and historical rides."
+    },
+    {
+      "name": "Pixieland Amusement Park, Flying Dragon page archived February 2001",
+      "url": "https://web.archive.org/web/20010202174900id_/http://www.pixieland.com:80/coaster.htm",
+      "description": "The archived operator gives Flying Dragon Roller Coaster as a former title."
+    },
+    {
+      "name": "Pixieland Amusement Park, 2014 visitor roster",
+      "url": "https://web.archive.org/web/20140116101226id_/http://www.pixieland.com/our-rides.html",
+      "description": "Lists the seven present ticketed rides under their current names. Its height rules are historical."
+    },
+    {
+      "name": "Wisdom Industries, original Dragon Wagon specification sheet",
+      "url": "https://tesiunamdocumentos.dgb.unam.mx/pdbis/257895/257895.pdf",
+      "description": "Period manufacturer sheet identifies the compact powered Dragon Wagon family and illustrates its themed train."
+    },
+    {
+      "name": "Coasterpedia, Dragon Roller Coaster installation at Pixieland",
+      "url": "https://coasterpedia.net/wiki/Dragon_Roller_Coaster_(Pixieland_Amusement_Park)",
+      "description": "Identifies the Pixieland roller coaster as a Wisdom Dragon Wagon. The current operator photograph supports the matching trailing cars and small steel structure."
+    },
+    {
+      "name": "OpenStreetMap contributors, Dragon Roller Coaster",
+      "url": "https://www.openstreetmap.org/way/174461648",
+      "description": "Named coaster footprint. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1995",
+      "title": "Documented in operation",
+      "sources": [
+        {
+          "name": "California Carnival Co., operator Sam Johnston’s history",
+          "url": "https://californiacarnival.com/history",
+          "description": "His later company history identifies his acquisition of Pixieland in 1990, restoration of train and carousel and installation of four more rides in 1995. It distinguishes nearby Funderland and Funderwoods."
+        },
+        {
+          "name": "San Francisco Chronicle, Kiddie Wonderland, May 15, 1999",
+          "url": "https://www.sfgate.com/bayarea/article/Kiddie-Wonderland-Concord-amusement-park-3317785.php",
+          "description": "Dated visitor account and interviews identify the 1955 King Norman’s park, its 1970 move to Willow Pass Park, Midway of Fun operation and historical rides."
+        }
+      ],
+      "description": "The coaster was installed during the park’s renovation.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Flying Dragon Roller Coaster name documented",
+      "sources": [
+        {
+          "name": "Pixieland Amusement Park, Flying Dragon page archived February 2001",
+          "url": "https://web.archive.org/web/20010202174900id_/http://www.pixieland.com:80/coaster.htm",
+          "description": "The archived operator gives Flying Dragon Roller Coaster as a former title."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Flying Dragon Roller Coaster"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Current coaster name documented",
+      "sources": [
+        {
+          "name": "Pixieland Amusement Park, 2014 visitor roster",
+          "url": "https://web.archive.org/web/20140116101226id_/http://www.pixieland.com/our-rides.html",
+          "description": "Lists the seven present ticketed rides under their current names. Its height rules are historical."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Flying Dragon Roller Coaster",
+          "newValue": "Dragon Roller Coaster"
+        }
+      ]
+    }
+  ],
+  "description": "A compact Wisdom Dragon Wagon children’s coaster with a dragon-themed powered train.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "environment": "outdoor",
+  "location": {
+    "lat": 37.98968765,
+    "lng": -122.02165085
+  },
+  "rideModel": {
+    "rideModelId": "wisdom-dragon-wagon"
+  },
+  "manufacturerIds": [
+    "wisdom-rides"
+  ]
+}

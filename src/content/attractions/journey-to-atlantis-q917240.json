@@ -1,21 +1,84 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q917240",
   "slug": "journey-to-atlantis",
   "wikidataId": "Q917240",
   "parkId": "q1946237",
-  "name": "Journey to Atlantis",
+  "name": "Journey to Atlantis: Escape",
   "status": "operating",
-  "description": "roller coaster at SeaWorld San Diego",
+  "description": "Water coaster combining a flume, track sections and an elevator lift.",
   "location": {
     "lat": 32.763874,
     "lng": -117.2238186
   },
   "sources": [
     {
+      "name": "SeaWorld San Diego — Journey to Atlantis: Escape",
+      "url": "https://seaworld.com/san-diego/rides/journey-to-atlantis/",
+      "description": "The existing water coaster reopened with an updated story, effects and Journey to Atlantis: Escape name."
+    },
+    {
+      "name": "Coaster101 — SeaWorld San Diego, updated Journey to Atlantis",
+      "url": "https://www.coaster101.com/2025/05/19/seaworld-san-diego-shares-info-on-updated-journey-to-atlantis/",
+      "description": "Identifies the same 2004 Mack water coaster and the park’s 2025 retheme."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/2797191989",
       "description": "OpenStreetMap node coordinates for Journey To Atlantis. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    }
+  ],
+  "attractionType": "ride",
+  "environment": "mixed",
+  "rideModel": {
+    "rideModelId": "mack-water-coaster"
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "heightRestrictionCm": {
+    "min": 107
+  },
+  "history": [
+    {
+      "date": "2004",
+      "title": "Opened to visitors",
+      "sources": [
+        {
+          "name": "Coaster101 — SeaWorld San Diego, updated Journey to Atlantis",
+          "url": "https://www.coaster101.com/2025/05/19/seaworld-san-diego-shares-info-on-updated-journey-to-atlantis/",
+          "description": "Identifies the same 2004 Mack water coaster and the park’s 2025 retheme."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Existing water coaster rethemed",
+      "sources": [
+        {
+          "name": "Coaster101 — SeaWorld San Diego, updated Journey to Atlantis",
+          "url": "https://www.coaster101.com/2025/05/19/seaworld-san-diego-shares-info-on-updated-journey-to-atlantis/",
+          "description": "Identifies the same 2004 Mack water coaster and the park’s 2025 retheme."
+        },
+        {
+          "name": "SeaWorld San Diego — Journey to Atlantis: Escape",
+          "url": "https://seaworld.com/san-diego/rides/journey-to-atlantis/",
+          "description": "The existing water coaster reopened with an updated story, effects and Journey to Atlantis: Escape name."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Journey to Atlantis: Escape",
+          "oldValue": "Journey to Atlantis"
+        }
+      ]
     }
   ]
 }

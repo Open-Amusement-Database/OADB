@@ -8,12 +8,144 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Western Playland — Rides",
-      "url": "https://westernplayland.com/rides/",
-      "description": "Official current ride list includes Hurricane. Checked November 16, 2026."
+      "name": "Western Playland — current ride directory",
+      "url": "https://westernplayland.com/rides/"
+    },
+    {
+      "name": "Santa Cruz Beach Boardwalk — historic Boardwalk chronology",
+      "url": "https://news.beachboardwalk.com/californias-original-beach-party-entertaining-visitors-for-over-a-century/"
+    },
+    {
+      "name": "Roller Coaster DataBase — Hurricane at Santa Cruz",
+      "url": "https://rcdb.com/205.htm",
+      "description": "Identifies the SDC model and later Western Playland physical ride."
+    },
+    {
+      "name": "Roller Coaster DataBase — SDC Hurricane installations",
+      "url": "https://rcdb.com/r.htm?mo=8357&order=-14&ot=2",
+      "description": "Western Playland installation is listed with May 25, 2013 opening."
+    },
+    {
+      "name": "Roller Coaster DataBase — Hurricane at Western Playland",
+      "url": "https://rcdb.com/10897.htm"
     }
   ],
-  "history": [],
-  "imageIds": ["b06c8f85-80b8-5854-baed-9333b8882233"],
-  "primaryImageId": "b06c8f85-80b8-5854-baed-9333b8882233"
+  "history": [
+    {
+      "date": "1992-06-22",
+      "title": "Hurricane opens at Santa Cruz",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Hurricane at Santa Cruz",
+          "url": "https://rcdb.com/205.htm",
+          "description": "Identifies the SDC model and later Western Playland physical ride."
+        },
+        {
+          "name": "Santa Cruz Beach Boardwalk — historic Boardwalk chronology",
+          "url": "https://news.beachboardwalk.com/californias-original-beach-party-entertaining-visitors-for-over-a-century/"
+        },
+        {
+          "name": "Coasterpedia — Santa Cruz Beach Boardwalk",
+          "url": "https://coasterpedia.net/wiki/Santa_Cruz_Beach_Boardwalk",
+          "description": "Used as a secondary check for equipment specification and historical dates. Official sources supersede the site’s Freefall status."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3472599"
+        },
+        {
+          "path": "name",
+          "newValue": "Hurricane"
+        },
+        {
+          "path": "slug",
+          "newValue": "hurricane"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2012-09-03",
+      "title": "Last day at Santa Cruz",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Hurricane at Santa Cruz",
+          "url": "https://rcdb.com/205.htm",
+          "description": "Identifies the SDC model and later Western Playland physical ride."
+        },
+        {
+          "name": "Coasterpedia — Santa Cruz Beach Boardwalk",
+          "url": "https://coasterpedia.net/wiki/Santa_Cruz_Beach_Boardwalk",
+          "description": "Used as a secondary check for equipment specification and historical dates. Official sources supersede the site’s Freefall status."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2013-05-25",
+      "title": "Reopens at Western Playland",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Hurricane at Santa Cruz",
+          "url": "https://rcdb.com/205.htm",
+          "description": "Identifies the SDC model and later Western Playland physical ride."
+        },
+        {
+          "name": "Roller Coaster DataBase — SDC Hurricane installations",
+          "url": "https://rcdb.com/r.htm?mo=8357&order=-14&ot=2",
+          "description": "Western Playland installation is listed with May 25, 2013 opening."
+        },
+        {
+          "name": "Western Playland — current ride directory",
+          "url": "https://westernplayland.com/rides/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7988171",
+          "oldValue": "q3472599"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "b06c8f85-80b8-5854-baed-9333b8882233"
+  ],
+  "primaryImageId": "b06c8f85-80b8-5854-baed-9333b8882233",
+  "description": "The S.D.C. steel coaster previously operated at Santa Cruz Beach Boardwalk. It moved to Western Playland in 2013.",
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "sdc-hurricane"
+  },
+  "manufacturerIds": [
+    "sdc"
+  ],
+  "trajectory": {
+    "trackMaterial": "steel",
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  }
 }

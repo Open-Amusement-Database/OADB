@@ -1,21 +1,89 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3483925",
   "slug": "silly-symphony-swings",
   "wikidataId": "Q3483925",
   "parkId": "q1229098",
   "name": "Silly Symphony Swings",
   "status": "operating",
-  "description": "Disney California Adventure attraction",
+  "description": "A chair swing ride overlooking the bay. It previously operated inside the Orange Stinger structure.",
   "location": {
-    "lat": 33.8056561,
-    "lng": -117.9226684
+    "lat": 33.805647,
+    "lng": -117.922702
   },
   "sources": [
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/364262516",
       "description": "Center of the mapped way for Silly Symphony Swings. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "D23 — Orange Stinger",
+      "url": "https://d23.com/a-to-z/orange-stinger/",
+      "description": "Documents the Anaheim installation, attraction history and changes described here."
+    },
+    {
+      "name": "Disneyland Resort — 2003 accessibility guide",
+      "url": "https://adisneyland.disney.go.com/media/dlr/content/eng/guestServices/disabilitiesListing/GuestsWithDisabilitiesSept03.pdf",
+      "description": "Early printed resort guide distinguishes the facilities on the California Adventure side of the esplanade."
+    },
+    {
+      "name": "Disneyland Resort — Silly Symphony Swings",
+      "url": "https://disneyland.disney.go.com/attractions/disney-california-adventure/silly-symphony-swings/",
+      "description": "Current Anaheim attraction and visitor information, including any stated admission height."
+    }
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "dca-paradise-gardens-park",
+  "heightRestrictionCm": {
+    "min": 102
+  },
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-wave-swinger"
+  },
+  "history": [
+    {
+      "date": "2001-02-08",
+      "title": "Orange Stinger opens",
+      "sources": [
+        {
+          "name": "D23 — Orange Stinger",
+          "url": "https://d23.com/a-to-z/orange-stinger/",
+          "description": "Documents the Anaheim installation, attraction history and changes described here."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Orange Stinger"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2010-06-11",
+      "title": "Silly Symphony Swings opens",
+      "sources": [
+        {
+          "name": "D23 — Orange Stinger",
+          "url": "https://d23.com/a-to-z/orange-stinger/",
+          "description": "Documents the Anaheim installation, attraction history and changes described here."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Silly Symphony Swings",
+          "oldValue": "Orange Stinger"
+        }
+      ]
     }
   ]
 }

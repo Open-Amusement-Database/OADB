@@ -1,0 +1,84 @@
+{
+  "id": "discovery-kingdom-cobra",
+  "slug": "cobra",
+  "name": "Cobra",
+  "parkId": "q2001885",
+  "draft": false,
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Zierer family coaster with a single long train and two successive figure-eight sections.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "lengthM": 360.0,
+    "metrics": {
+      "heightM": 8.02,
+      "maxSpeedKmh": 36.05,
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "simultaneousRiders": 40,
+    "trainsOrVehicles": 1
+  },
+  "rideModel": {
+    "rideModelId": "zierer-tivoli-large"
+  },
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "location": {
+    "lat": 38.1394106,
+    "lng": -122.2331832
+  },
+  "heightRestrictionCm": {
+    "min": 107,
+    "minUnaccompanied": 122
+  },
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — Cobra",
+      "url": "https://rcdb.com/691.htm"
+    },
+    {
+      "name": "Six Flags Discovery Kingdom — October 2026 visitor map",
+      "url": "https://media.qrtiger.com/files/2026/10/43x31-mapsign-2026-final_compressed_44.pdf",
+      "description": "October 2026 artwork linked directly from the official directions page. Factual attraction names, locations and rider requirements checked against the map."
+    },
+    {
+      "name": "OpenStreetMap contributors — Cobra",
+      "url": "https://www.openstreetmap.org/way/786402356",
+      "description": "Mapped location of named feature. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2000",
+      "title": "Opens to guests",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Cobra",
+          "url": "https://rcdb.com/691.htm"
+        },
+        {
+          "name": "Six Flags Discovery Kingdom — October 2026 visitor map",
+          "url": "https://media.qrtiger.com/files/2026/10/43x31-mapsign-2026-final_compressed_44.pdf",
+          "description": "October 2026 artwork linked directly from the official directions page. Factual attraction names, locations and rider requirements checked against the map."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

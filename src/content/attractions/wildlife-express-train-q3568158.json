@@ -1,21 +1,110 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3568158",
   "slug": "wildlife-express-train",
   "wikidataId": "Q3568158",
-  "parkId": "q206859",
+  "parkId": "q764186",
   "name": "Wildlife Express Train",
   "status": "operating",
-  "description": "narrow gauge rail transport attraction at Disney's Animal Kingdom in Walt Disney World",
+  "description": "Narrow-gauge passenger railway between Harambe and Conservation Station. The three diesel-hydraulic locomotives were built for the park in the style of steam engines.",
   "location": {
     "lat": 28.3618108,
     "lng": -81.5908012
   },
   "sources": [
     {
-      "name": "OpenStreetMap contributors",
+      "name": "Walt Disney World — Wildlife Express Train",
+      "url": "https://disneyworld.disney.go.com/attractions/animal-kingdom/wildlife-express-train/",
+      "description": "Operator identifies the Florida installation, its visitor experience and published restrictions."
+    },
+    {
+      "name": "Wildlife Express Train — equipment and track history",
+      "url": "https://en.wikipedia.org/wiki/Wildlife_Express_Train",
+      "description": "Identifies three 1997 Severn Lamb diesel-hydraulic locomotives, 914 mm gauge and two stations. The published OSM railway route independently supplies the location."
+    },
+    {
+      "name": "Disney Parks Blog — Conservation Station 2026 visitor guide",
+      "url": "https://disneyparksblog.com/wdw/everything-you-need-to-know-about-bluey-at-disneys-animal-kingdom/",
+      "description": "Documents the returning Wildlife Express, animal care, Bluey’s Wild World and new Jumping Junction habitat from May 26."
+    },
+    {
+      "name": "Walt Disney World — January 2014 Animal Kingdom disability guide",
+      "url": "https://wdpromedia.disney.go.com/media/wdpro-assets/parks-and-tickets/destinations/animal-kingdom/disneys-animal-kingdom-theme-park-disability-guide-january-2014.pdf",
+      "description": "Dated official map identifies attractions, former names, height limits, wildlife habitats and guest facilities."
+    },
+    {
+      "name": "OpenStreetMap contributors — Wildlife Express Train",
       "url": "https://www.openstreetmap.org/relation/1965407",
-      "description": "Center of the mapped relation for Wildlife Express Train. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+      "description": "Named location or mapped administrative boundary. © OpenStreetMap contributors, ODbL."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "rideModel": "unknown",
+  "enclosingParkRegionId": "dak-africa",
+  "history": [
+    {
+      "date": "1998-04-22",
+      "title": "Railway opens with Animal Kingdom",
+      "sources": [
+        {
+          "name": "Wildlife Express Train — equipment and track history",
+          "url": "https://en.wikipedia.org/wiki/Wildlife_Express_Train",
+          "description": "Identifies three 1997 Severn Lamb diesel-hydraulic locomotives, 914 mm gauge and two stations. The published OSM railway route independently supplies the location."
+        },
+        {
+          "name": "Walt Disney World — September 1998 Animal Kingdom Adventurer’s Guide",
+          "url": "https://mousemuseum.wordpress.com/2018/01/14/animal-kingdom-adventurers-guide-9-14-9-20-1998/",
+          "description": "Reproduces the opening-year operator guide, including the former trails, shows, boat landings and fossil exhibits."
+        }
+      ]
+    },
+    {
+      "date": "2026-02",
+      "title": "Passenger service pauses for refurbishment",
+      "sources": [
+        {
+          "name": "WDW Prep School — visit to the reconfigured Conservation Station",
+          "url": "https://wdwprepschool.com/conservation-station-animal-kingdom/",
+          "description": "Describes what returned after the February 2026 closure and the locations of the new habitat and character experiences."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-26",
+      "title": "Service resumes with a revised narration",
+      "sources": [
+        {
+          "name": "Disney Parks Blog — Conservation Station 2026 visitor guide",
+          "url": "https://disneyparksblog.com/wdw/everything-you-need-to-know-about-bluey-at-disneys-animal-kingdom/",
+          "description": "Documents the returning Wildlife Express, animal care, Bluey’s Wild World and new Jumping Junction habitat from May 26."
+        },
+        {
+          "name": "Wildlife Express Train — equipment and track history",
+          "url": "https://en.wikipedia.org/wiki/Wildlife_Express_Train",
+          "description": "Identifies three 1997 Severn Lamb diesel-hydraulic locomotives, 914 mm gauge and two stations. The published OSM railway route independently supplies the location."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "severn-lamb"
+  ],
+  "stations": [
+    {
+      "name": "Harambe Station"
+    },
+    {
+      "name": "Conservation Station"
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardEngine"
+    ],
+    "trackGaugeMm": 914
+  }
 }

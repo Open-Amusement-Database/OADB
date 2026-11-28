@@ -1,0 +1,148 @@
+{
+  "id": "heritage-golden-miner-mike",
+  "slug": "heritage-golden-miner-mike",
+  "draft": false,
+  "name": "Miner Mike",
+  "parkId": "thomas-county-fairgrounds-colby",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "The Wisdom powered coaster was manufactured in 1997 and ran in Golden by 1999. It moved to Colby, Kansas, for the Thomas County Fair beginning in 2019.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "rideModel": {
+    "rideModelId": "wisdom-miner-mike-powered"
+  },
+  "manufacturerIds": [
+    "wisdom-rides"
+  ],
+  "sources": [
+    {
+      "name": "Norton of Michigan — October 25, 2018 liquidation catalog",
+      "url": "https://www.scribd.com/document/391134149/HS-Brochure-Final",
+      "description": "Digitized primary auction catalog names Fish ’N Farm, Inc., Elo Farm Fresh Foods and equipment vendors, production years, model names and fleets."
+    },
+    {
+      "name": "Roller Coaster DataBase — Heritage Amusement Park",
+      "url": "https://rcdb.com/4756.htm",
+      "description": "Identifies the separate leased park, its prior Fish ’n Farm and Amusement Park at Heritage Square names, and its two permanent roller coasters."
+    },
+    {
+      "name": "Roller Coaster DataBase — Golden Miner Mike",
+      "url": "https://rcdb.com/1978.htm",
+      "description": "Identifies the Colorado installation through June 2018 and the subsequent Colby relocation."
+    },
+    {
+      "name": "Roller Coaster DataBase — Colby Miner Mike",
+      "url": "https://rcdb.com/19483.htm",
+      "description": "Identifies the same Wisdom powered ride as operating in Colby from 2019. Specifies steel oval, zero inversions and a six-car train."
+    },
+    {
+      "name": "Thomas County Fair Board — fairgrounds and carnival",
+      "url": "https://thomascountyfair.com/",
+      "description": "Hosts the home-owned rides during the fair each year."
+    }
+  ],
+  "history": [
+    {
+      "date": "1999",
+      "title": "Documented by 1999 at Heritage Amusement Park",
+      "description": "The powered coaster was running by 1999. The exact first opening date in Golden is unknown.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Heritage Amusement Park",
+          "url": "https://rcdb.com/4756.htm",
+          "description": "Identifies the separate leased park, its prior Fish ’n Farm and Amusement Park at Heritage Square names, and its two permanent roller coasters."
+        },
+        {
+          "name": "Roller Coaster DataBase — Golden Miner Mike",
+          "url": "https://rcdb.com/1978.htm",
+          "description": "Identifies the Colorado installation through June 2018 and the subsequent Colby relocation."
+        },
+        {
+          "name": "Norton of Michigan — October 25, 2018 liquidation catalog",
+          "url": "https://www.scribd.com/document/391134149/HS-Brochure-Final",
+          "description": "Digitized primary auction catalog names Fish ’N Farm, Inc., Elo Farm Fresh Foods and equipment vendors, production years, model names and fleets."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "heritage-amusement-park-golden"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018-06-30",
+      "title": "Last Golden operation",
+      "description": "Miner Mike closed on the final day in Golden.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Golden Miner Mike",
+          "url": "https://rcdb.com/1978.htm",
+          "description": "Identifies the Colorado installation through June 2018 and the subsequent Colby relocation."
+        },
+        {
+          "name": "Amusement Today — June 2018 operator closure statement",
+          "url": "https://amusementtoday.com/backissues/AT-AUGUST-2018-LowRes.pdf",
+          "description": "Quotes the operator’s June 30, 2018 final closing at 7 p.m. and documents the independent park and Garden Grill."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Reopened in Colby",
+      "description": "The same unit joined the Thomas County Fairgrounds carnival.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Golden Miner Mike",
+          "url": "https://rcdb.com/1978.htm",
+          "description": "Identifies the Colorado installation through June 2018 and the subsequent Colby relocation."
+        },
+        {
+          "name": "Roller Coaster DataBase — Colby Miner Mike",
+          "url": "https://rcdb.com/19483.htm",
+          "description": "Identifies the same Wisdom powered ride as operating in Colby from 2019. Specifies steel oval, zero inversions and a six-car train."
+        },
+        {
+          "name": "Thomas County Fair Board — fairgrounds and carnival",
+          "url": "https://thomascountyfair.com/",
+          "description": "Hosts the home-owned rides during the fair each year."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "thomas-county-fairgrounds-colby",
+          "oldValue": "heritage-amusement-park-golden"
+        },
+        {
+          "path": "status",
+          "newValue": "seasonal",
+          "oldValue": "defunct"
+        }
+      ]
+    }
+  ]
+}

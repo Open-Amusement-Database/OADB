@@ -1,12 +1,12 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3520641",
   "slug": "the-disney-gallery",
   "wikidataId": "Q3520641",
   "parkId": "q181185",
   "name": "The Disney Gallery",
   "status": "operating",
-  "description": "attraction at Disneyland",
+  "description": "Rotating galleries of Disneyland art and history, currently presented in the Main Street Opera House.",
   "location": {
     "lat": 33.8101946,
     "lng": -117.9184302
@@ -16,6 +16,106 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/2690898405",
       "description": "OpenStreetMap node coordinates for Disney Gallery. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Disneyland Resort — Main Street, U.S.A.",
+      "url": "https://disneyland.disney.go.com/en-ca/attractions/disneyland/main-street-usa/"
+    },
+    {
+      "name": "Disneyland Resort — Main Street Opera House",
+      "url": "https://disneyland.disney.go.com/en-ca/attractions/disneyland/main-street-opera-house/",
+      "description": "Current Main Street exhibits and alternating theater presentations."
+    },
+    {
+      "name": "Disney A to Z — The Disney Gallery",
+      "url": "https://d23.com/a-to-z/disney-gallery-the/"
+    },
+    {
+      "name": "Disney A to Z — The Disneyland Story Presenting Great Moments with Mr. Lincoln",
+      "url": "https://d23.com/a-to-z/disneyland-story-presenting-great-moments-with-mr-lincoln-the/"
+    }
+  ],
+  "attractionType": "exhibit",
+  "environment": "indoor",
+  "enclosingParkRegionId": "disneyland-anaheim-main-street",
+  "history": [
+    {
+      "date": "1987-07-11",
+      "title": "Original Disney Gallery opens",
+      "sources": [
+        {
+          "name": "Disney A to Z — The Disney Gallery",
+          "url": "https://d23.com/a-to-z/disney-gallery-the/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "disneyland-anaheim-new-orleans-square"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2007-08-07",
+      "title": "Original gallery space closes",
+      "sources": [
+        {
+          "name": "Disney A to Z — The Disney Gallery",
+          "url": "https://d23.com/a-to-z/disney-gallery-the/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2009-10-02",
+      "title": "Reopens in the former Main Street bank",
+      "sources": [
+        {
+          "name": "Disney A to Z — The Disney Gallery",
+          "url": "https://d23.com/a-to-z/disney-gallery-the/"
+        },
+        {
+          "name": "Disneyland Resort — Main Street, U.S.A.",
+          "url": "https://disneyland.disney.go.com/en-ca/attractions/disneyland/main-street-usa/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "disneyland-anaheim-new-orleans-square",
+          "newValue": "disneyland-anaheim-main-street"
+        },
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Moves into Main Street Opera House",
+      "sources": [
+        {
+          "name": "Disney A to Z — The Disneyland Story Presenting Great Moments with Mr. Lincoln",
+          "url": "https://d23.com/a-to-z/disneyland-story-presenting-great-moments-with-mr-lincoln-the/"
+        },
+        {
+          "name": "Disneyland Resort — Main Street Opera House",
+          "url": "https://disneyland.disney.go.com/en-ca/attractions/disneyland/main-street-opera-house/",
+          "description": "Current Main Street exhibits and alternating theater presentations."
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,116 @@
+{
+  "id": "fun-spot-orlando-screaming-eagles",
+  "slug": "screaming-eagles",
+  "name": "Screaming Eagles",
+  "draft": false,
+  "parkId": "q23994724",
+  "status": "underConstruction",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Former Atlanta flying scooters unit whose arrival in Orlando was filmed in November 2026.",
+  "sources": [
+    {
+      "name": "FOX 35 Orlando — Fun Spot CEO’s 2026 construction and ride-transfer announcements",
+      "url": "https://www.fox35orlando.com/news/fun-spot-bring-rides-from-closed-atlanta-park-central-florida"
+    },
+    {
+      "name": "Fun Spot America Atlanta — operator map",
+      "url": "https://funspotamericaatlanta.com/wp-content/uploads/2024/03/FS-ATL-Park-Map-2024_Inside.pdf"
+    },
+    {
+      "name": "Fun Spot America — final day at the Atlanta location",
+      "url": "https://funspotamericaatlanta.com/"
+    },
+    {
+      "name": "Screamscape — dated November 2026 filmed site report of Atlanta equipment arrival",
+      "url": "https://screamscape.com/html/fun_spot.htm"
+    },
+    {
+      "name": "Attractions Magazine — Georgia transfer, RMC teaser and auction overlap",
+      "url": "https://attractionsmagazine.com/fun-spot-atlanta-rides-orlando-kissimmee-coaster/"
+    },
+    {
+      "name": "Canobie Coaster — 2023 Atlanta ride footage at 4:56",
+      "url": "https://www.youtube.com/watch?v=W_OgKSHMYZM"
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "larson-flying-scooters"
+  },
+  "manufacturerIds": [
+    "larson-international"
+  ],
+  "history": [
+    {
+      "date": "2023",
+      "title": "Documented in operation in Atlanta",
+      "sources": [
+        {
+          "name": "Canobie Coaster — 2023 Atlanta flying-scooter footage",
+          "url": "https://www.youtube.com/watch?v=W_OgKSHMYZM"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "fun-spot-america-atlanta"
+        },
+        {
+          "path": "name",
+          "newValue": "Screaming Eagles"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-02",
+      "title": "Atlanta park closes",
+      "sources": [
+        {
+          "name": "Fun Spot America — final day at the Atlanta location",
+          "url": "https://funspotamericaatlanta.com/"
+        },
+        {
+          "name": "FOX 35 Orlando — Fun Spot CEO’s 2026 construction and ride-transfer announcements",
+          "url": "https://www.fox35orlando.com/news/fun-spot-bring-rides-from-closed-atlanta-park-central-florida"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-11",
+      "title": "Flying scooters delivered to Orlando",
+      "sources": [
+        {
+          "name": "FOX 35 Orlando — Fun Spot CEO’s 2026 construction and ride-transfer announcements",
+          "url": "https://www.fox35orlando.com/news/fun-spot-bring-rides-from-closed-atlanta-park-central-florida"
+        },
+        {
+          "name": "Screamscape — dated November 2026 filmed site report of Atlanta equipment arrival",
+          "url": "https://screamscape.com/html/fun_spot.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q23994724",
+          "oldValue": "fun-spot-america-atlanta"
+        },
+        {
+          "path": "status",
+          "newValue": "underConstruction",
+          "oldValue": "removed"
+        }
+      ]
+    }
+  ]
+}

@@ -16,9 +16,50 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1294595155",
       "description": "Center of the mapped way for Slinky Dog Dash. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Roller Coaster DataBase — Slinky Dog Dash model and launches",
+      "url": "https://rcdb.com/13377.htm"
+    },
+    {
+      "name": "Walt Disney World — Disney’s Hollywood Studios",
+      "url": "https://disneyworld.disney.go.com/destinations/hollywood-studios/"
+    },
+    {
+      "name": "Walt Disney World — March 2023 park guide",
+      "url": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-services/services-standard-assets/ops-comm/wdw-csd/theme-park-collateral/park-maps/hollywood-studios/2023-03-23/DHS_0323_EN-KM.pdf"
+    },
+    {
+      "name": "Walt Disney Archives via D23 — 35 years of the park and 1989 opening",
+      "url": "https://d23.com/on-with-the-show-35-years-of-disneys-hollywood-studios/"
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2018-06-30",
+      "title": "Slinky Dog Dash opens with Toy Story Land",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Slinky Dog Dash model and launches",
+          "url": "https://rcdb.com/13377.htm"
+        },
+        {
+          "name": "Walt Disney Archives via D23 — 35 years of the park and 1989 opening",
+          "url": "https://d23.com/on-with-the-show-35-years-of-disneys-hollywood-studios/"
+        },
+        {
+          "name": "TouringPlans — official public opening dates as independently catalogued",
+          "url": "https://touringplans.com/hollywood-studios/attractions/opening-dates"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "imageIds": [
     "60b7e52c-7c6e-539a-8d71-49e7a3fcd0f0"
   ],
@@ -26,5 +67,30 @@
   "location": {
     "lat": 28.356191,
     "lng": -81.5627144
+  },
+  "wikidataId": "Q35006966",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "hollywood-studios-toy-story-land",
+  "description": "A family roller coaster with two linear synchronous motor launches and trains shaped like Slinky Dog.",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "mack-launch-coaster"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "lsmLaunch"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 97
   }
 }

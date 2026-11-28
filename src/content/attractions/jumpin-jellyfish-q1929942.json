@@ -3,19 +3,46 @@
   "slug": "jumpin-jellyfish",
   "wikidataId": "Q1929942",
   "parkId": "q1229098",
-  "name": "Jumpin' Jellyfish",
+  "name": "Jumpin’ Jellyfish",
   "status": "operating",
-  "description": "attraction at Disney theme parks",
-  "draft": true,
+  "description": "Parachute-style towers raise and lower seated riders beside Paradise Bay.",
+  "draft": false,
   "location": {
-    "lat": 33.8059975,
-    "lng": -117.9226894
+    "lat": 33.805997,
+    "lng": -117.922689
   },
   "sources": [
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/1149646454",
       "description": "OpenStreetMap node coordinates for Jumpin' Jellyfish. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Disneyland Resort — 2003 accessibility guide",
+      "url": "https://adisneyland.disney.go.com/media/dlr/content/eng/guestServices/disabilitiesListing/GuestsWithDisabilitiesSept03.pdf",
+      "description": "Early printed resort guide distinguishes the facilities on the California Adventure side of the esplanade."
+    },
+    {
+      "name": "Disneyland Resort — Jumpin’ Jellyfish",
+      "url": "https://disneyland.disney.go.com/attractions/disney-california-adventure/jumpin-jellyfish/",
+      "description": "Current Anaheim attraction and visitor information, including any stated admission height."
+    },
+    {
+      "name": "Installation history — Jumpin’ Jellyfish",
+      "url": "https://en.wikipedia.org/wiki/Jumpin%27_Jellyfish",
+      "description": "Independent installation account identifies Intamin, consistent with the mapped Anaheim attraction."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "dca-paradise-gardens-park",
+  "heightRestrictionCm": {
+    "min": 102
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-parachute-tower"
+  }
 }

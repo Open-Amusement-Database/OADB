@@ -1,10 +1,117 @@
 {
   "id": "q3094227",
-  "slug": "gadgets-go-coaster",
+  "slug": "chip-n-dales-gadgetcoaster",
   "wikidataId": "Q3094227",
   "parkId": "q181185",
-  "name": "Gadget's Go Coaster",
+  "name": "Chip ’n’ Dale’s GADGETcoaster",
   "status": "operating",
-  "description": "Junior roller coaster",
-  "draft": true
+  "description": "The Anaheim Vekoma family coaster opened as Gadget’s Go Coaster. Its track and trains returned under a Chip ’n’ Dale name after Mickey’s Toontown was refreshed.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "disneyland-anaheim-toontown",
+  "heightRestrictionCm": {
+    "min": 89
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "rideModel": {
+    "rideModelId": "junior-coaster-207m"
+  },
+  "sources": [
+    {
+      "name": "Disneyland Resort — Chip ’n’ Dale’s GADGETcoaster",
+      "url": "https://disneyland.disney.go.com/attractions/disneyland/chip-n-dales-gadget-coaster/"
+    },
+    {
+      "name": "Disney Parks Blog — Mickey’s Toontown reopening March 19, 2023",
+      "url": "https://disneyparksblog.com/disney-experiences/mickeys-toontown-reopens-today-in-disneyland-park/",
+      "description": "Identifies returned locations, new play areas and the rethemed Gadgetcoaster."
+    },
+    {
+      "name": "Disney A to Z — Mickey’s Toontown",
+      "url": "https://d23.com/a-to-z/mickeys-toontown/"
+    },
+    {
+      "name": "Roller Coaster DataBase — Chip ’n’ Dale’s GADGETcoaster",
+      "url": "https://rcdb.com/295.htm",
+      "description": "Vekoma Junior Coaster, 207 m layout and 1993 history."
+    }
+  ],
+  "history": [
+    {
+      "date": "1993-01-24",
+      "title": "Gadget’s Go Coaster opens",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Chip ’n’ Dale’s GADGETcoaster",
+          "url": "https://rcdb.com/295.htm",
+          "description": "Vekoma Junior Coaster, 207 m layout and 1993 history."
+        },
+        {
+          "name": "Disney A to Z — Mickey’s Toontown",
+          "url": "https://d23.com/a-to-z/mickeys-toontown/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Gadget’s Go Coaster"
+        },
+        {
+          "path": "slug",
+          "newValue": "gadgets-go-coaster"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2023-03-19",
+      "title": "Renamed Chip ’n’ Dale’s GADGETcoaster",
+      "sources": [
+        {
+          "name": "Disney Parks Blog — Mickey’s Toontown reopening March 19, 2023",
+          "url": "https://disneyparksblog.com/disney-experiences/mickeys-toontown-reopens-today-in-disneyland-park/",
+          "description": "Identifies returned locations, new play areas and the rethemed Gadgetcoaster."
+        },
+        {
+          "name": "Roller Coaster DataBase — Chip ’n’ Dale’s GADGETcoaster",
+          "url": "https://rcdb.com/295.htm",
+          "description": "Vekoma Junior Coaster, 207 m layout and 1993 history."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Gadget’s Go Coaster",
+          "newValue": "Chip ’n’ Dale’s GADGETcoaster"
+        },
+        {
+          "path": "slug",
+          "oldValue": "gadgets-go-coaster",
+          "newValue": "chip-n-dales-gadgetcoaster"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "lengthM": 206.99,
+    "metrics": {
+      "heightM": 8.5,
+      "maxSpeedKmh": 34.92,
+      "inversionsCount": 0
+    },
+    "trackMaterial": "steel"
+  }
 }
