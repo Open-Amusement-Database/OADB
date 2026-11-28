@@ -1,10 +1,69 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q1133019",
   "slug": "corkscrew",
   "wikidataId": "Q1133019",
   "parkId": "q859230",
   "name": "Corkscrew",
   "status": "operating",
-  "description": "steel roller coaster at Cedar Point"
+  "description": "steel roller coaster at Cedar Point",
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-gemini-midway",
+  "rideModel": {
+    "rideModelId": "arrow-loop-corkscrew"
+  },
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — Corkscrew",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/corkscrew"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 13",
+      "url": "https://rcdb.com/13.htm"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "1976-05-15",
+      "title": "Corkscrew opened",
+      "description": "The attraction began public operation at Cedar Point.",
+      "sources": [
+        {
+          "name": "Cedar Point — Corkscrew",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/corkscrew"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 13",
+          "url": "https://rcdb.com/13.htm"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ]
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q6298633",
   "slug": "wilderness-run",
   "wikidataId": "Q6298633",
@@ -16,6 +16,93 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/842925054",
       "description": "Center of the mapped way for Wilderness Run. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — Wilderness Run",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/wilderness-run"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 15",
+      "url": "https://rcdb.com/15.htm"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-camp-snoopy",
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "1979",
+      "title": "Jr. Gemini opened",
+      "description": "The family coaster began operating as Jr. Gemini.",
+      "sources": [
+        {
+          "name": "Cedar Point — Wilderness Run",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/wilderness-run"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 15",
+          "url": "https://rcdb.com/15.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Jr. Gemini"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Renamed Wilderness Run",
+      "description": "The existing coaster received the Wilderness Run name.",
+      "sources": [
+        {
+          "name": "Cedar Point — Wilderness Run",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/wilderness-run"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 15",
+          "url": "https://rcdb.com/15.htm"
+        },
+        {
+          "name": "Cedar Point — history from 2000",
+          "url": "https://www.sixflags.com/blog/media-center/cedar-point-timeline-2000-2021"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Wilderness Run",
+          "oldValue": "Jr. Gemini"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 91
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ]
+  }
 }

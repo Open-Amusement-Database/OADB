@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q683300",
   "slug": "raptor",
   "wikidataId": "Q683300",
@@ -16,6 +16,63 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/841971409",
       "description": "Center of the mapped way for Raptor. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — Raptor",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/raptor"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 1",
+      "url": "https://rcdb.com/1.htm"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-main-midway",
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-inverted-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "1994-05-07",
+      "title": "Raptor opened",
+      "description": "The attraction began public operation at Cedar Point.",
+      "sources": [
+        {
+          "name": "Cedar Point — Raptor",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/raptor"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 1",
+          "url": "https://rcdb.com/1.htm"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ]
+  }
 }

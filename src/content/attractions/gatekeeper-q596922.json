@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q596922",
   "slug": "gatekeeper",
   "wikidataId": "Q596922",
@@ -16,6 +16,64 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/681173033",
       "description": "Center of the mapped way for Gatekeeper. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — GateKeeper",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/gatekeeper"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 10891",
+      "url": "https://rcdb.com/10891.htm"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-the-boardwalk",
+  "rideModel": {
+    "rideModelId": "wing-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "2013-05-11",
+      "title": "GateKeeper opened",
+      "description": "The attraction began public operation at Cedar Point.",
+      "sources": [
+        {
+          "name": "Cedar Point — GateKeeper",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/gatekeeper"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 10891",
+          "url": "https://rcdb.com/10891.htm"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 132,
+    "max": 198
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ]
+  }
 }

@@ -1,10 +1,142 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q1476401",
   "slug": "rougarou",
   "wikidataId": "Q1476401",
   "parkId": "q859230",
   "name": "Rougarou",
   "status": "operating",
-  "description": "steel floorless roller coaster at Cedar Point"
+  "description": "The surviving track layout opened in 1996 as Mantis with stand-up trains. It reopened as Rougarou in 2015 after conversion to floorless trains.",
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-millennium-midway",
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-floorless-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — Rougarou",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/rougarou"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 7",
+      "url": "https://rcdb.com/7.htm"
+    },
+    {
+      "name": "Cedar Point — history 1970–1999",
+      "url": "https://www.sixflags.com/blog/media-center/cedar-point-timeline-1970-1999"
+    },
+    {
+      "name": "Cedar Point — 2014 Mantis closure and Last Stand",
+      "url": "https://www.youtube.com/watch?v=RQlQE8x7acE"
+    },
+    {
+      "name": "Amusement Today — B&M Mantis to Rougarou conversion",
+      "url": "https://www.amusementtoday.com/backissues/at_pre_2014_web.pdf"
+    },
+    {
+      "name": "Wikidata — historical Mantis seed Q112689934",
+      "url": "https://www.wikidata.org/wiki/Q112689934"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "1996-05-11",
+      "title": "Opened as Mantis",
+      "description": "The B&M installation began operation with stand-up trains.",
+      "sources": [
+        {
+          "name": "Cedar Point — history 1970–1999",
+          "url": "https://www.sixflags.com/blog/media-center/cedar-point-timeline-1970-1999"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 7",
+          "url": "https://rcdb.com/7.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Mantis"
+        },
+        {
+          "path": "rideModel.rideModelId",
+          "newValue": "bolliger-mabillard-stand-up-coaster"
+        }
+      ]
+    },
+    {
+      "date": "2014-10-19",
+      "title": "Final Mantis operation",
+      "description": "Stand-up operation ended before conversion.",
+      "sources": [
+        {
+          "name": "Cedar Point — 2014 Mantis closure and Last Stand",
+          "url": "https://www.youtube.com/watch?v=RQlQE8x7acE"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 7",
+          "url": "https://rcdb.com/7.htm"
+        }
+      ]
+    },
+    {
+      "date": "2015-05-09",
+      "title": "Reopened as Rougarou",
+      "description": "The existing track received floorless trains and a new name.",
+      "sources": [
+        {
+          "name": "Cedar Point — Rougarou",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/rougarou"
+        },
+        {
+          "name": "Amusement Today — B&M Mantis to Rougarou conversion",
+          "url": "https://www.amusementtoday.com/backissues/at_pre_2014_web.pdf"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 7",
+          "url": "https://rcdb.com/7.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Rougarou",
+          "oldValue": "Mantis"
+        },
+        {
+          "path": "rideModel.rideModelId",
+          "newValue": "bolliger-mabillard-floorless-coaster",
+          "oldValue": "bolliger-mabillard-stand-up-coaster"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel"
+  },
+  "heightRestrictionCm": {
+    "min": 137,
+    "max": 198
+  }
 }

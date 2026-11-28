@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q1911911",
   "slug": "maverick",
   "wikidataId": "Q1911911",
@@ -16,6 +16,64 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/842232923",
       "description": "Center of the mapped way for Maverick. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — Maverick",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/maverick"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 3570",
+      "url": "https://rcdb.com/3570.htm"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-frontier-town",
+  "rideModel": {
+    "rideModelId": "intamin-lsm-launch-coaster"
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "2007-05-26",
+      "title": "Maverick opened",
+      "description": "The attraction began public operation at Cedar Point.",
+      "sources": [
+        {
+          "name": "Cedar Point — Maverick",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/maverick"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 3570",
+          "url": "https://rcdb.com/3570.htm"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 132,
+    "max": 198
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "propulsion": [
+      "lsmLaunch",
+      "gravity"
+    ]
+  }
 }

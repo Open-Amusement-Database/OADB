@@ -1,10 +1,69 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q2943776",
   "slug": "cedar-creek-mine-ride",
   "wikidataId": "Q2943776",
   "parkId": "q859230",
   "name": "Cedar Creek Mine Ride",
   "status": "operating",
-  "description": "wooden mine train roller coaster at Cedar Point"
+  "description": "wooden mine train roller coaster at Cedar Point",
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-frontier-town",
+  "rideModel": {
+    "rideModelId": "arrow-mine-train"
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — Cedar Creek Mine Ride",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/cedar-creek-mine-ride"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 18",
+      "url": "https://rcdb.com/18.htm"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "1969-05-24",
+      "title": "Cedar Creek Mine Ride opened",
+      "description": "The attraction began public operation at Cedar Point.",
+      "sources": [
+        {
+          "name": "Cedar Point — Cedar Creek Mine Ride",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/cedar-creek-mine-ride"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 18",
+          "url": "https://rcdb.com/18.htm"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "wood",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ]
+  }
 }
