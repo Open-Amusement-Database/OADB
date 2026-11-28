@@ -3,14 +3,105 @@
   "slug": "biwako-wanwan-oukoku",
   "wikidataId": "Q11276855",
   "name": "Biwako Wanwan Oukoku",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
+  "tags": ["びわ湖わんわん王国"],
   "address": {
+    "streetAddress": "2620-5 Imahama-cho",
+    "postalCode": "524-0101",
     "locality": "Moriyama",
-    "countryCode": "JP"
+    "region": "Shiga Prefecture",
+    "countryCode": "JP",
+    "full": "滋賀県守山市今浜町2620番地5"
   },
-  "administrativeRegionLevel1": {
-    "name": "Shiga Prefecture",
-    "wikidataId": "Q131358"
+  "geo": {
+    "lat": 35.122837,
+    "lng": 135.945679
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "wanwan-oukoku",
+      "effectiveTo": "2005-01-31",
+      "notes": "The Kyoto Shimbun report says this company opened the park in 1998. No day was given for the start.",
+      "sources": [
+        {
+          "name": "京都新聞 — びわ湖わんわん王国閉鎖",
+          "url": "https://blackpepper777.hatenadiary.org/entry/20041107/1099823521"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "びわ湖わんわん王国 — archived site",
+      "url": "https://web.archive.org/web/20050110012616/http://www.wanwanohkoku.com/",
+      "description": "Archived 10 January 2005. A closure notice dated 29 November 2004. A final event was announced from 5 January. The access page gives 滋賀県守山市今浜町2620番地5 and telephone 077-585-7771. Checked 2026-11-29."
+    },
+    {
+      "name": "京都新聞 — びわ湖わんわん王国閉鎖",
+      "url": "https://blackpepper777.hatenadiary.org/entry/20041107/1099823521",
+      "description": "Quoted in a diary dated 7 November 2004. Opened in 1998. About 100,000 m². Dog circus and parades. First-year attendance 700,000. Checked 2026-11-29."
+    },
+    {
+      "name": "Sankei Web — びわ湖わんわん王国閉鎖",
+      "url": "https://chotto.news/%e3%81%b3%e3%82%8f%e6%b9%96%e3%82%8f%e3%82%93%e3%82%8f%e3%82%93%e7%8e%8b%e5%9b%bd%e3%81%8c%e9%96%89%e9%8e%96/",
+      "description": "A 1 February 2005 post quotes Sankei Web of 31 January 2005, 19:07: the park on the Lake Biwa shore in Moriyama was closed that day. Checked 2026-11-29."
+    },
+    {
+      "name": "Geospatial Information Authority of Japan — address search",
+      "url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%AE%88%E5%B1%B1%E5%B8%82%E4%BB%8A%E6%B5%9C%E7%94%BA2620",
+      "description": "Point for 今浜町２６２０番地. A reverse hits mall way 500569668, ピエリ守山, at 2620-5, postal 524-0101. That is the successor building. Hierarchy follows Moriyama. Checked 2026-11-29."
+    },
+    {
+      "name": "Wikimedia Commons search — びわ湖わんわん王国",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%81%B3%E3%82%8F%E6%B9%96%E3%82%8F%E3%82%93%E3%82%8F%E3%82%93%E7%8E%8B%E5%9B%BD",
+      "description": "Search returned one file, File:びわこう.jpg. None attached in this pass. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "京都新聞 — びわ湖わんわん王国閉鎖",
+          "url": "https://blackpepper777.hatenadiary.org/entry/20041107/1099823521"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2005-01-31",
+      "title": "Closed",
+      "description": "The 31 January 2005 Sankei report says the park closed that day. The archived site had announced a final event from 5 January.",
+      "sources": [
+        {
+          "name": "Sankei Web — びわ湖わんわん王国閉鎖",
+          "url": "https://chotto.news/%e3%81%b3%e3%82%8f%e6%b9%96%e3%82%8f%e3%82%93%e3%82%8f%e3%82%93%e7%8e%8b%e5%9b%bd%e3%81%8c%e9%96%89%e9%8e%96/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Shiga Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Moriyama"
+    }
+  ]
 }
