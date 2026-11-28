@@ -6,7 +6,7 @@
   "draft": false,
   "status": "operating",
   "attractionType": "ride",
-  "description": "Bisch-Rocco flying scooters documented as Phantom Phlyer at Kennywood, then as Flying Scooters at Lake Compounce before a short onsite hiatus.",
+  "description": "Bisch Rocco flying scooters from West View and Idora, operated as Phantom Phlyer at Kennywood before the two Connecticut placements.",
   "sources": [
     {
       "name": "Lake Compounce, American Flyers",
@@ -47,11 +47,89 @@
       "name": "Canobie Coaster, Lake Compounce historical footage",
       "url": "https://www.youtube.com/watch?v=uUbNwn4vnco",
       "description": "2001 and 2004 archival footage with identified operating rides, including the reinstalled American Flyers, Rolling Rovers, Arctic Express and Flying Elephants."
+    },
+    {
+      "name": "Borough of West View, West View Park history",
+      "url": "https://www.wvboro.com/1233/West-View-Park",
+      "description": "1906 opening, original attractions, Harton management, closure and subsequent fires."
+    },
+    {
+      "name": "Pittsburgh Post-Gazette archive",
+      "url": "https://newsinteractive.post-gazette.com/thedigs/2014/05/05/the-end-of-west-view-park/",
+      "description": "Former park, attraction names, site clearance and demolition photographs."
+    },
+    {
+      "name": "West View installation history and period press bibliography",
+      "url": "https://coasterpedia.net/wiki/West_View_Park",
+      "description": "Supporting inventory, machine builders and disposal leads. Dates and names cross-checked with contemporary clippings."
+    },
+    {
+      "name": "Historical overview and bibliography",
+      "url": "https://en.wikipedia.org/wiki/West_View_Park",
+      "description": "Secondary inventory and original citations for this particular site."
+    },
+    {
+      "name": "Kennywood Connection — firsthand photos and former ride histories",
+      "url": "https://www.kpconnection.com/rides/past-rides/"
+    },
+    {
+      "name": "Amusement Today — 2020 Kennywood retirement announcement",
+      "url": "https://amusementtoday.com/issues/2020/202011-II/assets/downloads/AT-NOV-II-2020i.pdf"
+    },
+    {
+      "name": "Bisch Rocco Flying Scooters installation histories",
+      "url": "https://coasterpedia.net/wiki/Flying_Scooters_(Bisch_Rocco_product)",
+      "description": "Reported sequence from West View to Idora, Kennywood and Lake Compounce, distinguishing other historic machines."
+    },
+    {
+      "name": "Arthur Bahl, Lake Compounce ride provenance, 2006",
+      "url": "https://coasterbuzz.com/Forums/Topic/rare-classic-rides/2",
+      "description": "Independently reports the West View, Idora, Kennywood and Connecticut sequence."
     }
   ],
   "history": [
     {
-      "title": "Earliest documented placement",
+      "date": "1937",
+      "title": "West View placement began",
+      "sources": [
+        {
+          "name": "Bisch Rocco Flying Scooters installation histories",
+          "url": "https://coasterpedia.net/wiki/Flying_Scooters_(Bisch_Rocco_product)",
+          "description": "Reported sequence from West View to Idora, Kennywood and Lake Compounce, distinguishing other historic machines."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7986790"
+        },
+        {
+          "path": "name",
+          "newValue": "Flying Scooters"
+        }
+      ]
+    },
+    {
+      "date": "1984",
+      "title": "Final Idora season documents the intermediate placement",
+      "sources": [
+        {
+          "name": "Bisch Rocco Flying Scooters installation histories",
+          "url": "https://coasterpedia.net/wiki/Flying_Scooters_(Bisch_Rocco_product)",
+          "description": "Reported sequence from West View to Idora, Kennywood and Lake Compounce, distinguishing other historic machines."
+        }
+      ],
+      "description": "Sources confirm the transfer from West View after 1977. The exact first season at Idora remains undated.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5989523",
+          "oldValue": "q7986790"
+        }
+      ]
+    },
+    {
+      "title": "Installed as Phantom Phlyer at Kennywood",
       "sources": [
         {
           "name": "Kennywood Connection, historic Lost Kennywood attractions",
@@ -68,7 +146,8 @@
       "changes": [
         {
           "path": "parkId",
-          "newValue": "q2028841"
+          "newValue": "q2028841",
+          "oldValue": "q5989523"
         },
         {
           "path": "name",
@@ -81,6 +160,10 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "kennywood-lost-kennywood"
         }
       ]
     },
@@ -119,6 +202,10 @@
           "path": "slug",
           "newValue": "flying-scooters",
           "oldValue": "phantom-phlyer"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "kennywood-lost-kennywood"
         }
       ]
     },
