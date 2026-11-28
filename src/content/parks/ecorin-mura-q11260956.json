@@ -4,26 +4,100 @@
   "wikidataId": "Q11260956",
   "name": "Ecorin Mura",
   "status": "operating",
+  "draft": false,
+  "tags": ["えこりん村"],
+  "website": "https://www.ecorinvillage.com/",
   "address": {
     "locality": "Eniwa",
-    "countryCode": "JP"
+    "region": "Hokkaido Prefecture",
+    "countryCode": "JP",
+    "full": "北海道恵庭市"
   },
-  "administrativeRegionLevel1": {
-    "name": "Hokkaido",
-    "wikidataId": "Q1037393"
+  "geo": {
+    "lat": 42.8733245,
+    "lng": 141.546653
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "areaHectares": 150,
   "socials": {
     "x": "https://x.com/ecorinvillage",
     "facebook": "https://www.facebook.com/ecorinvillage",
     "instagram": "https://www.instagram.com/ecorinvillage_official",
     "youtube": "https://www.youtube.com/user/ecorinmura"
   },
+  "operation": [
+    {
+      "organizationId": "aleph",
+      "effectiveFrom": "2006-06",
+      "sources": [
+        {
+          "name": "Ecorin Mura — concept",
+          "url": "https://www.ecorinvillage.com/concept.html"
+        },
+        {
+          "name": "Ecorin Mura — contact",
+          "url": "https://www.ecorinvillage.com/contact.html"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Ecorin Mura — official social accounts",
-      "url": "http://www.ecorinvillage.com/",
-      "description": "Official website links the x, facebook, instagram, youtube accounts recorded in socials. Checked 2026-11-18."
+      "name": "Ecorin Mura — concept",
+      "url": "https://www.ecorinvillage.com/concept.html",
+      "description": "Opened in June 2006 in Eniwa as an ecology theme garden. Site area 150 ha. The English garden closed on 14 October 2024. Chronology lists the opening only as 2006. Wikidata's 20 April 2006 was not on this page. Social links in the footer match the recorded accounts. Checked 2026-11-28."
+    },
+    {
+      "name": "Ecorin Mura — access",
+      "url": "https://www.ecorinvillage.com/info.html",
+      "description": "The gate is about 600 m from the Eniwa interchange. No street address is printed. 2026 hours vary by facility and were not stored as permanent hours. The station shuttle ended at the end of November 2024. Checked 2026-11-28."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/442043648",
+      "description": "Coordinates are the centre of park way 442043648, named えこりん村. A reverse geocode of that centre hits restaurant way 442043640 in 幸町四丁目, so the hierarchy follows the park feature: Hokkaido, Ishikari, Eniwa. OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Wikimedia Commons search — えこりん村",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%81%88%E3%81%93%E3%82%8A%E3%82%93%E6%9D%91",
+      "description": "Files exist, including File:Ecorin-mura2.jpg. None attached in this pass. Checked 2026-11-28."
+    }
+  ],
+  "history": [
+    {
+      "date": "2006-06",
+      "title": "Opened",
+      "description": "The concept page says the village opened in June 2006. No day.",
+      "sources": [
+        {
+          "name": "Ecorin Mura — concept",
+          "url": "https://www.ecorinvillage.com/concept.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Hokkaido Region"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Hokkaido Prefecture"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Ishikari Subprefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Eniwa"
     }
   ]
 }
