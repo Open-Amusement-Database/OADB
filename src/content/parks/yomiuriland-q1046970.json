@@ -4,15 +4,21 @@
   "wikidataId": "Q1046970",
   "name": "Yomiuriland",
   "status": "operating",
+  "draft": false,
   "address": {
-    "locality": "Suge-Sengoku",
-    "countryCode": "JP"
+    "countryCode": "JP",
+    "region": "Tokyo",
+    "locality": "Inagi",
+    "postalCode": "206-8725",
+    "streetAddress": "4015-1 Yanokuchi",
+    "full": "〒206-8725 東京都稲城市矢野口4015-1"
   },
-  "administrativeRegionLevel1": {
-    "name": "Kanagawa Prefecture",
-    "wikidataId": "Q127513"
+  "geo": {
+    "lat": 35.6252459,
+    "lng": 139.5187982
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "website": "https://www.yomiuriland.com/",
   "socials": {
     "x": "https://x.com/yomiuriland_com",
     "facebook": "https://www.facebook.com/yomiuriland",
@@ -20,11 +26,81 @@
     "tiktok": "https://www.tiktok.com/@yomiuriland_com",
     "youtube": "https://www.youtube.com/channel/UCnh1cU6x1taj19yBsY72NKQ"
   },
+  "operation": [
+    {
+      "organizationId": "yomiuri-land-co",
+      "effectiveFrom": "1964-03",
+      "sources": [
+        {
+          "name": "Yomiuri Land Co., Ltd. — company history",
+          "url": "https://yomiuriland.co.jp/company/history/",
+          "description": "1964年3月 よみうりランドオープン. The same company, renamed in January 1968, lists amusement-park management as a business."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Yomiuriland — official social accounts",
+      "name": "Yomiuriland — site footer",
+      "url": "https://www.yomiuriland.com/attraction/bandit/",
+      "description": "Footer address 〒206-8725 東京都稲城市矢野口4015-1. Checked 2026-11-28."
+    },
+    {
+      "name": "Yomiuriland — attraction directory (official)",
+      "url": "https://www.yomiuriland.com/attraction/",
+      "description": "44 attractions on the directory, plus the closure notice for Hashibiro GO!. Checked 2026-11-28."
+    },
+    {
+      "name": "Yomiuri Land Co., Ltd. — company history",
+      "url": "https://yomiuriland.co.jp/company/history/",
+      "description": "1964年3月 よみうりランドオープン."
+    },
+    {
+      "name": "Yomiuriland — official homepage",
       "url": "https://www.yomiuriland.com/",
-      "description": "Official website links the x, facebook, instagram, tiktok, youtube accounts recorded in socials. Checked 2026-11-18."
+      "description": "Links the X, Facebook, Instagram, TikTok and YouTube accounts. Checked 2026-11-28."
+    },
+    {
+      "name": "OpenStreetMap — Yomiuriland",
+      "url": "https://www.openstreetmap.org/way/164689197",
+      "description": "Theme-park way. Centre 35.6252459, 139.5187982. In Inagi, Tokyo."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/303873053",
+      "description": "Reverse geocode of the park-way centre hits a go-kart in Kawasaki, Kanagawa. The park way itself is addressed to Inagi, Tokyo, which matches the official address. Hierarchy follows that address."
+    },
+    {
+      "name": "Wikimedia Commons — Yomiuriland, April 2010",
+      "url": "https://commons.wikimedia.org/wiki/File:Yomiuriland-20100411.jpg",
+      "description": "Park view with the gondola in front of Bandit; Rsa, CC BY-SA 3.0."
     }
+  ],
+  "history": [
+    {
+      "date": "1964-03",
+      "title": "Opened",
+      "description": "Company history: よみうりランドオープン in March 1964.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Inagi"
+    }
+  ],
+  "primaryImageId": "49ea3f39-2989-403a-ad29-98402773b09d",
+  "imageIds": [
+    "49ea3f39-2989-403a-ad29-98402773b09d"
   ]
 }
