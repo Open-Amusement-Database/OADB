@@ -1,0 +1,54 @@
+{
+  "id": "bandit-yomiuriland",
+  "slug": "bandit-yomiuriland",
+  "draft": false,
+  "parkId": "q1046970",
+  "name": "Bandit",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Coaster through the woods. Separate 1,000 yen ride ticket.",
+  "tags": [
+    "バンデット"
+  ],
+  "sources": [
+    {
+      "name": "Yomiuriland — Bandit (official)",
+      "url": "https://www.yomiuriland.com/attraction/bandit/",
+      "description": "Highest speed 110 km/h, highest point 51 m, maximum elevation change 78 m, length 1,560 m, 28 riders, height from 120 cm, fee 1,000 yen. No manufacturer is named. Checked 2026-11-28."
+    },
+    {
+      "name": "Yomiuri Land Co., Ltd. — company history",
+      "url": "https://yomiuriland.co.jp/company/history/",
+      "description": "1988年3月 遊園地にバンデットオープン."
+    }
+  ],
+  "history": [
+    {
+      "date": "1988-03",
+      "title": "Opened",
+      "description": "Company history: 遊園地にバンデットオープン in March 1988.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "capacity": {
+    "ridersPerCycle": 28
+  },
+  "trajectory": {
+    "lengthM": 1560,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 51,
+      "dropM": 78,
+      "maxSpeedKmh": 110
+    }
+  }
+}
