@@ -3,14 +3,128 @@
   "slug": "expoland",
   "wikidataId": "Q1384663",
   "name": "Expoland",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "1-1 Senri Banpaku Kōen",
     "locality": "Suita",
-    "countryCode": "JP"
+    "region": "Osaka Prefecture",
+    "countryCode": "JP",
+    "full": "大阪府吹田市千里万博公園1-1"
   },
-  "administrativeRegionLevel1": {
-    "name": "Osaka Prefecture",
-    "wikidataId": "Q122723"
+  "geo": {
+    "lat": 34.80555556,
+    "lng": 135.535
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "draft": false,
+  "operation": [
+    {
+      "organizationId": "expoland-co",
+      "effectiveTo": "2009-02",
+      "sources": [
+        {
+          "name": "Game Machine No. 127 (1979-09-15)",
+          "url": "https://onitama.tv/gamemachine/pdf/19790915p.pdf"
+        },
+        {
+          "name": "The Japan Times — Expoland forced into liquidation (2009-02-11)",
+          "url": "https://www.japantimes.co.jp/news/2009/02/11/national/expoland-forced-into-liquidation/"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "1a789be8-2e52-4233-84eb-105ab7e033c6"
+  ],
+  "primaryImageId": "1a789be8-2e52-4233-84eb-105ab7e033c6",
+  "sources": [
+    {
+      "name": "Wikidata — Q1384663",
+      "url": "https://www.wikidata.org/wiki/Q1384663",
+      "description": "Identity and coordinates (P625, CC0) for the former park site in Expo '70 Commemorative Park; checked 2026-11-28."
+    },
+    {
+      "name": "MLIT — Fujin Raijin II fatal accident (2007-05-06)",
+      "url": "https://www.mlit.go.jp/kisha/kisha07/07/070506_.html",
+      "description": "Park address: 大阪府吹田市千里万博公園１－１ エキスポランド."
+    },
+    {
+      "name": "Expoland — 利用基準 (official ride list, 2007-08-09 edition)",
+      "url": "https://web.archive.org/web/20071011074332/http://www.expoland.co.jp/ride/ride5.html",
+      "description": "Final ride roster before closure. Rides from the 2004-02-13 edition and earlier trade-press reports are recorded as removed attractions; Kiddy Plaza's individual kiddie rides and the game booths are not inventoried."
+    },
+    {
+      "name": "The Japan Times — Expoland forced into liquidation (2009-02-11)",
+      "url": "https://www.japantimes.co.jp/news/2009/02/11/national/expoland-forced-into-liquidation/",
+      "description": "Predecessor opened as the amusement area of the 1970 exposition; Expoland operated from 1972; 83 million visitors 1972–2007; reopened August 2007 after the May accident and closed temporarily six months later; board voted for liquidation on Monday 9 February 2009."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/385867612",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1972",
+      "title": "Expoland began operating",
+      "description": "The park continued the amusement area of Expo '70 as a permanent park.",
+      "sources": [
+        {
+          "name": "The Japan Times (2009-02-11)",
+          "url": "https://www.japantimes.co.jp/news/2009/02/11/national/expoland-forced-into-liquidation/"
+        }
+      ]
+    },
+    {
+      "date": "2007-05-05",
+      "title": "Fatal Fujin Raijin II derailment",
+      "description": "One rider was killed and 34 people injured; the park closed temporarily and reopened in August 2007.",
+      "sources": [
+        {
+          "name": "MLIT press release (2007-05-06)",
+          "url": "https://www.mlit.go.jp/kisha/kisha07/07/070506_.html"
+        }
+      ]
+    },
+    {
+      "date": "2007-12-10",
+      "title": "Closed indefinitely",
+      "sources": [
+        {
+          "name": "GIGAZINE — Expoland to close (2007-12-07)",
+          "url": "https://gigazine.net/news/20071207_expoland/",
+          "description": "「今月10日から当面の間、休園」 (closed from the 10th for the time being; reopening date undecided)."
+        }
+      ]
+    },
+    {
+      "date": "2009-02-09",
+      "title": "Permanent closure decided",
+      "description": "The operator's board voted for liquidation and abandoned plans to reopen.",
+      "sources": [
+        {
+          "name": "The Japan Times (2009-02-11)",
+          "url": "https://www.japantimes.co.jp/news/2009/02/11/national/expoland-forced-into-liquidation/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Osaka Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Suita"
+    }
+  ]
 }
