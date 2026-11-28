@@ -29,6 +29,16 @@
       "name": "DelGrosso’s Amusement Park — operator’s ride directory",
       "url": "https://www.mydelgrossopark.com/amusement-park-rides/",
       "description": "Operator lists the current rides in Tipton, Pennsylvania."
+    },
+    {
+      "name": "DelGrosso’s Park — Yo-Yo",
+      "url": "https://www.mydelgrossopark.com/amusement-park-rides/yo-yo/",
+      "description": "Current operator ride description, operating policy and rider eligibility."
+    },
+    {
+      "name": "OpenStreetMap contributors — Yo-Yo",
+      "url": "https://www.openstreetmap.org/way/701702744",
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
     }
   ],
   "history": [
@@ -122,10 +132,31 @@
         },
         {
           "path": "enclosingParkRegionId",
-          "newValue": null,
+          "newValue": "delgrossos-midway",
           "oldValue": "cypress-gardens-adventure-grove"
+        },
+        {
+          "path": "location",
+          "newValue": {
+            "lat": 40.630401,
+            "lng": -78.292227
+          }
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 107
+          }
         }
       ]
     }
-  ]
+  ],
+  "enclosingParkRegionId": "delgrossos-midway",
+  "location": {
+    "lat": 40.630401,
+    "lng": -78.292227
+  },
+  "heightRestrictionCm": {
+    "min": 107
+  }
 }

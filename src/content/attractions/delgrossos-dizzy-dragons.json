@@ -2,7 +2,7 @@
   "id": "delgrossos-dizzy-dragons",
   "slug": "delgrossos-dizzy-dragons",
   "draft": false,
-  "name": "Dizzy Dragons",
+  "name": "Dizzy Dragon",
   "parkId": "q5252847",
   "status": "operating",
   "attractionType": "ride",
@@ -29,6 +29,16 @@
       "name": "DelGrosso’s Amusement Park — operator’s ride directory",
       "url": "https://www.mydelgrossopark.com/amusement-park-rides/",
       "description": "Operator lists the current rides in Tipton, Pennsylvania."
+    },
+    {
+      "name": "DelGrosso’s Park — Dizzy Dragon",
+      "url": "https://www.mydelgrossopark.com/amusement-park-rides/dizzy-dragons/",
+      "description": "Current operator ride description, operating policy and rider eligibility."
+    },
+    {
+      "name": "OpenStreetMap contributors — Dizzy Dragon",
+      "url": "https://www.openstreetmap.org/way/701702756",
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
     }
   ],
   "history": [
@@ -122,10 +132,36 @@
         },
         {
           "path": "enclosingParkRegionId",
-          "newValue": null,
+          "newValue": "delgrossos-kids-kingdom",
           "oldValue": "cypress-gardens-adventure-grove"
+        },
+        {
+          "path": "location",
+          "newValue": {
+            "lat": 40.631237,
+            "lng": -78.291771
+          }
+        },
+        {
+          "path": "name",
+          "newValue": "Dizzy Dragon",
+          "oldValue": "Dizzy Dragons"
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 91
+          }
         }
       ]
     }
-  ]
+  ],
+  "enclosingParkRegionId": "delgrossos-kids-kingdom",
+  "location": {
+    "lat": 40.631237,
+    "lng": -78.291771
+  },
+  "heightRestrictionCm": {
+    "min": 91
+  }
 }

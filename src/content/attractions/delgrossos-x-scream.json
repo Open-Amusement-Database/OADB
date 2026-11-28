@@ -2,7 +2,7 @@
   "id": "delgrossos-x-scream",
   "slug": "delgrossos-x-scream",
   "draft": false,
-  "name": "X-Scream",
+  "name": "X-Scream Tower",
   "parkId": "q5252847",
   "status": "operating",
   "attractionType": "ride",
@@ -48,6 +48,16 @@
       "name": "DelGrosso’s Amusement Park — operator’s ride directory",
       "url": "https://www.mydelgrossopark.com/amusement-park-rides/",
       "description": "Operator lists the current rides in Tipton, Pennsylvania."
+    },
+    {
+      "name": "DelGrosso’s Park — X-Scream Tower",
+      "url": "https://www.mydelgrossopark.com/amusement-park-rides/x-scream-tower/",
+      "description": "Current operator ride description, operating policy and rider eligibility."
+    },
+    {
+      "name": "OpenStreetMap contributors — X-Scream Tower",
+      "url": "https://www.openstreetmap.org/way/701705298",
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
     }
   ],
   "history": [
@@ -162,7 +172,7 @@
         },
         {
           "path": "name",
-          "newValue": "X-Scream",
+          "newValue": "X-Scream Tower",
           "oldValue": "Thunderbolt"
         },
         {
@@ -172,10 +182,35 @@
         },
         {
           "path": "enclosingParkRegionId",
-          "newValue": null,
+          "newValue": "delgrossos-midway",
           "oldValue": "cypress-gardens-adventure-grove"
+        },
+        {
+          "path": "location",
+          "newValue": {
+            "lat": 40.630041,
+            "lng": -78.292648
+          },
+          "oldValue": {
+            "lat": 27.994486,
+            "lng": -81.690483
+          }
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 122
+          }
         }
       ]
     }
-  ]
+  ],
+  "enclosingParkRegionId": "delgrossos-midway",
+  "location": {
+    "lat": 40.630041,
+    "lng": -78.292648
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  }
 }

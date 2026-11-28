@@ -1,0 +1,182 @@
+{
+  "id": "delgrossos-zimerman",
+  "slug": "delgrossos-zimerman",
+  "draft": false,
+  "name": "Zimerman",
+  "parkId": "glorious-fantasyland-dapitan",
+  "description": "Arrow Loop & Corkscrew that operated as Revolution at Libertyland. DelGrosso’s bought and stored it in Tipton. Public operation resumed only after the coaster was installed at Glorious Fantasyland in the Philippines.",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 477.0,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 21.3,
+      "dropM": 19.8,
+      "maxSpeedKmh": 88.5,
+      "inversionsCount": 3
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 28
+  },
+  "rideModel": {
+    "rideModelId": "arrow-loop-corkscrew"
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "sources": [
+    {
+      "name": "RCDB — Zimerman, Dapitan City",
+      "url": "https://rcdb.com/10581.htm",
+      "description": "Ride metrics and the Libertyland, Tipton storage and Glorious Fantasyland chronology."
+    },
+    {
+      "name": "RCDB — coaster stored at DelGrosso’s",
+      "url": "https://rcdb.com/3606.htm",
+      "description": "Documents the former Libertyland coaster as in storage in Tipton."
+    },
+    {
+      "name": "RCDB — Revolution at Libertyland",
+      "url": "https://rcdb.com/252.htm",
+      "description": "Former Libertyland operating record and relocation chain."
+    },
+    {
+      "name": "Glorious Fantasyland — official complex",
+      "url": "https://gloriousfantasyland.com/",
+      "description": "Receiving operating amusement venue in Dapitan City."
+    },
+    {
+      "name": "RCDB — Glorious Fantasyland",
+      "url": "https://rcdb.com/6395.htm",
+      "description": "Receiving park’s verified name (formerly Gloria’s Fantasyland), locality and operating ride lineup."
+    }
+  ],
+  "history": [
+    {
+      "date": "1979",
+      "title": "Revolution opens at Libertyland",
+      "description": "The steel looping coaster first opens at the Memphis park.",
+      "sources": [
+        {
+          "name": "RCDB — Revolution at Libertyland",
+          "url": "https://rcdb.com/252.htm",
+          "description": "Former Libertyland operating record and relocation chain."
+        },
+        {
+          "name": "RCDB — Zimerman, Dapitan City",
+          "url": "https://rcdb.com/10581.htm",
+          "description": "Ride metrics and the Libertyland, Tipton storage and Glorious Fantasyland chronology."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q6542212"
+        },
+        {
+          "path": "name",
+          "newValue": "Revolution"
+        },
+        {
+          "path": "slug",
+          "newValue": "revolution-libertyland"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Revolution at Libertyland closes",
+      "description": "Public operation ends.",
+      "sources": [
+        {
+          "name": "RCDB — Revolution at Libertyland",
+          "url": "https://rcdb.com/252.htm",
+          "description": "Former Libertyland operating record and relocation chain."
+        },
+        {
+          "name": "RCDB — coaster stored at DelGrosso’s",
+          "url": "https://rcdb.com/3606.htm",
+          "description": "Documents the former Libertyland coaster as in storage in Tipton."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "DelGrosso purchases and stores the former Revolution",
+      "description": "The coaster was stored in Tipton. It never opened to park visitors here.",
+      "sources": [
+        {
+          "name": "RCDB — coaster stored at DelGrosso’s",
+          "url": "https://rcdb.com/3606.htm",
+          "description": "Documents the former Libertyland coaster as in storage in Tipton."
+        },
+        {
+          "name": "RCDB — Zimerman, Dapitan City",
+          "url": "https://rcdb.com/10581.htm",
+          "description": "Ride metrics and the Libertyland, Tipton storage and Glorious Fantasyland chronology."
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Zimerman opens at Glorious Fantasyland",
+      "description": "The same track and ride equipment enters service as Zimerman in Dapitan City.",
+      "sources": [
+        {
+          "name": "RCDB — Zimerman, Dapitan City",
+          "url": "https://rcdb.com/10581.htm",
+          "description": "Ride metrics and the Libertyland, Tipton storage and Glorious Fantasyland chronology."
+        },
+        {
+          "name": "RCDB — Glorious Fantasyland",
+          "url": "https://rcdb.com/6395.htm",
+          "description": "Receiving park’s verified name (formerly Gloria’s Fantasyland), locality and operating ride lineup."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "glorious-fantasyland-dapitan",
+          "oldValue": "q6542212"
+        },
+        {
+          "path": "name",
+          "newValue": "Zimerman",
+          "oldValue": "Revolution"
+        },
+        {
+          "path": "slug",
+          "newValue": "delgrossos-zimerman",
+          "oldValue": "revolution-libertyland"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    }
+  ]
+}
