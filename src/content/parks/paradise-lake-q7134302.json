@@ -1,12 +1,123 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q7134302",
   "slug": "paradise-lake",
   "wikidataId": "Q7134302",
   "name": "Paradise Lake",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Guernsey County",
-    "countryCode": "US"
-  }
+    "countryCode": "US",
+    "region": "Ohio",
+    "locality": "Wills Township",
+    "streetAddress": "Near Interstate 70, west of the State Route 513 interchange"
+  },
+  "geo": {
+    "lat": 40.044779,
+    "lng": -81.34803
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Ohio"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Guernsey County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Wills Township"
+    }
+  ],
+  "sources": [
+    {
+      "name": "National Amusement Park Historical Association, Jim Futrell’s Paradise Lake photographic presentation",
+      "url": "https://www.youtube.com/watch?v=qZjgivS0PT8",
+      "description": "Names the Wills Township site and illustrates ride-era conditions."
+    },
+    {
+      "name": "Historical aerial identification and contemporary newspaper account",
+      "url": "https://rcdb.com/6261.htm",
+      "description": "The former grounds are west of the Route 513 exit, inside Wills Township. Newspapers describe the delayed opening of major rides."
+    },
+    {
+      "name": "Paradise Lake historical ride account and bibliography",
+      "url": "https://coasterpedia.net/wiki/Paradise_Lake",
+      "description": "Distinguishes two actual seasons from the 1983 liquidation, incomplete proposals, operating rides and a fleamarket successor."
+    },
+    {
+      "name": "U.S. Census Bureau, alternate aerial site",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-81.34803&y=40.044779&benchmark=Public_AR_Current&vintage=Current_Current&format=json&layers=all",
+      "description": "The mapped amusement site is in Wills Township, Guernsey County. The point in the original Wikidata entry falls in neighboring Oxford Township."
+    },
+    {
+      "name": "Historical overview and bibliography",
+      "url": "https://en.wikipedia.org/wiki/Paradise_Lake_%28amusement_park%29",
+      "description": "Secondary inventory and original citations for this particular site."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q7134302",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/21359117",
+      "description": "Bridgewater Road, in the vicinity of the site identified from historical aerials. OpenStreetMap data © contributors, ODbL."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Paradise_Lake_%28amusement_park%29",
+  "history": [
+    {
+      "date": "1981-07-01",
+      "title": "Opened to the public after a June press preview",
+      "sources": [
+        {
+          "name": "Paradise Lake historical ride account and bibliography",
+          "url": "https://coasterpedia.net/wiki/Paradise_Lake",
+          "description": "Distinguishes two actual seasons from the 1983 liquidation, incomplete proposals, operating rides and a fleamarket successor."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "title": "Second and final public season",
+      "sources": [
+        {
+          "name": "Paradise Lake historical ride account and bibliography",
+          "url": "https://coasterpedia.net/wiki/Paradise_Lake",
+          "description": "Distinguishes two actual seasons from the 1983 liquidation, incomplete proposals, operating rides and a fleamarket successor."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1983-10-18",
+      "title": "Buildings and land sold at auction",
+      "sources": [
+        {
+          "name": "Historical overview and bibliography",
+          "url": "https://en.wikipedia.org/wiki/Paradise_Lake_%28amusement_park%29",
+          "description": "Secondary inventory and original citations for this particular site."
+        }
+      ]
+    }
+  ]
 }
