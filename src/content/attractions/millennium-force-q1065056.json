@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q1065056",
   "slug": "millennium-force",
   "wikidataId": "Q1065056",
@@ -16,6 +16,64 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/106361609",
       "description": "Center of the mapped way for Millennium Force. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — Millennium Force",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/millennium-force"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 594",
+      "url": "https://rcdb.com/594.htm"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-millennium-midway",
+  "rideModel": {
+    "rideModelId": "intamin-ultra-coaster"
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "2000-05-13",
+      "title": "Millennium Force opened",
+      "description": "The attraction began public operation at Cedar Point.",
+      "sources": [
+        {
+          "name": "Cedar Point — Millennium Force",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/millennium-force"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 594",
+          "url": "https://rcdb.com/594.htm"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 122,
+    "max": 198
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "propulsion": [
+      "cableLift",
+      "gravity"
+    ]
+  }
 }

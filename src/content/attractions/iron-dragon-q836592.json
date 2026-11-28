@@ -1,10 +1,69 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q836592",
   "slug": "iron-dragon",
   "wikidataId": "Q836592",
   "parkId": "q859230",
   "name": "Iron Dragon",
   "status": "operating",
-  "description": "steel suspended roller coaster at Cedar Point"
+  "description": "steel suspended roller coaster at Cedar Point",
+  "attractionType": "ride",
+  "enclosingParkRegionId": "cedar-point-millennium-midway",
+  "rideModel": {
+    "rideModelId": "arrow-suspended-coaster"
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Cedar Point — 2026 operator park map and guide",
+      "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
+      "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
+    },
+    {
+      "name": "Cedar Point — Iron Dragon",
+      "url": "https://www.sixflags.com/cedarpoint/attractions/iron-dragon"
+    },
+    {
+      "name": "Roller Coaster DataBase — installation 17",
+      "url": "https://rcdb.com/17.htm"
+    },
+    {
+      "name": "Cedar Point — 2026 guest accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "1987-06-11",
+      "title": "Iron Dragon opened",
+      "description": "The attraction began public operation at Cedar Point.",
+      "sources": [
+        {
+          "name": "Cedar Point — Iron Dragon",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/iron-dragon"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 17",
+          "url": "https://rcdb.com/17.htm"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 107
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ]
+  }
 }

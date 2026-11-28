@@ -1,0 +1,118 @@
+{
+  "id": "cedar-point-super-coaster",
+  "slug": "cedar-point-super-coaster",
+  "name": "Kiddie Coaster",
+  "parkId": "vollmars-park",
+  "status": "removed",
+  "attractionType": "ride",
+  "draft": false,
+  "description": "Allan Herschell steel children’s coaster known as Super Coaster at Cedar Point before later operation as Kiddie Coaster at Vollmar’s Park.",
+  "rideModel": {
+    "rideModelId": "allan-herschell-little-dipper"
+  },
+  "manufacturerIds": [
+    "allan-herschell-company"
+  ],
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase — installation 1848",
+      "url": "https://rcdb.com/1848.htm"
+    },
+    {
+      "name": "Roller Coaster DataBase — Vollmar’s Park",
+      "url": "https://rcdb.com/5949.htm"
+    }
+  ],
+  "history": [
+    {
+      "date": "1953",
+      "title": "Opened at Cedar Point as Super Coaster",
+      "description": "Installation history of the same amusement ride.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — installation 1848",
+          "url": "https://rcdb.com/1848.htm"
+        },
+        {
+          "name": "Roller Coaster DataBase — Vollmar’s Park",
+          "url": "https://rcdb.com/5949.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q859230"
+        },
+        {
+          "path": "name",
+          "newValue": "Super Coaster"
+        }
+      ]
+    },
+    {
+      "date": "1966",
+      "title": "Operated at Vollmar’s Park",
+      "description": "Installation history of the same amusement ride.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — installation 1848",
+          "url": "https://rcdb.com/1848.htm"
+        },
+        {
+          "name": "Roller Coaster DataBase — Vollmar’s Park",
+          "url": "https://rcdb.com/5949.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "vollmars-park",
+          "oldValue": "q859230"
+        },
+        {
+          "path": "name",
+          "newValue": "Kiddie Coaster",
+          "oldValue": "Super Coaster"
+        }
+      ]
+    },
+    {
+      "date": "1966",
+      "title": "Mid-1960s transfer to Vollmar’s Park",
+      "description": "Surviving sources bracket the transfer rather than provide an precise handover date.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — installation 1848",
+          "url": "https://rcdb.com/1848.htm"
+        },
+        {
+          "name": "Roller Coaster DataBase — installation 3518",
+          "url": "https://rcdb.com/3518.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "vollmars-park",
+          "oldValue": "q859230"
+        },
+        {
+          "path": "name",
+          "newValue": "Kiddie Coaster",
+          "oldValue": "Super Coaster"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel"
+  }
+}
