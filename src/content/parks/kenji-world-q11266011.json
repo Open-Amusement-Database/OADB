@@ -3,10 +3,95 @@
   "slug": "kenji-world",
   "wikidataId": "Q11266011",
   "name": "Kenji World",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
+  "tags": ["けんじワールド"],
   "address": {
-    "locality": "Unknown",
-    "countryCode": "JP"
+    "streetAddress": "10-64-1 Uguisu-yado",
+    "locality": "Shizukuishi",
+    "region": "Iwate Prefecture",
+    "countryCode": "JP",
+    "full": "岩手県岩手郡雫石町鴬宿10-64-1"
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "sources": [
+    {
+      "name": "盛岡経済新聞 — last days",
+      "url": "https://morioka.keizai.biz/headline/1417/",
+      "description": "Published 20 August 2013. Indoor pool themed on Miyazawa Kenji, in 雫石町鴬宿. Opened 1995. Operated by ホテル東日本グループ. Last day of business named as 25 August 2013. From 2007 it opened only for Golden Week, summer and the September holidays. Adult admission 2,600 yen. Checked 2026-11-29."
+    },
+    {
+      "name": "JC-NET — closure decision",
+      "url": "http://n-seikei.jp/2013/05/post-15895.html",
+      "description": "Dated 17 May 2013. 東日本ハウス owned the indoor pool and said it would stop in late August 2013. Opened in Heisei 7. Says seasonal operation, twice a year, began in Heisei 22. That year disagrees with the August article. Checked 2026-11-29."
+    },
+    {
+      "name": "盛岡経済新聞 — successor garden",
+      "url": "https://morioka.keizai.biz/headline/1652/",
+      "description": "Published 23 July 2014. Confirms the indoor pool closed in August 2013. The garden フラワー＆ガーデン 森の風 was due to open on the site on 26 July 2014. It is a different facility and was not recorded here. Checked 2026-11-29."
+    },
+    {
+      "name": "盛岡経済新聞 — map",
+      "url": "https://morioka.keizai.biz/mapnews/1652/",
+      "description": "Places the successor garden, on the former Kenji World site, at 岩手郡雫石町鴬宿10-64-1. A GSI search for that lot returned only the 鴬宿 quarter, so no coordinates were stored. Checked 2026-11-29."
+    },
+    {
+      "name": "Wikimedia Commons search — けんじワールド",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%81%91%E3%82%93%E3%81%98%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89",
+      "description": "Search returned 23 files, including File:Kenji World.png. None attached in this pass. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1995",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "盛岡経済新聞 — last days",
+          "url": "https://morioka.keizai.biz/headline/1417/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2013-08-25",
+      "title": "Closed",
+      "description": "The 20 August 2013 article names this as the last day of business. The 23 July 2014 article confirms the pool closed in August 2013.",
+      "sources": [
+        {
+          "name": "盛岡経済新聞 — last days",
+          "url": "https://morioka.keizai.biz/headline/1417/"
+        },
+        {
+          "name": "盛岡経済新聞 — successor garden",
+          "url": "https://morioka.keizai.biz/headline/1652/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Iwate Prefecture"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Iwate County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Shizukuishi"
+    }
+  ]
 }
