@@ -1,0 +1,190 @@
+{
+  "id": "looping-parc-saint-paul",
+  "slug": "roller-coaster-luna-park-la-palmyre",
+  "draft": false,
+  "parkId": "q123385278",
+  "name": "Roller Coaster",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Travelling Soquet coaster with a single vertical loop. It operated as Looping at Parc Saint-Paul and reappeared as Roller Coaster at La Palmyre in summer 2019 before touring other fairs.",
+  "manufacturerIds": [
+    "soquet"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor",
+      "gravity"
+    ],
+    "metrics": {
+      "inversionsCount": 1
+    }
+  },
+  "sources": [
+    {
+      "name": "Turbo Kermis — Roller Coaster, Soquet",
+      "url": "https://www.turbo-kermis.fr/base/caracteristiques-roller-coaster-soquet-2266.html",
+      "description": "Traces the unit from Vancraeyenest through Parc Saint-Paul, storage and refurbishment to showmen Troisne and Naulin."
+    },
+    {
+      "name": "Coasterrider — Roller Coaster at La Palmyre, July 2019",
+      "url": "https://coasterrider.fr/video/roller-coaster-troisne-looping-onride-luna-park-la-palmyre-2019"
+    },
+    {
+      "name": "Coasterrider — La Rochelle winter fair, 24 February 2022",
+      "url": "https://coasterrider.fr/luna-park/luna-park-la-rochelle/24-fevrier-2022"
+    },
+    {
+      "name": "Captain Coaster — Roller Coaster at La Palmyre",
+      "url": "https://captaincoaster.com/fr/coasters/3613/roller-coaster-luna-park-la-palmyre",
+      "description": "Classifies the La Palmyre installation as relocated. Later ride reports place the unit at the winter fair in La Rochelle."
+    }
+  ],
+  "history": [
+    {
+      "date": "2003",
+      "title": "Opened as Looping at Parc Saint-Paul",
+      "description": "The coaster had previously travelled on the French fair circuit. Its onboard motor powered the train into the vertical loop, and gravity carried it through the rest of the course.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "soquet"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "propulsion": [
+              "onboardMotor",
+              "gravity"
+            ],
+            "metrics": {
+              "inversionsCount": 1
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Richard Bannister — Parc Saint Paul, 29 August 2004",
+          "url": "https://www.bannister.org/coasters/trips/2004/0829.htm"
+        },
+        {
+          "name": "Themeparkfreaks — Parc Saint-Paul history",
+          "url": "https://themeparkfreaks.eu/2022/04/de-geschiedenis-van-parc-saint-paul/"
+        },
+        {
+          "name": "Turbo Kermis — Roller Coaster, Soquet",
+          "url": "https://www.turbo-kermis.fr/base/caracteristiques-roller-coaster-soquet-2266.html",
+          "description": "Traces the unit from Vancraeyenest through Parc Saint-Paul, storage and refurbishment to showmen Troisne and Naulin."
+        }
+      ]
+    },
+    {
+      "date": "2005-08-17",
+      "title": "Closed after a derailment",
+      "description": "Four riders were seriously injured. The ride never reopened at Parc Saint-Paul.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Le Parisien — report from Parc Saint-Paul, 18 August 2005",
+          "url": "https://www.leparisien.fr/oise-60/13-h-30-soudain-la-nacelle-se-decroche-18-08-2005-2006217185.php"
+        },
+        {
+          "name": "Le Parisien — interview with an injured rider",
+          "url": "https://www.leparisien.fr/oise-60/il-y-avait-des-cris-et-des-hurlements-06-09-2005-2006268951.php",
+          "description": "Dates the derailment to Wednesday 17 August, consistent with the next-day report. A later retrospective gives 16 August."
+        },
+        {
+          "name": "Le Parisien — 2009 retrospective",
+          "url": "https://www.leparisien.fr/faits-divers/une-femme-se-tue-sur-un-manege-dans-l-oise-23-08-2009-613731.php",
+          "description": "Gives 16 August for the Looping accident. Contemporary reporting from the park and the passenger interview support 17 August."
+        },
+        {
+          "name": "Themeparkfreaks — Parc Saint-Paul history",
+          "url": "https://themeparkfreaks.eu/2022/04/de-geschiedenis-van-parc-saint-paul/"
+        }
+      ]
+    },
+    {
+      "date": "2019-07",
+      "title": "Returned to the fair circuit at Luna Park La Palmyre",
+      "description": "After storage and refurbishment, the Troisne family exhibited the coaster as Roller Coaster. Coasterrider filmed it operating at La Palmyre in early July.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3363902",
+          "newValue": "q123385278"
+        },
+        {
+          "path": "name",
+          "oldValue": "Looping",
+          "newValue": "Roller Coaster"
+        },
+        {
+          "path": "slug",
+          "oldValue": "looping-parc-saint-paul",
+          "newValue": "roller-coaster-luna-park-la-palmyre"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterrider — Roller Coaster at La Palmyre, July 2019",
+          "url": "https://coasterrider.fr/video/roller-coaster-troisne-looping-onride-luna-park-la-palmyre-2019"
+        },
+        {
+          "name": "Turbo Kermis — Roller Coaster, Soquet",
+          "url": "https://www.turbo-kermis.fr/base/caracteristiques-roller-coaster-soquet-2266.html",
+          "description": "Traces the unit from Vancraeyenest through Parc Saint-Paul, storage and refurbishment to showmen Troisne and Naulin."
+        }
+      ]
+    },
+    {
+      "date": "2022-02-24",
+      "title": "Operating at the La Rochelle winter fair",
+      "description": "Coasterrider photographed and rode the same unit on tour, confirming its departure from La Palmyre.",
+      "sources": [
+        {
+          "name": "Coasterrider — La Rochelle winter fair, 24 February 2022",
+          "url": "https://coasterrider.fr/luna-park/luna-park-la-rochelle/24-fevrier-2022"
+        }
+      ]
+    },
+    {
+      "date": "2025-03",
+      "title": "Documented again at La Rochelle",
+      "description": "A rider described the powered approach and vertical loop at the March fair.",
+      "sources": [
+        {
+          "name": "CoasterForce — March 2025 ride report from La Rochelle",
+          "url": "https://coasterforce.com/forums/threads/mar-2025-luna-park-la-rochelle-the-looping-powered-coaster.47770/"
+        }
+      ]
+    }
+  ]
+}
