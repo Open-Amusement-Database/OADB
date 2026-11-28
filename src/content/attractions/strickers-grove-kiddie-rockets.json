@@ -1,0 +1,94 @@
+{
+  "id": "strickers-grove-kiddie-rockets",
+  "slug": "strickers-grove-kiddie-rockets",
+  "name": "Kiddie Rockets",
+  "sources": [
+    {
+      "name": "Stricker’s Grove — 2026 public sessions, ride list and restrictions",
+      "url": "https://strickersgrove.com/#public-days",
+      "description": "The operator names 16 rides with explicit access restrictions; private rentals operate from May to October."
+    },
+    {
+      "name": "Ohio Department of Agriculture — 2026 Amusement Ride Company List",
+      "url": "https://agri.ohio.gov/divisions/amusement-ride-safety-and-fairs/resources/amusement-ride-company-search",
+      "description": "Use the 2026 rows under STRICKER’S GROVE at 11490 Hamilton–Cleves Pike. Indexed register; the direct state endpoint intermittently returns 404."
+    },
+    {
+      "name": "Stricker’s Grove — park history, current access and venue information",
+      "url": "https://strickersgrove.com/",
+      "description": "Official history records the 1924 opening, first mechanical rides in 1954, relocation in 1972, family operation and present address."
+    },
+    {
+      "name": "ThemeParkFanatic — documented walk through of the rides",
+      "url": "https://themeparkfanatic.com/strickers-grove/",
+      "description": "Ride descriptions and footage identify the original boats and rockets at the current park, as well as several historical ride manufacturers."
+    },
+    {
+      "name": "CoasterBuzz — August 13, 2006 first-person operating inventory",
+      "url": "https://coasterbuzz.com/Forums/Topic/strickers-grove---august-13-2006",
+      "description": "Describes the wet boats, car and plane rides, Whip, Junior Turtle, Flying Scooters, Tilt-A-Whirl and wooden coasters, with the Round-Up installation still upcoming."
+    }
+  ],
+  "draft": false,
+  "parkId": "q7623580",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "king-amusement-rides"
+  ],
+  "heightRestrictionCm": {
+    "min": 76,
+    "minUnaccompanied": 76
+  },
+  "history": [
+    {
+      "date": "1954",
+      "title": "Installed at the Mount Healthy grove",
+      "description": "The park identifies the Rockets among the first mechanical rides, and the later field account identifies this unit as having come from the original grounds.",
+      "sources": [
+        {
+          "name": "Stricker’s Grove — park history, current access and venue information",
+          "url": "https://strickersgrove.com/",
+          "description": "Official history records the 1924 opening, first mechanical rides in 1954, relocation in 1972, family operation and present address."
+        },
+        {
+          "name": "ThemeParkFanatic — documented walk through of the rides",
+          "url": "https://themeparkfanatic.com/strickers-grove/",
+          "description": "Ride descriptions and footage identify the original boats and rockets at the current park, as well as several historical ride manufacturers."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "strickers-grove-mount-healthy"
+        }
+      ]
+    },
+    {
+      "date": "1972",
+      "title": "Relocated to Ross",
+      "description": "The documented original the Rockets continued at the new Stricker’s Grove.",
+      "sources": [
+        {
+          "name": "Stricker’s Grove — park history, current access and venue information",
+          "url": "https://strickersgrove.com/",
+          "description": "Official history records the 1924 opening, first mechanical rides in 1954, relocation in 1972, family operation and present address."
+        },
+        {
+          "name": "ThemeParkFanatic — documented walk through of the rides",
+          "url": "https://themeparkfanatic.com/strickers-grove/",
+          "description": "Ride descriptions and footage identify the original boats and rockets at the current park, as well as several historical ride manufacturers."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7623580",
+          "oldValue": "strickers-grove-mount-healthy"
+        }
+      ]
+    }
+  ]
+}

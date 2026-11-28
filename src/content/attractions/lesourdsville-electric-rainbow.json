@@ -4,9 +4,11 @@
   "draft": false,
   "name": "Electric Rainbow",
   "parkId": "q7623580",
-  "status": "operating",
+  "status": "seasonal",
   "attractionType": "ride",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "kilinski-round-up"
+  },
   "sources": [
     {
       "name": "Screech Fest, first-person trip reports, August 10, 2002",
@@ -22,6 +24,31 @@
       "name": "Stricker’s Grove, 2026 ride roster",
       "url": "https://strickersgrove.com/",
       "description": "Current operating roster lists Pirate Ship and Electric Rainbow."
+    },
+    {
+      "name": "Stricker’s Grove — 2026 public sessions, ride list and restrictions",
+      "url": "https://strickersgrove.com/#public-days",
+      "description": "The operator names 16 rides with explicit access restrictions; private rentals operate from May to October."
+    },
+    {
+      "name": "Ohio Department of Agriculture — 2026 Amusement Ride Company List",
+      "url": "https://agri.ohio.gov/divisions/amusement-ride-safety-and-fairs/resources/amusement-ride-company-search",
+      "description": "Use the 2026 rows under STRICKER’S GROVE at 11490 Hamilton–Cleves Pike. Indexed register; the direct state endpoint intermittently returns 404."
+    },
+    {
+      "name": "Cincinnati Enquirer — 100th anniversary and the family’s history",
+      "url": "https://www.yahoo.com/lifestyle/stricker-grove-turns-100-amusement-022027935.html",
+      "description": "Includes a reproduced 1971 advertisement for Mount Healthy and a family interview about the relocation and former Americana rides."
+    },
+    {
+      "name": "Man-Co Manufacturing bulletin BU-135 and BU-136",
+      "url": "https://adips.co.uk/technical-bulletins-library-dir/dartron-industries_paratrooper_bu-136-mc_1153.pdf",
+      "description": "The industry bulletin names Kilinski Manufacturing (KMC) and confirms the company as a manufacturer in the Hrubetz equipment line."
+    },
+    {
+      "name": "CoasterBuzz — August 13, 2006 first-person operating inventory",
+      "url": "https://coasterbuzz.com/Forums/Topic/strickers-grove---august-13-2006",
+      "description": "Describes the wet boats, car and plane rides, Whip, Junior Turtle, Flying Scooters, Tilt-A-Whirl and wooden coasters, with the Round-Up installation still upcoming."
     }
   ],
   "history": [
@@ -60,5 +87,17 @@
         }
       ]
     }
-  ]
+  ],
+  "description": "Round Up relocated from LeSourdsville Lake. Ohio’s register names Kilinski Manufacturing, a successor in the Hrubetz product line.",
+  "heightRestrictionCm": {
+    "min": 122,
+    "minUnaccompanied": 122
+  },
+  "manufacturerIds": [
+    "kilinski-manufacturing"
+  ],
+  "imageIds": [
+    "118e92ad-4e3f-4827-934f-bb8b8951068f"
+  ],
+  "primaryImageId": "118e92ad-4e3f-4827-934f-bb8b8951068f"
 }
