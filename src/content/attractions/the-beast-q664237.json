@@ -1,21 +1,96 @@
 {
-  "draft": true,
   "id": "q664237",
   "slug": "the-beast",
-  "wikidataId": "Q664237",
-  "parkId": "q953752",
   "name": "The Beast",
-  "status": "operating",
-  "description": "wooden roller coaster at Kings Island.",
-  "location": {
-    "lat": 39.3386512,
-    "lng": -84.2645913
-  },
+  "draft": false,
+  "parkId": "q953752",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Long, terrain-following wooden roller coaster designed and built for Kings Island.",
   "sources": [
+    {
+      "name": "Kings Island attraction page",
+      "url": "https://www.sixflags.com/kingsisland/attractions/the-beast"
+    },
+    {
+      "name": "Kings Island official 2026 accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+    },
+    {
+      "name": "Kings Island official 2026 park and Soak City maps",
+      "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+    },
+    {
+      "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+      "url": "https://kicentral.com/parkhistory/timeline/"
+    },
+    {
+      "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+      "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+    },
+    {
+      "name": "Roller Coaster DataBase — The Beast technical record",
+      "url": "https://rcdb.com/67.htm"
+    },
+    {
+      "name": "OpenStreetMap contributors — The Beast",
+      "url": "https://www.openstreetmap.org/way/96156707",
+      "description": "Mapped geometry or point and place labels, ODbL."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/661888007",
       "description": "Center of the mapped way for The Beast. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "wood",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 2243.63,
+    "metrics": {
+      "heightM": 33.53,
+      "maxSpeedKmh": 104.29,
+      "inversionsCount": 0
+    }
+  },
+  "rideModel": "unknown",
+  "enclosingParkRegionId": "kings-island-rivertown",
+  "location": {
+    "lat": 39.3401537,
+    "lng": -84.2660269
+  },
+  "history": [
+    {
+      "date": "1979-04-14",
+      "title": "Opens to the public",
+      "sources": [
+        {
+          "name": "Kings Island attraction page",
+          "url": "https://www.sixflags.com/kingsisland/attractions/the-beast"
+        },
+        {
+          "name": "Kings Island official 2026 accessibility guide",
+          "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+        },
+        {
+          "name": "Kings Island official 2026 park and Soak City maps",
+          "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "wikidataId": "Q664237"
 }

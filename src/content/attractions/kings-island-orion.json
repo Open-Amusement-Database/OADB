@@ -1,0 +1,133 @@
+{
+  "id": "kings-island-orion",
+  "slug": "orion",
+  "name": "Orion",
+  "draft": false,
+  "parkId": "q953752",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Steel coaster with a 300-foot first drop and meteor-themed setting.",
+  "sources": [
+    {
+      "name": "Kings Island attraction page",
+      "url": "https://www.sixflags.com/kingsisland/attractions/orion"
+    },
+    {
+      "name": "Kings Island official 2026 accessibility guide",
+      "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+    },
+    {
+      "name": "Kings Island official 2026 park and Soak City maps",
+      "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+    },
+    {
+      "name": "Kings Island Central year-by-year ride, park, and water park timeline",
+      "url": "https://kicentral.com/parkhistory/timeline/"
+    },
+    {
+      "name": "Six Flags — A Look Back at 50 Years of Fun and Memories at Kings Island",
+      "url": "https://www.sixflags.com/blog/2022/april/a-look-back-at-50-years-of-fun-and-memories-at-kings-island"
+    },
+    {
+      "name": "FOX19 — October 16, 2026 official statement of Kings Island president on continued closures",
+      "url": "https://www.fox19.com/2026/10/16/kings-island-keeps-2-rides-closed-until-further-notice-after-deadly-georgia-incident/"
+    },
+    {
+      "name": "Kings Island — scheduled ride closures and operating information",
+      "url": "https://www.sixflags.com/kingsisland/scheduled-ride-closures"
+    },
+    {
+      "name": "Queue-Times — current park ride inventory and operating observations",
+      "url": "https://queue-times.com/en-US/parks/60/queue_times"
+    },
+    {
+      "name": "Roller Coaster DataBase — Orion technical record",
+      "url": "https://rcdb.com/18324.htm"
+    },
+    {
+      "name": "OpenStreetMap contributors — Orion",
+      "url": "https://www.openstreetmap.org/way/908278746",
+      "description": "Mapped geometry or point and place labels, ODbL."
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 1621.84,
+    "metrics": {
+      "heightM": 87.48,
+      "maxSpeedKmh": 146.45,
+      "inversionsCount": 0,
+      "dropM": 91.44
+    }
+  },
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-hyper-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "enclosingParkRegionId": "kings-island-area-72",
+  "location": {
+    "lat": 39.3429868,
+    "lng": -84.2627286
+  },
+  "history": [
+    {
+      "date": "2020-07-02",
+      "title": "Opens to the public",
+      "sources": [
+        {
+          "name": "Kings Island attraction page",
+          "url": "https://www.sixflags.com/kingsisland/attractions/orion"
+        },
+        {
+          "name": "Kings Island official 2026 accessibility guide",
+          "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+        },
+        {
+          "name": "Kings Island official 2026 park and Soak City maps",
+          "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "title": "Precautionary suspension of ride operations",
+      "sources": [
+        {
+          "name": "FOX19 — October 16, 2026 official statement of Kings Island president on continued closures",
+          "url": "https://www.fox19.com/2026/10/16/kings-island-keeps-2-rides-closed-until-further-notice-after-deadly-georgia-incident/"
+        },
+        {
+          "name": "Kings Island — scheduled ride closures and operating information",
+          "url": "https://www.sixflags.com/kingsisland/scheduled-ride-closures"
+        },
+        {
+          "name": "Queue-Times — current park ride inventory and operating observations",
+          "url": "https://queue-times.com/en-US/parks/60/queue_times"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
