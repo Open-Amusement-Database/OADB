@@ -1,0 +1,96 @@
+{
+  "id": "venus-gp-space-world",
+  "slug": "venus-gp",
+  "draft": false,
+  "parkId": "q2585012",
+  "name": "Venus GP",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Looping roller coaster designed by Anton Schwarzkopf. It ran at Space World until that park closed, and reopened under the same name at Himeji Central Park.",
+  "manufacturerIds": ["maurer-rides"],
+  "companiesInvolved": [
+    {
+      "orgId": "schwarzkopf-gmbh",
+      "role": "designer"
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "capacity": {
+    "ridersPerCycle": 24
+  },
+  "trajectory": {
+    "lengthM": 1040,
+    "metrics": {
+      "maxSpeedKmh": 86,
+      "maxGForce": 5.2
+    }
+  },
+  "tags": ["ヴィーナスGP"],
+  "sources": [
+    {
+      "name": "Himeji Central Park — Venus GP (official)",
+      "url": "https://www.central-park.co.jp/amusement/attraction/",
+      "description": "Operating. 「息をつかせぬ巨大ループ！コースターの神様が設計した絶叫ジェットコースター!最高5.2G」. Height 120 cm and up; guests 65 and older cannot ride. Checked 2026-11-28."
+    },
+    {
+      "name": "Space World — Venus GP (archived 2017-09-04)",
+      "url": "https://web.archive.org/web/20170904200328/http://www.spaceworld.co.jp/attraction/venus_gp/",
+      "description": "「アントン・シュワルツコフ氏が設計した」. Loop diameter 23 m. Capacity 24. Checked 2026-11-28."
+    },
+    {
+      "name": "Maurer Rides — projects",
+      "url": "https://www.maurer-rides.de/en/projects",
+      "description": "Lists 「Venus GP / Space World, JP」: 86 km/h, 1,040 m, 40 m. The Himeji Keizai article instead says the highest point is about 36 m, so height is not recorded. Checked 2026-11-28."
+    },
+    {
+      "name": "Himeji Keizai — Venus GP relocated from Space World (2022-07-19)",
+      "url": "https://himeji.keizai.biz/headline/2184/",
+      "description": "「新しいジェットコースター「ヴィーナスGP」が7月16日、営業を始めた。」 The same coaster ran at Space World until the 2017 closure and was 移設 to Himeji Central Park. 「設計はドイツのアントン・シュワルツコフが手がけた。」"
+    }
+  ],
+  "history": [
+    {
+      "date": "2017-12-31",
+      "title": "Space World closed",
+      "description": "Venus GP was on Space World's final attraction list.",
+      "sources": [
+        {
+          "name": "Space World — attraction directory (archived 2017-12-24)",
+          "url": "https://web.archive.org/web/20171224044919/http://www.spaceworld.co.jp/attraction/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2022-07-16",
+      "title": "Reopened at Himeji Central Park",
+      "sources": [
+        {
+          "name": "Himeji Keizai (2022-07-19)",
+          "url": "https://himeji.keizai.biz/headline/2184/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q168754",
+          "newValue": "q2585012"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
