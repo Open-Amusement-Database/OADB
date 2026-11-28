@@ -5,15 +5,42 @@
   "name": "Space World",
   "status": "defunct",
   "address": {
-    "locality": "Higashida",
-    "countryCode": "JP"
+    "streetAddress": "4-1-1 Higashida, Yahatahigashi-ku",
+    "postalCode": "805-0071",
+    "locality": "Kitakyushu",
+    "region": "Fukuoka Prefecture",
+    "countryCode": "JP",
+    "full": "北九州市八幡東区東田四丁目1番1号"
   },
-  "administrativeRegionLevel1": {
-    "name": "Fukuoka Prefecture",
-    "wikidataId": "Q123258"
+  "geo": {
+    "lat": 33.87352,
+    "lng": 130.81215
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "draft": false,
+  "operation": [
+    {
+      "organizationId": "park-management-kamori",
+      "effectiveTo": "2018-01",
+      "sources": [
+        {
+          "name": "Space World — company profile (archived 2017-12-14)",
+          "url": "https://web.archive.org/web/20171214010636/http://www.spaceworld.co.jp/company/"
+        }
+      ]
+    }
+  ],
   "sources": [
+    {
+      "name": "Space World — 会社概要 (archived 2017-12-14)",
+      "url": "https://web.archive.org/web/20171214010636/http://www.spaceworld.co.jp/company/",
+      "description": "「営業開始 1990年(平成2年)4月22日」. Address 北九州市八幡東区東田四丁目1番1号. Operated by パークマネジメント株式会社. Checked 2026-11-28."
+    },
+    {
+      "name": "Space World — attraction directory (archived 2017-12-24)",
+      "url": "https://web.archive.org/web/20171224044919/http://www.spaceworld.co.jp/attraction/",
+      "description": "Final public roster, 33 entries. Venus GP later reopened at Himeji Central Park. Checked 2026-11-28."
+    },
     {
       "name": "Japan Guide — Space World",
       "url": "https://www.japan-guide.com/e/e4877.html",
@@ -28,19 +55,71 @@
       "name": "NetIB-News — site redevelopment, 19 February 2018",
       "url": "https://www.data-max.co.jp/article/21122",
       "description": "Confirms the park closed the preceding December and that demolition was underway for redevelopment."
+    },
+    {
+      "name": "Wikidata — Q168754",
+      "url": "https://www.wikidata.org/wiki/Q168754",
+      "description": "Coordinates from Wikidata P625 (CC0) for the former site. Checked 2026-11-28."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/598240333",
+      "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     }
   ],
   "history": [
     {
-      "date": "2017-12-31",
-      "description": "Final operating day before permanent closure. The New Year countdown programme extended overnight, with closing scheduled for 02:00 on 1 January 2018.",
-      "title": "Closed",
+      "date": "1990-04-22",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Space World — company profile (archived 2017-12-14)",
+          "url": "https://web.archive.org/web/20171214010636/http://www.spaceworld.co.jp/company/",
+          "description": "「営業開始 1990年(平成2年)4月22日」."
+        }
+      ],
       "changes": [
         {
           "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2017-12-31",
+      "title": "Closed",
+      "description": "Final operating day. The New Year countdown ran until 02:00 on 1 January 2018.",
+      "sources": [
+        {
+          "name": "TRAICY (2017-12-30)",
+          "url": "https://www.traicy.com/posts/2017123068250/"
+        },
+        {
+          "name": "Japan Guide",
+          "url": "https://www.japan-guide.com/e/e4877.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
           "newValue": "defunct"
         }
       ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Fukuoka Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Kitakyushu"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Yahata-Higashi Ward"
     }
   ]
 }
