@@ -1,4 +1,5 @@
 ---
+import { pageCacheKey } from "../../../lib/prerender-cache";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AttractionTypeSelect from "../../../components/AttractionTypeSelect.astro";
 import { getOperationLabel } from "../../../lib/entity-display";
@@ -12,7 +13,21 @@ import {
 import { getParkAttractionPaths, getPublishedCollection, imagePathToPublicUrl } from "../../../lib/data";
 
 export async function getStaticPaths() {
-  return getParkAttractionPaths();
+  const [paths, images, regions] = await Promise.all([
+    getParkAttractionPaths(), getPublishedCollection("images"), getPublishedCollection("parkRegions"),
+  ]);
+  const imageById = new Map(images.map(({ data }) => [data.id, [data.path, data.licenseId]]));
+  return paths.map(({ params, props }) => ({
+    params,
+    props,
+    cacheKey: pageCacheKey(
+      props.park.data.name,
+      props.parkAttractions.map(({ data }) => [
+        data, imageById.get(data.primaryImageId ?? data.imageIds?.[0] ?? ""),
+      ]),
+      regions.filter(({ data }) => data.parkId === props.park.data.id).map(({ data }) => data),
+    ),
+  }));
 }
 
 const { park, parkAttractions } = Astro.props;

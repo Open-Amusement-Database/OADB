@@ -1,3 +1,4 @@
+import { z } from "astro/zod";
 import type { FieldDescriptor } from "declarative-forms";
 import { historyFieldPaths, historyFieldSchemas, unwrapHistorySchema } from "../../content/history";
 import { collections, entryTitle, type CollectionDefinition } from "../core/collections";
@@ -42,7 +43,7 @@ export function historyChangesField(
       context.element.replaceChildren();
       const schema = subject && historyFieldSchemas(subject, path)[0];
       const field = schema && unwrapHistorySchema(schema);
-      const type = field?._def.typeName;
+      const type = field?._zod.def.type;
       const value = context.data[side];
       const mode = document.createElement("select");
       mode.setAttribute(
@@ -52,7 +53,7 @@ export function historyChangesField(
       for (const [v, text] of [
         ["unknown", "Unknown"],
         ["value", "Known value"],
-        ...(schema?.safeParse(undefined).success ? [["absent", "Field absent"]] : []),
+        ...(schema && z.safeParse(schema, undefined).success ? [["absent", "Field absent"]] : []),
       ]) {
         const option = document.createElement("option");
         option.value = v;
@@ -60,12 +61,12 @@ export function historyChangesField(
         mode.append(option);
       }
       mode.value = value === undefined ? "unknown" : value === null ? "absent" : "value";
-      const complex = ["ZodArray", "ZodObject", "ZodRecord", "ZodUnion"].includes(type ?? "");
+      const complex = ["array", "object", "record", "union"].includes(type ?? "");
       const input = document.createElement(complex ? "textarea" : "input");
       input.setAttribute("aria-label", side === "oldValue" ? "Previous value" : "New value");
       if (input instanceof HTMLInputElement) {
-        input.type = type === "ZodNumber" ? "number" : "text";
-        if (type === "ZodNumber") input.step = "any";
+        input.type = type === "number" ? "number" : "text";
+        if (type === "number") input.step = "any";
       }
       input.value =
         value === undefined || value === null
@@ -92,9 +93,9 @@ export function historyChangesField(
               value: String(e.data.id),
               label: entryTitle(collections[e.collection], e.data),
             }))
-        : type === "ZodEnum"
-          ? field!._def.values.map((v: string) => ({ value: v, label: v }))
-          : type === "ZodBoolean"
+        : field instanceof z.ZodEnum
+          ? field.options.map(String).map((v) => ({ value: v, label: v }))
+          : type === "boolean"
             ? ["true", "false"].map((v) => ({ value: v, label: v }))
             : [];
       if (options.length && input instanceof HTMLInputElement) {
@@ -123,9 +124,9 @@ export function historyChangesField(
         }
         try {
           const next =
-            complex || type === "ZodBoolean"
+            complex || type === "boolean"
               ? JSON.parse(input.value)
-              : type === "ZodNumber"
+              : type === "number"
                 ? input.value.trim()
                   ? Number(input.value)
                   : undefined

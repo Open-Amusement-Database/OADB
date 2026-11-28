@@ -26,7 +26,7 @@ the logo, title, search field, and plain background remain available.
 
 ## Data structure
 
-Content collections live in `src/content/*` and are validated by Zod in `src/content/config.ts`.
+Content collections live in `src/content/*` and are validated by Zod in `src/content/schemas.ts`.
 
 - `organizations`: legal and operating entities
 - `images`: repository-hosted image metadata referenced by place entities
@@ -154,6 +154,12 @@ Key model rules:
 - Install deps: `pnpm install`
 - Start site: `pnpm dev`
 - Run checks: `pnpm check`
+
+`pnpm build` prerenders with three workers. Astro reuses cached attraction pages and park
+ride lists when their records and related display data are unchanged. Venues with show
+schedules render on every build so their date-sensitive listings stay current. Keep
+`node_modules/.astro` between local builds to reuse the cache. Use `pnpm build --force`
+to render every page and refresh the cache.
 
 ## Research with Codex
 

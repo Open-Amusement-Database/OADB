@@ -8,45 +8,39 @@ import { imageAttribution } from "../../lib/image-attribution";
 import { attractionLocationsField, locationFields } from "./attraction-locations";
 import { historyChangesField } from "./history-changes";
 
-type AnySchema = { _def: Record<string, any>; safeParse(value: unknown): any };
+type AnySchema = { def: Record<string, any>; safeParse(value: unknown): any };
 
 function unwrap(schema: AnySchema): { schema: AnySchema; optional: boolean } {
   let optional = false;
-  while (
-    ["ZodOptional", "ZodNullable", "ZodDefault", "ZodEffects"].includes(schema._def.typeName)
-  ) {
-    optional ||= schema._def.typeName !== "ZodEffects";
-    schema = (schema._def.innerType ?? schema._def.schema) as AnySchema;
+  while (["optional", "nullable", "default"].includes(schema.def.type)) {
+    optional = true;
+    schema = schema.def.innerType as AnySchema;
   }
   return { schema, optional };
 }
 
 function shapeOf(schema: AnySchema): Record<string, AnySchema> {
   const current = unwrap(schema).schema;
-  if (["ZodUnion", "ZodDiscriminatedUnion"].includes(current._def.typeName)) {
-    const options = [...current._def.options.values()] as AnySchema[];
-    return Object.assign({}, ...options.map((option) => shapeOf(option)));
+  if (current.def.type === "union") {
+    const options = current.def.options as AnySchema[];
+    return Object.assign({}, ...options.map(shapeOf));
   }
-  return typeof current._def.shape === "function"
-    ? current._def.shape()
-    : (current._def.shape ?? {});
+  return current.def.shape ?? {};
 }
 
 function unionOptions(schema: AnySchema): AnySchema[] {
   const current = unwrap(schema).schema;
-  if (current._def.typeName === "ZodDiscriminatedUnion")
-    return [...current._def.options.values()] as AnySchema[];
-  if (current._def.typeName === "ZodUnion")
-    return (current._def.options as AnySchema[]).flatMap(unionOptions);
-  return current._def.typeName === "ZodObject" ? [current] : [];
+  if (current.def.type === "union")
+    return (current.def.options as AnySchema[]).flatMap(unionOptions);
+  return current.def.type === "object" ? [current] : [];
 }
 
 function literalObjectUnion(schema: AnySchema) {
   const current = unwrap(schema).schema;
-  if (current._def.typeName !== "ZodUnion") return undefined;
-  const options = current._def.options as AnySchema[];
-  const literals = options.filter((option) => typeName(option) === "ZodLiteral");
-  const object = options.find((option) => typeName(option) === "ZodObject");
+  if (current.def.type !== "union") return undefined;
+  const options = current.def.options as AnySchema[];
+  const literals = options.filter((option) => typeName(option) === "literal");
+  const object = options.find((option) => typeName(option) === "object");
   if (!literals.length || !object) return undefined;
   return { literals: literals.flatMap(enumValues), object: unwrap(object).schema };
 }
@@ -69,9 +63,9 @@ function unionFields(
     relationPrefix,
   );
   const discriminator =
-    unwrap(schema).schema._def.discriminator ??
+    unwrap(schema).schema.def.discriminator ??
     ["kind", "type"].find((key) =>
-      shapes.every((shape) => shape[key] && typeName(shape[key]) === "ZodLiteral"),
+      shapes.every((shape) => shape[key] && typeName(shape[key]) === "literal"),
     );
   if (!discriminator) return fields;
   const values = options.map((option) => enumValues(shapeOf(option)[discriminator])).flat();
@@ -97,7 +91,7 @@ function unionFields(
 }
 
 function typeName(schema: AnySchema) {
-  return unwrap(schema).schema._def.typeName as string;
+  return unwrap(schema).schema.def.type as string;
 }
 function label(name: string) {
   if (name === "enclosingParkRegionId") return "Enclosing area";
@@ -171,8 +165,8 @@ function relationFor(definition: CollectionDefinition, path: string) {
 }
 function enumValues(schema: AnySchema): string[] {
   const current = unwrap(schema).schema;
-  if (current._def.typeName === "ZodLiteral") return [String(current._def.value)];
-  return current._def.values ?? current._def.options ?? [];
+  if (current.def.type === "literal") return current.def.values.map(String);
+  return Object.values(current.def.entries ?? {}) as string[];
 }
 function relationOptions(state: StudioState, relation: RelationshipDefinition, data?: FormValues) {
   const persisted = state.entries
@@ -589,14 +583,14 @@ function setPath(target: Record<string, unknown>, path: string, value: unknown) 
 
 function normalizeValue(schema: AnySchema, value: unknown): unknown {
   const { schema: current, optional } = unwrap(schema);
-  if (current._def.typeName === "ZodLazy") return value;
+  if (current.def.type === "lazy") return value;
   if (value === "" || value === undefined || value === null) return undefined;
-  if (current._def.typeName === "ZodNumber")
+  if (current.def.type === "number")
     return typeof value === "number" ? value : Number(value);
-  if (current._def.typeName === "ZodBoolean") return Boolean(value);
-  if (current._def.typeName === "ZodLiteral" && current._def.value === true)
+  if (current.def.type === "boolean") return Boolean(value);
+  if (current.def.type === "literal" && current.def.values[0] === true)
     return value ? true : undefined;
-  if (current._def.typeName === "ZodArray") {
+  if (current.def.type === "array") {
     const values = Array.isArray(value)
       ? value
       : String(value)
@@ -605,11 +599,11 @@ function normalizeValue(schema: AnySchema, value: unknown): unknown {
           .filter(Boolean);
     // Empty controls mean "not supplied" for optional lists that require items
     // when present (such as attraction courses and trajectory guidance).
-    if (optional && values.length === 0 && current._def.minLength?.value > 0) return undefined;
-    return values.map((item) => normalizeValue(current._def.type, item));
+    if (optional && values.length === 0 && !current.safeParse([]).success) return undefined;
+    return values.map((item) => normalizeValue(current.def.element, item));
   }
   if (
-    ["ZodObject", "ZodUnion", "ZodDiscriminatedUnion"].includes(current._def.typeName) &&
+    ["object", "union"].includes(current.def.type) &&
     value &&
     typeof value === "object"
   )
@@ -655,7 +649,7 @@ export function normalizeRecord(schema: AnySchema, values: FormValues): Record<s
   for (const [key, childSchema] of Object.entries(shape)) {
     if (handledUnionRoots.has(key)) continue;
     if (
-      typeName(childSchema) !== "ZodLazy" &&
+      typeName(childSchema) !== "lazy" &&
       output[key] &&
       typeof output[key] === "object" &&
       !Array.isArray(output[key])
@@ -679,7 +673,7 @@ function fieldsForShape(
     const { schema } = unwrap(originalSchema);
     const relation =
       relationFor(definition, semanticPath) ??
-      (typeName(schema) === "ZodArray" ? relationFor(definition, `${semanticPath}.*`) : undefined);
+      (typeName(schema) === "array" ? relationFor(definition, `${semanticPath}.*`) : undefined);
     const tooltip =
       definition.name === "shows" && semanticPath === "status"
         ? "Production lifecycle: active means part of the repertoire, including between seasonal runs. It does not mean performing today."
@@ -719,7 +713,7 @@ function fieldsForShape(
           ...common,
           displayName,
           kind: "select",
-          multiple: typeName(schema) === "ZodArray",
+          multiple: typeName(schema) === "array",
           options:
             isImageRelation || isRegionRelation || isShowVenue
               ? ({ data, parentData }) =>
@@ -735,26 +729,26 @@ function fieldsForShape(
         fields.push(relatedCreationField(state, relation, path));
       return fields;
     }
-    switch (schema._def.typeName) {
-      case "ZodBoolean":
+    switch (schema.def.type) {
+      case "boolean":
         return [{ ...common, kind: "checkbox", label: label(path) }];
-      case "ZodNumber":
+      case "number":
         return [{ ...common, type: "number" }];
-      case "ZodEnum":
+      case "enum":
         return [{ ...common, kind: "select", options: enumValues(schema) }];
-      case "ZodLiteral":
-        if (schema._def.value === true)
+      case "literal":
+        if (schema.def.values[0] === true)
           return [{ ...common, kind: "checkbox", label: label(path) }];
         return [
           {
             ...common,
             kind: "computed",
-            compute: () => schema._def.value,
+            compute: () => schema.def.values[0],
           },
         ];
-      case "ZodObject":
+      case "object":
         return fieldsForShape(definition, state, shapeOf(schema), initial, path, semanticPath);
-      case "ZodUnion": {
+      case "union": {
         const mixedUnion = literalObjectUnion(schema);
         if (!mixedUnion) return [{ ...common, kind: "text" }];
         const variantPath = `${path}.__variant`;
@@ -785,17 +779,17 @@ function fieldsForShape(
           ...objectFields,
         ];
       }
-      case "ZodArray": {
-        const item = unwrap(schema._def.type).schema;
-        if (item._def.typeName === "ZodEnum")
+      case "array": {
+        const item = unwrap(schema.def.element).schema;
+        if (item.def.type === "enum")
           return [{ ...common, kind: "select", multiple: true, options: enumValues(item) }];
-        if (["ZodObject", "ZodUnion", "ZodDiscriminatedUnion"].includes(item._def.typeName))
+        if (["object", "union"].includes(item.def.type))
           return [
             {
               ...common,
               kind: "array",
               of:
-                item._def.typeName === "ZodObject"
+                item.def.type === "object"
                   ? fieldsForShape(definition, state, shapeOf(item), {}, "", `${semanticPath}.*`)
                   : unionFields(definition, state, item, {}, `${semanticPath}.*`),
               newButtonLabel: `Add ${label(name).toLowerCase()}`,
@@ -846,24 +840,10 @@ export function schemaFields(
 ): FieldDescriptor[] {
   const initial = flatten(initialRecord);
   const root = unwrap(definition.schema as AnySchema).schema;
-  const shape = shapeOf(root);
   const fields =
-    root._def.typeName === "ZodDiscriminatedUnion"
+    root.def.type === "union" && root.def.discriminator
       ? unionFields(definition, state, root, initial, "")
-      : fieldsForShape(definition, state, shape, initial);
-  if (root._def.typeName === "ZodDiscriminatedUnion") {
-    const discriminator = root._def.discriminator as string;
-    const options = [...root._def.options.keys()] as string[];
-    const index = fields.findIndex((field) => field.name === discriminator);
-    if (index >= 0)
-      fields[index] = {
-        name: discriminator,
-        displayName: label(discriminator),
-        kind: "select",
-        options,
-        defaultValue: initial[discriminator] ?? options[0],
-      };
-  }
+      : fieldsForShape(definition, state, shapeOf(root), initial);
   if (definition.name === "images") {
     const pathIndex = fields.findIndex((field) => field.name === "path");
     fields.splice(

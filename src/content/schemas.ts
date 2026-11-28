@@ -20,7 +20,7 @@ const getDateRange = (date: string) => {
 const isPossibleDateOrder = (from?: string, to?: string) =>
   !from || !to || getDateRange(from).start <= getDateRange(to).end;
 
-const zUrl = z.string().url();
+const zUrl = z.url();
 const zLatitude = z.number().min(-90).max(90);
 const zLongitude = z.number().min(-180).max(180);
 
@@ -53,7 +53,7 @@ const zAddress = z
     "Address should have at least full, locality, or streetAddress",
   );
 
-const zOptionalNonEmpty = <T extends z.ZodTypeAny>(schema: T) => schema.optional();
+const zOptionalNonEmpty = <T extends z.ZodType>(schema: T) => schema.optional();
 
 const zSocialAccounts = z
   .object({
@@ -161,7 +161,7 @@ const zHistoryChange = z
   .superRefine((change, context) => {
     if (change.oldValue === undefined && change.newValue === undefined)
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Provide at least one known value",
       });
     if (
@@ -170,7 +170,7 @@ const zHistoryChange = z
       JSON.stringify(change.oldValue) === JSON.stringify(change.newValue)
     )
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "A history change must change the value",
       });
   });
@@ -189,19 +189,19 @@ const zHistoryEvent = z
   .superRefine((event, context) => {
     if ((event.date !== undefined) === (event.dateCandidates !== undefined))
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["date"],
         message: "Provide either a date or sourced candidate dates, but not both",
       });
     if (!event.title && !event.description && !event.changes?.length)
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Describe the event or record its changes",
       });
     const paths = event.changes?.map((change) => change.path) ?? [];
     if (new Set(paths).size !== paths.length)
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["changes"],
         message: "Each field can change only once in an event",
       });
