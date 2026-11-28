@@ -4,23 +4,104 @@
   "wikidataId": "Q11262875",
   "name": "Yokohama Cosmo World",
   "status": "operating",
+  "draft": false,
+  "tags": ["よこはまコスモワールド"],
+  "website": "https://cosmoworld.jp/",
   "address": {
-    "locality": "Shinkō",
-    "countryCode": "JP"
+    "streetAddress": "2-8-1 Shinko",
+    "postalCode": "231-0001",
+    "locality": "Yokohama",
+    "region": "Kanagawa Prefecture",
+    "countryCode": "JP",
+    "full": "〒231-0001 神奈川県横浜市中区新港2丁目8番1号"
   },
-  "administrativeRegionLevel1": {
-    "name": "Kanagawa Prefecture",
-    "wikidataId": "Q127513"
+  "geo": {
+    "lat": 35.455166,
+    "lng": 139.637024
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
   "socials": {
     "x": "https://x.com/_cosmoworld_"
   },
+  "operation": [
+    {
+      "organizationId": "senyo-kogyo",
+      "sources": [
+        {
+          "name": "Yokohama Cosmo World — about",
+          "url": "https://cosmoworld.jp/about/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Yokohama Cosmo World — official social accounts",
-      "url": "https://cosmoworld.jp/",
-      "description": "Official website links the x accounts recorded in socials. Checked 2026-11-18."
+      "name": "Yokohama Cosmo World — about",
+      "url": "https://cosmoworld.jp/about/",
+      "description": "Opened 11 August 1990. Renewal opening 18 March 1999. Free admission. An urban amusement park in three zones. The about page counts 32 attractions, including game corners, plus two food outlets and one shop. Company 泉陽興業株式会社. Checked 2026-11-28."
+    },
+    {
+      "name": "Yokohama Cosmo World — access",
+      "url": "https://cosmoworld.jp/access/",
+      "description": "〒231-0001 神奈川県横浜市中区新港2丁目8番1号. No dedicated parking. Checked 2026-11-28."
+    },
+    {
+      "name": "Yokohama Cosmo World — attraction list",
+      "url": "https://cosmoworld.jp/attraction-list/",
+      "description": "Named rides and the game corners. Game streets, downtown carnival games and kiddie-ride banks were not recorded as separate attractions. Checked 2026-11-28."
+    },
+    {
+      "name": "Geospatial Information Authority of Japan — address search",
+      "url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%96%B0%E6%B8%AF2%E4%B8%81%E7%9B%AE8",
+      "description": "Point for 新港二丁目8番. A reverse geocode hits bench node 14132510991 in 新港二丁目. The postal matches 231-0001. Hierarchy follows Naka Ward. Checked 2026-11-28."
+    },
+    {
+      "name": "Wikimedia Commons search — よこはまコスモワールド",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%82%88%E3%81%93%E3%81%AF%E3%81%BE%E3%82%B3%E3%82%B9%E3%83%A2%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89",
+      "description": "Search returned 69 files, including File:Yokohama Cosmo World (130918).jpg. None attached in this pass. Checked 2026-11-28."
+    }
+  ],
+  "history": [
+    {
+      "date": "1990-08-11",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Yokohama Cosmo World — about",
+          "url": "https://cosmoworld.jp/about/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1999-03-18",
+      "title": "Renewed",
+      "description": "The about page calls this a renewal opening. It does not describe a closure between 1990 and 1999.",
+      "sources": [
+        {
+          "name": "Yokohama Cosmo World — about",
+          "url": "https://cosmoworld.jp/about/"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Kanagawa Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Yokohama"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Naka"
     }
   ]
 }
