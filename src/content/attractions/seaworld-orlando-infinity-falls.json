@@ -1,0 +1,95 @@
+{
+  "id": "seaworld-orlando-infinity-falls",
+  "slug": "seaworld-orlando-infinity-falls",
+  "draft": false,
+  "name": "Infinity Falls",
+  "parkId": "q2449490",
+  "attractionType": "ride",
+  "status": "sbno",
+  "description": "Intamin river rapids attraction with circular rafts, a vertical lift and a 40-foot drop. The operator lists annual maintenance in November 2026.",
+  "enclosingParkRegionId": "seaworld-orlando-infinity-falls",
+  "rideModel": {
+    "rideModelId": "intamin-rapids-ride"
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "environment": "outdoor",
+  "location": {
+    "lat": 28.4078653,
+    "lng": -81.4601379
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "waterCurrent",
+      "gravity"
+    ],
+    "metrics": {
+      "dropM": 12.19
+    }
+  },
+  "sources": [
+    {
+      "name": "SeaWorld Orlando — Infinity Falls",
+      "url": "https://seaworld.com/orlando/rides/infinity-falls/",
+      "description": "Annual public roster of the river rapids attraction."
+    },
+    {
+      "name": "Intamin — Opening of Infinity Falls",
+      "url": "https://www.intamin.com/2018/10/19/infinity-falls-seaworld-orlando-usa/",
+      "description": "Manufacturer confirms the October 4, 2018 public opening, vertical lift and 40-foot drop."
+    },
+    {
+      "name": "SeaWorld Orlando — ride availability",
+      "url": "https://seaworld.com/orlando/park-info/ride-attraction-schedule/",
+      "description": "Distinguishes temporary closures and scheduled maintenance from permanent retirement. Checked November 28, 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Infinity Falls",
+      "url": "https://www.openstreetmap.org/node/13290119873",
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2018-10-04",
+      "title": "Infinity Falls opens",
+      "description": "Public operation begins.",
+      "sources": [
+        {
+          "name": "Intamin — Opening of Infinity Falls",
+          "url": "https://www.intamin.com/2018/10/19/infinity-falls-seaworld-orlando-usa/",
+          "description": "Manufacturer confirms the October 4, 2018 public opening, vertical lift and 40-foot drop."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-11",
+      "title": "Annual maintenance",
+      "description": "The operator lists the ride as temporarily offline for annual maintenance.",
+      "sources": [
+        {
+          "name": "SeaWorld Orlando — ride availability",
+          "url": "https://seaworld.com/orlando/park-info/ride-attraction-schedule/",
+          "description": "Distinguishes temporary closures and scheduled maintenance from permanent retirement. Checked November 28, 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}

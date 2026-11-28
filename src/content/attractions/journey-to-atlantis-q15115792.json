@@ -1,21 +1,92 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q15115792",
   "slug": "journey-to-atlantis",
   "wikidataId": "Q15115792",
   "parkId": "q2449490",
   "name": "Journey to Atlantis",
   "status": "operating",
-  "description": "roller coaster at SeaWorld Orlando",
+  "description": "A Mack Rides Water Coaster with indoor show scenes, a 60-foot first splash drop and a separate section of roller-coaster track.",
   "location": {
     "lat": 28.4130651,
     "lng": -81.4592223
   },
   "sources": [
     {
-      "name": "OpenStreetMap contributors",
+      "name": "OpenStreetMap contributors — Journey to Atlantis",
       "url": "https://www.openstreetmap.org/node/12588955107",
-      "description": "OpenStreetMap node coordinates for Journey to Atlantis. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "SeaWorld Orlando — Journey to Atlantis",
+      "url": "https://seaworld.com/orlando/rides/journey-to-atlantis/",
+      "description": "Operating Orlando mix of splash ride, coaster track, indoor scenes and a 60-foot water drop."
+    },
+    {
+      "name": "Roller Coaster DataBase — Orlando Journey to Atlantis",
+      "url": "https://rcdb.com/1904.htm",
+      "description": "Attributes the 1998 Orlando Water Coaster to Mack Rides and distinguishes the 60-foot first drop from secondary elements."
+    },
+    {
+      "name": "Orlando Informer — Journey to Atlantis installation profile",
+      "url": "https://orlandoinformer.com/seaworld/journey-to-atlantis-at-seaworld-orlando/",
+      "description": "Opening date and local Orlando installation details, including the placement near Kraken."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "history": [
+    {
+      "date": "1998-04-17",
+      "title": "Journey to Atlantis opens",
+      "description": "Public operation begins.",
+      "sources": [
+        {
+          "name": "Orlando Informer — Journey to Atlantis installation profile",
+          "url": "https://orlandoinformer.com/seaworld/journey-to-atlantis-at-seaworld-orlando/",
+          "description": "Opening date and local Orlando installation details, including the placement near Kraken."
+        },
+        {
+          "name": "Roller Coaster DataBase — Orlando Journey to Atlantis",
+          "url": "https://rcdb.com/1904.htm",
+          "description": "Attributes the 1998 Orlando Water Coaster to Mack Rides and distinguishes the 60-foot first drop from secondary elements."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "mack-water-coaster"
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "environment": "mixed",
+  "heightRestrictionCm": {
+    "min": 107
+  },
+  "trajectory": {
+    "guidance": [
+      "trough",
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity",
+      "waterCurrent"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "dropM": 18.29,
+      "inversionsCount": 0
+    }
+  },
+  "imageIds": [
+    "236cac10-3922-4622-9ff6-e5133cf91ace"
+  ],
+  "primaryImageId": "236cac10-3922-4622-9ff6-e5133cf91ace"
 }

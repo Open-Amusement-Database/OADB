@@ -1,21 +1,159 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q683601",
   "slug": "kraken-unleashed",
   "wikidataId": "Q683601",
   "parkId": "q2449490",
-  "name": "Kraken Unleashed",
+  "name": "Kraken",
   "status": "operating",
-  "description": "roller coaster at SeaWorld Orlando",
+  "description": "Floorless roller coaster with seven inversions. Kraken Unleashed was a virtual-reality overlay on this installation.",
   "location": {
     "lat": 28.411695,
     "lng": -81.4587512
   },
   "sources": [
     {
-      "name": "OpenStreetMap contributors",
+      "name": "OpenStreetMap contributors — Kraken",
       "url": "https://www.openstreetmap.org/node/12588955032",
-      "description": "OpenStreetMap node coordinates for Kraken. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "SeaWorld Orlando — Kraken",
+      "url": "https://seaworld.com/orlando/rides/kraken/",
+      "description": "Official current name, operating floorless coaster, 65 mph and seven inversions."
+    },
+    {
+      "name": "Roller Coaster DataBase — Kraken",
+      "url": "https://rcdb.com/581.htm",
+      "description": "Installation-specific reference for opening, B&M Floorless and technical statistics."
+    },
+    {
+      "name": "SeaWorld Orlando — June 2017 Kraken Unleashed opening",
+      "url": "https://www.prnewswire.com/news-releases/seaworld-orlando-is-ready-to-unleash-your-summer-300474364.html",
+      "description": "Operator dates launch of the optional virtual reality program on the original coaster."
+    },
+    {
+      "name": "WKMG — Kraken virtual reality removal",
+      "url": "https://www.clickorlando.com/theme-parks/2018/09/21/seaworld-orlando-ditches-vr-goggles-on-kraken-unleashed-roller-coaster/",
+      "description": "Reports retirement of the virtual reality overlay in 2018 on the existing coaster."
+    },
+    {
+      "name": "WKMG — 2022 park improvements",
+      "url": "https://www.clickorlando.com/theme-parks/2022/01/14/seaworld-orlando-enhances-select-attractions-experiences/",
+      "description": "Documents the surviving coaster’s repainting and removal of Kraken Unleashed signage."
+    },
+    {
+      "name": "SeaWorld Orlando — Kraken",
+      "url": "https://seaworld.com/orlando/roller-coasters/kraken/",
+      "description": "Official current name, operating floorless coaster, 65 mph and seven inversions."
+    },
+    {
+      "name": "SeaWorld Orlando — November 2025 accessibility guide",
+      "url": "https://seaworld.com/orlando/-/media/commercial/seaworld-orlando/files/pdfs/accessibility-guide--202511.pdf",
+      "description": "Official accessibility guide gives 151 feet for the lift; RCDB reports 149 feet for track height. The operator’s lift height is used for this field."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "history": [
+    {
+      "date": "2000-06-01",
+      "title": "Kraken opens",
+      "description": "Public operation begins.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Kraken",
+          "url": "https://rcdb.com/581.htm",
+          "description": "Installation-specific reference for opening, B&M Floorless and technical statistics."
+        },
+        {
+          "name": "SeaWorld Orlando — June 2017 Kraken Unleashed opening",
+          "url": "https://www.prnewswire.com/news-releases/seaworld-orlando-is-ready-to-unleash-your-summer-300474364.html",
+          "description": "Operator dates launch of the optional virtual reality program on the original coaster."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2017-06-16",
+      "title": "Kraken Unleashed begins",
+      "description": "Optional virtual-reality headsets and revised queue launch on the same B&M ride.",
+      "sources": [
+        {
+          "name": "SeaWorld Orlando — June 2017 Kraken Unleashed opening",
+          "url": "https://www.prnewswire.com/news-releases/seaworld-orlando-is-ready-to-unleash-your-summer-300474364.html",
+          "description": "Operator dates launch of the optional virtual reality program on the original coaster."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Kraken Unleashed",
+          "oldValue": "Kraken"
+        }
+      ]
+    },
+    {
+      "date": "2018-09",
+      "title": "Virtual reality discontinued",
+      "description": "Guests ride the original coaster course without headsets.",
+      "sources": [
+        {
+          "name": "WKMG — Kraken virtual reality removal",
+          "url": "https://www.clickorlando.com/theme-parks/2018/09/21/seaworld-orlando-ditches-vr-goggles-on-kraken-unleashed-roller-coaster/",
+          "description": "Reports retirement of the virtual reality overlay in 2018 on the existing coaster."
+        }
+      ]
+    },
+    {
+      "date": "2022-01",
+      "title": "Kraken signage restored",
+      "description": "The repaint also replaces remaining Unleashed branding.",
+      "sources": [
+        {
+          "name": "WKMG — 2022 park improvements",
+          "url": "https://www.clickorlando.com/theme-parks/2022/01/14/seaworld-orlando-enhances-select-attractions-experiences/",
+          "description": "Documents the surviving coaster’s repainting and removal of Kraken Unleashed signage."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Kraken",
+          "oldValue": "Kraken Unleashed"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-floorless-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "environment": "outdoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 46.02,
+      "dropM": 43.89,
+      "maxSpeedKmh": 104.61,
+      "inversionsCount": 7
+    },
+    "lengthM": 1273.15
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  }
 }
