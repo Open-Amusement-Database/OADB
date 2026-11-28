@@ -1,0 +1,101 @@
+{
+  "id": "miracle-strip-zoom-flume",
+  "slug": "zoom-flume",
+  "name": "Zoom Flume",
+  "draft": false,
+  "parkId": "shipwreck-island-waterpark",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Three-lane mat slide dating to 1976. The original Miracle Strip attraction became part of the neighboring Shipwreck Island water park in 1983.",
+  "sources": [
+    {
+      "name": "Shipwreck Island — original site development and 1976/1983 chronology",
+      "url": "https://shipwreckisland.com/about-us/"
+    },
+    {
+      "name": "Shipwreck Island — Zoom Flume still in service",
+      "url": "https://shipwreckisland.com/attraction/zoom-flume/"
+    },
+    {
+      "name": "State Archives of Florida — 1977 Zoom Flume slide while part of the Miracle Strip attraction",
+      "url": "https://floridamemory.com/items/show/93546"
+    },
+    {
+      "name": "State Archives of Florida — 1988 Zoom Flume in operation at Shipwreck Island Waterpark",
+      "url": "https://floridamemory.com/items/show/93701"
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "gravity"
+    ]
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "rideModel": "unknown",
+  "history": [
+    {
+      "date": "1976",
+      "title": "Operating installation begins",
+      "sources": [
+        {
+          "name": "Shipwreck Island — original site development and 1976/1983 chronology",
+          "url": "https://shipwreckisland.com/about-us/"
+        },
+        {
+          "name": "State Archives of Florida — 1977 Zoom Flume slide while part of the Miracle Strip attraction",
+          "url": "https://floridamemory.com/items/show/93546"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q6872445"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Zoom Flume"
+        }
+      ]
+    },
+    {
+      "date": "1983",
+      "title": "The existing slide becomes part of Shipwreck Island",
+      "sources": [
+        {
+          "name": "Shipwreck Island — original site development and 1976/1983 chronology",
+          "url": "https://shipwreckisland.com/about-us/"
+        },
+        {
+          "name": "State Archives of Florida — 1977 Zoom Flume slide while part of the Miracle Strip attraction",
+          "url": "https://floridamemory.com/items/show/93546"
+        },
+        {
+          "name": "State Archives of Florida — 1988 Zoom Flume in operation at Shipwreck Island Waterpark",
+          "url": "https://floridamemory.com/items/show/93701"
+        }
+      ],
+      "description": "Administrative change at its original location. No physical relocation is documented.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "shipwreck-island-waterpark",
+          "oldValue": "q6872445"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
