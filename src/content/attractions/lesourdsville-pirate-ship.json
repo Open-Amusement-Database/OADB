@@ -4,7 +4,7 @@
   "draft": false,
   "name": "Pirate Ship",
   "parkId": "q7623580",
-  "status": "operating",
+  "status": "seasonal",
   "attractionType": "ride",
   "rideModel": {
     "rideModelId": "huss-pirate-ship"
@@ -24,6 +24,30 @@
       "name": "Stricker’s Grove, 2026 ride roster",
       "url": "https://strickersgrove.com/",
       "description": "Current operating roster lists Pirate Ship and Electric Rainbow."
+    },
+    {
+      "name": "Stricker’s Grove — 2026 public sessions, ride list and restrictions",
+      "url": "https://strickersgrove.com/#public-days",
+      "description": "The operator names 16 rides with explicit access restrictions; private rentals operate from May to October."
+    },
+    {
+      "name": "Ohio Department of Agriculture — 2026 Amusement Ride Company List",
+      "url": "https://agri.ohio.gov/divisions/amusement-ride-safety-and-fairs/resources/amusement-ride-company-search",
+      "description": "Use the 2026 rows under STRICKER’S GROVE at 11490 Hamilton–Cleves Pike. Indexed register; the direct state endpoint intermittently returns 404."
+    },
+    {
+      "name": "Cincinnati Enquirer — 100th anniversary and the family’s history",
+      "url": "https://www.yahoo.com/lifestyle/stricker-grove-turns-100-amusement-022027935.html",
+      "description": "Includes a reproduced 1971 advertisement for Mount Healthy and a family interview about the relocation and former Americana rides."
+    },
+    {
+      "name": "Kings Island Central — July 2013 first-person site reports",
+      "url": "https://kicentral.com/forums/topic/27724-strickers-grove-792013-ptr/?comment=528585&do=findComment",
+      "description": "Visitors place the Pirate Ship at Stricker’s by July 2013, with no confirmed operation on those visits."
+    },
+    {
+      "name": "MidwestInfoGuide — July 4, 2016 Stricker’s Grove photo report",
+      "url": "https://www.midwestinfoguide.com/2016/07/strickers-grove.html"
     }
   ],
   "history": [
@@ -45,13 +69,19 @@
       ]
     },
     {
-      "date": "2026",
-      "title": "Listed at Stricker’s Grove",
+      "date": "2013",
+      "title": "Documented at Stricker’s Grove",
+      "description": "The ship was present at the Ross site when visitors reported on it in July. The precise reopening date is unverified.",
       "sources": [
         {
-          "name": "Stricker’s Grove, 2026 ride roster",
-          "url": "https://strickersgrove.com/",
-          "description": "Current operating roster lists Pirate Ship and Electric Rainbow."
+          "name": "Kings Island Central — July 2013 first-person site reports",
+          "url": "https://kicentral.com/forums/topic/27724-strickers-grove-792013-ptr/?comment=528585&do=findComment",
+          "description": "Visitors place the Pirate Ship at Stricker’s by July 2013, with no confirmed operation on those visits."
+        },
+        {
+          "name": "Cincinnati Enquirer — 100th anniversary and the family’s history",
+          "url": "https://www.yahoo.com/lifestyle/stricker-grove-turns-100-amusement-022027935.html",
+          "description": "Includes a reproduced 1971 advertisement for Mount Healthy and a family interview about the relocation and former Americana rides."
         }
       ],
       "changes": [
@@ -61,9 +91,73 @@
           "oldValue": "q4745556"
         }
       ]
+    },
+    {
+      "date": "2013",
+      "title": "Documented at Stricker’s Grove",
+      "description": "The ship was present at the Ross site when visitors reported on it in July. The precise reopening date is unverified.",
+      "sources": [
+        {
+          "name": "Kings Island Central — July 2013 first-person site reports",
+          "url": "https://kicentral.com/forums/topic/27724-strickers-grove-792013-ptr/?comment=528585&do=findComment",
+          "description": "Visitors place the Pirate Ship at Stricker’s by July 2013, with no confirmed operation on those visits."
+        },
+        {
+          "name": "Cincinnati Enquirer — 100th anniversary and the family’s history",
+          "url": "https://www.yahoo.com/lifestyle/stricker-grove-turns-100-amusement-022027935.html",
+          "description": "Includes a reproduced 1971 advertisement for Mount Healthy and a family interview about the relocation and former Americana rides."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7623580",
+          "oldValue": "q4745556"
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Documented at Stricker’s Grove",
+      "description": "The ship was present at the Ross site when visitors reported on it in July. The precise reopening date is unverified.",
+      "sources": [
+        {
+          "name": "Kings Island Central — July 2013 first-person site reports",
+          "url": "https://kicentral.com/forums/topic/27724-strickers-grove-792013-ptr/?comment=528585&do=findComment",
+          "description": "Visitors place the Pirate Ship at Stricker’s by July 2013, with no confirmed operation on those visits."
+        },
+        {
+          "name": "Cincinnati Enquirer — 100th anniversary and the family’s history",
+          "url": "https://www.yahoo.com/lifestyle/stricker-grove-turns-100-amusement-022027935.html",
+          "description": "Includes a reproduced 1971 advertisement for Mount Healthy and a family interview about the relocation and former Americana rides."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7623580",
+          "oldValue": "q4745556"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Photographed at the Ross site",
+      "description": "A dated park trip report identifies the installation.",
+      "sources": [
+        {
+          "name": "MidwestInfoGuide — July 4, 2016 Stricker’s Grove photo report",
+          "url": "https://www.midwestinfoguide.com/2016/07/strickers-grove.html"
+        }
+      ]
     }
   ],
   "manufacturerIds": [
     "huss-maschinenfabrik"
-  ]
+  ],
+  "description": "HUSS swinging ship relocated from LeSourdsville Lake and documented in place in Ross by July 2013.",
+  "heightRestrictionCm": {
+    "min": 122,
+    "minUnaccompanied": 122
+  }
 }
