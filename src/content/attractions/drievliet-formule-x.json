@@ -6,7 +6,7 @@
   "status": "operating",
   "draft": false,
   "attractionType": "ride",
-  "description": "An X-Car launch coaster that accelerates to 70 km/h in two seconds and has a loop and a corkscrew.",
+  "description": "Formule X is a Formula 1-themed X-Car launch coaster built specifically for Drievliet. A magnetic launch accelerates the train from 0 to 70 km/h in two seconds. The track has a loop and a corkscrew, and its rails are filled with sand to reduce noise.",
   "heightRestrictionCm": {
     "min": 130
   },
@@ -14,16 +14,36 @@
   "manufacturerIds": [
     "maurer-rides"
   ],
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 6,
+    "ridersPerHour": 650,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Each train has lap bars and one larger seat at the rear left."
+  },
   "trajectory": {
     "guidance": [
       "track"
     ],
+    "propulsion": [
+      "lsmLaunch"
+    ],
+    "lengthM": 355,
+    "trackMaterial": "steel",
+    "trackGaugeMm": 1000,
     "metrics": {
+      "heightM": 15,
       "maxSpeedKmh": 70,
-      "inversionsCount": 2
+      "inversionsCount": 2,
+      "maxGForce": 4.3
     }
   },
   "sources": [
+    {
+      "name": "Drievliet — Formule X statistics board",
+      "imageId": "6db07b8f-2c72-4142-b993-5d2c61e8a9e7",
+      "description": "The park lists the dimensions, train configuration, hourly capacity, launch speed and time, and 1.30 m minimum rider height. It gives a 50 × 50 m footprint, 400,000 kg of steel and forces of +4.3 g and −0.8 g. It credits Maurer Söhne as manufacturer and Intrasys with the linear synchronous motor system. A 125 kW motor drives a flywheel coupled to a generator that supplies 750 kW for the launch."
+    },
     {
       "name": "drievliet.nl",
       "url": "https://www.drievliet.nl/attraction-detail/formule-x"
@@ -44,7 +64,8 @@
     "lng": 4.3495781
   },
   "imageIds": [
-    "d339af91-ae71-485d-80c3-07f55bd6f474"
+    "d339af91-ae71-485d-80c3-07f55bd6f474",
+    "6db07b8f-2c72-4142-b993-5d2c61e8a9e7"
   ],
   "primaryImageId": "d339af91-ae71-485d-80c3-07f55bd6f474",
   "enclosingParkRegionId": "drievliet-kakelhoeve"
