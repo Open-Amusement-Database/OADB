@@ -4,24 +4,84 @@
   "draft": false,
   "parkId": "q1880820",
   "name": "Hollywood Rip Ride Rockit",
-  "status": "defunct",
+  "status": "removed",
   "attractionType": "ride",
   "sources": [
     {
       "name": "Universal Orlando — Retired Attractions",
       "url": "https://www.universalorlando.com/web/en/us/plan-your-visit/retired-attractions",
       "description": "Official retired-attractions list identifies Hollywood Rip Ride Rockit at Universal Studios Florida and states it closed in 2025. Checked November 16, 2026."
+    },
+    {
+      "name": "Maurer Rides — projects, Hollywood Rip Ride Rockit",
+      "url": "https://maurer-rides.de/en/projects",
+      "description": "Manufacturer lists Orlando’s custom X-Car coaster project."
+    },
+    {
+      "name": "Universal Orlando — Hollywood Rip Ride Rockit announcement archived at RCDB",
+      "url": "https://rcdb.com/document.htm?id=290",
+      "description": "Original operator release describes the lift and planned scope. Later industry source identifies the actual opening."
+    },
+    {
+      "name": "Amusement Today — December 2009 Florida Rockit launch",
+      "url": "https://www.amusementtoday.com/backissues/at_december_2010_web.pdf",
+      "description": "Opening-year coverage and manufacturer interview identify the largest X-Car installation. Archived scan is dated December 2009 despite legacy filename."
+    },
+    {
+      "name": "Universal Orlando Resort — Hollywood Rip Ride Rockit on-ride video notice",
+      "url": "https://www.youtube.com/watch?v=muJHWtAM9Ns",
+      "description": "Updated official release confirms August 18, 2025 permanent closure."
+    },
+    {
+      "name": "Universal Orlando press release — Fast & Furious: Hollywood Drift announced for 2027",
+      "url": "https://media.universalparksusa.com/press-releases/fast-furious-hollywood-drift-a-high-speed-roller-coaster-coming-to-universal-studios-florida-in-2027/",
+      "description": "Florida version is a new 360-degree drifting coaster on former Rockit site and has a planned 170-foot spike. Separately identifies the Hollywood installation."
+    },
+    {
+      "name": "WFTV — October 2026 Florida construction update",
+      "url": "https://www.wftv.com/news/local/orange-county/universal-orlandos-fast-furious-hollywood-drift-nears-construction-milestone/YXKAQZNBFJG7VM6OU24B3FO4NY/",
+      "description": "Reports observed pull-through testing and quotes Universal on the 2027 opening window."
     }
   ],
   "history": [
     {
-      "date": "2025",
-      "description": "Universal Orlando's retired-attractions page records closure in 2025.",
-      "title": "Closed",
+      "date": "2009-08",
+      "title": "Hollywood Rip Ride Rockit opened",
+      "description": "Universal opened its new music coaster with Maurer X-Cars.",
+      "sources": [
+        {
+          "name": "Amusement Today — December 2009 Florida Rockit launch",
+          "url": "https://www.amusementtoday.com/backissues/at_december_2010_web.pdf",
+          "description": "Opening-year coverage and manufacturer interview identify the largest X-Car installation. Archived scan is dated December 2009 despite legacy filename."
+        },
+        {
+          "name": "Maurer Rides — projects, Hollywood Rip Ride Rockit",
+          "url": "https://maurer-rides.de/en/projects",
+          "description": "Manufacturer lists Orlando’s custom X-Car coaster project."
+        }
+      ]
+    },
+    {
+      "date": "2025-08-18",
+      "title": "Hollywood Rip Ride Rockit closed permanently",
+      "description": "Operations ended and the coaster was subsequently dismantled.",
+      "sources": [
+        {
+          "name": "Universal Orlando Resort — Hollywood Rip Ride Rockit on-ride video notice",
+          "url": "https://www.youtube.com/watch?v=muJHWtAM9Ns",
+          "description": "Updated official release confirms August 18, 2025 permanent closure."
+        },
+        {
+          "name": "Universal Orlando — retired attractions",
+          "url": "https://www.universalorlando.com/web/en/us/plan-your-visit/retired-attractions",
+          "description": "Official archive identifies park-specific closed rides, shows, replacements and closure years."
+        }
+      ],
       "changes": [
         {
           "path": "status",
-          "newValue": "defunct"
+          "newValue": "removed",
+          "oldValue": "operating"
         }
       ]
     }
@@ -29,5 +89,14 @@
   "imageIds": [
     "bc6c3bf6-ecd3-5735-8205-47c142c2ba27"
   ],
-  "primaryImageId": "bc6c3bf6-ecd3-5735-8205-47c142c2ba27"
+  "primaryImageId": "bc6c3bf6-ecd3-5735-8205-47c142c2ba27",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "maurer-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "maurer-x-car-coaster"
+  },
+  "enclosingParkRegionId": "universal-studios-florida-production-central",
+  "description": "Custom Maurer X-Car music coaster with a vertical chain lift. Its dismantled footprint is being redeveloped for a separate coaster, Fast & Furious: Hollywood Drift."
 }
