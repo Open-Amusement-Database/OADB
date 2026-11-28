@@ -1244,7 +1244,7 @@ async function run() {
     : Promise.resolve(undefined);
   const [apiKey, contentSchema, repositoryIndex, openStreetMapLocation] = await Promise.all([
     getOpenAIApiKey(),
-    readFile(new URL("../src/content/config.ts", import.meta.url), "utf8"),
+    readFile(new URL("../src/content.config.ts", import.meta.url), "utf8"),
     getEntityIndex(),
     openStreetMapLocationPromise,
   ]);

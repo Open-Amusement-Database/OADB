@@ -6,6 +6,7 @@ import { studioPhotoRecognition } from "./src/studio/server/vite-plugin-photo-re
 
 // https://astro.build/config
 export default defineConfig({
+  experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
     "/ride-models/powered-coaster": "/ride-models/mack-powered-coaster",
     "/parks/skara-sommarland/skara-sune-kaos-pa-campingen":

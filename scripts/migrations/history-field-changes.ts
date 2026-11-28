@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { collections } from "../../src/studio/core/collections";
 import { historyFieldSchemas } from "../../src/content/history";
-import type { z } from "astro/zod";
+import { z } from "astro/zod";
 
 type RecordValue = Record<string, any>;
 const write = process.argv.includes("--write");
@@ -38,7 +38,7 @@ const counts: Record<string, number> = {};
 let eventCount = 0;
 let changedFiles = 0;
 
-function migrateEvent(event: RecordValue, schema: z.ZodTypeAny | undefined, subject: RecordValue) {
+function migrateEvent(event: RecordValue, schema: z.core.$ZodType | undefined, subject: RecordValue) {
   if (!event.kind) return event;
   if (!titles[event.kind]) throw new Error(`Unknown history kind ${event.kind}`);
   eventCount++;
@@ -54,7 +54,7 @@ function migrateEvent(event: RecordValue, schema: z.ZodTypeAny | undefined, subj
     for (const value of [oldValue, newValue])
       if (
         value !== undefined &&
-        !fields.some((field) => field.safeParse(value === null ? undefined : value).success)
+        !fields.some((field) => z.safeParse(field, value === null ? undefined : value).success)
       )
         return false;
     if (
@@ -168,7 +168,7 @@ function migrateEvent(event: RecordValue, schema: z.ZodTypeAny | undefined, subj
     if (!handled.has(key)) throw new Error(`Unhandled legacy history field ${key}`);
   return result;
 }
-function migrate(subject: unknown, schema?: z.ZodTypeAny): void {
+function migrate(subject: unknown, schema?: z.core.$ZodType): void {
   if (Array.isArray(subject)) {
     subject.forEach((item, index) =>
       migrate(item, schema && historyFieldSchemas(schema, String(index))[0]),

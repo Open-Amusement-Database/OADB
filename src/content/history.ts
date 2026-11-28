@@ -11,52 +11,53 @@ export type JsonValue =
 export const historyValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
   z.union([
     z.string(),
-    z.number().finite(),
+    z.number(),
     z.boolean(),
     z.null(),
     z.array(historyValueSchema),
-    z.record(historyValueSchema),
+    z.record(z.string(), historyValueSchema),
   ]),
 );
 
-export function unwrapHistorySchema(schema: z.ZodTypeAny): z.ZodTypeAny {
-  while (["ZodOptional", "ZodNullable", "ZodDefault", "ZodEffects"].includes(schema._def.typeName))
-    schema = schema._def.innerType ?? schema._def.schema;
+export function unwrapHistorySchema(schema: z.core.$ZodType): z.core.$ZodType {
+  while (
+    schema instanceof z.ZodOptional ||
+    schema instanceof z.ZodNullable ||
+    schema instanceof z.ZodDefault
+  ) {
+    schema = schema.unwrap();
+  }
   return schema;
 }
 
-export function historyFieldSchemas(schema: z.ZodTypeAny, path: string): z.ZodTypeAny[] {
+export function historyFieldSchemas(schema: z.core.$ZodType, path: string): z.core.$ZodType[] {
   if (!path) return [schema];
   const current = unwrapHistorySchema(schema);
   const [head, ...tail] = path.split(".");
-  if (["ZodUnion", "ZodDiscriminatedUnion"].includes(current._def.typeName))
-    return [...current._def.options.values()].flatMap((option: z.ZodTypeAny) =>
-      historyFieldSchemas(option, path),
-    );
-  if (current._def.typeName === "ZodObject") {
-    const shape = current._def.shape();
+  if (current instanceof z.ZodUnion)
+    return current.options.flatMap((option) => historyFieldSchemas(option, path));
+  if (current instanceof z.ZodObject) {
+    const shape = current.shape;
     const child = Object.hasOwn(shape, head) ? shape[head] : undefined;
     return child ? historyFieldSchemas(child, tail.join(".")) : [];
   }
-  if (current._def.typeName === "ZodArray" && /^\d+$/.test(head))
-    return historyFieldSchemas(current._def.type, tail.join("."));
-  if (current._def.typeName === "ZodRecord" && current._def.keyType.safeParse(head).success)
-    return historyFieldSchemas(current._def.valueType, tail.join("."));
+  if (current instanceof z.ZodArray && /^\d+$/.test(head))
+    return historyFieldSchemas(current.element, tail.join("."));
+  if (current instanceof z.ZodRecord && z.safeParse(current.keyType, head).success)
+    return historyFieldSchemas(current.valueType, tail.join("."));
   return [];
 }
 
-export function historyFieldPaths(schema: z.ZodTypeAny, prefix = ""): string[] {
+export function historyFieldPaths(schema: z.core.$ZodType, prefix = ""): string[] {
   const current = unwrapHistorySchema(schema);
-  if (["ZodUnion", "ZodDiscriminatedUnion"].includes(current._def.typeName))
+  if (current instanceof z.ZodUnion)
     return [
       ...new Set(
-        [...current._def.options.values()].flatMap((option: z.ZodTypeAny) =>
-          historyFieldPaths(option, prefix),
-        ),
+        current.options.flatMap((option) => historyFieldPaths(option, prefix)),
       ),
     ];
-  if (current._def.typeName !== "ZodObject") return [];
-  return Object.entries(current._def.shape() as Record<string, z.ZodTypeAny>)
+  if (!(current instanceof z.ZodObject)) return [];
+  return Object.entries(current.shape as Record<string, z.core.$ZodType>)
     .filter(([key]) => !["history", "id"].includes(key))
     .flatMap(([key, child]) => {
       const path = prefix ? `${prefix}.${key}` : key;
@@ -65,14 +66,14 @@ export function historyFieldPaths(schema: z.ZodTypeAny, prefix = ""): string[] {
 }
 
 // Validate each history against its subject, including embedded stations and water parks.
-export function withHistoryValidation<T extends z.ZodTypeAny>(schema: T): z.ZodEffects<T> {
+export function withHistoryValidation<T extends z.ZodType>(schema: T): T {
   return schema.superRefine((record, context) => {
-    function visit(value: unknown, subjectSchema: z.ZodTypeAny, prefix: (string | number)[]) {
+    function visit(value: unknown, subjectSchema: z.core.$ZodType, prefix: (string | number)[]) {
       if (!value || typeof value !== "object") return;
       if (Array.isArray(value)) {
         const array = unwrapHistorySchema(subjectSchema);
-        if (array._def.typeName === "ZodArray")
-          value.forEach((item, index) => visit(item, array._def.type, [...prefix, index]));
+        if (array instanceof z.ZodArray)
+          value.forEach((item, index) => visit(item, array.element, [...prefix, index]));
         return;
       }
       const subject = value as Record<string, unknown>;
@@ -83,7 +84,7 @@ export function withHistoryValidation<T extends z.ZodTypeAny>(schema: T): z.ZodE
             const fields = historyFieldSchemas(subjectSchema, change.path);
             if (!fields.length) {
               context.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: "custom",
                 path: [...path, "path"],
                 message: `Unknown history field '${change.path}'`,
               });
@@ -95,11 +96,11 @@ export function withHistoryValidation<T extends z.ZodTypeAny>(schema: T): z.ZodE
               // Explicit null means the field was absent; omission means it is unknown.
               if (
                 !fields.some(
-                  (field) => field.safeParse(candidate === null ? undefined : candidate).success,
+                  (field) => z.safeParse(field, candidate === null ? undefined : candidate).success,
                 )
               )
                 context.addIssue({
-                  code: z.ZodIssueCode.custom,
+                  code: "custom",
                   path: [...path, key],
                   message: `Invalid historical value for '${change.path}'`,
                 });

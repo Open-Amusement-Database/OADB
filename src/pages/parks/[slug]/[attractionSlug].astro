@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { attractionCacheKeys } from "../../../lib/prerender-cache";
 import { imageAttribution } from "../../../lib/image-attribution";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AttractionGallery from "../../../components/AttractionGallery.astro";
@@ -18,19 +19,27 @@ import {
 } from "../../../lib/data";
 
 export async function getStaticPaths() {
-  const [parks, attractions] = await Promise.all([
+  const [parks, attractions, shows, cacheKeyFor] = await Promise.all([
     getCollection("parks"),
     getPublishedCollection("attractions"),
+    getPublishedCollection("shows"),
+    attractionCacheKeys(),
   ]);
   const parkById = new Map(parks.map((park) => [park.data.id, park]));
 
-  return attractions.flatMap((attraction) => {
+  // Show schedules depend on the date at the venue, so render those pages on every build.
+  const venues = new Set(shows.flatMap(({ data }) =>
+    [data.venueId, ...(data.runs ?? []).map((run) => run.venueId)].filter(Boolean),
+  ));
+  const paths = attractions.flatMap((attraction) => {
     const installations = attractionInstallations(attraction.data).flatMap((data) => {
       const park = parkById.get(data.parkId);
       return park ? [{ data, park }] : [];
     });
+    const cacheKey = venues.has(attraction.data.id) ? undefined : cacheKeyFor(attraction.data);
     return installations.filter(({ park }) => !park.data.draft).map(({ data, park }) => ({
       params: { slug: park.data.slug, attractionSlug: data.slug },
+      cacheKey,
       props: {
         attraction: { ...attraction, data },
         park,
@@ -47,6 +56,18 @@ export async function getStaticPaths() {
       },
     }));
   });
+  // Some historical records share a public URL. Preserve Astro's normal rendering order there.
+  const seen = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const { params } of paths) {
+    const url = `${params.slug}/${params.attractionSlug}`;
+    if (seen.has(url)) duplicates.add(url);
+    seen.add(url);
+  }
+  for (const path of paths) {
+    if (duplicates.has(`${path.params.slug}/${path.params.attractionSlug}`)) path.cacheKey = undefined;
+  }
+  return paths;
 }
 
 const { attraction, park, timeline, otherInstallations } = Astro.props;
