@@ -1,0 +1,97 @@
+{
+  "id": "hersheypark-sooperdooperlooper",
+  "slug": "hersheypark-sooperdooperlooper",
+  "draft": false,
+  "name": "sooperdooperLooper",
+  "sources": [
+    {
+      "name": "Hersheypark — sooperdooperLooper",
+      "url": "https://www.hersheypark.com/things-to-do/rides-and-attractions/sooperdooperlooper"
+    },
+    {
+      "name": "Hersheypark — current park ride directory",
+      "url": "https://www.hersheypark.com/things-to-do/rides-and-attractions",
+      "description": "Current seasonal product pages and park-controlled structured attraction data, with named regions, normal openings and ride categories."
+    },
+    {
+      "name": "Hersheypark — 2026 roller coaster guide",
+      "url": "https://www.hersheypark.com/plan-your-visit/blog/hersheypark-roller-coaster-guide-2026",
+      "description": "Official current compilation of coaster identity, opening years and individual operation."
+    },
+    {
+      "name": "Hersheypark — sooperdooperLooper temporary closure",
+      "url": "https://www.hersheypark.com/things-to-do/rides-and-attractions/sooperdooperlooper",
+      "description": "Closed following Labor Day 2026 for station reconstruction. The park expects a summer 2027 return."
+    },
+    {
+      "name": "Hersheypark — official coaster field-trip technical guide",
+      "url": "https://www.hersheypark.com/assets/pdf/groups/combined-field-trip-activities.pdf",
+      "description": "Manufacturer-independent park table gives installed lengths and top speeds in customary units."
+    }
+  ],
+  "parkId": "q3107826",
+  "status": "sbno",
+  "environment": "outdoor",
+  "attractionType": "ride",
+  "enclosingParkRegionId": "hersheypark-the-hollow",
+  "rideModel": {
+    "rideModelId": "schwarzkopf-custom-looping-coaster"
+  },
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 796.75,
+    "metrics": {
+      "maxSpeedKmh": 72.42,
+      "inversionsCount": 1,
+      "heightM": 21.34
+    }
+  },
+  "history": [
+    {
+      "date": "1977-07-04",
+      "title": "sooperdooperLooper opened",
+      "description": "The Schwarzkopf coaster opened with a single vertical loop.",
+      "sources": [
+        {
+          "name": "Hershey, PA — official historical overview",
+          "url": "https://www.hersheypa.com/about-hershey/history/hersheypark-history.php",
+          "description": "Official historical narrative confirms early amusements, roller coasters, regional expansions and later names."
+        },
+        {
+          "name": "Hersheypark — 2026 roller coaster guide",
+          "url": "https://www.hersheypark.com/plan-your-visit/blog/hersheypark-roller-coaster-guide-2026",
+          "description": "Official current compilation of coaster identity, opening years and individual operation."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-07",
+      "title": "Closed for a new station after Labor Day",
+      "description": "The park plans to reopen the original coaster with a new boarding experience in summer 2027.",
+      "sources": [
+        {
+          "name": "Hersheypark — sooperdooperLooper temporary closure",
+          "url": "https://www.hersheypark.com/things-to-do/rides-and-attractions/sooperdooperlooper",
+          "description": "Closed following Labor Day 2026 for station reconstruction. The park expects a summer 2027 return."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
