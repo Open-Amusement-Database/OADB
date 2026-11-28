@@ -1,12 +1,167 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q5061600",
   "slug": "central-park",
   "wikidataId": "Q5061600",
   "name": "Central Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Pennsylvania",
-    "countryCode": "US"
-  }
+    "countryCode": "US",
+    "region": "Pennsylvania",
+    "locality": "Allentown",
+    "streetAddress": "Hanover Avenue"
+  },
+  "geo": {
+    "lat": 40.6222,
+    "lng": -75.4208
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Pennsylvania"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Lehigh County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Allentown"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Robert Reinbold, Rittersville Central Park history",
+      "url": "https://www.rville.net/central_park.htm",
+      "description": "Local recollections, period photographs, city directory and contemporary fire reports."
+    },
+    {
+      "name": "Central Park Carousel, including its restorer’s account",
+      "url": "https://www.rville.net/carousel.html",
+      "description": "Identifies PTC no. 53 in Rittersville and Tampa and its subsequent storage."
+    },
+    {
+      "name": "The Carousel News & Trader, Philadelphia Toboggan Company issue",
+      "url": "https://carouselhistory.com/wp-content/uploads/2017/03/Carousel-News-and-Trader-June-2010-PTC-issue.pdf",
+      "description": "The catalogue identifies carousel 53 in Tampa in 1951."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q5061600",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/536417139",
+      "description": "Hanover Avenue at the former Rittersville park. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "U.S. Census Bureau geocoder",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-75.4208&y=40.6222&benchmark=Public_AR_Current&vintage=Current_Current&format=json&layers=all",
+      "description": "Administrative boundaries at the mapped site."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Central_Park_%28Allentown%2C_Pennsylvania%29",
+  "history": [
+    {
+      "date": "1893-07",
+      "title": "Opened to the public",
+      "sources": [
+        {
+          "name": "Robert Reinbold, Rittersville Central Park history",
+          "url": "https://www.rville.net/central_park.htm",
+          "description": "Local recollections, period photographs, city directory and contemporary fire reports."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1911",
+      "title": "Season attendance exceeded 650,000",
+      "sources": [
+        {
+          "name": "Robert Reinbold, Rittersville Central Park history",
+          "url": "https://www.rville.net/central_park.htm",
+          "description": "Local recollections, period photographs, city directory and contemporary fire reports."
+        }
+      ]
+    },
+    {
+      "date": "1951",
+      "title": "Amusement operation ended",
+      "sources": [
+        {
+          "name": "Robert Reinbold, Rittersville Central Park history",
+          "url": "https://www.rville.net/central_park.htm",
+          "description": "Local recollections, period photographs, city directory and contemporary fire reports."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1951-12",
+      "title": "Sold for redevelopment",
+      "sources": [
+        {
+          "name": "Robert Reinbold, Rittersville Central Park history",
+          "url": "https://www.rville.net/central_park.htm",
+          "description": "Local recollections, period photographs, city directory and contemporary fire reports."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "allentown-bethlehem-rapid-transit-company",
+      "sources": [
+        {
+          "name": "Robert Reinbold, Rittersville Central Park history",
+          "url": "https://www.rville.net/central_park.htm",
+          "description": "Local recollections, period photographs, city directory and contemporary fire reports."
+        }
+      ],
+      "effectiveFrom": "1893",
+      "effectiveTo": "1895"
+    },
+    {
+      "organizationId": "lehigh-valley-traction-company",
+      "sources": [
+        {
+          "name": "Robert Reinbold, Rittersville Central Park history",
+          "url": "https://www.rville.net/central_park.htm",
+          "description": "Local recollections, period photographs, city directory and contemporary fire reports."
+        }
+      ],
+      "effectiveFrom": "1895",
+      "effectiveTo": "1905"
+    },
+    {
+      "organizationId": "lehigh-valley-transit-company",
+      "sources": [
+        {
+          "name": "Robert Reinbold, Rittersville Central Park history",
+          "url": "https://www.rville.net/central_park.htm",
+          "description": "Local recollections, period photographs, city directory and contemporary fire reports."
+        }
+      ],
+      "effectiveFrom": "1905"
+    }
+  ],
+  "areaHectares": 16.19
 }
