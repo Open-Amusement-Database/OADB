@@ -3,14 +3,83 @@
   "slug": "hiroshima-dog-park",
   "wikidataId": "Q11276750",
   "name": "Hiroshima Dog Park",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
+  "tags": ["ひろしまドッグぱーく"],
   "address": {
-    "locality": "Saeki-ku",
-    "countryCode": "JP"
+    "locality": "Hiroshima",
+    "region": "Hiroshima Prefecture",
+    "countryCode": "JP",
+    "full": "広島市佐伯区湯来町"
   },
-  "administrativeRegionLevel1": {
-    "name": "Hiroshima Prefecture",
-    "wikidataId": "Q617375"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "sources": [
+    {
+      "name": "衆議院 — 質問主意書第180号",
+      "url": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/a165180.htm",
+      "description": "Submitted 24 November 2006. A private theme park in Hiroshima Saeki Ward. Opened in April 2003 and closed in June 2005 because of business trouble. The question concerns the dogs left on the site after closure. Checked 2026-11-29."
+    },
+    {
+      "name": "中国新聞 — ひろしまドッグぱーく",
+      "url": "http://news.kogenta.ciao.jp/?eid=585098",
+      "description": "Reprint dated 22 October 2006 of a Chugoku Shimbun article. Places the park in 佐伯区湯来町. Opened in 2003 as a joint operation of the landowner and ドッグプロダクション. Names dog races. Closed in June 2005 because of losses. Checked 2026-11-29."
+    },
+    {
+      "name": "Wikimedia Commons search — ひろしまドッグぱーく",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%81%B2%E3%82%8D%E3%81%97%E3%81%BE%E3%83%89%E3%83%83%E3%82%B0%E3%81%B1%E3%83%BC%E3%81%8F",
+      "description": "Search returned 2 files, including File:Dogpark030428-1.jpg. None attached in this pass. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "2003-04",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "衆議院 — 質問主意書第180号",
+          "url": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/a165180.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2005-06",
+      "title": "Closed",
+      "sources": [
+        {
+          "name": "衆議院 — 質問主意書第180号",
+          "url": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/a165180.htm"
+        },
+        {
+          "name": "中国新聞 — ひろしまドッグぱーく",
+          "url": "http://news.kogenta.ciao.jp/?eid=585098"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Hiroshima Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Hiroshima"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Saeki"
+    }
+  ]
 }
