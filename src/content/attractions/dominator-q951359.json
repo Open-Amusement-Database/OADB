@@ -1,10 +1,93 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q951359",
   "slug": "dominator",
   "wikidataId": "Q951359",
   "parkId": "q2720654",
   "name": "Dominator",
   "status": "operating",
-  "description": "roller coaster"
+  "description": "roller coaster",
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-floorless-coaster"
+  },
+  "history": [
+    {
+      "date": "2000",
+      "title": "Documented as Batman: Knight Flight",
+      "sources": [
+        {
+          "name": "Geauga Lake auction witness and transfer tracking",
+          "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
+          "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3100026"
+        },
+        {
+          "path": "name",
+          "newValue": "Batman: Knight Flight"
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "Documented as Dominator",
+      "sources": [
+        {
+          "name": "Geauga Lake auction witness and transfer tracking",
+          "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
+          "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Dominator",
+          "oldValue": "Batman: Knight Flight"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Documented as Dominator",
+      "sources": [
+        {
+          "name": "Geauga Lake auction witness and transfer tracking",
+          "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
+          "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2720654",
+          "oldValue": "q3100026"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Geauga Lake auction witness and transfer tracking",
+      "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
+      "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
+    },
+    {
+      "name": "Kings Dominion — Dominator",
+      "url": "https://www.sixflags.com/kingsdominion/attractions/dominator",
+      "description": ""
+    },
+    {
+      "name": "CoasterGallery, Geauga Lake photographic archive",
+      "url": "https://www.coastergallery.com/2000T/sfo.html",
+      "description": "Site photographs and later locations of coasters."
+    }
+  ],
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ]
 }
