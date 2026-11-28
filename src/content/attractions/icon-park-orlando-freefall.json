@@ -1,0 +1,123 @@
+{
+  "id": "icon-park-orlando-freefall",
+  "slug": "orlando-freefall",
+  "name": "Orlando FreeFall",
+  "draft": false,
+  "parkId": "q112052012",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A 430-foot tilting drop tower built by Funtime and operated by the Orlando Eagle Drop SlingShot company. It closed in March 2022 and was removed the following year.",
+  "sources": [
+    {
+      "name": "Amusement Today — February 2022 installation coverage and operator interview",
+      "url": "https://amusementtoday.com/issues/2022/202202/assets/downloads/AT-FEB-2022i.pdf"
+    },
+    {
+      "name": "Florida Department of Agriculture and Consumer Services — operator testimony and investigative report",
+      "url": "https://htv-prod-media.s3.amazonaws.com/files/2022-11-22-investigative-report-orlando-eagle-drop-slingshot-llc-1669144677.pdf"
+    },
+    {
+      "name": "Coasterpedia — Orlando model, numbers and teardown",
+      "url": "https://coasterpedia.net/wiki/Orlando_Free_Fall"
+    },
+    {
+      "name": "WKMG — FreeFall closed after March 24, 2022 and dismantled in March 2023",
+      "url": "https://www.clickorlando.com/news/local/2023/03/24/orlando-freefall-death-one-year-later-heres-where-things-stand/"
+    },
+    {
+      "name": "WKMG — March 21, 2023 footage of final dismantling",
+      "url": "https://www.youtube.com/watch?v=nwhv3KseR1o"
+    }
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "orlando-eagle-drop-slingshot",
+      "role": "operator"
+    }
+  ],
+  "capacity": {
+    "ridersPerCycle": 30
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "metrics": {
+      "heightM": 131.06
+    }
+  },
+  "rideModel": {
+    "rideModelId": "funtime-skyfall"
+  },
+  "manufacturerIds": [
+    "funtime-industries"
+  ],
+  "history": [
+    {
+      "date": "2021-12",
+      "title": "Orlando FreeFall opens",
+      "sources": [
+        {
+          "name": "Florida Department of Agriculture and Consumer Services — operator testimony and investigative report",
+          "url": "https://htv-prod-media.s3.amazonaws.com/files/2022-11-22-investigative-report-orlando-eagle-drop-slingshot-llc-1669144677.pdf"
+        },
+        {
+          "name": "Amusement Today — February 2022 installation coverage and operator interview",
+          "url": "https://amusementtoday.com/issues/2022/202202/assets/downloads/AT-FEB-2022i.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2022-03-24",
+      "title": "Ride closes after fatal incident",
+      "sources": [
+        {
+          "name": "WKMG — FreeFall closed after March 24, 2022 and dismantled in March 2023",
+          "url": "https://www.clickorlando.com/news/local/2023/03/24/orlando-freefall-death-one-year-later-heres-where-things-stand/"
+        },
+        {
+          "name": "Florida Department of Agriculture and Consumer Services — operator testimony and investigative report",
+          "url": "https://htv-prod-media.s3.amazonaws.com/files/2022-11-22-investigative-report-orlando-eagle-drop-slingshot-llc-1669144677.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2023-03-21",
+      "title": "Dismantling completed",
+      "sources": [
+        {
+          "name": "WKMG — March 21, 2023 footage of final dismantling",
+          "url": "https://www.youtube.com/watch?v=nwhv3KseR1o"
+        },
+        {
+          "name": "WKMG — FreeFall closed after March 24, 2022 and dismantled in March 2023",
+          "url": "https://www.clickorlando.com/news/local/2023/03/24/orlando-freefall-death-one-year-later-heres-where-things-stand/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "sbno"
+        }
+      ]
+    }
+  ]
+}

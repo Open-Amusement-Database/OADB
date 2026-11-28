@@ -1,12 +1,12 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q111537156",
   "slug": "orlando-slingshot",
   "wikidataId": "Q111537156",
   "parkId": "q112052012",
   "name": "Orlando SlingShot",
   "status": "operating",
-  "description": "attraction in Orlando, Florida, USA",
+  "description": "A two-seat Funtime launch ride between two towers, operated by Orlando Eagle Drop SlingShot LLC.",
   "location": {
     "lat": 28.4422853,
     "lng": -81.469771
@@ -16,6 +16,111 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/9653232894",
       "description": "OpenStreetMap node coordinates for Orlando SlingShot. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "ICON Park — Orlando SlingShot current listing",
+      "url": "https://iconparkorlando.com/attractions/orlando-slingshot/"
+    },
+    {
+      "name": "ICON Park — current park roster, dates and address",
+      "url": "https://iconparkorlando.com/locations/icon-park/"
+    },
+    {
+      "name": "Amusement Today — February 2022 installation coverage and operator interview",
+      "url": "https://amusementtoday.com/issues/2022/202202/assets/downloads/AT-FEB-2022i.pdf"
+    },
+    {
+      "name": "Florida Department of Agriculture and Consumer Services — operator testimony and investigative report",
+      "url": "https://htv-prod-media.s3.amazonaws.com/files/2022-11-22-investigative-report-orlando-eagle-drop-slingshot-llc-1669144677.pdf"
+    },
+    {
+      "name": "FOX 35 — Orlando SlingShot reopened May 11, 2023",
+      "url": "https://www.fox35orlando.com/news/orlando-slingshot-ride-reopens-at-icon-park-in-florida.amp"
+    },
+    {
+      "name": "WFTV — March 2022 closure and park statement",
+      "url": "https://www.wftv.com/news/local/icon-park-calls-freefall-slingshot-rides-be-suspended-following-teens-death/VQFRP5F4WFGHTGNH46VRVDPS3U/"
+    }
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "funtime-slingshot"
+  },
+  "manufacturerIds": [
+    "funtime-industries"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "orlando-eagle-drop-slingshot",
+      "role": "operator"
+    }
+  ],
+  "capacity": {
+    "ridersPerCycle": 2
+  },
+  "history": [
+    {
+      "date": "2021-12",
+      "title": "Orlando SlingShot opens",
+      "sources": [
+        {
+          "name": "Florida Department of Agriculture and Consumer Services — operator testimony and investigative report",
+          "url": "https://htv-prod-media.s3.amazonaws.com/files/2022-11-22-investigative-report-orlando-eagle-drop-slingshot-llc-1669144677.pdf"
+        },
+        {
+          "name": "Amusement Today — February 2022 installation coverage and operator interview",
+          "url": "https://amusementtoday.com/issues/2022/202202/assets/downloads/AT-FEB-2022i.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2022-03",
+      "title": "Operations suspended",
+      "sources": [
+        {
+          "name": "WFTV — March 2022 closure and park statement",
+          "url": "https://www.wftv.com/news/local/icon-park-calls-freefall-slingshot-rides-be-suspended-following-teens-death/VQFRP5F4WFGHTGNH46VRVDPS3U/"
+        },
+        {
+          "name": "FOX 35 — Orlando SlingShot reopened May 11, 2023",
+          "url": "https://www.fox35orlando.com/news/orlando-slingshot-ride-reopens-at-icon-park-in-florida.amp"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2023-05-11",
+      "title": "Orlando SlingShot reopens",
+      "sources": [
+        {
+          "name": "FOX 35 — Orlando SlingShot reopened May 11, 2023",
+          "url": "https://www.fox35orlando.com/news/orlando-slingshot-ride-reopens-at-icon-park-in-florida.amp"
+        },
+        {
+          "name": "ICON Park — Orlando SlingShot current listing",
+          "url": "https://iconparkorlando.com/attractions/orlando-slingshot/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "sbno"
+        }
+      ]
     }
   ]
 }
