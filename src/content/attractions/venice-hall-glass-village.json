@@ -1,0 +1,50 @@
+{
+  "id": "venice-hall-glass-village",
+  "slug": "venice-hall-glass-village",
+  "draft": false,
+  "parkId": "q109595650",
+  "name": "Venice Hall",
+  "status": "removed",
+  "attractionType": "exhibit",
+  "environment": "indoor",
+  "rideModel": "notApplicable",
+  "description": "ヴェネチア館. The company history says the building was completed in April 1992 and does not describe the exhibits. Closed with the park.",
+  "tags": ["ヴェネチア館"],
+  "sources": [
+    {
+      "name": "Toho Co., Ltd. — company history",
+      "url": "http://toho-beads.co.jp/profile/history.html",
+      "description": "平成4年4月 ガラスの里 ヴェネチア館を竣工. Checked 2026-11-28."
+    },
+    {
+      "name": "Toho Co., Ltd. — Glass Village closure ceremony notice",
+      "url": "http://garasunosato.sakura.ne.jp/garasu/wp-content/uploads/2018/12/press_garasunosato.pdf",
+      "description": "The park's last day was 23 December 2018. The notice does not name this hall."
+    }
+  ],
+  "history": [
+    {
+      "date": "1992-04",
+      "title": "Completed",
+      "description": "Company history: 竣工. Not described as an opening day.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018-12-23",
+      "title": "Closed with the park",
+      "description": "Removal date is the park's last day.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}
