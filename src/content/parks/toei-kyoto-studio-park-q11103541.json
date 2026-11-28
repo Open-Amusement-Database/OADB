@@ -4,15 +4,25 @@
   "wikidataId": "Q11103541",
   "name": "Toei Kyoto Studio Park",
   "status": "operating",
+  "draft": false,
+  "tags": [
+    "東映太秦映画村",
+    "太秦映画村"
+  ],
+  "website": "https://eigamura.com/",
   "address": {
-    "locality": "Ukyō Ward",
-    "countryCode": "JP"
+    "postalCode": "616-8161",
+    "streetAddress": "10 Higashi-Hachioka-cho, Uzumasa",
+    "locality": "Kyoto",
+    "region": "Kyoto Prefecture",
+    "countryCode": "JP",
+    "full": "京都市右京区太秦東蜂岡町10"
   },
-  "administrativeRegionLevel1": {
-    "name": "Kyoto Prefecture",
-    "wikidataId": "Q120730"
+  "geo": {
+    "lat": 35.015907,
+    "lng": 135.708511
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
   "socials": {
     "facebook": "https://www.facebook.com/Eigamura",
     "instagram": "https://www.instagram.com/uzumasa_eigamura",
@@ -20,11 +30,87 @@
     "youtube": "https://www.youtube.com/channel/UCEYtBikzI65aJje99e5IYVQ",
     "x": "https://x.com/kachinta"
   },
+  "operation": [
+    {
+      "organizationId": "toei-uzumasa-eigamura",
+      "effectiveFrom": "1975-09-27",
+      "notes": "The company was established on this day. The history page dates the park's opening only to 1975.",
+      "sources": [
+        {
+          "name": "Toei Uzumasa Eigamura — company profile",
+          "url": "https://eigamura.com/company/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Toei Kyoto Studio Park — official social accounts",
-      "url": "https://eigamura.com/",
-      "description": "Official website links the facebook, instagram, tiktok, youtube, x accounts recorded in socials. Checked 2026-11-18."
+      "name": "Toei Uzumasa Eigamura — history",
+      "url": "https://eigamura.com/about/history/",
+      "description": "The 1975 section says the outdoor studio was opened to the public as 東映太秦映画村, described as Japan's first theme park where visitors can watch filming. No day is given. Checked 2026-11-28."
+    },
+    {
+      "name": "Toei Uzumasa Eigamura — access",
+      "url": "https://eigamura.com/access/",
+      "description": "所在地 京都市右京区太秦東蜂岡町10. Main gate and studio gate. Checked 2026-11-28."
+    },
+    {
+      "name": "Toei Uzumasa Eigamura — company profile",
+      "url": "https://eigamura.com/company/",
+      "description": "Operator 株式会社東映太秦映画村, established 1975-09-27, same address. Checked 2026-11-28."
+    },
+    {
+      "name": "Toei Uzumasa Eigamura — attraction list",
+      "url": "https://eigamura.com/data/attraction.php",
+      "description": "11 current attractions. Checked 2026-11-28."
+    },
+    {
+      "name": "Geospatial Information Authority of Japan — 太秦東蜂岡町10",
+      "url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%A4%AA%E7%A7%A6%E6%9D%B1%E8%9C%82%E5%B2%A1%E7%94%BA10",
+      "description": "Address point 35.015907, 135.708511, titled 京都市右京区太秦東蜂岡町１０番地."
+    },
+    {
+      "name": "Wikimedia Commons search — Toei Kyoto Studio Park",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Toei%20Kyoto%20Studio%20Park",
+      "description": "Files exist, including an aerial. None attached in this pass. Checked 2026-11-28."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/11500276",
+      "description": "Theme-park relation. Address tags match 太秦東蜂岡町10 and postcode 616-8161, and label the ward 左京区. The official access page and the GSI address title say 右京区, so the hierarchy uses Ukyo Ward. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1975",
+      "title": "Opened",
+      "description": "History page: the outdoor studio opened to the public in 1975 as 東映太秦映画村. The company profile dates the company's establishment to 27 September 1975 and does not call that the opening day.",
+      "sources": [
+        {
+          "name": "Toei Uzumasa Eigamura — history",
+          "url": "https://eigamura.com/about/history/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Kyoto Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Kyoto"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Ukyō Ward"
     }
   ]
 }
