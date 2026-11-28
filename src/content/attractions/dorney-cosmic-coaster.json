@@ -1,0 +1,154 @@
+{
+  "id": "dorney-cosmic-coaster",
+  "slug": "cosmic-coaster",
+  "name": "Cosmic Coaster",
+  "draft": false,
+  "parkId": "q3553873",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Zamperla powered family coaster with a single helix. It originally ran at Dorney Park as Dragon Coaster.",
+  "sources": [
+    {
+      "name": "Enchanted Parks — currently operating Cosmic Coaster in Valleyfair",
+      "url": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/cosmic-coaster/"
+    },
+    {
+      "name": "Enchanted Parks — Valleyfair 2026 park map",
+      "url": "https://valleyfair.enchantedparks.com/wp-content/uploads/sites/14/2026/05/VF-26-0017ParkMap.pdf"
+    },
+    {
+      "name": "Roller Coaster DataBase — Dragon Coaster and 1988 Dorney advertisement",
+      "url": "https://rcdb.com/1438.htm"
+    },
+    {
+      "name": "Roller Coaster DataBase — Cosmic Coaster, Valleyfair installation",
+      "url": "https://rcdb.com/9837.htm"
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "lengthM": 65.01,
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "seatsPerVehicle": 16,
+    "trainsOrVehicles": 1
+  },
+  "rideModel": {
+    "rideModelId": "zamperla-powered-coaster-single-helix"
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "history": [
+    {
+      "date": "1988",
+      "title": "Operating installation begins",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Dragon Coaster and 1988 Dorney advertisement",
+          "url": "https://rcdb.com/1438.htm"
+        },
+        {
+          "name": "Six Flags — Dorney Park history and original ride timeline",
+          "url": "https://www.sixflags.com/dorneypark/media-center/park-history"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3037111"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Dragon Coaster"
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Dragon Coaster’s last Dorney season",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Dragon Coaster and 1988 Dorney advertisement",
+          "url": "https://rcdb.com/1438.htm"
+        },
+        {
+          "name": "Roller Coaster DataBase — Cosmic Coaster, Valleyfair installation",
+          "url": "https://rcdb.com/9837.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Operating installation begins",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Cosmic Coaster, Valleyfair installation",
+          "url": "https://rcdb.com/9837.htm"
+        },
+        {
+          "name": "Enchanted Parks — currently operating Cosmic Coaster in Valleyfair",
+          "url": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/cosmic-coaster/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3553873",
+          "oldValue": "q3037111"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Cosmic Coaster",
+          "oldValue": "Dragon Coaster"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Valleyfair continues seasonal operation",
+      "sources": [
+        {
+          "name": "Enchanted Parks — currently operating Cosmic Coaster in Valleyfair",
+          "url": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/cosmic-coaster/"
+        },
+        {
+          "name": "Enchanted Parks — Valleyfair 2026 park map",
+          "url": "https://valleyfair.enchantedparks.com/wp-content/uploads/sites/14/2026/05/VF-26-0017ParkMap.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}

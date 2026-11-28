@@ -7,7 +7,7 @@
   "status": "defunct",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "B. A. Schiff large steel wild-mouse coaster. A car survived after the ride was dismantled.",
+  "description": "B. A. Schiff large steel wild-mouse coaster that ran at Dorney Park before moving to Bushkill Park. A car survived after it was dismantled.",
   "sources": [
     {
       "name": "Roller Coaster DataBase — Bushkill roller coasters and site",
@@ -24,6 +24,18 @@
     {
       "name": "Roller Coaster Wiki bibliography and original-site Little Stingray chronology",
       "url": "https://rollercoaster.fandom.com/wiki/Bushkill_Park"
+    },
+    {
+      "name": "Roller Coaster DataBase — B. A. Schiff Wild Mouse, transferred from Dorney to Bushkill",
+      "url": "https://rcdb.com/2523.htm"
+    },
+    {
+      "name": "Billboard, April 14, 1958 — new B. A. Schiff Wild Mouse at Dorney",
+      "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1958/Billboard%201958-04-14.pdf"
+    },
+    {
+      "name": "Coasterpedia — Dorney Park ride census and historical ride detail",
+      "url": "https://coasterpedia.net/wiki/Dorney_Park_%26_Wildwater_Kingdom"
     }
   ],
   "trajectory": {
@@ -40,9 +52,70 @@
   ],
   "history": [
     {
-      "date": "1966",
-      "title": "Opens to the public",
+      "date": "1958",
+      "title": "Operating installation begins",
       "sources": [
+        {
+          "name": "Billboard, April 14, 1958 — new B. A. Schiff Wild Mouse at Dorney",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1958/Billboard%201958-04-14.pdf"
+        },
+        {
+          "name": "Roller Coaster DataBase — B. A. Schiff Wild Mouse, transferred from Dorney to Bushkill",
+          "url": "https://rcdb.com/2523.htm"
+        },
+        {
+          "name": "Coasterpedia — Dorney Park ride census and historical ride detail",
+          "url": "https://coasterpedia.net/wiki/Dorney_Park_%26_Wildwater_Kingdom"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3037111"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Wild Mouse"
+        }
+      ]
+    },
+    {
+      "date": "1965",
+      "title": "Final Dorney season",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — B. A. Schiff Wild Mouse, transferred from Dorney to Bushkill",
+          "url": "https://rcdb.com/2523.htm"
+        },
+        {
+          "name": "Coasterpedia — Dorney Park ride census and historical ride detail",
+          "url": "https://coasterpedia.net/wiki/Dorney_Park_%26_Wildwater_Kingdom"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1966",
+      "title": "Operating installation begins",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — B. A. Schiff Wild Mouse, transferred from Dorney to Bushkill",
+          "url": "https://rcdb.com/2523.htm"
+        },
+        {
+          "name": "Coasterpedia — Dorney Park ride census and historical ride detail",
+          "url": "https://coasterpedia.net/wiki/Dorney_Park_%26_Wildwater_Kingdom"
+        },
         {
           "name": "Roller Coaster DataBase — Bushkill roller coasters and site",
           "url": "https://rcdb.com/5416.htm"
@@ -50,13 +123,14 @@
         {
           "name": "Coasterpedia — Bushkill Park historic roster",
           "url": "https://coasterpedia.net/wiki/Bushkill_Park"
-        },
-        {
-          "name": "Coaster Archives — Comet chronological entry",
-          "url": "https://coasterarchives.com/parks/bushkill-park/"
         }
       ],
       "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q15206076",
+          "oldValue": "q3037111"
+        },
         {
           "path": "status",
           "newValue": "operating"
