@@ -1,12 +1,131 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q6703563",
   "slug": "luna-park-johnstown",
   "wikidataId": "Q6703563",
   "name": "Luna Park, Johnstown",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "US"
-  }
+    "countryCode": "US",
+    "region": "Pennsylvania",
+    "locality": "Johnstown",
+    "streetAddress": "Franklin Street"
+  },
+  "geo": {
+    "lat": 40.294554,
+    "lng": -78.923409
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Pennsylvania"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Cambria County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Johnstown"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Laurel Highlands Historical Village, Roxbury and Luna Park",
+      "url": "https://lhhv.org/local-attractions/luna-park-roxbury-gone/",
+      "description": "Trolley company, amusement improvements, 1910 incorporation and municipal purchase."
+    },
+    {
+      "name": "City of Johnstown, Roxbury Park",
+      "url": "https://johnstownpa.gov/departments/recreation/roxbury_park.php",
+      "description": "Present municipal recreation use of the former amusement site."
+    },
+    {
+      "name": "Library of Congress, Johnstown area industrial and transportation history",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa2300/pa2325/data/pa2325data.pdf",
+      "description": "Background on the local street railway."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q6703563",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/552720089",
+      "description": "Roxbury Park, successor municipal grounds. OpenStreetMap data © contributors, ODbL."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Luna_Park%2C_Johnstown",
+  "history": [
+    {
+      "date": "1896",
+      "title": "Streetcar service reached the Roxbury grounds",
+      "sources": [
+        {
+          "name": "Laurel Highlands Historical Village, Roxbury and Luna Park",
+          "url": "https://lhhv.org/local-attractions/luna-park-roxbury-gone/",
+          "description": "Trolley company, amusement improvements, 1910 incorporation and municipal purchase."
+        }
+      ]
+    },
+    {
+      "date": "1905",
+      "title": "Amusement rides opened under the Luna Park name",
+      "sources": [
+        {
+          "name": "Laurel Highlands Historical Village, Roxbury and Luna Park",
+          "url": "https://lhhv.org/local-attractions/luna-park-roxbury-gone/",
+          "description": "Trolley company, amusement improvements, 1910 incorporation and municipal purchase."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1910-04-05",
+      "title": "New Luna Park Amusement Company incorporated",
+      "sources": [
+        {
+          "name": "Laurel Highlands Historical Village, Roxbury and Luna Park",
+          "url": "https://lhhv.org/local-attractions/luna-park-roxbury-gone/",
+          "description": "Trolley company, amusement improvements, 1910 incorporation and municipal purchase."
+        }
+      ]
+    },
+    {
+      "date": "1922-07-18",
+      "title": "City acquired the park",
+      "sources": [
+        {
+          "name": "Laurel Highlands Historical Village, Roxbury and Luna Park",
+          "url": "https://lhhv.org/local-attractions/luna-park-roxbury-gone/",
+          "description": "Trolley company, amusement improvements, 1910 incorporation and municipal purchase."
+        }
+      ],
+      "description": "The Roxbury name returned. The racetrack and mechanical rides disappeared gradually."
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "new-luna-park-amusement-company-johnstown",
+      "sources": [
+        {
+          "name": "Laurel Highlands Historical Village, Roxbury and Luna Park",
+          "url": "https://lhhv.org/local-attractions/luna-park-roxbury-gone/",
+          "description": "Trolley company, amusement improvements, 1910 incorporation and municipal purchase."
+        }
+      ],
+      "effectiveFrom": "1910"
+    }
+  ]
 }
