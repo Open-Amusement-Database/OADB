@@ -1,12 +1,126 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q7371155",
   "slug": "round-top-park",
   "wikidataId": "Q7371155",
   "name": "Round Top Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "US"
-  }
+    "countryCode": "US",
+    "region": "Pennsylvania",
+    "locality": "Cumberland Township",
+    "streetAddress": "Wheatfield Road near Taneytown Road"
+  },
+  "geo": {
+    "lat": 39.7951,
+    "lng": -77.2347
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Pennsylvania"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Adams County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Cumberland Township"
+    }
+  ],
+  "sources": [
+    {
+      "name": "National Park Service, Little Round Top cultural landscape report",
+      "url": "https://home.nps.gov/gett/getinvolved/upload/FinalCLR_LittleRoundTop_AllSections-508.pdf",
+      "description": "The 1884 excursion grounds lay south of Wheatfield Road, west of Taneytown Road, at the railroad terminus."
+    },
+    {
+      "name": "American Battlefield Trust, preservation of the second day’s battlefield",
+      "url": "https://www.battlefields.org/learn/articles/preservation-second-days-battlefield",
+      "description": "Railroad excursions and the relationship of the park to battlefield preservation."
+    },
+    {
+      "name": "Historical overview and bibliography",
+      "url": "https://en.wikipedia.org/wiki/Round_Top_Park",
+      "description": "Secondary inventory and original citations for this particular site."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q7371155",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1117498845",
+      "description": "Mapped former Round Top railroad branch near the excursion grounds. OpenStreetMap data © contributors, ODbL."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Round_Top_Park",
+  "history": [
+    {
+      "date": "1884",
+      "title": "Opened to the public",
+      "sources": [
+        {
+          "name": "National Park Service, Little Round Top cultural landscape report",
+          "url": "https://home.nps.gov/gett/getinvolved/upload/FinalCLR_LittleRoundTop_AllSections-508.pdf",
+          "description": "The 1884 excursion grounds lay south of Wheatfield Road, west of Taneytown Road, at the railroad terminus."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1894",
+      "title": "Merry-go-round advertised for sale",
+      "sources": [
+        {
+          "name": "Historical overview and bibliography",
+          "url": "https://en.wikipedia.org/wiki/Round_Top_Park",
+          "description": "Secondary inventory and original citations for this particular site."
+        }
+      ]
+    },
+    {
+      "date": "1896",
+      "title": "Amusement operation ended",
+      "sources": [
+        {
+          "name": "Historical overview and bibliography",
+          "url": "https://en.wikipedia.org/wiki/Round_Top_Park",
+          "description": "Secondary inventory and original citations for this particular site."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "gettysburg-and-harrisburg-railway",
+      "sources": [
+        {
+          "name": "Historical overview and bibliography",
+          "url": "https://en.wikipedia.org/wiki/Round_Top_Park",
+          "description": "Secondary inventory and original citations for this particular site."
+        }
+      ],
+      "effectiveFrom": "1884"
+    }
+  ]
 }
