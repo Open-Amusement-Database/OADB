@@ -1,0 +1,121 @@
+{
+  "id": "formule-1-parc-saint-paul",
+  "slug": "formule-1-parc-saint-paul",
+  "draft": false,
+  "parkId": "q3363902",
+  "name": "Formule 1",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Formule 1 was a roller coaster with racing-car-shaped vehicles. Pax built the first example of its Formula Pax model for Parc Saint-Paul.",
+  "manufacturerIds": [
+    "pax-company"
+  ],
+  "rideModel": {
+    "rideModelId": "pax-formula-pax"
+  },
+  "sources": [
+    {
+      "name": "Pax Group — Formula Pax",
+      "url": "https://www.pax.ru/images/PAX%20Group%20profile%20-%20Eng.pdf",
+      "description": "The manufacturer identifies Parc Saint-Paul as the first Formula Pax installation and shows its cars and outdoor track."
+    },
+    {
+      "name": "Parcs Passion — Sortie 2005 / Parc Saint Paul",
+      "url": "https://parcspassion.org/evenement/sortie-2005-parc-saint-paul/",
+      "description": "The association identifies Formule 1 by name in its account of its visit on 26 June 2005."
+    }
+  ],
+  "history": [
+    {
+      "title": "Opened at Parc Saint-Paul",
+      "description": "Sources agree on 2005. They give different dates for the inauguration and opening to riders.",
+      "dateCandidates": [
+        {
+          "date": "2005-05",
+          "sources": [
+            {
+              "name": "Le Parisien — Onze blessés dans l'accident du grand huit",
+              "url": "https://www.leparisien.fr/faits-divers/onze-blesses-dans-l-accident-du-grand-huit-16-07-2005-2006130939.php",
+              "description": "Contemporary report dates the inauguration to early May."
+            }
+          ]
+        },
+        {
+          "date": "2005-06-12",
+          "sources": [
+            {
+              "name": "Captain Coaster — Formule 1",
+              "url": "https://captaincoaster.com/fr/coasters/171/formule-1-parc-saint-paul",
+              "description": "Lists 12 June as opening day. The Parcs Passion visit confirms the attraction was present later that month."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2005-07-14",
+      "title": "Collision injured eleven riders",
+      "description": "Three cars collided at the end of the course.",
+      "sources": [
+        {
+          "name": "Le Parisien — Onze blessés dans l'accident du grand huit",
+          "url": "https://www.leparisien.fr/faits-divers/onze-blesses-dans-l-accident-du-grand-huit-16-07-2005-2006130939.php"
+        }
+      ]
+    },
+    {
+      "date": "2009-08-22",
+      "title": "Fatal accident",
+      "description": "A passenger died after falling from a car.",
+      "sources": [
+        {
+          "name": "Le Parisien — Une femme se tue sur un manège dans l'Oise",
+          "url": "https://www.leparisien.fr/faits-divers/une-femme-se-tue-sur-un-manege-dans-l-oise-23-08-2009-613731.php"
+        }
+      ]
+    },
+    {
+      "date": "2020-07-04",
+      "title": "Closed after a second fatal accident",
+      "description": "A passenger died after falling from a car. The coaster remained standing under judicial seal.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Le Parisien — Le manège qui a tué deux fois devrait enfin disparaître",
+          "url": "https://www.leparisien.fr/oise-60/le-parc-saint-paul-gardera-ce-drame-dans-son-histoire-le-manege-qui-a-tue-deux-fois-devrait-enfin-disparaitre-19-11-2025-TNIGVHTLMJAGXBILDP3RZXECFM.php"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-29",
+      "title": "Demolition completed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Le Parisien — Le manège du parc Saint-Paul qui a tué deux fois enfin détruit",
+          "url": "https://www.leparisien.fr/oise-60/pas-question-quil-puisse-etre-remonte-le-manege-du-parc-saint-paul-qui-a-tue-deux-fois-enfin-detruit-30-01-2026-XB42OYOBTBCBLNH7GCIIZQPMNE.php",
+          "description": "On-site report published on 30 January confirms dismantling was complete the previous day."
+        }
+      ]
+    }
+  ]
+}
