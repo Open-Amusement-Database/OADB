@@ -1,0 +1,90 @@
+{
+  "id": "seaworld-orlando-ice-breaker",
+  "slug": "seaworld-orlando-ice-breaker",
+  "draft": false,
+  "name": "Ice Breaker",
+  "parkId": "q2449490",
+  "attractionType": "ride",
+  "status": "operating",
+  "description": "A multi-launch coaster with forwards and backwards runs along its launch track and a 100-degree reverse spike.",
+  "enclosingParkRegionId": "seaworld-orlando-wild-arctic",
+  "rideModel": {
+    "rideModelId": "premier-custom-launch-coaster"
+  },
+  "manufacturerIds": [
+    "premier-rides"
+  ],
+  "environment": "outdoor",
+  "location": {
+    "lat": 28.4088163,
+    "lng": -81.4629595
+  },
+  "heightRestrictionCm": {
+    "min": 122,
+    "minUnaccompanied": 137
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "lsmLaunch",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 28.35,
+      "steepestDropDeg": 100,
+      "maxSpeedKmh": 83.69,
+      "inversionsCount": 0
+    },
+    "lengthM": 579.12
+  },
+  "sources": [
+    {
+      "name": "SeaWorld Orlando — Ice Breaker",
+      "url": "https://seaworld.com/orlando/roller-coasters/ice-breaker/",
+      "description": "Current ride details and height requirement for the switch-track launch coaster."
+    },
+    {
+      "name": "SeaWorld Orlando — May 2026 Accessibility Guide",
+      "url": "https://seaworld.com/orlando/-/media/commercial/seaworld-orlando/files/pdfs/swo_accessibility_guide_may_2026-1.pdf",
+      "description": "Operator access conditions for rides, theaters and animal habitats."
+    },
+    {
+      "name": "Roller Coaster DataBase — Ice Breaker",
+      "url": "https://rcdb.com/17420.htm",
+      "description": "Orlando specific Premiere Rides launch layout, technical figures and February 18, 2022 public opening."
+    },
+    {
+      "name": "OpenStreetMap contributors — Ice Breaker",
+      "url": "https://www.openstreetmap.org/node/13293240657",
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2022-02-18",
+      "title": "Ice Breaker opens",
+      "description": "Public operation begins.",
+      "sources": [
+        {
+          "name": "SeaWorld Orlando — Ice Breaker",
+          "url": "https://seaworld.com/orlando/roller-coasters/ice-breaker/",
+          "description": "Current ride details and height requirement for the switch-track launch coaster."
+        },
+        {
+          "name": "Roller Coaster DataBase — Ice Breaker",
+          "url": "https://rcdb.com/17420.htm",
+          "description": "Orlando specific Premiere Rides launch layout, technical figures and February 18, 2022 public opening."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

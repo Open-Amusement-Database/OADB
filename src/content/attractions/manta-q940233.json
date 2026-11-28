@@ -1,21 +1,109 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q940233",
   "slug": "manta",
   "wikidataId": "Q940233",
   "parkId": "q2449490",
   "name": "Manta",
   "status": "operating",
-  "description": "roller coaster at SeaWorld Orlando",
+  "description": "A flying coaster with prone riding position, a pretzel loop, four inversions and a low waterfront pass beside the separate Manta Aquarium.",
   "location": {
     "lat": 28.4120776,
     "lng": -81.4616701
   },
   "sources": [
     {
-      "name": "OpenStreetMap contributors",
+      "name": "OpenStreetMap contributors — Manta",
       "url": "https://www.openstreetmap.org/node/3396885962",
-      "description": "OpenStreetMap node coordinates for Manta. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+      "description": "Mapped feature corroborated by the operator and archival inventory. OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "SeaWorld Orlando — Manta",
+      "url": "https://seaworld.com/orlando/rides/manta/",
+      "description": "Operating B&M flying roller coaster with prone seats and a water-skimming segment."
+    },
+    {
+      "name": "SeaWorld Orlando — 2008 Manta announcement",
+      "url": "https://rcdb.com/document.htm?id=292",
+      "description": "Archived operator announcement describes an independent flying coaster and its aquarium."
+    },
+    {
+      "name": "Roller Coaster DataBase — Manta Orlando",
+      "url": "https://rcdb.com/4190.htm",
+      "description": "Installation-specific reference checks operating date, B&M Flying Coaster family and technical statistics."
+    },
+    {
+      "name": "Amusement Today — Mako opening, July 2016",
+      "url": "https://amusementtoday.com/backissues/AT-July-2016-LoRes.pdf",
+      "description": "Opening account with manufacturer, ride dimensions and steel hypercoaster category."
+    },
+    {
+      "name": "SeaWorld Orlando — Manta",
+      "url": "https://seaworld.com/orlando/roller-coasters/manta/",
+      "description": "Operating B&M flying roller coaster with prone seats and a water-skimming segment."
+    },
+    {
+      "name": "Park World — Manta installation during construction",
+      "url": "https://parkworld-online.com/seaworld-orlando-reaches-new-heights/",
+      "description": "Contemporary record with attribution to B&M and the flying coaster’s layout and planned 2009 opening."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "history": [
+    {
+      "date": "2009-05-22",
+      "title": "Manta opens",
+      "description": "Public operation begins.",
+      "sources": [
+        {
+          "name": "SeaWorld Orlando — Manta",
+          "url": "https://seaworld.com/orlando/roller-coasters/manta/",
+          "description": "Operating B&M flying roller coaster with prone seats and a water-skimming segment."
+        },
+        {
+          "name": "Roller Coaster DataBase — Manta Orlando",
+          "url": "https://rcdb.com/4190.htm",
+          "description": "Installation-specific reference checks operating date, B&M Flying Coaster family and technical statistics."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "enclosingParkRegionId": "seaworld-orlando-port-of-entry",
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-flying-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "environment": "outdoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 42.67,
+      "dropM": 34.44,
+      "maxSpeedKmh": 90.12,
+      "inversionsCount": 4
+    },
+    "lengthM": 1023.82
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "imageIds": [
+    "8861083f-c64c-462c-b0a7-70ce776229b7"
+  ],
+  "primaryImageId": "8861083f-c64c-462c-b0a7-70ce776229b7"
 }
