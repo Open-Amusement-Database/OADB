@@ -1,12 +1,152 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q6024020",
   "slug": "indianola-park",
   "wikidataId": "Q6024020",
   "name": "Indianola Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "countryCode": "US",
+    "region": "Ohio",
     "locality": "Columbus",
-    "countryCode": "US"
-  }
+    "streetAddress": "North Fourth Street and East 19th Avenue"
+  },
+  "geo": {
+    "lat": 40.0029,
+    "lng": -82.9977
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Ohio"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Franklin County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Columbus"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Columbus Metropolitan Library, amusement parks exhibition",
+      "url": "https://columbuslibrary.omeka.net/exhibits/show/parks/amusements",
+      "description": "1904 company formation, North Fourth Street site, attractions and 1905–37 seasons."
+    },
+    {
+      "name": "Teaching Columbus, historical Indianola postcards",
+      "url": "https://teachingcolumbus.omeka.net/items/show/146",
+      "description": "Original images and history of rides, playing field and Blue Streak."
+    },
+    {
+      "name": "Indianola Park archive, roller coasters",
+      "url": "https://www.indianolapark.com/coaster.html",
+      "description": "Period photographs and original newspapers identify successive coasters and layouts."
+    },
+    {
+      "name": "Indianola Park archive, amusements",
+      "url": "https://www.indianolapark.com/amusements.html",
+      "description": "Reproduces the park’s 1908 promotional booklet and documents carousel and scenic railway."
+    },
+    {
+      "name": "Indianola Park in the 1920s",
+      "url": "https://www.indianolapark.com/1920s.html",
+      "description": "Period newspaper advertising for new attractions."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q6024020",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/21385346",
+      "description": "Street through the former University District park. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "U.S. Census Bureau geocoder",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-82.9977&y=40.0029&benchmark=Public_AR_Current&vintage=Current_Current&format=json&layers=all",
+      "description": "Administrative boundaries at the mapped site."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Indianola_Park",
+  "history": [
+    {
+      "date": "1904",
+      "title": "Operating company incorporated",
+      "sources": [
+        {
+          "name": "Columbus Metropolitan Library, amusement parks exhibition",
+          "url": "https://columbuslibrary.omeka.net/exhibits/show/parks/amusements",
+          "description": "1904 company formation, North Fourth Street site, attractions and 1905–37 seasons."
+        }
+      ]
+    },
+    {
+      "date": "1905",
+      "title": "Opened to the public",
+      "sources": [
+        {
+          "name": "Columbus Metropolitan Library, amusement parks exhibition",
+          "url": "https://columbuslibrary.omeka.net/exhibits/show/parks/amusements",
+          "description": "1904 company formation, North Fourth Street site, attractions and 1905–37 seasons."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1923",
+      "title": "Reopened after winter renovation",
+      "sources": [
+        {
+          "name": "Indianola Park in the 1920s",
+          "url": "https://www.indianolapark.com/1920s.html",
+          "description": "Period newspaper advertising for new attractions."
+        }
+      ]
+    },
+    {
+      "date": "1937",
+      "title": "Final amusement season",
+      "sources": [
+        {
+          "name": "Columbus Metropolitan Library, amusement parks exhibition",
+          "url": "https://columbuslibrary.omeka.net/exhibits/show/parks/amusements",
+          "description": "1904 company formation, North Fourth Street site, attractions and 1905–37 seasons."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "indianola-park-company",
+      "sources": [
+        {
+          "name": "Columbus Metropolitan Library, amusement parks exhibition",
+          "url": "https://columbuslibrary.omeka.net/exhibits/show/parks/amusements",
+          "description": "1904 company formation, North Fourth Street site, attractions and 1905–37 seasons."
+        }
+      ],
+      "effectiveFrom": "1905"
+    }
+  ]
 }
