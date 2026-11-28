@@ -1,12 +1,102 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q5354080",
   "slug": "eldora-park",
   "wikidataId": "Q5354080",
   "name": "Eldora Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "US"
-  }
+    "countryCode": "US",
+    "region": "Pennsylvania",
+    "locality": "Carroll Township",
+    "streetAddress": "Black Diamond Hollow Road"
+  },
+  "geo": {
+    "lat": 40.177,
+    "lng": -79.891
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Pennsylvania"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Washington County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Carroll Township"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Donora Historical Society and Smog Museum, site tour",
+      "url": "https://sites.google.com/site/donorahistoricalsociety/donora-history/eldora-park-walking-tour",
+      "description": "Family-assisted research, original photographs, the 1904 farm lease, opening and reuse as Camp Char-Wood. Some secondary summaries give 1901."
+    },
+    {
+      "name": "Ephemera Society of America, Pennsylvania trolley parks",
+      "url": "https://www.ephemerasociety.org/wp-content/uploads/2023/11/Ephemera-Journal-Vol-25-Issue-1.pdf",
+      "description": "Frederick Ingersoll’s coaster work at Eldora and other regional parks."
+    },
+    {
+      "name": "Historical overview and bibliography",
+      "url": "https://en.wikipedia.org/wiki/Eldora_Park",
+      "description": "Secondary inventory and original citations for this particular site."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q5354080",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "U.S. Census Bureau geocoder",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-79.891&y=40.177&benchmark=Public_AR_Current&vintage=Current_Current&format=json&layers=all",
+      "description": "Administrative boundaries at the mapped site."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Eldora_Park",
+  "history": [
+    {
+      "date": "1904",
+      "title": "Opened on the Wickerham farm",
+      "sources": [
+        {
+          "name": "Donora Historical Society and Smog Museum, site tour",
+          "url": "https://sites.google.com/site/donorahistoricalsociety/donora-history/eldora-park-walking-tour",
+          "description": "Family-assisted research, original photographs, the 1904 farm lease, opening and reuse as Camp Char-Wood. Some secondary summaries give 1901."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1946",
+      "title": "Amusement era gave way to Camp Char-Wood",
+      "sources": [
+        {
+          "name": "Donora Historical Society and Smog Museum, site tour",
+          "url": "https://sites.google.com/site/donorahistoricalsociety/donora-history/eldora-park-walking-tour",
+          "description": "Family-assisted research, original photographs, the 1904 farm lease, opening and reuse as Camp Char-Wood. Some secondary summaries give 1901."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
 }
