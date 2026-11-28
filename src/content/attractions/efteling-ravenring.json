@@ -4,13 +4,14 @@
   "parkId": "q733234",
   "name": "Ravenring",
   "status": "underConstruction",
-  "description": "Rotating family ride being built beside Raveleijn, with rider-controlled tilting gondolas. Public opening is planned for 3 December 2026, following a Premium passholder event on 1 December.",
+  "description": "Rotating family ride being built beside Raveleijn, with rider-controlled tilting gondolas. Public access is scheduled from 15:30 on 3 December 2026, following Premium passholder previews.",
   "draft": false,
   "manufacturerIds": [
     "vekoma"
   ],
   "heightRestrictionCm": {
-    "min": 100
+    "min": 90,
+    "minUnaccompanied": 120
   },
   "capacity": {
     "simultaneousRiders": 36,
@@ -40,6 +41,16 @@
     {
       "name": "Efteling — Raveleijn renewal",
       "url": "https://www.efteling.com/nl/pers/efteling-maakt-openingsdatum-themagebied-raveleijn-bekend/"
+    },
+    {
+      "name": "Efteling — Ravenring",
+      "url": "https://www.efteling.com/nl/park/attracties/ravenring",
+      "description": "The park lists a 90 cm minimum and requires accompaniment below 120 cm."
+    },
+    {
+      "name": "Looopings — opening-day access to Raveleijn",
+      "url": "https://www.looopings.nl/weblog/35016/Efteling-geeft-reguliere-bezoekers-op-openingsdag-maar-tweeenhalf-uur-toegang-tot-vernieuwd-Raveleijn-gebied.html",
+      "description": "Reports the park’s 26 November update. Premium previews run on 1–3 December, with the area opening to regular guests at 15:30 on 3 December."
     }
   ],
   "history": [
@@ -52,6 +63,30 @@
       "date": "2026-10-08",
       "description": "Public opening scheduled for 3 December; the 1 December event is limited to Premium passholders. Planned public opening: 2026-12-03.",
       "title": "Announced"
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Revised height requirements confirmed",
+      "changes": [
+        {
+          "path": "heightRestrictionCm.min",
+          "oldValue": 100,
+          "newValue": 90
+        }
+      ],
+      "description": "Riders from 90 cm to below 120 cm must be accompanied.",
+      "sources": [
+        {
+          "name": "Efteling — Ravenring",
+          "url": "https://www.efteling.com/nl/park/attracties/ravenring",
+          "description": "The park lists a 90 cm minimum and requires accompaniment below 120 cm."
+        },
+        {
+          "name": "Looopings — revised Ravenring admission heights",
+          "url": "https://www.looopings.nl/weblog/35007/Efteling-verlaagt-minimumlengte-van-nieuwe-attractie-al-voor-de-opening.html",
+          "description": "On 26 November an Efteling spokesperson confirmed the revised minimum, down from the 100 cm originally announced."
+        }
+      ]
     }
   ],
   "enclosingParkRegionId": "efteling-raveleijn-area",
