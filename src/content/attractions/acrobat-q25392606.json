@@ -1,10 +1,72 @@
 {
   "id": "q25392606",
   "slug": "acrobat",
+  "draft": true,
   "wikidataId": "Q25392606",
   "parkId": "q2496699",
   "name": "Acrobat",
   "status": "operating",
-  "description": "roller coaster",
-  "draft": true
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Flying roller coaster in which riders travel face-down, with a pretzel loop and a pass over water.",
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "heightRestrictionCm": {
+    "min": 135,
+    "max": 198
+  },
+  "capacity": {
+    "seatsPerVehicle": 4,
+    "ridersPerCycle": 32,
+    "cycleTimeSeconds": 180
+  },
+  "trajectory": {
+    "lengthM": 1021,
+    "metrics": {
+      "heightM": 43,
+      "maxSpeedKmh": 90,
+      "inversionsCount": 4,
+      "maxGForce": 4.09
+    }
+  },
+  "tags": [
+    "アクロバット"
+  ],
+  "sources": [
+    {
+      "name": "Nagashima Spa Land — アクロバット (official, アクロバット)",
+      "url": "https://www.nagashima-onsen.co.jp/spaland/attraction/thrill/acrobat.html",
+      "description": "「最高部高さ：43ｍ、最高速度：90ｋｍ/h、走路全長：1,021m、最大勾配：360°（宙返り４回）、最大荷重：4.09G、定員：32人乗り（１編成：4人×8両）、所要時間：約180秒、設計製造：Bolliger & Mabillard社（スイス）」; 身長135cm～198cm. Checked 2026-11-28."
+    },
+    {
+      "name": "Kyodo News PR Wire — Nagashima Kanko Kaihatsu: Acrobat opens 18 July (2015-07-14)",
+      "url": "https://kyodonewsprwire.jp/release/201507141933",
+      "description": "Operator release: 「世界が注目するB&M社の最新鋭高性能コースター」, grand opening on 7月18日（土）."
+    },
+    {
+      "name": "Nagashima Resort — 歴史・沿革 (operator chronology)",
+      "url": "https://www.nagashima-onsen.co.jp/resort/outline.html",
+      "description": "Opening date in the operator chronology. Checked 2026-11-28."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-07-18",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Nagashima Resort — 歴史・沿革 (operator chronology)",
+          "url": "https://www.nagashima-onsen.co.jp/resort/outline.html",
+          "description": "平成27年 （2015年）7月18日 遊園地「フライングコースター アクロバット」（50億）営業開始."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }

@@ -1,10 +1,64 @@
 {
   "id": "q7505695",
   "slug": "shuttle-loop",
+  "draft": true,
   "wikidataId": "Q7505695",
   "parkId": "q2496699",
   "name": "Shuttle Loop",
   "status": "operating",
-  "description": "roller coaster at Nagashima Spa Land in Japan",
-  "draft": true
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Launched shuttle coaster with one vertical loop, run forwards and then backwards.",
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "capacity": {
+    "cycleTimeSeconds": 37
+  },
+  "trajectory": {
+    "lengthM": 280,
+    "metrics": {
+      "heightM": 43,
+      "maxSpeedKmh": 90,
+      "inversionsCount": 1,
+      "maxGForce": 6
+    }
+  },
+  "tags": [
+    "シャトルループ"
+  ],
+  "sources": [
+    {
+      "name": "Nagashima Spa Land — シャトルループ (official, スリル＆スピード 2)",
+      "url": "https://www.nagashima-onsen.co.jp/spaland/attraction/thrill/thrill02.html#shuttleloop",
+      "description": "「最高部高さ：約43m、最高速度：時速約90km/h、最大傾斜角：70度、最大負荷：6.0G、走行距離：280ｍ、所要時間：37秒、設置年：1980年（昭和55年3月1日）、設計・製造：シュワルツコフ社」; 身長120cm～. Checked 2026-11-28."
+    },
+    {
+      "name": "Nagashima Resort — 歴史・沿革 (operator chronology)",
+      "url": "https://www.nagashima-onsen.co.jp/resort/outline.html",
+      "description": "Opening date in the operator chronology. Checked 2026-11-28."
+    }
+  ],
+  "history": [
+    {
+      "date": "1980-03-01",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Nagashima Resort — 歴史・沿革 (operator chronology)",
+          "url": "https://www.nagashima-onsen.co.jp/resort/outline.html",
+          "description": "昭和55年 （1980年）3月1日 遊園地 「シャトルループ」営業開始."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
