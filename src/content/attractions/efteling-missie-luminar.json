@@ -4,13 +4,13 @@
   "parkId": "q733234",
   "name": "Missie Luminar",
   "status": "planned",
-  "description": "Suspended launch coaster announced for 2029 near the main entrance, themed to a scientific expedition.",
+  "description": "Suspended launch coaster announced for 2029 near the main entrance, themed to a scientific expedition. The plans show the track reaching 24.3 metres above the average site level. The institute building’s spire reaches 35 metres.",
   "draft": false,
   "sources": [
     {
       "name": "Efteling — Missie Luminar announcement",
       "url": "https://www.efteling.com/nl/pers/efteling-kondigt-nieuwe-attractie-missie-luminar-aan/",
-      "description": "Published 9 July 2026; confirms the name, park, location, ride concept and planned 2029 opening. Checked 15 November 2026."
+      "description": "Published 9 July 2026; confirms the name, park, location, ride concept and planned 2029 opening. Checked 15 November 2026. The park also confirms the 80 km/h top speed and the Eiland van de vijf Zintuigen location."
     },
     {
       "name": "Wonderwijzer — Preparatory works for Missie Luminar",
@@ -21,6 +21,11 @@
       "name": "Backseaters — Vekoma Thrillglider wins IAAPA award",
       "url": "https://backseaters.nl/vekoma-wint-iaapa-award-met-innovatieve-achtbaanconcept-thrillglider/",
       "description": "Identifies Missie Luminar as another Vekoma Thrillglider installation. Efteling’s announcement confirms the suspended launch design."
+    },
+    {
+      "name": "Looopings — municipal drawings for Missie Luminar",
+      "url": "https://www.looopings.nl/weblog/34880/Bouwtekeningen-onthullen-hoe-hoog-wordt-de-nieuwe-Efteling-achtbaan-Missie-Luminar.html",
+      "description": "Reports a 24.3 m coaster height measured from average site level, a separate 35 m building spire and 18 passengers per train."
     }
   ],
   "history": [
@@ -28,6 +33,18 @@
       "date": "2026-07-09",
       "description": "Efteling announced Missie Luminar for 2029. Planned public opening: 2029.",
       "title": "Announced"
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Municipality sent the building permit decision",
+      "description": "Loon op Zand granted permission for the attraction and staff canteen. The municipality published the decision on 23 November.",
+      "sources": [
+        {
+          "name": "Loon op Zand — Missie Luminar environmental permit",
+          "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-545022.html",
+          "description": "Municipal notice published 23 November 2026. The decision for the ride and staff canteen was sent on 19 November, case 0809Z2616364."
+        }
+      ]
     }
   ],
   "attractionType": "ride",
@@ -40,5 +57,15 @@
   ],
   "rideModel": {
     "rideModelId": "vekoma-thrillglider"
+  },
+  "enclosingParkRegionId": "efteling-eiland-van-de-vijf-zintuigen",
+  "trajectory": {
+    "metrics": {
+      "heightM": 24.3,
+      "maxSpeedKmh": 80
+    }
+  },
+  "capacity": {
+    "seatsPerVehicle": 18
   }
 }
