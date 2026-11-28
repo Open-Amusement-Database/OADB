@@ -7,7 +7,7 @@
   "status": "seasonal",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Children’s circular insect-themed ride.",
+  "description": "Historic junior Mangels Whip, first operated at Coney Island as the Screecher. Transferred to Kings Island, where it acquired several children’s themes before becoming Linus’ Beetle Bugs.",
   "sources": [
     {
       "name": "Kings Island official 2026 park and Soak City maps",
@@ -29,9 +29,23 @@
       "name": "OpenStreetMap contributors — Linus’ Beetle Bugs",
       "url": "https://www.openstreetmap.org/way/679293353",
       "description": "Mapped geometry or point and place labels, ODbL."
+    },
+    {
+      "name": "Kings Island communications director confirmed the Coney transfer",
+      "url": "https://www.wcpo.com/money/consumer/dont-waste-your-money/petition-drive-aims-to-save-coney-islands-rides"
+    },
+    {
+      "name": "Coney Island Central — junior Whip transferred to Kings Island",
+      "url": "https://coneyislandcentral.com/history/coney-island-to-kings-island/"
+    },
+    {
+      "name": "Coasterpedia — Former Coney Screecher, Mangels and Kings Island name sequence",
+      "url": "https://coasterpedia.net/wiki/Linus%27_Beetle_Bugs_(Kings_Island)"
     }
   ],
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "mangels-kiddie-whip"
+  },
   "enclosingParkRegionId": "kings-island-planet-snoopy",
   "location": {
     "lat": 39.3421906,
@@ -39,28 +53,122 @@
   },
   "history": [
     {
-      "date": "1972",
-      "title": "Opens to the public",
+      "date": "1967",
+      "title": "Operating installation begins",
       "sources": [
         {
-          "name": "Kings Island official 2026 park and Soak City maps",
-          "url": "https://media.qrtiger.com/files/2026/05/ki-26-park-map-_-w-soak-city_2.pdf"
+          "name": "Kings Island communications director confirmed the Coney transfer",
+          "url": "https://www.wcpo.com/money/consumer/dont-waste-your-money/petition-drive-aims-to-save-coney-islands-rides"
         },
         {
-          "name": "Kings Island official 2026 accessibility guide",
-          "url": "https://media.qrtiger.com/files/2026/04/web-pdf---ki-26-0003-guest-accessibility-guide.pdf"
+          "name": "Coney Island Central — junior Whip transferred to Kings Island",
+          "url": "https://coneyislandcentral.com/history/coney-island-to-kings-island/"
         },
         {
-          "name": "Kings Island Central year-by-year ride, park, and water park timeline",
-          "url": "https://kicentral.com/parkhistory/timeline/"
+          "name": "Coasterpedia — Former Coney Screecher, Mangels and Kings Island name sequence",
+          "url": "https://coasterpedia.net/wiki/Linus%27_Beetle_Bugs_(Kings_Island)"
         }
       ],
       "changes": [
         {
+          "path": "parkId",
+          "newValue": "q5159586"
+        },
+        {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Screecher"
+        }
+      ]
+    },
+    {
+      "date": "1972-04-29",
+      "title": "Operating installation begins",
+      "sources": [
+        {
+          "name": "Kings Island communications director confirmed the Coney transfer",
+          "url": "https://www.wcpo.com/money/consumer/dont-waste-your-money/petition-drive-aims-to-save-coney-islands-rides"
+        },
+        {
+          "name": "Coney Island Central — junior Whip transferred to Kings Island",
+          "url": "https://coneyislandcentral.com/history/coney-island-to-kings-island/"
+        },
+        {
+          "name": "Coasterpedia — Former Coney Screecher, Mangels and Kings Island name sequence",
+          "url": "https://coasterpedia.net/wiki/Linus%27_Beetle_Bugs_(Kings_Island)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q953752",
+          "oldValue": "q5159586"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Funky Phantom",
+          "oldValue": "Screecher"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Reworked as Swiper’s Sweepers",
+      "sources": [
+        {
+          "name": "Kings Island communications director confirmed the Coney transfer",
+          "url": "https://www.wcpo.com/money/consumer/dont-waste-your-money/petition-drive-aims-to-save-coney-islands-rides"
+        },
+        {
+          "name": "Coney Island Central — junior Whip transferred to Kings Island",
+          "url": "https://coneyislandcentral.com/history/coney-island-to-kings-island/"
+        },
+        {
+          "name": "Coasterpedia — Former Coney Screecher, Mangels and Kings Island name sequence",
+          "url": "https://coasterpedia.net/wiki/Linus%27_Beetle_Bugs_(Kings_Island)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Swiper’s Sweepers"
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Present Linus theme introduced",
+      "sources": [
+        {
+          "name": "Kings Island communications director confirmed the Coney transfer",
+          "url": "https://www.wcpo.com/money/consumer/dont-waste-your-money/petition-drive-aims-to-save-coney-islands-rides"
+        },
+        {
+          "name": "Coney Island Central — junior Whip transferred to Kings Island",
+          "url": "https://coneyislandcentral.com/history/coney-island-to-kings-island/"
+        },
+        {
+          "name": "Coasterpedia — Former Coney Screecher, Mangels and Kings Island name sequence",
+          "url": "https://coasterpedia.net/wiki/Linus%27_Beetle_Bugs_(Kings_Island)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Linus’ Beetle Bugs",
+          "oldValue": "Swiper’s Sweepers"
         }
       ]
     }
+  ],
+  "manufacturerIds": [
+    "wf-mangels-company"
   ]
 }
