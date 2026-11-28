@@ -1,12 +1,129 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q6703571",
   "slug": "luna-park-scranton",
   "wikidataId": "Q6703571",
   "name": "Luna Park, Scranton",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "US"
-  }
+    "countryCode": "US",
+    "region": "Pennsylvania",
+    "locality": "Scranton",
+    "streetAddress": "Eastern bank of Roaring Brook"
+  },
+  "geo": {
+    "lat": 41.399,
+    "lng": -75.639
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Pennsylvania"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Lackawanna County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Scranton"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Pennsylvania Heritage, Pennsylvania Historical and Museum Commission",
+      "url": "https://paheritage.wpengine.com/article/lackawanna-county-luna-park-scranton/",
+      "description": "Park status, fire and named attractions across Roaring Brook from Nay Aug Park."
+    },
+    {
+      "name": "National Park Service, railroad history",
+      "url": "https://npshistory.com/publications/stea/hrs-dlwrl.pdf",
+      "description": "Regional rail context for the Laurel Line."
+    },
+    {
+      "name": "Historical overview and bibliography",
+      "url": "https://en.wikipedia.org/wiki/Luna_Park%2C_Scranton",
+      "description": "Secondary inventory and original citations for this particular site."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q6703571",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/144035552",
+      "description": "Roaring Brook, opposite the Nay Aug grounds. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "U.S. Census Bureau geocoder",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-75.639&y=41.399&benchmark=Public_AR_Current&vintage=Current_Current&format=json&layers=all",
+      "description": "Administrative boundaries at the mapped site."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Luna_Park%2C_Scranton",
+  "history": [
+    {
+      "date": "1905-11-14",
+      "title": "Construction began",
+      "sources": [
+        {
+          "name": "Historical overview and bibliography",
+          "url": "https://en.wikipedia.org/wiki/Luna_Park%2C_Scranton",
+          "description": "Secondary inventory and original citations for this particular site."
+        }
+      ]
+    },
+    {
+      "date": "1906-05-28",
+      "title": "Opened to the public",
+      "sources": [
+        {
+          "name": "Historical overview and bibliography",
+          "url": "https://en.wikipedia.org/wiki/Luna_Park%2C_Scranton",
+          "description": "Secondary inventory and original citations for this particular site."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1916-08",
+      "title": "Fire ended the final amusement season",
+      "sources": [
+        {
+          "name": "Pennsylvania Heritage, Pennsylvania Historical and Museum Commission",
+          "url": "https://paheritage.wpengine.com/article/lackawanna-county-luna-park-scranton/",
+          "description": "Park status, fire and named attractions across Roaring Brook from Nay Aug Park."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1917-01-05",
+      "title": "Property sold at public auction",
+      "sources": [
+        {
+          "name": "Historical overview and bibliography",
+          "url": "https://en.wikipedia.org/wiki/Luna_Park%2C_Scranton",
+          "description": "Secondary inventory and original citations for this particular site."
+        }
+      ]
+    }
+  ]
 }
