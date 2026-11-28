@@ -1,0 +1,83 @@
+{
+  "id": "knoebels-giant-flume",
+  "slug": "giant-flume",
+  "name": "Giant Flume",
+  "draft": false,
+  "parkId": "q3198042",
+  "status": "seasonal",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Hopkins log flume with individual boats and two drops.",
+  "sources": [
+    {
+      "name": "Knoebels — official current ride directory",
+      "url": "https://knoebels.com/rides/?v=cfcdc267f6a0"
+    },
+    {
+      "name": "Knoebels — 100 Years of Knoebels, operator’s historical timeline",
+      "url": "https://knoebels.com/timeline/?v=cfcdc267f6a0"
+    },
+    {
+      "name": "Knoebels — operating map and current guest program",
+      "url": "https://knoebels.com/map/?location=Fascination&v=cfcdc267f6a0"
+    },
+    {
+      "name": "Coasterpedia — historical and present roster",
+      "url": "https://coasterpedia.net/wiki/Knoebels_Amusement_Resort"
+    },
+    {
+      "name": "OpenStreetMap contributors — Giant Flume",
+      "url": "https://www.openstreetmap.org/node/3700461511",
+      "description": "Mapped geometry or point and place labels, ODbL."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "od-hopkins-log-flume"
+  },
+  "manufacturerIds": [
+    "od-hopkins-associates"
+  ],
+  "location": {
+    "lat": 40.8789766,
+    "lng": -76.5061779
+  },
+  "history": [
+    {
+      "date": "1990",
+      "title": "Public operation at Knoebels begins",
+      "sources": [
+        {
+          "name": "Knoebels — official current ride directory",
+          "url": "https://knoebels.com/rides/?v=cfcdc267f6a0"
+        },
+        {
+          "name": "Knoebels — 100 Years of Knoebels, operator’s historical timeline",
+          "url": "https://knoebels.com/timeline/?v=cfcdc267f6a0"
+        },
+        {
+          "name": "Knoebels — operating map and current guest program",
+          "url": "https://knoebels.com/map/?location=Fascination&v=cfcdc267f6a0"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "waterCurrent",
+      "gravity"
+    ]
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 107
+  }
+}

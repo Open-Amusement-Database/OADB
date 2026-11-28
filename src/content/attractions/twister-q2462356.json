@@ -1,12 +1,12 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q2462356",
   "slug": "twister",
   "wikidataId": "Q2462356",
   "parkId": "q3198042",
   "name": "Twister",
-  "status": "operating",
-  "description": "roller coaster at Knoebels Amusement Resort in Pennsylvania",
+  "status": "seasonal",
+  "description": "Knoebels-built wooden coaster designed by John Fetterman. It adapts the layout of Mr. Twister at the original Elitch Gardens in Denver.",
   "location": {
     "lat": 40.8772845,
     "lng": -76.5039695
@@ -16,6 +16,69 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/3700461519",
       "description": "OpenStreetMap node coordinates for Twister. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Roller Coaster DataBase — Twister design and technical specifications",
+      "url": "https://rcdb.com/546.htm"
+    },
+    {
+      "name": "Knoebels — 100 Years of Knoebels, operator’s historical timeline",
+      "url": "https://knoebels.com/timeline/?v=cfcdc267f6a0"
+    },
+    {
+      "name": "Knoebels — official current ride directory",
+      "url": "https://knoebels.com/rides/?v=cfcdc267f6a0"
+    },
+    {
+      "name": "Society of Architectural Historians — Knoebels resort and Rocket move",
+      "url": "https://sah-archipedia.org/buildings/PA-02-NB4"
     }
-  ]
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "wood",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 1188.72,
+    "metrics": {
+      "heightM": 30.97,
+      "maxSpeedKmh": 82.88,
+      "dropM": 27.31,
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 24
+  },
+  "history": [
+    {
+      "date": "1999",
+      "title": "New Twister opens at Knoebels",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Twister design and technical specifications",
+          "url": "https://rcdb.com/546.htm"
+        },
+        {
+          "name": "Knoebels — 100 Years of Knoebels, operator’s historical timeline",
+          "url": "https://knoebels.com/timeline/?v=cfcdc267f6a0"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 107,
+    "minUnaccompanied": 107
+  }
 }
