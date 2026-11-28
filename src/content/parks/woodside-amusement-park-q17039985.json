@@ -1,12 +1,157 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q17039985",
   "slug": "woodside-amusement-park",
   "wikidataId": "Q17039985",
   "name": "Woodside Amusement Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "countryCode": "US",
+    "region": "Pennsylvania",
     "locality": "Philadelphia",
-    "countryCode": "US"
-  }
+    "streetAddress": "Ford Road near Monument Road"
+  },
+  "geo": {
+    "lat": 39.9993,
+    "lng": -75.2115
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Pennsylvania"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Philadelphia County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Philadelphia"
+    }
+  ],
+  "sources": [
+    {
+      "name": "University of Pennsylvania, West Philadelphia Collaborative History",
+      "url": "https://collaborativehistory.gse.upenn.edu/stories/woodside-park",
+      "description": "1897 opening, trolley company founder, eyewitness ride descriptions, segregated swimming pool and 1955 closure."
+    },
+    {
+      "name": "National Carousel Association, machine 493",
+      "url": "https://carousels.org/USACensus/census.pl?NCANo=493",
+      "description": "Manufacturer history, successive locations, storage and restored public operation."
+    },
+    {
+      "name": "Carousel News & Trader, January 2009",
+      "url": "https://carouselhistory.com/wp-content/uploads/2016/07/Carousel-News-and-Trader-January-2009-PDF.pdf",
+      "description": "Restoration participants’ accounts, post-1955 storage and the Lambertville loan."
+    },
+    {
+      "name": "Please Touch Museum, current exhibits",
+      "url": "https://www.pleasetouchmuseum.org/learn/exhibits/",
+      "description": "The museum offers rides on the original Woodside carousel."
+    },
+    {
+      "name": "The Billboard, March 17, 1956, p. 60",
+      "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1956/Billboard%201956-03-17.pdf",
+      "description": "Atlantic City pier manager Max Tubis specifies cars and other Skooter equipment, and a newly built pavilion."
+    },
+    {
+      "name": "Roller Coaster DataBase, Woodside Park",
+      "url": "https://rcdb.com/5829.htm",
+      "description": "Coaster identifications cross-checked against period press and the local historical project."
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q17039985",
+      "description": "Park identity and geographic discovery."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/196358957",
+      "description": "Ford Road beside the former grounds near Five Points. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "U.S. Census Bureau geocoder",
+      "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-75.2115&y=39.9993&benchmark=Public_AR_Current&vintage=Current_Current&format=json&layers=all",
+      "description": "Administrative boundaries at the mapped site."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Woodside_Amusement_Park",
+  "history": [
+    {
+      "date": "1897-06-12",
+      "title": "Opened at the trolley terminus",
+      "sources": [
+        {
+          "name": "University of Pennsylvania, West Philadelphia Collaborative History",
+          "url": "https://collaborativehistory.gse.upenn.edu/stories/woodside-park",
+          "description": "1897 opening, trolley company founder, eyewitness ride descriptions, segregated swimming pool and 1955 closure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1946",
+      "title": "Fairmount Park trolley service ended",
+      "sources": [
+        {
+          "name": "University of Pennsylvania, West Philadelphia Collaborative History",
+          "url": "https://collaborativehistory.gse.upenn.edu/stories/woodside-park",
+          "description": "1897 opening, trolley company founder, eyewitness ride descriptions, segregated swimming pool and 1955 closure."
+        }
+      ]
+    },
+    {
+      "date": "1952",
+      "title": "Municipal operation of Crystal Pool followed campaigns for equal access",
+      "sources": [
+        {
+          "name": "University of Pennsylvania, West Philadelphia Collaborative History",
+          "url": "https://collaborativehistory.gse.upenn.edu/stories/woodside-park",
+          "description": "1897 opening, trolley company founder, eyewitness ride descriptions, segregated swimming pool and 1955 closure."
+        }
+      ]
+    },
+    {
+      "date": "1955",
+      "title": "Final amusement season",
+      "sources": [
+        {
+          "name": "University of Pennsylvania, West Philadelphia Collaborative History",
+          "url": "https://collaborativehistory.gse.upenn.edu/stories/woodside-park",
+          "description": "1897 opening, trolley company founder, eyewitness ride descriptions, segregated swimming pool and 1955 closure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "fairmount-park-transportation-company",
+      "sources": [
+        {
+          "name": "University of Pennsylvania, West Philadelphia Collaborative History",
+          "url": "https://collaborativehistory.gse.upenn.edu/stories/woodside-park",
+          "description": "1897 opening, trolley company founder, eyewitness ride descriptions, segregated swimming pool and 1955 closure."
+        }
+      ],
+      "effectiveFrom": "1897"
+    }
+  ]
 }
