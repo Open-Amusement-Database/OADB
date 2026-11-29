@@ -2,17 +2,34 @@
   "id": "q564646",
   "slug": "tokyo-dome-city-attractions",
   "wikidataId": "Q564646",
-  "name": "Tokyo Dome City Attractions",
+  "draft": false,
+  "name": "東京ドームシティアトラクションズ",
   "status": "operating",
+  "website": "https://www.tokyo-dome.co.jp/at-raku",
   "address": {
-    "locality": "Kōraku",
-    "countryCode": "JP"
+    "streetAddress": "後楽1-3-61",
+    "postalCode": "112-0004",
+    "locality": "文京区",
+    "region": "東京都",
+    "countryCode": "JP",
+    "full": "〒112-0004 東京都文京区後楽1-3-61"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "東京都"
+    },
+    {
+      "adminLevel": 7,
+      "name": "文京区"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "tokyo-dome",
+      "effectiveFrom": "1955-07-09"
+    }
+  ],
   "socials": {
     "x": "https://x.com/at_raku",
     "facebook": "https://www.facebook.com/tokyodomecity2000",
@@ -21,9 +38,37 @@
   },
   "sources": [
     {
-      "name": "Tokyo Dome City Attractions — official social accounts",
-      "url": "https://www.tokyo-dome.co.jp/en/socialmedia-accounts",
-      "description": "Official website social links or structured page metadata identify the x, facebook, instagram, youtube accounts recorded in socials. X is specific to Tokyo Dome City Attractions. Other platforms are shared Tokyo Dome City destination accounts. Checked 2026-11-18."
+      "name": "東京ドームシティ アトラクションズ — 営業時間",
+      "url": "https://www.tokyo-dome.co.jp/at-raku/schedule-price",
+      "description": "Sunday 29 November 2026 is 10:00–20:00. Fees were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — 東京ドームシティアトラクションズ",
+      "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%E3%82%A2%E3%83%88%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%BA",
+      "description": "Opened 1955-07-09 as 後楽園ゆうえんち. Renamed on 2003-04-17, when admission became free. Operated by 株式会社東京ドーム. The stadium, LaQua spa, and hotel were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/10047290308",
+      "description": "A reverse lookup of the Wikidata point hit an unnamed vending machine, so coordinates were omitted. The label postal code is 112-8562 against the complex address 112-0004."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3%E3%82%A2%E3%83%88%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%BA&ns6=1",
+      "description": "A Commons search was made and no file was attached. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1955-07-09",
+      "title": "Opened",
+      "description": "Opened as 後楽園ゆうえんち. Renamed 東京ドームシティアトラクションズ on 2003-04-17.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
