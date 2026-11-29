@@ -4,15 +4,8 @@
   "wikidataId": "Q11371381",
   "name": "Twenty Four Eyes Movie Studio",
   "status": "operating",
-  "address": {
-    "locality": "Shōdoshima-chō",
-    "countryCode": "JP"
-  },
-  "administrativeRegionLevel1": {
-    "name": "Kagawa Prefecture",
-    "wikidataId": "Q161454"
-  },
-  "draft": true,
+  "draft": false,
+  "website": "https://www.24hitomi.or.jp/",
   "socials": {
     "x": "https://x.com/24_hitomi",
     "facebook": "https://www.facebook.com/24hitomi.or.jp",
@@ -24,16 +17,65 @@
       }
     ]
   },
+  "address": {
+    "streetAddress": "931 Ko, Tanoura",
+    "postalCode": "761-4424",
+    "locality": "Shodoshima",
+    "region": "Kagawa Prefecture",
+    "countryCode": "JP",
+    "full": "931 Ko, Tanoura, Shodoshima, Shozu County, Kagawa 761-4424, Japan"
+  },
+  "geo": {
+    "lat": 34.444733,
+    "lng": 134.288222
+  },
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "misaki-bunkyojo-hozonkai",
+      "sources": [
+        {
+          "name": "一般財団法人岬の分教場保存会 — 定款",
+          "url": "https://www.24hitomi.or.jp/top/images/down/teikan.pdf?v=2",
+          "description": "The foundation's name is 一般財団法人岬の分教場保存会. Its principal office is in Shodoshima, and its business includes operating 二十四の瞳映画村."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Twenty Four Eyes Movie Studio — official social accounts",
-      "url": "https://www.24hitomi.or.jp/",
-      "description": "Official website links the x, facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "name": "二十四の瞳映画村 — 映画村について",
+      "url": "https://www.24hitomi.or.jp/eigamura/",
+      "description": "The village is the rebuilt open set of the film 二十四の瞳. Entry is 9:00–17:00 and the page says there is no closed day. Phone 0879-82-2455. It names the Tsuboi Sakae Literature Museum, the Shochiku-za cinema, and Kinema no Iori."
     },
     {
-      "name": "Twenty Four Eyes Movie Studio — regional social platforms",
+      "name": "二十四の瞳映画村",
       "url": "https://www.24hitomi.or.jp/",
-      "description": "Official website links the LINE accounts recorded in socials.other. Checked 2026-11-18."
+      "description": "Address markup gives 田浦甲931, postal 761-4424, and the coordinate 34.444733, 134.288222. The visible footer gives 香川県小豆郡小豆島町田浦 without the street number. The page links the Twitter, Instagram, Facebook, and LINE accounts. Shochiku-za is described as having 40 seats."
+    },
+    {
+      "name": "一般財団法人岬の分教場保存会 — 定款",
+      "url": "https://www.24hitomi.or.jp/top/images/down/teikan.pdf?v=2",
+      "description": "The foundation's name is 一般財団法人岬の分教場保存会. Its principal office is in Shodoshima, and its business includes operating 二十四の瞳映画村."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/426547200",
+      "description": "Way 426547200 is named 二十四の瞳映画村. The site coordinate reverse-hits that way. The way centre reverse-hits the roadside node せんせ あそぼ, so the site coordinate was kept. Postal 761-4424 matches the way. Hierarchy uses Kagawa relation 3795064, Shozu County relation 4051448, and Shodoshima relation 4051395. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Kagawa Prefecture"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Shozu County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Shodoshima"
     }
   ]
 }
