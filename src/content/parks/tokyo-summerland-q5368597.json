@@ -2,17 +2,39 @@
   "id": "q5368597",
   "slug": "tokyo-summerland",
   "wikidataId": "Q5368597",
-  "name": "Tokyo Summerland",
-  "status": "operating",
+  "draft": false,
+  "name": "東京サマーランド",
+  "status": "seasonal",
+  "website": "https://www.summerland.co.jp/",
+  "areaHectares": 129.406951,
   "address": {
-    "locality": "Akiruno",
-    "countryCode": "JP"
+    "streetAddress": "上代継600",
+    "postalCode": "197-0832",
+    "locality": "あきる野市",
+    "region": "東京都",
+    "countryCode": "JP",
+    "full": "〒197-0832 東京都あきる野市上代継600"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
+  "geo": {
+    "lat": 35.717417,
+    "lng": 139.277389
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "東京都"
+    },
+    {
+      "adminLevel": 7,
+      "name": "あきる野市"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "tokyo-summerland",
+      "effectiveFrom": "1971"
+    }
+  ],
   "socials": {
     "x": "https://x.com/TokyoSummerland",
     "facebook": "https://www.facebook.com/TokyoSummerland",
@@ -28,14 +50,42 @@
   },
   "sources": [
     {
-      "name": "Tokyo Summerland — official social accounts",
-      "url": "https://www.summerland.co.jp/",
-      "description": "Official website links the x, facebook, instagram, tiktok, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "name": "東京サマーランド — 屋外プール営業終了",
+      "url": "https://www.summerland.co.jp/information/10164/",
+      "description": "Outdoor pools, Monster Stream, and DEKASLA ended the 2026 season on 2026-09-27. The indoor pool and amusement area stayed open through 2026-10-12. The park is closed from 2026-10-13. Sunday 29 November 2026 is inside that closure. Checked 2026-11-29."
     },
     {
-      "name": "Tokyo Summerland — regional social platforms",
-      "url": "https://www.summerland.co.jp/",
-      "description": "Official website links the LINE accounts recorded in socials.other. Checked 2026-11-18."
+      "name": "東京サマーランド — 交通案内",
+      "url": "https://www.summerland.co.jp/access/",
+      "description": "Address 〒197-0832 東京都あきる野市上代継600. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — 東京サマーランド",
+      "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%82%B5%E3%83%9E%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89",
+      "description": "The park opened on 1967-07-08 as サマーランド. The 1970-09-28 date is the operating company's establishment, not the park opening. The site area is 1,294,069.51 m². Removed rides were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/211459575",
+      "description": "Way 211459575 named 東京サマーランド reverse-hits itself, so the coordinates were stored. The label postal code is 197-0831 against the official 197-0832."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E6%9D%B1%E4%BA%AC%E3%82%B5%E3%83%9E%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89&ns6=1",
+      "description": "File:東京サマーランド.jpg was not attached. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1967-07-08",
+      "title": "Opened",
+      "description": "Opened as サマーランド. The outdoor amusement area opened in October 1967.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
