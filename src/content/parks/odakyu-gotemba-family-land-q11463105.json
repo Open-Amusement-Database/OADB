@@ -3,14 +3,81 @@
   "slug": "odakyu-gotemba-family-land",
   "wikidataId": "Q11463105",
   "name": "Odakyu Gotemba Family Land",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
     "locality": "Gotemba",
-    "countryCode": "JP"
+    "region": "Shizuoka Prefecture",
+    "countryCode": "JP",
+    "full": "Gotemba, Shizuoka, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Shizuoka Prefecture",
-    "wikidataId": "Q131320"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "odakyu-electric-railway",
+      "effectiveFrom": "1974-11-15",
+      "effectiveTo": "1999-09-05",
+      "sources": [
+        {
+          "name": "小田急電鉄 — 会社小史・略年表",
+          "url": "https://www.odakyu.jp/company/history/",
+          "description": "Gotemba Family Land began operation on 15 November 1974 and closed on 5 September 1999. The street address was not on the page."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1974-11-15",
+      "title": "Opened",
+      "description": "Odakyu Electric Railway began operating Gotemba Family Land.",
+      "sources": [
+        {
+          "name": "小田急電鉄 — 会社小史・略年表",
+          "url": "https://www.odakyu.jp/company/history/",
+          "description": "Gotemba Family Land began operation on 15 November 1974 and closed on 5 September 1999. The street address was not on the page."
+        }
+      ]
+    },
+    {
+      "date": "1999-09-05",
+      "title": "Closed",
+      "description": "The amusement park closed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "小田急電鉄 — 会社小史・略年表",
+          "url": "https://www.odakyu.jp/company/history/",
+          "description": "Gotemba Family Land began operation on 15 November 1974 and closed on 5 September 1999. The street address was not on the page."
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Shizuoka Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Gotemba"
+    }
+  ],
+  "sources": [
+    {
+      "name": "小田急電鉄 — 会社小史・略年表",
+      "url": "https://www.odakyu.jp/company/history/",
+      "description": "Gotemba Family Land began operation on 15 November 1974 and closed on 5 September 1999. The street address was not on the page."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/3793581",
+      "description": "The cited coordinate reverse-hits Gotemba city hall, and relation 4679108 is the city boundary, so no point was stored. Hierarchy uses Shizuoka relation 3793581 and Gotemba relation 4679108. OpenStreetMap data is licensed under ODbL."
+    }
+  ]
 }
