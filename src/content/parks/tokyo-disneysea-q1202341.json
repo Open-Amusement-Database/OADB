@@ -4,15 +4,65 @@
   "wikidataId": "Q1202341",
   "name": "Tokyo DisneySea",
   "status": "operating",
+  "draft": false,
+  "website": "https://www.tokyodisneyresort.jp/tds/",
   "address": {
-    "locality": "Maihama",
-    "countryCode": "JP"
+    "postalCode": "279-0031",
+    "locality": "Urayasu",
+    "region": "Chiba Prefecture",
+    "countryCode": "JP",
+    "full": "Maihama, Urayasu, Chiba 279-0031, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Chiba Prefecture",
-    "wikidataId": "Q80011"
-  },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Chiba Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Urayasu"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "oriental-land-company",
+      "effectiveFrom": "2001-09-04",
+      "notes": "Open 9:00–21:00 on Sunday 29 November 2026. Oriental Land operates the park under license from Disney Enterprises, Inc.",
+      "sources": [
+        {
+          "name": "Tokyo DisneySea — November 2026 calendar",
+          "url": "https://www.tokyodisneyresort.jp/en/tds/monthly/calendar/202611/",
+          "description": "Sunday 29 November 2026 is open 9:00 a.m.–9:00 p.m. Ticket prices were not stored. Checked 2026-11-29."
+        },
+        {
+          "name": "Oriental Land — Facility Overview",
+          "url": "https://www.olc.co.jp/en/facility.html",
+          "description": "Says Oriental Land operates Disney-branded facilities under license from Disney Enterprises, Inc., and lists Tokyo DisneySea. Hotels and Ikspiari were not added. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2001-09-04",
+      "title": "Opened",
+      "description": "Opened its gates at 8:00 a.m. on 4 September 2001.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Oriental Land — Tokyo DisneySea Project",
+          "url": "https://www.olc.co.jp/en/company/history/history05.html",
+          "description": "Says Tokyo DisneySea opened its gates at 8:00 a.m. on 4 September 2001. Construction cost was not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "instagram": "https://www.instagram.com/tokyodisneyresort_official",
     "facebook": "https://www.facebook.com/tdr.jp",
@@ -22,9 +72,49 @@
   },
   "sources": [
     {
+      "name": "Tokyo DisneySea — November 2026 calendar",
+      "url": "https://www.tokyodisneyresort.jp/en/tds/monthly/calendar/202611/",
+      "description": "Sunday 29 November 2026 is open 9:00 a.m.–9:00 p.m. Ticket prices were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "Tokyo DisneySea — Attractions",
+      "url": "https://www.tokyodisneyresort.jp/en/tds/attraction.html",
+      "description": "Official attraction directory and temporary-closure list. Checked 2026-11-29. Future closures that have not started were left operating. Prices were not stored."
+    },
+    {
+      "name": "東京ディズニーシー — アトラクション",
+      "url": "https://www.tokyodisneyresort.jp/tds/attraction.html",
+      "description": "Ended-facility list says Aquatopia closed on 14 September 2026. Checked 2026-11-29."
+    },
+    {
+      "name": "Oriental Land — Tokyo DisneySea Project",
+      "url": "https://www.olc.co.jp/en/company/history/history05.html",
+      "description": "Says Tokyo DisneySea opened its gates at 8:00 a.m. on 4 September 2001. Construction cost was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "Oriental Land — Facility Overview",
+      "url": "https://www.olc.co.jp/en/facility.html",
+      "description": "Says Oriental Land operates Disney-branded facilities under license from Disney Enterprises, Inc., and lists Tokyo DisneySea. Hotels and Ikspiari were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "Oriental Land — About Oriental Land",
+      "url": "https://www.olc.co.jp/en/company/profile.html",
+      "description": "Prints Oriental Land Co., Ltd., established 11 July 1960. Headquarters 1-1 Maihama, Urayasu, Chiba 279-8511 is the company office, not stored as the park address. Capital and staff counts were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — way 203538370",
+      "url": "https://www.openstreetmap.org/way/203538370",
+      "description": "Theme-park way named Tokyo DisneySea. Its centre reverse-hits pedestrian way 1339170896, so coordinates were not stored. The way address label is Maihama, Urayasu, Chiba, postal code 279-0031. OpenStreetMap data is ODbL."
+    },
+    {
+      "name": "Wikimedia Commons search — Tokyo DisneySea",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Tokyo+DisneySea&title=Special:MediaSearch&type=image",
+      "description": "Commons has photographs, including File:Tokyo Disney Sea Mountain.jpg. None were attached."
+    },
+    {
       "name": "Tokyo DisneySea — official social directory",
       "url": "https://www.tokyodisneyresort.jp/top.html",
-      "description": "Rendered official website identifies the instagram, facebook, x, tiktok, youtube accounts recorded in socials. Shared Tokyo Disney Resort accounts promoted on its Japanese homepage. Checked 2026-11-18."
+      "description": "Shared Tokyo Disney Resort accounts promoted on the Japanese homepage. Checked 2026-11-18."
     }
   ]
 }
