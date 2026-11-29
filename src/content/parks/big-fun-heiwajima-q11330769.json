@@ -4,13 +4,104 @@
   "wikidataId": "Q11330769",
   "name": "Big Fun Heiwajima",
   "status": "operating",
+  "draft": false,
+  "website": "https://www.big-fun.jp/",
   "address": {
-    "locality": "Heiwajima",
-    "countryCode": "JP"
+    "streetAddress": "1-1-1 Heiwajima",
+    "postalCode": "143-8532",
+    "locality": "Ota",
+    "region": "Tokyo",
+    "countryCode": "JP",
+    "full": "1-1-1 Heiwajima, Ota, Tokyo 143-8532, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
+  "geo": {
+    "lat": 35.5846564,
+    "lng": 139.7407319
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "keikyu-kaihatsu",
+      "sources": [
+        {
+          "name": "京急開発 — 企業情報",
+          "url": "https://www.keikyu-kaihatsu.co.jp/company/",
+          "description": "The company opened BIGFUN平和島 on 24 July 2002 and lists it as a facility it manages. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "BIGFUN平和島",
+      "url": "https://www.big-fun.jp/",
+      "description": "A leisure complex of amusement facilities, shops, and restaurants. A notice is dated 20 November 2026. Phone 03-3768-9090. Checked 2026-11-29."
+    },
+    {
+      "name": "京急開発 — 企業情報",
+      "url": "https://www.keikyu-kaihatsu.co.jp/company/",
+      "description": "Opened 24 July 2002. The head office address is 〒143-8532 東京都大田区平和島一丁目1番1号. Checked 2026-11-29."
+    },
+    {
+      "name": "BIGFUN平和島 — アクセス・駐車場",
+      "url": "https://www.big-fun.jp/access/",
+      "description": "The complex car park holds 477 cars, with a 2.2 m height limit, and is open 24 hours. Heiwajima Park No. 3 holds 332 cars, with a 2.1 m limit. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/92829390",
+      "description": "Coordinates are the centre of way 92829390, named BIG FUN平和島. Reverse geocode hit unnamed unclassified way 235961886. Hierarchy is Tokyo, Ota, and Heiwajima. The label postal is 143-0006. OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Wikimedia Commons search — ビッグファン平和島",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%83%93%E3%83%83%E3%82%B0%E3%83%95%E3%82%A1%E3%83%B3%E5%B9%B3%E5%92%8C%E5%B3%B6&title=Special:MediaSearch&type=image",
+      "description": "Search returned files, including File:BIG FAN 平和島.jpg. None were attached."
+    }
+  ],
+  "history": [
+    {
+      "date": "1988-11-11",
+      "title": "Leisure building opened",
+      "description": "クアリゾート平和島 opened, centred on 平和島温泉クアハウス, now 天然温泉平和島.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "京急開発 — 企業情報",
+          "url": "https://www.keikyu-kaihatsu.co.jp/company/",
+          "description": "11 November 1988."
+        }
+      ]
+    },
+    {
+      "date": "2002-07-24",
+      "title": "BIGFUN平和島 opened",
+      "description": "The company chronology says the large complex BIGFUN平和島 opened on 24 July 2002.",
+      "sources": [
+        {
+          "name": "京急開発 — 企業情報",
+          "url": "https://www.keikyu-kaihatsu.co.jp/company/",
+          "description": "24 July 2002."
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Ota"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Heiwajima"
+    }
+  ]
 }
