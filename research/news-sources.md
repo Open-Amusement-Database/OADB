@@ -2,7 +2,7 @@
 
 Follow OADB-relevant stories about parks worldwide, regardless of the source's language or home country. Use local-language sources when checking a story. Cite the individual article, release, or public post when it supports a change.
 
-Focus on parks with at least one mechanical attraction. Before adding a new venue for an event or show, identify its qualifying attraction. A sourced announcement of a park’s first mechanical attraction is also relevant news. Skip Burgers’ Zoo for now, including its light festival.
+Focus on parks with at least one mechanical attraction. Before adding a new venue for an event or show, identify its qualifying attraction. A sourced announcement of a park’s first mechanical attraction is also relevant news. Skip Burgers’ Zoo and Sunparks Oostduinkerke aan Zee (including Aquafun) for now.
 
 Include draft parks in the search. Add verified facts and sources to their draft records, and keep unresolved leads in the research backlog. Preserve each park's draft status during news updates.
 
