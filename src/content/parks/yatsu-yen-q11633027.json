@@ -3,14 +3,78 @@
   "slug": "yatsu-yuen",
   "wikidataId": "Q11633027",
   "name": "Yatsu Yūen",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
+  "wikipedia": "https://ja.wikipedia.org/wiki/%E8%B0%B7%E6%B4%A5%E9%81%8A%E5%9C%92",
   "address": {
     "locality": "Narashino",
-    "countryCode": "JP"
+    "region": "Chiba Prefecture",
+    "countryCode": "JP",
+    "full": "Yatsu, Narashino, Chiba, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Chiba Prefecture",
-    "wikidataId": "Q80011"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Chiba Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Narashino"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "keisei-electric-railway",
+      "effectiveFrom": "1925",
+      "effectiveTo": "1982-12-21",
+      "notes": "Keisei operated the park directly. During the war the name was shortened to Yatsu-en. The month of that change was not given.",
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — 谷津遊園",
+          "url": "https://ja.wikipedia.org/wiki/%E8%B0%B7%E6%B4%A5%E9%81%8A%E5%9C%92",
+          "description": "Opened in 1925 as Keisei Yuenchi. Closed on 21 December 1982. Keisei Electric Railway operated it directly. No street number is given. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1925",
+      "title": "Opened",
+      "description": "Opened as Keisei Yuenchi on reclaimed salt fields. The month was not given. It was later renamed Yatsu Yūen.",
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — 谷津遊園",
+          "url": "https://ja.wikipedia.org/wiki/%E8%B0%B7%E6%B4%A5%E9%81%8A%E5%9C%92",
+          "description": "Opened in 1925 as Keisei Yuenchi. Closed on 21 December 1982. Keisei Electric Railway operated it directly. No street number is given. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "1982-12-21",
+      "title": "Closed",
+      "description": "Closed while still reported as profitable. The rose garden later reopened under Narashino City.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — 谷津遊園",
+          "url": "https://ja.wikipedia.org/wiki/%E8%B0%B7%E6%B4%A5%E9%81%8A%E5%9C%92",
+          "description": "Opened in 1925 as Keisei Yuenchi. Closed on 21 December 1982. Keisei Electric Railway operated it directly. No street number is given. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Japanese Wikipedia — 谷津遊園",
+      "url": "https://ja.wikipedia.org/wiki/%E8%B0%B7%E6%B4%A5%E9%81%8A%E5%9C%92",
+      "description": "Opened in 1925 as Keisei Yuenchi. Closed on 21 December 1982. Keisei Electric Railway operated it directly. No street number is given. Checked 2026-11-29."
+    }
+  ]
 }
