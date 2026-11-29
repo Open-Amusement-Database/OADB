@@ -17,6 +17,8 @@ test("resource deep links load the Studio", async ({ page }) => {
   ]) {
     await page.goto(path);
     await expect(page).toHaveTitle("OADB Admin");
+    await page.reload();
+    expect(new URL(page.url()).pathname).toBe(path);
     await expect(page.getByRole("heading", { name: "Studio" })).toBeVisible();
   }
 });

@@ -1,3 +1,15 @@
 [build]
   command = "pnpm build"
   publish = "dist"
+
+# Reserve the API namespace. Netlify serves the real endpoint and function first.
+[[redirects]]
+  from = "/admin/api/*"
+  to = "/404.html"
+  status = 404
+
+# Existing files such as the field page and its JSON take precedence.
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200

@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import { collectionNames } from "./src/studio/core/collections";
 import { preserveStudioOnContentReload } from "./src/studio/vite-plugin-admin-hmr";
 import { studioPhotoRecognition } from "./src/studio/server/vite-plugin-photo-recognition";
 
@@ -17,6 +18,14 @@ export default defineConfig({
     "/parks/efteling/vogelrok": "/parks/efteling/vogel-rok",
   },
   vite: {
+    server: {
+      // Dev and preview serve Studio at the requested URL, just like the Netlify rewrite.
+      proxy: {
+        [`^/admin/(?:${[...collectionNames, "contribute", "locations"].join("|")})(?:[/?]|$)`]: {
+          bypass: () => "/admin/",
+        },
+      },
+    },
     optimizeDeps: {
       exclude: ["maplibre-gl"],
     },
