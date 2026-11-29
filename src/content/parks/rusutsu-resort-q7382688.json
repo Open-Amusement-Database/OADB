@@ -2,17 +2,32 @@
   "id": "q7382688",
   "slug": "rusutsu-resort",
   "wikidataId": "Q7382688",
-  "name": "Rusutsu Resort",
-  "status": "operating",
+  "draft": false,
+  "name": "ルスツリゾート",
+  "status": "seasonal",
+  "website": "https://rusutsu.com/",
   "address": {
-    "locality": "Rusutsu",
-    "countryCode": "JP"
+    "streetAddress": "字泉川13番地",
+    "postalCode": "048-1711",
+    "locality": "留寿都村",
+    "region": "北海道",
+    "countryCode": "JP",
+    "full": "〒048-1711 北海道虻田郡留寿都村字泉川13番地"
   },
-  "administrativeRegionLevel1": {
-    "name": "Hokkaido",
-    "wikidataId": "Q1037393"
-  },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "北海道"
+    },
+    {
+      "adminLevel": 6,
+      "name": "虻田郡"
+    },
+    {
+      "adminLevel": 7,
+      "name": "留寿都村"
+    }
+  ],
   "socials": {
     "x": "https://x.com/rusutsuitter",
     "facebook": "https://www.facebook.com/RusutsuResort",
@@ -22,9 +37,25 @@
   },
   "sources": [
     {
-      "name": "Rusutsu Resort — official social accounts",
-      "url": "https://rusutsu.com/",
-      "description": "Official website links the x, facebook, instagram, tiktok, youtube accounts recorded in socials. Shared Rusutsu Resort accounts. Checked 2026-11-18."
+      "name": "ルスツリゾート遊園地 — 営業時間・料金",
+      "url": "https://rusutsu.com/amusement-park/calendar-tickets/",
+      "description": "The 2026 amusement season ran from 2026-04-29 through 2026-10-18. Closed Mondays except holidays, Golden Week, July, and August. Sunday 29 November 2026 is after the season. Fees were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "ルスツリゾート — スキー場オープン延期",
+      "url": "https://rusutsu.com/ko/information/for-hotel-guests/",
+      "description": "The ski area's planned 2026-11-28 opening was postponed on 2026-11-27 for lack of snow. No new opening day was given. The hotels were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1305497341",
+      "description": "A reverse lookup of the Wikidata point hit an unnamed parking area beside Route 230. The label postal code is 048-1731 against 048-1711, so coordinates were omitted."
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Rusutsu_Resort_Monument.jpg",
+      "description": "File:Rusutsu Resort Monument.jpg was not attached. Checked 2026-11-29."
     }
-  ]
+  ],
+  "history": []
 }
