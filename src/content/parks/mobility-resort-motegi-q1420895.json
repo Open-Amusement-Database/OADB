@@ -4,23 +4,120 @@
   "wikidataId": "Q1420895",
   "name": "Mobility Resort Motegi",
   "status": "operating",
+  "draft": false,
+  "website": "https://www.mr-motegi.jp/",
   "address": {
+    "streetAddress": "120-1 Hiyama",
+    "postalCode": "321-3597",
     "locality": "Motegi",
-    "countryCode": "JP"
+    "region": "Tochigi",
+    "countryCode": "JP",
+    "full": "120-1 Hiyama, Motegi, Haga, Tochigi 321-3597, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tochigi Prefecture",
-    "wikidataId": "Q44843"
-  },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tochigi"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Haga"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Motegi"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "honda-mobilityland",
+      "effectiveFrom": "1997",
+      "notes": "On Sunday 29 November 2026 the resort hours notice gives 9:30–16:30. Opened in 1997 as Twin Ring Motegi and renamed on 1 March 2022.",
+      "sources": [
+        {
+          "name": "モビリティリゾートもてぎ — 2026年11月営業時間",
+          "url": "https://www.mr-motegi.jp/foods_m/pdf/2026-11time.pdf",
+          "description": "The resort column gives 9:30–16:30 for Saturday 28 and Sunday 29 November 2026. Checked 2026-11-29."
+        },
+        {
+          "name": "ホンダモビリティランド — 名称変更",
+          "url": "https://www.honda-ml.co.jp/newsrelease/motegi/2022/03/0301_motegi.pdf",
+          "description": "The company operates the resort. Twin Ring Motegi opened in 1997 and was renamed Mobility Resort Motegi on 1 March 2022. The about-640-hectare site was not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1997",
+      "title": "Opened",
+      "description": "Opened as Twin Ring Motegi. The release gives the year, not the month.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ホンダモビリティランド — 名称変更",
+          "url": "https://www.honda-ml.co.jp/newsrelease/motegi/2022/03/0301_motegi.pdf",
+          "description": "The company operates the resort. Twin Ring Motegi opened in 1997 and was renamed Mobility Resort Motegi on 1 March 2022. The about-640-hectare site was not stored. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "2022-03-01",
+      "title": "Renamed",
+      "description": "The facility name changed from Twin Ring Motegi to Mobility Resort Motegi.",
+      "sources": [
+        {
+          "name": "ホンダモビリティランド — 名称変更",
+          "url": "https://www.honda-ml.co.jp/newsrelease/motegi/2022/03/0301_motegi.pdf",
+          "description": "The company operates the resort. Twin Ring Motegi opened in 1997 and was renamed Mobility Resort Motegi on 1 March 2022. The about-640-hectare site was not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "youtube": "https://www.youtube.com/c/motegiofficial"
   },
   "sources": [
     {
+      "name": "モビリティリゾートもてぎ — アトラクション一覧",
+      "url": "https://www.mr-motegi.jp/park/guide/",
+      "description": "Lists the current park and Hello Woods activities. Prices were not stored. The forest driving school closed on 12 October 2026, and two UNI-ONE activities closed on 31 July 2026. Those were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "モビリティリゾートもてぎ — 2026年11月営業時間",
+      "url": "https://www.mr-motegi.jp/foods_m/pdf/2026-11time.pdf",
+      "description": "The resort column gives 9:30–16:30 for Saturday 28 and Sunday 29 November 2026. Checked 2026-11-29."
+    },
+    {
+      "name": "モビリティリゾートもてぎ — アクセス",
+      "url": "https://www.mr-motegi.jp/access_m/index.html",
+      "description": "Address 〒321-3597 栃木県芳賀郡茂木町桧山120-1. Checked 2026-11-29."
+    },
+    {
+      "name": "ホンダモビリティランド — 名称変更",
+      "url": "https://www.honda-ml.co.jp/newsrelease/motegi/2022/03/0301_motegi.pdf",
+      "description": "The company operates the resort. Twin Ring Motegi opened in 1997 and was renamed Mobility Resort Motegi on 1 March 2022. The about-640-hectare site was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — way 310896629",
+      "url": "https://www.openstreetmap.org/way/310896629",
+      "description": "The cited point reverse-hits an unnamed road, so coordinates were not stored. Hierarchy uses Tochigi, Haga, and Motegi."
+    },
+    {
+      "name": "Wikimedia Commons search — モビリティリゾートもてぎ",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%83%A2%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E3%82%82%E3%81%A6%E3%81%8E&title=Special:MediaSearch&type=image",
+      "description": "Commons search returned 287 files, including File:Twin Ring Motegi west map.svg. None were attached."
+    },
+    {
       "name": "Mobility Resort Motegi — official social accounts",
       "url": "https://www.mr-motegi.jp/",
-      "description": "Official website links the youtube accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the YouTube account. Checked 2026-11-18."
     }
   ]
 }
