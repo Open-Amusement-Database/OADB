@@ -4,15 +4,83 @@
   "wikidataId": "Q17215455",
   "name": "Tsukuba Wanwan Land",
   "status": "operating",
+  "draft": false,
+  "website": "https://wanwan-land.co.jp/",
+  "wikipedia": "https://ja.wikipedia.org/wiki/%E3%81%A4%E3%81%8F%E3%81%B0%E3%82%8F%E3%82%93%E3%82%8F%E3%82%93%E3%83%A9%E3%83%B3%E3%83%89",
   "address": {
+    "streetAddress": "579 Numata",
+    "postalCode": "300-4353",
     "locality": "Tsukuba",
-    "countryCode": "JP"
+    "region": "Ibaraki",
+    "countryCode": "JP",
+    "full": "579 Numata, Tsukuba, Ibaraki 300-4353, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Ibaraki Prefecture",
-    "wikidataId": "Q83273"
+  "geo": {
+    "lat": 36.203667,
+    "lng": 140.075194
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Ibaraki"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Tsukuba"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "sansui-corporation",
+      "effectiveFrom": "1996-04-27",
+      "notes": "On Sunday 29 November 2026 the seasonal hours are 10:00–16:00.",
+      "sources": [
+        {
+          "name": "つくばわんわんランド — 公式サイト",
+          "url": "https://wanwan-land.co.jp/",
+          "description": "Address 〒300-4353 茨城県つくば市大字沼田579. November through February hours are 10:00–16:00. March through October hours are 10:00–17:00. Checked 2026-11-29."
+        },
+        {
+          "name": "Japanese Wikipedia — つくばわんわんランド",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%A4%E3%81%8F%E3%81%B0%E3%82%8F%E3%82%93%E3%82%8F%E3%82%93%E3%83%A9%E3%83%B3%E3%83%89",
+          "description": "Opened 1996-04-27 as Tsukuba Wanwan Zoo and was renamed in April 1998. Operator 株式会社サンスイコーポレーション. The about-30,000 m² area and about-150,000 yearly visitors were not stored. The pet school next door was not added. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1996-04-27",
+      "title": "Opened",
+      "description": "Opened as Tsukuba Wanwan Zoo on a former tennis-club site.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — つくばわんわんランド",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%A4%E3%81%8F%E3%81%B0%E3%82%8F%E3%82%93%E3%82%8F%E3%82%93%E3%83%A9%E3%83%B3%E3%83%89",
+          "description": "Opened 1996-04-27 as Tsukuba Wanwan Zoo and was renamed in April 1998. Operator 株式会社サンスイコーポレーション. The about-30,000 m² area and about-150,000 yearly visitors were not stored. The pet school next door was not added. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "1998-04",
+      "title": "Renamed",
+      "description": "Renamed Tsukuba Wanwan Land. The page gives the month, not the day.",
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — つくばわんわんランド",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%A4%E3%81%8F%E3%81%B0%E3%82%8F%E3%82%93%E3%82%8F%E3%82%93%E3%83%A9%E3%83%B3%E3%83%89",
+          "description": "Opened 1996-04-27 as Tsukuba Wanwan Zoo and was renamed in April 1998. Operator 株式会社サンスイコーポレーション. The about-30,000 m² area and about-150,000 yearly visitors were not stored. The pet school next door was not added. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "facebook": "https://www.facebook.com/tsukuba.wanwan",
     "instagram": "https://www.instagram.com/wanwan_wansta",
@@ -22,9 +90,29 @@
   },
   "sources": [
     {
+      "name": "つくばわんわんランド — 公式サイト",
+      "url": "https://wanwan-land.co.jp/",
+      "description": "Address 〒300-4353 茨城県つくば市大字沼田579. November through February hours are 10:00–16:00. March through October hours are 10:00–17:00. Checked 2026-11-29."
+    },
+    {
+      "name": "Japanese Wikipedia — つくばわんわんランド",
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%A4%E3%81%8F%E3%81%B0%E3%82%8F%E3%82%93%E3%82%8F%E3%82%93%E3%83%A9%E3%83%B3%E3%83%89",
+      "description": "Opened 1996-04-27 as Tsukuba Wanwan Zoo and was renamed in April 1998. Operator 株式会社サンスイコーポレーション. The about-30,000 m² area and about-150,000 yearly visitors were not stored. The pet school next door was not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — way 384774527",
+      "url": "https://www.openstreetmap.org/way/384774527",
+      "description": "The cited point reverse-hits theme-park way 384774527 named つくばわんわんランド. The label postal is 300-4212, which does not match the official 300-4353. Hierarchy uses Ibaraki and Tsukuba."
+    },
+    {
+      "name": "Wikimedia Commons search — つくばわんわんランド",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%81%A4%E3%81%8F%E3%81%B0%E3%82%8F%E3%82%93%E3%82%8F%E3%82%93%E3%83%A9%E3%83%B3%E3%83%89&title=Special:MediaSearch&type=image",
+      "description": "Commons search returned 18 files, including File:TsukubaWanWanLand(Entrance).jpg. None were attached."
+    },
+    {
       "name": "Tsukuba Wanwan Land — official social accounts",
       "url": "https://wanwan-land.co.jp/",
-      "description": "Official website links the facebook, instagram, tiktok, x, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the facebook, instagram, tiktok, x, and youtube accounts recorded in socials. Checked 2026-11-18."
     }
   ]
 }
