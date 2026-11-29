@@ -3,14 +3,110 @@
   "slug": "futako-tamagawa-en",
   "wikidataId": "Q11371458",
   "name": "Futako Tamagawa-en",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
-    "locality": "Tamagawa",
-    "countryCode": "JP"
+    "locality": "Tamagawa, Setagaya",
+    "region": "Tokyo",
+    "countryCode": "JP",
+    "full": "Tamagawa, Setagaya, Tokyo, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "tokyu-fudosan",
+      "effectiveFrom": "1954",
+      "effectiveTo": "1985",
+      "notes": "The company history names Tokyu Fudosan as the 1954 opener and gives 1985 as the closure year. It does not name a later operator.",
+      "sources": [
+        {
+          "name": "東急100年史 — 二子玉川プロジェクト",
+          "url": "https://www.tokyu.co.jp/history/chapter08_3_2/",
+          "description": "Tamagawa Electric Railway opened 玉川第二遊園地 in 1922. In 1954 Tokyu Fudosan reopened that ground as 二子玉川園. The same page says the park closed in 1985 and does not give the day or name another operator. In February 1992 the site was used as Futako Tamagawa Timespark, a separate temporary complex."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1922",
+      "title": "Tamagawa second amusement ground opened",
+      "description": "Tamagawa Electric Railway opened 玉川第二遊園地 on this ground.",
+      "sources": [
+        {
+          "name": "東急100年史 — 二子玉川プロジェクト",
+          "url": "https://www.tokyu.co.jp/history/chapter08_3_2/",
+          "description": "Tamagawa Electric Railway opened 玉川第二遊園地 in 1922. In 1954 Tokyu Fudosan reopened that ground as 二子玉川園. The same page says the park closed in 1985 and does not give the day or name another operator. In February 1992 the site was used as Futako Tamagawa Timespark, a separate temporary complex."
+        }
+      ]
+    },
+    {
+      "date": "1954",
+      "title": "Opened as Futako Tamagawa-en",
+      "description": "Tokyu Fudosan reopened the ground as 二子玉川園. The page gives the year and not the day.",
+      "sources": [
+        {
+          "name": "東急100年史 — 二子玉川プロジェクト",
+          "url": "https://www.tokyu.co.jp/history/chapter08_3_2/",
+          "description": "Tamagawa Electric Railway opened 玉川第二遊園地 in 1922. In 1954 Tokyu Fudosan reopened that ground as 二子玉川園. The same page says the park closed in 1985 and does not give the day or name another operator. In February 1992 the site was used as Futako Tamagawa Timespark, a separate temporary complex."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Closed",
+      "description": "The park closed in 1985. The company history and a Tokyu photograph of the closure give the year and not the day.",
+      "sources": [
+        {
+          "name": "東急100年史 — 二子玉川プロジェクト",
+          "url": "https://www.tokyu.co.jp/history/chapter08_3_2/",
+          "description": "Tamagawa Electric Railway opened 玉川第二遊園地 in 1922. In 1954 Tokyu Fudosan reopened that ground as 二子玉川園. The same page says the park closed in 1985 and does not give the day or name another operator. In February 1992 the site was used as Futako Tamagawa Timespark, a separate temporary complex."
+        },
+        {
+          "name": "東急フォトミュージアム — 二子玉川園（遊園地）閉園",
+          "url": "https://tokyu.shibuyaphotomuseum.jp/detail/2237/",
+          "description": "Tokyu Corporation dates a photograph of the amusement park's closure to 1985 and does not give the day."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "東急100年史 — 二子玉川プロジェクト",
+      "url": "https://www.tokyu.co.jp/history/chapter08_3_2/",
+      "description": "Tamagawa Electric Railway opened 玉川第二遊園地 in 1922. In 1954 Tokyu Fudosan reopened that ground as 二子玉川園. The same page says the park closed in 1985 and does not give the day or name another operator. In February 1992 the site was used as Futako Tamagawa Timespark, a separate temporary complex."
+    },
+    {
+      "name": "東急フォトミュージアム — 二子玉川園（遊園地）閉園",
+      "url": "https://tokyu.shibuyaphotomuseum.jp/detail/2237/",
+      "description": "Tokyu Corporation dates a photograph of the amusement park's closure to 1985 and does not give the day."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/1759474",
+      "description": "The cited coordinate reverse-hits Tamagawa-dori, so no park point was stored. Hierarchy uses Tokyo relation 1543125 and Setagaya relation 1759474. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Setagaya"
+    }
+  ]
 }
