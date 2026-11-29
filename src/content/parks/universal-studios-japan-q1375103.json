@@ -4,15 +4,71 @@
   "wikidataId": "Q1375103",
   "name": "Universal Studios Japan",
   "status": "operating",
+  "draft": false,
+  "website": "https://www.usj.co.jp/",
+  "areaHectares": 54,
   "address": {
-    "locality": "Sakurajima",
-    "countryCode": "JP"
+    "streetAddress": "2-1-33 Sakurajima",
+    "postalCode": "554-0031",
+    "locality": "Osaka",
+    "region": "Osaka",
+    "countryCode": "JP",
+    "full": "2-1-33 Sakurajima, Konohana-ku, Osaka 554-0031, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Osaka Prefecture",
-    "wikidataId": "Q122723"
-  },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Osaka"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Osaka"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Konohana"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "usj-llc",
+      "effectiveFrom": "2001-03-31",
+      "notes": "On Sunday 29 November 2026 the official calendar gives park hours 8:30–22:00. The predecessor company was established in December 1994 and took the USJ name in March 1996.",
+      "sources": [
+        {
+          "name": "USJ — ticket calendar",
+          "url": "https://ticket2.usj.co.jp/ticket/json/calendar2.json",
+          "description": "Official calendar loaded by the park-information page. 29 November 2026 is open 8:30–22:00. Ticket price bands were not stored. Checked 2026-11-29."
+        },
+        {
+          "name": "ウィキペディア — ユニバーサル・スタジオ・ジャパン",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AB%E3%83%BB%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+          "description": "Opened 31 March 2001 at 2-1-33 Sakurajima, Konohana-ku, Osaka 554-0031. Operator 合同会社ユー・エス・ジェイ. Area 540,000 square metres. The about-16-million 2024 attendance estimate was not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2001-03-31",
+      "title": "Opened",
+      "description": "Opened as the third Universal Studios theme park.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ウィキペディア — ユニバーサル・スタジオ・ジャパン",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AB%E3%83%BB%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+          "description": "Opened 31 March 2001 at 2-1-33 Sakurajima, Konohana-ku, Osaka 554-0031. Operator 合同会社ユー・エス・ジェイ. Area 540,000 square metres. The about-16-million 2024 attendance estimate was not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "instagram": "https://www.instagram.com/universal_studios_japan",
     "x": "https://x.com/USJ_Official",
@@ -28,9 +84,29 @@
   },
   "sources": [
     {
+      "name": "USJ — ticket calendar",
+      "url": "https://ticket2.usj.co.jp/ticket/json/calendar2.json",
+      "description": "Official calendar loaded by the park-information page. 29 November 2026 is open 8:30–22:00. Ticket price bands were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "ウィキペディア — ユニバーサル・スタジオ・ジャパン",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AB%E3%83%BB%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3",
+      "description": "Opened 31 March 2001 at 2-1-33 Sakurajima, Konohana-ku, Osaka 554-0031. Operator 合同会社ユー・エス・ジェイ. Area 540,000 square metres. The about-16-million 2024 attendance estimate was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — way 1115949385",
+      "url": "https://www.openstreetmap.org/way/1115949385",
+      "description": "The cited point reverse-hits outdoor seating on Fulton Street, postal code 554-0031, so coordinates were not stored. Hierarchy uses Osaka Prefecture, Osaka, and Konohana Ward."
+    },
+    {
+      "name": "Wikimedia Commons search — Universal Studios Japan",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Universal+Studios+Japan&title=Special:MediaSearch&type=image",
+      "description": "Commons search returned 6290 files, including File:Universal Studios Japan entrance.jpg. None were attached."
+    },
+    {
       "name": "Universal Studios Japan — official social accounts",
       "url": "https://www.usj.co.jp/web/en/us/sns",
-      "description": "Official website social links or structured page metadata identify the instagram, x, facebook, youtube, tiktok, other accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the Instagram, X, Facebook, YouTube, TikTok, and LINE accounts recorded in socials. Checked 2026-11-18."
     }
   ]
 }
