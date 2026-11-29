@@ -2,28 +2,81 @@
   "id": "q863153",
   "slug": "yokohama-hakkeijima-sea-paradise",
   "wikidataId": "Q863153",
-  "name": "Yokohama Hakkeijima Sea Paradise",
+  "draft": false,
+  "name": "横浜・八景島シーパラダイス",
   "status": "operating",
+  "website": "https://www.seaparadise.co.jp/",
   "address": {
-    "locality": "Kanazawa-ku",
-    "countryCode": "JP"
+    "streetAddress": "八景島",
+    "postalCode": "236-0006",
+    "locality": "横浜市",
+    "region": "神奈川県",
+    "countryCode": "JP",
+    "full": "〒236-0006 神奈川県横浜市金沢区八景島"
   },
-  "administrativeRegionLevel1": {
-    "name": "Kanagawa Prefecture",
-    "wikidataId": "Q127513"
-  },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "神奈川県"
+    },
+    {
+      "adminLevel": 7,
+      "name": "横浜市"
+    },
+    {
+      "adminLevel": 8,
+      "name": "金沢区"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "yokohama-hakkeijima",
+      "effectiveFrom": "1993-05-08"
+    }
+  ],
   "socials": {
     "facebook": "https://www.facebook.com/hakkeijima.seaparadise",
     "x": "https://x.com/_seaparadise_",
     "instagram": "https://www.instagram.com/seaparadise_official",
     "youtube": "https://www.youtube.com/channel/UCe-b3jajzFAY3NzwYNS7I4w"
   },
+  "history": [
+    {
+      "date": "1993-05-08",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Yokohama Hakkeijima Sea Paradise — official social accounts",
-      "url": "https://www.seaparadise.co.jp/",
-      "description": "Official website links the facebook, x, instagram, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "name": "横浜・八景島シーパラダイス — 営業時間",
+      "url": "https://www.seaparadise.co.jp/info/index.html",
+      "description": "The hours calendar did not render, so 29 November 2026 hours were not stored. The park is operating. Checked 2026-11-29."
+    },
+    {
+      "name": "横浜・八景島シーパラダイス — アトラクション運行状況",
+      "url": "https://www.seaparadise.co.jp/pleasureland/attraction/time.html",
+      "description": "Fourteen Pleasure Land attractions were on the board. Red Baron and Marine Cart Fantasia were not on it. A weekend-only note was not tied to a named ride. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — 横浜・八景島シーパラダイス",
+      "url": "https://ja.wikipedia.org/wiki/%E6%A8%AA%E6%B5%9C%E3%83%BB%E5%85%AB%E6%99%AF%E5%B3%B6%E3%82%B7%E3%83%BC%E3%83%91%E3%83%A9%E3%83%80%E3%82%A4%E3%82%B9",
+      "description": "Opened 1993-05-08. Operator is the existing 株式会社横浜八景島, which was not rewritten. The infobox area is 76,385.68 m² and the body lease is 76,385.69 m², so area was not stored. The hotel, marina, mall, and aquarium galleries were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://nominatim.openstreetmap.org/reverse?lat=35.336056&lon=139.644583&format=jsonv2",
+      "description": "The Wikipedia point reverse-hits unnamed toilets. The other cited point reverse-hits Aqua Museum. Coordinates were omitted. The label postal code 236-0006 matches."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Yokohama%20Hakkeijima%20Sea%20Paradise",
+      "description": "No Commons file was attached. Checked 2026-11-29."
     }
   ]
 }
