@@ -2,17 +2,34 @@
   "id": "q863180",
   "slug": "hanayashiki",
   "wikidataId": "Q863180",
-  "name": "Hanayashiki",
+  "draft": false,
+  "name": "浅草花やしき",
   "status": "operating",
+  "website": "https://www.hanayashiki.net/",
   "address": {
-    "locality": "Asakusa",
-    "countryCode": "JP"
+    "streetAddress": "浅草2-28-1",
+    "postalCode": "111-0032",
+    "locality": "台東区",
+    "region": "東京都",
+    "countryCode": "JP",
+    "full": "〒111-0032 東京都台東区浅草2-28-1"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "東京都"
+    },
+    {
+      "adminLevel": 7,
+      "name": "台東区"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "hanayashiki-inc",
+      "effectiveFrom": "2004-08-31"
+    }
+  ],
   "socials": {
     "instagram": "https://www.instagram.com/hanayashiki1853",
     "tiktok": "https://www.tiktok.com/@hanayashiki_1853",
@@ -25,16 +42,43 @@
       }
     ]
   },
+  "history": [
+    {
+      "date": "1853",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Hanayashiki — official social accounts",
-      "url": "https://www.hanayashiki.net/",
-      "description": "Official website links the instagram, tiktok, youtube, x accounts recorded in socials.  Checked 2026-11-18."
+      "name": "浅草花やしき — 11月29日の営業",
+      "url": "https://www.hanayashiki.net/archives/20261129/",
+      "description": "Sunday 29 November 2026 is 10:00–18:00, last entry 17:30. A private event is in the park before opening. Checked 2026-11-29."
     },
     {
-      "name": "Hanayashiki — regional social platforms",
-      "url": "https://www.hanayashiki.net/",
-      "description": "Official website links the LINE accounts recorded in socials.other. Checked 2026-11-18."
+      "name": "浅草花やしき — 待ち時間",
+      "url": "https://www.hanayashiki.net/att/waiting-time/",
+      "description": "Eighteen attractions were on the board. The roller coaster pause starts 2026-11-30. Panda Car was not on the board. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — 浅草花やしき",
+      "url": "https://ja.wikipedia.org/wiki/%E6%B5%85%E8%8D%89%E8%8A%B1%E3%82%84%E3%81%97%E3%81%8D",
+      "description": "Opened in 1853. The infobox area is 1,860 tsubo and the body says 5,800 m², so area was not stored. Space Shot ended 2022-02-02 and the tower remains. The theater, Gashapon store, and prices were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/99270201",
+      "description": "The cited point reverse-hits unnamed toilets. Coordinates were omitted. The label postal code 111-0032 matches."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Asakusa%20Hanayashiki",
+      "description": "No Commons file was attached. Checked 2026-11-29."
     }
   ]
 }
