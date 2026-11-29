@@ -4,24 +4,116 @@
   "wikidataId": "Q132181320",
   "name": "PokéPark Kanto",
   "status": "operating",
+  "draft": false,
+  "website": "https://www.pokepark-kanto.co.jp/ppark/top/index",
+  "areaHectares": 2.6,
   "address": {
-    "locality": "Tama-ku",
-    "countryCode": "JP"
+    "streetAddress": "4015-1 Yanokuchi",
+    "postalCode": "206-8725",
+    "locality": "Inagi",
+    "region": "Tokyo",
+    "countryCode": "JP",
+    "full": "4015-1 Yanokuchi, Inagi, Tokyo 206-8725, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Kanagawa Prefecture",
-    "wikidataId": "Q127513"
-  },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Inagi"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "pokepark-kanto-llc",
+      "effectiveFrom": "2026-02-05",
+      "notes": "On 29 November 2026 the posted hours are 11:00–19:00, in force through January 2027. Guests enter after entering Yomiuriland and after 10:45. The park is inside Yomiuriland.",
+      "sources": [
+        {
+          "name": "PokéPark KANTO — hours through January 2027",
+          "url": "https://www.pokepark-kanto.co.jp/ppark/announcement/59/detail/index",
+          "description": "22 October 2026 notice. Until the end of January 2027 the park is open 11:00–19:00. Entry is after entering Yomiuriland and after 10:45. Checked 2026-11-29."
+        },
+        {
+          "name": "合同会社ポケパーク・カントー",
+          "url": "https://corporate.pokepark-kanto.co.jp/",
+          "description": "Says the company operates PokéPark Kanto. Checked 2026-11-29."
+        },
+        {
+          "name": "PokéPark KANTO — official website",
+          "url": "https://www.pokepark-kanto.co.jp/ppark/top/index",
+          "description": "Calls the park a trainer's area inside Yomiuriland and prints the address 4015-1 Yanokuchi, Inagi City, Tokyo 206-8725. Names Pokémon Forest and Sedge Town. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-02-05",
+      "title": "Opened",
+      "description": "Opened inside Yomiuriland. Wikipedia gives the opening day. The official site does not print it.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ウィキペディア — ポケパーク カントー",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%9D%E3%82%B1%E3%83%91%E3%83%BC%E3%82%AF_%E3%82%AB%E3%83%B3%E3%83%88%E3%83%BC",
+          "description": "Opened 5 February 2026. Area 2.6 hectares. Operator 合同会社ポケパーク・カントー, established 12 December 2023. Also says the site lies in Inagi and in Kawasaki's Tama Ward. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "instagram": "https://www.instagram.com/pokeparkkanto_jp",
     "x": "https://x.com/PokeParkKANTOjp"
   },
   "sources": [
     {
+      "name": "PokéPark KANTO — official website",
+      "url": "https://www.pokepark-kanto.co.jp/ppark/top/index",
+      "description": "Calls the park a trainer's area inside Yomiuriland and prints the address 4015-1 Yanokuchi, Inagi City, Tokyo 206-8725. Names Pokémon Forest and Sedge Town. Checked 2026-11-29."
+    },
+    {
+      "name": "PokéPark KANTO — hours through January 2027",
+      "url": "https://www.pokepark-kanto.co.jp/ppark/announcement/59/detail/index",
+      "description": "22 October 2026 notice. Until the end of January 2027 the park is open 11:00–19:00. Entry is after entering Yomiuriland and after 10:45. Checked 2026-11-29."
+    },
+    {
+      "name": "PokéPark KANTO — attractions",
+      "url": "https://www.pokepark-kanto.co.jp/ppark/attraction/list/index",
+      "description": "Lists two rides, Pika Pika Paradise and Vee Vee Voyage, both in Sedge Town. Prices were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "ウィキペディア — ポケパーク カントー",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%9D%E3%82%B1%E3%83%91%E3%83%BC%E3%82%AF_%E3%82%AB%E3%83%B3%E3%83%88%E3%83%BC",
+      "description": "Opened 5 February 2026. Area 2.6 hectares. Operator 合同会社ポケパーク・カントー, established 12 December 2023. Also says the site lies in Inagi and in Kawasaki's Tama Ward. Checked 2026-11-29."
+    },
+    {
+      "name": "合同会社ポケパーク・カントー",
+      "url": "https://corporate.pokepark-kanto.co.jp/",
+      "description": "Says the company operates PokéPark Kanto. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap reverse",
+      "url": "https://www.openstreetmap.org/node/14301248372",
+      "description": "The research point reverse-hits toilets in Kawasaki, postal code 215-0000. The Wikipedia point reverse-hits an artwork. Coordinates were not stored. Hierarchy follows the official Inagi, Tokyo address."
+    },
+    {
+      "name": "Wikimedia Commons search — ポケパーク カントー",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%83%9D%E3%82%B1%E3%83%91%E3%83%BC%E3%82%AF+%E3%82%AB%E3%83%B3%E3%83%88%E3%83%BC&title=Special:MediaSearch&type=image",
+      "description": "Commons search returned 1 file, File:Keio 9732 (Pokepark-Kanto wrapping) 202604.jpg, a train. It was not attached."
+    },
+    {
       "name": "PokéPark Kanto — official social accounts",
       "url": "https://www.pokepark-kanto.co.jp/ppark/top/index",
-      "description": "Official website links the instagram, x accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the Instagram and X accounts recorded in socials. Checked 2026-11-18."
     }
   ]
 }
