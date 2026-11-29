@@ -2,17 +2,34 @@
   "id": "q564554",
   "slug": "tokyo-dome-city",
   "wikidataId": "Q564554",
-  "name": "Tokyo Dome City",
+  "draft": false,
+  "name": "東京ドームシティ",
   "status": "operating",
+  "website": "https://www.tokyo-dome.co.jp/",
   "address": {
-    "locality": "Kōraku",
-    "countryCode": "JP"
+    "streetAddress": "後楽1-3-61",
+    "postalCode": "112-0004",
+    "locality": "文京区",
+    "region": "東京都",
+    "countryCode": "JP",
+    "full": "〒112-0004 東京都文京区後楽1-3-61"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "東京都"
+    },
+    {
+      "adminLevel": 7,
+      "name": "文京区"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "tokyo-dome",
+      "effectiveFrom": "1955-07-09"
+    }
+  ],
   "socials": {
     "facebook": "https://www.facebook.com/東京ドームシティ-Tokyo-Dome-City-216395201727766",
     "instagram": "https://www.instagram.com/tokyodomecity_official",
@@ -21,9 +38,47 @@
   },
   "sources": [
     {
-      "name": "Tokyo Dome City — official social accounts",
-      "url": "https://www.tokyo-dome.co.jp/",
-      "description": "Official website links the facebook, instagram, youtube, x accounts recorded in socials. Shared Tokyo Dome City destination accounts. Checked 2026-11-18."
+      "name": "株式会社東京ドーム — 東京ドームシティ事業",
+      "url": "https://www.tokyo-dome.jp/business/domecity/",
+      "description": "The complex contains the stadium, LaQua, Tokyo Dome City Attractions, the hotel, and other venues. Those venues were not added. The ride roster stays on q564646. Checked 2026-11-29."
+    },
+    {
+      "name": "東京ドームシティ — アクセス",
+      "url": "https://www.tokyo-dome.co.jp/arbeit/access",
+      "description": "Address 〒112-0004 東京都文京区後楽1-3-61. The company outline uses postal code 112-8575 for the same street number. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — 東京ドームシティ",
+      "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3",
+      "description": "Opening date 1955-07-09. The operator is 株式会社東京ドーム. Checked 2026-11-29."
+    },
+    {
+      "name": "English Wikipedia — Tokyo Dome City",
+      "url": "https://en.wikipedia.org/wiki/Tokyo_Dome_City",
+      "description": "The complex was called Big Egg City before 2000-01-01. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/585670785",
+      "description": "A reverse lookup of the Wikidata point hit an unnamed restaurant at house number 61, so coordinates were omitted. The label postal code 112-0004 matches the official address."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0%E3%82%B7%E3%83%86%E3%82%A3&ns6=1",
+      "description": "File:Tokyo Dome City 4.jpg was not attached. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1955-07-09",
+      "title": "Opened",
+      "description": "Wikipedia dates the complex from the Korakuen amusement opening. It was called Big Egg City before 2000-01-01.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
