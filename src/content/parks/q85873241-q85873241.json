@@ -1,12 +1,69 @@
 {
   "id": "q85873241",
-  "slug": "huantazi-do-mu",
+  "slug": "tomakomai-fantasy-dome",
   "wikidataId": "Q85873241",
-  "name": "ファンタジードーム",
-  "status": "operating",
+  "draft": false,
+  "name": "苫小牧ファンタジードーム",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "JP"
+    "streetAddress": "木場町1丁目6-1",
+    "postalCode": "053-0033",
+    "locality": "苫小牧市",
+    "region": "北海道",
+    "countryCode": "JP",
+    "full": "〒053-0033 北海道苫小牧市木場町1丁目6-1"
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "北海道"
+    },
+    {
+      "adminLevel": 7,
+      "name": "苫小牧市"
+    }
+  ],
+  "areaHectares": 1.4,
+  "operation": [
+    {
+      "organizationId": "san-fantasy-tomakomai",
+      "effectiveFrom": "1990-09-05",
+      "effectiveTo": "1996-11-30",
+      "notes": "解散後も閉園日の1997-01-16まで営業した。清算は翌年2月。"
+    }
+  ],
+  "history": [
+    {
+      "date": "1990-09-05",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1997-01-16",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "日本語版ウィキペディア — ファンタジードーム",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%E3%83%89%E3%83%BC%E3%83%A0",
+      "description": "The article is mainly the Tomakomai store. It opened 1990-09-05 and closed 1997-01-16. Former hours were 10:00–20:00. Building area is 14,000 m². The outdoor coaster tubes had been removed by November 2019, and the building is now MEGA Don Quijote Tomakomai. Sister stores, including the still-open Hachinohe store, were not added. Prices and approximate figures were not stored. No coordinates were on the page. Checked 2026-11-29."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E8%8B%AB%E5%B0%8F%E7%89%A7%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%E3%83%89%E3%83%BC%E3%83%A0",
+      "description": "No Commons file was attached. Checked 2026-11-29."
+    }
+  ]
 }
