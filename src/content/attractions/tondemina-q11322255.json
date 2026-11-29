@@ -5,7 +5,7 @@
   "parkId": "q1192174",
   "name": "Tondemina",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": 35.486396,
     "lng": 138.780849
@@ -19,14 +19,38 @@
     {
       "name": "富士急ハイランド — 本日の運行情報",
       "url": "https://www.fujiq.jp/schedule/today/index.html",
-      "description": "Operations board updated 29 November 2026 at 17:18. A stop mark on a ride whose posted hours had already ended was treated as the day's window, not a suspension. Shops, the sweets buffet, and arcade halls were not added. Checked 2026-11-29."
+      "description": "Operating hours and rider restrictions on the 29 November 2026 board. Riders must be 64 or younger."
+    },
+    {
+      "name": "Fuji-Q Highland — attraction guide",
+      "url": "https://www.fujiq.jp/attraction/tondemina.html",
+      "description": "Describes the ride layout and passenger experience."
     }
   ],
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "トンデミーナ. Open 9:30–18:00. Riders must be 64 or younger.",
+  "description": "A pendulum ride with outward-facing seats on a spinning disc.",
   "heightRestrictionCm": {
     "min": 137,
     "max": 195
-  }
+  },
+  "history": [
+    {
+      "date": "2004",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fuji-Q Highland — company history",
+          "url": "https://www.fujiq.jp/company/index.html",
+          "description": "Operator chronology identifying the attraction and its opening year."
+        }
+      ]
+    }
+  ]
 }

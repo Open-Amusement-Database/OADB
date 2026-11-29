@@ -5,8 +5,8 @@
   "parkId": "q1192174",
   "name": "Takabisha",
   "status": "operating",
-  "description": "高飛車. Open 9:00–18:00. Riders must be 54 or younger.",
-  "draft": true,
+  "description": "A launched steel roller coaster with inversions and a 121-degree drop.",
+  "draft": false,
   "imageIds": [
     "dc1f90f8-0d03-52bc-af62-6464db09ff79"
   ],
@@ -24,12 +24,36 @@
     {
       "name": "富士急ハイランド — 本日の運行情報",
       "url": "https://www.fujiq.jp/schedule/today/index.html",
-      "description": "Operations board updated 29 November 2026 at 17:18. A stop mark on a ride whose posted hours had already ended was treated as the day's window, not a suspension. Shops, the sweets buffet, and arcade halls were not added. Checked 2026-11-29."
+      "description": "Operating hours and rider restrictions on the 29 November 2026 board. Riders must be 54 or younger."
+    },
+    {
+      "name": "Fuji-Q Highland — attraction guide",
+      "url": "https://www.fujiq.jp/attraction/takabisha.html",
+      "description": "Describes the ride layout and passenger experience."
     }
   ],
   "attractionType": "ride",
   "environment": "outdoor",
   "heightRestrictionCm": {
     "min": 125
-  }
+  },
+  "history": [
+    {
+      "date": "2011",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fuji-Q Highland — company history",
+          "url": "https://www.fujiq.jp/company/index.html",
+          "description": "Operator chronology identifying the attraction and its opening year."
+        }
+      ]
+    }
+  ]
 }

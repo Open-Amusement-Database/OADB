@@ -5,6 +5,40 @@
   "parkId": "q843997",
   "name": "The Happy Ride with Baymax",
   "status": "operating",
-  "description": "Tokyo Disneyland ride",
-  "draft": true
+  "description": "Nursebots tow swaying passenger cars around a dance floor in Tomorrowland.",
+  "draft": false,
+  "attractionType": "ride",
+  "capacity": {
+    "seatsPerVehicle": 3,
+    "notes": "A vehicle can carry three guests, including at most two adults."
+  },
+  "sources": [
+    {
+      "name": "Tokyo Disney Resort — attraction guide",
+      "url": "https://www.tokyodisneyresort.jp/en/tdl/attraction/detail/196/",
+      "description": "The resort describes the ride experience and lists passenger capacity."
+    }
+  ],
+  "history": [
+    {
+      "date": "2020-09-28",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Oriental Land — Tokyo Disneyland expansion",
+          "url": "https://www.olc.co.jp/ja/ir/stockshares/meeting/meeting_bn/main/0111/teaserItems1/00/linkList/0/link/gm2020-01.pdf",
+          "description": "Identifies both the Beauty and the Beast attraction and the Baymax ride in the expansion that opened on 28 September 2020."
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 81
+  }
 }

@@ -5,8 +5,8 @@
   "parkId": "q1202341",
   "name": "Venetian Gondolas",
   "status": "operating",
-  "description": "Venetian Gondolas in Mediterranean Harbor. A gondola ride through the canals.",
-  "draft": true,
+  "description": "Gondoliers guide passenger boats through the Palazzo Canals in Mediterranean Harbor.",
+  "draft": false,
   "location": {
     "lat": 35.6260583,
     "lng": 139.8878637
@@ -21,7 +21,15 @@
       "name": "Tokyo DisneySea — Attractions",
       "url": "https://www.tokyodisneyresort.jp/en/tds/attraction.html",
       "description": "Official attraction directory and temporary-closure list. Checked 2026-11-29. Future closures that have not started were left operating. Prices were not stored."
+    },
+    {
+      "name": "Tokyo Disney Resort — attraction guide",
+      "url": "https://www.tokyodisneyresort.jp/en/tds/attraction/detail/230/",
+      "description": "The resort describes the ride experience and lists passenger capacity."
     }
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "capacity": {
+    "seatsPerVehicle": 16
+  }
 }

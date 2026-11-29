@@ -5,14 +5,41 @@
   "parkId": "q1202341",
   "name": "Rapunzel's Lantern Festival",
   "status": "operating",
-  "description": "Rapunzel's Lantern Festival in Fantasy Springs. A boat ride to the lantern festival.",
-  "draft": true,
+  "description": "Boats follow Rapunzel and Flynn Rider through scenes from Tangled, including the lantern festival in Fantasy Springs.",
+  "draft": false,
   "attractionType": "ride",
   "sources": [
     {
       "name": "Tokyo DisneySea — Attractions",
       "url": "https://www.tokyodisneyresort.jp/en/tds/attraction.html",
       "description": "Official attraction directory and temporary-closure list. Checked 2026-11-29. Future closures that have not started were left operating. Prices were not stored."
+    },
+    {
+      "name": "Tokyo Disney Resort — attraction guide",
+      "url": "https://www.tokyodisneyresort.jp/en/tds/attraction/detail/256/",
+      "description": "The resort describes the ride experience and lists passenger capacity."
+    }
+  ],
+  "capacity": {
+    "seatsPerVehicle": 16
+  },
+  "history": [
+    {
+      "date": "2024-06-06",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "The Walt Disney Company — Fantasy Springs opening",
+          "url": "https://thewaltdisneycompany.com/news/fantasy-springs-tokyo-disneysea-what-you-need-to-know/",
+          "description": "Opening-day coverage of the new port and its Rapunzel experience."
+        }
+      ]
     }
   ]
 }

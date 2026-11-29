@@ -4,6 +4,77 @@
   "wikidataId": "Q11221395",
   "parkId": "q1192174",
   "name": "Gundam The Ride",
-  "status": "operating",
-  "draft": true
+  "status": "defunct",
+  "draft": false,
+  "description": "An indoor motion simulator based on Mobile Suit Gundam. Gundam Crisis succeeded it in 2007.",
+  "environment": "indoor",
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Fuji Kyuko — Gundam The Ride finale",
+      "url": "https://www.fujikyu.co.jp/data/news_pdf/20080131010144_01.pdf",
+      "description": "The operator announced a final day of 31 December 2006. Its successor announcement also describes closure at year-end."
+    },
+    {
+      "name": "Fuji-Q Highland — March 2008 visit",
+      "url": "https://geo.d51498.com/kawasima_kikuo/sub28.html",
+      "description": "The visitor identifies 20 July 2000 as opening day and reports a final day of 8 January 2007. The final day differs from the operator’s published date."
+    },
+    {
+      "name": "Fuji Kyuko — Gundam Crisis introduction",
+      "url": "https://www.fujikyu.co.jp/data/news_pdf/20080131010124_01.pdf",
+      "description": "Identifies Gundam Crisis as the successor and confirms the former ride had closed."
+    }
+  ],
+  "history": [
+    {
+      "date": "2000-07-20",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fuji-Q Highland — March 2008 visit",
+          "url": "https://geo.d51498.com/kawasima_kikuo/sub28.html",
+          "description": "The visitor identifies 20 July 2000 as opening day and reports a final day of 8 January 2007. The final day differs from the operator’s published date."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "2006-12-31",
+          "sources": [
+            {
+              "name": "Fuji Kyuko — Gundam The Ride finale",
+              "url": "https://www.fujikyu.co.jp/data/news_pdf/20080131010144_01.pdf",
+              "description": "The operator announced a final day of 31 December 2006. Its successor announcement also describes closure at year-end."
+            }
+          ]
+        },
+        {
+          "date": "2007-01-08",
+          "sources": [
+            {
+              "name": "Fuji-Q Highland — March 2008 visit",
+              "url": "https://geo.d51498.com/kawasima_kikuo/sub28.html",
+              "description": "The visitor identifies 20 July 2000 as opening day and reports a final day of 8 January 2007. The final day differs from the operator’s published date."
+            }
+          ]
+        }
+      ],
+      "title": "Closed",
+      "description": "The operator announced a December finale. A March 2008 site account reports that operation continued into January.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }

@@ -5,8 +5,8 @@
   "parkId": "q843997",
   "name": "Western River Railroad",
   "status": "operating",
-  "description": "Western-themed railroad in the Tokyo Disneyland",
-  "draft": true,
+  "description": "A steam train makes a round trip from Adventureland through Critter Country and Westernland.",
+  "draft": false,
   "location": {
     "lat": 35.6327526,
     "lng": 139.8842432
@@ -16,6 +16,34 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/relation/3557458",
       "description": "Center of the mapped relation for ウエスタンリバー鉄道. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Tokyo Disney Resort — attraction guide",
+      "url": "https://www.tokyodisneyresort.jp/en/tdl/attraction/detail/154/",
+      "description": "The resort describes the ride experience and lists passenger capacity."
+    }
+  ],
+  "attractionType": "ride",
+  "capacity": {
+    "ridersPerCycle": 140
+  },
+  "history": [
+    {
+      "date": "1983-04-15",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tokyo Disney Resort — Western River Railroad locomotives",
+          "url": "https://www.tokyodisneyresort.jp/tdrblog/detail/210607/",
+          "description": "The original three locomotives entered service on the park’s opening day."
+        }
+      ]
     }
   ]
 }

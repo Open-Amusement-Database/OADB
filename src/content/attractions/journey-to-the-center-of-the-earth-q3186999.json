@@ -5,8 +5,8 @@
   "parkId": "q1202341",
   "name": "Journey to the Center of the Earth",
   "status": "operating",
-  "description": "Journey to the Center of the Earth in Mysterious Island. A subterranean vehicle ride.",
-  "draft": true,
+  "description": "Guests board Captain Nemo’s exploration vehicles for a journey through caverns beneath Mount Prometheus.",
+  "draft": false,
   "location": {
     "lat": 35.6257704,
     "lng": 139.8840802
@@ -21,7 +21,18 @@
       "name": "Tokyo DisneySea — Attractions",
       "url": "https://www.tokyodisneyresort.jp/en/tds/attraction.html",
       "description": "Official attraction directory and temporary-closure list. Checked 2026-11-29. Future closures that have not started were left operating. Prices were not stored."
+    },
+    {
+      "name": "Tokyo Disney Resort — attraction guide",
+      "url": "https://www.tokyodisneyresort.jp/en/tds/attraction/detail/223/",
+      "description": "The resort describes the ride experience and lists passenger capacity."
     }
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "capacity": {
+    "seatsPerVehicle": 6
+  },
+  "heightRestrictionCm": {
+    "min": 117
+  }
 }

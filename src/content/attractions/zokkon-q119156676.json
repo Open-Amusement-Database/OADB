@@ -5,8 +5,8 @@
   "parkId": "q1192174",
   "name": "ZOKKON",
   "status": "operating",
-  "description": "ZOKKON. Open 9:00–18:00 on 29 November 2026. Riders must be under 195 cm and 64 or younger.",
-  "draft": true,
+  "description": "A motorcycle-style coaster with four linear accelerations, a tunnel and a backwards section.",
+  "draft": false,
   "location": {
     "lat": 35.4878603,
     "lng": 138.7796345
@@ -20,12 +20,36 @@
     {
       "name": "富士急ハイランド — 本日の運行情報",
       "url": "https://www.fujiq.jp/schedule/today/index.html",
-      "description": "Operations board updated 29 November 2026 at 17:18. A stop mark on a ride whose posted hours had already ended was treated as the day's window, not a suspension. Shops, the sweets buffet, and arcade halls were not added. Checked 2026-11-29."
+      "description": "Operating hours and rider restrictions on the 29 November 2026 board. Riders must be under 195 cm and 64 or younger."
+    },
+    {
+      "name": "Fuji-Q Highland — attraction guide",
+      "url": "https://www.fujiq.jp/attraction/zokkon.html",
+      "description": "Describes the ride layout and passenger experience."
     }
   ],
   "attractionType": "ride",
   "environment": "outdoor",
   "heightRestrictionCm": {
     "min": 120
-  }
+  },
+  "history": [
+    {
+      "date": "2023-07",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fuji-Q Highland — attraction guide",
+          "url": "https://www.fujiq.jp/attraction/zokkon.html",
+          "description": "Describes the ride layout and passenger experience."
+        }
+      ]
+    }
+  ]
 }
