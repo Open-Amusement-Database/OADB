@@ -4,25 +4,74 @@
   "wikidataId": "Q11574916",
   "name": "Ikoma Sanjō Amusement Park",
   "status": "operating",
+  "draft": false,
+  "website": "https://www.ikomasanjou.com/",
   "address": {
+    "streetAddress": "2312-1 Nabata",
+    "postalCode": "630-0231",
     "locality": "Ikoma",
-    "countryCode": "JP"
+    "region": "Nara Prefecture",
+    "countryCode": "JP",
+    "full": "2312-1 Nabata, Ikoma, Nara 630-0231, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Osaka Prefecture",
-    "wikidataId": "Q122723"
-  },
-  "draft": true,
   "socials": {
-    "x": "https://x.com/ikomasanjou",
-    "instagram": "https://www.instagram.com/ikomasanjou",
+    "x": "https://twitter.com/ikomasanjou",
+    "instagram": "https://www.instagram.com/ikomasanjou/",
     "youtube": "https://www.youtube.com/@%E7%94%9F%E9%A7%92%E5%B1%B1%E4%B8%8A%E9%81%8A%E5%9C%92%E5%9C%B0YouTube"
   },
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Nara Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Ikoma"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "kintetsu-ikoma-leisure",
+      "sources": [
+        {
+          "name": "近鉄生駒レジャー",
+          "url": "http://www.kinls.co.jp/",
+          "description": "Lists Ikoma Sanjō Amusement Park among its facilities. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Ikoma Sanjō Amusement Park — official social accounts",
+      "name": "生駒山上遊園地 — 営業案内・営業カレンダー",
+      "url": "https://www.ikomasanjou.com/calendar/",
+      "description": "2026 season runs from 7 March through 6 December. Closed every Thursday, except 13 August, plus listed extra days. Winter closure begins 7 December 2026. 29 November 2026 is a Sunday inside that season. Admission is free. Clock hours were not printed in the page text. Checked 2026-11-29."
+    },
+    {
+      "name": "生駒山上遊園地 — アトラクションガイド",
+      "url": "https://www.ikomasanjou.com/guide/index.html",
+      "description": "Current list of 24 paid attractions. Fees were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "生駒山上遊園地 — 公式サイト",
       "url": "https://www.ikomasanjou.com/",
-      "description": "Official website links the x, instagram, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Address 〒630-0231 奈良県生駒市菜畑2312-1. Phone 0743-74-2173. Social accounts linked from the site. Checked 2026-11-29."
+    },
+    {
+      "name": "生駒山上遊園地 — お知らせ",
+      "url": "https://www.ikomasanjou.com/news/",
+      "description": "Winter night openings are extra dates in December 2026 and January 2027, outside the regular season. The gem-hunt experience runs through 6 December and was not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/3224421",
+      "description": "Administrative hierarchy from the Ikoma city boundary. The cited coordinate reverse-hits a pedestrian path at postal 630-0288, which does not match 630-0231, so no point was stored. OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Wikimedia Commons search — 生駒山上遊園地",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E7%94%9F%E9%A7%92%E5%B1%B1%E4%B8%8A%E9%81%8A%E5%9C%92%E5%9C%B0&ns6=1",
+      "description": "A Commons search found files. None were attached."
     }
   ]
 }
