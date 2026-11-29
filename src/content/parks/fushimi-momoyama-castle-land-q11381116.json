@@ -3,14 +3,111 @@
   "slug": "fushimi-momoyama-castle-land",
   "wikidataId": "Q11381116",
   "name": "Fushimi Momoyama Castle Land",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
-    "locality": "Fushimi-ku",
-    "countryCode": "JP"
+    "streetAddress": "Momoyamacho Okura",
+    "locality": "Fushimi, Kyoto",
+    "region": "Kyoto Prefecture",
+    "countryCode": "JP",
+    "full": "Momoyamacho Okura, Fushimi, Kyoto, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Kyoto Prefecture",
-    "wikidataId": "Q120730"
+  "geo": {
+    "lat": 34.939472222222,
+    "lng": 135.77680555556
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "kintetsu",
+      "effectiveFrom": "1964",
+      "effectiveTo": "2003-01",
+      "sources": [
+        {
+          "name": "京都市 — 市長記者会見（2004年4月21日）",
+          "url": "https://www.city.kyoto.lg.jp/sogo/page/0000013651.html",
+          "description": "The city calls it Kintetsu's park. It opened in 1964 and closed at the end of January 2003. The site address is 京都市伏見区桃山町大蔵. The planned sports park covers about 91,000 square metres, so that figure was not stored as the amusement park's area."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1964",
+      "title": "Opened",
+      "description": "Opened as an amusement park with a concrete castle keep.",
+      "sources": [
+        {
+          "name": "京都市 — 都市史 伏見城",
+          "url": "https://www2.city.kyoto.lg.jp/html/somu/rekishi/fm/nenpyou/htmlsheet/toshi20.html",
+          "description": "The amusement park opened in 1964 on part of the Momoyama hills in Fushimi. It closed in January 2003. The concrete keep remained and is distinct from Hideyoshi and Ieyasu's Fushimi Castle."
+        },
+        {
+          "name": "京都市 — 市長記者会見（2004年4月21日）",
+          "url": "https://www.city.kyoto.lg.jp/sogo/page/0000013651.html",
+          "description": "The city calls it Kintetsu's park. It opened in 1964 and closed at the end of January 2003. The site address is 京都市伏見区桃山町大蔵. The planned sports park covers about 91,000 square metres, so that figure was not stored as the amusement park's area."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2003-01",
+      "title": "Closed",
+      "description": "Closed at the end of January 2003. The city later used the site for a sports park and kept the concrete keep.",
+      "sources": [
+        {
+          "name": "京都市 — 都市史 伏見城",
+          "url": "https://www2.city.kyoto.lg.jp/html/somu/rekishi/fm/nenpyou/htmlsheet/toshi20.html",
+          "description": "The amusement park opened in 1964 on part of the Momoyama hills in Fushimi. It closed in January 2003. The concrete keep remained and is distinct from Hideyoshi and Ieyasu's Fushimi Castle."
+        },
+        {
+          "name": "京都市 — 市長記者会見（2004年4月21日）",
+          "url": "https://www.city.kyoto.lg.jp/sogo/page/0000013651.html",
+          "description": "The city calls it Kintetsu's park. It opened in 1964 and closed at the end of January 2003. The site address is 京都市伏見区桃山町大蔵. The planned sports park covers about 91,000 square metres, so that figure was not stored as the amusement park's area."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "京都市 — 都市史 伏見城",
+      "url": "https://www2.city.kyoto.lg.jp/html/somu/rekishi/fm/nenpyou/htmlsheet/toshi20.html",
+      "description": "The amusement park opened in 1964 on part of the Momoyama hills in Fushimi. It closed in January 2003. The concrete keep remained and is distinct from Hideyoshi and Ieyasu's Fushimi Castle."
+    },
+    {
+      "name": "京都市 — 市長記者会見（2004年4月21日）",
+      "url": "https://www.city.kyoto.lg.jp/sogo/page/0000013651.html",
+      "description": "The city calls it Kintetsu's park. It opened in 1964 and closed at the end of January 2003. The site address is 京都市伏見区桃山町大蔵. The planned sports park covers about 91,000 square metres, so that figure was not stored as the amusement park's area."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1305378536",
+      "description": "The cited coordinate reverse-hits way 1305378536, the concrete keep built as the amusement park's main pavilion. The label postal 612-0846 was not stored. Hierarchy uses Kyoto Prefecture relation 2137477, Kyoto relation 357794, and Fushimi Ward relation 358575. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Kyoto Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Kyoto"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Fushimi Ward"
+    }
+  ]
 }
