@@ -2,17 +2,34 @@
   "id": "q605492",
   "slug": "tokyo-disney-resort",
   "wikidataId": "Q605492",
-  "name": "Tokyo Disney Resort",
+  "draft": false,
+  "name": "東京ディズニーリゾート",
   "status": "operating",
+  "website": "https://www.tokyodisneyresort.jp/",
   "address": {
-    "locality": "Maihama",
-    "countryCode": "JP"
+    "streetAddress": "舞浜1-1",
+    "postalCode": "279-0031",
+    "locality": "浦安市",
+    "region": "千葉県",
+    "countryCode": "JP",
+    "full": "〒279-0031 千葉県浦安市舞浜1-1"
   },
-  "administrativeRegionLevel1": {
-    "name": "Chiba Prefecture",
-    "wikidataId": "Q80011"
-  },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "千葉県"
+    },
+    {
+      "adminLevel": 7,
+      "name": "浦安市"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "oriental-land-company",
+      "effectiveFrom": "1983-04-15"
+    }
+  ],
   "socials": {
     "instagram": "https://www.instagram.com/tokyodisneyresort_official",
     "facebook": "https://www.facebook.com/tdr.jp",
@@ -22,9 +39,32 @@
   },
   "sources": [
     {
-      "name": "Tokyo Disney Resort — official social directory",
-      "url": "https://www.tokyodisneyresort.jp/top.html",
-      "description": "Rendered official website identifies the instagram, facebook, x, tiktok, youtube accounts recorded in socials. Shared Tokyo Disney Resort accounts promoted on its Japanese homepage. Checked 2026-11-18."
+      "name": "日本語版ウィキペディア — 東京ディズニーリゾート",
+      "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",
+      "description": "The site opened with Tokyo Disneyland on 1983-04-15. Tokyo DisneySea opened on 2001-09-04. Operated by 株式会社オリエンタルランド. The two parks, hotels, Ikspiari, and the monorail were not added here. The area figures were round and were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/17704548",
+      "description": "A reverse lookup of the Wikidata point hit an unnamed pedestrian way, so coordinates were omitted. The label postal code 279-0031 matches the official address."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88&ns6=1",
+      "description": "File:The Map of Tokyo Disney Resort for Wikivoyage.png is a map and was not attached. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1983-04-15",
+      "title": "Opened",
+      "description": "Tokyo Disneyland opened. Tokyo DisneySea opened on 2001-09-04.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
