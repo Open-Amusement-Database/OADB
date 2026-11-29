@@ -4,15 +4,70 @@
   "wikidataId": "Q133878783",
   "name": "JUNGLIA OKINAWA",
   "status": "operating",
+  "draft": false,
+  "website": "https://junglia.jp/",
   "address": {
-    "locality": "Kunigami District",
-    "countryCode": "JP"
+    "streetAddress": "553-1 Gogayama",
+    "postalCode": "905-0413",
+    "locality": "Nakijin",
+    "region": "Okinawa",
+    "countryCode": "JP",
+    "full": "553-1 Gogayama, Nakijin, Kunigami, Okinawa 905-0413, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Okinawa Prefecture",
-    "wikidataId": "Q766445"
-  },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Okinawa"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Kunigami"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Nakijin"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "japan-entertainment",
+      "effectiveFrom": "2025-07-25",
+      "notes": "On 29 November 2026 the calendar gives park hours 10:00–17:00. The same row gives the spa 13:00–20:00. Some attractions close at sunset.",
+      "sources": [
+        {
+          "name": "JUNGLIA OKINAWA — calendar",
+          "url": "https://www.junglia.jp/calendar",
+          "description": "29 November 2026 uses the same park-hour codes as 3 June 2026, which the calendar prints as 10:00–17:00. The spa codes on that row match 13:00–20:00. Checked 2026-11-29."
+        },
+        {
+          "name": "株式会社ジャパンエンターテイメント — グランドオープン",
+          "url": "https://prtimes.jp/main/html/rd/p/000000019.000148025.html",
+          "description": "Says the company operates the park and that it opened on 25 July 2025, with the ceremony at 09:15. The company was established in June 2018. Katana is named as a partner, not the operator. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2025-07-25",
+      "title": "Opened",
+      "description": "Grand opening. The ceremony was at 09:15.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "株式会社ジャパンエンターテイメント — グランドオープン",
+          "url": "https://prtimes.jp/main/html/rd/p/000000019.000148025.html",
+          "description": "Says the company operates the park and that it opened on 25 July 2025, with the ceremony at 09:15. The company was established in June 2018. Katana is named as a partner, not the operator. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "instagram": "https://www.instagram.com/junglia_okinawa_official",
     "x": "https://x.com/junglia_okinawa",
@@ -25,14 +80,39 @@
   },
   "sources": [
     {
-      "name": "JUNGLIA OKINAWA — official social accounts",
-      "url": "https://junglia.jp/",
-      "description": "Official website links the instagram, x accounts recorded in socials.  Checked 2026-11-18."
+      "name": "JUNGLIA OKINAWA — attractions",
+      "url": "https://junglia.jp/attractions",
+      "description": "Current directory lists 24 attractions, including Yambaru Tornado, which opened on 29 April 2026, and a bungee glider that runs only on specified days. Gravity Drop is described as a 20-metre drop. Checked 2026-11-29."
     },
     {
-      "name": "JUNGLIA OKINAWA — regional social platforms",
+      "name": "JUNGLIA OKINAWA — calendar",
+      "url": "https://www.junglia.jp/calendar",
+      "description": "29 November 2026 uses the same park-hour codes as 3 June 2026, which the calendar prints as 10:00–17:00. The spa codes on that row match 13:00–20:00. Checked 2026-11-29."
+    },
+    {
+      "name": "JUNGLIA — location",
+      "url": "https://support.junglia.jp/hc/ja/articles/43632223340569",
+      "description": "Address 〒905-0413 沖縄県国頭郡今帰仁村呉我山553番地1. Checked 2026-11-29."
+    },
+    {
+      "name": "株式会社ジャパンエンターテイメント — グランドオープン",
+      "url": "https://prtimes.jp/main/html/rd/p/000000019.000148025.html",
+      "description": "Says the company operates the park and that it opened on 25 July 2025, with the ceremony at 09:15. The company was established in June 2018. Katana is named as a partner, not the operator. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — way 164324348",
+      "url": "https://www.openstreetmap.org/way/164324348",
+      "description": "The cited point reverse-hits an unnamed road in Gogayama, postal code 905-0221, so coordinates were not stored. Hierarchy uses Okinawa, Kunigami, and Nakijin."
+    },
+    {
+      "name": "Wikimedia Commons search — JUNGLIA OKINAWA",
+      "url": "https://commons.wikimedia.org/w/index.php?search=JUNGLIA+OKINAWA&title=Special:MediaSearch&type=image",
+      "description": "Commons search returned 6 files, including File:Junglia Okinawa seen from Mount Yae 202512.jpg. None were attached."
+    },
+    {
+      "name": "JUNGLIA OKINAWA — official social accounts",
       "url": "https://junglia.jp/",
-      "description": "Official website links the LINE accounts recorded in socials.other. Checked 2026-11-18."
+      "description": "Official website links the Instagram, X, and LINE accounts recorded in socials. Checked 2026-11-18."
     }
   ]
 }
