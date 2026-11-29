@@ -3,24 +3,117 @@
   "slug": "immersive-fort-tokyo",
   "wikidataId": "Q130711537",
   "name": "Immersive Fort Tokyo",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
+  "website": "https://immersivefort.com/",
   "address": {
-    "locality": "Kōtō",
-    "countryCode": "JP"
+    "locality": "Koto",
+    "region": "Tokyo",
+    "countryCode": "JP",
+    "full": "Former Venus Fort, Aomi, Koto, Tokyo, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Koto"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "katana-company",
+      "effectiveFrom": "2024-03",
+      "effectiveTo": "2026-02-28",
+      "notes": "Closed on 28 February 2026. The opening announcement set 1 March 2024. The later notice says the park opened in March 2024.",
+      "sources": [
+        {
+          "name": "イマーシブ・フォート東京 — グランドフィナーレ",
+          "url": "https://immersivefort.com/",
+          "description": "Says the park held its grand finale on 28 February 2026 and had opened in March 2024. No street address was printed. Checked 2026-11-29."
+        },
+        {
+          "name": "株式会社刀 — 開業決定リリース",
+          "url": "https://prtimes.jp/main/html/rd/p/000000016.000073819.html",
+          "description": "Announces opening on 1 March 2024 and lists 11 named experiences. The later official notice only says March 2024, so the day was not stored. Durations were approximate and prices were not stored. The about-30,000-square-metre area was not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2024-03",
+      "title": "Opened",
+      "description": "Opened in March 2024 in the former Venus Fort building. A December 2023 release had set 1 March 2024.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "イマーシブ・フォート東京 — グランドフィナーレ",
+          "url": "https://immersivefort.com/",
+          "description": "Says the park held its grand finale on 28 February 2026 and had opened in March 2024. No street address was printed. Checked 2026-11-29."
+        },
+        {
+          "name": "株式会社刀 — 開業決定リリース",
+          "url": "https://prtimes.jp/main/html/rd/p/000000016.000073819.html",
+          "description": "Announces opening on 1 March 2024 and lists 11 named experiences. The later official notice only says March 2024, so the day was not stored. Durations were approximate and prices were not stored. The about-30,000-square-metre area was not stored. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "2026-02-28",
+      "title": "Closed",
+      "description": "Grand finale on 28 February 2026.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "イマーシブ・フォート東京 — グランドフィナーレ",
+          "url": "https://immersivefort.com/",
+          "description": "Says the park held its grand finale on 28 February 2026 and had opened in March 2024. No street address was printed. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "x": "https://x.com/Immersive_Fort"
   },
   "sources": [
     {
+      "name": "イマーシブ・フォート東京 — グランドフィナーレ",
+      "url": "https://immersivefort.com/",
+      "description": "Says the park held its grand finale on 28 February 2026 and had opened in March 2024. No street address was printed. Checked 2026-11-29."
+    },
+    {
+      "name": "株式会社刀 — 開業決定リリース",
+      "url": "https://prtimes.jp/main/html/rd/p/000000016.000073819.html",
+      "description": "Announces opening on 1 March 2024 and lists 11 named experiences. The later official notice only says March 2024, so the day was not stored. Durations were approximate and prices were not stored. The about-30,000-square-metre area was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — way 285454834",
+      "url": "https://www.openstreetmap.org/way/285454834",
+      "description": "The cited point reverse-hits an unnamed tertiary road in Aomi, postal code 135-0064, so coordinates were not stored. Hierarchy uses Tokyo and Koto."
+    },
+    {
+      "name": "Wikimedia Commons search — イマーシブ・フォート東京",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%82%A4%E3%83%9E%E3%83%BC%E3%82%B7%E3%83%96%E3%83%BB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E6%9D%B1%E4%BA%AC&title=Special:MediaSearch&type=image",
+      "description": "Commons search returned 1 files, including File:IMMERSIVE FORT TOKYO logo.svg. None were attached."
+    },
+    {
       "name": "Immersive Fort Tokyo — official social accounts",
       "url": "https://immersivefort.com",
-      "description": "Official website links the x accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the X account. Checked 2026-11-18."
     }
   ]
 }
