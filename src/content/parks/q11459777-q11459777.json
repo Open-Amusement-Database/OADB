@@ -1,16 +1,76 @@
 {
   "id": "q11459777",
-  "slug": "xiao-shan-yuuenchi",
+  "slug": "oyama-yuenchi",
   "wikidataId": "Q11459777",
-  "name": "小山ゆうえんち",
-  "status": "operating",
+  "name": "Oyama Yuenchi",
+  "status": "defunct",
+  "draft": false,
   "address": {
+    "streetAddress": "Kisazawa",
+    "postalCode": "323-0014",
     "locality": "Oyama",
-    "countryCode": "JP"
+    "region": "Tochigi Prefecture",
+    "countryCode": "JP",
+    "full": "Kisazawa, Oyama, Tochigi 323-0014, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tochigi Prefecture",
-    "wikidataId": "Q44843"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "history": [
+    {
+      "date": "1960-05",
+      "title": "Opened",
+      "description": "Opened in Kisazawa.",
+      "sources": [
+        {
+          "name": "下野新聞 — 小山ゆうえんちの遊具が里帰り",
+          "url": "https://www.shimotsuke.co.jp/articles/-/852461",
+          "description": "The park in Kisazawa opened in May 1960 and closed in 2005. Two coffee cups were placed at the onsen entrance in December 2023 as a display. Published 3 February 2024."
+        }
+      ]
+    },
+    {
+      "date": "2005-02",
+      "title": "Closed",
+      "description": "The amusement park closed. The site later became Oyama Yuen Harvest Walk.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "おやまゆうえんハーヴェストウォーク — About",
+          "url": "https://harvestwalk.com/about/",
+          "description": "The mall stands on the former park, which closed in February 2005. Address 〒323-0014 栃木県小山市喜沢1475 is the mall. The French merry-go-round came from Yokohama Dreamland and was reinstalled at the mall in 2007."
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tochigi Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Oyama"
+    }
+  ],
+  "sources": [
+    {
+      "name": "下野新聞 — 小山ゆうえんちの遊具が里帰り",
+      "url": "https://www.shimotsuke.co.jp/articles/-/852461",
+      "description": "The park in Kisazawa opened in May 1960 and closed in 2005. Two coffee cups were placed at the onsen entrance in December 2023 as a display. Published 3 February 2024."
+    },
+    {
+      "name": "おやまゆうえんハーヴェストウォーク — About",
+      "url": "https://harvestwalk.com/about/",
+      "description": "The mall stands on the former park, which closed in February 2005. Address 〒323-0014 栃木県小山市喜沢1475 is the mall. The French merry-go-round came from Yokohama Dreamland and was reinstalled at the mall in 2007."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/1800742",
+      "description": "The cited coordinate reverse-hits the York Benimaru supermarket on the former site, so no point was stored. Hierarchy uses Tochigi relation 1800742 and Oyama relation 1859867. OpenStreetMap data is licensed under ODbL."
+    }
+  ]
 }
