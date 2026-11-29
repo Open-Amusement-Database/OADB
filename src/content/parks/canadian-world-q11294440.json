@@ -3,31 +3,169 @@
   "slug": "canadian-world",
   "wikidataId": "Q11294440",
   "name": "Canadian World",
-  "status": "operating",
+  "status": "seasonal",
+  "draft": false,
+  "tags": [
+    "カナディアンワールド"
+  ],
   "address": {
+    "streetAddress": "731 Ōgonchō",
+    "postalCode": "075-0252",
     "locality": "Ashibetsu",
-    "countryCode": "JP"
+    "region": "Hokkaido Prefecture",
+    "countryCode": "JP",
+    "full": "731 Ōgonchō, Ashibetsu, Hokkaido 075-0252, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Hokkaido",
-    "wikidataId": "Q1037393"
+  "geo": {
+    "lat": 43.5670648,
+    "lng": 142.2344389
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "website": "https://www.canadianneworld.com/",
   "socials": {
-    "x": "https://x.com/2026canadian",
-    "instagram": "https://www.instagram.com/canadianworld2020",
-    "facebook": "https://www.facebook.com/canadianneworld"
+    "x": "https://x.com/2026canadian"
   },
+  "operation": [
+    {
+      "organizationId": "canadian-world-association",
+      "effectiveFrom": "2020-04",
+      "notes": "The city guide says the association has run the park since April 2020. Admission is free. The 2026 season was weekends and holidays, with some weekdays in August, 10:00–17:00, last entry 16:30. It ended on 24 October 2026. The site says 2027 opens on 24 April.",
+      "sources": [
+        {
+          "name": "カナディアンワールド",
+          "url": "https://www.canadianneworld.com/"
+        },
+        {
+          "name": "星の降る里あしべつ — カナディアンワールド",
+          "url": "https://go-to-ashibetsu.com/media/2017/03/09/118"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Canadian World — official social accounts",
+      "name": "カナディアンワールド",
       "url": "https://www.canadianneworld.com/",
-      "description": "Official website links the x accounts recorded in socials. Checked 2026-11-18."
+      "description": "A privately run Anne of Green Gables park at 〒075-0252 北海道芦別市黄金町731番地. The 2026 season ran 25 April through 24 October, weekends and holidays, with some weekdays in August, 10:00–17:00, last entry 16:30. It ended 24 October 2026. 2027 opens 24 April. Admission free. Parking 500 yen a car, or 800 yen for the year. Contact canadianworld2026@gmail.com. The footer links x.com/2026canadian. Instagram and Facebook in the footer are inside a comment. Checked 2026-11-29."
     },
     {
-      "name": "Canadian World — additional official social links",
-      "url": "https://www.canadianneworld.com/",
-      "description": "Official website links or structured page metadata identify the instagram, facebook accounts recorded in socials.  Checked 2026-11-18."
+      "name": "星の降る里あしべつ — カナディアンワールド",
+      "url": "https://go-to-ashibetsu.com/media/2017/03/09/118",
+      "description": "Opened in 1990, closed in 1998, reopened as a municipal park in 1999, and the city operation ended in October 2019. No days. The association has run it since April 2020. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — カナディアンワールド",
+      "url": "https://www.openstreetmap.org/way/503805752",
+      "description": "Coordinates are the centre of park way 503805752, named カナディアンワールド."
+    },
+    {
+      "name": "Wikimedia Commons search — カナディアンワールド",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%82%AB%E3%83%8A%E3%83%87%E3%82%A3%E3%82%A2%E3%83%B3%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89",
+      "description": "Search returned 192 files, including File:CanadianWorldPark.jpg, File:CanadianWorld Gate.jpg, and File:CanadianWorld GreenGables.jpg. None were attached. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1111925100",
+      "description": "Reverse geocode of the park centre hit this unnamed pedestrian way. The label postal is 075-0035. Hierarchy follows Ashibetsu. Coordinates are park way 503805752. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1990",
+      "title": "Opened",
+      "description": "The city guide says it opened in 1990 as a theme park. No day.",
+      "sources": [
+        {
+          "name": "星の降る里あしべつ — カナディアンワールド",
+          "url": "https://go-to-ashibetsu.com/media/2017/03/09/118"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Theme park closed",
+      "description": "The city guide says the theme park closed in 1998. No month.",
+      "sources": [
+        {
+          "name": "星の降る里あしべつ — カナディアンワールド",
+          "url": "https://go-to-ashibetsu.com/media/2017/03/09/118"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "1999",
+      "title": "Reopened as a municipal park",
+      "description": "The city guide says it reopened as a municipal park in 1999. No day.",
+      "sources": [
+        {
+          "name": "星の降る里あしべつ — カナディアンワールド",
+          "url": "https://go-to-ashibetsu.com/media/2017/03/09/118"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2019-10",
+      "title": "Municipal operation ended",
+      "description": "The city guide says the city's own operation ended in October 2019. No day.",
+      "sources": [
+        {
+          "name": "星の降る里あしべつ — カナディアンワールド",
+          "url": "https://go-to-ashibetsu.com/media/2017/03/09/118"
+        }
+      ]
+    },
+    {
+      "date": "2020-04",
+      "title": "Association took over",
+      "description": "The association has run the park since April 2020. The current site opens on weekends and holidays from spring to autumn.",
+      "sources": [
+        {
+          "name": "星の降る里あしべつ — カナディアンワールド",
+          "url": "https://go-to-ashibetsu.com/media/2017/03/09/118"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "seasonal"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Hokkaido Region"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Hokkaido Prefecture"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Sorachi Subprefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Ashibetsu"
     }
   ]
 }
