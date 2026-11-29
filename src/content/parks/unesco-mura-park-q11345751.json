@@ -3,14 +3,87 @@
   "slug": "unesco-mura-park",
   "wikidataId": "Q11345751",
   "name": "Unesco-mura Park",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
-    "locality": "Kami-Yamaguchi",
-    "countryCode": "JP"
+    "streetAddress": "2227 Kamiyamaguchi",
+    "postalCode": "359-1153",
+    "locality": "Tokorozawa",
+    "region": "Saitama Prefecture",
+    "countryCode": "JP",
+    "full": "2227 Kamiyamaguchi, Tokorozawa, Saitama 359-1153, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Saitama Prefecture",
-    "wikidataId": "Q128186"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "seibu-railway",
+      "effectiveFrom": "1951-09-16",
+      "effectiveTo": "1990-11-04",
+      "sources": [
+        {
+          "name": "多摩湖と西武園 — ユネスコ村",
+          "url": "http://akutamako.g2.xrea.com/7-seibuen.html",
+          "description": "Seibu Railway opened the park on 16 September 1951 and closed it on 4 November 1990."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1951-09-16",
+      "title": "Opened",
+      "description": "西武鉄道 opened ユネスコ村 with small buildings representing UNESCO member countries, including a Dutch windmill. The おとぎ電車 began running to the park the same day.",
+      "sources": [
+        {
+          "name": "多摩湖と西武園 — ユネスコ村",
+          "url": "http://akutamako.g2.xrea.com/7-seibuen.html",
+          "description": "Opening date, operator, and the miniature buildings and Dutch windmill."
+        },
+        {
+          "name": "西武鉄道 — 年譜",
+          "url": "https://www.seiburailway.jp/company/history/chronology/",
+          "description": "16 September 1951: おとぎ電車 service began between 上堰堤 and ユネスコ村."
+        }
+      ]
+    },
+    {
+      "date": "1990-11-04",
+      "title": "Closed",
+      "description": "The park closed and the model houses were removed.",
+      "sources": [
+        {
+          "name": "多摩湖と西武園 — ユネスコ村",
+          "url": "http://akutamako.g2.xrea.com/7-seibuen.html",
+          "description": "Closure date. The page says the buildings had aged and Seibu Railway demolished the model houses."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "多摩湖と西武園 — ユネスコ村",
+      "url": "http://akutamako.g2.xrea.com/7-seibuen.html",
+      "description": "Local history of the Seibu-en area. Address 埼玉県所沢市上山口2227. Opened 16 September 1951 and closed 4 November 1990."
+    },
+    {
+      "name": "西武鉄道 — 年譜",
+      "url": "https://www.seiburailway.jp/company/history/chronology/",
+      "description": "Official chronology. The line to ユネスコ村 opened on 16 September 1951."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/3048360117",
+      "description": "Neighbourhood label 上山口 in Tokorozawa, postal 359-1153. There is no Unesco-mura park feature. Administrative hierarchy uses the English boundary labels. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Saitama Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Tokorozawa"
+    }
+  ]
 }
