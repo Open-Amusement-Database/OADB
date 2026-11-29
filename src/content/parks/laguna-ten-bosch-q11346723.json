@@ -2,29 +2,89 @@
   "id": "q11346723",
   "slug": "laguna-ten-bosch",
   "wikidataId": "Q11346723",
-  "name": "LAGUNA TEN BOSCH",
+  "name": "Laguna Ten Bosch",
   "status": "operating",
-  "address": {
-    "locality": "Kaiyō-chō",
-    "countryCode": "JP"
-  },
-  "administrativeRegionLevel1": {
-    "name": "Aichi Prefecture",
-    "wikidataId": "Q80434"
-  },
-  "draft": true,
+  "draft": false,
+  "website": "https://www.lagunatenbosch.co.jp/",
   "socials": {
-    "youtube": "https://www.youtube.com/user/LagunaGamagori",
-    "x": "https://x.com/lagunatenbosch",
+    "x": "https://twitter.com/lagunatenbosch",
     "facebook": "https://www.facebook.com/lagunatenbosch",
-    "instagram": "https://www.instagram.com/lagunatenbosch",
+    "instagram": "https://www.instagram.com/lagunatenbosch/",
+    "youtube": "https://www.youtube.com/user/LagunaGamagori",
     "tiktok": "https://www.tiktok.com/@lagunatenbosch"
   },
+  "address": {
+    "streetAddress": "2-3-1 Kaiyō-chō",
+    "postalCode": "443-0014",
+    "locality": "Gamagori",
+    "region": "Aichi Prefecture",
+    "countryCode": "JP",
+    "full": "〒443-0014 愛知県蒲郡市海陽町2-3-1"
+  },
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "gamagori-kaiyo-kaihatsu",
+      "effectiveTo": "2014-08",
+      "sources": [
+        {
+          "name": "ラグーナテンボス — 会社概要",
+          "url": "https://www.lagunatenbosch.co.jp/laguna/company/index.html",
+          "description": "The company took the resort business over from 蒲郡海洋開発株式会社 on 1 August 2014."
+        }
+      ]
+    },
+    {
+      "organizationId": "laguna-ten-bosch-co",
+      "effectiveFrom": "2014-08-01",
+      "sources": [
+        {
+          "name": "ラグーナテンボス — 会社概要",
+          "url": "https://www.lagunatenbosch.co.jp/laguna/company/index.html",
+          "description": "「ラグーナ 蒲郡は株式会社ラグーナテンボスが運営しております。」"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2014-08-01",
+      "title": "Operator changed",
+      "description": "株式会社ラグーナテンボス took over the ラグーナ 蒲郡 business from 蒲郡海洋開発株式会社.",
+      "sources": [
+        {
+          "name": "ラグーナテンボス — 会社概要",
+          "url": "https://www.lagunatenbosch.co.jp/laguna/company/index.html",
+          "description": "Takeover date 1 August 2014. The company was established on 26 May 2014."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "LAGUNA TEN BOSCH — official social accounts",
-      "url": "https://www.lagunatenbosch.co.jp/index.html",
-      "description": "Official website links the youtube, x, facebook, instagram, tiktok accounts recorded in socials. Shared Laguna Ten Bosch destination accounts. Checked 2026-11-18."
+      "name": "ラグーナテンボス — official website",
+      "url": "https://www.lagunatenbosch.co.jp/",
+      "description": "The resort is open and links Lagunasia, Festival Market, and Henn na Hotel Laguna Ten Bosch. The homepage links the social accounts. Checked 2026-11-29."
+    },
+    {
+      "name": "ラグーナテンボス — 会社概要",
+      "url": "https://www.lagunatenbosch.co.jp/laguna/company/index.html",
+      "description": "Head office 〒443-0014 蒲郡市海陽町2-3-1. Lagunasia is 2-3, Festival Market is 2-2, and the hotel and bath are 2-8. No resort opening date is on this page."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/4548245",
+      "description": "Gamagori city relation. No single resort polygon was found. The research coordinate reverse-hits ラグナマリーナ, and other hits are the hotel and the bath, so no point was stored. Administrative hierarchy uses the English boundary labels. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Aichi Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Gamagori"
     }
   ]
 }
