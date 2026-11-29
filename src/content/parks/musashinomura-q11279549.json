@@ -4,18 +4,25 @@
   "wikidataId": "Q11279549",
   "name": "Musashinomura",
   "status": "operating",
+  "draft": false,
+  "tags": ["むさしの村"],
+  "website": "https://www.musashinomura.co.jp/",
   "address": {
+    "streetAddress": "1700-1 Shidami",
+    "postalCode": "347-0042",
     "locality": "Kazo",
-    "countryCode": "JP"
+    "region": "Saitama Prefecture",
+    "countryCode": "JP",
+    "full": "〒347-0042 埼玉県加須市志多見1700-1"
   },
-  "administrativeRegionLevel1": {
-    "name": "Saitama Prefecture",
-    "wikidataId": "Q128186"
+  "geo": {
+    "lat": 36.136971,
+    "lng": 139.550949
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
   "socials": {
-    "instagram": "https://www.instagram.com/musashinomura1700",
     "x": "https://x.com/musashino_mura",
+    "instagram": "https://www.instagram.com/musashinomura1700",
     "other": [
       {
         "label": "LINE",
@@ -23,16 +30,86 @@
       }
     ]
   },
+  "operation": [
+    {
+      "organizationId": "musashinomura-co",
+      "notes": "The company is named as the operator. No separate start date was on the pages opened.",
+      "sources": [
+        {
+          "name": "株式会社むさしの村 — 57th anniversary",
+          "url": "https://prtimes.jp/main/html/rd/p/000000029.000158792.html"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Musashinomura — official social accounts",
-      "url": "https://www.musashinomura.co.jp/",
-      "description": "Official website links the instagram, x accounts recorded in socials. Checked 2026-11-18."
+      "name": "株式会社むさしの村 — 57th anniversary",
+      "url": "https://prtimes.jp/main/html/rd/p/000000029.000158792.html",
+      "description": "The 9 January 2026 release says the park reaches its 57th anniversary on 16 January 2026. Checked 2026-11-29."
     },
     {
-      "name": "Musashinomura — regional social platforms",
-      "url": "https://www.musashinomura.co.jp/",
-      "description": "Official website links the LINE accounts recorded in socials.other. Checked 2026-11-18."
+      "name": "東武レジャー企画 — collaboration release",
+      "url": "https://digitalpr.jp/r/142408",
+      "description": "Says the park opened as an amusement park on 16 January 1969. About 14 ha was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "むさしの村 — visitor information",
+      "url": "https://www.musashinomura.co.jp/information/",
+      "description": "Usually 9:30–16:00. Weekdays from late December through mid-March are 10:00–15:30. Closed Wednesdays, with listed exceptions, and also some Tuesdays and winter weekdays. Address 志多見1700-1. Checked 2026-11-29."
+    },
+    {
+      "name": "むさしの村 — prices",
+      "url": "https://www.musashinomura.co.jp/charge/",
+      "description": "Admission 1,200 yen from junior high, 650 yen from age 3 through elementary and for age 65 and older. A ride ticket is 100 yen. The free pass covers the listed attractions and not pony riding, coin rides, events or harvest. Checked 2026-11-29."
+    },
+    {
+      "name": "むさしの村 — 28–29 November closure",
+      "url": "https://www.musashinomura.co.jp/news/2026112829/",
+      "description": "Closed 28 and 29 November 2026 for a private hire. Not a change of operating status. Checked 2026-11-29."
+    },
+    {
+      "name": "Geospatial Information Authority of Japan — address search",
+      "url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%8A%A0%E9%A0%88%E5%B8%82%E5%BF%97%E5%A4%9A%E8%A6%8B1700",
+      "description": "Point for 志多見１７００番地. A reverse hits viewpoint node 4937673021, named ファミリーランドむさしの村, with postal 348-0039. The site says 347-0042. Hierarchy follows Kazo. Checked 2026-11-29."
+    },
+    {
+      "name": "Wikimedia Commons search — むさしの村",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%82%80%E3%81%95%E3%81%97%E3%81%AE%E6%9D%91",
+      "description": "Search returned 9 files, including File:Musashino-mura.JPG. None were attached in this pass. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1969-01-16",
+      "title": "Opened",
+      "description": "The Tobu release gives this day. The company's January 2026 release says the 57th anniversary falls on 16 January 2026.",
+      "sources": [
+        {
+          "name": "東武レジャー企画 — collaboration release",
+          "url": "https://digitalpr.jp/r/142408"
+        },
+        {
+          "name": "株式会社むさしの村 — 57th anniversary",
+          "url": "https://prtimes.jp/main/html/rd/p/000000029.000158792.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Saitama Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Kazo"
     }
   ]
 }
