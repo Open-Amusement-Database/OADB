@@ -4,13 +4,68 @@
   "wikidataId": "Q11415200",
   "name": "Nagoya Port Sea Train Land",
   "status": "operating",
+  "draft": false,
+  "website": "https://seatrainland.com/",
   "address": {
-    "locality": "Nishikurachō",
-    "countryCode": "JP"
+    "streetAddress": "1-51 Nishikuracho",
+    "postalCode": "455-0034",
+    "locality": "Nagoya",
+    "region": "Aichi Prefecture",
+    "countryCode": "JP",
+    "full": "1-51 Nishikuracho, Minato Ward, Nagoya, Aichi 455-0034, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Aichi Prefecture",
-    "wikidataId": "Q80434"
+  "geo": {
+    "lat": 35.093578,
+    "lng": 136.878206
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "senyo-kogyo",
+      "notes": "The contact page names this company's Nagoya Sea Train Land office. The opening date was not on the pages opened.",
+      "sources": [
+        {
+          "name": "泉陽興業 — 名古屋港シートレインランド お問い合わせ",
+          "url": "https://senyo.co.jp/seatrainland/contact.html",
+          "description": "The office is 泉陽興業株式会社・名古屋シートレインランド営業所 at the same address."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "名古屋港シートレインランド",
+      "url": "http://seatrainland.com/",
+      "description": "Address 〒455-0034 名古屋市港区西倉町1番51号. Phone 052-661-1520. Admission is free and the rides are paid. The November 2026 calendar shows Sunday 29 November open 11:00–19:00 and Monday 30 November closed. Ticket sales end 15 minutes before closing. The page lists 16 attractions."
+    },
+    {
+      "name": "泉陽興業 — 名古屋港シートレインランド お問い合わせ",
+      "url": "https://senyo.co.jp/seatrainland/contact.html",
+      "description": "The office is 泉陽興業株式会社・名古屋シートレインランド営業所 at the same address."
+    },
+    {
+      "name": "泉陽興業 — シートレインランド アトラクション",
+      "url": "https://senyo.co.jp/seatrainland/attraction.html",
+      "description": "Posted prices and companion rules. Prices were not stored. ダウンタウン and 小型乗物 are cash counters and were not split into rides."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/230198261",
+      "description": "The stored point reverse-hits way 230198261, named 名古屋港シートレインランド. The OSM label postal 455-0015 was not stored. Hierarchy uses Aichi relation 3560336, Nagoya relation 4576938, and Minato Ward relation 4567524. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Aichi Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Nagoya"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Minato Ward"
+    }
+  ]
 }
