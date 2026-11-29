@@ -2,15 +2,100 @@
   "id": "q6875079",
   "slug": "misaki-park",
   "wikidataId": "Q6875079",
-  "name": "Misaki Park",
+  "draft": false,
+  "name": "岬町立みさき公園",
   "status": "operating",
+  "website": "https://www.town.misaki.osaka.jp/soshiki/toshi_seibi/sangyo/kannkou/aratanamisakikouen/3141.html",
   "address": {
-    "locality": "Misaki",
-    "countryCode": "JP"
+    "streetAddress": "淡輪3990",
+    "postalCode": "599-0301",
+    "locality": "岬町",
+    "region": "大阪府",
+    "countryCode": "JP",
+    "full": "〒599-0301 大阪府泉南郡岬町淡輪3990"
   },
-  "administrativeRegionLevel1": {
-    "name": "Osaka Prefecture",
-    "wikidataId": "Q122723"
-  },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "大阪府"
+    },
+    {
+      "adminLevel": 6,
+      "name": "泉南郡"
+    },
+    {
+      "adminLevel": 7,
+      "name": "岬町"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "nankai-electric-railway",
+      "effectiveFrom": "1957-04-01",
+      "effectiveTo": "2020-03-31"
+    },
+    {
+      "organizationId": "misaki-town",
+      "effectiveFrom": "2021-07-01"
+    }
+  ],
+  "sources": [
+    {
+      "name": "岬町立みさき公園条例施行規則",
+      "url": "https://www.town.misaki.osaka.jp/reiki_int/reiki_honbun/k241RG00000548.html",
+      "description": "From 1 October through 31 March, facilities other than the parking lot are open 9:00–16:30. Closed Wednesdays, or the next day that is not a holiday when Wednesday is a holiday, and from 29 December through 3 January. Sunday 29 November 2026 is open. Checked 2026-11-29."
+    },
+    {
+      "name": "岬町 — 新たなみさき公園の整備に向けて",
+      "url": "https://www.town.misaki.osaka.jp/soshiki/toshi_seibi/sangyo/kannkou/aratanamisakikouen/3141.html",
+      "description": "The station plaza, dog run, and the path from the old office to Nagamatsu beach remain open. Other areas are closed. The PFI contract with 株式会社アークル ended on 2026-02-01, and the town manages the park. The former amusement rides were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — みさき公園",
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%BF%E3%81%95%E3%81%8D%E5%85%AC%E5%9C%92",
+      "description": "Opened 1957-04-01. Zoo, aquarium, and amusement operations ended 2020-03-31. Address 淡輪3990. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/491567859",
+      "description": "A reverse lookup of the Wikidata point hit an unnamed pedestrian path. The label postal code is 599-0399 against 599-0301, so coordinates were omitted."
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Misaki_k%C5%8Den_Main_gate_20200322.jpg",
+      "description": "File:Misaki kōen Main gate 20200322.jpg was not attached. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1957-04-01",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2020-03-31",
+      "title": "Amusement operations ended",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "2021-07-01",
+      "title": "Town preliminary opening",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
