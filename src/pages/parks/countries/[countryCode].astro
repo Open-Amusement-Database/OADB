@@ -3,7 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import CountryMap from "../../../components/CountryMap.astro";
 import { getPublishedCollection } from "../../../lib/data";
 import { getCountryName } from "../../../lib/countries";
-import { getParkSubdivision } from "../../../lib/entity-display";
+import { getParkDisplayName, getParkSubdivision } from "../../../lib/entity-display";
 
 export async function getStaticPaths() {
   const parks = await getPublishedCollection("parks");
@@ -76,7 +76,7 @@ function parkLocation(park: (typeof parksInCountry)[number]) {
               {group.parks.map((park) => (
                 <tr>
                   <th scope="row" class="break-words py-3 pr-4 align-top font-medium">
-                    <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
+                    <a href={`/parks/${park.data.slug}`}>{getParkDisplayName(park.data)}</a>
                     {park.data.status === "seasonal" && <span class="mt-1 block text-xs font-normal text-slate-400">Seasonal</span>}
                   </th>
                   <td class="break-words py-3 align-top text-slate-300">{parkLocation(park)}</td>

@@ -561,6 +561,7 @@ const zPark = z
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
+    localName: z.string().trim().min(1).optional(),
     destinationId: zEntityId.optional(),
     status: zParkStatus,
     waterparks: z.array(zWaterpark).max(100).optional(),

@@ -1,15 +1,21 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { getParkDisplayName } from "../lib/entity-display";
 
 type Props = {
   countryCode: string;
   countryName: string;
-  parks: Pick<CollectionEntry<"parks">["data"], "name" | "slug" | "status" | "geo">[];
+  parks: Pick<CollectionEntry<"parks">["data"], "name" | "localName" | "slug" | "status" | "geo">[];
 };
 
 const { countryCode, countryName, parks } = Astro.props;
-const mapParks = parks.map(({ name, slug, status, geo }) => ({ name, slug, status, geo }));
+const mapParks = parks.map((park) => ({
+  name: getParkDisplayName(park),
+  slug: park.slug,
+  status: park.status,
+  geo: park.geo,
+}));
 const hasPlannedParks = parks.some((park) => park.status === "planned");
 ---
 

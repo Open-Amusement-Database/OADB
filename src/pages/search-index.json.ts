@@ -22,12 +22,15 @@ export const GET: APIRoute = async () => {
   const entries: SearchEntry[] = [];
 
   function add(
-    data: { name: string; history: HistoryEvent[] },
+    data: { name: string; localName?: string; history: HistoryEvent[] },
     url: string,
     type: string,
     context: string,
   ) {
     const aliases = historicalNames(data.history, data.name);
+    if (data.localName && data.localName !== data.name && !aliases.includes(data.localName)) {
+      aliases.push(data.localName);
+    }
     entries.push({ name: data.name, url, type, context, ...(aliases.length ? { aliases } : {}) });
   }
 

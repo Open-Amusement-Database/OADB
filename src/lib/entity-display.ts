@@ -2,6 +2,10 @@ import { getCountryName } from "./countries";
 
 import type { HistoryEvent } from "../content/schemas";
 
+export function getParkDisplayName(park: { name: string; localName?: string }): string {
+  return park.localName && park.localName !== park.name ? `${park.name} (${park.localName})` : park.name;
+}
+
 type ParkLocation = {
   name?: string;
   address: {

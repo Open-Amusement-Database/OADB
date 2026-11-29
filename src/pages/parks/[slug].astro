@@ -24,7 +24,7 @@ import {
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 import { faGlobe, faLink } from "@fortawesome/free-solid-svg-icons";
-import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
+import { getOperationLabel, getParkDisplayName, getParkLocationLabel } from "../../lib/entity-display";
 import { getCountryName } from "../../lib/countries";
 import { attractionListType, sortAttractionsByName } from "../../lib/attractions";
 import { waterparksForPark } from "../../lib/waterparks";
@@ -189,7 +189,7 @@ const historyItems = [
 
 <BaseLayout title={park.data.name} flush>
   <EntityHero
-    title={park.data.name}
+    title={getParkDisplayName(park.data)}
     location={locationLabel}
     operationLabel={operationLabel}
     imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
