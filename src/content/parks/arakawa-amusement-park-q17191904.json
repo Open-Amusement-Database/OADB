@@ -4,23 +4,173 @@
   "wikidataId": "Q17191904",
   "name": "Arakawa Amusement Park",
   "status": "operating",
+  "draft": false,
+  "website": "https://www.city.arakawa.tokyo.jp/yuuen/",
+  "wikipedia": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%89%E3%81%8B%E3%82%8F%E9%81%8A%E5%9C%92",
   "address": {
-    "locality": "Nishi-Ogu",
-    "countryCode": "JP"
+    "streetAddress": "6-35-11 Nishi-Ogu",
+    "postalCode": "116-0011",
+    "locality": "Arakawa",
+    "region": "Tokyo",
+    "countryCode": "JP",
+    "full": "6-35-11 Nishi-Ogu, Arakawa, Tokyo 116-0011, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Arakawa"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "arakawa-city",
+      "effectiveFrom": "1950",
+      "notes": "On Sunday 29 November 2026 the park is on night opening, 9:00–20:00. It is closed on Tuesdays.",
+      "sources": [
+        {
+          "name": "あらかわ遊園 — 利用案内",
+          "url": "https://www.city.arakawa.tokyo.jp/a038/yuuen/riyo.html",
+          "description": "Hours are 9:00–17:00, and 9:00–20:00 on night-opening days. Closed Tuesdays, or the next day when Tuesday is a holiday, and 29 December through 1 January. Checked 2026-11-29."
+        },
+        {
+          "name": "あらかわ遊園 — 令和8年度営業カレンダー",
+          "url": "https://www.city.arakawa.tokyo.jp/documents/225/r8calendar.pdf",
+          "description": "Night opening is Friday, Saturday, Sunday, holidays, and the day before a holiday. Sunday 29 November 2026 is a night-opening day. Checked 2026-11-29."
+        },
+        {
+          "name": "Japanese Wikipedia — あらかわ遊園",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%89%E3%81%8B%E3%82%8F%E9%81%8A%E5%9C%92",
+          "description": "Opened 1922-05, became a ward park in 1950, closed 2018-11-30, and reopened 2022-04-21. The about-30,000 m² area was not stored. Manufacturer credits on this page were not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1922-05",
+      "title": "Opened",
+      "description": "Opened as a private amusement park. The page gives the month, not the day.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — あらかわ遊園",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%89%E3%81%8B%E3%82%8F%E9%81%8A%E5%9C%92",
+          "description": "Opened 1922-05, became a ward park in 1950, closed 2018-11-30, and reopened 2022-04-21. The about-30,000 m² area was not stored. Manufacturer credits on this page were not stored. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "1950",
+      "title": "Became a ward park",
+      "description": "Arakawa Ward took over the park. The page gives the year, not the day.",
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — あらかわ遊園",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%89%E3%81%8B%E3%82%8F%E9%81%8A%E5%9C%92",
+          "description": "Opened 1922-05, became a ward park in 1950, closed 2018-11-30, and reopened 2022-04-21. The about-30,000 m² area was not stored. Manufacturer credits on this page were not stored. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "2018-11-30",
+      "title": "Closed for renovation",
+      "description": "Closed for renewal work.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — あらかわ遊園",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%89%E3%81%8B%E3%82%8F%E9%81%8A%E5%9C%92",
+          "description": "Opened 1922-05, became a ward park in 1950, closed 2018-11-30, and reopened 2022-04-21. The about-30,000 m² area was not stored. Manufacturer credits on this page were not stored. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "2022-04-21",
+      "title": "Reopened",
+      "description": "Reopened after the renovation.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — あらかわ遊園",
+          "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%89%E3%81%8B%E3%82%8F%E9%81%8A%E5%9C%92",
+          "description": "Opened 1922-05, became a ward park in 1950, closed 2018-11-30, and reopened 2022-04-21. The about-30,000 m² area was not stored. Manufacturer credits on this page were not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "x": "https://x.com/arakawayuuen"
   },
   "sources": [
     {
+      "name": "あらかわ遊園 — 公式サイト",
+      "url": "https://www.city.arakawa.tokyo.jp/yuuen/",
+      "description": "Address 〒116-0011 東京都荒川区西尾久六丁目35番11号. Raptor and call-duck displays are temporarily stopped, with no restart date. Checked 2026-11-29."
+    },
+    {
+      "name": "あらかわ遊園 — のりもの広場",
+      "url": "https://www.city.arakawa.tokyo.jp/a038/yuuen/guide/guide_01.html",
+      "description": "Lists the six large rides, heights, and lengths. Prices were not stored. Approximate ride times were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "あらかわ遊園 — 利用案内",
+      "url": "https://www.city.arakawa.tokyo.jp/a038/yuuen/riyo.html",
+      "description": "Hours are 9:00–17:00, and 9:00–20:00 on night-opening days. Closed Tuesdays, or the next day when Tuesday is a holiday, and 29 December through 1 January. Checked 2026-11-29."
+    },
+    {
+      "name": "あらかわ遊園 — 令和8年度営業カレンダー",
+      "url": "https://www.city.arakawa.tokyo.jp/documents/225/r8calendar.pdf",
+      "description": "Night opening is Friday, Saturday, Sunday, holidays, and the day before a holiday. Sunday 29 November 2026 is a night-opening day. Checked 2026-11-29."
+    },
+    {
+      "name": "あらかわ遊園 — どうぶつ広場",
+      "url": "https://www.city.arakawa.tokyo.jp/a038/yuuen/guide/guide_02.html",
+      "description": "Pony rides are for ages 3 to 10. Weekend sessions take 40 children. Prices were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "あらかわ遊園 — 子どもプール",
+      "url": "https://www.city.arakawa.tokyo.jp/a038/yuuen/guide/guide_10.html",
+      "description": "The children's pool was abolished after the Reiwa 5 season. No exact end date is printed. Checked 2026-11-29."
+    },
+    {
+      "name": "Japanese Wikipedia — あらかわ遊園",
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%89%E3%81%8B%E3%82%8F%E9%81%8A%E5%9C%92",
+      "description": "Opened 1922-05, became a ward park in 1950, closed 2018-11-30, and reopened 2022-04-21. The about-30,000 m² area was not stored. Manufacturer credits on this page were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — node 5521547686",
+      "url": "https://www.openstreetmap.org/node/5521547686",
+      "description": "The cited point reverse-hits a drinking-water point, so coordinates were not stored. The label postal 116-0011 matches the official address. Hierarchy uses Tokyo and Arakawa."
+    },
+    {
+      "name": "Wikimedia Commons search — あらかわ遊園",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%81%82%E3%82%89%E3%81%8B%E3%82%8F%E9%81%8A%E5%9C%92&title=Special:MediaSearch&type=image",
+      "description": "Commons search returned 35 files, including File:あらかわ遊園子どもプール.jpg. None were attached."
+    },
+    {
       "name": "Arakawa Amusement Park — official social accounts",
       "url": "https://www.city.arakawa.tokyo.jp/yuuen/",
-      "description": "Official website links the x accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the x account recorded in socials. Checked 2026-11-18."
     }
   ]
 }
