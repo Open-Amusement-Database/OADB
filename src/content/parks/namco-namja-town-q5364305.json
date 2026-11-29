@@ -1,18 +1,38 @@
 {
   "id": "q5364305",
-  "slug": "namco-namja-town",
+  "slug": "namja-town",
   "wikidataId": "Q5364305",
-  "name": "Namco Namja Town",
+  "draft": false,
+  "name": "ナンジャタウン",
   "status": "operating",
+  "website": "https://bandainamco-am.co.jp/tp/namja/",
   "address": {
-    "locality": "Higashi-Ikebukuro",
-    "countryCode": "JP"
+    "streetAddress": "東池袋3-1-3 サンシャインシティ ワールドインポートマートビル2F",
+    "postalCode": "170-0013",
+    "locality": "豊島区",
+    "region": "東京都",
+    "countryCode": "JP",
+    "full": "〒170-0013 東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル2F"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
+  "geo": {
+    "lat": 35.7288803,
+    "lng": 139.7196965
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "東京都"
+    },
+    {
+      "adminLevel": 7,
+      "name": "豊島区"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "bandai-namco-amusement"
+    }
+  ],
   "socials": {
     "x": "https://x.com/namjatown765",
     "instagram": "https://www.instagram.com/namjatown_official",
@@ -25,14 +45,42 @@
   },
   "sources": [
     {
-      "name": "Namco Namja Town — official social accounts",
-      "url": "https://bandainamco-am.co.jp/tp/namja/",
-      "description": "Official website links the x, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "name": "ナンジャタウン — チケット・アクセス",
+      "url": "https://bandainamco-am.co.jp/tp/namja/ticket/",
+      "description": "Sunday 29 November 2026 is not the 20 November private-hire day, so the hours are 10:00–20:00, last entry 19:30. Open every day. Address 東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル2F. The page does not print a postal code. Fees were not stored. Checked 2026-11-29."
     },
     {
-      "name": "Namco Namja Town — regional social platforms",
-      "url": "https://bandainamco-am.co.jp/tp/namja/",
-      "description": "Official website links the LINE accounts recorded in socials.other. Checked 2026-11-18."
+      "name": "ナンジャタウン — 開園30周年",
+      "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/info/20260528.html",
+      "description": "Opened 1996-07-06 as サンシャイン・ナンジャタウン. The gyoza stadium, cat park, and the Tamagotchi attraction planned for winter 2026 were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — ナンジャタウン",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%8A%E3%83%B3%E3%82%B8%E3%83%A3%E3%82%BF%E3%82%A6%E3%83%B3",
+      "description": "Operated by バンダイナムコアミューズメント. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/2802694590",
+      "description": "Node 2802694590 named Namjatown reverse-hits itself. Coordinates stored. The label postal code is 170-0013 and the label house number is 3, against the official 3-1-3."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%83%8A%E3%83%B3%E3%82%B8%E3%83%A3%E3%82%BF%E3%82%A6%E3%83%B3&ns6=1",
+      "description": "File:Namco NamjaTown front.jpg was not attached. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1996-07-06",
+      "title": "Opened",
+      "description": "Opened as サンシャイン・ナンジャタウン.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
