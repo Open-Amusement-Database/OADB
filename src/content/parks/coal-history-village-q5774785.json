@@ -2,15 +2,72 @@
   "id": "q5774785",
   "slug": "coal-history-village",
   "wikidataId": "Q5774785",
-  "name": "Coal History Village",
-  "status": "operating",
+  "draft": false,
+  "name": "石炭の歴史村",
+  "status": "seasonal",
+  "website": "https://coal-yubari.jp/",
   "address": {
-    "locality": "Yūbari-shi",
-    "countryCode": "JP"
+    "streetAddress": "高松7番地",
+    "postalCode": "068-0401",
+    "locality": "夕張市",
+    "region": "北海道",
+    "countryCode": "JP",
+    "full": "〒068-0401 北海道夕張市高松7番地"
   },
-  "administrativeRegionLevel1": {
-    "name": "Hokkaido",
-    "wikidataId": "Q1037393"
-  },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "北海道"
+    },
+    {
+      "adminLevel": 7,
+      "name": "夕張市"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "yubari-city",
+      "effectiveFrom": "1980-07"
+    }
+  ],
+  "sources": [
+    {
+      "name": "夕張市石炭博物館",
+      "url": "https://coal-yubari.jp/",
+      "description": "Closed for winter from 2026-11-04 until late April 2027. Sunday 29 November 2026 is inside that closure. Checked 2026-11-29."
+    },
+    {
+      "name": "夕張市石炭博物館 — 概要",
+      "url": "https://coal-yubari.jp/info/",
+      "description": "The 2026 season ran from 2026-04-18 through 2026-11-03. April through September hours were 10:00–17:00, and from October 10:00–16:00, with last entry 30 minutes before closing. Closed Tuesdays except listed holidays. Fees and the building areas were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — 石炭の歴史村",
+      "url": "https://ja.wikipedia.org/wiki/%E7%9F%B3%E7%82%AD%E3%81%AE%E6%AD%B4%E5%8F%B2%E6%9D%91",
+      "description": "Partial opening in July 1980 and full opening on 1983-06-01. The Adventure Family rides were demolished and were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/430302688",
+      "description": "A reverse lookup of the Wikidata point hit unnamed parking, so coordinates were omitted. The label postal code is 068-0408 against the official 068-0401."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/wiki/File:Yubari-coalmine-museum.JPG",
+      "description": "File:Yubari-coalmine-museum.JPG was not attached. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1980-07",
+      "title": "Opened",
+      "description": "Partial opening. The full village opening was 1983-06-01.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
