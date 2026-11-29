@@ -1,18 +1,35 @@
 {
   "id": "q49492347",
   "slug": "fujisan-juku-no-mori",
-  "wikidataId": "Q49492347",
-  "name": "Fujisan Jukū no Mori",
+  "draft": false,
+  "name": "富士山樹空の森",
   "status": "operating",
+  "website": "https://jukuu.jp/",
   "address": {
-    "locality": "Gotemba",
-    "countryCode": "JP"
+    "streetAddress": "印野1380-15",
+    "postalCode": "412-0008",
+    "locality": "御殿場市",
+    "region": "静岡県",
+    "countryCode": "JP",
+    "full": "〒412-0008 静岡県御殿場市印野1380-15"
   },
-  "administrativeRegionLevel1": {
-    "name": "Shizuoka Prefecture",
-    "wikidataId": "Q131320"
-  },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "静岡県"
+    },
+    {
+      "adminLevel": 7,
+      "name": "御殿場市"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "gotemba-city",
+      "effectiveFrom": "2011-04-27",
+      "notes": "The formal name is 御殿場市富士山交流センター. Admission to the grounds is free. Forest Adventure Gotemba and the wooden-toy museum are separate facilities and were not added."
+    }
+  ],
   "socials": {
     "x": "https://x.com/Jukuunomori",
     "facebook": "https://www.facebook.com/%E5%AF%8C%E5%A3%AB%E5%B1%B1%E6%A8%B9%E7%A9%BA%E3%81%AE%E6%A3%AE-935103826600576",
@@ -20,9 +37,31 @@
   },
   "sources": [
     {
-      "name": "Fujisan Jukū no Mori — official social accounts",
-      "url": "https://jukuu.jp/",
-      "description": "Official website links the x, facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "name": "富士山樹空の森 — 施設情報・料金",
+      "url": "https://jukuu.jp/facility-information/",
+      "description": "Sunday 29 November 2026 is not a Tuesday, so the park is open 9:00–17:00. December through February closes at 16:00. Closed Tuesdays, or the following day when Tuesday is a holiday, and over the year-end holidays. Open daily from 20 July through 31 August. Checked 2026-11-29."
+    },
+    {
+      "name": "御殿場市 — 樹空の森がオープン",
+      "url": "https://www.city.gotemba.lg.jp/mayor/mayor/772.html",
+      "description": "The completion ceremony was 26 April 2011 and the public opening was 27 April 2011. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/565387288",
+      "description": "A reverse lookup of the Wikidata point hit 御胎内温泉, not the park, so coordinates were omitted. The label postal code 412-0008 matches the official address."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E6%A8%B9%E7%A9%BA%E3%81%AE%E6%A3%AE&ns6=1",
+      "description": "A Commons search for 富士山樹空の森 returned no files. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "2011-04-27",
+      "title": "Opened",
+      "description": "Public opening. The completion ceremony was the day before."
     }
   ]
 }
