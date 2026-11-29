@@ -3,14 +3,73 @@
   "slug": "kejonuma-leisure-land",
   "wikidataId": "Q11400686",
   "name": "Kejonuma Leisure Land",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
     "locality": "Osaki",
-    "countryCode": "JP"
+    "region": "Miyagi Prefecture",
+    "countryCode": "JP",
+    "full": "Osaki, Miyagi, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Miyagi Prefecture",
-    "wikidataId": "Q47896"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "sources": [
+    {
+      "name": "日本経済新聞 — 廃虚の遊園地、夢をもう一度",
+      "url": "https://www.nikkei.com/article/DGXLASDG13H3A_T10C17A1CR0000/",
+      "description": "The owner's company opened the park in Osaki in 1979 and closed it in 2001. The day and month were not given. About 150,000 square metres and about 200,000 early visitors were not stored. A ferris wheel, a merry-go-round, and coffee cups were still on the site in January 2017. A hoped sale price was not a completed sale."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/168663379",
+      "description": "The cited coordinate reverse-hits tertiary way 168663379, so no point was stored. Relation 17324781 is Lake Kejonuma, not the park. Hierarchy uses Miyagi relation 3790801 and Osaki relation 3800419. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Miyagi Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Osaki"
+    }
+  ],
+  "history": [
+    {
+      "date": "1979",
+      "title": "Opened",
+      "description": "Opened by the owner's company.",
+      "sources": [
+        {
+          "name": "日本経済新聞 — 廃虚の遊園地、夢をもう一度",
+          "url": "https://www.nikkei.com/article/DGXLASDG13H3A_T10C17A1CR0000/",
+          "description": "The owner's company opened the park in Osaki in 1979 and closed it in 2001. The day and month were not given. About 150,000 square metres and about 200,000 early visitors were not stored. A ferris wheel, a merry-go-round, and coffee cups were still on the site in January 2017. A hoped sale price was not a completed sale."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Closed",
+      "description": "Closed after attendance fell. The month was not given.",
+      "sources": [
+        {
+          "name": "日本経済新聞 — 廃虚の遊園地、夢をもう一度",
+          "url": "https://www.nikkei.com/article/DGXLASDG13H3A_T10C17A1CR0000/",
+          "description": "The owner's company opened the park in Osaki in 1979 and closed it in 2001. The day and month were not given. About 150,000 square metres and about 200,000 early visitors were not stored. A ferris wheel, a merry-go-round, and coffee cups were still on the site in January 2017. A hoped sale price was not a completed sale."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
