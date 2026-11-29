@@ -4,24 +4,99 @@
   "wikidataId": "Q136379395",
   "name": "Morioka Handi-Works Square",
   "status": "operating",
+  "draft": false,
+  "website": "https://tezukurimura.com/",
   "address": {
+    "streetAddress": "64-102 Oirino, Tsunagi",
+    "postalCode": "020-0055",
     "locality": "Morioka",
-    "countryCode": "JP"
+    "region": "Iwate",
+    "countryCode": "JP",
+    "full": "64-102 Oirino, Tsunagi, Morioka, Iwate 020-0055, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Iwate Prefecture",
-    "wikidataId": "Q48326"
+  "geo": {
+    "lat": 39.6933561,
+    "lng": 141.0243966
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Iwate"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Morioka"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "morioka-jiba-sangyo-center",
+      "effectiveFrom": "1986-05",
+      "notes": "On 29 November 2026 the posted facility hours are 8:40–17:00. Individual workshops may shorten their hours or close. The foundation provides overall management. The city and the cooperative share the site.",
+      "sources": [
+        {
+          "name": "盛岡手づくり村 — official website",
+          "url": "https://tezukurimura.com/",
+          "description": "Address 岩手県盛岡市繋字尾入野64-102 and hours 8:40–17:00. Workshop days vary, and some workshops shorten their hours. Checked 2026-11-29."
+        },
+        {
+          "name": "盛岡手づくり村 — 運営概要",
+          "url": "https://tezukurimura.com/management/",
+          "description": "The village opened in May 1986. 公益財団法人盛岡地域地場産業振興センター, permitted on 31 August 1984, provides overall management. The city owns the Nanbu magariya and the cooperative shares the site. Costs, capital, and attendance milestones were not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1986-05",
+      "title": "Opened",
+      "description": "Opened in May 1986. The management page does not give the day.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "盛岡手づくり村 — 運営概要",
+          "url": "https://tezukurimura.com/management/",
+          "description": "The village opened in May 1986. 公益財団法人盛岡地域地場産業振興センター, permitted on 31 August 1984, provides overall management. The city owns the Nanbu magariya and the cooperative shares the site. Costs, capital, and attendance milestones were not stored. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
   "socials": {
     "facebook": "https://www.facebook.com/morioka.jibasan",
     "instagram": "https://www.instagram.com/mori_zibasan"
   },
   "sources": [
     {
+      "name": "盛岡手づくり村 — official website",
+      "url": "https://tezukurimura.com/",
+      "description": "Address 岩手県盛岡市繋字尾入野64-102 and hours 8:40–17:00. Workshop days vary, and some workshops shorten their hours. Checked 2026-11-29."
+    },
+    {
+      "name": "盛岡手づくり村 — 運営概要",
+      "url": "https://tezukurimura.com/management/",
+      "description": "The village opened in May 1986. 公益財団法人盛岡地域地場産業振興センター, permitted on 31 August 1984, provides overall management. The city owns the Nanbu magariya and the cooperative shares the site. Costs, capital, and attendance milestones were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — node 5159998871",
+      "url": "https://www.openstreetmap.org/node/5159998871",
+      "description": "A theme-park node named 盛岡手づくり村. Reverse geocoding hits that node. The label postal code is 020-0055. The official pages that were opened did not print a postal code."
+    },
+    {
+      "name": "Wikimedia Commons search — Morioka Handi-Works Square",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Morioka+Handi-Works+Square&title=Special:MediaSearch&type=image",
+      "description": "Commons search returned 21 files, including File:Morioka Handi-Works Square 20260517a.jpg. None were attached."
+    },
+    {
       "name": "Morioka Handi-Works Square — official social accounts",
       "url": "https://tezukurimura.com/",
-      "description": "Official website links the facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the Facebook and Instagram accounts recorded in socials. Checked 2026-11-18."
     }
   ]
 }
