@@ -3,14 +3,67 @@
   "slug": "pl-land",
   "wikidataId": "Q11537701",
   "name": "PL LAND",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
     "locality": "Tondabayashi",
-    "countryCode": "JP"
+    "region": "Osaka Prefecture",
+    "countryCode": "JP",
+    "full": "Tondabayashi, Osaka, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Osaka Prefecture",
-    "wikidataId": "Q122723"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Osaka Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Tondabayashi"
+    }
+  ],
+  "history": [
+    {
+      "date": "1957",
+      "title": "Opened",
+      "description": "Opened on Perfect Liberty grounds. 光丘 operated it.",
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — PLランド",
+          "url": "https://ja.wikipedia.org/wiki/PL%E3%83%A9%E3%83%B3%E3%83%89",
+          "description": "Opened in 1957 on Perfect Liberty grounds and closed completely in September 1989. The later name was 桜ヶ丘遊園. The article does not date that rename to 1980. 光丘 operated it. No street address is given. The ride list, pools, and the 180 m tower were not added. About 10,000 cherry trees and a pool said to hold about 20,000 people were not stored."
+        }
+      ]
+    },
+    {
+      "date": "1989-09",
+      "title": "Closed",
+      "description": "Closed completely. It had already been renamed 桜ヶ丘遊園. Part of the site later hosted Kappa-za performances.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — PLランド",
+          "url": "https://ja.wikipedia.org/wiki/PL%E3%83%A9%E3%83%B3%E3%83%89",
+          "description": "Opened in 1957 on Perfect Liberty grounds and closed completely in September 1989. The later name was 桜ヶ丘遊園. The article does not date that rename to 1980. 光丘 operated it. No street address is given. The ride list, pools, and the 180 m tower were not added. About 10,000 cherry trees and a pool said to hold about 20,000 people were not stored."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Japanese Wikipedia — PLランド",
+      "url": "https://ja.wikipedia.org/wiki/PL%E3%83%A9%E3%83%B3%E3%83%89",
+      "description": "Opened in 1957 on Perfect Liberty grounds and closed completely in September 1989. The later name was 桜ヶ丘遊園. The article does not date that rename to 1980. 光丘 operated it. No street address is given. The ride list, pools, and the 180 m tower were not added. About 10,000 cherry trees and a pool said to hold about 20,000 people were not stored."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/358769",
+      "description": "Relation 358769 is Tondabayashi, not the park. The cited coordinate reverse-hits an unclassified road, and no named park feature was found, so no point was stored. Hierarchy uses Osaka relation 341906 and Tondabayashi relation 358769. OpenStreetMap data is licensed under ODbL."
+    }
+  ]
 }
