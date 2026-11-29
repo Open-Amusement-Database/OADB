@@ -4,27 +4,83 @@
   "wikidataId": "Q11391333",
   "name": "Benyland",
   "status": "operating",
-  "address": {
-    "locality": "Taihaku-ku",
-    "countryCode": "JP"
-  },
-  "administrativeRegionLevel1": {
-    "name": "Miyagi Prefecture",
-    "wikidataId": "Q47896"
-  },
-  "draft": true,
+  "draft": false,
+  "website": "https://www.benyland.com/",
   "socials": {
+    "x": "https://x.com/yagiyambenyland",
     "facebook": "https://www.facebook.com/YAGIYAMAbenyland",
-    "instagram": "https://www.instagram.com/yagiyamabenyland",
+    "instagram": "https://www.instagram.com/yagiyamabenyland/",
     "tiktok": "https://www.tiktok.com/@yagiyama_benyland",
-    "youtube": "https://www.youtube.com/user/yagiyamabenyland",
-    "x": "https://x.com/yagiyambenyland"
+    "youtube": "https://www.youtube.com/user/yagiyamabenyland"
   },
+  "address": {
+    "streetAddress": "19-1 Koshiji, Nagamachi",
+    "postalCode": "982-0837",
+    "locality": "Taihaku, Sendai",
+    "region": "Miyagi Prefecture",
+    "countryCode": "JP",
+    "full": "19-1 Koshiji, Nagamachi, Taihaku, Sendai, Miyagi 982-0837, Japan"
+  },
+  "timezone": "Asia/Tokyo",
+  "history": [
+    {
+      "date": "1968",
+      "title": "Opened",
+      "description": "The attraction page refers to the park's opening in 1968 and does not give the day.",
+      "sources": [
+        {
+          "name": "八木山ベニーランド — アトラクション",
+          "url": "https://www.benyland.com/attraction/",
+          "description": "Current ride list, height rules, and the statement that the park opened in 1968. The page does not give the day."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Benyland — official social accounts",
+      "name": "八木山ベニーランド",
       "url": "https://www.benyland.com/",
-      "description": "Official website links the facebook, instagram, tiktok, youtube, x accounts recorded in socials. Checked 2026-11-18."
+      "description": "The homepage lists 29 November 2026 as open from 9:15 to 16:15 and links the X, Facebook, Instagram, TikTok, and YouTube accounts."
+    },
+    {
+      "name": "八木山ベニーランド — 11月営業のお知らせ",
+      "url": "https://www.benyland.com/info/",
+      "description": "November hours are 9:15–16:15. Closed days are 5, 10–11, 17–18, 24–27, and 30 November. The 29th is not a closed day."
+    },
+    {
+      "name": "八木山ベニーランド — アクセス",
+      "url": "https://www.benyland.com/access/",
+      "description": "Address 〒982-0837 宮城県仙台市太白区長町越路19-1. Phone 022-229-1603. Parking is about 540 cars, so that figure was not stored."
+    },
+    {
+      "name": "八木山ベニーランド — アトラクション",
+      "url": "https://www.benyland.com/attraction/",
+      "description": "Current ride list, height rules, and the statement that the park opened in 1968. The page does not give the day."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/345490247",
+      "description": "Way 345490247 is named 八木山ベニーランド. Its centre reverse-hits a tertiary road, so no point was stored. The official postal 982-0837 matches the way. Hierarchy uses Miyagi relation 3790801, Sendai relation 4135014, and Taihaku Ward relation 4168599. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Miyagi Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Sendai"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Taihaku Ward"
     }
   ]
 }
