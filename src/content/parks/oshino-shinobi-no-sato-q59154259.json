@@ -2,17 +2,42 @@
   "id": "q59154259",
   "slug": "oshino-shinobi-no-sato",
   "wikidataId": "Q59154259",
-  "name": "Oshino Shinobi no Sato",
+  "draft": false,
+  "name": "忍野 しのびの里",
   "status": "operating",
+  "website": "https://www.oshinoninja.com/",
   "address": {
-    "locality": "Oshino",
-    "countryCode": "JP"
+    "streetAddress": "忍草2845",
+    "postalCode": "401-0511",
+    "locality": "忍野村",
+    "region": "山梨県",
+    "countryCode": "JP",
+    "full": "〒401-0511 山梨県南都留郡忍野村忍草2845"
   },
-  "administrativeRegionLevel1": {
-    "name": "Yamanashi Prefecture",
-    "wikidataId": "Q132720"
+  "geo": {
+    "lat": 35.4567283,
+    "lng": 138.8176776
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "山梨県"
+    },
+    {
+      "adminLevel": 6,
+      "name": "南都留郡"
+    },
+    {
+      "adminLevel": 7,
+      "name": "忍野村"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "pica-co",
+      "effectiveFrom": "2015-10-10"
+    }
+  ],
   "socials": {
     "x": "https://x.com/OshinoShinobi22",
     "facebook": "https://www.facebook.com/oshino.ninja",
@@ -20,9 +45,41 @@
   },
   "sources": [
     {
-      "name": "Oshino Shinobi no Sato — official social accounts",
-      "url": "https://www.oshinoninja.com/",
-      "description": "Official website links the x, facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "name": "富士急行 — からくり屋敷リニューアル",
+      "url": "https://prtimes.jp/main/html/rd/p/000002110.000001110.html",
+      "description": "Weekdays 10:00–16:00 and weekends and holidays 9:00–17:00. Sunday 29 November 2026 follows the weekend hours. The operator is 株式会社ピカ. The president was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "忍野 しのびの里 — 料金・営業案内",
+      "url": "https://www.oshinoninja.com/guide",
+      "description": "The open-day calendar did not render, so no specific closure was read for 29 November. Fees were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — 忍野 しのびの里",
+      "url": "https://ja.wikipedia.org/wiki/%E5%BF%8D%E9%87%8E_%E3%81%97%E3%81%AE%E3%81%B3%E3%81%AE%E9%87%8C",
+      "description": "Opened 2015-10-10. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/4300745989",
+      "description": "Node 4300745989 named Oshino Shinobi no Sato reverse-hits itself, so the coordinates were stored. The label postal code 401-0511 matches. The label village is Yamanakako against the official 忍野村."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E5%BF%8D%E9%87%8E%E3%81%97%E3%81%AE%E3%81%B3%E3%81%AE%E9%87%8C&ns6=1",
+      "description": "The search did not return a park photograph. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-10-10",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
