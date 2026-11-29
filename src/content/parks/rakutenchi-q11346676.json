@@ -4,27 +4,119 @@
   "wikidataId": "Q11346676",
   "name": "Rakutenchi",
   "status": "operating",
-  "address": {
-    "locality": "Beppu",
-    "countryCode": "JP"
-  },
-  "administrativeRegionLevel1": {
-    "name": "Oita Prefecture",
-    "wikidataId": "Q133924"
-  },
-  "draft": true,
+  "draft": false,
+  "website": "https://rakutenchi.jp/",
   "socials": {
-    "x": "https://x.com/beppurakutenchi",
-    "facebook": "https://www.facebook.com/beppurakutenchi",
-    "instagram": "https://www.instagram.com/beppurakutenchi",
+    "x": "https://twitter.com/beppurakutenchi",
+    "facebook": "https://www.facebook.com/beppurakutenchi/",
+    "instagram": "https://www.instagram.com/beppurakutenchi/",
     "tiktok": "https://www.tiktok.com/@beppurakutenchi",
     "youtube": "https://www.youtube.com/@beppurakutenchi"
   },
+  "address": {
+    "streetAddress": "Nagarekawa-dori 18-chome",
+    "postalCode": "874-0821",
+    "locality": "Beppu",
+    "region": "Oita Prefecture",
+    "countryCode": "JP",
+    "full": "Nagarekawa-dori 18-chome, Beppu, Oita 874-0821, Japan"
+  },
+  "geo": {
+    "lat": 33.2748114,
+    "lng": 131.4828183
+  },
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "rakutenchi-inc",
+      "effectiveFrom": "2018-06",
+      "sources": [
+        {
+          "name": "別府ラクテンチ — ラクテンチの歴史",
+          "url": "https://rakutenchi.jp/history/",
+          "description": "June 2018: management moved from 株式会社岡本製作所 to 株式会社ラクテンチ."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1929",
+      "title": "Opened",
+      "description": "ラクテンチ opened and the cable car opened. The official history gives the year and not the day.",
+      "sources": [
+        {
+          "name": "別府ラクテンチ — ラクテンチの歴史",
+          "url": "https://rakutenchi.jp/history/",
+          "description": "1929: ラクテンチオープン。同時にケーブルカー開通。"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Renewed",
+      "description": "Renewed for the 80th anniversary. The official history gives the year and not the day.",
+      "sources": [
+        {
+          "name": "別府ラクテンチ — ラクテンチの歴史",
+          "url": "https://rakutenchi.jp/history/",
+          "description": "2009: 80周年を迎えリニューアルオープン。"
+        }
+      ]
+    },
+    {
+      "date": "2018-06",
+      "title": "Operator changed",
+      "description": "Management moved from 株式会社岡本製作所 to 株式会社ラクテンチ. The company was established on 1 June 2018.",
+      "sources": [
+        {
+          "name": "別府ラクテンチ — ラクテンチの歴史",
+          "url": "https://rakutenchi.jp/history/",
+          "description": "June 2018 operator change."
+        },
+        {
+          "name": "別府ラクテンチ — 会社概要",
+          "url": "https://rakutenchi.jp/company/",
+          "description": "Established 1 June 2018."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Rakutenchi — official social accounts",
+      "name": "別府ラクテンチ — official website",
       "url": "https://rakutenchi.jp/",
-      "description": "Official website links the x, facebook, instagram, tiktok, youtube accounts recorded in socials. Checked 2026-11-18."
+      "description": "Address 〒874-0821 大分県別府市流川通り18丁目. Phone 0977-85-8888. The homepage links the social accounts."
+    },
+    {
+      "name": "別府ラクテンチ — 本日の施設・のりもの運行情報",
+      "url": "https://rakutenchi.jp/archive/4989.html",
+      "description": "Updated 29 November 2026. The listed rides were operating."
+    },
+    {
+      "name": "別府ラクテンチ — 今月の休園日【2026年11月】",
+      "url": "https://rakutenchi.jp/archive/6993.html",
+      "description": "November 2026 calendar image. Closed on 10, 17, and 24 November. 29 November is not marked closed. The image says the schedule can change."
+    },
+    {
+      "name": "別府ラクテンチ — 営業カレンダー・営業時間",
+      "url": "https://rakutenchi.jp/guidance/calendar/",
+      "description": "Cable car last departure 17:00. The 9:00 departures do not run on days the park opens at 10:00. Opening hours are on the calendar images and are not a single daily range."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/92352020",
+      "description": "Coordinates are the centre of way 92352020, named ラクテンチ, tagged tourism=theme_park. Reverse geocode of that centre hit the expressway and 乙原 station, so those features were not used. The label postal 874-0839 was not stored. Administrative hierarchy uses the English boundary labels. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Oita Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Beppu"
     }
   ]
 }
