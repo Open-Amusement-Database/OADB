@@ -3,14 +3,79 @@
   "slug": "keio-yuen",
   "wikidataId": "Q11374640",
   "name": "Keiō Yūen",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
-    "locality": "Chōfu",
-    "countryCode": "JP"
+    "locality": "Chofu",
+    "region": "Tokyo",
+    "countryCode": "JP",
+    "full": "Chofu, Tokyo, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "operation": [
+    {
+      "organizationId": "keio-corporation",
+      "effectiveFrom": "1955-04-03",
+      "notes": "The chronology does not give the amusement park's last day. It says the park later restarted as Keio Tennis Club, which opened on 1 July 1972.",
+      "sources": [
+        {
+          "name": "京王電鉄 — 年表",
+          "url": "https://www.keio.co.jp/assets/pdf/company/corporate/history/chronology.pdf",
+          "description": "京王帝都電鉄, now Keio Corporation, opened 京王遊園 on 3 April 1955. The entry says it later restarted as Keio Tennis Club. The tennis club opened on 1 July 1972. The chronology does not give the amusement park's last day. The company started on 1 June 1948 and took the name 京王電鉄株式会社 on 1 July 1998."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1955-04-03",
+      "title": "Opened",
+      "description": "京王帝都電鉄 opened 京王遊園 near Keio-Tamagawa Station.",
+      "sources": [
+        {
+          "name": "京王電鉄 — 年表",
+          "url": "https://www.keio.co.jp/assets/pdf/company/corporate/history/chronology.pdf",
+          "description": "京王帝都電鉄, now Keio Corporation, opened 京王遊園 on 3 April 1955. The entry says it later restarted as Keio Tennis Club. The tennis club opened on 1 July 1972. The chronology does not give the amusement park's last day. The company started on 1 June 1948 and took the name 京王電鉄株式会社 on 1 July 1998."
+        },
+        {
+          "name": "京王電鉄 — 戦後復興から事業の多角化へ",
+          "url": "https://www.keio.co.jp/company/corporate/history/part-01.html",
+          "description": "The company opened 京王遊園 in 1955 near Keio-Tamagawa Station and opened a pool inside it in 1959. The page gives those years and not the days."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "京王電鉄 — 年表",
+      "url": "https://www.keio.co.jp/assets/pdf/company/corporate/history/chronology.pdf",
+      "description": "京王帝都電鉄, now Keio Corporation, opened 京王遊園 on 3 April 1955. The entry says it later restarted as Keio Tennis Club. The tennis club opened on 1 July 1972. The chronology does not give the amusement park's last day. The company started on 1 June 1948 and took the name 京王電鉄株式会社 on 1 July 1998."
+    },
+    {
+      "name": "京王電鉄 — 戦後復興から事業の多角化へ",
+      "url": "https://www.keio.co.jp/company/corporate/history/part-01.html",
+      "description": "The company opened 京王遊園 in 1955 near Keio-Tamagawa Station and opened a pool inside it in 1959. The page gives those years and not the days."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/5303898",
+      "description": "The cited coordinate reverse-hits Chofu city hall, so no park point was stored. Relation 5303898 is the Chofu city boundary, admin level 7. Tokyo is relation 1543125, admin level 4. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Chofu"
+    }
+  ]
 }
