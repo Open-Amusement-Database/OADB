@@ -4,18 +4,19 @@
   "wikidataId": "Q11506991",
   "name": "Japan Monkey Park",
   "status": "operating",
+  "draft": false,
+  "website": "https://www.japan-monkeypark.jp/",
   "address": {
+    "streetAddress": "26 Kanbayashi, Oaza Inuyama",
+    "postalCode": "484-0081",
     "locality": "Inuyama",
-    "countryCode": "JP"
+    "region": "Aichi Prefecture",
+    "countryCode": "JP",
+    "full": "26 Kanbayashi, Oaza Inuyama, Inuyama, Aichi 484-0081, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Aichi Prefecture",
-    "wikidataId": "Q80434"
-  },
-  "draft": true,
   "socials": {
-    "x": "https://x.com/monkeypark_PR",
-    "instagram": "https://www.instagram.com/monpa_official",
+    "x": "https://twitter.com/monkeypark_PR",
+    "instagram": "https://www.instagram.com/monpa_official/",
     "youtube": "https://www.youtube.com/channel/UC9P_sMm737G-41Jw5Ir6tcA",
     "other": [
       {
@@ -24,16 +25,37 @@
       }
     ]
   },
-  "sources": [
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
     {
-      "name": "Japan Monkey Park — official social accounts",
-      "url": "https://www.japan-monkeypark.jp/",
-      "description": "Official website links the x, instagram, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "adminLevel": 4,
+      "name": "Aichi Prefecture"
     },
     {
-      "name": "Japan Monkey Park — regional social platforms",
+      "adminLevel": 7,
+      "name": "Inuyama"
+    }
+  ],
+  "sources": [
+    {
+      "name": "日本モンキーパーク",
       "url": "https://www.japan-monkeypark.jp/",
-      "description": "Official website links the LINE accounts recorded in socials.other. Checked 2026-11-18."
+      "description": "29 November 2026, a Sunday, is open 9:30–16:00."
+    },
+    {
+      "name": "日本モンキーパーク — アクセス",
+      "url": "https://www.japan-monkeypark.jp/access/",
+      "description": "Address 〒484-0081 愛知県犬山市大字犬山字官林26. Phone 0568-61-0870. Parking prices were not stored."
+    },
+    {
+      "name": "日本モンキーパーク — アトラクション",
+      "url": "https://www.japan-monkeypark.jp/attraction/",
+      "description": "Current list of 35 attractions. Firebird and Monpa's Circus Pilot are suspended. Strawberry Café was not added. Height limits on the detail pages were not copied. Tickets are charged from age 2."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/243183188",
+      "description": "Way 243183188 is the named park, but its centre reverse-hits city road 犬山栗栖線. The cited coordinate reverse-hits a pedestrian path at postal 484-8799, which does not match the official postal, so no point was stored. Hierarchy uses Aichi relation 3560336 and Inuyama relation 4548802. OpenStreetMap data is licensed under ODbL."
     }
   ]
 }
