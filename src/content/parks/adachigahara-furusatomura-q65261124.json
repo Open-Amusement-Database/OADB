@@ -2,17 +2,33 @@
   "id": "q65261124",
   "slug": "adachigahara-furusatomura",
   "wikidataId": "Q65261124",
-  "name": "Adachigahara Furusatomura",
+  "draft": false,
+  "name": "安達ヶ原ふるさと村",
   "status": "operating",
+  "website": "https://www.michinoeki-adachi.jp/furusato/",
   "address": {
-    "locality": "Adachigahara",
-    "countryCode": "JP"
+    "streetAddress": "安達ヶ原4丁目100番地",
+    "postalCode": "964-0938",
+    "locality": "二本松市",
+    "region": "福島県",
+    "countryCode": "JP",
+    "full": "〒964-0938 福島県二本松市安達ヶ原4丁目100番地"
   },
-  "administrativeRegionLevel1": {
-    "name": "Fukushima Prefecture",
-    "wikidataId": "Q71707"
-  },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "福島県"
+    },
+    {
+      "adminLevel": 7,
+      "name": "二本松市"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "nihonmatsu-shinko-kosha"
+    }
+  ],
   "socials": {
     "x": "https://x.com/bappy0288",
     "facebook": "https://www.facebook.com/adachigahara",
@@ -20,9 +36,41 @@
   },
   "sources": [
     {
-      "name": "Adachigahara Furusatomura — official social accounts",
+      "name": "安達ヶ原ふるさと村",
       "url": "https://www.michinoeki-adachi.jp/furusato/",
-      "description": "Official website links the x, facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Sunday 29 November 2026 is not a Wednesday, so the grounds are open 9:00–17:00. From December through February they close at 16:00. Closed Wednesdays, except when Wednesday is a holiday. Admission to the grounds is free. Checked 2026-11-29."
+    },
+    {
+      "name": "道の駅「安達」 — 運営について",
+      "url": "https://www.michinoeki-adachi.jp/about/info.html",
+      "description": "Operated by 株式会社二本松市振興公社. The roadside station, paper museum, and Sky Pier Adatara were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "日本語版ウィキペディア — 安達ヶ原ふるさと村",
+      "url": "https://ja.wikipedia.org/wiki/%E5%AE%89%E9%81%94%E3%83%B6%E5%8E%9F%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E6%9D%91",
+      "description": "Opened 1993-07 beside Kanze-ji, which was not added. Admission became free on 2007-04-01. Wikipedia prints postal code 964-0073; the official page prints 964-0938. The stated area is approximate on the city page and was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1362246254",
+      "description": "A reverse lookup of the Wikidata point hit an unnamed road. The label postal code is 969-1404 against the official 964-0938, so coordinates were omitted."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E5%AE%89%E9%81%94%E3%83%B6%E5%8E%9F%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E6%9D%91",
+      "description": "A Commons search on 2026-11-29 returned other furusato villages, not this park."
+    }
+  ],
+  "history": [
+    {
+      "date": "1993-07",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
