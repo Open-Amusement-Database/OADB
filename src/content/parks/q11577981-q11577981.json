@@ -1,16 +1,95 @@
 {
   "id": "q11577981",
-  "slug": "jia-he-huamiri-rando",
+  "slug": "koka-family-land",
   "wikidataId": "Q11577981",
-  "name": "甲賀ファミリーランド",
-  "status": "operating",
+  "name": "Koka Family Land",
+  "status": "defunct",
+  "draft": false,
+  "wikipedia": "https://ja.wikipedia.org/wiki/%E7%94%B2%E8%B3%80%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89",
   "address": {
-    "locality": "Kōsei",
-    "countryCode": "JP"
+    "locality": "Konan",
+    "region": "Shiga Prefecture",
+    "countryCode": "JP",
+    "full": "Konan, Shiga, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Shiga Prefecture",
-    "wikidataId": "Q131358"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Shiga Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Konan"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "nihon-kanko-kaihatsu",
+      "effectiveFrom": "1971",
+      "effectiveTo": "1986",
+      "notes": "Closed in 1986 so the company could concentrate on Koka Country Club. The October 1986 date on the company history is the golf club's 20th anniversary, not the park's last day.",
+      "sources": [
+        {
+          "name": "南グループ — ヒストリー・沿革",
+          "url": "https://minami-group.jp/history/",
+          "description": "Opened beside Koka Country Club in 1971 and closed in 1986. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1971",
+      "title": "Opened",
+      "description": "Opened beside Koka Country Club.",
+      "sources": [
+        {
+          "name": "南グループ — ヒストリー・沿革",
+          "url": "https://minami-group.jp/history/",
+          "description": "Opened in 1971 beside Koka Country Club. The month was not given. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Closed",
+      "description": "Closed in 1986.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "南グループ — ヒストリー・沿革",
+          "url": "https://minami-group.jp/history/",
+          "description": "Closed in 1986. The month was not given. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "南グループ — ヒストリー・沿革",
+      "url": "https://minami-group.jp/history/",
+      "description": "Opened beside Koka Country Club in 1971 and closed in 1986. Checked 2026-11-29."
+    },
+    {
+      "name": "Japanese Wikipedia — 甲賀ファミリーランド",
+      "url": "https://ja.wikipedia.org/wiki/%E7%94%B2%E8%B3%80%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89",
+      "description": "Former site in Koka District Kosei-cho, now Konan, along Shiga Prefectural Road 120. The ride list cites a pamphlet that was not opened, so no rides were added. The September 2008 dismantling cites a Kyoto Shimbun article that was not opened, so that date was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/relation/812344",
+      "description": "Administrative hierarchy from the Konan city boundary. The cited coordinate reverse-hits a road, so no point was stored. OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Wikimedia Commons search — 甲賀ファミリーランド",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E7%94%B2%E8%B3%80%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89&ns6=1",
+      "description": "A Commons search found files of the neighboring golf course and a locomotive later displayed elsewhere. None were attached."
+    }
+  ]
 }
