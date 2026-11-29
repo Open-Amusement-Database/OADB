@@ -3,14 +3,94 @@
   "slug": "luna-park-tokyo",
   "wikidataId": "Q13418288",
   "name": "Luna Park, Tokyo",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
-    "locality": "Tokyo",
-    "countryCode": "JP"
+    "streetAddress": "1-43 Asakusa",
+    "locality": "Taito",
+    "region": "Tokyo",
+    "countryCode": "JP",
+    "full": "1-43 Asakusa, Taito, Tokyo, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Taito"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "yoshizawa-shoten",
+      "effectiveFrom": "1910-09-10",
+      "effectiveTo": "1911-04-29",
+      "notes": "Yoshizawa Shoten built and owned the park. It burned on 29 April 1911.",
+      "sources": [
+        {
+          "name": "ウィキペディア — ルナパーク (浅草)",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%AB%E3%83%8A%E3%83%91%E3%83%BC%E3%82%AF_(%E6%B5%85%E8%8D%89)",
+          "description": "Opened on 10 September 1910 on the former Japan Panorama site in Asakusa Rokku, now 1-43 Asakusa, Taito. Built and owned by 吉沢商店. Burned on 29 April 1911. The about-1,200-tsubo site was not stored. Named a merry-go-round, an artificial mountain, and a transferred Ferris wheel, which were not added. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1910-09-10",
+      "title": "Opened",
+      "description": "Opened in Asakusa Rokku on the former Japan Panorama site, modeled on Coney Island's Luna Park.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ウィキペディア — ルナパーク (浅草)",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%AB%E3%83%8A%E3%83%91%E3%83%BC%E3%82%AF_(%E6%B5%85%E8%8D%89)",
+          "description": "Opened on 10 September 1910 on the former Japan Panorama site in Asakusa Rokku, now 1-43 Asakusa, Taito. Built and owned by 吉沢商店. Burned on 29 April 1911. The about-1,200-tsubo site was not stored. Named a merry-go-round, an artificial mountain, and a transferred Ferris wheel, which were not added. Checked 2026-11-29."
+        }
+      ]
+    },
+    {
+      "date": "1911-04-29",
+      "title": "Destroyed",
+      "description": "An electrical fire destroyed the park.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ウィキペディア — ルナパーク (浅草)",
+          "url": "https://ja.wikipedia.org/wiki/%E3%83%AB%E3%83%8A%E3%83%91%E3%83%BC%E3%82%AF_(%E6%B5%85%E8%8D%89)",
+          "description": "Opened on 10 September 1910 on the former Japan Panorama site in Asakusa Rokku, now 1-43 Asakusa, Taito. Built and owned by 吉沢商店. Burned on 29 April 1911. The about-1,200-tsubo site was not stored. Named a merry-go-round, an artificial mountain, and a transferred Ferris wheel, which were not added. Checked 2026-11-29."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "ウィキペディア — ルナパーク (浅草)",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%AB%E3%83%8A%E3%83%91%E3%83%BC%E3%82%AF_(%E6%B5%85%E8%8D%89)",
+      "description": "Opened on 10 September 1910 on the former Japan Panorama site in Asakusa Rokku, now 1-43 Asakusa, Taito. Built and owned by 吉沢商店. Burned on 29 April 1911. The about-1,200-tsubo site was not stored. Named a merry-go-round, an artificial mountain, and a transferred Ferris wheel, which were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — way 54681843",
+      "url": "https://www.openstreetmap.org/way/54681843",
+      "description": "The cited point reverse-hits a residential road in Asakusa 2, postal code 111-0032, not the 1-chome site, so coordinates were not stored. Hierarchy uses Tokyo and Taito."
+    },
+    {
+      "name": "Wikimedia Commons — File:Asakusa-Luna-Park-maingate-1910-1911.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asakusa-Luna-Park-maingate-1910-1911.jpg",
+      "description": "A 1910–1911 main-gate photograph. It was not attached."
+    }
+  ]
 }
