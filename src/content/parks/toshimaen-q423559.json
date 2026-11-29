@@ -2,15 +2,103 @@
   "id": "q423559",
   "slug": "toshimaen",
   "wikidataId": "Q423559",
-  "name": "Toshimaen",
-  "status": "operating",
+  "name": "としまえん",
+  "status": "closed",
+  "draft": false,
   "address": {
-    "locality": "Kōyama",
-    "countryCode": "JP"
+    "streetAddress": "3-25-1 Mukoyama",
+    "postalCode": "176-8531",
+    "locality": "Nerima",
+    "region": "Tokyo",
+    "countryCode": "JP",
+    "full": "3-25-1 Mukoyama, Nerima, Tokyo 176-8531, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tokyo"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Nerima"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "toshimaen-inc",
+      "effectiveTo": "2020-08-31"
+    }
+  ],
+  "wikipedia": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E5%B3%B6%E5%9C%92",
+  "history": [
+    {
+      "date": "1926-09-15",
+      "title": "Opened",
+      "description": "Partial opening as Nerima Castle Site Toshimaen. The formal ceremony was 1927-04-29.",
+      "sources": [
+        {
+          "name": "Japanese Wikipedia — としまえん",
+          "url": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E5%B3%B6%E5%9C%92",
+          "description": "Partial opening 1926-09-15. Ceremony 1927-04-29. Checked 2026-11-29."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2020-08-31",
+      "title": "Closed",
+      "description": "The amusement park closed. The hot spring stayed open and was not added. The castle tower remains, so the park is closed rather than defunct.",
+      "sources": [
+        {
+          "name": "西武鉄道 — としまえんの閉園に際して",
+          "url": "https://www.seiburailway.jp/file.jsp?id=3449",
+          "description": "Closed 2020-08-31. The hot spring continued from 1 September. The site was to become Nerima Castle Ruins Park and the Warner Bros. studio tour. Checked 2026-11-29."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "closed"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "西武鉄道 — としまえんの閉園について",
+      "url": "https://www.seiburailway.jp/file.jsp?news%2Fnews-release%2F2020%2F20200612_toshimaen.pdf=",
+      "description": "Closure set for 2020-08-31, excluding Toshimaen Niwanoyu. Operator 株式会社豊島園. Owner 西武鉄道株式会社. The presidents were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "西武鉄道 — としまえんの閉園に際して",
+      "url": "https://www.seiburailway.jp/file.jsp?id=3449",
+      "description": "Closed 2020-08-31. The hot spring continued. Checked 2026-11-29."
+    },
+    {
+      "name": "Japanese Wikipedia — としまえん",
+      "url": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E5%B3%B6%E5%9C%92",
+      "description": "Opened 1926-09-15. Address 〒176-8531 東京都練馬区向山3-25-1. The castle tower and the hot spring remain. The ride roster was not added. The studio tour was not added. Checked 2026-11-29."
+    },
+    {
+      "name": "Wikidata — Q423559",
+      "url": "https://www.wikidata.org/wiki/Q423559",
+      "description": "Entity identity (CC0). Checked 2026-11-29."
+    },
+    {
+      "name": "Wikimedia Commons — File:Toshimaen main gate 2019-01-13 (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Toshimaen_main_gate_2019-01-13_(2).jpg",
+      "description": "Main-gate photograph. Not attached. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1058118414",
+      "description": "The published point reverse-hits theme-park way 1058118414, Warner Bros. Studio Tour Tokyo. Label postal 179-0074 does not match the former park postal 176-8531. Coordinates were omitted. ODbL. Checked 2026-11-29."
+    }
+  ]
 }
