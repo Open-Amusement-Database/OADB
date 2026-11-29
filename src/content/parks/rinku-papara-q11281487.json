@@ -3,14 +3,87 @@
   "slug": "rinku-papara",
   "wikidataId": "Q11281487",
   "name": "Rinku Papara",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
+  "tags": ["りんくうパパラ"],
   "address": {
+    "streetAddress": "3 Rinku Orai Minami",
     "locality": "Izumisano",
-    "countryCode": "JP"
+    "region": "Osaka Prefecture",
+    "countryCode": "JP",
+    "full": "大阪府泉佐野市りんくう往来南3番"
   },
-  "administrativeRegionLevel1": {
-    "name": "Osaka Prefecture",
-    "wikidataId": "Q122723"
+  "geo": {
+    "lat": 34.4093246,
+    "lng": 135.2978475
   },
-  "draft": true
+  "timezone": "Asia/Tokyo",
+  "sources": [
+    {
+      "name": "大和ハウス工業 — SEACLE open",
+      "url": "https://web.archive.org/web/2020/https://www.daiwahouse.co.jp/release/20071105203138.html",
+      "description": "The 6 November 2007 release says an amusement park named りんくうパパラ stood on this land from 1994 to 2004. The successor address is 泉佐野市りんくう往来南3番. The 71,700 m² figure is the later lease, not the old park. Checked 2026-11-29."
+    },
+    {
+      "name": "トリップウォーカー — りんくうパパラ 2004-10-31",
+      "url": "http://tw.silk.to/am/papara/papara__20041031/01.shtml",
+      "description": "A visit on 31 October 2004 quotes the entrance banner: the park would close as of that day. No ride names on this page. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/331047951",
+      "description": "Successor mall way りんくうプレジャータウンシークル. The park was demolished. A GSI point for りんくう往来南３番地 falls on the outlet, not this mall. The label postal is 598-0047. Hierarchy follows Izumisano. OpenStreetMap data is licensed under ODbL. Checked 2026-11-29."
+    },
+    {
+      "name": "Wikimedia Commons search — りんくうパパラ",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%91%E3%83%91%E3%83%A9",
+      "description": "Search returned 1 file, File:りんくうパパラ.JPG. None were attached in this pass. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1994",
+      "title": "Opened",
+      "description": "Daiwa House says the park was here from 1994. No month.",
+      "sources": [
+        {
+          "name": "大和ハウス工業 — SEACLE open",
+          "url": "https://web.archive.org/web/2020/https://www.daiwahouse.co.jp/release/20071105203138.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2004-10-31",
+      "title": "Closed",
+      "description": "The entrance banner said the park would close as of 31 October. The visit page dates that day to 2004.",
+      "sources": [
+        {
+          "name": "トリップウォーカー — りんくうパパラ 2004-10-31",
+          "url": "http://tw.silk.to/am/papara/papara__20041031/01.shtml"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Osaka Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Izumisano"
+    }
+  ]
 }
