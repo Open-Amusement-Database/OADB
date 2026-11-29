@@ -2,17 +2,38 @@
   "id": "q843997",
   "slug": "tokyo-disneyland",
   "wikidataId": "Q843997",
-  "name": "Tokyo Disneyland",
+  "draft": false,
+  "name": "東京ディズニーランド",
   "status": "operating",
+  "website": "https://www.tokyodisneyresort.jp/tdl/",
   "address": {
-    "locality": "Maihama",
-    "countryCode": "JP"
+    "streetAddress": "舞浜1-1",
+    "postalCode": "279-0031",
+    "locality": "浦安市",
+    "region": "千葉県",
+    "countryCode": "JP",
+    "full": "〒279-0031 千葉県浦安市舞浜1-1"
   },
-  "administrativeRegionLevel1": {
-    "name": "Chiba Prefecture",
-    "wikidataId": "Q80011"
+  "geo": {
+    "lat": 35.632777777778,
+    "lng": 139.88055555556
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "千葉県"
+    },
+    {
+      "adminLevel": 7,
+      "name": "浦安市"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "oriental-land-company",
+      "effectiveFrom": "1983-04-15"
+    }
+  ],
   "socials": {
     "instagram": "https://www.instagram.com/tokyodisneyresort_official",
     "facebook": "https://www.facebook.com/tdr.jp",
@@ -22,9 +43,41 @@
   },
   "sources": [
     {
-      "name": "Tokyo Disneyland — official social directory",
-      "url": "https://www.tokyodisneyresort.jp/top.html",
-      "description": "Rendered official website identifies the instagram, facebook, x, tiktok, youtube accounts recorded in socials. Shared Tokyo Disney Resort accounts promoted on its Japanese homepage. Checked 2026-11-18."
+      "name": "東京ディズニーランド — 運営カレンダー",
+      "url": "https://www.tokyodisneyresort.jp/tdl/monthly/calendar/202611/",
+      "description": "Sunday 29 November 2026 is 9:00–21:00. Ticket prices were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "東京ディズニーランド — アトラクション",
+      "url": "https://www.tokyodisneyresort.jp/tdl/attraction.html",
+      "description": "The standing roster did not render. The page names current pauses and two closures. DisneySea, the hotels, Ikspiari, and the monorail were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "東京ディズニーリゾート",
+      "url": "https://www.tokyodisneyresort.jp/",
+      "description": "The park opened on 1983-04-15 at 舞浜1-1. Oriental Land was not rewritten. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1282875870",
+      "description": "The Wikidata point reverse-hits theme park Tokyo Disneyland. The label postal code 279-0031 matches."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Tokyo%20Disneyland",
+      "description": "No Commons file was attached. Checked 2026-11-29."
+    }
+  ],
+  "history": [
+    {
+      "date": "1983-04-15",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
