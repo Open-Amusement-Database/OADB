@@ -2,15 +2,70 @@
   "id": "q97057787",
   "slug": "mazaria",
   "wikidataId": "Q97057787",
-  "name": "Mazaria",
-  "status": "operating",
+  "draft": false,
+  "name": "MAZARIA",
+  "status": "defunct",
   "address": {
-    "locality": "Higashi-Ikebukuro",
-    "countryCode": "JP"
+    "streetAddress": "サンシャインシティワールドインポートマートビル3階",
+    "locality": "豊島区",
+    "region": "東京都",
+    "countryCode": "JP",
+    "full": "東京都豊島区サンシャインシティワールドインポートマートビル3階"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tokyo",
-    "wikidataId": "Q1490"
-  },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "東京都"
+    },
+    {
+      "adminLevel": 7,
+      "name": "豊島区"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "bandai-namco-amusement",
+      "effectiveFrom": "2019-07-12",
+      "effectiveTo": "2020-08-31"
+    }
+  ],
+  "history": [
+    {
+      "date": "2019-07-12",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2020-08-31",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "日本語版ウィキペディア — MAZARIA",
+      "url": "https://ja.wikipedia.org/wiki/MAZARIA",
+      "description": "Opened 2019-07-12 on the former J-WORLD TOKYO site and closed 2020-08-31. Bandai Namco Amusement operated it. The existing organization was not rewritten. Namja Town and the later Gashapon store were not added. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://nominatim.openstreetmap.org/reverse?lat=35.729167&lon=139.718056&format=jsonv2",
+      "description": "The cited point reverse-hits an unnamed cafe. The Wikipedia point reverse-hits Toys R Us. Coordinates were omitted. The label postal code 170-0013 was not stored."
+    },
+    {
+      "name": "Wikimedia Commons search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=MAZARIA",
+      "description": "No Commons file was attached. Checked 2026-11-29."
+    }
+  ]
 }
