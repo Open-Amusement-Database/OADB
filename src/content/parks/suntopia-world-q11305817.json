@@ -3,32 +3,132 @@
   "slug": "suntopia-world",
   "wikidataId": "Q11305817",
   "name": "Suntopia World",
-  "status": "operating",
+  "status": "seasonal",
+  "draft": false,
+  "tags": [
+    "サントピアワールド"
+  ],
   "address": {
+    "streetAddress": "1-1 Kubo",
+    "postalCode": "959-2212",
     "locality": "Agano",
-    "countryCode": "JP"
+    "region": "Niigata Prefecture",
+    "countryCode": "JP",
+    "full": "1-1 Kubo, Agano, Niigata 959-2212, Japan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Niigata Prefecture",
-    "wikidataId": "Q132705"
+  "geo": {
+    "lat": 37.7657977,
+    "lng": 139.2542166
   },
-  "draft": true,
+  "timezone": "Asia/Tokyo",
+  "website": "https://www.suntopi.com/",
   "socials": {
-    "x": "https://x.com/Suntopia_World",
-    "facebook": "https://www.facebook.com/suntopi",
-    "instagram": "https://www.instagram.com/suntopia_world",
-    "youtube": "https://www.youtube.com/@chantopia8132"
+    "x": "https://twitter.com/Suntopia_World",
+    "other": [
+      {
+        "label": "LINE",
+        "value": "https://lin.ee/dM3Gs4u"
+      }
+    ]
   },
+  "operation": [
+    {
+      "organizationId": "suntopia-world-co",
+      "effectiveFrom": "1998",
+      "notes": "The current company was established in 1998, when the park was renewed. The predecessor company was established in 1976.",
+      "sources": [
+        {
+          "name": "サントピアワールド — 会社概要",
+          "url": "https://www.suntopi.com/company/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Suntopia World — official social accounts",
-      "url": "https://www.suntopi.com/",
-      "description": "Official website links the x accounts recorded in socials. Checked 2026-11-18."
+      "name": "サントピアワールド — 営業カレンダー",
+      "url": "https://www.suntopi.com/calendar/",
+      "description": "The 2026 season is 20 March through 29 November. Hours on the open days shown are 10:00–16:00. Closed Tuesday, Wednesday, and Thursday, except holidays and the spring, summer, and Golden Week breaks. Checked 2026-11-29."
     },
     {
-      "name": "Suntopia World — additional official social links",
-      "url": "https://www.suntopi.com/",
-      "description": "Official website links or structured page metadata identify the facebook, instagram, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "name": "サントピアワールド — 料金",
+      "url": "https://www.suntopi.com/charge/",
+      "description": "Admission 1,400 yen from junior high, 900 yen from age 3 through elementary school, and 900 yen from age 65. A disability handbook is 800 and 500 yen. Ride tickets are extra from age 3. Checked 2026-11-29."
+    },
+    {
+      "name": "サントピアワールド — 歩み",
+      "url": "https://www.suntopi.com/about/",
+      "description": "Opened in 1976 as Yasuda Island and was renewed as Suntopia World in 1998. No days. About 55 million yen of crowdfunding in 2020 was not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "サントピアワールド — 50周年の入園無料",
+      "url": "https://www.suntopi.com/news/2394",
+      "description": "Admission is free on open days from 6 November through 29 November 2026. Rides still need a ticket. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap — サントピアワールド",
+      "url": "https://www.openstreetmap.org/way/657142756",
+      "description": "Coordinates are the centre of theme-park way 657142756, named サントピアワールド. The label postal is 959-1614. The site says 959-2212."
+    },
+    {
+      "name": "Wikimedia Commons search — サントピアワールド",
+      "url": "https://commons.wikimedia.org/w/index.php?search=%E3%82%B5%E3%83%B3%E3%83%88%E3%83%94%E3%82%A2%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89",
+      "description": "Search returned 7 files, including File:サントピアワールド観覧車.jpg. None were attached. Checked 2026-11-29."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/107650754",
+      "description": "Reverse geocode of the park centre hit this unnamed area in Kubo, not the park. The label postal is 959-2221. Hierarchy follows Agano. Coordinates are theme-park way 657142756. OpenStreetMap data is licensed under ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1976",
+      "title": "Opened as Yasuda Island",
+      "description": "The about page says the park opened in 1976 as Yasuda Island. No month.",
+      "sources": [
+        {
+          "name": "サントピアワールド — 歩み",
+          "url": "https://www.suntopi.com/about/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Yasuda Island"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Renewed as Suntopia World",
+      "description": "The about page and the company page say the park was renewed as Suntopia World in 1998. No month.",
+      "sources": [
+        {
+          "name": "サントピアワールド — 歩み",
+          "url": "https://www.suntopi.com/about/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Suntopia World"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Niigata Prefecture"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Agano"
     }
   ]
 }
