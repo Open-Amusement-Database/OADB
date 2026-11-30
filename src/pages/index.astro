@@ -14,7 +14,10 @@ const constructionLicense = licenses.find(({ data }) => data.id === construction
 
   <section aria-labelledby="about-heading" class="mt-10">
     <h2 id="about-heading" class="text-xl font-semibold">What’s this?</h2>
-    <p class="mt-2 text-base leading-relaxed text-slate-300">OADB is an open database of amusement parks and attractions around the world.</p>
+    <p class="mt-2 text-base leading-relaxed text-slate-300">
+      OADB is an open database of amusement parks and attractions around the world.{" "}
+      <a href="/about">Learn more about OADB</a>.
+    </p>
     <aside aria-labelledby="construction-heading" class="relative isolate mt-4 rounded-xl border border-amber-400/40 bg-amber-400/10 p-4 pb-10 sm:pb-4">
       {constructionImage && (
         <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-xl" aria-hidden="true">
