@@ -6,6 +6,19 @@
   "name": "Pagoda",
   "status": "operating",
   "description": "Attraction in thempark the Efteling",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "intamin"
+    ],
+    "model": "Flying Island",
+    "count": 1,
+    "seatsPerVehicle": 100,
+    "restraintType": "none",
+    "notes": "Single 17 m diameter hydraulically lifted rotating Thai temple platform (45 m deck height) with perimeter enclosure and no individual rider restraints; capacity was reduced from 100 to 60 in July 2010 due to heavier drive hardware and restored to 100 on 28 June 2022."
+  },
   "sources": [
     {
       "name": "Efteling — De geschiedenis van de Efteling",
@@ -21,6 +34,16 @@
       "name": "Efteling — Pagoda access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/pagode",
       "description": "Children under 100 cm must ride with a companion aged 16 or older. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Pagode",
+      "url": "https://www.eftepedia.nl/lemma/Pagode",
+      "description": "Documents Intamin's 17 m Flying Island platform, initial 100-passenger capacity, reduction to 60 upon reopening on 21 July 2010, and restoration to 100 upon reopening on 28 June 2022. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (NL): Pagode (Efteling)",
+      "url": "https://nl.wikipedia.org/wiki/Pagode_(Efteling)",
+      "description": "Confirms Intamin AG Flying Island model and 2010 capacity reduction (listing reopening as 29 July 2010 versus Eftepedia's 21 July 2010). Checked 30 November 2026."
     }
   ],
   "history": [
@@ -31,6 +54,56 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "intamin"
+            ],
+            "model": "Flying Island",
+            "count": 1,
+            "seatsPerVehicle": 100,
+            "restraintType": "none"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2010-07",
+      "title": "Platform capacity reduced to 60",
+      "description": "After extended technical maintenance from September 2009 to July 2010, new heavier drive motors and cable routing lowered maximum platform capacity from 100 to 60 passengers per flight.",
+      "changes": [
+        {
+          "path": "vehicles.seatsPerVehicle",
+          "oldValue": 100,
+          "newValue": 60
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Documents the July 2010 reopening (21 July per Eftepedia; 29 July per Wikipedia) with capacity reduced from 100 to 60. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2022-06-28",
+      "title": "Platform capacity restored to 100",
+      "description": "Following the spring 2022 overhaul that returned the rotating drive to lighter slip rings with carbon brushes and replaced the bearings, platform capacity returned from 60 to 100 riders per flight.",
+      "changes": [
+        {
+          "path": "vehicles.seatsPerVehicle",
+          "oldValue": 60,
+          "newValue": 100
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Documents restoration of capacity from 60 to 100 guests on 28 June 2022 after reverting the drive system. Checked 30 November 2026."
         }
       ]
     }
