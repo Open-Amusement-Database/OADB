@@ -7,6 +7,19 @@
   "status": "operating",
   "draft": false,
   "attractionType": "ride",
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "zierer"
+    ],
+    "model": "Family Freefall Tower (Familienfreifallturm)",
+    "count": 3,
+    "seatsPerVehicle": 10,
+    "restraintType": "lapBar",
+    "notes": "Three 12 m Zierer family freefall towers arranged in a semicircle, each carrying one 10-seat cable-suspended gondola fitted with lap bars."
+  },
   "sources": [
     {
       "name": "Efteling — official attraction directory",
@@ -17,6 +30,47 @@
       "name": "Efteling — Hooghmoed access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/hooghmoed",
       "description": "Minimum boarding height is 90 cm. Children under 130 cm must ride with a companion aged 16 or older. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Hooghmoed",
+      "url": "https://www.eftepedia.nl/lemma/Hooghmoed",
+      "description": "Documents three 12 m Zierer Familienfreifallturm drop towers opening on 1 May 2026, each equipped with a 10-seat suspended gondola and lap bars. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Video: eerste testritten bij nieuwe Efteling-attractie Hooghmoed",
+      "url": "https://www.looopings.nl/weblog/31987/Video-eerste-testritten-bij-nieuwe-Efteling-attractie-Hooghmoed.html",
+      "description": "Corroborates the three Zierer 12 m family freefall towers and their 1 May 2026 scheduled opening. Checked 30 November 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-05-01",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "zierer"
+            ],
+            "model": "Family Freefall Tower (Familienfreifallturm)",
+            "count": 3,
+            "seatsPerVehicle": 10,
+            "restraintType": "lapBar"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Hooghmoed",
+          "url": "https://www.eftepedia.nl/lemma/Hooghmoed",
+          "description": "Documents the 1 May 2026 public opening of the three Zierer family freefall towers next to Baron 1898. Checked 30 November 2026."
+        }
+      ]
     }
   ],
   "location": {
