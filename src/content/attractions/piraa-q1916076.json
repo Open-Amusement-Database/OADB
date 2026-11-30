@@ -6,6 +6,19 @@
   "name": "Piraña",
   "status": "operating",
   "description": "Efteling",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "intamin"
+    ],
+    "model": "Rapid River",
+    "count": 35,
+    "seatsPerVehicle": 6,
+    "restraintType": "none",
+    "notes": "Thirty-five circular 3 m rafts with six inward-facing rubber seats around a central steel grab handle and no rider restraints; fleet expanded from 27 to 35 rafts in 1985 and all rafts were replaced in 2010 with higher backrests, deeper seating, and boarding handles."
+  },
   "sources": [
     {
       "name": "Efteling — De geschiedenis van de Efteling",
@@ -21,6 +34,11 @@
       "name": "Efteling — Piraña access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/pirana",
       "description": "Children under 120 cm must ride with a companion aged 16 or older. Children under 100 cm must sit on a lap, and children must be able to walk independently. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Piraña",
+      "url": "https://www.eftepedia.nl/lemma/Pira%C3%B1a",
+      "description": "Documents Intamin's Rapid River system, 3 m circular rafts with six seats around a central steel grab handle, expansion from 27 to 35 rafts in 1985, and the 2010 raft replacement. Checked 30 November 2026."
     }
   ],
   "history": [
@@ -31,6 +49,49 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "intamin"
+            ],
+            "model": "Rapid River",
+            "count": 27,
+            "seatsPerVehicle": 6,
+            "restraintType": "none"
+          }
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Raft fleet expanded",
+      "description": "Efteling added eight additional rafts, expanding the fleet from 27 to 35 boats and raising hourly capacity from 1,500 to 2,000 riders.",
+      "changes": [
+        {
+          "path": "vehicles.count",
+          "oldValue": 27,
+          "newValue": 35
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Piraña",
+          "url": "https://www.eftepedia.nl/lemma/Pira%C3%B1a",
+          "description": "Records purchase of eight additional rafts in 1985, growing the fleet from 27 to 35 vessels. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Replacement rafts introduced",
+      "description": "At the start of the 2010 season all rafts were replaced with a new model featuring higher backrests, slightly deeper seats with Efteling logos, and boarding handles.",
+      "sources": [
+        {
+          "name": "Eftepedia: Piraña",
+          "url": "https://www.eftepedia.nl/lemma/Pira%C3%B1a",
+          "description": "Documents the 2010 fleet-wide replacement with updated 6-seat rafts featuring higher backrests and entry handles. Checked 30 November 2026."
         }
       ]
     }
