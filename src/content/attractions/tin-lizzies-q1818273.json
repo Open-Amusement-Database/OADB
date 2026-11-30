@@ -6,6 +6,19 @@
   "name": "De Oude Tufferbaan",
   "status": "operating",
   "description": "old-timer track in the theme park Efteling, The Netherland",
+  "manufacturerIds": [
+    "mack-rides",
+    "metallbau-emmeln"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "metallbau-emmeln"
+    ],
+    "count": 18,
+    "seatsPerVehicle": 4,
+    "restraintType": "other",
+    "notes": "Eighteen guide-rail steel vehicles by Metallbau Emmeln (13 vintage cars and 5 pickup trucks) seating up to 4 riders and secured by leather side straps, replacing the original 17 Mack Rides electric Model T cars (12 still operational prior to replacement) on 19 April 2019."
+  },
   "sources": [
     {
       "name": "Efteling — De geschiedenis van de Efteling",
@@ -21,6 +34,16 @@
       "name": "Efteling — De Oude Tufferbaan access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/de-oude-tufferbaan",
       "description": "Children under 110 cm must ride with a companion aged 16 or older. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: De Oude Tufferbaan",
+      "url": "https://www.eftepedia.nl/lemma/De_Oude_Tufferbaan",
+      "description": "Documents the original 17 Mack Rides electric Model T cars from 1984 (12 operating before renewal) and the 19 April 2019 replacement by 18 four-seat Metallbau Emmeln vehicles secured with leather side straps. Checked 30 November 2026."
+    },
+    {
+      "name": "Efteling Blog: Preview: nieuwe oldtimers voor De Oude Tufferbaan",
+      "url": "https://www.efteling.com/nl/blog/backstage/20190401-nieuwe-oldtimers-voor-de-oude-tufferbaan",
+      "description": "Official 1 April 2019 backstage article confirming the replacement fleet of 18 vehicles (13 classic cars and 5 pickup trucks) from Metallbau Emmeln. Checked 30 November 2026."
     }
   ],
   "history": [
@@ -31,6 +54,53 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "mack-rides"
+            ],
+            "model": "Oldtimer (Model T)",
+            "count": 17
+          }
+        }
+      ]
+    },
+    {
+      "date": "2019-04-19",
+      "title": "Replaced cars with Metallbau Emmeln fleet",
+      "description": "After closing on 18 February 2019, the ride reopened on 19 April 2019 with 18 new four-seat guide-rail vehicles (13 vintage cars and 5 pickup trucks) from Metallbau Emmeln replacing the 1984 Mack Rides Model T cars.",
+      "changes": [
+        {
+          "path": "vehicles",
+          "oldValue": {
+            "manufacturerIds": [
+              "mack-rides"
+            ],
+            "model": "Oldtimer (Model T)",
+            "count": 17
+          },
+          "newValue": {
+            "manufacturerIds": [
+              "metallbau-emmeln"
+            ],
+            "count": 18,
+            "seatsPerVehicle": 4,
+            "restraintType": "other"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: De Oude Tufferbaan",
+          "url": "https://www.eftepedia.nl/lemma/De_Oude_Tufferbaan",
+          "description": "Documents the 19 April 2019 reopening with 18 Metallbau Emmeln vehicles replacing the 1984 Mack Rides Model T cars. Checked 30 November 2026."
+        },
+        {
+          "name": "Efteling Blog: Preview: nieuwe oldtimers voor De Oude Tufferbaan",
+          "url": "https://www.efteling.com/nl/blog/backstage/20190401-nieuwe-oldtimers-voor-de-oude-tufferbaan",
+          "description": "Confirms the 18 replacement cars and pickups supplied by Metallbau Emmeln. Checked 30 November 2026."
         }
       ]
     }
