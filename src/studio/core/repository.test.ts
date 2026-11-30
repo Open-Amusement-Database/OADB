@@ -126,6 +126,56 @@ describe("repository validation", () => {
     ]);
   });
 
+  it("validates current and historical vehicle manufacturer references", () => {
+    const org = (id: string, name: string): RepositoryEntry => ({
+      collection: "organizations",
+      path: `src/content/organizations/${id}.json`,
+      data: { id, slug: id, name, orgType: "company", countryCode: "NL", draft: false },
+    });
+    const ride: RepositoryEntry = {
+      collection: "attractions",
+      path: "src/content/attractions/python.json",
+      data: {
+        id: "python",
+        slug: "python",
+        parkId: "park",
+        name: "Python",
+        status: "operating",
+        draft: false,
+        vehicles: { manufacturerIds: ["vekoma"], model: "MK-1212", count: 3 },
+        history: [
+          {
+            date: "2011-12-16",
+            changes: [
+              {
+                path: "vehicles",
+                oldValue: { manufacturerIds: ["kumbak"] },
+                newValue: { manufacturerIds: ["vekoma"], model: "MK-1212", count: 2 },
+              },
+            ],
+          },
+        ],
+      },
+    };
+    const vehicleIssues = (entries: RepositoryEntry[]) =>
+      validateRepository(entries).filter((issue) => issue.message.includes("organizations ID"));
+    expect(vehicleIssues([park("park"), ride]).map((issue) => issue.message)).toEqual(
+      expect.arrayContaining([
+        "Unknown organizations ID 'vekoma'",
+        "Unknown or incompatible historical organizations ID 'kumbak'",
+        "Unknown or incompatible historical organizations ID 'vekoma'",
+      ]),
+    );
+    const complete = [park("park"), org("vekoma", "Vekoma"), org("kumbak", "KumbaK"), ride];
+    expect(vehicleIssues(complete)).toEqual([]);
+    expect(inboundReferences(complete, "organizations", "kumbak")).toEqual([
+      { entry: ride, field: "history.0.changes.0.oldValue.manufacturerIds.*" },
+    ]);
+    expect(inboundReferences(complete, "organizations", "vekoma")).toEqual(
+      expect.arrayContaining([{ entry: ride, field: "vehicles.manufacturerIds.*" }]),
+    );
+  });
+
   it("serializes stable two-space JSON with a trailing newline", () => {
     expect(serializeRecord({ id: "x" })).toBe('{\n  "id": "x"\n}\n');
   });

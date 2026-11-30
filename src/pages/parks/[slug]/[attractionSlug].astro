@@ -8,7 +8,7 @@ import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import ShowList from "../../../components/ShowList.astro";
 import { attractionInstallations } from "../../../lib/attraction-installations";
-import { attractionTypeLabels, rideMaterials } from "../../../lib/attractions";
+import { attractionTypeLabels, rideMaterials, vehicleRestraintLabels } from "../../../lib/attractions";
 import { showsAtVenue } from "../../../lib/shows";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
 import { formatHistoryDate } from "../../../lib/history-display";
@@ -98,6 +98,10 @@ const knownRideModel =
     ? rideModelById.get(attraction.data.rideModel.rideModelId)
     : undefined;
 const trajectory = attraction.data.trajectory;
+const vehicles = attraction.data.vehicles;
+const vehicleManufacturers = [...new Set(vehicles?.manufacturerIds ?? [])]
+  .map((id) => organizationById.get(id))
+  .filter((organization): organization is (typeof organizations)[number] => Boolean(organization));
 const { trackMaterial, supportMaterial } = rideMaterials(knownRideModel?.data, rideModelById, trajectory);
 const modelManufacturer = knownRideModel && organizationById.get(knownRideModel.data.manufacturerId);
 const manufacturers = [...new Set(attraction.data.manufacturerIds)]
@@ -216,6 +220,35 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       organizationNames={organizationNames}
     />
   </section>
+
+  {vehicles && (
+    <section class="content-section" aria-labelledby="vehicles-heading">
+      <h2 id="vehicles-heading" class="text-xl font-semibold">Vehicles</h2>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+        {vehicleManufacturers.length > 0 && (
+          <li>
+            Manufacturer{vehicleManufacturers.length === 1 ? "" : "s"}:{" "}
+            {vehicleManufacturers.map((manufacturer, index) => (
+              <span>
+                {index > 0 && ", "}
+                <a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a>
+              </span>
+            ))}
+          </li>
+        )}
+        {vehicles.model && <li>Model: {vehicles.model}</li>}
+        {vehicles.count !== undefined && <li>Count: {vehicles.count}</li>}
+        {vehicles.carsPerTrain !== undefined && <li>Cars per train: {vehicles.carsPerTrain}</li>}
+        {vehicles.seatsPerVehicle !== undefined && (
+          <li>Seats per vehicle: {vehicles.seatsPerVehicle}</li>
+        )}
+        {vehicles.restraintType && (
+          <li>Restraints: {vehicleRestraintLabels[vehicles.restraintType]}</li>
+        )}
+      </ul>
+      {vehicles.notes && <p class="mt-3 text-slate-300">{vehicles.notes}</p>}
+    </section>
+  )}
 
   {(trajectory || trackMaterial || supportMaterial) && (
     <section class="content-section" aria-labelledby="trajectory-heading">

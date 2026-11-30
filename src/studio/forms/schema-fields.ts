@@ -158,6 +158,14 @@ function fieldTooltip(path: string) {
       return "Enable only for a custom installation of a model family that also has standardized child models.";
     case "courses.*.name":
       return "Use the official course name from an available source where possible. Otherwise use a clear identifier such as left/right or a color-based designation.";
+    case "vehicles.manufacturerIds":
+      return "Manufacturer(s) of the ride vehicles or trains currently installed, when distinct from or supplementing the ride manufacturer.";
+    case "vehicles.model":
+      return "Vehicle or train model or generation name, such as MK-1212 or Millennium Flyer.";
+    case "vehicles.count":
+      return "Total number of trains or vehicles belonging to the ride, including maintenance spares.";
+    case "vehicles.restraintType":
+      return "Primary passenger restraint style on the current vehicles.";
   }
 }
 function relationFor(definition: CollectionDefinition, path: string) {

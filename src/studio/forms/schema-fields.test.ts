@@ -352,6 +352,12 @@ describe("schema form coverage", () => {
     expect(fields.find((field) => field.name === "capacity.ridersPerHour")?.tab).toBe(
       "Access & capacity",
     );
+    expect(fields.find((field) => field.name === "vehicles.manufacturerIds")).toMatchObject({
+      tab: "Access & capacity",
+      kind: "select",
+      multiple: true,
+    });
+    expect(fields.find((field) => field.name === "vehicles.model")?.tab).toBe("Access & capacity");
     expect(fields.find((field) => field.name === "history")).toMatchObject({
       tab: "History",
       of: expect.arrayContaining([

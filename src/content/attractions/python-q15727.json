@@ -114,6 +114,15 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "arrow-dynamics"
+            ],
+            "count": 3
+          }
         }
       ],
       "sources": [
@@ -155,6 +164,21 @@
       "date": "1996",
       "title": "Trains replaced (Vekoma)",
       "description": "During major pre-season maintenance for 1996, the original Arrow Dynamics trains were replaced by streamlined Vekoma trains, increasing top speed from 75 km/h to 85 km/h. The overhaul also introduced a new block safety system, removed the train-mounted lift-hill anti-rollback clackers, enlarged the control booth, and redesigned the queue.",
+      "changes": [
+        {
+          "path": "vehicles",
+          "oldValue": {
+            "manufacturerIds": [
+              "arrow-dynamics"
+            ]
+          },
+          "newValue": {
+            "manufacturerIds": [
+              "vekoma"
+            ]
+          }
+        }
+      ],
       "sources": [
         {
           "name": "Eftepedia: Python",
@@ -172,6 +196,23 @@
       "date": "2005-08",
       "title": "Trains replaced (Kumbak)",
       "description": "The 1996 Vekoma trains were replaced in August 2005 by open-style trains built by Kumbak Coasters and designed by Karel Willemen, featuring a snake-scale motif and later named Loopy and Kurkie. The first Kumbak train entered passenger service around 10 August and the second on 21 August, alongside a repaved hexagonal-tile queue and a new 3D snake-head entrance sign.",
+      "changes": [
+        {
+          "path": "vehicles",
+          "oldValue": {
+            "manufacturerIds": [
+              "vekoma"
+            ]
+          },
+          "newValue": {
+            "manufacturerIds": [
+              "kumbak"
+            ],
+            "count": 2,
+            "seatsPerVehicle": 28
+          }
+        }
+      ],
       "sources": [
         {
           "name": "Erwins Eftelingsite (sprookjes.org): Nieuwsarchief augustus 2005",
@@ -218,6 +259,26 @@
           "path": "status",
           "oldValue": "sbno",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "oldValue": {
+            "manufacturerIds": [
+              "kumbak"
+            ],
+            "count": 2,
+            "seatsPerVehicle": 28
+          },
+          "newValue": {
+            "manufacturerIds": [
+              "vekoma"
+            ],
+            "model": "MK-1212",
+            "count": 2,
+            "carsPerTrain": 7,
+            "seatsPerVehicle": 28,
+            "restraintType": "overTheShoulder"
+          }
         }
       ],
       "sources": [
@@ -379,6 +440,13 @@
       "date": "2026-01-24",
       "title": "Third train delivered and ready for service",
       "description": "Following January 2026 winter maintenance, Python reopened a week ahead of schedule with the newly delivered third Vekoma train ready for service as a maintenance spare.",
+      "changes": [
+        {
+          "path": "vehicles.count",
+          "oldValue": 2,
+          "newValue": 3
+        }
+      ],
       "sources": [
         {
           "name": "Looopings: Efteling heropent Python week eerder dan gepland",
@@ -415,5 +483,16 @@
   },
   "heightRestrictionCm": {
     "min": 120
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "vekoma"
+    ],
+    "model": "MK-1212",
+    "count": 3,
+    "carsPerTrain": 7,
+    "seatsPerVehicle": 28,
+    "restraintType": "overTheShoulder",
+    "notes": "At most two trains operate on the 750 m track simultaneously; the third train delivered in early 2026 serves as a maintenance spare. Each 7-car train seats 28 riders (four per car in two rows of two)."
   }
 }

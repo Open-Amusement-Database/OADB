@@ -740,6 +740,16 @@ const zCapacity = z
   })
   .strict();
 
+const zVehicleRestraintType = z.enum([
+  "lapBar",
+  "overTheShoulder",
+  "vest",
+  "seatbelt",
+  "tBar",
+  "none",
+  "other",
+]);
+
 const zCompanyRole = z
   .object({
     orgId: zEntityId,
@@ -785,6 +795,27 @@ const zTrajectoryPropulsion = z.enum([
 ]);
 
 const uniqueValues = (values: readonly unknown[]) => new Set(values).size === values.length;
+
+const zAttractionVehicles = z
+  .object({
+    manufacturerIds: z
+      .array(zEntityId)
+      .min(1)
+      .max(10)
+      .refine(uniqueValues, "Vehicle manufacturers must be unique")
+      .optional(),
+    model: z.string().trim().min(1).max(200).optional(),
+    count: z.number().int().positive().optional(),
+    carsPerTrain: z.number().int().positive().optional(),
+    seatsPerVehicle: z.number().int().positive().optional(),
+    restraintType: zVehicleRestraintType.optional(),
+    notes: z.string().trim().min(1).max(500).optional(),
+  })
+  .strict()
+  .refine(
+    (vehicles) => Object.values(vehicles).some((value) => value !== undefined),
+    "Vehicles must contain at least one field",
+  );
 
 const zTrajectoryElementRef = z
   .object({
@@ -880,6 +911,7 @@ const zBaseAttraction = z
       .strict()
       .optional(),
     capacity: zCapacity.optional(),
+    vehicles: zAttractionVehicles.optional(),
     trajectory: zTrajectory.optional(),
     ...zImageReferences,
     tags: zTagList,
@@ -922,6 +954,8 @@ export type Park = z.infer<typeof parksSchema>;
 export type ParkRegion = z.infer<typeof parkRegionsSchema>;
 export type RideModel = z.infer<typeof rideModelsSchema>;
 export type Attraction = z.infer<typeof attractionsSchema>;
+export type AttractionVehicles = z.infer<typeof zAttractionVehicles>;
+export type VehicleRestraintType = z.infer<typeof zVehicleRestraintType>;
 export type AttractionType = z.infer<typeof zAttractionType>;
 export type Show = z.infer<typeof showsSchema>;
 export type ShowRun = z.infer<typeof zShowRun>;
