@@ -17,6 +17,17 @@
   "rideModel": {
     "rideModelId": "wooden-coaster"
   },
+  "vehicles": {
+    "manufacturerIds": [
+      "great-coasters-international"
+    ],
+    "model": "Millennium Flyer",
+    "count": 5,
+    "carsPerTrain": 12,
+    "seatsPerVehicle": 24,
+    "restraintType": "lapBar",
+    "notes": "Five Millennium Flyer trains of 12 two-seat articulated cars (24 riders per train) fitted with seatbelts and ratcheting lap bars; up to four trains run simultaneously (two per track) after a fifth spare train arrived in March 2019."
+  },
   "courses": [
     {
       "name": "Water",
@@ -67,6 +78,26 @@
       "name": "Eftepedia — Joris en de Draak seating restrictions",
       "url": "https://www.eftepedia.nl/lemma/Minimumlengte",
       "description": "Reports that riders from 110 cm to under 120 cm may use only the middle cars. Efteling’s ride page documents the 110 cm boarding minimum and the 120 cm threshold for riding unaccompanied."
+    },
+    {
+      "name": "Eftepedia: Joris en de Draak",
+      "url": "https://www.eftepedia.nl/lemma/Joris_en_de_Draak",
+      "description": "Documents 5 trains total (at most 4 operating simultaneously) for the Water and Fire tracks. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (EN): Joris en de Draak",
+      "url": "https://en.wikipedia.org/wiki/Joris_en_de_Draak",
+      "description": "Details the Great Coasters International Millennium Flyer trains with 12 two-seat cars for 24 riders per train. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (NL): Joris en de Draak",
+      "url": "https://nl.wikipedia.org/wiki/Joris_en_de_Draak",
+      "description": "Confirms 24 passengers per train restrained by a seatbelt and ratcheting lap bar. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Efteling verbetert capaciteit van houten achtbaan Joris en de Draak",
+      "url": "https://www.looopings.nl/weblog/11447/Efteling-verbetert-capaciteit-van-houten-achtbaan-Joris-en-de-Draak.html",
+      "description": "Reports addition of a fifth reserve Millennium Flyer train in March 2019 to maintain full four-train capacity during maintenance. Checked 30 November 2026."
     }
   ],
   "history": [
@@ -77,6 +108,38 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "great-coasters-international"
+            ],
+            "model": "Millennium Flyer",
+            "count": 4,
+            "carsPerTrain": 12,
+            "seatsPerVehicle": 24,
+            "restraintType": "lapBar"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2019-03",
+      "title": "Fifth spare train added",
+      "description": "Efteling introduced a fifth Millennium Flyer train held in reserve so two trains per track can remain in operation during train maintenance.",
+      "changes": [
+        {
+          "path": "vehicles.count",
+          "oldValue": 4,
+          "newValue": 5
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Efteling verbetert capaciteit van houten achtbaan Joris en de Draak",
+          "url": "https://www.looopings.nl/weblog/11447/Efteling-verbetert-capaciteit-van-houten-achtbaan-Joris-en-de-Draak.html",
+          "description": "Reports arrival and integration of a fifth Millennium Flyer train in March 2019, keeping up to four trains operating during maintenance. Checked 30 November 2026."
         }
       ]
     }
