@@ -77,16 +77,100 @@
       "name": "Wikipedia (NL): Max & Moritz (Efteling)",
       "url": "https://nl.wikipedia.org/wiki/Max_%26_Moritz_(Efteling)",
       "description": "Confirms two trains equipped with lap bars (heupbeugels). Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Goed nieuws voor jonge Efteling-bezoekers: minimumlengte van Max & Moritz verlaagd",
+      "url": "https://www.looopings.nl/weblog/32663/Goed-nieuws-voor-jonge-Efteling-bezoekers-minimumlengte-van-Max--Moritz-verlaagd.html",
+      "description": "8 May 2026 report confirming the minimum height requirement was lowered from 100 cm to 90 cm (accompanied under 130 cm) in consultation with Mack Rides and TÜV. Checked 30 November 2026."
     }
   ],
   "history": [
     {
-      "date": "2020-06-20",
-      "title": "Opened to the public",
+      "date": "2018-10-09",
+      "title": "Plans announced",
+      "description": "Efteling announced that its aging Bobbaan bobsled coaster would close in September 2019 and be replaced by Max & Moritz, a dual-track family coaster themed to Wilhelm Busch's prankster brothers.",
       "changes": [
         {
           "path": "status",
+          "newValue": "planned"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Max & Moritz",
+          "url": "https://www.eftepedia.nl/lemma/Max_%26_Moritz",
+          "description": "Dates the official announcement of Max & Moritz as Bobbaan's replacement to 9 October 2018. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2019-09",
+      "title": "Construction began",
+      "description": "Construction on the 8,850 m2 site and expanded former Bobbaan station began in September 2019. The final track pieces were installed on 17 January 2020 and the first train arrived on 9 March 2020, though COVID-19 travel restrictions delayed Mack Rides' commissioning tests.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "planned",
+          "newValue": "underConstruction"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Max & Moritz",
+          "url": "https://www.eftepedia.nl/lemma/Max_%26_Moritz",
+          "description": "Documents September 2019 construction start, 17 January 2020 track completion, 9 March 2020 train arrival, and COVID-19 testing delay. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2020-06-20",
+      "title": "Opened to the public",
+      "description": "Opened to the public with a 100 cm minimum boarding height (following 27 scheduled passholder preview blocks between 4 and 19 June 2020) as Mack Rides' first dual-track Powered Coaster running in opposite directions.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
           "newValue": "operating"
+        },
+        {
+          "path": "heightRestrictionCm.min",
+          "newValue": 100
+        }
+      ],
+      "sources": [
+        {
+          "name": "Efteling: Max & Moritz vanaf morgen geopend!",
+          "url": "https://www.efteling.com/nl/blog/nieuws/20200619-max-en-moritz-open",
+          "description": "Official announcement confirming the 20 June 2020 public opening date. Checked 30 November 2026."
+        },
+        {
+          "name": "Eftepedia: Max & Moritz",
+          "url": "https://www.eftepedia.nl/lemma/Max_%26_Moritz",
+          "description": "Details the June 2020 passholder preview sessions and original 100 cm minimum height requirement. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "title": "Minimum height lowered to 90 cm",
+      "description": "Following minor train modifications and re-testing with Mack Rides and TÜV, the minimum boarding height was lowered from 100 cm to 90 cm (with riders under 130 cm requiring a companion aged 16 or older).",
+      "changes": [
+        {
+          "path": "heightRestrictionCm.min",
+          "oldValue": 100,
+          "newValue": 90
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Goed nieuws voor jonge Efteling-bezoekers: minimumlengte van Max & Moritz verlaagd",
+          "url": "https://www.looopings.nl/weblog/32663/Goed-nieuws-voor-jonge-Efteling-bezoekers-minimumlengte-van-Max--Moritz-verlaagd.html",
+          "description": "8 May 2026 report confirming the reduction from 100 cm to 90 cm effective that day. Checked 30 November 2026."
+        },
+        {
+          "name": "Eftepedia: Max & Moritz",
+          "url": "https://www.eftepedia.nl/lemma/Max_%26_Moritz",
+          "description": "Corroborates the 8 May 2026 reduction of the minimum height limit from 100 cm to 90 cm. Checked 30 November 2026."
         }
       ]
     }
