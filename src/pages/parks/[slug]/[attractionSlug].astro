@@ -213,14 +213,6 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     {venueShows.length ? <ShowList shows={venueShows} parkSlug={park.data.slug} timezone={park.data.timezone} /> : <p class="meta-text">No productions recorded yet.</p>}
   </section>}
 
-  <section class="content-section" aria-labelledby="history-heading">
-    <h2 id="history-heading" class="mb-4 text-xl font-semibold">{otherInstallations.length ? "Ride history across parks" : "History"}</h2>
-    <HistoryTimeline
-      items={timeline.map((event) => ({ event }))}
-      organizationNames={organizationNames}
-    />
-  </section>
-
   {vehicles && (
     <section class="content-section" aria-labelledby="vehicles-heading">
       <h2 id="vehicles-heading" class="text-xl font-semibold">Vehicles</h2>
@@ -306,4 +298,12 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       )}
     </section>
   )}
+
+  <section class="content-section" aria-labelledby="history-heading">
+    <h2 id="history-heading" class="mb-4 text-xl font-semibold">{otherInstallations.length ? "Ride history across parks" : "History"}</h2>
+    <HistoryTimeline
+      items={timeline.map((event) => ({ event }))}
+      organizationNames={organizationNames}
+    />
+  </section>
 </BaseLayout>
