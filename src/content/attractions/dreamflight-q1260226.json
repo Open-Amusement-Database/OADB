@@ -6,6 +6,12 @@
   "name": "Droomvlucht",
   "status": "operating",
   "description": "dark ride in Efteling",
+  "vehicles": {
+    "count": 28,
+    "carsPerTrain": 2,
+    "seatsPerVehicle": 6,
+    "notes": "Twenty-eight suspended motorized vehicles on a BHS Munich overhead track, each carrying two coupled, independently rotating gondolas (up to 3 adults or 4 children per gondola; 6 adult seats per vehicle). Originally conceived with CPM and supplied by Translift, with drive modifications by MTD in 2006; fleet expanded from 21 to 28 vehicles in April 1994."
+  },
   "sources": [
     {
       "name": "Efteling — De geschiedenis van Droomvlucht",
@@ -21,6 +27,21 @@
       "name": "Efteling — Droomvlucht access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/droomvlucht",
       "description": "Children under 100 cm must ride with a companion aged 16 or older. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Droomvlucht",
+      "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+      "description": "Details the 28 Translift suspended vehicles (expanding from 21 in April 1994), each with two independently rotating gondolas for 3 adults or 4 children, and 2006 drive work by MTD. Checked 30 November 2026."
+    },
+    {
+      "name": "Dark Ride Database: Droomvlucht",
+      "url": "https://darkridedatabase.com/rides/droomvlucht/",
+      "description": "Lists 28 vehicles with 6 seats per vehicle and documents CPM's bankruptcy and Translift's role. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (EN): Droomvlucht",
+      "url": "https://en.wikipedia.org/wiki/Droomvlucht",
+      "description": "Corroborates Translift construction of the suspended dark ride vehicles. Checked 30 November 2026."
     }
   ],
   "history": [
@@ -31,6 +52,33 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "count": 21,
+            "carsPerTrain": 2,
+            "seatsPerVehicle": 6
+          }
+        }
+      ]
+    },
+    {
+      "date": "1994-04",
+      "title": "Suspended vehicle fleet expanded",
+      "description": "Efteling expanded the suspended fleet from 21 to 28 dual-gondola vehicles and increased operating speed to raise hourly capacity by roughly 30 percent.",
+      "changes": [
+        {
+          "path": "vehicles.count",
+          "oldValue": 21,
+          "newValue": 28
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Documents the April 1994 fleet expansion from 21 to 28 units and the dual-gondola Translift vehicle layout. Checked 30 November 2026."
         }
       ]
     }
