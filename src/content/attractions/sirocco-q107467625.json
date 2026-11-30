@@ -6,6 +6,19 @@
   "name": "Sirocco",
   "status": "operating",
   "description": "A spinning-cup ride themed as trading boats caught in a storm at sea. It opened in 1988 as Monsieur Cannibale and reopened after retheming as Sirocco on 26 January 2022.",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "mack-rides"
+    ],
+    "model": "Teacups (trading boats)",
+    "count": 12,
+    "seatsPerVehicle": 5,
+    "restraintType": "none",
+    "notes": "Twelve Mack Rides spinning trading boats on a 14 m turntable (up to 60 passengers per cycle, 5 per boat) with rider-closed side entry gates and no individual lap bars or seatbelts, installed in December 2021 to replace the 1988 cooking-pot vehicles."
+  },
   "sources": [
     {
       "name": "Efteling — Een terugblik op het jaar 2022",
@@ -41,6 +54,21 @@
       "name": "Wikidata — consolidated identity provenance",
       "url": "https://www.wikidata.org/wiki/Q972211",
       "description": "Identity provenance for the consolidated Monsieur Cannibale record. The former OADB ID q972211 was merged into q107467625; checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Sirocco",
+      "url": "https://www.eftepedia.nl/lemma/Sirocco",
+      "description": "Documents Mack Rides as builder of the 12 replacement trading boats installed in December 2021 on the 14 m turntable and passenger-closed side gates. Checked 30 November 2026."
+    },
+    {
+      "name": "Eftepedia: Monsieur Cannibale",
+      "url": "https://www.eftepedia.nl/lemma/Monsieur_Cannibale",
+      "description": "Documents the original 1988 Mack Rides teacup installation with 12 cooking pots seating up to 60 riders per cycle. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (NL): Sirocco (Efteling)",
+      "url": "https://nl.wikipedia.org/wiki/Sirocco_(Efteling)",
+      "description": "Confirms maximum capacity of 60 guests per cycle across the 12 boats. Checked 30 November 2026."
     }
   ],
   "history": [
@@ -52,6 +80,18 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "mack-rides"
+            ],
+            "model": "Teacups (cooking pots)",
+            "count": 12,
+            "seatsPerVehicle": 5,
+            "restraintType": "none"
+          }
         }
       ]
     },
@@ -109,6 +149,27 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "oldValue": {
+            "manufacturerIds": [
+              "mack-rides"
+            ],
+            "model": "Teacups (cooking pots)",
+            "count": 12,
+            "seatsPerVehicle": 5,
+            "restraintType": "none"
+          },
+          "newValue": {
+            "manufacturerIds": [
+              "mack-rides"
+            ],
+            "model": "Teacups (trading boats)",
+            "count": 12,
+            "seatsPerVehicle": 5,
+            "restraintType": "none"
+          }
         }
       ]
     }
