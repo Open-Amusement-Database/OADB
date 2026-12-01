@@ -13,6 +13,7 @@ describe("getParkSubdivision", () => {
     ["FI", "Finland", "South Ostrobothnia"],
     ["GB", "United Kingdom", "England"],
     ["HR", "Croatia", "Zadar County"],
+    ["IN", "India", "Maharashtra"],
     ["IQ", "Iraq", "Erbil Governorate"],
     ["IT", "Italy", "Calabria"],
     ["NO", "Norway", "Akershus"],
