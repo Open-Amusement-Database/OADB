@@ -4,7 +4,8 @@
   "name": "Flyer",
   "draft": false,
   "parkId": "q3198042",
-  "status": "seasonal",
+  "status": "operating",
+  "seasonal": true,
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Restored flying scooters formerly installed at Kennywood. At Knoebels passengers board on the inboard side of the tubs.",
@@ -150,9 +151,9 @@
       ],
       "changes": [
         {
-          "path": "status",
-          "newValue": "seasonal",
-          "oldValue": "operating"
+          "path": "seasonal",
+          "newValue": true,
+          "oldValue": false
         }
       ]
     }

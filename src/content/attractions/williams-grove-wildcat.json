@@ -4,7 +4,8 @@
   "name": "Wildcat",
   "draft": false,
   "parkId": "q48780971",
-  "status": "seasonal",
+  "status": "operating",
+  "seasonal": true,
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Schwarzkopf Wildcat 54 m steel coaster that operated at five sites. It now runs at Adventure Park USA in Maryland.",
@@ -39,7 +40,7 @@
       "chainLift",
       "gravity"
     ],
-    "lengthM": 460.0,
+    "lengthM": 460,
     "metrics": {
       "heightM": 13.5,
       "inversionsCount": 0
@@ -305,9 +306,9 @@
       ],
       "changes": [
         {
-          "path": "status",
-          "newValue": "seasonal",
-          "oldValue": "operating"
+          "path": "seasonal",
+          "newValue": true,
+          "oldValue": false
         }
       ]
     }

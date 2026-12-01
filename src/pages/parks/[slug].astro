@@ -83,7 +83,7 @@ const primaryImageId = park.data.primaryImageId ?? park.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.licenseId) : undefined;
 const locationLabel = getParkLocationLabel(park.data);
-const operationLabel = getOperationLabel(park.data.history, park.data.status);
+const operationLabel = getOperationLabel(park.data.history, park.data.status, park.data.seasonal);
 
 type ParkLink = {
   href: string;
@@ -305,7 +305,7 @@ const historyItems = [
             <h3 class="text-lg font-semibold">
               {waterpark.website ? <a href={waterpark.website}>{waterpark.name}</a> : waterpark.name}
             </h3>
-            {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status)}</p>}
+            {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal)}</p>}
             {waterpark.description && <p class="mt-1">{waterpark.description}</p>}
           </li>
         ))}

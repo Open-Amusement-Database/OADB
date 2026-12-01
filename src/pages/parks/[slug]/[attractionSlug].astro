@@ -134,7 +134,7 @@ const photos = [...installationImageIds].flatMap((id) => {
 });
 const primaryImage = photos[0];
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
-const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status);
+const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status, attraction.data.seasonal);
 const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
 const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter(({ data }) => data.parkId === park.data.id), attraction.data.id);
 ---

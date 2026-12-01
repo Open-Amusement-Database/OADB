@@ -26,7 +26,8 @@
     }
   ],
   "parkId": "q3392124",
-  "status": "seasonal",
+  "status": "operating",
+  "seasonal": true,
   "attractionType": "ride",
   "rideModel": {
     "rideModelId": "mangels-four-row-carousel"
@@ -111,9 +112,9 @@
           "oldValue": "q20011458"
         },
         {
-          "path": "status",
-          "newValue": "seasonal",
-          "oldValue": "operating"
+          "path": "seasonal",
+          "newValue": true,
+          "oldValue": false
         }
       ]
     }

@@ -42,9 +42,7 @@ export const rideStatusSections = [
 ] as const;
 
 export function splitRidesByStatus<T extends { data: Attraction }>(rides: T[]) {
-  const current = rides.filter(
-    ({ data }) => data.status === "operating" || data.status === "seasonal",
-  );
+  const current = rides.filter(({ data }) => data.status === "operating");
   const sections = rideStatusSections.map((section) => ({
     ...section,
     rides: rides.filter(({ data }) => section.statuses.includes(data.status as never)),

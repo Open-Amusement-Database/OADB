@@ -4,7 +4,8 @@
   "name": "Cosmic Coaster",
   "draft": false,
   "parkId": "q3553873",
-  "status": "seasonal",
+  "status": "operating",
+  "seasonal": true,
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Zamperla powered family coaster with a single helix. It originally ran at Dorney Park as Dragon Coaster.",
@@ -144,9 +145,9 @@
       ],
       "changes": [
         {
-          "path": "status",
-          "newValue": "seasonal",
-          "oldValue": "operating"
+          "path": "seasonal",
+          "newValue": true,
+          "oldValue": false
         }
       ]
     }

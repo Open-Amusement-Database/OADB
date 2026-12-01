@@ -2,7 +2,7 @@ import type { CollectionEntry } from "astro:content";
 
 export type CountryMapPark = Pick<
   CollectionEntry<"parks">["data"],
-  "name" | "slug" | "status" | "geo"
+  "name" | "slug" | "status" | "seasonal" | "geo"
 >;
 
 export type CountryMapFilters = {
@@ -14,6 +14,7 @@ export type CountryMapParkProperties = {
   name: string;
   slug: string;
   status: CountryMapPark["status"];
+  seasonal?: boolean;
 };
 
 export type CountryParksFeatureCollection = {
@@ -66,6 +67,7 @@ export function buildCountryParksGeoJson(
             name: park.name,
             slug: park.slug,
             status: park.status,
+            ...(park.seasonal ? { seasonal: true } : {}),
           },
         },
       ];
@@ -116,7 +118,7 @@ export function extractClickedParks(
       typeof props.status === "string" ? (props.status as CountryMapPark["status"]) : undefined;
     if (!name || !slug || !status || seen.has(slug)) continue;
     seen.add(slug);
-    clicked.push({ name, slug, status });
+    clicked.push({ name, slug, status, ...(props.seasonal === true ? { seasonal: true } : {}) });
   }
   return clicked;
 }

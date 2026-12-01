@@ -4,7 +4,8 @@
   "name": "Whipper",
   "draft": false,
   "parkId": "q3198042",
-  "status": "seasonal",
+  "status": "operating",
+  "seasonal": true,
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Full-size W.F. Mangels Whip moved from Croop’s Glen. Passenger cars swing around the ends of an oval path.",
@@ -122,9 +123,9 @@
       ],
       "changes": [
         {
-          "path": "status",
-          "newValue": "seasonal",
-          "oldValue": "operating"
+          "path": "seasonal",
+          "newValue": true,
+          "oldValue": false
         }
       ]
     }

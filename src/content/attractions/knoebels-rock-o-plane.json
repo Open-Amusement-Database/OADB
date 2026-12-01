@@ -4,7 +4,8 @@
   "name": "Rock-O-Plane",
   "draft": false,
   "parkId": "q3198042",
-  "status": "seasonal",
+  "status": "operating",
+  "seasonal": true,
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Restored Eyerly Rock-O-Plane no. 52 purchased after Joyland in Lubbock closed. It was originally installed at Six Flags AstroWorld.",
@@ -195,9 +196,9 @@
       ],
       "changes": [
         {
-          "path": "status",
-          "newValue": "seasonal",
-          "oldValue": "operating"
+          "path": "seasonal",
+          "newValue": true,
+          "oldValue": false
         }
       ]
     }

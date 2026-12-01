@@ -4,7 +4,8 @@
   "name": "Phoenix",
   "draft": false,
   "parkId": "q3198042",
-  "status": "seasonal",
+  "status": "operating",
+  "seasonal": true,
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Herbert Schmeck wooden out-and-back coaster built by Philadelphia Toboggan Company. It was previously the Rocket at San Antonio’s Playland Park.",
@@ -172,9 +173,9 @@
       ],
       "changes": [
         {
-          "path": "status",
-          "newValue": "seasonal",
-          "oldValue": "operating"
+          "path": "seasonal",
+          "newValue": true,
+          "oldValue": false
         }
       ]
     }

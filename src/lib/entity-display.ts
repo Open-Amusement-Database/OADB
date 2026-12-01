@@ -63,7 +63,6 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
 
 const statusLabels: Record<string, string> = {
   operating: "Operating",
-  seasonal: "Seasonal operation",
   closed: "Closed",
   defunct: "Defunct",
   removed: "Removed",
@@ -76,15 +75,17 @@ function yearOf(date?: string) {
   return date?.slice(0, 4);
 }
 
-export function getOperationLabel(history: HistoryEvent[], status: string): string {
+export function getOperationLabel(
+  history: HistoryEvent[],
+  status: string,
+  seasonal = false,
+): string {
   const transitions = history.flatMap((event) =>
     (event.changes ?? [])
       .filter((change) => change.path === "status")
       .map((change) => ({ event, status: change.newValue })),
   );
-  const openings = transitions.filter(
-    ({ status }) => status === "operating" || status === "seasonal",
-  );
+  const openings = transitions.filter(({ status }) => status === "operating");
   const closures = transitions.filter(({ status }) => status === "defunct" || status === "closed");
   const openingYear = openings.some(({ event }) => event.dateCandidates)
     ? undefined
@@ -99,10 +100,12 @@ export function getOperationLabel(history: HistoryEvent[], status: string): stri
         .filter((year): year is string => Boolean(year))
         .sort()
         .at(-1);
-  if (status === "operating" || status === "seasonal")
+  if (status === "operating")
     return openingYear
-      ? `${status === "seasonal" ? "Seasonal operation" : "Operating"} since ${openingYear}`
-      : statusLabels[status];
+      ? `${seasonal ? "Seasonal operation" : "Operating"} since ${openingYear}`
+      : seasonal
+        ? "Seasonal operation"
+        : statusLabels[status];
   if (status === "planned" || status === "underConstruction") return statusLabels[status];
   if (openingYear && closureYear) return `Operated ${openingYear}–${closureYear}`;
   if (openingYear) return `Opened ${openingYear} · ${statusLabels[status] ?? status}`;

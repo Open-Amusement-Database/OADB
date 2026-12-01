@@ -106,6 +106,8 @@ describe("human-readable field changes", () => {
       { date: "2026", changes: [{ path: "status", newValue: "removed" }] },
     ];
     expect(getOperationLabel(history, "operating")).toBe("Operating since 1988");
+    expect(getOperationLabel(history, "operating", true)).toBe("Seasonal operation since 1988");
+    expect(getOperationLabel([], "operating", true)).toBe("Seasonal operation");
     expect(getOperationLabel(history, "removed")).toBe("Operated 1988–2024");
   });
   it("formats structured vehicle replacements and vehicle count changes", () => {

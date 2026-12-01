@@ -3,7 +3,6 @@ import type { JsonValue } from "../content/history";
 
 const statusText: Record<string, string> = {
   operating: "operating",
-  seasonal: "seasonal operation",
   sbno: "standing but not operating",
   defunct: "permanently closed",
   removed: "removed",
@@ -137,7 +136,6 @@ export function formatHistoryChange(
       operating: ["sbno", "closed", "defunct"].includes(String(oldValue))
         ? "Reopened"
         : "Opened to the public",
-      seasonal: "Seasonal operation began",
       sbno: "Operation suspended",
       defunct: "Permanently closed",
       removed: "Removed",

@@ -18,7 +18,8 @@ const sampleParks: CountryMapPark[] = [
   {
     name: "Toverland",
     slug: "toverland",
-    status: "seasonal",
+    status: "operating",
+    seasonal: true,
     geo: { lat: 51.396, lng: 5.984 },
   },
   {
@@ -85,7 +86,7 @@ describe("country-map helpers", () => {
         {
           type: "Feature",
           geometry: { type: "Point", coordinates: [5.984, 51.396] },
-          properties: { name: "Toverland", slug: "toverland", status: "seasonal" },
+          properties: { name: "Toverland", slug: "toverland", status: "operating", seasonal: true },
         },
         {
           type: "Feature",
@@ -119,11 +120,13 @@ describe("country-map helpers", () => {
       extractClickedParks([
         { properties: { name: "Efteling", slug: "efteling", status: "operating" } },
         { properties: { name: "Efteling", slug: "efteling", status: "operating" } },
+        { properties: { name: "Toverland", slug: "toverland", status: "operating", seasonal: true } },
         { properties: { name: "Land van Ooit", slug: "land-van-ooit", status: "defunct" } },
         { properties: { cluster: true, point_count: 3 } },
       ]),
     ).toEqual([
       { name: "Efteling", slug: "efteling", status: "operating" },
+      { name: "Toverland", slug: "toverland", status: "operating", seasonal: true },
       { name: "Land van Ooit", slug: "land-van-ooit", status: "defunct" },
     ]);
   });

@@ -25,7 +25,7 @@ const parksInCountry = parks
   .sort((left, right) => left.data.name.localeCompare(right.data.name, "en"));
 
 const statusGroups = [
-  { id: "operating", label: "Operating", statuses: ["operating", "seasonal"] },
+  { id: "operating", label: "Operating", statuses: ["operating"] },
   { id: "closed", label: "Closed", statuses: ["closed"] },
   { id: "defunct", label: "Defunct", statuses: ["defunct"] },
   { id: "planned", label: "Planned", statuses: ["planned"] },
@@ -77,7 +77,7 @@ function parkLocation(park: (typeof parksInCountry)[number]) {
                 <tr>
                   <th scope="row" class="break-words py-3 pr-4 align-top font-medium">
                     <a href={`/parks/${park.data.slug}`}>{getParkDisplayName(park.data)}</a>
-                    {park.data.status === "seasonal" && <span class="mt-1 block text-xs font-normal text-slate-400">Seasonal</span>}
+                    {park.data.seasonal && <span class="mt-1 block text-xs font-normal text-slate-400">Seasonal</span>}
                   </th>
                   <td class="break-words py-3 align-top text-slate-300">{parkLocation(park)}</td>
                 </tr>

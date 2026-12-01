@@ -110,7 +110,6 @@ const zEventAppearance = zProgrammeRun
 
 const zAttractionStatus = z.enum([
   "operating",
-  "seasonal",
   "sbno",
   "removed",
   "defunct",
@@ -375,7 +374,7 @@ const zAccommodation = z
   })
   .strict();
 
-const zParkStatus = z.enum(["operating", "seasonal", "closed", "defunct", "planned"]);
+const zParkStatus = z.enum(["operating", "closed", "defunct", "planned"]);
 
 const zWaterpark = z
   .object({
@@ -384,6 +383,7 @@ const zWaterpark = z
     draft: z.boolean().optional(),
     name: z.string().min(1),
     status: zParkStatus.optional(),
+    seasonal: z.boolean().optional(),
     description: z.string().max(5000).optional(),
     website: zUrl.optional(),
     sources: zSources.optional(),
@@ -564,6 +564,7 @@ const zPark = z
     localName: z.string().trim().min(1).optional(),
     destinationId: zEntityId.optional(),
     status: zParkStatus,
+    seasonal: z.boolean().optional(),
     waterparks: z.array(zWaterpark).max(100).optional(),
     address: zAddress,
     geo: zGeo.optional(),
@@ -867,6 +868,7 @@ const zAttractionStation = z
   .object({
     name: z.string().min(1).max(240),
     status: zAttractionStatus.optional(),
+    seasonal: z.boolean().optional(),
     ...zImageReferences,
     sources: zSources.optional(),
     history: zHistory.optional(),
@@ -892,6 +894,7 @@ const zBaseAttraction = z
     eventAppearances: z.array(zEventAppearance).max(200).optional(),
     name: z.string().min(1),
     status: zAttractionStatus,
+    seasonal: z.boolean().optional(),
     plannedClosureDate: zHistoricalDate.optional(),
     attractionType: zAttractionType.optional(),
     environment: zAttractionEnvironment.optional(),

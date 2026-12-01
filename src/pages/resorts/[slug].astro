@@ -56,7 +56,7 @@ const groups: { id: string; title: string; facilities: Facility[] }[] = [
     id: "parks", title: "Parks",
     facilities: resortParks.map(({ data }) => ({
       name: data.name, href: `/parks/${data.slug}`,
-      detail: getOperationLabel(data.history, data.status),
+      detail: getOperationLabel(data.history, data.status, data.seasonal),
       imageId: data.primaryImageId ?? data.imageIds?.[0],
     })),
   },
@@ -65,13 +65,13 @@ const groups: { id: string; title: string; facilities: Facility[] }[] = [
     facilities: [
       ...(resort.data.waterparks ?? []).filter((waterpark) => !waterpark.draft).map((waterpark) => ({
         name: waterpark.name, href: waterpark.website, description: waterpark.description,
-        detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status) : undefined,
+        detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal) : undefined,
       })),
       ...resortParks.flatMap(({ data }) => (data.waterparks ?? [])
         .filter((waterpark) => !waterpark.draft)
         .map((waterpark) => ({
           name: waterpark.name, href: waterpark.website, description: waterpark.description,
-          detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status) : undefined,
+          detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal) : undefined,
           parent: { name: data.name, href: `/parks/${data.slug}` },
         }))),
     ],

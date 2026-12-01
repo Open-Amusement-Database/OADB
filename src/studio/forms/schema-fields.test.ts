@@ -244,9 +244,10 @@ describe("schema form coverage", () => {
     });
   });
 
-  it("supports historical status changes on attractions and parks", () => {
+  it("supports historical status and seasonal changes on attractions and parks", () => {
     const history = [
-      { date: "2002", changes: [{ path: "status", oldValue: "operating", newValue: "seasonal" }] },
+      { date: "2002", changes: [{ path: "status", oldValue: "planned", newValue: "operating" }] },
+      { date: "2005", changes: [{ path: "seasonal", oldValue: false, newValue: true }] },
     ];
     const attraction = {
       id: "ride",
@@ -262,19 +263,41 @@ describe("schema form coverage", () => {
       slug: "park",
       draft: true,
       name: "Park",
-      status: "seasonal",
+      status: "operating",
+      seasonal: true,
       address: { countryCode: "NL", locality: "Example" },
       history,
     };
     expect(collections.attractions.schema.safeParse(attraction).success).toBe(true);
     expect(collections.parks.schema.safeParse(park).success).toBe(true);
+    const parkWithoutSeasonal = Object.fromEntries(
+      Object.entries(park).filter(([key]) => key !== "seasonal"),
+    );
+    expect(collections.parks.schema.parse(parkWithoutSeasonal)).not.toHaveProperty("seasonal");
+    expect(
+      collections.parks.schema.safeParse({ ...park, status: "seasonal" }).success,
+    ).toBe(false);
+    expect(
+      collections.attractions.schema.safeParse({ ...attraction, status: "seasonal" }).success,
+    ).toBe(false);
+    for (const collection of ["parks", "attractions"] as const) {
+      const fields = schemaFields(collections[collection], emptyState, {});
+      expect(fields.find((field) => field.name === "seasonal")).toMatchObject({
+        kind: "checkbox",
+        tooltip: expect.stringContaining("specific holiday, festival, or short themed season"),
+      });
+      expect(fields.find((field) => field.name === "status")).toMatchObject({
+        kind: "select",
+        tooltip: expect.stringContaining("Lifecycle status"),
+      });
+    }
     expect(
       collections.attractions.schema.safeParse({
         ...attraction,
         history: [
           {
             date: "2002",
-            changes: [{ path: "status", oldValue: "seasonal", newValue: "seasonal" }],
+            changes: [{ path: "status", oldValue: "operating", newValue: "operating" }],
           },
         ],
       }).success,
