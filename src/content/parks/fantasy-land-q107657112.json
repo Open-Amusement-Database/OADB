@@ -3,14 +3,143 @@
   "slug": "fantasy-land-mumbai",
   "wikidataId": "Q107657112",
   "name": "Fantasy Land",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Fantasy_Land_(Mumbai)",
   "address": {
+    "streetAddress": "Jogeshwari-Vikhroli Link Road, Jogeshwari East",
+    "postalCode": "400060",
     "locality": "Mumbai",
-    "countryCode": "IN"
+    "region": "Maharashtra",
+    "countryCode": "IN",
+    "full": "Jogeshwari-Vikhroli Link Road, Jogeshwari (East), Mumbai, Maharashtra 400060, India"
   },
-  "administrativeRegionLevel1": {
-    "name": "Maharashtra",
-    "wikidataId": "Q1191"
+  "geo": {
+    "lat": 19.1439,
+    "lng": 72.8428
   },
-  "draft": true
+  "timezone": "Asia/Kolkata",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Maharashtra"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Mumbai Suburban District"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Mumbai Zone 3"
+    },
+    {
+      "adminLevel": 10,
+      "name": "K/W Ward"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "madhu-fantasy-land",
+      "effectiveFrom": "1992-09",
+      "effectiveTo": "2008"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "madhu-fantasy-land",
+      "effectiveFrom": "1992-09",
+      "effectiveTo": "2008"
+    }
+  ],
+  "areaHectares": 12.14,
+  "sources": [
+    {
+      "name": "English Wikipedia — Fantasy Land (Mumbai)",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_Land_(Mumbai)",
+      "description": "Documents September 1992 opening, 30-acre site, 2005 land sale to Oberoi Constructions, and 2007-2008 closure and redevelopment. Checked 2026-12-01."
+    },
+    {
+      "name": "Wikidata — Q107657112",
+      "url": "https://www.wikidata.org/wiki/Q107657112",
+      "description": "Entity identity (CC0). Checked 2026-12-01."
+    },
+    {
+      "name": "RCDB — Fantasy Land (Mumbai)",
+      "url": "https://rcdb.com/",
+      "description": "Discovery and coaster record for Ze Ulta Fulta Express (Pinfari ZL42, closed by 2007). Checked 2026-12-01."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1170388376",
+      "description": "Way 1170388376 and English administrative hierarchy (Maharashtra, Mumbai Suburban District, Mumbai Zone 3, K/W Ward). OpenStreetMap data is licensed under ODbL. Checked 2026-12-01."
+    },
+    {
+      "name": "Wikimedia Commons search — Fantasy Land Mumbai",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Fantasy+Land+Mumbai&ns6=1",
+      "description": "Search returned no confirmed files for Fantasy Land in Jogeshwari, Mumbai; no image attached. Checked 2026-12-01."
+    }
+  ],
+  "history": [
+    {
+      "date": "1992-09",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "English Wikipedia — Fantasy Land (Mumbai)",
+          "url": "https://en.wikipedia.org/wiki/Fantasy_Land_(Mumbai)",
+          "description": "Records September 1992 opening. Checked 2026-12-01."
+        }
+      ]
+    },
+    {
+      "date": "2005-10",
+      "title": "Park land sold for residential redevelopment",
+      "description": "Approximately 24.5 acres were sold by Madhu Fantasy Land Private Limited to Oberoi Constructions.",
+      "sources": [
+        {
+          "name": "English Wikipedia — Fantasy Land (Mumbai)",
+          "url": "https://en.wikipedia.org/wiki/Fantasy_Land_(Mumbai)",
+          "description": "Documents October 2005 land sale prior to park closure. Checked 2026-12-01."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "2007",
+          "sources": [
+            {
+              "name": "RCDB — Fantasy Land (Mumbai)",
+              "url": "https://rcdb.com/",
+              "description": "Lists park and coaster closure in 2007. Checked 2026-12-01."
+            }
+          ]
+        },
+        {
+          "date": "2008",
+          "sources": [
+            {
+              "name": "English Wikipedia — Fantasy Land (Mumbai)",
+              "url": "https://en.wikipedia.org/wiki/Fantasy_Land_(Mumbai)",
+              "description": "Reports permanent closure around 2008 before redevelopment as Oberoi Splendor. Checked 2026-12-01."
+            }
+          ]
+        }
+      ],
+      "title": "Closed permanently and cleared for redevelopment",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
