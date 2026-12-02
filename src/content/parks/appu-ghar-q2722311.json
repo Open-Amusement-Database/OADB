@@ -3,14 +3,150 @@
   "slug": "appu-ghar-delhi",
   "wikidataId": "Q2722311",
   "name": "Appu Ghar",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Appu_Ghar",
   "address": {
-    "locality": "Delhi",
-    "countryCode": "IN"
+    "streetAddress": "Pragati Maidan, Mathura Road",
+    "postalCode": "110002",
+    "locality": "New Delhi",
+    "region": "Delhi",
+    "countryCode": "IN",
+    "full": "Pragati Maidan, Mathura Road, New Delhi, Delhi 110002, India"
   },
-  "administrativeRegionLevel1": {
-    "name": "National Capital Territory of Delhi",
-    "wikidataId": "Q9357528"
+  "geo": {
+    "lat": 28.616813,
+    "lng": 77.243359
   },
-  "draft": true
+  "timezone": "Asia/Kolkata",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Delhi"
+    },
+    {
+      "adminLevel": 5,
+      "name": "South East Delhi"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Delhi"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Central"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "international-amusement-limited",
+      "effectiveFrom": "1984-11-19",
+      "effectiveTo": "2008-02-17",
+      "notes": "Developed and operated by International Amusement Limited on land leased from Trade Fair Authority of India / India Trade Promotion Organisation (ITPO)."
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "international-amusement-limited",
+      "effectiveFrom": "1984-11-19",
+      "effectiveTo": "2008-02-17"
+    }
+  ],
+  "areaHectares": 6.27,
+  "annualAttendance": [
+    {
+      "year": 2006,
+      "visitors": 1820000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Wikipedia: Appu Ghar",
+          "url": "https://en.wikipedia.org/wiki/Appu_Ghar",
+          "description": "Documents Appu Ghar (Pragati Maidan, New Delhi) opening on 19 November 1984, 15.5-acre footprint, 1998 Oysters expansion, 2006 attendance (1.82M), ride lineup, and permanent closure on 17 February 2008. Checked 2026-12-01."
+        }
+      ]
+    }
+  ],
+  "waterparks": [
+    {
+      "id": "oysters-appu-ghar-delhi",
+      "name": "Oysters Water Park",
+      "status": "defunct",
+      "description": "3.5-acre (1.42 ha) water park section added in 1998 featuring Wave Pool, Lazy River, and water slides; permanently closed with the park in February 2008.",
+      "sources": [
+        {
+          "name": "Wikipedia: Appu Ghar",
+          "url": "https://en.wikipedia.org/wiki/Appu_Ghar",
+          "description": "Documents Appu Ghar (Pragati Maidan, New Delhi) opening on 19 November 1984, 15.5-acre footprint, 1998 Oysters expansion, 2006 attendance (1.82M), ride lineup, and permanent closure on 17 February 2008. Checked 2026-12-01."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: Appu Ghar",
+      "url": "https://en.wikipedia.org/wiki/Appu_Ghar",
+      "description": "Documents Appu Ghar (Pragati Maidan, New Delhi) opening on 19 November 1984, 15.5-acre footprint, 1998 Oysters expansion, 2006 attendance (1.82M), ride lineup, and permanent closure on 17 February 2008. Checked 2026-12-01."
+    },
+    {
+      "name": "RCDB: Appu Ghar (New Delhi)",
+      "url": "https://rcdb.com/",
+      "description": "Documents Dragon Zamperla Powered Coaster at Appu Ghar (Pragati Maidan). Checked 2026-12-01."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/973071395",
+      "description": "Way 973071395 and English administrative hierarchy (Delhi, South East Delhi, Delhi, Central) for the former Pragati Maidan site. OpenStreetMap data is licensed under ODbL. Checked 2026-12-01."
+    }
+  ],
+  "history": [
+    {
+      "date": "1984-11-19",
+      "title": "Opened to the public",
+      "description": "Inaugurated by Prime Minister Rajiv Gandhi at Pragati Maidan, named after Appu, the mascot of the 1982 Asian Games.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Appu Ghar",
+          "url": "https://en.wikipedia.org/wiki/Appu_Ghar",
+          "description": "Documents Appu Ghar (Pragati Maidan, New Delhi) opening on 19 November 1984, 15.5-acre footprint, 1998 Oysters expansion, 2006 attendance (1.82M), ride lineup, and permanent closure on 17 February 2008. Checked 2026-12-01."
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Opened Oysters water park expansion",
+      "description": "Added the 3.5-acre Oysters water park section.",
+      "sources": [
+        {
+          "name": "Wikipedia: Appu Ghar",
+          "url": "https://en.wikipedia.org/wiki/Appu_Ghar",
+          "description": "Documents Appu Ghar (Pragati Maidan, New Delhi) opening on 19 November 1984, 15.5-acre footprint, 1998 Oysters expansion, 2006 attendance (1.82M), ride lineup, and permanent closure on 17 February 2008. Checked 2026-12-01."
+        }
+      ]
+    },
+    {
+      "date": "2008-02-17",
+      "title": "Closed permanently",
+      "description": "Closed permanently following lease expiration and land reclamation directives for ITPO, Supreme Court expansion, and Delhi Metro infrastructure.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Appu Ghar",
+          "url": "https://en.wikipedia.org/wiki/Appu_Ghar",
+          "description": "Documents Appu Ghar (Pragati Maidan, New Delhi) opening on 19 November 1984, 15.5-acre footprint, 1998 Oysters expansion, 2006 attendance (1.82M), ride lineup, and permanent closure on 17 February 2008. Checked 2026-12-01."
+        }
+      ]
+    }
+  ]
 }
