@@ -12,6 +12,10 @@
       "orgId": "the-gravity-group",
       "role": "designer",
       "notes": "Coaster engineering and design."
+    },
+    {
+      "orgId": "martin-vleminckx",
+      "role": "builder"
     }
   ],
   "trajectory": {
@@ -21,10 +25,12 @@
     "trackMaterial": "wood",
     "supportMaterial": "wood",
     "metrics": {
-      "inversionsCount": 1
+      "inversionsCount": 1,
+      "heightM": 30,
+      "maxSpeedKmh": 80.5
     }
   },
-  "description": "Wooden roller coaster under construction for an announced spring 2027 opening.",
+  "description": "Wooden coaster under construction for spring 2027. The planned mine-themed layout includes a zero-g roll between two tunnels, 13 airtime moments and six near misses.",
   "sources": [
     {
       "name": "MagicLand — Durango development",
@@ -35,6 +41,33 @@
       "name": "Attractions Daily — Durango announcement",
       "url": "https://attractionsdaily.com/2026/09/magicland-durango/",
       "description": "Present at 22 September 2026 launch: spring 2027 planned opening."
+    },
+    {
+      "name": "MagicLand — Durango presentation",
+      "url": "https://magicland.it/it/Blog/Durango_presentato_a_Londra",
+      "description": "The design has an approximate 30 m height, 13 airtime moments, six near misses, two tunnels totalling 110.3 m, a zero-g roll and a Timberliner train."
+    },
+    {
+      "name": "Themepark Freaks — Durango construction photographs",
+      "url": "https://themeparkfreaks.eu/2026/12/durango-nieuwe-houten-achtbaan-van-magicland-volop-in-aanbouw/",
+      "description": "Published 1 December with photographs credited to MagicLand. Wooden structure and track are in place. Reports 80.5 km/h design speed and Martin & Vleminckx as construction partner."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2026-12-01",
+      "title": "Track installation documented",
+      "description": "Construction photographs published on this date show wooden supports and sections of track in place.",
+      "sources": [
+        {
+          "name": "Themepark Freaks — Durango construction photographs",
+          "url": "https://themeparkfreaks.eu/2026/12/durango-nieuwe-houten-achtbaan-van-magicland-volop-in-aanbouw/",
+          "description": "Published 1 December with photographs credited to MagicLand. Wooden structure and track are in place. Reports 80.5 km/h design speed and Martin & Vleminckx as construction partner."
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "gravity-group-custom-wooden-coaster"
+  }
 }
