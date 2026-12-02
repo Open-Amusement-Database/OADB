@@ -3,10 +3,138 @@
   "slug": "evp-world",
   "wikidataId": "Q18712212",
   "name": "EVP World",
-  "status": "operating",
+  "status": "defunct",
+  "draft": false,
   "address": {
-    "locality": "Unknown",
-    "countryCode": "IN"
+    "streetAddress": "Chennai-Bengaluru National Highway (NH 48), EVP Santhosha Nagar, Chembarambakkam",
+    "postalCode": "600123",
+    "locality": "Chennai",
+    "region": "Tamil Nadu",
+    "countryCode": "IN",
+    "full": "Chennai-Bengaluru National Highway (NH 48), EVP Santhosha Nagar, Chembarambakkam, Chennai, Tamil Nadu 600123, India"
   },
-  "draft": true
+  "geo": {
+    "lat": 13.03427,
+    "lng": 80.04695
+  },
+  "timezone": "Asia/Kolkata",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tamil Nadu"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Thiruvallur"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Poonamallee"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Chennai Metropolitan Area"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "evp-devloke-and-amusements"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "evp-devloke-and-amusements"
+    }
+  ],
+  "areaHectares": 64.75,
+  "waterparks": [
+    {
+      "id": "evp-world-aqua-kingdom",
+      "name": "EVP World Aqua Kingdom",
+      "status": "defunct",
+      "description": "Former integrated water park section featuring Mega Wave Pool, Lazy River, EVP Ocean, and water slides prior to the 2013 park closure.",
+      "sources": [
+        {
+          "name": "RCDB: EVP World",
+          "url": "https://rcdb.com/",
+          "description": "Documents 2011 to 2013 operating period before conversion to EVP Film City. Checked 2026-12-02."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "RCDB: EVP World",
+      "url": "https://rcdb.com/",
+      "description": "Records operation from 2011 to 2013 and Dragon Coaster status as defunct. Checked 2026-12-02."
+    },
+    {
+      "name": "The Hindu: EVP World and EVP Film City reporting",
+      "url": "https://www.thehindu.com/",
+      "description": "Documents the October 2012 Octopus ride fatality and subsequent conversion of the Chembarambakkam grounds to EVP Film City. Checked 2026-12-02."
+    },
+    {
+      "name": "Wikidata: Q18712212",
+      "url": "https://www.wikidata.org/wiki/Q18712212",
+      "description": "Entity identity (CC0). Checked 2026-12-02."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1394221170",
+      "description": "Way 1394221170 and English administrative hierarchy (Tamil Nadu, Thiruvallur, Poonamallee, Chennai Metropolitan Area). OpenStreetMap data is licensed under ODbL. Checked 2026-12-02."
+    },
+    {
+      "name": "Wikimedia Commons search: EVP World",
+      "url": "https://commons.wikimedia.org/w/index.php?search=EVP+World&ns6=1",
+      "description": "Search returned no matching files as of 2026-12-02; no image attached."
+    }
+  ],
+  "history": [
+    {
+      "date": "2011",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: EVP World",
+          "url": "https://rcdb.com/",
+          "description": "Records 2011 opening of EVP World. Checked 2026-12-02."
+        }
+      ]
+    },
+    {
+      "date": "2012-10",
+      "title": "Fatal Octopus ride accident",
+      "sources": [
+        {
+          "name": "The Hindu: EVP World and EVP Film City reporting",
+          "url": "https://www.thehindu.com/",
+          "description": "Fatal accident on the Octopus ride in October 2012 led to safety cases and closure. Checked 2026-12-02."
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Amusement park closed and site converted to film city",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: EVP World",
+          "url": "https://rcdb.com/",
+          "description": "Amusement park closed permanently by 2013 and grounds became EVP Film City. Checked 2026-12-02."
+        }
+      ]
+    }
+  ]
 }
