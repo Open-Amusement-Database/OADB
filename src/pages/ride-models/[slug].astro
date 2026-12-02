@@ -60,7 +60,6 @@ function installationImageProps(attraction: (typeof installations)[number]) {
   const image = imageId ? imageById.get(imageId) : undefined;
   return {
     imageUrl: image ? imagePathToPublicUrl(image.data.path) : undefined,
-    imageLicenseId: image?.data.licenseId,
   };
 }
 ---

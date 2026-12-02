@@ -158,7 +158,6 @@ const featuredRides = sortedAttractionsForPark
     const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
     return {
       attraction,
-      imageLicenseId: attractionImage?.data.licenseId,
       imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
     };
   });
@@ -257,11 +256,10 @@ const historyItems = [
           </div>
           {featuredRides.length > 0 ? (
             <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
-              {featuredRides.map(({ attraction, imageUrl, imageLicenseId }) => (
+              {featuredRides.map(({ attraction, imageUrl }) => (
                 <RideCard
                   href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                   imageUrl={imageUrl}
-                  imageLicenseId={imageLicenseId}
                   name={attraction.data.name}
                   subtitle={attraction.data.status === "removed" ? "Removed" : attraction.data.status === "defunct" ? "Defunct" : undefined}
                 />

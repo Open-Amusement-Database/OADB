@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
@@ -132,11 +133,15 @@ const location = resort.data.address
               <li class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
                 {image && <figure class="mb-3">
                   <a href={facility.href} tabindex="-1" aria-hidden="true">
-                    <img
+                    <Image
                       src={imagePathToPublicUrl(image.path)}
                       alt=""
-                      loading="lazy"
-                      class:list={["aspect-[4/3] w-full rounded-lg bg-slate-950", license?.canonicalUrl.includes("/by-nd/") ? "object-contain" : "object-cover"]}
+                      width={640}
+                      height={480}
+                      widths={[320, 640, 960]}
+                      sizes="(min-width: 1152px) 512px, (min-width: 640px) 50vw, 100vw"
+                      fit="cover"
+                      class="aspect-[4/3] w-full rounded-lg bg-slate-950 object-cover"
                     />
                   </a>
                   <figcaption class="mt-2 text-xs text-slate-400">

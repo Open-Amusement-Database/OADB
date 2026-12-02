@@ -1,9 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import { getPublishedCollection, imagePathToPublicUrl } from "../lib/data";
 import { formatHistoryChange, formatHistoryDate, historyEventTitle } from "../lib/history-display";
 import { recentHistoryUpdates, type HistorySubject } from "../lib/recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
-import type { HistoryEvent, Image, License, Park } from "../content/schemas";
+import type { HistoryEvent, Image as ImageRecord, License, Park } from "../content/schemas";
 
 // Contributors have no history. All other collections participate, including
 // embedded water parks, stations, and show/event runs.
@@ -19,7 +20,7 @@ const subjects: HistorySubject[] = [];
 const licenses = new Map(records.filter(({ collection }) => collection === "licenses")
   .map(({ data }) => [data.id, data as License]));
 const images = new Map(records.filter(({ collection }) => collection === "images")
-  .map(({ data }) => [data.id, data as Image] as const)
+  .map(({ data }) => [data.id, data as ImageRecord] as const)
   .filter(([, image]) => licenses.has(image.licenseId)));
 
 function subjectImageId(data: Record<string, unknown>) {
@@ -69,7 +70,6 @@ const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0,
         const image = subject.imageId ? images.get(subject.imageId) : undefined;
         const license = image ? licenses.get(image.licenseId) : undefined;
         const imageUrl = image ? imagePathToPublicUrl(image.path) : undefined;
-        const unmodifiedImage = license?.canonicalUrl.includes("/by-nd/");
         const title = historyEventTitle(event);
         const detail = event.description ?? event.changes
           ?.map((change) => formatHistoryChange(change, names))
@@ -81,14 +81,15 @@ const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0,
           <li class="flex items-start gap-4 py-4 first:pt-0 last:pb-0 sm:gap-5">
             {image && imageUrl && license && (
               <div class="w-24 shrink-0 sm:w-40">
-                <img
-                  src={import.meta.env.PROD ? `/.netlify/images?url=${encodeURIComponent(imageUrl)}&w=320` : imageUrl}
+                <Image
+                  src={imageUrl}
                   alt=""
-                  width="320"
-                  height="240"
-                  loading="lazy"
-                  decoding="async"
-                  class:list={["aspect-[4/3] w-full rounded-lg bg-slate-900", unmodifiedImage ? "object-contain" : "object-cover"]}
+                  width={320}
+                  height={240}
+                  widths={[160, 320]}
+                  sizes="(min-width: 640px) 160px, 96px"
+                  fit="cover"
+                  class="aspect-[4/3] w-full rounded-lg bg-slate-900 object-cover"
                 />
               </div>
             )}

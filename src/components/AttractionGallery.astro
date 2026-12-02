@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+
 type Props = {
   attractionName: string;
   photos: {
@@ -21,12 +23,29 @@ const { attractionName, photos } = Astro.props;
       return <li>
         <a href={url} data-photo aria-label={`Enlarge ${label}`} aria-haspopup="dialog"
           class="block cursor-zoom-in overflow-hidden rounded-lg bg-slate-900 outline-offset-2 hover:ring-2 hover:ring-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400">
-          <img src={url} alt={caption ?? label} loading="lazy"
-            class:list={["aspect-[4/3] w-full", attribution.licenseUrl?.includes("/by-nd/") ? "object-contain" : "object-cover"]} />
+          <Image
+            src={url}
+            alt={caption ?? label}
+            width={640}
+            height={480}
+            widths={[320, 640]}
+            sizes="(min-width: 1152px) 360px, (min-width: 640px) 33vw, 50vw"
+            fit="cover"
+            class="aspect-[4/3] w-full object-cover"
+          />
         </a>
         <template>
           <figure>
-            <img src={url} alt={caption ?? label} class="mx-auto max-h-[72dvh] max-w-full object-contain" />
+            <Image
+              src={url}
+              alt={caption ?? label}
+              width={1600}
+              height={1200}
+              widths={[800, 1400, 2000]}
+              sizes="(min-width: 1152px) 1080px, 94vw"
+              fit="contain"
+              class="mx-auto max-h-[72dvh] max-w-full object-contain"
+            />
             <figcaption class="px-4 py-3 break-words">
               {caption && <p class="mb-1 text-slate-100">{caption}</p>}
               <p class="meta-text">
