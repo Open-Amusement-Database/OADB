@@ -239,7 +239,7 @@ async function fetchDownscaledCommonsVariant(
   info: CommonsImageInfo,
   fetcher: typeof fetch,
   options: CommonsFetchOptions,
-): Promise<{ bytes: Uint8Array; mime: string; width: number; height: number } | undefined> {
+): Promise<{ bytes: Uint8Array<ArrayBuffer>; mime: string; width: number; height: number } | undefined> {
   const originalWidth = info.width!;
   const candidates = fallbackThumbWidths.filter((width) => width < originalWidth);
   const targetWidths =
@@ -343,7 +343,7 @@ export async function importCommonsImage(
     throw new CommonsImportError("The Commons file metadata is incomplete.");
 
   const resolvedTitle = page.title ?? title;
-  let bytes: Uint8Array;
+  let bytes: Uint8Array<ArrayBuffer>;
   let mime = info.mime;
   let width = info.width;
   let height = info.height;
