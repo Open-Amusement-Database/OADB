@@ -10,6 +10,7 @@ const supportedMimeTypes: Record<string, string> = {
   "image/webp": ".webp",
 };
 const maximumImageSize = 15 * 1024 * 1024;
+const fallbackThumbWidths = [2560, 1280, 960];
 /** Minimum gap between Commons API/upload requests in this process. */
 const defaultMinIntervalMs = 1_000;
 const defaultMaxRetries = 5;
@@ -92,6 +93,10 @@ type ExtendedMetadataValue = { value?: string };
 
 interface CommonsImageInfo {
   url?: string;
+  thumburl?: string;
+  thumbwidth?: number;
+  thumbheight?: number;
+  thumbmime?: string;
   descriptionurl?: string;
   mime?: string;
   size?: number;
@@ -229,6 +234,65 @@ async function sha1(data: Uint8Array) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+async function fetchDownscaledCommonsVariant(
+  pageTitle: string,
+  info: CommonsImageInfo,
+  fetcher: typeof fetch,
+  options: CommonsFetchOptions,
+): Promise<{ bytes: Uint8Array; mime: string; width: number; height: number } | undefined> {
+  const originalWidth = info.width!;
+  const candidates = fallbackThumbWidths.filter((width) => width < originalWidth);
+  const targetWidths =
+    candidates.length > 0
+      ? candidates
+      : originalWidth > 1
+        ? [Math.max(1, Math.floor(originalWidth / 2))]
+        : [];
+
+  for (const targetWidth of targetWidths) {
+    const thumbEndpoint = new URL(commonsApi);
+    thumbEndpoint.search = new URLSearchParams({
+      action: "query",
+      format: "json",
+      formatversion: "2",
+      origin: "*",
+      prop: "imageinfo",
+      titles: pageTitle,
+      iiprop: "url|mime|size",
+      iiurlwidth: String(targetWidth),
+    }).toString();
+    const thumbResponse = await fetchCommons(thumbEndpoint, undefined, fetcher, options);
+    if (!thumbResponse.ok) continue;
+    const thumbPayload = (await thumbResponse.json()) as CommonsApiResponse;
+    const thumbInfo = thumbPayload.query?.pages?.[0]?.imageinfo?.[0];
+    if (
+      !thumbInfo?.thumburl ||
+      !thumbInfo.thumbwidth ||
+      !thumbInfo.thumbheight ||
+      thumbInfo.thumburl === info.url
+    ) {
+      continue;
+    }
+    const thumbMime = thumbInfo.thumbmime || info.mime;
+    if (!thumbMime || !supportedMimeTypes[thumbMime]) continue;
+
+    const download = await fetchCommons(thumbInfo.thumburl, undefined, fetcher, options);
+    if (!download.ok)
+      throw new CommonsImportError(`The image download returned HTTP ${download.status}.`);
+    const bytes = new Uint8Array(await download.arrayBuffer());
+    if (bytes.byteLength === 0 || bytes.byteLength > maximumImageSize) continue;
+
+    return {
+      bytes,
+      mime: thumbMime,
+      width: thumbInfo.thumbwidth,
+      height: thumbInfo.thumbheight,
+    };
+  }
+
+  return undefined;
+}
+
 export async function importCommonsImage(
   input: string,
   fetcher: typeof fetch = fetch,
@@ -273,33 +337,53 @@ export async function importCommonsImage(
     throw new CommonsImportError(`The Commons file has additional restrictions: ${restrictions}`);
   if (!info.mime || !supportedMimeTypes[info.mime])
     throw new CommonsImportError(`The image format is not supported: ${info.mime ?? "unknown"}.`);
-  if (!info.size || info.size > maximumImageSize)
-    throw new CommonsImportError("The Commons image is larger than the 15 MB upload limit.");
+  if (!info.size)
+    throw new CommonsImportError("The Commons file metadata is incomplete.");
   if (!info.url || !info.descriptionurl || !info.sha1 || !info.width || !info.height)
     throw new CommonsImportError("The Commons file metadata is incomplete.");
 
-  const download = await fetchCommons(info.url, undefined, fetcher, options);
-  if (!download.ok)
-    throw new CommonsImportError(`The image download returned HTTP ${download.status}.`);
-  const bytes = new Uint8Array(await download.arrayBuffer());
-  if (bytes.byteLength !== info.size)
-    throw new CommonsImportError("The downloaded image size does not match the Commons metadata.");
-  if ((await sha1(bytes)) !== info.sha1.toLowerCase())
-    throw new CommonsImportError(
-      "The downloaded image checksum does not match the Commons metadata.",
-    );
+  const resolvedTitle = page.title ?? title;
+  let bytes: Uint8Array;
+  let mime = info.mime;
+  let width = info.width;
+  let height = info.height;
+  let resolvedSha1 = info.sha1.toLowerCase();
+  let isDownscaled = false;
 
-  const file = new File([bytes], safeFileName(page.title ?? title, supportedMimeTypes[info.mime]), {
-    type: info.mime,
+  if (info.size > maximumImageSize) {
+    const variant = await fetchDownscaledCommonsVariant(resolvedTitle, info, fetcher, options);
+    if (!variant)
+      throw new CommonsImportError("The Commons image is larger than the 15 MB upload limit.");
+    bytes = variant.bytes;
+    mime = variant.mime;
+    width = variant.width;
+    height = variant.height;
+    resolvedSha1 = await sha1(bytes);
+    isDownscaled = true;
+  } else {
+    const download = await fetchCommons(info.url, undefined, fetcher, options);
+    if (!download.ok)
+      throw new CommonsImportError(`The image download returned HTTP ${download.status}.`);
+    bytes = new Uint8Array(await download.arrayBuffer());
+    if (bytes.byteLength !== info.size)
+      throw new CommonsImportError("The downloaded image size does not match the Commons metadata.");
+    if ((await sha1(bytes)) !== resolvedSha1)
+      throw new CommonsImportError(
+        "The downloaded image checksum does not match the Commons metadata.",
+      );
+  }
+
+  const file = new File([bytes], safeFileName(resolvedTitle, supportedMimeTypes[mime]), {
+    type: mime,
   });
   const description = metadataValue(metadata, "ImageDescription") || undefined;
   return {
     file,
-    title: page.title ?? title,
+    title: resolvedTitle,
     ...(description ? { description } : {}),
-    width: info.width,
-    height: info.height,
-    sha1: info.sha1.toLowerCase(),
+    width,
+    height,
+    sha1: resolvedSha1,
     licenseName,
     licenseUrl,
     metadata: {
@@ -308,9 +392,11 @@ export async function importCommonsImage(
       licenseId,
       sources: [
         {
-          name: `Wikimedia Commons — ${page.title ?? title}`,
+          name: `Wikimedia Commons — ${resolvedTitle}`,
           url: info.descriptionurl,
-          description: "Original image and licensing metadata.",
+          description: isDownscaled
+            ? "Original image page and licensing metadata (downscaled derivative imported from Wikimedia Commons)."
+            : "Original image and licensing metadata.",
         },
       ],
     },

@@ -195,4 +195,113 @@ describe("Wikimedia Commons imports", () => {
       ),
     ).rejects.toThrow("checksum does not match");
   });
+
+  it("falls back to a downscaled thumbnail when the original exceeds 15 MB", async () => {
+    const thumbBytes = new TextEncoder().encode("downscaled jpeg");
+    const thumbSha1 = await crypto.subtle
+      .digest("SHA-1", thumbBytes.buffer)
+      .then((d) => [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""));
+
+    const fetcher = vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.startsWith("https://commons.wikimedia.org/w/api.php")) {
+        const parsed = new URL(url);
+        const requestedWidth = parsed.searchParams.get("iiurlwidth");
+        if (!requestedWidth) {
+          return new Response(
+            JSON.stringify(
+              apiPayload({
+                size: 20 * 1024 * 1024,
+                width: 4000,
+                height: 3000,
+              }),
+            ),
+            { headers: { "content-type": "application/json" } },
+          );
+        }
+        return new Response(
+          JSON.stringify(
+            apiPayload({
+              size: 20 * 1024 * 1024,
+              width: 4000,
+              height: 3000,
+              thumburl: `https://upload.wikimedia.org/thumb/${requestedWidth}px-example.jpg`,
+              thumbwidth: Number(requestedWidth),
+              thumbheight: Math.round((Number(requestedWidth) * 3) / 4),
+              thumbmime: "image/jpeg",
+            }),
+          ),
+          { headers: { "content-type": "application/json" } },
+        );
+      }
+      expect(url).toBe("https://upload.wikimedia.org/thumb/2560px-example.jpg");
+      return new Response(thumbBytes, { headers: { "content-type": "image/jpeg" } });
+    });
+
+    const imported = await importCommonsImage(
+      "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
+      fetcher as unknown as typeof fetch,
+      fastOptions,
+    );
+
+    expect(imported.width).toBe(2560);
+    expect(imported.height).toBe(1920);
+    expect(imported.sha1).toBe(thumbSha1);
+    expect(imported.file.size).toBe(thumbBytes.byteLength);
+    expect(imported.metadata.sources[0]?.description).toBe(
+      "Original image page and licensing metadata (downscaled derivative imported from Wikimedia Commons).",
+    );
+  });
+
+  it("steps down to smaller thumbnail widths and errors when none fit under 15 MB", async () => {
+    const fittingBytes = new TextEncoder().encode("1280px jpeg");
+    const oversizedThumb = new Uint8Array(15 * 1024 * 1024 + 1);
+
+    const stepDownFetcher = vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.startsWith("https://commons.wikimedia.org/w/api.php")) {
+        const requestedWidth = new URL(url).searchParams.get("iiurlwidth");
+        if (!requestedWidth) {
+          return new Response(
+            JSON.stringify(apiPayload({ size: 25 * 1024 * 1024, width: 5472, height: 3648 })),
+            { headers: { "content-type": "application/json" } },
+          );
+        }
+        return new Response(
+          JSON.stringify(
+            apiPayload({
+              size: 25 * 1024 * 1024,
+              width: 5472,
+              height: 3648,
+              thumburl: `https://upload.wikimedia.org/thumb/${requestedWidth}px-example.jpg`,
+              thumbwidth: Number(requestedWidth),
+              thumbheight: Math.round((Number(requestedWidth) * 2) / 3),
+              thumbmime: "image/jpeg",
+            }),
+          ),
+          { headers: { "content-type": "application/json" } },
+        );
+      }
+      if (url.includes("2560px")) {
+        return new Response(oversizedThumb, { headers: { "content-type": "image/jpeg" } });
+      }
+      return new Response(fittingBytes, { headers: { "content-type": "image/jpeg" } });
+    });
+
+    const imported = await importCommonsImage(
+      "https://commons.wikimedia.org/wiki/File:Walibi_Belgium_Entr%C3%A9e.jpg",
+      stepDownFetcher as unknown as typeof fetch,
+      fastOptions,
+    );
+    expect(imported.width).toBe(1280);
+    expect(imported.file.size).toBe(fittingBytes.byteLength);
+
+    await expect(
+      importCommonsImage(
+        "https://commons.wikimedia.org/wiki/File:Example.jpg",
+        mockFetch({ size: 20 * 1024 * 1024, width: 4000, height: 3000 }),
+        fastOptions,
+      ),
+    ).rejects.toThrow("larger than the 15 MB upload limit");
+  });
 });
