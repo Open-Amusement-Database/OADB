@@ -1215,12 +1215,9 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q20982646; https://web.archive.org/web/20150402113529/http://funny-park.ru/o-nas.htm; https://cs.aroundus.com/p/12506801-funland-park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Funland — q106920276
+### Funland at the Zoo — q106920276
 
-- Record: `src/content/parks/funland-q106920276.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q106920276; https://www.idahofallsidaho.gov/1871/Funland; https://www.funlandus.com/about
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
+The restoration committee linked its [Facebook](https://www.facebook.com/Funland-at-the-Zoo-110169670815184), [Instagram](https://www.instagram.com/funlandatthezoo/) and [Twitter](https://twitter.com/funlandatthezoo) accounts in 2022. The municipal visitor page does not identify those accounts as current. A post-restoration cross-link or a dated municipal confirmation would establish whether the city or zoo still uses them for Funland. [Archived committee links](https://web.archive.org/web/20220812090428id_/https://funlandatthezoo.com/history/), [municipal visitor page](https://www.idahofallsidaho.gov/1871/Funland)
 
 ### Funpark — q11860171
 
