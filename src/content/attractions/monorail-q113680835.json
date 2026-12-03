@@ -5,6 +5,19 @@
   "parkId": "q733234",
   "name": "Monorail",
   "status": "operating",
+  "manufacturerIds": [
+    "vekoma",
+    "caripro"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "vekoma",
+      "caripro"
+    ],
+    "count": 25,
+    "seatsPerVehicle": 2,
+    "notes": "Twenty-five two-seat snail monorail cars built by Vekoma with a hard-plastic bench; originally pedal-powered upon opening on 12 April 1990 and retrofitted with electric drive motors by CariPro on 13 April 1995."
+  },
   "sources": [
     {
       "name": "Efteling — Ontdek de Laafloop",
@@ -20,17 +33,92 @@
       "name": "Efteling — Monorail access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/monorail",
       "description": "Children under 120 cm must ride with a companion aged 16 or older. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Monorail",
+      "url": "https://www.eftepedia.nl/lemma/Monorail",
+      "description": "Documents Vekoma construction of the track and 25 two-seat pedal snail cars opening 12 April 1990, and CariPro electrification opening 13 April 1995. Checked 30 November 2026."
     }
   ],
   "history": [
     {
-      "date": "1990",
+      "date": "1990-04-12",
       "description": "The pedal-powered monorail opened with the Volk van Laaf.",
       "title": "Opened to the public",
       "changes": [
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "vekoma"
+            ],
+            "count": 25,
+            "seatsPerVehicle": 2
+          }
+        }
+      ]
+    },
+    {
+      "date": "1995-04-13",
+      "title": "Vehicles converted to electric drive",
+      "description": "CariPro retrofitted the 25 Vekoma snail vehicles with electric motors to eliminate pedal-induced backups, accompanied by a simplified track return over the maintenance workshop.",
+      "changes": [
+        {
+          "path": "vehicles.manufacturerIds",
+          "oldValue": [
+            "vekoma"
+          ],
+          "newValue": [
+            "vekoma",
+            "caripro"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Monorail",
+          "url": "https://www.eftepedia.nl/lemma/Monorail",
+          "description": "Documents the 13 April 1995 opening with electric drive motors supplied by CariPro. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Station soundtrack by René Merkelbach added",
+      "description": "A dedicated boarding-station soundtrack composed by René Merkelbach using squeaking rubber, bicycle pump and reed-organ recordings was introduced in 2002.",
+      "sources": [
+        {
+          "name": "Eftepedia: Monorail",
+          "url": "https://www.eftepedia.nl/lemma/Monorail",
+          "description": "Documents the 2002 addition of René Merkelbach's station music. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Slakkenhuys station enclosed and updated",
+      "description": "During spring 2017, the unused former track opening in the Slakkenhuys station facade was bricked shut and open window bays were glazed for weather protection.",
+      "sources": [
+        {
+          "name": "Eftepedia: Monorail",
+          "url": "https://www.eftepedia.nl/lemma/Monorail",
+          "description": "Documents the spring 2017 masonry and glazing updates to the Slakkenhuys station. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Snail vehicles repainted in natural striped tones",
+      "description": "In summer 2020, the 25 snail vehicles were overhauled five at a time and repainted from yellow-spotted shells to striped brown tones closer to Ton van de Ven's original design.",
+      "sources": [
+        {
+          "name": "Eftepedia: Monorail",
+          "url": "https://www.eftepedia.nl/lemma/Monorail",
+          "description": "Dates the summer 2020 overhaul and striped brown repaint of the 25 snail cars. Checked 30 November 2026."
         }
       ]
     }

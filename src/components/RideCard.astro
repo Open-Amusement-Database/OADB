@@ -1,13 +1,14 @@
 ---
+import { Image } from "astro:assets";
+
 type Props = {
   href: string;
   imageUrl?: string;
-  imageLicenseId?: string;
   name: string;
   subtitle?: string;
 };
 
-const { href, imageUrl, imageLicenseId, name, subtitle } = Astro.props;
+const { href, imageUrl, name, subtitle } = Astro.props;
 ---
 
 <article class="group min-w-0">
@@ -15,13 +16,15 @@ const { href, imageUrl, imageLicenseId, name, subtitle } = Astro.props;
     <div class="aspect-[4/3] overflow-hidden rounded-lg bg-slate-900">
       {
         imageUrl ? (
-          <img
+          <Image
             src={imageUrl}
             alt=""
-            class:list={["h-full w-full", imageLicenseId === "cc-by-nd-2-0"
-              ? "object-contain"
-              : "object-cover transition duration-300 group-hover:scale-[1.03]"]}
-            loading="lazy"
+            width={640}
+            height={480}
+            widths={[320, 640]}
+            sizes="(min-width: 1024px) 220px, (min-width: 640px) 33vw, 50vw"
+            fit="cover"
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
           />
         ) : (
           <div

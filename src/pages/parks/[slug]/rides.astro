@@ -58,7 +58,7 @@ const imageById = new Map(images.map((image) => [image.data.id, image]));
 parkAttractions.sort((left, right) => sortAttractionsByName(left.data, right.data));
 
 const { current, sections } = splitRidesByStatus(parkAttractions);
-const currentRides = current.filter(({ data }) => data.status === "operating");
+const currentRides = current.filter(({ data }) => !data.seasonal);
 const defaultCount = (entries: typeof parkAttractions) =>
   entries.filter(({ data }) => attractionListType(data) === defaultAttractionType).length;
 const currentCount = defaultCount(currentRides);
@@ -66,7 +66,7 @@ const rideSections = [
   {
     id: "seasonal-rides",
     title: "Seasonal attractions",
-    rides: current.filter(({ data }) => data.status === "seasonal"),
+    rides: current.filter(({ data }) => Boolean(data.seasonal)),
   },
   ...sections,
 ];
@@ -119,7 +119,6 @@ const rideSections = [
               <RideCard
                 href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                 imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
-                imageLicenseId={attractionImage?.data.licenseId}
                 name={attraction.data.name}
               />
             </div>
@@ -148,9 +147,8 @@ const rideSections = [
                   <RideCard
                     href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                     imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
-                    imageLicenseId={attractionImage?.data.licenseId}
                     name={attraction.data.name}
-                    subtitle={id === "removed-rides" ? getOperationLabel(attraction.data.history, attraction.data.status) : undefined}
+                    subtitle={id === "removed-rides" ? getOperationLabel(attraction.data.history, attraction.data.status, attraction.data.seasonal) : undefined}
                   />
                 </div>
               );

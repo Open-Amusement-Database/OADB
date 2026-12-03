@@ -6,6 +6,20 @@
   "name": "Baron 1898",
   "status": "operating",
   "description": "rollercoaster in the Efteling",
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "bolliger-mabillard"
+    ],
+    "model": "Dive Coaster (6-across floorless)",
+    "count": 3,
+    "carsPerTrain": 3,
+    "seatsPerVehicle": 18,
+    "restraintType": "overTheShoulder",
+    "notes": "Three floorless 3-car trains arranged 6 across in a single row per car (18 riders per train) with over-the-shoulder restraints; outer seats allow riders from 132 cm while the larger center seats require 140 cm."
+  },
   "imageIds": [
     "cb6d8892-459e-44f4-a017-609a8daaea0c",
     "36782e5b-e611-57a6-9bc0-11ea5a9093ca"
@@ -31,16 +45,185 @@
       "name": "Efteling — Baron 1898 minimum height change",
       "url": "https://www.efteling.com/nl/blog/nieuws/20190426-minimale-lengte-baron1898-verlaagd",
       "description": "The 2019 change to 132 cm covered all three rows, with the larger center seats retaining the 140 cm minimum."
+    },
+    {
+      "name": "Eftepedia: Baron 1898",
+      "url": "https://www.eftepedia.nl/lemma/Baron_1898",
+      "description": "Documents Bolliger & Mabillard as builder, three trains seating three rows of six riders, and the 132 cm outer versus 140 cm center-seat height limits. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (EN): Baron 1898",
+      "url": "https://en.wikipedia.org/wiki/Baron_1898",
+      "description": "Specifies three trains with three cars arranged 6 across in a single row for 18 riders per train. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (NL): Baron 1898",
+      "url": "https://nl.wikipedia.org/wiki/Baron_1898",
+      "description": "Lists three 18-passenger trains equipped with over-the-shoulder restraints (schouderbeugel). Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Terugblikken op 365 dagen Baron 1898: aankondiging Efteling-achtbaan precies een jaar geleden",
+      "url": "https://www.looopings.nl/weblog/3567/Terugblikken-op-365-dagen-Baron-1898-aankondiging-Efteling-achtbaan-precies-een-jaar-geleden.html",
+      "description": "18 April 2015 retrospective confirming the 18 April 2014 dive coaster announcement, early site clearing in August 2014, and September 2014 tunnel excavation. Checked 30 November 2026."
+    },
+    {
+      "name": "Eftepedia: De Gevoelighe Plaet",
+      "url": "https://www.eftepedia.nl/lemma/De_Gevoelighe_Plaet",
+      "description": "Dates the opening of the exit souvenir shop De Gevoelighe Plaet and redesigned two-sided lockers to 1 November 2025. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Efteling-achtbaan Baron 1898 rijdt weer na wekenlange sluiting door funderingsprobleem",
+      "url": "https://www.looopings.nl/weblog/32403/Efteling-achtbaan-Baron-1898-rijdt-weer-na-wekenlange-sluiting-door-funderingsprobleem.html",
+      "description": "15 April 2026 report confirming the unplanned closure from 5 March to 15 April 2026 for a complete foundation replacement on a support pillar. Checked 30 November 2026."
     }
   ],
   "history": [
     {
-      "date": "2015-07-01",
-      "title": "Opened to the public",
+      "date": "2014-04-18",
+      "title": "Plans announced",
+      "description": "Efteling announced plans to build a 37.5 m Bolliger & Mabillard dive coaster for summer 2015, the first B&M roller coaster in the Benelux. Tree clearing began on 4 August 2014 and excavation for the drop tunnel followed in September.",
       "changes": [
         {
           "path": "status",
+          "newValue": "planned"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Terugblikken op 365 dagen Baron 1898: aankondiging Efteling-achtbaan precies een jaar geleden",
+          "url": "https://www.looopings.nl/weblog/3567/Terugblikken-op-365-dagen-Baron-1898-aankondiging-Efteling-achtbaan-precies-een-jaar-geleden.html",
+          "description": "Dates the dive coaster announcement to 18 April 2014, site clearing to 4 August 2014, and tunnel excavation to September 2014. Checked 30 November 2026."
+        },
+        {
+          "name": "Eftepedia: Baron 1898",
+          "url": "https://www.eftepedia.nl/lemma/Baron_1898",
+          "description": "Corroborates the 18 April 2014 announcement and 2014 construction timeline. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2014-10-15",
+      "title": "Name and mining theme revealed",
+      "description": "Efteling publicly revealed the coaster's name, Baron 1898, together with its 19th-century Dutch mining theme and Witte Wieven storyline via De Telegraaf.",
+      "sources": [
+        {
+          "name": "Eftepedia: Baron 1898",
+          "url": "https://www.eftepedia.nl/lemma/Baron_1898",
+          "description": "Dates the public reveal of the name Baron 1898, storyline, and exterior concept art to 15 October 2014. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2015-07-01",
+      "title": "Opened to the public",
+      "description": "Opened to the public with a 140 cm minimum boarding height following a staff preview on 25 June and a livestreamed press opening with DJ Hardwell on 30 June 2015.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "planned",
           "newValue": "operating"
+        },
+        {
+          "path": "heightRestrictionCm.min",
+          "newValue": 140
+        }
+      ],
+      "sources": [
+        {
+          "name": "Efteling: De geschiedenis van de Efteling",
+          "url": "https://www.efteling.com/nl/over-de-efteling/geschiedenis",
+          "description": "Official park history giving Baron 1898's 1 July 2015 opening date. Checked 30 November 2026."
+        },
+        {
+          "name": "Eftepedia: Baron 1898",
+          "url": "https://www.eftepedia.nl/lemma/Baron_1898",
+          "description": "Details the 25 June staff preview, 30 June press opening, and 1 July 2015 public debut. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2019-05-01",
+      "title": "Minimum height lowered to 132 cm",
+      "description": "Following approval by inspection body TÜV, the minimum boarding height was lowered from 140 cm to 132 cm across all three rows, except for the larger center seats marked with red belts which retained the 140 cm minimum.",
+      "changes": [
+        {
+          "path": "heightRestrictionCm.min",
+          "oldValue": 140,
+          "newValue": 132
+        }
+      ],
+      "sources": [
+        {
+          "name": "Efteling Blog: Minimumlengte Baron 1898 wordt per 1 mei verlaagd",
+          "url": "https://www.efteling.com/nl/blog/nieuws/20190426-minimale-lengte-baron1898-verlaagd",
+          "description": "Official 26 April 2019 post announcing the reduction from 140 cm to 132 cm effective 1 May 2019 after TÜV approval. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2023-08-16",
+      "title": "On-ride action video system introduced",
+      "description": "Following trials starting in autumn 2021, an automated 30-second on-ride action video system entered regular service using a camera mounted on the neighboring Piraña roof.",
+      "sources": [
+        {
+          "name": "Eftepedia: Baron 1898",
+          "url": "https://www.eftepedia.nl/lemma/Baron_1898",
+          "description": "Dates the launch of the automated 30-second Digi-Fotopas action video service to 16 August 2023. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2025-11-01",
+      "title": "De Gevoelighe Plaet shop and two-sided lockers opened",
+      "description": "As part of a major 2025 renovation, the former exit photo counter was converted into souvenir shop De Gevoelighe Plaet (also accessible without riding) and the Kompels Bagage Depot lockers were rebuilt as two-sided pass-through lockers.",
+      "sources": [
+        {
+          "name": "Eftepedia: De Gevoelighe Plaet",
+          "url": "https://www.eftepedia.nl/lemma/De_Gevoelighe_Plaet",
+          "description": "Documents the 1 November 2025 opening of De Gevoelighe Plaet and pass-through locker conversion. Checked 30 November 2026."
+        },
+        {
+          "name": "Eftepedia: Baron 1898",
+          "url": "https://www.eftepedia.nl/lemma/Baron_1898",
+          "description": "Corroborates the November 2025 shop transformation and pass-through locker system. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2026-03-05",
+      "title": "Temporarily closed due to pillar foundation problem",
+      "description": "Baron 1898 closed unexpectedly on 5 March 2026 after a problem was discovered in the concrete foundation of a support pillar between the helix and the brake-run turn, requiring excavation and full replacement of the foundation block.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Efteling-achtbaan Baron 1898 rijdt weer na wekenlange sluiting door funderingsprobleem",
+          "url": "https://www.looopings.nl/weblog/32403/Efteling-achtbaan-Baron-1898-rijdt-weer-na-wekenlange-sluiting-door-funderingsprobleem.html",
+          "description": "15 April 2026 report dating the unplanned closure to Thursday 5 March 2026 and detailing the pillar foundation replacement. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2026-04-15",
+      "title": "Reopened after foundation replacement",
+      "description": "Reopened to the public shortly after 15:00 on 15 April 2026 following nearly six weeks of closure and dummy test runs after completing the new pillar foundation.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Efteling-achtbaan Baron 1898 rijdt weer na wekenlange sluiting door funderingsprobleem",
+          "url": "https://www.looopings.nl/weblog/32403/Efteling-achtbaan-Baron-1898-rijdt-weer-na-wekenlange-sluiting-door-funderingsprobleem.html",
+          "description": "15 April 2026 report confirming Baron 1898 reopened that afternoon after nearly six weeks closed. Checked 30 November 2026."
         }
       ]
     },

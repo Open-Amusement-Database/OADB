@@ -17,6 +17,17 @@
   "rideModel": {
     "rideModelId": "wooden-coaster"
   },
+  "vehicles": {
+    "manufacturerIds": [
+      "great-coasters-international"
+    ],
+    "model": "Millennium Flyer",
+    "count": 5,
+    "carsPerTrain": 12,
+    "seatsPerVehicle": 24,
+    "restraintType": "tBar",
+    "notes": "Five Millennium Flyer trains of 12 two-seat articulated cars (24 riders per train) fitted with seatbelts and ratcheting individual T-bar lap restraints; up to four trains run simultaneously (two per track) after a fifth spare train arrived in March 2019."
+  },
   "courses": [
     {
       "name": "Water",
@@ -67,16 +78,290 @@
       "name": "Eftepedia — Joris en de Draak seating restrictions",
       "url": "https://www.eftepedia.nl/lemma/Minimumlengte",
       "description": "Reports that riders from 110 cm to under 120 cm may use only the middle cars. Efteling’s ride page documents the 110 cm boarding minimum and the 120 cm threshold for riding unaccompanied."
+    },
+    {
+      "name": "Eftepedia: Joris en de Draak",
+      "url": "https://www.eftepedia.nl/lemma/Joris_en_de_Draak",
+      "description": "Documents 5 trains total (at most 4 operating simultaneously) for the Water and Fire tracks. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (EN): Joris en de Draak",
+      "url": "https://en.wikipedia.org/wiki/Joris_en_de_Draak",
+      "description": "Details the Great Coasters International Millennium Flyer trains with 12 two-seat cars for 24 riders per train. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (NL): Joris en de Draak",
+      "url": "https://nl.wikipedia.org/wiki/Joris_en_de_Draak",
+      "description": "Confirms 24 passengers per train restrained by a seatbelt and ratcheting lap bar. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Efteling verbetert capaciteit van houten achtbaan Joris en de Draak",
+      "url": "https://www.looopings.nl/weblog/11447/Efteling-verbetert-capaciteit-van-houten-achtbaan-Joris-en-de-Draak.html",
+      "description": "Reports addition of a fifth reserve Millennium Flyer train in March 2019 to maintain full four-train capacity during maintenance. Checked 30 November 2026."
+    },
+    {
+      "name": "Eftepedia: Joris en de Draak test seat photograph",
+      "url": "https://www.eftepedia.nl/lemma/images/c/c6/Jedd_pasbank.jpg",
+      "description": "Photograph of the entrance test seat visually inspected 30 November 2026 showing the Millennium Flyer two-seat bench fitted with an individual T-bar lap restraint and seatbelt."
+    },
+    {
+      "name": "Efteling Blog: Achtbaan Joris en de Draak weer open",
+      "url": "https://www.efteling.com/nl/blog/nieuws/joris-en-de-draak-weer-open",
+      "description": "Official 27 April 2024 post summarizing the three-phase 2022 to 2024 renovation, including Titan Track steel curves, ironwood replacements, dragon refurbishment, and 8 January to 27 April 2024 final phase. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Houten achtbaan Efteling wordt deels van staal bij grote onderhoudsbeurt",
+      "url": "https://www.looopings.nl/weblog/20815/Houten-achtbaan-Efteling-wordt-deels-van-staal-bij-grote-onderhoudsbeurt.html",
+      "description": "28 September 2022 report detailing the 3 October 2022 overhaul introducing GCI steel Titan Track on the curves near Python, ironwood track sections, and refurbishment of dragon Edna. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Efteling-achtbaan Joris en de Draak nét voor einde zomervakantie weer volledig open",
+      "url": "https://www.looopings.nl/weblog/33902/Efteling-achtbaan-Joris-en-de-Draak-net-voor-einde-zomervakantie-weer-volledig-open.html",
+      "description": "23 August 2026 report confirming full dual-track reopening on 22 August 2026 and summarizing the May to August 2026 Titan Track crack repairs. Checked 30 November 2026."
     }
   ],
   "history": [
     {
-      "date": "2010",
-      "title": "Opened to the public",
+      "date": "2009-07",
+      "title": "Plans announced",
+      "description": "Efteling announced that its older wooden coaster Pegasus would be demolished to make way for a new wooden duelling coaster designed with Great Coasters International and Karel Willemen. The municipal building application was published on 8 October 2009, and foundation piers were placed in December 2009.",
       "changes": [
         {
           "path": "status",
+          "newValue": "planned"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Joris en de Draak",
+          "url": "https://www.eftepedia.nl/lemma/Joris_en_de_Draak",
+          "description": "Documents the July 2009 announcement replacing Pegasus, 8 October 2009 building permit publication, and late-2009 construction start. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2010-07-01",
+      "title": "Opened to the public",
+      "description": "Opened to the public as a dual-track Great Coasters International wooden racing coaster with Water and Fire (Vuur) tracks, replacing Pegasus. Staff and contest previews took place on 28 and 29 June and the press opening on 30 June 2010.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "planned",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "great-coasters-international"
+            ],
+            "model": "Millennium Flyer",
+            "count": 4,
+            "carsPerTrain": 12,
+            "seatsPerVehicle": 24,
+            "restraintType": "tBar"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Joris en de Draak",
+          "url": "https://www.eftepedia.nl/lemma/Joris_en_de_Draak",
+          "description": "Dates staff previews to 28 June, sneak preview to 29 June, press opening to 30 June, and public opening to 1 July 2010. Checked 30 November 2026."
+        },
+        {
+          "name": "Efteling — De geschiedenis van de Efteling",
+          "url": "https://www.efteling.com/nl/over-de-efteling/geschiedenis",
+          "description": "Official park history confirming Joris en de Draak opened in 2010."
+        }
+      ]
+    },
+    {
+      "date": "2018-05",
+      "title": "Single Rider queue added",
+      "description": "Following maintenance from 7 to 25 May 2018, Joris en de Draak reopened with a dedicated Single Rider entrance to the right of the main entrance, using pre-seating to fill empty seats across both tracks.",
+      "sources": [
+        {
+          "name": "Efteling Blog: Joris en de Draak krijgt een single rider ingang",
+          "url": "https://www.efteling.com/nl/blog/nieuws/20180502-single-rider-joris-en-de-draak",
+          "description": "Official 2 May 2018 post announcing maintenance from 7 to 25 May 2018 and the addition of a Single Rider entrance afterwards. Checked 30 November 2026."
+        },
+        {
+          "name": "Looopings: Efteling voegt singleriders-rij toe aan Joris en de Draak",
+          "url": "https://www.looopings.nl/weblog/9994/Efteling-voegt-single-riders-rij-toe-bij-Joris-en-de-Draak.html",
+          "description": "1 May 2018 report confirming the Single Rider lane and pre-seating operation for both tracks. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2019-03",
+      "title": "Fifth spare train added",
+      "description": "Efteling introduced a fifth Millennium Flyer train held in reserve so two trains per track can remain in operation during train maintenance.",
+      "changes": [
+        {
+          "path": "vehicles.count",
+          "oldValue": 4,
+          "newValue": 5
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Efteling verbetert capaciteit van houten achtbaan Joris en de Draak",
+          "url": "https://www.looopings.nl/weblog/11447/Efteling-verbetert-capaciteit-van-houten-achtbaan-Joris-en-de-Draak.html",
+          "description": "Reports arrival and integration of a fifth Millennium Flyer train in March 2019, keeping up to four trains operating during maintenance. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2022-10-03",
+      "title": "Temporarily closed for Titan Track retrofit",
+      "description": "Closed for a nearly three-month first phase of a multi-year track renovation. High-wear curves on the Python side of both tracks were fitted with Great Coasters International steel Titan Track, other sections received ironwood rails, the animatronic dragon Edna was overhauled (restoring head, neck, eye, smoke and swamp effects without fire or water), and queue monitors were replaced with illustrated storyboards.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Houten achtbaan Efteling wordt deels van staal bij grote onderhoudsbeurt",
+          "url": "https://www.looopings.nl/weblog/20815/Houten-achtbaan-Efteling-wordt-deels-van-staal-bij-grote-onderhoudsbeurt.html",
+          "description": "28 September 2022 report announcing the closure starting Monday 3 October 2022, GCI Titan Track installation, ironwood upgrades, and Edna refurbishment. Checked 30 November 2026."
+        },
+        {
+          "name": "Looopings: Video: achter de schermen bij renovatie Joris en de Draak in de Efteling",
+          "url": "https://www.looopings.nl/weblog/21450/Video-achter-de-schermen-bij-renovatie-Joris-en-de-Draak-in-de-Efteling.html",
+          "description": "22 December 2022 report documenting completion of the Titan Track retrofit, Edna overhaul, and storyboard replacement ahead of weekend reopening. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2022-12-24",
+      "title": "Reopened with Titan Track and refurbished dragon",
+      "description": "Reopened for the Christmas holidays with steel Titan Track installed on the Python-side turns and a refurbished Edna animatronic. After inspection irregularities paused both tracks on 27 December, the Fire (Vuur) track resumed on 31 December 2022 while the Water track followed after adjustments to the steel section.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Efteling-attractie Joris en de Draak weer open met één van de twee banen",
+          "url": "https://www.looopings.nl/weblog/21523/Efteling-attractie-Joris-en-de-Draak-weer-open-met-een-van-de-twee-banen.html",
+          "description": "31 December 2022 report dating the reopening to the previous Saturday (24 December 2022), a brief inspection closure three days later, and partial reopening with Vuur on 31 December. Checked 30 November 2026."
+        },
+        {
+          "name": "Efteling Blog: Een terugblik op het jaar 2022",
+          "url": "https://www.efteling.com/nl/blog/nieuws/20221231-een-terugblik-op-het-jaar-2022",
+          "description": "Official 2022 review confirming the three-month Titan Track retrofit and Edna's return to operation for the Christmas holidays. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2024-01-08",
+      "title": "Temporarily closed for final track renovation phase",
+      "description": "Following an autumn 2023 second phase and a temporary Christmas holiday reopening, Joris en de Draak closed on 8 January 2024 for the final phase of its multi-year track replacement, replacing all remaining track sections and refurbishing the station facade, queue and plaza paving.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Efteling Blog: Achtbaan Joris en de Draak weer open",
+          "url": "https://www.efteling.com/nl/blog/nieuws/joris-en-de-draak-weer-open",
+          "description": "Official 27 April 2024 post detailing the autumn 2023 second phase, Christmas reopening, 8 January 2024 closure, and full track replacement. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2024-04-27",
+      "title": "Reopened after multi-year track renovation",
+      "description": "Reopened to the public with both Water and Fire (Vuur) tracks renovated, a repainted station, refreshed medallions, and improved entrance plaza paving.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Efteling Blog: Achtbaan Joris en de Draak weer open",
+          "url": "https://www.efteling.com/nl/blog/nieuws/joris-en-de-draak-weer-open",
+          "description": "Official 27 April 2024 post confirming reopening of both tracks that day upon completion of the 2022 to 2024 renovation. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2026-05",
+      "title": "Fire track closed due to Titan Track cracks",
+      "description": "The Fire (Vuur) track was taken out of service in late May 2026 after cracks were discovered in the steel Titan Track sections, leaving only the Water track operating without racing.",
+      "sources": [
+        {
+          "name": "Looopings: Probleem bij Efteling-achtbaan Joris en de Draak: Vuur-treinen rijden niet",
+          "url": "https://www.looopings.nl/weblog/32976/Probleem-bij-Efteling-achtbaan-Joris-en-de-Draak-Vuur-treinen-rijden-niet.html",
+          "description": "8 June 2026 report dating the unplanned closure of the Fire track to the last week of May 2026 while Water remained open. Checked 30 November 2026."
+        },
+        {
+          "name": "Looopings: Problemen bij Joris en de Draak in de Efteling duren voort: scheuren in stalen achtbaanrails",
+          "url": "https://www.looopings.nl/weblog/33242/Problemen-bij-Joris-en-de-Draak-in-de-Efteling-duren-voort-scheuren-in-stalen-achtbaanrails.html",
+          "description": "29 June 2026 report confirming the defect was cracks in the GCI Titan Track steel rails. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2026-07-10",
+      "title": "Temporarily closed due to Titan Track cracks on both tracks",
+      "description": "Similar cracks in the Titan Track forced the Water track to close as well, suspending the entire attraction until Great Coasters International and Efteling could treat the steel sections.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Tweede baan Joris en de Draak nu ook uitgevallen: Efteling-attractie voorlopig dicht",
+          "url": "https://www.looopings.nl/weblog/33382/Tweede-baan-Joris-en-de-Draak-nu-ook-uitgevallen-Efteling-attractie-voorlopig-dicht.html",
+          "description": "10 July 2026 report confirming both tracks were closed after cracks also affected the Water track's Titan Track. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "title": "Water track reopened while repairs continued",
+      "description": "The Water track resumed single-track operation at 10:40 on 16 July 2026 while repairs to the Fire (Vuur) track continued.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings: Na een week is de helft van Efteling-achtbaan Joris en de Draak weer open",
+          "url": "https://www.looopings.nl/weblog/33450/Na-een-week-is-de-helft-van-Efteling-achtbaan-Joris-en-de-Draak-weer-open.html",
+          "description": "16 July 2026 report confirming the Water track reopened that morning while Fire remained closed for Titan Track repairs. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-22",
+      "title": "Full dual-track racing resumed after Titan Track repairs",
+      "description": "Following repairs to both tracks by Great Coasters International (with Fire reopening on 9 August before Water underwent the same rail treatment), both Water and Fire resumed simultaneous racing on 22 August 2026.",
+      "sources": [
+        {
+          "name": "Looopings: Efteling-achtbaan Joris en de Draak nét voor einde zomervakantie weer volledig open",
+          "url": "https://www.looopings.nl/weblog/33902/Efteling-achtbaan-Joris-en-de-Draak-net-voor-einde-zomervakantie-weer-volledig-open.html",
+          "description": "23 August 2026 report dating full dual-track reopening to Saturday 22 August 2026 and outlining the 9 August Fire reopening and subsequent Water treatment. Checked 30 November 2026."
         }
       ]
     },

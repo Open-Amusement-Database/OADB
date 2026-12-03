@@ -16,6 +16,16 @@
   "rideModel": {
     "rideModelId": "intamin-dynamic-motion-stage"
   },
+  "vehicles": {
+    "manufacturerIds": [
+      "intamin"
+    ],
+    "model": "Dynamic Motion Stage (choir stalls)",
+    "count": 6,
+    "seatsPerVehicle": 18,
+    "restraintType": "lapBar",
+    "notes": "Six smaller turntables mounted on the 18 m Dynamic Motion Stage, each carrying one choir stall with three rows of six seats (108 riders total per cycle) and individual ergonomic lap bars."
+  },
   "sources": [
     {
       "name": "Efteling — De geschiedenis van de Efteling",
@@ -41,16 +51,126 @@
       "name": "Efteling — Danse Macabre",
       "url": "https://www.efteling.com/nl/park/attracties/danse-macabre",
       "description": "Current visitor page places the attraction in Huyverwoud; checked 2026-11-15. Minimum boarding height is 120 cm. Applies to the motion ride. Checked 17 November 2026."
+    },
+    {
+      "name": "Intamin: Dynamic Motion Stage",
+      "url": "https://www.intamin.com/product/dynamic-motion-stage/",
+      "description": "Official product page confirming ergonomically shaped seats with individual lap-bar restraints on Dynamic Motion Stage configurations. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (NL): Danse Macabre (Efteling)",
+      "url": "https://nl.wikipedia.org/wiki/Danse_Macabre_(Efteling)",
+      "description": "Lists six rotating choir vehicles, 108 total riders per cycle, and individual lap bars (schootbeugel). Checked 30 November 2026."
+    },
+    {
+      "name": "Omroep Brabant: Spookslot verdwijnt, Danse Macabre niet: Efteling komt met griezelgebouw",
+      "url": "https://www.omroepbrabant.nl/nieuws/4087145/spookslot-verdwijnt-danse-macabre-niet-efteling-komt-met-griezelgebouw",
+      "description": "17 May 2022 report covering Efteling's announcement of Danse Macabre and its 17,000 m2 themed area replacing Spookslot. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Nieuwe effecten en wildere bewegingen: Efteling vernieuwt Danse Macabre",
+      "url": "https://www.looopings.nl/weblog/28970/Nieuwe-effecten-en-wildere-bewegingen-Efteling-vernieuwt-Danse-Macabre.html",
+      "description": "15 May 2025 report detailing the revised ride program with livelier platform tilting and an added drop moment. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Efteling geeft Danse Macabre langverwachte upgrade: nieuwe muzikanten en videoprojecties",
+      "url": "https://www.looopings.nl/weblog/31191/Efteling-geeft-Danse-Macabre-langverwachte-upgrade-nieuwe-muzikanten-en-videoprojecties.html",
+      "description": "17 December 2025 report detailing the projected four-part ghost choir in the rosette window and updated chapel effects. Checked 30 November 2026."
     }
   ],
   "history": [
     {
-      "date": "2024-10-31",
-      "title": "Opened to the public",
+      "date": "2022-05-17",
+      "title": "Plans announced",
+      "description": "Efteling announced Danse Macabre as the replacement for Spookslot, anchoring a new 17,000 m2 spooky themed area centered on a 20 m ruined abbey and Camille Saint-Saëns' music. On 12 June 2022, Looopings revealed the ride system would feature choir pews on a tilting, lifting and rotating platform; construction followed Spookslot's demolition after September 2022.",
       "changes": [
         {
           "path": "status",
+          "newValue": "planned"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Omroep Brabant: Spookslot verdwijnt, Danse Macabre niet: Efteling komt met griezelgebouw",
+          "url": "https://www.omroepbrabant.nl/nieuws/4087145/spookslot-verdwijnt-danse-macabre-niet-efteling-komt-met-griezelgebouw",
+          "description": "17 May 2022 report on the official announcement of Danse Macabre and its 2024 opening target. Checked 30 November 2026."
+        },
+        {
+          "name": "Looopings: Dit wordt de nieuwe Efteling-attractie Danse Macabre, de vervanger van het Spookslot",
+          "url": "https://www.looopings.nl/weblog/19958/Dit-wordt-de-nieuwe-Efteling-attractie-Danse-Macabre--de-vervanger-van-het-Spookslot.html",
+          "description": "12 June 2022 report revealing the tilting, lifting and rotating choir-pew platform and Jeroen Verheij's design. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2024-02-01",
+      "title": "Abbey building reached highest point",
+      "description": "Construction of the 20 m abbey show building reached its highest point during the build of Huyverwoud, following the opening of adjacent themed catering and restroom buildings on 1 July 2023.",
+      "sources": [
+        {
+          "name": "Wikipedia (NL): Danse Macabre (Efteling)",
+          "url": "https://nl.wikipedia.org/wiki/Danse_Macabre_(Efteling)",
+          "description": "Dates the highest point of the show building to 1 February 2024 and adjacent Abdijplein facilities to 1 July 2023. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2024-10-31",
+      "title": "Opened to the public",
+      "description": "Opened to the public alongside the Huyverwoud themed area as the world's first Intamin Dynamic Motion Stage, following a media and invited preview on 30 October 2024.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "planned",
           "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Efteling: De geschiedenis van de Efteling",
+          "url": "https://www.efteling.com/nl/over-de-efteling/geschiedenis",
+          "description": "Official park history giving Danse Macabre's 31 October 2024 public opening date. Checked 30 November 2026."
+        },
+        {
+          "name": "Efteling: Danse Macabre media kit",
+          "url": "https://www.efteling.com/en/press/media-kit-danse-macabre---efteling/",
+          "description": "Official press kit documenting the Intamin Dynamic Motion Stage debut and Huyverwoud area. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2025-04-22",
+      "title": "Virtual queue introduced",
+      "description": "Efteling launched a free app-based Virtual Queue for Danse Macabre allowing visitors to reserve a boarding window skipping the outdoor queue up to the pre-show.",
+      "sources": [
+        {
+          "name": "Looopings: Vanaf vandaag: virtuele wachtrij actief bij Danse Macabre in de Efteling",
+          "url": "https://www.looopings.nl/weblog/28700/Vanaf-vandaag-virtuele-wachtrij-actief-bij-Danse-Macabre-in-de-Efteling.html",
+          "description": "22 April 2025 report confirming the Virtual Queue entered service via the Efteling app that day. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2025-05-15",
+      "title": "Revised ride program and effects introduced",
+      "description": "Efteling introduced an unannounced overhaul of the main show programming, adding livelier turntable movements, an extra drop before the intermezzo, improved views into the crypt below the stage, updated violin projections, extra lightning and instrument lighting, and exit music.",
+      "sources": [
+        {
+          "name": "Looopings: Nieuwe effecten en wildere bewegingen: Efteling vernieuwt Danse Macabre",
+          "url": "https://www.looopings.nl/weblog/28970/Nieuwe-effecten-en-wildere-bewegingen-Efteling-vernieuwt-Danse-Macabre.html",
+          "description": "15 May 2025 report documenting the debut of the revised motion profile, added drop, crypt sightlines, and updated effects. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2025-12-17",
+      "title": "Projected ghost choir and chapel effects added",
+      "description": "The main show received a visual upgrade adding a four-part projected ghost choir and projection mapping in and around a rosette window, an opening lightning projection, shadow effects of the Unnameable's claw, and refreshed glowing eyes in the orchestra pit.",
+      "sources": [
+        {
+          "name": "Looopings: Efteling geeft Danse Macabre langverwachte upgrade: nieuwe muzikanten en videoprojecties",
+          "url": "https://www.looopings.nl/weblog/31191/Efteling-geeft-Danse-Macabre-langverwachte-upgrade-nieuwe-muzikanten-en-videoprojecties.html",
+          "description": "17 December 2025 report detailing the projected ghost choir, rosette projection mapping, and upgraded chapel effects. Checked 30 November 2026."
         }
       ]
     }

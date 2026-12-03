@@ -44,7 +44,7 @@ Finish with a park-by-park ledger of created or confirmed regions, excluded cand
 
 For entity enrichment, cover each applicable lane below. Targeted corrections and inventory audits cover only requested lanes and necessary dependencies:
 
-- Identity, alternate names, Wikidata ID, and current status.
+- Identity, alternate names, Wikidata ID, and current status. Set `seasonal: true` on parks, waterparks, or attractions only when they open for a specific holiday, festival, or short themed season (such as Christmas or Halloween), not for regular off-season winter closures; omit `seasonal` otherwise.
 - Full postal address, country, first-level administrative region, coordinates, timezone, and administrative hierarchy.
 - Official website and useful official links.
 - Current immediate operator, direct owner, and ultimate owner as separate relationships.

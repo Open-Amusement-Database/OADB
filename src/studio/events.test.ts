@@ -40,7 +40,7 @@ describe("event programmes", () => {
     for (const collection of ["attractions", "parkRegions"] as const) {
       const schema = collection === "attractions" ? attractionsSchema : parkRegionsSchema;
       const data = { id: "participant", slug: "participant", name: "Participant", parkId: "park",
-        ...(collection === "attractions" ? { status: "seasonal" } : {}) };
+        ...(collection === "attractions" ? { status: "operating", seasonal: true } : {}) };
       const participant = record(collection, { ...data, eventAppearances: [{ ...run, eventId: "winter" }] });
       expect(schema.parse(data)).not.toHaveProperty("eventAppearances");
       expect(validateRepository([...parks, event, participant])).toEqual([]);
@@ -105,7 +105,8 @@ describe("event programmes", () => {
         slug: "ride",
         name: "Ride",
         parkId: "park",
-        status: "seasonal",
+        status: "operating",
+        seasonal: true,
         eventIds: ["winter"],
       }),
     ];

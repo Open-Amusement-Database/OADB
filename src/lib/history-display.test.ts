@@ -106,6 +106,34 @@ describe("human-readable field changes", () => {
       { date: "2026", changes: [{ path: "status", newValue: "removed" }] },
     ];
     expect(getOperationLabel(history, "operating")).toBe("Operating since 1988");
+    expect(getOperationLabel(history, "operating", true)).toBe("Seasonal operation since 1988");
+    expect(getOperationLabel([], "operating", true)).toBe("Seasonal operation");
     expect(getOperationLabel(history, "removed")).toBe("Operated 1988–2024");
+  });
+  it("formats structured vehicle replacements and vehicle count changes", () => {
+    const names = new Map([
+      ["kumbak", "KumbaK"],
+      ["vekoma", "Vekoma"],
+    ]);
+    expect(
+      formatHistoryChange(
+        {
+          path: "vehicles",
+          oldValue: { manufacturerIds: ["kumbak"], count: 2 },
+          newValue: {
+            manufacturerIds: ["vekoma"],
+            model: "MK-1212",
+            count: 2,
+            restraintType: "overTheShoulder",
+          },
+        },
+        names,
+      ),
+    ).toBe(
+      "Vehicles changed from Manufacturer: KumbaK; Count: 2 to Manufacturer: Vekoma; Model: MK-1212; Count: 2; Restraint type: over-the-shoulder.",
+    );
+    expect(formatHistoryChange({ path: "vehicles.count", oldValue: 2, newValue: 3 })).toBe(
+      "Vehicle count increased from 2 to 3.",
+    );
   });
 });

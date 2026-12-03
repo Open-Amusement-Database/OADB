@@ -138,6 +138,9 @@ function fieldTooltip(path: string) {
       return "Official programme calendar or schedule, when available.";
     case "seasonal":
       return "A seasonal place or production may return; this does not promise an annual return.";
+    case "waterparks.*.seasonal":
+    case "stations.*.seasonal":
+      return "Enable only when open for a specific holiday, festival, or short themed season (such as Christmas or Halloween), not for a standard winter off-season closure. Leave unchecked otherwise.";
     case "runs":
       return "Record sourced engagements, not daily showtimes. Dates may be partial or unknown; a season label is enough. Keep run dates here rather than duplicating them in history.";
     case "runs.*.status":
@@ -158,6 +161,14 @@ function fieldTooltip(path: string) {
       return "Enable only for a custom installation of a model family that also has standardized child models.";
     case "courses.*.name":
       return "Use the official course name from an available source where possible. Otherwise use a clear identifier such as left/right or a color-based designation.";
+    case "vehicles.manufacturerIds":
+      return "Manufacturer(s) of the ride vehicles or trains currently installed, when distinct from or supplementing the ride manufacturer.";
+    case "vehicles.model":
+      return "Vehicle or train model or generation name, such as MK-1212 or Millennium Flyer.";
+    case "vehicles.count":
+      return "Total number of trains or vehicles belonging to the ride, including maintenance spares.";
+    case "vehicles.restraintType":
+      return "Primary passenger restraint style on the current vehicles.";
   }
 }
 function relationFor(definition: CollectionDefinition, path: string) {
@@ -674,12 +685,22 @@ function fieldsForShape(
     const relation =
       relationFor(definition, semanticPath) ??
       (typeName(schema) === "array" ? relationFor(definition, `${semanticPath}.*`) : undefined);
+    const isSeasonalLifecyclePlace =
+      definition.name === "parks" ||
+      definition.name === "attractions" ||
+      definition.name === "destinations";
     const tooltip =
       definition.name === "shows" && semanticPath === "status"
         ? "Production lifecycle: active means part of the repertoire, including between seasonal runs. It does not mean performing today."
         : definition.name === "parkRegions" && semanticPath === "status"
           ? "Whether this named area still exists. Former areas remain available for historical locations. Leave empty if unclassified; seasonal or temporary closure does not make an area former."
-          : fieldTooltip(semanticPath);
+          : isSeasonalLifecyclePlace &&
+              ["status", "waterparks.*.status", "stations.*.status"].includes(semanticPath)
+            ? "Lifecycle status: operating means currently part of the active lineup, including between seasonal windows or during a normal off-season."
+            : (definition.name === "parks" || definition.name === "attractions") &&
+                semanticPath === "seasonal"
+              ? "Enable only when open for a specific holiday, festival, or short themed season (such as Christmas or Halloween), not for a standard winter off-season closure. Leave unchecked otherwise."
+              : fieldTooltip(semanticPath);
     if (semanticPath.endsWith("history.*.changes"))
       return [historyChangesField(definition, state, semanticPath, path)];
     const common = {

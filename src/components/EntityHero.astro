@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+
 type Attribution = {
   name: string;
   url?: string;
@@ -15,16 +17,23 @@ type Props = {
 };
 
 const { title, location, operationLabel, imageUrl, attribution } = Astro.props;
-// Keep NoDerivs photos complete and separate from the decorative title overlay.
-const unmodifiedImage = attribution?.licenseUrl === "https://creativecommons.org/licenses/by-nd/2.0/";
 ---
 
 <header class="entity-hero -mx-4 sm:mx-0">
-  {imageUrl && unmodifiedImage && <img src={imageUrl} alt={title} class="h-auto w-full" />}
-  <div class:list={["relative overflow-hidden bg-slate-900 sm:rounded-b-2xl", unmodifiedImage ? "h-56" : "h-[clamp(20rem,54vh,35rem)]"]}>
+  <div class="relative h-[clamp(20rem,54vh,35rem)] overflow-hidden bg-slate-900 sm:rounded-b-2xl">
     {
-      imageUrl && !unmodifiedImage ? (
-        <img src={imageUrl} alt={title} class="h-full w-full object-cover" />
+      imageUrl ? (
+        <Image
+          src={imageUrl}
+          alt={title}
+          width={1600}
+          height={1000}
+          widths={[640, 1024, 1600]}
+          sizes="(min-width: 1152px) 1104px, 100vw"
+          fit="cover"
+          priority
+          class="h-full w-full object-cover"
+        />
       ) : (
         <div
           class="h-full w-full bg-[radial-gradient(circle_at_70%_20%,rgba(45,212,191,0.2),transparent_40%),radial-gradient(circle_at_20%_35%,rgba(96,165,250,0.25),transparent_42%),linear-gradient(145deg,#111c34,#070b1b)]"

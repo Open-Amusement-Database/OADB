@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { parksSchema } from "../content/schemas";
 import { hasWaterpark, waterparksForPark } from "../lib/waterparks";
 import { collections } from "./core/collections";
 import { inboundReferences, validateRepository, type RepositoryEntry } from "./core/repository";
@@ -87,7 +88,28 @@ describe("water-park facilities", () => {
     };
     expect(waterparksForPark(candidate).map(({ name }) => name)).toEqual(["Old", "Future"]);
     expect(hasWaterpark(candidate)).toBe(false);
-    expect(hasWaterpark({ waterparks: [{ name: "Seasonal", status: "seasonal" }] })).toBe(true);
+    expect(
+      hasWaterpark({ waterparks: [{ name: "Seasonal", status: "operating", seasonal: true }] }),
+    ).toBe(true);
+    expect(
+      collections.parks.schema.safeParse({
+        ...park,
+        waterparks: [{ name: "Legacy seasonal", status: "seasonal" }],
+      }).success,
+    ).toBe(false);
+    const parsedSeasonal = parksSchema.parse({
+      ...park,
+      waterparks: [{ name: "Seasonal", status: "operating", seasonal: true }],
+    });
+    expect(parsedSeasonal.waterparks?.[0]).toMatchObject({
+      status: "operating",
+      seasonal: true,
+    });
+    const parsedDefault = parksSchema.parse({
+      ...park,
+      waterparks: [{ name: "Standard", status: "operating" }],
+    });
+    expect(parsedDefault.waterparks?.[0]).not.toHaveProperty("seasonal");
   });
 
   it.each(["parks", "destinations"] as const)(

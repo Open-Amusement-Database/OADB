@@ -6,6 +6,19 @@
   "name": "Gondoletta",
   "status": "operating",
   "description": "tow boat ride in themepark the Efteling",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "intamin"
+    ],
+    "model": "Tow Boat Ride",
+    "count": 40,
+    "seatsPerVehicle": 8,
+    "restraintType": "none",
+    "notes": "Forty covered cable-towed boats without rider restraints; between 25 June 2025 and early 2026, 39 of 40 boats were replaced with new 8-seat Intamin boats arranged in two facing 2-seat bench pairs with fish figureheads by Bas van Rijsbergen, while the 40th boat remains awaiting replacement (following the 1994 Ton van de Ven fleet, which was capped at 6 passengers in 2015)."
+  },
   "sources": [
     {
       "name": "Efteling — De geschiedenis van de Efteling",
@@ -21,16 +34,111 @@
       "name": "Efteling — Gondoletta access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/gondoletta",
       "description": "Children under 120 cm must ride with a companion aged 16 or older. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Gondoletta",
+      "url": "https://www.eftepedia.nl/lemma/Gondoletta",
+      "description": "Documents Intamin's 40-boat Tow Boat Ride, the 1994 Ton van de Ven boat replacement, the 2015 6-passenger safety cap, and the 2025-2026 rollout of 8-seat Intamin replacement boats (39 of 40 replaced). Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (NL): Gondoletta",
+      "url": "https://nl.wikipedia.org/wiki/Gondoletta",
+      "description": "Corroborates 40 boats, the 13 April 1981 opening, the 1994 boat redesign, and the 2015 capacity reduction. Checked 30 November 2026."
     }
   ],
   "history": [
     {
-      "date": "1981",
+      "date": "1981-04-13",
       "title": "Opened to the public",
+      "description": "Opened to the public alongside Python as a 20-minute, 1,081 m Intamin Tow Boat Ride around Siervijver with 40 covered boats.",
       "changes": [
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "intamin"
+            ],
+            "model": "Tow Boat Ride",
+            "count": 40,
+            "restraintType": "none"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Gondoletta",
+          "url": "https://www.eftepedia.nl/lemma/Gondoletta",
+          "description": "Dates the opening to 13 April 1981 and records the 1,081 m route and 40 Intamin boats. Checked 30 November 2026."
+        },
+        {
+          "name": "Wikipedia (NL): Gondoletta",
+          "url": "https://nl.wikipedia.org/wiki/Gondoletta",
+          "description": "Corroborates the 13 April 1981 public opening date. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "title": "Permanent onboard harp music and stone waterfall added",
+      "description": "Following a summer-evening test in August 1981, Boieldieu's Allegro Brillante harp music became a permanent feature along the route, accompanied by a reconstructed natural-stone waterfall on the island.",
+      "sources": [
+        {
+          "name": "Eftepedia: Gondoletta",
+          "url": "https://www.eftepedia.nl/lemma/Gondoletta",
+          "description": "Documents the permanent addition of Boieldieu's Allegro Brillante music and the natural-stone island waterfall in 1982. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "title": "Replacement boats introduced",
+      "description": "The original 1981 boats were replaced with a new Ton van de Ven-designed fleet featuring gold ornaments and bird-head bows.",
+      "sources": [
+        {
+          "name": "Eftepedia: Gondoletta",
+          "url": "https://www.eftepedia.nl/lemma/Gondoletta",
+          "description": "Documents replacement of the original 1981 boats with Ton van de Ven's 1994 boat design. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Boat capacity capped at 6 passengers",
+      "description": "New safety and evacuation rules introduced during the spring 2015 refurbishment limited each boat to a maximum of 6 passengers.",
+      "changes": [
+        {
+          "path": "vehicles.seatsPerVehicle",
+          "newValue": 6
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Gondoletta",
+          "url": "https://www.eftepedia.nl/lemma/Gondoletta",
+          "description": "Records the 2015 safety rule limiting boat occupancy to six passengers. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2025-06-25",
+      "title": "Rollout of new 8-seat Intamin boats began",
+      "description": "Following a June 2024 test boat, the first themed 8-seat Intamin replacement boat entered service on 25 June 2025, with two facing bench pairs designed with fish figureheads by Bas van Rijsbergen; 39 of the 40 boats had been replaced by early 2026.",
+      "changes": [
+        {
+          "path": "vehicles.seatsPerVehicle",
+          "oldValue": 6,
+          "newValue": 8
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Gondoletta",
+          "url": "https://www.eftepedia.nl/lemma/Gondoletta",
+          "description": "Details the 25 June 2025 debut and 2025-2026 phased replacement of 39 of 40 boats with 8-seat Intamin vessels. Checked 30 November 2026."
         }
       ]
     }

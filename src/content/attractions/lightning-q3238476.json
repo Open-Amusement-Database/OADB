@@ -1,10 +1,142 @@
 {
   "id": "q3238476",
-  "slug": "lightning",
+  "slug": "tanjora-wonderla-chennai",
   "wikidataId": "Q3238476",
-  "parkId": "q6855278",
-  "name": "Lightning",
+  "parkId": "wonderla-chennai",
+  "name": "Tanjora",
   "status": "operating",
-  "description": "roller coaster at Kuwait Entertainment City",
-  "draft": true
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A Bolliger & Mabillard Inverted Coaster (Batman: The Ride layout) that opened at Wonderla Chennai on 2 December 2025. It previously operated as Lightning at Kuwait Entertainment City from 2004 to 2016.",
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-inverted-coaster"
+  },
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 6,
+    "seatsPerVehicle": 4
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 781,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 34,
+      "maxSpeedKmh": 85,
+      "inversionsCount": 5
+    }
+  },
+  "sources": [
+    {
+      "name": "Wonderla Holidays Limited — Official Website",
+      "url": "https://www.wonderla.com/",
+      "description": "Identifies Tanjora as Wonderla Chennai's flagship inverted coaster. Checked 2026-12-01."
+    },
+    {
+      "name": "RCDB — Tanjora (Wonderla Chennai)",
+      "url": "https://rcdb.com/aaiyqvg.htm",
+      "description": "Documents B&M Inverted Coaster specs (34 m height, 781 m length, 85 km/h, 5 inversions) and relocation from Kuwait Entertainment City (Lightning, 2004-2016) to Wonderla Chennai (opened 2025-12-02). Checked 2026-12-01."
+    },
+    {
+      "name": "Wikidata — Q3238476",
+      "url": "https://www.wikidata.org/wiki/Q3238476",
+      "description": "Entity identity for Lightning / Tanjora (CC0). Checked 2026-12-01."
+    }
+  ],
+  "history": [
+    {
+      "date": "2004",
+      "title": "Opened at Kuwait Entertainment City as Lightning",
+      "imageIds": [
+        "11513ddf-e736-46ce-9f3c-ef504e2b970a"
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q6855278"
+        },
+        {
+          "path": "name",
+          "newValue": "Lightning"
+        },
+        {
+          "path": "slug",
+          "newValue": "lightning"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB — Tanjora (Wonderla Chennai)",
+          "url": "https://rcdb.com/aaiyqvg.htm",
+          "description": "Records operation at Kuwait Entertainment City from 2004 to 2016 as Lightning. Checked 2026-12-01."
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Closed at Kuwait Entertainment City",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB — Tanjora (Wonderla Chennai)",
+          "url": "https://rcdb.com/aaiyqvg.htm",
+          "description": "Records closure of Lightning at Kuwait Entertainment City in 2016. Checked 2026-12-01."
+        }
+      ]
+    },
+    {
+      "date": "2025-12-02",
+      "title": "Opened at Wonderla Chennai as Tanjora",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q6855278",
+          "newValue": "wonderla-chennai"
+        },
+        {
+          "path": "name",
+          "oldValue": "Lightning",
+          "newValue": "Tanjora"
+        },
+        {
+          "path": "slug",
+          "oldValue": "lightning",
+          "newValue": "tanjora-wonderla-chennai"
+        },
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB — Tanjora (Wonderla Chennai)",
+          "url": "https://rcdb.com/aaiyqvg.htm",
+          "description": "Records reopening on 2 December 2025 at Wonderla Chennai as Tanjora. Checked 2026-12-01."
+        }
+      ]
+    }
+  ]
 }

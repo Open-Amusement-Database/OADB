@@ -3,14 +3,125 @@
   "slug": "maharaja-theme-park",
   "wikidataId": "Q19893488",
   "name": "Maharaja Theme Park",
-  "status": "operating",
+  "localName": "மகாராஜா தீம் பார்க்",
+  "status": "defunct",
+  "draft": false,
+  "wikipedia": "https://en.wikipedia.org/wiki/Maharaja_Theme_Park",
   "address": {
+    "streetAddress": "Avinashi Road (NH 47), Transport Nagar, Neelambur",
+    "postalCode": "641062",
     "locality": "Coimbatore",
-    "countryCode": "IN"
+    "region": "Tamil Nadu",
+    "countryCode": "IN",
+    "full": "Avinashi Road (NH 47), opposite PSG Foundry, Transport Nagar, Neelambur, Coimbatore, Tamil Nadu 641062, India"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tamil Nadu",
-    "wikidataId": "Q1445"
+  "geo": {
+    "lat": 11.0613,
+    "lng": 77.0973
   },
-  "draft": true
+  "timezone": "Asia/Kolkata",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tamil Nadu"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Coimbatore"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Sulur"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "maharaja-theme-parks-and-resorts"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "maharaja-theme-parks-and-resorts"
+    }
+  ],
+  "areaHectares": 6.07,
+  "waterparks": [
+    {
+      "id": "maharaja-aqua-terrain",
+      "name": "Aqua Terrain",
+      "status": "defunct",
+      "description": "Former integrated water park section featuring Red, Yellow, and Blue Canyon slides, Wave Pool, and kids splash zones prior to closure around 2020.",
+      "sources": [
+        {
+          "name": "English Wikipedia: Maharaja Theme Park",
+          "url": "https://en.wikipedia.org/wiki/Maharaja_Theme_Park",
+          "description": "Documents Aqua Terrain water park attractions prior to closure. Checked 2026-12-02."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "English Wikipedia: Maharaja Theme Park",
+      "url": "https://en.wikipedia.org/wiki/Maharaja_Theme_Park",
+      "description": "Documents April 2006 opening, ~15-acre site, attached Maharaja Multiplex, and permanent closure around 2020 with parent company under liquidation. Checked 2026-12-02."
+    },
+    {
+      "name": "RCDB: Maharaja Theme Park",
+      "url": "https://rcdb.com/",
+      "description": "Documents Junior Roller Coaster (2006-2009) and Swing Coaster (2009-2010, then defunct). Checked 2026-12-02."
+    },
+    {
+      "name": "Wikidata: Q19893488",
+      "url": "https://www.wikidata.org/wiki/Q19893488",
+      "description": "Entity identity (CC0). Checked 2026-12-02."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1340963325",
+      "description": "Way 1340963325 and English administrative hierarchy (Tamil Nadu, Coimbatore, Sulur). OpenStreetMap data is licensed under ODbL. Checked 2026-12-02."
+    },
+    {
+      "name": "Wikimedia Commons search: Maharaja Theme Park",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Maharaja+Theme+Park&ns6=1",
+      "description": "Search returned no matching files as of 2026-12-02; no image attached."
+    }
+  ],
+  "history": [
+    {
+      "date": "2006-04",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "English Wikipedia: Maharaja Theme Park",
+          "url": "https://en.wikipedia.org/wiki/Maharaja_Theme_Park",
+          "description": "Records April 2006 opening of Maharaja Theme Park. Checked 2026-12-02."
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Closed permanently",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "English Wikipedia: Maharaja Theme Park",
+          "url": "https://en.wikipedia.org/wiki/Maharaja_Theme_Park",
+          "description": "Park and attached multiplex permanently closed around 2020 as operating company entered liquidation. Checked 2026-12-02."
+        }
+      ]
+    }
+  ]
 }

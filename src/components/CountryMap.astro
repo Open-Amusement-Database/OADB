@@ -6,7 +6,10 @@ import { getParkDisplayName } from "../lib/entity-display";
 type Props = {
   countryCode: string;
   countryName: string;
-  parks: Pick<CollectionEntry<"parks">["data"], "name" | "localName" | "slug" | "status" | "geo">[];
+  parks: Pick<
+    CollectionEntry<"parks">["data"],
+    "name" | "localName" | "slug" | "status" | "seasonal" | "geo"
+  >[];
 };
 
 const { countryCode, countryName, parks } = Astro.props;
@@ -14,6 +17,7 @@ const mapParks = parks.map((park) => ({
   name: getParkDisplayName(park),
   slug: park.slug,
   status: park.status,
+  ...(park.seasonal ? { seasonal: true } : {}),
   geo: park.geo,
 }));
 const hasPlannedParks = parks.some((park) => park.status === "planned");
@@ -60,9 +64,22 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
 </section>
 
 <script>
-  import type { CollectionEntry } from "astro:content";
+  import type { GeoJSONSource, Popup as MapPopup } from "../lib/maplibre";
+  import {
+    buildCountryParksGeoJson,
+    CLUSTER_MAX_ZOOM,
+    CLUSTER_RADIUS,
+    extractClickedParks,
+    isCountryMapParkVisible,
+    PARKS_CLUSTER_COUNT_LAYER_ID,
+    PARKS_CLUSTERS_LAYER_ID,
+    PARKS_SOURCE_ID,
+    PARKS_UNCLUSTERED_LAYER_ID,
+    selectClusterTextFont,
+    type CountryMapPark,
+    type CountryMapParkProperties,
+  } from "../lib/country-map";
 
-  type Park = Pick<CollectionEntry<"parks">["data"], "name" | "slug" | "status" | "geo">;
   type CountryOutline = {
     type: "FeatureCollection";
     features: {
@@ -79,10 +96,10 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
     const status = section.querySelector<HTMLElement>("[data-map-status]")!;
     const toggle = section.querySelector<HTMLInputElement>("[data-include-defunct]")!;
     const plannedToggle = section.querySelector<HTMLInputElement>("[data-include-planned]");
-    const parks: Park[] = JSON.parse(section.dataset.parks ?? "[]");
+    const parks: CountryMapPark[] = JSON.parse(section.dataset.parks ?? "[]");
 
     try {
-      const { Map, Marker, NavigationControl, Popup, LngLatBounds } = await import("../lib/maplibre");
+      const { Map, NavigationControl, Popup, LngLatBounds } = await import("../lib/maplibre");
       const response = await fetch(`/parks/countries/${section.dataset.countryCode}.geo.json`);
       const outline: CountryOutline | undefined = response.ok
         ? await response.json()
@@ -119,6 +136,36 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
         status.hidden = false;
         status.textContent = "Some map details could not be loaded. All parks are listed below.";
       });
+
+      const currentFilters = () => ({
+        includeDefunct: toggle.checked,
+        includePlanned: plannedToggle?.checked === true,
+      });
+
+      let activePopup: MapPopup | undefined;
+      let activePopupParks: CountryMapParkProperties[] = [];
+
+      const updateParks = () => {
+        const filters = currentFilters();
+        const source = map.getSource(PARKS_SOURCE_ID) as GeoJSONSource | undefined;
+        source?.setData(buildCountryParksGeoJson(parks, filters));
+        if (activePopup && !activePopupParks.some((park) => isCountryMapParkVisible(park, filters))) {
+          activePopup.remove();
+        }
+      };
+
+      const hoveredLayers = new Set<string>();
+      const setInteractiveCursor = (layerId: string) => {
+        map.on("mouseenter", layerId, () => {
+          hoveredLayers.add(layerId);
+          map.getCanvas().style.cursor = "pointer";
+        });
+        map.on("mouseleave", layerId, () => {
+          hoveredLayers.delete(layerId);
+          map.getCanvas().style.cursor = hoveredLayers.size > 0 ? "pointer" : "";
+        });
+      };
+
       map.once("load", () => {
         status.hidden = Boolean(outline?.features.length);
         status.textContent = "Country outline unavailable. Showing park locations.";
@@ -141,48 +188,163 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
             paint: { "line-color": "#0f766e", "line-width": 2 },
           });
         }
-      });
 
-      const markers = parks.flatMap((park) => {
-        if (!park.geo) return [];
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "country-park-marker";
-        button.dataset.status = park.status;
-        button.setAttribute("aria-label", `${park.name} (${park.status})`);
-        button.title = `${park.name} (${park.status})`;
+        map.addSource(PARKS_SOURCE_ID, {
+          type: "geojson",
+          data: buildCountryParksGeoJson(parks, currentFilters()),
+          cluster: true,
+          clusterMaxZoom: CLUSTER_MAX_ZOOM,
+          clusterRadius: CLUSTER_RADIUS,
+        });
 
-        const content = document.createElement("div");
-        content.className = "country-park-popup";
-        const link = document.createElement("a");
-        link.href = `/parks/${park.slug}`;
-        link.textContent = park.name;
-        const detail = document.createElement("p");
-        detail.textContent = park.status;
-        content.append(link, detail);
-        const marker = new Marker({ element: button })
-          .setLngLat([park.geo.lng, park.geo.lat])
-          .setPopup(new Popup({ offset: 12 }).setDOMContent(content));
-        return [{ park, marker }];
-      });
+        map.addLayer({
+          id: PARKS_UNCLUSTERED_LAYER_ID,
+          type: "circle",
+          source: PARKS_SOURCE_ID,
+          filter: ["!", ["has", "point_count"]],
+          paint: {
+            "circle-color": [
+              "match",
+              ["get", "status"],
+              "defunct",
+              "#64748b",
+              "planned",
+              "#f59e0b",
+              "#0d9488",
+            ],
+            "circle-radius": 7.5,
+            "circle-stroke-width": 2.5,
+            "circle-stroke-color": "#ffffff",
+          },
+        });
 
-      const updateMarkers = () => {
-        const isVisible = (park: Park) =>
-          (park.status !== "defunct" || toggle.checked) &&
-          (park.status !== "planned" || plannedToggle?.checked === true);
-        for (const { park, marker } of markers) {
-          if (isVisible(park)) marker.addTo(map);
-          else marker.remove();
+        map.addLayer({
+          id: PARKS_CLUSTERS_LAYER_ID,
+          type: "circle",
+          source: PARKS_SOURCE_ID,
+          filter: ["has", "point_count"],
+          paint: {
+            "circle-color": [
+              "step",
+              ["get", "point_count"],
+              "#0f766e",
+              10,
+              "#115e59",
+              30,
+              "#134e4a",
+            ],
+            "circle-radius": [
+              "step",
+              ["get", "point_count"],
+              13,
+              10,
+              16,
+              30,
+              19,
+            ],
+            "circle-stroke-width": 2,
+            "circle-stroke-color": "#ffffff",
+          },
+        });
+
+        const style = map.getStyle();
+        if (style?.glyphs) {
+          map.addLayer({
+            id: PARKS_CLUSTER_COUNT_LAYER_ID,
+            type: "symbol",
+            source: PARKS_SOURCE_ID,
+            filter: ["has", "point_count"],
+            layout: {
+              "text-field": ["get", "point_count_abbreviated"],
+              "text-font": selectClusterTextFont(style.layers),
+              "text-size": 12,
+              "text-allow-overlap": true,
+            },
+            paint: {
+              "text-color": "#ffffff",
+            },
+          });
         }
-      };
-      toggle.disabled = false;
-      toggle.addEventListener("change", updateMarkers);
-      if (plannedToggle) {
-        plannedToggle.disabled = false;
-        plannedToggle.addEventListener("change", updateMarkers);
-      }
-      updateMarkers();
+
+        map.on("click", PARKS_CLUSTERS_LAYER_ID, async (event) => {
+          const feature = event.features?.[0];
+          if (!feature || feature.geometry.type !== "Point") return;
+          const clusterId = Number(feature.properties?.cluster_id);
+          if (!Number.isFinite(clusterId)) return;
+          const source = map.getSource(PARKS_SOURCE_ID) as GeoJSONSource | undefined;
+          if (!source) return;
+          activePopup?.remove();
+          const zoom = await source.getClusterExpansionZoom(clusterId);
+          const [lng, lat] = feature.geometry.coordinates;
+          map.easeTo({
+            center: [lng, lat],
+            zoom: Math.min(Math.max(zoom, map.getZoom() + 1), 16),
+          });
+        });
+
+        map.on("click", PARKS_UNCLUSTERED_LAYER_ID, (event) => {
+          if (map.queryRenderedFeatures(event.point, { layers: [PARKS_CLUSTERS_LAYER_ID] }).length > 0) {
+            return;
+          }
+          const feature = event.features?.[0];
+          if (!feature || feature.geometry.type !== "Point") return;
+          const clickedParks = extractClickedParks(event.features);
+          if (clickedParks.length === 0) return;
+
+          let [lng, lat] = feature.geometry.coordinates;
+          while (Math.abs(event.lngLat.lng - lng) > 180) {
+            lng += event.lngLat.lng > lng ? 360 : -360;
+          }
+
+          const content = document.createElement("div");
+          content.className = "country-park-popup";
+          for (const park of clickedParks) {
+            const item = document.createElement("div");
+            item.className = "country-park-popup-item";
+            const link = document.createElement("a");
+            link.href = `/parks/${park.slug}`;
+            link.textContent = park.name;
+            const detail = document.createElement("p");
+            detail.textContent = park.seasonal
+              ? park.status === "operating"
+                ? "seasonal"
+                : `${park.status} · seasonal`
+              : park.status;
+            item.append(link, detail);
+            content.append(item);
+          }
+
+          activePopup?.remove();
+          activePopupParks = clickedParks;
+          activePopup = new Popup({ offset: 12 })
+            .setLngLat([lng, lat])
+            .setDOMContent(content)
+            .addTo(map);
+          activePopup.once("close", () => {
+            activePopup = undefined;
+            activePopupParks = [];
+          });
+        });
+
+        setInteractiveCursor(PARKS_CLUSTERS_LAYER_ID);
+        setInteractiveCursor(PARKS_UNCLUSTERED_LAYER_ID);
+
+        toggle.disabled = false;
+        toggle.addEventListener("change", updateParks);
+        if (plannedToggle) {
+          plannedToggle.disabled = false;
+          plannedToggle.addEventListener("change", updateParks);
+        }
+      });
+
+      let lastWidth = canvas.clientWidth;
+      let lastHeight = canvas.clientHeight;
       new ResizeObserver(() => {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (width === lastWidth && height === lastHeight) return;
+        lastWidth = width;
+        lastHeight = height;
         // Recalculate the overview for the new aspect ratio before constraining it.
         map.setMaxBounds(null);
         map.resize();
@@ -199,19 +361,12 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
 </script>
 
 <style is:global>
-  .country-park-marker {
-    width: 20px;
-    height: 20px;
-    border: 3px solid white;
-    border-radius: 50%;
-    background: #0d9488;
-    box-shadow: 0 1px 5px #0008;
-    cursor: pointer;
-  }
-  .country-park-marker[data-status="defunct"] { background: #64748b; }
-  .country-park-marker[data-status="planned"] { background: #f59e0b; }
-  .country-park-marker:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }
   .country-park-popup { color: #334155; padding: 4px; }
+  .country-park-popup-item + .country-park-popup-item {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 8px;
+    padding-top: 8px;
+  }
   .country-park-popup a { color: #0369a1; font-weight: 600; }
   .country-park-popup p { margin-top: 4px; text-transform: capitalize; }
   [data-country-map] .maplibregl-popup-close-button { color: #334155; }

@@ -21,6 +21,7 @@ const installationFields = new Set([
   "companiesInvolved",
   "location",
   "capacity",
+  "vehicles",
   "trajectory",
   "heightRestrictionCm",
 ]);

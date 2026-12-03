@@ -6,6 +6,12 @@
   "name": "Droomvlucht",
   "status": "operating",
   "description": "dark ride in Efteling",
+  "vehicles": {
+    "count": 28,
+    "carsPerTrain": 2,
+    "seatsPerVehicle": 6,
+    "notes": "Twenty-eight suspended motorized vehicles on a BHS Munich overhead track, each carrying two coupled, independently rotating gondolas (up to 3 adults or 4 children per gondola; 6 adult seats per vehicle). Originally conceived with CPM and supplied by Translift, with drive modifications by MTD in 2006; fleet expanded from 21 to 28 vehicles in April 1994."
+  },
   "sources": [
     {
       "name": "Efteling — De geschiedenis van Droomvlucht",
@@ -21,16 +27,222 @@
       "name": "Efteling — Droomvlucht access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/droomvlucht",
       "description": "Children under 100 cm must ride with a companion aged 16 or older. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Droomvlucht",
+      "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+      "description": "Details the 28 Translift suspended vehicles (expanding from 21 in April 1994), each with two independently rotating gondolas for 3 adults or 4 children, and 2006 drive work by MTD. Checked 30 November 2026."
+    },
+    {
+      "name": "Dark Ride Database: Droomvlucht",
+      "url": "https://darkridedatabase.com/rides/droomvlucht/",
+      "description": "Lists 28 vehicles with 6 seats per vehicle and documents CPM's bankruptcy and Translift's role. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (EN): Droomvlucht",
+      "url": "https://en.wikipedia.org/wiki/Droomvlucht",
+      "description": "Corroborates Translift construction of the suspended dark ride vehicles. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Nieuw in de Efteling: virtualreality-versie van Droomvlucht",
+      "url": "https://www.looopings.nl/weblog/9871/Nieuw-in-de-Efteling-virtualreality-versie-van-Droomvlucht.html",
+      "description": "12 April 2018 report documenting the debut of Virtuele Droomvlucht for disabled visitors. Checked 30 November 2026."
+    },
+    {
+      "name": "Efteling Blog: Droomvlucht weer open",
+      "url": "https://www.efteling.com/nl/blog/nieuws/20230306-droomvlucht-weer-open",
+      "description": "Official 6 March 2023 post confirming Droomvlucht reopened on 4 March 2023 after four months of major technical and lighting renovation. Checked 30 November 2026."
+    },
+    {
+      "name": "Looopings: Video: Efteling vernieuwt VR-film in Virtuele Droomvlucht",
+      "url": "https://www.looopings.nl/weblog/25915/Video-Efteling-vernieuwt-VR-film-in-Virtuele-Droomvlucht.html",
+      "description": "15 June 2024 report confirming the Virtuele Droomvlucht VR film was updated to match the 2023 ride renovation. Checked 30 November 2026."
     }
   ],
   "history": [
     {
-      "date": "1993-04",
-      "title": "Opened to the public",
+      "date": "1992",
+      "title": "Planned 40th-anniversary opening postponed",
+      "description": "Originally scheduled for Efteling's 40th anniversary in 1992, Droomvlucht was delayed by a year after original ride-system supplier CPM fell into financial distress and its initial drive motors proved too weak for the climb, requiring a transfer to Translift.",
       "changes": [
         {
           "path": "status",
+          "newValue": "underConstruction"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Documents the 1992 postponement caused by CPM's collapse, motor redesign, and transition to Translift. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "1993-04-08",
+      "title": "Opened to the public",
+      "description": "Opened to the public with 21 Translift suspended dual-gondola vehicles following the year-long delay, with an official ceremonial opening for 900 guests held on 10 June 1993.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "count": 21,
+            "carsPerTrain": 2,
+            "seatsPerVehicle": 6
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Dates the public opening to 8 April 1993 and ceremonial opening to 10 June 1993. Checked 30 November 2026."
+        },
+        {
+          "name": "Efteling: De geschiedenis van Droomvlucht",
+          "url": "https://www.efteling.com/nl/blog/historie/20170206-droomvlucht",
+          "description": "Official park history corroborating Droomvlucht's April 1993 opening. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "1994-04",
+      "title": "Suspended vehicle fleet expanded",
+      "description": "Efteling expanded the suspended fleet from 21 to 28 dual-gondola vehicles and increased operating speed to raise hourly capacity by roughly 30 percent.",
+      "changes": [
+        {
+          "path": "vehicles.count",
+          "oldValue": 21,
+          "newValue": 28
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Documents the April 1994 fleet expansion from 21 to 28 units and the dual-gondola Translift vehicle layout. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2007-04-30",
+      "title": "Evacuation catwalks added after gondola fire",
+      "description": "A minor electrical short-circuit fire in a gondola on 30 April 2007 stranded riders for nearly 90 minutes, prompting Efteling to install elevated walkways and movable evacuation platforms throughout the scenes.",
+      "sources": [
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Documents the 30 April 2007 gondola fire and the subsequent installation of scene evacuation catwalks. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2013-09",
+      "title": "Temporarily closed for 20th-anniversary renovation",
+      "description": "Closed in early September 2013 for major track reinforcement in Zompenwoud (including external structural bracing), addition of 140,000 artificial plants and a swinging singing troll voiced by Karel Willemen, and a rebuilt Star Tunnel.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Documents the September 2013 closure for Zompenwoud track reinforcement, Star Tunnel renewal, and addition of the singing troll. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2013-11-25",
+      "title": "Reopened after 20th-anniversary renovation",
+      "description": "Reopened earlier than initially planned in response to visitor demand following the autumn 2013 track and scene overhaul.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Dates the accelerated reopening to 25 November 2013. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2018-04-12",
+      "title": "Virtuele Droomvlucht opened",
+      "description": "Efteling opened Virtuele Droomvlucht near the ride exit, allowing wheelchair users and disabled guests who cannot board the suspended ride to experience the scenes in VR with wind, scent, and live audio communication with their group.",
+      "sources": [
+        {
+          "name": "Looopings: Nieuw in de Efteling: virtualreality-versie van Droomvlucht",
+          "url": "https://www.looopings.nl/weblog/9871/Nieuw-in-de-Efteling-virtualreality-versie-van-Droomvlucht.html",
+          "description": "12 April 2018 report confirming the opening of Virtuele Droomvlucht that day. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2022-10-31",
+      "title": "Temporarily closed for 6 million euro overhaul",
+      "description": "Closed for a four-month, 6 million euro renovation welding 260 new steel track suspension brackets, replacing 543 fixtures with LED lighting, repairing Zompenwoud water and mist effects, and refreshing figures and scenery.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Dates the closure to 31 October 2022 and details the 6 million euro track-bracket welding and LED lighting overhaul. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2023-03-04",
+      "title": "Reopened after 6 million euro overhaul",
+      "description": "Reopened with upgraded lighting, murals and rockwork, while the two floating Hemelburchten planets (damaged when they fell on 13 February 2023 during maintenance) were temporarily replaced by projections until returning on 16 November 2023.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Efteling Blog: Droomvlucht weer open",
+          "url": "https://www.efteling.com/nl/blog/nieuws/20230306-droomvlucht-weer-open",
+          "description": "Official 6 March 2023 post confirming reopening on 4 March 2023 after the four-month overhaul. Checked 30 November 2026."
+        },
+        {
+          "name": "Eftepedia: Droomvlucht",
+          "url": "https://www.eftepedia.nl/lemma/Droomvlucht",
+          "description": "Documents the 4 March 2023 reopening, 13 February 2023 planet accident, and 16 November 2023 return of the restored planets. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2024-06-15",
+      "title": "Virtuele Droomvlucht film updated",
+      "description": "The VR film inside Virtuele Droomvlucht was updated to reflect the 2023 ride renovation and updated scenes.",
+      "sources": [
+        {
+          "name": "Looopings: Video: Efteling vernieuwt VR-film in Virtuele Droomvlucht",
+          "url": "https://www.looopings.nl/weblog/25915/Video-Efteling-vernieuwt-VR-film-in-Virtuele-Droomvlucht.html",
+          "description": "15 June 2024 report confirming the updated VR film debuted to match the 2023 renovation. Checked 30 November 2026."
         }
       ]
     },

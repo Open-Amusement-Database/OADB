@@ -83,7 +83,7 @@ const primaryImageId = park.data.primaryImageId ?? park.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.licenseId) : undefined;
 const locationLabel = getParkLocationLabel(park.data);
-const operationLabel = getOperationLabel(park.data.history, park.data.status);
+const operationLabel = getOperationLabel(park.data.history, park.data.status, park.data.seasonal);
 
 type ParkLink = {
   href: string;
@@ -158,7 +158,6 @@ const featuredRides = sortedAttractionsForPark
     const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
     return {
       attraction,
-      imageLicenseId: attractionImage?.data.licenseId,
       imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
     };
   });
@@ -257,11 +256,10 @@ const historyItems = [
           </div>
           {featuredRides.length > 0 ? (
             <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
-              {featuredRides.map(({ attraction, imageUrl, imageLicenseId }) => (
+              {featuredRides.map(({ attraction, imageUrl }) => (
                 <RideCard
                   href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                   imageUrl={imageUrl}
-                  imageLicenseId={imageLicenseId}
                   name={attraction.data.name}
                   subtitle={attraction.data.status === "removed" ? "Removed" : attraction.data.status === "defunct" ? "Defunct" : undefined}
                 />
@@ -305,7 +303,7 @@ const historyItems = [
             <h3 class="text-lg font-semibold">
               {waterpark.website ? <a href={waterpark.website}>{waterpark.name}</a> : waterpark.name}
             </h3>
-            {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status)}</p>}
+            {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal)}</p>}
             {waterpark.description && <p class="mt-1">{waterpark.description}</p>}
           </li>
         ))}

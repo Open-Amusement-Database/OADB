@@ -1,4 +1,4 @@
-import type { Attraction, AttractionType, RideModel } from "../content/schemas";
+import type { Attraction, AttractionType, RideModel, VehicleRestraintType } from "../content/schemas";
 
 export const attractionTypeLabels = {
   ride: "Ride",
@@ -7,6 +7,16 @@ export const attractionTypeLabels = {
   theater: "Theater",
   movieTheater: "Movie theater",
 } satisfies Record<AttractionType, string>;
+
+export const vehicleRestraintLabels = {
+  lapBar: "Lap bar",
+  overTheShoulder: "Over-the-shoulder",
+  vest: "Vest",
+  seatbelt: "Seatbelt",
+  tBar: "T-bar",
+  none: "None",
+  other: "Other",
+} satisfies Record<VehicleRestraintType, string>;
 
 export const defaultAttractionType = "ride";
 
@@ -32,9 +42,7 @@ export const rideStatusSections = [
 ] as const;
 
 export function splitRidesByStatus<T extends { data: Attraction }>(rides: T[]) {
-  const current = rides.filter(
-    ({ data }) => data.status === "operating" || data.status === "seasonal",
-  );
+  const current = rides.filter(({ data }) => data.status === "operating");
   const sections = rideStatusSections.map((section) => ({
     ...section,
     rides: rides.filter(({ data }) => section.statuses.includes(data.status as never)),

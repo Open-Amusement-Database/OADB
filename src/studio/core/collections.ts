@@ -248,6 +248,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "eventAppearances.*.sources.*.imageId", collection: "images" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
       { path: "companiesInvolved.*.orgId", collection: "organizations", multiple: true },
+      { path: "vehicles.manufacturerIds.*", collection: "organizations", multiple: true },
       { path: "rideModel.rideModelId", collection: "rideModels" },
       { path: "stations.*.imageIds.*", collection: "images", multiple: true },
       { path: "stations.*.primaryImageId", collection: "images" },
@@ -271,6 +272,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
         "Stations",
         "Environment",
         "Links",
+        "Vehicles",
         "Trajectory",
         "Organizations",
         "Images",
@@ -278,7 +280,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       ],
       tabs: [
         { name: "Main details" },
-        { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity"] },
+        { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity", "vehicles"] },
         { name: "Events", fields: ["eventIds", "eventAppearances"] },
         {
           name: "Locations",

@@ -3,7 +3,6 @@ import type { JsonValue } from "../content/history";
 
 const statusText: Record<string, string> = {
   operating: "operating",
-  seasonal: "seasonal operation",
   sbno: "standing but not operating",
   defunct: "permanently closed",
   removed: "removed",
@@ -14,6 +13,15 @@ const statusText: Record<string, string> = {
   retired: "retired",
   current: "current",
   former: "former",
+};
+const restraintText: Record<string, string> = {
+  lapBar: "lap bar",
+  overTheShoulder: "over-the-shoulder",
+  vest: "vest",
+  seatbelt: "seatbelt",
+  tBar: "T-bar",
+  none: "none",
+  other: "other",
 };
 const labels: Record<string, string> = {
   name: "Name",
@@ -40,8 +48,14 @@ const labels: Record<string, string> = {
   lng: "Longitude",
   imageIds: "Images",
   primaryImageId: "Primary image",
+  vehicles: "Vehicles",
+  carsPerTrain: "Cars per train",
+  restraintType: "Restraint type",
 };
 export function historyFieldLabel(path: string) {
+  if (path === "vehicles.manufacturerIds") return "Vehicle manufacturer";
+  if (path === "vehicles.model") return "Vehicle model";
+  if (path === "vehicles.count") return "Vehicle count";
   const key =
     path
       .split(".")
@@ -80,7 +94,10 @@ function valueText(value: JsonValue, path: string, names: Map<string, string>): 
           : "";
     return `${value.toLocaleString("en")}${unit}`;
   }
-  if (typeof value === "string") return names.get(value) ?? statusText[value] ?? value;
+  if (typeof value === "string") {
+    if (path.endsWith("restraintType")) return restraintText[value] ?? value;
+    return names.get(value) ?? statusText[value] ?? value;
+  }
   if (Array.isArray(value))
     return value.length ? value.map((item) => valueText(item, path, names)).join(", ") : "none";
   if (typeof value.organizationId === "string") {
@@ -119,7 +136,6 @@ export function formatHistoryChange(
       operating: ["sbno", "closed", "defunct"].includes(String(oldValue))
         ? "Reopened"
         : "Opened to the public",
-      seasonal: "Seasonal operation began",
       sbno: "Operation suspended",
       defunct: "Permanently closed",
       removed: "Removed",

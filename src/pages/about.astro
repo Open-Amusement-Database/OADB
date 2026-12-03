@@ -1,0 +1,274 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPublishedCollection } from "../lib/data";
+
+const GITHUB_URL = "https://github.com/Open-Amusement-Database/OADB";
+
+const [parks, attractions, shows, events, rideModels, organizations, images] = await Promise.all([
+  getPublishedCollection("parks"),
+  getPublishedCollection("attractions"),
+  getPublishedCollection("shows"),
+  getPublishedCollection("events"),
+  getPublishedCollection("rideModels"),
+  getPublishedCollection("organizations"),
+  getPublishedCollection("images"),
+]);
+
+const countryCount = new Set(parks.map(({ data }) => data.address.countryCode.toUpperCase())).size;
+const formatCount = (value: number) => value.toLocaleString("en-US");
+
+const stats = [
+  {
+    label: "Parks",
+    value: formatCount(parks.length),
+    detail: `Across ${formatCount(countryCount)} countries`,
+    href: "/parks",
+  },
+  {
+    label: "Attractions",
+    value: formatCount(attractions.length),
+    detail: "Coasters, rides, exhibits & venues",
+  },
+  {
+    label: "Shows",
+    value: formatCount(shows.length),
+    detail: "Live, automated & film productions",
+  },
+  {
+    label: "Events",
+    value: formatCount(events.length),
+    detail: "Seasonal & special programmes",
+  },
+  {
+    label: "Ride models",
+    value: formatCount(rideModels.length),
+    detail: `From ${formatCount(organizations.length)} organizations`,
+  },
+  {
+    label: "Photos",
+    value: formatCount(images.length),
+    detail: "Credited with explicit licenses",
+  },
+];
+
+const inScopeItems = [
+  {
+    title: "Permanent amusement & theme parks",
+    detail:
+      "Fixed venues with a substantial offering of mechanical passenger rides, including indoor parks and family ride parks.",
+  },
+  {
+    title: "Seasonal, planned & historical parks",
+    detail:
+      "Permanent parks that only open for a specific seasonal window (such as Christmas or Halloween), upcoming parks under development, and former amusement parks that have since closed.",
+  },
+  {
+    title: "Mixed venues with a mechanical ride area",
+    detail:
+      "Parks that combine a dedicated mechanical amusement area with animals, wildlife, models, indoor play, or water attractions (such as Bellewaerde or Serengeti-Park).",
+  },
+  {
+    title: "Associated resort amenities",
+    detail:
+      "When a park or resort qualifies, OADB also documents its rides, shows, seasonal events, themed areas, dining, shops, accommodations, entertainment districts, and resort waterparks.",
+  },
+];
+
+const outOfScopeItems = [
+  {
+    title: "Temporary fairs & travelling carnivals",
+    detail:
+      "Funfairs, city fairs, and travelling shows where attractions are brought in for a limited time, even if they return to a dedicated event ground every year.",
+  },
+  {
+    title: "Water-only parks, swimming pools & spas",
+    detail:
+      "Standalone waterparks, swimming pools, and spas without a substantial mechanical ride offering (though waterparks that are part of a qualifying resort can still be listed under that destination).",
+  },
+  {
+    title: "Standalone zoos, aquariums & other venues",
+    detail:
+      "Zoos, aquariums, gardens, museums, playgrounds, climbing or sports venues, and show-only parks without a mechanical amusement area. An incidental visitor train, single small carousel, or lone simulator does not by itself make an unrelated venue qualify.",
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Learn about OADB (Open Amusement Database): an open-source, community-maintained database of amusement parks, attractions, shows, events, and park history."
+>
+  <section aria-labelledby="about-heading" class="content-section pt-0">
+    <p class="text-xs font-semibold uppercase tracking-wider text-oadb-mint">
+      Open Amusement Database
+    </p>
+    <h1 id="about-heading" class="mt-2 text-3xl font-bold sm:text-4xl">About OADB</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-200">
+      OADB is an open-source, community-maintained database of amusement parks, attractions, shows,
+      events, and park history around the world. It is built as a shared foundation that anyone can
+      explore and build upon.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3 text-sm font-medium">
+      <a
+        href="/parks"
+        class="inline-flex items-center rounded-xl bg-oadb-accent px-4 py-2 text-slate-950 no-underline transition hover:bg-sky-300 hover:text-slate-950 hover:no-underline"
+      >
+        Browse parks
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-heading" class="content-section">
+    <h2 id="why-heading" class="text-2xl font-semibold">Why build an open amusement database?</h2>
+    <div class="mt-4 max-w-3xl space-y-4 text-base leading-relaxed text-slate-300">
+      <p>
+        The theme park and roller coaster community builds an amazing variety of tools: coaster
+        count trackers, ride rating and ranking sites, trip planners, wait-time dashboards, park
+        maps, and historical archives. Yet almost every one of those projects ends up reinventing
+        the wheel, spending countless hours assembling and maintaining its own separate list of
+        parks, rides, manufacturers, and dates from scratch.
+      </p>
+      <p>
+        OADB exists to give the community a shared, open dataset to build on instead. By pooling
+        our research into one versioned, well-structured, openly accessible database, developers,
+        researchers, and enthusiasts can spend less time duplicating basic park data and more time
+        building great apps and experiences.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="stats-heading" class="content-section">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="stats-heading" class="text-2xl font-semibold">In the database today</h2>
+      <p class="meta-text">Live counts from published records</p>
+    </div>
+    <dl class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {
+        stats.map((stat) => (
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+            <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">{stat.label}</dt>
+            <dd class="mt-1 text-2xl font-bold text-white">
+              {stat.href ? <a href={stat.href}>{stat.value}</a> : stat.value}
+            </dd>
+            <dd class="mt-1 text-xs leading-snug text-slate-400">{stat.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="meta-text mt-4">
+      OADB is still in an early stage. Coverage is growing steadily, and newly imported entries are
+      reviewed as drafts before they are published.
+    </p>
+  </section>
+
+  <section aria-labelledby="scope-heading" class="content-section">
+    <h2 id="scope-heading" class="text-2xl font-semibold">What belongs in this database?</h2>
+    <p class="mt-2 max-w-3xl text-base leading-relaxed text-slate-300">
+      The leisure industry is incredibly varied, and there's a broad spectrum of attractions out
+      there. We want OADB to focus on amusement parks, though drawing an exact line around what
+      counts is not always simple. This database is meant to serve the community, so if you feel
+      like something else is worth including,{" "}
+      <a href={`${GITHUB_URL}/issues`}>let us know</a>!
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl border border-teal-500/30 bg-slate-900/70 p-5">
+        <h3 class="text-base font-semibold text-oadb-mint">In scope</h3>
+        <ul class="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
+          {
+            inScopeItems.map((item) => (
+              <li>
+                <strong class="font-semibold text-white">{item.title}:</strong> {item.detail}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-slate-700/80 bg-slate-900/50 p-5">
+        <h3 class="text-base font-semibold text-slate-200">Not included</h3>
+        <ul class="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
+          {
+            outOfScopeItems.map((item) => (
+              <li>
+                <strong class="font-semibold text-white">{item.title}:</strong> {item.detail}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-heading" class="py-8">
+    <h2 id="faq-heading" class="text-2xl font-semibold">General questions</h2>
+    <dl class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <dt class="text-base font-semibold text-white">
+          What makes OADB different from existing coaster databases or fan wikis?
+        </dt>
+        <dd class="mt-2 text-sm leading-relaxed text-slate-300">
+          Existing databases and wikis are great for reading, but their data is usually locked
+          inside a single website or written as unstructured prose. OADB is designed from the ground
+          up as an open, machine-readable, versioned dataset with strict schemas and stable IDs so
+          anyone can reuse it in their own tools.
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <dt class="text-base font-semibold text-white">
+          Can I use OADB data in my own app, tracker, or research project?
+        </dt>
+        <dd class="mt-2 text-sm leading-relaxed text-slate-300">
+          Yes, that is the core goal of the project. All structured records live as plain JSON files
+          in the public GitHub repository, validated against Zod schemas. Note that individual
+          photographs carry their own licenses and attribution requirements (stored alongside each
+          image record), and coordinates citing OpenStreetMap follow the Open Database License
+          (ODbL).
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <dt class="text-base font-semibold text-white">How complete is the database right now?</dt>
+        <dd class="mt-2 text-sm leading-relaxed text-slate-300">
+          OADB is still in an early stage, so some regions and parks are much more detailed than
+          others. We imported an initial list of amusement parks from{" "}
+          <a href="https://www.wikidata.org/">Wikidata</a> and marked those entries as drafts. We
+          are working through them and researching each park in more depth to verify, update, and
+          expand the available information before publishing it.
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <dt class="text-base font-semibold text-white">
+          How does OADB handle ride relocations, renames, and park history?
+        </dt>
+        <dd class="mt-2 text-sm leading-relaxed text-slate-300">
+          Each park and attraction shows its current details at a glance, alongside a timeline of
+          major changes such as openings, closures, renames, ownership changes, and relocations.
+          When a ride moves from one park to another, OADB tracks it as the same physical ride
+          rather than creating a separate entry, so you can follow its full history across parks.
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <dt class="text-base font-semibold text-white">Where does the information come from?</dt>
+        <dd class="mt-2 text-sm leading-relaxed text-slate-300">
+          Data comes from community research, official park and manufacturer publications, on-site
+          signs and plaques, and carefully reviewed imports from open sources such as Wikidata and
+          OpenStreetMap. Entities and historical events store sources so facts can be verified and
+          improved over time.
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <dt class="text-base font-semibold text-white">
+          How can I contribute or report a mistake?
+        </dt>
+        <dd class="mt-2 text-sm leading-relaxed text-slate-300">
+          We're still working on making contributing easier, but if you have suggestions, feel free
+          to <a href={`${GITHUB_URL}/issues`}>open an issue on GitHub</a>, or if you don't want to
+          create a GitHub account,{" "}
+          <a href="mailto:frederikcreemers+oadb@gmail.com">send me an email</a>.
+        </dd>
+      </div>
+    </dl>
+    <p class="meta-text mt-6">
+      Have another question or want to get involved? Visit the{" "}
+      <a href={GITHUB_URL}>OADB GitHub repository</a> or start exploring{" "}
+      <a href="/parks">parks by country</a>.
+    </p>
+  </section>
+</BaseLayout>

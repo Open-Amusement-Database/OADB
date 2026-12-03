@@ -14,8 +14,7 @@ const licenseById = new Map(licenses.map(({ data }) => [data.id, data]));
 const contributorById = new Map(contributors.map(({ data }) => [data.id, data]));
 const candidates: HeroImage[] = images.flatMap(({ data }) => {
   const license = licenseById.get(data.licenseId);
-  // Match the existing entity hero's exclusion of NoDerivatives photos from cropped overlays.
-  if (!data.suitableHeroImage || !license || license.canonicalUrl.includes("/by-nd/")) return [];
+  if (!data.suitableHeroImage || !license) return [];
   const credit = imageAttribution(data, contributorById);
   return [{
     id: data.id,

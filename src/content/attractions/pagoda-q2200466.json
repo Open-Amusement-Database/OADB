@@ -6,6 +6,19 @@
   "name": "Pagoda",
   "status": "operating",
   "description": "Attraction in thempark the Efteling",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "intamin"
+    ],
+    "model": "Flying Island",
+    "count": 1,
+    "seatsPerVehicle": 100,
+    "restraintType": "none",
+    "notes": "Single 17 m diameter hydraulically lifted rotating Thai temple platform (45 m deck height) with perimeter enclosure and no individual rider restraints; capacity was reduced from 100 to 60 in July 2010 due to heavier drive hardware and restored to 100 on 28 June 2022."
+  },
   "sources": [
     {
       "name": "Efteling — De geschiedenis van de Efteling",
@@ -21,16 +34,175 @@
       "name": "Efteling — Pagoda access conditions",
       "url": "https://www.efteling.com/nl/park/attracties/pagode",
       "description": "Children under 100 cm must ride with a companion aged 16 or older. Checked 17 November 2026."
+    },
+    {
+      "name": "Eftepedia: Pagode",
+      "url": "https://www.eftepedia.nl/lemma/Pagode",
+      "description": "Documents Intamin's 17 m Flying Island platform, initial 100-passenger capacity, reduction to 60 upon reopening on 21 July 2010, and restoration to 100 upon reopening on 28 June 2022. Checked 30 November 2026."
+    },
+    {
+      "name": "Wikipedia (NL): Pagode (Efteling)",
+      "url": "https://nl.wikipedia.org/wiki/Pagode_(Efteling)",
+      "description": "Confirms Intamin AG Flying Island model and 2010 capacity reduction (listing reopening as 29 July 2010 versus Eftepedia's 21 July 2010). Checked 30 November 2026."
     }
   ],
   "history": [
     {
-      "date": "1987",
+      "date": "1987-05-28",
       "title": "Opened to the public",
+      "description": "Opened on Ascension Day 1987 as Europe's first Intamin Flying Island, carrying up to 100 passengers on a 45 m hydraulically lifted Thai temple platform designed by Ton van de Ven.",
       "changes": [
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "manufacturerIds": [
+              "intamin"
+            ],
+            "model": "Flying Island",
+            "count": 1,
+            "seatsPerVehicle": 100,
+            "restraintType": "none"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Dates the opening to Ascension Day, 28 May 1987, and records Europe's first Intamin Flying Island installation. Checked 30 November 2026."
+        },
+        {
+          "name": "Efteling: De geschiedenis van de Efteling",
+          "url": "https://www.efteling.com/nl/over-de-efteling/geschiedenis",
+          "description": "Official park history confirming Pagoda opened in 1987."
+        }
+      ]
+    },
+    {
+      "date": "2009-09",
+      "title": "Temporarily closed for technical overhaul",
+      "description": "Pagoda closed in September 2009 for an extended ten-month technical overhaul replacing its drive motors and rotating power-supply cabling.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Dates the extended technical closure from September 2009 through July 2010. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2010-07",
+      "title": "Platform capacity reduced to 60",
+      "description": "After extended technical maintenance from September 2009 to July 2010, new heavier drive motors and cable routing lowered maximum platform capacity from 100 to 60 passengers per flight.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        },
+        {
+          "path": "vehicles.seatsPerVehicle",
+          "oldValue": 100,
+          "newValue": 60
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Documents the July 2010 reopening (21 July per Eftepedia; 29 July per Wikipedia) with capacity reduced from 100 to 60. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2015-09-08",
+      "title": "Temporarily closed due to technical issues",
+      "description": "Closed on 8 September 2015 due to technical issues and remained grounded for the rest of the 2015 season until March 2016.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Dates the unplanned technical closure to 8 September 2015. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2016-03-11",
+      "title": "Reopened after technical repairs",
+      "description": "Pagoda resumed flights on 11 March 2016 after six months of technical repairs.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Dates the reopening after the 2015 to 2016 technical outage to 11 March 2016. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2022-02-28",
+      "title": "Temporarily closed for 2.5 million euro renovation",
+      "description": "Closed on 28 February 2022 for a four-month, 2.5 million euro overhaul lifting the temple off its arm to replace all bearings, revert the rotation drive to lighter slip rings, refurbish cylinders, and add underside moving-head lighting.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Dates the 2.5 million euro renovation closure to 28 February 2022. Checked 30 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2022-06-28",
+      "title": "Platform capacity restored to 100",
+      "description": "Following the spring 2022 overhaul that returned the rotating drive to lighter slip rings with carbon brushes and replaced the bearings, platform capacity returned from 60 to 100 riders per flight.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        },
+        {
+          "path": "vehicles.seatsPerVehicle",
+          "oldValue": 60,
+          "newValue": 100
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eftepedia: Pagode",
+          "url": "https://www.eftepedia.nl/lemma/Pagode",
+          "description": "Documents restoration of capacity from 60 to 100 guests on 28 June 2022 after reverting the drive system. Checked 30 November 2026."
         }
       ]
     },
