@@ -4484,13 +4484,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7757103; https://www.thepikelbc.com/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### The World of Sid and Marty Krofft — q16255793
-
-- Record: `src/content/parks/the-world-of-sid-and-marty-krofft-q16255793.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16255793; https://www.sidandmartykrofft.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Thrill-Ville USA — q7798170
 
 - Record: `src/content/parks/thrill-ville-usa-q7798170.json`; outcome: `notFound`.
