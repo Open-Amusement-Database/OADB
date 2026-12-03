@@ -4862,13 +4862,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q17064913; https://www.findlay.pa.us/ArchiveCenter/ViewFile/Item/421
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Wild Adventures — q3568104
-
-- Record: `src/content/parks/wild-adventures-q3568104.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3568104; http://www.wildadventures.com; https://www.wildadventures.com/; https://www.lowndescounty.com/244/Wild-Adventures
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Wild Waves Theme Park — q3568128
 
 - Record: `src/content/parks/wild-waves-theme-park-q3568128.json`; outcome: `blocked`.
