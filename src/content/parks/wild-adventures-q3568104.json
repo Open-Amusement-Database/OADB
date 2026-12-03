@@ -1,12 +1,199 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3568104",
   "slug": "wild-adventures",
   "wikidataId": "Q3568104",
   "name": "Wild Adventures",
   "status": "operating",
   "address": {
-    "locality": "Lowndes County",
+    "streetAddress": "3766 Old Clyattville Road",
+    "locality": "Valdosta",
+    "region": "Georgia",
+    "postalCode": "31601",
     "countryCode": "US"
-  }
+  },
+  "geo": {
+    "lat": 30.72,
+    "lng": -83.323
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Georgia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Lowndes County"
+    }
+  ],
+  "website": "https://www.wildadventures.com/",
+  "socials": {
+    "facebook": "https://www.facebook.com/WildAdventures",
+    "instagram": "https://www.instagram.com/wildadventures/",
+    "x": "https://twitter.com/wild_adventures"
+  },
+  "waterparks": [
+    {
+      "id": "wild-adventures-splash-island",
+      "draft": false,
+      "name": "Splash Island Waterpark",
+      "status": "operating",
+      "website": "https://www.wildadventures.com/Splash-Island-Waterpark",
+      "sources": [
+        {
+          "name": "Wild Adventures — Splash Island Waterpark",
+          "url": "https://www.wildadventures.com/Splash-Island-Waterpark",
+          "description": "The waterpark operates inside Wild Adventures and admission is included."
+        },
+        {
+          "name": "Wild Adventures — county proclamation and 2026 operating season",
+          "url": "https://www.wildadventures.com/media-room/wild-adventures-day-proclamation/"
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "hfe-valdosta",
+      "sources": [
+        {
+          "name": "Court of Appeals of Georgia — HFE Valdosta, LLC v. Johnson, October 30, 2026",
+          "url": "https://law.justia.com/cases/georgia/court-of-appeals/2026/a26a1309.html",
+          "description": "Identifies HFE Valdosta, LLC as the entity doing business as Wild Adventures Theme Park and operating the park."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "herschend-family-entertainment",
+      "effectiveFrom": "2007",
+      "notes": "Herschend group ownership.",
+      "sources": [
+        {
+          "name": "NewsPlusNotes — interview with Wild Adventures general manager Bob Montgomery",
+          "url": "https://newsplusnotes.blogspot.com/2009/04/npn-exclusive-interview-with-wild.html"
+        },
+        {
+          "name": "City of Valdosta — January 22, 2009 council minutes",
+          "url": "https://www.valdostacity.com/sites/default/files/uploads/government/agendas-minutes/minutes-1-22-2009.pdf",
+          "description": "Reports Herschend ownership and more than 1.5 million visits in 2008. The figure is a lower bound."
+        },
+        {
+          "name": "Wild Adventures — county proclamation and 2026 operating season",
+          "url": "https://www.wildadventures.com/media-room/wild-adventures-day-proclamation/"
+        }
+      ]
+    }
+  ],
+  "areaHectares": 68.8,
+  "sources": [
+    {
+      "name": "Wild Adventures — county proclamation and 2026 operating season",
+      "url": "https://www.wildadventures.com/media-room/wild-adventures-day-proclamation/"
+    },
+    {
+      "name": "Wild Adventures — Christmas Wild & Bright visitor guide",
+      "url": "https://www.wildadventures.com/blog/whats-new/christmas-wild-bright-guide/"
+    },
+    {
+      "name": "Amusement Today — 30th anniversary, June 2026",
+      "url": "https://amusementtoday.com/issues/2026/202606/assets/downloads/AT-June-2026i.pdf#page=16"
+    },
+    {
+      "name": "Wild Adventures — official address and social account links",
+      "url": "https://www.wildadventures.com/explore-the-park/rides/"
+    },
+    {
+      "name": "OpenStreetMap contributors — Wild Adventures, way 522154499 v8",
+      "url": "https://www.openstreetmap.org/way/522154499/history/8",
+      "description": "Named park polygon with the matching Wikidata ID, visitor address and representative point inside the footprint. ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Lowndes County",
+      "url": "https://www.openstreetmap.org/relation/1073781",
+      "description": "US, Georgia and Lowndes County use levels 2, 4 and 6. Valdosta is the visitor mailing city. ODbL."
+    },
+    {
+      "name": "City of Valdosta — January 22, 2009 council minutes",
+      "url": "https://www.valdostacity.com/sites/default/files/uploads/government/agendas-minutes/minutes-1-22-2009.pdf",
+      "description": "Reports Herschend ownership and more than 1.5 million visits in 2008. The figure is a lower bound."
+    },
+    {
+      "name": "NewsPlusNotes — interview with Wild Adventures general manager Bob Montgomery",
+      "url": "https://newsplusnotes.blogspot.com/2009/04/npn-exclusive-interview-with-wild.html"
+    },
+    {
+      "name": "Court of Appeals of Georgia — HFE Valdosta, LLC v. Johnson, October 30, 2026",
+      "url": "https://law.justia.com/cases/georgia/court-of-appeals/2026/a26a1309.html",
+      "description": "Identifies HFE Valdosta, LLC as the entity doing business as Wild Adventures Theme Park and operating the park."
+    }
+  ],
+  "history": [
+    {
+      "date": "1996-05",
+      "title": "Opens as Liberty Farms Petting Zoo",
+      "sources": [
+        {
+          "name": "Amusement Today — 30th anniversary, June 2026",
+          "url": "https://amusementtoday.com/issues/2026/202606/assets/downloads/AT-June-2026i.pdf#page=16"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Liberty Farms Petting Zoo"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Wild Adventures name appears in the park brochure",
+      "sources": [
+        {
+          "name": "Wild Adventures — 1998 brochure and map, archived by NewsPlusNotes",
+          "url": "https://newsplusnotes.blogspot.com/2013/09/from-vault-wild-adventures-1998.html"
+        },
+        {
+          "name": "CoasterGallery — Wild Adventures installation photographs and histories",
+          "url": "https://coastergallery.com/2005T/WildAdventures.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Liberty Farms Petting Zoo",
+          "newValue": "Wild Adventures"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Herschend acquires Wild Adventures",
+      "sources": [
+        {
+          "name": "NewsPlusNotes — interview with Wild Adventures general manager Bob Montgomery",
+          "url": "https://newsplusnotes.blogspot.com/2009/04/npn-exclusive-interview-with-wild.html"
+        },
+        {
+          "name": "City of Valdosta — January 22, 2009 council minutes",
+          "url": "https://www.valdostacity.com/sites/default/files/uploads/government/agendas-minutes/minutes-1-22-2009.pdf",
+          "description": "Reports Herschend ownership and more than 1.5 million visits in 2008. The figure is a lower bound."
+        }
+      ]
+    }
+  ],
+  "primaryImageId": "d8054195-4d23-4671-b9f6-b9d301016b90",
+  "imageIds": [
+    "d8054195-4d23-4671-b9f6-b9d301016b90"
+  ]
 }
