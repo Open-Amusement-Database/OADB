@@ -1,0 +1,73 @@
+{
+  "id": "sfog-goliath",
+  "slug": "goliath",
+  "name": "Goliath",
+  "draft": false,
+  "parkId": "q2403850",
+  "status": "sbno",
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-hyper-coaster"
+  },
+  "sources": [
+    {
+      "name": "Six Flags Over Georgia — Goliath",
+      "url": "https://www.sixflags.com/overgeorgia/attractions/goliath"
+    },
+    {
+      "name": "Six Flags Over Georgia — August 2026 Guest Safety and Accessibility Guide",
+      "url": "https://media.qrtiger.com/files/2026/08/accessibility-guide-sfog_8.5.26.pdf"
+    },
+    {
+      "name": "Six Flags — October 2026 park update",
+      "url": "https://www.sixflags.com/overgeorgia/park-update"
+    },
+    {
+      "name": "Six Flags Over Georgia — scheduled ride closures",
+      "url": "https://www.sixflags.com/overgeorgia/scheduled-ride-closures"
+    }
+  ],
+  "description": "Hypercoaster temporarily closed pending safety reviews after the October 2026 incident.",
+  "history": [
+    {
+      "date": "2006",
+      "title": "Opened to the public",
+      "sources": [
+        {
+          "name": "Six Flags Over Georgia — Goliath",
+          "url": "https://www.sixflags.com/overgeorgia/attractions/goliath"
+        },
+        {
+          "name": "Six Flags — October 2026 park update",
+          "url": "https://www.sixflags.com/overgeorgia/park-update"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-10",
+      "title": "Closed pending safety review",
+      "sources": [
+        {
+          "name": "Six Flags — October 2026 park update",
+          "url": "https://www.sixflags.com/overgeorgia/park-update"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
