@@ -1,7 +1,7 @@
 {
   "id": "legoland-discovery-centre-scheveningen",
   "slug": "legoland-discovery-centre-scheveningen",
-  "draft": true,
+  "draft": false,
   "name": "LEGOLAND Discovery Centre Scheveningen",
   "status": "operating",
   "address": {
@@ -13,8 +13,19 @@
   "website": "https://www.legolanddiscoverycentre.com/scheveningen/",
   "ownership": [
     {
+      "organizationId": "lego-discovery-center-holding-as",
+      "notes": "Registered shareholder of the Dutch operating company.",
+      "sources": [
+        {
+          "name": "Company.info — Dutch Chamber of Commerce profile",
+          "url": "https://companyinfo.nl/organisatieprofiel/exploitatie-van-pret-en-themaparken/legoland-discovery-centre-scheveningen-b-v-s-gravenhage-72367067-000040480704",
+          "description": "The operating company is registered for amusement park operation. The ownership section names LEGO Discovery Center Holding A/S."
+        }
+      ]
+    },
+    {
       "organizationId": "lego-as",
-      "effectiveFrom": "2026-02",
+      "effectiveFrom": "2026-02-27",
       "sources": [
         {
           "name": "The LEGO Group — completion of Discovery Centres acquisition",
@@ -25,6 +36,24 @@
           "name": "LEGOLAND Discovery Centre Scheveningen — visitor information",
           "url": "https://www.legolanddiscoverycentre.com/scheveningen/plan-je-bezoek/",
           "description": "The centre identifies its transfer from Merlin to the LEGO Group in February 2026."
+        }
+      ],
+      "notes": "LEGO Group parent at the time of the acquisition."
+    },
+    {
+      "organizationId": "kirkbi-as",
+      "effectiveFrom": "2026-02-27",
+      "notes": "Ultimate corporate parent through the LEGO Group.",
+      "sources": [
+        {
+          "name": "LEGO A/S — 2025 annual report, notes 5.4–5.7",
+          "url": "https://www.lego.com/cdn/cs/sustainability/assets/bltc43f38d930d0440a/2025_Annual_Report_-_The_LEGO_Group.pdf",
+          "description": "Lists LEGO Discovery Center Holding A/S in the LEGO A/S group, identifies KIRKBI A/S as its ultimate parent company and records completion of the Discovery Centres acquisition on 27 February 2026."
+        },
+        {
+          "name": "The LEGO Group — completion of Discovery Centres acquisition",
+          "url": "https://www.lego.com/en-ie/aboutus/news/2026/february/the-lego-group-completes-acquisition-of-lego-discovery-centres-and-legoland-discovery-centres-from-merlin-entertainments",
+          "description": "LEGO announced completion of the purchase on 27 February 2026, including its Netherlands centre."
         }
       ]
     }
@@ -68,13 +97,48 @@
       "name": "The LEGO Group — completion of Discovery Centres acquisition",
       "url": "https://www.lego.com/en-ie/aboutus/news/2026/february/the-lego-group-completes-acquisition-of-lego-discovery-centres-and-legoland-discovery-centres-from-merlin-entertainments",
       "description": "LEGO announced completion of the purchase on 27 February 2026, including its Netherlands centre."
+    },
+    {
+      "name": "OpenStreetMap contributors — LEGOLAND Discovery Centre",
+      "url": "https://www.openstreetmap.org/node/5548879863",
+      "description": "The named indoor theme park at Strandweg 13K supplies the coordinates. English administrative boundaries are from OpenStreetMap contributors, ODbL 1.0."
+    },
+    {
+      "name": "IANA time zone database — Netherlands",
+      "url": "https://github.com/eggert/tz/blob/main/zone.tab",
+      "description": "The Netherlands entry specifies Europe/Amsterdam."
+    },
+    {
+      "name": "LEGOLAND Discovery Centre Scheveningen — booking terms",
+      "url": "https://www.legolanddiscoverycentre.com/scheveningen/veiligheid-privacy/boekingsvoorwaarden/",
+      "description": "Appendix 1 identifies the Dutch visitor-contract company, registration 72367067, at the park address."
+    },
+    {
+      "name": "Company.info — Dutch Chamber of Commerce profile",
+      "url": "https://companyinfo.nl/organisatieprofiel/exploitatie-van-pret-en-themaparken/legoland-discovery-centre-scheveningen-b-v-s-gravenhage-72367067-000040480704",
+      "description": "The operating company is registered for amusement park operation. The ownership section names LEGO Discovery Center Holding A/S."
+    },
+    {
+      "name": "LEGO A/S — 2025 annual report, notes 5.4–5.7",
+      "url": "https://www.lego.com/cdn/cs/sustainability/assets/bltc43f38d930d0440a/2025_Annual_Report_-_The_LEGO_Group.pdf",
+      "description": "Lists LEGO Discovery Center Holding A/S in the LEGO A/S group, identifies KIRKBI A/S as its ultimate parent company and records completion of the Discovery Centres acquisition on 27 February 2026."
+    },
+    {
+      "name": "LEGOLAND Discovery Centre Scheveningen — attractions",
+      "url": "https://www.legolanddiscoverycentre.com/scheveningen/en/what-s-inside/attractions/",
+      "description": "Current visitor directory lists Imagination Express, MINILAND and the 4D cinema, and links the centre’s Facebook and Instagram accounts."
+    },
+    {
+      "name": "Municipality of The Hague — Scheveningen boulevard planning decision",
+      "url": "https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2017-61074/1/bijlage/exb-2017-61074.PDF#page=19",
+      "description": "The application allocated 2,891 m² of basement and 398 m² of ground-floor entrance and shop to the centre. These are proposed gross floor areas. The other hospitality spaces in the project had separate allocations."
     }
   ],
   "history": [
     {
       "date": "2021-06-24",
       "title": "Opened to the public",
-      "description": "The indoor centre opened on the Scheveningen boulevard.",
+      "description": "The centre opened on the Scheveningen boulevard as part of Merlin Entertainments.",
       "sources": [
         {
           "name": "Looopings — Scheveningen opening report",
@@ -82,6 +146,87 @@
           "description": "Public opening reported on 24 June 2021, including the interactive Fantasie Express dark ride."
         }
       ]
+    },
+    {
+      "date": "2026-02-27",
+      "title": "LEGO Group acquisition completed",
+      "description": "The centre transferred from Merlin Entertainments to the LEGO Group as part of the purchase of 29 Discovery Centres.",
+      "sources": [
+        {
+          "name": "The LEGO Group — completion of Discovery Centres acquisition",
+          "url": "https://www.lego.com/en-ie/aboutus/news/2026/february/the-lego-group-completes-acquisition-of-lego-discovery-centres-and-legoland-discovery-centres-from-merlin-entertainments",
+          "description": "LEGO announced completion of the purchase on 27 February 2026, including its Netherlands centre."
+        },
+        {
+          "name": "LEGOLAND Discovery Centre Scheveningen — visitor information",
+          "url": "https://www.legolanddiscoverycentre.com/scheveningen/plan-je-bezoek/",
+          "description": "The centre identifies its transfer from Merlin to the LEGO Group in February 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "ownership",
+          "oldValue": [
+            {
+              "organizationId": "merlin-entertainments"
+            }
+          ],
+          "newValue": [
+            {
+              "organizationId": "lego-as"
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "geo": {
+    "lat": 52.1129584,
+    "lng": 4.2801157
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Netherlands"
+    },
+    {
+      "adminLevel": 4,
+      "name": "South Holland"
+    },
+    {
+      "adminLevel": 8,
+      "name": "The Hague"
+    },
+    {
+      "adminLevel": 10,
+      "name": "The Hague"
+    }
+  ],
+  "timezone": "Europe/Amsterdam",
+  "socials": {
+    "facebook": "https://www.facebook.com/legolanddiscoverycentreNL/",
+    "instagram": "https://www.instagram.com/legolanddiscoverycentre_nl/"
+  },
+  "operation": [
+    {
+      "organizationId": "legoland-discovery-centre-scheveningen-bv",
+      "notes": "Dutch company named in the visitor booking terms.",
+      "sources": [
+        {
+          "name": "LEGOLAND Discovery Centre Scheveningen — booking terms",
+          "url": "https://www.legolanddiscoverycentre.com/scheveningen/veiligheid-privacy/boekingsvoorwaarden/",
+          "description": "Appendix 1 identifies the Dutch visitor-contract company, registration 72367067, at the park address."
+        },
+        {
+          "name": "Company.info — Dutch Chamber of Commerce profile",
+          "url": "https://companyinfo.nl/organisatieprofiel/exploitatie-van-pret-en-themaparken/legoland-discovery-centre-scheveningen-b-v-s-gravenhage-72367067-000040480704",
+          "description": "The operating company is registered for amusement park operation. The ownership section names LEGO Discovery Center Holding A/S."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "59c8fe73-0ac5-4249-990b-11717254dc5f"
+  ],
+  "primaryImageId": "59c8fe73-0ac5-4249-990b-11717254dc5f"
 }
