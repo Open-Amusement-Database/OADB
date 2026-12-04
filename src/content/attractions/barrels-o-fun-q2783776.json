@@ -1,10 +1,180 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q2783776",
   "slug": "barrels-o-fun",
   "wikidataId": "Q2783776",
   "parkId": "q1064760",
   "name": "Barrels O' Fun",
   "status": "operating",
-  "description": "Roller coaster at Six Flags Great Adventure"
+  "description": "Spinning coaster which ran as Ragin’ Cajun in Gurnee and Maryland before moving to Shoreline Pier in New Jersey.",
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Coasterpedia — Gurnee photographs and three installations",
+      "url": "https://coasterpedia.net/wiki/Ragin%27_Cajun_%28Six_Flags_Great_America%29",
+      "description": "Dated Gurnee photographs and Gurnee, Bowie and Jackson installation history. Cross-checked against park maps, the Maryland operator fact sheet and the New Jersey ride listing."
+    },
+    {
+      "name": "Six Flags Great America — earlier visitor map",
+      "url": "https://www.sixflags.com/sites/default/files/Media%20Root/CHIfullmap.pdf",
+      "description": "Period map with attraction names and locations. Ragin’ Cajun still appears in Mardi Gras."
+    },
+    {
+      "name": "Six Flags America — Ragin’ Cajun fact sheet",
+      "url": "https://www.sixflags.com/sites/default/files/SFARaginCajunFactSheet.pdf"
+    },
+    {
+      "name": "Six Flags — Barrels O’ Fun",
+      "url": "https://www.sixflags.com/greatadventure/attractions/barrels-o-fun"
+    },
+    {
+      "name": "Theme Park Tribune — relocation from Maryland",
+      "url": "https://www.themeparktribune.com/six-flags-great-adventure-adding-shoreline-pier-area-with-four-new-rides/"
+    },
+    {
+      "name": "American Coaster Enthusiasts — The Evolution of Zamperla, page 26",
+      "url": "https://www.zamperla.com/assets/2022-rc-zamperla-2022.pdf#page=5",
+      "description": "Identifies the Gurnee and DelGrosso’s coasters as two rides sold by Zamperla and Reverchon in partnership. The photograph is specifically identified as Ragin’ Cajun in Illinois."
+    },
+    {
+      "name": "RCDB — Gurnee Ragin’ Cajun component attribution",
+      "url": "https://rcdb.com/2654.htm",
+      "description": "Describes a Reverchon-branded coaster, with French-made cars and a structure manufactured by Zamperla. This explains the competing single-maker labels."
+    }
+  ],
+  "history": [
+    {
+      "date": "2004-05-28",
+      "title": "Opened in Gurnee as Ragin’ Cajun",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q611275"
+        },
+        {
+          "path": "name",
+          "newValue": "Ragin’ Cajun"
+        },
+        {
+          "path": "slug",
+          "newValue": "ragin-cajun"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Gurnee photographs and three installations",
+          "url": "https://coasterpedia.net/wiki/Ragin%27_Cajun_%28Six_Flags_Great_America%29"
+        }
+      ]
+    },
+    {
+      "date": "2013-10-27",
+      "title": "Last operated in Illinois",
+      "sources": [
+        {
+          "name": "Coasterpedia — Gurnee photographs and three installations",
+          "url": "https://coasterpedia.net/wiki/Ragin%27_Cajun_%28Six_Flags_Great_America%29",
+          "description": "Dated Gurnee photographs and Gurnee, Bowie and Jackson installation history. Cross-checked against park maps, the Maryland operator fact sheet and the New Jersey ride listing."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "2014-06-21",
+      "title": "Opened in Maryland as Ragin’ Cajun",
+      "sources": [
+        {
+          "name": "Coasterpedia — Gurnee photographs and three installations",
+          "url": "https://coasterpedia.net/wiki/Ragin%27_Cajun_%28Six_Flags_Great_America%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q611275",
+          "newValue": "q1749186"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2025-11-02",
+      "title": "Last operated in Maryland",
+      "sources": [
+        {
+          "name": "Coasterpedia — Gurnee photographs and three installations",
+          "url": "https://coasterpedia.net/wiki/Ragin%27_Cajun_%28Six_Flags_Great_America%29",
+          "description": "Dated Gurnee photographs and Gurnee, Bowie and Jackson installation history. Cross-checked against park maps, the Maryland operator fact sheet and the New Jersey ride listing."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "title": "Opened in New Jersey as Barrels O’ Fun",
+      "sources": [
+        {
+          "name": "Coasterpedia — Gurnee photographs and three installations",
+          "url": "https://coasterpedia.net/wiki/Ragin%27_Cajun_%28Six_Flags_Great_America%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1749186",
+          "newValue": "q1064760"
+        },
+        {
+          "path": "name",
+          "oldValue": "Ragin’ Cajun",
+          "newValue": "Barrels O' Fun"
+        },
+        {
+          "path": "slug",
+          "oldValue": "ragin-cajun",
+          "newValue": "barrels-o-fun"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "reverchon-industries",
+    "zamperla"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "reverchon-industries",
+      "role": "supplier",
+      "notes": "Built the spinning cars."
+    },
+    {
+      "orgId": "zamperla",
+      "role": "builder",
+      "notes": "Manufactured the track structure."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "reverchon-spinning-coaster"
+  }
 }
