@@ -1,0 +1,69 @@
+{
+  "id": "silverwood-stunt-pilot",
+  "slug": "stunt-pilot",
+  "name": "Stunt Pilot",
+  "draft": false,
+  "parkId": "q3484028",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Single-rail steel coaster themed to the park’s former aerobatic shows.",
+  "sources": [
+    {
+      "name": "Silverwood — Rides & Slides",
+      "url": "https://www.silverwoodthemepark.com/rides/all-rides.php",
+      "description": "The operator identifies the attraction, describes the guest experience and lists it in the current inventory."
+    },
+    {
+      "name": "Silverwood — 2026 visitor map",
+      "url": "https://www.silverwoodthemepark.com/park/2026%20Park%20Map.pdf",
+      "description": "The 2026 attraction key and height guide identify the park installation."
+    },
+    {
+      "name": "Silverwood — Stunt Pilot",
+      "url": "https://www.silverwoodthemepark.com/rides/stunt-pilot.php",
+      "description": "Identifies the RMC Raptor, train configuration and three inversions."
+    },
+    {
+      "name": "Roller Coaster Alley — opening weekend",
+      "url": "https://www.rollercoasteralley.com/stunt-pilot-opening-weekend-and-ride-review/",
+      "description": "Eyewitness account of the May 29, 2021 opening."
+    }
+  ],
+  "manufacturerIds": [
+    "rocky-mountain-construction"
+  ],
+  "rideModel": {
+    "rideModelId": "rmc-raptor-coaster"
+  },
+  "history": [
+    {
+      "date": "2021-05-29",
+      "title": "Opened to guests",
+      "sources": [
+        {
+          "name": "Roller Coaster Alley — opening weekend",
+          "url": "https://www.rollercoasteralley.com/stunt-pilot-opening-weekend-and-ride-review/",
+          "description": "Eyewitness account of the May 29, 2021 opening."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 3,
+      "heightM": 32.31,
+      "maxSpeedKmh": 83.69
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 10
+  }
+}
