@@ -4817,13 +4817,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3567768; https://iires.propertycapsule.com/property/output/document/view/id%3A15832?time=1%2C793%2C727%2C162%2C445
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### White City — q7994550
-
-- Record: `src/content/parks/white-city-q7994550.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7994550; https://illinoisrdn.com/illinois-permit-finder/municipality/white-city--1781191
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### White City — q7994551
 
 - Record: `src/content/parks/white-city-q7994551.json`; outcome: `notInvestigated`.
