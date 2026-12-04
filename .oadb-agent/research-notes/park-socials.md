@@ -1173,13 +1173,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1417123; https://www.franken-tour.de/parks/kansas-city-events-plech/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Fun Spot Amusement Park & Zoo — q5508689
-
-- Record: `src/content/parks/fun-spot-amusement-park-zoo-q5508689.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5508689; https://funspotpark.com.clearwebstats.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Funfields — q5509137
 
 - Record: `src/content/parks/funfields-q5509137.json`; outcome: `blocked`.
