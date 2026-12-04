@@ -37,6 +37,10 @@
       "name": "Indiana Beach — announced movement within the park for 2027",
       "url": "https://www.indianabeach.com/",
       "description": "Blacksnake 163 will occupy the Sea Warrior site. The park intends to move Sea Warrior within Indiana Beach."
+    },
+    {
+      "name": "Kiddieland — operator history, updated March 2009",
+      "url": "https://web.archive.org/web/20100924021614/http://kiddieland.com/history.asp"
     }
   ],
   "history": [
@@ -44,6 +48,10 @@
       "date": "1967",
       "title": "Polyp opened at Kiddieland",
       "sources": [
+        {
+          "name": "Kiddieland — operator history, updated March 2009",
+          "url": "https://web.archive.org/web/20100924021614/http://kiddieland.com/history.asp"
+        },
         {
           "name": "Sea Warrior — dated installation photographs and operating chronology",
           "url": "https://coasterpedia.net/wiki/Sea_Warrior",
@@ -62,6 +70,66 @@
         {
           "path": "slug",
           "newValue": "polyp"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Final-season rider height rule",
+      "changes": [
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "minUnaccompanied": 107
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Kiddieland — 2009 ride descriptions and height guide",
+          "url": "https://web.archive.org/web/20100209171501/http://www.kiddieland.com/kiddierides.asp"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Equipment at the Melrose Park installation",
+      "sources": [
+        {
+          "name": "Kiddieland — final-season ride guide",
+          "url": "https://web.archive.org/web/20100209171501/http://www.kiddieland.com/kiddierides.asp"
+        },
+        {
+          "name": "Amusement Today — two Kiddieland rides saved, March 2010",
+          "url": "https://amusementtoday.com/backissues/at_march_2010_web.pdf#page=12"
+        }
+      ],
+      "changes": [
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "kaspar-klaus"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "klaus-polyp"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Kiddieland closed",
+      "sources": [
+        {
+          "name": "Kiddieland — account of the October 4 closing ceremonies",
+          "url": "https://web.archive.org/web/20100221015352/http://www.kiddieland.com/specevent.asp"
+        },
+        {
+          "name": "Amusement Today — November 2009 auction results",
+          "url": "https://amusementtoday.com/backissues/at_january_2010_web.pdf#page=1"
         }
       ]
     },
@@ -138,5 +206,7 @@
   "manufacturerIds": [
     "kaspar-klaus"
   ],
-  "rideModel": "unknown"
+  "rideModel": {
+    "rideModelId": "klaus-polyp"
+  }
 }
