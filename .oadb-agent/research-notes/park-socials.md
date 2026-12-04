@@ -1131,13 +1131,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q18124894; https://www.ichongqing.info/2023/12/15/foreigners-street-scenic-spot-returns-to-chongqings-city-center/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Forest Park Amusement Park — q122281826
-
-- Record: `src/content/parks/forest-park-amusement-park-q122281826.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q122281826; https://www.forestparkhistory.org/forest-park-amusement-park.html
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Forest Park — q138028345
 
 - Record: `src/content/parks/forest-park-q138028345.json`; outcome: `notInvestigated`.
