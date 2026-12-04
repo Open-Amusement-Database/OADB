@@ -802,13 +802,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2777866; https://www.disneyworld.eu/; https://d23.com/a-to-z/disneyquest/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Dispensa's Castle of Toys — q5282557
-
-- Record: `src/content/parks/dispensas-castle-of-toys-q5282557.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5282557; https://dispensaskiddiekingdom.com/castle-of-toys
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Dobwalls Adventure Park — q5286984
 
 - Record: `src/content/parks/dobwalls-adventure-park-q5286984.json`; outcome: `notInvestigated`.
