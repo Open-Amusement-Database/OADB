@@ -1800,13 +1800,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q369789; https://www.kentuckykingdom.com/; http://www.kentuckykingdom.com/; https://www.kentuckykingdom.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Kiddieland Amusement Park — q6404698
-
-- Record: `src/content/parks/kiddieland-amusement-park-q6404698.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6404698; https://www.bbb.org/us/il/elmhurst/profile/amusement-parks/kiddieland-amusement-park-0654-12016595
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Kids play park Kazka — q56357681
 
 - Record: `src/content/parks/kids-play-park-kazka-q56357681.json`; outcome: `blocked`.

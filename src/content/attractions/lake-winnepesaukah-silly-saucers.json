@@ -30,13 +30,21 @@
     {
       "name": "AM 1180 — opening weekend interview with Talley Green, April 2010",
       "url": "https://chattooga1180.com/lake-winnie-opens-for-85th-season/"
+    },
+    {
+      "name": "Kiddieland — 2009 ride descriptions and height guide",
+      "url": "https://web.archive.org/web/20100209171501/http://www.kiddieland.com/kiddierides.asp"
     }
   ],
   "history": [
     {
-      "date": "2009",
-      "title": "Mushroom at Kiddieland before the park closed",
+      "date": "1979",
+      "title": "Mushroom opened at Kiddieland",
       "sources": [
+        {
+          "name": "Kiddieland — 2009 ride descriptions and height guide",
+          "url": "https://web.archive.org/web/20100209171501/http://www.kiddieland.com/kiddierides.asp"
+        },
         {
           "name": "Amusement Today — two Kiddieland rides saved, March 2010",
           "url": "https://amusementtoday.com/backissues/at_march_2010_web.pdf#page=12"
@@ -54,6 +62,48 @@
         {
           "path": "slug",
           "newValue": "mushroom"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Equipment at the Melrose Park installation",
+      "sources": [
+        {
+          "name": "Kiddieland — final-season ride guide",
+          "url": "https://web.archive.org/web/20100209171501/http://www.kiddieland.com/kiddierides.asp"
+        },
+        {
+          "name": "Amusement Today — two Kiddieland rides saved, March 2010",
+          "url": "https://amusementtoday.com/backissues/at_march_2010_web.pdf#page=12"
+        }
+      ],
+      "changes": [
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "chance-rides"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "chance-mushroom"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Kiddieland closed",
+      "sources": [
+        {
+          "name": "Kiddieland — account of the October 4 closing ceremonies",
+          "url": "https://web.archive.org/web/20100221015352/http://www.kiddieland.com/specevent.asp"
+        },
+        {
+          "name": "Amusement Today — November 2009 auction results",
+          "url": "https://amusementtoday.com/backissues/at_january_2010_web.pdf#page=1"
         }
       ]
     },
@@ -92,5 +142,7 @@
   "manufacturerIds": [
     "chance-rides"
   ],
-  "rideModel": "unknown"
+  "rideModel": {
+    "rideModelId": "chance-mushroom"
+  }
 }
