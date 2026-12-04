@@ -1,0 +1,146 @@
+{
+  "id": "silverwood-aftershock",
+  "slug": "aftershock",
+  "name": "Aftershock",
+  "draft": false,
+  "parkId": "q3484028",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Vekoma inverted shuttle coaster that ran as Déjà Vu at Six Flags Great America before its move to Idaho.",
+  "sources": [
+    {
+      "name": "Silverwood — Rides & Slides",
+      "url": "https://www.silverwoodthemepark.com/rides/all-rides.php",
+      "description": "The operator identifies the attraction, describes the guest experience and lists it in the current inventory."
+    },
+    {
+      "name": "Silverwood — Aftershock",
+      "url": "https://www.silverwoodthemepark.com/rides/aftershock.php",
+      "description": "Silverwood identifies the Vekoma coaster and its 191-foot height, 65.6 mph maximum speed and three inversions."
+    },
+    {
+      "name": "The Spokesman-Review — Aftershock opening day",
+      "url": "https://www.spokesman.com/stories/2008/jul/22/thrills-rise-to-new-heights/",
+      "description": "July 22 report and photographs identify Monday, July 21 as opening day and the former Chicago-area Déjà Vu as the machine purchased."
+    },
+    {
+      "name": "CoasterGallery — Silverwood photographs and history",
+      "url": "https://www.coastergallery.com/2005T/silverwood.html",
+      "description": "The introduction and installation-specific photograph captions describe former rides, names and equipment."
+    },
+    {
+      "name": "Roller Coaster Alley — 2026 ride guide",
+      "url": "https://www.rollercoasteralley.com/silverwood-rides-and-attractions-guide/",
+      "description": "The authors describe their visits, identifying the equipment and the current guest experience."
+    }
+  ],
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "rideModel": {
+    "rideModelId": "vekoma-giant-inverted-boomerang"
+  },
+  "trajectory": {
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 58.22,
+      "maxSpeedKmh": 105.57,
+      "inversionsCount": 3
+    }
+  },
+  "history": [
+    {
+      "date": "2001-10",
+      "title": "Déjà Vu opened at Six Flags Great America",
+      "sources": [
+        {
+          "name": "CoasterGallery — Silverwood photographs and history",
+          "url": "https://www.coastergallery.com/2005T/silverwood.html",
+          "description": "The introduction and installation-specific photograph captions describe former rides, names and equipment."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q611275"
+        },
+        {
+          "path": "name",
+          "newValue": "Déjà Vu"
+        },
+        {
+          "path": "slug",
+          "newValue": "deja-vu"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2007-10",
+      "title": "Final month in Gurnee",
+      "sources": [
+        {
+          "name": "CoasterGallery — Silverwood photographs and history",
+          "url": "https://www.coastergallery.com/2005T/silverwood.html",
+          "description": "The introduction and installation-specific photograph captions describe former rides, names and equipment."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Moved from Illinois to Silverwood",
+      "sources": [
+        {
+          "name": "The Spokesman-Review — Aftershock opening day",
+          "url": "https://www.spokesman.com/stories/2008/jul/22/thrills-rise-to-new-heights/",
+          "description": "July 22 report and photographs identify Monday, July 21 as opening day and the former Chicago-area Déjà Vu as the machine purchased."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3484028",
+          "oldValue": "q611275"
+        },
+        {
+          "path": "name",
+          "newValue": "Aftershock",
+          "oldValue": "Déjà Vu"
+        },
+        {
+          "path": "slug",
+          "newValue": "aftershock",
+          "oldValue": "deja-vu"
+        }
+      ]
+    },
+    {
+      "date": "2008-07-21",
+      "title": "Aftershock opened in Idaho",
+      "sources": [
+        {
+          "name": "The Spokesman-Review — Aftershock opening day",
+          "url": "https://www.spokesman.com/stories/2008/jul/22/thrills-rise-to-new-heights/",
+          "description": "July 22 report and photographs identify Monday, July 21 as opening day and the former Chicago-area Déjà Vu as the machine purchased."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "defunct"
+        }
+      ]
+    }
+  ]
+}

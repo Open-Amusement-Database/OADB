@@ -1,0 +1,75 @@
+{
+  "id": "silverwood-tremors",
+  "slug": "tremors",
+  "name": "Tremors",
+  "draft": false,
+  "parkId": "q3484028",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "This coaster dives through four tunnels. Its 2025 rebuild introduced steel track throughout the course and new trains.",
+  "sources": [
+    {
+      "name": "Silverwood — Rides & Slides",
+      "url": "https://www.silverwoodthemepark.com/rides/all-rides.php",
+      "description": "The operator identifies the attraction, describes the guest experience and lists it in the current inventory."
+    },
+    {
+      "name": "Silverwood — 2026 visitor map",
+      "url": "https://www.silverwoodthemepark.com/park/2026%20Park%20Map.pdf",
+      "description": "The 2026 attraction key and height guide identify the park installation."
+    },
+    {
+      "name": "Amusement Today — Tremors returns with steel track",
+      "url": "https://amusementtoday.com/issues/2025/202507/assets/downloads/AT-July-2025i.pdf#page=60",
+      "description": "Credits the original CCI coasters and documents Tremors’ completed 2025 RMC 208 RetraK conversion and two Millennium Flyer trains."
+    },
+    {
+      "name": "CoasterGallery — Silverwood photographs and history",
+      "url": "https://www.coastergallery.com/2005T/silverwood.html",
+      "description": "The introduction and installation-specific photograph captions describe former rides, names and equipment."
+    }
+  ],
+  "manufacturerIds": [
+    "custom-coasters-international"
+  ],
+  "history": [
+    {
+      "date": "1999-05",
+      "title": "Opened to guests",
+      "sources": [
+        {
+          "name": "CoasterGallery — Silverwood photographs and history",
+          "url": "https://www.coastergallery.com/2005T/silverwood.html",
+          "description": "The introduction and installation-specific photograph captions describe former rides, names and equipment."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Reopened with steel running track and new trains",
+      "sources": [
+        {
+          "name": "Amusement Today — Tremors returns with steel track",
+          "url": "https://amusementtoday.com/issues/2025/202507/assets/downloads/AT-July-2025i.pdf#page=60",
+          "description": "Credits the original CCI coasters and documents Tremors’ completed 2025 RMC 208 RetraK conversion and two Millennium Flyer trains."
+        }
+      ],
+      "changes": [
+        {
+          "path": "trajectory.trackMaterial",
+          "newValue": "steel"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "trackMaterial": "steel",
+    "supportMaterial": "wood"
+  }
+}
