@@ -2290,13 +2290,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q130746173; https://vlaanderenvroeger.be/vergane-glorie/meli-meise.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Merrymeeting Park — q56676259
-
-- Record: `src/content/parks/merrymeeting-park-q56676259.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q56676259; https://www.brunswickme.gov/facilities/facility/details/Merrymeeting-Dog-Park-30
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Meruhenmura — q65243130
 
 - Record: `src/content/parks/meruhenmura-q65243130.json`; outcome: `notFound`.
