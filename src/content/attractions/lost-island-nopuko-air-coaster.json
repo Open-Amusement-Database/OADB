@@ -1,0 +1,159 @@
+{
+  "id": "lost-island-nopuko-air-coaster",
+  "slug": "lost-island-nopuko-air-coaster",
+  "draft": false,
+  "parkId": "q105806364",
+  "enclosingParkRegionId": "lost-island-udara",
+  "name": "Nopuko Air Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Vekoma Suspended Looping Coaster (765m Extended Helix) in the Udara realm of Lost Island Theme Park. Previously operated as Cobra at Ratanga Junction in Cape Town, South Africa from 1998 until May 1, 2018 before being relocated, repainted, fitted with new Vekoma vest-restraint trains, and reopened at Lost Island on June 18, 2022.",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "rideModel": {
+    "rideModelId": "vekoma-slc-765m-extended-helix"
+  },
+  "heightRestrictionCm": {
+    "min": 132
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "vekoma"
+    ],
+    "count": 2,
+    "carsPerTrain": 10,
+    "seatsPerVehicle": 20,
+    "restraintType": "vest",
+    "notes": "Fitted with new Vekoma trains featuring vest restraints when relocated from Ratanga Junction to Lost Island Theme Park."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 765,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 33.3,
+      "maxSpeedKmh": 80,
+      "inversionsCount": 5
+    }
+  },
+  "sources": [
+    {
+      "name": "Lost Island Theme Park: Nopuko Air Coaster",
+      "url": "https://www.thelostisland.com/amusement-park/attractions/rollercoasters/looping-coaster/",
+      "description": "Official attraction page confirming Udara realm, 52-inch minimum height (132 cm), suspended looping coaster layout, and helix finale. Checked 2026-12-05."
+    },
+    {
+      "name": "Lost Island Theme Park: Udara (Air) Realm",
+      "url": "https://www.thelostisland.com/amusement-park/realms/air/",
+      "description": "Official realm page confirming five inversions on Nopuko Air Coaster. Checked 2026-12-05."
+    },
+    {
+      "name": "Coaster101: Small Park Showcase, Iowa's Lost Island Theme Park (2023-07-29)",
+      "url": "https://www.coaster101.com/2023/07/29/small-park-showcase-lost-island-theme-park/",
+      "description": "Firsthand 2023 park report confirming attraction lineup, manufacturers, and relocation histories. Checked 2026-12-05."
+    },
+    {
+      "name": "Coasterpedia: Nopuko Air Coaster",
+      "url": "https://coasterpedia.net/wiki/Nopuko_Air_Coaster",
+      "description": "Documents relocation from Ratanga Junction (Cobra, 1998 to May 1, 2018), 765m Extended Helix layout, two 10-car 20-passenger Vekoma trains with new vest restraints, and June 18, 2022 Lost Island opening. Checked 2026-12-05."
+    },
+    {
+      "name": "Wikipedia: Ratanga Junction",
+      "url": "https://en.wikipedia.org/wiki/Ratanga_Junction",
+      "description": "Confirms Ratanga Junction opened in December 1998, closed permanently on May 1, 2018, and that Cobra was bought by Lost Island Theme Park. Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998-12",
+      "title": "Opened as Cobra at Ratanga Junction",
+      "description": "Opened as Cobra at Ratanga Junction in Cape Town, South Africa with yellow track and black supports.",
+      "imageIds": [
+        "dbe6faac-3e65-4cd5-9344-4a1b1a669512"
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q30640902"
+        },
+        {
+          "path": "name",
+          "newValue": "Cobra"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Ratanga Junction",
+          "url": "https://en.wikipedia.org/wiki/Ratanga_Junction",
+          "description": "Documents Ratanga Junction opening in December 1998 with Cobra as its headline coaster. Checked 2026-12-05."
+        }
+      ]
+    },
+    {
+      "date": "2018-05-01",
+      "title": "Closed at Ratanga Junction",
+      "description": "Closed when Ratanga Junction ceased operations permanently on May 1, 2018.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Ratanga Junction",
+          "url": "https://en.wikipedia.org/wiki/Ratanga_Junction",
+          "description": "Confirms Ratanga Junction closed permanently on May 1, 2018. Checked 2026-12-05."
+        }
+      ]
+    },
+    {
+      "date": "2022-06-18",
+      "title": "Reopened as Nopuko Air Coaster at Lost Island Theme Park",
+      "description": "Relocated to Waterloo, Iowa, repainted, fitted with new Vekoma vest-restraint trains, and opened with Lost Island Theme Park in the Udara realm.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "parkId",
+          "oldValue": "q30640902",
+          "newValue": "q105806364"
+        },
+        {
+          "path": "name",
+          "oldValue": "Cobra",
+          "newValue": "Nopuko Air Coaster"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coaster101: Small Park Showcase, Iowa's Lost Island Theme Park (2023-07-29)",
+          "url": "https://www.coaster101.com/2023/07/29/small-park-showcase-lost-island-theme-park/",
+          "description": "Firsthand 2023 park report confirming attraction lineup, manufacturers, and relocation histories. Checked 2026-12-05."
+        },
+        {
+          "name": "Blooloop: Sally Dark Rides opens VOLKANU (2022-06-28)",
+          "url": "https://blooloop.com/theme-park/news/sally-dark-rides-volkanu/",
+          "description": "Confirms Lost Island Theme Park grand opening on June 18, 2022. Checked 2026-12-05."
+        }
+      ]
+    }
+  ]
+}
