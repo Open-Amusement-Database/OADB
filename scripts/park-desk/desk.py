@@ -1,0 +1,447 @@
+"""Single checkout, one worker, and explicit operator actions."""
+
+import json
+import re
+import subprocess
+import tempfile
+import threading
+from pathlib import Path
+
+from handoff import export
+from providers import HINT, antigravity_usage, codex_quota, connect
+from runs import (
+    CONTINUATION,
+    RUNS,
+    SKILL,
+    US,
+    Run,
+    checkout,
+    create,
+    exclusive,
+    git,
+    imported,
+    inventory,
+    now,
+    save,
+    tsv,
+)
+
+
+def quota_settings(state, data):
+    provider = data.get("provider")
+    if provider == "Antigravity":
+        limits = data.get("antigravityCutoffs", state.get("antigravityCutoffs", {}))
+        if not isinstance(limits, dict):
+            raise ValueError("Expected Antigravity cutoffs by quota window.")
+    elif provider == "Codex":
+        cutoff = data.get("cutoff")
+        limits = {} if cutoff is None else {"Weekly": cutoff}
+    else:
+        return {}
+    if any(type(v) not in (int, float) or not 0 <= v <= 100 for v in limits.values()):
+        raise ValueError("Quota cutoffs must be between 0 and 100.")
+    if provider == "Antigravity":
+        state["antigravityCutoffs"] = limits
+    else:
+        state["codexWeeklyCutoff"] = cutoff
+    return limits
+
+
+def worker_prompt(run, row, base):
+    marker, ledger = run.paths(row["id"])
+    notes = run.root / ".oadb-agent/research-notes"
+    terms = [row["id"], row["name"].casefold()]
+    relevant = []
+    if notes.is_dir():
+        for p in sorted(notes.glob("*.md")):
+            body = p.read_text(errors="replace").casefold()
+            if any(t in body or t in p.stem for t in terms):
+                relevant.append(str(p.relative_to(run.root)))
+    return f"""Research one OADB starting park. Read AGENTS.md and {SKILL} and its applicable references.
+Original operator instruction: {run.spec["prompt"]}
+Assigned starting row: {json.dumps(row, ensure_ascii=False)}
+Frozen queue and prior receipt index: {run.folder.relative_to(run.root)}/run.json and state.json in the same directory.
+Relevant prior notes: {json.dumps(relevant)}. Search the checkout's research notes and prior ledgers by aliases and retained IDs too.
+Inspect Git status and preserve unrelated edits. Inspect partial work for this assignment before continuing after interruption.
+At the start, send a single line beginning "Research tools:" naming the browsing, source-opening, repository and Commons tools actually available in this session. Identify any missing capability and use available equivalents. If missing capabilities prevent a complete audit, report the blocker and leave the result unfinished.
+First check the park's identity, operating status and how the operator presents the whole venue. Apply this queue priority before the original instruction's full audit:
+- If reliable evidence confirms the park permanently stopped operating, defer it to "historical". Seasonal closures, temporary shutdowns and renamed parks that continue operating do not qualify.
+- Otherwise, if the operator primarily presents the whole park as a water park, defer it to "waterparks", even if it has some dry rides. A water area inside a broader amusement park alone does not qualify. Continue normal research when evidence is inconclusive.
+- For a deferral, set the assigned park record to draft: true, including if previously published. Record the reason, source URL and remaining research in its ledger. Stop before the ride inventory or publication audit. Follow the shared checks and commit steps below, adding "backlog" with the selected value to the result and leaving "merges" empty.
+For a park continuing to a full audit:
+As soon as you establish the initial roster, create or update a "## Research checklist" section in {ledger}. Under "### Rides" list each named current or former attraction in scope. Group other concrete assignments under headings such as "### Park research" or "### Relocations". Include applicable final checks. Use one plain-text Markdown task per line: "- [ ] Item" for queued, "- [~] Item" for in progress, "- [x] Item" for reviewed with an outcome documented in the ledger, or "- [!] Item — reason" for blocked work. Update the ledger on disk as you start and finish each item or small batch, and add newly discovered work. On resume reconcile the existing checklist with the evidence and partial edits. Keep the checklist in the final ledger.
+Verify operating status, current and former attractions, transfers and other in-scope facts. Open eligible sources, apply verified edits, publish eligible records, and document evidence, draft holds and unresolved leads. Follow the skill's publication and merge rules. Research a transfer dependency without adding it to the starting queue. Audit only this park, including a confirmed duplicate of it.
+Write {ledger} as a human-readable ledger covering reviewed IDs, inventory, applied or unchanged findings, URLs, publication decisions, holds, leads, merge evidence, and check results. Reconcile the research backlog and include outstanding evidence in the ledger for handoff.
+For either outcome, after applicable checks pass (pnpm check after content changes), write {marker} as JSON:
+{{"parkId":"{row["id"]}","complete":true,"base":"{base}","merges":[]}}
+Each confirmed merge entry has "retired" and "retained" in collection/id form. Include a second starting park in the same merge only if its entire scope is resolved. Include every merge supported by this audit.
+Stage only the assignment's changes. Force-add the exact ledger and result paths in the ignored run folder, plus relevant changed research backlog files. Run git diff --cached --check. Commit locally once, with parent {base}. A no-content-change audit still commits the ledger and result. Leave the commit unpushed. End the turn after this park. The GUI owns the queue, receipts and state.json."""
+
+
+def propose(root, provider, model, prompt, event, permission):
+    catalog = inventory(root)
+    with tempfile.TemporaryDirectory(prefix="oadb-plan-") as tmp:
+        folder = Path(tmp).resolve()
+        save(folder / "parks.json", catalog)
+        with connect(provider, folder, event, permission) as agent:
+            agent.select("model", model)
+            response = agent.prompt(
+                "Plan an OADB park queue from the operator instruction below. Read parks.json in this "
+                "directory, the existing inventory including drafts. Use region, country and locality "
+                "to resolve scope. Verify unclear locations when needed. Include every matching existing "
+                "ID once in the requested order. Within a region use name order unless specified. "
+                "Return only a JSON array of stable ID strings. If scope cannot be resolved, explain why. "
+                "This is a queue preview. Do not research or edit the checkout.\n" + prompt
+            )
+    match = re.search(r"(\[[^\[\]]*\])\s*(?:```)?\s*$", response)
+    if not match:
+        raise ValueError("The planner could not produce a queue. " + response[:400])
+    ids = json.loads(match[1])
+    by_id = {r["id"]: r for r in catalog}
+    if (
+        not ids
+        or any(not isinstance(i, str) or i not in by_id for i in ids)
+        or len(set(ids)) != len(ids)
+    ):
+        raise ValueError(
+            "Planner returned empty, duplicate or unknown IDs. Refine the scope and preview again."
+        )
+    return [by_id[i] for i in ids]
+
+
+class Desk:
+    def __init__(self, root):
+        self.root = checkout(root)
+        self.run = self.preview = None
+        self.preview_quota = {}
+        self.busy = self.error = self.tool = self.pending = None
+        self.tools, self.commands, self.connection = [], [], {}
+        self.pause = threading.Event()
+        self.condition = threading.Condition(threading.RLock())
+        self.thread = None
+        self.exported = None
+        self.probed = None
+
+    def event(self, kind, value):
+        with self.condition:
+            if kind == "connection":
+                self.connection = value
+            elif kind == "commands":
+                self.commands = value
+            elif kind == "researchTools":
+                self.connection["researchTools"] = value
+            elif kind == "tool":
+                self.tool = value
+                if value not in self.tools:
+                    self.tools = (self.tools + [value])[-12:]
+
+    def permission(self, params):
+        with self.condition:
+            p = {
+                "title": params.get("toolCall", {}).get("title", "Tool permission"),
+                "options": params["options"],
+                "detail": params.get("toolCall", {}).get("rawInput"),
+            }
+            self.pending = p
+            self.condition.wait_for(lambda: "choice" in p, timeout=1800)
+            self.pending = None
+            choice = p.get("choice")
+            return {
+                "outcome": {"outcome": "selected", "optionId": choice}
+                if choice
+                else {"outcome": "cancelled"}
+            }
+
+    def snapshot(self):
+        with self.condition:
+            run = self.run
+            queue = run.rows if run else (self.preview or {}).get("rows", [])
+            done = run.done if run else (self.preview or {}).get("legacy", {})
+            backlogs = {key: receipt["backlog"] for key, receipt in done.items() if "backlog" in receipt}
+            remaining = [r for r in queue if r["id"] not in done]
+            state = dict(run.state if run else self.preview_quota)
+            claim = state.get("claim", {})
+            active = claim.get("id") if self.busy == "Researching" else None
+            return {
+                "root": str(self.root),
+                "runs": sorted(
+                    (p.parent.name for p in (self.root / RUNS).glob("*/run.json")), reverse=True
+                ),
+                "id": run.spec["id"] if run else None,
+                "preview": bool(self.preview),
+                "prompt": run.spec["prompt"] if run else (self.preview or {}).get("prompt", ""),
+                "startRevision": run.spec["startRevision"]
+                if run
+                else (self.preview or {}).get("startRevision"),
+                "rows": queue,
+                "completed": [key for key in done if key not in backlogs],
+                "backlogs": backlogs,
+                "total": len(queue),
+                "count": len(done),
+                "active": active,
+                "checklist": run.checklist(claim["id"]) if claim else {},
+                "next": next((r for r in remaining if r["id"] != active), None),
+                "state": state,
+                "busy": self.busy,
+                "error": self.error,
+                "pausing": self.pause.is_set(),
+                "permission": self.pending,
+                "connection": self.connection,
+                "tools": self.tools,
+                "exported": self.exported,
+                "commands": self.commands,
+                "provider": self.probed,
+            }
+
+    def action(self, action, data):
+        with self.condition:
+            if action == "permission":
+                p = self.pending
+                choice = data.get("choice")
+                if not p or choice and choice not in {o["optionId"] for o in p["options"]}:
+                    raise ValueError("This permission request has expired.")
+                p["choice"] = choice
+                self.condition.notify_all()
+                return
+            if action == "pause" and self.busy == "Researching":
+                self.pause.set()
+                return
+            if self.busy:
+                raise ValueError(f"{self.busy} is in progress.")
+            labels = {
+                "workspace": "Opening checkout",
+                "open": "Reconciling",
+                "preview": "Planning",
+                "export": "Exporting handoff",
+                "save": "Saving run",
+                "connect": "Connecting",
+                "start": "Researching",
+                "new": "New run",
+            }
+            if action not in labels:
+                raise ValueError("Unknown action.")
+            self.busy, self.error = labels[action], None
+            self.pause.clear()
+            self.exported = None
+            self.thread = threading.Thread(target=self.perform, args=(action, data), daemon=True)
+            self.thread.start()
+
+    def perform(self, action, d):
+        try:
+            if action == "workspace":
+                self.root = checkout(d["root"])
+                self.run = self.preview = None
+                self.preview_quota = {}
+                self.connection = {}
+            elif action == "new":
+                self.run = self.preview = None
+                self.preview_quota = {}
+            elif action == "open":
+                self.run = self.preview = None
+                with exclusive(self.root):
+                    run = Run(self.root, d["id"])
+                    run.reconcile()
+                    self.run = run
+                self.connection = {}
+            elif action == "preview":
+                self.run = self.preview = None
+                self.plan(d)
+            elif action == "save":
+                p = self.preview
+                if not p or p["head"] != git(self.root, "rev-parse", "HEAD"):
+                    raise ValueError("The preview is stale. Preview the current checkout again.")
+                settings = dict(self.preview_quota)
+                quota_settings(settings, d)
+                with exclusive(self.root):
+                    run = create(
+                        self.root,
+                        p["prompt"],
+                        p["rows"],
+                        p["startRevision"],
+                        {k: dict(v) for k, v in p["legacy"].items()},
+                        p.get("original"),
+                    )
+                    run.state.update(
+                        provider=d.get("provider", "Codex"),
+                        model=d.get("model"),
+                        mode=d.get("mode"),
+                    )
+                    run.state.update(settings)
+                    run.reconcile()
+                    self.run, self.preview = run, None
+            elif action == "connect":
+                self.reset_connection(d["provider"])
+                with connect(d["provider"], self.root, self.event, self.permission):
+                    pass
+                if self.run and d["provider"] in ("Codex", "Antigravity"):
+                    with exclusive(self.root):
+                        self.run = Run(self.root, self.run.spec["id"])
+                        self.run.reconcile()
+                        self.quota(self.run, d)
+                elif d["provider"] == "Antigravity":
+                    self.quota(None, d)
+            elif action == "export":
+                if not self.run:
+                    raise ValueError("Open a saved run before exporting.")
+                with exclusive(self.root):
+                    self.run = Run(self.root, self.run.spec["id"])
+                    self.run.reconcile()
+                    self.exported = export(self.run)
+            elif action == "start":
+                if not self.run:
+                    raise ValueError("Save or open a run first.")
+                with exclusive(self.root) as fd:
+                    run = Run(self.root, self.run.spec["id"])
+                    run.reconcile()
+                    self.run = run
+                    self.work(run, d, fd)
+        except Exception as e:  # noqa: BLE001 — surface errors at the GUI thread boundary.
+            self.error = str(e) or type(e).__name__
+        finally:
+            with self.condition:
+                self.busy = None
+                self.pending = None
+
+    def reset_connection(self, provider):
+        if provider not in HINT:
+            raise ValueError("Unknown provider.")
+        self.connection, self.tools, self.commands, self.probed = {}, [], [], provider
+
+    def plan(self, d):
+        head = git(self.root, "rev-parse", "HEAD")
+        prompt = d["prompt"]
+        mode = d["source"]
+        if not prompt.strip():
+            raise ValueError("Enter the original research instruction.")
+        p = {"prompt": prompt, "head": head, "startRevision": head, "legacy": {}}
+        if mode == "prompt":
+            self.reset_connection(d["provider"])
+            p["rows"] = propose(
+                self.root, d["provider"], d.get("model"), prompt, self.event, self.permission
+            )
+        elif mode in ("national", "tsv"):
+            if mode == "national":
+                queue = US / "ordered.tsv"
+                paths = [
+                    US / "receipts.tsv",
+                    US / "outcomes.tsv",
+                    CONTINUATION / "receipts.tsv",
+                    CONTINUATION / "three-state-outcomes.tsv",
+                ]
+                original = "ad1e7238"
+            else:
+                queue, paths, original = (
+                    d["queue"],
+                    d["receipts"].splitlines(),
+                    d["revision"].strip() or head,
+                )
+                paths = [path.strip() for path in paths if path.strip()]
+            p["rows"], p["legacy"], p["startRevision"] = imported(self.root, queue, paths, original)
+            p["original"] = original
+            if mode == "national":
+                expected = [
+                    r["park_id"] for r in tsv(self.root / CONTINUATION / "national-remaining.tsv")
+                ]
+                if expected != [r["id"] for r in p["rows"] if r["id"] not in p["legacy"]]:
+                    raise ValueError("Historical receipts disagree with national-remaining.tsv.")
+        else:
+            raise ValueError("Unknown queue source.")
+        self.preview = p
+
+    def quota(self, run, d):
+        provider = d["provider"]
+        if provider not in ("Codex", "Antigravity"):
+            return
+        state = run.state if run else self.preview_quota
+        limits = quota_settings(state, d)
+        codex = provider == "Codex"
+        error_key = "quotaError" if codex else "antigravityQuotaError"
+        blocker = None
+        try:
+            if codex:
+                state["weekly"] = codex_quota(self.root)
+                windows = {"Weekly": state["weekly"]}
+            else:
+                state["antigravityUsage"] = antigravity_usage(self.root)
+                windows = state["antigravityUsage"]["windows"]
+            for window, cutoff in limits.items():
+                remaining = windows[window]["remaining"]
+                if remaining < cutoff:
+                    blocker = f"{window} quota is {remaining:g}%, below the {cutoff:g}% cutoff."
+                    break
+        except (ValueError, OSError, OverflowError, KeyError, TypeError, subprocess.SubprocessError):
+            state[error_key] = (
+                "Cannot read the weekly limit. Check codex login and the app-server connection."
+                if codex else 'Cannot read Antigravity quota. Check agy -p "/usage" and the configured windows.'
+            )
+            if limits:
+                blocker = f"{provider} quota check failed. Retry or explicitly continue without the cutoff."
+        else:
+            state.pop(error_key, None)
+        if run:
+            if blocker or "quota" in (state.get("blocker") or "").lower():
+                state["blocker"] = blocker
+            run.write()
+        if blocker:
+            raise ValueError(blocker)
+
+    def work(self, run, d, fd):
+        provider = d["provider"]
+        self.reset_connection(provider)
+        run.state.update(provider=provider, model=d.get("model"), mode=d.get("mode"), blocker=None)
+        run.write()
+        try:
+            self.quota(run, d)
+            while run.remaining() and not self.pause.is_set():
+                row = run.remaining()[0]
+                base = git(self.root, "rev-parse", "HEAD")
+                claim = run.state.get("claim")
+                if claim and (claim["id"] != row["id"] or claim["base"] != base):
+                    raise ValueError(
+                        "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
+                    )
+                try:
+                    with connect(provider, self.root, self.event, self.permission, fd) as agent:
+                        agent.select("model", d.get("model"))
+                        agent.select("mode", d.get("mode"))
+                        if self.pause.is_set():
+                            break
+                        run.state["claim"] = {
+                            "id": row["id"],
+                            "base": base,
+                            "provider": provider,
+                            "at": now(),
+                        }
+                        run.write()
+                        reply = agent.prompt(worker_prompt(run, row, base))
+                except Exception:
+                    run.reconcile()
+                    if row["id"] in run.done:
+                        self.quota(run, d)
+                    raise
+                run.reconcile()
+                if row["id"] not in run.done:
+                    # Provider prose can include private tool output. Keep it in the UI only.
+                    self.error = (
+                        reply[-600:] or "The provider returned without a committed receipt."
+                    )
+                    raise ValueError(
+                        "Park unfinished. Inspect the ledger, partial edits and available research tools."
+                    )
+                self.quota(run, d)
+        except Exception as e:
+            # ACP errors can contain provider-local paths or conversation fragments.
+            # Only a coordinator-owned status belongs in the portable run.
+            if run.state.get("claim"):
+                run.state["blocker"] = (
+                    f"Unfinished park {run.state['claim']['id']}. Inspect partial work and reconnect. "
+                    + HINT[provider]
+                )
+            else:
+                run.state["blocker"] = (
+                    str(e) if "quota" in str(e).lower() else "Review the checkout and retry."
+                )
+            run.write()
+            if self.error:
+                raise ValueError(f"{e} {self.error}") from e
+            raise

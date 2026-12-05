@@ -1,0 +1,82 @@
+# OADB Park Desk
+
+From the OADB checkout, run:
+
+```sh
+pnpm research:desk
+```
+
+Open [Park Desk](http://127.0.0.1:4317). The server uses Python 3.9+ and Git on macOS or Linux. It binds to loopback and accepts browser actions from its own origin. Use `pnpm research:desk --port 0` to choose a free port. The research checkout needs the repository dependencies and a local Git identity for worker commits.
+
+## Plan and run
+
+1. Open the checkout you want to research. Enter an instruction such as “Review every existing park in Georgia, then Tennessee.” Select the provider and **Preview queue**. A free-form preview uses a planning session in a temporary directory with a copy of the park inventory, including drafts. It can use provider quota. Historical TSV previews work offline.
+2. Review the ordered names, IDs and count. **Save this run** freezes the preview. **Start research** dispatches the first park. Each park gets a fresh ACP session, the original instruction, its starting ID, the skill path, relevant backlog paths and the saved run index.
+3. **Pause after this park** lets the current assignment finish. Closing the tab leaves the server running. To switch providers, wait for the paused state, choose a provider, check its connection and select an advertised model or permission mode. **Resume research** starts from the first unfinished row. A new server starts idle. Select the checkout and saved run to reconcile it.
+4. Use **Export handoff** on a paused run. The GUI gives the path to a ZIP in `.oadb-agent/handoffs/`. Extract it outside the receiving checkout and follow its `HANDOFF.txt`. It contains the Git tip, shared prerequisite, fetch and branch instructions. Move ownership to the receiving checkout before resuming there.
+
+While a park is in flight, **Park research checklist** shows the worker’s current roster, other identified work, and the number of listed items reviewed. The open page polls every second and checks immediately when you return to the tab. The sync time shows when the browser last received the checklist. Items change when the worker saves its ledger. The total grows or shrinks as the worker reconciles the scope. A blocked item can carry its reason. The worker updates the checklist in the park’s Markdown ledger, so reopening an interrupted assignment restores the same list. Older ledgers remain valid. Queue completion still requires the verified commit and receipt.
+
+### Deferred parks
+
+Each assignment starts by checking the park’s operating status and the operator’s description of the venue. Confirmed permanent closures go into **Historical parks**. Venues marketed primarily as water parks go into **Primarily water parks**, including venues with some dry rides. Permanent closure takes precedence when both apply. Seasonal closures and a water area at a broader amusement park are insufficient on their own.
+
+The worker saves its evidence in the park ledger and keeps the park record in draft. A verified deferral advances the active queue. Both backlogs appear under **Queue progress** in the original park order and travel with the saved run and exported handoff. Earlier completed audits retain their recorded outcome.
+
+### Providers
+
+| Provider | Local connection | Quota cutoff |
+| --- | --- | --- |
+| Codex | `codex-acp` on PATH, with a pinned `npx --yes @agentclientprotocol/codex-acp@2.13.0` fallback. Sign in with `codex login`. The quota reader needs `codex` on PATH. | Signed-in Codex seven-day account window |
+| Google Antigravity | Install the CLI, sign in with `agy acp --login`, then connect with `agy acp`. | Separate weekly and five-hour cutoffs for each model group reported by `agy -p "/usage"` |
+| Grok Build | Sign in with the local `grok` CLI. Park Desk opens a session using `grok agent stdio`. [Grok Build ACP documentation](https://docs.grok.com/build/cli/headless-scripting) | Unavailable |
+| Cursor | A local `cursor-agent` or `agent` with an advertised `acp` subcommand and a successful ACP v1 handshake. Use the CLI’s local login. | Unavailable |
+
+**Check connection** creates a session and reads its advertised options. Park Desk handles ACP permission requests in the browser. The capabilities panel shows advertised commands, the worker’s research-tool report and observed tool calls. Research follows the checkout’s OADB skill. Tool availability depends on each CLI’s configuration and sign-in. [ACP session options](https://agentclientprotocol.com/protocol/v1/session-config-options) · [Codex adapter](https://github.com/agentclientprotocol/codex-acp) · [Antigravity ACP](https://antigravity.google/docs/cli/acp)
+
+The Codex quota reader calls `account/rateLimits/read` over `codex app-server --stdio`. It identifies the account window with `windowDurationMins == 10080` and displays `100 - usedPercent`, the observation time and reset time. It checks at dispatch boundaries, including resume and the boundary after a verified commit. Exactly 50% passes a 50% cutoff. An unreadable enabled cutoff or a reading below the cutoff pauses dispatch. Retry reads the quota again. **Continue without cutoff** turns off that run’s Codex cutoff. A blank field also disables it.
+
+Antigravity reports remaining percentages for Gemini and for Claude/GPT. **Check connection** shows each window and its reset time when supplied. Each enabled cutoff applies to the run, so set cutoffs for the model groups you want to protect. Park Desk reads usage at connection and dispatch boundaries. A missing configured window or unreadable report pauses dispatch when a cutoff is enabled.
+
+### Historical imports
+
+**Historical US runs · November 2026** imports the national starting order, receipts and dispositions from both local research-run folders. The suggested instruction describes continuation of the audit. You can replace it with the original operator wording. The importer verifies each ledger and reachable commit, deduplicates the 17 overlapping Florida rows by stable ID, and cross-checks the remaining order against `national-remaining.tsv`. The recorded start is `ad1e7238` and the equivalent reachable start is `d088323e`.
+
+For **Import TSV files**, enter repository-relative paths, one receipt or outcome TSV per line. The queue requires `park_id` and `name_at_start`, with optional `state` and `country`. Receipt files use `park_id` or `starting_id` and `commit`. Headerless ID/commit/optional-quota receipts are also accepted. The optional `ledger` column is relative to its TSV, defaulting to `<park_id>.md`. Outcome files can provide `retained_id`. A missing ledger or commit blocks import. When a receipt predates a rebase, the importer requires the original Git object and a unique reachable commit with the same subject and identical changed paths, modes and blob IDs. The saved import carries the verified full hashes to the next checkout.
+
+## Portable run format, version 1
+
+Each run lives under `.oadb-agent/park-runs/<run-id>/`. Paths stored in JSON are relative to the checkout root. All JSON is UTF-8, indented and newline terminated.
+
+| File | Contents and ownership |
+| --- | --- |
+| `run.json` | Immutable manifest with `version`, `id`, creation time, original `prompt`, `startRevision` and ordered `rows` of stable IDs and starting names. Imported runs can include a recorded pre-rebase start and an `imported` receipt index. |
+| `state.json` | Coordinator checkpoint, atomically replaced. Holds provider settings, quota reading/cutoff, blocker, optional in-flight `claim` with its parent commit, and `receipts` mapping each completed starting ID to a verified full commit hash. |
+| `ledgers/<assigned-id>.md` | Worker’s committed park report covering scope, evidence, operating status, inventories, relocations, publication, draft holds, unresolved leads, merges and checks. |
+| `results/<assigned-id>.json` | Worker’s committed receipt evidence with `parkId`, `base`, `complete: true` and `merges`. Each merge gives retired and retained `collection/id` values. Deferred results add `backlog` (`historical` or `waterparks`), have an empty merge list and require a committed draft park record. |
+| `imported/<starting-id>.md` | Copied historical ledger. The manifest records its digest, verified commit, recorded commit, retained ID and original ledger path. |
+
+The worker commits its ledger and result together with any verified changes. A no-change audit makes a ledger-only content review commit. On open and resume, the coordinator reads Git’s reachable results, verifies their parent, ledger and merge records, and rebuilds receipts. A confirmed starting-park pair can share one commit and resolve two rows. New relocation destinations never extend the denominator.
+
+If the worker stops before committing, the saved claim identifies the interrupted park. A fresh worker inspects its partial work at the same Git base. If HEAD moved without a verifiable result, the GUI pauses for inspection. After a crash following the commit, reopening recovers the receipt without redispatching the park. A missing previously recorded commit or ledger blocks resume until the run’s history or files are restored. A checkout-wide OS lock prevents concurrent dispatch on that checkout. Separate machines transfer ownership by pausing and exporting at a park boundary.
+
+The exported `RESUME.md` reports the stopping point, next park, Git tip and linked park ledgers. The handoff includes the manifest, checkpoint, imported ledgers, matching Markdown research notes and any Git history needed beyond the shared origin ancestor. New native ledgers and results travel in Git. When no shared origin reference exists, the bundle includes the full history reachable from HEAD. Provider credentials, session transcripts and CLI home directories are outside the export file list.
+
+## Acceptance checks
+
+```sh
+python3 -B -m unittest discover -s scripts/park-desk -v
+```
+
+To include the historical import, set `OADB_HISTORICAL_CHECKOUT` to a disposable OADB checkout containing both historical run folders and the original Git objects. The synthetic cases create their own repositories, launch the HTTP service, communicate over real ACP stdio with fixture peers and verify Git history on disk.
+
+| Demonstration | Observed result |
+| --- | --- |
+| Historical US import through the browser | 151 / 412 (36.7%), 261 remaining, Lake Winnepesaukah in Georgia (`q6478516`) next. |
+| Free-form preview with live Codex | “Review every existing park in Georgia, then Tennessee” produced 6 Georgia and 6 Tennessee rows, including 11 drafts, matching the checkout inventory. |
+| Live Codex on a synthetic two-park roster | Negotiated 8 models and 4 modes, read the signed-in weekly quota, committed the first park’s ledger and result with no park-content changes, then paused. A fresh server reopened at park two. An Antigravity ACP test peer completed it once. |
+| Interruption and handoff | Killed the coordinator after Git commit and before its receipt write. Two opens credited the park once. A Cursor ACP test peer advanced the next park. An independent test restored an exported bundle to a new checkout and continued there. |
+| Cutoff boundaries | 50% admitted the first park. A post-commit 49% saved the receipt and paused with park two next. A failed quota read preserved two starting rows resolved by one merge commit. Explicitly disabling the cutoff resumed at the third row. |
+
+Antigravity and legacy Cursor worker turns used test peers. A subsequent live connection with Antigravity CLI 1.5.23 opened a session and advertised eight models. The Grok Build connection test uses a fixture peer for its stdio command. The Codex worker and account-quota probe used the local signed-in installation. All research acceptance work used disposable checkouts and synthetic park content.
+

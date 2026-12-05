@@ -1,0 +1,331 @@
+"""Run with python3 -B -m unittest discover -s scripts/park-desk."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import urllib.request
+import zipfile
+from pathlib import Path
+
+from providers import seven_day
+from runs import RUNS, SKILL, git, read, save
+
+HERE = Path(__file__).resolve().parent
+PROMPT = "Review every existing park in Georgia, then Tennessee."
+
+
+def launch(root, env):
+    proc = subprocess.Popen(
+        [sys.executable, "-B", HERE / "server.py", "--port", "0", "--checkout", root],
+        env=env,
+        stdout=subprocess.PIPE,
+        text=True,
+    )
+    url = proc.stdout.readline().strip().split()[-1]
+    return proc, url
+
+
+class Acceptance(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        folder = Path(self.temp.name)
+        self.root, self.ctl = folder / "repo", folder / "fixture"
+        self.root.mkdir()
+        self.ctl.mkdir()
+        git(self.root, "init", "-q")
+        git(self.root, "config", "user.name", "Desk fixture")
+        git(self.root, "config", "user.email", "desk@localhost")
+        (self.root / SKILL).parent.mkdir(parents=True)
+        (self.root / SKILL).write_text("Inspect the synthetic fixture inventory.\n")
+        (self.root / ".gitignore").write_text(".oadb-agent/\n")
+        for i, region in (("alpha", "Georgia"), ("beta", "Tennessee"), ("gamma", "Tennessee")):
+            save(
+                self.root / f"src/content/parks/{i}.json",
+                {
+                    "name": i.title(),
+                    "id": i,
+                    "draft": i == "alpha",
+                    "status": "operating",
+                    "address": {"region": region, "countryCode": "US", "locality": region},
+                },
+            )
+        git(self.root, "add", ".")
+        git(self.root, "commit", "-qm", "Starting fixture inventory")
+        for cli in ("codex-acp", "agy", "grok", "cursor-agent", "codex"):
+            path = self.ctl / cli
+            path.write_text("#!" + sys.executable + "\n" + (HERE / "fixture_agent.py").read_text())
+            path.chmod(0o755)
+        self.env = dict(
+            os.environ,
+            PATH=str(self.ctl) + os.pathsep + os.environ["PATH"],
+            OADB_DESK_TEST_CONTROL=str(self.ctl),
+        )
+        self.readings([50, 49])
+        self.proc = None
+        self.addCleanup(self.stop)
+        self.open_server()
+        self.action("preview", source="prompt", provider="Codex", prompt=PROMPT)
+        self.assertEqual(["alpha", "beta", "gamma"], [r["id"] for r in self.wait()["rows"]])
+        self.assertTrue(self.wait()["rows"][0]["draft"])
+        self.action("save")
+        self.run_id = self.wait()["id"]
+
+    def test_grok_build_connection(self):
+        self.action("connect", provider="Grok Build")
+        self.assertEqual("grok", self.wait()["connection"]["agent"])
+
+    def readings(self, values):
+        (self.ctl / "quota").write_text(json.dumps(values))
+
+    def open_server(self):
+        self.proc, self.url = launch(self.root, self.env)
+
+    def stop(self):
+        if self.proc:
+            self.proc.kill()
+            self.proc.wait(timeout=5)
+            self.proc.stdout.close()
+            self.proc = None
+
+    def state(self):
+        with urllib.request.urlopen(self.url + "/api/state", timeout=3) as r:
+            return json.load(r)
+
+    def action(self, name, **args):
+        request = urllib.request.Request(
+            self.url + "/api/action",
+            data=json.dumps(dict(action=name, **args)).encode(),
+            headers={"Content-Type": "application/json", "Origin": self.url},
+        )
+        with urllib.request.urlopen(request, timeout=3) as r:
+            self.assertEqual(202, r.status)
+
+    def wait(self, condition=lambda s: not s["busy"], error=False):
+        end = time.monotonic() + 20
+        while time.monotonic() < end:
+            s = self.state()
+            if condition(s):
+                if s["error"] and not error:
+                    self.fail(s["error"])
+                return s
+            time.sleep(0.04)
+        self.fail(str(self.state()))
+
+    def start(self, provider="Codex", cutoff=50):
+        self.action("start", provider=provider, cutoff=cutoff, model="m2")
+
+    def test_cutoff_and_handoff(self):
+        self.start()
+        s = self.wait(error=True)
+        self.assertIn("49%", s["error"])
+        self.assertEqual(
+            (1, "beta", 49), (s["count"], s["next"]["id"], s["state"]["weekly"]["remaining"])
+        )
+        self.assertEqual("codex-acp alpha\n", (self.ctl / "assignments").read_text())
+        save(self.root / "src/content/parks/destination.json", {"id": "destination"})
+        self.action("export")
+        archive = self.root / self.wait()["exported"]
+        extracted = self.root.parent / "extracted"
+        with zipfile.ZipFile(archive) as z:
+            self.assertEqual(
+                {"run.json", "state.json", "research.bundle", "HANDOFF.txt", "RESUME.md"},
+                {Path(f).name for f in z.namelist()},
+            )
+            z.extractall(extracted)
+        self.stop()
+        self.root = self.root.parent / "receiving"
+        self.root.mkdir()
+        git(self.root, "init", "-q")
+        git(self.root, "fetch", extracted / "research.bundle", "HEAD")
+        git(self.root, "checkout", "-qb", "review", "FETCH_HEAD")
+        for setting, val in (("user.name", "Fixture"), ("user.email", "fixture@localhost")):
+            git(self.root, "config", setting, val)
+        shutil.copytree(extracted / ".oadb-agent", self.root / ".oadb-agent", dirs_exist_ok=True)
+        self.open_server()
+        self.action("open", id=self.run_id)
+        self.assertEqual("beta", self.wait()["next"]["id"])
+        (self.ctl / "permission").touch()
+        self.start("Antigravity")
+        self.wait(lambda s: s["permission"])
+        self.action("pause")
+        self.action("permission", choice="once")
+        s = self.wait()
+        self.assertEqual((2, 3, "gamma"), (s["count"], s["total"], s["next"]["id"]))
+        self.assertEqual(
+            ["codex-acp alpha", "agy beta"], (self.ctl / "assignments").read_text().splitlines()
+        )
+
+    def test_crash_and_lock(self):
+        (self.ctl / "crash").touch()
+        self.start()
+        self.wait(lambda s: (self.ctl / "committed").exists())
+        proc, url = launch(self.root, self.env)
+        first_url = self.url
+        try:
+            self.url = url
+            self.action("open", id=self.run_id)
+            self.assertIn("owns this checkout", self.wait(error=True)["error"])
+        finally:
+            proc.kill()
+            proc.wait()
+            proc.stdout.close()
+            self.url = first_url
+        folder = self.root / RUNS / self.run_id
+        self.assertEqual({}, read(folder / "state.json")["receipts"])
+        self.stop()
+        (self.ctl / "crash").unlink()
+        self.open_server()
+        self.action("open", id=self.run_id)
+        self.assertEqual(["alpha"], self.wait()["completed"])
+        self.action("open", id=self.run_id)
+        self.assertEqual(["alpha"], self.wait()["completed"])
+        (self.ctl / "permission").touch()
+        self.start("Cursor")
+        self.wait(lambda s: s["permission"])
+        self.action("pause")
+        self.action("permission", choice="once")
+        s = self.wait()
+        self.assertEqual("gamma", s["next"]["id"])
+        self.assertEqual(
+            ["codex-acp alpha", "cursor-agent beta"],
+            (self.ctl / "assignments").read_text().splitlines(),
+        )
+
+    def test_failed_quota_and_merge(self):
+        self.readings([49])
+        self.start()
+        self.assertEqual(0, self.wait(error=True)["count"])
+        self.assertFalse((self.ctl / "assignments").exists())
+        (self.ctl / "merge").touch()
+        self.readings([50, "error"])
+        self.start()
+        s = self.wait(error=True)
+        self.assertIn("Retry", s["error"])
+        self.assertEqual((2, "gamma"), (s["count"], s["next"]["id"]))
+        receipts = s["state"]["receipts"]
+        self.assertEqual(receipts["alpha"], receipts["beta"])
+        self.start(cutoff=None)
+        self.assertEqual(3, self.wait()["count"])
+        self.assertEqual(
+            ["codex-acp alpha", "codex-acp gamma"],
+            (self.ctl / "assignments").read_text().splitlines(),
+        )
+        # Stale state can never credit a commit missing from this checkout's HEAD.
+        git(self.root, "checkout", "--detach", "HEAD^")
+        self.action("open", id=self.run_id)
+        self.assertIn("missing", self.wait(error=True)["error"])
+
+    def test_live_park_checklist(self):
+        (self.ctl / "permission").touch()
+        self.start("Antigravity")
+        first = self.wait(lambda s: s["permission"])
+        self.assertEqual({}, first["checklist"])
+        ledger = self.root / RUNS / self.run_id / "ledgers/alpha.md"
+        ledger.parent.mkdir(parents=True)
+        ledger.write_text(
+            "# Alpha\n## Research checklist\n### Rides\n"
+            "- [x] Carousel\n- [~] Train\n### Other work\n- [!] Find the buyer — archive closed\n"
+            "## Sources\n- [x] Unrelated ledger text\n"
+        )
+        progress = self.state()
+        self.assertEqual(0, progress["count"])
+        self.assertEqual(["Reviewed", "In progress"], [i["status"] for i in progress["checklist"]["Rides"]])
+        self.assertEqual("Blocked", progress["checklist"]["Other work"][0]["status"])
+        ledger.write_text(ledger.read_text().replace("- [~] Train", "- [x] Train\n- [ ] Former coaster"))
+        self.assertEqual(
+            {"label": "Former coaster", "status": "Queued"}, self.state()["checklist"]["Rides"][2]
+        )
+        self.action("pause")
+        self.action("permission", choice="once")
+        finished = self.wait()
+        self.assertEqual((1, {}), (finished["count"], finished["checklist"]))
+
+    def test_window_identity(self):
+        with self.assertRaises(ValueError):
+            seven_day({"rateLimits": {"primary": {"windowDurationMins": 300, "usedPercent": 50}}})
+        with self.assertRaises(ValueError):
+            seven_day(
+                {"rateLimits": {"secondary": {"windowDurationMins": 10080, "usedPercent": 101}}}
+            )
+
+    def test_antigravity_window_cutoffs(self):
+        week = "Gemini Models\tWeekly Limit Remaining\t1%\t1970-01-01T00:00:00Z"
+        five = "Claude and GPT models\tFive Hour Limit Remaining\t50%\t2026-12-05T10:00:00Z"
+        reports = self.ctl / "antigravity-usage"
+        reports.write_text(json.dumps([week + "\n" + five, week + "\n" + five.replace("50%", "49%"), week]))
+        key = "Claude and GPT models · Five-hour"
+        self.action("start", provider="Antigravity", antigravityCutoffs={key: 50})
+        s = self.wait(error=True)
+        self.assertEqual((1, "beta"), (s["count"], s["next"]["id"]))
+        self.assertIn("49%", s["error"])
+        windows = s["state"]["antigravityUsage"]["windows"]
+        self.assertIsNone(windows["Gemini Models · Weekly"]["resetsAt"])
+        self.assertEqual("2026-12-05T10:00:00Z", windows[key]["resetsAt"])
+        self.action("start", provider="Antigravity")
+        s = self.wait(error=True)
+        self.assertEqual(1, s["count"])
+        self.assertIn("quota check failed", s["error"])
+        self.assertIn("antigravityQuotaError", s["state"])
+        self.action("start", provider="Antigravity", antigravityCutoffs={})
+        self.assertEqual(3, self.wait()["count"])
+
+    def test_deferred_backlogs_survive_resume(self):
+        (self.ctl / "alpha.backlog").write_text("historical")
+        (self.ctl / "beta.backlog").write_text("waterparks")
+        self.start()
+        first = self.wait(error=True)
+        self.assertEqual(([], {"alpha": "historical"}, "beta"), (
+            first["completed"], first["backlogs"], first["next"]["id"]
+        ))
+        self.stop()
+        self.open_server()
+        self.action("open", id=self.run_id)
+        self.assertEqual(first["backlogs"], self.wait()["backlogs"])
+        self.start("Antigravity")
+        finished = self.wait()
+        self.assertEqual((3, ["gamma"], {"alpha": "historical", "beta": "waterparks"}, None), (
+            finished["count"], finished["completed"], finished["backlogs"], finished["next"]
+        ))
+        self.assertTrue(read(self.root / "src/content/parks/beta.json")["draft"])
+        self.action("export")
+        with zipfile.ZipFile(self.root / self.wait()["exported"]) as z:
+            report = z.read(str(RUNS / self.run_id / "RESUME.md")).decode()
+            self.assertIn("## Historical parks\n\n- [Alpha]", report)
+            self.assertIn("## Primarily water parks\n\n- [Beta]", report)
+
+    def test_deferred_park_must_be_draft(self):
+        (self.ctl / "beta.backlog").write_text("waterparks")
+        (self.ctl / "omit-draft").touch()
+        self.start("Antigravity")
+        s = self.wait(error=True)
+        self.assertIn("must be a draft", s["error"])
+        self.assertEqual((1, {}), (s["count"], s["backlogs"]))
+
+
+@unittest.skipUnless(
+    os.environ.get("OADB_HISTORICAL_CHECKOUT"), "Needs the two local historical TSV runs"
+)
+class Historical(unittest.TestCase):
+    def test_import(self):
+        from desk import Desk
+
+        root = Path(os.environ["OADB_HISTORICAL_CHECKOUT"])
+        desk = Desk(root)
+        desk.plan({"source": "national", "prompt": "Continue the original national park audit."})
+        s = desk.snapshot()
+        self.assertEqual(
+            (151, 412, 261, "q6478516"),
+            (s["count"], s["total"], s["total"] - s["count"], s["next"]["id"]),
+        )
+        self.assertEqual("Lake Winnepesaukah", s["next"]["name"])
+        self.assertEqual("36.7%", f"{100 * s['count'] / s['total']:.1f}%")
+
+
+if __name__ == "__main__":
+    unittest.main()

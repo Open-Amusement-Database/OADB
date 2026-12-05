@@ -13,6 +13,7 @@
     "test:studio": "vitest run src/studio",
     "test:studio:browser": "playwright test",
     "validate:data": "tsx scripts/validate-data.ts",
+    "research:desk": "python3 -B scripts/park-desk/server.py",
     "research": "tsx scripts/research-entity.ts",
     "research:costs": "tsx scripts/research-costs.ts",
     "image:commons": "tsx scripts/import-commons-image.ts",

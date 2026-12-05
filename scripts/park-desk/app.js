@@ -1,0 +1,458 @@
+/* global AbortController, clearTimeout, document, fetch, Option, setTimeout, window */
+const el = (id) => document.getElementById(id);
+const text = (id, value) => {
+  el(id).textContent = value;
+};
+const show = (id, value) => {
+  el(id).hidden = !value;
+};
+const value = (id) => el(id).value;
+let state, runKey, queueKey, checklistKey, optionsKey, savedKey, permissionKey, previewInputs;
+let usageKey;
+let requestedModel = "",
+  requestedMode = "",
+  pendingAction = false;
+const nationalPrompt =
+  "Resume the existing US park inventory audit in the original national queue order, including drafts. Verify operating status, current and former attractions, relocations, publication and outstanding evidence. Commit each completed park locally.";
+
+function params() {
+  return {
+    provider: value("provider"),
+    model: value("model"),
+    mode: value("mode"),
+    cutoff: value("cutoff") === "" ? null : el("cutoff").valueAsNumber,
+    antigravityCutoffs: Object.fromEntries(
+      [...el("antigravityWindows").querySelectorAll("input")]
+        .filter((input) => input.value !== "")
+        .map((input) => [input.name, input.valueAsNumber]),
+    ),
+  };
+}
+function inputs() {
+  return {
+    source: value("source"),
+    prompt: value("prompt"),
+    queue: value("queuePath"),
+    receipts: value("receiptPaths"),
+    revision: value("revision"),
+  };
+}
+async function action(name, extra = {}) {
+  if (pendingAction) return;
+  if (name === "preview") previewInputs = JSON.stringify(inputs());
+  pendingAction = true;
+  try {
+    const r = await fetch("/api/action", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: name, ...params(), ...extra }),
+    });
+    if (!r.ok) throw Error((await r.json()).error);
+    await refresh();
+  } catch (e) {
+    text("message", e.message);
+    show("message", true);
+  } finally {
+    pendingAction = false;
+  }
+}
+function button(label, click, className) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = click;
+  b.className = className || "";
+  return b;
+}
+function setOptions(id, options, wanted) {
+  const select = el(id);
+  select.replaceChildren(
+    new Option("Provider default", ""),
+    ...options.map((o) => new Option(o.name, o.id)),
+  );
+  if (wanted && !options.length) select.add(new Option(wanted, wanted));
+  if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+}
+function renderChecklist(s) {
+  const id = s.state.claim?.id;
+  show("parkChecklist", Boolean(id));
+  if (!id) return;
+  const groups = Object.entries(s.checklist || {});
+  const name = s.rows.find((row) => row.id === id)?.name || id;
+  const key = JSON.stringify([id, name, groups]);
+  if (checklistKey === key) return;
+  checklistKey = key;
+  const items = groups.flatMap(([, entries]) => entries);
+  const reviewed = items.filter((item) => item.status === "Reviewed").length;
+  text("checklistTitle", name + " research checklist");
+  text(
+    "checklistSummary",
+    items.length
+      ? reviewed + " of " + items.length + " listed items reviewed"
+      : "Waiting for the worker’s first checklist.",
+  );
+  show("checklistBar", items.length > 0);
+  el("checklistBar").max = items.length || 1;
+  el("checklistBar").value = reviewed;
+  const container = el("checklistItems");
+  container.replaceChildren();
+  for (const [group, entries] of groups) {
+    const heading = document.createElement("h4");
+    heading.textContent = group;
+    const list = document.createElement("ul");
+    for (const { label, status } of entries) {
+      const row = document.createElement("li");
+      const badge = document.createElement("span");
+      badge.className = "item-state";
+      badge.dataset.status = status;
+      badge.textContent = status;
+      row.append(badge, document.createTextNode(label));
+      list.append(row);
+    }
+    container.append(heading, list);
+  }
+}
+
+function renderUsage(s, usage, saved) {
+  const container = el("antigravityWindows");
+  const names = [...new Set([...Object.keys(usage?.windows || {}), ...Object.keys(saved)])];
+  const key = JSON.stringify([runKey, names]);
+  if (usageKey !== key) {
+    const previous = Object.fromEntries(
+      [...container.querySelectorAll("input")].map((i) => [i.name, i.value]),
+    );
+    container.replaceChildren();
+    for (const name of names) {
+      const heading = document.createElement("strong");
+      heading.textContent = name;
+      const info = document.createElement("small");
+      const label = document.createElement("label");
+      label.textContent = "Pause below % remaining";
+      const input = Object.assign(document.createElement("input"), {
+        type: "number",
+        min: "0",
+        max: "100",
+        step: "any",
+        placeholder: "Off",
+        name,
+        value: previous[name] ?? saved[name] ?? "",
+      });
+      input.setAttribute("aria-label", name + " pause below % remaining");
+      label.append(input);
+      container.append(heading, info, label);
+    }
+    usageKey = key;
+  }
+  container.querySelectorAll("small").forEach((info, index) => {
+    const row = usage?.windows[names[index]];
+    info.textContent = row
+      ? row.remaining +
+        "% remaining" +
+        (row.resetsAt ? " · resets " + new Date(row.resetsAt).toLocaleString() : "")
+      : "Reading unavailable";
+  });
+  for (const input of container.querySelectorAll("input")) input.disabled = Boolean(s.busy);
+}
+
+function render(s) {
+  state = s;
+  const key = s.root + "/" + (s.id || "");
+  if (key !== runKey) {
+    runKey = key;
+    el("root").value = s.root;
+    requestedModel = s.state.model || "";
+    requestedMode = s.state.mode || "";
+    if (s.state.provider) el("provider").value = s.state.provider;
+    el("cutoff").value = s.state.codexWeeklyCutoff ?? "";
+    usageKey = null;
+    el("antigravityWindows").replaceChildren();
+    optionsKey = null;
+  }
+  const current = value("provider"),
+    codex = current === "Codex";
+  const conn = current === s.provider ? s.connection : {};
+  const optKey = JSON.stringify([current, conn]);
+  if (optionsKey !== optKey) {
+    optionsKey = optKey;
+    setOptions("model", conn.models || [], requestedModel);
+    setOptions("mode", conn.modes || [], requestedMode);
+  }
+  const apiAvailable = Boolean(conn.agent);
+  text(
+    "connected",
+    apiAvailable
+      ? "Connected · " + conn.agent
+      : "Check this installation to see available options.",
+  );
+  text(
+    "caps",
+    [
+      apiAvailable ? "Sign-in methods: " + (conn.auth.join(", ") || "provider-managed") : "",
+      s.commands.length ? "Commands: " + s.commands.join(", ") : "",
+      apiAvailable ? "Agent capabilities: " + JSON.stringify(conn.capabilities, null, 2) : "",
+      conn.researchTools,
+      curTools(s),
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+  );
+  show("setup", !s.id);
+  show("runHeader", s.id);
+  show("progressPanel", s.total);
+  show("imports", value("source") === "tsv");
+  show("save", !s.id && s.preview && previewInputs === JSON.stringify(inputs()));
+  text("scope", s.prompt);
+  text("revisionView", "Starting revision " + (s.startRevision || "").slice(0, 12));
+  const listKey = JSON.stringify([s.root, s.runs, s.id, s.busy]);
+  if (savedKey !== listKey) {
+    savedKey = listKey;
+    el("saved").replaceChildren();
+    for (const id of s.runs) {
+      const b = button(id, () => action("open", { id }), "saved-run");
+      b.disabled = Boolean(s.busy) || s.id === id;
+      el("saved").append(b);
+    }
+    if (!s.runs.length)
+      el("saved").append(
+        Object.assign(document.createElement("small"), {
+          textContent: "No saved runs in this checkout.",
+        }),
+      );
+  }
+  const fraction = s.total ? (100 * s.count) / s.total : 0;
+  text("count", s.count + " / " + s.total);
+  text("percent", fraction.toFixed(1) + "%");
+  el("bar").value = fraction;
+  const backlogs = s.backlogs || {};
+  const deferred = Object.keys(backlogs).length;
+  text(
+    "remaining",
+    s.completed.length +
+      " complete · " +
+      deferred +
+      " deferred · " +
+      (s.total - s.count) +
+      " remaining",
+  );
+  const active = s.rows.find((x) => x.id === s.active);
+  text("active", active?.name || "—");
+  text("next", s.next ? s.next.name + " · " + s.next.id : "—");
+  text(
+    "status",
+    s.busy || (s.id ? (s.count === s.total ? "Queue finished" : "Paused") : "Preview"),
+  );
+  renderChecklist(s);
+  show("backlogs", Boolean(s.id && s.backlogs));
+  const qKey = JSON.stringify([s.root, s.startRevision, s.rows, s.completed, backlogs, s.active]);
+  if (qKey !== queueKey) {
+    queueKey = qKey;
+    el("rows").replaceChildren();
+    const done = new Set(s.completed);
+    for (const category of ["historical", "waterparks"]) {
+      const parks = s.rows.filter((r) => backlogs[r.id] === category);
+      text(category + "Count", parks.length);
+      el(category).replaceChildren(
+        ...parks.map((r) =>
+          Object.assign(document.createElement("li"), {
+            textContent: r.name + " · " + r.id,
+          }),
+        ),
+      );
+    }
+    s.rows.forEach((r, i) => {
+      const tr = el("rows").insertRow();
+      tr.insertCell().textContent = i + 1;
+      const n = tr.insertCell();
+      n.textContent = r.name;
+      n.append(
+        Object.assign(document.createElement("small"), {
+          textContent: r.id + (r.draft ? " · draft" : ""),
+        }),
+      );
+      tr.insertCell().textContent = r.region || r.country || "—";
+      tr.insertCell().textContent = backlogs[r.id]
+        ? "Deferred"
+        : done.has(r.id)
+          ? "Complete"
+          : r.id === s.active
+            ? "Active"
+            : "Queued";
+    });
+  }
+  const reading = codex && s.state.weekly;
+  const agy = current === "Antigravity";
+  const quotaState = s.state;
+  const usage = quotaState.antigravityUsage;
+  show("singleCutoff", !agy);
+  show("reading", !agy);
+  show("antigravityWindows", agy);
+  if (agy) renderUsage(s, usage, quotaState.antigravityCutoffs || {});
+  text("window", codex ? "Codex account · 7-day window" : current + " account");
+  text("reading", reading ? reading.remaining + "% remaining" : "—");
+  text(
+    "times",
+    agy && usage
+      ? "Read " + new Date(usage.at).toLocaleString()
+      : reading
+        ? "Read " +
+          new Date(reading.at).toLocaleString() +
+          (reading.resetsAt ? "\nResets " + new Date(reading.resetsAt).toLocaleString() : "")
+        : "",
+  );
+  text(
+    "quotaHelp",
+    codex
+      ? s.state.quotaError || "Leave blank to turn off the cutoff."
+      : agy
+        ? quotaState.antigravityQuotaError ||
+          (usage ? "Leave a cutoff blank to turn it off." : "Check connection to read usage.")
+        : "This integration has no verified machine-readable quota window.",
+  );
+  const working = s.busy === "Researching";
+  for (const id of [
+    "root",
+    "switch",
+    "new",
+    "source",
+    "prompt",
+    "queuePath",
+    "receiptPaths",
+    "revision",
+    "preview",
+    "connect",
+    "save",
+    "provider",
+    "start",
+    "export",
+  ])
+    el(id).disabled = Boolean(s.busy);
+  el("start").disabled ||= s.count === s.total;
+  el("model").disabled = Boolean(s.busy) || !conn.models?.length;
+  el("mode").disabled = Boolean(s.busy) || !conn.modes?.length;
+  el("cutoff").disabled = Boolean(s.busy) || !codex;
+  const failedQuota =
+    s.state.blocker &&
+    ((codex && s.state.quotaError && s.state.codexWeeklyCutoff != null) ||
+      (agy &&
+        s.state.antigravityQuotaError &&
+        Object.keys(s.state.antigravityCutoffs || {}).length));
+  text(
+    "start",
+    failedQuota
+      ? "Retry quota check"
+      : s.count || s.state.claim
+        ? "Resume research"
+        : "Start research",
+  );
+  show("start", !working);
+  show("waive", failedQuota && !s.busy);
+  show("pause", working);
+  el("pause").disabled = s.pausing;
+  text("pause", s.pausing ? "Pausing after this park…" : "Pause after this park");
+  const msg =
+    s.error ||
+    (s.exported && "Handoff saved to " + s.root + "/" + s.exported) ||
+    (s.busy
+      ? s.pausing
+        ? "Finishing the current operation before pausing."
+        : s.busy + "…"
+      : s.state.blocker || (s.state.claim ? "Interrupted assignment · " + s.state.claim.id : ""));
+  text("message", msg);
+  show("message", msg);
+  show("permission", s.permission);
+  const pk = JSON.stringify(s.permission);
+  if (pk !== permissionKey && s.permission) {
+    const p = s.permission;
+    text("permissionTitle", p.title);
+    text("permissionDetail", p.detail ? JSON.stringify(p.detail, null, 2) : "");
+    el("permissionChoices").replaceChildren(
+      ...p.options.map((o) => button(o.name, () => action("permission", { choice: o.optionId }))),
+      button("Cancel", () => action("permission", { choice: null })),
+    );
+  }
+  permissionKey = pk;
+}
+function curTools(s) {
+  return s.tools.length && s.provider === value("provider")
+    ? "Observed tools: " + s.tools.join("\n")
+    : "Tool activity appears when the provider uses a research tool.";
+}
+// A foreground refresh supersedes an old request from before sleep or tab suspension.
+let pollTimer, currentRequest, lastSync;
+async function refresh() {
+  clearTimeout(pollTimer);
+  currentRequest?.abort();
+  const request = new AbortController();
+  currentRequest = request;
+  const deadline = setTimeout(() => request.abort(), 5000);
+  try {
+    const r = await fetch("/api/state", { signal: request.signal, cache: "no-store" });
+    if (!r.ok) throw Error("Cannot read the local workspace.");
+    const snapshot = await r.json();
+    if (currentRequest !== request) return;
+    render(snapshot);
+    lastSync = new Date().toLocaleTimeString();
+    text("checklistSync", "Synced " + lastSync);
+  } catch {
+    if (currentRequest !== request) return;
+    text("checklistSync", lastSync ? "Last synced " + lastSync : "Reconnecting…");
+    text("message", "Live updates interrupted. Reconnecting to Park Desk…");
+    show("message", true);
+  } finally {
+    clearTimeout(deadline);
+    if (currentRequest === request) {
+      currentRequest = null;
+      pollTimer = setTimeout(refresh, 1000);
+    }
+  }
+}
+el("switch").onclick = () => action("workspace", { root: value("root") });
+el("new").onclick = () => action("new");
+el("preview").onclick = () => action("preview", inputs());
+el("save").onclick = () => action("save");
+el("start").onclick = () => {
+  if (
+    value("provider") === "Antigravity"
+      ? [...el("antigravityWindows").querySelectorAll("input")].every((input) =>
+          input.reportValidity(),
+        )
+      : el("cutoff").reportValidity()
+  )
+    action("start");
+};
+el("export").onclick = () => action("export");
+el("pause").onclick = () => action("pause");
+el("waive").onclick = () => {
+  if (value("provider") === "Antigravity") {
+    for (const input of el("antigravityWindows").querySelectorAll("input")) input.value = "";
+  } else el("cutoff").value = "";
+  action("start");
+};
+el("connect").onclick = () => action("connect");
+el("model").onchange = () => {
+  requestedModel = value("model");
+};
+el("mode").onchange = () => {
+  requestedMode = value("mode");
+};
+el("provider").onchange = () => {
+  requestedModel = requestedMode = "";
+  render(state);
+  action("connect");
+};
+el("source").onchange = () => {
+  if (value("source") === "national" && !value("prompt")) el("prompt").value = nationalPrompt;
+  if (value("source") !== "national" && value("prompt") === nationalPrompt) el("prompt").value = "";
+  render(state);
+};
+el("setup").oninput = () => {
+  show("save", false);
+};
+window.addEventListener("focus", refresh);
+window.addEventListener("online", refresh);
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) refresh();
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refresh();
+});
+refresh();
