@@ -9,12 +9,14 @@
 }
 
 @layer base {
+  html {
+    @apply bg-oadb-bg;
+    background-image: url("./ride-pattern.svg");
+  }
+
   body {
-    @apply min-h-screen bg-oadb-bg text-slate-100 antialiased;
-    background-image:
-      radial-gradient(circle at 15% 15%, rgba(96, 165, 250, 0.14), transparent 44%),
-      radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.1), transparent 35%),
-      linear-gradient(180deg, #070b1b 0%, #040712 100%);
+    @apply min-h-screen text-slate-100 antialiased;
+    background-color: #0c1223;
   }
 
   h1,
