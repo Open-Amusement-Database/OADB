@@ -1667,13 +1667,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1906703; http://www.joylandpark.com/; https://joyland-gy-funpark.squarespace.com/opening-times
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Joyland Amusement Park — q6297742
-
-- Record: `src/content/parks/joyland-amusement-park-q6297742.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6297742; https://web.archive.org/web/20060427041956/http://www.joylandamusementpark.com/; https://www.joylandamusementparkwichita.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Joypolis — q11310533
 
 - Record: `src/content/parks/joypolis-q11310533.json`; outcome: `notInvestigated`.
