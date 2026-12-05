@@ -321,10 +321,10 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Blue Bayou and Dixie Landin' — q4928861
 
-- Record: `src/content/parks/blue-bayou-and-dixie-landin-q4928861.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4928861; https://en.wikipedia.org/wiki/Blue_Bayou_and_Dixie_Landin%27
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/blue-bayou-and-dixie-landin-q4928861.json`; outcome: `notFound`.
+- Gap: Official website `https://bluebayouwaterpark.com/` was verified on 2026-12-05 (following Dixie Landin's permanent closure in June 2025 and Blue Bayou Waterpark's May 2026 reopening under Leisure, Sports and Recreation, LLC), but its footer social-icon list (`Stay Connected`) is empty and the park was deferred to the `waterparks` backlog before a broader social-directory search.
+- Evidence/discovery: https://www.wikidata.org/wiki/Q4928861; https://bluebayouwaterpark.com/; https://bluebayouwaterpark.com/contact-us/
+- Next: During the `waterparks` pass, check for active official Blue Bayou Waterpark / Soak'n Fun social accounts that link back to `https://bluebayouwaterpark.com/` and Baton Rouge, Louisiana.
 
 ### Bogatyrskaya Sloboda — q109348922
 
