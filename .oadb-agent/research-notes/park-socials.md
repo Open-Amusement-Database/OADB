@@ -4481,13 +4481,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q28531358; https://poggers.com/blogs/data/anime-statistics-information-data-fun-facts; https://prtimes.jp/a/?c=13812&f=d13812-199-pdf-0.pdf&r=199
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Tombstone Junction — q7818730
-
-- Record: `src/content/parks/tombstone-junction-q7818730.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7818730; https://d2fxn1d7fsdeeo.cloudfront.net/kentuckyliving.com/wp-content/uploads/2023/06/07160004/202304-KYL-WEB_with-correction.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Tongdo Fantasia — q31179814
 
 - Record: `src/content/parks/tongdo-fantasia-q31179814.json`; outcome: `notInvestigated`.
