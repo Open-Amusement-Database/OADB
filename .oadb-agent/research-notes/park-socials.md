@@ -3984,13 +3984,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10699808; https://www.tomteland.se/; https://www.tomteland.se; https://linktr.ee/santa_world
 - Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
 
-### Sauzer's Kiddieland — q7427647
-
-- Record: `src/content/parks/sauzers-kiddieland-q7427647.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7427647; https://rcdb.com/5398.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Sawayama Yuen — q11383085
 
 - Record: `src/content/parks/sawayama-yuen-q11383085.json`; outcome: `notInvestigated`.
