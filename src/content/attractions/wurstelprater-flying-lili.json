@@ -8,6 +8,11 @@
   "attractionType": "ride",
   "sources": [
     {
+      "name": "InterPark — Flying Lili specifications from Lilis Welt",
+      "url": "https://interpark.co.uk/latest-news/flying-lili-takes-shape-at-vienna-prater/",
+      "description": "On 1 December 2026 the operator specified two 12-seat trains, revising an earlier one-train report, with zero inversions and a 100 cm minimum. InterPark gives 570 m as the ride length. EuroAmusement Professional’s roughly 600 m remains the published estimate for physical track length."
+    },
+    {
       "name": "5 Minuten — interview with the Flying Lili operator",
       "url": "https://www.5min.at/wien/5202611171103/flying-lili-neue-achterbahn-im-prater-startet-2027/",
       "description": "The operator expects test runs in spring and public opening during the 2027 season. The route extends over Lilis Welt toward the depot and Aquagaudi."
@@ -45,6 +50,17 @@
           "description": "Identifies MACK Rides, LSM propulsion, approximately 600 m of track and the former Super 8er Bahn site. The photograph supplied by Lilis Welt shows foundation work."
         }
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Operator shares design specifications and opening target",
+      "description": "Lilis Welt expected spring 2027 testing and aimed to open by summer 2027.",
+      "sources": [
+        {
+          "name": "InterPark — Flying Lili specifications from Lilis Welt",
+          "url": "https://interpark.co.uk/latest-news/flying-lili-takes-shape-at-vienna-prater/"
+        }
+      ]
     }
   ],
   "manufacturerIds": [
@@ -61,12 +77,16 @@
     ],
     "lengthM": 600,
     "metrics": {
-      "heightM": 20
+      "heightM": 20,
+      "inversionsCount": 0
     }
   },
   "capacity": {
-    "trainsOrVehicles": 1,
+    "trainsOrVehicles": 2,
     "seatsPerVehicle": 12,
     "notes": "Three cars with four seats each."
+  },
+  "heightRestrictionCm": {
+    "min": 100
   }
 }
