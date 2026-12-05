@@ -3879,13 +3879,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q134395574; https://www.rivertonparkmaine.com/home; https://www.porthouse.org/373/Riverton-Park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Riverview Park (Iowa) — q7338763
-
-- Record: `src/content/parks/riverview-park-iowa-q7338763.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7338763; https://rcdb.com/r.htm?ol=6261&ot=3
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Roadside station Ai-land Yubetsu — q11641304
 
 - Record: `src/content/parks/roadside-station-ai-land-yubetsu-q11641304.json`; outcome: `notInvestigated`.
