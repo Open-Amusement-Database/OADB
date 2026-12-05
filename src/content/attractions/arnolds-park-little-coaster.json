@@ -1,0 +1,109 @@
+{
+  "id": "arnolds-park-little-coaster",
+  "slug": "arnolds-park-little-coaster",
+  "draft": false,
+  "parkId": "q110419376",
+  "name": "Little Coaster",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Vintage Miler Manufacturing steel oval kiddie roller coaster (also called Kiddie Coaster and formerly Rollo Coaster) operating since 1959. Closed due to rising repair costs and sold via Rides 4-U in August 2026, though still displayed on the park's website directory as of December 2026.",
+  "manufacturerIds": [
+    "miler-manufacturing"
+  ],
+  "rideModel": "unknown",
+  "heightRestrictionCm": {
+    "min": 76,
+    "max": 137
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 5,
+    "seatsPerVehicle": 2,
+    "notes": "Single five-car train seating two riders per car (10 riders total)."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Arnolds Park: Kiddie Coaster",
+      "url": "https://arnoldspark.com/project/kiddie-coaster/",
+      "description": "Official ride page lists 30 to 54 inches (Guest Information lists 36 to 54 inches). Still listed online in December 2026 despite August 2026 closure notice and sale."
+    },
+    {
+      "name": "Arnolds Park: Guest Information",
+      "url": "https://arnoldspark.com/guest-information/",
+      "description": "Official ride height and safety restrictions page. Checked 2026-12-05."
+    },
+    {
+      "name": "Arnolds Park: Park Map (2025 edition)",
+      "url": "https://arnoldspark.com/park-map/",
+      "description": "Official park map image (ArnoldsPark-Map.png, uploaded January 2025). Visually inspected 2026-12-05."
+    },
+    {
+      "name": "Rides 4-U: Kid Coaster (ID 3831 - SOLD!)",
+      "url": "https://rides4u.com/equipment/view/3831",
+      "description": "Used-ride broker listing identifying the Miler park-model Kid Coaster priced at $29,000 USD and marked SOLD. Checked 2026-12-05."
+    },
+    {
+      "name": "Coasterpedia: Arnolds Park",
+      "url": "https://coasterpedia.net/wiki/Arnolds_Park",
+      "description": "Enthusiast encyclopedia listing current and former coasters and flat rides with newspaper and trade citations used as discovery leads. Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "1959",
+      "title": "Opens at Arnolds Park",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Arnolds Park",
+          "url": "https://coasterpedia.net/wiki/Arnolds_Park",
+          "description": "Enthusiast encyclopedia listing current and former coasters and flat rides with newspaper and trade citations used as discovery leads. Checked 2026-12-05."
+        }
+      ]
+    },
+    {
+      "date": "2026-08",
+      "title": "Closed and sold",
+      "description": "Arnolds Park announced the coaster's retirement in August 2026 due to rising repair costs, and the Miler park-model coaster was marked SOLD on Rides 4-U (ID 3831).",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Rides 4-U: Kid Coaster (ID 3831 - SOLD!)",
+          "url": "https://rides4u.com/equipment/view/3831",
+          "description": "Used-ride broker listing identifying the Miler park-model Kid Coaster priced at $29,000 USD and marked SOLD. Checked 2026-12-05."
+        },
+        {
+          "name": "Coasterpedia: Arnolds Park",
+          "url": "https://coasterpedia.net/wiki/Arnolds_Park",
+          "description": "Enthusiast encyclopedia listing current and former coasters and flat rides with newspaper and trade citations used as discovery leads. Checked 2026-12-05."
+        }
+      ]
+    }
+  ]
+}
