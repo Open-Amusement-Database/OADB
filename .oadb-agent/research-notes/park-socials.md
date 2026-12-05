@@ -431,13 +431,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q464445; http://www.canevaworld.it/; https://www.canevaworld.it/; https://www.canevaworld.it/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Carousel Gardens Amusement Park — q5045561
-
-- Record: `src/content/parks/carousel-gardens-amusement-park-q5045561.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5045561; https://neworleanscitypark.org/visit-city-park/carousel-gardens-amusement-park/; http://neworleanscitypark.com/carousel_gardens.html; https://neworleanscitypark.org/visit-city-park/carousel-gardens-amusement-park/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Cascade Park — q5048153
 
 - Record: `src/content/parks/cascade-park-q5048153.json`; outcome: `notInvestigated`.

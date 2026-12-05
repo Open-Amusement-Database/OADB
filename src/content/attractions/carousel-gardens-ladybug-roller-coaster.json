@@ -1,0 +1,124 @@
+{
+  "id": "carousel-gardens-ladybug-roller-coaster",
+  "slug": "ladybug-roller-coaster",
+  "draft": false,
+  "parkId": "q5045561",
+  "name": "Ladybug Roller Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Family steel roller coaster manufactured by Zierer (Force Two model) beneath the live oak trees of Carousel Gardens Amusement Park. Opened in early 2015 to replace the park's 1988 Live Oak Ladybug coaster after Hurricane Katrina floodwater corrosion.",
+  "location": {
+    "lat": 29.987323,
+    "lng": -90.099174
+  },
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "ingenieurbuero-stengel",
+      "role": "designer",
+      "notes": "Engineering design of the Zierer Force Two model."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-force-two"
+  },
+  "heightRestrictionCm": {
+    "min": 102,
+    "minUnaccompanied": 132
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 10,
+    "seatsPerVehicle": 2,
+    "restraintType": "lapBar"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 9.1,
+      "maxSpeedKmh": 32.2,
+      "inversionsCount": 0
+    }
+  },
+  "imageIds": [
+    "daf9d925-8c28-4bca-8cc5-8a2300c04f2f"
+  ],
+  "primaryImageId": "daf9d925-8c28-4bca-8cc5-8a2300c04f2f",
+  "sources": [
+    {
+      "name": "New Orleans City Park: Carousel Gardens Amusement Park",
+      "url": "https://neworleanscitypark.org/visit-city-park/carousel-gardens-amusement-park/",
+      "description": "Official park page naming Ladybug Roller Coaster with minimum height 52 inches (or 40 inches with a paid adult) (checked 2026-12-05)."
+    },
+    {
+      "name": "Coaster Trips (Richard Bannister): Carousel Gardens",
+      "url": "https://www.bannister.org/coasters/trips/2021/0821.htm",
+      "description": "Identifies the 2015 coaster as a Zierer Force Two running a three-lap cycle, replacing the earlier Zierer Tivoli Medium."
+    },
+    {
+      "name": "New Orleans Public Library: National Roller Coaster Day",
+      "url": "https://nolalibrary.org/2026/08/14/roller-coasters/",
+      "description": "Reports March 2015 public opening and three-lap cycle; reports promotional figures of 40 ft height and 25 mph speed, whereas Zierer Force Two / RCDB technical specifications report 30 ft (9.1 m) height and 20 mph (32.2 km/h) speed (preferred here)."
+    },
+    {
+      "name": "Amusement Today (May 2015, p. 6)",
+      "url": "https://amusementtoday.com/backissues/May-2015-LoRes.pdf",
+      "description": "2015 North America Park Preview listing New Orleans City Park's new Zierer coaster under the name Live Oak Lady Bug (printed with the typo 'Zierer Force Once'; Force Two is confirmed by train length and independent observation)."
+    },
+    {
+      "name": "Roller Coaster DataBase: Lady Bug (discovery index)",
+      "url": "https://rcdb.com/7655.htm",
+      "description": "Discovery index corroborating Zierer Force Two model, Ing.-Büro Stengel design, 30 ft (9.1 m) height, 20 mph (32.2 km/h) speed, and 10-car, 20-rider train."
+    },
+    {
+      "name": "OpenStreetMap contributors: Lady Bug",
+      "url": "https://www.openstreetmap.org/node/7058576081",
+      "description": "Mapped attraction location inside Carousel Gardens Amusement Park. ODbL data."
+    }
+  ],
+  "history": [
+    {
+      "dateCandidates": [
+        {
+          "date": "2015-02-28",
+          "sources": [
+            {
+              "name": "Coasterpedia: Carousel Gardens Amusement Park",
+              "url": "https://coasterpedia.net/wiki/Carousel_Gardens_Amusement_Park",
+              "description": "Records February 28, 2015 opening date for Ladybug Roller Coaster."
+            }
+          ]
+        },
+        {
+          "date": "2015-03",
+          "sources": [
+            {
+              "name": "New Orleans Public Library: National Roller Coaster Day",
+              "url": "https://nolalibrary.org/2026/08/14/roller-coasters/",
+              "description": "Reports the replacement coaster opened to the public in March 2015."
+            }
+          ]
+        }
+      ],
+      "title": "Opened at Carousel Gardens",
+      "description": "Opened as the replacement for the original 1988 Live Oak Ladybug coaster.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
