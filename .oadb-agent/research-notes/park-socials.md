@@ -746,13 +746,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q105888062; https://nara-media.s3.amazonaws.com/electronic-records/rg-079/NPS_MO/MO_SPFindingAid.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Delta Village — q5254776
-
-- Record: `src/content/parks/delta-village-q5254776.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5254776; https://communityconnectionssjc.org/programs/details/delta_village_apartments
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Dickens World — q3026653
 
 - Record: `src/content/parks/dickens-world-q3026653.json`; outcome: `blocked`.
