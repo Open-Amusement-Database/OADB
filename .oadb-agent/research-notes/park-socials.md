@@ -4061,13 +4061,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1289155; https://www.cityguide-dubai.com/things-to-do/attractions/six-flags-dubai/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Six Flags New Orleans — q648192
-
-- Record: `src/content/parks/six-flags-new-orleans-q648192.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q648192; http://www.sixflags.com:80/parks/neworleans/index.asp; https://web.archive.org/web/20050801231838/http://www.sixflags.com:80/parks/neworleans/index.asp; https://www.sfno.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Six Flags Zhejiang — q29469142
 
 - Record: `src/content/parks/six-flags-zhejiang-q29469142.json`; outcome: `blocked`.

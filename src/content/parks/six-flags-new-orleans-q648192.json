@@ -4,9 +4,44 @@
   "slug": "six-flags-new-orleans",
   "wikidataId": "Q648192",
   "name": "Six Flags New Orleans",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Orleans Parish",
     "countryCode": "US"
-  }
+  },
+  "sources": [
+    {
+      "name": "City of New Orleans — 2013 Comprehensive Annual Financial Report",
+      "url": "https://nola.gov/nola/media/Finance/Treasury/CAFR/City-of-New-Orleans-2013-CAFR.pdf#page=69",
+      "description": "Identifies Jazzland as the theme park whose management Six Flags assumed in 2002 and which was renamed Six Flags New Orleans."
+    },
+    {
+      "name": "Six Flags, Inc. — 2009 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/701374/000110465910012502/a09-35841_110k.htm",
+      "description": "The operator describes the venue as a theme park. It was closed by August 2005 and never reopened after Hurricane Katrina. Six Flags decided against reopening in 2008 and agreed with the city to terminate the lease in 2009."
+    },
+    {
+      "name": "New Orleans Redevelopment Authority — 2026 Annual Scope of Work",
+      "url": "https://www.noraworks.org/images/NORA-2026-AnnualScopeofWork-V03.pdf#page=12",
+      "description": "The authority identifies the former amusement park site in New Orleans East, reports demolition of former rides in 2025, and describes the separate Bayou Phoenix redevelopment."
+    }
+  ],
+  "history": [
+    {
+      "date": "2005-08",
+      "title": "Park ceased operating",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Six Flags, Inc. — 2009 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/701374/000110465910012502/a09-35841_110k.htm"
+        }
+      ]
+    }
+  ]
 }
