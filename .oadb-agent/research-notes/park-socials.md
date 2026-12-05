@@ -1702,13 +1702,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3887518; https://assets.korearisk.com/uploads/sites/5/2022/10/pyongyang-times-2022-1001.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Kaintuck Territory — q6348155
-
-- Record: `src/content/parks/kaintuck-territory-q6348155.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6348155; https://lakehouseinn.com/our-story
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Karls Erlebnis-Dorf Döbeln — q125125313
 
 - Record: `src/content/parks/karls-erlebnis-dorf-dbeln-q125125313.json`; outcome: `notFound`.
