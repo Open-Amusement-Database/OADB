@@ -4796,13 +4796,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3568128; https://wildwaves.com/; https://wildwaves.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Wild West World — q3568134
-
-- Record: `src/content/parks/wild-west-world-q3568134.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3568134; https://www.wildwestworld.org/; http://www.wildwestworld.org; https://aroundus.com/p/9799640-wild-west-world
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Wildwood Amusement Park — q8001558
 
 - Record: `src/content/parks/wildwood-amusement-park-q8001558.json`; outcome: `notInvestigated`.
