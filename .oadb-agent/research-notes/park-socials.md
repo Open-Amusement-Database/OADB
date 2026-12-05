@@ -4873,13 +4873,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q109303171; https://www.nevisfsrc.com/wp-content/uploads/2024/04/OFAC-Specially-Designated-Nationals-and-Blocked-Persons-List-April-25-2024.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Wonderland Amusement Park — q8031891
-
-- Record: `src/content/parks/wonderland-amusement-park-q8031891.json`; outcome: `conflicting`.
-- Gap: Wikidata-linked article identifies historic Indianapolis park; search returns current Amarillo park. Reject Amarillo accounts.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8031891; https://www.wonderlandpark.com/; https://www.wonderlandpark.com/
-- Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
-
 ### Wonderland Amusement Park — q8031892
 
 - Record: `src/content/parks/wonderland-amusement-park-q8031892.json`; outcome: `notInvestigated`.
