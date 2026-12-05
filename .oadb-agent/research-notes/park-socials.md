@@ -4726,13 +4726,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q17064775; https://www.msd.utah.gov/352/White-City
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### White City — q3567767
-
-- Record: `src/content/parks/white-city-q3567767.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3567767; https://whitecity.utah.gov/files/80137203b/uocava_notice_2025.pdf.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### White City — q3567768
 
 - Record: `src/content/parks/white-city-q3567768.json`; outcome: `notInvestigated`.
