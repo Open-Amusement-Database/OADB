@@ -2,27 +2,84 @@
   "id": "lost-island-forbidden-lair",
   "slug": "lost-island-forbidden-lair",
   "draft": false,
-  "name": "Forbidden Lair",
   "parkId": "q105806364",
+  "enclosingParkRegionId": "lost-island-yuta",
+  "name": "Forbidden Lair",
   "status": "planned",
   "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Planned Rocky Mountain Construction family shuttle roller coaster in the Yuta realm, announced on August 16, 2026 for a summer 2027 opening as the world's first RMC Wild Moose installation. The train travels forwards and backwards on steel I-Box track with a 79-foot reverse lift hill, 910 feet of track, 38 mph top speed, and a subterranean tunnel.",
   "manufacturerIds": [
     "rocky-mountain-construction"
   ],
   "rideModel": {
     "rideModelId": "rmc-wild-moose"
   },
-  "description": "Family shuttle coaster planned for summer 2027. The train traverses the layout forwards and backwards.",
+  "heightRestrictionCm": {
+    "min": 99
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 277.4,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 24.1,
+      "maxSpeedKmh": 61.2,
+      "inversionsCount": 0
+    }
+  },
   "sources": [
     {
-      "name": "Lost Island — Forbidden Lair",
+      "name": "Lost Island Theme Park: Forbidden Lair",
       "url": "https://www.thelostisland.com/amusement-park/attractions/rollercoasters/forbidden-lair/",
-      "description": "Park listing identifies its new family coaster in Waterloo."
+      "description": "Official attraction page confirming Forbidden Lair family coaster and 39-inch minimum rider height (99 cm). Checked 2026-12-05."
     },
     {
       "name": "Laughing Place — Forbidden Lair vehicle unveiling at IAAPA",
       "url": "https://www.laughingplace.com/parks/lost-island-forbidden-lair-iaapa-expo/",
       "description": "Firsthand coverage of the park and manufacturer presentation identifies a shuttle version of the Wild Moose, planned for summer 2027."
+    },
+    {
+      "name": "Coaster101: Lost Island Theme Park Announces Forbidden Lair, First Ever RMC Family Shuttle Coaster (2026-08-16)",
+      "url": "https://www.coaster101.com/2026/08/16/lost-island-theme-park-announces-forbidden-lair-first-ever-rmc-family-shuttle-coaster/",
+      "description": "Confirms August 16, 2026 announcement, Yuta realm placement, 910-foot length (277.4 m), 79-foot reverse lift hill (24.1 m), 38 mph top speed (61.2 km/h), and first RMC Wild Moose model. Checked 2026-12-05."
+    },
+    {
+      "name": "Theme Park Tribune: Lost Island getting first-of-its-kind family coaster from RMC (2026-08-16)",
+      "url": "https://www.themeparktribune.com/lost-island-getting-first-of-its-kind-family-coaster-from-rmc/",
+      "description": "Confirms I-Box steel track, family shuttle layout, and summer 2027 target opening. Checked 2026-12-05."
+    },
+    {
+      "name": "Theme Park Insider: Lost Island announces RMC's first Wild Moose coaster (2026-08-17)",
+      "url": "https://www.themeparkinsider.com/flume/202608/12605/",
+      "description": "Corroborates 910-foot length, 79-foot height, 38 mph top speed, and 2027 debut. Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-08-16",
+      "title": "Announced for summer 2027",
+      "description": "Announced as the world's first Rocky Mountain Construction Wild Moose family shuttle coaster, planned to open in the Yuta realm in summer 2027.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "planned"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coaster101: Lost Island Theme Park Announces Forbidden Lair (2026-08-16)",
+          "url": "https://www.coaster101.com/2026/08/16/lost-island-theme-park-announces-forbidden-lair-first-ever-rmc-family-shuttle-coaster/",
+          "description": "Documents the August 16, 2026 announcement. Checked 2026-12-05."
+        }
+      ]
     }
   ]
 }

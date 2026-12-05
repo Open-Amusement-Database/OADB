@@ -1,0 +1,115 @@
+{
+  "id": "lost-island-yuta-falls",
+  "slug": "lost-island-yuta-falls",
+  "draft": false,
+  "parkId": "q105806364",
+  "enclosingParkRegionId": "lost-island-yuta",
+  "name": "Yuta Falls",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Interlink SuperFlume log flume in the Yuta realm featuring a 320-meter channel, 6-seater boats, two drops of 7 and 14 meters, and a central rock totem with a rotating water wheel. Delayed from 2022 by a March 10, 2022 construction fire and opened for the 2023 season.",
+  "manufacturerIds": [
+    "interlink-lg"
+  ],
+  "rideModel": {
+    "rideModelId": "interlink-super-flume"
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "seatsPerVehicle": 6,
+    "cycleTimeSeconds": 300,
+    "notes": "Interlink lists 6-seater themed boats and an approximate 5-minute ride duration."
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "conveyor",
+      "waterCurrent",
+      "gravity"
+    ],
+    "lengthM": 320,
+    "metrics": {
+      "dropM": 14
+    }
+  },
+  "imageIds": [
+    "cae27f9d-bf85-4d23-8776-94b2ce9f739b"
+  ],
+  "primaryImageId": "cae27f9d-bf85-4d23-8776-94b2ce9f739b",
+  "sources": [
+    {
+      "name": "Lost Island Theme Park: Yuta Falls",
+      "url": "https://www.thelostisland.com/amusement-park/attractions/water-rides/yuta-falls/",
+      "description": "Official attraction page confirming Yuta realm and 48-inch minimum height (122 cm). Checked 2026-12-05."
+    },
+    {
+      "name": "Interlink: Yuta Falls, Lost Island Theme Park case study",
+      "url": "https://www.interlink-lg.com/case-studies/yuta-falls-lost-island/",
+      "description": "Manufacturer case study confirming Interlink SuperFlume model, two drops of 7 and 14 meters, 6-rider boats, and 2023 opening. Checked 2026-12-05."
+    },
+    {
+      "name": "Interlink: Yuta Falls Superflume opens at Lost Island Theme Park",
+      "url": "https://www.interlink-lg.com/yuta-falls-opens/",
+      "description": "Manufacturer press release confirming 320-meter water channel, approximately 5-minute duration, 6-seater boats, and debut at the beginning of the 2023 season. Checked 2026-12-05."
+    },
+    {
+      "name": "KWAY Radio: Fire at Lost Island Destroys Building (2022-03-11)",
+      "url": "https://kwayradio.com/fire-at-lost-island-destroys-building/",
+      "description": "Reports March 10, 2022 fire destroying the flume queue building and control panel during construction. Checked 2026-12-05."
+    },
+    {
+      "name": "KCRG: Lost Island Theme Park to open Saturday, some rides not ready (2022-06-17)",
+      "url": "https://www.kcrg.com/2022/06/17/lost-island-theme-park-open-saturday-some-rides-not-ready/",
+      "description": "Reports June 18, 2022 opening and lists rides unavailable on opening day (Skyborne, Matugani, Rokava, Alzanu's Eye, Nika's Gift, Yuta Falls). Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "2022-03-10",
+      "title": "Queue building and control system destroyed by fire",
+      "description": "A fire during construction destroyed the 1,500-square-foot queue building and ride control panel, postponing Yuta Falls' opening from 2022 to 2023.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "underConstruction"
+        }
+      ],
+      "sources": [
+        {
+          "name": "KWAY Radio: Fire at Lost Island Destroys Building (2022-03-11)",
+          "url": "https://kwayradio.com/fire-at-lost-island-destroys-building/",
+          "description": "Documents the March 10, 2022 construction fire. Checked 2026-12-05."
+        },
+        {
+          "name": "KCRG: Lost Island Theme Park to open Saturday, some rides not ready (2022-06-17)",
+          "url": "https://www.kcrg.com/2022/06/17/lost-island-theme-park-open-saturday-some-rides-not-ready/",
+          "description": "Reports June 18, 2022 opening and lists rides unavailable on opening day (Skyborne, Matugani, Rokava, Alzanu's Eye, Nika's Gift, Yuta Falls). Checked 2026-12-05."
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Opened for the 2023 season",
+      "description": "Opened at the start of Lost Island Theme Park's second season in May 2023.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Interlink: Yuta Falls Superflume opens at Lost Island Theme Park",
+          "url": "https://www.interlink-lg.com/yuta-falls-opens/",
+          "description": "Confirms debut at the start of the 2023 season. Checked 2026-12-05."
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,4 @@
-# Kanonen — unresolved work
+# Kanonen: unresolved work
 
-- Image import is coordinator-owned. Verified candidate https://commons.wikimedia.org/wiki/File:Kanonen_2011.jpg (David Castor, CC0, 1490×2203, 3,107,394 bytes, SHA-1 66413757015d990289614ac6ad3f6bb8b026e550). Service inspection succeeded 2026-11-15; actual image still needs visual inspection before selection/import. Alternate File:Kanonen_-_Loop.JPG page confirms Albin Olsson, own work, 15 June 2012.
 - Exact Liseberg opening/closure dates and physical relocation date: Wikipedia reports 2005-04-23 / 2016-12-30; independently corroborated only to years here. Retrieve accessible contemporary park notices before increasing structured precision. Sources: https://sv.wikipedia.org/wiki/Kanonen and https://archive.ph/idd5r . Do not mistake the 2018-07-19 buyer disclosure in https://coasterforce.com/forums/threads/lost-island-theme-park-iowa-2022-kanonen-relocation.40712/page-5 for the actual sale day or movement date. The 2018 acquisition year and 2023-05-20 Lost Island opening are already sourced in the separate Matugani record; only the exact sale/physical movement dates remain unestablished.
 - Stengel design credit remains a Wikipedia discovery lead: https://sv.wikipedia.org/wiki/Kanonen . Verify against manufacturer/designer material or the contemporary interview before adding a designer relationship.
