@@ -1,98 +1,120 @@
 ---
+import ManufacturerRideGrid from "../../components/ManufacturerRideGrid.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPublishedCollection } from "../../lib/data";
+import { byId, getPublishedCollection } from "../../lib/data";
+import { getRidesByManufacturer, manufacturerRidePreviewLimit } from "../../lib/manufacturer-rides";
 
 export async function getStaticPaths() {
-  const organizations = await getPublishedCollection("organizations");
-  return organizations.map((organization) => ({
-    params: { slug: organization.data.slug },
-    props: { organization },
-  }));
+  const [organizations, models, parks, destinations, ridesByManufacturer] = await Promise.all([
+    getPublishedCollection("organizations"),
+    getPublishedCollection("rideModels"),
+    getPublishedCollection("parks"),
+    getPublishedCollection("destinations"),
+    getRidesByManufacturer(),
+  ]);
+  const organizationById = byId(organizations);
+  const today = new Date().toISOString().slice(0, 10);
+  return organizations.map(({ data: organization }) => {
+    const rides = ridesByManufacturer.get(organization.id) ?? [];
+    function hasCurrentRole(role: { organizationId: string; effectiveFrom?: string; effectiveTo?: string }) {
+      return role.organizationId === organization.id &&
+        (!role.effectiveFrom || role.effectiveFrom <= today.slice(0, role.effectiveFrom.length)) &&
+        (!role.effectiveTo || role.effectiveTo >= today.slice(0, role.effectiveTo.length));
+    }
+    const modelLinks = models.filter(({ data }) => data.manufacturerId === organization.id)
+      .map(({ data }) => ({ name: data.name, href: `/ride-models/${data.slug}` }));
+    const parkSections = (["ownership", "operation"] as const).map((role) => ({
+      id: `park-${role}`,
+      title: role === "ownership" ? "Parks owned" : "Parks operated",
+      entries: parks.filter(({ data }) => data[role]?.some(hasCurrentRole))
+        .map(({ data }) => ({ name: data.name, href: `/parks/${data.slug}` })),
+    }));
+    const destinationSections = (["ownership", "operation"] as const).map((role) => ({
+      id: `destination-${role}`,
+      title: role === "ownership" ? "Destinations owned" : "Destinations operated",
+      entries: destinations.filter(({ data }) => data[role]?.some(hasCurrentRole))
+        .map(({ data }) => ({ name: data.name, href: data.kind === "resort" ? `/resorts/${data.slug}` : undefined })),
+    }));
+    const sections = [
+      { id: "ride-models", title: "Ride models", entries: modelLinks },
+      ...parkSections,
+      ...destinationSections,
+    ].filter(({ entries }) => entries.length > 0);
+    for (const { entries } of sections) {
+      entries.sort((a, b) => a.name.localeCompare(b.name, "en"));
+    }
+    return {
+      params: { slug: organization.slug },
+      props: {
+        organization,
+        parent: organization.parentOrganizationId ? organizationById.get(organization.parentOrganizationId)?.data : undefined,
+        children: organizations.filter(({ data }) => data.parentOrganizationId === organization.id),
+        sections,
+        previewRides: rides.slice(0, manufacturerRidePreviewLimit),
+        rideCount: rides.length,
+      },
+    };
+  });
 }
 
-const { organization } = Astro.props;
-const [organizations, destinations, parks] = await Promise.all([
-  getPublishedCollection("organizations"),
-  getPublishedCollection("destinations"),
-  getPublishedCollection("parks"),
-]);
-
-const organizationById = new Map(organizations.map((entry) => [entry.data.id, entry]));
-const parentOrganization = organization.data.parentOrganizationId
-  ? organizationById.get(organization.data.parentOrganizationId)
-  : undefined;
-const childOrganizations = organizations.filter(
-  (entry) => entry.data.parentOrganizationId === organization.data.id,
-);
-const ownedParks = parks.filter((park) =>
-  park.data.ownership?.some((ownership) => ownership.organizationId === organization.data.id),
-);
-const operatedParks = parks.filter((park) =>
-  park.data.operation?.some((operation) => operation.organizationId === organization.data.id),
-);
-const ownedDestinations = destinations.filter((destination) =>
-  destination.data.ownership?.some(
-    (ownership) => ownership.organizationId === organization.data.id,
-  ),
-);
-const operatedDestinations = destinations.filter((destination) =>
-  destination.data.operation?.some(
-    (operation) => operation.organizationId === organization.data.id,
-  ),
-);
+const { organization, parent, children, sections, previewRides, rideCount } = Astro.props;
 ---
 
-<BaseLayout title={organization.data.name}>
-  <h1 class="text-3xl font-bold sm:text-4xl">{organization.data.name}</h1>
-  <p class="meta-text mt-2">
-    {organization.data.orgType} · {organization.data.countryCode}
-  </p>
+<BaseLayout title={organization.name}>
+  <h1 class="text-3xl font-bold sm:text-4xl">{organization.name}</h1>
+  <p class="meta-text mt-2">{organization.orgType} · {organization.countryCode}</p>
 
-  <section class="content-section" aria-labelledby="org-details-heading">
-    <h2 id="org-details-heading" class="text-xl font-semibold">Details</h2>
-    {organization.data.website && (
-      <p class="mt-2">
-        Website: <a href={organization.data.website}>Official organization website</a>
-      </p>
-    )}
-    {organization.data.wikidataId && (
-      <p class="mt-2">
-        Wikidata:{" "}
-        <a href={`https://www.wikidata.org/wiki/${organization.data.wikidataId}`}>
-          {organization.data.wikidataId}
-        </a>
-      </p>
-    )}
-  </section>
+  {(organization.website || organization.wikidataId) && (
+    <section class="content-section" aria-labelledby="org-details-heading">
+      <h2 id="org-details-heading" class="text-xl font-semibold">Details</h2>
+      {organization.website && (
+        <p class="mt-2">Website: <a href={organization.website}>Official organization website</a></p>
+      )}
+      {organization.wikidataId && (
+        <p class="mt-2">
+          Wikidata: <a href={`https://www.wikidata.org/wiki/${organization.wikidataId}`}>{organization.wikidataId}</a>
+        </p>
+      )}
+    </section>
+  )}
 
-  <section class="content-section" aria-labelledby="org-structure-heading">
-    <h2 id="org-structure-heading" class="text-xl font-semibold">Organization structure</h2>
-    {parentOrganization ? (
-      <p class="mt-2">
-        Parent: <a href={`/organizations/${parentOrganization.data.slug}`}>
-          {parentOrganization.data.name}
-        </a>
-      </p>
-    ) : (
-      <p class="meta-text mt-2">No parent organization recorded.</p>
-    )}
-    {childOrganizations.length > 0 && (
-      <>
-        <h3 class="mt-4 text-lg font-semibold">Subsidiaries</h3>
-        <ul class="mt-2 space-y-1">
-          {childOrganizations.map((child) => (
-            <li><a href={`/organizations/${child.data.slug}`}>{child.data.name}</a></li>
-          ))}
-        </ul>
-      </>
-    )}
-  </section>
+  {(parent || children.length > 0) && (
+    <section class="content-section" aria-labelledby="org-structure-heading">
+      <h2 id="org-structure-heading" class="text-xl font-semibold">Organization structure</h2>
+      {parent && <p class="mt-2">Parent: <a href={`/organizations/${parent.slug}`}>{parent.name}</a></p>}
+      {children.length > 0 && (
+        <>
+          <h3 class="mt-4 text-lg font-semibold">Subsidiaries</h3>
+          <ul class="mt-2 space-y-1">
+            {children.map(({ data }) => (
+              <li><a href={`/organizations/${data.slug}`}>{data.name}</a></li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  )}
 
-  <section class="content-section" aria-labelledby="org-assets-heading">
-    <h2 id="org-assets-heading" class="text-xl font-semibold">Owned and operated entities</h2>
-    <p class="meta-text mt-2">
-      Owned destinations: {ownedDestinations.length} · Operated destinations: {operatedDestinations.length}
-      · Owned parks: {ownedParks.length} · Operated parks: {operatedParks.length}
-    </p>
-  </section>
+  {sections.map(({ id, title, entries }) => (
+    <section class="content-section" aria-labelledby={id}>
+      <h2 id={id} class="text-xl font-semibold">{title}</h2>
+      <ul class="mt-3 gap-x-6 space-y-1 sm:columns-2 lg:columns-3">
+        {entries.map(({ name, href }) => (
+          <li class="break-inside-avoid">{href ? <a href={href}>{name}</a> : name}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  {rideCount > 0 && (
+    <section class="content-section" aria-labelledby="manufactured-rides">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="manufactured-rides" class="text-xl font-semibold">Rides manufactured</h2>
+        {rideCount > previewRides.length && (
+          <a href={`/organizations/${organization.slug}/rides`}>View all {rideCount} rides</a>
+        )}
+      </div>
+      <ManufacturerRideGrid rides={previewRides} />
+    </section>
+  )}
 </BaseLayout>
