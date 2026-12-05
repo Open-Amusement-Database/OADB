@@ -1,0 +1,123 @@
+{
+  "id": "adventureland-ia-dragon",
+  "slug": "adventureland-ia-dragon",
+  "draft": false,
+  "parkId": "q4033431",
+  "name": "Dragon",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "adventureland-ia-dragon-island",
+  "description": "O.D. Hopkins Associates double-looping steel roller coaster on Dragon Island (Iowa's first inverting coaster); operated from May 12, 1990 to September 29, 2019 and was dismantled in 2020 to make way for Dragon Slayer.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Dragon_(Adventureland)",
+  "manufacturerIds": [
+    "od-hopkins-associates"
+  ],
+  "capacity": {
+    "ridersPerHour": 800,
+    "ridersPerHourMethod": "claimed"
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 7,
+    "seatsPerVehicle": 4
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "lengthM": 798.6,
+    "metrics": {
+      "heightM": 27.4,
+      "dropM": 25.9,
+      "maxSpeedKmh": 88.5,
+      "steepestDropDeg": 45,
+      "inversionsCount": 2,
+      "maxGForce": 4.5
+    }
+  },
+  "imageIds": [
+    "f3a0f48d-a153-4825-b052-f7c8ff18f722"
+  ],
+  "primaryImageId": "f3a0f48d-a153-4825-b052-f7c8ff18f722",
+  "sources": [
+    {
+      "name": "Wikipedia, Dragon (Adventureland)",
+      "url": "https://en.wikipedia.org/wiki/Dragon_(Adventureland)",
+      "description": "Documents O.D. Hopkins manufacture, May 12, 1990 opening, September 29, 2019 closure, $2.1M cost, 90 ft height, 2,620 ft length (Coasterpedia cites 2,250 ft), and 2 vertical loops."
+    },
+    {
+      "name": "Park Hopping, Dragon and Splash Over going away (2020-05-22)",
+      "url": "https://parkhopping.com/2020/05/22/dragon-and-inverter-going-away-dragon-slayer-coming/",
+      "description": "Documents May 2020 dismantling of Dragon for Dragon Slayer."
+    },
+    {
+      "name": "Coasterpedia, Dragon (Adventureland)",
+      "url": "https://coasterpedia.net/wiki/Dragon_(Adventureland)",
+      "description": "Corroborates O.D. Hopkins double-looping steel coaster scrapped in 2020."
+    },
+    {
+      "name": "Little Village Magazine, 45 years of Adventureland (2019-05-15)",
+      "url": "https://littlevillagemag.com/a-midwestern-magic-kingdom-adventurelands-45-years/",
+      "description": "Regional feature interviewing founder Jack Krantz's daughter Molly Vincent on park history and rides."
+    }
+  ],
+  "history": [
+    {
+      "date": "1990-05-12",
+      "title": "Dragon opens on Dragon Island",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia, Dragon (Adventureland)",
+          "url": "https://en.wikipedia.org/wiki/Dragon_(Adventureland)"
+        }
+      ]
+    },
+    {
+      "date": "2019-09-29",
+      "title": "Final operating day at Adventureland",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia, Dragon (Adventureland)",
+          "url": "https://en.wikipedia.org/wiki/Dragon_(Adventureland)"
+        }
+      ]
+    },
+    {
+      "date": "2020-05",
+      "title": "Dismantled to make way for Dragon Slayer",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Park Hopping, Dragon and Splash Over going away (2020-05-22)",
+          "url": "https://parkhopping.com/2020/05/22/dragon-and-inverter-going-away-dragon-slayer-coming/"
+        }
+      ]
+    }
+  ]
+}

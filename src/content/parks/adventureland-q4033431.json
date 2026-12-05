@@ -1,23 +1,455 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q4033431",
   "slug": "adventureland-iowa",
   "wikidataId": "Q4033431",
   "name": "Adventureland",
+  "destinationId": "adventureland-resort",
   "status": "operating",
   "address": {
+    "streetAddress": "3200 Adventureland Drive",
     "locality": "Altoona",
     "region": "Iowa",
+    "postalCode": "50009",
     "countryCode": "US"
   },
-  "sources": [
+  "geo": {
+    "lat": 41.6508998,
+    "lng": -93.5006957
+  },
+  "timezone": "America/Chicago",
+  "website": "https://adventurelandpark.com/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Adventureland_(Iowa)",
+  "socials": {
+    "facebook": "https://www.facebook.com/AdventurelandParkIowa",
+    "instagram": "https://www.instagram.com/adventurelandresort",
+    "tiktok": "https://www.tiktok.com/@adventurelandresort"
+  },
+  "administrativeHierarchy": [
     {
-      "name": "Adventureland — current park history and operating identity",
-      "url": "https://www.adventurelandpark.com/discover-the-park/"
+      "adminLevel": 2,
+      "name": "United States"
     },
     {
-      "name": "Roller Coaster DataBase — Super Screamer at Adventureland, Iowa",
-      "url": "https://rcdb.com/216.htm"
+      "adminLevel": 4,
+      "name": "Iowa"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Polk County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Clay Township"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Altoona"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "adventure-lands-of-america",
+      "effectiveFrom": "1974",
+      "effectiveTo": "2021-12",
+      "notes": "Founded and owned by the Krantz family through Adventure Lands of America, Inc.",
+      "sources": [
+        {
+          "name": "Little Village Magazine, 45 years of Adventureland (2019-05-15)",
+          "url": "https://littlevillagemag.com/a-midwestern-magic-kingdom-adventurelands-45-years/",
+          "description": "Documents Jack Krantz founding Adventure Lands of America, Inc. and opening Adventureland in 1974."
+        },
+        {
+          "name": "WHO 13, Adventureland sold to Palace Entertainment (2021-12-21)",
+          "url": "https://who13.com/news/adventureland-resort-sold-to-amusement-park-company-palace-entertainment/",
+          "description": "Reports December 21, 2021 sale from the Krantz family to Palace Entertainment after nearly 50 years."
+        }
+      ]
+    },
+    {
+      "organizationId": "parques-reunidos",
+      "effectiveFrom": "2021-12",
+      "effectiveTo": "2025-05-27",
+      "notes": "Ultimate parent via U.S. subsidiary Palace Entertainment.",
+      "sources": [
+        {
+          "name": "WHO 13, Adventureland sold to Palace Entertainment (2021-12-21)",
+          "url": "https://who13.com/news/adventureland-resort-sold-to-amusement-park-company-palace-entertainment/",
+          "description": "Identifies Palace Entertainment as a U.S. subsidiary of Parques Reunidos acquiring Adventureland Resort."
+        },
+        {
+          "name": "Herschend, Completion of Palace Entertainment U.S. attractions acquisition (2025-05-27)",
+          "url": "https://www.hfecorp.com/whats-new/herschend-completes-acquisition-of-palace-entertainments-us-attractions/",
+          "description": "Confirms May 27, 2025 closing of Herschend's acquisition of Palace Entertainment's U.S. properties from Parques Reunidos."
+        }
+      ]
+    },
+    {
+      "organizationId": "herschend-family-entertainment",
+      "effectiveFrom": "2025-05-27",
+      "notes": "Ultimate parent following the May 27, 2025 acquisition of Palace Entertainment's U.S. attractions.",
+      "sources": [
+        {
+          "name": "Herschend, Completion of Palace Entertainment U.S. attractions acquisition (2025-05-27)",
+          "url": "https://www.hfecorp.com/whats-new/herschend-completes-acquisition-of-palace-entertainments-us-attractions/",
+          "description": "Confirms completion of the acquisition on May 27, 2025."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "adventure-lands-of-america",
+      "effectiveFrom": "1974",
+      "effectiveTo": "2021-12",
+      "sources": [
+        {
+          "name": "Little Village Magazine, 45 years of Adventureland (2019-05-15)",
+          "url": "https://littlevillagemag.com/a-midwestern-magic-kingdom-adventurelands-45-years/",
+          "description": "Documents Krantz family operation under Adventure Lands of America, Inc."
+        }
+      ]
+    },
+    {
+      "organizationId": "palace-entertainment",
+      "effectiveFrom": "2021-12",
+      "effectiveTo": "2025-05-27",
+      "sources": [
+        {
+          "name": "WHO 13, Adventureland sold to Palace Entertainment (2021-12-21)",
+          "url": "https://who13.com/news/adventureland-resort-sold-to-amusement-park-company-palace-entertainment/",
+          "description": "Reports Palace Entertainment acquiring and assuming operation of Adventureland Resort."
+        },
+        {
+          "name": "WHO 13, Adventureland kicks off 50th season (2024-05-18)",
+          "url": "https://who13.com/news/adventureland-kicks-off-50th-season/",
+          "description": "Identifies Palace Entertainment public relations oversight during the 2024 50th-anniversary season."
+        }
+      ]
+    },
+    {
+      "organizationId": "herschend-family-entertainment",
+      "effectiveFrom": "2025-05-27",
+      "notes": "Current visitor contracts (Terms of Use and Terms of Sale, effective March 3, 2026) identify Herschend Family Entertainment Corporation and Herschend Entertainment Company, LLC d/b/a Herschend Family Entertainment.",
+      "sources": [
+        {
+          "name": "Adventureland, Official Terms of Sale (effective 2026-03-03)",
+          "url": "https://adventurelandpark.com/Terms-Of-Sale",
+          "description": "Live visitor Terms of Sale identifying Herschend Family Entertainment Corporation and Herschend Entertainment Company, LLC d/b/a Herschend Family Entertainment."
+        },
+        {
+          "name": "Adventureland, A New Season of Memories Awaits (2026-05-12)",
+          "url": "https://adventurelandpark.com/press/a-new-season-of-memories-awaits/",
+          "description": "General Manager Mike Lusky welcomes guests to the 2026 season under new family ownership with Herschend's mission 'Creating Memories Worth Repeating'."
+        }
+      ]
+    }
+  ],
+  "waterparks": [
+    {
+      "id": "adventureland-ia-adventure-bay",
+      "name": "Adventure Bay",
+      "status": "operating",
+      "website": "https://adventurelandpark.com/adventure-bay/adventure-bay-rides/",
+      "description": "Seasonal water park included with Adventureland admission, featuring Kokomo Kove, Heron Harbor, ProSlide waterslides (Bermuda Quadrangle, Gang Plank & Pirates' Plummet, Hyperlight, Reef Racer), Caribbean Cruiser lazy river, Pirates' Port Pool, Shipwreck Shores, and Breaker Beach Wave Pool.",
+      "sources": [
+        {
+          "name": "Adventureland, Adventure Bay Rides directory",
+          "url": "https://adventurelandpark.com/adventure-bay/adventure-bay-rides/",
+          "description": "Official directory of Adventure Bay attractions."
+        },
+        {
+          "name": "Amusement Today, New waterpark a big hit at Iowa's Adventureland Park (October 2010, pp. 1, 3)",
+          "url": "https://amusementtoday.com/backissues/at_october_2010_web.pdf",
+          "description": "Documents 2008 Kokomo Kove debut, 2009 Heron Harbor addition, and mid-July 2010 $6 million expansion into Adventure Bay."
+        },
+        {
+          "name": "Adventureland, Twisted Tiki press release (2026-11-17)",
+          "url": "https://adventurelandpark.com/press/all-new-twisted-tiki-water-slide/",
+          "description": "Announces groundbreaking on Twisted Tiki (ProSlide 5-story family raft slide) for summer 2027, Adventure Bay's first footprint expansion since 2012."
+        }
+      ],
+      "history": [
+        {
+          "date": "2008",
+          "title": "Water play area opens with Kokomo Kove",
+          "description": "Opened in 2008 with the WhiteWater West RainFortress play structure Kokomo Kove (originally branded Adventure Island).",
+          "sources": [
+            {
+              "name": "Amusement Today, New waterpark a big hit at Iowa's Adventureland Park (October 2010, pp. 1, 3)",
+              "url": "https://amusementtoday.com/backissues/at_october_2010_web.pdf"
+            }
+          ]
+        },
+        {
+          "date": "2010-07",
+          "title": "Expands as Adventure Bay water park",
+          "description": "Opened as a full-scale water park in mid-July 2010 under the Adventure Bay name following a $6 million ProSlide expansion.",
+          "changes": [
+            {
+              "path": "name",
+              "oldValue": "Adventure Island",
+              "newValue": "Adventure Bay"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Amusement Today, New waterpark a big hit at Iowa's Adventureland Park (October 2010, pp. 1, 3)",
+              "url": "https://amusementtoday.com/backissues/at_october_2010_web.pdf"
+            }
+          ]
+        },
+        {
+          "date": "2012",
+          "title": "Breaker Beach Wave Pool and Shipwreck Shores open",
+          "sources": [
+            {
+              "name": "Adventureland, Twisted Tiki press release (2026-11-17)",
+              "url": "https://adventurelandpark.com/press/all-new-twisted-tiki-water-slide/"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-24",
+          "title": "Typhoon reopens as Hyperlight",
+          "description": "Reimagined Typhoon waterslide debuted as Hyperlight with iSlide laser lighting and surround sound when Adventure Bay opened for 2025.",
+          "sources": [
+            {
+              "name": "Amusement Today, June 2025 issue (p. 19)",
+              "url": "https://amusementtoday.com/issues/2025/202506/assets/downloads/AT-June-2025i.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "c8583982-2496-4fbf-ab5e-ba348443d30a",
+    "44859565-38e7-48ea-9095-03a971ed852c"
+  ],
+  "primaryImageId": "c8583982-2496-4fbf-ab5e-ba348443d30a",
+  "history": [
+    {
+      "date": "1974-08-16",
+      "title": "Adventureland amusement park rides open to the public",
+      "description": "Founded by Jack Krantz under Adventure Lands of America, Inc.; following Main Street's late-July 1974 opening and storm damage delays, the park's initial rides opened on August 16, 1974, with the first full season beginning in May 1975.",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Adventureland"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Adventureland, Discover the Park",
+          "url": "https://adventurelandpark.com/discover-the-park/",
+          "description": "Official history confirms 1974 opening by Jack Krantz."
+        },
+        {
+          "name": "Little Village Magazine, 45 years of Adventureland (2019-05-15)",
+          "url": "https://littlevillagemag.com/a-midwestern-magic-kingdom-adventurelands-45-years/",
+          "description": "Quotes Molly Vincent confirming the partial 1974 season, storm damage delay, and Main Street opening."
+        },
+        {
+          "name": "Coasterpedia, Adventureland (USA-Iowa)",
+          "url": "https://coasterpedia.net/wiki/Adventureland_(USA-Iowa)",
+          "description": "Records August 16, 1974 opening date for park rides citing contemporaneous Des Moines Tribune advertising."
+        }
+      ]
+    },
+    {
+      "date": "1978-07-04",
+      "title": "Tornado wooden roller coaster opens",
+      "description": "William Cobb-designed wooden roller coaster named after the 1974 tornado that delayed Adventureland's opening.",
+      "sources": [
+        {
+          "name": "Adventureland, Tornado official ride page",
+          "url": "https://adventurelandpark.com/discover-the-park/adventureland-rides/tornado/",
+          "description": "Confirms July 4, 1978 opening date."
+        }
+      ]
+    },
+    {
+      "date": "1980",
+      "title": "Riverview section opens with relocated Des Moines Riverview Park rides",
+      "description": "Added an island section (renamed Dragon Island in 1990) featuring rides and attractions acquired after the 1978 closure of Des Moines's Riverview Park.",
+      "sources": [
+        {
+          "name": "Little Village Magazine, 45 years of Adventureland (2019-05-15)",
+          "url": "https://littlevillagemag.com/a-midwestern-magic-kingdom-adventurelands-45-years/"
+        },
+        {
+          "name": "Coasterpedia, Adventureland (USA-Iowa)",
+          "url": "https://coasterpedia.net/wiki/Adventureland_(USA-Iowa)"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Water park debuts with Kokomo Kove",
+      "description": "Opened Kokomo Kove water play structure, later expanded in mid-July 2010 as Adventure Bay Water Park.",
+      "sources": [
+        {
+          "name": "Amusement Today, New waterpark a big hit at Iowa's Adventureland Park (October 2010, pp. 1, 3)",
+          "url": "https://amusementtoday.com/backissues/at_october_2010_web.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2010-02-20",
+      "title": "Winter fire destroys east side of Main Street",
+      "description": "Roof collapse under ice and snow triggered a fire that destroyed the east-side Main Street shops and arcade, rebuilt for the 2011 season.",
+      "sources": [
+        {
+          "name": "Coasterpedia, Adventureland (USA-Iowa)",
+          "url": "https://coasterpedia.net/wiki/Adventureland_(USA-Iowa)"
+        }
+      ]
+    },
+    {
+      "date": "2016-06-04",
+      "title": "Monster opens as the first Gerstlauer Infinity Coaster in the United States",
+      "sources": [
+        {
+          "name": "WHO 13, Long Line of Thrill-Seekers Ride 'The Monster' (2016-06-04)",
+          "url": "https://who13.com/news/long-line-of-thrill-seekers-ride-the-monster-at-adventureland-for-first-time/"
+        }
+      ]
+    },
+    {
+      "date": "2021-12-21",
+      "title": "Palace Entertainment announces acquisition of Adventureland Resort",
+      "description": "Ended 47 years of Krantz family ownership under Adventure Lands of America, Inc.",
+      "sources": [
+        {
+          "name": "WHO 13, Adventureland sold to Palace Entertainment (2021-12-21)",
+          "url": "https://who13.com/news/adventureland-resort-sold-to-amusement-park-company-palace-entertainment/"
+        }
+      ]
+    },
+    {
+      "date": "2023-06-24",
+      "title": "Flying Viking and Draken Falls open",
+      "description": "Intertwined Zamperla junior roller coaster and Super Flumez water ride debuted.",
+      "sources": [
+        {
+          "name": "Theme Park Tribune, Iowa's Adventureland opening two new rides on June 24 (2023-06-21)",
+          "url": "https://www.themeparktribune.com/iowas-adventureland-opening-two-new-rides-on-june-24/"
+        },
+        {
+          "name": "Blooloop, Zamperla launches new integrated rides package at Adventureland (2023-07-11)",
+          "url": "https://blooloop.com/theme-park/news/zamperla-adventureland/"
+        }
+      ]
+    },
+    {
+      "date": "2024-05-18",
+      "title": "50th-anniversary season opens with reimagined Underground",
+      "sources": [
+        {
+          "name": "WHO 13, Adventureland kicks off 50th season (2024-05-18)",
+          "url": "https://who13.com/news/adventureland-kicks-off-50th-season/"
+        }
+      ]
+    },
+    {
+      "date": "2025-05-27",
+      "title": "Herschend completes acquisition of Adventureland",
+      "description": "Herschend Family Entertainment Corporation completed the acquisition of Palace Entertainment's U.S. properties from Parques Reunidos.",
+      "sources": [
+        {
+          "name": "Herschend, Completion of Palace Entertainment U.S. attractions acquisition (2025-05-27)",
+          "url": "https://www.hfecorp.com/whats-new/herschend-completes-acquisition-of-palace-entertainments-us-attractions/"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-16",
+      "title": "2026 operating season opens",
+      "description": "Opened May 16, 2026 with new seasonal programming including Neon Nights at Adventure Bay.",
+      "sources": [
+        {
+          "name": "Adventureland, The Thrills Are Back (2026-05-12)",
+          "url": "https://adventurelandpark.com/press/the-thrills-are-back/"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-15",
+      "title": "2027 season opening announced",
+      "description": "Planned 2027 seasonal opening date announced December 4, 2026 (Adventure Bay slated for May 28, 2027 with Twisted Tiki); does not establish completed operation.",
+      "sources": [
+        {
+          "name": "Amusement Today, Adventureland announces 2027 opening day & full event calendar (2026-12-04)",
+          "url": "https://amusementtoday.com/2026/12/adventureland-announces-2027-opening-day-full-event-calendar/"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Adventureland, Official website and Discover the Park",
+      "url": "https://adventurelandpark.com/discover-the-park/",
+      "description": "Official park identity, 1974 founding by Jack Krantz, and social links (Facebook, Instagram, TikTok) verified on homepage."
+    },
+    {
+      "name": "Adventureland, Directions & Parking",
+      "url": "https://adventurelandpark.com/plan-your-visit/directions-parking/",
+      "description": "Official visitor address: 3200 Adventureland Drive, Altoona, IA 50009. Footer Google Maps link also references the park gate address 305 34th Ave NW, Altoona, IA 50009."
+    },
+    {
+      "name": "Adventureland, Official Terms of Sale (effective 2026-03-03)",
+      "url": "https://adventurelandpark.com/Terms-Of-Sale",
+      "description": "Current visitor contract identifying Herschend Family Entertainment Corporation and Herschend Entertainment Company, LLC d/b/a Herschend Family Entertainment."
+    },
+    {
+      "name": "Adventureland, 2026 Official Park Map",
+      "url": "https://hfe.widen.net/view/pdf/hbebjrpanl/ADV26_Map_Adventureland_Park_Main_Map_2026_96x48.pdf",
+      "description": "2026 official park map confirming active dry rides, Adventure Bay attractions, non-ride venues, and social media channels."
+    },
+    {
+      "name": "Adventureland, 2026 One-Page Park Summary",
+      "url": "https://hfe.widen.net/s/xmtdxddtn9/adv-one-sheeter-2026",
+      "description": "Official 2026 media fact sheet summarizing the park's 50+ year history, 35+ dry rides, and included Adventure Bay water park."
+    },
+    {
+      "name": "OpenStreetMap contributors, Adventureland amusement park",
+      "url": "https://www.openstreetmap.org/relation/17289191",
+      "description": "Canonical OSM multipolygon for Adventureland amusement park (representative coordinates 41.6508998, -93.5006957; distinct from the larger Adventureland Resort multipolygon relation/17289051). OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors, Iowa, Polk County, Clay Township, and Altoona",
+      "url": "https://www.openstreetmap.org/relation/128650",
+      "description": "Canonical OSM administrative containment hierarchy: United States (level 2), Iowa (level 4, relation/161650), Polk County (level 6, relation/1783069), Clay Township (level 7, relation/21694749), Altoona (level 8, relation/128650). ODbL."
+    },
+    {
+      "name": "49 CFR 71.6, Central Time Zone",
+      "url": "https://www.ecfr.gov/current/title-49/subtitle-A/part-71/section-71.6",
+      "description": "Iowa uses the Central Time Zone (America/Chicago)."
+    },
+    {
+      "name": "Little Village Magazine, 45 years of Adventureland (2019-05-15)",
+      "url": "https://littlevillagemag.com/a-midwestern-magic-kingdom-adventurelands-45-years/",
+      "description": "Detailed historical feature interviewing founder Jack Krantz's daughter Molly Vincent."
+    },
+    {
+      "name": "WHO 13, Adventureland sold to Palace Entertainment (2021-12-21)",
+      "url": "https://who13.com/news/adventureland-resort-sold-to-amusement-park-company-palace-entertainment/",
+      "description": "Documents December 21, 2021 acquisition by Palace Entertainment (Parques Reunidos)."
+    },
+    {
+      "name": "Herschend, Completion of Palace Entertainment U.S. attractions acquisition (2025-05-27)",
+      "url": "https://www.hfecorp.com/whats-new/herschend-completes-acquisition-of-palace-entertainments-us-attractions/",
+      "description": "Confirms May 27, 2025 closing of Herschend's acquisition of Palace Entertainment's U.S. properties."
+    },
+    {
+      "name": "Amusement Today, Adventureland announces 2027 opening day & full event calendar (2026-12-04)",
+      "url": "https://amusementtoday.com/2026/12/adventureland-announces-2027-opening-day-full-event-calendar/",
+      "description": "Confirms active operating status and announced May 15, 2027 season opening."
     }
   ]
 }

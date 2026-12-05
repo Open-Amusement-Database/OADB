@@ -1,0 +1,80 @@
+{
+  "id": "adventureland-ia-g-force",
+  "slug": "adventureland-ia-g-force",
+  "draft": false,
+  "parkId": "q4033431",
+  "name": "G-Force",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "enclosingParkRegionId": "adventureland-ia-main-street",
+  "description": "HUSS Break Dance spinning flat ride opened in 1997 and relocated indoors inside the rebuilt Main Street Penny Arcade in 2011.",
+  "manufacturerIds": [
+    "huss-park-attractions"
+  ],
+  "rideModel": {
+    "rideModelId": "huss-break-dance"
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "sources": [
+    {
+      "name": "Adventureland, G-Force official ride page",
+      "url": "https://adventurelandpark.com/discover-the-park/adventureland-rides/g-force/",
+      "description": "Confirms Penny Arcade indoor location and 48 in minimum height (Accessibility Guide lists 52 in; ride page states 48 in)."
+    },
+    {
+      "name": "Adventureland, Theme Park Accessibility Guide",
+      "url": "https://adventurelandpark.com/accessibility/adventureland-theme-park/",
+      "description": "Official accessibility and height restriction guide."
+    },
+    {
+      "name": "Wikipedia, Adventureland (Iowa)",
+      "url": "https://en.wikipedia.org/wiki/Adventureland_(Iowa)",
+      "description": "Park attraction chronology and historical overview."
+    },
+    {
+      "name": "Adventureland, 2026 Official Park Map",
+      "url": "https://hfe.widen.net/view/pdf/hbebjrpanl/ADV26_Map_Adventureland_Park_Main_Map_2026_96x48.pdf",
+      "description": "Confirms active 2026 placement on official park map."
+    }
+  ],
+  "history": [
+    {
+      "date": "1997",
+      "title": "G-Force opens outdoors at Adventureland",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia, Adventureland (Iowa)",
+          "url": "https://en.wikipedia.org/wiki/Adventureland_(Iowa)",
+          "description": "Park attraction chronology and historical overview."
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Relocated indoors inside the rebuilt Main Street Penny Arcade",
+      "changes": [
+        {
+          "path": "environment",
+          "oldValue": "outdoor",
+          "newValue": "indoor"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia, Adventureland (Iowa)",
+          "url": "https://en.wikipedia.org/wiki/Adventureland_(Iowa)",
+          "description": "Park attraction chronology and historical overview."
+        }
+      ]
+    }
+  ]
+}
