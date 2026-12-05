@@ -11,6 +11,7 @@ export default defineConfig({
   adapter: netlify(),
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
+    "/ride-models/intamin-rapids-ride": "/ride-models/rapids-ride",
     "/ride-models/powered-coaster": "/ride-models/mack-powered-coaster",
     "/parks/skara-sommarland/skara-sune-kaos-pa-campingen":
       "/parks/skara-sommarland/shows/skara-sune-kaos-pa-campingen",
