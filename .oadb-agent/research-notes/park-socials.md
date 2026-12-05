@@ -1765,13 +1765,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2028841; https://kennywood.com/; http://www.kennywood.com; https://www.paamusementparks.com/attractions/kennywood/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Kentucky Kingdom — q369789
-
-- Record: `src/content/parks/kentucky-kingdom-q369789.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q369789; https://www.kentuckykingdom.com/; http://www.kentuckykingdom.com/; https://www.kentuckykingdom.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Kids play park Kazka — q56357681
 
 - Record: `src/content/parks/kids-play-park-kazka-q56357681.json`; outcome: `blocked`.
@@ -5037,7 +5030,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/junglia-okinawa-q133878783.json` — https://www.wikidata.org/wiki/Q133878783: threads = junglia_okinawa_official. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/kansai-cycle-sports-center-q11656208.json` — https://www.wikidata.org/wiki/Q11656208: youtube = UCu94AYf6h47m9Oru_00pHWQ; threads = kcsc1974_official. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/kennywood-q2028841.json` — https://www.wikidata.org/wiki/Q2028841: x = kenny_kangaroo, Kenny_Kangaroo; instagram = kennywoodpark; facebook = KennywoodPark; youtube = UCYyK7CLz8eWvNCTVNu5ji6w. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/kentucky-kingdom-q369789.json` — https://www.wikidata.org/wiki/Q369789: x = kentuckykingdom; instagram = kentuckykingdom; facebook = kentuckykingdom; youtube = UCwPE4I_dsJYMgSxWFaZJyTQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/kijima-kgen-park-q3196520.json` — https://www.wikidata.org/wiki/Q3196520: facebook = kijimakogenpark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/kinderstad-heerlen-q79090136.json` — https://www.wikidata.org/wiki/Q79090136: youtube = UCSqQEiUpiglthb9ft6iN81w. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/knoebels-amusement-resort-q3198042.json` — https://www.wikidata.org/wiki/Q3198042: x = knoebels; instagram = knoebels; facebook = KnoebelsAmusementResort; youtube = UCPdvGLptN1KkkweICRzX9wQ; linkedin = knoebels; tiktok = knoebelsofficial. Next: verify against the official website or the profile’s own matching park identity.
