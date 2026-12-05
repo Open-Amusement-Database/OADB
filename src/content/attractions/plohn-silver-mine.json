@@ -8,24 +8,243 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Freizeitpark-Welt — Silver Mine",
+      "name": "Freizeitpark-Welt, Silver Mine at Freizeitpark Plohn",
       "url": "https://www.freizeitpark-welt.de/freizeitparks/plohn/attraktionen/silver-mine-c267",
-      "description": "Former roller coaster at Plohn; opening under earlier name."
+      "description": "Confirms the Zierer family steel coaster originally built for Adventureland in the United States, moving via Avonturenpark Hellendoorn to Freizeitpark Plohn."
     },
     {
-      "name": "Freizeitpark-Welt — replacement",
+      "name": "Freizeitpark-Welt, Freizeitpark Plohn new coaster replacement announcement",
       "url": "https://www.freizeitpark-welt.de/freizeitparks/plohn/news/freizeitpark-plohn-baut-neue-grossachterbahn-n2871",
-      "description": "2017 announcement of replacement."
+      "description": "2017 announcement of Dynamite replacing Silver Mine."
+    },
+    {
+      "name": "Parkerlebnis.de, Freizeitpark Plohn considers replacement for Silver Mine (2017)",
+      "url": "https://www.parkerlebnis.de/freizeitpark-plohn-neue-achterbahn-2019-plaene_37842.html",
+      "description": "Reports plans to replace the 45-year-old Silver Mine coaster."
+    },
+    {
+      "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+      "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)",
+      "description": "Documents full relocation chronology: Rallye Racers / Der Flitzer at Adventureland Iowa (1974-08-16 to 1990), Rioolrat at Avonturenpark Hellendoorn (1991-1995), Mäuseachterbahn at Spielerei Rheda-Wiedenbrück (1996-1999), and Achterbahn / Silver Mine at Freizeitpark Plohn (2000-2017)."
+    },
+    {
+      "name": "Park Hopping, Original ride area entrance and Der Flitzer location (2019-03-11)",
+      "url": "https://parkhopping.com/2019/03/11/original-ride-area-entrance-and-der-flitzer-location/",
+      "description": "Documents Der Flitzer's original placement at Adventureland in Iowa."
     }
   ],
   "history": [
     {
-      "date": "2000",
-      "title": "Opened"
+      "date": "1974-08-16",
+      "title": "Opens at Adventureland (Iowa) as Rallye Racers",
+      "description": "Opened as one of Adventureland's original rides on August 16, 1974 under the name Rallye Racers (after earlier operation on the German fair circuit).",
+      "sources": [
+        {
+          "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+          "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)",
+          "description": "Cites Des Moines Tribune opening advert for August 16, 1974 under the name Rallye Racers."
+        },
+        {
+          "name": "Freizeitpark-Welt, Silver Mine at Freizeitpark Plohn",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/plohn/attraktionen/silver-mine-c267"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q4033431"
+        },
+        {
+          "path": "name",
+          "newValue": "Rallye Racers"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
-      "date": "2017",
-      "title": "Closed"
+      "date": "1976",
+      "title": "Relocated within Adventureland and renamed Der Flitzer",
+      "sources": [
+        {
+          "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+          "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)"
+        },
+        {
+          "name": "Park Hopping, Original ride area entrance and Der Flitzer location (2019-03-11)",
+          "url": "https://parkhopping.com/2019/03/11/original-ride-area-entrance-and-der-flitzer-location/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Rallye Racers",
+          "newValue": "Der Flitzer"
+        }
+      ]
+    },
+    {
+      "date": "1990",
+      "title": "Closes at Adventureland (Iowa)",
+      "description": "Removed from Adventureland after the 1990 season; Giant Sky Wheel later occupied its site.",
+      "sources": [
+        {
+          "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+          "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Relocates to Avonturenpark Hellendoorn as Rioolrat",
+      "description": "Installed indoors at Avonturenpark Hellendoorn as the original Rioolrat, replacing Black Hole.",
+      "sources": [
+        {
+          "name": "Freizeitpark-Welt, Silver Mine at Freizeitpark Plohn",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/plohn/attraktionen/silver-mine-c267"
+        },
+        {
+          "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+          "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q4033431",
+          "newValue": "q2874483"
+        },
+        {
+          "path": "name",
+          "oldValue": "Der Flitzer",
+          "newValue": "Rioolrat"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1995",
+      "title": "Closes at Avonturenpark Hellendoorn",
+      "description": "Closed after the 1995 season (replaced by a new Vekoma Rioolrat in 1996) and overhauled by Vekoma before moving to Spielerei Rheda-Wiedenbrück as Mäuseachterbahn (1996-1999).",
+      "sources": [
+        {
+          "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+          "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Relocates to Freizeitpark Plohn as Achterbahn",
+      "description": "Following operation as Mäuseachterbahn at Spielerei Rheda-Wiedenbrück (1996-1999), opened at Freizeitpark Plohn in 2000 as the park's first roller coaster.",
+      "sources": [
+        {
+          "name": "Freizeitpark-Welt, Silver Mine at Freizeitpark Plohn",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/plohn/attraktionen/silver-mine-c267"
+        },
+        {
+          "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+          "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2874483",
+          "newValue": "q1426470"
+        },
+        {
+          "path": "name",
+          "oldValue": "Rioolrat",
+          "newValue": "Achterbahn"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Renamed Silver Mine",
+      "sources": [
+        {
+          "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+          "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Achterbahn",
+          "newValue": "Silver Mine"
+        }
+      ]
+    },
+    {
+      "date": "2017-10-31",
+      "title": "Closes at Freizeitpark Plohn",
+      "description": "Closed after the 2017 season to make way for Dynamite.",
+      "sources": [
+        {
+          "name": "Freizeitpark-Welt, Freizeitpark Plohn new coaster replacement announcement",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/plohn/news/freizeitpark-plohn-baut-neue-grossachterbahn-n2871"
+        },
+        {
+          "name": "Coasterpedia, Silver Mine (Freizeitpark Plohn)",
+          "url": "https://coasterpedia.net/wiki/Silver_Mine_(Freizeitpark_Plohn)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
     }
-  ]
+  ],
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-flitzer"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "description": "Zierer Flitzer steel family roller coaster that opened at Adventureland in Altoona, Iowa in 1974 (as Rallye Racers, later Der Flitzer), then relocated to Avonturenpark Hellendoorn (as the original enclosed Rioolrat, 1991-1995), Spielerei Rheda-Wiedenbrück (as Mäuseachterbahn, 1996-1999), and finally Freizeitpark Plohn (as Achterbahn and later Silver Mine, 2000-2017)."
 }

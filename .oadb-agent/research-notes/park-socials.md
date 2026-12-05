@@ -46,13 +46,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q379978; https://www.circuscircus.com/en/adventuredome.html; https://parks.nv.gov/learn; https://parks.nv.gov/learn
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Adventureland — q4033431
-
-- Record: `src/content/parks/adventureland-q4033431.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4033431; https://www.adventurelandpark.com/media-center; http://www.adventurelandresort.com/; https://adv-prod.hfecorp.com/media-center/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Agartala Amusement Park — q28180204
 
 - Record: `src/content/parks/agartala-amusement-park-q28180204.json`; outcome: `notInvestigated`.
@@ -5004,7 +4997,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 Wikidata claims below were not automatically accepted; handles can be historical, shared or stale. Confirm the matching park and current primary source before applying.
 
 - `src/content/parks/adventure-world-q2587322.json` — https://www.wikidata.org/wiki/Q2587322: threads = adventureworld_official. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/adventureland-q4033431.json` — https://www.wikidata.org/wiki/Q4033431: instagram = adventurelandresort. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/air-zoo-q1721935.json` — https://www.wikidata.org/wiki/Q1721935: x = Air_Zoo. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/amami-park-q11444846.json` — https://www.wikidata.org/wiki/Q11444846: x = amamipark; instagram = amamipark; facebook = amamipark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/angry-birds-activity-park-q95705767.json` — https://www.wikidata.org/wiki/Q95705767: facebook = AngryBirdsActivityParkJB. Next: verify against the official website or the profile’s own matching park identity.

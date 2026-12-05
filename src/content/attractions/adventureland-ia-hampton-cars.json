@@ -1,0 +1,84 @@
+{
+  "id": "adventureland-ia-hampton-cars",
+  "slug": "adventureland-ia-hampton-cars",
+  "draft": false,
+  "parkId": "q4033431",
+  "name": "Hampton Cars",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Hampton Amusement Corporation children's umbrella ride featuring retro vehicles and motorcycles; originally opened at Des Moines's Riverview Park in 1972 and relocated to Adventureland in 1980.",
+  "manufacturerIds": [
+    "hampton-amusement-corporation"
+  ],
+  "rideModel": {
+    "rideModelId": "hampton-umbrella-ride"
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "max": 137
+  },
+  "sources": [
+    {
+      "name": "Adventureland, Hampton Cars official ride page",
+      "url": "https://adventurelandpark.com/discover-the-park/adventureland-rides/hampton-cars/",
+      "description": "Confirms 36 in minimum and 54 in maximum height."
+    },
+    {
+      "name": "Adventureland, Theme Park Accessibility Guide",
+      "url": "https://adventurelandpark.com/accessibility/adventureland-theme-park/",
+      "description": "Official accessibility and height restriction guide."
+    },
+    {
+      "name": "Wikipedia, Adventureland (Iowa)",
+      "url": "https://en.wikipedia.org/wiki/Adventureland_(Iowa)",
+      "description": "Park attraction chronology and historical overview."
+    },
+    {
+      "name": "Adventureland, 2026 Official Park Map",
+      "url": "https://hfe.widen.net/view/pdf/hbebjrpanl/ADV26_Map_Adventureland_Park_Main_Map_2026_96x48.pdf",
+      "description": "Confirms active 2026 placement on official park map."
+    }
+  ],
+  "history": [
+    {
+      "date": "1972",
+      "title": "Opens at Riverview Park in Des Moines",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7338763"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia, Adventureland (Iowa)",
+          "url": "https://en.wikipedia.org/wiki/Adventureland_(Iowa)",
+          "description": "Park attraction chronology and historical overview."
+        }
+      ]
+    },
+    {
+      "date": "1980",
+      "title": "Relocates to Adventureland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q7338763",
+          "newValue": "q4033431"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia, Adventureland (Iowa)",
+          "url": "https://en.wikipedia.org/wiki/Adventureland_(Iowa)",
+          "description": "Park attraction chronology and historical overview."
+        }
+      ]
+    }
+  ]
+}

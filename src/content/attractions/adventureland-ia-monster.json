@@ -1,0 +1,116 @@
+{
+  "id": "adventureland-ia-monster",
+  "slug": "adventureland-ia-monster",
+  "draft": false,
+  "parkId": "q4033431",
+  "name": "Monster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Gerstlauer custom Infinity Coaster that opened June 4, 2016 as the first Infinity Coaster in the United States, replacing the River Rapids log flume.",
+  "wikipedia": "https://en.wikipedia.org/wiki/The_Monster_(Adventureland)",
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "infinity-coaster",
+    "customConfiguration": true
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "trainsOrVehicles": 3,
+    "seatsPerVehicle": 8,
+    "ridersPerHour": 720,
+    "ridersPerHourMethod": "claimed"
+  },
+  "vehicles": {
+    "count": 3,
+    "seatsPerVehicle": 8,
+    "restraintType": "lapBar"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "lengthM": 762,
+    "metrics": {
+      "heightM": 40.5,
+      "dropM": 39,
+      "maxSpeedKmh": 104.6,
+      "steepestDropDeg": 101,
+      "inversionsCount": 5
+    }
+  },
+  "imageIds": [
+    "5e61b922-4817-49df-bfff-3814190ee2ec"
+  ],
+  "primaryImageId": "5e61b922-4817-49df-bfff-3814190ee2ec",
+  "sources": [
+    {
+      "name": "Adventureland, Monster official ride page",
+      "url": "https://adventurelandpark.com/discover-the-park/adventureland-rides/monster/",
+      "description": "Confirms 48 in minimum height, 133 ft vertical lift, 5 inversions, 65 mph top speed, and synchronized nighttime LED lighting."
+    },
+    {
+      "name": "WHO 13, Adventureland to Build New Roller Coaster in 2016 (2015-07-08)",
+      "url": "https://who13.com/news/adventureland-to-build-new-roller-coaster-in-2016/",
+      "description": "Confirms 2,500 ft track, 133 ft vertical lift, 101-degree first drop, 5 inversions, and 65 mph speed."
+    },
+    {
+      "name": "WHO 13, Long Line of Thrill-Seekers Ride 'The Monster' (2016-06-04)",
+      "url": "https://who13.com/news/long-line-of-thrill-seekers-ride-the-monster-at-adventureland-for-first-time/",
+      "description": "Confirms June 4, 2016 public opening."
+    },
+    {
+      "name": "Gerstlauer Amusement Rides, Infinity Coaster",
+      "url": "https://www.gerstlauer-rides.de/en/products/roller-coasters/infinity-coaster",
+      "description": "Manufacturer product family specification."
+    },
+    {
+      "name": "Wikipedia, The Monster (Adventureland)",
+      "url": "https://en.wikipedia.org/wiki/The_Monster_(Adventureland)",
+      "description": "Documents $9 million cost, replacement of River Rapids, and 3 eight-passenger vehicles."
+    },
+    {
+      "name": "Adventureland, 2026 Official Park Map",
+      "url": "https://hfe.widen.net/view/pdf/hbebjrpanl/ADV26_Map_Adventureland_Park_Main_Map_2026_96x48.pdf",
+      "description": "Confirms active 2026 placement on official park map."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-07-08",
+      "title": "Monster announced to replace River Rapids",
+      "sources": [
+        {
+          "name": "WHO 13, Adventureland to Build New Roller Coaster in 2016 (2015-07-08)",
+          "url": "https://who13.com/news/adventureland-to-build-new-roller-coaster-in-2016/"
+        }
+      ]
+    },
+    {
+      "date": "2016-06-04",
+      "title": "Monster opens to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "WHO 13, Long Line of Thrill-Seekers Ride 'The Monster' (2016-06-04)",
+          "url": "https://who13.com/news/long-line-of-thrill-seekers-ride-the-monster-at-adventureland-for-first-time/"
+        }
+      ]
+    }
+  ]
+}
