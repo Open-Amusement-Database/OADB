@@ -1,0 +1,64 @@
+{
+  "id": "indiana-beach-sky-diver",
+  "slug": "sky-diver",
+  "draft": false,
+  "parkId": "q3150104",
+  "name": "Sky Diver",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Former Chance Rides Sky Diver flat ride that operated at Indiana Beach from 1974 to 1982 before being replaced by Sea Dragon in 1983.",
+  "manufacturerIds": [
+    "chance-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "chance-sky-diver"
+  },
+  "sources": [
+    {
+      "name": "Coasterpedia: Sky Diver (Indiana Beach)",
+      "url": "https://coasterpedia.net/wiki/Sky_Diver_(Indiana_Beach)",
+      "description": "Documents Chance Rides Sky Diver operating 1974-1982."
+    },
+    {
+      "name": "Coasterpedia: Sea Dragon (Indiana Beach)",
+      "url": "https://coasterpedia.net/wiki/Sea_Dragon_(Indiana_Beach)",
+      "description": "Confirms Sea Dragon replaced Sky Diver in 1983."
+    }
+  ],
+  "history": [
+    {
+      "date": "1974",
+      "title": "Opened at Indiana Beach",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Sky Diver (Indiana Beach)",
+          "url": "https://coasterpedia.net/wiki/Sky_Diver_(Indiana_Beach)"
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "title": "Closed and removed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Sky Diver (Indiana Beach)",
+          "url": "https://coasterpedia.net/wiki/Sky_Diver_(Indiana_Beach)"
+        }
+      ]
+    }
+  ]
+}

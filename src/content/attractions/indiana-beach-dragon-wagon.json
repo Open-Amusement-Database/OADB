@@ -1,0 +1,81 @@
+{
+  "id": "indiana-beach-dragon-wagon",
+  "slug": "dragon-wagon",
+  "draft": false,
+  "parkId": "q3150104",
+  "name": "Dragon Wagon",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Former Wisdom Rides Dragon Wagon kiddie roller coaster that operated at Indiana Beach until 2018 after previously traveling with Fiesta Shows.",
+  "manufacturerIds": [
+    "wisdom-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "wisdom-dragon-wagon"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Coasterpedia: Dragon Wagon (Indiana Beach)",
+      "url": "https://coasterpedia.net/wiki/Dragon_Wagon_(Indiana_Beach)",
+      "description": "Identifies Wisdom Rides Dragon Wagon, prior Fiesta Shows traveling history, May 22, 2015 opening and 2018 closure. Wikipedia lists 2014-2018."
+    }
+  ],
+  "history": [
+    {
+      "dateCandidates": [
+        {
+          "date": "2014",
+          "sources": [
+            {
+              "name": "Wikipedia: Indiana Beach",
+              "url": "https://en.wikipedia.org/wiki/Indiana_Beach"
+            }
+          ]
+        },
+        {
+          "date": "2015-05-22",
+          "sources": [
+            {
+              "name": "Coasterpedia: Dragon Wagon (Indiana Beach)",
+              "url": "https://coasterpedia.net/wiki/Dragon_Wagon_(Indiana_Beach)"
+            }
+          ]
+        }
+      ],
+      "title": "Opened at Indiana Beach",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Closed and removed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Dragon Wagon (Indiana Beach)",
+          "url": "https://coasterpedia.net/wiki/Dragon_Wagon_(Indiana_Beach)"
+        }
+      ]
+    }
+  ]
+}

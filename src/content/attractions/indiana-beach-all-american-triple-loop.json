@@ -6,46 +6,247 @@
   "name": "All American Triple Loop",
   "status": "operating",
   "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Portable steel roller coaster with three vertical loops built by Anton Schwarzkopf in 1984. Originally operated on the German fair circuit as Dreier Looping before permanent installations at Sunway Lagoon (Malaysia), Flamingo Land (England), La Feria Chapultepec Magico (Mexico) and Indiana Beach.",
+  "wikipedia": "https://en.wikipedia.org/wiki/All_American_Triple_Loop",
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
+  "rideModel": "notApplicable",
+  "heightRestrictionCm": {
+    "min": 150,
+    "max": 196
+  },
+  "capacity": {
+    "cycleTimeSeconds": 120,
+    "notes": "Official ride page lists 2-minute duration."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "lengthM": 1050,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 33.0,
+      "dropM": 30.8,
+      "maxSpeedKmh": 85.9,
+      "inversionsCount": 3
+    }
+  },
   "sources": [
     {
-      "name": "Negative-G — Indiana Beach 2024",
-      "url": "https://www.negative-g.com/indiana-beach/2024/indiana-beach-2024-2.htm",
-      "description": "Firsthand visit identifies the current Indiana Beach triple loop and its 2000 Flamingo Land Magnum Force placement."
+      "name": "Indiana Beach: All American Triple Loop",
+      "url": "https://www.indianabeach.com/rides/all-american-triple-loop/",
+      "description": "Official ride page checked 2026-12-05 confirms operating status, three vertical loops, 53.4 mph speed (85.9 km/h), 2-minute duration and 59-inch minimum height (150 cm)."
     },
     {
-      "name": "Indiana Beach — All American Triple Loop",
-      "url": "https://www.indianabeach.com/rides/all-american-triple-loop/",
-      "description": "Current operator lists the attraction and three vertical loops."
+      "name": "Indiana Beach: Safety & Accessibility Guide (2025 season)",
+      "url": "https://public-assets.spotliodata.com/8fbb4808-f7e6-4a84-ae8d-d3c3d38a1459.pdf",
+      "description": "Official 29-page safety and accessibility guide specifying height rules and rider requirements."
+    },
+    {
+      "name": "Indiana Beach: 100 Years Illustrated Park Map (2026)",
+      "url": "https://public-assets.spotliodata.com/54ee0c6b-d071-415f-9d4c-397e002d9e59.pdf",
+      "description": "Official centennial illustrated map placing the attraction on the park layout."
+    },
+    {
+      "name": "Negative-G: Indiana Beach 2024",
+      "url": "https://www.negative-g.com/indiana-beach/2024/indiana-beach-2024-2.htm",
+      "description": "Firsthand 2024 visit tracing the coaster from Rudolf Barth's 1984 German fair circuit debut through Sunway Lagoon (1997-1999), Flamingo Land (2000) and La Feria to Indiana Beach."
+    },
+    {
+      "name": "Coaster101: Indiana Beach Planning Triple-Loop Coaster and Spinning Flat Ride for 2021 (November 24, 2020)",
+      "url": "https://www.coaster101.com/2020/11/24/indiana-beach-planning-looping-coaster-and-flat-ride-for-2021/",
+      "description": "Confirms November 2020 acquisition from La Feria Chapultepec Magico, 3,444-foot track length and prior park history."
+    },
+    {
+      "name": "Wikipedia: All American Triple Loop",
+      "url": "https://en.wikipedia.org/wiki/All_American_Triple_Loop",
+      "description": "Documents May 11, 2024 public opening at Indiana Beach, September 28, 2019 La Feria closure, and earlier names Montana Infinitum, Montana Triple Loop and Quimera."
     }
   ],
   "history": [
     {
-      "date": "2000",
-      "title": "Operated as Magnum Force at Flamingo Land",
-      "changes": [
+      "date": "1984-06",
+      "title": "Debuted on the German fair circuit as Dreier Looping",
+      "description": "Built by Anton Schwarzkopf for German showman Rudolf Barth as the world's first roller coaster with three vertical loops. Operated on the German fair circuit until 1996.",
+      "sources": [
         {
-          "path": "parkId",
-          "newValue": "q114525"
-        },
-        {
-          "path": "name",
-          "newValue": "Magnum Force"
+          "name": "Negative-G: Indiana Beach 2024",
+          "url": "https://www.negative-g.com/indiana-beach/2024/indiana-beach-2024-2.htm"
         }
       ]
     },
     {
-      "date": "2024",
-      "title": "Opened at Indiana Beach",
+      "date": "1997",
+      "title": "Opened at Sunway Lagoon as Triple Loop Coaster",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3503999"
+        },
+        {
+          "path": "name",
+          "newValue": "Triple Loop Coaster"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Negative-G: Indiana Beach 2024",
+          "url": "https://www.negative-g.com/indiana-beach/2024/indiana-beach-2024-2.htm"
+        },
+        {
+          "name": "Coaster101: Indiana Beach Planning Triple-Loop Coaster and Spinning Flat Ride for 2021 (November 24, 2020)",
+          "url": "https://www.coaster101.com/2020/11/24/indiana-beach-planning-looping-coaster-and-flat-ride-for-2021/"
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Relocated to Flamingo Land as Magnum Force",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3503999",
+          "newValue": "q114525"
+        },
+        {
+          "path": "name",
+          "oldValue": "Triple Loop Coaster",
+          "newValue": "Magnum Force"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Negative-G: Indiana Beach 2024",
+          "url": "https://www.negative-g.com/indiana-beach/2024/indiana-beach-2024-2.htm"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Relocated to La Feria Chapultepec Magico as Montana Infinitum",
       "changes": [
         {
           "path": "parkId",
           "oldValue": "q114525",
-          "newValue": "q3150104"
+          "newValue": "q1811321"
         },
         {
           "path": "name",
           "oldValue": "Magnum Force",
+          "newValue": "Montaña Infinitum"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: All American Triple Loop",
+          "url": "https://en.wikipedia.org/wiki/All_American_Triple_Loop"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Renamed Montana Triple Loop",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Montaña Infinitum",
+          "newValue": "Montaña Triple Loop"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: All American Triple Loop",
+          "url": "https://en.wikipedia.org/wiki/All_American_Triple_Loop"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Renamed Quimera",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Montaña Triple Loop",
+          "newValue": "Quimera"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: All American Triple Loop",
+          "url": "https://en.wikipedia.org/wiki/All_American_Triple_Loop"
+        }
+      ]
+    },
+    {
+      "date": "2019-09-28",
+      "title": "Closed at La Feria Chapultepec Magico",
+      "description": "Closed permanently following a fatal rear-car derailment that led to the closure of La Feria Chapultepec Magico.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: All American Triple Loop",
+          "url": "https://en.wikipedia.org/wiki/All_American_Triple_Loop"
+        }
+      ]
+    },
+    {
+      "date": "2020-11-24",
+      "title": "Acquired by Indiana Beach for refurbishment",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1811321",
+          "newValue": "q3150104"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coaster101: Indiana Beach Planning Triple-Loop Coaster and Spinning Flat Ride for 2021 (November 24, 2020)",
+          "url": "https://www.coaster101.com/2020/11/24/indiana-beach-planning-looping-coaster-and-flat-ride-for-2021/"
+        }
+      ]
+    },
+    {
+      "date": "2024-05-11",
+      "title": "Opened to the public as All American Triple Loop",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Quimera",
           "newValue": "All American Triple Loop"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: All American Triple Loop",
+          "url": "https://en.wikipedia.org/wiki/All_American_Triple_Loop"
+        },
+        {
+          "name": "Indiana Beach: All American Triple Loop",
+          "url": "https://www.indianabeach.com/rides/all-american-triple-loop/"
         }
       ]
     }

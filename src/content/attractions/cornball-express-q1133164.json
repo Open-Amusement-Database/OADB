@@ -1,10 +1,88 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q1133164",
   "slug": "cornball-express",
   "wikidataId": "Q1133164",
   "parkId": "q3150104",
   "name": "Cornball Express",
   "status": "operating",
-  "description": "amusement ride"
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Custom wooden roller coaster built by Custom Coasters International at Indiana Beach. Opened on May 18, 2001, it shares parts of its steel support structure with Hoosier Hurricane along Lake Shafer.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Cornball_Express",
+  "manufacturerIds": [
+    "custom-coasters-international"
+  ],
+  "rideModel": "notApplicable",
+  "heightRestrictionCm": {
+    "min": 117
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 24,
+    "cycleTimeSeconds": 105,
+    "notes": "Park lists 1 minute 45 seconds ride duration; Wikipedia reports 51 seconds and a single six-car train seating four riders per car."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 640.1,
+    "trackMaterial": "wood",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 16.76,
+      "dropM": 15.24,
+      "maxSpeedKmh": 74.0,
+      "inversionsCount": 0
+    }
+  },
+  "imageIds": [
+    "370260d6-6d01-4141-9fd6-4ddd02a53b2a"
+  ],
+  "primaryImageId": "370260d6-6d01-4141-9fd6-4ddd02a53b2a",
+  "sources": [
+    {
+      "name": "Indiana Beach: Cornball Express",
+      "url": "https://www.indianabeach.com/rides/cornball-express/",
+      "description": "Official ride page checked 2026-12-05 confirms operating status, 46-inch minimum height (117 cm), 46 mph speed (74.0 km/h) and 1 minute 45 second duration."
+    },
+    {
+      "name": "Indiana Beach: Safety & Accessibility Guide (2025 season)",
+      "url": "https://public-assets.spotliodata.com/8fbb4808-f7e6-4a84-ae8d-d3c3d38a1459.pdf",
+      "description": "Official 29-page safety and accessibility guide specifying height rules and rider requirements."
+    },
+    {
+      "name": "Indiana Beach: 100 Years Illustrated Park Map (2026)",
+      "url": "https://public-assets.spotliodata.com/54ee0c6b-d071-415f-9d4c-397e002d9e59.pdf",
+      "description": "Official centennial illustrated map placing the attraction on the park layout."
+    },
+    {
+      "name": "Wikipedia: Cornball Express",
+      "url": "https://en.wikipedia.org/wiki/Cornball_Express",
+      "description": "Provides May 18, 2001 opening date, Custom Coasters International manufacturer, 55 ft height, 50 ft drop, 2,100 ft length, and 45 mph secondary speed figure."
+    }
+  ],
+  "history": [
+    {
+      "date": "2001-05-18",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Cornball Express",
+          "url": "https://en.wikipedia.org/wiki/Cornball_Express"
+        }
+      ]
+    }
+  ]
 }

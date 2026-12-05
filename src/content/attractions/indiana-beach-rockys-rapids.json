@@ -1,0 +1,133 @@
+{
+  "id": "indiana-beach-rockys-rapids",
+  "slug": "rockys-rapids",
+  "draft": false,
+  "parkId": "q3150104",
+  "name": "Rocky's Rapids Log Flume",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Arrow Dynamics log flume originally opened in 1974 as Lost Mine at Pontchartrain Beach in New Orleans. Following Pontchartrain Beach's 1983 closure, the ride was relocated to Indiana Beach, where it opened in 1986.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Rocky%27s_Rapids",
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-dynamics-log-flume"
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 112
+  },
+  "capacity": {
+    "seatsPerVehicle": 4,
+    "cycleTimeSeconds": 180,
+    "notes": "Official ride page lists 3-minute duration."
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "conveyor",
+      "waterCurrent",
+      "gravity"
+    ]
+  },
+  "imageIds": [
+    "833c81e6-17a6-4345-94e0-e5e85bf368fc"
+  ],
+  "primaryImageId": "833c81e6-17a6-4345-94e0-e5e85bf368fc",
+  "sources": [
+    {
+      "name": "Indiana Beach: Log Flume",
+      "url": "https://www.indianabeach.com/rides/log-flume/",
+      "description": "Official ride page checked 2026-12-05 confirms operating lineup entry, 3-minute duration and 44-inch unaccompanied height (112 cm). Carried a temporary maintenance tag off-season."
+    },
+    {
+      "name": "Indiana Beach: Safety & Accessibility Guide (2025 season)",
+      "url": "https://public-assets.spotliodata.com/8fbb4808-f7e6-4a84-ae8d-d3c3d38a1459.pdf",
+      "description": "Official 29-page safety and accessibility guide specifying height rules and rider requirements."
+    },
+    {
+      "name": "Indiana Beach: 100 Years Illustrated Park Map (2026)",
+      "url": "https://public-assets.spotliodata.com/54ee0c6b-d071-415f-9d4c-397e002d9e59.pdf",
+      "description": "Official centennial illustrated map placing the attraction on the park layout."
+    },
+    {
+      "name": "Coasterpedia: Rocky's Rapids",
+      "url": "https://coasterpedia.net/wiki/Rocky%27s_Rapids",
+      "description": "Documents Arrow Development / Arrow Dynamics log flume operating at Pontchartrain Beach as Lost Mine (1974-1983) before reopening at Indiana Beach in 1986."
+    }
+  ],
+  "history": [
+    {
+      "date": "1974",
+      "title": "Opened at Pontchartrain Beach as Lost Mine",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7228085"
+        },
+        {
+          "path": "name",
+          "newValue": "Lost Mine"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Rocky's Rapids",
+          "url": "https://coasterpedia.net/wiki/Rocky%27s_Rapids"
+        }
+      ]
+    },
+    {
+      "date": "1983",
+      "title": "Closed with Pontchartrain Beach",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Rocky's Rapids",
+          "url": "https://coasterpedia.net/wiki/Rocky%27s_Rapids"
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Relocated and opened at Indiana Beach as Rocky's Rapids Log Flume",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q7228085",
+          "newValue": "q3150104"
+        },
+        {
+          "path": "name",
+          "oldValue": "Lost Mine",
+          "newValue": "Rocky's Rapids Log Flume"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Rocky's Rapids",
+          "url": "https://coasterpedia.net/wiki/Rocky%27s_Rapids"
+        }
+      ]
+    }
+  ]
+}

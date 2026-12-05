@@ -1,0 +1,145 @@
+{
+  "id": "indiana-beach-tigrr-coaster",
+  "slug": "tigrr-coaster",
+  "draft": false,
+  "parkId": "q3150104",
+  "name": "Tig'rr Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Schwarzkopf Jet Star steel roller coaster that operated at Holiday Beach in Douglas, Georgia from 1979 to 1983 before relocating to Indiana Beach, where it opened on June 17, 1984. It is the oldest operating roller coaster at Indiana Beach.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Tig%27rr_Coaster",
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
+  "rideModel": {
+    "rideModelId": "schwarzkopf-jet-star"
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "capacity": {
+    "cycleTimeSeconds": 120,
+    "notes": "Official ride page lists 2-minute duration."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 538.0,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 13.5,
+      "maxSpeedKmh": 50.1,
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Indiana Beach: Tig'rr Roller Coaster",
+      "url": "https://www.indianabeach.com/rides/tigrr/",
+      "description": "Official ride page checked 2026-12-05 confirms operating status, 54-inch minimum height (137 cm), 2-minute duration and 37 fps speed listing. Promotional copy mentions a 'vertical loop', which is erroneous for a Schwarzkopf Jet Star (0 inversions)."
+    },
+    {
+      "name": "Indiana Beach: Safety & Accessibility Guide (2025 season)",
+      "url": "https://public-assets.spotliodata.com/8fbb4808-f7e6-4a84-ae8d-d3c3d38a1459.pdf",
+      "description": "Official 29-page safety and accessibility guide specifying height rules and rider requirements."
+    },
+    {
+      "name": "Indiana Beach: 100 Years Illustrated Park Map (2026)",
+      "url": "https://public-assets.spotliodata.com/54ee0c6b-d071-415f-9d4c-397e002d9e59.pdf",
+      "description": "Official centennial illustrated map placing the attraction on the park layout."
+    },
+    {
+      "name": "Coasterpedia: Tig'rr Coaster",
+      "url": "https://coasterpedia.net/wiki/Tig%27rr_Coaster",
+      "description": "Cites The Atlanta Constitution (May 3, 1979) for Holiday Beach opening, Muncie Evening Press (May 3, 1984) for June 17, 1984 Indiana Beach opening, Schwarzkopf Jet Star model, 44.3 ft height, 1,765.1 ft length, 31.1 mph speed and 2016 black-and-orange repaint."
+    }
+  ],
+  "history": [
+    {
+      "date": "1979",
+      "title": "Opened at Holiday Beach as Jet Star",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "holiday-beach-douglas"
+        },
+        {
+          "path": "name",
+          "newValue": "Jet Star"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Tig'rr Coaster",
+          "url": "https://coasterpedia.net/wiki/Tig%27rr_Coaster"
+        }
+      ]
+    },
+    {
+      "date": "1983",
+      "title": "Closed at Holiday Beach",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Tig'rr Coaster",
+          "url": "https://coasterpedia.net/wiki/Tig%27rr_Coaster"
+        }
+      ]
+    },
+    {
+      "date": "1984-06-17",
+      "title": "Relocated and opened at Indiana Beach as Tig'rr Coaster",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "holiday-beach-douglas",
+          "newValue": "q3150104"
+        },
+        {
+          "path": "name",
+          "oldValue": "Jet Star",
+          "newValue": "Tig'rr Coaster"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Tig'rr Coaster",
+          "url": "https://coasterpedia.net/wiki/Tig%27rr_Coaster"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Repainted black track and orange supports",
+      "description": "Repainted from its earlier red track and white supports to a black and orange tiger color scheme.",
+      "sources": [
+        {
+          "name": "Coasterpedia: Tig'rr Coaster",
+          "url": "https://coasterpedia.net/wiki/Tig%27rr_Coaster"
+        }
+      ]
+    }
+  ]
+}
