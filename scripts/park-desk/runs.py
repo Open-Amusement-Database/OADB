@@ -315,13 +315,16 @@ class Run:
     def remaining(self):
         return [r for r in self.rows if r["id"] not in self.done]
 
-    def verify_result(self, key, commit):
+    def verify_result(self, key, commit, *, checkpointed=False):
         marker, ledger = self.paths(key)
         payload = json.loads(git(self.root, "show", f"{commit}:{marker}"))
         if payload["parkId"] != key or payload.get("complete") is not True:
             raise ValueError(f"Incomplete committed result for {key}")
         base = sha(payload["base"])
-        if base != git(self.root, "rev-parse", f"{commit}^"):
+        parent = git(self.root, "rev-parse", f"{commit}^")
+        # A verified checkpoint binds the entire result commit. Replaying it can
+        # change its parent while the immutable marker keeps the assignment base.
+        if base != parent and not checkpointed:
             raise ValueError(
                 f"The result for {key} must be in one commit directly after its assignment base."
             )
@@ -362,7 +365,7 @@ class Run:
                     raise ValueError("Invalid merge collection.")
             # File stems can differ from immutable IDs. Verify actual record IDs.
             for ref, rev, expected in (
-                (retired, base, True),
+                (retired, parent, True),
                 (retired, commit, False),
                 (retained, commit, True),
             ):
@@ -377,7 +380,9 @@ class Run:
         return resolved, receipt
 
     def reconcile(self):
-        reachable = set(git(self.root, "rev-list", "HEAD").splitlines())
+        resolver = CommitResolver(self.root)
+        reachable = resolver.reachable
+        recorded = self.state.get("receipts", {})
         if sha(self.spec["startRevision"]) not in reachable:
             raise ValueError(
                 "Starting revision is missing from HEAD. Restore the run branch or fetch its bundle."
@@ -412,13 +417,14 @@ class Run:
                 key = stable(Path(line).stem)
                 if key not in self.ids or Path(line) != self.paths(key)[0]:
                     raise ValueError(f"Unexpected result path {line}")
-                keys, receipt = self.verify_result(key, rev)
+                keys, receipt = self.verify_result(key, rev, checkpointed=key in recorded)
                 if key in done:
                     raise ValueError(f"Multiple completion records for {key}")
                 for k in keys:
                     done.setdefault(k, receipt)
-        for key, rev in self.state.get("receipts", {}).items():
-            if done.get(key, {}).get("commit") != rev:
+        for key, rev in recorded.items():
+            current = done.get(key, {}).get("commit")
+            if not current or (current != rev and resolver.resolve(rev) != current):
                 raise ValueError(
                     f"The recorded commit for {key} is missing. Restore the run branch or bundle."
                 )

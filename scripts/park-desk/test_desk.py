@@ -221,6 +221,35 @@ class Acceptance(unittest.TestCase):
         self.action("open", id=self.run_id)
         self.assertIn("missing", self.wait(error=True)["error"])
 
+    def test_rebase_native_receipt(self):
+        self.start()
+        before = self.wait(error=True)
+        original = before["state"]["receipts"]["alpha"]
+        branch = git(self.root, "branch", "--show-current")
+        base = git(self.root, "rev-parse", original + "^")
+        git(self.root, "switch", "-c", "upstream", base)
+        git(self.root, "commit", "--allow-empty", "-m", "Independent upstream work")
+        git(self.root, "switch", branch)
+        git(self.root, "rebase", "--onto", "upstream", base)
+        replay = git(self.root, "rev-parse", "HEAD")
+        self.assertNotEqual(original, replay)
+        for _ in range(2):
+            self.action("open", id=self.run_id)
+            state = self.wait()
+            self.assertEqual({"alpha": replay}, state["state"]["receipts"])
+            self.assertEqual("beta", state["next"]["id"])
+
+        # An amended replay with the same evidence but different research changes
+        # requires review. Preserve the last verified checkpoint on failure.
+        (self.root / "extra.txt").write_text("Different research content")
+        git(self.root, "add", "extra.txt")
+        git(self.root, "commit", "--amend", "--no-edit")
+        checkpoint = self.root / RUNS / self.run_id / "state.json"
+        prior = checkpoint.read_bytes()
+        self.action("open", id=self.run_id)
+        self.assertIn("Cannot verify", self.wait(error=True)["error"])
+        self.assertEqual(prior, checkpoint.read_bytes())
+
     def test_live_park_checklist(self):
         (self.ctl / "permission").touch()
         self.start("Antigravity")
