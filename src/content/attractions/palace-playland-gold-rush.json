@@ -1,0 +1,138 @@
+{
+  "id": "palace-playland-gold-rush",
+  "slug": "palace-playland-gold-rush",
+  "draft": false,
+  "name": "Gold Rush",
+  "parkId": "q7126185",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Family steel coaster with a helix, relocated from Edaville Family Theme Park.",
+  "sources": [
+    {
+      "name": "Palace Playland — official ride directory",
+      "url": "https://www.palaceplayland.com/rides/",
+      "description": "Lists Gold Rush and its published rider limits. Current directory checked 2026-12-05."
+    },
+    {
+      "name": "Palace Playland — 2026 park map",
+      "url": "https://wp-cdn-palaceplayland.s3.amazonaws.com/prod/uploads/2026-Map-Final-Edit-scaled-1.pdf",
+      "description": "Corroborates the 2026 installation and location."
+    },
+    {
+      "name": "Amusement Today — Gold Rush acquisition, April 2026",
+      "url": "https://amusementtoday.com/issues/2026/202604/assets/downloads/AT-April-2026i.pdf#page=16",
+      "description": "Park operations vice president identifies the Edaville transfer, manufacturer, refurbishment and installation specifications. Its reported train capacity needs confirmation."
+    },
+    {
+      "name": "WCYY — Gold Rush opens, May 29, 2026",
+      "url": "https://wcyy.com/roller-coaster-palace-playland-maine-open/",
+      "description": "Confirms public opening by May 29, 2026, following offseason installation."
+    },
+    {
+      "name": "Richard Bannister — Edaville visit, July 17, 2016",
+      "url": "https://www.bannister.org/coasters/trips/2016/0717.htm",
+      "description": "Firsthand account identifies the former name Troublesome Trucks Runaway Coaster and the Zamperla Speedy Coaster model."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 107,
+    "max": 201
+  },
+  "vehicles": {
+    "carsPerTrain": 6,
+    "count": 1
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 175.0,
+    "metrics": {
+      "heightM": 9.1
+    }
+  },
+  "history": [
+    {
+      "date": "2015",
+      "title": "Installed at Edaville as Troublesome Trucks Runaway Coaster",
+      "sources": [
+        {
+          "name": "Richard Bannister — Edaville visit, July 17, 2016",
+          "url": "https://www.bannister.org/coasters/trips/2016/0717.htm",
+          "description": "Firsthand account identifies the former name Troublesome Trucks Runaway Coaster and the Zamperla Speedy Coaster model."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5335725"
+        },
+        {
+          "path": "name",
+          "newValue": "Troublesome Trucks Runaway Coaster"
+        },
+        {
+          "path": "slug",
+          "newValue": "troublesome-trucks-runaway-coaster"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Acquired and installed at Palace Playland",
+      "sources": [
+        {
+          "name": "Amusement Today — Gold Rush acquisition, April 2026",
+          "url": "https://amusementtoday.com/issues/2026/202604/assets/downloads/AT-April-2026i.pdf#page=16",
+          "description": "Park operations vice president identifies the Edaville transfer, manufacturer, refurbishment and installation specifications. Its reported train capacity needs confirmation."
+        },
+        {
+          "name": "WCYY — Gold Rush opens, May 29, 2026",
+          "url": "https://wcyy.com/roller-coaster-palace-playland-maine-open/",
+          "description": "Confirms public opening by May 29, 2026, following offseason installation."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7126185",
+          "oldValue": "q5335725"
+        },
+        {
+          "path": "name",
+          "newValue": "Gold Rush",
+          "oldValue": "Matterhorn Mine Co."
+        },
+        {
+          "path": "slug",
+          "newValue": "palace-playland-gold-rush",
+          "oldValue": "matterhorn-mine-co"
+        }
+      ],
+      "description": "Last Edaville name is reported in the park acquisition interview as Matterhorn Mining Company. The exact date of the Edaville rename is unresolved."
+    },
+    {
+      "date": "2026-05",
+      "title": "Opened as Gold Rush",
+      "sources": [
+        {
+          "name": "Palace Playland — official ride directory",
+          "url": "https://www.palaceplayland.com/rides/",
+          "description": "Lists Gold Rush and its published rider limits. Current directory checked 2026-12-05."
+        },
+        {
+          "name": "WCYY — Gold Rush opens, May 29, 2026",
+          "url": "https://wcyy.com/roller-coaster-palace-playland-maine-open/",
+          "description": "Confirms public opening by May 29, 2026, following offseason installation."
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-speedy-coaster"
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ]
+}
