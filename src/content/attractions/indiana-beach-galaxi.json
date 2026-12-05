@@ -1,0 +1,77 @@
+{
+  "id": "indiana-beach-galaxi",
+  "slug": "galaxi",
+  "draft": false,
+  "parkId": "q3150104",
+  "name": "Galaxi",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Steel SDC Galaxi roller coaster that operated at Indiana Beach from 1971 to 2013 before being dismantled and scrapped. Cyclone later opened on its footprint in 2022.",
+  "manufacturerIds": [
+    "sdc"
+  ],
+  "rideModel": {
+    "rideModelId": "sdc-galaxi"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+      "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+    },
+    {
+      "name": "Coasterpedia: Galaxi (Indiana Beach)",
+      "url": "https://coasterpedia.net/wiki/Galaxi_(Indiana_Beach)",
+      "description": "Confirms SDC Galaxi model, 1971 opening, 2013 closure and scrapping."
+    }
+  ],
+  "history": [
+    {
+      "date": "1971",
+      "title": "Opened at Indiana Beach",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Closed and removed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Galaxi (Indiana Beach)",
+          "url": "https://coasterpedia.net/wiki/Galaxi_(Indiana_Beach)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,14 +1,38 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3150104",
   "slug": "indiana-beach",
   "wikidataId": "Q3150104",
   "name": "Indiana Beach",
   "status": "operating",
   "address": {
+    "streetAddress": "5224 E. Indiana Beach Rd.",
     "locality": "Monticello",
+    "region": "Indiana",
+    "postalCode": "47960",
     "countryCode": "US"
   },
+  "geo": {
+    "lat": 40.7892994,
+    "lng": -86.7699443
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Indiana"
+    },
+    {
+      "adminLevel": 6,
+      "name": "White County"
+    }
+  ],
+  "timezone": "America/Indiana/Indianapolis",
+  "website": "https://www.indianabeach.com/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Indiana_Beach",
   "socials": {
     "facebook": "https://www.facebook.com/IndianaBeachBoardwalkResort",
     "instagram": "https://www.instagram.com/indiana_beach",
@@ -16,11 +40,402 @@
     "youtube": "https://www.youtube.com/@IndianaBeach_Official",
     "x": "https://x.com/indianabeach"
   },
+  "operation": [
+    {
+      "organizationId": "ib-parks-and-entertainment",
+      "effectiveFrom": "2020",
+      "notes": "IB Parks, LLC coordinates on-site operations and shared services for Indiana Beach.",
+      "sources": [
+        {
+          "name": "IB Parks, LLC: official website",
+          "url": "https://ibparks.com/",
+          "description": "Lists Indiana Beach among managed properties operated by IB Parks, LLC while property ownership remains with the client entity. Checked 2026-12-05."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "indiana-beach-inc",
+      "effectiveFrom": "1926",
+      "effectiveTo": "2008-02",
+      "notes": "Founded and operated by the Spackman family from 1926 until the February 2008 sale to Morgan RV LLC.",
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        },
+        {
+          "name": "WLFI (Wayback archive): Indiana Beach closes after nearly a century (February 18, 2020)",
+          "url": "https://web.archive.org/web/20201118002352/https://www.wlfi.com/content/news/indiana-beach-closes-gates-567980101.html"
+        }
+      ]
+    },
+    {
+      "organizationId": "morgan-rv-llc",
+      "effectiveFrom": "2008-02",
+      "effectiveTo": "2015-09-01",
+      "sources": [
+        {
+          "name": "WLFI (Wayback archive): Indiana Beach closes after nearly a century (February 18, 2020)",
+          "url": "https://web.archive.org/web/20201118002352/https://www.wlfi.com/content/news/indiana-beach-closes-gates-567980101.html"
+        }
+      ]
+    },
+    {
+      "organizationId": "apex-parks-group-llc",
+      "effectiveFrom": "2015-09-01",
+      "effectiveTo": "2020-04",
+      "sources": [
+        {
+          "name": "WLFI (Wayback archive): Indiana Beach closes after nearly a century (February 18, 2020)",
+          "url": "https://web.archive.org/web/20201118002352/https://www.wlfi.com/content/news/indiana-beach-closes-gates-567980101.html"
+        },
+        {
+          "name": "WRTV: Indiana Beach purchased by Chicago businessman (April 23, 2020)",
+          "url": "https://www.wrtv.com/news/local-news/indiana-beach-purchased-by-chicago-businessman"
+        }
+      ]
+    },
+    {
+      "organizationId": "indiana-beach-holdings-llc",
+      "effectiveFrom": "2020-04",
+      "notes": "Acquired by Gene Staples via Indiana Beach Holdings, LLC in April 2020.",
+      "sources": [
+        {
+          "name": "WRTV: Indiana Beach purchased by Chicago businessman (April 23, 2020)",
+          "url": "https://www.wrtv.com/news/local-news/indiana-beach-purchased-by-chicago-businessman"
+        },
+        {
+          "name": "Wikipedia: IB Parks & Entertainment",
+          "url": "https://en.wikipedia.org/wiki/IB_Parks_%26_Entertainment"
+        }
+      ]
+    }
+  ],
+  "waterparks": [
+    {
+      "id": "ideal-beach-water-park",
+      "name": "Ideal Beach Water Park",
+      "status": "operating",
+      "draft": false,
+      "description": "Lakeside water park embedded within Indiana Beach on Lake Shafer, featuring Ideal Beach's Sandy Swimming Beach, Action River lazy river, Slide Tower, Speed Slide, Big Flush water coaster, and Splash Pad.",
+      "website": "https://www.indianabeach.com/ideal-beach/",
+      "sources": [
+        {
+          "name": "Indiana Beach: Ideal Beach Water Park",
+          "url": "https://www.indianabeach.com/ideal-beach/",
+          "description": "Current operator directory for Ideal Beach Water Park. Checked 2026-12-05."
+        },
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history",
+          "description": "Dates the water park addition over and in Lake Shafer to 1987."
+        }
+      ],
+      "history": [
+        {
+          "dateCandidates": [
+            {
+              "date": "1987",
+              "sources": [
+                {
+                  "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+                  "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history",
+                  "description": "Official park history states the waterpark with water slides and Action River was added in 1987."
+                }
+              ]
+            },
+            {
+              "date": "1989",
+              "sources": [
+                {
+                  "name": "Wikipedia: Indiana Beach",
+                  "url": "https://en.wikipedia.org/wiki/Indiana_Beach",
+                  "description": "Secondary water park attraction table dates Action River, Splash Bash and the five tube slides to 1989."
+                }
+              ]
+            }
+          ],
+          "title": "Water park opened over Lake Shafer"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "e193b93a-a485-4bdf-9767-a29f4eb4ba7e"
+  ],
+  "primaryImageId": "e193b93a-a485-4bdf-9767-a29f4eb4ba7e",
   "sources": [
     {
-      "name": "Indiana Beach — official social accounts",
+      "name": "Indiana Beach: official social accounts",
       "url": "https://www.indianabeach.com/",
-      "description": "Official website links the facebook, instagram, tiktok, youtube, x accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the facebook, instagram, tiktok, youtube, x accounts recorded in socials. Checked 2026-11-18 and 2026-12-05."
+    },
+    {
+      "name": "Indiana Beach: Directions and Parking",
+      "url": "https://www.indianabeach.com/directions/",
+      "description": "Confirms visitor postal address 5224 E Indiana Beach Rd, Monticello, IN 47960. Checked 2026-12-05."
+    },
+    {
+      "name": "Indiana Beach: Park Hours",
+      "url": "https://www.indianabeach.com/park-hours/",
+      "description": "Confirms continuing seasonal operation with 2027 opening day scheduled for May 8, 2027. Checked 2026-12-05."
+    },
+    {
+      "name": "Indiana Beach: Safety & Accessibility Guide (2025 season)",
+      "url": "https://public-assets.spotliodata.com/8fbb4808-f7e6-4a84-ae8d-d3c3d38a1459.pdf",
+      "description": "29-page official guide listing 40 dry rides and 6 water park attractions with height rules and rider requirements."
+    },
+    {
+      "name": "Indiana Beach: 100 Years Illustrated Park Map (2026)",
+      "url": "https://public-assets.spotliodata.com/54ee0c6b-d071-415f-9d4c-397e002d9e59.pdf",
+      "description": "Centennial illustrated map depicting boardwalk rides, Kiddieland, Ideal Beach Water Park and lodging."
+    },
+    {
+      "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+      "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history",
+      "description": "Primary operator chronology covering 1926 Ideal Beach founding by Earl Spackman, 1927 toboggan slides, 1930 Ballroom, 1947 first rides, 1950 rename to Indiana Beach, 1966 suspension bridge, 1985 IB Crow campaign and 1987 waterpark addition. Notes 'nearly 3/4 of a million visitors annually' as a general marketing estimate without a specific completed year."
+    },
+    {
+      "name": "OpenStreetMap contributors: Indiana Beach Amusement Park",
+      "url": "https://www.openstreetmap.org/way/815462620",
+      "description": "Representative interior point (40.7892994, -86.7699443) verified inside named theme_park polygon way/815462620 and outside Monticello city limits (relation/127289). Coordinates and hierarchy are ODbL data."
+    },
+    {
+      "name": "OpenStreetMap contributors: United States",
+      "url": "https://www.openstreetmap.org/relation/148838",
+      "description": "Administrative boundary at admin_level 2, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Indiana",
+      "url": "https://www.openstreetmap.org/relation/161816",
+      "description": "Administrative boundary at admin_level 4, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: White County",
+      "url": "https://www.openstreetmap.org/relation/1802091",
+      "description": "Administrative boundary at admin_level 6 verified to contain way/815462620, ODbL."
+    },
+    {
+      "name": "49 CFR 71.4 and 71.5 (Cornell LII): Standard Time Zone Boundaries",
+      "url": "https://www.law.cornell.edu/cfr/text/49/71.5",
+      "description": "Places White County, Indiana east of the Central Time Zone boundary line in the Eastern Time Zone (America/Indiana/Indianapolis)."
+    },
+    {
+      "name": "IB Parks, LLC: official website",
+      "url": "https://ibparks.com/",
+      "description": "Confirms IB Parks, LLC manages Indiana Beach operations. Checked 2026-12-05."
+    },
+    {
+      "name": "WLFI (Wayback archive): Indiana Beach closes after nearly a century (February 18, 2020)",
+      "url": "https://web.archive.org/web/20201118002352/https://www.wlfi.com/content/news/indiana-beach-closes-gates-567980101.html",
+      "description": "Documents 2008 Morgan RV acquisition, September 1, 2015 Apex Parks Group acquisition and February 18, 2020 closure announcement."
+    },
+    {
+      "name": "WRTV: Indiana Beach purchased by Chicago businessman (April 23, 2020)",
+      "url": "https://www.wrtv.com/news/local-news/indiana-beach-purchased-by-chicago-businessman",
+      "description": "Documents April 2020 acquisition by Gene Staples with White County $3 million loan package."
+    },
+    {
+      "name": "ABC57: Indiana Beach reopens to the public on June 27 (June 26, 2020)",
+      "url": "https://www.abc57.com/news/indiana-beach-reopens-to-the-public-on-june-27",
+      "description": "Confirms June 27, 2020 reopening under new ownership."
+    }
+  ],
+  "history": [
+    {
+      "date": "1926",
+      "title": "Opened as Ideal Beach",
+      "description": "Earl W. Spackman opened Ideal Beach along Lake Shafer with a sandy swimming beach, bathhouse and refreshment stand.",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Ideal Beach"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        }
+      ]
+    },
+    {
+      "date": "1927",
+      "title": "First thrill attractions added",
+      "description": "Ideal Beach opened a pair of 30-foot lakeside toboggan slides.",
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        }
+      ]
+    },
+    {
+      "date": "1930",
+      "title": "Ideal Beach Ballroom opened",
+      "description": "Opened the lakeside dance ballroom that became a regional Big Band era venue.",
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        }
+      ]
+    },
+    {
+      "date": "1947",
+      "title": "First permanent mechanical rides introduced",
+      "description": "Under Tom Spackman Sr., the park added its first permanent rides: a Ferris Wheel, Merry-Go-Round, Roll-O-Plane (The Bullet) and Wahoo, Jr. speedboat.",
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1950",
+          "sources": [
+            {
+              "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+              "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history",
+              "description": "Official historical account states Tom Spackman changed the name from Ideal Beach to Indiana Beach in 1950."
+            }
+          ]
+        },
+        {
+          "date": "1951",
+          "sources": [
+            {
+              "name": "Wikipedia: Indiana Beach",
+              "url": "https://en.wikipedia.org/wiki/Indiana_Beach",
+              "description": "Secondary history lists Ideal Beach as the park name through 1951."
+            }
+          ]
+        }
+      ],
+      "title": "Renamed Indiana Beach",
+      "description": "Tom Spackman Sr. renamed Ideal Beach to Indiana Beach to broaden regional recognition.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Ideal Beach",
+          "newValue": "Indiana Beach"
+        }
+      ]
+    },
+    {
+      "date": "1966",
+      "title": "Lake Shafer suspension footbridge opened",
+      "description": "Added a pedestrian suspension bridge connecting the Boardwalk Funway to the south parking lot across Lake Shafer.",
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "IB Crow mascot introduced",
+      "description": "Adopted mascot IB Crow and the slogan 'There's More Than Corn in Indiana!'.",
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        }
+      ]
+    },
+    {
+      "date": "2008-02",
+      "title": "Sold by the Spackman family to Morgan RV LLC",
+      "description": "The Spackman family sold Indiana Beach and its campgrounds to Morgan RV LLC after 82 years of family ownership.",
+      "sources": [
+        {
+          "name": "WLFI (Wayback archive): Indiana Beach closes after nearly a century (February 18, 2020)",
+          "url": "https://web.archive.org/web/20201118002352/https://www.wlfi.com/content/news/indiana-beach-closes-gates-567980101.html"
+        }
+      ]
+    },
+    {
+      "date": "2015-09-01",
+      "title": "Acquired by Apex Parks Group",
+      "description": "Apex Parks Group purchased Indiana Beach from Morgan RV LLC.",
+      "sources": [
+        {
+          "name": "WLFI (Wayback archive): Indiana Beach closes after nearly a century (February 18, 2020)",
+          "url": "https://web.archive.org/web/20201118002352/https://www.wlfi.com/content/news/indiana-beach-closes-gates-567980101.html"
+        }
+      ]
+    },
+    {
+      "date": "2020-02-18",
+      "title": "Apex Parks Group announced permanent closure",
+      "description": "Apex Parks Group announced it would permanently close Indiana Beach citing financial difficulties.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "WLFI (Wayback archive): Indiana Beach closes after nearly a century (February 18, 2020)",
+          "url": "https://web.archive.org/web/20201118002352/https://www.wlfi.com/content/news/indiana-beach-closes-gates-567980101.html"
+        }
+      ]
+    },
+    {
+      "date": "2020-04",
+      "title": "Acquired by Gene Staples (Indiana Beach Holdings, LLC)",
+      "description": "Chicago businessman Gene Staples purchased Indiana Beach from Apex Parks Group with a $3 million White County economic development incentive package.",
+      "sources": [
+        {
+          "name": "WRTV: Indiana Beach purchased by Chicago businessman (April 23, 2020)",
+          "url": "https://www.wrtv.com/news/local-news/indiana-beach-purchased-by-chicago-businessman"
+        }
+      ]
+    },
+    {
+      "date": "2020-06-27",
+      "title": "Reopened to the public",
+      "description": "Indiana Beach reopened for its 2020 season under Gene Staples and IB Parks & Entertainment.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ABC57: Indiana Beach reopens to the public on June 27 (June 26, 2020)",
+          "url": "https://www.abc57.com/news/indiana-beach-reopens-to-the-public-on-june-27"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "100th anniversary season",
+      "description": "Indiana Beach celebrated its centennial season with the opening of Zero Gravity and Eddie's House of Monsters, and announced Blacksnake 163 for summer 2027.",
+      "sources": [
+        {
+          "name": "Indiana Beach: 100th Anniversary Celebration Weekend",
+          "url": "https://www.indianabeach.com/celebrating-100-years/"
+        },
+        {
+          "name": "Indiana Beach: Blacksnake 163",
+          "url": "https://www.indianabeach.com/Blacksnake-163/"
+        }
+      ]
     }
   ]
 }

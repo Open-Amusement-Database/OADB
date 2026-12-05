@@ -1,10 +1,93 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q1627485",
   "slug": "hoosier-hurricane",
   "wikidataId": "Q1627485",
   "parkId": "q3150104",
   "name": "Hoosier Hurricane",
   "status": "operating",
-  "description": "amusement ride"
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Custom wooden roller coaster on a steel support structure built by Custom Coasters International along the Lake Shafer shoreline at Indiana Beach. Opened on May 27, 1994 as the first wooden coaster built in Indiana in over fifty years.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Hoosier_Hurricane",
+  "manufacturerIds": [
+    "custom-coasters-international"
+  ],
+  "rideModel": "notApplicable",
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 24,
+    "cycleTimeSeconds": 105,
+    "notes": "Park lists 1 minute 45 seconds ride duration; two six-car trains seating four riders per car."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 881.2,
+    "trackMaterial": "wood",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 23.47,
+      "dropM": 29.87,
+      "maxSpeedKmh": 85.3,
+      "inversionsCount": 0
+    }
+  },
+  "imageIds": [
+    "6b543e94-f5f0-4d4a-a847-394addd3a19a"
+  ],
+  "primaryImageId": "6b543e94-f5f0-4d4a-a847-394addd3a19a",
+  "sources": [
+    {
+      "name": "Indiana Beach: Hoosier Hurricane",
+      "url": "https://www.indianabeach.com/rides/hoosier-hurricane/",
+      "description": "Official ride page checked 2026-12-05 confirms operating status, 48-inch minimum height (122 cm), 53 mph speed (85.3 km/h) and 1 minute 45 second duration."
+    },
+    {
+      "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+      "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+    },
+    {
+      "name": "Indiana Beach: Safety & Accessibility Guide (2025 season)",
+      "url": "https://public-assets.spotliodata.com/8fbb4808-f7e6-4a84-ae8d-d3c3d38a1459.pdf",
+      "description": "Official 29-page safety and accessibility guide specifying height rules and rider requirements."
+    },
+    {
+      "name": "Indiana Beach: 100 Years Illustrated Park Map (2026)",
+      "url": "https://public-assets.spotliodata.com/54ee0c6b-d071-415f-9d4c-397e002d9e59.pdf",
+      "description": "Official centennial illustrated map placing the attraction on the park layout."
+    },
+    {
+      "name": "Wikipedia: Hoosier Hurricane",
+      "url": "https://en.wikipedia.org/wiki/Hoosier_Hurricane",
+      "description": "Documents Custom Coasters International design by Dennis McNulty and Larry Bill, 77 ft height, 98 ft drop, 2,891 ft length, steel support structure and 51 mph secondary speed figure."
+    }
+  ],
+  "history": [
+    {
+      "date": "1994-05-27",
+      "title": "Opened to the public",
+      "description": "Opened along the Lake Shafer boardwalk with Tom Spackman Sr. taking the first ride.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Indiana Beach (Wayback archive, November 1, 2013): official park history",
+          "url": "https://web.archive.org/web/20131101012642/http://www.indianabeach.com/pages/indianabeach_history"
+        }
+      ]
+    }
+  ]
 }
