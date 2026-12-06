@@ -1,32 +1,117 @@
 {
   "id": "rafaela-padilla",
   "slug": "rafaela-padilla",
-  "draft": true,
-  "name": "Rafaela Padilla",
-  "status": "defunct",
+  "draft": false,
+  "name": "Parque Rafaela Padilla",
+  "status": "operating",
   "address": {
     "streetAddress": "Avenida Ejército de Oriente s/n, Unidad Cívica 5 de Mayo",
     "locality": "Puebla",
     "region": "Puebla",
     "countryCode": "MX"
   },
+  "geo": {
+    "lat": 19.05376,
+    "lng": -98.181502
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Puebla"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Municipio de Puebla"
+    }
+  ],
   "timezone": "America/Mexico_City",
+  "areaHectares": 7.2,
+  "operation": [
+    {
+      "organizationId": "convenciones-y-parques",
+      "sources": [
+        {
+          "name": "Government of Puebla — state parks keep normal hours",
+          "url": "https://puebla.gob.mx/index.php/noticias/item/22619-parques-estatales-operan-con-horario-normal",
+          "description": "23 February 2026, communiqué CONV 007/2026. Convenciones y Parques said Parque Rafaela Padilla was open 6:00 to 17:00 with the other state parks it administers."
+        }
+      ]
+    }
+  ],
   "sources": [
+    {
+      "name": "El Universal Puebla — Parque Rafaela Padilla in the 1980s",
+      "url": "https://www.eluniversalpuebla.com.mx/ciudad/parque-rafaela-padilla-punto-de-juego-para-los-ninos-poblanos-de-los-80s/",
+      "description": "6 August 2022, updated 28 June 2023. Governor Alfredo Toxqui and President José López Portillo inaugurated the recreational park Rafaela Padilla de Zaragoza in January 1980 at Los Fuertes. The Boomerang ran for about four years and was sold in 1988, on this account. The park remains, beside the interactive battle museum, with playground islands, grills and 7.2 hectares after a 2012 remodel. A state parks page with its own URL was not found."
+    },
+    {
+      "name": "Government of Puebla — state parks keep normal hours",
+      "url": "https://puebla.gob.mx/index.php/noticias/item/22619-parques-estatales-operan-con-horario-normal",
+      "description": "23 February 2026. Current evidence that the park still operates, 6:00 to 17:00, under Convenciones y Parques. The hours are a daily schedule, not a festival season."
+    },
     {
       "name": "Telediario — the Boomerang at Parque Rafaela Padilla",
       "url": "https://www.telediario.mx/comunidad/boomerang-paso-montana-rusa-parque-rafaela-puebla",
-      "description": "18 February 2022. The ride park stood in the Fuertes de Loreto y Guadalupe area, beside the Centro Expositor. It was neglected by the 2000s. The Museo Interactivo de la Batalla de Puebla, opened in 2008 at Avenida Ejército de Oriente s/n, occupies that civic site."
+      "description": "18 February 2022. The Dutch shuttle coaster opened in December 1984 and, on this account, was sold to Reino Aventura in 1986. The article describes the park as neglected by the 2000s. That is not the current status: the 2022 El Universal article and the 2026 state communiqué say the park still operates beside the museum."
+    },
+    {
+      "name": "OpenStreetMap contributors — Zona Histórica de los Fuertes",
+      "url": "https://www.openstreetmap.org/way/461326855",
+      "description": "ODbL. Checked 6 December 2026. No polygon is named Rafaela Padilla. The pin is an interior point of this historic-park polygon, between the mapped Fuerte de Guadalupe and Centro Expositor, which is the zone where the sources place the park. Reverse lookup at nearby points returns paths and amenities rather than the park polygon. English administrative labels are Puebla (admin_level 4) and Municipio de Puebla (admin_level 6). No Wikidata item for the park was found."
     }
   ],
   "history": [
     {
+      "date": "1980-01",
+      "title": "Opened",
+      "description": "Inaugurated as the recreational park Rafaela Padilla de Zaragoza, named for the wife of General Ignacio Zaragoza.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "El Universal Puebla — Parque Rafaela Padilla in the 1980s",
+          "url": "https://www.eluniversalpuebla.com.mx/ciudad/parque-rafaela-padilla-punto-de-juego-para-los-ninos-poblanos-de-los-80s/"
+        }
+      ]
+    },
+    {
       "date": "1984-12",
       "title": "Boomerang opens",
-      "description": "The Dutch shuttle coaster opened in December 1984 as the park's main attraction. It was bought with a donation from the Fundación Mary Street Jenkins through the patronato of the Instituto de Asistencia Pública del Estado de Puebla.",
+      "description": "The Dutch shuttle coaster opened in December 1984 as the park's main mechanical ride. It was bought with a donation from the Fundación Mary Street Jenkins through the patronato of the Instituto de Asistencia Pública del Estado de Puebla.",
       "sources": [
         {
           "name": "Telediario — the Boomerang at Parque Rafaela Padilla",
           "url": "https://www.telediario.mx/comunidad/boomerang-paso-montana-rusa-parque-rafaela-puebla"
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Boomerang sold",
+      "description": "Telediario dates the sale to Reino Aventura to 1986. El Universal dates the administrators' decision to 1988 and says the ride ran for four years. The ride record keeps 1986 as the removal year and 1988 as the Mexico City reopening. The park itself stayed open.",
+      "sources": [
+        {
+          "name": "Telediario — the Boomerang at Parque Rafaela Padilla",
+          "url": "https://www.telediario.mx/comunidad/boomerang-paso-montana-rusa-parque-rafaela-puebla"
+        },
+        {
+          "name": "El Universal Puebla — Parque Rafaela Padilla in the 1980s",
+          "url": "https://www.eluniversalpuebla.com.mx/ciudad/parque-rafaela-padilla-punto-de-juego-para-los-ninos-poblanos-de-los-80s/"
+        }
+      ]
+    },
+    {
+      "date": "2012",
+      "title": "Remodeled",
+      "description": "The state remodeled the park for the 150th anniversary of the Battle of Puebla. It now has playground islands, grill areas and green space rather than the large mechanical rides.",
+      "sources": [
+        {
+          "name": "El Universal Puebla — Parque Rafaela Padilla in the 1980s",
+          "url": "https://www.eluniversalpuebla.com.mx/ciudad/parque-rafaela-padilla-punto-de-juego-para-los-ninos-poblanos-de-los-80s/"
         }
       ]
     }

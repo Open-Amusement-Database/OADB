@@ -1,25 +1,107 @@
 {
   "id": "valle-fantastico",
   "slug": "valle-fantastico",
-  "draft": true,
+  "draft": false,
   "name": "Valle Fantástico",
   "status": "defunct",
   "address": {
+    "streetAddress": "Bulevar Atlixcáyotl 2501",
     "locality": "San Andrés Cholula",
     "region": "Puebla",
     "countryCode": "MX"
   },
+  "geo": {
+    "lat": 19.0187371,
+    "lng": -98.2460245
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Puebla"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Municipio de Puebla"
+    }
+  ],
   "timezone": "America/Mexico_City",
+  "areaHectares": 6.0022,
+  "operation": [
+    {
+      "organizationId": "inmobiliaria-hena",
+      "effectiveFrom": "2004-12-14",
+      "effectiveTo": "2009",
+      "notes": "Telediario says Ricardo Henaine and Corporación Interamericana de Entretenimiento contributed capital and assets. La Jornada identifies Inmobiliaria Hena as the operator. CIE is not given its own operation or ownership record.",
+      "sources": [
+        {
+          "name": "La Jornada de Oriente — Valle Fantástico land use",
+          "url": "https://www.lajornadadeoriente.com.mx/2008/09/19/puebla/ecl202.php"
+        },
+        {
+          "name": "Telediario — Valle Fantástico",
+          "url": "https://www.telediario.mx/comunidad/valle-fantastico-historia-parque-diversiones-puebla"
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "inmobiliaria-hena",
+      "effectiveFrom": "2004-02-11",
+      "effectiveTo": "2011",
+      "notes": "Onerous donation of the tract. A state judge voided it in 2011 and the state recovered the land.",
+      "sources": [
+        {
+          "name": "Puebla Online — notarial changes to the Valle Fantástico donation",
+          "url": "https://www.pueblaonline.com.mx/archivo/2011/puebla/marin-restablecio-a-henaine-obligaciones-en-valle-fantastico-27-dias-antes-de-irse-k2-10163/390106/"
+        },
+        {
+          "name": "El Universal Puebla — Valle Fantástico",
+          "url": "https://www.eluniversalpuebla.com.mx/ciudad/valle-fantastico-el-fracasado-parque-de-diversiones-de-puebla/"
+        }
+      ]
+    }
+  ],
   "sources": [
+    {
+      "name": "Telediario — Valle Fantástico",
+      "url": "https://www.telediario.mx/comunidad/valle-fantastico-historia-parque-diversiones-puebla",
+      "description": "21 January 2022. The park opened on 14 December 2004 in the Reserva Territorial Atlixcáyotl–Quetzalcóatl. Ricardo Henaine and Corporación Interamericana de Entretenimiento supplied capital and assets. It closed in 2009 during a dispute over unpaid ride rentals. In 2011 a state judge voided the land donation. The Museo Internacional del Barroco later occupied part of the site."
+    },
     {
       "name": "El Universal Puebla — Valle Fantástico",
       "url": "https://www.eluniversalpuebla.com.mx/ciudad/valle-fantastico-el-fracasado-parque-de-diversiones-de-puebla/",
-      "description": "20 May 2022. The park opened in December 2004 in the Reserva Territorial Atlixcáyotl–Quetzalcóatl, beside the Tecnológico de Monterrey. Attendance fell after a 2009 dispute over unpaid ride rentals. In 2011 a state judge voided the land donation and the rides were dismantled. The Museo Internacional Barroco later occupied the site."
+      "description": "20 May 2022. Places the park beside the Tecnológico de Monterrey. The decline began in 2009, when Chavero accused Henaine and CIE of unpaid ride rentals and the park closed. In 2011 the donation was voided and the rides were dismantled."
+    },
+    {
+      "name": "La Jornada de Oriente — Valle Fantástico land use",
+      "url": "https://www.lajornadadeoriente.com.mx/2008/09/19/puebla/ecl202.php",
+      "description": "19 September 2008. The mayor of San Andrés Cholula said the park was operated by Inmobiliaria Hena on the Vía Atlixcáyotl, between the Tecnológico de Monterrey and Avenida de Las Torres, on the boundary with the city of Puebla. He described the tract as 25 hectares. The stored area is the smaller notarial figure for the amusement park itself."
+    },
+    {
+      "name": "Puebla Online — notarial changes to the Valle Fantástico donation",
+      "url": "https://www.pueblaonline.com.mx/archivo/2011/puebla/marin-restablecio-a-henaine-obligaciones-en-valle-fantastico-27-dias-antes-de-irse-k2-10163/390106/",
+      "description": "7 March 2011. Reports an 11 February 2004 onerous donation to Inmobiliaria Hena, S.A. de C.V. A 7 November 2006 amendment limited the amusement park to 60,022 square metres, which is 6.0022 hectares. The larger donated tract is a different quantity and is not stored as the park area."
+    },
+    {
+      "name": "Museos Puebla — Museo Internacional del Barroco",
+      "url": "https://museospuebla.puebla.gob.mx/museos/item/143-museo-internacional-del-barroco",
+      "description": "Checked 6 December 2026. Address of the museum that stands on the former park site: Bulevar Atlixcáyotl 2501, Reserva Territorial Atlixcáyotl, San Andrés Cholula. The park has no website of its own."
+    },
+    {
+      "name": "OpenStreetMap contributors — Museo Internacional Barroco",
+      "url": "https://www.openstreetmap.org/way/524277395",
+      "description": "ODbL. Checked 6 December 2026. The pin is an interior point of the museum building, which occupies part of the former park. English administrative labels are Puebla (admin_level 4) and Municipio de Puebla (admin_level 6), in the neighbourhood San Bernardino Tlaxcalancingo. That municipality disagrees with the museum page and the 2008 San Andrés Cholula mayor, who place the tract in San Andrés Cholula. The address keeps the museum page's locality. Postal codes on different parts of the building disagree, so none is stored. No Wikidata item for the park was found."
+    },
+    {
+      "name": "Ángulo 7 — announced return of Valle Fantástico",
+      "url": "https://www.angulo7.com.mx/2024/noticias-puebla/regresa-valle-fantastico-nueva-sede-sera-en-cholula-y-tendra-nuevas-atracciones/598089/",
+      "description": "28 December 2024. A local report said a new Valle Fantástico would be built in San Pedro Cholula, with construction to start in 2025. No site was named and no later opening was found. It is not this park."
     }
   ],
   "history": [
     {
-      "date": "2004-12",
+      "date": "2004-12-14",
       "title": "Opened",
       "changes": [
         {
@@ -29,15 +111,15 @@
       ],
       "sources": [
         {
-          "name": "El Universal Puebla — Valle Fantástico",
-          "url": "https://www.eluniversalpuebla.com.mx/ciudad/valle-fantastico-el-fracasado-parque-de-diversiones-de-puebla/"
+          "name": "Telediario — Valle Fantástico",
+          "url": "https://www.telediario.mx/comunidad/valle-fantastico-historia-parque-diversiones-puebla"
         }
       ]
     },
     {
-      "date": "2011",
-      "title": "Dismantled",
-      "description": "The decline began in 2009. By 2011 the state had recovered the land and the park was being taken apart.",
+      "date": "2009",
+      "title": "Closed",
+      "description": "The park closed during a dispute over unpaid ride rentals. Reports called it a remodel; it did not reopen.",
       "changes": [
         {
           "path": "status",
@@ -47,8 +129,27 @@
       ],
       "sources": [
         {
+          "name": "Telediario — Valle Fantástico",
+          "url": "https://www.telediario.mx/comunidad/valle-fantastico-historia-parque-diversiones-puebla"
+        },
+        {
           "name": "El Universal Puebla — Valle Fantástico",
           "url": "https://www.eluniversalpuebla.com.mx/ciudad/valle-fantastico-el-fracasado-parque-de-diversiones-de-puebla/"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Dismantled",
+      "description": "A state judge voided the land donation. The state recovered the land and the rides were taken apart.",
+      "sources": [
+        {
+          "name": "El Universal Puebla — Valle Fantástico",
+          "url": "https://www.eluniversalpuebla.com.mx/ciudad/valle-fantastico-el-fracasado-parque-de-diversiones-de-puebla/"
+        },
+        {
+          "name": "Telediario — Valle Fantástico",
+          "url": "https://www.telediario.mx/comunidad/valle-fantastico-historia-parque-diversiones-puebla"
         }
       ]
     }
