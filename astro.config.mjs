@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import netlify from "@astrojs/netlify";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { collectionNames } from "./src/studio/core/collections";
 import { preserveStudioOnContentReload } from "./src/studio/vite-plugin-admin-hmr";
@@ -8,7 +9,9 @@ import { studioPhotoRecognition } from "./src/studio/server/vite-plugin-photo-re
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://oadb.fyi",
   adapter: netlify(),
+  integrations: [sitemap({ filter: (url) => !/^\/admin(?:\/|$)/.test(new URL(url).pathname) })],
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
     "/ride-models/intamin-rapids-ride": "/ride-models/rapids-ride",
