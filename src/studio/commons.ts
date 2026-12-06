@@ -88,6 +88,7 @@ const commonsLicenseIds = new Map([
   ["/licenses/by/4.0", "cc-by-4-0"],
   ["/publicdomain/zero/1.0", "cc0-1-0"],
 ]);
+const pdSelfUrl = "https://commons.wikimedia.org/wiki/Template:PD-self";
 
 type ExtendedMetadataValue = { value?: string };
 
@@ -189,6 +190,7 @@ export function commonsFileTitle(input: string) {
 }
 
 export function normalizeSupportedCommonsLicenseUrl(licenseUrl: string) {
+  if (licenseUrl === pdSelfUrl) return pdSelfUrl;
   let url: URL;
   try {
     url = new URL(licenseUrl);
@@ -209,6 +211,7 @@ export function isSupportedCommonsLicense(licenseUrl: string) {
 }
 
 export function commonsLicenseId(licenseUrl: string) {
+  if (licenseUrl === pdSelfUrl) return "commons-pd-self";
   const normalized = normalizeSupportedCommonsLicenseUrl(licenseUrl);
   if (!normalized) return undefined;
   const path = new URL(normalized).pathname
@@ -309,7 +312,7 @@ export async function importCommonsImage(
     titles: title,
     iiprop: "url|mime|size|sha1|extmetadata",
     iiextmetadatafilter:
-      "Artist|Credit|ImageDescription|LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired|Copyrighted|Restrictions",
+      "Artist|Credit|ImageDescription|LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired|Copyrighted|Restrictions|Permission",
   }).toString();
   const response = await fetchCommons(endpoint, undefined, fetcher, options);
   if (!response.ok)
@@ -324,7 +327,12 @@ export async function importCommonsImage(
   const attribution = metadataValue(metadata, "Artist");
   const licenseName =
     metadataValue(metadata, "UsageTerms") || metadataValue(metadata, "LicenseShortName");
-  const rawLicenseUrl = metadataValue(metadata, "LicenseUrl");
+  // Commons can publish the author's PD-self release without a LicenseUrl.
+  const pdSelf =
+    metadataValue(metadata, "Permission") === "PD-self" &&
+    metadataValue(metadata, "Copyrighted").toLowerCase() === "false" &&
+    metadataValue(metadata, "LicenseShortName") === "Public domain";
+  const rawLicenseUrl = metadataValue(metadata, "LicenseUrl") || (pdSelf ? pdSelfUrl : undefined);
   const restrictions = metadataValue(metadata, "Restrictions");
   if (!attribution) throw new CommonsImportError("The Commons file does not identify its creator.");
   if (!licenseName || !rawLicenseUrl)
