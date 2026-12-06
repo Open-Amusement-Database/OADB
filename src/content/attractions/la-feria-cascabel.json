@@ -20,7 +20,7 @@
       "description": "No independently verified public installation of the acquired shuttle loop was located."
     }
   ],
-  "parkId": "q1811321",
+  "parkId": "q3150104",
   "attractionType": "ride",
   "status": "removed",
   "rideModel": {
@@ -29,7 +29,7 @@
   "manufacturerIds": [
     "schwarzkopf-gmbh"
   ],
-  "description": "Schwarzkopf shuttle loop that operated at Kennywood as Laser Loop and later at La Feria Chapultepec Mágico. The coaster was sold and shipped to Niagara Amusement Park, where public installation has not been verified.",
+  "description": "Schwarzkopf shuttle loop that operated at Kennywood as Laser Loop and at La Feria Chapultepec Mágico as Cascabel, later Cascabel 2.0. Niagara Amusement Park bought it in 2022 and stored it without building it. In May 2024 most of the pieces were moved into storage at Indiana Beach. Some track was still at Niagara in summer 2025.",
   "history": [
     {
       "date": "1980",
@@ -55,6 +55,33 @@
         {
           "path": "name",
           "newValue": "Laser Loop"
+        },
+        {
+          "path": "slug",
+          "newValue": "laser-loop"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1990",
+      "title": "Removed from Kennywood",
+      "description": "Removed after the 1990 season. The station building was later reused for Steel Phantom.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Cascabel 2.0",
+          "url": "https://coasterpedia.net/wiki/Cascabel_2.0",
+          "description": "Operated as Laser Loop from 1980 until it was removed after the 1990 season."
         }
       ]
     },
@@ -84,13 +111,48 @@
           "path": "name",
           "newValue": "Cascabel",
           "oldValue": "Laser Loop"
+        },
+        {
+          "path": "slug",
+          "oldValue": "laser-loop",
+          "newValue": "la-feria-cascabel"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
         }
       ]
     },
     {
-      "date": "2019",
-      "title": "Final operating season at La Feria",
+      "date": "2014",
+      "title": "Renamed Cascabel 2.0",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Cascabel",
+          "newValue": "Cascabel 2.0"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Cascabel 2.0",
+          "url": "https://coasterpedia.net/wiki/Cascabel_2.0",
+          "description": "The La Feria ride was renamed Cascabel 2.0 in 2014."
+        }
+      ]
+    },
+    {
+      "date": "2019-09-28",
+      "title": "Closes with La Feria",
       "description": "The park and shuttle loop ceased operation.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
       "sources": [
         {
           "name": "Coaster101 — 2022 Laser Loop return announcement",
@@ -118,8 +180,15 @@
     },
     {
       "date": "2022",
-      "title": "Acquired for a proposed installation at Niagara",
-      "description": "The new owner announced an intended opening date; a ride installation or public opening has not been verified.",
+      "title": "Stored at Niagara and never built",
+      "description": "Niagara announced in February 2022 that it had bought the coaster and would start construction when the weather allowed. The ride was stored there and never opened.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1811321",
+          "newValue": "q6774786"
+        }
+      ],
       "sources": [
         {
           "name": "Coaster101 — 2022 Laser Loop return announcement",
@@ -135,6 +204,30 @@
           "name": "Niagara Amusement Park — present park site",
           "url": "https://niagaraamusementpark.com/",
           "description": "No independently verified public installation of the acquired shuttle loop was located."
+        },
+        {
+          "name": "Coasterpedia — Cascabel 2.0",
+          "url": "https://coasterpedia.net/wiki/Cascabel_2.0",
+          "description": "Niagara announced the purchase in February 2022. The coaster was stored and did not open. In May 2024 most pieces were shipped to Indiana Beach; some track remained at Niagara in summer 2025."
+        }
+      ]
+    },
+    {
+      "date": "2024-05",
+      "title": "Most of the coaster is stored at Indiana Beach",
+      "description": "Most pieces left the Niagara storage site and were stored behind the maintenance shed at Indiana Beach, past All American Triple Loop. The coaster has not operated at either park. Some track was still at Niagara in summer 2025.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q6774786",
+          "newValue": "q3150104"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Cascabel 2.0",
+          "url": "https://coasterpedia.net/wiki/Cascabel_2.0",
+          "description": "May 2024 shipment of most pieces to Indiana Beach storage, with some track still at Niagara in summer 2025."
         }
       ]
     }

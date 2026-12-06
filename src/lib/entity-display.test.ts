@@ -43,6 +43,7 @@ describe("getParkSubdivision", () => {
     ["CY", 5, "Famagusta District"],
     ["EE", 6, "Harju County"],
     ["LU", 6, "Canton Esch-sur-Alzette"],
+    ["MX", 4, "Jalisco"],
     ["HU", 6, "Heves"],
     ["IE", 6, "County Waterford"],
     ["LV", 5, "Riga"],

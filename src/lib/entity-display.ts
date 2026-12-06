@@ -51,6 +51,7 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   JP: 4,
   LU: 6,
   LV: 5,
+  MX: 4,
   NL: 4,
   NO: 4,
   PL: 4,

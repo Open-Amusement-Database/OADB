@@ -1,16 +1,125 @@
 {
   "id": "q1811321",
   "slug": "la-feria-chapultepec-magico",
+  "draft": false,
   "wikidataId": "Q1811321",
   "name": "La Feria Chapultepec Mágico",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Av. de los Compositores s/n",
     "locality": "Mexico City",
+    "region": "Mexico City",
+    "postalCode": "11800",
     "countryCode": "MX"
   },
-  "administrativeRegionLevel1": {
-    "name": "Mexico City",
-    "wikidataId": "Q1489"
+  "geo": {
+    "lat": 19.4160926,
+    "lng": -99.1954824
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Mexico City"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Miguel Hidalgo"
+    }
+  ],
+  "timezone": "America/Mexico_City",
+  "operation": [
+    {
+      "organizationId": "operadora-de-desarrollo-humano-chapultepec",
+      "effectiveFrom": "2017-12-01",
+      "effectiveTo": "2019-10-15",
+      "notes": "SEDEMA granted this company a ten-year temporary-use permit on 1 December 2017 and announced its termination on 15 October 2019. Earlier concessionaires were not established from a primary source.",
+      "sources": [
+        {
+          "name": "SEDEMA — unemployment support after La Feria closed",
+          "url": "https://www.sedema.cdmx.gob.mx/comunicacion/nota/otorgara-gobierno-de-la-ciudad-de-mexico-seguro-de-desempleo-las-personas-que-laboraban-en-la-feria-de-chapultepec",
+          "description": "31 October 2019. Names the permit holder, the 1 December 2017 grant, closure from 28 September 2019, and the 15 October 2019 termination announcement."
+        }
+      ]
+    }
+  ],
+  "imageIds": ["d49c6ea3-de24-4454-a39b-9e74c03075aa"],
+  "primaryImageId": "d49c6ea3-de24-4454-a39b-9e74c03075aa",
+  "sources": [
+    {
+      "name": "SEDEMA — unemployment support after La Feria closed",
+      "url": "https://www.sedema.cdmx.gob.mx/comunicacion/nota/otorgara-gobierno-de-la-ciudad-de-mexico-seguro-de-desempleo-las-personas-que-laboraban-en-la-feria-de-chapultepec",
+      "description": "31 October 2019. The park was closed from 28 September 2019 after the Quimera accident. SEDEMA announced termination of the operator's permit on 15 October 2019. Wikidata Q1811321 records 13 October 2019 as the official closure; the secretariat's dates are preferred."
+    },
+    {
+      "name": "Mexico City tourism — Aztlán, Parque Urbano",
+      "url": "https://mexicocity.cdmx.gob.mx/venues/parque-aztlan/",
+      "description": "The current park was built on the site of La Feria de Chapultepec. Its published address is Av. de los Compositores s/n, Bosque de Chapultepec II Sección, Miguel Hidalgo, 11800. OpenStreetMap tags the same polygon with postal code 11580, so 11800 is the government figure."
+    },
+    {
+      "name": "Wikidata — La Feria Chapultepec Mágico (Q1811321)",
+      "url": "https://www.wikidata.org/wiki/Q1811321",
+      "description": "CC0. Year of inception 1964. Describes the park as former and replaced by Aztlán Parque Urbano."
+    },
+    {
+      "name": "OpenStreetMap contributors — Aztlán Parque Urbano",
+      "url": "https://www.openstreetmap.org/way/154596800",
+      "description": "ODbL. No separate La Feria feature remains. This point is the Nominatim centroid of the successor theme-park polygon on the former site. English administrative labels are Mexico City (admin_level 4) and Miguel Hidalgo (admin_level 6). Checked 6 December 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "1964",
+      "title": "Opened in Chapultepec",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikidata — La Feria Chapultepec Mágico (Q1811321)",
+          "url": "https://www.wikidata.org/wiki/Q1811321",
+          "description": "CC0. Inception dated to 1964, year precision only."
+        }
+      ]
+    },
+    {
+      "date": "2019-09-28",
+      "title": "Closed after the Quimera accident",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "SEDEMA — unemployment support after La Feria closed",
+          "url": "https://www.sedema.cdmx.gob.mx/comunicacion/nota/otorgara-gobierno-de-la-ciudad-de-mexico-seguro-de-desempleo-las-personas-que-laboraban-en-la-feria-de-chapultepec",
+          "description": "Says the park was closed from 28 September 2019 after the Quimera incident."
+        }
+      ]
+    },
+    {
+      "date": "2019-10-15",
+      "title": "Operating permit terminated",
+      "description": "SEDEMA announced that the temporary-use permit had been terminated. The site later reopened as the separate park Aztlán Parque Urbano.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "SEDEMA — unemployment support after La Feria closed",
+          "url": "https://www.sedema.cdmx.gob.mx/comunicacion/nota/otorgara-gobierno-de-la-ciudad-de-mexico-seguro-de-desempleo-las-personas-que-laboraban-en-la-feria-de-chapultepec",
+          "description": "The 15 October 2019 announcement ended the operator's permit."
+        }
+      ]
+    }
+  ]
 }

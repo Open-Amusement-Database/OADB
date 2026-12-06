@@ -1,21 +1,218 @@
 {
   "id": "q4943492",
-  "slug": "boomerang",
+  "slug": "batgirl-batarang",
   "wikidataId": "Q4943492",
   "parkId": "q2562111",
-  "name": "Boomerang",
+  "name": "Batgirl Batarang",
   "status": "operating",
-  "description": "Boomerang roller coaster at Six Flags México",
-  "draft": true,
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "The first Vekoma Boomerang to be ordered. It opened in December 1984 at Rafaela Padilla in Puebla, moved to Reino Aventura in 1988, and still runs at Six Flags México. It was Escorpión from 1992 to 1999 and Boomerang again until the 2025 Batgirl retheme.",
+  "manufacturerIds": ["vekoma"],
+  "rideModel": {
+    "rideModelId": "boomerang-coaster"
+  },
   "location": {
     "lat": 19.2933897,
     "lng": -99.2078758
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "trajectory": {
+    "guidance": ["track"],
+    "trackMaterial": "steel",
+    "propulsion": ["chainLift"],
+    "lengthM": 285,
+    "metrics": {
+      "heightM": 35.5,
+      "maxSpeedKmh": 75.6,
+      "inversionsCount": 3,
+      "maxGForce": 5.2
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "ridersPerCycle": 28,
+    "ridersPerHour": 760,
+    "ridersPerHourMethod": "claimed",
+    "cycleTimeSeconds": 108
   },
   "sources": [
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/319246085",
-      "description": "Center of the mapped way for Boomerang. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+      "description": "Center of the mapped coaster way. OpenStreetMap still names the way Boomerang. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Coasterpedia — Batgirl Batarang",
+      "url": "https://coasterpedia.net/wiki/Batgirl_Batarang",
+      "description": "Opened in 1984 at Rafaela Padilla as Boomerang and relocated to Six Flags México in 1988. Rethemed as Batgirl Batarang for 2025 after a 26 November 2024 removal announcement was withdrawn the next day. Vekoma Boomerang, 35.5 m, 75.6 km/h, 285 m, 5.2 g, three track inversions, 760 riders per hour, 1:48 cycle, 28 riders."
+    },
+    {
+      "name": "Telediario — the Boomerang at Parque Rafaela Padilla",
+      "url": "https://www.telediario.mx/comunidad/boomerang-paso-montana-rusa-parque-rafaela-puebla",
+      "description": "18 February 2022. Opened in December 1984 at Rafaela Padilla and was sold in 1986 to Reino Aventura, now Six Flags México, where it remained."
+    },
+    {
+      "name": "Wikipedia — Batgirl Batarang",
+      "url": "https://en.wikipedia.org/wiki/Batgirl_Batarang",
+      "description": "Boomerang at Rafaela Padilla from 1984 to 1986, then Reino Aventura from 1988. Renamed Escorpión for 1992–1999, Boomerang again from 2000, and Batgirl Batarang for 2025. Minimum height 48 inches."
+    }
+  ],
+  "history": [
+    {
+      "date": "1984-12",
+      "title": "Opens at Rafaela Padilla",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "rafaela-padilla"
+        },
+        {
+          "path": "name",
+          "newValue": "Boomerang"
+        },
+        {
+          "path": "slug",
+          "newValue": "boomerang"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Telediario — the Boomerang at Parque Rafaela Padilla",
+          "url": "https://www.telediario.mx/comunidad/boomerang-paso-montana-rusa-parque-rafaela-puebla"
+        },
+        {
+          "name": "Coasterpedia — Batgirl Batarang",
+          "url": "https://coasterpedia.net/wiki/Batgirl_Batarang"
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Sold and removed from Rafaela Padilla",
+      "description": "Telediario says falling attendance led the operators to sell the coaster to Reino Aventura in 1986. It did not reopen in Mexico City until 1988.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Telediario — the Boomerang at Parque Rafaela Padilla",
+          "url": "https://www.telediario.mx/comunidad/boomerang-paso-montana-rusa-parque-rafaela-puebla"
+        },
+        {
+          "name": "Coasterpedia — Batgirl Batarang",
+          "url": "https://coasterpedia.net/wiki/Batgirl_Batarang"
+        }
+      ]
+    },
+    {
+      "date": "1988",
+      "title": "Opens at Reino Aventura",
+      "description": "Reino Aventura is the earlier name of the Six Flags México park.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "rafaela-padilla",
+          "newValue": "q2562111"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Batgirl Batarang",
+          "url": "https://coasterpedia.net/wiki/Batgirl_Batarang"
+        },
+        {
+          "name": "Wikipedia — Batgirl Batarang",
+          "url": "https://en.wikipedia.org/wiki/Batgirl_Batarang"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Renamed Escorpión",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Boomerang",
+          "newValue": "Escorpión"
+        },
+        {
+          "path": "slug",
+          "oldValue": "boomerang",
+          "newValue": "escorpion"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia — Batgirl Batarang",
+          "url": "https://en.wikipedia.org/wiki/Batgirl_Batarang"
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Renamed Boomerang",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Escorpión",
+          "newValue": "Boomerang"
+        },
+        {
+          "path": "slug",
+          "oldValue": "escorpion",
+          "newValue": "boomerang"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia — Batgirl Batarang",
+          "url": "https://en.wikipedia.org/wiki/Batgirl_Batarang"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Reopens as Batgirl Batarang",
+      "description": "On 26 November 2024 the park said Boomerang would be removed after 1 December. The next day it said the coaster would stay and be rethemed as Batgirl for 2025.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Boomerang",
+          "newValue": "Batgirl Batarang"
+        },
+        {
+          "path": "slug",
+          "oldValue": "boomerang",
+          "newValue": "batgirl-batarang"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Batgirl Batarang",
+          "url": "https://coasterpedia.net/wiki/Batgirl_Batarang"
+        },
+        {
+          "name": "Wikipedia — Batgirl Batarang",
+          "url": "https://en.wikipedia.org/wiki/Batgirl_Batarang"
+        }
+      ]
     }
   ]
 }

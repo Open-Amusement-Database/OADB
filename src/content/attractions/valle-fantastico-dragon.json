@@ -1,0 +1,78 @@
+{
+  "id": "valle-fantastico-dragon",
+  "slug": "dragon",
+  "draft": false,
+  "parkId": "valle-fantastico",
+  "name": "Dragón",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Zamperla powered coaster that ran at La Feria Chapultepec Mágico as Dragon and later at Valle Fantástico as Dragón. It had left La Feria by 2006. The Zamperla installation list dates the Valle Fantástico opening to 2004.",
+  "manufacturerIds": ["zamperla"],
+  "rideModel": {
+    "rideModelId": "zamperla-powered-coaster-twin-helix"
+  },
+  "sources": [
+    {
+      "name": "Coasterpedia — La Feria Chapultepec Mágico",
+      "url": "https://coasterpedia.net/wiki/La_Feria_Chapultepec_Magico",
+      "description": "Past coasters: Dragon, a Zamperla powered kiddie coaster, closed in 2006 or earlier and was relocated to Valle Fantástico."
+    },
+    {
+      "name": "Wikipedia — Zamperla roller coasters",
+      "url": "https://en.wikipedia.org/wiki/Zamperla",
+      "description": "Lists Dragón, formerly Dragon, as a Powered Coaster / Twin Helix at Valle Fantástico and La Feria Chapultepec Mágico, opened 2004 at Valle Fantástico and later removed. Both citations are RCDB."
+    }
+  ],
+  "history": [
+    {
+      "date": "2004",
+      "title": "Opens at Valle Fantástico as Dragón",
+      "description": "Coasterpedia records the La Feria installation as Dragon and says it had left by 2006, without an opening year at Valle Fantástico. The 2004 year is the Zamperla list's RCDB date.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1811321",
+          "newValue": "valle-fantastico"
+        },
+        {
+          "path": "name",
+          "oldValue": "Dragon",
+          "newValue": "Dragón"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — La Feria Chapultepec Mágico",
+          "url": "https://coasterpedia.net/wiki/La_Feria_Chapultepec_Magico"
+        },
+        {
+          "name": "Wikipedia — Zamperla roller coasters",
+          "url": "https://en.wikipedia.org/wiki/Zamperla"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Leaves with Valle Fantástico",
+      "description": "The park was dismantled after the state recovered the land in 2011. No later installation is recorded.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "El Universal Puebla — Valle Fantástico",
+          "url": "https://www.eluniversalpuebla.com.mx/ciudad/valle-fantastico-el-fracasado-parque-de-diversiones-de-puebla/"
+        }
+      ]
+    }
+  ]
+}
