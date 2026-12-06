@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import { getEventPages, getPublishedCollection, imagePathToPublicUrl } from "../lib/data";
+import { getEventPages, getPublishedCollection, imagePathToPublicUrl, rideModelPath } from "../lib/data";
 import { formatHistoryChange, formatHistoryDate, historyEventTitle } from "../lib/history-display";
 import { recentHistoryUpdates, type HistorySubject } from "../lib/recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
-import type { HistoryEvent, Image as ImageRecord, License, Park } from "../content/schemas";
+import type { HistoryEvent, Image as ImageRecord, License, Organization, Park } from "../content/schemas";
 
 // Contributors have no history. All other collections participate, including
 // embedded water parks, stations, and show/event runs.
@@ -16,6 +16,8 @@ const records = (await Promise.all(
 const parks = new Map(records.filter(({ collection }) => collection === "parks")
   .map(({ data }) => [data.id, data as Park]));
 const eventLinks = new Map((await getEventPages()).map(({ event, href }) => [event.data.id, href]));
+const organizationSlugs = new Map(records.filter(({ collection }) => collection === "organizations")
+  .map(({ data }) => [data.id, (data as Organization).slug]));
 const names = new Map(records.map(({ collection, data }) => [data.id, entryTitle(collections[collection], data)]));
 const subjects: HistorySubject[] = [];
 const licenses = new Map(records.filter(({ collection }) => collection === "licenses")
@@ -50,8 +52,10 @@ for (const { collection, data } of records) {
     if (collection === "parks") href = `/parks/${data.slug}`;
     else if (collection === "organizations") href = `/organizations/${data.slug}`;
     else if (collection === "events") href = eventLinks.get(data.id);
-    else if (collection === "rideModels") href = `/ride-models/${data.slug}`;
-    else if (collection === "attractions" && park) href = `/parks/${park.slug}/${data.slug}`;
+    else if (collection === "rideModels" && "manufacturerId" in data) {
+      const manufacturerSlug = organizationSlugs.get(data.manufacturerId);
+      if (manufacturerSlug) href = rideModelPath(manufacturerSlug, data.slug);
+    } else if (collection === "attractions" && park) href = `/parks/${park.slug}/${data.slug}`;
     else if (collection === "shows" && park) href = `/parks/${park.slug}/shows/${data.slug}`;
   }
   const name = "name" in data && typeof data.name === "object"

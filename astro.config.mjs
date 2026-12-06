@@ -14,8 +14,8 @@ export default defineConfig({
   integrations: [sitemap({ filter: (url) => !/^\/admin(?:\/|$)/.test(new URL(url).pathname) })],
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
-    "/ride-models/intamin-rapids-ride": "/ride-models/rapids-ride",
-    "/ride-models/powered-coaster": "/ride-models/mack-powered-coaster",
+    "/ride-models/intamin-rapids-ride": "/organizations/intamin/ride-models/rapids-ride",
+    "/ride-models/powered-coaster": "/organizations/mack-rides/ride-models/mack-powered-coaster",
     "/parks/skara-sommarland/skara-sune-kaos-pa-campingen":
       "/parks/skara-sommarland/shows/skara-sune-kaos-pa-campingen",
     "/parks/mirapolis/pirat-mirapolis": "/parks/mirapolis/bateau-pirate-mirapolis",

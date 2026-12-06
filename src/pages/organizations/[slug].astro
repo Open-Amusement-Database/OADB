@@ -1,7 +1,10 @@
 ---
 import ManufacturerRideGrid from "../../components/ManufacturerRideGrid.astro";
+import RideModelTree, { type ModelBranch } from "../../components/RideModelTree.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { byId, getPublishedCollection } from "../../lib/data";
+import HistoryTimeline from "../../components/HistoryTimeline.astro";
+import { rideModelLineage } from "../../lib/attractions";
+import { byId, getPublishedCollection, rideModelPath } from "../../lib/data";
 import { getRidesByManufacturer, manufacturerRidePreviewLimit } from "../../lib/manufacturer-rides";
 
 export async function getStaticPaths() {
@@ -13,6 +16,7 @@ export async function getStaticPaths() {
     getRidesByManufacturer(),
   ]);
   const organizationById = byId(organizations);
+  const modelById = byId(models);
   const today = new Date().toISOString().slice(0, 10);
   return organizations.map(({ data: organization }) => {
     const rides = ridesByManufacturer.get(organization.id) ?? [];
@@ -21,8 +25,23 @@ export async function getStaticPaths() {
         (!role.effectiveFrom || role.effectiveFrom <= today.slice(0, role.effectiveFrom.length)) &&
         (!role.effectiveTo || role.effectiveTo >= today.slice(0, role.effectiveTo.length));
     }
-    const modelLinks = models.filter(({ data }) => data.manufacturerId === organization.id)
-      .map(({ data }) => ({ name: data.name, href: `/ride-models/${data.slug}` }));
+    const modelTree: ModelBranch[] = [];
+    for (const { data } of models) {
+      if (data.manufacturerId !== organization.id) continue;
+      let siblings = modelTree;
+      for (const model of [...rideModelLineage(data, modelById)].reverse()) {
+        const maker = organizationById.get(model.manufacturerId)?.data;
+        if (!maker) continue;
+        const href = rideModelPath(maker.slug, model.slug);
+        let branch = siblings.find((item) => item.href === href);
+        if (!branch) {
+          branch = { name: model.name, href, children: [],
+            manufacturerName: maker.id === organization.id ? undefined : maker.name };
+          siblings.push(branch);
+        }
+        siblings = branch.children;
+      }
+    }
     const parkSections = (["ownership", "operation"] as const).map((role) => ({
       id: `park-${role}`,
       title: role === "ownership" ? "Parks owned" : "Parks operated",
@@ -36,7 +55,6 @@ export async function getStaticPaths() {
         .map(({ data }) => ({ name: data.name, href: data.kind === "resort" ? `/resorts/${data.slug}` : undefined })),
     }));
     const sections = [
-      { id: "ride-models", title: "Ride models", entries: modelLinks },
       ...parkSections,
       ...destinationSections,
     ].filter(({ entries }) => entries.length > 0);
@@ -47,6 +65,7 @@ export async function getStaticPaths() {
       params: { slug: organization.slug },
       props: {
         organization,
+        modelTree,
         parent: organization.parentOrganizationId ? organizationById.get(organization.parentOrganizationId)?.data : undefined,
         children: organizations.filter(({ data }) => data.parentOrganizationId === organization.id),
         sections,
@@ -57,7 +76,7 @@ export async function getStaticPaths() {
   });
 }
 
-const { organization, parent, children, sections, previewRides, rideCount } = Astro.props;
+const { organization, parent, children, modelTree, sections, previewRides, rideCount } = Astro.props;
 ---
 
 <BaseLayout title={organization.name}>
@@ -95,6 +114,13 @@ const { organization, parent, children, sections, previewRides, rideCount } = As
     </section>
   )}
 
+  {modelTree.length > 0 && (
+    <section class="content-section" aria-labelledby="ride-models">
+      <h2 id="ride-models" class="text-xl font-semibold">Ride models</h2>
+      <RideModelTree branches={modelTree} />
+    </section>
+  )}
+
   {sections.map(({ id, title, entries }) => (
     <section class="content-section" aria-labelledby={id}>
       <h2 id={id} class="text-xl font-semibold">{title}</h2>
@@ -115,6 +141,12 @@ const { organization, parent, children, sections, previewRides, rideCount } = As
         )}
       </div>
       <ManufacturerRideGrid rides={previewRides} />
+    </section>
+  )}
+  {organization.history.length > 0 && (
+    <section class="content-section" aria-labelledby="history-heading">
+      <h2 id="history-heading" class="mb-4 text-xl font-semibold">Organization history</h2>
+      <HistoryTimeline items={organization.history.map((event) => ({ event }))} />
     </section>
   )}
 </BaseLayout>

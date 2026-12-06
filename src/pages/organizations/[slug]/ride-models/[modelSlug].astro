@@ -1,18 +1,25 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import RideCard from "../../components/RideCard.astro";
-import { rideMaterials, sortAttractionsByName, splitRidesByStatus } from "../../lib/attractions";
-import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import RideCard from "../../../../components/RideCard.astro";
+import HistoryTimeline from "../../../../components/HistoryTimeline.astro";
+import { rideMaterials, rideModelLineage, sortAttractionsByName, splitRidesByStatus } from "../../../../lib/attractions";
+import { byId, getPublishedCollection, imagePathToPublicUrl, rideModelPath } from "../../../../lib/data";
 
 export async function getStaticPaths() {
-  const rideModels = await getPublishedCollection("rideModels");
-  return rideModels.map((rideModel) => ({
-    params: { slug: rideModel.data.slug },
-    props: { rideModel },
-  }));
+  const [rideModels, organizations] = await Promise.all([
+    getPublishedCollection("rideModels"), getPublishedCollection("organizations"),
+  ]);
+  const organizationById = byId(organizations);
+  return rideModels.flatMap((rideModel) => {
+    const manufacturer = organizationById.get(rideModel.data.manufacturerId);
+    return manufacturer ? [{
+      params: { slug: manufacturer.data.slug, modelSlug: rideModel.data.slug },
+      props: { rideModel, manufacturer },
+    }] : [];
+  });
 }
 
-const { rideModel } = Astro.props;
+const { rideModel, manufacturer } = Astro.props;
 const [rideModels, organizations, attractions, parks, images] = await Promise.all([
   getPublishedCollection("rideModels"),
   getPublishedCollection("organizations"),
@@ -22,14 +29,15 @@ const [rideModels, organizations, attractions, parks, images] = await Promise.al
 ]);
 
 const modelById = new Map(rideModels.map((entry) => [entry.data.id, entry]));
-const organizationById = new Map(organizations.map((entry) => [entry.data.id, entry]));
+const organizationById = byId(organizations);
 const parkById = new Map(parks.map((entry) => [entry.data.id, entry]));
 const imageById = new Map(images.map((entry) => [entry.data.id, entry]));
 const { trackMaterial, supportMaterial } = rideMaterials(rideModel.data, modelById);
-const manufacturer = organizationById.get(rideModel.data.manufacturerId);
-const parentModel = rideModel.data.parentRideModelId
-  ? modelById.get(rideModel.data.parentRideModelId)
-  : undefined;
+function modelHref(model: typeof rideModel.data) {
+  const organization = organizationById.get(model.manufacturerId);
+  return organization && rideModelPath(organization.data.slug, model.slug);
+}
+const lineage = [...rideModelLineage(rideModel.data, modelById)].reverse();
 const childModels = rideModels
   .filter((entry) => entry.data.parentRideModelId === rideModel.data.id)
   .sort((left, right) => left.data.name.localeCompare(right.data.name, "en"));
@@ -65,18 +73,9 @@ function installationImageProps(attraction: (typeof installations)[number]) {
 ---
 
 <BaseLayout title={rideModel.data.name}>
-  <p class="text-sm"><a href="/parks">Parks</a> · Ride model</p>
+  <p class="text-sm"><a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a> · Ride model</p>
   <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
-    <div>
-      <h1 class="text-3xl font-bold sm:text-4xl">{rideModel.data.name}</h1>
-      <p class="meta-text mt-2">
-        {manufacturer ? (
-          <>Manufactured by <a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a></>
-        ) : (
-          <>Manufacturer: {rideModel.data.manufacturerId}</>
-        )}
-      </p>
-    </div>
+    <h1 class="text-3xl font-bold sm:text-4xl">{rideModel.data.name}</h1>
     <p class="meta-text">{installations.length} known {installations.length === 1 ? "installation" : "installations"}</p>
   </div>
 
@@ -88,26 +87,29 @@ function installationImageProps(attraction: (typeof installations)[number]) {
     {supportMaterial && <p class="mt-2">Support material: {supportMaterial}</p>}
   </section>}
 
-  <section class="content-section" aria-labelledby="hierarchy-heading">
+  {(lineage.length > 1 || childModels.length > 0) && <section class="content-section" aria-labelledby="hierarchy-heading">
     <h2 id="hierarchy-heading" class="text-xl font-semibold">Model hierarchy</h2>
-    {parentModel ? (
-      <p class="mt-2">
-        Parent model: <a href={`/ride-models/${parentModel.data.slug}`}>{parentModel.data.name}</a>
-      </p>
-    ) : (
-      <p class="meta-text mt-2">No parent model recorded.</p>
-    )}
+    <ol class="mt-3 space-y-1" role="list">
+      {lineage.map((model, depth) => (
+        <li class="relative leading-7" style={`margin-inline-start: ${depth * 1.5}rem`}>
+          {depth > 0 && <span aria-hidden="true" class="absolute -start-5 -top-1 h-[1.125rem] w-3.5 rounded-es border-s border-b border-slate-500"></span>}
+          {model.id === rideModel.data.id
+            ? <strong aria-current="page">{model.name}</strong>
+            : <a href={modelHref(model)}>{model.name}</a>}
+        </li>
+      ))}
+    </ol>
     {childModels.length > 0 && (
       <>
         <h3 class="mt-4 text-lg font-semibold">Child models</h3>
         <ul class="mt-2 space-y-1">
           {childModels.map((child) => (
-            <li><a href={`/ride-models/${child.data.slug}`}>{child.data.name}</a></li>
+            <li><a href={modelHref(child.data)}>{child.data.name}</a></li>
           ))}
         </ul>
       </>
     )}
-  </section>
+  </section>}
 
   <section class="content-section" aria-labelledby="installations-heading">
     <div class="flex flex-wrap items-baseline justify-between gap-4">
@@ -151,4 +153,10 @@ function installationImageProps(attraction: (typeof installations)[number]) {
       ) : null,
     )}
   </section>
+  {rideModel.data.history.length > 0 && (
+    <section class="content-section" aria-labelledby="history-heading">
+      <h2 id="history-heading" class="mb-4 text-xl font-semibold">Model history</h2>
+      <HistoryTimeline items={rideModel.data.history.map((event) => ({ event }))} />
+    </section>
+  )}
 </BaseLayout>

@@ -80,6 +80,10 @@ export function bySlug<T extends { data: { slug: string } }>(entries: T[]) {
   return new Map(entries.map((entry) => [entry.data.slug, entry]));
 }
 
+export function rideModelPath(manufacturerSlug: string, modelSlug: string) {
+  return `/organizations/${manufacturerSlug}/ride-models/${modelSlug}`;
+}
+
 export async function getEventPages() {
   const [events, parks, destinations] = await Promise.all([
     getPublishedCollection("events"), getPublishedCollection("parks"), getPublishedCollection("destinations"),

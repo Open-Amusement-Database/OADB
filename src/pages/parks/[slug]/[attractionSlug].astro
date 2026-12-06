@@ -16,6 +16,7 @@ import {
   getPublishedCollection,
   getTaxonomyLabelMap,
   imagePathToPublicUrl,
+  rideModelPath,
 } from "../../../lib/data";
 
 export async function getStaticPaths() {
@@ -103,6 +104,24 @@ const vehicleManufacturers = [...new Set(vehicles?.manufacturerIds ?? [])]
   .map((id) => organizationById.get(id))
   .filter((organization): organization is (typeof organizations)[number] => Boolean(organization));
 const { trackMaterial, supportMaterial } = rideMaterials(knownRideModel?.data, rideModelById, trajectory);
+const metrics = trajectory?.metrics;
+const capacity = attraction.data.capacity;
+const specifications = ([
+  ["Guidance", trajectory?.guidance?.join(", ")],
+  ["Propulsion", trajectory?.propulsion?.join(", ")],
+  ["Length", trajectory?.lengthM, " m"],
+  ["Track material", trackMaterial],
+  ["Support material", supportMaterial],
+  ["Height", metrics?.heightM, " m"],
+  ["Drop", metrics?.dropM, " m"],
+  ["Maximum speed", metrics?.maxSpeedKmh, " km/h"],
+  ["Steepest drop", metrics?.steepestDropDeg, "°"],
+  ["Inversions", metrics?.inversionsCount],
+  ["Maximum force", metrics?.maxGForce, " g"],
+  ["Track gauge", trajectory?.trackGaugeMm, " mm"],
+  ["Riders per hour", capacity?.ridersPerHour, capacity?.ridersPerHourMethod && ` (${capacity.ridersPerHourMethod})`],
+] as const).filter(([, value]) => value !== undefined);
+const elements = trajectory?.elements ?? [];
 const modelManufacturer = knownRideModel && organizationById.get(knownRideModel.data.manufacturerId);
 const manufacturers = [...new Set(attraction.data.manufacturerIds)]
   .filter((id) => id !== modelManufacturer?.data.id)
@@ -173,10 +192,10 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       {attraction.data.attractionType && <p class="mt-2">Type: {attractionTypeLabels[attraction.data.attractionType]}</p>}
       {(!attraction.data.attractionType || attraction.data.attractionType === "ride" || knownRideModel) && <p class="mt-2">
         Ride model:{" "}
-        {knownRideModel ? (
-          <a href={`/ride-models/${knownRideModel.data.slug}`}>{knownRideModel.data.name}</a>
+        {knownRideModel && modelManufacturer ? (
+          <a href={rideModelPath(modelManufacturer.data.slug, knownRideModel.data.slug)}>{knownRideModel.data.name}</a>
         ) : (
-          <span class="text-slate-300">not recorded</span>
+          <span class="text-slate-300">{knownRideModel?.data.name ?? "not recorded"}</span>
         )}
       </p>}
       {modelManufacturer && <p class="mt-2">
@@ -242,44 +261,24 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     </section>
   )}
 
-  {(trajectory || trackMaterial || supportMaterial) && (
+  {(specifications.length > 0 || elements.length > 0) && (
     <section class="content-section" aria-labelledby="trajectory-heading">
-      <h2 id="trajectory-heading" class="text-xl font-semibold">Trajectory</h2>
-      <ul class="mt-3 grid gap-2 sm:grid-cols-2">
-        {trajectory && <li>Guidance: {trajectory.guidance?.join(", ") ?? "not recorded"}</li>}
-        {trajectory && <li>Propulsion: {trajectory.propulsion?.join(", ") ?? "not recorded"}</li>}
-        {trajectory?.lengthM !== undefined && (
-          <li>Length: {trajectory?.lengthM} m</li>
-        )}
-        <li>Track material: {trackMaterial ?? "not recorded"}</li>
-        <li>Support material: {supportMaterial ?? "not recorded"}</li>
-        {trajectory?.metrics?.heightM !== undefined && (
-          <li>Height: {trajectory?.metrics.heightM} m</li>
-        )}
-        {trajectory?.metrics?.dropM !== undefined && (
-          <li>Drop: {trajectory?.metrics.dropM} m</li>
-        )}
-        {trajectory?.metrics?.maxSpeedKmh !== undefined && (
-          <li>Maximum speed: {trajectory?.metrics.maxSpeedKmh} km/h</li>
-        )}
-        {trajectory?.metrics?.steepestDropDeg !== undefined && (
-          <li>Steepest drop: {trajectory?.metrics.steepestDropDeg}°</li>
-        )}
-        {trajectory?.metrics?.inversionsCount !== undefined && (
-          <li>Inversions: {trajectory?.metrics.inversionsCount}</li>
-        )}
-        {trajectory?.metrics?.maxGForce !== undefined && (
-          <li>Maximum force: {trajectory?.metrics.maxGForce} g</li>
-        )}
-        {trajectory?.trackGaugeMm !== undefined && (
-          <li>Track gauge: {trajectory?.trackGaugeMm} mm</li>
-        )}
-      </ul>
-      {(trajectory?.elements?.length ?? 0) > 0 && (
+      <h2 id="trajectory-heading" class="text-xl font-semibold">Ride specifications</h2>
+      {specifications.length > 0 && (
+        <dl class="mt-3 grid gap-2 sm:grid-cols-2">
+          {specifications.map(([label, value, suffix]) => (
+            <div>
+              <dt class="inline">{label}</dt>
+              <dd class="inline"><span aria-hidden="true"> · </span>{value}{suffix}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {elements.length > 0 && (
         <>
           <h3 class="mt-4 text-lg font-semibold">Elements</h3>
           <ul class="mt-2 space-y-1">
-            {trajectory?.elements?.map((element) => (
+            {elements.map((element) => (
               <li>
                 {(taxonomyLabelMap.get(element.elementId) ?? element.elementId) +
                   ` (${element.count ?? 1})`}
@@ -287,14 +286,6 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
             ))}
           </ul>
         </>
-      )}
-      {attraction.data.capacity?.ridersPerHour && (
-        <p class="mt-3">
-          Riders per hour: {attraction.data.capacity.ridersPerHour}
-          {attraction.data.capacity.ridersPerHourMethod
-            ? ` (${attraction.data.capacity.ridersPerHourMethod})`
-            : ""}
-        </p>
       )}
     </section>
   )}

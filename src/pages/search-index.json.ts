@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import type { HistoryEvent } from "../content/schemas";
 import { historicalNames } from "../lib/history-display";
-import { getEventPages, getPublishedCollection } from "../lib/data";
+import { getEventPages, getPublishedCollection, rideModelPath } from "../lib/data";
 import { getParkLocationLabel } from "../lib/entity-display";
 import { getCountryName } from "../lib/countries";
 import type { SearchEntry } from "../lib/search";
@@ -69,12 +69,8 @@ export const GET: APIRoute = async () => {
     );
   }
   for (const { data } of rideModels) {
-    add(
-      data,
-      `/ride-models/${data.slug}`,
-      "Ride model",
-      organizationById.get(data.manufacturerId)?.name ?? "",
-    );
+    const manufacturer = organizationById.get(data.manufacturerId);
+    if (manufacturer) add(data, rideModelPath(manufacturer.slug, data.slug), "Ride model", manufacturer.name);
   }
 
   return new Response(JSON.stringify(entries), { headers: { "Content-Type": "application/json" } });
