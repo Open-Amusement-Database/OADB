@@ -2,23 +2,89 @@
   "id": "q3066554",
   "slug": "fantasilandia",
   "wikidataId": "Q3066554",
+  "draft": false,
   "name": "Fantasilandia",
   "status": "operating",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Avenida Beaucheff 938",
+    "locality": "Santiago",
+    "region": "Santiago Metropolitan Region",
+    "postalCode": "8320000",
     "countryCode": "CL"
   },
-  "draft": true,
+  "geo": {
+    "lat": -33.4603027,
+    "lng": -70.6627609
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Santiago Metropolitan Region"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Santiago"
+    }
+  ],
+  "timezone": "America/Santiago",
+  "website": "https://www.fantasilandia.cl/",
+  "areaHectares": 6.7,
+  "imageIds": ["b472b41c-5fde-4696-941d-b0f70b6ae5fb"],
+  "primaryImageId": "b472b41c-5fde-4696-941d-b0f70b6ae5fb",
   "socials": {
     "facebook": "https://www.facebook.com/fantasilandiaoficial",
     "x": "https://x.com/fantasilandia",
     "instagram": "https://www.instagram.com/fantasilandia.oficial"
   },
+  "operation": [
+    {
+      "organizationId": "itahue",
+      "sources": [
+        {
+          "name": "Municipalidad de Santiago — concesión de Fantasilandia",
+          "url": "https://www.munistgo.cl/comunicado-de-prensa-2/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Fantasilandia — official social accounts",
-      "url": "https://www.fantasilandia.cl/",
-      "description": "Official website links the facebook, x, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "name": "Fantasilandia — historia",
+      "url": "https://www.fantasilandia.cl/nuestra-empresa/historia.html",
+      "description": "Checked 6 December 2026. The park opened on 26 January 1978 at Avenida Beaucheff 938, Santiago. The page still gives that address."
+    },
+    {
+      "name": "Municipalidad de Santiago — concesión de Fantasilandia",
+      "url": "https://www.munistgo.cl/comunicado-de-prensa-2/",
+      "description": "27 October 2022. Itahue Ltda. received a final irrevocable five-year concession and occupies 6.7 hectares of Parque O'Higgins. The park's own site still gives the Beaucheff address, so a planned later move is not the current location."
+    },
+    {
+      "name": "OpenStreetMap contributors — Fantasilandia",
+      "url": "https://www.openstreetmap.org/way/182039757",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park way at Beaucheff 938, postal code 8320000. English administrative labels are Santiago Metropolitan Region (admin_level 4) and Santiago (admin_level 8). Chilean regions are admin_level 4."
+    },
+    {
+      "name": "Wikimedia Commons — File:Fantasilandia 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fantasilandia_2016.jpg",
+      "description": "Checked 6 December 2026. A CC BY-SA 4.0 photograph of the park sign and a ride behind it was imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "1978-01-26",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fantasilandia — historia",
+          "url": "https://www.fantasilandia.cl/nuestra-empresa/historia.html"
+        }
+      ]
     }
   ]
 }
