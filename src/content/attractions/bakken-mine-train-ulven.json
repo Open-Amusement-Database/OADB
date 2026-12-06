@@ -5,7 +5,9 @@
   "parkId": "q496893",
   "name": "Mine Train Ulven",
   "status": "operating",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "intamin-mine-train-coaster"
+  },
   "sources": [
     {
       "name": "Bakken — Guide til forlystelser 2026",
@@ -16,8 +18,16 @@
       "name": "Bakken — current attractions",
       "url": "https://www.bakken.dk/forlystelser/alle-forlystelser/",
       "description": "Current directory identifies the attraction and describes its operation."
+    },
+    {
+      "name": "Intamin — Mine Train Ulven",
+      "url": "https://www.intamin.com/project/mine-train-ulven/",
+      "description": "Intamin lists Mine Train Ulven as a Mine Train Coaster installation."
     }
   ],
   "history": [],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "intamin"
+  ]
 }
