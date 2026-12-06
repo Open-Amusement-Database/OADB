@@ -9,6 +9,7 @@ describe("getParkSubdivision", () => {
     ["BG", "Bulgaria", "Sofia City"],
     ["BH", "Bahrain", "Northern Governorate"],
     ["CH", "Switzerland", "Valais"],
+    ["CR", "Costa Rica", "San Jose Province"],
     ["CZ", "Czechia", "Prague"],
     ["ES", "Spain", "Catalonia"],
     ["FI", "Finland", "South Ostrobothnia"],
