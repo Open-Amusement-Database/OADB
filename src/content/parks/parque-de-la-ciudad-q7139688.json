@@ -2,15 +2,115 @@
   "id": "q7139688",
   "slug": "parque-de-la-ciudad",
   "wikidataId": "Q7139688",
+  "draft": false,
   "name": "Parque de la Ciudad",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Avenida Fernández de la Cruz 4000",
     "locality": "Buenos Aires",
+    "region": "Autonomous City of Buenos Aires",
+    "postalCode": "C1439JCA",
     "countryCode": "AR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Buenos Aires",
-    "wikidataId": "Q1486"
+  "geo": {
+    "lat": -34.6728515,
+    "lng": -58.4498158
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Autonomous City of Buenos Aires"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Buenos Aires"
+    }
+  ],
+  "timezone": "America/Argentina/Buenos_Aires",
+  "areaHectares": 68.2,
+  "imageIds": ["6ef5f000-797e-4b08-9436-c0fef2a9a9e4"],
+  "primaryImageId": "6ef5f000-797e-4b08-9436-c0fef2a9a9e4",
+  "operation": [
+    {
+      "organizationId": "gobierno-de-la-ciudad-de-buenos-aires",
+      "sources": [
+        {
+          "name": "Buenos Aires Ciudad — Parque de la Ciudad abre todos los días",
+          "url": "https://buenosaires.gob.ar/gcaba_historico/noticias/de-lunes-lunes-el-parque-de-la-ciudad-ahora-abre-todos-los-dias-de-la"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Buenos Aires Ciudad — Parque de la Ciudad abre todos los días",
+      "url": "https://buenosaires.gob.ar/gcaba_historico/noticias/de-lunes-lunes-el-parque-de-la-ciudad-ahora-abre-todos-los-dias-de-la",
+      "description": "9 October 2026. The 68.2-hectare grounds in Villa Soldati are open daily from 8:00 to 20:00 as a free public park, entered from Avenida Fernández de la Cruz 4000. The mechanical rides are gone. A playground opened in 2025 recalls the old Interama rides."
+    },
+    {
+      "name": "Télam — Interama a 20 años del cierre",
+      "url": "https://www.tiempoar.com.ar/ta_article/interama-disney-argentino-fanaticos/",
+      "description": "6 November 2023. Interama opened in 1982 and was renamed Parque de la Ciudad about a year later, when the city took it over. On 6 November 2003 the city closed the grounds. A short 2007 reopening used only 14 children's rides and did not restore the amusement park."
+    },
+    {
+      "name": "La Nación — Interama, la Torre del Fin del Mundo",
+      "url": "https://www.lanacion.com.ar/lifestyle/interama-la-torre-del-fin-del-mundo-nid1689113/",
+      "description": "28 February 2018. The park opened on 21 September 1982. The rides were switched off in 2003. Jorge Telerman reopened 14 rides, and the Macri administration closed them again in 2008."
+    },
+    {
+      "name": "OpenStreetMap contributors — Torre Espacial",
+      "url": "https://www.openstreetmap.org/way/159783339",
+      "description": "ODbL. Checked 6 December 2026. No amusement-park polygon was found. The pin is the representative point of the Torre Espacial, the surviving tower, with postal code C1439JCA. A tram stop of the same name was not used. English administrative labels are Autonomous City of Buenos Aires (admin_level 4) and Buenos Aires (admin_level 8)."
+    },
+    {
+      "name": "Wikimedia Commons — File:Torre espacial-restaurant techos azules-carnaval-interma.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_espacial-restaurant_techos_azules-carnaval-interma.jpg",
+      "description": "Checked 6 December 2026. A CC BY-SA 4.0 photograph of the tower and the blue-roofed building was imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "1982-09-21",
+      "title": "Opened as Interama",
+      "description": "The city later cancelled the concession and renamed the park Parque de la Ciudad.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "La Nación — Interama, la Torre del Fin del Mundo",
+          "url": "https://www.lanacion.com.ar/lifestyle/interama-la-torre-del-fin-del-mundo-nid1689113/"
+        },
+        {
+          "name": "Télam — Interama a 20 años del cierre",
+          "url": "https://www.tiempoar.com.ar/ta_article/interama-disney-argentino-fanaticos/"
+        }
+      ]
+    },
+    {
+      "date": "2003-11-06",
+      "title": "Rides closed",
+      "description": "The grounds later reopened as a public park. A 2007 reopening of 14 children's rides ended in 2008.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Télam — Interama a 20 años del cierre",
+          "url": "https://www.tiempoar.com.ar/ta_article/interama-disney-argentino-fanaticos/"
+        },
+        {
+          "name": "La Nación — Interama, la Torre del Fin del Mundo",
+          "url": "https://www.lanacion.com.ar/lifestyle/interama-la-torre-del-fin-del-mundo-nid1689113/"
+        }
+      ]
+    }
+  ]
 }
