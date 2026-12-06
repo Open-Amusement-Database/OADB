@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeHero from "../components/HomeHero.astro";
+import HomeDiscoveries from "../components/HomeDiscoveries.astro";
 import RecentUpdates from "../components/RecentUpdates.astro";
 import { getAllData, imagePathToPublicUrl } from "../lib/data";
 
@@ -84,6 +85,8 @@ const constructionLicense = licenses.find(({ data }) => data.id === construction
       </div>
     </div>
   </section>
+
+  <HomeDiscoveries server:defer />
 
   <div class="mt-6">
     <RecentUpdates />
