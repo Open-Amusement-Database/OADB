@@ -1,27 +1,21 @@
 ---
 import { getCollection } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import EntityHero from "../../components/EntityHero.astro";
-import EventProgramme from "../../components/EventProgramme.astro";
-import HistoryTimeline from "../../components/HistoryTimeline.astro";
-import SourceList from "../../components/SourceList.astro";
-import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
-import { imageAttribution } from "../../lib/image-attribution";
-import { editionParticipants, eventDateRange, eventEditionSummary, newestEventRuns, unassignedParticipants, type EventParticipant } from "../../lib/events";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import EntityHero from "../../../components/EntityHero.astro";
+import EventProgramme from "../../../components/EventProgramme.astro";
+import HistoryTimeline from "../../../components/HistoryTimeline.astro";
+import SourceList from "../../../components/SourceList.astro";
+import { getEventPages, getPublishedCollection, imagePathToPublicUrl } from "../../../lib/data";
+import { imageAttribution } from "../../../lib/image-attribution";
+import { editionParticipants, eventDateRange, eventEditionSummary, newestEventRuns, unassignedParticipants, type EventParticipant } from "../../../lib/events";
 
 export async function getStaticPaths() {
-  const [events, parks] = await Promise.all([
-    getPublishedCollection("events"), getPublishedCollection("parks"),
-  ]);
-  return events.flatMap((event) => {
-    const participatingParks = parks.filter(({ data }) => event.data.parkIds.includes(data.id));
-    return participatingParks.length ? [{
-      params: { slug: event.data.slug }, props: { event, parks: participatingParks },
-    }] : [];
-  });
+  return (await getEventPages()).map(({ event, parks, resort, parent }) => ({
+    params: { parent, eventSlug: event.data.slug }, props: { event, parks, resort },
+  }));
 }
 
-const { event, parks } = Astro.props;
+const { event, parks, resort } = Astro.props;
 const [shows, attractions, regions, images, licenses, organizations] = await Promise.all([
   getPublishedCollection("shows"), getPublishedCollection("attractions"),
   getPublishedCollection("parkRegions"), getPublishedCollection("images"),
@@ -64,6 +58,7 @@ const organizationNames = new Map(organizations.map(({ data }) => [data.id, data
     attribution={primaryImage ? { ...imageAttribution(primaryImage, contributorById), licenseName: license?.name, licenseUrl: license?.canonicalUrl } : undefined} />
   <section class="content-section" aria-label="Event details">
     <ul class="flex flex-wrap gap-x-4 gap-y-2">
+      {resort && <li><a href={`/resorts/${resort.data.slug}#events`}>{resort.data.name} events</a></li>}
       {parks.map(({ data: park }) => <li><a href={`/parks/${park.slug}#events-panel`}>{park.name} events</a></li>)}
     </ul>
     <p class="meta-text mt-3">{eventEditionSummary(event.data)}</p>

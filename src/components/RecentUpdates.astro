@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getPublishedCollection, imagePathToPublicUrl } from "../lib/data";
+import { getEventPages, getPublishedCollection, imagePathToPublicUrl } from "../lib/data";
 import { formatHistoryChange, formatHistoryDate, historyEventTitle } from "../lib/history-display";
 import { recentHistoryUpdates, type HistorySubject } from "../lib/recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
@@ -15,6 +15,7 @@ const records = (await Promise.all(
 )).flat();
 const parks = new Map(records.filter(({ collection }) => collection === "parks")
   .map(({ data }) => [data.id, data as Park]));
+const eventLinks = new Map((await getEventPages()).map(({ event, href }) => [event.data.id, href]));
 const names = new Map(records.map(({ collection, data }) => [data.id, entryTitle(collections[collection], data)]));
 const subjects: HistorySubject[] = [];
 const licenses = new Map(records.filter(({ collection }) => collection === "licenses")
@@ -48,7 +49,7 @@ for (const { collection, data } of records) {
   if ("slug" in data && typeof data.slug === "string") {
     if (collection === "parks") href = `/parks/${data.slug}`;
     else if (collection === "organizations") href = `/organizations/${data.slug}`;
-    else if (collection === "events") href = `/events/${data.slug}`;
+    else if (collection === "events") href = eventLinks.get(data.id);
     else if (collection === "rideModels") href = `/ride-models/${data.slug}`;
     else if (collection === "attractions" && park) href = `/parks/${park.slug}/${data.slug}`;
     else if (collection === "shows" && park) href = `/parks/${park.slug}/shows/${data.slug}`;

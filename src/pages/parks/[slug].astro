@@ -28,21 +28,24 @@ import { getOperationLabel, getParkDisplayName, getParkLocationLabel } from "../
 import { getCountryName } from "../../lib/countries";
 import { attractionListType, sortAttractionsByName } from "../../lib/attractions";
 import { waterparksForPark } from "../../lib/waterparks";
-import { getParkAttractionPaths, getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
+import { getEventPages, getParkAttractionPaths, getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 
 export async function getStaticPaths() {
-  return getParkAttractionPaths();
+  const [paths, eventPages] = await Promise.all([getParkAttractionPaths(), getEventPages()]);
+  return paths.map(({ params, props }) => ({
+    params,
+    props: { ...props, eventsForPark: eventPages.filter(({ event }) => event.data.parkIds.includes(props.park.data.id)) },
+  }));
 }
 
-const { park, parkAttractions } = Astro.props;
+const { park, parkAttractions, eventsForPark } = Astro.props;
 
-const [organizations, images, licenses, shows, destinations, events] = await Promise.all([
+const [organizations, images, licenses, shows, destinations] = await Promise.all([
   getPublishedCollection("organizations"),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
   getPublishedCollection("shows"),
   getPublishedCollection("destinations"),
-  getPublishedCollection("events"),
 ]);
 const destination = destinations.find(({ data }) => data.id === park.data.destinationId);
 const waterparks = waterparksForPark(park.data, destination?.data);
@@ -57,7 +60,6 @@ const sharedSiteVenues = destination?.data.kind === "shared-site"
     ].sort((left, right) => left.name.localeCompare(right.name))
   : [];
 
-const eventsForPark = events.filter(({ data }) => data.parkIds.includes(park.data.id));
 const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
 const sortedAttractionsForPark = parkAttractions.sort((left, right) =>
   sortAttractionsByName(left.data, right.data),

@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
+import { getEventPages, getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
 import { imageAttribution } from "../../lib/image-attribution";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 
@@ -14,13 +14,14 @@ export async function getStaticPaths() {
 }
 
 const { resort } = Astro.props;
-const [parks, districts, restaurants, shops, images, licenses] = await Promise.all([
+const [parks, districts, restaurants, shops, images, licenses, eventPages] = await Promise.all([
   getPublishedCollection("parks"),
   getPublishedCollection("districts"),
   getPublishedCollection("restaurants"),
   getPublishedCollection("shops"),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
+  getEventPages(),
 ]);
 const imageById = new Map(images.map(({ data }) => [data.id, data]));
 const licenseById = new Map(licenses.map(({ data }) => [data.id, data]));
@@ -60,6 +61,11 @@ const groups: { id: string; title: string; facilities: Facility[] }[] = [
       detail: getOperationLabel(data.history, data.status, data.seasonal),
       imageId: data.primaryImageId ?? data.imageIds?.[0],
     })),
+  },
+  {
+    id: "events", title: "Events",
+    facilities: eventPages.filter((page) => page.resort?.data.id === resort.data.id)
+      .map(({ event, href }) => ({ name: event.data.name, href, description: event.data.description })),
   },
   {
     id: "water-parks", title: "Water parks",

@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import type { HistoryEvent } from "../content/schemas";
 import { historicalNames } from "../lib/history-display";
-import { getPublishedCollection } from "../lib/data";
+import { getEventPages, getPublishedCollection } from "../lib/data";
 import { getParkLocationLabel } from "../lib/entity-display";
 import { getCountryName } from "../lib/countries";
 import type { SearchEntry } from "../lib/search";
@@ -9,13 +9,13 @@ import type { SearchEntry } from "../lib/search";
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  const [parks, attractions, shows, organizations, rideModels, events] = await Promise.all([
+  const [parks, attractions, shows, organizations, rideModels, eventPages] = await Promise.all([
     getPublishedCollection("parks"),
     getPublishedCollection("attractions"),
     getPublishedCollection("shows"),
     getPublishedCollection("organizations"),
     getPublishedCollection("rideModels"),
-    getPublishedCollection("events"),
+    getEventPages(),
   ]);
   const parkById = new Map(parks.map(({ data }) => [data.id, data]));
   const organizationById = new Map(organizations.map(({ data }) => [data.id, data]));
@@ -57,13 +57,8 @@ export const GET: APIRoute = async () => {
         `${park.name} · ${getParkLocationLabel(park)}`,
       );
   }
-  for (const { data } of events) {
-    const participatingParks = data.parkIds.flatMap((id) => {
-      const park = parkById.get(id);
-      return park ? [park.name] : [];
-    });
-    if (participatingParks.length)
-      add(data, `/events/${data.slug}`, "Event", participatingParks.join(" · "));
+  for (const { event, parks: participants, href } of eventPages) {
+    add(event.data, href, "Event", participants.map(({ data }) => data.name).join(" · "));
   }
   for (const { data } of organizations) {
     add(

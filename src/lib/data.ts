@@ -80,6 +80,30 @@ export function bySlug<T extends { data: { slug: string } }>(entries: T[]) {
   return new Map(entries.map((entry) => [entry.data.slug, entry]));
 }
 
+export async function getEventPages() {
+  const [events, parks, destinations] = await Promise.all([
+    getPublishedCollection("events"), getPublishedCollection("parks"), getPublishedCollection("destinations"),
+  ]);
+  const parkById = byId(parks);
+  const resortById = byId(destinations.filter(({ data }) => data.kind === "resort"));
+
+  return events.flatMap((event) => {
+    const participants = event.data.parkIds.flatMap((id) => {
+      const park = parkById.get(id);
+      return park ? [park] : [];
+    });
+    const firstPark = participants[0];
+    if (!firstPark) return [];
+
+    const destinationId = firstPark.data.destinationId;
+    const resort = participants.length > 1 && destinationId &&
+      participants.every(({ data }) => data.destinationId === destinationId)
+      ? resortById.get(destinationId) : undefined;
+    const parent = resort ? `resorts/${resort.data.slug}` : `parks/${firstPark.data.slug}`;
+    return [{ event, parks: participants, resort, parent, href: `/${parent}/events/${event.data.slug}` }];
+  });
+}
+
 export async function getParkById(id: string) {
   const parks = await getPublishedCollection("parks");
   return parks.find((park) => park.data.id === id);
