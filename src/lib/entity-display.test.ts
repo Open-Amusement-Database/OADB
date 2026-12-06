@@ -4,14 +4,18 @@ import { getParkSubdivision } from "./entity-display";
 
 describe("getParkSubdivision", () => {
   it.each([
+    ["AR", "Argentina", "Buenos Aires"],
     ["AT", "Austria", "Burgenland"],
     ["BA", "Bosnia and Herzegovina", "Republika Srpska"],
     ["BR", "Brazil", "Santa Catarina"],
     ["BG", "Bulgaria", "Sofia City"],
     ["BH", "Bahrain", "Northern Governorate"],
     ["CH", "Switzerland", "Valais"],
+    ["CL", "Chile", "Santiago Metropolitan Region"],
+    ["CO", "Colombia", "Bogota, Capital District"],
     ["CR", "Costa Rica", "San Jose Province"],
     ["CZ", "Czechia", "Prague"],
+    ["EC", "Ecuador", "Pichincha"],
     ["ES", "Spain", "Catalonia"],
     ["FI", "Finland", "South Ostrobothnia"],
     ["GB", "United Kingdom", "England"],
@@ -27,6 +31,7 @@ describe("getParkSubdivision", () => {
     ["TR", "Türkiye", "Konya"],
     ["UA", "Ukraine", "Kyiv Oblast"],
     ["US", "United States", "Alabama"],
+    ["UY", "Uruguay", "Montevideo"],
     ["SE", "Sweden", "Halland County"],
     ["SV", "El Salvador", "La Libertad"],
   ])("groups %s parks by their first-level boundary", (countryCode, country, subdivision) => {
