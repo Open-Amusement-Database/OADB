@@ -6,7 +6,7 @@
   "name": "Taiga",
   "status": "operating",
   "attractionType": "ride",
-  "description": "Linnanmäki launched roller coaster.",
+  "description": "Taiga uses two linear synchronous motor launches on a layout designed for Linnanmäki.",
   "sources": [
     {
       "name": "Linnanmäki — Taiga",
@@ -17,12 +17,30 @@
       "name": "Linnanmäki — accessibility guide 2026",
       "url": "https://www.linnanmaki.fi/wp-content/uploads/2026/06/Esteettomyysopas_Linnanmaki_2026-1.pdf",
       "description": "2026 map and full numbered ride list, with visitor restrictions."
+    },
+    {
+      "name": "Intamin — Taiga",
+      "url": "https://www.intamin.com/project/taiga/",
+      "description": "Intamin lists Taiga in its LSM Launch Coaster product family."
+    },
+    {
+      "name": "Intamin — Opening of Taiga",
+      "url": "https://www.intamin.com/2019/06/19/taiga-linnanmaeki-finland/",
+      "description": "Intamin confirms two LSM launches and a layout designed to fit the park’s terrain and existing rides."
+    },
+    {
+      "name": "Taiga — ride photograph",
+      "url": "https://github.com/Open-Amusement-Database/OADB/blob/6ccea195143e11f9f6577b1c72a982370679d973/public/uploads/309057a0-7e14-4bfc-9cb0-918880bb0191.jpg",
+      "description": "Steel supports inferred from the gray tubular columns and flanged connections beneath the blue track visible in the ride photograph."
     }
   ],
   "history": [],
   "manufacturerIds": [
     "intamin"
   ],
+  "rideModel": {
+    "rideModelId": "intamin-lsm-launch-coaster"
+  },
   "heightRestrictionCm": {
     "min": 140,
     "max": 195
@@ -36,7 +54,9 @@
     "guidance": [
       "track"
     ],
-    "trackMaterial": "steel",
+    "propulsion": [
+      "lsmLaunch"
+    ],
     "metrics": {
       "maxSpeedKmh": 106,
       "inversionsCount": 4
