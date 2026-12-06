@@ -6,6 +6,7 @@ describe("getParkSubdivision", () => {
   it.each([
     ["AT", "Austria", "Burgenland"],
     ["BA", "Bosnia and Herzegovina", "Republika Srpska"],
+    ["BR", "Brazil", "Santa Catarina"],
     ["BG", "Bulgaria", "Sofia City"],
     ["BH", "Bahrain", "Northern Governorate"],
     ["CH", "Switzerland", "Valais"],
