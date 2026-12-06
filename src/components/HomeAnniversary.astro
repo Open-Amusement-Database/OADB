@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { photoDisplay } from "../lib/data";
+import { formatHistoryChange, formatHistoryDate } from "../lib/history-display";
+import { getHistorySubjects } from "../lib/history-subjects";
+import { historyAnniversary } from "../lib/home-discoveries";
+import { imageAttribution } from "../lib/image-attribution";
+
+const [{ subjects, names, images, licenses }, contributors] = await Promise.all([
+  getHistorySubjects(),
+  getCollection("contributors"),
+]);
+const now = new Date();
+const today = now.toISOString().slice(0, 10);
+const midnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+const ttl = Math.floor((midnight - now.getTime()) / 1000);
+Astro.response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+Astro.response.headers.set("Netlify-CDN-Cache-Control", `public, durable, s-maxage=${ttl}, must-revalidate`);
+
+const anniversary = historyAnniversary(subjects, today);
+const detail = anniversary && (anniversary.event.description ?? anniversary.event.title ?? anniversary.event.changes
+  ?.map((change) => formatHistoryChange(change, names))
+  .join(" "));
+const credits = new Map(contributors.map(({ data }) => [data.id, data]));
+const anniversaryImage = anniversary?.event.imageIds?.map((id) => images.get(id)).find(Boolean)
+  ?? images.get(anniversary?.subject.imageId ?? "");
+const anniversaryCredit = anniversaryImage && imageAttribution(anniversaryImage, credits);
+const anniversaryLicense = anniversaryImage && licenses.get(anniversaryImage.licenseId);
+---
+
+{anniversary && (
+  <section class="glass-card mt-6 border-t-2 border-t-oadb-mint" aria-labelledby="anniversary-heading">
+    <h2 id="anniversary-heading" class="text-xl font-semibold">Today in amusement park history</h2>
+    <div class:list={["mt-4 grid gap-4", anniversaryImage && "sm:grid-cols-[minmax(0,1fr)_15rem] sm:gap-6"]}>
+      <div class="min-w-0">
+        <time datetime={anniversary.date} class="text-sm font-semibold text-oadb-mint">
+          {formatHistoryDate(anniversary.date)}
+        </time>
+        <h3 class="mt-1 text-lg font-semibold"><a href={anniversary.subject.href}>{anniversary.subject.name}</a></h3>
+        {detail && <p class="mt-2 leading-relaxed text-slate-300">{detail}</p>}
+        <p class="mt-3 text-xs"><a href={anniversary.source.url}>{anniversary.source.name}</a></p>
+      </div>
+      {anniversaryImage && anniversaryCredit && anniversaryLicense && (
+        <figure>
+          <Image src={photoDisplay(anniversaryImage).url} alt="" width={640} height={480}
+            widths={[240, 480, 640]} sizes="(min-width: 640px) 240px, 90vw" fit="contain"
+            class="aspect-[4/3] w-full rounded-lg bg-slate-950 object-contain" />
+          <figcaption class="mt-2 text-xs leading-relaxed text-slate-400">
+            {anniversaryImage.description && <p class="text-slate-300">{anniversaryImage.description}</p>}
+            Photo by {anniversaryCredit.url ? <a href={anniversaryCredit.url}>{anniversaryCredit.name}</a> : anniversaryCredit.name}
+            {" · "}<a href={anniversaryLicense.canonicalUrl}>{anniversaryLicense.shortName}</a>
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+)}

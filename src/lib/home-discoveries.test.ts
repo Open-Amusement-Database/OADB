@@ -30,12 +30,23 @@ describe("home discoveries", () => {
     const photo = { primaryImageId: "photo" };
     const missing = { primaryImageId: "unpublished" };
     const images = new Map([["photo", {}]]);
-    const pick = (seed: string) => randomDiscovery([missing, photo], images, seed);
-    const picks = Array.from({ length: 100 }, (_, i) => pick(String(i)));
-    expect(picks.filter((entry) => entry === photo).length).toBeGreaterThan(75);
+    const scripted = (...values: number[]) => {
+      let index = 0;
+      return () => values[index++];
+    };
+    expect(randomDiscovery([missing, photo], images, scripted(0.5, 0))).toBe(photo);
+    expect(randomDiscovery([missing, photo], images, scripted(0.9, 0.6))).toBe(photo);
+    expect(randomDiscovery([missing, photo], images, scripted(0.9, 0.4))).toBe(missing);
+    expect(randomDiscovery([missing], images, scripted(0.9, 0))).toBe(missing);
+    expect(randomDiscovery([], images, scripted(0.5))).toBeUndefined();
+
+    let state = 1;
+    const random = () => {
+      state = Math.imul(state, 1664525) + 1013904223 >>> 0;
+      return state / 4294967296;
+    };
+    const picks = Array.from({ length: 200 }, () => randomDiscovery([missing, photo], images, random));
+    expect(picks.filter((entry) => entry === photo).length).toBeGreaterThan(140);
     expect(picks).toContain(missing);
-    expect(pick("0")).toBe(picks[0]);
-    expect(randomDiscovery([missing], images, "day")).toBe(missing);
-    expect(randomDiscovery([], images, "day")).toBeUndefined();
   });
 });

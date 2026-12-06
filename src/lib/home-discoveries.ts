@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { HistorySubject } from "./recent-updates";
 
-// A given deploy serves the same picks even on independent CDN cache misses.
+// Stable for a calendar day, including when a CDN cache misses.
 function dailyNumber(seed: string) {
   return createHash("sha256").update(seed).digest().readUInt32BE();
 }
@@ -12,13 +12,15 @@ function dailyPick<T>(entries: readonly T[], seed: string): T | undefined {
 }
 
 export function randomDiscovery<T extends { primaryImageId?: string }>(
-  entries: readonly T[], images: ReadonlyMap<string, unknown>, seed: string,
+  entries: readonly T[],
+  images: ReadonlyMap<string, unknown>,
+  random: () => number = Math.random,
 ) {
   const illustrated = entries.filter((entry) => entry.primaryImageId && images.has(entry.primaryImageId));
   // Occasionally draw from everyone so records awaiting a photo can still appear.
-  const pool = illustrated.length && dailyNumber(seed + ":photo") % 5 !== 0
-    ? illustrated : entries;
-  return dailyPick(pool, seed);
+  const pool = illustrated.length && random() < 0.8 ? illustrated : entries;
+  if (!pool.length) return undefined;
+  return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
 }
 
 export function historyAnniversary(subjects: readonly HistorySubject[], today: string) {
