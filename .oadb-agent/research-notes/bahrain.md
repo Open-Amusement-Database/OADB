@@ -1,0 +1,15 @@
+# Bahrain park candidates
+
+Reviewed 2026-12-06.
+
+These questions concern potential park records. Individual installations and model matches are in the [Bahrain ride backlog](../../reports/unmatched-rides/bahrain.md).
+
+| Candidate | Evidence and outstanding question |
+| --- | --- |
+| 360 Play at The Avenues, Manama | The operator separately lists [Adventure Land](https://360-play.me/bahrain/attractions/adventure-land) and [Yalla Let's Play](https://360-play.me/bahrain/attractions/yalla-let-s-play). The former's photos show soft play. The latter has a photo labelled Galaxy Glide. Obtain a labelled ride photo or a floor plan that establishes which unit houses the reported Happy Coaster and the extent of that unit's mechanical rides. |
+| 360 Play Kids Carnival, Riffa | The [operator](https://360-play.me/bahrain/attractions/360-play-kids-carnival) lists a separate Al Enma Mall play centre with generic children's rides. Verify several installed passenger rides at this particular centre. |
+| Kids Kingdom at LuLu Hidd and LuLu Riffa | The [company lists both](https://www.kidskingdomwll.com/contact). [Opening coverage at Hidd](https://www.bahrainthisweek.com/children-flock-to-fifth-kids-kingdom-outlet-opening-in-lulu-hidd/) confirms family rides but does not identify the mix. Obtain branch-specific ride lists or identifiable images for each. The same opening coverage mentions Juffair Mall and two Marina Beach outlets in 2022. Establish separate ride areas and their subsequent status before adding any further record there. |
+| Fun City, Oasis Centre Muharraq | [June 2013 opening report](https://www.gulfweekly.com/Articles/348205/Another-Fun-City-for-families-to-enjoy) establishes this site. The [2026 redemption offer](https://www.theentertainerme.com/outlets/fun-city-bahrain/detail?m=2284&o=3826) covers Riffa and Juffair. Obtain a current host directory or closure/replacement evidence for Muharraq. |
+| Foton World, Bahrain Mall | The [2002 launch report](https://www.albawaba.com/business/foton-edutainment-opens-82-million-complex-bahrain) and [2003 interview with the Bahrain manager](https://www.alwasatnews.com/news/351317.html) establish a substantial ride park. The [opening of TRAX at the same mall](https://bahrainbourse.com/sysimages/companyannouncement/documents/Disclosure%20of%20Material%20Information-TRAX.pdf_62292.pdf) does not locate it in the former Foton unit. Find a tenant plan or explicit account of closure, sale or rebranding. |
+| Other historical mall branches | The [2022 Majid Al Futtaim prospectus](https://www.majidalfuttaim.com/docs/default-source/default-document-library/bonds-credit-rating/prospectus-june-2022.pdf) is a lead for Magic Planet at Enma and The Avenues. Reconcile the ride offerings and operating periods with the units now occupied by other tenants. |
+| Bahrain Marina, Marina Walk | The [developer's August 2026 announcement](https://bahrainmarina.bh/news/bahrain-marina-unveils-bahrains-first-integrated-family-entertainment-destination-at-marina-walk) targets 2027. Revisit when it identifies the venue and a substantive passenger-ride offering. |
