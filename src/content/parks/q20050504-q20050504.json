@@ -2,11 +2,82 @@
   "id": "q20050504",
   "slug": "ziramundo",
   "wikidataId": "Q20050504",
+  "draft": false,
   "name": "Ziramundo",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Estrada Parque das Nações",
+    "locality": "Brasília",
+    "region": "Federal District",
+    "postalCode": "70410-900",
     "countryCode": "BR"
   },
-  "draft": true
+  "geo": {
+    "lat": -15.8183118,
+    "lng": -47.8748139
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Federal District"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Plano Piloto"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
+  "areaHectares": 0.206,
+  "sources": [
+    {
+      "name": "Portuguese Wikipedia — Ziramundo",
+      "url": "https://pt.wikipedia.org/wiki/Ziramundo",
+      "description": "Describes an indoor theme park of Ziraldo characters inside Shopping Pier 21 in Brasília, open from 2000 to 2006, with 2,060 m² and 11 rides including bumper cars, a train and teacups. The contemporary pages it cites were dead when checked."
+    },
+    {
+      "name": "OpenStreetMap contributors — Pier 21",
+      "url": "https://www.openstreetmap.org/way/139587500",
+      "description": "ODbL. Checked 6 December 2026. No separate park polygon remains. The pin is the representative point of Pier 21, the mall on Estrada Parque das Nações in Plano Piloto, Federal District, with postal code 70410-900."
+    },
+    {
+      "name": "Wikimedia Commons search — Ziramundo Brasília",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Ziramundo+Bras%C3%ADlia&ns6=1",
+      "description": "Checked 6 December 2026. No file results."
+    }
+  ],
+  "history": [
+    {
+      "date": "2000",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Portuguese Wikipedia — Ziramundo",
+          "url": "https://pt.wikipedia.org/wiki/Ziramundo"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Portuguese Wikipedia — Ziramundo",
+          "url": "https://pt.wikipedia.org/wiki/Ziramundo"
+        }
+      ]
+    }
+  ]
 }
