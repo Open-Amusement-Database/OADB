@@ -84,6 +84,7 @@ const commonsLicenseIds = new Map([
   ["/licenses/by-sa/3.0", "cc-by-sa-3-0"],
   ["/licenses/by-sa/4.0", "cc-by-sa-4-0"],
   ["/licenses/by/2.0", "cc-by-2-0"],
+  ["/licenses/by/2.5", "cc-by-2-5"],
   ["/licenses/by/3.0", "cc-by-3-0"],
   ["/licenses/by/4.0", "cc-by-4-0"],
   ["/publicdomain/zero/1.0", "cc0-1-0"],
