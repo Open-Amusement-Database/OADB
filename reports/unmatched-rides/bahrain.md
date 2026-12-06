@@ -4,3 +4,4 @@
 | --- | --- | --- |
 | [NebulaZ](https://www.zamperla.com/news/nebulaz-at-yabeela) | Yabeela, Al Liwan, Hamala | Zamperla identifies the park, country and project year (2023). Match the [existing model](../../src/content/rideModels/nebulaz.json) to a ride record when the visitor-facing name and current status are established. |
 | [Indoor roller coaster](https://seef.com.bh/portfolio/entertainment/yabeela/) | Yabeela, Al Liwan, Hamala | Check on-site signage for the reported name Aafoor (عافور) and look for installation-specific manufacturer evidence. |
+| [Rockin Tug and Flying Dragon](https://adharipark.com.bh/) and [Himalaya](https://www.bannister.org/coasters/trips/2010/1012.htm) | Adhari Park | Park site names the first two. The dated visit identifies Himalaya as a spinning coaster. Match the current installations and their models. |
