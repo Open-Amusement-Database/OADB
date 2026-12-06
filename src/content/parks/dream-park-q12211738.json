@@ -1,28 +1,81 @@
 {
   "id": "q12211738",
   "slug": "dream-park-giza-governorate",
+  "draft": false,
   "wikidataId": "Q12211738",
   "name": "Dream Park",
+  "localName": "دريم بارك",
   "status": "operating",
   "address": {
-    "locality": "Giza Governorate",
-    "countryCode": "EG"
+    "locality": "6th of October",
+    "region": "Giza",
+    "countryCode": "EG",
+    "full": "6 October City, Giza, Egypt"
   },
-  "administrativeRegionLevel1": {
-    "name": "Giza Governorate",
-    "wikidataId": "Q30832"
+  "geo": {
+    "lat": 29.96704,
+    "lng": 31.0598743
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Aj Jiza"
+    }
+  ],
+  "timezone": "Africa/Cairo",
+  "website": "https://dreamparkegypt.com/",
+  "wikipedia": "https://ar.wikipedia.org/wiki/%D8%AF%D8%B1%D9%8A%D9%85_%D8%A8%D8%A7%D8%B1%D9%83",
   "socials": {
-    "youtube": "https://www.youtube.com/user/dreamparkeg",
-    "x": "https://x.com/DreamparkEg",
-    "facebook": "https://www.facebook.com/DreamparkEg"
+    "facebook": "https://www.facebook.com/DreamparkEg",
+    "x": "https://twitter.com/DreamparkEg",
+    "youtube": "https://www.youtube.com/user/dreamparkeg"
   },
+  "areaHectares": 60.7,
+  "imageIds": ["6a0a4125-e6dc-476e-a5f4-1fca2c3da75d"],
+  "primaryImageId": "6a0a4125-e6dc-476e-a5f4-1fca2c3da75d",
   "sources": [
     {
-      "name": "Dream Park — official social accounts",
+      "name": "Dream Park — about",
+      "url": "https://dreamparkegypt.com/about/",
+      "description": "Checked 6 December 2026. The park says it was established in 1999 in the Dreamland compound at 6th of October City, was planned by Forrec, and covers 150 acres, about 60.7 hectares. Arabic Wikipedia instead says 150 feddans, about 63 hectares. The park’s own English figure is used. The page still describes a staffed ride park in the present tense."
+    },
+    {
+      "name": "Dream Park — contact",
+      "url": "https://dreamparkegypt.com/contactus/",
+      "description": "Checked 6 December 2026. Gives the visitor location as 6 October City, Giza, and names individual managers without a company."
+    },
+    {
+      "name": "Dream Park — home",
       "url": "https://dreamparkegypt.com/",
-      "description": "Official website links the youtube, x, facebook accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Checked 6 December 2026. The live site links the Facebook, X and YouTube accounts recorded in socials."
+    },
+    {
+      "name": "OpenStreetMap contributors — Dream Park",
+      "url": "https://www.openstreetmap.org/way/76374592",
+      "description": "ODbL. Checked 6 December 2026. The way is tagged tourism=theme_park, name:en Dream Park and name:ar دريم بارك, and matches Wikidata Q12211738. The pin is the point Nominatim returns for that way. English administrative label at admin_level 4 is Aj Jiza, which is the relation’s name:en; alt_name:en is Giza Governorate. The same lookup calls the containing city Sheikh Zayed, while the park’s own contact page says 6th of October. Egyptian governorates are admin_level 4."
+    },
+    {
+      "name": "Wikimedia Commons — File:Carousel, 6th of October City, Egypt.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Carousel,_6th_of_October_City,_Egypt.JPG",
+      "description": "Checked 6 December 2026. A CC BY-SA 4.0 photograph of a carousel, filed in the Dream Park category, was the usable park photograph found. A title search also returned unrelated books."
+    }
+  ],
+  "history": [
+    {
+      "date": "1999",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Dream Park — about",
+          "url": "https://dreamparkegypt.com/about/"
+        }
+      ]
     }
   ]
 }

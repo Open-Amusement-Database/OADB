@@ -1,12 +1,80 @@
 {
   "id": "q16931536",
   "slug": "luna-park-cairo",
+  "draft": false,
   "wikidataId": "Q16931536",
   "name": "Luna Park, Cairo",
-  "status": "operating",
+  "localName": "لونا بارك",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "EG"
+    "locality": "Heliopolis",
+    "region": "Cairo",
+    "countryCode": "EG",
+    "full": "Heliopolis, Cairo, Egypt"
   },
-  "draft": true
+  "geo": {
+    "lat": 30.092718,
+    "lng": 31.315358
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Cairo"
+    }
+  ],
+  "timezone": "Africa/Cairo",
+  "wikipedia": "https://en.wikipedia.org/wiki/Luna_Park,_Cairo",
+  "imageIds": ["e4d97443-b67f-438a-9002-3ca198a5478c"],
+  "primaryImageId": "e4d97443-b67f-438a-9002-3ca198a5478c",
+  "sources": [
+    {
+      "name": "Wikipedia — Luna Park, Cairo",
+      "url": "https://en.wikipedia.org/wiki/Luna_Park,_Cairo",
+      "description": "Trolley park in Heliopolis. Opened 16 June 1911 with mechanical rides, a midway and a skating rink. On 19 January 1915 the grounds became an auxiliary hospital. The hospital closed 10 July 1916. Roxy Square now occupies the site. Demolition is only described as believed to have been between 1929 and 1933. No operator is named."
+    },
+    {
+      "name": "OpenStreetMap contributors — reverse lookup of the Wikidata coordinate",
+      "url": "https://www.openstreetmap.org/node/6574653135",
+      "description": "ODbL. Checked 6 December 2026. No Luna Park feature remains. The pin is the Wikidata coordinate. A reverse lookup returns a house on Al Khalifa Al Ma'moun Street and the English governorate label Cairo (admin_level 4). The neighborhood label on that lookup is Al-Zaitoun, while the historical accounts place the park at today’s Roxy Square in Heliopolis. Egyptian governorates are admin_level 4."
+    },
+    {
+      "name": "Wikimedia Commons — File:Luna Park, Cairo 1915 (2143721048).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Luna_Park,_Cairo_1915_(2143721048).jpg",
+      "description": "Checked 6 December 2026. A CC BY 2.0 photograph of the spiral tower and pavilion in 1915 was imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "1911-06-16",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia — Luna Park, Cairo",
+          "url": "https://en.wikipedia.org/wiki/Luna_Park,_Cairo"
+        }
+      ]
+    },
+    {
+      "date": "1915-01-19",
+      "title": "Converted into a hospital",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia — Luna Park, Cairo",
+          "url": "https://en.wikipedia.org/wiki/Luna_Park,_Cairo"
+        }
+      ]
+    }
+  ]
 }

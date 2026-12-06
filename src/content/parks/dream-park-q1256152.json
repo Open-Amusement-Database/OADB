@@ -1,16 +1,112 @@
 {
   "id": "q1256152",
   "slug": "dream-park-greater-banjul-area",
+  "draft": false,
   "wikidataId": "Q1256152",
   "name": "Dream Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Greater Banjul Area",
-    "countryCode": "GM"
+    "locality": "Senegambia",
+    "region": "West Coast",
+    "countryCode": "GM",
+    "full": "Senegambia, Kololi, The Gambia"
   },
-  "administrativeRegionLevel1": {
-    "name": "Greater Banjul Area",
-    "wikidataId": "Q1544417"
+  "geo": {
+    "lat": 13.4463892,
+    "lng": -16.7188694
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "West Coast Division"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Brikama"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Kombo North"
+    }
+  ],
+  "timezone": "Africa/Banjul",
+  "operation": [
+    {
+      "organizationId": "african-safari-company",
+      "effectiveTo": "2011-04-21",
+      "notes": "The 2008 general manager described African Safari Company as the owner. On 21 April 2011 the government statement treated the park as an asset of the Gaddafi government. Those accounts are not reconciled here.",
+      "sources": [
+        {
+          "name": "The Point — Gambia’s Dream Park: a moving experience",
+          "url": "https://thepoint.gm/africa/gambia/article/gambias-dream-park-a-moving-experience",
+          "description": "8 April 2008. The general manager said the park was an amusement park owned by African Safari Company, and described an Express ride for 40 passengers."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "african-safari-company",
+      "effectiveTo": "2011-04-21",
+      "sources": [
+        {
+          "name": "The Point — Gambia’s Dream Park: a moving experience",
+          "url": "https://thepoint.gm/africa/gambia/article/gambias-dream-park-a-moving-experience",
+          "description": "8 April 2008. Names African Safari Company as the owner."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "The Point — Gambia’s Dream Park: a moving experience",
+      "url": "https://thepoint.gm/africa/gambia/article/gambias-dream-park-a-moving-experience",
+      "description": "8 April 2008. An operating amusement park in the Senegambia area, with electronic rides including an Express machine for 40 passengers. The interview does not give the opening day."
+    },
+    {
+      "name": "The Point — Gambia recognizes Libya rebel council",
+      "url": "https://thepoint.gm/africa/gambia/article/gambia-recognizes-libya-rebel-council",
+      "description": "26 April 2011. A government statement read on GRTS the previous Thursday, 21 April 2011, froze and closed assets held for the Gaddafi government, including Dream Park."
+    },
+    {
+      "name": "OpenStreetMap contributors — DreamPark",
+      "url": "https://www.openstreetmap.org/way/1423087316",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the building named DreamPark at the published park coordinate. The way is tagged shop=mall, so it is not a current theme-park polygon. English administrative labels are West Coast Division (admin_level 4), Brikama (admin_level 5) and Kombo North (admin_level 6). Gambian regions are admin_level 4. No suitable Commons photograph was found."
+    }
+  ],
+  "history": [
+    {
+      "date": "2008-04-08",
+      "title": "Operating in Senegambia",
+      "description": "The general manager described a park already open. This is the first dated report, not a confirmed opening day.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "The Point — Gambia’s Dream Park: a moving experience",
+          "url": "https://thepoint.gm/africa/gambia/article/gambias-dream-park-a-moving-experience"
+        }
+      ]
+    },
+    {
+      "date": "2011-04-21",
+      "title": "Closed by government order",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "The Point — Gambia recognizes Libya rebel council",
+          "url": "https://thepoint.gm/africa/gambia/article/gambia-recognizes-libya-rebel-council"
+        }
+      ]
+    }
+  ]
 }

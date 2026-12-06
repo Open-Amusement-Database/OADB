@@ -1,16 +1,83 @@
 {
   "id": "q3364125",
   "slug": "ben-aknoun-park",
+  "draft": false,
   "wikidataId": "Q3364125",
   "name": "Ben Aknoun Park",
   "status": "operating",
   "address": {
-    "locality": "Algiers",
-    "countryCode": "DZ"
+    "locality": "Ben Aknoun",
+    "region": "Algiers",
+    "countryCode": "DZ",
+    "full": "Between Ben Aknoun and Hydra, Algiers, Algeria"
   },
-  "administrativeRegionLevel1": {
-    "name": "Algiers Province",
-    "wikidataId": "Q141026"
+  "geo": {
+    "lat": 36.74297,
+    "lng": 3.0064728
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Algiers"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Bir Mourad Rais District"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Hydra"
+    }
+  ],
+  "timezone": "Africa/Algiers",
+  "areaHectares": 304,
+  "operation": [
+    {
+      "organizationId": "wilaya-of-algiers",
+      "sources": [
+        {
+          "name": "TSA — Un parc safari en plein cœur d’Alger",
+          "url": "https://www.tsa-algerie.com/un-parc-safari-en-plein-coeur-dalger/",
+          "description": "7 September 2025. The wilaya of Algiers is directing the current works."
+        }
+      ]
+    }
+  ],
+  "imageIds": ["6d41afb8-953a-44a9-8b80-99d8c935c44c"],
+  "primaryImageId": "6d41afb8-953a-44a9-8b80-99d8c935c44c",
+  "sources": [
+    {
+      "name": "TSA — Un parc safari en plein cœur d’Alger",
+      "url": "https://www.tsa-algerie.com/un-parc-safari-en-plein-coeur-dalger/",
+      "description": "7 September 2025. A 304-hectare amusement park and zoo between Ben Aknoun and Hydra, opened in 1982. The wilaya is adding a safari, an aquabird, an equestrian centre and hotel works, rebuilding 6 km of internal railway, and modernising the play area for new equipment. The article does not say the grounds are closed."
+    },
+    {
+      "name": "OpenStreetMap contributors — Ben Aknoun Zoo",
+      "url": "https://www.openstreetmap.org/way/248872080",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=zoo way for the Ben Aknoun complex. English labels are Algiers (admin_level 4), Bir Mourad Rais District (admin_level 6) and Hydra (admin_level 8). Algerian wilayas are admin_level 4."
+    },
+    {
+      "name": "Wikimedia Commons — File:Grande roue parc d'atraction alger.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grande_roue_parc_d%27atraction_alger.JPG",
+      "description": "Checked 6 December 2026. A CC BY-SA 3.0 photograph of the park’s ferris wheel, taken 4 March 2013, was imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "1982",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "TSA — Un parc safari en plein cœur d’Alger",
+          "url": "https://www.tsa-algerie.com/un-parc-safari-en-plein-coeur-dalger/"
+        }
+      ]
+    }
+  ]
 }

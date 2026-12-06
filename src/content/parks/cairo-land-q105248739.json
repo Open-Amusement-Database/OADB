@@ -1,16 +1,42 @@
 {
   "id": "q105248739",
   "slug": "cairo-land",
+  "draft": true,
   "wikidataId": "Q105248739",
   "name": "Cairo Land",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Cairo",
-    "countryCode": "EG"
+    "streetAddress": "Salah Salem Road",
+    "locality": "Misr al-Qadima",
+    "region": "Cairo",
+    "countryCode": "EG",
+    "full": "Salah Salem Road, Fustat, Misr al-Qadima, Cairo, Egypt"
   },
-  "administrativeRegionLevel1": {
-    "name": "Cairo Governorate",
-    "wikidataId": "Q30805"
-  },
-  "draft": true
+  "timezone": "Africa/Cairo",
+  "sources": [
+    {
+      "name": "El Watan — Cairo Land site",
+      "url": "https://www.elwatannews.com/news/details/1926197",
+      "description": "6 March 2017. The Cairo governorate was preparing to offer the Cairo Land site in Misr al-Qadima to investors for tourism and hotels. No closure date or coordinates were found, so the record stays unpublished."
+    }
+  ],
+  "history": [
+    {
+      "date": "2017-03-06",
+      "title": "Site being offered for redevelopment",
+      "description": "By this date the governorate was treating the grounds as land to be tendered. The day the rides closed was not found.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "El Watan — Cairo Land site",
+          "url": "https://www.elwatannews.com/news/details/1926197"
+        }
+      ]
+    }
+  ]
 }
