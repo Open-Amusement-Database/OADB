@@ -10,3 +10,4 @@
 | [Spanish Pirate Ship](https://www.intamin.com/project/spanish-pirate-ship/) | Lotte World | [Intamin Bounty](../../src/content/rideModels/intamin-bounty.json) |
 | [T Express](https://www.intamin.com/project/t-express/) | Everland | [Intamin Wooden Coaster](../../src/content/rideModels/intamin-wooden-coaster.json) |
 | [Time Rider](https://www.intamin.com/project/time-rider/) | Gyeongju World | [Intamin Coaster Wheel](../../src/content/rideModels/intamin-coaster-wheel.json) |
+| [Larva’s Space Adventure](https://www.shinhwaworld.com/themeparkattrationen/38321.jhtml) | Shinhwa Theme Park, Jeju Shinhwa World | [ART Dark Ride - endless 360°](../../src/content/rideModels/art-engineering-dark-ride-endless-360.json). [Manufacturer listing](https://artengineering.de/en/produkte/attraktionen/dark-rides/dark-ride-endless-360/). [Triotech](https://trio-tech.com/projects/larva/) identifies the interactive dark ride and a separate walkthrough. |
