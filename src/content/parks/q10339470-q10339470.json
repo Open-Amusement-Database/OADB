@@ -2,11 +2,86 @@
   "id": "q10339470",
   "slug": "o-mundo-da-xuxa",
   "wikidataId": "Q10339470",
+  "draft": false,
   "name": "O Mundo da Xuxa",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Avenida das Nações Unidas, 22540",
+    "locality": "São Paulo",
+    "region": "São Paulo",
+    "postalCode": "04696-005",
     "countryCode": "BR"
   },
-  "draft": true
+  "geo": {
+    "lat": -23.678487,
+    "lng": -46.6991686
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "São Paulo"
+    },
+    {
+      "adminLevel": 8,
+      "name": "São Paulo"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
+  "sources": [
+    {
+      "name": "Veja São Paulo — O Mundo da Xuxa",
+      "url": "https://vejasp.abril.com.br/cultura-lazer/parque-mundo-xuxa-fechou/",
+      "description": "19 February 2015. Says the indoor park inside Shopping SP Market would close on 28 February 2015 after eleven years, and that Xuxa Produções administered it."
+    },
+    {
+      "name": "Portuguese Wikipedia — O Mundo da Xuxa",
+      "url": "https://pt.wikipedia.org/wiki/O_Mundo_da_Xuxa",
+      "description": "Gives the opening as 3 July 2003 at Shopping SP Market, Avenida das Nações Unidas, 22.540. The same hall had been occupied by Parque do Gugu from 1997 to 2002; that earlier park is not recorded as this entity."
+    },
+    {
+      "name": "OpenStreetMap contributors — Shopping SP Market",
+      "url": "https://www.openstreetmap.org/way/96097823",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of Shopping SP Market, which occupied the site. No separate park polygon remains."
+    },
+    {
+      "name": "Wikimedia Commons search — Mundo da Xuxa",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Mundo+da+Xuxa&ns6=1",
+      "description": "Checked 6 December 2026. The results were unrelated oral-history PDFs."
+    }
+  ],
+  "history": [
+    {
+      "date": "2003-07-03",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Portuguese Wikipedia — O Mundo da Xuxa",
+          "url": "https://pt.wikipedia.org/wiki/O_Mundo_da_Xuxa"
+        }
+      ]
+    },
+    {
+      "date": "2015-02-28",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Veja São Paulo — O Mundo da Xuxa",
+          "url": "https://vejasp.abril.com.br/cultura-lazer/parque-mundo-xuxa-fechou/"
+        }
+      ]
+    }
+  ]
 }
