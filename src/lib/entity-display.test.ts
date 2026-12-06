@@ -27,6 +27,7 @@ describe("getParkSubdivision", () => {
     ["UA", "Ukraine", "Kyiv Oblast"],
     ["US", "United States", "Alabama"],
     ["SE", "Sweden", "Halland County"],
+    ["SV", "El Salvador", "La Libertad"],
   ])("groups %s parks by their first-level boundary", (countryCode, country, subdivision) => {
     expect(
       getParkSubdivision({
