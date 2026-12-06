@@ -189,6 +189,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     searchFields: ["name", "localName", "slug", "id", "countryCode", "website", "wikipedia"],
     relationships: [
       { path: "destinationId", collection: "destinations" },
+      { path: "featuredAttractionIds.*", collection: "attractions", multiple: true },
       ...commonPlaceRelationships(),
       ...waterparkRelationships(),
     ],

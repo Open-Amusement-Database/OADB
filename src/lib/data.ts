@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry, type CollectionKey } from "astro:content";
 
+import { isNoDerivatives } from "./photo-license";
 import { attractionInstallations } from "./attraction-installations";
 
 export type OrganizationEntry = CollectionEntry<"organizations">;
@@ -70,6 +71,15 @@ export function imagePathToPublicUrl(repositoryPath: string) {
   return repositoryPath.startsWith("/")
     ? repositoryPath
     : `/${repositoryPath.replace(/^public\//, "")}`;
+}
+
+export type PhotoDisplay = { url: string; fit: "contain" | "cover" };
+
+export function photoDisplay(image: Pick<ImageEntry["data"], "path" | "licenseId">): PhotoDisplay {
+  return {
+    url: imagePathToPublicUrl(image.path),
+    fit: isNoDerivatives(image.licenseId) ? "contain" : "cover",
+  };
 }
 
 export function byId<T extends { data: { id: string } }>(entries: T[]) {

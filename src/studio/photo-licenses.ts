@@ -1,3 +1,4 @@
+import { isNoDerivatives } from "../lib/photo-license";
 import type { RepositoryEntry } from "./core/repository";
 
 export interface PhotoPermissionChoice {
@@ -26,12 +27,12 @@ const permissionChoices: Array<{
       license.kind === "license" &&
       license.requiresAttribution &&
       !license.requiresShareAlike &&
-      !isNoDerivatives(license),
+      !hasNoDerivativesLicense(license),
   },
   {
     summary: "People can reuse and adapt these photos, if they share adaptations the same way",
     match: (license) =>
-      license.kind === "license" && license.requiresShareAlike && !isNoDerivatives(license),
+      license.kind === "license" && license.requiresShareAlike && !hasNoDerivativesLicense(license),
   },
   {
     summary: "People can use these photos with no conditions",
@@ -53,10 +54,8 @@ function facts(entry: RepositoryEntry): LicenseFacts {
   };
 }
 
-function isNoDerivatives(license: LicenseFacts) {
-  return /(?:^|[^A-Z])ND(?:[^A-Z]|$)|NODERIV/i.test(
-    `${license.shortName} ${license.spdxId} ${license.id}`,
-  );
+function hasNoDerivativesLicense(license: LicenseFacts) {
+  return isNoDerivatives(`${license.shortName} ${license.spdxId} ${license.id}`);
 }
 
 function versionParts(value: unknown) {

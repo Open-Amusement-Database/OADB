@@ -26,9 +26,9 @@ import {
 import { faGlobe, faLink } from "@fortawesome/free-solid-svg-icons";
 import { getOperationLabel, getParkDisplayName, getParkLocationLabel } from "../../lib/entity-display";
 import { getCountryName } from "../../lib/countries";
-import { attractionListType, sortAttractionsByName } from "../../lib/attractions";
+import { featuredAttractionsForPark, sortAttractionsByName } from "../../lib/attractions";
 import { waterparksForPark } from "../../lib/waterparks";
-import { getEventPages, getParkAttractionPaths, getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
+import { getEventPages, getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../lib/data";
 
 export async function getStaticPaths() {
   const [paths, eventPages] = await Promise.all([getParkAttractionPaths(), getEventPages()]);
@@ -61,9 +61,6 @@ const sharedSiteVenues = destination?.data.kind === "shared-site"
   : [];
 
 const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
-const sortedAttractionsForPark = parkAttractions.sort((left, right) =>
-  sortAttractionsByName(left.data, right.data),
-);
 
 const orgById = new Map(organizations.map((org) => [org.data.id, org]));
 const organizationNames = new Map(organizations.map((org) => [org.data.id, org.data.name]));
@@ -152,20 +149,18 @@ const directionsUrl = new URL("https://www.google.com/maps/dir/");
 directionsUrl.searchParams.set("api", "1");
 directionsUrl.searchParams.set("destination", directionsDestination);
 
-const featuredRides = sortedAttractionsForPark
-  .filter(({ data }) => attractionListType(data) === "ride")
-  .slice(0, 6)
+const featuredAttractions = featuredAttractionsForPark(parkAttractions, park.data.featuredAttractionIds)
   .map((attraction) => {
     const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
     const attractionImage = attractionImageId ? imageById.get(attractionImageId) : undefined;
     return {
       attraction,
-      imageUrl: attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined,
+      photo: attractionImage ? photoDisplay(attractionImage.data) : undefined,
     };
   });
-const formerAttractions = sortedAttractionsForPark.filter(
-  ({ data }) => data.status === "removed" || data.status === "defunct",
-);
+const formerAttractions = parkAttractions
+  .filter(({ data }) => data.status === "removed" || data.status === "defunct")
+  .sort((left, right) => sortAttractionsByName(left.data, right.data));
 const historyItems = [
   ...park.data.history.map((event) => ({ event })),
   ...waterparks.flatMap((waterpark) =>
@@ -193,7 +188,7 @@ const historyItems = [
     title={getParkDisplayName(park.data)}
     location={locationLabel}
     operationLabel={operationLabel}
-    imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
+    photo={primaryImage ? photoDisplay(primaryImage.data) : undefined}
     attribution={primaryImage
       ? {
           ...imageAttribution(primaryImage.data, contributorById),
@@ -253,22 +248,22 @@ const historyItems = [
       >
         <div>
           <div class="flex items-baseline justify-between gap-4">
-            <h2 id="attractions-heading" class="text-xl font-semibold">Rides</h2>
+            <h2 id="attractions-heading" class="text-xl font-semibold">Featured attractions</h2>
             <a class="shrink-0 text-sm" href={`/parks/${park.data.slug}/rides`}>View full list</a>
           </div>
-          {featuredRides.length > 0 ? (
+          {featuredAttractions.length > 0 ? (
             <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
-              {featuredRides.map(({ attraction, imageUrl }) => (
+              {featuredAttractions.map(({ attraction, photo }) => (
                 <RideCard
                   href={`/parks/${park.data.slug}/${attraction.data.slug}`}
-                  imageUrl={imageUrl}
+                  photo={photo}
                   name={attraction.data.name}
                   subtitle={attraction.data.status === "removed" ? "Removed" : attraction.data.status === "defunct" ? "Defunct" : undefined}
                 />
               ))}
             </div>
           ) : (
-            <p class="meta-text mt-3">No rides recorded yet.</p>
+            <p class="meta-text mt-3">No attractions recorded yet.</p>
           )}
           {formerAttractions.length > 0 && (
             <details class="mt-4">

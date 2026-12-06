@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getEventPages, getPublishedCollection, imagePathToPublicUrl, rideModelPath } from "../lib/data";
+import { getEventPages, getPublishedCollection, photoDisplay, rideModelPath } from "../lib/data";
 import { formatHistoryChange, formatHistoryDate, historyEventTitle } from "../lib/history-display";
 import { recentHistoryUpdates, type HistorySubject } from "../lib/recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
@@ -74,7 +74,7 @@ const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0,
       {updates.map(({ subject, event }) => {
         const image = subject.imageId ? images.get(subject.imageId) : undefined;
         const license = image ? licenses.get(image.licenseId) : undefined;
-        const imageUrl = image ? imagePathToPublicUrl(image.path) : undefined;
+        const photo = image ? photoDisplay(image) : undefined;
         const title = historyEventTitle(event);
         const detail = event.description ?? event.changes
           ?.map((change) => formatHistoryChange(change, names))
@@ -84,17 +84,17 @@ const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0,
           ?.find((source) => source.url);
         return (
           <li class="flex items-start gap-4 py-4 first:pt-0 last:pb-0 sm:gap-5">
-            {image && imageUrl && license && (
+            {image && photo && license && (
               <div class="w-24 shrink-0 sm:w-40">
                 <Image
-                  src={imageUrl}
+                  src={photo.url}
                   alt=""
                   width={320}
                   height={240}
                   widths={[160, 320]}
                   sizes="(min-width: 640px) 160px, 96px"
-                  fit="cover"
-                  class="aspect-[4/3] w-full rounded-lg bg-slate-900 object-cover"
+                  fit={photo.fit}
+                  class:list={["aspect-[4/3] w-full rounded-lg bg-slate-900", photo.fit === "contain" ? "object-contain" : "object-cover"]}
                 />
               </div>
             )}

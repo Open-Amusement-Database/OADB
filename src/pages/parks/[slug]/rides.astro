@@ -10,7 +10,7 @@ import {
   sortAttractionsByName,
   splitRidesByStatus,
 } from "../../../lib/attractions";
-import { getParkAttractionPaths, getPublishedCollection, imagePathToPublicUrl } from "../../../lib/data";
+import { getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../../lib/data";
 
 export async function getStaticPaths() {
   const [paths, images, regions] = await Promise.all([
@@ -118,7 +118,7 @@ const rideSections = [
             <div data-attraction-type={type} data-ride-region={attraction.data.enclosingParkRegionId ?? ""} class="min-w-0" hidden={type !== defaultAttractionType}>
               <RideCard
                 href={`/parks/${park.data.slug}/${attraction.data.slug}`}
-                imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
+                photo={attractionImage ? photoDisplay(attractionImage.data) : undefined}
                 name={attraction.data.name}
               />
             </div>
@@ -146,7 +146,7 @@ const rideSections = [
                 <div data-attraction-type={type} data-ride-region={attraction.data.enclosingParkRegionId ?? ""} class="min-w-0" hidden={type !== defaultAttractionType}>
                   <RideCard
                     href={`/parks/${park.data.slug}/${attraction.data.slug}`}
-                    imageUrl={attractionImage ? imagePathToPublicUrl(attractionImage.data.path) : undefined}
+                    photo={attractionImage ? photoDisplay(attractionImage.data) : undefined}
                     name={attraction.data.name}
                     subtitle={id === "removed-rides" ? getOperationLabel(attraction.data.history, attraction.data.status, attraction.data.seasonal) : undefined}
                   />

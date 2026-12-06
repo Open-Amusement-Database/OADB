@@ -1,7 +1,17 @@
 import type { Attraction, HistoryEvent } from "../content/schemas";
 
 function parkChange(event: HistoryEvent) {
-  return event.changes?.find((change) => change.path === "parkId");
+  return event.changes?.find((change) => change?.path === "parkId");
+}
+
+/** Studio and repository validation also see raw records before schema validation. */
+export function attractionWasAtPark(data: Record<string, unknown>, parkId: unknown) {
+  if (typeof parkId !== "string") return false;
+  if (data.parkId === parkId) return true;
+  return Array.isArray(data.history) && data.history.some((event) => {
+    const move = Array.isArray(event?.changes) ? parkChange(event) : undefined;
+    return move?.oldValue === parkId || move?.newValue === parkId;
+  });
 }
 
 function eventDate(event: HistoryEvent) {

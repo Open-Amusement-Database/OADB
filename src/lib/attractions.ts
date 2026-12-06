@@ -27,6 +27,22 @@ export function attractionListType({ attractionType, rideModel }: Attraction) {
 export const sortAttractionsByName = (left: Attraction, right: Attraction) =>
   left.name.localeCompare(right.name, "en");
 
+export function featuredAttractionsForPark<T extends { data: Attraction }>(
+  attractions: T[],
+  featuredIds?: string[],
+) {
+  const selected = (featuredIds ?? [])
+    .map((id) => attractions.find(({ data }) => data.id === id))
+    .filter((entry) => entry !== undefined);
+  if (selected.length) return selected;
+
+  return [...attractions].sort(({ data: a }, { data: b }) =>
+    Number(b.status === "operating") - Number(a.status === "operating") ||
+    Number(Boolean(b.primaryImageId)) - Number(Boolean(a.primaryImageId)) ||
+    sortAttractionsByName(a, b),
+  ).slice(0, 6);
+}
+
 export const rideStatusSections = [
   {
     id: "removed-rides",
