@@ -67,7 +67,7 @@ for (const credit of ["manual", "contributor"] as const) {
     });
     if (credit === "manual") {
       await page
-        .getByRole("textbox", { name: "Attribution ?", exact: true })
+        .getByRole("textbox", { name: /^Attribution\s*\?$/ })
         .fill("Test photographer");
     } else {
       await page.getByRole("textbox", { name: "Search contributors…", exact: true }).click();
@@ -77,8 +77,8 @@ for (const credit of ["manual", "contributor"] as const) {
     await page.getByText("Creative Commons Attribution 4.0 International", { exact: true }).click();
     await page.getByRole("button", { name: "Add to pending changes" }).click();
 
-    const attached = page.locator("dl-select[multiple]:visible");
-    const primary = page.locator("dl-select:not([multiple]):visible");
+    const attached = page.locator('dl-select[name="imageIds"]');
+    const primary = page.locator('dl-select[name="primaryImageId"]');
     const attachedIds = JSON.parse((await attached.getAttribute("value")) ?? "[]") as string[];
     expect(attachedIds).toHaveLength(1);
     await expect(primary).toHaveAttribute("value", attachedIds[0]);
