@@ -7,7 +7,7 @@ import {
 } from "./location/openstreetmap";
 
 const CONTENT_ROOT = path.join(process.cwd(), "src/content");
-const REPORT_PATH = path.join(process.cwd(), "reports", "wikidata-ingest-report.json");
+const REPORT_PATH = path.join(process.cwd(), ".oadb-agent", "reports", "wikidata-ingest-report.json");
 const WIKIDATA_SPARQL_ENDPOINT = "https://query.wikidata.org/sparql";
 
 type IngestFailure = {

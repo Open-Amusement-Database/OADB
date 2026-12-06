@@ -1,0 +1,5494 @@
+{
+  "reportVersion": 2,
+  "generatedAt": "2026-08-21T00:42:26.190Z",
+  "scope": {
+    "definition": "Every non-draft attraction whose parkId occurs in .oadb-agent/reports/belgium-audit/master-ledger.json repositoryParks.",
+    "repositoryParkCount": 45,
+    "repositoryParkIds": [
+      "clown-kea-city",
+      "familiepark-de-sierk",
+      "imagipark",
+      "jungle-city",
+      "kinderrijck-binnenspeeltuin",
+      "parc-attractif-reine-fabiola-q3363779",
+      "q102215665",
+      "q110368323",
+      "q111904340",
+      "q114237559",
+      "q122459700",
+      "q122809297",
+      "q124477722",
+      "q130746173",
+      "q136271694",
+      "q1414854",
+      "q16668891",
+      "q17636865",
+      "q1832013",
+      "q2004257",
+      "q2039904",
+      "q2170137",
+      "q2197655",
+      "q2199429",
+      "q2339714",
+      "q2400339",
+      "q2663388",
+      "q2677140",
+      "q2959739",
+      "q3046447",
+      "q3074870",
+      "q3304238",
+      "q3305037",
+      "q3321963",
+      "q38787566",
+      "q489313",
+      "q55116138",
+      "q56849085",
+      "q66313722",
+      "q888402",
+      "q97012316",
+      "q971808",
+      "q98735663",
+      "q994229",
+      "tarzan-jane"
+    ],
+    "directNonDraftBelgiumAddressParkCount": 43,
+    "sourceOnlyParks": [
+      {
+        "name": "Robotland",
+        "osmId": "way:952747864",
+        "classification": "theme_park",
+        "disposition": "confirmedSourceOnlyPark",
+        "evidenceUrls": ["https://robotland.tv/"],
+        "note": "Official site calls Robotland a technology and family park with multiple public installations."
+      }
+    ]
+  },
+  "coverage": {
+    "nonDraftBelgianAttractions": 669,
+    "uniqueAttractionIds": 669,
+    "classifications": {
+      "exactVariant": 26,
+      "modelFamily": 52,
+      "custom": 4,
+      "notApplicable": 298,
+      "unresolved": 289
+    },
+    "classificationTotal": 669,
+    "missingRideModelFieldCount": 0,
+    "everyAttractionAppearsExactlyOnce": true
+  },
+  "masterLedgerReconciliation": {
+    "masterLedgerRepositoryParkCount": 45,
+    "actualRepositoryParkCount": 45,
+    "masterLedgerCurrentNonDraftBelgiumAttractions": 669,
+    "masterLedgerCurrentDraftBelgiumAttractions": 1,
+    "masterLedgerCurrentBelgiumAttractionsTotal": 670,
+    "actualCurrentRepositoryBelgiumAttractions": 669,
+    "excludedDraftAttractions": [
+      {
+        "id": "q123412508",
+        "name": "Bumballoon",
+        "reason": "Gated draft duplicate of the operating Plopsaland Belgium Bumballoon record; excluded from this non-draft attraction audit."
+      }
+    ],
+    "attractionCountMatchesMasterLedgerCurrentNonDraft": true,
+    "discrepancy": null
+  },
+  "classificationRules": {
+    "exactVariant": "Object mapping to a model with parentRideModelId, without customConfiguration.",
+    "modelFamily": "Object mapping to a model without parentRideModelId, without customConfiguration.",
+    "custom": "Object mapping with customConfiguration true.",
+    "notApplicable": "Literal notApplicable.",
+    "unresolved": "Literal unknown or an unresolved/missing mapping."
+  },
+  "usedRideModels": {
+    "count": 70,
+    "allResolve": true,
+    "hierarchyIssues": [],
+    "directParentAssignmentsWithoutCustomConfiguration": [],
+    "models": [
+      {
+        "id": "airtime-coaster",
+        "path": "src/content/rideModels/airtime-coaster.json",
+        "name": "Airtime Coaster",
+        "manufacturerId": "gerstlauer-amusement-rides",
+        "manufacturerName": "Gerstlauer Amusement Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.gerstlauer-rides.de/en/products/roller-coasters/airtime-coaster"
+        ]
+      },
+      {
+        "id": "barnyard",
+        "path": "src/content/rideModels/barnyard.json",
+        "name": "Barnyard",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/product/barnyard"]
+      },
+      {
+        "id": "big-wavez",
+        "path": "src/content/rideModels/big-wavez.json",
+        "name": "Big WaveZ",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/product/big-wavez"]
+      },
+      {
+        "id": "bobsled-coaster",
+        "path": "src/content/rideModels/bobsled-coaster.json",
+        "name": "Bobsled Coaster",
+        "manufacturerId": "gerstlauer-amusement-rides",
+        "manufacturerName": "Gerstlauer Amusement Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": ["bobsled-coaster-390", "bobsled-coaster-515", "bobsled-coaster-610"],
+        "sourceUrls": [
+          "https://www.gerstlauer-rides.de/references/reference-list/europe/belgium/tiki-waka-en-us/"
+        ]
+      },
+      {
+        "id": "boomerang-coaster",
+        "path": "src/content/rideModels/boomerang-coaster.json",
+        "name": "Boomerang",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.vekoma.com/references"]
+      },
+      {
+        "id": "chance-trabant",
+        "path": "src/content/rideModels/chance-trabant.json",
+        "name": "Trabant",
+        "manufacturerId": "chance-rides",
+        "manufacturerName": "Chance Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.chancerides.com/history/"]
+      },
+      {
+        "id": "euro-fighter-670-8",
+        "path": "src/content/rideModels/euro-fighter-670-8.json",
+        "name": "Euro-Fighter 670/8",
+        "manufacturerId": "gerstlauer-amusement-rides",
+        "manufacturerName": "Gerstlauer Amusement Rides",
+        "parentRideModelId": "euro-fighter",
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://de.wikipedia.org/wiki/Typhoon_%28Achterbahn%29",
+          "https://www.gerstlauer-rides.de/en/products/roller-coasters/euro-fighter"
+        ]
+      },
+      {
+        "id": "family-free-fall-tower",
+        "path": "src/content/rideModels/family-free-fall-tower.json",
+        "name": "Family Free-Fall Tower",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.themeparks-eu.com/news/bobbejaanland-announces-three-new-nickelodeon-attractions-for-2027"
+        ]
+      },
+      {
+        "id": "gerstlauer-family-coaster",
+        "path": "src/content/rideModels/gerstlauer-family-coaster.json",
+        "name": "Family Coaster",
+        "manufacturerId": "gerstlauer-amusement-rides",
+        "manufacturerName": "Gerstlauer Amusement Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": ["gerstlauer-family-coaster-205"],
+        "sourceUrls": ["https://www.gerstlauer-rides.de/en/products/roller-coasters/family-coaster"]
+      },
+      {
+        "id": "gerstlauer-launch-coaster-600",
+        "path": "src/content/rideModels/gerstlauer-launch-coaster-600.json",
+        "name": "Launch Coaster 600",
+        "manufacturerId": "gerstlauer-amusement-rides",
+        "manufacturerName": "Gerstlauer Amusement Rides",
+        "parentRideModelId": "gerstlauer-launch-coaster",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://pretparken.be/NL/Attractie/3971/Anubis-The-Ride"]
+      },
+      {
+        "id": "huss-break-dance-1",
+        "path": "src/content/rideModels/huss-break-dance-1.json",
+        "name": "Break Dance No. 1",
+        "manufacturerId": "huss-park-attractions",
+        "manufacturerName": "HUSS Park Attractions",
+        "parentRideModelId": "huss-break-dance",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://themeparkfreaks.eu/pretparknostalgie-bobbejaanland/"]
+      },
+      {
+        "id": "huss-break-dance-3",
+        "path": "src/content/rideModels/huss-break-dance-3.json",
+        "name": "Break Dance No. 3",
+        "manufacturerId": "huss-park-attractions",
+        "manufacturerName": "HUSS Park Attractions",
+        "parentRideModelId": "huss-break-dance",
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.pretparken.be/NL/Attractie/3499/el-toro",
+          "https://www.pretparken.be/NL/Attractie/622/spinning-vibe"
+        ]
+      },
+      {
+        "id": "huss-enterprise",
+        "path": "src/content/rideModels/huss-enterprise.json",
+        "name": "Enterprise",
+        "manufacturerId": "huss-park-attractions",
+        "manufacturerName": "HUSS Park Attractions",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://cdn.asp.events/CLIENT_DMG_Even_3A648F5C_9502_5004_99E8F7AED794D022/sites/SEA-2023-Arabic/media/libraries/brochures/1815-HPA_Explorer-Brochure.pdf"
+        ]
+      },
+      {
+        "id": "huss-giant-frisbee-50",
+        "path": "src/content/rideModels/huss-giant-frisbee-50.json",
+        "name": "Giant Frisbee 50",
+        "manufacturerId": "huss-park-attractions",
+        "manufacturerName": "HUSS Park Attractions",
+        "parentRideModelId": "huss-giant-frisbee",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.hussrides.com/en/thrill-rides/giant-frisbee-40-50/"]
+      },
+      {
+        "id": "huss-pirate-ship",
+        "path": "src/content/rideModels/huss-pirate-ship.json",
+        "name": "Pirate Ship",
+        "manufacturerId": "huss-park-attractions",
+        "manufacturerName": "HUSS Park Attractions",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.hussrides.com/en/family-thrill-rides/pirate-ship/"]
+      },
+      {
+        "id": "huss-shot-n-drop-standard",
+        "path": "src/content/rideModels/huss-shot-n-drop-standard.json",
+        "name": "Shot'n Drop (24-seat)",
+        "manufacturerId": "huss-park-attractions",
+        "manufacturerName": "HUSS Park Attractions",
+        "parentRideModelId": "huss-shot-n-drop",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.hussrides.com/en/thrill-rides/shotn-drop-maxi/"]
+      },
+      {
+        "id": "huss-top-spin-1",
+        "path": "src/content/rideModels/huss-top-spin-1.json",
+        "name": "Top Spin 1",
+        "manufacturerId": "huss-park-attractions",
+        "manufacturerName": "HUSS Park Attractions",
+        "parentRideModelId": "huss-top-spin",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.pretparken.be/NL/Attractie/1329/Buzzsaw"]
+      },
+      {
+        "id": "huss-topple-tower",
+        "path": "src/content/rideModels/huss-topple-tower.json",
+        "name": "Topple Tower",
+        "manufacturerId": "huss-park-attractions",
+        "manufacturerName": "HUSS Park Attractions",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.hussrides.com/en/family-rides/topple-tower/"]
+      },
+      {
+        "id": "infinity-coaster",
+        "path": "src/content/rideModels/infinity-coaster.json",
+        "name": "Infinity Coaster",
+        "manufacturerId": "gerstlauer-amusement-rides",
+        "manufacturerName": "Gerstlauer Amusement Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.gerstlauer-rides.de/en/products/roller-coasters/infinity-coaster"
+        ]
+      },
+      {
+        "id": "intamin-tow-boat-ride",
+        "path": "src/content/rideModels/intamin-tow-boat-ride.json",
+        "name": "Tow Boat Ride",
+        "manufacturerId": "intamin",
+        "manufacturerName": "Intamin",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.intamin.com/product/slow-tow-boat-ride/"]
+      },
+      {
+        "id": "interlink-shoot-the-chute",
+        "path": "src/content/rideModels/interlink-shoot-the-chute.json",
+        "name": "Shoot the Chute",
+        "manufacturerId": "interlink-lg",
+        "manufacturerName": "Interlink",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.interlink-lg.com/case-studies/niagara/"]
+      },
+      {
+        "id": "junior-coaster",
+        "path": "src/content/rideModels/junior-coaster.json",
+        "name": "Junior Coaster",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": null,
+        "childRideModelIds": [
+          "junior-coaster-207m",
+          "junior-coaster-247m",
+          "junior-coaster-335m",
+          "junior-coaster-85m"
+        ],
+        "sourceUrls": ["https://www.vekoma.com/references/family-coaster-indoor-1"]
+      },
+      {
+        "id": "junior-coaster-335m",
+        "path": "src/content/rideModels/junior-coaster-335m.json",
+        "name": "Junior Coaster 335m",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": "junior-coaster",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.vekoma.com/beat-it-interactive-boat-ride/family-coaster-335-4"]
+      },
+      {
+        "id": "lincoln-rail-train",
+        "path": "src/content/rideModels/lincoln-rail-train.json",
+        "name": "Lincoln",
+        "manufacturerId": "severn-lamb",
+        "manufacturerName": "Severn Lamb",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.severn-lamb.com/people-movers/tracked-trains/rail-trains/lincoln"
+        ]
+      },
+      {
+        "id": "mack-powered-coaster",
+        "path": "src/content/rideModels/mack-powered-coaster.json",
+        "name": "Mack Powered Coaster",
+        "manufacturerId": "mack-rides",
+        "manufacturerName": "Mack Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.mack-rides.com/references/max-and-moritz"]
+      },
+      {
+        "id": "mack-sea-storm-ride",
+        "path": "src/content/rideModels/mack-sea-storm-ride.json",
+        "name": "Sea Storm Ride",
+        "manufacturerId": "mack-rides",
+        "manufacturerName": "Mack Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.mack-rides.com/products/sea-storm-ride"]
+      },
+      {
+        "id": "mack-tea-cup-ride",
+        "path": "src/content/rideModels/mack-tea-cup-ride.json",
+        "name": "Tea Cup Ride",
+        "manufacturerId": "mack-rides",
+        "manufacturerName": "Mack Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.mack-rides.com/products/tea-cup-ride"]
+      },
+      {
+        "id": "mad-house",
+        "path": "src/content/rideModels/mad-house.json",
+        "name": "Mad House",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.vekoma.com/mad-house"]
+      },
+      {
+        "id": "mahieu-monorail",
+        "path": "src/content/rideModels/mahieu-monorail.json",
+        "name": "Monorail",
+        "manufacturerId": "mahieu",
+        "manufacturerName": "Mahieu",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.pretparken.be/NL/Attraction.Asp?AttractieID=1279&ParkID=107"]
+      },
+      {
+        "id": "maurer-spinning-coaster-sc-3000",
+        "path": "src/content/rideModels/maurer-spinning-coaster-sc-3000.json",
+        "name": "Spinning Coaster SC 3000",
+        "manufacturerId": "maurer-rides",
+        "manufacturerName": "Maurer Rides",
+        "parentRideModelId": "maurer-spinning-coaster",
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://amusementtoday.com/backissues/at_april_2011_web.pdf",
+          "https://media.maurer-rides.de/products/spinning-coaster/documents/SC_Prospect_en.pdf"
+        ]
+      },
+      {
+        "id": "mega-coaster",
+        "path": "src/content/rideModels/mega-coaster.json",
+        "name": "Mega Coaster",
+        "manufacturerId": "intamin",
+        "manufacturerName": "Intamin",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.intamin.com/project/kondaa/"]
+      },
+      {
+        "id": "metallbau-emmeln-pony-trekking",
+        "path": "src/content/rideModels/metallbau-emmeln-pony-trekking.json",
+        "name": "PonyTrekking Ride",
+        "manufacturerId": "metallbau-emmeln",
+        "manufacturerName": "Metallbau Emmeln",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.metallbau-emmeln.de/schienengefuehrte-bahnen/"]
+      },
+      {
+        "id": "mountain-glider",
+        "path": "src/content/rideModels/mountain-glider.json",
+        "name": "Mountain Glider",
+        "manufacturerId": "doppelmayr",
+        "manufacturerName": "Doppelmayr",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://parkworld-online.com/vertigo-2/"]
+      },
+      {
+        "id": "multi-mover",
+        "path": "src/content/rideModels/multi-mover.json",
+        "name": "Multi-Mover",
+        "manufacturerId": "etf-ride-systems",
+        "manufacturerName": "ETF Ride Systems",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://themeit.com/thea2004/crtut.pdf",
+          "https://www.etf.nl/_asset/_public/brochues-rides/ETF_MultiMover-flyer.pdf",
+          "https://www.pretparken.be/NL/Attractie/2468/challenge-of-tutankhamon"
+        ]
+      },
+      {
+        "id": "nebulaz",
+        "path": "src/content/rideModels/nebulaz.json",
+        "name": "NebulaZ",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/product/nebulaz"]
+      },
+      {
+        "id": "parkexpress-5500",
+        "path": "src/content/rideModels/parkexpress-5500.json",
+        "name": "Parkexpress 5500",
+        "manufacturerId": "metallbau-emmeln",
+        "manufacturerName": "Metallbau Emmeln",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://rides.metallbau-emmeln.de/park-express-5500.html"]
+      },
+      {
+        "id": "powered-coaster",
+        "path": "src/content/rideModels/powered-coaster.json",
+        "name": "Powered Coaster",
+        "manufacturerId": "mack-rides",
+        "manufacturerName": "Mack Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.mack-rides.com/products/powered-coaster"]
+      },
+      {
+        "id": "powersplash",
+        "path": "src/content/rideModels/powersplash.json",
+        "name": "PowerSplash",
+        "manufacturerId": "mack-rides",
+        "manufacturerName": "Mack Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.mack-rides.com/references/powersplash-pulsar"]
+      },
+      {
+        "id": "rapids-ride",
+        "path": "src/content/rideModels/rapids-ride.json",
+        "name": "Rapids Ride",
+        "manufacturerId": "intamin",
+        "manufacturerName": "Intamin",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.intamin.com/product/rapids-ride/"]
+      },
+      {
+        "id": "rio-grande-train",
+        "path": "src/content/rideModels/rio-grande-train.json",
+        "name": "Rio Grande Train",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.nj.gov/dca/codes/publications/pdf_rides/rtc_ride_list.pdf"]
+      },
+      {
+        "id": "schwarzkopf-looping-star",
+        "path": "src/content/rideModels/schwarzkopf-looping-star.json",
+        "name": "Looping Star",
+        "manufacturerId": "schwarzkopf-gmbh",
+        "manufacturerName": "Schwarzkopf",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://de.wikipedia.org/wiki/Looping_Star"]
+      },
+      {
+        "id": "schwarzkopf-monorail",
+        "path": "src/content/rideModels/schwarzkopf-monorail.json",
+        "name": "Monorail",
+        "manufacturerId": "schwarzkopf-gmbh",
+        "manufacturerName": "Schwarzkopf",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://nv.parkothek.info/dossier/00000348-schwarzkopf_un_nom_une_legende.html"
+        ]
+      },
+      {
+        "id": "schwarzkopf-shuttle-loop",
+        "path": "src/content/rideModels/schwarzkopf-shuttle-loop.json",
+        "name": "Shuttle Loop",
+        "manufacturerId": "schwarzkopf-gmbh",
+        "manufacturerName": "Schwarzkopf",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.eap-magazin.de/Nachricht/Walibi-Belgium-enthuellt-Plaene-um-neuen-Themenbereich-%E2%80%9EDock-World%E2%80%9C.html"
+        ]
+      },
+      {
+        "id": "schwingel-monorail",
+        "path": "src/content/rideModels/schwingel-monorail.json",
+        "name": "Monorail",
+        "manufacturerId": "dipl-ing-paul-schwingel-gmbh",
+        "manufacturerName": "Schwingel",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://plopsafansite.be/DePanne/Attracties/005/"]
+      },
+      {
+        "id": "sidecar-xl",
+        "path": "src/content/rideModels/sidecar-xl.json",
+        "name": "Sidecar XL",
+        "manufacturerId": "technical-park",
+        "manufacturerName": "Technical Park",
+        "parentRideModelId": "sidecar",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.technicalpark.com/amusement-rides/sidecar-xl/"]
+      },
+      {
+        "id": "slc-689m-standard",
+        "path": "src/content/rideModels/slc-689m-standard.json",
+        "name": "SLC 689m Standard",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": "suspended-looping-coaster",
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://neiltonge.co.uk/venues/walibi-belgium-wavre/attractions/vampire-walibi-belgium-wavre"
+        ]
+      },
+      {
+        "id": "vekoma-corkscrew-with-bayerncurve",
+        "path": "src/content/rideModels/vekoma-corkscrew-with-bayerncurve.json",
+        "name": "Corkscrew with Bayerncurve",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://parkvault.net/2014/12/18/corkscrews-and-boomerangs-the-first-part-of-a-journey-through-the-history-of-vekoma/",
+          "https://rcdb.com/923.htm"
+        ]
+      },
+      {
+        "id": "vekoma-cycle-monorail",
+        "path": "src/content/rideModels/vekoma-cycle-monorail.json",
+        "name": "Cycle Monorail",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.pretparken.be/NL/Attractie/1317/horse-pedalo"]
+      },
+      {
+        "id": "vekoma-mine-train-785m",
+        "path": "src/content/rideModels/vekoma-mine-train-785m.json",
+        "name": "Mine Train 785m",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": "vekoma-mine-train",
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.freizeitpark-welt.de/freizeitparks/wabe/attraktionen/calamity-mine-c27"
+        ]
+      },
+      {
+        "id": "vekoma-rapid-river",
+        "path": "src/content/rideModels/vekoma-rapid-river.json",
+        "name": "Rapid River",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.pretparken.be/NL/Attractie/383/bengal-rapid-river"]
+      },
+      {
+        "id": "vekoma-steam-train",
+        "path": "src/content/rideModels/vekoma-steam-train.json",
+        "name": "Steam Train",
+        "manufacturerId": "vekoma",
+        "manufacturerName": "Vekoma",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://airtimenews.org/2023/12/26/transformation-enclos-des-fauves-2024/"]
+      },
+      {
+        "id": "wiegand-sport-coaster",
+        "path": "src/content/rideModels/wiegand-sport-coaster.json",
+        "name": "Sport Coaster",
+        "manufacturerId": "josef-wiegand",
+        "manufacturerName": "Wiegand",
+        "parentRideModelId": "wiegand-alpine-coaster",
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.wiegandslide.com/en/news/wiegand-news/first-run-of-the-wiegand-sport-coaster-23.html"
+        ]
+      },
+      {
+        "id": "wild-swing-standard",
+        "path": "src/content/rideModels/wild-swing-standard.json",
+        "name": "Wild Swing Standard",
+        "manufacturerId": "art-engineering",
+        "manufacturerName": "Art Engineering",
+        "parentRideModelId": "wild-swing",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://artengineering.de/en/produkte/attraktionen/karuselle/wild-swing/"]
+      },
+      {
+        "id": "wild-swing-xl",
+        "path": "src/content/rideModels/wild-swing-xl.json",
+        "name": "Wild Swing XL",
+        "manufacturerId": "art-engineering",
+        "manufacturerName": "Art Engineering",
+        "parentRideModelId": "wild-swing",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://artengineering.de/produkte/attraktionen/karuselle/wild-swing-xl/"]
+      },
+      {
+        "id": "wood-design-10m-wave-swing",
+        "path": "src/content/rideModels/wood-design-10m-wave-swing.json",
+        "name": "10M Wave Swing",
+        "manufacturerId": "wood-design-amusement-rides",
+        "manufacturerName": "Wood Design Amusement Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.parkerlebnis.de/plopsaland-de-panne-wienerwalz-wird-2015-durch-neues-kettenkarussell-ersetzt_7876.html",
+          "https://www.wooddesign.nl/wave-swingers/10m-wave-swing/"
+        ]
+      },
+      {
+        "id": "wooden-coaster",
+        "path": "src/content/rideModels/wooden-coaster.json",
+        "name": "Wooden Coaster",
+        "manufacturerId": "great-coasters-international",
+        "manufacturerName": "Great Coasters International",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://greatcoasters.com/coasters"]
+      },
+      {
+        "id": "xtreme-spinning-coaster",
+        "path": "src/content/rideModels/xtreme-spinning-coaster.json",
+        "name": "Xtreme Spinning Coaster",
+        "manufacturerId": "mack-rides",
+        "manufacturerName": "Mack Rides",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.mack-rides.com/products/xtreme-spinning-coaster"]
+      },
+      {
+        "id": "zamperla-barnstormer",
+        "path": "src/content/rideModels/zamperla-barnstormer.json",
+        "name": "Barnstormer",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/products"]
+      },
+      {
+        "id": "zamperla-convoy",
+        "path": "src/content/rideModels/zamperla-convoy.json",
+        "name": "Convoy",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/product/convoy"]
+      },
+      {
+        "id": "zamperla-crazy-bus",
+        "path": "src/content/rideModels/zamperla-crazy-bus.json",
+        "name": "Crazy Bus",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/product/crazy-bus"]
+      },
+      {
+        "id": "zamperla-family-coaster-92",
+        "path": "src/content/rideModels/zamperla-family-coaster-92.json",
+        "name": "Family Coaster 92",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": "zamperla-family-coaster",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/news/family-coaster-92-at-bellewaerde"]
+      },
+      {
+        "id": "zamperla-jumping-star",
+        "path": "src/content/rideModels/zamperla-jumping-star.json",
+        "name": "Jumping Star",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/product/jumping-star"]
+      },
+      {
+        "id": "zamperla-kiddie-flume",
+        "path": "src/content/rideModels/zamperla-kiddie-flume.json",
+        "name": "Kiddie Flume",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/product/kiddie-flume"]
+      },
+      {
+        "id": "zamperla-mini-ferris-wheel",
+        "path": "src/content/rideModels/zamperla-mini-ferris-wheel.json",
+        "name": "Mini Ferris Wheel",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": null,
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/assets/2022-rc-zamperla-2022.pdf"]
+      },
+      {
+        "id": "zamperla-mini-jet-6",
+        "path": "src/content/rideModels/zamperla-mini-jet-6.json",
+        "name": "Mini Jet 6",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": "zamperla-mini-jet",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zamperla.com/product/mini-jet6"]
+      },
+      {
+        "id": "zamperla-samba-balloon-8",
+        "path": "src/content/rideModels/zamperla-samba-balloon-8.json",
+        "name": "Samba Balloon 8",
+        "manufacturerId": "zamperla",
+        "manufacturerName": "Zamperla",
+        "parentRideModelId": "zamperla-samba-balloon",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://api.zamperla.com/resource/34374"]
+      },
+      {
+        "id": "zierer-force-190",
+        "path": "src/content/rideModels/zierer-force-190.json",
+        "name": "Force 190",
+        "manufacturerId": "zierer",
+        "manufacturerName": "ZIERER",
+        "parentRideModelId": "zierer-force-coaster",
+        "childRideModelIds": [],
+        "sourceUrls": ["https://www.zierer.com/en/products/coasters/force-coaster/force-190"]
+      },
+      {
+        "id": "zierer-force-coaster",
+        "path": "src/content/rideModels/zierer-force-coaster.json",
+        "name": "Force Coaster",
+        "manufacturerId": "zierer",
+        "manufacturerName": "ZIERER",
+        "parentRideModelId": null,
+        "childRideModelIds": ["zierer-force-190"],
+        "sourceUrls": ["https://www.zierer.com/en/products/coasters/force-coaster"]
+      },
+      {
+        "id": "zierer-tivoli-large",
+        "path": "src/content/rideModels/zierer-tivoli-large.json",
+        "name": "Tivoli Large",
+        "manufacturerId": "zierer",
+        "manufacturerName": "ZIERER",
+        "parentRideModelId": "zierer-tivoli-coaster",
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.freizeitpark-welt.de/freizeitparks/plopsaland/plopsaland_start.php?attractionid=c183"
+        ]
+      },
+      {
+        "id": "zierer-wave-swinger-48",
+        "path": "src/content/rideModels/zierer-wave-swinger-48.json",
+        "name": "Wave Swinger 48",
+        "manufacturerId": "zierer",
+        "manufacturerName": "ZIERER",
+        "parentRideModelId": "zierer-wave-swinger",
+        "childRideModelIds": [],
+        "sourceUrls": [
+          "https://www.freizeitpark-welt.de/freizeitparks/bellewaerde/attraktionen/flying-carrousel-r292",
+          "https://www.freizeitpark-welt.de/freizeitparks/bobbejaanland/bobbejaanland_start.php?attractionid=r104",
+          "https://www.freizeitpark-welt.de/freizeitparks/wabe/attraktionen/wave-swinger-r128"
+        ]
+      }
+    ]
+  },
+  "referencedManufacturerOrganizations": {
+    "count": 22,
+    "allResolve": true,
+    "organizations": [
+      {
+        "id": "art-engineering",
+        "path": "src/content/organizations/art-engineering.json",
+        "name": "Art Engineering",
+        "sourceUrls": ["https://artengineering.de/produkte/attraktionen/karuselle/wild-swing/"]
+      },
+      {
+        "id": "chance-rides",
+        "path": "src/content/organizations/chance-rides.json",
+        "name": "Chance Rides",
+        "sourceUrls": [
+          "https://www.chancerides.com/careers/",
+          "https://www.chancerides.com/history/"
+        ]
+      },
+      {
+        "id": "dipl-ing-paul-schwingel-gmbh",
+        "path": "src/content/organizations/dipl-ing-paul-schwingel-gmbh.json",
+        "name": "Schwingel",
+        "sourceUrls": [
+          "https://de.wikipedia.org/wiki/Schwingel_(Parkbahnen)",
+          "https://dpsk.de/wp-content/uploads/2025/11/01.1956.pdf"
+        ]
+      },
+      {
+        "id": "doppelmayr",
+        "path": "src/content/organizations/doppelmayr.json",
+        "name": "Doppelmayr",
+        "sourceUrls": ["https://parkworld-online.com/vertigo-2/"]
+      },
+      {
+        "id": "etf-ride-systems",
+        "path": "src/content/organizations/etf-ride-systems.json",
+        "name": "ETF Ride Systems",
+        "sourceUrls": ["https://themeit.com/thea2004/crtut.pdf"]
+      },
+      {
+        "id": "gerstlauer-amusement-rides",
+        "path": "src/content/organizations/gerstlauer-amusement-rides.json",
+        "name": "Gerstlauer Amusement Rides",
+        "sourceUrls": [
+          "https://www.gerstlauer-rides.de/en/company",
+          "https://www.gerstlauer-rides.de/en/company/news",
+          "https://www.gerstlauer-rides.de/en/imprint-disclaimer"
+        ]
+      },
+      {
+        "id": "great-coasters-international",
+        "path": "src/content/organizations/great-coasters-international.json",
+        "name": "Great Coasters International",
+        "sourceUrls": ["https://greatcoasters.com/coasters"]
+      },
+      {
+        "id": "huss-park-attractions",
+        "path": "src/content/organizations/huss-park-attractions.json",
+        "name": "HUSS Park Attractions",
+        "sourceUrls": [
+          "https://www.hussrides.com/en/company/about-us/",
+          "https://www.hussrides.com/en/imprint/"
+        ]
+      },
+      {
+        "id": "intamin",
+        "path": "src/content/organizations/intamin.json",
+        "name": "Intamin",
+        "sourceUrls": ["https://www.intamin.com/product/rapids-ride/"]
+      },
+      {
+        "id": "interlink-lg",
+        "path": "src/content/organizations/interlink-lg.json",
+        "name": "Interlink",
+        "sourceUrls": ["https://www.interlink-lg.com/case-studies/niagara/"]
+      },
+      {
+        "id": "josef-wiegand",
+        "path": "src/content/organizations/josef-wiegand.json",
+        "name": "Wiegand",
+        "sourceUrls": [
+          "https://www.wiegandslide.com/en/news/wiegand-news/first-run-of-the-wiegand-sport-coaster-23.html"
+        ]
+      },
+      {
+        "id": "mack-rides",
+        "path": "src/content/organizations/mack-rides.json",
+        "name": "Mack Rides",
+        "sourceUrls": ["https://www.mack-rides.com/products/spinning-coaster"]
+      },
+      {
+        "id": "mahieu",
+        "path": "src/content/organizations/mahieu.json",
+        "name": "Mahieu",
+        "sourceUrls": [
+          "https://documentserver.uhasselt.be/bitstream/1942/12405/1/03205462009632.pdf"
+        ]
+      },
+      {
+        "id": "maurer-rides",
+        "path": "src/content/organizations/maurer-rides.json",
+        "name": "Maurer Rides",
+        "sourceUrls": [
+          "https://media.maurer-rides.de/products/spinning-coaster/documents/SC_Prospect_en.pdf"
+        ]
+      },
+      {
+        "id": "metallbau-emmeln",
+        "path": "src/content/organizations/metallbau-emmeln.json",
+        "name": "Metallbau Emmeln",
+        "sourceUrls": ["https://rides.metallbau-emmeln.de/de/index.html"]
+      },
+      {
+        "id": "schwarzkopf-gmbh",
+        "path": "src/content/organizations/schwarzkopf-gmbh.json",
+        "name": "Schwarzkopf",
+        "sourceUrls": ["https://de.wikipedia.org/wiki/Schwarzkopf_GmbH"]
+      },
+      {
+        "id": "severn-lamb",
+        "path": "src/content/organizations/severn-lamb.json",
+        "name": "Severn Lamb",
+        "sourceUrls": [
+          "https://www.severn-lamb.com/people-movers/tracked-trains/rail-trains/lincoln"
+        ]
+      },
+      {
+        "id": "technical-park",
+        "path": "src/content/organizations/technical-park.json",
+        "name": "Technical Park",
+        "sourceUrls": ["https://www.technicalpark.com/about-us-4/"]
+      },
+      {
+        "id": "vekoma",
+        "path": "src/content/organizations/vekoma.json",
+        "name": "Vekoma",
+        "sourceUrls": ["https://www.vekoma.com/references/motorbike-coaster"]
+      },
+      {
+        "id": "wood-design-amusement-rides",
+        "path": "src/content/organizations/wood-design-amusement-rides.json",
+        "name": "Wood Design Amusement Rides",
+        "sourceUrls": ["https://www.wooddesign.nl/wave-swingers/10m-wave-swing/"]
+      },
+      {
+        "id": "zamperla",
+        "path": "src/content/organizations/zamperla.json",
+        "name": "Zamperla",
+        "sourceUrls": ["https://www.zamperla.com/product/big-wavez"]
+      },
+      {
+        "id": "zierer",
+        "path": "src/content/organizations/zierer.json",
+        "name": "ZIERER",
+        "sourceUrls": ["https://www.zierer.com/en/legal-notice"]
+      }
+    ]
+  },
+  "duplicateAliasSpellingAndParkSpecificCandidates": {
+    "sameNormalizedNameDifferentManufacturer": [
+      {
+        "candidateType": "sameNameDifferentManufacturer",
+        "decision": "retain separately; generic name is not a merge key",
+        "models": [
+          {
+            "id": "mahieu-monorail",
+            "path": "src/content/rideModels/mahieu-monorail.json",
+            "name": "Monorail",
+            "manufacturerId": "mahieu",
+            "manufacturerName": "Mahieu",
+            "parentRideModelId": null,
+            "childRideModelIds": [],
+            "sourceUrls": [
+              "https://www.pretparken.be/NL/Attraction.Asp?AttractieID=1279&ParkID=107"
+            ]
+          },
+          {
+            "id": "schwarzkopf-monorail",
+            "path": "src/content/rideModels/schwarzkopf-monorail.json",
+            "name": "Monorail",
+            "manufacturerId": "schwarzkopf-gmbh",
+            "manufacturerName": "Schwarzkopf",
+            "parentRideModelId": null,
+            "childRideModelIds": [],
+            "sourceUrls": [
+              "https://nv.parkothek.info/dossier/00000348-schwarzkopf_un_nom_une_legende.html"
+            ]
+          },
+          {
+            "id": "schwingel-monorail",
+            "path": "src/content/rideModels/schwingel-monorail.json",
+            "name": "Monorail",
+            "manufacturerId": "dipl-ing-paul-schwingel-gmbh",
+            "manufacturerName": "Schwingel",
+            "parentRideModelId": null,
+            "childRideModelIds": [],
+            "sourceUrls": ["https://plopsafansite.be/DePanne/Attracties/005/"]
+          }
+        ]
+      }
+    ],
+    "aliasOrSpellingCandidates": [],
+    "parkSpecificModelCandidates": []
+  },
+  "unresolvedAttractionsByLikelyManufacturerOrFamily": [
+    {
+      "groupKey": "josef-wiegand",
+      "attractionIds": ["bellewaerde-aquapark-aquaventure", "bellewaerde-aquapark-splash-clash"]
+    },
+    {
+      "groupKey": "no-manufacturer-clue",
+      "attractionIds": [
+        "clown-kea-city-cup-carousel",
+        "clown-kea-city-horse-carousel",
+        "imagipark-karting",
+        "jungle-city-4x4-adventure",
+        "jungle-city-alligator-battle",
+        "jungle-city-bunga-banga",
+        "jungle-city-crazy-buggies",
+        "jungle-city-flying-treehouse",
+        "jungle-city-go-kart",
+        "jungle-city-jungle-express",
+        "jungle-city-jungle-party-carrousel",
+        "jungle-city-monkey-river",
+        "jungle-city-pirates-of-the-jungle",
+        "jungle-city-savana-fall",
+        "jungle-city-tam-tam-twist",
+        "kinderrijck-de-molen",
+        "kinderrijck-de-toren",
+        "kinderrijck-droptower",
+        "kinderrijck-swingride",
+        "parc-attractif-reine-fabiola-go-karts-a-pedales",
+        "parc-attractif-reine-fabiola-voiturettes-electriques",
+        "sparkx-hasselt-e-zipline",
+        "imagination-express-lego-discovery-centre-brussels",
+        "bumballoon",
+        "plopsaland-belgium-de-bloemenmolen",
+        "plopsaland-belgium-de-vliegende-fietsen",
+        "plopsaland-belgium-nachtwacht-flyer",
+        "plopsaland-belgium-vliegende-cinema",
+        "q124477647",
+        "q124477735",
+        "q124477758",
+        "q124477761",
+        "q124477762",
+        "q124477763",
+        "q124477764",
+        "q124477772",
+        "q124477796",
+        "q124692106",
+        "q124692110",
+        "q124692114",
+        "q124692120",
+        "q124692127",
+        "q124692130",
+        "q124692134",
+        "q125021979",
+        "q125045321",
+        "q125217763",
+        "q125217765",
+        "q125217769",
+        "q15069845",
+        "q15077908",
+        "q16682855",
+        "q2057668",
+        "q27959364",
+        "q3467469",
+        "q4489644",
+        "q91614085",
+        "q95422771",
+        "q96291226",
+        "disco-slide-plopsaqua-de-panne",
+        "sky-drop-plopsaqua-de-panne",
+        "sliding-tires-plopsaqua-de-panne",
+        "snorres-slide-plopsaqua-de-panne",
+        "tjures-slide-plopsaqua-de-panne",
+        "viking-race-plopsaqua-de-panne",
+        "wild-river-plopsaqua-de-panne",
+        "big-chute",
+        "carrousel",
+        "q17300200",
+        "q17332747",
+        "q18088767",
+        "q19831560",
+        "q20640282",
+        "q3207565",
+        "q3259762",
+        "rio-do-cafe",
+        "oceade-anaconda",
+        "oceade-bala-de-canon",
+        "oceade-barracuda",
+        "oceade-cameleon",
+        "oceade-ouragan",
+        "oceade-salto-angel",
+        "banzai-aqualibi",
+        "bi-bob-aqualibi",
+        "flash-aqualibi",
+        "jet-aqualibi",
+        "pomakai-aqualibi",
+        "rapido-aqualibi",
+        "surf-aqualibi",
+        "waikiki-aqualibi",
+        "wiki-wiki-aqualibi",
+        "xtreme-aqualibi",
+        "plopsaland-ardennes-bel-rtl-zetellift",
+        "plopsaland-ardennes-bobslee",
+        "plopsaland-ardennes-carrousel",
+        "plopsaland-ardennes-de-autorijschool",
+        "plopsaland-ardennes-de-konijntjes",
+        "plopsaland-ardennes-de-swingboom",
+        "plopsaland-ardennes-de-uitkijktoren",
+        "plopsaland-ardennes-de-valtoren",
+        "plopsaland-ardennes-de-vliegende-fietsen",
+        "plopsaland-ardennes-de-vlindervlucht",
+        "plopsaland-ardennes-dinosplash",
+        "plopsaland-ardennes-k3-disco",
+        "plopsaland-ardennes-karting",
+        "plopsaland-ardennes-maya-splash",
+        "plopsaland-ardennes-mega-mindy-flyer",
+        "plopsaland-ardennes-mini-pedalos",
+        "plopsaland-ardennes-schommelhommel",
+        "plopsaland-ardennes-scooters",
+        "q122460556",
+        "q122460557",
+        "euro-space-center-free-fall-slide",
+        "euro-space-center-space-rotor",
+        "dadipark-botsautos",
+        "dadipark-draaimolen",
+        "dadipark-nautic-jet",
+        "dadipark-parktrein",
+        "dadipark-piratenschip",
+        "dadipark-superstar",
+        "boudewijn-seapark-bumper-cars",
+        "boudewijn-seapark-calimero",
+        "boudewijn-seapark-carousel",
+        "boudewijn-seapark-dolfi-swing",
+        "boudewijn-seapark-horse-track",
+        "boudewijn-seapark-hurricane",
+        "boudewijn-seapark-old-timers",
+        "boudewijn-seapark-orca-ride",
+        "boudewijn-seapark-sancta-maria",
+        "boudewijn-seapark-springride",
+        "boudewijn-seapark-train",
+        "boudewijn-seapark-water-slide",
+        "boudewijn-seapark-wave-swinger",
+        "familiepark-harry-malter-mini-ferris-wheel",
+        "familiepark-harry-malter-monkey-twist",
+        "familiepark-harry-malter-pirate-ship",
+        "familiepark-harry-malter-wave-swinger",
+        "apollo-3000-earth-explorer",
+        "volcano-the-ride-earth-explorer",
+        "botsautos-mega-speelstad",
+        "butterfly-mega-speelstad",
+        "car-race-mega-speelstad",
+        "crazy-cans-mega-speelstad",
+        "flying-beaver-mega-speelstad",
+        "jungle-loop-mega-speelstad",
+        "kiddy-rides-mega-speelstad",
+        "paardenmolen-mega-speelstad",
+        "piratenboot-mega-speelstad",
+        "q122460555",
+        "speelstad-express",
+        "zeppelin-fietsen-mega-speelstad",
+        "meli-park-djinn",
+        "meli-park-jubile",
+        "mont-mosan-carrousel",
+        "mont-mosan-carrousel-dino",
+        "mont-mosan-galopants",
+        "mont-mosan-grand-bateau-pirate",
+        "mont-mosan-grande-roue",
+        "mont-mosan-pasteques",
+        "mont-mosan-pendule",
+        "mont-mosan-petit-bateau",
+        "mont-mosan-petit-train",
+        "mont-mosan-petite-roue",
+        "mont-mosan-requins",
+        "mont-mosan-samba",
+        "mont-mosan-tasses",
+        "4x4-adventure-walibi-belgium",
+        "dalton-terror-walibi-belgium",
+        "flash-back-walibi-belgium",
+        "fun-recorder-walibi-belgium",
+        "grand-carrousel-walibi-belgium",
+        "guitar-riff-walibi-belgium",
+        "kids-airlines-walibi-belgium",
+        "little-swing-walibi-belgium",
+        "loup-garou-walibi-belgium",
+        "melody-road-walibi-belgium",
+        "q18089056",
+        "q18285989",
+        "q19974052",
+        "q19974067",
+        "q95422876",
+        "q96291323",
+        "spinning-taxi-walibi-belgium",
+        "stormy-walibi-belgium",
+        "tapis-volant-walibi-belgium",
+        "tiki-trail-walibi-belgium",
+        "tous-en-boite-walibi-belgium",
+        "tree-house-walibi-belgium",
+        "bellewaerde-aquapark-jungle-expedition",
+        "bellewaerde-aquapark-maxi-splash",
+        "bellewaerde-aquapark-regenboog",
+        "de-bumbamolen-plopsa-station-antwerp",
+        "de-vliegende-fietsen-plopsa-station-antwerp",
+        "het-smurfenavontuur-plopsa-station-antwerp",
+        "jommeke-carrousel-plopsa-station-antwerp",
+        "k3-disco-cars-plopsa-station-antwerp",
+        "lucky-luke-express-plopsa-station-antwerp",
+        "storm-op-zee-plopsa-station-antwerp",
+        "super-wings-plopsa-station-antwerp",
+        "suske-en-wiske-de-razende-race-plopsa-station-antwerp",
+        "tollembeek-tour-plopsa-station-antwerp",
+        "wickies-valtoren-plopsa-station-antwerp",
+        "adventure-valley-durbuy-click-and-climb",
+        "adventure-valley-durbuy-free-fall",
+        "adventure-valley-durbuy-superfly",
+        "adventure-valley-durbuy-tree-fall",
+        "adventure-valley-durbuy-tubing-slide",
+        "bobbejaanland-convoy-trucks",
+        "bobbejaanland-dreamcatcher",
+        "bobbejaanland-dubbeldeck-carrousel",
+        "bobbejaanland-flying-orca",
+        "bobbejaanland-glijbaan-desperado-city",
+        "bobbejaanland-glijbaan-kinderland",
+        "bobbejaanland-locomotion",
+        "bobbejaanland-mini-rad",
+        "bobbejaanland-mini-trein",
+        "bobbejaanland-old-carrousel",
+        "bobbejaanland-orbiter",
+        "bobbejaanland-rode-baron",
+        "bobbejaanland-the-el-paso-special",
+        "q114093353",
+        "q114093440",
+        "q116868963",
+        "q135971277",
+        "q135971818",
+        "q13732331",
+        "q137556764",
+        "q13811435",
+        "q179712",
+        "q18002769",
+        "q1869902",
+        "q1920801",
+        "q19765421",
+        "q19765769",
+        "q20640280",
+        "q21008851",
+        "q2173683",
+        "q2178448",
+        "q22261742",
+        "q22261743",
+        "q22261744",
+        "q24007681",
+        "q2574433",
+        "q2876996",
+        "q28805635",
+        "q3261053",
+        "q47087070",
+        "q47163625",
+        "q47363544",
+        "q47495236",
+        "q65560490",
+        "q65560492",
+        "q65560512",
+        "q65560517",
+        "q65560524",
+        "q65560529",
+        "q65718108",
+        "q65718135",
+        "q65718158",
+        "q7284567",
+        "q96291275",
+        "plopsaqua-hannut-landen-aquasplash",
+        "plopsaqua-hannut-landen-de-glijdende-banden",
+        "plopsaqua-hannut-landen-disco-slide",
+        "plopsaqua-hannut-landen-flips-glijbaan",
+        "plopsaqua-hannut-landen-kids-race",
+        "plopsaqua-hannut-landen-maya-slide",
+        "plopsaqua-hannut-landen-sky-drop",
+        "plopsaqua-hannut-landen-wild-river",
+        "plopsaqua-hannut-landen-willy-slide",
+        "plopsa-indoor-hasselt-carrousel",
+        "plopsa-indoor-hasselt-de-bootjes",
+        "plopsa-indoor-hasselt-de-botsautos",
+        "plopsa-indoor-hasselt-de-eendjes",
+        "plopsa-indoor-hasselt-de-k3-brandweermolen",
+        "plopsa-indoor-hasselt-de-k3-zweefmolen",
+        "plopsa-indoor-hasselt-de-kikkers",
+        "plopsa-indoor-hasselt-de-scheve-schuit",
+        "plopsa-indoor-hasselt-de-vliegende-fietsen",
+        "plopsa-indoor-hasselt-de-vuurtoren",
+        "plopsa-indoor-hasselt-de-woeste-zee",
+        "plopsa-indoor-hasselt-het-k3-verkeerspark",
+        "plopsa-indoor-hasselt-het-vlot",
+        "plopsa-indoor-hasselt-k3-disco"
+      ]
+    },
+    { "groupKey": "zierer", "attractionIds": ["meli-heysel-flitzer", "q124692095", "q122459756"] }
+  ],
+  "unresolvedEvidenceByAttraction": [
+    {
+      "groupKey": "josef-wiegand",
+      "manufacturerIds": ["josef-wiegand"],
+      "manufacturers": [
+        {
+          "id": "josef-wiegand",
+          "name": "Wiegand",
+          "sourceUrls": [
+            "https://www.wiegandslide.com/en/news/wiegand-news/first-run-of-the-wiegand-sport-coaster-23.html"
+          ]
+        }
+      ],
+      "attractions": [
+        {
+          "id": "bellewaerde-aquapark-aquaventure",
+          "path": "src/content/attractions/bellewaerde-aquapark-aquaventure.json",
+          "name": "Aquaventure",
+          "sourceUrls": [
+            "https://pretparken.be/NL/article/2066/Verslag--Aankondiging-glijbanen-Bellewaerde-Aquapark-en-werfbezoek",
+            "https://www.bellewaerde.be/aquapark/nl/het-park/attracties/aquaventure"
+          ]
+        },
+        {
+          "id": "bellewaerde-aquapark-splash-clash",
+          "path": "src/content/attractions/bellewaerde-aquapark-splash-clash.json",
+          "name": "Splash Clash",
+          "sourceUrls": [
+            "https://pretparken.be/NL/article/2066/Verslag--Aankondiging-glijbanen-Bellewaerde-Aquapark-en-werfbezoek",
+            "https://www.bellewaerde.be/aquapark/nl/het-park/attracties/splash-clash"
+          ]
+        }
+      ]
+    },
+    {
+      "groupKey": "zierer",
+      "manufacturerIds": ["zierer"],
+      "manufacturers": [
+        {
+          "id": "zierer",
+          "name": "ZIERER",
+          "sourceUrls": ["https://www.zierer.com/en/legal-notice"]
+        }
+      ],
+      "attractions": [
+        {
+          "id": "meli-heysel-flitzer",
+          "path": "src/content/attractions/meli-heysel-flitzer.json",
+          "name": "Flitzer",
+          "sourceUrls": [
+            "https://captaincoaster.com/en/coasters/4303/flitzer-meli-park-heysel",
+            "https://rcdb.com/15441.htm"
+          ]
+        },
+        {
+          "id": "q122459756",
+          "path": "src/content/attractions/q122459756-q122459756.json",
+          "name": "Wickie Coaster",
+          "sourceUrls": [
+            "https://themeparkfreaks.eu/uitgelicht-wickie-coaster-plopsa-indoor-hasselt/",
+            "https://www.plopsa.com/nl/plopsa-indoor-hasselt/attracties/wickie-coaster"
+          ]
+        },
+        {
+          "id": "q124692095",
+          "path": "src/content/attractions/q124692095-q124692095.json",
+          "name": "Wienerwalz (Plopsaland, tot 2015)",
+          "sourceUrls": [
+            "https://en.wikipedia.org/wiki/Meli_Park",
+            "https://fr.wikipedia.org/wiki/Plopsaland_Belgium",
+            "https://onride.de/forum/-62/park-wienerwalz-plopsaland-b-35237",
+            "https://plopsafansite.be/DePanne/Attracties/007/",
+            "https://www.parkerlebnis.de/plopsaland-de-panne-wienerwalz-wird-2015-durch-neues-kettenkarussell-ersetzt_7876.html",
+            "https://www.wikidata.org/wiki/Q124692095"
+          ]
+        }
+      ]
+    }
+  ],
+  "conflicts": {
+    "missingRideModelReferences": [],
+    "hierarchyIssues": [],
+    "directParentAssignmentsWithoutCustomConfiguration": [],
+    "missingRideModelManufacturerReferences": []
+  },
+  "recommendedSharedFiles": [
+    {
+      "action": "noAutomaticContentChange",
+      "files": [],
+      "rationale": "289 unresolved mappings cannot safely establish a shared model or variant from live data alone."
+    },
+    {
+      "action": "reviewNoMerge",
+      "files": [
+        "src/content/rideModels/mahieu-monorail.json",
+        "src/content/rideModels/schwarzkopf-monorail.json",
+        "src/content/rideModels/schwingel-monorail.json"
+      ],
+      "rationale": "Mahieu, Schwarzkopf, and Schwingel Monorail models share a generic name but have different manufacturers; do not merge without primary evidence.",
+      "evidenceUrls": [
+        "https://nv.parkothek.info/dossier/00000348-schwarzkopf_un_nom_une_legende.html",
+        "https://plopsafansite.be/DePanne/Attracties/005/",
+        "https://www.pretparken.be/NL/Attraction.Asp?AttractieID=1279&ParkID=107"
+      ]
+    }
+  ],
+  "attractions": [
+    {
+      "id": "clown-kea-city-acrogames",
+      "parkId": "clown-kea-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "clown-kea-city-ball-pit",
+      "parkId": "clown-kea-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "clown-kea-city-bouncy-castles",
+      "parkId": "clown-kea-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "clown-kea-city-cup-carousel",
+      "parkId": "clown-kea-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "clown-kea-city-horse-carousel",
+      "parkId": "clown-kea-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "clown-kea-city-play-course",
+      "parkId": "clown-kea-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "clown-kea-city-slides",
+      "parkId": "clown-kea-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "clown-kea-city-soft-play",
+      "parkId": "clown-kea-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "clown-kea-city-trampolines",
+      "parkId": "clown-kea-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "clown-kea-city-under-3-zone",
+      "parkId": "clown-kea-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "imagipark-billiards",
+      "parkId": "imagipark",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "imagipark-bowling",
+      "parkId": "imagipark",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "imagipark-bubblefoot",
+      "parkId": "imagipark",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "imagipark-karaoke",
+      "parkId": "imagipark",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "imagipark-karting",
+      "parkId": "imagipark",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "imagipark-paintball",
+      "parkId": "imagipark",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "imagipark-play-area",
+      "parkId": "imagipark",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-4x4-adventure",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-alligator-battle",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-baby-zone",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-bunga-banga",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-chateaux-gonflables",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-crazy-buggies",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-dinosaur-discovery",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-flying-treehouse",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-go-kart",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-jungle-arcades",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-jungle-duck",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-jungle-express",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-jungle-goolfy",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-jungle-party-carrousel",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-mini-trampolines",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-monkey-river",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-pirates-of-the-jungle",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-play-zone",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-savana-fall",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-splash-village",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-tam-tam-twist",
+      "parkId": "jungle-city",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-city-trampoline",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-tribal-village",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "jungle-city-tropical-stage",
+      "parkId": "jungle-city",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-autoparcours",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-de-molen",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "kinderrijck-de-toren",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "kinderrijck-droptower",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "kinderrijck-gellyball",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-het-bosrijck",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-het-geheim-archief",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-klimkooi",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-klimmuur",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-klimvulkaan",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-lasershoot",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-peuterrijck",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-springkasteel",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-swingride",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "kinderrijck-t-hiemelrijck",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-the-doctors-walk",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-touwenparcours",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-trampolines",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "kinderrijck-virtual-reality",
+      "parkId": "kinderrijck-binnenspeeltuin",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-chateaux-gonflables",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-circuit-descalade",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-espace-sable",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-galaxy",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-go-karts-a-pedales",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-grande-plaine-de-jeux",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-jeu-dechecs-geant",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-mini-golf",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-table-de-tennis-de-table",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-tour-toboggan",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-trampolines",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-attractif-reine-fabiola-voiturettes-electriques",
+      "parkId": "parc-attractif-reine-fabiola-q3363779",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "meli-heysel-flitzer",
+      "parkId": "q102215665",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "sparkx-hasselt-batting-cage",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-biathlon",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-big-game-fishing",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-boksen",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-boogschieten",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-bouldering",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-cliff-jump",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-core-stability",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-curling",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-dansen",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-darts",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-e-drift-triking",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-e-zipline",
+      "parkId": "q122459700",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "sparkx-hasselt-formule-1",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-golf",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-hado",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-lopen",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-multiball",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-neo-stadium",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-paragliding",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-parkour",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-pickleball",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-pingpong",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-practical-shooting",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-racen",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-racqaloon",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-roeien",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-schaatsen",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-shooting-range",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-skien",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-slackline",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-snowboarden",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-sparkx-arena",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-speed-climbing",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-suspended-nets",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-trampoline",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-vissen",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-voetbal",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-vrije-val",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-wielrennen",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sparkx-hasselt-wingsuit",
+      "parkId": "q122459700",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "4d-cinema-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "build-adventures-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "creative-club-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "duplo-park-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "hero-adventures-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "imagination-express-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mini-world-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "minifigure-creator-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "spaceship-build-and-scan-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "the-workshop-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tree-of-imagination-lego-discovery-centre-brussels",
+      "parkId": "q124477722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "meli-meise-meli-golf",
+      "parkId": "q130746173",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bumballoon",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-belgium-bumbas-speeltuin",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-bloemenmolen",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-belgium-de-dansende-fonteinen",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-doorloopweide",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-emmer",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-glijbaan",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-hangbrug",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-klimboom",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-ploptuin",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-tuin-van-big",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-de-vliegende-fietsen",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-belgium-het-ballenbad",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-het-spinnenweb",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-het-vlot",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-k3-roller-skater",
+      "parkId": "q1414854",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "junior-coaster-335m" }
+    },
+    {
+      "id": "plopsaland-belgium-nachtwacht-flyer",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-belgium-plaza-experience-center",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-poppas-klimtoren",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-tumbis-ballenbad",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-vliegende-cinema",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-belgium-wensput",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-belgium-wickies-wervelwind",
+      "parkId": "q1414854",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "wild-swing-standard" }
+    },
+    {
+      "id": "plopsaland-belgium-willies-speeltuin",
+      "parkId": "q1414854",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q124477647",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124477676",
+      "parkId": "q1414854",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "schwingel-monorail" }
+    },
+    {
+      "id": "q124477735",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124477758",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124477761",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124477762",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124477763",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124477764",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124477772",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124477796",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124692074",
+      "parkId": "q1414854",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "wood-design-10m-wave-swing" }
+    },
+    {
+      "id": "q124692095",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124692106",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124692110",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124692114",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124692120",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124692127",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124692130",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q124692134",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q125021979",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q125045321",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q125217763",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q125217765",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q125217769",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q15069845",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q15077908",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q16682855",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2057668",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2197328",
+      "parkId": "q1414854",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "powered-coaster" }
+    },
+    {
+      "id": "q22341526",
+      "parkId": "q1414854",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "wooden-coaster" }
+    },
+    {
+      "id": "q27959364",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q3467469",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q4489644",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q5358208",
+      "parkId": "q1414854",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zierer-tivoli-large" }
+    },
+    {
+      "id": "q612257",
+      "parkId": "q1414854",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "gerstlauer-launch-coaster-600" }
+    },
+    {
+      "id": "q91614085",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q95422771",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q96291226",
+      "parkId": "q1414854",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q96996314",
+      "parkId": "q1414854",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "xtreme-spinning-coaster" }
+    },
+    {
+      "id": "parc-chlorophylle-educational-trail",
+      "parkId": "q16668891",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-chlorophylle-play-areas",
+      "parkId": "q16668891",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "parc-chlorophylle-treetop-course",
+      "parkId": "q16668891",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "25-meter-disco-bath-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bubbletons-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "disco-slide-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "halvars-drakkar-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "outdoor-pool-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sauna-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sky-drop-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "sliding-tires-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "snorres-slide-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "storm-bath-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tjures-slide-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "vics-play-village-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "viking-race-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "wickie-beach-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "wild-river-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "ylvis-toddlerspool-plopsaqua-de-panne",
+      "parkId": "q17636865",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "4d-cinema",
+      "parkId": "q1832013",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "amazonia",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "rapids-ride" }
+    },
+    {
+      "id": "azuria-the-next-sultan-stunt-and-dive-show",
+      "parkId": "q1832013",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bengal-express",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "vekoma-steam-train" }
+    },
+    {
+      "id": "bengal-rapid-river",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "vekoma-rapid-river" }
+    },
+    {
+      "id": "big-chute",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boomerang",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "boomerang-coaster" }
+    },
+    {
+      "id": "brazilian-buggies",
+      "parkId": "q1832013",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zamperla-family-coaster-92" }
+    },
+    {
+      "id": "carrousel",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "dansende-ballonnen",
+      "parkId": "q1832013",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zamperla-samba-balloon-8" }
+    },
+    {
+      "id": "dawson-duel",
+      "parkId": "q1832013",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "wiegand-sport-coaster" }
+    },
+    {
+      "id": "el-toro",
+      "parkId": "q1832013",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "huss-break-dance-3" }
+    },
+    {
+      "id": "el-volador",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "huss-topple-tower" }
+    },
+    {
+      "id": "expresstrein",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "rio-grande-train" }
+    },
+    {
+      "id": "flying-carrousel",
+      "parkId": "q1832013",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zierer-wave-swinger-48" }
+    },
+    {
+      "id": "gekke-koets",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "zamperla-crazy-bus" }
+    },
+    {
+      "id": "hampi",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "nebulaz" }
+    },
+    {
+      "id": "hampi-playground",
+      "parkId": "q1832013",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "het-huis-van-houdini",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "mad-house" }
+    },
+    {
+      "id": "huracan",
+      "parkId": "q1832013",
+      "classification": "custom",
+      "rideModel": { "rideModelId": "zierer-force-coaster", "customConfiguration": true }
+    },
+    {
+      "id": "jungle-mission",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "intamin-tow-boat-ride" }
+    },
+    {
+      "id": "kikker",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "zamperla-jumping-star" }
+    },
+    {
+      "id": "koffietassen",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "mack-tea-cup-ride" }
+    },
+    {
+      "id": "minirad",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "zamperla-mini-ferris-wheel" }
+    },
+    {
+      "id": "niagara",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "interlink-shoot-the-chute" }
+    },
+    {
+      "id": "palendorp",
+      "parkId": "q1832013",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "peter-pan",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "mack-sea-storm-ride" }
+    },
+    {
+      "id": "piratenboot",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "huss-pirate-ship" }
+    },
+    {
+      "id": "psssht-station",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "barnyard" }
+    },
+    {
+      "id": "q17189866",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "mahieu-monorail" }
+    },
+    {
+      "id": "q17300200",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q17332747",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q18015508",
+      "parkId": "q1832013",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q18060830",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "huss-enterprise" }
+    },
+    {
+      "id": "q18088691",
+      "parkId": "q1832013",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q18088767",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q19831560",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q20640282",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q3207565",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q3259762",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "rio-do-cacao",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "zamperla-kiddie-flume" }
+    },
+    {
+      "id": "rio-do-cafe",
+      "parkId": "q1832013",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "screaming-eagle",
+      "parkId": "q1832013",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "huss-shot-n-drop-standard" }
+    },
+    {
+      "id": "seesaw-swing",
+      "parkId": "q1832013",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "wild-swing-xl" }
+    },
+    {
+      "id": "timber-trail",
+      "parkId": "q1832013",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tuff-tuff",
+      "parkId": "q1832013",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "zamperla-convoy" }
+    },
+    {
+      "id": "vlinders",
+      "parkId": "q1832013",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zamperla-mini-jet-6" }
+    },
+    {
+      "id": "wakala",
+      "parkId": "q1832013",
+      "classification": "custom",
+      "rideModel": { "rideModelId": "gerstlauer-family-coaster", "customConfiguration": true }
+    },
+    {
+      "id": "oceade-anaconda",
+      "parkId": "q2004257",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "oceade-aquafun-house",
+      "parkId": "q2004257",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "oceade-bala-de-canon",
+      "parkId": "q2004257",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "oceade-barracuda",
+      "parkId": "q2004257",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "oceade-cameleon",
+      "parkId": "q2004257",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "oceade-caribbean-sea",
+      "parkId": "q2004257",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "oceade-lets-all-be-zen",
+      "parkId": "q2004257",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "oceade-ouragan",
+      "parkId": "q2004257",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "oceade-outside-bay",
+      "parkId": "q2004257",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "oceade-salto-angel",
+      "parkId": "q2004257",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "oceade-saunaland",
+      "parkId": "q2004257",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "oceade-saunaland-adults-only",
+      "parkId": "q2004257",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "oceade-tortuga-slides",
+      "parkId": "q2004257",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "banzai-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bi-bob-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "flash-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jet-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "kiddie-bay-aqualibi",
+      "parkId": "q2170137",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "lagoon-aqualibi",
+      "parkId": "q2170137",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mini-beach-aqualibi",
+      "parkId": "q2170137",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "pomakai-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "rapido-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "relaxation-pool-aqualibi",
+      "parkId": "q2170137",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "surf-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "waikiki-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "waves-aqualibi",
+      "parkId": "q2170137",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "wiki-wiki-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "xtreme-aqualibi",
+      "parkId": "q2170137",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-bel-rtl-zetellift",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-blikken-gooien",
+      "parkId": "q2197655",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-ardennes-bobslee",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-carrousel",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-de-autorijschool",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-de-dansende-fonteinen",
+      "parkId": "q2197655",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-ardennes-de-konijntjes",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-de-swingboom",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-de-uitkijktoren",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-de-valtoren",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-de-vliegende-fietsen",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-de-vlindervlucht",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-dinosplash",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-eendjes-vissen",
+      "parkId": "q2197655",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-ardennes-heidis-weide",
+      "parkId": "q2197655",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-ardennes-k3-disco",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-karting",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-maya-splash",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-mega-mindy-flyer",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-mini-pedalos",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-minigolf",
+      "parkId": "q2197655",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaland-ardennes-schommelhommel",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-scooters",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaland-ardennes-speeltuin",
+      "parkId": "q2197655",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q122460556",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q122460557",
+      "parkId": "q2197655",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "euro-space-center-cosmic-valley",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "euro-space-center-free-fall-slide",
+      "parkId": "q2199429",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "euro-space-center-lunar-x",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "euro-space-center-mars-explorer",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "euro-space-center-mars-village",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "euro-space-center-moonwalk-marswalk-xp",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "euro-space-center-planetarium",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "euro-space-center-space-hub",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "euro-space-center-space-rotor",
+      "parkId": "q2199429",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "euro-space-center-space-show-5d",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "euro-space-center-space-tour",
+      "parkId": "q2199429",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "le-labyrinthe-de-durbuy-escape-mystery-2026",
+      "parkId": "q2339714",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "le-labyrinthe-de-durbuy-mission-interstellar-ella-2026",
+      "parkId": "q2339714",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "aviflora-bird-of-prey-show",
+      "parkId": "q2400339",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "aviflora-dog-show",
+      "parkId": "q2400339",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "aviflora-indoor-playground",
+      "parkId": "q2400339",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "aviflora-outdoor-playground",
+      "parkId": "q2400339",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "aviflora-parrot-show",
+      "parkId": "q2400339",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-botsautos",
+      "parkId": "q2663388",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "dadipark-dierenpark",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-doolhof",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-draaimolen",
+      "parkId": "q2663388",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "dadipark-draaitonnen",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-golfbaan",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-hangbrug-1",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-hangbrug-2",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-illusiehuis-hans-grietje",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-kartingcircuit",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-kinderanimatie",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-klimtoren",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-lambada-ligfietsen",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-nautic-jet",
+      "parkId": "q2663388",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "dadipark-parktrein",
+      "parkId": "q2663388",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "dadipark-pedalos",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-piratenschip",
+      "parkId": "q2663388",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "dadipark-schommel-1",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-schommel-2",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-schommel-3",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-speelhal",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-super-glissando",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-superstar",
+      "parkId": "q2663388",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "dadipark-telegeleide-bootjes",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-telegeleide-formulewagentjes",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-tokkelbaan",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-trampolines",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "dadipark-zwevende-fietsen",
+      "parkId": "q2663388",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "boudewijn-seapark-bobos-aquasplash",
+      "parkId": "q2677140",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "boudewijn-seapark-bumper-cars",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-calimero",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-carousel",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-dolfi-swing",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-dolphin-presentation",
+      "parkId": "q2677140",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "boudewijn-seapark-horse-track",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-hurricane",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-indoor-playground",
+      "parkId": "q2677140",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "boudewijn-seapark-old-timers",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-orca-ride",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-sancta-maria",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-sea-lion-show",
+      "parkId": "q2677140",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "boudewijn-seapark-springride",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-train",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-water-slide",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "boudewijn-seapark-wave-swinger",
+      "parkId": "q2677140",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "familiepark-harry-malter-gnome-houses",
+      "parkId": "q2959739",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "familiepark-harry-malter-indoor-playground",
+      "parkId": "q2959739",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "familiepark-harry-malter-mini-ferris-wheel",
+      "parkId": "q2959739",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "familiepark-harry-malter-mirror-house",
+      "parkId": "q2959739",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "familiepark-harry-malter-monkey-twist",
+      "parkId": "q2959739",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "familiepark-harry-malter-pirate-ship",
+      "parkId": "q2959739",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "familiepark-harry-malter-playground",
+      "parkId": "q2959739",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "familiepark-harry-malter-wave-swinger",
+      "parkId": "q2959739",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "abyss-earth-explorer",
+      "parkId": "q3046447",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "apollo-3000-earth-explorer",
+      "parkId": "q3046447",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "discovery-room-earth-explorer",
+      "parkId": "q3046447",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "earth-explorer-twister",
+      "parkId": "q3046447",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "earth-live-earth-explorer",
+      "parkId": "q3046447",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "richter-7-earth-explorer",
+      "parkId": "q3046447",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "volcano-the-ride-earth-explorer",
+      "parkId": "q3046447",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "botsautos-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "butterfly-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "car-race-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "crazy-cans-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "flying-beaver-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jungle-loop-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "kiddy-rides-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "klimtoren-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "klimvulkaan-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mega-speelkooi",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mini-bowling-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "paardenmolen-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "peuterzones-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "piratenboot-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "pixel-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q122460555",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "speelstad-express",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "springkasteel-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "springkussen-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "sprookjeshuisjes-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "zeppelin-fietsen-mega-speelstad",
+      "parkId": "q3304238",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "meli-park-djinn",
+      "parkId": "q3305037",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "meli-park-doolhof",
+      "parkId": "q3305037",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "meli-park-jubile",
+      "parkId": "q3305037",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "meli-park-spokengilde",
+      "parkId": "q3305037",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-carrousel",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-carrousel-dino",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-dino-land",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-galopants",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-grand-bateau-pirate",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-grande-roue",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-mini-golf",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-mini-zoo",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-pasteques",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-pendule",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-petit-bateau",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-petit-train",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-petite-roue",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-playground",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-pony-adventure",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-presentation-phoques-et-manchots",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-requins",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-samba",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-spectacle-d-otaries",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-spectacle-perroquets-et-chiens",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "mont-mosan-tasses",
+      "parkId": "q3321963",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mont-mosan-toboggan-a-tapis",
+      "parkId": "q3321963",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "4d-film-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "4x4-adventure-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bubble-swirl-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zamperla-samba-balloon-8" }
+    },
+    {
+      "id": "buzzsaw-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "huss-top-spin-1" }
+    },
+    {
+      "id": "calamity-mine-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "vekoma-mine-train-785m" }
+    },
+    {
+      "id": "challenge-of-tutankhamon-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "multi-mover" }
+    },
+    {
+      "id": "cobra-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "boomerang-coaster" }
+    },
+    {
+      "id": "dalton-terror-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "flash-back-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "fun-recorder-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "graffiti-shuttle-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "zamperla-crazy-bus" }
+    },
+    {
+      "id": "grand-carrousel-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "guitar-riff-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "kids-airlines-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "little-swing-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "loup-garou-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mecalodon",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "airtime-coaster" }
+    },
+    {
+      "id": "melody-road-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mini-tour-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "rio-grande-train" }
+    },
+    {
+      "id": "music-xpress-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "lincoln-rail-train" }
+    },
+    {
+      "id": "poneys-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "metallbau-emmeln-pony-trekking" }
+    },
+    {
+      "id": "popcorn-revenge-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "multi-mover" }
+    },
+    {
+      "id": "pulsar-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "powersplash" }
+    },
+    {
+      "id": "q104119107",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "mega-coaster" }
+    },
+    {
+      "id": "q124477998",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "zamperla-barnstormer" }
+    },
+    {
+      "id": "q17600543",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "huss-enterprise" }
+    },
+    {
+      "id": "q18089056",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q18285989",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q19974052",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q19974067",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2211123",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "mad-house" }
+    },
+    {
+      "id": "q2482449",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "vekoma-corkscrew-with-bayerncurve" }
+    },
+    {
+      "id": "q65560494",
+      "parkId": "q489313",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zierer-force-190" }
+    },
+    {
+      "id": "q91611466",
+      "parkId": "q489313",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "huss-break-dance-3" }
+    },
+    {
+      "id": "q95422876",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q95422897",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "chance-trabant" }
+    },
+    {
+      "id": "q96291323",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "radja-river-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "rapids-ride" }
+    },
+    {
+      "id": "silverton-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "sidecar-xl" }
+    },
+    {
+      "id": "spinning-taxi-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "stormy-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "tapis-volant-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "tchou-tchou-express-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "parkexpress-5500" }
+    },
+    {
+      "id": "tiki-trail-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "tiki-waka-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "custom",
+      "rideModel": { "rideModelId": "bobsled-coaster", "customConfiguration": true }
+    },
+    {
+      "id": "tous-en-boite-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "tree-house-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "turbine-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "schwarzkopf-shuttle-loop" }
+    },
+    {
+      "id": "vampire-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "slc-689m-standard" }
+    },
+    {
+      "id": "vertigo-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "mountain-glider" }
+    },
+    {
+      "id": "wave-swinger-walibi-belgium",
+      "parkId": "q489313",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zierer-wave-swinger-48" }
+    },
+    {
+      "id": "bellewaerde-aquapark-aqua-fort",
+      "parkId": "q55116138",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bellewaerde-aquapark-aquarium",
+      "parkId": "q55116138",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bellewaerde-aquapark-aquaventure",
+      "parkId": "q55116138",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bellewaerde-aquapark-bambino-beach",
+      "parkId": "q55116138",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bellewaerde-aquapark-jungle-expedition",
+      "parkId": "q55116138",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bellewaerde-aquapark-junior-explorer",
+      "parkId": "q55116138",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bellewaerde-aquapark-klimmuur",
+      "parkId": "q55116138",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bellewaerde-aquapark-ligweide",
+      "parkId": "q55116138",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bellewaerde-aquapark-maxi-splash",
+      "parkId": "q55116138",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bellewaerde-aquapark-regenboog",
+      "parkId": "q55116138",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bellewaerde-aquapark-secret-cave",
+      "parkId": "q55116138",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bellewaerde-aquapark-splash-clash",
+      "parkId": "q55116138",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bellewaerde-aquapark-wellness",
+      "parkId": "q55116138",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "de-bumbamolen-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "de-vliegende-fietsen-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "fanny-kiekeboe-dressing-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "het-smurfenavontuur-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "jommeke-carrousel-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "k3-disco-cars-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "lucky-luke-express-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "mayas-speeltuin-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-station-theater",
+      "parkId": "q56849085",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "storm-op-zee-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "super-wings-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "suske-en-wiske-de-razende-race-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "tollembeek-tour-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "wickies-valtoren-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "willys-ballenbad-plopsa-station-antwerp",
+      "parkId": "q56849085",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-3d-skywalk",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-adventure-bag",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-adventure-park-nets",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-beaver-dam",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-bowling",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-click-and-climb",
+      "parkId": "q66313722",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "adventure-valley-durbuy-dino-mission",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-fast-tag",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-forest-trail",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-free-fall",
+      "parkId": "q66313722",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "adventure-valley-durbuy-kids-adventure",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-kidzone",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-laser-game",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-maze-game",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-mystery-game",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-playground",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-skyladder",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-speleo-experience",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-superfly",
+      "parkId": "q66313722",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "adventure-valley-durbuy-tree-fall",
+      "parkId": "q66313722",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "adventure-valley-durbuy-treetop",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-tubing-slide",
+      "parkId": "q66313722",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "adventure-valley-durbuy-via-ferrata",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "adventure-valley-durbuy-wildwood-tower",
+      "parkId": "q66313722",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bobbejaanland-convoy-trucks",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-cowboy-playground",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bobbejaanland-dreamcatcher",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-dubbeldeck-carrousel",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-flying-orca",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-garfields-birthday-surprise",
+      "parkId": "q888402",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "family-free-fall-tower" }
+    },
+    {
+      "id": "bobbejaanland-glijbaan-desperado-city",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-glijbaan-kinderland",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-locomotion",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-mini-rad",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-mini-trein",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-naiads-waters",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "bobbejaanland-old-carrousel",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-orbiter",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-plankton-power",
+      "parkId": "q888402",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "wild-swing-standard" }
+    },
+    {
+      "id": "bobbejaanland-rode-baron",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-splash-down",
+      "parkId": "q888402",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "big-wavez" }
+    },
+    {
+      "id": "bobbejaanland-the-el-paso-special",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "bobbejaanland-wondergarden",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q114093353",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q114093440",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q116868963",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q12013385",
+      "parkId": "q888402",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "huss-giant-frisbee-50" }
+    },
+    {
+      "id": "q135971277",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q135971818",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q13732331",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q137556764",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q13811435",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q1777551",
+      "parkId": "q888402",
+      "classification": "custom",
+      "rideModel": { "rideModelId": "junior-coaster", "customConfiguration": true }
+    },
+    {
+      "id": "q179712",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q18002769",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q1869902",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q1920801",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q19765421",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q19765769",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q19974087",
+      "parkId": "q888402",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "schwarzkopf-looping-star" }
+    },
+    {
+      "id": "q20640280",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q20640284",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q21008851",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2173683",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2178448",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2206840",
+      "parkId": "q888402",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "mack-powered-coaster" }
+    },
+    {
+      "id": "q22261742",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q22261743",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q22261744",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2278870",
+      "parkId": "q888402",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "maurer-spinning-coaster-sc-3000" }
+    },
+    {
+      "id": "q24007681",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2463204",
+      "parkId": "q888402",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "euro-fighter-670-8" }
+    },
+    {
+      "id": "q2574433",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2876996",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q28805635",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q3261053",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q47087070",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q47163625",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q47363544",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q47490424",
+      "parkId": "q888402",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "vekoma-cycle-monorail" }
+    },
+    {
+      "id": "q47495229",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q47495236",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q47502810",
+      "parkId": "q888402",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "schwarzkopf-monorail" }
+    },
+    {
+      "id": "q47529495",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q62089668",
+      "parkId": "q888402",
+      "classification": "modelFamily",
+      "rideModel": { "rideModelId": "infinity-coaster" }
+    },
+    {
+      "id": "q65560490",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q65560492",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q65560493",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q65560496",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q65560506",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q65560512",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q65560513",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q65560517",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q65560524",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q65560529",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q65718108",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q65718130",
+      "parkId": "q888402",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q65718135",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q65718158",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q7284567",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q903710",
+      "parkId": "q888402",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "huss-break-dance-1" }
+    },
+    {
+      "id": "q96139701",
+      "parkId": "q888402",
+      "classification": "exactVariant",
+      "rideModel": { "rideModelId": "zierer-wave-swinger-48" }
+    },
+    {
+      "id": "q96291275",
+      "parkId": "q888402",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-aquasplash",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-buitenwaterspeeltuin",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-bumbas-peuterbad",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-de-glijdende-banden",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-de-zweethut",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-disco-slide",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-flips-glijbaan",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-het-25-meterbad",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-het-buitenbad",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-het-instructiebad",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-het-stormbad",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-jacuzzis",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-kids-race",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-ligweide",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-maya-slide",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-sky-drop",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-watertuin",
+      "parkId": "q97012316",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-wild-river",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsaqua-hannut-landen-willy-slide",
+      "parkId": "q97012316",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-bumbas-speeltuin",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-carrousel",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-bootjes",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-botsautos",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-dansende-fonteinen",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-eendjes",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-glijbaan",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-k3-brandweermolen",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-k3-zweefmolen",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-kikkers",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-klimberg",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-maya-speeltuin",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-scheve-schuit",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-speelboom",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-vliegende-fietsen",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-vuurtoren",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-waterspeeltuin",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-de-woeste-zee",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-het-ballenbad",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-het-k3-verkeerspark",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-het-vlot",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-k3-disco",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "plopsa-indoor-hasselt-theater",
+      "parkId": "q971808",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "q122459756",
+      "parkId": "q971808",
+      "classification": "unresolved",
+      "rideModel": "unknown"
+    },
+    {
+      "id": "q2004257",
+      "parkId": "q994229",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tarzan-jane-baby-zone",
+      "parkId": "tarzan-jane",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tarzan-jane-blacklight-minigolf",
+      "parkId": "tarzan-jane",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tarzan-jane-footgolf",
+      "parkId": "tarzan-jane",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tarzan-jane-indoor-playground",
+      "parkId": "tarzan-jane",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tarzan-jane-outdoor-minigolf",
+      "parkId": "tarzan-jane",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tarzan-jane-outdoor-playground",
+      "parkId": "tarzan-jane",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tarzan-jane-toddler-zone",
+      "parkId": "tarzan-jane",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    },
+    {
+      "id": "tarzan-jane-waterspraypark",
+      "parkId": "tarzan-jane",
+      "classification": "notApplicable",
+      "rideModel": "notApplicable"
+    }
+  ],
+  "validation": {
+    "nonDraftBelgianAttractionsClassifiedExactlyOnce": true,
+    "everyUsedRideModelResolves": true,
+    "hierarchyValid": true,
+    "everyUsedRideModelManufacturerResolves": true,
+    "masterLedgerCurrentNonDraftAttractionCountMatchesCurrentEntityFiles": true
+  }
+}

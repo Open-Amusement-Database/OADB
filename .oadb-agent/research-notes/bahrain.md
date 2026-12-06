@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-06.
 
-These questions concern potential park records. Individual installations and model matches are in the [Bahrain ride backlog](../../reports/unmatched-rides/bahrain.md).
+These questions concern potential park records. Individual installations and model matches are in the [Bahrain ride backlog](../reports/unmatched-rides/bahrain.md).
 
 | Candidate | Evidence and outstanding question |
 | --- | --- |

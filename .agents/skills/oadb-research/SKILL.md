@@ -21,6 +21,8 @@ Read only applicable references:
 
 - Park names and local spellings, park regions and enclosing areas, destinations, operators, ownership, locations, histories, and park-estate inventories: [park research](references/park-research.md).
 - Attractions, manufacturers, ride families, variants, and model audits: [ride research](references/ride-research.md). Read both for park inventories that classify rides.
+- Following park news: [news sources](../../../.oadb-agent/research/news-sources.md).
+- Checking earlier audits, manufacturer catalogs, excluded venues, or research handoffs: [shared research and reports](../../../.oadb-agent/README.md).
 - Selecting or importing images: [Commons images](references/commons-images.md).
 - Coordinating authorized parallel workers: [delegation](references/delegation.md).
 - Facts the live model cannot represent: [schema proposals](references/schema-proposals.md).
@@ -32,7 +34,7 @@ Prefer official park, operator, manufacturer, government, and other primary page
 
 For every changed fact retain the exact HTTP(S) URL and what it supports. Distinguish publication date, event date, and date checked. Current status or ownership needs current evidence; an announcement does not establish an opening or completed acquisition. Pages repeating the same press release are one evidential origin.
 
-For park rosters, country inventories, and individual ride matches, check the relevant country in the [shared unmatched-ride backlog](../../../reports/unmatched-rides/README.md). Look under current, former and local names. When any research task uncovers a sourced installation, including a predecessor or successor, check OADB for an existing record. Apply supported changes within scope. Put unmatched ride leads in this same backlog so the next park researcher can find them.
+For park rosters, country inventories, and individual ride matches, check the relevant country in the [shared unmatched-ride backlog](../../../.oadb-agent/reports/unmatched-rides/README.md). Look under current, former and local names. When any research task uncovers a sourced installation, including a predecessor or successor, check OADB for an existing record. Apply supported changes within scope. Put unmatched ride leads in this same backlog so the next park researcher can find them.
 
 Wikidata (CC0) and OpenStreetMap (ODbL with attribution) are approved sources. Before systematically extracting another database, inspect reuse terms and `robots.txt` and record the access/reuse decision separately from factual sources. Restricted databases, Google Maps, and business listings may guide discovery; corroborate values with eligible sources. Access permission and data-reuse permission are separate questions.
 
