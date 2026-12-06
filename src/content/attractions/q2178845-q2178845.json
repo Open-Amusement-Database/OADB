@@ -6,8 +6,22 @@
   "name": "Jungle River",
   "status": "operating",
   "draft": false,
+  "manufacturerIds": ["reverchon-industries"],
+  "rideModel": {
+    "rideModelId": "reverchon-log-flume"
+  },
   "enclosingParkRegionId": "drievliet-papegaai-baai",
+  "primaryImageId": "bc63e93b-1c04-4d7c-86b6-1a9520b1614c",
+  "imageIds": [
+    "bc63e93b-1c04-4d7c-86b6-1a9520b1614c",
+    "fff54683-adcc-4816-a06d-d5221f95a9ce"
+  ],
   "sources": [
+    {
+      "name": "LetsGoDigital — Dutch water rides, Jungle River at Drievliet",
+      "url": "https://nl.letsgodigital.org/pretparken-attractieparken/grootste-waterattracties-nederland/",
+      "description": "Identifies the Drievliet log flume as a Reverchon ride built in 1997."
+    },
     {
       "name": "Drievliet — Papegaai Baai",
       "url": "https://www.drievliet.nl/fileadmin/user_upload/drievliet/Plattegrond/drievliet_parkmap_v04-06-2025_A3_HR_digitaal.pdf",
@@ -41,6 +55,25 @@
   "description": "A log flume with a jungle theme.",
   "environment": "outdoor",
   "history": [
+    {
+      "date": "1997",
+      "title": "Opened to the public",
+      "changes": [
+        { "path": "status", "newValue": "operating" }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Jungle River at Drievliet, 29 May 2015",
+          "url": "https://www.looopings.nl/weblog/3848/Bootjes-waterbaan-Drievliet-zinken--directie-ontkent-probleem.html",
+          "description": "Reports that Jungle River opened eighteen years earlier and identifies Reverchon as its builder."
+        },
+        {
+          "name": "Europarcs — Drievliet, Jungle River",
+          "url": "https://www.europarcs.net/parcs/pays_bas/drievliet/",
+          "description": "Lists 1997 as the opening year and Reverchon as the manufacturer."
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "title": "Refurbishment and new exit route reported",
