@@ -4,7 +4,9 @@
   "parkId": "q593464",
   "name": "Motorbike Derby",
   "status": "operating",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "sidecar-xl"
+  },
   "sources": [
     {
       "name": "Djurs Sommerland — Motorbike Derby",
@@ -14,6 +16,11 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1215988713",
       "description": "Center of the mapped way for MOTORBIKE DERBY. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "EuroAmusement Professional — New rides at Djurs Sommerland",
+      "url": "https://www.eap-magazin.de/Article/3-New-Dinosaur-Themed-Rides-Open-at-Djurs-Sommerland.html",
+      "description": "Identifies Motorbike Derby as a Technical Park Sidecar XL with twelve two-seat motorcycles."
     }
   ],
   "history": [
@@ -34,5 +41,8 @@
     "lng": 10.5491249
   },
   "enclosingParkRegionId": "djurs-sommerland-dinosaurland",
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "technical-park"
+  ]
 }
