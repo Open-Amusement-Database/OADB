@@ -2,9 +2,9 @@
 import type { CollectionEntry } from "astro:content";
 import { eventDateRange, eventEditionSummary, newestEventRuns } from "../lib/events";
 
-type Props = { events: CollectionEntry<"events">[] };
-const events = Astro.props.events.map(({ data: event }) => ({
-  event, editions: newestEventRuns(event.runs ?? []),
+type Props = { events: { event: CollectionEntry<"events">; href: string }[] };
+const events = Astro.props.events.map(({ event: { data: event }, href }) => ({
+  event, href, editions: newestEventRuns(event.runs ?? []),
 })).sort((a, b) => {
   const latestA = a.editions[0];
   const latestB = b.editions[0];
@@ -24,11 +24,11 @@ const events = Astro.props.events.map(({ data: event }) => ({
       </select>
     </label>
     <ul class="grid gap-4 sm:grid-cols-2">
-      {events.map(({ event, editions }) => {
+      {events.map(({ event, editions, href }) => {
         const latest = editions[0];
         return (
           <li class="rounded-xl border border-slate-700 bg-slate-900/50 p-5">
-            <h3 class="text-lg font-semibold"><a href={`/events/${event.slug}`}>{event.name}</a></h3>
+            <h3 class="text-lg font-semibold"><a href={href}>{event.name}</a></h3>
             <p class="meta-text mt-1">{eventEditionSummary(event)}</p>
             {latest ? <>
               <p class="meta-text mt-2">Latest recorded edition · {latest.label}</p>

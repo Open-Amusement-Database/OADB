@@ -1,0 +1,99 @@
+{
+  "id": "beech-bend-dragon-coaster",
+  "slug": "beech-bend-dragon-coaster",
+  "draft": false,
+  "parkId": "q2893617",
+  "name": "Dragon Coaster",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Wisdom Rides Orient Express steel kiddie roller coaster (14-passenger 7-car train) operated at Beech Bend until an August 15, 2015 derailment, after which it was removed, replaced by Spinning Out in 2016, and relocated to In The Game Funtrackers in Corpus Christi, Texas (operated August 26, 2016 to 2020).",
+  "manufacturerIds": [
+    "wisdom-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "wisdom-orient-express"
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "wisdom-rides"
+    ],
+    "count": 1,
+    "carsPerTrain": 7,
+    "seatsPerVehicle": 14
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "NewsChannel 5 Nashville: Beech Bend Park Has 2nd Ride Malfunction As Coaster Derails (2015-08-16)",
+      "url": "https://www.newschannel5.com/news/beech-bend-park-has-2nd-ride-malfunction-as-coaster-derails",
+      "description": "Confirms August 15, 2015 derailment of Dragon Coaster with no injuries. Checked 2026-12-05."
+    },
+    {
+      "name": "Coasterpedia: Dragon Coaster (In The Game Funtrackers)",
+      "url": "https://coasterpedia.net/wiki/Dragon_Coaster_(In_The_Game_Funtrackers)",
+      "description": "CC BY-SA ride documentation and specifications. Checked 2026-12-05."
+    },
+    {
+      "name": "Wikipedia: Beech Bend",
+      "url": "https://en.wikipedia.org/wiki/Beech_Bend",
+      "description": "Secondary park history and attraction roster reference. Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "2005",
+      "title": "Documented operating at Beech Bend Park",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Dragon Coaster (In The Game Funtrackers)",
+          "url": "https://coasterpedia.net/wiki/Dragon_Coaster_(In_The_Game_Funtrackers)",
+          "description": "CC BY-SA ride documentation and specifications. Checked 2026-12-05."
+        }
+      ],
+      "description": "Operated at Beech Bend by 2005 (secondary sources report 1999)."
+    },
+    {
+      "date": "2015-08-15",
+      "title": "Closes after derailment and removed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "NewsChannel 5 Nashville (2015-08-16)",
+          "url": "https://www.newschannel5.com/news/beech-bend-park-has-2nd-ride-malfunction-as-coaster-derails"
+        },
+        {
+          "name": "Coasterpedia: Dragon Coaster (In The Game Funtrackers)",
+          "url": "https://coasterpedia.net/wiki/Dragon_Coaster_(In_The_Game_Funtrackers)",
+          "description": "CC BY-SA ride documentation and specifications. Checked 2026-12-05."
+        }
+      ],
+      "description": "Removed after August 15, 2015 derailment; later relocated to In The Game Funtrackers in Corpus Christi, Texas (opened August 26, 2016, closed 2020)."
+    }
+  ]
+}

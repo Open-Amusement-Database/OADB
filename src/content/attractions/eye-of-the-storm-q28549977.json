@@ -1,10 +1,70 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q28549977",
   "slug": "eye-of-the-storm",
   "wikidataId": "Q28549977",
   "parkId": "q369789",
   "name": "Eye of the Storm",
-  "status": "operating",
-  "description": "amusement ride"
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A 72-foot Larson International 22m Giant Loop inverting thrill ride that operated at Kentucky Kingdom from April 29, 2017 through the 2024 season before being dismantled and placed into storage.",
+  "manufacturerIds": [
+    "larson-international"
+  ],
+  "rideModel": {
+    "rideModelId": "larson-super-loop-22m"
+  },
+  "imageIds": [
+    "43e3d22c-3463-4c1e-8556-9db17a5ad5cf"
+  ],
+  "primaryImageId": "43e3d22c-3463-4c1e-8556-9db17a5ad5cf",
+  "sources": [
+    {
+      "name": "Coasterpedia: Eye of the Storm",
+      "url": "https://coasterpedia.net/wiki/Eye_of_the_Storm",
+      "description": "Documents April 29, 2017 opening, Larson International Super Loop 22M Giant Loop model (72 ft tall), and 2024 closure/removal into storage. Checked 2026-12-05."
+    },
+    {
+      "name": "Wikipedia: List of former Kentucky Kingdom attractions",
+      "url": "https://en.wikipedia.org/wiki/List_of_former_Kentucky_Kingdom_attractions",
+      "description": "Confirms 2017-2024 operating run at Kentucky Kingdom. Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "2017-04-29",
+      "title": "Opened at Kentucky Kingdom",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Eye of the Storm",
+          "url": "https://coasterpedia.net/wiki/Eye_of_the_Storm"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Closed and removed from service",
+      "description": "Closed permanently after the 2024 season and removed into storage ahead of park redevelopment.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Eye of the Storm",
+          "url": "https://coasterpedia.net/wiki/Eye_of_the_Storm"
+        }
+      ]
+    }
+  ]
 }

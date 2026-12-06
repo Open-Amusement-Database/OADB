@@ -9,12 +9,87 @@
       "name": "Geauga Lake 2007 operator guide",
       "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Brochures/2007_Park_Guide.html",
       "description": "Final amusement season map, concessions, listed rides and dated show schedule."
+    },
+    {
+      "name": "Coasterpedia: Starcastle Voyage",
+      "url": "https://coasterpedia.net/wiki/Starcastle_Voyage",
+      "description": "Documents Vekoma Swing Around model and prior 1997-2001 installation at Kentucky Kingdom before relocating to Geauga Lake. Checked 2026-12-05."
     }
   ],
   "attractionType": "ride",
   "status": "defunct",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "vekoma-swing-around"
+  },
   "history": [
+    {
+      "date": "1997",
+      "title": "Opened at Kentucky Kingdom as Starcastle Voyage",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q369789"
+        },
+        {
+          "path": "name",
+          "newValue": "Starcastle Voyage"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Starcastle Voyage",
+          "url": "https://coasterpedia.net/wiki/Starcastle_Voyage"
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Closed at Kentucky Kingdom",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Starcastle Voyage",
+          "url": "https://coasterpedia.net/wiki/Starcastle_Voyage"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Relocated to Geauga Lake as Starcastle Voyager",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q369789",
+          "newValue": "q3100026"
+        },
+        {
+          "path": "name",
+          "oldValue": "Starcastle Voyage",
+          "newValue": "Starcastle Voyager"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Starcastle Voyage",
+          "url": "https://coasterpedia.net/wiki/Starcastle_Voyage"
+        }
+      ]
+    },
     {
       "date": "2007",
       "title": "Documented at the park",
@@ -26,5 +101,9 @@
         }
       ]
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "description": "Vekoma Swing Around family ride that operated at Kentucky Kingdom as Starcastle Voyage (1997-2001) before relocating to Six Flags Worlds of Adventure / Geauga Lake (2002-2007)."
 }

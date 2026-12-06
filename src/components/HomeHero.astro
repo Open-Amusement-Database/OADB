@@ -32,10 +32,10 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
 <section
   data-home-hero
   data-images={JSON.stringify(candidates)}
-  class="relative isolate -mx-4 px-4 pb-5 pt-16 text-center sm:mx-0 sm:rounded-2xl sm:px-8 sm:pt-24"
+  class="relative isolate pb-5 pt-16 sm:pt-24"
   aria-labelledby="hero-heading"
 >
-  <div class="hero-background pointer-events-none absolute inset-0 -z-10 overflow-hidden sm:rounded-2xl" aria-hidden="true">
+  <div class="hero-background pointer-events-none absolute inset-y-0 -inset-x-4 -z-10 overflow-hidden sm:-inset-x-6" aria-hidden="true">
     <div data-hero-slides class="absolute inset-0"></div>
     <div class="hero-shade absolute inset-0"></div>
   </div>
@@ -44,10 +44,10 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
     alt="OADB"
     width="379"
     height="106"
-    class="mx-auto h-auto w-full max-w-72 drop-shadow-lg sm:max-w-md"
+    class="h-auto w-full max-w-72 drop-shadow-lg sm:max-w-md"
   />
   <h1 id="hero-heading" class="mt-6 text-xl font-semibold drop-shadow-lg sm:text-3xl">Open Amusement Database</h1>
-  <div class="relative z-20 mx-auto mt-8 max-w-2xl"><EntitySearch large /></div>
+  <div class="relative z-20 mt-8 max-w-2xl"><EntitySearch large /></div>
   <p class="mt-4 text-sm text-slate-200">Looking for inspiration? <a href="/parks">Browse parks by country</a></p>
 
   <div class="mt-12 flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2 text-left text-xs text-slate-300 sm:mt-16">
@@ -128,7 +128,7 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
         if (import.meta.env.PROD) {
           // Netlify resizes the existing local uploads; only the daily set is requested.
           const imageUrl = (width: number) => `/.netlify/images?url=${encodeURIComponent(photo.src)}&w=${width}&q=75`;
-          incoming.sizes = "(min-width: 1152px) 1104px, 100vw";
+          incoming.sizes = "(min-width: 73rem) 72rem, calc(100vw - 1rem)";
           incoming.srcset = [640, 1280, 1920].map((width) => `${imageUrl(width)} ${width}w`).join(", ");
           incoming.src = imageUrl(1920);
         } else {

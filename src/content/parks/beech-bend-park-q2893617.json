@@ -1,25 +1,411 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q2893617",
   "slug": "beech-bend-park",
   "wikidataId": "Q2893617",
   "name": "Beech Bend Park",
+  "destinationId": "beech-bend",
   "status": "operating",
   "address": {
-    "locality": "Kentucky",
+    "streetAddress": "798 Beech Bend Park Road",
+    "locality": "Bowling Green",
+    "region": "Kentucky",
+    "postalCode": "42101",
     "countryCode": "US"
   },
+  "geo": {
+    "lat": 37.0222033,
+    "lng": -86.4001416
+  },
+  "timezone": "America/Chicago",
+  "website": "https://beechbend.com/amusement-park/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Beech_Bend",
   "socials": {
     "x": "https://x.com/beechbendpark",
     "facebook": "https://www.facebook.com/beechbend",
     "instagram": "https://www.instagram.com/beechbendpark",
     "youtube": "https://www.youtube.com/@BeechBendSplashLagoon"
   },
+  "ownership": [
+    {
+      "organizationId": "beech-bend-park-inc",
+      "effectiveFrom": "1987-12-29",
+      "notes": "Owned by the Jones family through Beech Bend Park, Inc. (Kentucky Corp. No. 0238038). Dallas and Alfreda Jones purchased the adjacent raceway in 1984 and acquired the dormant amusement park property in 1987; following Dallas Jones's death on February 25, 2023, the Jones family and General Manager Charlotte Gonzalez continue ownership and operations.",
+      "sources": [
+        {
+          "name": "Kentucky Secretary of State: BEECH BEND PARK, INC. (Org. No. 0238038)",
+          "url": "https://sosbes.sos.ky.gov/BusSearchNProfile/Profile.aspx/?ctr=223607",
+          "description": "Confirms active Kentucky corporation formed December 29, 1987 with latest annual report filed February 19, 2026. Checked 2026-12-05."
+        },
+        {
+          "name": "DAFE: Beech Bend Park history by Rick Davis",
+          "url": "https://www.dafe.org/articles/parks/beechBendPark.html",
+          "description": "Documents Dallas Jones acquiring the amusement park property from David Garvin in 1987. Checked 2026-12-05."
+        },
+        {
+          "name": "Drag Illustrated: DI Tribute: Dallas Jones (2023-02-27)",
+          "url": "https://dragillustrated.com/di-tribute-dallas-jones/",
+          "description": "Confirms Dallas Jones passed away February 25, 2023. Checked 2026-12-05."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "beech-bend-park-inc",
+      "effectiveFrom": "1989",
+      "notes": "Operated by Beech Bend Park, Inc. doing business as Beech Bend Park and Splash Lagoon; live visitor terms confirm ongoing operation.",
+      "sources": [
+        {
+          "name": "Beech Bend Park: Rules, Policies & Services",
+          "url": "https://beechbend.com/amusement-park/policies-services/",
+          "description": "Live visitor terms identify Beech Bend Park, Inc. (doing business as Beech Bend Park and Splash Lagoon) as park operator. Checked 2026-12-05."
+        },
+        {
+          "name": "Beech Bend Park: Park News",
+          "url": "https://beechbend.com/amusement-park/park-news/",
+          "description": "2026 season operational update signed by The Dallas Jones Family confirming active operations and 2027 events. Checked 2026-12-05."
+        }
+      ]
+    }
+  ],
+  "waterparks": [
+    {
+      "id": "splash-lagoon",
+      "name": "Splash Lagoon Water Park",
+      "status": "operating",
+      "website": "https://beechbend.com/amusement-park/rides-attractions/splash-lagoon-water-park/",
+      "description": "Seasonal water park included with Beech Bend Park admission, featuring Giant Leisure Pool, Lily Pad Challenge, Ragin' Rapids Water Slides, Lotta Wotta Island, Surf's Up Wave Pool, Lazy River, Tiki Island, and the 2016 ProSlide four-slide complex (Cyclone Saucers, Tidal Wave, Riptide, Polynesian Plunge).",
+      "sources": [
+        {
+          "name": "Beech Bend Park: Splash Lagoon Water Park",
+          "url": "https://beechbend.com/amusement-park/rides-attractions/splash-lagoon-water-park/",
+          "description": "Official Splash Lagoon overview and attraction listing. Checked 2026-12-05."
+        },
+        {
+          "name": "Bowling Green Daily News: Beech Bend plans major addition (2009-11-13)",
+          "url": "https://bgdailynews.com/2009/11/13/beech-bend-plans-major-addition/",
+          "description": "Details the 2010 wave pool, lazy river, and play-structure expansion. Checked 2026-12-05."
+        },
+        {
+          "name": "Leisure Opportunities: ProSlide's towering four-slide complex unveiled (2016-07-28)",
+          "url": "https://www.leisureopportunities.co.uk/news/In-a-spin-ProSlides-towering-four-slide-complex-unveiled/325854",
+          "description": "Confirms July 2016 debut of Cyclone Saucers, Tidal Wave, Riptide, and Polynesian Plunge. Checked 2026-12-05."
+        }
+      ],
+      "history": [
+        {
+          "date": "2004-05-22",
+          "title": "Splash Lagoon Water Park opens",
+          "description": "Opened around the renovated swimming pool with Ragin' Rapids Water Slides and Lotta Wotta Island.",
+          "changes": [
+            {
+              "path": "status",
+              "newValue": "operating"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Wikipedia: Beech Bend",
+              "url": "https://en.wikipedia.org/wiki/Beech_Bend"
+            }
+          ]
+        },
+        {
+          "date": "2010",
+          "title": "Surf's Up Wave Pool and Lazy River open",
+          "description": "Major expansion adding a 275,000-gallon wave pool and 1,100-foot lazy river; Tiki Island followed in 2011 after May 2010 regional flood delays.",
+          "sources": [
+            {
+              "name": "Bowling Green Daily News: Beech Bend plans major addition (2009-11-13)",
+              "url": "https://bgdailynews.com/2009/11/13/beech-bend-plans-major-addition/"
+            }
+          ]
+        },
+        {
+          "date": "2016-07",
+          "title": "ProSlide four-slide complex opens",
+          "description": "Opened Cyclone Saucers (first North American ProSlide FlyingSAUCER), Tidal Wave, Riptide, and Polynesian Plunge in a $5 million expansion.",
+          "sources": [
+            {
+              "name": "WBKO: Beech Bend announces multi-million dollar expansion (2016-01-06)",
+              "url": "https://www.wbko.com/content/news/Beech-Bend-announces-multi-million-dollar-expansion--364445841.html"
+            },
+            {
+              "name": "Leisure Opportunities: ProSlide's towering four-slide complex unveiled (2016-07-28)",
+              "url": "https://www.leisureopportunities.co.uk/news/In-a-spin-ProSlides-towering-four-slide-complex-unveiled/325854"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Kentucky"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Warren County"
+    }
+  ],
+  "imageIds": [
+    "4edf5d05-1333-40d4-b75c-88432d4ccd14",
+    "72a5ec07-919e-4cbf-b11a-968878d8232e"
+  ],
+  "primaryImageId": "4edf5d05-1333-40d4-b75c-88432d4ccd14",
   "sources": [
     {
-      "name": "Beech Bend Park — official social accounts",
+      "name": "Beech Bend Park: Amusement Park homepage",
+      "url": "https://beechbend.com/amusement-park/",
+      "description": "Official amusement park page confirming operating status, Splash Lagoon inclusion, 2027 season passes on sale, and rides/shows overview. Checked 2026-12-05."
+    },
+    {
+      "name": "Beech Bend Park: official website and social accounts",
       "url": "https://beechbend.com/",
-      "description": "Official website links the x, facebook, instagram, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official homepage confirms street address 798 Beech Bend Park Road, Bowling Green, KY 42101 and links official X, Facebook, Instagram, and YouTube accounts. Checked 2026-12-05."
+    },
+    {
+      "name": "Beech Bend Park: About Us",
+      "url": "https://beechbend.com/about-us/",
+      "description": "Confirms 1898 origin and states the whole Beech Bend property occupies 379 acres along the Barren River; areaHectares is omitted on the park record because 379 acres covers the combined amusement park, campground, and raceway estate while secondary sources cite 215 acres without a park-only survey. Checked 2026-12-05."
+    },
+    {
+      "name": "Beech Bend Park: 2026 Operating Calendar and Park Hours",
+      "url": "https://beechbend.com/amusement-park/park-hours/",
+      "description": "Official operating schedule confirming regular seasonal operation from May through October 2026 (including 2026 Printable Hours PDF) and May-October 2027 calendar. Checked 2026-12-05."
+    },
+    {
+      "name": "Beech Bend Park: Rules, Policies & Services",
+      "url": "https://beechbend.com/amusement-park/policies-services/",
+      "description": "Live visitor contract naming Beech Bend Park, Inc. d/b/a Beech Bend Park and Splash Lagoon as operator. Checked 2026-12-05."
+    },
+    {
+      "name": "OpenStreetMap contributors: Beech Bend (way/590033993)",
+      "url": "https://www.openstreetmap.org/way/590033993",
+      "description": "Canonical OSM tourism=theme_park polygon centroid (37.0222033, -86.4001416) and English administrative hierarchy: United States (level 2), Kentucky (level 4, relation/161655), Warren County (level 6, relation/1846589; unincorporated outside Bowling Green city limits). ODbL data queried via Nominatim details API, checked 2026-12-05."
+    },
+    {
+      "name": "DAFE: Beech Bend Park history by Rick Davis",
+      "url": "https://www.dafe.org/articles/parks/beechBendPark.html",
+      "description": "Documents 1898 Beech Woods picnic park founding by William Helm Brashear, 1942 sale to Charles Garvin, 1948-1970s mechanical ride expansion, Ronnie Milsap era, August 27-28, 1984 Norton Auctioneers sale, and 1987 purchase by Dallas Jones. Checked 2026-12-05."
+    },
+    {
+      "name": "Bowling Green Daily News: Beech Bend plans major addition (2009-11-13)",
+      "url": "https://bgdailynews.com/2009/11/13/beech-bend-plans-major-addition/",
+      "description": "Documents regional tourism impact ($42M/year) and notes the raceway accounts for a majority of overall Beech Bend visitors; park-only annual attendance totals remain unpublished. Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "1898",
+      "title": "Opens as Beech Woods picnic park",
+      "description": "William Helm Brashear opened a picnic park called Beech Woods on family farmland along a bend in the Barren River, soon becoming known as Beech Bend.",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Beech Woods"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Beech Bend: About Us",
+          "url": "https://beechbend.com/about-us/"
+        },
+        {
+          "name": "DAFE: Beech Bend Park history by Rick Davis",
+          "url": "https://www.dafe.org/articles/parks/beechBendPark.html"
+        }
+      ]
+    },
+    {
+      "date": "1942",
+      "title": "Acquired by Charles Garvin and developed into an amusement park",
+      "description": "Following William Helm Brashear's death in 1942, Charles Garvin purchased Beech Bend and progressively added a roller rink, swimming pool, zoo, pony rides (1948), mechanical rides starting with a Ferris wheel from the Chicago World's Fair, and auto racing facilities.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Beech Woods",
+          "newValue": "Beech Bend Park"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DAFE: Beech Bend Park history by Rick Davis",
+          "url": "https://www.dafe.org/articles/parks/beechBendPark.html"
+        },
+        {
+          "name": "Drag Illustrated: DI Tribute: Dallas Jones (2023-02-27)",
+          "url": "https://dragillustrated.com/di-tribute-dallas-jones/"
+        }
+      ]
+    },
+    {
+      "date": "1979",
+      "title": "Closes following Charles Garvin's death",
+      "description": "After a decade of decline and Charles Garvin's death in 1979, the amusement park closed while the racing facilities continued under lease.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Beech Bend",
+          "url": "https://en.wikipedia.org/wiki/Beech_Bend"
+        }
+      ]
+    },
+    {
+      "date": "1981",
+      "title": "Brief reopening under Ronnie Milsap investment group",
+      "description": "An ownership group including country singer Ronnie Milsap acquired and operated the amusement park in the early 1980s before closing again; park assets were auctioned by Norton Auctioneers on August 27-28, 1984.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DAFE: Beech Bend Park history by Rick Davis",
+          "url": "https://www.dafe.org/articles/parks/beechBendPark.html"
+        },
+        {
+          "name": "Wikipedia: Beech Bend",
+          "url": "https://en.wikipedia.org/wiki/Beech_Bend"
+        }
+      ]
+    },
+    {
+      "date": "1984-08-27",
+      "title": "Park auctioned and amusement park dormant",
+      "description": "Norton Auctioneers auctioned Beech Bend's rides and park assets on August 27-28, 1984. Dallas and Alfreda Jones purchased the adjacent racetracks in 1984.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DAFE: Beech Bend Park history by Rick Davis",
+          "url": "https://www.dafe.org/articles/parks/beechBendPark.html"
+        }
+      ]
+    },
+    {
+      "date": "1987-12-29",
+      "title": "Jones family acquires amusement park property and forms Beech Bend Park, Inc.",
+      "description": "Dallas and Alfreda Jones purchased the dormant amusement park grounds from David Garvin in 1987 and organized Beech Bend Park, Inc. in Kentucky on December 29, 1987.",
+      "sources": [
+        {
+          "name": "Kentucky Secretary of State: BEECH BEND PARK, INC. (Org. No. 0238038)",
+          "url": "https://sosbes.sos.ky.gov/BusSearchNProfile/Profile.aspx/?ctr=223607"
+        },
+        {
+          "name": "DAFE: Beech Bend Park history by Rick Davis",
+          "url": "https://www.dafe.org/articles/parks/beechBendPark.html"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Revitalized amusement park and swimming pool reopen",
+      "description": "After renovating the campground and restoring rides (starting with a relocated Pretzel dark ride in 1989), the Jones family reopened the swimming pool and expanded the mechanical amusement ride lineup in 1998.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Beech Bend (citing 1998 archived official website)",
+          "url": "https://en.wikipedia.org/wiki/Beech_Bend"
+        },
+        {
+          "name": "DAFE: Beech Bend Park history by Rick Davis",
+          "url": "https://www.dafe.org/articles/parks/beechBendPark.html"
+        }
+      ]
+    },
+    {
+      "date": "2004-05-22",
+      "title": "Splash Lagoon Water Park debuts",
+      "description": "Opened Splash Lagoon Water Park with Ragin' Rapids Water Slides and Lotta Wotta Island alongside the existing pool.",
+      "sources": [
+        {
+          "name": "Wikipedia: Beech Bend",
+          "url": "https://en.wikipedia.org/wiki/Beech_Bend"
+        }
+      ]
+    },
+    {
+      "date": "2006-05-06",
+      "title": "The Kentucky Rumbler opens",
+      "description": "Debuted signature wooden roller coaster The Kentucky Rumbler, built by Great Coasters International.",
+      "sources": [
+        {
+          "name": "Bowling Green Daily News: Ready to rumble (2006-05-06)",
+          "url": "https://bgdailynews.com/2006/05/06/ready-to-rumble/"
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Five-ride midway expansion",
+      "description": "Added Air Race (Zamperla), Bluegrass Breeze Swing (Bertazzon 3B), Monster Trucks, and replacement Sizzler and Tornado rides.",
+      "sources": [
+        {
+          "name": "Amusement Today (January 2015, p. 27)",
+          "url": "https://amusementtoday.com/backissues/Jan-2015.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2016-07",
+      "title": "ProSlide Splash Lagoon expansion and Spinning Out debut",
+      "description": "Opened Spinning Out family coaster in May 2016 and a $5 million four-slide ProSlide water park expansion in July 2016 featuring Cyclone Saucers.",
+      "sources": [
+        {
+          "name": "WBKO: Beech Bend announces multi-million dollar expansion (2016-01-06)",
+          "url": "https://www.wbko.com/content/news/Beech-Bend-announces-multi-million-dollar-expansion--364445841.html"
+        },
+        {
+          "name": "Leisure Opportunities: ProSlide's towering four-slide complex unveiled (2016-07-28)",
+          "url": "https://www.leisureopportunities.co.uk/news/In-a-spin-ProSlides-towering-four-slide-complex-unveiled/325854"
+        }
+      ]
+    },
+    {
+      "date": "2023-02-25",
+      "title": "Park owner Dallas Jones passes away",
+      "description": "Longtime owner and president Dallas Jones died on February 25, 2023 at age 82; the Jones family and General Manager Charlotte Gonzalez continue operating Beech Bend Park, Inc.",
+      "sources": [
+        {
+          "name": "Drag Illustrated: DI Tribute: Dallas Jones (2023-02-27)",
+          "url": "https://dragillustrated.com/di-tribute-dallas-jones/"
+        },
+        {
+          "name": "Beech Bend Park: Park News",
+          "url": "https://beechbend.com/amusement-park/park-news/"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,27 @@
+---
+import ManufacturerRideGrid from "../../../components/ManufacturerRideGrid.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getPublishedCollection } from "../../../lib/data";
+import { getRidesByManufacturer, manufacturerRidePreviewLimit } from "../../../lib/manufacturer-rides";
+
+export async function getStaticPaths() {
+  const [organizations, ridesByManufacturer] = await Promise.all([
+    getPublishedCollection("organizations"),
+    getRidesByManufacturer(),
+  ]);
+  return organizations.flatMap(({ data: organization }) => {
+    const rides = ridesByManufacturer.get(organization.id);
+    if (!rides || rides.length <= manufacturerRidePreviewLimit) return [];
+    return [{ params: { slug: organization.slug }, props: { organization, rides } }];
+  });
+}
+
+const { organization, rides } = Astro.props;
+---
+
+<BaseLayout title={`Rides manufactured by ${organization.name}`}>
+  <p class="text-sm"><a href={`/organizations/${organization.slug}`}>{organization.name}</a></p>
+  <h1 class="mt-3 text-3xl font-bold sm:text-4xl">Rides manufactured by {organization.name}</h1>
+  <p class="meta-text mt-2">{rides.length} rides</p>
+  <ManufacturerRideGrid rides={rides} />
+</BaseLayout>

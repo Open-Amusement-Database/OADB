@@ -65,7 +65,7 @@ describe("Wikimedia Commons imports", () => {
     );
   });
 
-  it("only accepts the supported Creative Commons license families", () => {
+  it("recognizes the supported Creative Commons license URLs", () => {
     expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by/4.0/")).toBe(true);
     expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by-sa/3.0")).toBe(true);
     expect(isSupportedCommonsLicense("https://creativecommons.org/publicdomain/zero/1.0/")).toBe(
@@ -170,6 +170,25 @@ describe("Wikimedia Commons imports", () => {
     expect(imported.metadata.licenseId).toBe("cc-by-2-0");
     expect(imported.metadata.attribution).toBe("Example photographer");
     expect(imported.file.size).toBe(imageBytes.byteLength);
+  });
+
+  it("imports an explicit PD-self release and rejects an unspecified public domain claim", async () => {
+    const extmetadata = {
+      Artist: { value: "Example photographer" },
+      LicenseShortName: { value: "Public domain" },
+      Copyrighted: { value: "False" },
+    };
+    const url = "https://commons.wikimedia.org/wiki/File:Example.jpg";
+    const imported = await importCommonsImage(
+      url,
+      mockFetch({ extmetadata: { ...extmetadata, Permission: { value: "PD-self" } } }),
+      fastOptions,
+    );
+    expect(imported.metadata.licenseId).toBe("commons-pd-self");
+    expect(imported.licenseUrl).toBe("https://commons.wikimedia.org/wiki/Template:PD-self");
+    await expect(importCommonsImage(url, mockFetch({ extmetadata }), fastOptions)).rejects.toThrow(
+      "complete license metadata",
+    );
   });
 
   it("blocks unsupported licenses and mismatched downloads", async () => {

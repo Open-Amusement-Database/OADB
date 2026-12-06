@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import RideCard from "./RideCard.astro";
+
+interface Props {
+  rides: ComponentProps<typeof RideCard>[];
+}
+const { rides } = Astro.props;
+---
+
+<div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
+  {rides.map((ride) => <RideCard {...ride} />)}
+</div>

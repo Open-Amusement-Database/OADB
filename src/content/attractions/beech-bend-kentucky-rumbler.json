@@ -1,0 +1,166 @@
+{
+  "id": "beech-bend-kentucky-rumbler",
+  "slug": "beech-bend-kentucky-rumbler",
+  "draft": false,
+  "parkId": "q2893617",
+  "name": "The Kentucky Rumbler",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Signature wooden twister roller coaster built by Great Coasters International (designed by Jeff Pike), featuring three station fly-bys, 30 track crossovers, a single 24-passenger Millennium Flyer train, and approximately 230 feet (70 m) of Skyline Attractions Titan Track installed on a major turn for the 2023 season.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Kentucky_Rumbler",
+  "manufacturerIds": [
+    "great-coasters-international"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "skyline-attractions",
+      "role": "designer",
+      "notes": "Designed and engineered the 230 feet (70 m) of weld-free Titan Track added for the 2023 season with GCI leading fabrication and installation."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "great-coasters-international-wooden-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 24,
+    "ridersPerCycle": 24,
+    "ridersPerHour": 480,
+    "ridersPerHourMethod": "claimed"
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "great-coasters-international"
+    ],
+    "model": "Millennium Flyer",
+    "count": 1,
+    "carsPerTrain": 12,
+    "seatsPerVehicle": 24,
+    "restraintType": "lapBar",
+    "notes": "Single 12-car Millennium Flyer train seating 2 riders per car (24 total)."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 861.7,
+    "trackMaterial": "mixed",
+    "supportMaterial": "wood",
+    "metrics": {
+      "heightM": 29.3,
+      "dropM": 24.4,
+      "maxSpeedKmh": 76.1,
+      "inversionsCount": 0
+    }
+  },
+  "imageIds": [
+    "392cd728-6d91-4998-9c45-7df3e8dd95b3",
+    "caadcb2f-232b-4308-98ea-9736dc40da9e"
+  ],
+  "primaryImageId": "392cd728-6d91-4998-9c45-7df3e8dd95b3",
+  "sources": [
+    {
+      "name": "Beech Bend Park: Thrill Rides",
+      "url": "https://beechbend.com/amusement-park/rides-attractions/thrill-rides/",
+      "description": "Official thrill rides directory. Checked 2026-12-05."
+    },
+    {
+      "name": "Beech Bend Park: Height/Weight Requirements",
+      "url": "https://beechbend.com/amusement-park/rides-attractions/height-requirements/",
+      "description": "Official height and weight restrictions chart. Checked 2026-12-05."
+    },
+    {
+      "name": "Beech Bend Park: 2025 Official Park Map",
+      "url": "https://beechbend.com/amusement-park/park-map/",
+      "description": "Official 2025 park map (ParkMap2025OrigSizeLargePDF.pdf / SampleMapBeechBend_2000Web_Internet.jpg). Checked 2026-12-05."
+    },
+    {
+      "name": "Great Coasters International: Kentucky Rumbler",
+      "url": "https://greatcoasters.com/coasters/kentucky-rumbler/",
+      "description": "Manufacturer project page confirming 2006 opening, 2,827 ft (861.7 m) length, 96 ft (29.3 m) height, 47.3 mph (76.1 km/h) top speed, and Wooden / Titan Track status. Checked 2026-12-05."
+    },
+    {
+      "name": "Bowling Green Daily News: Ready to rumble (2006-05-06)",
+      "url": "https://bgdailynews.com/2006/05/06/ready-to-rumble/",
+      "description": "Opening-day report confirming May 6, 2006 public debut and 11-month construction timeline. Checked 2026-12-05."
+    },
+    {
+      "name": "Coaster101: A-Z Coaster of the Week: Kentucky Rumbler (2016-11-28)",
+      "url": "https://www.coaster101.com/2016/11/28/z-coaster-week-kentucky-rumbler/",
+      "description": "Documents 80-foot drop, 30 crossovers, 3 station fly-bys, 24-seat Millennium Flyer train, $4.6M cost, and 2006 Golden Ticket #5 Best New Ride award. Checked 2026-12-05."
+    },
+    {
+      "name": "Skyline Attractions: Titan Track installed on Beech Bend's Kentucky Rumbler for 2023 season (2023-06-07)",
+      "url": "https://skylineattractions.com/titan-track-installed-on-beech-bends-kentucky-rumbler-for-2023-season/",
+      "description": "Confirms installation of approximately 230 feet (70 m) of weld-free steel Titan Track on a major turn for Memorial Day weekend 2023. Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "2005-07-28",
+      "title": "Wooden roller coaster announced",
+      "description": "Beech Bend announced a custom Great Coasters International wooden coaster for 2006 alongside a public naming contest.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "planned"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Kentucky Rumbler",
+          "url": "https://coasterpedia.net/wiki/Kentucky_Rumbler",
+          "description": "CC BY-SA ride documentation and specifications. Checked 2026-12-05."
+        }
+      ]
+    },
+    {
+      "date": "2006-05-06",
+      "title": "Opens to the public",
+      "description": "The Kentucky Rumbler opened to the public on Beech Bend's 2006 season opening day following a May 5 preview.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "planned",
+          "newValue": "operating"
+        },
+        {
+          "path": "trajectory.trackMaterial",
+          "newValue": "wood"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Bowling Green Daily News: Ready to rumble (2006-05-06)",
+          "url": "https://bgdailynews.com/2006/05/06/ready-to-rumble/"
+        }
+      ]
+    },
+    {
+      "date": "2023-05",
+      "title": "Titan Track section installed",
+      "description": "Approximately 230 feet (70 m) of Skyline Attractions / GCI weld-free steel Titan Track was installed on one of the swooping turns ahead of Memorial Day weekend 2023.",
+      "changes": [
+        {
+          "path": "trajectory.trackMaterial",
+          "oldValue": "wood",
+          "newValue": "mixed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Skyline Attractions: Titan Track installed on Beech Bend's Kentucky Rumbler for 2023 season (2023-06-07)",
+          "url": "https://skylineattractions.com/titan-track-installed-on-beech-bends-kentucky-rumbler-for-2023-season/"
+        }
+      ]
+    }
+  ]
+}

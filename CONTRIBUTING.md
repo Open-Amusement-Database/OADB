@@ -121,7 +121,7 @@ Avoid bulk-publishing raw Wikidata imports, as Wikidata's classifications can in
 
 - `pnpm location:parks -- --help`: Run cached, sequential OpenStreetMap administrative hierarchy lookups for parks. Follow the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) and run only one process at a time.
 - `pnpm image:commons -- --help`: Inspect or import a Wikimedia Commons original using Studio's license eligibility and checksum checks.
-- `pnpm init:wikidata`: Bulk-import parks, destinations, and attractions from Wikidata SPARQL (see [`scripts/init-from-wikidata.ts`](scripts/init-from-wikidata.ts) for flags such as `--countries`, `--page-size`, `--skip-attractions`, `--nominatim-url`, and `--nominatim-delay-ms`). Writes failures to `reports/wikidata-ingest-report.json` and merges into matching records while preserving existing draft/published state.
+- `pnpm init:wikidata`: Bulk-import parks, destinations, and attractions from Wikidata SPARQL (see [`scripts/init-from-wikidata.ts`](scripts/init-from-wikidata.ts) for flags such as `--countries`, `--page-size`, `--skip-attractions`, `--nominatim-url`, and `--nominatim-delay-ms`). Writes failures to `.oadb-agent/reports/wikidata-ingest-report.json` and merges into matching records while preserving existing draft/published state.
 - `pnpm draft:wikidata`: Mark Wikidata-imported parks, destinations, and attractions as drafts.
 
 ### AI-assisted research

@@ -7,8 +7,10 @@
   "status": "operating",
   "attractionType": "ride",
   "enclosingParkRegionId": "idlewild-raccoon-lagoon-kiddieland",
-  "description": "Shown in the 2007 Happy Harbor map. Purchased for Raccoon Lagoon at Idlewild following the closure; some accounts give 2008 for acquisition.",
-  "rideModel": "unknown",
+  "description": "Zamperla Midi Tea Cup ride that operated as Mini Tea Cups at Kentucky Kingdom (1998-2001) and Tea Party at Geauga Lake (2002-2007) before opening in Raccoon Lagoon at Idlewild in 2009.",
+  "rideModel": {
+    "rideModelId": "zamperla-midi-tea-cup"
+  },
   "sources": [
     {
       "name": "Idlewild — Tea Party",
@@ -32,27 +34,79 @@
       "name": "Geauga Lake 2007 operator guide",
       "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Brochures/2007_Park_Guide.html",
       "description": "Final amusement season map, concessions, listed rides and dated show schedule."
+    },
+    {
+      "name": "Coasterpedia: Tea Party (Idlewild)",
+      "url": "https://coasterpedia.net/wiki/Tea_Party_(Idlewild)",
+      "description": "Documents Zamperla Midi Tea Cup model and 1998-2001 installation as Mini Tea Cups at Six Flags Kentucky Kingdom before Geauga Lake and Idlewild. Checked 2026-12-05."
     }
   ],
   "history": [
     {
-      "date": "2007",
-      "title": "Documented as Tea Party",
-      "sources": [
-        {
-          "name": "Geauga Lake auction witness and transfer tracking",
-          "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Relocations.html",
-          "description": "Identifies individual June 2008 lots and distinguishes verified installations from expected moves."
-        }
-      ],
+      "date": "1998",
+      "title": "Opened at Kentucky Kingdom as Mini Tea Cups",
       "changes": [
         {
           "path": "parkId",
+          "newValue": "q369789"
+        },
+        {
+          "path": "name",
+          "newValue": "Mini Tea Cups"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Tea Party (Idlewild)",
+          "url": "https://coasterpedia.net/wiki/Tea_Party_(Idlewild)"
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Closed at Kentucky Kingdom",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Tea Party (Idlewild)",
+          "url": "https://coasterpedia.net/wiki/Tea_Party_(Idlewild)"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Relocated to Geauga Lake as Tea Party",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q369789",
           "newValue": "q3100026"
         },
         {
           "path": "name",
+          "oldValue": "Mini Tea Cups",
           "newValue": "Tea Party"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Tea Party (Idlewild)",
+          "url": "https://coasterpedia.net/wiki/Tea_Party_(Idlewild)"
         }
       ]
     },

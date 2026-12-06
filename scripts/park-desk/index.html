@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Park Desk · OADB</title>
+    <link rel="stylesheet" href="/desk.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Park Desk home"
+        ><b>OA<span>DB</span></b
+        ><strong>Park Desk</strong></a
+      ><span class="local">Local workspace</span>
+    </header>
+    <main>
+      <aside>
+        <h2>Workspace</h2>
+        <label for="root">Checkout path</label>
+        <div class="fieldrow">
+          <input id="root" spellcheck="false" /><button id="switch">Open</button>
+        </div>
+        <div class="section-title">
+          <h2>Saved runs</h2>
+          <button id="new" class="link">New run</button>
+        </div>
+        <div id="saved"></div>
+      </aside>
+      <article>
+        <section id="setup">
+          <h1>Plan a research run</h1>
+          <label for="source">Queue source</label
+          ><select id="source">
+            <option value="prompt">Research instruction</option>
+            <option value="national">Historical US runs · November 2026</option>
+            <option value="tsv">Import TSV files</option>
+          </select>
+          <label for="prompt">Research instruction</label
+          ><textarea
+            id="prompt"
+            rows="3"
+            placeholder="Review every existing park in Georgia, then Tennessee."
+          ></textarea>
+          <div id="imports" hidden>
+            <label for="queuePath">Starting queue TSV</label
+            ><input id="queuePath" placeholder=".oadb-agent/research-runs/…/ordered.tsv" />
+            <label for="receiptPaths">Receipt or outcome TSVs · one path per line</label
+            ><textarea id="receiptPaths" rows="2"></textarea>
+            <label for="revision">Original starting revision</label
+            ><input id="revision" placeholder="Defaults to the current HEAD" />
+          </div>
+          <div class="actions">
+            <button id="preview" class="primary">Preview queue</button
+            ><button id="save" hidden>Save this run</button>
+          </div>
+        </section>
+        <section id="runHeader" hidden>
+          <span class="eyebrow">Research run</span>
+          <h1 id="scope"></h1>
+          <code id="revisionView"></code>
+          <div class="actions">
+            <button id="start" class="primary">Start research</button
+            ><button id="export">Export handoff</button
+            ><button id="pause" hidden>Pause after this park</button
+            ><button id="waive" hidden>Continue without cutoff</button>
+          </div>
+        </section>
+        <div id="message" role="status" hidden></div>
+        <section id="permission" hidden>
+          <h2>Provider permission</h2>
+          <p id="permissionTitle"></p>
+          <pre id="permissionDetail"></pre>
+          <div id="permissionChoices" class="actions"></div>
+        </section>
+        <section id="progressPanel" hidden>
+          <div class="section-title">
+            <h2>Queue progress</h2>
+            <span id="status" class="tag"></span>
+          </div>
+          <div class="counts"><strong id="count"></strong><span id="percent"></span></div>
+          <progress id="bar" max="100" value="0"></progress>
+          <div class="pair">
+            <div><label>Active park</label><b id="active"></b></div>
+            <div><label>Next park</label><b id="next"></b></div>
+          </div>
+          <div id="parkChecklist" hidden>
+            <div class="section-title">
+              <h3 id="checklistTitle">Park research checklist</h3>
+              <small id="checklistSync" title="Last successful check for ledger updates"></small>
+            </div>
+            <small id="checklistSummary" role="status"></small>
+            <progress id="checklistBar" aria-labelledby="checklistTitle" hidden></progress>
+            <div id="checklistItems"></div>
+          </div>
+          <div id="backlogs" hidden>
+            <h3>Research backlogs</h3>
+            <details>
+              <summary>Historical parks (<span id="historicalCount">0</span>)</summary>
+              <ol id="historical"></ol>
+            </details>
+            <details>
+              <summary>Primarily water parks (<span id="waterparksCount">0</span>)</summary>
+              <ol id="waterparks"></ol>
+            </details>
+          </div>
+          <div class="section-title">
+            <h3>Park order</h3>
+            <small id="remaining"></small>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Starting park</th>
+                  <th>Region</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+      <div class="right">
+        <section>
+          <h2>Research worker</h2>
+          <label for="provider">Provider</label
+          ><select id="provider">
+            <option>Codex</option>
+            <option>Antigravity</option>
+            <option>Grok Build</option>
+            <option>Cursor</option>
+          </select>
+          <button id="connect">Check connection</button>
+          <p id="connected"></p>
+          <label for="model">Model</label
+          ><select id="model">
+            <option value="">Provider default</option>
+          </select>
+          <label for="mode">Permission mode</label
+          ><select id="mode">
+            <option value="">Provider default</option>
+          </select>
+          <details>
+            <summary>Research tools &amp; capabilities</summary>
+            <pre id="caps"></pre>
+          </details>
+        </section>
+        <section>
+          <h2>Provider quota</h2>
+          <p id="window"></p>
+          <strong class="quota" id="reading"></strong><small id="times"></small>
+          <div id="antigravityWindows" hidden></div>
+          <div id="singleCutoff">
+            <label for="cutoff">Pause below % remaining</label
+            ><input id="cutoff" type="number" min="0" max="100" step="any" placeholder="Off" />
+          </div>
+          <small id="quotaHelp"></small>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

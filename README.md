@@ -56,6 +56,7 @@ Open [http://localhost:4321](http://localhost:4321) to browse the site locally, 
 | `pnpm validate:data` | Validate all JSON records and cross-record references |
 | `pnpm lint` | Run ESLint across the repository |
 | `pnpm format` | Format files with Prettier |
+| `pnpm research:desk` | Launch [Park Desk](scripts/park-desk/README.md) for local ACP park research and handoff |
 | `pnpm test:studio` | Run OADB Studio unit tests (Vitest) |
 | `pnpm test:studio:browser` | Run OADB Studio browser tests (Playwright) |
 

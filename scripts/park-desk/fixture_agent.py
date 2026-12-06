@@ -1,0 +1,169 @@
+"""Disposable acceptance-test ACP peer. Invoked only from test_desk.py's private PATH."""
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+cli = Path(sys.argv[0]).name
+control = Path(os.environ["OADB_DESK_TEST_CONTROL"])
+
+if cli == "agy" and sys.argv[1:] == ["-p", "/usage"]:
+    reports = control / "antigravity-usage"
+    if reports.exists():
+        values = json.loads(reports.read_text())
+        print(values[0])
+        reports.write_text(json.dumps(values[1:] or values))
+    else:
+        print("Gemini Models\tWeekly Limit Remaining\t100%\t1970-01-01T00:00:00Z")
+    sys.exit()
+
+
+def emit(data):
+    print(json.dumps({"jsonrpc": "2.0", **data}), flush=True)
+
+
+if cli == "grok" and sys.argv[1:] != ["agent", "stdio"]:
+    sys.exit("Expected grok agent stdio")
+if "--help" in sys.argv:
+    print("Commands:\n  acp    Agent Client Protocol")
+    sys.exit()
+for line in sys.stdin:
+    m = json.loads(line)
+    method = m.get("method")
+    if "id" not in m or not method:
+        continue
+    if method == "initialize":
+        result = {"protocolVersion": 1, "agentInfo": {"name": cli}, "agentCapabilities": {}}
+    elif method == "account/rateLimits/read":
+        file = control / "quota"
+        readings = json.loads(file.read_text())
+        reading = readings[0]
+        file.write_text(json.dumps(readings[1:] or readings))
+        if reading == "error":
+            emit({"id": m["id"], "error": {"code": -1, "message": "Quota temporarily unavailable"}})
+            continue
+        result = {
+            "rateLimitsByLimitId": {
+                "codex": {
+                    "secondary": {"windowDurationMins": 300, "usedPercent": 1},
+                    "primary": {
+                        "windowDurationMins": 10080,
+                        "usedPercent": 100 - reading,
+                        "resetsAt": 1800000000,
+                    },
+                }
+            }
+        }
+    elif method == "session/new":
+        root = Path(m["params"]["cwd"])
+        result = {
+            "sessionId": "fresh-fixture",
+            "configOptions": [
+                {
+                    "id": "engine",
+                    "category": "model",
+                    "name": "Model",
+                    "type": "select",
+                    "currentValue": "m1",
+                    "options": [
+                        {"value": "m1", "name": "First"},
+                        {"value": "m2", "name": "Second"},
+                    ],
+                }
+            ],
+        }
+    elif method == "session/set_config_option":
+        assert m["params"]["value"] == "m2"
+        result = {}
+    elif method == "session/prompt":
+        message = m["params"]["prompt"][0]["text"]
+        if (root / "parks.json").exists():
+            parks = json.loads((root / "parks.json").read_text())
+            ids = [
+                p["id"]
+                for region in ["Georgia", "Tennessee"]
+                for p in parks
+                if p["region"] == region
+            ]
+            emit(
+                {
+                    "method": "session/update",
+                    "params": {
+                        "update": {
+                            "sessionUpdate": "agent_message_chunk",
+                            "content": {"type": "text", "text": json.dumps(ids)},
+                        }
+                    },
+                }
+            )
+        else:
+            row = json.loads(re.search(r"Assigned starting row: (.*)", message)[1])
+            key = row["id"]
+            marker = root / re.search(r"write (\S+/results/\S+\.json) as JSON", message)[1]
+            ledger = root / re.search(r"Write (\S+/ledgers/\S+\.md) as a", message)[1]
+            result_doc = json.loads(re.search(r'^\{"parkId".*\}$', message, re.MULTILINE)[0])
+            disposition = control / (key + ".backlog")
+            if disposition.exists():
+                result_doc["backlog"] = disposition.read_text()
+                if not (control / "omit-draft").exists():
+                    park = root / f"src/content/parks/{key}.json"
+                    record = json.loads(park.read_text())
+                    record["draft"] = True
+                    park.write_text(json.dumps(record))
+                    subprocess.run(["git", "add", park], cwd=root, check=True)
+            with (control / "assignments").open("a") as log:
+                print(cli, key, file=log)
+            emit(
+                {
+                    "method": "session/update",
+                    "params": {
+                        "update": {
+                            "sessionUpdate": "tool_call",
+                            "title": "Read fixture evidence",
+                            "toolCallId": "fixture-1",
+                            "kind": "read",
+                        }
+                    },
+                }
+            )
+            if (control / "permission").exists():
+                emit(
+                    {
+                        "id": 998,
+                        "method": "session/request_permission",
+                        "params": {
+                            "toolCall": {"title": "Read fixture", "toolCallId": "fixture-1"},
+                            "options": [
+                                {"optionId": "once", "name": "Allow once", "kind": "allow_once"}
+                            ],
+                        },
+                    }
+                )
+                assert json.loads(sys.stdin.readline())["result"]["outcome"]["optionId"] == "once"
+            if (control / "merge").exists() and key == "alpha":
+                result_doc["merges"] = [{"retired": "parks/beta", "retained": "parks/alpha"}]
+                subprocess.run(
+                    ["git", "rm", "src/content/parks/beta.json"],
+                    cwd=root,
+                    stdout=subprocess.DEVNULL,
+                    check=True,
+                )
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            ledger.parent.mkdir(parents=True, exist_ok=True)
+            ledger.write_text(
+                f"# {key}\n\nFixture inventory and operating status reviewed; no content changes required.\n"
+            )
+            marker.write_text(json.dumps(result_doc))
+            subprocess.run(["git", "add", "-f", marker, ledger], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", f"Review {key}"], cwd=root, check=True)
+            if (control / "crash").exists():
+                (control / "committed").touch()
+                sys.stdin.read()  # Real coordinator death closes this pipe and releases the checkout lock.
+                sys.exit()
+        result = {"stopReason": "end_turn"}
+    else:
+        result = {}
+    emit({"id": m["id"], "result": result})

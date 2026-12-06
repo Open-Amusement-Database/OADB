@@ -9,13 +9,83 @@
       "name": "Geauga Lake 2007 operator guide",
       "url": "https://www.rollercoasterfreak.com/Geauga_Lake/Brochures/2007_Park_Guide.html",
       "description": "Final amusement season map, concessions, listed rides and dated show schedule."
+    },
+    {
+      "name": "Coasterpedia: Crazy Bees (Thriller Bees)",
+      "url": "https://coasterpedia.net/wiki/Crazy_Bees_(Antibes_Land)",
+      "description": "Documents HUSS Bee Bee model and 1998-2001 operation at Six Flags Kentucky Kingdom prior to Geauga Lake (2003-2007). Checked 2026-12-05."
     }
   ],
   "attractionType": "ride",
   "status": "defunct",
-  "rideModel": "unknown",
-  "description": "Reported purchased at auction by PARC Management. A further public installation needs confirmation.",
+  "rideModel": {
+    "rideModelId": "huss-bee-bee"
+  },
+  "description": "HUSS Bee Bee junior swingaround ride that operated at Kentucky Kingdom (1998-2001) before relocating to Six Flags Worlds of Adventure / Geauga Lake (2003-2007). Reported purchased at auction by PARC Management; later reports associate a HUSS Bee Bee at Antibes Land with this unit, pending independent primary confirmation.",
   "history": [
+    {
+      "date": "1998",
+      "title": "Opened at Kentucky Kingdom as Thriller Bees",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q369789"
+        },
+        {
+          "path": "name",
+          "newValue": "Thriller Bees"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Crazy Bees (Thriller Bees)",
+          "url": "https://coasterpedia.net/wiki/Crazy_Bees_(Antibes_Land)"
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Closed at Kentucky Kingdom",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Crazy Bees (Thriller Bees)",
+          "url": "https://coasterpedia.net/wiki/Crazy_Bees_(Antibes_Land)"
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "title": "Relocated to Geauga Lake as Thriller Bees",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q369789",
+          "newValue": "q3100026"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Crazy Bees (Thriller Bees)",
+          "url": "https://coasterpedia.net/wiki/Crazy_Bees_(Antibes_Land)"
+        }
+      ]
+    },
     {
       "date": "2007",
       "title": "Documented at the park",
@@ -27,5 +97,8 @@
         }
       ]
     }
+  ],
+  "manufacturerIds": [
+    "huss-park-attractions"
   ]
 }

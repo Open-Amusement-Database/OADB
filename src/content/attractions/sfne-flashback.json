@@ -1,0 +1,167 @@
+{
+  "id": "sfne-flashback",
+  "slug": "flashback",
+  "draft": false,
+  "parkId": "q846548",
+  "name": "Flashback",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Vekoma Boomerang shuttle coaster originally opened in 1985 as Boomerang at Star Lake Amusement Park in Zhaoqing, China, relocated to Kentucky Kingdom as Vampire (June 13, 1990 to 1999), and relocated to Six Flags New England as Flashback (opened May 5, 2000).",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "martin-vleminckx",
+      "role": "builder",
+      "notes": "Constructed the Kentucky Kingdom installation (Vampire) in 1990."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "boomerang-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "ridersPerCycle": 28,
+    "ridersPerHour": 760,
+    "cycleTimeSeconds": 108
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "vekoma"
+    ],
+    "restraintType": "overTheShoulder",
+    "notes": "Operated with an Arrow Dynamics train 1985-1999 before receiving a Vekoma train in 2000."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "cableLift",
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 285.0,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 35.5,
+      "maxSpeedKmh": 75.6,
+      "inversionsCount": 3,
+      "maxGForce": 5.2
+    }
+  },
+  "imageIds": [
+    "b103bbfc-94fd-4989-9dae-a35fbd520ce7"
+  ],
+  "primaryImageId": "b103bbfc-94fd-4989-9dae-a35fbd520ce7",
+  "sources": [
+    {
+      "name": "Coasterpedia: Flashback (Six Flags New England)",
+      "url": "https://coasterpedia.net/wiki/Flashback_(Six_Flags_New_England)",
+      "description": "Documents 1985 China origin (Star Lake Amusement Park), June 13, 1990 to 1999 Kentucky Kingdom operation as Vampire, and May 5, 2000 Six Flags New England opening as Flashback. Checked 2026-12-05."
+    },
+    {
+      "name": "CoasterGallery: Kentucky Kingdom (formerly Six Flags Kentucky Kingdom)",
+      "url": "https://www.coastergallery.com/SF/sfkk.html"
+    },
+    {
+      "name": "Wikipedia: List of former Kentucky Kingdom attractions",
+      "url": "https://en.wikipedia.org/wiki/List_of_former_Kentucky_Kingdom_attractions"
+    }
+  ],
+  "history": [
+    {
+      "date": "1985",
+      "title": "Opened at Star Lake Amusement Park in China as Boomerang",
+      "description": "Originally opened as Boomerang at Star Lake Amusement Park in Duanzhou, Zhaoqing, Guangdong, China (park not yet represented in OADB).",
+      "sources": [
+        {
+          "name": "Coasterpedia: Flashback (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Flashback_(Six_Flags_New_England)"
+        }
+      ]
+    },
+    {
+      "date": "1990-06-13",
+      "title": "Opened at Kentucky Kingdom as Vampire",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q369789"
+        },
+        {
+          "path": "name",
+          "newValue": "Vampire"
+        },
+        {
+          "path": "slug",
+          "newValue": "vampire"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Flashback (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Flashback_(Six_Flags_New_England)"
+        }
+      ]
+    },
+    {
+      "date": "1999",
+      "title": "Closed and dismantled at Kentucky Kingdom",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Flashback (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Flashback_(Six_Flags_New_England)"
+        }
+      ]
+    },
+    {
+      "date": "2000-05-05",
+      "title": "Relocated to Six Flags New England as Flashback",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q369789",
+          "newValue": "q846548"
+        },
+        {
+          "path": "name",
+          "oldValue": "Vampire",
+          "newValue": "Flashback"
+        },
+        {
+          "path": "slug",
+          "oldValue": "vampire",
+          "newValue": "flashback"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Flashback (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Flashback_(Six_Flags_New_England)"
+        }
+      ]
+    }
+  ]
+}

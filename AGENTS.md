@@ -1,5 +1,9 @@
 # Repository guidance
 
+## Research
+
+For park and ride research, use the [OADB research skill](.agents/skills/oadb-research/SKILL.md). Consult the [research workspace](.oadb-agent/README.md) to find prior evidence, open leads, or a run handoff.
+
 ## Content model changes
 
 When adding or changing content fields:

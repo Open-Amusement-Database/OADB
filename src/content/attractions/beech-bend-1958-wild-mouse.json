@@ -1,0 +1,93 @@
+{
+  "id": "beech-bend-1958-wild-mouse",
+  "slug": "beech-bend-1958-wild-mouse",
+  "draft": false,
+  "parkId": "q5048868",
+  "name": "Wild Mouse",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "B. A. Schiff & Associates Wild Mouse roller coaster opened at Beech Bend Park in 1958 (one of the earliest Wild Mouse coasters in the United States) and later relocated to Casino Pier in Seaside Heights, New Jersey in 1965 after Casino Pier's original Wild Mouse was destroyed by fire.",
+  "manufacturerIds": [
+    "ba-schiff-and-associates"
+  ],
+  "rideModel": {
+    "rideModelId": "schiff-wild-mouse"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "wood"
+  },
+  "sources": [
+    {
+      "name": "DAFE: Beech Bend Park history by Rick Davis",
+      "url": "https://www.dafe.org/articles/parks/beechBendPark.html",
+      "description": "Documents historic rides including the 1954 Pretzel dark ride, 1960s Voyage A' La Lune, 1970 Voodoo Trail, and 1989 Pretzel dark ride relocated from Noble Park Funland. Checked 2026-12-05."
+    },
+    {
+      "name": "Coasterpedia: Beech Bend",
+      "url": "https://coasterpedia.net/wiki/Beech_Bend",
+      "description": "CC BY-SA ride directory and historical dates for Beech Bend attractions. Checked 2026-12-05."
+    }
+  ],
+  "history": [
+    {
+      "date": "1958",
+      "title": "Opens at Beech Bend Park",
+      "description": "Installed by Charles Garvin at Beech Bend Park in 1958 as one of the park's signature mid-century rides.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2893617"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DAFE: Beech Bend Park history by Rick Davis",
+          "url": "https://www.dafe.org/articles/parks/beechBendPark.html",
+          "description": "Documents historic rides including the 1954 Pretzel dark ride, 1960s Voyage A' La Lune, 1970 Voodoo Trail, and 1989 Pretzel dark ride relocated from Noble Park Funland. Checked 2026-12-05."
+        },
+        {
+          "name": "Coasterpedia: Beech Bend",
+          "url": "https://coasterpedia.net/wiki/Beech_Bend",
+          "description": "CC BY-SA ride directory and historical dates for Beech Bend attractions. Checked 2026-12-05."
+        }
+      ]
+    },
+    {
+      "date": "1965",
+      "title": "Relocates to Casino Pier",
+      "description": "Relocated from Beech Bend Park to Casino Pier (Seaside Heights, New Jersey) in 1965 following the June 10, 1965 Casino Pier fire; subsequently closed and removed.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2893617",
+          "newValue": "q5048868"
+        },
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Beech Bend",
+          "url": "https://coasterpedia.net/wiki/Beech_Bend",
+          "description": "CC BY-SA ride directory and historical dates for Beech Bend attractions. Checked 2026-12-05."
+        }
+      ]
+    }
+  ]
+}

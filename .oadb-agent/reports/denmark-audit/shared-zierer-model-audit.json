@@ -1,0 +1,211 @@
+{
+  "scope": "Shared ZIERER organization and ride-model reconciliation across all Denmark audit fragments and the associated attraction records. No park, taxonomy, image, license, schema, or non-ZIERER record was changed.",
+  "auditDate": "2026-08-21",
+  "organization": {
+    "id": "zierer",
+    "file": "src/content/organizations/zierer.json",
+    "classification": "exact",
+    "result": "applied",
+    "changes": ["Changed draft to false."],
+    "evidence": "https://www.zierer.com/en/legal-notice"
+  },
+  "proposalReconciliation": [
+    {
+      "attractionId": "minifigure-speedway-legoland-billund",
+      "file": "src/content/attractions/minifigure-speedway-legoland-billund.json",
+      "parkFragment": ".oadb-agent/reports/denmark-audit/parks/q1063513.json",
+      "classification": "family",
+      "manufacturer": "ZIERER",
+      "model": "Dueling Reverse Coaster",
+      "modelId": "zierer-dueling-reverse-coaster",
+      "customConfiguration": false,
+      "evidence": "https://www.zierer.com/en/news-trade-shows/news-detail/dueling-reverse-coaster-opens-at-legoland-billund-resort-in-denmark",
+      "candidatesConsidered": [
+        "The manufacturer calls Billund the second Dueling Reverse Coaster, following LEGOLAND Windsor, and describes the product as a versatile and customizable concept. No named standardized sub-variant is published."
+      ],
+      "result": "applied"
+    },
+    {
+      "attractionId": "tivoli-kamelen",
+      "file": "src/content/attractions/tivoli-kamelen.json",
+      "parkFragment": ".oadb-agent/reports/denmark-audit/parks/q110289.json",
+      "classification": "unresolved",
+      "manufacturer": "ZIERER (already applied)",
+      "model": null,
+      "evidence": "https://www.tivoli.dk/en/rides/the-camel-trail",
+      "candidatesConsidered": [
+        "Tivoli credits Zierer but does not name an eligible product family or standardized configuration."
+      ],
+      "result": "manufacturerRetainedModelNotApplied"
+    },
+    {
+      "attractionId": "tivoli-astronomen",
+      "file": "src/content/attractions/tivoli-astronomen.json",
+      "parkFragment": ".oadb-agent/reports/denmark-audit/parks/q110289.json",
+      "classification": "unresolved",
+      "manufacturer": "ZIERER (already applied)",
+      "model": null,
+      "evidence": "https://www.tivoli.dk/en/rides/the-astronomer",
+      "candidatesConsidered": [
+        "Tivoli credits Zierer but does not name an eligible product family or standardized configuration."
+      ],
+      "result": "manufacturerRetainedModelNotApplied"
+    },
+    {
+      "attractionId": "flying-eagle-legoland-billund",
+      "file": "src/content/attractions/flying-eagle-legoland-billund.json",
+      "parkFragment": ".oadb-agent/reports/denmark-audit/parks/q1063513.json",
+      "classification": "unresolved",
+      "manufacturer": "ZIERER (candidate only)",
+      "model": "custom coaster (candidate only)",
+      "evidence": "https://www.legoland.dk/en/explore/the-park/attractions/",
+      "candidatesConsidered": [
+        "The fragment's candidate is ZIERER custom coaster; reviewed official LEGOLAND evidence establishes operation but not the manufacturer or model."
+      ],
+      "result": "notApplied"
+    },
+    {
+      "attractionId": "polar-x-plorer-legoland-billund",
+      "file": "src/content/attractions/polar-x-plorer-legoland-billund.json",
+      "parkFragment": ".oadb-agent/reports/denmark-audit/parks/q1063513.json",
+      "classification": "unresolved",
+      "manufacturer": "ZIERER (candidate only)",
+      "model": "Elevated Seating Coaster (candidate only)",
+      "evidence": "https://www.legoland.dk/en/explore/the-park/attractions/",
+      "candidatesConsidered": [
+        "The fragment identifies the ZIERER Elevated Seating Coaster claim as discovery-only; no eligible primary installation or product evidence was retained."
+      ],
+      "result": "notApplied"
+    },
+    {
+      "attractionId": "bonbon-land-viktor-vandorm",
+      "file": "src/content/attractions/bonbon-land-viktor-vandorm.json",
+      "parkFragment": ".oadb-agent/reports/denmark-audit/parks/q892017.json",
+      "classification": "unresolved",
+      "manufacturer": "ZIERER (candidate only)",
+      "model": "Force Coaster (candidate only)",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/viktor-vandorm",
+      "candidatesConsidered": [
+        "The Denmark fragment records specialist-only discovery, including possible relocation from Panorama-Park: https://de.wikipedia.org/wiki/BonBon-Land"
+      ],
+      "result": "notApplied"
+    },
+    {
+      "attractionId": "bonbon-land-hundeprut-rutsjebanen",
+      "file": "src/content/attractions/bonbon-land-hundeprut-rutsjebanen.json",
+      "parkFragment": ".oadb-agent/reports/denmark-audit/parks/q892017.json",
+      "classification": "unresolved",
+      "manufacturer": "ZIERER (candidate only)",
+      "model": "Tivoli Coaster (candidate only)",
+      "evidence": "https://www.bonbonland.dk/oplevelser/forlystelser/hundeprutten",
+      "candidatesConsidered": [
+        "The Denmark fragment records specialist-only discovery: https://de.wikipedia.org/wiki/Hundeprutterutschebanen"
+      ],
+      "result": "notApplied"
+    },
+    {
+      "attractionId": "varde-sommerland-colorado-express",
+      "file": "src/content/attractions/varde-sommerland-colorado-express.json",
+      "parkFragment": ".oadb-agent/reports/denmark-audit/parks/historical-varde-sommerland.json",
+      "classification": "unresolved",
+      "manufacturer": "ZIERER (candidate only)",
+      "model": "Tivoli Coaster (candidate only)",
+      "evidence": "https://captaincoaster.com/en/coasters/4285/colorado-express-varde-sommerland",
+      "candidatesConsidered": [
+        "Historical specialist source only; no primary or corroborating installation source was located."
+      ],
+      "result": "notApplied"
+    }
+  ],
+  "crossParkDuplicateAndAliasAudit": [
+    {
+      "subject": "Minifigure Speedway",
+      "classification": "unresolved",
+      "decision": "No merge or alias applied between minifigure-speedway-legoland-billund (park q1063513) and q130735411 (park q3047891). They are separate records in different parks with the same English display name; only the Billund record has reviewed ZIERER primary evidence."
+    },
+    {
+      "subject": "Dueling Reverse Coaster",
+      "classification": "family",
+      "decision": "Created one shared family record, not an installation-specific Billund model. ZIERER calls Billund the second unit after LEGOLAND Windsor."
+    },
+    {
+      "subject": "Tivoli Coaster / Large Tivoli Coaster",
+      "classification": "family",
+      "decision": "Retained zierer-tivoli-coaster as the broad family and zierer-tivoli-large as its standardized Large child; no duplicate model was created for reported Denmark installations."
+    },
+    {
+      "subject": "Force Coaster",
+      "classification": "family",
+      "decision": "Retained zierer-force-coaster as the family and zierer-force-190 as its standardized child; no new model was created for the unresolved Viktor Vandorm candidate."
+    },
+    {
+      "subject": "Wave Swinger / Wellenflieger",
+      "classification": "family",
+      "decision": "Retained existing zierer-wave-swinger and zierer-wave-swinger-48 records. The 48-seat exact-installation claims are not Denmark proposals and were not expanded or reassigned."
+    }
+  ],
+  "existingModelAudit": [
+    {
+      "id": "zierer-force-coaster",
+      "classification": "family",
+      "result": "applied",
+      "change": "Changed draft to false.",
+      "evidence": "https://www.zierer.com/en/products/coasters/force-coaster"
+    },
+    {
+      "id": "zierer-force-190",
+      "classification": "exact",
+      "result": "applied",
+      "change": "Changed draft to false.",
+      "evidence": "https://www.zierer.com/en/products/coasters/force-coaster/force-190"
+    },
+    {
+      "id": "zierer-tivoli-coaster",
+      "classification": "family",
+      "result": "applied",
+      "change": "Changed draft to false.",
+      "evidence": "https://www.zierer.com/en/news-trade-shows/news-detail/40-years-of-driving-pleasure-speaks-for-itself"
+    },
+    {
+      "id": "zierer-tivoli-large",
+      "classification": "exact",
+      "result": "applied",
+      "change": "Changed draft to false and added an official product-family source; its external-installation mapping remains outside this Denmark audit.",
+      "evidence": "https://www.zierer.com/en/news-trade-shows/news-detail/40-years-of-driving-pleasure-speaks-for-itself"
+    },
+    {
+      "id": "zierer-wave-swinger",
+      "classification": "family",
+      "result": "unchanged",
+      "evidence": "https://www.zierer.com/en/products/wave-swingers"
+    },
+    {
+      "id": "zierer-wave-swinger-48",
+      "classification": "exact",
+      "result": "unchanged",
+      "evidence": "Existing specialist installation records; no Denmark proposal requires a change."
+    },
+    {
+      "id": "zierer-dueling-reverse-coaster",
+      "classification": "family",
+      "result": "created",
+      "evidence": "https://www.zierer.com/en/news-trade-shows/news-detail/dueling-reverse-coaster-opens-at-legoland-billund-resort-in-denmark"
+    }
+  ],
+  "conflicts": [],
+  "appliedChanges": {
+    "organizationFiles": ["src/content/organizations/zierer.json"],
+    "rideModelFiles": [
+      "src/content/rideModels/zierer-force-coaster.json",
+      "src/content/rideModels/zierer-force-190.json",
+      "src/content/rideModels/zierer-tivoli-coaster.json",
+      "src/content/rideModels/zierer-tivoli-large.json",
+      "src/content/rideModels/zierer-dueling-reverse-coaster.json"
+    ],
+    "attractionFiles": ["src/content/attractions/minifigure-speedway-legoland-billund.json"]
+  },
+  "remainingReview": [
+    "Obtain primary or corroborating trade/manufacturer evidence before assigning ZIERER/model references to Flying Eagle, Polar X-plorer, Viktor Vandorm, Hundeprut Rutsjebanen, or the former Colorado Express.",
+    "Kamelen and Astronomen retain their first-party ZIERER manufacturer references, but their exact product families remain unclassified."
+  ]
+}

@@ -3,19 +3,28 @@
   "slug": "efteling-ravenring",
   "parkId": "q733234",
   "name": "Ravenring",
-  "status": "underConstruction",
-  "description": "Rotating family ride being built beside Raveleijn, with rider-controlled tilting gondolas. Public access is scheduled from 15:30 on 3 December 2026, following Premium passholder previews. Heads from Draconicon, the mechanical dragon in the former Raveleijn show, have been installed along the queue.",
+  "status": "operating",
+  "description": "Ravenring is the world’s first installation of Vekoma’s WaveCatcher. On this rotating family ride beside Raveleijn, riders use a lever to influence how far their gondola swings, up to 90 degrees. The ride lasts about 90 seconds. Dragon heads from the former show’s Draconicon figure line the queue.",
   "draft": false,
   "manufacturerIds": [
     "vekoma"
   ],
+  "rideModel": {
+    "rideModelId": "vekoma-wavecatcher"
+  },
   "heightRestrictionCm": {
     "min": 90,
     "minUnaccompanied": 120
   },
   "capacity": {
     "simultaneousRiders": 36,
-    "trainsOrVehicles": 18
+    "trainsOrVehicles": 18,
+    "seatsPerVehicle": 2
+  },
+  "trajectory": {
+    "metrics": {
+      "maxSpeedKmh": 30
+    }
   },
   "sources": [
     {
@@ -45,7 +54,17 @@
     {
       "name": "Efteling — Ravenring",
       "url": "https://www.efteling.com/nl/park/attracties/ravenring",
-      "description": "The park lists a 90 cm minimum and requires accompaniment below 120 cm."
+      "description": "Efteling labels Ravenring a WaveCatcher, lists a 90 cm minimum and requires accompaniment below 120 cm."
+    },
+    {
+      "name": "Vekoma Rides — WaveCatcher, blooloop Innovation Awards entry",
+      "url": "https://blooloop.com/news/wavecatcher-redefining-family-attractions-through-interactive-flight",
+      "description": "Vekoma identifies Ravenring at Efteling as the world’s first WaveCatcher installation."
+    },
+    {
+      "name": "InterPark — Efteling opens €20 million Raveleijn redevelopment",
+      "url": "https://interpark.co.uk/latest-news/efteling-opens-e20-million-raveleijn-redevelopment/",
+      "description": "The 4 December 2026 opening report identifies the first WaveCatcher installation and gives 18 two-seat gondolas, a top speed of 30 km/h, up to 90 degrees of swing and a ride of about 90 seconds."
     },
     {
       "name": "Looopings — opening-day access to Raveleijn",
@@ -56,6 +75,21 @@
       "name": "Looopings — Draconicon heads in the Ravenring queue",
       "url": "https://www.looopings.nl/weblog/35019/Efteling-brengt-Raveleijn-draak-Draconicon-terug-bij-nieuwe-attractie.html",
       "description": "Photographs published on 27 November show heads from the former five-headed show dragon reused as queue scenery."
+    },
+    {
+      "name": "Looopings — Ravenring passholder rides",
+      "url": "https://www.looopings.nl/weblog/35068/Nog-veel-kinderziektes-nieuwe-Efteling-attractie-staat-tijdens-previews-regelmatig-stil.html",
+      "description": "On-site reporting and images confirm passengers rode during the 1 December preview, with intermittent technical stoppages. Regular access was scheduled for 15:30 on 3 December."
+    },
+    {
+      "name": "Efteling — Raveleijn opening",
+      "url": "https://www.efteling.com/nl/pers/vernieuwd-themagebied-raveleijn-in-de-efteling-feestelijk-geopend/",
+      "description": "On 3 December the park opened the renewed area, Ravenring, show arena, inn and souvenir shop. It gives the investment breakdown for the redevelopment."
+    },
+    {
+      "name": "Efteling — opening-day report",
+      "url": "https://www.efteling.com/nl/blog/nieuws/de-magische-stad-raveleijn-is-weer-open",
+      "description": "The park documents the first ceremonial ride, visitors entering the area, the show and the two public-facing venues."
     }
   ],
   "history": [
@@ -90,6 +124,59 @@
           "name": "Looopings — revised Ravenring admission heights",
           "url": "https://www.looopings.nl/weblog/35007/Efteling-verlaagt-minimumlengte-van-nieuwe-attractie-al-voor-de-opening.html",
           "description": "On 26 November an Efteling spokesperson confirmed the revised minimum, down from the 100 cm originally announced."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Premium passholders rode during previews",
+      "description": "Ravenring carried passholders during the preview, with interruptions. Regular admission was scheduled for the afternoon of 3 December.",
+      "sources": [
+        {
+          "name": "Looopings — Ravenring passholder rides",
+          "url": "https://www.looopings.nl/weblog/35068/Nog-veel-kinderziektes-nieuwe-Efteling-attractie-staat-tijdens-previews-regelmatig-stil.html",
+          "description": "On-site reporting and images confirm passengers rode during the 1 December preview, with intermittent technical stoppages. Regular access was scheduled for 15:30 on 3 December."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Opened to the public",
+      "description": "Ravenring opened to regular park visitors after the passholder previews. Efteling attributed €5 million of the redevelopment cost to the ride.",
+      "sources": [
+        {
+          "name": "Efteling — Raveleijn opening",
+          "url": "https://www.efteling.com/nl/pers/vernieuwd-themagebied-raveleijn-in-de-efteling-feestelijk-geopend/",
+          "description": "On 3 December the park opened the renewed area, Ravenring, show arena, inn and souvenir shop. It gives the investment breakdown for the redevelopment."
+        },
+        {
+          "name": "Efteling — opening-day report",
+          "url": "https://www.efteling.com/nl/blog/nieuws/de-magische-stad-raveleijn-is-weer-open",
+          "description": "The park documents the first ceremonial ride, visitors entering the area, the show and the two public-facing venues."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Reopened after a precautionary inspection",
+      "description": "Staff stopped Ravenring around 11:45 after a piece of polyester came loose at one of the gondolas. Visitors could board again around 16:50 the same day.",
+      "sources": [
+        {
+          "name": "Looopings — Ravenring stopped for inspection",
+          "url": "https://www.looopings.nl/weblog/35110/Efteling-attractie-verliest-stukje-polyester-Ravenring-tijdelijk-dicht--dag-na-officiele-opening.html",
+          "description": "Efteling’s spokesperson confirmed the precautionary inspection after a small piece of polyester came loose. The report places the interruption around 11:45 on 4 December."
+        },
+        {
+          "name": "Looopings — Ravenring resumed passenger rides",
+          "url": "https://www.looopings.nl/weblog/35113/Nieuwe-Efteling-attractie-Ravenring-draait-weer-onderdelen-terug-op-hun-plek.html",
+          "description": "The 5 December follow-up reports that passengers could board again around 16:50 on Friday 4 December."
         }
       ]
     }

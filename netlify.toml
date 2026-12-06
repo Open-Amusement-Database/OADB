@@ -2,6 +2,11 @@
   command = "pnpm build"
   publish = "dist"
 
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+
 # Reserve the API namespace. Netlify serves the real endpoint and function first.
 [[redirects]]
   from = "/admin/api/*"

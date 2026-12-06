@@ -5,7 +5,9 @@
   "parkId": "q496893",
   "name": "Tornadoen",
   "status": "operating",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "intamin-spinning-coaster"
+  },
   "sources": [
     {
       "name": "Bakken — Guide til forlystelser 2026",
@@ -16,8 +18,16 @@
       "name": "Bakken — current attractions",
       "url": "https://www.bakken.dk/forlystelser/alle-forlystelser/",
       "description": "Current directory identifies the attraction and describes its operation."
+    },
+    {
+      "name": "Intamin — Tornado",
+      "url": "https://www.intamin.com/project/tornado-2/",
+      "description": "Intamin lists Tornado as a Spinning Coaster installation."
     }
   ],
   "history": [],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "intamin"
+  ]
 }

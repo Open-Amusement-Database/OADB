@@ -6,7 +6,7 @@
   "attractionType": "ride",
   "status": "operating",
   "draft": false,
-  "description": "A separately priced reverse-bungee ride.",
+  "description": "A separately priced Funtime SlingShot reverse-bungee ride that previously operated at Six Flags Kentucky Kingdom as Slingshot (2002-2004) before relocating to Elitch Gardens in 2006.",
   "sources": [
     {
       "name": "Elitch Gardens, 2026 visitor map",
@@ -32,19 +32,99 @@
       "name": "OpenStreetMap contributors, Sling Shot",
       "url": "https://www.openstreetmap.org/node/13022284284",
       "description": "Matched name and physical alignment against the 2026 visitor map. ODbL."
+    },
+    {
+      "name": "Coasterpedia: Sling Shot (Elitch Gardens)",
+      "url": "https://coasterpedia.net/wiki/Sling_Shot_(Elitch_Gardens)",
+      "description": "Documents Funtime SlingShot model, 2002-2004 operation at Six Flags Kentucky Kingdom as Slingshot, cancelled 2005 Six Flags New England move, and 2006 reopening at Elitch Gardens. Checked 2026-12-05."
+    },
+    {
+      "name": "Wikipedia: List of former Kentucky Kingdom attractions",
+      "url": "https://en.wikipedia.org/wiki/List_of_former_Kentucky_Kingdom_attractions"
     }
   ],
   "history": [
     {
-      "title": "Installation opens",
+      "date": "2002",
+      "title": "Opened at Kentucky Kingdom as Slingshot",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q369789"
+        },
+        {
+          "path": "name",
+          "newValue": "Slingshot"
+        },
+        {
+          "path": "slug",
+          "newValue": "slingshot"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Sling Shot (Elitch Gardens)",
+          "url": "https://coasterpedia.net/wiki/Sling_Shot_(Elitch_Gardens)"
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "Removed from Kentucky Kingdom",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Sling Shot (Elitch Gardens)",
+          "url": "https://coasterpedia.net/wiki/Sling_Shot_(Elitch_Gardens)"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Installation opens at Elitch Gardens as Sling Shot",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q369789",
+          "newValue": "q3051155"
+        },
+        {
+          "path": "name",
+          "oldValue": "Slingshot",
+          "newValue": "Sling Shot"
+        },
+        {
+          "path": "slug",
+          "oldValue": "slingshot",
+          "newValue": "sling-shot"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
       "sources": [
         {
           "name": "Coasterpedia, downtown Elitch Gardens, targeted historical cross-check",
           "url": "https://coasterpedia.net/wiki/Elitch_Gardens_(1995)",
           "description": "Historical equipment comparison for selected attractions, corroborated against the operator or contemporary park maps."
+        },
+        {
+          "name": "Coasterpedia: Sling Shot (Elitch Gardens)",
+          "url": "https://coasterpedia.net/wiki/Sling_Shot_(Elitch_Gardens)"
         }
-      ],
-      "date": "2006"
+      ]
     }
   ],
   "location": {
@@ -55,8 +135,13 @@
   "manufacturerIds": [
     "funtime-industries"
   ],
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "funtime-slingshot"
+  },
   "heightRestrictionCm": {
     "min": 112
+  },
+  "capacity": {
+    "ridersPerCycle": 2
   }
 }

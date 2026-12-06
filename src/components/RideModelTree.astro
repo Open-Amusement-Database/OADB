@@ -1,0 +1,24 @@
+---
+export interface ModelBranch {
+  name: string;
+  href: string;
+  manufacturerName?: string;
+  children: ModelBranch[];
+}
+
+type Props = { branches: ModelBranch[]; nested?: boolean };
+const { branches, nested } = Astro.props;
+---
+
+<ul role="list" class:list={["space-y-1", nested
+  ? "ms-1 mt-1 border-s border-slate-500 ps-5"
+  : "mt-3 gap-x-6 sm:columns-2 lg:columns-3"]}>
+  {branches.toSorted((a, b) => a.name.localeCompare(b.name, "en")).map((branch) => (
+    <li class="relative break-inside-avoid">
+      {nested && <span aria-hidden="true" class="absolute -start-5 top-3 w-3.5 border-t border-slate-500"></span>}
+      <a href={branch.href}>{branch.name}</a>
+      {branch.manufacturerName && <span class="meta-text"> · {branch.manufacturerName}</span>}
+      {branch.children.length > 0 && <Astro.self branches={branch.children} nested />}
+    </li>
+  ))}
+</ul>

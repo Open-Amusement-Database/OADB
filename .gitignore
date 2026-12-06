@@ -18,8 +18,11 @@ pnpm-debug.log*
 .env
 .env.production
 
-# local research-agent usage and cost history
-.oadb-agent/
+# Keep shared research and reports in Git alongside local agent state.
+/.oadb-agent/*
+!/.oadb-agent/README.md
+!/.oadb-agent/research/
+!/.oadb-agent/reports/
 
 # macOS-specific files
 .DS_Store

@@ -1,0 +1,824 @@
+{
+  "generatedAt": "2026-08-21",
+  "scope": "Classification-only audit of the supplied Belgian OSM theme-park/water-park candidates and curated candidates. No repository content records were changed.",
+  "dispositions": [
+    "confirmedRepositoryMatch",
+    "confirmedSourceOnlyPark",
+    "duplicate",
+    "outOfScopeOrdinaryPool",
+    "outOfScopeNonPark",
+    "unresolved",
+    "reviewRequired"
+  ],
+  "evidence": {
+    "osmCandidates": {
+      "sourceFile": ".oadb-agent/reports/belgium-audit/osm-theme-park-candidates.json",
+      "sourceUrl": "https://overpass-api.de/api/interpreter",
+      "reuse": "ODbL with attribution; pre-approved by the OADB research workflow",
+      "generatedAt": "2026-08-20T23:22:20.285Z"
+    },
+    "curatedCandidates": {
+      "sourceFile": ".oadb-agent/reports/belgium-audit/scope-candidates.json",
+      "sourceUrls": [
+        "https://query.wikidata.org/",
+        "https://cdn.wbtourisme.be/sites/default/files/365-Guide-Tourist-Attractions-and-Museums-Belgium-en-br-2024_0.pdf",
+        "https://overpass-api.de/"
+      ]
+    }
+  },
+  "counts": {
+    "osmRows": {
+      "total": 77,
+      "confirmedRepositoryMatch": 15,
+      "confirmedSourceOnlyPark": 10,
+      "duplicate": 1,
+      "outOfScopeOrdinaryPool": 21,
+      "outOfScopeNonPark": 8,
+      "unresolved": 11,
+      "reviewRequired": 11
+    },
+    "curatedRows": {
+      "total": 16,
+      "confirmedRepositoryMatch": 2,
+      "confirmedSourceOnlyPark": 9,
+      "duplicate": 0,
+      "outOfScopeOrdinaryPool": 0,
+      "outOfScopeNonPark": 1,
+      "unresolved": 0,
+      "reviewRequired": 4
+    }
+  },
+  "osmRows": [
+    {
+      "osmId": "node:7717880866",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:100575129",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:111795785",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:158414655",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:302159195",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:320560827",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:335669110",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:435559174",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:505619198",
+      "name": null,
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Unnamed OSM water-park feature; no safe entity identity."
+    },
+    {
+      "osmId": "way:1313513488",
+      "name": "'t Wilgenhof",
+      "classification": "water_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Name and coordinates alone do not establish whether this is a pool, campsite facility, or park."
+    },
+    {
+      "osmId": "relation:9900443",
+      "name": "Adventure Valley Durbuy",
+      "classification": "theme_park",
+      "website": "https://www.adventure-valley.be/",
+      "wikidataId": "Q66313722",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q66313722",
+      "evidenceUrls": ["https://www.adventure-valley.be/"]
+    },
+    {
+      "osmId": "way:430230234",
+      "name": "Ancienne Abbaye de Soleilmont",
+      "classification": "theme_park",
+      "website": "https://www.soleilmont.net",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": ["https://www.soleilmont.net"],
+      "note": "Former abbey/religious heritage site, not a park estate."
+    },
+    {
+      "osmId": "node:12645942562",
+      "name": "Aqua Mundo",
+      "classification": "water_park",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.centerparcs.be/"],
+      "note": "Likely a Center Parcs guest water facility; park/resort boundary and access model require review."
+    },
+    {
+      "osmId": "way:222387705",
+      "name": "Aqua Mundo",
+      "classification": "water_park",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.centerparcs.be/"],
+      "note": "Likely a Center Parcs guest water facility; park/resort boundary and access model require review."
+    },
+    {
+      "osmId": "way:1455185448",
+      "name": "Aqua Mundo",
+      "classification": "water_park",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.centerparcs.be/"],
+      "note": "Likely a Center Parcs guest water facility; park/resort boundary and access model require review."
+    },
+    {
+      "osmId": "way:183348479",
+      "name": "Aquadroom",
+      "classification": "water_park",
+      "website": "https://aquadroom.be/",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://aquadroom.be/"],
+      "note": "Swimming-pool facility rather than a themed water park."
+    },
+    {
+      "osmId": "way:161910830",
+      "name": "Aquafun Subtropisch Zwembad",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Resort swimming-pool amenity; no independent park identity established."
+    },
+    {
+      "osmId": "relation:13620682",
+      "name": "Aquafun Sunparks Kempense Meren",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://www.sunparks.com/"],
+      "note": "Holiday-resort pool amenity, not a separate park estate."
+    },
+    {
+      "osmId": "way:292792703",
+      "name": "Aqualibi",
+      "classification": "water_park",
+      "wikidataId": "Q2170137",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q2170137",
+      "evidenceUrls": ["https://www.walibi.be/aqualibi/en"]
+    },
+    {
+      "osmId": "way:1455212031",
+      "name": "Aquamundo",
+      "classification": "water_park",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.centerparcs.be/"],
+      "note": "Generic Center Parcs water-facility label; exact resort and independent scope require review."
+    },
+    {
+      "osmId": "node:1446389574",
+      "name": "Arboretum",
+      "classification": "theme_park",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": [],
+      "note": "Arboretum is not an amusement/theme-park entity."
+    },
+    {
+      "osmId": "way:231692081",
+      "name": "Arizona",
+      "classification": "theme_park",
+      "disposition": "unresolved",
+      "evidenceUrls": [],
+      "note": "Generic name and OSM tagging do not establish a Belgian park identity."
+    },
+    {
+      "osmId": "way:729114503",
+      "name": "Bellewaerde Aquapark",
+      "classification": "water_park",
+      "website": "https://aquapark.bellewaerde.be",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q55116138",
+      "evidenceUrls": ["https://aquapark.bellewaerde.be"]
+    },
+    {
+      "osmId": "way:173819493",
+      "name": "Bellewaerde Park",
+      "classification": "theme_park",
+      "website": "https://www.bellewaerde.be/",
+      "wikidataId": "Q1832013",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q1832013",
+      "evidenceUrls": ["https://www.bellewaerde.be/"]
+    },
+    {
+      "osmId": "way:28059049",
+      "name": "Bobbejaanland",
+      "classification": "theme_park",
+      "website": "https://www.bobbejaanland.be/",
+      "wikidataId": "Q888402",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q888402",
+      "evidenceUrls": ["https://www.bobbejaanland.be/"]
+    },
+    {
+      "osmId": "way:174179536",
+      "name": "Bobo's Aquasplash",
+      "classification": "attraction",
+      "disposition": "duplicate",
+      "repositoryAttractionId": "boudewijn-seapark-bobos-aquasplash",
+      "evidenceUrls": ["https://boudewijnseapark.be/"],
+      "note": "Attraction inside Boudewijn Seapark, not a park candidate."
+    },
+    {
+      "osmId": "way:314505987",
+      "name": "Boudewijn Seapark",
+      "classification": "theme_park",
+      "website": "https://boudewijnseapark.be/",
+      "wikidataId": "Q2677140",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q2677140",
+      "evidenceUrls": ["https://boudewijnseapark.be/"]
+    },
+    {
+      "osmId": "node:13462832101",
+      "name": "Center Parcs Ardenne",
+      "classification": "theme_park",
+      "website": "https://www.centerparcs.com",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": ["https://www.centerparcs.com"],
+      "note": "Accommodation-resort identity; separately mapped water amenities are assessed independently."
+    },
+    {
+      "osmId": "node:1291413983",
+      "name": "Clown Kea City",
+      "classification": "theme_park",
+      "website": "https://www.clownkea.be",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.clownkea.be/"]
+    },
+    {
+      "osmId": "node:997104165",
+      "name": "De Ster",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Swimming/recreation amenity rather than a separate water-park identity."
+    },
+    {
+      "osmId": "way:171997737",
+      "name": "Domaine de Palogne",
+      "classification": "theme_park",
+      "website": "https://www.palogne.be",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.palogne.be/"],
+      "note": "Multi-activity heritage/nature destination; decide whether its estate scope belongs in parks."
+    },
+    {
+      "osmId": "way:896547386",
+      "name": "Domaine provincial de Chevetogne",
+      "classification": "theme_park",
+      "website": "https://domainedechevetogne.be",
+      "wikidataId": "Q3034631",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://domainedechevetogne.be/"],
+      "note": "Large provincial recreation/nature domain; scope is broader than an amusement park."
+    },
+    {
+      "osmId": "way:694127343",
+      "name": "Domaine provincial du Fourneau Saint-Michel",
+      "classification": "theme_park",
+      "website": "https://www.fourneausaintmichel.be/",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.fourneausaintmichel.be/"],
+      "note": "Provincial open-air heritage/museum domain; museum-versus-park scope requires a policy decision."
+    },
+    {
+      "osmId": "way:712226045",
+      "name": "Euro Space Center",
+      "classification": "theme_park",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.eurospacecenter.be/"],
+      "note": "Official site presents a ticketed family space-experience centre with named attractions and simulators."
+    },
+    {
+      "osmId": "way:1085615632",
+      "name": "Familiepark De Sierk",
+      "classification": "theme_park",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.desierk.be/"]
+    },
+    {
+      "osmId": "way:240935161",
+      "name": "Familiepark Harry Malter",
+      "classification": "theme_park",
+      "website": "https://www.harrymalter.be/",
+      "wikidataId": "Q2959739",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q2959739",
+      "evidenceUrls": ["https://www.harrymalter.be/"]
+    },
+    {
+      "osmId": "node:9626445307",
+      "name": "foudoo",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Mapped as a water amenity; no independent park identity established."
+    },
+    {
+      "osmId": "way:1115225961",
+      "name": "Goolderheide",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Holiday-park swimming amenity rather than a separate water park."
+    },
+    {
+      "osmId": "way:951283500",
+      "name": "Heidestrand",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Holiday/recreation swimming amenity rather than a separate water park."
+    },
+    {
+      "osmId": "node:2295085816",
+      "name": "Het Karrewiel",
+      "classification": "theme_park",
+      "disposition": "reviewRequired",
+      "evidenceUrls": [],
+      "note": "Insufficient reliable current source evidence to distinguish a play venue from a non-park business."
+    },
+    {
+      "osmId": "way:895697472",
+      "name": "Imagipark",
+      "classification": "theme_park",
+      "website": "https://www.imagipark.be",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.imagipark.be/"],
+      "note": "Official site confirms a public leisure complex with karting, bowling and a play area."
+    },
+    {
+      "osmId": "node:6489056277",
+      "name": "Jump Factory",
+      "classification": "theme_park",
+      "website": "https://thejumpfactory.be/",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": ["https://thejumpfactory.be/"],
+      "note": "Single-format trampoline venue, not a park estate."
+    },
+    {
+      "osmId": "way:913472516",
+      "name": "Jungle City",
+      "classification": "theme_park",
+      "website": "https://www.jungle-city.be/",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.jungle-city.be/"]
+    },
+    {
+      "osmId": "way:221136296",
+      "name": "Kikmolen waterparadijs",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Pool complex, not an independently evidenced water park."
+    },
+    {
+      "osmId": "way:264828634",
+      "name": "Kinderrijck binnenspeeltuin",
+      "classification": "theme_park",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://kinderrijck.be/nl/tarieven-en-formules/"],
+      "note": "Public indoor/outdoor play centre with multiple named activity formats."
+    },
+    {
+      "osmId": "relation:1540875",
+      "name": "L'Archéosite d'Aubechies",
+      "classification": "theme_park",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.archeosite.be/"],
+      "note": "Open-air archaeological interpretation site; policy decision needed for museum/park boundary."
+    },
+    {
+      "osmId": "way:974815765",
+      "name": "La Cabriole",
+      "classification": "theme_park",
+      "website": "https://lacabriole.be",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": ["https://www.lacabriole.be/"],
+      "note": "Detailed review found an educational and camp association rather than a public amusement park with a stable visitor attraction inventory."
+    },
+    {
+      "osmId": "node:9606371877",
+      "name": "La Ferme Médiévale du Chêne",
+      "classification": "theme_park",
+      "website": "http://www.fermeduchene.be/",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["http://www.fermeduchene.be/"],
+      "note": "Themed heritage farm; museum/farm versus amusement-park scope needs review."
+    },
+    {
+      "osmId": "way:601140024",
+      "name": "Lago Abdijkaai",
+      "classification": "water_park",
+      "website": "https://www.lago.be/kortrijk-abdijkaai",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://www.lago.be/kortrijk-abdijkaai"]
+    },
+    {
+      "osmId": "way:667954583",
+      "name": "LAGO Eupen Wetzlarbad",
+      "classification": "water_park",
+      "website": "https://www.lago.be/eupen",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://www.lago.be/eupen"]
+    },
+    {
+      "osmId": "way:948144807",
+      "name": "Le Labyrinthe de Durbuy",
+      "classification": "theme_park",
+      "website": "https://www.lelabyrinthe.be",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.lelabyrinthe.be/"],
+      "note": "Ticketed seasonal family park with extensive maze, shows and immersive activities."
+    },
+    {
+      "osmId": "way:1280554081",
+      "name": "Les Thermes de Spa",
+      "classification": "water_park",
+      "website": "https://www.thermesdespa.com/",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://www.thermesdespa.com/"],
+      "note": "Thermal wellness facility, not a water-park estate."
+    },
+    {
+      "osmId": "way:1157691579",
+      "name": "Malagne – Archéoparc de Rochefort",
+      "classification": "theme_park",
+      "website": "https://www.malagne.be/",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.malagne.be/"],
+      "note": "Archaeological interpretation park; museum/park policy decision required."
+    },
+    {
+      "osmId": "way:225026539",
+      "name": "Maupertuus",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Swimming amenity; no separate themed-water-park identity established."
+    },
+    {
+      "osmId": "way:164964995",
+      "name": "Mega Speelstad",
+      "classification": "theme_park",
+      "wikidataId": "Q3304238",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q3304238",
+      "evidenceUrls": ["https://www.megaspeelstad.be/"]
+    },
+    {
+      "osmId": "way:208501459",
+      "name": "Mini-Europe",
+      "classification": "theme_park",
+      "website": "https://www.minieurope.be/",
+      "wikidataId": "Q1067006",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.minieurope.be/"],
+      "note": "No matching live park record was found; initial curated attraction/park conflict is superseded by current source-only park classification."
+    },
+    {
+      "osmId": "way:123794112",
+      "name": "Mont Mosan",
+      "classification": "theme_park",
+      "website": "https://www.montmosan.be",
+      "wikidataId": "Q3321963",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q3321963",
+      "evidenceUrls": ["https://www.montmosan.be"]
+    },
+    {
+      "osmId": "way:134128224",
+      "name": "Observatoire Centre Ardenne",
+      "classification": "theme_park",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": [],
+      "note": "Astronomical observatory, not a park estate."
+    },
+    {
+      "osmId": "node:6577000460",
+      "name": "Olmenhof",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Swimming amenity; no independent water-park identity established."
+    },
+    {
+      "osmId": "way:360337119",
+      "name": "Openluchtzwembad",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Generic outdoor swimming pool."
+    },
+    {
+      "osmId": "way:380655764",
+      "name": "Openluchtzwembad Terlaemen",
+      "classification": "water_park",
+      "website": "https://www.heusden-zolder.be/zwembad-terlaemen",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://www.heusden-zolder.be/zwembad-terlaemen"]
+    },
+    {
+      "osmId": "way:224176151",
+      "name": "Openluchtzwembad Wilhelm Tell",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Outdoor pool amenity."
+    },
+    {
+      "osmId": "way:43653497",
+      "name": "Plopsa Indoor Hasselt",
+      "classification": "theme_park",
+      "website": "https://www.plopsa.be/plopsa-indoor-hasselt/",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q971808",
+      "evidenceUrls": ["https://www.plopsa.be/plopsa-indoor-hasselt/"]
+    },
+    {
+      "osmId": "way:1366078606",
+      "name": "Plopsaland Ardennes",
+      "classification": "theme_park",
+      "website": "https://www.plopsa.com/fr/plopsaland-ardennes",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q2197655",
+      "evidenceUrls": ["https://www.plopsa.com/fr/plopsaland-ardennes"]
+    },
+    {
+      "osmId": "way:71333941",
+      "name": "Plopsaland Belgium",
+      "classification": "theme_park",
+      "wikidataId": "Q1414854",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q1414854",
+      "evidenceUrls": ["https://www.plopsalanddepanne.be/"]
+    },
+    {
+      "osmId": "way:406998109",
+      "name": "Plopsaqua De Panne",
+      "classification": "water_park",
+      "website": "https://www.plopsaqua.be",
+      "wikidataId": "Q17636865",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q17636865",
+      "evidenceUrls": ["https://www.plopsaqua.be"]
+    },
+    {
+      "osmId": "way:884125602",
+      "name": "Plopsaqua Hannut-Landen",
+      "classification": "water_park",
+      "website": "https://www.plopsaquahannutlanden.be",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q97012316",
+      "evidenceUrls": ["https://www.plopsaquahannutlanden.be"]
+    },
+    {
+      "osmId": "way:952747864",
+      "name": "Robotland",
+      "classification": "theme_park",
+      "website": "https://robotland.tv/",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://robotland.tv/"],
+      "note": "Official site calls Robotland a technology and family park with multiple public installations."
+    },
+    {
+      "osmId": "way:1314038634",
+      "name": "Spray park",
+      "classification": "water_park",
+      "website": "https://www.boisdesreves.be/activites/spray-park/",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://www.boisdesreves.be/activites/spray-park/"],
+      "note": "Single water-play amenity within Bois des Rêves, not a standalone water park."
+    },
+    {
+      "osmId": "way:199749744",
+      "name": "Subtropisch Zwembad Hengelhoef",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Holiday-resort pool amenity."
+    },
+    {
+      "osmId": "way:511328727",
+      "name": "Tarzan & Jane",
+      "classification": "theme_park",
+      "website": "https://tarzanenjane.be/",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.tarzanenjane.be/"],
+      "note": "Public multi-activity indoor play venue; official site calls it the Benelux's largest indoor playground."
+    },
+    {
+      "osmId": "way:674789026",
+      "name": "Virtual Park",
+      "classification": "theme_park",
+      "website": "https://www.virtualpark.eu/",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": ["https://www.virtualpark.eu/"],
+      "note": "Single-format VR venue, not a park estate."
+    },
+    {
+      "osmId": "node:11233199631",
+      "name": "WakePark Gent",
+      "classification": "water_park",
+      "website": "https://www.wakepark.gent/",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": ["https://www.wakepark.gent/"],
+      "note": "Wakeboarding/sport facility, not a water park."
+    },
+    {
+      "osmId": "way:292839139",
+      "name": "Walibi Belgium",
+      "classification": "theme_park",
+      "website": "https://www.walibi.be/",
+      "wikidataId": "Q489313",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q489313",
+      "evidenceUrls": ["https://www.walibi.be/"]
+    },
+    {
+      "osmId": "way:451763556",
+      "name": "Zwem.com",
+      "classification": "water_park",
+      "website": "https://www.sportoase.be/nl/oudenaarde",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://www.sportoase.be/nl/oudenaarde"]
+    },
+    {
+      "osmId": "way:237782598",
+      "name": "Zwembad 't Soete Dal",
+      "classification": "water_park",
+      "website": "https://www.zwembadtsoetedal.com/",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": ["https://www.zwembadtsoetedal.com/"]
+    },
+    {
+      "osmId": "way:1290732436",
+      "name": "Zwembad Jocomo",
+      "classification": "water_park",
+      "disposition": "outOfScopeOrdinaryPool",
+      "evidenceUrls": [],
+      "note": "Swimming-pool amenity rather than a separate water-park identity."
+    }
+  ],
+  "curatedRows": [
+    {
+      "name": "Plopsaland Ardennes",
+      "wikidataId": "Q2197655",
+      "initialDisposition": "confirmedRepositoryMatchMissingBelgiumAddress",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q2197655",
+      "evidenceUrls": ["https://www.plopsa.com/fr/plopsaland-ardennes"]
+    },
+    {
+      "name": "Bellewaerde Aquapark",
+      "wikidataId": "Q55116138",
+      "initialDisposition": "source-only",
+      "disposition": "confirmedRepositoryMatch",
+      "repositoryParkId": "q55116138",
+      "evidenceUrls": ["https://aquapark.bellewaerde.be"]
+    },
+    {
+      "name": "Luna Park",
+      "wikidataId": "Q138644004",
+      "initialDisposition": "source-only",
+      "disposition": "outOfScopeNonPark",
+      "evidenceUrls": ["https://www.fun-world.be/"],
+      "note": "Mobile fairground arcade/concession, not a fixed park estate."
+    },
+    {
+      "name": "Mini-Europe",
+      "initialDisposition": "identityConflictExistingAttractionVsPark",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.minieurope.be/"],
+      "note": "Current repository inspection found no live matching park record; treat as a source-only park candidate."
+    },
+    {
+      "name": "Queen Fabiola Amusement Park",
+      "initialDisposition": "source-only",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://citadelle.namur.be/en/queen-fabiola-amusement-park"]
+    },
+    {
+      "name": "Familiepark De Sierk",
+      "initialDisposition": "source-only",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.desierk.be/"]
+    },
+    {
+      "name": "Jungle City",
+      "initialDisposition": "source-only",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.jungle-city.be/"]
+    },
+    {
+      "name": "Imagipark",
+      "initialDisposition": "source-only",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.imagipark.be/"]
+    },
+    {
+      "name": "Clown Kea City",
+      "initialDisposition": "source-only",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.clownkea.be/"]
+    },
+    {
+      "name": "Robotland",
+      "initialDisposition": "source-only",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://robotland.tv/"]
+    },
+    {
+      "name": "Euro Space Center",
+      "initialDisposition": "scopeReviewRequired",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.eurospacecenter.be/"],
+      "note": "Official current family attraction inventory resolves the prior scope uncertainty."
+    },
+    {
+      "name": "Le Labyrinthe de Durbuy",
+      "initialDisposition": "scopeReviewRequired",
+      "disposition": "confirmedSourceOnlyPark",
+      "evidenceUrls": ["https://www.lelabyrinthe.be/"],
+      "note": "Official current ticketed maze/show activity resolves the prior scope uncertainty."
+    },
+    {
+      "name": "Domaine provincial de Chevetogne",
+      "initialDisposition": "scopeReviewRequired",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://domainedechevetogne.be/"],
+      "note": "Recreation/nature-domain scope needs a policy decision."
+    },
+    {
+      "name": "Domaine de Palogne",
+      "initialDisposition": "scopeReviewRequired",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.palogne.be/"],
+      "note": "Multi-activity heritage/nature-destination scope needs a policy decision."
+    },
+    {
+      "name": "Malagne – Archéoparc de Rochefort",
+      "initialDisposition": "scopeReviewRequired",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.malagne.be/"],
+      "note": "Archaeological interpretation park is a museum/park boundary case."
+    },
+    {
+      "name": "L'Archéosite d'Aubechies",
+      "initialDisposition": "scopeReviewRequired",
+      "disposition": "reviewRequired",
+      "evidenceUrls": ["https://www.archeosite.be/"],
+      "note": "Open-air archaeological museum is a museum/park boundary case."
+    }
+  ]
+}
