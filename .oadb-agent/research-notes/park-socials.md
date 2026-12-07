@@ -3830,13 +3830,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7338195; https://www.visitspokane.com/directory/riverfront-park/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Riverton Park — q134395574
-
-- Record: `src/content/parks/riverton-park-q134395574.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134395574; https://www.rivertonparkmaine.com/home; https://www.porthouse.org/373/Riverton-Park
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Roadside station Ai-land Yubetsu — q11641304
 
 - Record: `src/content/parks/roadside-station-ai-land-yubetsu-q11641304.json`; outcome: `notInvestigated`.
