@@ -12,7 +12,7 @@ const parks = new Map([
 ]);
 
 function closureOf(ride: Attraction) {
-  return ride.history.find((event) => event.date === "2025-12-07")!;
+  return ride.history.find((event) => event.date === "2025-12-08")!;
 }
 
 describe("event places", () => {
@@ -37,7 +37,7 @@ describe("event places", () => {
       },
     });
 
-    const opening = coaster.history.find((event) => event.date === "2006")!;
+    const opening = coaster.history.find((event) => event.date === "2006-04-07")!;
     expect(placeForEvent({ name: coaster.name, places }, opening).relocation).toBeUndefined();
     expect(placeForEvent({ name: coaster.name, places }, opening).parkName).toBe("Chimelong Paradise");
     expect(atClosure.imageIds).toEqual(["198580e0-c91b-44ed-86e2-e9b4093e3018"]);
