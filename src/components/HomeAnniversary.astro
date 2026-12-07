@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { photoDisplay } from "../lib/data";
 import { formatHistoryChange, formatHistoryDate } from "../lib/history-display";
+import { placeForEvent, relocationLead } from "../lib/history-place";
 import { getHistorySubjects } from "../lib/history-subjects";
 import { historyAnniversary } from "../lib/home-discoveries";
 import { imageAttribution } from "../lib/image-attribution";
@@ -19,12 +20,23 @@ Astro.response.headers.set("Cache-Control", "public, max-age=0, must-revalidate"
 Astro.response.headers.set("Netlify-CDN-Cache-Control", `public, durable, s-maxage=${ttl}, must-revalidate`);
 
 const anniversary = historyAnniversary(subjects, today);
-const detail = anniversary && (anniversary.event.description ?? anniversary.event.title ?? anniversary.event.changes
-  ?.map((change) => formatHistoryChange(change, names))
-  .join(" "));
+const place = anniversary ? placeForEvent(anniversary.subject, anniversary.event) : undefined;
+const detail = anniversary
+  ? anniversary.event.description ?? anniversary.event.title ?? anniversary.event.changes
+    ?.map((change) => formatHistoryChange(change, names))
+    .join(" ")
+  : undefined;
+const relocation = place?.relocation;
+const lead = relocation ? relocationLead(detail, relocation.destinationName) : undefined;
+const headingHref = place?.entityHref ?? anniversary?.subject.href;
 const credits = new Map(contributors.map(({ data }) => [data.id, data]));
-const anniversaryImage = anniversary?.event.imageIds?.map((id) => images.get(id)).find(Boolean)
-  ?? images.get(anniversary?.subject.imageId ?? "");
+const illustratedIds = [
+  ...(anniversary?.event.imageIds ?? []),
+  ...(place?.imageIds ?? []),
+];
+const eventImage = illustratedIds.map((id) => images.get(id)).find(Boolean);
+const anniversaryImage = eventImage
+  ?? (place?.atCurrentPark === false ? undefined : images.get(anniversary?.subject.imageId ?? ""));
 const anniversaryCredit = anniversaryImage && imageAttribution(anniversaryImage, credits);
 const anniversaryLicense = anniversaryImage && licenses.get(anniversaryImage.licenseId);
 ---
@@ -37,8 +49,25 @@ const anniversaryLicense = anniversaryImage && licenses.get(anniversaryImage.lic
         <time datetime={anniversary.date} class="text-sm font-semibold text-oadb-mint">
           {formatHistoryDate(anniversary.date)}
         </time>
-        <h3 class="mt-1 text-lg font-semibold"><a href={anniversary.subject.href}>{anniversary.subject.name}</a></h3>
-        {detail && <p class="mt-2 leading-relaxed text-slate-300">{detail}</p>}
+        <h3 class="mt-1 text-lg font-semibold">
+          {place?.parkHref ? (
+            <>
+              {headingHref ? <a href={headingHref}>{place.entityName}</a> : place.entityName}
+              {" · "}
+              <a href={place.parkHref}>{place.parkName}</a>
+            </>
+          ) : headingHref ? (
+            <a href={headingHref}>{place?.parkName ? `${place.entityName} · ${place.parkName}` : anniversary.subject.name}</a>
+          ) : anniversary.subject.name}
+        </h3>
+        {lead && relocation ? (
+          <p class="mt-2 leading-relaxed text-slate-300">
+            {lead}{" "}
+            {relocation.destinationHref
+              ? <a href={relocation.destinationHref}>{relocation.destinationName}</a>
+              : relocation.destinationName}.
+          </p>
+        ) : detail && <p class="mt-2 leading-relaxed text-slate-300">{detail}</p>}
         <p class="mt-3 text-xs"><a href={anniversary.source.url}>{anniversary.source.name}</a></p>
       </div>
       {anniversaryImage && anniversaryCredit && anniversaryLicense && (

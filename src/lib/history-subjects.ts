@@ -1,18 +1,25 @@
+import { getCollection } from "astro:content";
 import { getEventPages, getPublishedCollection, rideModelPath } from "./data";
+import { eventPlaces } from "./history-place";
 import type { HistorySubject } from "./recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
-import type { HistoryEvent, Image as ImageRecord, License, Organization, Park } from "../content/schemas";
+import type { Attraction, HistoryEvent, Image as ImageRecord, License, Organization, Park } from "../content/schemas";
 
 export async function getHistorySubjects() {
   // Contributors have no history. All other collections participate, including
   // embedded water parks, stations, and show/event runs.
-  const records = (await Promise.all(
-    collectionNames.filter((name) => name !== "contributors").map(async (collection) =>
-      (await getPublishedCollection(collection)).map(({ data }) => ({ collection, data })),
-    ),
-  )).flat();
+  const [records, parkEntries] = await Promise.all([
+    Promise.all(
+      collectionNames.filter((name) => name !== "contributors").map(async (collection) =>
+        (await getPublishedCollection(collection)).map(({ data }) => ({ collection, data })),
+      ),
+    ).then((groups) => groups.flat()),
+    // Former parks can still be unpublished. Their names are needed for events that happened there.
+    getCollection("parks"),
+  ]);
   const parks = new Map(records.filter(({ collection }) => collection === "parks")
     .map(({ data }) => [data.id, data as Park]));
+  const allParks = new Map(parkEntries.map(({ data }) => [data.id, data]));
   const eventLinks = new Map((await getEventPages()).map(({ event, href }) => [event.data.id, href]));
   const organizationSlugs = new Map(records.filter(({ collection }) => collection === "organizations")
     .map(({ data }) => [data.id, (data as Organization).slug]));
@@ -32,7 +39,11 @@ export async function getHistorySubjects() {
   function addSubject(data: Record<string, unknown>, name: string, href?: string, fallbackImageId?: string) {
     if (data.draft === true) return;
     const imageId = subjectImageId(data) ?? fallbackImageId;
-    if (Array.isArray(data.history)) subjects.push({ name, href, imageId, history: data.history as HistoryEvent[] });
+    let subject: HistorySubject | undefined;
+    if (Array.isArray(data.history)) {
+      subject = { name, href, imageId, history: data.history as HistoryEvent[] };
+      subjects.push(subject);
+    }
     for (const key of ["waterparks", "stations", "runs"]) {
       const children = data[key];
       if (!Array.isArray(children)) continue;
@@ -40,6 +51,7 @@ export async function getHistorySubjects() {
         addSubject(child, typeof child.name === "string" ? `${child.name} · ${name}` : name, href, imageId);
       }
     }
+    return subject;
   }
 
   for (const { collection, data } of records) {
@@ -59,7 +71,11 @@ export async function getHistorySubjects() {
     const name = "name" in data && typeof data.name === "object"
       ? data.name.en ?? Object.values(data.name)[0]
       : entryTitle(collections[collection], data);
-    addSubject(data, park ? `${name} · ${park.name}` : name, href, park ? subjectImageId(park) : undefined);
+    const subject = addSubject(data, park ? `${name} · ${park.name}` : name, href, park ? subjectImageId(park) : undefined);
+    if (subject && collection === "attractions") {
+      const places = eventPlaces(data as Attraction, allParks);
+      if (places.length) subject.places = places;
+    }
   }
   return { subjects, names, images, licenses };
 }
