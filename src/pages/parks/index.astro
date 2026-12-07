@@ -64,7 +64,10 @@ const toAnchorId = (value: string) =>
 
   <p class="meta-text mt-4">{parks.length} parks across {parkCountByCountry.size} countries.</p>
 
-  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div
+    class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-start sm:gap-y-0 sm:[grid-auto-rows:1px] lg:grid-cols-3"
+    data-continent-masonry
+  >
     {continentSections.map((section) => (
       <section class="glass-card" aria-labelledby={toAnchorId(section.continent)}>
         <h2 id={toAnchorId(section.continent)} class="text-xl font-semibold">
@@ -84,3 +87,29 @@ const toAnchorId = (value: string) =>
     ))}
   </div>
 </BaseLayout>
+
+<script>
+  const masonry = document.querySelector("[data-continent-masonry]");
+  if (masonry) {
+    const layoutContinents = () => {
+      const styles = getComputedStyle(masonry);
+      const rowHeight = parseFloat(styles.gridAutoRows);
+      const columnGap = parseFloat(styles.columnGap);
+      const columns = styles.gridTemplateColumns.split(" ").filter(Boolean).length;
+      for (const card of masonry.children) {
+        if (!(card instanceof HTMLElement)) continue;
+        if (!rowHeight || columns < 2) {
+          card.style.gridRowEnd = "";
+          continue;
+        }
+        // Row tracks are 1px and row-gap is 0, so the span is the card height plus the column gap.
+        const span = Math.ceil((card.getBoundingClientRect().height + columnGap) / rowHeight);
+        card.style.gridRowEnd = `span ${span}`;
+      }
+    };
+    layoutContinents();
+    const observer = new ResizeObserver(layoutContinents);
+    observer.observe(masonry);
+    for (const card of masonry.children) observer.observe(card);
+  }
+</script>
