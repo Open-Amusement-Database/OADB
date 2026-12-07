@@ -1,10 +1,10 @@
 {
   "id": "q25056751",
   "slug": "trans-wonderland",
-  "draft": true,
+  "draft": false,
   "wikidataId": "Q25056751",
   "name": "Trans Wonderland",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Samonda",
     "region": "Oyo",
@@ -26,6 +26,8 @@
     }
   ],
   "timezone": "Africa/Lagos",
+  "imageIds": ["ef89f39d-8983-4b2c-b37f-4624d9997fe9"],
+  "primaryImageId": "ef89f39d-8983-4b2c-b37f-4624d9997fe9",
   "sources": [
     {
       "name": "Journal of Natural Sciences Research — Trans Amusement Park",
@@ -41,7 +43,51 @@
       "name": "OpenStreetMap contributors — Samonda and the Old Ibadan Airport",
       "url": "https://www.openstreetmap.org/node/501264336",
       "description": "ODbL. Checked 7 December 2026. No Trans Wonderland feature is mapped. The pin, 7.4328917 N, 3.9041333 E, is a point on the open ground about 600 metres west of the Old Ibadan Airport marker. A reverse lookup returns an unnamed residential street in Samonda. English labels are Oyo State (admin_level 4) and Ibadan North (admin_level 6). Nigerian states are admin_level 4. The pin marks that former airport land, not a gate."
+    },
+    {
+      "name": "InsideOyo — Makinde on Trans Amusement Park",
+      "url": "https://insideoyo.com/why-we-want-to-convert-trans-amusement-park-into-housing-estate-makinde/",
+      "description": "22 September 2023, quoting the governor's newsletter of 21 September 2023. The equipment could not be repaired, and the land would be used for housing. A replacement park at Ilutuntun was only announced."
+    },
+    {
+      "name": "Wikimedia Commons — File:Trans Amusement park, Ibadan.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Trans_Amusement_park,_Ibadan.jpg",
+      "description": "Checked 7 December 2026. A CC BY-SA 4.0 photograph of the Trans Wonderland Nig. PLC gate, taken 16 October 2022, was imported."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1989-12-21",
+      "title": "Commissioned",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Journal of Natural Sciences Research — Trans Amusement Park",
+          "url": "https://www.iiste.org/Journals/index.php/JNSR/article/viewFile/7425/7559"
+        }
+      ]
+    },
+    {
+      "date": "2023-09-21",
+      "title": "Land assigned to housing",
+      "description": "The governor's newsletter of this date said the equipment could not be repaired and the land would be used for housing. This is the decision date, not a recorded last day of operation.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "InsideOyo — Makinde on Trans Amusement Park",
+          "url": "https://insideoyo.com/why-we-want-to-convert-trans-amusement-park-into-housing-estate-makinde/"
+        }
+      ]
+    }
+  ]
 }
