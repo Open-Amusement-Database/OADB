@@ -1,0 +1,122 @@
+{
+  "id": "adventure-park-usa-skycoaster",
+  "slug": "skycoaster",
+  "draft": false,
+  "parkId": "q48780971",
+  "name": "Skycoaster",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "109-foot Skycoaster harness pendulum swing erected by Ride Entertainment Installation Division in 2018. Listed on the official Explore the Park directory through November 2025, then omitted by March 2026 with its detail page returning HTTP 404; physical dismantling or permanent closure remains unconfirmed.",
+  "manufacturerIds": [
+    "sky-fun-1"
+  ],
+  "rideModel": {
+    "rideModelId": "sky-fun-1-skycoaster"
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "ride-entertainment",
+      "role": "builder",
+      "notes": "Ride Entertainment Installation Division erected the 109-foot Skycoaster in 2018."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 107
+  },
+  "trajectory": {
+    "guidance": [
+      "cable"
+    ],
+    "propulsion": [
+      "cableLift",
+      "gravity"
+    ],
+    "metrics": {
+      "heightM": 33.2
+    }
+  },
+  "sources": [
+    {
+      "name": "Frederick County Dept. of Permits and Inspections: April 2018 Building Permits Report (pp. 392, 417)",
+      "url": "https://frederickcountymd.gov/DocumentCenter/View/304668/2018---04-April",
+      "description": "Permits #176078 (2018-04-24) for 3-tower Skycoaster ride and #176214 (2018-04-26) for 10-foot loading/unloading deck."
+    },
+    {
+      "name": "Ride Entertainment: Installation Division Skycoaster at Adventure Park USA (December 22, 2018)",
+      "url": "https://www.youtube.com/watch?v=dvbufl-imiE",
+      "description": "Documents erection of the 109-foot (33.2 m) Skycoaster tower at Adventure Park USA."
+    },
+    {
+      "name": "Theme Park Review: Adventure Park USA thread (April to May 2018)",
+      "url": "https://themeparkreview.com/forum/topic/40947-adventure-park-usa-frederick-md/",
+      "description": "Documents Skycoaster construction in April 2018 and Memorial Day weekend opening plans (corroborating archived 2018 TripAdvisor park management responses)."
+    },
+    {
+      "name": "Adventure Park USA: Explore the Park (November 15, 2025 archived)",
+      "url": "https://web.archive.org/web/20251115133715/https://adventureparkusa.com/explore-the-park/",
+      "description": "Last archived directory snapshot listing /attractions/sky-coaster/ (42-inch / 107 cm height requirement)."
+    },
+    {
+      "name": "Adventure Park USA: Explore the Park (March 7, 2026 archived)",
+      "url": "https://web.archive.org/web/20260307060055/https://adventureparkusa.com/explore-the-park/",
+      "description": "Official directory omits Skycoaster; live /attractions/sky-coaster/ returns HTTP 404 when checked 2026-12-07 while physical dismantling remains unconfirmed."
+    }
+  ],
+  "history": [
+    {
+      "date": "2018-04",
+      "title": "Building permits issued for Skycoaster tower and loading deck",
+      "description": "Frederick County processed building permits on April 24 and April 26, 2018 for the 3-tower Skycoaster and 10-foot loading deck.",
+      "sources": [
+        {
+          "name": "Frederick County Dept. of Permits and Inspections: April 2018 Building Permits Report (pp. 392, 417)",
+          "url": "https://frederickcountymd.gov/DocumentCenter/View/304668/2018---04-April"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "109-foot Skycoaster opens",
+      "description": "Erected by Ride Entertainment Installation Division and opened during the 2018 season.",
+      "sources": [
+        {
+          "name": "Ride Entertainment: Installation Division Skycoaster at Adventure Park USA (December 22, 2018)",
+          "url": "https://www.youtube.com/watch?v=dvbufl-imiE"
+        },
+        {
+          "name": "Theme Park Review: Adventure Park USA thread (April to May 2018)",
+          "url": "https://themeparkreview.com/forum/topic/40947-adventure-park-usa-frederick-md/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-03",
+      "title": "Omitted from official park directory",
+      "description": "Dropped from the official Explore the Park directory between November 15, 2025 and March 7, 2026, with its ride page returning HTTP 404; physical removal remains unconfirmed.",
+      "sources": [
+        {
+          "name": "Adventure Park USA: Explore the Park (November 15, 2025 archived)",
+          "url": "https://web.archive.org/web/20251115133715/https://adventureparkusa.com/explore-the-park/"
+        },
+        {
+          "name": "Adventure Park USA: Explore the Park (March 7, 2026 archived)",
+          "url": "https://web.archive.org/web/20260307060055/https://adventureparkusa.com/explore-the-park/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ]
+}

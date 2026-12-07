@@ -48,6 +48,26 @@
       "name": "Orlando Weekly — original rides removed in 2014",
       "url": "https://www.orlandoweekly.com/news/classic-rides-at-kissimmees-old-town-removed-as-part-of-renovations-2284346/",
       "description": "Contemporary coverage identifies original rides removed from the complex and the connecting fence taken down."
+    },
+    {
+      "name": "Adventure Park USA: Explore the Park (October 4, 2022 archived)",
+      "url": "https://web.archive.org/web/20221004075336/https://adventureparkusa.com/attractions/",
+      "description": "Archived official page lists Wild West Express at 53 feet tall (16.2 m), conflicting with the 65-foot promotional figure on the later ride detail page; track length is also variously reported as 1,347 ft (Coasterpedia) vs 1,413 ft (Our-Kids)."
+    },
+    {
+      "name": "UsedRides.com: SDC Zamperla Windstorm Ad #226813 (March 1, 2024, archived)",
+      "url": "https://web.archive.org/web/20240414132812/https://www.usedrides.com/rides/226813",
+      "description": "Archived used-ride broker listing placing an SDC Zamperla Windstorm on sale March 1, 2024 for $450,000; Coasterpedia links this listing to Wild West Express."
+    },
+    {
+      "name": "Adventure Park USA: Explore the Park (November 15, 2025 archived)",
+      "url": "https://web.archive.org/web/20251115133715/https://adventureparkusa.com/explore-the-park/",
+      "description": "Last archived directory snapshot linking Wild West Express before it was omitted from the March 7, 2026 snapshot."
+    },
+    {
+      "name": "Adventure Park USA: Explore the Park (March 7, 2026 archived)",
+      "url": "https://web.archive.org/web/20260307060055/https://adventureparkusa.com/explore-the-park/",
+      "description": "Directory snapshot omitting Wild West Express; confirmed still omitted on the live directory checked 2026-12-07 while the individual ride page carries an ongoing maintenance notice."
     }
   ],
   "status": "sbno",
@@ -55,11 +75,28 @@
   "environment": "outdoor",
   "description": "Zamperla Windstorm coaster moved from Old Town to Adventure Park USA. An earlier Italian installation is reported without an identified site. The coaster was standing and occasionally operated in 2026. The operator retains the ride page while its general schedule omits the ride, so routine operation remains unverified.",
   "parkId": "q48780971",
+  "heightRestrictionCm": {
+    "min": 132
+  },
   "manufacturerIds": [
     "zamperla"
   ],
   "rideModel": {
     "rideModelId": "zamperla-windstorm"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 16.2,
+      "inversionsCount": 0
+    }
   },
   "history": [
     {
@@ -90,6 +127,21 @@
         {
           "path": "enclosingParkRegionId",
           "newValue": "old-town-fun-town"
+        }
+      ]
+    },
+    {
+      "date": "2006-07-01",
+      "title": "Photographed operating as Windstorm at Old Town",
+      "description": "Entrance sign and ride rules board photographed in place at Old Town Kissimmee on July 1, 2006.",
+      "imageIds": [
+        "9a84d952-f70b-4776-853a-57815f0764ac"
+      ],
+      "sources": [
+        {
+          "name": "Wikimedia Commons: File:Windstorm entrance sign and ride rules board at dusk, Windstorm, July 2006 - ThrillZing.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Windstorm_entrance_sign_and_ride_rules_board_at_dusk,_Windstorm,_July_2006_-_ThrillZing.jpg",
+          "description": "CC BY 4.0 photograph taken July 1, 2006 at Old Town Kissimmee."
         }
       ]
     },
@@ -146,6 +198,54 @@
           "path": "enclosingParkRegionId",
           "newValue": null,
           "oldValue": "old-town-fun-town"
+        }
+      ]
+    },
+    {
+      "date": "2024-03-01",
+      "title": "Used-ride sale listing published",
+      "description": "An SDC/Zamperla Windstorm matching the installation was listed for sale on UsedRides.com for $450,000, though the coaster remained standing in place at Adventure Park USA.",
+      "sources": [
+        {
+          "name": "UsedRides.com: SDC Zamperla Windstorm Ad #226813 (March 1, 2024, archived)",
+          "url": "https://web.archive.org/web/20240414132812/https://www.usedrides.com/rides/226813"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-18",
+      "title": "Standing out of operation during ACE Wild West Fun Day",
+      "description": "Wild West Express could not operate during the July 18, 2026 ACE event because a lightning storm the prior week damaged a public transformer; owner Erik Stottlemyer hosted an escorted walk up the lift hill. A Reddit eyewitness subsequently reported riding the coaster on August 21, 2026.",
+      "sources": [
+        {
+          "name": "American Coaster Enthusiasts: Wild West Fun Day at Adventure Park USA (July 30, 2026)",
+          "url": "https://www.ridewithace.com/blogs/ace-news/2026/07/30/ace-mid-atlantic-wild-west-fun-day-at-adventure-pa?hlmlt=BL"
+        },
+        {
+          "name": "r/rollercoasters: August 21, 2026 guest ride report",
+          "url": "https://www.reddit.com/r/rollercoasters/comments/1vuxe95/adventure_park_usa_in_maryland_has_a_couple_nifty/"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Official ride page carries ongoing maintenance banner",
+      "description": "While omitted from the main Explore the Park directory by March 2026, the live Wild West Express page was updated October 31, 2026 with a banner stating the attraction is undergoing maintenance and may not be available.",
+      "sources": [
+        {
+          "name": "Adventure Park USA: Wild West Express",
+          "url": "https://adventureparkusa.com/attractions/wild-west-express/"
+        },
+        {
+          "name": "Adventure Park USA: Explore the Park (March 7, 2026 archived)",
+          "url": "https://web.archive.org/web/20260307060055/https://adventureparkusa.com/explore-the-park/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
         }
       ]
     }
