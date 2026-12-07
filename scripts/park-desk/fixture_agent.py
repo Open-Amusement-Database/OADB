@@ -116,6 +116,7 @@ for line in sys.stdin:
                     subprocess.run(["git", "add", park], cwd=root, check=True)
             with (control / "assignments").open("a") as log:
                 print(cli, key, file=log)
+            (control / "last-prompt").write_text(message)
             emit(
                 {
                     "method": "session/update",
@@ -125,6 +126,7 @@ for line in sys.stdin:
                             "title": "Read fixture evidence",
                             "toolCallId": "fixture-1",
                             "kind": "read",
+                            "rawInput": {"url": "https://example.test/alpha"},
                         }
                     },
                 }

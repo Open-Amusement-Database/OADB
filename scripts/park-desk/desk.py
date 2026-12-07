@@ -27,6 +27,16 @@ from runs import (
 )
 
 
+def status_note(run):
+    """First line of the worker's live status file, or empty when it is missing."""
+    try:
+        line = (run.folder / "status.txt").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    lines = line.strip().splitlines()
+    return " ".join(lines[0].split())[:240] if lines else ""
+
+
 def quota_settings(state, data):
     provider = data.get("provider")
     if provider == "Antigravity":
@@ -49,6 +59,7 @@ def quota_settings(state, data):
 
 def worker_prompt(run, row, base):
     marker, ledger = run.paths(row["id"])
+    status = run.folder.relative_to(run.root) / "status.txt"
     notes = run.root / ".oadb-agent/research-notes"
     terms = [row["id"], row["name"].casefold()]
     relevant = []
@@ -64,12 +75,13 @@ Frozen queue and prior receipt index: {run.folder.relative_to(run.root)}/run.jso
 Relevant prior notes: {json.dumps(relevant)}. Search the checkout's research notes and prior ledgers by aliases and retained IDs too.
 Inspect Git status and preserve unrelated edits. Inspect partial work for this assignment before continuing after interruption.
 At the start, send a single line beginning "Research tools:" naming the browsing, source-opening, repository and Commons tools actually available in this session. Identify any missing capability and use available equivalents. If missing capabilities prevent a complete audit, report the blocker and leave the result unfinished.
+As soon as the assignment starts, before opening sources, overwrite {status} with one sentence naming the question you are trying to answer and the page or search you are about to use. Overwrite that file again whenever the question changes. Keep it to a single line. It is live status for the desk; do not stage or commit it.
 First check the park's identity, operating status and how the operator presents the whole venue. Apply this queue priority before the original instruction's full audit:
 - If reliable evidence confirms the park permanently stopped operating, defer it to "historical". Seasonal closures, temporary shutdowns and renamed parks that continue operating do not qualify.
 - Otherwise, if the operator primarily presents the whole park as a water park, defer it to "waterparks", even if it has some dry rides. A water area inside a broader amusement park alone does not qualify. Continue normal research when evidence is inconclusive.
 - For a deferral, set the assigned park record to draft: true, including if previously published. Record the reason, source URL and remaining research in its ledger. Stop before the ride inventory or publication audit. Follow the shared checks and commit steps below, adding "backlog" with the selected value to the result and leaving "merges" empty.
 For a park continuing to a full audit:
-As soon as you establish the initial roster, create or update a "## Research checklist" section in {ledger}. Under "### Rides" list each named current or former attraction in scope. Group other concrete assignments under headings such as "### Park research" or "### Relocations". Include applicable final checks. Use one plain-text Markdown task per line: "- [ ] Item" for queued, "- [~] Item" for in progress, "- [x] Item" for reviewed with an outcome documented in the ledger, or "- [!] Item — reason" for blocked work. Update the ledger on disk as you start and finish each item or small batch, and add newly discovered work. On resume reconcile the existing checklist with the evidence and partial edits. Keep the checklist in the final ledger.
+Immediately create or update a "## Research checklist" section in {ledger}, before the ride roster is known. Under "### Park research" list identity, operating status, and the deferral decision first, then add other park-research checks as they become concrete. Once the initial roster is known, add "### Rides" with each named current or former attraction. Group other concrete assignments under headings such as "### Relocations". Include applicable final checks. Use one plain-text Markdown task per line: "- [ ] Item" for queued, "- [~] Item" for in progress, "- [x] Item" for reviewed with an outcome documented in the ledger, or "- [!] Item — reason" for blocked work. Mark the active item in progress when you start it. Update the ledger on disk as you start and finish each item or small batch, and add newly discovered work. On resume reconcile the existing checklist with the evidence and partial edits. Keep the checklist in the final ledger.
 Verify operating status, current and former attractions, transfers and other in-scope facts. Open eligible sources, apply verified edits, publish eligible records, and document evidence, draft holds and unresolved leads. Follow the skill's publication and merge rules. Research a transfer dependency without adding it to the starting queue. Audit only this park, including a confirmed duplicate of it.
 Write {ledger} as a human-readable ledger covering reviewed IDs, inventory, applied or unchanged findings, URLs, publication decisions, holds, leads, merge evidence, and check results. Reconcile the research backlog and include outstanding evidence in the ledger for handoff.
 For either outcome, after applicable checks pass (pnpm check after content changes), write {marker} as JSON:
@@ -131,9 +143,11 @@ class Desk:
             elif kind == "researchTools":
                 self.connection["researchTools"] = value
             elif kind == "tool":
-                self.tool = value
-                if value not in self.tools:
-                    self.tools = (self.tools + [value])[-12:]
+                title = value["title"] if isinstance(value, dict) else value
+                detail = value.get("detail", "") if isinstance(value, dict) else ""
+                self.tool = {"title": title, "detail": detail, "at": now()}
+                if title not in self.tools:
+                    self.tools = (self.tools + [title])[-12:]
 
     def permission(self, params):
         with self.condition:
@@ -180,6 +194,7 @@ class Desk:
                 "count": len(done),
                 "active": active,
                 "checklist": run.checklist(claim["id"]) if claim else {},
+                "activity": self.activity_view(run),
                 "next": next((r for r in remaining if r["id"] != active), None),
                 "state": state,
                 "busy": self.busy,
@@ -192,6 +207,15 @@ class Desk:
                 "commands": self.commands,
                 "provider": self.probed,
             }
+
+    def activity_view(self, run):
+        current = self.tool if isinstance(self.tool, dict) else {}
+        return {
+            "status": status_note(run) if run else "",
+            "tool": current.get("title", ""),
+            "detail": current.get("detail", ""),
+            "at": current.get("at"),
+        }
 
     def action(self, action, data):
         with self.condition:
@@ -306,6 +330,7 @@ class Desk:
         if provider not in HINT:
             raise ValueError("Unknown provider.")
         self.connection, self.tools, self.commands, self.probed = {}, [], [], provider
+        self.tool = None
 
     def plan(self, d):
         head = git(self.root, "rev-parse", "HEAD")
@@ -413,6 +438,12 @@ class Desk:
                             "at": now(),
                         }
                         run.write()
+                        with self.condition:
+                            self.tool = None
+                        try:
+                            (run.folder / "status.txt").unlink()
+                        except OSError:
+                            pass
                         reply = agent.prompt(worker_prompt(run, row, base))
                 except Exception:
                     run.reconcile()

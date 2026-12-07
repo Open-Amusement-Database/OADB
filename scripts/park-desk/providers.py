@@ -126,6 +126,24 @@ class RPC:
         self.process.stdout.close()
 
 
+def tool_detail(update):
+    """Short URL, query, or path from a tool call, for the live activity line."""
+    raw = update.get("rawInput")
+    if isinstance(raw, dict):
+        for key in ("url", "uri", "query", "search_term", "q", "pattern", "path", "file", "command"):
+            value = raw.get(key)
+            if isinstance(value, str) and value.strip():
+                return " ".join(value.split())[:180]
+    elif isinstance(raw, str) and raw.strip():
+        return " ".join(raw.split())[:180]
+    locations = update.get("locations") or []
+    if locations and isinstance(locations[0], dict):
+        path = locations[0].get("path")
+        if isinstance(path, str) and path.strip():
+            return path[:180]
+    return ""
+
+
 def choices(options):
     values = []
     for option in options:
@@ -225,7 +243,10 @@ class Session:
                     elif newline or len(first) == 1000:
                         self.reported_tools = True
             elif kind in ("tool_call", "tool_call_update") and update.get("title"):
-                self.event("tool", update["title"][:160])
+                self.event(
+                    "tool",
+                    {"title": update["title"][:160], "detail": tool_detail(update)},
+                )
             elif kind == "available_commands_update":
                 self.event("commands", [c["name"] for c in update["availableCommands"]])
             elif kind == "config_option_update" and hasattr(self, "sid"):

@@ -72,10 +72,35 @@ function setOptions(id, options, wanted) {
   if (wanted && !options.length) select.add(new Option(wanted, wanted));
   if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
 }
+function ago(iso) {
+  const then = Date.parse(iso);
+  if (!then) return "";
+  const seconds = Math.max(0, Math.round((Date.now() - then) / 1000));
+  if (seconds < 10) return "just now";
+  if (seconds < 60) return seconds + "s ago";
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return minutes + " min ago";
+  return Math.round(minutes / 60) + " h ago";
+}
+function activityText(s) {
+  const activity = s.activity || {};
+  const lines = [];
+  if (activity.status) lines.push(activity.status);
+  if (activity.tool) {
+    let line = "Now: " + activity.tool;
+    if (activity.detail && !activity.tool.includes(activity.detail)) line += " — " + activity.detail;
+    if (activity.at) line += " · " + ago(activity.at);
+    lines.push(line);
+  } else if (s.busy === "Researching") lines.push("Researching · no tool call yet");
+  return lines.join("\n");
+}
 function renderChecklist(s) {
   const id = s.state.claim?.id;
   show("parkChecklist", Boolean(id));
   if (!id) return;
+  const note = activityText(s);
+  show("activity", Boolean(note));
+  text("activity", note);
   const groups = Object.entries(s.checklist || {});
   const name = s.rows.find((row) => row.id === id)?.name || id;
   const key = JSON.stringify([id, name, groups]);

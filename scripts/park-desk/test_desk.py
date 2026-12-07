@@ -255,6 +255,18 @@ class Acceptance(unittest.TestCase):
         self.start("Antigravity")
         first = self.wait(lambda s: s["permission"])
         self.assertEqual({}, first["checklist"])
+        self.assertEqual("Read fixture evidence", first["activity"]["tool"])
+        self.assertEqual("https://example.test/alpha", first["activity"]["detail"])
+        self.assertTrue(first["activity"]["at"])
+        prompt = (self.ctl / "last-prompt").read_text()
+        self.assertIn("status.txt", prompt)
+        self.assertIn("before the ride roster is known", prompt)
+        status = self.root / RUNS / self.run_id / "status.txt"
+        status.write_text("Checking whether Alpha is still operating, reading the homepage.\nignored second line\n")
+        self.assertEqual(
+            "Checking whether Alpha is still operating, reading the homepage.",
+            self.state()["activity"]["status"],
+        )
         ledger = self.root / RUNS / self.run_id / "ledgers/alpha.md"
         ledger.parent.mkdir(parents=True)
         ledger.write_text(
