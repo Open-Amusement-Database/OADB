@@ -2423,13 +2423,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11344857; https://www.suzukacircuit.jp/motopia_s/; https://www.magtranetwork.com/travel/popular_amusement_and_theme_parks_in_mie.html
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Mountain Park — q6925145
-
-- Record: `src/content/parks/mountain-park-q6925145.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6925145; https://storage.googleapis.com/proudcity/holyokema/uploads/2022/11/Mt-Tom-Making-Connections-Mt-Tom-Ecological-Assessment.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Movieland Studios — q3326929
 
 - Record: `src/content/parks/movieland-studios-q3326929.json`; outcome: `blocked`.
