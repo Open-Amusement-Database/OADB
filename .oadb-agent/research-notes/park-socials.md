@@ -4878,7 +4878,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 Wikidata claims below were not automatically accepted; handles can be historical, shared or stale. Confirm the matching park and current primary source before applying.
 
 - `src/content/parks/adventure-world-q2587322.json` — https://www.wikidata.org/wiki/Q2587322: threads = adventureworld_official. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/air-zoo-q1721935.json` — https://www.wikidata.org/wiki/Q1721935: x = Air_Zoo. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/amami-park-q11444846.json` — https://www.wikidata.org/wiki/Q11444846: x = amamipark; instagram = amamipark; facebook = amamipark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/angry-birds-activity-park-q95705767.json` — https://www.wikidata.org/wiki/Q95705767: facebook = AngryBirdsActivityParkJB. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/aussie-world-q4822827.json` — https://www.wikidata.org/wiki/Q4822827: youtube = UC-j_OiMoOs2FQ7caMyuwNMw. Next: verify against the official website or the profile’s own matching park identity.
