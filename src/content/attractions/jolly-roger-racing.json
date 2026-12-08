@@ -1,0 +1,69 @@
+{
+  "id": "jolly-roger-racing",
+  "slug": "racing",
+  "draft": false,
+  "parkId": "q15229708",
+  "name": "Racing",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Former Zierer Flitzer portable steel coaster (manufactured in 1975) booked at Jolly Roger Amusement Park by Reithoffer Shows for the 2007 season.",
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-flitzer"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel"
+  },
+  "sources": [
+    {
+      "name": "RCDB: Racing (Jolly Roger Amusement Park)",
+      "url": "https://rcdb.com/3911.htm",
+      "description": "Documents Zierer Flitzer (1975) provided by Reithoffer Shows during the 2007 season at Jolly Roger."
+    }
+  ],
+  "history": [
+    {
+      "date": "2007",
+      "title": "Operates during 2007 season under Reithoffer Shows",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Racing (Jolly Roger Amusement Park)",
+          "url": "https://rcdb.com/3911.htm"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Removed after 2007 season",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Racing (Jolly Roger Amusement Park)",
+          "url": "https://rcdb.com/3911.htm"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "jolly-roger-log-flume",
+  "slug": "log-flume",
+  "name": "Log Flume",
+  "attractionType": "ride",
+  "rideModel": "unknown",
+  "description": "Former log flume water ride added to Jolly Roger Amusement Park in 1983 and subsequently removed prior to 2015.",
+  "sources": [
+    {
+      "name": "Jolly Roger Amusement Parks: History",
+      "url": "https://jollyrogerpark.com/park-info/history/",
+      "description": "Official 1983 timeline entry records Log Flume added."
+    },
+    {
+      "name": "Jolly Roger Amusement Parks: Full Park Map with Legend (October 2026)",
+      "url": "https://jollyrogerpark.com/app/uploads/2026/10/full-park-map-with-legend.png",
+      "description": "Not present on the October 2026 campus map."
+    }
+  ],
+  "history": [
+    {
+      "date": "1983",
+      "title": "Log Flume added",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Jolly Roger Amusement Parks: History",
+          "url": "https://jollyrogerpark.com/park-info/history/"
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "No longer operating by 2015",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Jolly Roger at 30th Street: Attractions (July 3, 2015 archived)",
+          "url": "https://web.archive.org/web/20150703184104/http://jollyrogeroc.com/attractions/"
+        }
+      ]
+    }
+  ],
+  "draft": false,
+  "parkId": "q15229708",
+  "status": "removed",
+  "environment": "outdoor"
+}

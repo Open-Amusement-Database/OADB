@@ -1,0 +1,79 @@
+{
+  "id": "jolly-roger-millers-gold-mine",
+  "slug": "millers-gold-mine",
+  "draft": false,
+  "parkId": "q15229708",
+  "name": "Miller's Gold Mine",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Former Allan Herschell Mite Mouse steel wild mouse roller coaster that operated at Jolly Roger Amusement Park from roughly 1987 to 1989 before relocating to an independent operator at Coney Island in Brooklyn, New York.",
+  "manufacturerIds": [
+    "allan-herschell-company"
+  ],
+  "rideModel": {
+    "rideModelId": "allan-herschell-mite-mouse"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel"
+  },
+  "sources": [
+    {
+      "name": "RCDB: Miller's Gold Mine (Jolly Roger Amusement Park)",
+      "url": "https://rcdb.com/4294.htm",
+      "description": "Documents Allan Herschell Mite Mouse operating at Jolly Roger from around 1987 until 1989 or later."
+    },
+    {
+      "name": "RCDB: Miller's Gold Mine (Coney Island - Independent Vendor 2)",
+      "url": "https://rcdb.com/305.htm",
+      "description": "Documents subsequent independent operation at Coney Island, Brooklyn through at least 1994."
+    }
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "title": "Documented operating at Jolly Roger Amusement Park",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Miller's Gold Mine (Jolly Roger Amusement Park)",
+          "url": "https://rcdb.com/4294.htm"
+        }
+      ]
+    },
+    {
+      "date": "1989",
+      "title": "Removed and relocated to Coney Island",
+      "description": "Left Jolly Roger after 1989 or shortly thereafter and later operated under an independent vendor at Coney Island, Brooklyn through 1994.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Miller's Gold Mine (Jolly Roger Amusement Park)",
+          "url": "https://rcdb.com/4294.htm"
+        },
+        {
+          "name": "RCDB: Miller's Gold Mine (Coney Island - Independent Vendor 2)",
+          "url": "https://rcdb.com/305.htm"
+        }
+      ]
+    }
+  ]
+}
