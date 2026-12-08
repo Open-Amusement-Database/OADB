@@ -1,0 +1,114 @@
+{
+  "id": "sfne-thunderbolt",
+  "slug": "sfne-thunderbolt",
+  "draft": false,
+  "parkId": "q846548",
+  "enclosingParkRegionId": "sfne-main-street",
+  "name": "Thunderbolt",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "philadelphia-toboggan-company"
+  ],
+  "rideModel": {
+    "rideModelId": "wooden-coaster"
+  },
+  "description": "Historic wooden out-and-back/figure-eight roller coaster in Main Street at Six Flags New England. Built for the 1941 season as Cyclone, renamed Thunderbolt in 1942, and equipped with Philadelphia Toboggan Coasters trains.",
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "philadelphia-toboggan-company"
+    ],
+    "restraintType": "lapBar"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "wood",
+    "supportMaterial": "wood",
+    "metrics": {
+      "heightM": 21.3,
+      "maxSpeedKmh": 64.4,
+      "inversionsCount": 0
+    },
+    "lengthM": 792.5
+  },
+  "imageIds": [
+    "626cf9c1-c0df-460b-a7af-730cef90d8af"
+  ],
+  "primaryImageId": "626cf9c1-c0df-460b-a7af-730cef90d8af",
+  "sources": [
+    {
+      "name": "Six Flags New England: Thunderbolt",
+      "url": "https://www.sixflags.com/newengland/attractions/thunderbolt",
+      "description": "Official attraction page identifying Main Street location, 1941 introduction, and 48-inch minimum height. Checked 2026-12-08."
+    },
+    {
+      "name": "Six Flags New England: 2026 Guest Accessibility Guide, page 46",
+      "url": "https://media.qrtiger.com/files/2026/05/sfne-26-0015-guest-accessibility-guide-(1).pdf",
+      "description": "Confirms 48-inch (122 cm) minimum height, individual lap bar and seatbelt."
+    },
+    {
+      "name": "Six Flags New England: 2026 Park Map (SFNE-26-0009)",
+      "url": "https://www.sixflags.com/newengland/park-map",
+      "description": "Places the attraction in Main Street on the 2026 official park map. Checked 2026-12-08."
+    },
+    {
+      "name": "Coasterpedia: Thunderbolt (Six Flags New England)",
+      "url": "https://coasterpedia.net/wiki/Thunderbolt_%28Six_Flags_New_England%29",
+      "description": "Documents 1941 opening as Cyclone, 1942 rename to Thunderbolt, Joseph E. Drambour / Harry C. Baker / Harry G. Traver build credits, PTC trains, 70 ft height, 2,600 ft length, and 40 mph speed."
+    }
+  ],
+  "history": [
+    {
+      "date": "1941",
+      "title": "Opened at Riverside Park as Cyclone",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Cyclone"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Six Flags New England: Thunderbolt",
+          "url": "https://www.sixflags.com/newengland/attractions/thunderbolt",
+          "description": "Credits 1941 introduction year."
+        },
+        {
+          "name": "Coasterpedia: Thunderbolt (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Thunderbolt_%28Six_Flags_New_England%29"
+        }
+      ]
+    },
+    {
+      "date": "1942",
+      "title": "Renamed Thunderbolt",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Cyclone",
+          "newValue": "Thunderbolt"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Thunderbolt (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Thunderbolt_%28Six_Flags_New_England%29"
+        }
+      ]
+    }
+  ]
+}

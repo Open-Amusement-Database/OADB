@@ -4,18 +4,176 @@
   "draft": false,
   "parkId": "q1850562",
   "name": "Powder Kegs",
-  "sources": [
-    {
-      "name": "Lightwater Valley — Powder Kegs",
-      "url": "https://lightwatervalley.co.uk/rides/view/powder-kegs",
-      "description": "Operator’s attraction page identifies the experience and its admission conditions."
-    }
-  ],
   "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "HUSS Break Dance 4 flat ride in Skeleton Cove at Lightwater Valley. Originally opened in 1998 as Rodeo at Six Flags New England, then relocated to Loudoun Castle as Stormbreaker before opening at Lightwater Valley in 2011.",
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "rideModel": {
+    "rideModelId": "huss-break-dance-4"
+  },
   "heightRestrictionCm": {
     "min": 120,
     "minUnaccompanied": 130
   },
+  "capacity": {
+    "trainsOrVehicles": 12,
+    "seatsPerVehicle": 2,
+    "ridersPerCycle": 24,
+    "ridersPerHour": 720,
+    "ridersPerHourMethod": "claimed"
+  },
   "enclosingParkRegionId": "lightwater-valley-skeleton-cove",
-  "status": "operating"
+  "status": "operating",
+  "sources": [
+    {
+      "name": "Lightwater Valley: Powder Kegs",
+      "url": "https://lightwatervalley.co.uk/rides/view/powder-kegs",
+      "description": "Operator's attraction page identifies Skeleton Cove location, active operating status, and 1.20 m accompanied / 1.30 m unaccompanied height rules. Checked 2026-12-08."
+    },
+    {
+      "name": "UK Theme Park Spy: Powder Kegs",
+      "url": "https://www.ukthemeparkspy.co.uk/ride-directory/powder-kegs/",
+      "description": "Regional UK directory confirming 2011 Lightwater Valley opening year and HUSS manufacturer. Checked 2026-12-08."
+    },
+    {
+      "name": "HUSS Park Attractions: Break Dance 4",
+      "url": "https://www.hussrides.com/en/family-rides/break-dance-4/",
+      "description": "Official HUSS product sheet specifying 12 gondolas on 3 arms, 24 total passengers, 1.20 m minimum height, and 720 pph capacity."
+    },
+    {
+      "name": "Coasterpedia: Rodeo (Six Flags New England)",
+      "url": "https://coasterpedia.net/wiki/Rodeo_(Six_Flags_New_England)",
+      "description": "Documents 1998-2007 operation as Rodeo at Six Flags New England and relocation via Parkware Ltd. / Loudoun Castle (Stormbreaker, 2008-2010) to Lightwater Valley."
+    },
+    {
+      "name": "English Wikipedia: Six Flags New England",
+      "url": "https://en.wikipedia.org/wiki/Six_Flags_New_England#Former_attractions",
+      "description": "Corroborates 1998-2007 Rodeo timeline and transfer to Loudoun Castle as Stormbreaker."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998",
+      "title": "Opened at Riverside Park (Six Flags New England) as Rodeo",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q846548"
+        },
+        {
+          "path": "name",
+          "newValue": "Rodeo"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "English Wikipedia: Six Flags New England",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_New_England#Former_attractions"
+        },
+        {
+          "name": "Coasterpedia: Rodeo (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Rodeo_(Six_Flags_New_England)"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Closed at Six Flags New England",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "English Wikipedia: Six Flags New England",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_New_England#Former_attractions"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Relocated to Loudoun Castle as Stormbreaker",
+      "description": "Acquired by Parkware Ltd. and reopened at Loudoun Castle in Galston, Scotland.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q846548",
+          "newValue": "q15242976"
+        },
+        {
+          "path": "name",
+          "oldValue": "Rodeo",
+          "newValue": "Stormbreaker"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Rodeo (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Rodeo_(Six_Flags_New_England)"
+        }
+      ]
+    },
+    {
+      "date": "2010-09",
+      "title": "Closed with Loudoun Castle",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "English Wikipedia: Six Flags New England",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_New_England#Former_attractions"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Relocated to Lightwater Valley as Powder Kegs",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q15242976",
+          "newValue": "q1850562"
+        },
+        {
+          "path": "name",
+          "oldValue": "Stormbreaker",
+          "newValue": "Powder Kegs"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "UK Theme Park Spy: Powder Kegs",
+          "url": "https://www.ukthemeparkspy.co.uk/ride-directory/powder-kegs/"
+        },
+        {
+          "name": "Lightwater Valley: Powder Kegs",
+          "url": "https://lightwatervalley.co.uk/rides/view/powder-kegs"
+        }
+      ]
+    }
+  ]
 }
