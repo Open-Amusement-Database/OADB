@@ -4026,13 +4026,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q105248997; https://www.findglocal.com/EG/Sadat-City/182468693467503/Sindbad-City-AquaPark
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Six Flags America — q1749186
-
-- Record: `src/content/parks/six-flags-america-q1749186.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q1749186; https://www.princegeorgescountymd.gov/departments-offices/news-events/news/prince-georges-county-residents-have-opportunity-have-their-voices-heard-future-former-six-flags
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Six Flags AstroWorld — q432237
 
 - Record: `src/content/parks/six-flags-astroworld-q432237.json`; outcome: `blocked`.
