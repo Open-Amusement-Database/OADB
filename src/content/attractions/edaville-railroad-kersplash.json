@@ -1,0 +1,136 @@
+{
+  "id": "edaville-railroad-kersplash",
+  "slug": "edaville-railroad-kersplash",
+  "draft": false,
+  "name": "Kersplash",
+  "parkId": "q5335725",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "e-and-f-miler-industries"
+  ],
+  "rideModel": "unknown",
+  "vehicles": {
+    "seatsPerVehicle": 4
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "description": "E&F Miler Industries water coaster that operated at Washington State Fair in Puyallup from 1995 to 2012 before relocating to Edaville around 2013 to 2014. Partially assembled behind Thomas Land, it remained SBNO without opening to the public and was dismantled by 2023.",
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase: Kersplash (Edaville Family Theme Park)",
+      "url": "https://rcdb.com/11937.htm",
+      "description": "Documents E&F Miler Water Coaster / Kersplash transferred from Washington State Fair, standing SBNO at Edaville from 2013-2014 until removal by 2023."
+    },
+    {
+      "name": "Roller Coaster DataBase: Kersplash (Washington State Fair)",
+      "url": "https://rcdb.com/2929.htm",
+      "description": "Records 1995 to 2012 operating run at Washington State Fair in Puyallup prior to relocation to Edaville."
+    },
+    {
+      "name": "Karen and Jay's Excursions: Edaville Family Theme Park trip report (July 1, 2019)",
+      "url": "http://www.karenandjay.com/trips/edaville19/edaville19.html",
+      "description": "Firsthand 2019 observation of Kersplash standing partially assembled and unfinished behind Thomas Land."
+    }
+  ],
+  "history": [
+    {
+      "date": "1995",
+      "title": "Opened at Washington State Fair",
+      "description": "Installed by E&F Miler Industries at Washington State Fair in Puyallup, operating through 2012.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase: Kersplash (Washington State Fair)",
+          "url": "https://rcdb.com/2929.htm",
+          "description": "Records 1995 opening at Washington State Fair."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "washington-state-fair-puyallup"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2012",
+      "title": "Closed at Washington State Fair",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase: Kersplash (Washington State Fair)",
+          "url": "https://rcdb.com/2929.htm",
+          "description": "Records 2012 closure at Washington State Fair."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Relocated to Edaville and partially erected (SBNO)",
+      "description": "Relocated to Edaville around 2013 to 2014 and partially assembled beside Thomas Land, but construction stalled and the ride never opened to guests.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase: Kersplash (Edaville Family Theme Park)",
+          "url": "https://rcdb.com/11937.htm",
+          "description": "Documents 2013-2014 arrival and SBNO status at Edaville."
+        },
+        {
+          "name": "Karen and Jay's Excursions: Edaville Family Theme Park trip report (July 1, 2019)",
+          "url": "http://www.karenandjay.com/trips/edaville19/edaville19.html",
+          "description": "Confirms unfinished structure standing in July 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "washington-state-fair-puyallup",
+          "newValue": "q5335725"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Dismantled without opening",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase: Kersplash (Edaville Family Theme Park)",
+          "url": "https://rcdb.com/11937.htm",
+          "description": "Records removal by 2023."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}
