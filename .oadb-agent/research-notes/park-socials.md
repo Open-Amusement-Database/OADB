@@ -4768,13 +4768,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8031893; https://rcdb.com/5970.htm
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Wonderland Amusement Park — q8031894
-
-- Record: `src/content/parks/wonderland-amusement-park-q8031894.json`; outcome: `conflicting`.
-- Gap: Wikidata-linked article identifies historic Massachusetts park; search returns current Amarillo park. Reject Amarillo accounts.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8031894; https://www.wonderlandpark.com/
-- Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
-
 ### Wonderland Amusement Park — q8031896
 
 - Record: `src/content/parks/wonderland-amusement-park-q8031896.json`; outcome: `conflicting`.
