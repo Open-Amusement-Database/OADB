@@ -1,0 +1,134 @@
+{
+  "id": "trimper-rides-tidal-wave",
+  "slug": "trimper-rides-tidal-wave",
+  "parkId": "q7842260",
+  "draft": false,
+  "name": "Tidal Wave",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Vekoma Boomerang shuttle coaster opened in 1986 with Arrow Dynamics 28-seat train, standing 35.5 m (116.5 ft) tall and running forward and backward through a cobra roll and vertical loop at speeds up to 75.6 km/h (47 mph). Minimum height 48 in (122 cm).",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "vekoma",
+      "role": "manufacturer"
+    },
+    {
+      "orgId": "arrow-dynamics",
+      "role": "supplier",
+      "notes": "Arrow Dynamics built the 7-car train per RCDB."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "boomerang-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "ridersPerCycle": 28,
+    "cycleTimeSeconds": 108,
+    "ridersPerHour": 760,
+    "ridersPerHourMethod": "claimed"
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "arrow-dynamics"
+    ],
+    "count": 1,
+    "carsPerTrain": 7,
+    "seatsPerVehicle": 4,
+    "restraintType": "overTheShoulder"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 285,
+    "metrics": {
+      "heightM": 35.5,
+      "maxSpeedKmh": 75.6,
+      "inversionsCount": 3
+    }
+  },
+  "location": {
+    "lat": 38.327,
+    "lng": -75.0883
+  },
+  "imageIds": [
+    "12aa6519-e564-4908-b279-fd04d95d41b7",
+    "0fdd1203-2fbf-4f9b-a3e4-1703764cad59"
+  ],
+  "primaryImageId": "12aa6519-e564-4908-b279-fd04d95d41b7",
+  "sources": [
+    {
+      "name": "Trimper Rides: Tidal Wave",
+      "url": "https://trimperrides.com/ride/tidal-wave/",
+      "description": "Official ride page with height requirement and attraction overview. Checked 2026-12-08."
+    },
+    {
+      "name": "Trimper Rides: Ride Directory",
+      "url": "https://trimperrides.com/rides/",
+      "description": "Official 2026 ride directory listing active rides and height rules. Checked 2026-12-08."
+    },
+    {
+      "name": "Trimper Rides: Accessibility Guide (March 2025)",
+      "url": "https://trimperrides.com/wp-content/uploads/2025/03/binder_low_acc.pdf",
+      "description": "33-page operator accessibility guide documenting ride locations, onboarding notes, sensory cues, and height limits."
+    },
+    {
+      "name": "Trimper Rides: Official Park Map (July 2025)",
+      "url": "https://trimperrides.com/wp-content/uploads/2025/07/map-scaled.png",
+      "description": "Official July 2025 illustrated campus map locating indoor Carousel Building and outdoor lot attractions."
+    },
+    {
+      "name": "OceanCity.com: Celebrating 125 years of Trimper Rides (August 17, 2018)",
+      "url": "https://www.oceancity.com/blog/celebrating-125-years-of-trimper-rides",
+      "description": "125th anniversary feature documenting park history and complete 2018 indoor/outdoor ride roster."
+    },
+    {
+      "name": "RCDB: Tidal Wave (Trimper Rides)",
+      "url": "https://rcdb.com/300.htm",
+      "description": "Roller Coaster DataBase entry #300."
+    },
+    {
+      "name": "OpenStreetMap contributors: Tidal Wave",
+      "url": "https://www.openstreetmap.org/way/1286713615",
+      "description": "Mapped attraction feature corroborated by official park map. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1986",
+      "title": "Opens at Trimper's Rides",
+      "description": "Opened as Ocean City's tallest roller coaster.",
+      "sources": [
+        {
+          "name": "OceanCity.com: Celebrating 125 years of Trimper Rides (August 17, 2018)",
+          "url": "https://www.oceancity.com/blog/celebrating-125-years-of-trimper-rides",
+          "description": "125th anniversary feature documenting park history and complete 2018 indoor/outdoor ride roster."
+        },
+        {
+          "name": "RCDB: Tidal Wave (Trimper Rides)",
+          "url": "https://rcdb.com/300.htm",
+          "description": "Roller Coaster DataBase entry #300."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
