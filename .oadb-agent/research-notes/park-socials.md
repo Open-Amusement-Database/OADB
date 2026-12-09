@@ -4740,13 +4740,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8031892; https://aroundus.com/p/56518443-wonderland-amusement-park
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Wonderland Amusement Park — q8031893
-
-- Record: `src/content/parks/wonderland-amusement-park-q8031893.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8031893; https://rcdb.com/5970.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Wonderland Amusement Park — q8031896
 
 - Record: `src/content/parks/wonderland-amusement-park-q8031896.json`; outcome: `conflicting`.
