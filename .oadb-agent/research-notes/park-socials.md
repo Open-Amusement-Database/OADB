@@ -459,13 +459,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5048868; https://casinopiernj.com/; https://casinopiernj.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Celebration City — q2943892
-
-- Record: `src/content/parks/celebration-city-q2943892.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q2943892; https://www.bransoncelebrationcity.com/; https://www.frommers.com/destinations/branson/attractions/celebration-city/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Centro-Park — q895689
 
 - Record: `src/content/parks/centro-park-q895689.json`; outcome: `blocked`.
