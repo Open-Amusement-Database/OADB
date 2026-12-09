@@ -2,6 +2,13 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [Frog Hopper](../../../src/content/attractions/amazing-pizza-machine-frog-hopper.json) | The Amazing Pizza Machine, Omaha (`q7713331`) | The operator describes a mini tower and uses the Frog Hopper name. No installation credit was found, so it is not recorded as an S&S Frog Hopper. Confirm the manufacturer. |
+| [Wild Ride](../../../src/content/attractions/amazing-pizza-machine-wild-ride.json) | The Amazing Pizza Machine, Omaha (`q7713331`) | The June 2026 field-trip package still sells it, and the public rides directory does not list it. A 2007 release calls it a roller coaster; a March 2006 notice calls it a spinning ride. Confirm that the unit is still installed and identify the model. |
+| [Mission Vortex](../../../src/content/attractions/amazing-pizza-machine-mission-vortex.json) | The Amazing Pizza Machine, Omaha (`q7713331`) | Current thrill ride with a 48-inch solo minimum. Manufacturer and opening date were not found. |
+| [The Voyager](../../../src/content/attractions/amazing-pizza-machine-the-voyager.json) | The Amazing Pizza Machine, Omaha (`q7713331`) | Motion virtual-reality ride. Manufacturer and opening date were not found. |
+| [Mtn. Dew Go-Kart Racing](../../../src/content/attractions/amazing-pizza-machine-go-kart-racing.json) | The Amazing Pizza Machine, Omaha (`q7713331`) | Indoor electric karts, opened as the Coca-Cola Grand Spree. Manufacturer was not found. |
+| [Cogswell’s Crazy Cars](../../../src/content/attractions/amazing-pizza-machine-crazy-cars.json) | The Amazing Pizza Machine, Omaha (`q7713331`) | Electric bumper cars. Manufacturer was not found. |
+| [Kiddie train, Teacups and Carousel](../../../src/content/attractions/amazing-pizza-machine-kiddie-train.json) | The Amazing Pizza Machine, Omaha (`q7713331`) | Three children’s rides in Cogswell’s Clubhouse. Manufacturers were not found. |
 | [Merlin's Apprentice Ride](../../../src/content/attractions/legoland-discovery-kansas-city-merlins-apprentice.json) | LEGOLAND Discovery Center Kansas City (`q20711325`) | The pedal-to-rise mechanism matches Zamperla Magic Bikes, and a fan database assigns that model, but no Kansas City inspection or manufacturer credit was found. Confirm the maker before setting `rideModel`. |
 | [Catapult Falls](https://www.intamin.com/project/catapult-falls/) | SeaWorld San Antonio | [Intamin Flume Ride](../../../src/content/rideModels/intamin-flume-ride.json) |
 | [Cyborg Cyber Spin](https://www.intamin.com/project/cyborg-cyber-spin/) | Six Flags Great Adventure | [Intamin Tourbillon](../../../src/content/rideModels/intamin-tourbillon.json) |
