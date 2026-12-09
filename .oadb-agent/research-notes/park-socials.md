@@ -4579,13 +4579,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q131287818; http://vrzone-pic.com/shinjuku/; https://www.bandainamco.co.jp/cgi-bin/releases/index.cgi/file/view/5766?entry_id=5274
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Walt Disney's Riverfront Square — q7963922
-
-- Record: `src/content/parks/walt-disneys-riverfront-square-q7963922.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7963922; https://acronymsmeanings.com/references-for/walt-disneys-riverfront-square
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Wasalandia — q3566486
 
 - Record: `src/content/parks/wasalandia-q3566486.json`; outcome: `notFound`.
