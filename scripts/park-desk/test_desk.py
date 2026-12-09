@@ -8,11 +8,12 @@ import sys
 import tempfile
 import time
 import unittest
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
 
-from providers import seven_day
+from providers import advertised_modes, permission_mode_options, seven_day
 from runs import RUNS, SKILL, git, read, save
 
 HERE = Path(__file__).resolve().parent
@@ -61,6 +62,59 @@ class GrokQuota(unittest.TestCase):
         )
         self.assertEqual(75, monthly["remaining"])
         self.assertEqual("Included", monthly["period"])
+
+
+class PermissionModes(unittest.TestCase):
+    def test_grok_agent_modes_are_not_permission_settings(self):
+        options, current, config_id = advertised_modes(
+            {
+                "configOptions": [
+                    {
+                        "id": "model",
+                        "category": "model",
+                        "type": "select",
+                        "currentValue": "grok-4.7",
+                        "options": [{"value": "grok-4.7", "name": "Grok 4.7"}],
+                    }
+                ],
+                "modes": {
+                    "currentModeId": "default",
+                    "availableModes": [
+                        {"id": "default", "name": "Agent"},
+                        {"id": "plan", "name": "Plan"},
+                        {"id": "ask", "name": "Ask"},
+                    ],
+                },
+            }
+        )
+        self.assertEqual("default", current)
+        self.assertIsNone(config_id)
+        self.assertEqual([], permission_mode_options(options))
+
+    def test_codex_approval_presets_stay_selectable(self):
+        options, current, config_id = advertised_modes(
+            {
+                "configOptions": [
+                    {
+                        "id": "mode",
+                        "name": "Mode",
+                        "category": "mode",
+                        "type": "select",
+                        "currentValue": "read-only",
+                        "options": [
+                            {"value": "read-only", "name": "Read-only"},
+                            {"value": "workspace-write", "name": "Workspace access"},
+                        ],
+                    }
+                ]
+            }
+        )
+        self.assertEqual("read-only", current)
+        self.assertEqual("mode", config_id)
+        self.assertEqual(
+            ["read-only", "workspace-write"],
+            [option["id"] for option in permission_mode_options(options)],
+        )
 
 
 class QuestionText(unittest.TestCase):
@@ -126,8 +180,18 @@ class Acceptance(unittest.TestCase):
         self.action("connect", provider="Grok Build")
         state = self.wait()
         self.assertEqual("grok", state["connection"]["agent"])
+        self.assertEqual([], state["connection"]["modes"])
         self.assertEqual(80, state["state"]["grokUsage"]["remaining"])
         self.assertEqual("Weekly", state["state"]["grokUsage"]["period"])
+        self.assertNotIn("--always-approve", (self.ctl / "grok-argv").read_text())
+        self.assertIsNone(json.loads((self.ctl / "grok-session-meta").read_text())["yoloMode"])
+        self.action("connect", provider="Grok Build", alwaysApprove=True)
+        state = self.wait()
+        self.assertTrue(state["state"]["alwaysApprove"])
+        self.assertIn("agent --always-approve stdio", (self.ctl / "grok-argv").read_text())
+        meta = json.loads((self.ctl / "grok-session-meta").read_text())
+        self.assertEqual("session/new", meta["method"])
+        self.assertIs(True, meta["yoloMode"])
 
     def test_grok_included_cutoff(self):
         (self.ctl / "billing").write_text(
@@ -145,9 +209,11 @@ class Acceptance(unittest.TestCase):
                 ]
             )
         )
-        self.start(provider="Grok Build", cutoff=20)
+        self.start(provider="Grok Build", cutoff=20, mode="plan")
         state = self.wait(error=True)
         self.assertIn("9%", state["error"])
+        self.assertIsNone(state["state"]["mode"])
+        self.assertFalse((self.ctl / "set-mode").exists())
         self.assertEqual(0, state["count"])
         self.assertFalse((self.ctl / "assignments").exists())
 
@@ -188,8 +254,23 @@ class Acceptance(unittest.TestCase):
             time.sleep(0.04)
         self.fail(str(self.state()))
 
-    def start(self, provider="Codex", cutoff=50):
-        self.action("start", provider=provider, cutoff=cutoff, model="m2")
+    def start(self, provider="Codex", cutoff=50, mode=None):
+        args = {"provider": provider, "cutoff": cutoff, "model": "m2"}
+        if mode is not None:
+            args["mode"] = mode
+        self.action("start", **args)
+
+    def post(self, name, **args):
+        request = urllib.request.Request(
+            self.url + "/api/action",
+            data=json.dumps(dict(action=name, **args)).encode(),
+            headers={"Content-Type": "application/json", "Origin": self.url},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=5) as response:
+                return response.status, {}
+        except urllib.error.HTTPError as error:
+            return error.code, json.load(error)
 
     def test_cutoff_and_handoff(self):
         self.start()
@@ -320,6 +401,21 @@ class Acceptance(unittest.TestCase):
         self.action("open", id=self.run_id)
         self.assertIn("Cannot verify", self.wait(error=True)["error"])
         self.assertEqual(prior, checkpoint.read_bytes())
+
+    def test_stale_permission_click_keeps_the_request(self):
+        (self.ctl / "permission").touch()
+        self.start("Antigravity")
+        pending = self.wait(lambda s: s["permission"])["permission"]
+        self.assertEqual("once", pending["options"][0]["optionId"])
+        for choice, request_id in (("once", "stale"), ("nope", pending["id"])):
+            code, body = self.post("permission", choice=choice, requestId=request_id)
+            self.assertEqual(400, code)
+            self.assertIn("expired", body["error"])
+            self.assertEqual(pending["id"], self.state()["permission"]["id"])
+        self.action("pause")
+        self.action("permission", choice="once", requestId=pending["id"])
+        self.assertEqual(1, self.wait()["count"])
+        self.assertIsNone(self.state()["permission"])
 
     def test_live_park_checklist(self):
         (self.ctl / "permission").touch()
