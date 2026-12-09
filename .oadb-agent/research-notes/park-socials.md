@@ -2503,9 +2503,9 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 ### Nickelodeon Universe — q59563752
 
 - Record: `src/content/parks/nickelodeon-universe-q59563752.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q59563752; https://corp.americandream.com/venue/nickelodeon-universe; https://www.americandream.com:443/venue/nickelodeon-universe; https://nickelodeonuniverse.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
+- Gap: No park-specific social profile was established. The Mall of America Facebook and Instagram accounts belong to `q3339833`. The August 27, 2025 American Dream terms name Ameream LLC for the website and do not link a profile. The live venue page timed out on 2026-12-09.
+- Evidence: https://www.wikidata.org/wiki/Q59563752; https://www.americandream.com/terms; https://www.americandream.com/venue/nickelodeon-universe
+- Next: Add a social URL only if an American Dream page or the profile itself identifies the East Rutherford park rather than Mall of America.
 
 ### Ninja Kingdom Ise — q11378931
 
