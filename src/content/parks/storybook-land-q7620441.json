@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q7620441",
   "slug": "storybook-land",
   "wikidataId": "Q7620441",
@@ -12,12 +12,99 @@
     "region": "New Jersey",
     "countryCode": "US"
   },
+  "geo": {
+    "lat": 39.422004,
+    "lng": -74.5912497
+  },
+  "timezone": "America/New_York",
   "website": "https://storybookland.com/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Storybook_Land",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "New Jersey"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Atlantic County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Egg Harbor Township"
+    }
+  ],
+  "imageIds": ["6b104a8e-94f2-4d54-aa1f-5af0ef7401c7"],
+  "primaryImageId": "6b104a8e-94f2-4d54-aa1f-5af0ef7401c7",
   "sources": [
     {
-      "name": "Storybook Land — official website",
+      "name": "Storybook Land — homepage",
       "url": "https://storybookland.com/",
-      "description": "Checked 2026-11-15. Identifies the operating family theme park in Egg Harbor Township, New Jersey, and supplies its postal address."
+      "description": "Checked 2026-12-09. Presents an operating children's theme park in Egg Harbor Township, open from spring through December, with 19 rides and separate ticketed Halloween and Christmas events. Says the family has made memories since 1955 and that Cinderoller Coaster is open. The winter closure is a regular off-season, so seasonal was not set. The page does not present the park as a water park."
+    },
+    {
+      "name": "Storybook Land — rides",
+      "url": "https://storybookland.com/rides",
+      "description": "Checked 2026-12-09. Says the Fricano family has built, owned, and operated Storybook Land since 1955. Lists 19 current rides. No registered company name is given, so no organization record was created."
+    },
+    {
+      "name": "The Philadelphia Inquirer — Q&A: Storybook Land",
+      "url": "https://www.inquirer.com/philly/news/new_jersey/20150822_Q_A__Storybook_Land.html",
+      "description": "Published 22 August 2015. Places the park at 6415 Black Horse Pike, Egg Harbor Township, and says John and Esther Fricano opened it in July 1955. The lede says the park covers 20 acres; Jessica Fricano says about 25 acres. Area was left unset because those figures disagree with each other and with the Wikipedia infobox."
+    },
+    {
+      "name": "Shore Local — The story of Storybook Land",
+      "url": "https://shorelocalnews.com/the-story-of-storybook-land/",
+      "description": "Bruce Klauber, 27 December 2024, explicitly retelling a 2015 NJ.com interview. Says the park opened in 1955, three months before Disneyland, after John Fricano bought 5 acres in 1954. Its 'now 20 acres' and '16 rides' repeat that 2015 account and were not used as the 2026 inventory. The NJ.com page returned HTTP 403 and was not in the Wayback Machine."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/128366272",
+      "description": "Way 128366272 is a tourism=theme_park polygon named Storybook Land, tagged with storybookland.com and Q7620441. The stored pin is the 2026-12-09 Nominatim point for that way and lies inside the polygon. English hierarchy labels are New Jersey (admin_level 4), Atlantic County (6), and Egg Harbor Township (8). OpenStreetMap data is ODbL. One sequential Nominatim search used the repository user agent and was cached."
+    },
+    {
+      "name": "Wikimedia Commons — Storybook Land road sign",
+      "url": "https://commons.wikimedia.org/wiki/File:Storybook_Land_(New_Jersey)_road_sign_1.jpg",
+      "description": "Martin Lewison, 28 June 2025, CC BY 4.0. The roadside sign reads Storybook Land and shows 1955 and 2025. Imported as the park image. File:StorybookLand.jpg is Free Art License, which the importer does not accept. File:T5KFymFlSCC0EGSJCJWvqA.jpg is CC0 but shows a Wurlitzer organ in a garage, not the park."
+    },
+    {
+      "name": "English Wikipedia — Storybook Land",
+      "url": "https://en.wikipedia.org/wiki/Storybook_Land",
+      "description": "Identifies this Egg Harbor Township park. The infobox says 12 acres and the lead says 20 acres. Neither area was stored."
+    }
+  ],
+  "history": [
+    {
+      "date": "1955",
+      "title": "Opened",
+      "description": "The operator and the June 2025 roadside sign date the park to 1955. The Inquirer says July 1955. Shore Local, retelling the unopened 2015 NJ.com interview, says the opening was three months before Disneyland. The year is recorded and the month is unresolved.",
+      "sources": [
+        {
+          "name": "Storybook Land — homepage",
+          "url": "https://storybookland.com/",
+          "description": "Checked 2026-12-09. Says the park has been making memories since 1955."
+        },
+        {
+          "name": "The Philadelphia Inquirer — Q&A: Storybook Land",
+          "url": "https://www.inquirer.com/philly/news/new_jersey/20150822_Q_A__Storybook_Land.html",
+          "description": "Published 22 August 2015. Says the park opened in July 1955."
+        },
+        {
+          "name": "Shore Local — The story of Storybook Land",
+          "url": "https://shorelocalnews.com/the-story-of-storybook-land/",
+          "description": "27 December 2024. Says the park opened in 1955, three months before Disneyland, while retelling a 2015 NJ.com interview that could not be opened."
+        },
+        {
+          "name": "Wikimedia Commons — Storybook Land road sign",
+          "url": "https://commons.wikimedia.org/wiki/File:Storybook_Land_(New_Jersey)_road_sign_1.jpg",
+          "description": "Photograph of 28 June 2025. The park's own sign displays 1955 and 2025."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
