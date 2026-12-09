@@ -1543,10 +1543,10 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Hydro Adventures — q38250764
 
-- Record: `src/content/parks/hydro-adventures-q38250764.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q38250764; https://en.wikipedia.org/wiki/Hydro_Adventures
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/hydro-adventures-q38250764.json`; outcome: `notFound` for a verified official account. Park identity and permanent 2020 closure are recorded on the park and in the historical-deferral ledger.
+- Gap: KAIT (August 7, 2020) says the sale announcement was posted on social media and credits a photo to “Hydro Adventures via Facebook,” but it does not give an account URL. No park-specific Facebook, Instagram, or other official account page was opened. `https://hydroadventures.com/` returned HTTP 500 on December 9, 2026.
+- Evidence/discovery: https://www.kait8.com/2020/08/07/water-park-owners-pulling-plug/; https://www.kfvs12.com/2020/08/07/hydro-adventures-water-park-sale/; https://www.wikidata.org/wiki/Q38250764
+- Next: On the historical pass, open the Facebook account behind the August 2020 KAIT credit, if it still resolves, and record it only if the page identifies this Poplar Bluff park. Do not attach Sky High Fun Zone’s accounts to this record.
 
 ### Ice and Snow World — q10895490
 
