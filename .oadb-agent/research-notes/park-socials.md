@@ -4621,13 +4621,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7979185; https://aroundus.com/p/5830738-wedgewood-village-amusement-park
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Wenona Beach Amusement Park — q20645686
-
-- Record: `src/content/parks/wenona-beach-amusement-park-q20645686.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q20645686; https://en.wikipedia.org/wiki/Wenona_Beach_Amusement_Park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### West View Park — q7986790
 
 - Record: `src/content/parks/west-view-park-q7986790.json`; outcome: `notInvestigated`.
