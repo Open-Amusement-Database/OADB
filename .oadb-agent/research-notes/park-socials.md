@@ -1828,13 +1828,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6479071; https://lakesideamusementpark.com.clearwebstats.com/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Land of Make Believe (amusement park) — q14705697
-
-- Record: `src/content/parks/land-of-make-believe-amusement-park-q14705697.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q14705697; http://www.landofmakebelieve.com/; https://visitnj.org/land-make-believe-pirates-cove
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Ålandsparken — q8077160
 
 - Record: `src/content/parks/landsparken-q8077160.json`; outcome: `notFound`.
