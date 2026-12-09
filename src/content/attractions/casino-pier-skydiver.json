@@ -1,0 +1,71 @@
+{
+  "id": "casino-pier-skydiver",
+  "slug": "casino-pier-skydiver",
+  "draft": false,
+  "name": "Skydiver",
+  "parkId": "q5048868",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Chance Sky Diver. Coasterpedia dates it from 1966 to 1982 and says it was storm damaged.",
+  "manufacturerIds": [
+    "chance-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "chance-sky-diver"
+  },
+  "sources": [
+    {
+      "name": "Coasterpedia — Casino Pier",
+      "url": "https://coasterpedia.net/wiki/Casino_Pier",
+      "description": "Opened park page listing present and past installations, manufacturers, and years. Checked 9 December 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "1966",
+      "title": "Opened at Casino Pier",
+      "description": "Skydiver is recorded in operation at Casino Pier.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Casino Pier",
+          "url": "https://coasterpedia.net/wiki/Casino_Pier",
+          "description": "Opened park page listing present and past installations, manufacturers, and years. Checked 9 December 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5048868"
+        },
+        {
+          "path": "name",
+          "newValue": "Skydiver"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "title": "Closed at Casino Pier",
+      "description": "Coasterpedia says it was storm damaged in 1982.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Casino Pier",
+          "url": "https://coasterpedia.net/wiki/Casino_Pier",
+          "description": "Opened park page listing present and past installations, manufacturers, and years. Checked 9 December 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

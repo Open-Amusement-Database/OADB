@@ -1,0 +1,84 @@
+{
+  "id": "casino-pier-log-flume",
+  "slug": "casino-pier-log-flume",
+  "draft": false,
+  "name": "Log Flume",
+  "parkId": "q5048868",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Reverchon log flume destroyed when Hurricane Sandy collapsed part of the pier.",
+  "manufacturerIds": [
+    "reverchon-industries"
+  ],
+  "rideModel": {
+    "rideModelId": "reverchon-log-flume"
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "waterCurrent"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Coasterpedia — Casino Pier",
+      "url": "https://coasterpedia.net/wiki/Casino_Pier",
+      "description": "Opened park page listing present and past installations, manufacturers, and years. Checked 9 December 2026."
+    },
+    {
+      "name": "Coasterpedia — Casino Pier history",
+      "url": "https://coasterpedia.net/wiki/Casino_Pier",
+      "description": "The opened history section says Sandy destroyed the log flume along with Star Jet and Stillwalk Manor. Checked 9 December 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "1997",
+      "title": "Opened at Casino Pier",
+      "description": "Log Flume is recorded in operation at Casino Pier.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Casino Pier",
+          "url": "https://coasterpedia.net/wiki/Casino_Pier",
+          "description": "Opened park page listing present and past installations, manufacturers, and years. Checked 9 December 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5048868"
+        },
+        {
+          "path": "name",
+          "newValue": "Log Flume"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2012-10-29",
+      "title": "Closed at Casino Pier",
+      "description": "Hurricane Sandy destroyed this installation on 29 October 2012.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Casino Pier",
+          "url": "https://coasterpedia.net/wiki/Casino_Pier",
+          "description": "Opened park page listing present and past installations, manufacturers, and years. Checked 9 December 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}
