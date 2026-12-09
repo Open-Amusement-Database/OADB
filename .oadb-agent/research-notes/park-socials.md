@@ -4141,9 +4141,9 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 ### Storybook Land — q7620441
 
 - Record: `src/content/parks/storybook-land-q7620441.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7620441; https://storybookland.com/site-cannot-be-accessed-from-your-current-location.html; https://www.storybookland.com/site-cannot-be-accessed-from-your-current-location.html; https://storybookland.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
+- Gap: The homepage and rides page opened on 2026-12-09 and the extracted pages did not include a social-account URL. Aggregator profiles were not used. This does not establish that no account exists.
+- Evidence/discovery: https://storybookland.com/; https://storybookland.com/rides; https://www.wikidata.org/wiki/Q7620441
+- Next: Use an account that links back to storybookland.com and this Egg Harbor Township park.
 
 ### Storyland — q7620452
 
