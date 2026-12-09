@@ -1,0 +1,87 @@
+{
+  "id": "moreys-piers-jumbo-jet",
+  "slug": "moreys-piers-jumbo-jet",
+  "draft": false,
+  "parkId": "q3323943",
+  "name": "Jumbo Jet",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
+  "rideModel": {
+    "rideModelId": "schwarzkopf-jumbo-jet"
+  },
+  "description": "Schwarzkopf Jumbo Jet. Wikipedia says it opened in 1975 and was replaced by the Jet Star. Coasterpedia says it opened in 1976, closed in 1987, and relocated to Alton Towers. The relocation is not stored.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel"
+  },
+  "sources": [
+    {
+      "name": "English Wikipedia — Morey's Piers",
+      "url": "https://en.wikipedia.org/wiki/Morey's_Piers"
+    },
+    {
+      "name": "Coasterpedia — Morey's Piers",
+      "url": "https://coasterpedia.net/wiki/Morey%27s_Piers"
+    }
+  ],
+  "history": [
+    {
+      "title": "Opened",
+      "dateCandidates": [
+        {
+          "date": "1975",
+          "sources": [
+            {
+              "name": "English Wikipedia — Morey's Piers",
+              "url": "https://en.wikipedia.org/wiki/Morey's_Piers",
+              "description": "Wikipedia dates the Jumbo Jet to 1975."
+            }
+          ]
+        },
+        {
+          "date": "1976",
+          "sources": [
+            {
+              "name": "Coasterpedia — Morey's Piers",
+              "url": "https://coasterpedia.net/wiki/Morey%27s_Piers",
+              "description": "Coasterpedia dates the Jumbo Jet to 1976."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1987",
+      "title": "Closed",
+      "sources": [
+        {
+          "name": "English Wikipedia — Morey's Piers",
+          "url": "https://en.wikipedia.org/wiki/Morey's_Piers"
+        },
+        {
+          "name": "Coasterpedia — Morey's Piers",
+          "url": "https://coasterpedia.net/wiki/Morey%27s_Piers"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}
