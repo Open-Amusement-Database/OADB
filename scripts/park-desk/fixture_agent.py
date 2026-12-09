@@ -25,8 +25,12 @@ def emit(data):
     print(json.dumps({"jsonrpc": "2.0", **data}), flush=True)
 
 
-if cli == "grok" and [a for a in sys.argv[1:] if a != "--no-auto-update"] != ["agent", "stdio"]:
-    sys.exit("Expected grok agent stdio")
+if cli == "grok":
+    grok_args = [arg for arg in sys.argv[1:] if arg != "--no-auto-update"]
+    if grok_args not in (["agent", "stdio"], ["agent", "--always-approve", "stdio"]):
+        sys.exit("Expected grok agent stdio")
+    with (control / "grok-argv").open("a") as log:
+        log.write(" ".join(grok_args) + "\n")
 if "--help" in sys.argv:
     print("Commands:\n  acp    Agent Client Protocol")
     sys.exit()
@@ -79,6 +83,15 @@ for line in sys.stdin:
             continue
     elif method in ("session/new", "session/load"):
         root = Path(m["params"]["cwd"])
+        if cli == "grok":
+            (control / "grok-session-meta").write_text(
+                json.dumps(
+                    {
+                        "method": method,
+                        "yoloMode": (m["params"].get("_meta") or {}).get("yoloMode"),
+                    }
+                )
+            )
         if method == "session/load":
             (control / "loaded").write_text(m["params"]["sessionId"])
         result = {
@@ -97,6 +110,18 @@ for line in sys.stdin:
                 }
             ],
         }
+        if cli == "grok":
+            result["modes"] = {
+                "currentModeId": "default",
+                "availableModes": [
+                    {"id": "default", "name": "Agent"},
+                    {"id": "plan", "name": "Plan"},
+                    {"id": "ask", "name": "Ask"},
+                ],
+            }
+    elif method == "session/set_mode":
+        (control / "set-mode").write_text(m["params"].get("modeId", ""))
+        result = {}
     elif method == "session/set_config_option":
         assert m["params"]["value"] == "m2"
         result = {}

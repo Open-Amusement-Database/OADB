@@ -123,12 +123,16 @@ Stage only the assignment's changes. Force-add the exact ledger and result paths
     return prompt
 
 
-def propose(root, provider, model, prompt, event, permission):
+def always_approve(provider, data):
+    return provider == "Grok Build" and data.get("alwaysApprove") is True
+
+
+def propose(root, provider, model, prompt, event, permission, always_approve=False):
     catalog = inventory(root)
     with tempfile.TemporaryDirectory(prefix="oadb-plan-") as tmp:
         folder = Path(tmp).resolve()
         save(folder / "parks.json", catalog)
-        with connect(provider, folder, event, permission) as agent:
+        with connect(provider, folder, event, permission, always_approve=always_approve) as agent:
             agent.select("model", model)
             response = agent.prompt(
                 "Plan an OADB park queue from the operator instruction below. Read parks.json in this "
@@ -154,12 +158,45 @@ def propose(root, provider, model, prompt, event, permission):
     return [by_id[i] for i in ids]
 
 
+def permission_options(options):
+    flat = []
+    for option in options or []:
+        if not isinstance(option, dict):
+            continue
+        if "options" in option and "optionId" not in option and "id" not in option:
+            flat.extend(permission_options(option["options"]))
+            continue
+        option_id = option.get("optionId", option.get("id"))
+        if not option_id:
+            continue
+        flat.append(
+            {
+                "optionId": option_id,
+                "name": option.get("name") or option_id,
+                "kind": option.get("kind"),
+            }
+        )
+    return flat
+
+
+def permission_view(pending):
+    if not pending:
+        return None
+    return {
+        "id": pending["id"],
+        "title": pending["title"],
+        "options": pending["options"],
+        "detail": pending["detail"],
+    }
+
+
 class Desk:
     def __init__(self, root):
         self.root = checkout(root)
         self.run = self.preview = None
         self.preview_quota = {}
         self.busy = self.error = self.tool = self.question = self.pending = None
+        self.permission_seq = 0
         self.tools, self.commands, self.connection = [], [], {}
         self.pause = threading.Event()
         self.condition = threading.Condition(threading.RLock())
@@ -186,20 +223,22 @@ class Desk:
 
     def permission(self, params):
         with self.condition:
-            p = {
-                "title": params.get("toolCall", {}).get("title", "Tool permission"),
-                "options": params["options"],
-                "detail": params.get("toolCall", {}).get("rawInput"),
+            self.permission_seq += 1
+            tool = params.get("toolCall") or {}
+            request = {
+                "id": str(self.permission_seq),
+                "title": tool.get("title") or "Tool permission",
+                "options": permission_options(params.get("options")),
+                "detail": tool.get("rawInput"),
             }
-            self.pending = p
-            self.condition.wait_for(lambda: "choice" in p, timeout=1800)
-            self.pending = None
-            choice = p.get("choice")
-            return {
-                "outcome": {"outcome": "selected", "optionId": choice}
-                if choice
-                else {"outcome": "cancelled"}
-            }
+            self.pending = request
+            self.condition.wait_for(lambda: "choice" in request, timeout=1800)
+            if self.pending is request:
+                self.pending = None
+            choice = request.get("choice")
+            if not choice:
+                return {"outcome": {"outcome": "cancelled"}}
+            return {"outcome": {"outcome": "selected", "optionId": choice}}
 
     def snapshot(self):
         with self.condition:
@@ -235,7 +274,7 @@ class Desk:
                 "busy": self.busy,
                 "error": self.error,
                 "pausing": self.pause.is_set(),
-                "permission": self.pending,
+                "permission": permission_view(self.pending),
                 "connection": self.connection,
                 "tools": self.tools,
                 "exported": self.exported,
@@ -259,11 +298,18 @@ class Desk:
     def action(self, action, data):
         with self.condition:
             if action == "permission":
-                p = self.pending
+                pending = self.pending
                 choice = data.get("choice")
-                if not p or choice and choice not in {o["optionId"] for o in p["options"]}:
+                request_id = data.get("requestId")
+                option_ids = {option["optionId"] for option in pending["options"]} if pending else set()
+                stale = (
+                    not pending
+                    or (request_id not in (None, "") and request_id != pending["id"])
+                    or (choice and choice not in option_ids)
+                )
+                if stale:
                     raise ValueError("This permission request has expired.")
-                p["choice"] = choice
+                pending["choice"] = choice
                 self.condition.notify_all()
                 return
             if action == "pause" and self.busy == "Researching":
@@ -324,22 +370,36 @@ class Desk:
                         {k: dict(v) for k, v in p["legacy"].items()},
                         p.get("original"),
                     )
+                    provider = d.get("provider", "Codex")
                     run.state.update(
-                        provider=d.get("provider", "Codex"),
+                        provider=provider,
                         model=d.get("model"),
-                        mode=d.get("mode"),
+                        mode=None if provider == "Grok Build" else d.get("mode"),
                     )
+                    if provider == "Grok Build":
+                        run.state["alwaysApprove"] = always_approve(provider, d)
+                    else:
+                        run.state.pop("alwaysApprove", None)
                     run.state.update(settings)
                     run.reconcile()
                     self.run, self.preview = run, None
             elif action == "connect":
                 self.reset_connection(d["provider"])
-                with connect(d["provider"], self.root, self.event, self.permission):
+                with connect(
+                    d["provider"],
+                    self.root,
+                    self.event,
+                    self.permission,
+                    always_approve=always_approve(d["provider"], d),
+                ):
                     pass
                 if self.run and d["provider"] in ("Codex", "Antigravity", "Grok Build"):
                     with exclusive(self.root):
                         self.run = Run(self.root, self.run.spec["id"])
                         self.run.reconcile()
+                        if d["provider"] == "Grok Build":
+                            self.run.state["alwaysApprove"] = always_approve(d["provider"], d)
+                            self.run.write()
                         self.quota(self.run, d)
                 elif d["provider"] in ("Antigravity", "Grok Build"):
                     self.quota(None, d)
@@ -381,7 +441,13 @@ class Desk:
         if mode == "prompt":
             self.reset_connection(d["provider"])
             p["rows"] = propose(
-                self.root, d["provider"], d.get("model"), prompt, self.event, self.permission
+                self.root,
+                d["provider"],
+                d.get("model"),
+                prompt,
+                self.event,
+                self.permission,
+                always_approve=always_approve(d["provider"], d),
             )
         elif mode in ("national", "tsv"):
             if mode == "national":
@@ -464,7 +530,12 @@ class Desk:
     def work(self, run, d, fd):
         provider = d["provider"]
         self.reset_connection(provider)
-        run.state.update(provider=provider, model=d.get("model"), mode=d.get("mode"), blocker=None)
+        mode = None if provider == "Grok Build" else d.get("mode")
+        run.state.update(provider=provider, model=d.get("model"), mode=mode, blocker=None)
+        if provider == "Grok Build":
+            run.state["alwaysApprove"] = always_approve(provider, d)
+        else:
+            run.state.pop("alwaysApprove", None)
         run.write()
         try:
             self.quota(run, d)
@@ -480,9 +551,17 @@ class Desk:
                 if claim and claim.get("provider") == provider and claim.get("sessionId"):
                     resume_id = claim["sessionId"]
                 try:
-                    with connect(provider, self.root, self.event, self.permission, fd, resume_id) as agent:
+                    with connect(
+                        provider,
+                        self.root,
+                        self.event,
+                        self.permission,
+                        fd,
+                        resume_id,
+                        always_approve=always_approve(provider, d),
+                    ) as agent:
                         agent.select("model", d.get("model"))
-                        agent.select("mode", d.get("mode"))
+                        agent.select("mode", mode)
                         if self.pause.is_set():
                             break
                         run.state["claim"] = {

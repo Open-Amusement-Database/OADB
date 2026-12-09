@@ -140,10 +140,18 @@
           ><select id="model">
             <option value="">Provider default</option>
           </select>
-          <label for="mode">Permission mode</label
-          ><select id="mode">
-            <option value="">Provider default</option>
-          </select>
+          <div id="modeField">
+            <label for="mode">Permission mode</label
+            ><select id="mode">
+              <option value="">Provider default</option>
+            </select>
+          </div>
+          <div id="alwaysApproveField" hidden>
+            <label class="check" for="alwaysApprove"
+              ><input id="alwaysApprove" type="checkbox" />Always approve</label
+            >
+            <small>Launch Grok with --always-approve. Deny rules still apply.</small>
+          </div>
           <details>
             <summary>Research tools &amp; capabilities</summary>
             <pre id="caps"></pre>

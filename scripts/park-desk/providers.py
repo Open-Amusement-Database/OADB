@@ -23,7 +23,7 @@ HINT = {
 }
 
 
-def command(provider):
+def command(provider, always_approve=False):
     if provider == "Codex":
         if shutil.which("codex-acp"):
             return ["codex-acp"]
@@ -31,7 +31,11 @@ def command(provider):
     if provider == "Antigravity":
         return ["agy", "acp"]
     if provider == "Grok Build":
-        return ["grok", "--no-auto-update", "agent", "stdio"]
+        args = ["grok", "--no-auto-update", "agent"]
+        if always_approve:
+            args.append("--always-approve")
+        args.append("stdio")
+        return args
     if provider == "Cursor":
         seen = set()
         for name in ("cursor-agent", "agent"):
@@ -179,6 +183,39 @@ def choices(options):
     return values
 
 
+# Ask, Agent, and Plan select how the agent works. They do not choose when it asks.
+INTERACTION_MODE_IDS = {"ask", "plan", "agent", "default"}
+
+
+def advertised_modes(session):
+    """Return (options, current id, config id) for an ACP mode control."""
+    config = next(
+        (
+            c
+            for c in session.get("configOptions") or []
+            if c.get("category", c.get("id")) == "mode" and c.get("type") == "select"
+        ),
+        None,
+    )
+    if config:
+        return choices(config.get("options") or []), config.get("currentValue"), config.get("id")
+    legacy = session.get("modes") or {}
+    options = []
+    for item in legacy.get("availableModes") or []:
+        if not isinstance(item, dict):
+            continue
+        option_id = item["modeId"] if "modeId" in item else item.get("id")
+        if option_id and item.get("name"):
+            options.append({"id": option_id, "name": item["name"]})
+    return options, legacy.get("currentModeId"), None
+
+
+def permission_mode_options(options):
+    if not options or {option["id"] for option in options} <= INTERACTION_MODE_IDS:
+        return []
+    return options
+
+
 def sign_in(rpc, init, notify=None):
     methods = {m.get("id") for m in init.get("authMethods") or []}
     if not methods:
@@ -193,7 +230,9 @@ def sign_in(rpc, init, notify=None):
 
 
 class Session:
-    def __init__(self, rpc, root, event, permission, session_id=None, authenticate=False):
+    def __init__(
+        self, rpc, root, event, permission, session_id=None, authenticate=False, always_approve=False
+    ):
         self.rpc, self.event, self.permission = rpc, event, permission
         self.text = []
         self.narration = []
@@ -221,6 +260,8 @@ class Session:
             "modes": [],
         }
         params = {"cwd": str(root), "mcpServers": []}
+        if always_approve:
+            params["_meta"] = {"yoloMode": True}
         self.resumed = False
         if session_id:
             try:
@@ -240,7 +281,7 @@ class Session:
             self.resumed = False
         self.sid = session["sessionId"]
         self.options = {}
-        for category in ("model", "mode"):
+        for category in ("model",):
             plural = category + "s"
             config = next(
                 (
@@ -265,12 +306,22 @@ class Session:
                     for x in old.get("available" + label + "s", [])
                 ]
                 self.info[category] = old.get("current" + label + "Id")
+        mode_options, mode_current, mode_config = advertised_modes(session)
+        mode_options = permission_mode_options(mode_options)
+        if mode_options and mode_config:
+            self.options["mode"] = mode_config
+        self.info["modes"] = mode_options
+        self.info["mode"] = mode_current if mode_options else None
         self.event("connection", self.info)
 
     def select(self, category, value):
         if not value or self.info.get(category) == value:
             return
-        if value not in {o["id"] for o in self.info[category + "s"]}:
+        available = self.info.get(category + "s") or []
+        # Grok advertises Ask/Agent/Plan here. Those are not permission settings.
+        if category == "mode" and not available:
+            return
+        if value not in {o["id"] for o in available}:
             raise ValueError(f"Selected {category} is unavailable. Reconnect to refresh choices.")
         if category in self.options:
             self.rpc.ask(
@@ -346,12 +397,19 @@ class Session:
 
 
 @contextmanager
-def connect(provider, root, event, permission, fd=None, session_id=None):
+def connect(provider, root, event, permission, fd=None, session_id=None, always_approve=False):
     rpc = None
+    approve = always_approve and provider == "Grok Build"
     try:
-        rpc = RPC(command(provider), root, fd)
+        rpc = RPC(command(provider, always_approve=approve), root, fd)
         yield Session(
-            rpc, root, event, permission, session_id, authenticate=provider == "Grok Build"
+            rpc,
+            root,
+            event,
+            permission,
+            session_id,
+            authenticate=provider == "Grok Build",
+            always_approve=approve,
         )
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
         raise ValueError(f"{provider}: {e} {HINT[provider]}") from e
