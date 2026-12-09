@@ -2,6 +2,7 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [SpongeBob's Crazy Carnival Ride](https://ticketcostars.com/adventuredome-ride-passes/) | Circus Circus Las Vegas Promenade, outside Adventuredome (`q379978`) | ETF Ride Systems interactive dark ride. [Coasterpedia](https://coasterpedia.net/wiki/Adventuredome) says it opened in March 2024 beside the park and needs separate admission. The [ticket catalog](https://ticketcostars.com/adventuredome-ride-passes/) places it in the Promenade, not in Adventuredome. `parks/circus-circus-las-vegas-midway` is the casino midway, not this ride. Add it only when a parent venue for the promenade exists. |
 | [Merlin's Apprentice Ride](../../../src/content/attractions/legoland-discovery-kansas-city-merlins-apprentice.json) | LEGOLAND Discovery Center Kansas City (`q20711325`) | The pedal-to-rise mechanism matches Zamperla Magic Bikes, and a fan database assigns that model, but no Kansas City inspection or manufacturer credit was found. Confirm the maker before setting `rideModel`. |
 | [Catapult Falls](https://www.intamin.com/project/catapult-falls/) | SeaWorld San Antonio | [Intamin Flume Ride](../../../src/content/rideModels/intamin-flume-ride.json) |
 | [Cyborg Cyber Spin](https://www.intamin.com/project/cyborg-cyber-spin/) | Six Flags Great Adventure | [Intamin Tourbillon](../../../src/content/rideModels/intamin-tourbillon.json) |
