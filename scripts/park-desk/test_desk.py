@@ -30,6 +30,39 @@ def launch(root, env):
     return proc, url
 
 
+class GrokQuota(unittest.TestCase):
+    def test_weekly_and_legacy_monthly(self):
+        from providers import grok_window
+
+        weekly = grok_window(
+            {
+                "subscriptionTier": "Super",
+                "config": {
+                    "creditUsagePercent": 26,
+                    "currentPeriod": {
+                        "type": "USAGE_PERIOD_TYPE_WEEKLY",
+                        "end": "2026-12-14T19:00:00Z",
+                    },
+                },
+            }
+        )
+        self.assertEqual(74, weekly["remaining"])
+        self.assertEqual("Weekly", weekly["period"])
+        self.assertEqual("2026-12-14T19:00:00Z", weekly["resetsAt"])
+        self.assertEqual("Super", weekly["tier"])
+        monthly = grok_window(
+            {
+                "config": {
+                    "monthlyLimit": {"val": 2000},
+                    "used": {"val": 500},
+                    "billingPeriodEnd": "2026-12-31T00:00:00Z",
+                }
+            }
+        )
+        self.assertEqual(75, monthly["remaining"])
+        self.assertEqual("Included", monthly["period"])
+
+
 class QuestionText(unittest.TestCase):
     def test_latest_question_skips_commands(self):
         from providers import latest_question
@@ -91,7 +124,32 @@ class Acceptance(unittest.TestCase):
 
     def test_grok_build_connection(self):
         self.action("connect", provider="Grok Build")
-        self.assertEqual("grok", self.wait()["connection"]["agent"])
+        state = self.wait()
+        self.assertEqual("grok", state["connection"]["agent"])
+        self.assertEqual(80, state["state"]["grokUsage"]["remaining"])
+        self.assertEqual("Weekly", state["state"]["grokUsage"]["period"])
+
+    def test_grok_included_cutoff(self):
+        (self.ctl / "billing").write_text(
+            json.dumps(
+                [
+                    {
+                        "config": {
+                            "creditUsagePercent": 91,
+                            "currentPeriod": {
+                                "type": "USAGE_PERIOD_TYPE_WEEKLY",
+                                "end": "2026-12-14T00:00:00Z",
+                            },
+                        }
+                    }
+                ]
+            )
+        )
+        self.start(provider="Grok Build", cutoff=20)
+        state = self.wait(error=True)
+        self.assertIn("9%", state["error"])
+        self.assertEqual(0, state["count"])
+        self.assertFalse((self.ctl / "assignments").exists())
 
     def readings(self, values):
         (self.ctl / "quota").write_text(json.dumps(values))

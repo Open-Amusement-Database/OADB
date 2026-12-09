@@ -29,12 +29,14 @@ The worker saves its evidence in the park ledger and keeps the park record in dr
 | --- | --- | --- |
 | Codex | `codex-acp` on PATH, with a pinned `npx --yes @agentclientprotocol/codex-acp@2.13.0` fallback. Sign in with `codex login`. The quota reader needs `codex` on PATH. | Signed-in Codex seven-day account window |
 | Google Antigravity | Install the CLI, sign in with `agy acp --login`, then connect with `agy acp`. | Separate weekly and five-hour cutoffs for each model group reported by `agy -p "/usage"` |
-| Grok Build | Sign in with the local `grok` CLI. Park Desk opens a session using `grok agent stdio`. [Grok Build ACP documentation](https://docs.grok.com/build/cli/headless-scripting) | Unavailable |
-| Cursor | A local `cursor-agent` or `agent` with an advertised `acp` subcommand and a successful ACP v1 handshake. Use the CLI’s local login. | Unavailable |
+| Grok Build | The unified CLI (`grok` 2.x). Sign in with `grok`, then Park Desk opens `grok --no-auto-update agent stdio`. [Grok Build ACP documentation](https://docs.grok.com/build/cli/headless-scripting) | Included pool from `_x.ai/billing` (`creditUsagePercent`, weekly or monthly) |
+| Cursor | Legacy Cursor CLI: a local `cursor-agent` or `agent` with an advertised `acp` subcommand. The merged client is Grok Build. | Unavailable |
 
 **Check connection** creates a session and reads its advertised options. Park Desk handles ACP permission requests in the browser. The capabilities panel shows advertised commands, the worker’s research-tool report and observed tool calls. Research follows the checkout’s OADB skill. Tool availability depends on each CLI’s configuration and sign-in. [ACP session options](https://agentclientprotocol.com/protocol/v1/session-config-options) · [Codex adapter](https://github.com/agentclientprotocol/codex-acp) · [Antigravity ACP](https://antigravity.google/docs/cli/acp)
 
 The Codex quota reader calls `account/rateLimits/read` over `codex app-server --stdio`. It identifies the account window with `windowDurationMins == 10080` and displays `100 - usedPercent`, the observation time and reset time. It checks at dispatch boundaries, including resume and the boundary after a verified commit. Exactly 50% passes a 50% cutoff. An unreadable enabled cutoff or a reading below the cutoff pauses dispatch. Retry reads the quota again. **Continue without cutoff** turns off that run’s Codex cutoff. A blank field also disables it.
+
+Grok Build uses the same cutoff field for its included pool. **Check connection** opens a short ACP process and calls `_x.ai/billing`. Remaining usage is `100 - creditUsagePercent`. The reset time is the current period’s end. A legacy response without that percentage uses `used / monthlyLimit`. The period label is Weekly or Monthly when the response says so. The cutoff is checked at the same dispatch boundaries as Codex. **Continue without cutoff** clears that run’s Grok Build cutoff.
 
 Antigravity reports remaining percentages for Gemini and for Claude/GPT. **Check connection** shows each window and its reset time when supplied. Each enabled cutoff applies to the run, so set cutoffs for the model groups you want to protect. Park Desk reads usage at connection and dispatch boundaries. A missing configured window or unreadable report pauses dispatch when a cutoff is enabled.
 

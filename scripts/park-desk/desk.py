@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from handoff import export
-from providers import HINT, antigravity_usage, codex_quota, connect
+from providers import HINT, antigravity_usage, codex_quota, connect, grok_quota
 from runs import (
     CONTINUATION,
     RUNS,
@@ -66,6 +66,12 @@ def quota_settings(state, data):
     elif provider == "Codex":
         cutoff = data.get("cutoff")
         limits = {} if cutoff is None else {"Weekly": cutoff}
+    elif provider == "Grok Build":
+        cutoff = data.get("cutoff")
+        if cutoff is not None and (type(cutoff) not in (int, float) or not 0 <= cutoff <= 100):
+            raise ValueError("Quota cutoffs must be between 0 and 100.")
+        state["grokCutoff"] = cutoff
+        return {}
     else:
         return {}
     if any(type(v) not in (int, float) or not 0 <= v <= 100 for v in limits.values()):
@@ -330,12 +336,12 @@ class Desk:
                 self.reset_connection(d["provider"])
                 with connect(d["provider"], self.root, self.event, self.permission):
                     pass
-                if self.run and d["provider"] in ("Codex", "Antigravity"):
+                if self.run and d["provider"] in ("Codex", "Antigravity", "Grok Build"):
                     with exclusive(self.root):
                         self.run = Run(self.root, self.run.spec["id"])
                         self.run.reconcile()
                         self.quota(self.run, d)
-                elif d["provider"] == "Antigravity":
+                elif d["provider"] in ("Antigravity", "Grok Build"):
                     self.quota(None, d)
             elif action == "export":
                 if not self.run:
@@ -408,17 +414,26 @@ class Desk:
 
     def quota(self, run, d):
         provider = d["provider"]
-        if provider not in ("Codex", "Antigravity"):
+        if provider not in ("Codex", "Antigravity", "Grok Build"):
             return
         state = run.state if run else self.preview_quota
         limits = quota_settings(state, d)
         codex = provider == "Codex"
-        error_key = "quotaError" if codex else "antigravityQuotaError"
+        grok = provider == "Grok Build"
+        error_key = (
+            "quotaError" if codex else "grokQuotaError" if grok else "antigravityQuotaError"
+        )
         blocker = None
         try:
             if codex:
                 state["weekly"] = codex_quota(self.root)
                 windows = {"Weekly": state["weekly"]}
+            elif grok:
+                state["grokUsage"] = grok_quota(self.root)
+                period = state["grokUsage"]["period"]
+                windows = {period: state["grokUsage"]}
+                cutoff = state.get("grokCutoff")
+                limits = {} if cutoff is None else {period: cutoff}
             else:
                 state["antigravityUsage"] = antigravity_usage(self.root)
                 windows = state["antigravityUsage"]["windows"]
@@ -430,9 +445,12 @@ class Desk:
         except (ValueError, OSError, OverflowError, KeyError, TypeError, subprocess.SubprocessError):
             state[error_key] = (
                 "Cannot read the weekly limit. Check codex login and the app-server connection."
-                if codex else 'Cannot read Antigravity quota. Check agy -p "/usage" and the configured windows.'
+                if codex
+                else "Cannot read Grok Build usage. Check grok login."
+                if grok
+                else 'Cannot read Antigravity quota. Check agy -p "/usage" and the configured windows.'
             )
-            if limits:
+            if limits or (grok and state.get("grokCutoff") is not None):
                 blocker = f"{provider} quota check failed. Retry or explicitly continue without the cutoff."
         else:
             state.pop(error_key, None)

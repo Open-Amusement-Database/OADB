@@ -18,7 +18,7 @@ from runs import now
 HINT = {
     "Codex": "Install @agentclientprotocol/codex-acp or enable npx, then run codex login.",
     "Antigravity": "Install the Antigravity CLI with agy acp support, then run agy acp --login.",
-    "Grok Build": "Install the Grok Build CLI and run grok to sign in.",
+    "Grok Build": "Install the unified Grok Build CLI (grok 2.x) and run grok to sign in.",
     "Cursor": "Use a Cursor Agent CLI release with ACP support and run agent login.",
 }
 
@@ -31,7 +31,7 @@ def command(provider):
     if provider == "Antigravity":
         return ["agy", "acp"]
     if provider == "Grok Build":
-        return ["grok", "agent", "stdio"]
+        return ["grok", "--no-auto-update", "agent", "stdio"]
     if provider == "Cursor":
         seen = set()
         for name in ("cursor-agent", "agent"):
@@ -179,8 +179,21 @@ def choices(options):
     return values
 
 
+def sign_in(rpc, init, notify=None):
+    methods = {m.get("id") for m in init.get("authMethods") or []}
+    if not methods:
+        return
+    if os.environ.get("XAI_API_KEY") and "xai.api_key" in methods:
+        method_id = "xai.api_key"
+    elif "cached_token" in methods:
+        method_id = "cached_token"
+    else:
+        raise ValueError("Run grok login first, or set XAI_API_KEY.")
+    rpc.ask("authenticate", {"methodId": method_id, "_meta": {"headless": True}}, notify)
+
+
 class Session:
-    def __init__(self, rpc, root, event, permission, session_id=None):
+    def __init__(self, rpc, root, event, permission, session_id=None, authenticate=False):
         self.rpc, self.event, self.permission = rpc, event, permission
         self.text = []
         self.narration = []
@@ -198,9 +211,11 @@ class Session:
         )
         if init.get("protocolVersion") != 1:
             raise ValueError("The CLI did not negotiate ACP v1.")
+        if authenticate:
+            sign_in(rpc, init, self.message)
         self.info = {
             "agent": init.get("agentInfo", {}).get("name", "ACP agent"),
-            "auth": [m["name"] for m in init.get("authMethods", [])],
+            "auth": [m.get("name", m.get("id", "")) for m in init.get("authMethods", [])],
             "capabilities": init.get("agentCapabilities", {}),
             "models": [],
             "modes": [],
@@ -335,7 +350,9 @@ def connect(provider, root, event, permission, fd=None, session_id=None):
     rpc = None
     try:
         rpc = RPC(command(provider), root, fd)
-        yield Session(rpc, root, event, permission, session_id)
+        yield Session(
+            rpc, root, event, permission, session_id, authenticate=provider == "Grok Build"
+        )
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
         raise ValueError(f"{provider}: {e} {HINT[provider]}") from e
     finally:
@@ -364,6 +381,70 @@ def seven_day(response):
                 else None,
             }
     raise ValueError("Codex did not return a seven-day account quota window.")
+
+
+def amount(value):
+    if isinstance(value, dict):
+        value = value.get("val")
+    if type(value) not in (int, float) or not math.isfinite(value):
+        return None
+    return value
+
+
+def grok_window(payload):
+    """Included-pool remaining percent from an `_x.ai/billing` result."""
+    if not isinstance(payload, dict):
+        raise ValueError("Grok Build billing response was empty.")
+    config = payload.get("config")
+    if not isinstance(config, dict):
+        config = payload
+    used = amount(config.get("creditUsagePercent"))
+    if used is None:
+        limit = amount(config.get("monthlyLimit"))
+        spent = amount(config.get("used"))
+        if limit and spent is not None:
+            used = 100 * spent / limit
+    if used is None or not 0 <= used <= 100:
+        raise ValueError("Grok Build did not return included usage.")
+    period = config.get("currentPeriod")
+    if not isinstance(period, dict):
+        period = {}
+    kind = str(period.get("type") or "")
+    if "WEEK" in kind.upper():
+        label = "Weekly"
+    elif "MONTH" in kind.upper():
+        label = "Monthly"
+    else:
+        label = "Included"
+    end = period.get("end") or config.get("billingPeriodEnd")
+    if end is not None and not isinstance(end, str):
+        raise ValueError("Invalid Grok Build reset time.")
+    return {
+        "remaining": 100 - used,
+        "resetsAt": end,
+        "at": now(),
+        "period": label,
+        "tier": payload.get("subscriptionTier"),
+    }
+
+
+def grok_quota(root):
+    rpc = RPC(command("Grok Build"), root)
+    try:
+        init = rpc.ask(
+            "initialize",
+            {
+                "protocolVersion": 1,
+                "clientCapabilities": {},
+                "clientInfo": {"name": "oadb-park-desk", "version": "1"},
+            },
+        )
+        if init.get("protocolVersion") != 1:
+            raise ValueError("The CLI did not negotiate ACP v1.")
+        sign_in(rpc, init)
+        return grok_window(rpc.ask("_x.ai/billing", {}))
+    finally:
+        rpc.close()
 
 
 def codex_quota(root):

@@ -8,7 +8,7 @@ const show = (id, value) => {
 };
 const value = (id) => el(id).value;
 let state, runKey, queueKey, checklistKey, optionsKey, savedKey, permissionKey, previewInputs;
-let usageKey;
+let usageKey, cutoffSource;
 let requestedModel = "",
   requestedMode = "",
   pendingAction = false;
@@ -181,13 +181,19 @@ function render(s) {
     requestedModel = s.state.model || "";
     requestedMode = s.state.mode || "";
     if (s.state.provider) el("provider").value = s.state.provider;
-    el("cutoff").value = s.state.codexWeeklyCutoff ?? "";
+    cutoffSource = null;
     usageKey = null;
     el("antigravityWindows").replaceChildren();
     optionsKey = null;
   }
   const current = value("provider"),
-    codex = current === "Codex";
+    codex = current === "Codex",
+    grok = current === "Grok Build";
+  const source = grok ? "grok" : "codex";
+  if (cutoffSource !== source) {
+    cutoffSource = source;
+    el("cutoff").value = (grok ? s.state.grokCutoff : s.state.codexWeeklyCutoff) ?? "";
+  }
   const conn = current === s.provider ? s.connection : {};
   const optKey = JSON.stringify([current, conn]);
   if (optionsKey !== optKey) {
@@ -297,7 +303,7 @@ function render(s) {
             : "Queued";
     });
   }
-  const reading = codex && s.state.weekly;
+  const reading = grok ? s.state.grokUsage : codex && s.state.weekly;
   const agy = current === "Antigravity";
   const quotaState = s.state;
   const usage = quotaState.antigravityUsage;
@@ -305,7 +311,14 @@ function render(s) {
   show("reading", !agy);
   show("antigravityWindows", agy);
   if (agy) renderUsage(s, usage, quotaState.antigravityCutoffs || {});
-  text("window", codex ? "Codex account · 7-day window" : current + " account");
+  text(
+    "window",
+    grok
+      ? "Grok Build · " + ((reading && reading.period) || "included") + " pool"
+      : codex
+        ? "Codex account · 7-day window"
+        : current + " account",
+  );
   text("reading", reading ? reading.remaining + "% remaining" : "—");
   text(
     "times",
@@ -321,10 +334,12 @@ function render(s) {
     "quotaHelp",
     codex
       ? s.state.quotaError || "Leave blank to turn off the cutoff."
-      : agy
-        ? quotaState.antigravityQuotaError ||
-          (usage ? "Leave a cutoff blank to turn it off." : "Check connection to read usage.")
-        : "This integration has no verified machine-readable quota window.",
+      : grok
+        ? s.state.grokQuotaError || "Leave blank to turn off the cutoff."
+        : agy
+          ? quotaState.antigravityQuotaError ||
+            (usage ? "Leave a cutoff blank to turn it off." : "Check connection to read usage.")
+          : "This integration has no verified machine-readable quota window.",
   );
   const working = s.busy === "Researching";
   for (const id of [
@@ -347,10 +362,11 @@ function render(s) {
   el("start").disabled ||= s.count === s.total;
   el("model").disabled = Boolean(s.busy) || !conn.models?.length;
   el("mode").disabled = Boolean(s.busy) || !conn.modes?.length;
-  el("cutoff").disabled = Boolean(s.busy) || !codex;
+  el("cutoff").disabled = Boolean(s.busy) || !(codex || grok);
   const failedQuota =
     s.state.blocker &&
     ((codex && s.state.quotaError && s.state.codexWeeklyCutoff != null) ||
+      (grok && s.state.grokQuotaError && s.state.grokCutoff != null) ||
       (agy &&
         s.state.antigravityQuotaError &&
         Object.keys(s.state.antigravityCutoffs || {}).length));
