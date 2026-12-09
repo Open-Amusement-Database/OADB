@@ -739,13 +739,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2242821; http://www.funpark-de-valkenier.com/; https://gd.nl/actuele-projecten/park-valkenier
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Delmar Garden — q105888062
-
-- Record: `src/content/parks/delmar-garden-q105888062.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105888062; https://nara-media.s3.amazonaws.com/electronic-records/rg-079/NPS_MO/MO_SPFindingAid.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Dickens World — q3026653
 
 - Record: `src/content/parks/dickens-world-q3026653.json`; outcome: `blocked`.
