@@ -25,7 +25,7 @@ def emit(data):
     print(json.dumps({"jsonrpc": "2.0", **data}), flush=True)
 
 
-if cli == "grok" and sys.argv[1:] != ["agent", "stdio"]:
+if cli == "grok" and [a for a in sys.argv[1:] if a != "--no-auto-update"] != ["agent", "stdio"]:
     sys.exit("Expected grok agent stdio")
 if "--help" in sys.argv:
     print("Commands:\n  acp    Agent Client Protocol")
@@ -57,6 +57,26 @@ for line in sys.stdin:
                 }
             }
         }
+    elif method == "_x.ai/billing":
+        file = control / "billing"
+        if file.exists():
+            readings = json.loads(file.read_text())
+            result = readings[0]
+            file.write_text(json.dumps(readings[1:] or readings))
+        else:
+            result = {
+                "subscriptionTier": "Super",
+                "config": {
+                    "creditUsagePercent": 20,
+                    "currentPeriod": {
+                        "type": "USAGE_PERIOD_TYPE_WEEKLY",
+                        "end": "2026-12-14T00:00:00Z",
+                    },
+                },
+            }
+        if result == "error":
+            emit({"id": m["id"], "error": {"code": -1, "message": "Billing temporarily unavailable"}})
+            continue
     elif method in ("session/new", "session/load"):
         root = Path(m["params"]["cwd"])
         if method == "session/load":
