@@ -1,0 +1,92 @@
+{
+  "id": "casino-pier-hydrus",
+  "slug": "casino-pier-hydrus",
+  "draft": false,
+  "name": "Hydrus",
+  "parkId": "q5048868",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Gerstlauer Euro-Fighter with a 72-foot vertical lift, a 97-degree drop, a 1,050-foot course, and a stated speed of 45 mph. The operator describes a vertical loop, an Immelmann, and a heartline roll.",
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "euro-fighter"
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 122
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 320.0,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 21.95,
+      "maxSpeedKmh": 72.4,
+      "steepestDropDeg": 97,
+      "inversionsCount": 3
+    }
+  },
+  "sources": [
+    {
+      "name": "Casino Pier — boardwalk rides",
+      "url": "https://casinopiernj.com/boardwalk-rides/",
+      "description": "Operator ride directory, page modified 26 October 2026. Checked 9 December 2026."
+    },
+    {
+      "name": "Casino Pier — ride requirements chart",
+      "url": "https://casinopiernj.com/wp-content/uploads/2026/07/Ride-Requirements.jpg",
+      "description": "Height chart uploaded under the July 2026 media path. Inch thresholds converted to centimetres at 2.54 cm per inch and rounded to the nearest centimetre. Checked 9 December 2026."
+    },
+    {
+      "name": "Casino Pier — July 2026 park map",
+      "url": "https://casinopiernj.com/wp-content/uploads/2026/07/Casino-Pier-Map.jpeg",
+      "description": "Map labels Hydrus on the pier. Checked 9 December 2026."
+    },
+    {
+      "name": "Coasterpedia — Casino Pier",
+      "url": "https://coasterpedia.net/wiki/Casino_Pier",
+      "description": "Lists Hydrus as a Gerstlauer sit-down coaster opened in 2017. The Euro-Fighter family is referenced. A reported Model 320 layout was not confirmed from a manufacturer page in this audit. Checked 9 December 2026."
+    },
+    {
+      "name": "Wikipedia — Casino Pier",
+      "url": "https://en.wikipedia.org/wiki/Casino_Pier",
+      "description": "Says Hydrus, a Euro-Fighter, opened with the 2017 pier expansion. Checked 9 December 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "2017",
+      "title": "Opened at Casino Pier",
+      "description": "Hydrus is recorded in operation at Casino Pier.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Casino Pier",
+          "url": "https://coasterpedia.net/wiki/Casino_Pier",
+          "description": "Opened park page listing present and past installations, manufacturers, and years. Checked 9 December 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5048868"
+        },
+        {
+          "path": "name",
+          "newValue": "Hydrus"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
