@@ -1,24 +1,215 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3323943",
   "slug": "moreys-piers",
   "wikidataId": "Q3323943",
   "name": "Morey's Piers",
   "status": "operating",
   "address": {
-    "locality": "New Jersey",
-    "countryCode": "US"
+    "streetAddress": "3501 Boardwalk",
+    "postalCode": "08260",
+    "locality": "Wildwood",
+    "region": "New Jersey",
+    "countryCode": "US",
+    "full": "3501 Boardwalk, Wildwood, NJ 08260, United States"
   },
+  "geo": {
+    "lat": 38.9855777,
+    "lng": -74.809274
+  },
+  "timezone": "America/New_York",
+  "website": "https://www.moreyspiers.com/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Morey's_Piers",
   "socials": {
     "instagram": "https://www.instagram.com/moreyspiers",
     "facebook": "https://www.facebook.com/MoreysPiers",
     "youtube": "https://www.youtube.com/user/TheMoreysPiers"
   },
+  "ownership": [
+    {
+      "organizationId": "the-morey-organization",
+      "effectiveFrom": "1976-10-18",
+      "notes": "The operator's privacy policy identifies Morey's Piers Incorporated (The Morey Organization) as the company behind the park. GLEIF records that corporation at the park address. A real-estate deed was not reviewed.",
+      "sources": [
+        {
+          "name": "Morey's Piers — privacy policy",
+          "url": "https://www.moreyspiers.com/privacy-policy/"
+        },
+        {
+          "name": "GLEIF — THE MOREY ORGANIZATION, INC.",
+          "url": "https://api.gleif.org/api/v1/lei-records/549300KX1JZ4QU3GGH42"
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "the-morey-organization",
+      "effectiveFrom": "1976-10-18",
+      "notes": "The park's own terms and privacy policy present Morey's Piers as the operator, and the privacy policy equates that name with The Morey Organization. The family operation began in 1969, before this corporation's 1976 formation.",
+      "sources": [
+        {
+          "name": "Morey's Piers — terms and conditions",
+          "url": "https://www.moreyspiers.com/terms-and-conditions/"
+        },
+        {
+          "name": "Morey's Piers — privacy policy",
+          "url": "https://www.moreyspiers.com/privacy-policy/"
+        }
+      ]
+    }
+  ],
+  "areaHectares": 7.284,
+  "waterparks": [
+    {
+      "id": "moreys-ocean-oasis",
+      "draft": false,
+      "name": "Ocean Oasis Water Park",
+      "status": "operating",
+      "description": "Beachfront water park behind Surfside Pier. Included with Morey's Piers rather than operated as a separate park. Closed for the 2026–2027 off-season.",
+      "website": "https://www.moreyspiers.com/explore/water-parks/ocean-oasis/",
+      "sources": [
+        {
+          "name": "Morey's Piers — Ocean Oasis",
+          "url": "https://www.moreyspiers.com/explore/water-parks/ocean-oasis/",
+          "description": "Official page. Checked 2026-12-09."
+        }
+      ],
+      "history": [
+        {
+          "date": "2006",
+          "title": "Relaunched as Ocean Oasis",
+          "description": "Wikipedia says the Surfside water park opened in 1988 as a second Raging Waters and was relaunched in 2006.",
+          "sources": [
+            {
+              "name": "English Wikipedia — Morey's Piers",
+              "url": "https://en.wikipedia.org/wiki/Morey's_Piers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moreys-raging-waters",
+      "draft": false,
+      "name": "Raging Waters",
+      "status": "operating",
+      "description": "Beachfront water park behind Mariner's Pier. Included with Morey's Piers rather than operated as a separate park. Closed for the 2026–2027 off-season.",
+      "website": "https://www.moreyspiers.com/explore/water-parks/raging-waters/",
+      "sources": [
+        {
+          "name": "Morey's Piers — Raging Waters",
+          "url": "https://www.moreyspiers.com/explore/water-parks/raging-waters/",
+          "description": "Official page. Checked 2026-12-09."
+        }
+      ],
+      "history": [
+        {
+          "date": "1985",
+          "title": "Opened",
+          "sources": [
+            {
+              "name": "English Wikipedia — Morey's Piers",
+              "url": "https://en.wikipedia.org/wiki/Morey's_Piers"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "New Jersey"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Cape May County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Wildwood"
+    }
+  ],
+  "imageIds": ["07819458-5d5f-415c-8d19-2ef0796b88d8"],
+  "primaryImageId": "07819458-5d5f-415c-8d19-2ef0796b88d8",
   "sources": [
     {
-      "name": "Morey's Piers — official social accounts",
+      "name": "Morey's Piers — homepage",
       "url": "https://www.moreyspiers.com/",
-      "description": "Official website links the instagram, facebook, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Checked 2026-12-09. Presents Morey's Piers as an amusement-pier complex with rides, two water parks, restaurants, and hotels. Footer address 3501 Boardwalk, Wildwood, NJ 08260. Links the Instagram, Facebook, and YouTube accounts recorded in socials."
+    },
+    {
+      "name": "Morey's Piers — operating hours",
+      "url": "https://www.moreyspiers.com/info/park-hours/",
+      "description": "Checked 2026-12-09. Says the park is awaiting the 2027 season after operating in 2026. Lists Surfside Pier, Mariner's Pier, Adventure Pier, Ocean Oasis, and Raging Waters."
+    },
+    {
+      "name": "Morey's Piers — rides",
+      "url": "https://www.moreyspiers.com/explore/rides/",
+      "description": "Official amusement-ride directory. Checked 2026-12-09. The individual ride pages behind this directory were opened the same day."
+    },
+    {
+      "name": "NBC10 Philadelphia — Morey's Piers reopens, 1 May 2026",
+      "url": "https://www.nbcphiladelphia.com/news/local/moreys-piers-reopens-in-wildwood-ahead-of-memorial-day/4395512/",
+      "description": "Reports that Morey's Piers reopened for the 2026 season on 1 May 2026."
+    },
+    {
+      "name": "English Wikipedia — Morey's Piers",
+      "url": "https://en.wikipedia.org/wiki/Morey's_Piers",
+      "description": "Opened 2026-12-09. Operating seaside amusement park on the Wildwoods boardwalk, opened in 1969, with three piers and two water parks."
+    },
+    {
+      "name": "Coasterpedia — Morey's Piers",
+      "url": "https://coasterpedia.net/wiki/Morey%27s_Piers",
+      "description": "Opened 2026-12-09. Agrees the park opened in 1969 and is operating. Used with Wikipedia for ride manufacturers and former installations."
+    },
+    {
+      "name": "OpenStreetMap contributors — Morey's Piers (relation/7122177)",
+      "url": "https://www.openstreetmap.org/relation/7122177",
+      "description": "Canonical OSM theme_park relation. Nominatim search on 2026-12-09 returned the centroid 38.9855777, -74.809274 and the address Wildwood, Cape May County, New Jersey, United States. A reverse lookup of that centroid returned the Giant Wheel node inside the park, so the stored pin is the park-relation centroid, not that ride. ODbL. US admin_level mapping used for the hierarchy: country 2, state 4, county 6, municipality 8. One search and one reverse, cached, with an identifying User-Agent."
+    },
+    {
+      "name": "PR Newswire — Morey's Piers and Mvix, 31 May 2018",
+      "url": "https://www.prnewswire.com/news-releases/moreys-piers-grows-sales-and-marketing-reach-with-mvix-digital-signage-300657168.html",
+      "description": "Company release stating the park spans over 18 acres. Stored as 7.284 hectares. The same release estimates five million guests a year."
+    },
+    {
+      "name": "The Wildwoods — Morey's Piers",
+      "url": "https://wildwoodsnj.com/attraction/moreys-piers-beachfront-waterparks/",
+      "description": "Destination page also states 18 acres, three piers, and two water parks. Checked 2026-12-09."
+    },
+    {
+      "name": "Family Business Magazine — A wild ride at Morey's Piers, 20 May 2019",
+      "url": "https://familybusinessmagazine.com/succession/business-leadership/wild-ride-moreys-piers/",
+      "description": "Says the park would host 3.5 million guests in the coming season. Conflicts with the 2018 release's estimate of five million, so annual attendance is not stored."
+    }
+  ],
+  "history": [
+    {
+      "date": "1969",
+      "title": "Opened",
+      "description": "Bill and Will Morey Sr. opened the first pier in North Wildwood in 1969. Wikipedia and Coasterpedia agree on the year.",
+      "sources": [
+        {
+          "name": "English Wikipedia — Morey's Piers",
+          "url": "https://en.wikipedia.org/wiki/Morey's_Piers"
+        },
+        {
+          "name": "Coasterpedia — Morey's Piers",
+          "url": "https://coasterpedia.net/wiki/Morey%27s_Piers"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
