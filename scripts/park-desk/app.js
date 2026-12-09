@@ -84,15 +84,9 @@ function ago(iso) {
 }
 function activityText(s) {
   const activity = s.activity || {};
-  const lines = [];
-  if (activity.status) lines.push(activity.status);
-  if (activity.tool) {
-    let line = "Now: " + activity.tool;
-    if (activity.detail && !activity.tool.includes(activity.detail)) line += " — " + activity.detail;
-    if (activity.at) line += " · " + ago(activity.at);
-    lines.push(line);
-  } else if (s.busy === "Researching") lines.push("Researching · no tool call yet");
-  return lines.join("\n");
+  if (activity.status) return activity.at ? activity.status + " · " + ago(activity.at) : activity.status;
+  if (s.busy === "Researching") return "Waiting for the current question.";
+  return "";
 }
 function renderChecklist(s) {
   const id = s.state.claim?.id;

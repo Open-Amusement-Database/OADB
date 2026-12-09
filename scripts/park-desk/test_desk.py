@@ -30,6 +30,19 @@ def launch(root, env):
     return proc, url
 
 
+class QuestionText(unittest.TestCase):
+    def test_latest_question_skips_commands(self):
+        from providers import latest_question
+
+        text = (
+            "Research tools: browser and git\n"
+            "Whether Alpha is still operating.\n"
+            "File src/content/parks/alpha.json"
+        )
+        self.assertEqual("Whether Alpha is still operating.", latest_question(text))
+        self.assertEqual("", latest_question("File src/content/parks/alpha.json"))
+
+
 class Acceptance(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -255,8 +268,9 @@ class Acceptance(unittest.TestCase):
         self.start("Antigravity")
         first = self.wait(lambda s: s["permission"])
         self.assertEqual({}, first["checklist"])
-        self.assertEqual("Read fixture evidence", first["activity"]["tool"])
-        self.assertEqual("https://example.test/alpha", first["activity"]["detail"])
+        self.assertEqual("Whether Alpha is still operating.", first["activity"]["status"])
+        self.assertNotIn("Read fixture", first["activity"]["status"])
+        self.assertNotIn("tool", first["activity"])
         self.assertTrue(first["activity"]["at"])
         prompt = (self.ctl / "last-prompt").read_text()
         self.assertIn("status.txt", prompt)
@@ -286,6 +300,24 @@ class Acceptance(unittest.TestCase):
         self.action("permission", choice="once")
         finished = self.wait()
         self.assertEqual((1, {}), (finished["count"], finished["checklist"]))
+
+    def test_resume_loads_saved_session(self):
+        path = self.root / RUNS / self.run_id / "state.json"
+        state = json.loads(path.read_text())
+        state["claim"] = {
+            "id": "alpha",
+            "base": git(self.root, "rev-parse", "HEAD"),
+            "provider": "Codex",
+            "at": "2026-12-08T00:00:00+00:00",
+            "sessionId": "prior-session",
+        }
+        path.write_text(json.dumps(state))
+        self.start()
+        resumed = self.wait(error=True)
+        self.assertIn("49%", resumed["error"])
+        self.assertEqual("prior-session", (self.ctl / "loaded").read_text())
+        self.assertIn("alpha", resumed["state"]["receipts"])
+        self.assertIn("This session is resumed", (self.ctl / "last-prompt").read_text())
 
     def test_window_identity(self):
         with self.assertRaises(ValueError):
