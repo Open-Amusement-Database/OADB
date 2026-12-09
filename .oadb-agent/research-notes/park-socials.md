@@ -4691,13 +4691,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3568128; https://wildwaves.com/; https://wildwaves.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Wildwood Amusement Park — q8001558
-
-- Record: `src/content/parks/wildwood-amusement-park-q8001558.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8001558; https://www.mahtomedimn.gov/DocumentCenter/View/354/2040-Mahtomedi-Comp-Plan---for-Adjacent-Community-Review-PDF
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Williams Grove Amusement Park — q8021034
 
 - Record: `src/content/parks/williams-grove-amusement-park-q8021034.json`; outcome: `notFound`.
