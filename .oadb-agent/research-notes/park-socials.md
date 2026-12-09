@@ -984,13 +984,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65047541; https://static1.squarespace.com/static/5fe07cbbf67c863bcd199d1b/t/697d5312a608625070ff4eb5/1769820946842/Regenavitis%2BJan%2B2026-1_compressed.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Fairyland Park — q114067559
-
-- Record: `src/content/parks/fairyland-park-q114067559.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q114067559; https://fairylandpark.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Fame World — q31900192
 
 - Record: `src/content/parks/fame-world-q31900192.json`; outcome: `notInvestigated`.
