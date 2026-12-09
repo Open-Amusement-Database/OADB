@@ -1,21 +1,86 @@
 {
-  "draft": true,
+  "draft": false,
+  "parkId": "q261618",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
   "id": "q1502567",
   "slug": "the-boss",
   "wikidataId": "Q1502567",
-  "parkId": "q261618",
   "name": "The Boss",
-  "status": "operating",
-  "description": "Wooden roller coaster at Six Flags St. Louis",
+  "description": "Custom Coasters International wooden terrain coaster. The operator lists it at 66 mph, 4,631 feet and 122 feet high, with a 150-foot drop. Wikipedia says a helix was removed for 2018, which matches the shorter published length.",
   "location": {
     "lat": 38.5155005,
     "lng": -90.6788918
   },
+  "manufacturerIds": [
+    "custom-coasters-international"
+  ],
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 1411.53,
+    "trackMaterial": "wood",
+    "supportMaterial": "wood",
+    "metrics": {
+      "heightM": 37.19,
+      "dropM": 45.72,
+      "maxSpeedKmh": 106.22,
+      "inversionsCount": 0
+    }
+  },
   "sources": [
+    {
+      "name": "Mid America Adventure — The Boss",
+      "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/the-boss/",
+      "description": "Operator page. Checked 2026-12-09. Speed, length, height and drop are the operator's figures, converted from 66 mph, 4,631 ft, 122 ft and 150 ft."
+    },
+    {
+      "name": "Wikipedia — Mid America Adventure",
+      "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure",
+      "description": "Opened 2026-12-09. Dates the coaster to 2000 and describes the 2018 helix removal that shortened the ride to 4,631 feet."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1376617962",
-      "description": "Center of the mapped way for The Boss. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+      "description": "Center of the mapped way for The Boss. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2000",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Mid America Adventure — The Boss",
+          "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/the-boss/",
+          "description": "Operator page. Checked 2026-12-09. Posted inch limits are converted to centimetres."
+        },
+        {
+          "name": "Wikipedia — Mid America Adventure",
+          "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure",
+          "description": "Opened 2026-12-09. Used with the operator or Coasterpedia. Former-attraction rows used alone are draft records."
+        },
+        {
+          "name": "Coasterpedia — Mid America Adventure",
+          "url": "https://coasterpedia.net/wiki/Mid_America_Adventure",
+          "description": "Opened 2026-12-09. Current and past attraction tables."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
