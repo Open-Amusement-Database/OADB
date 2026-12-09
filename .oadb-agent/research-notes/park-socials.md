@@ -2269,13 +2269,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65243130; https://www.marchen-mura.jp/; https://no.aroundus.com/p/11793028-meruhenmura
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### MGM Grand Adventures Theme Park — q2019207
-
-- Record: `src/content/parks/mgm-grand-adventures-theme-park-q2019207.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q2019207; https://web.archive.org/web/20000510051942/http://www.mgmgrand.com/lv/pages/ent_ga.shtml; https://themeparkspot.com/park/mgm-grand-adventures/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Mickey's World Fun Park — q109366708
 
 - Record: `src/content/parks/mickeys-world-fun-park-q109366708.json`; outcome: `notInvestigated`.
