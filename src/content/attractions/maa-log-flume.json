@@ -1,0 +1,90 @@
+{
+  "draft": false,
+  "parkId": "q261618",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "id": "maa-log-flume",
+  "slug": "maa-log-flume",
+  "name": "Log Flume",
+  "description": "Arrow log flume. The operator still lists it and says it is closed for the 2026 season. The page places it in DC Comics Plaza. Wikipedia places the same ride in the 1904 World's Fair area, so no area is stored.",
+  "sources": [
+    {
+      "name": "Mid America Adventure — Log Flume",
+      "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/log-flume/",
+      "description": "Operator page. Checked 2026-12-09. Posted inch limits are converted to centimetres."
+    },
+    {
+      "name": "Wikipedia — Mid America Adventure",
+      "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure",
+      "description": "Opened 2026-12-09. Used with the operator or Coasterpedia. Former-attraction rows used alone are draft records."
+    }
+  ],
+  "history": [
+    {
+      "date": "1971",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Mid America Adventure — Log Flume",
+          "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/log-flume/",
+          "description": "Operator page. Checked 2026-12-09. Posted inch limits are converted to centimetres."
+        },
+        {
+          "name": "Wikipedia — Mid America Adventure",
+          "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure",
+          "description": "Opened 2026-12-09. Used with the operator or Coasterpedia. Former-attraction rows used alone are draft records."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Closed for the 2026 season",
+      "description": "Still listed. Return in 2027 is not stated on the ride page.",
+      "sources": [
+        {
+          "name": "Mid America Adventure — Log Flume",
+          "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/log-flume/",
+          "description": "Operator page. Checked 2026-12-09. Says the ride is closed for the 2026 season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-development-log-flume"
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 107
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "chainLift",
+      "waterCurrent",
+      "gravity"
+    ],
+    "lengthM": 379.48,
+    "metrics": {
+      "heightM": 16.76
+    }
+  }
+}
