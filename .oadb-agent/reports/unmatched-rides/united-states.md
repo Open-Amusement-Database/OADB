@@ -2,6 +2,7 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [Merlin's Apprentice Ride](../../../src/content/attractions/legoland-discovery-kansas-city-merlins-apprentice.json) | LEGOLAND Discovery Center Kansas City (`q20711325`) | The pedal-to-rise mechanism matches Zamperla Magic Bikes, and a fan database assigns that model, but no Kansas City inspection or manufacturer credit was found. Confirm the maker before setting `rideModel`. |
 | [Catapult Falls](https://www.intamin.com/project/catapult-falls/) | SeaWorld San Antonio | [Intamin Flume Ride](../../../src/content/rideModels/intamin-flume-ride.json) |
 | [Cyborg Cyber Spin](https://www.intamin.com/project/cyborg-cyber-spin/) | Six Flags Great Adventure | [Intamin Tourbillon](../../../src/content/rideModels/intamin-tourbillon.json) |
 | [DarKoaster](https://www.intamin.com/project/darkoaster/) | Busch Gardens Williamsburg | [Intamin Family Launch Coaster](../../../src/content/rideModels/intamin-family-launch-coaster.json) |
