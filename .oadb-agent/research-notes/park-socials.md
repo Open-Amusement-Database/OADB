@@ -4287,10 +4287,10 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### The Amazing Pizza Machine — q7713331
 
-- Record: `src/content/parks/the-amazing-pizza-machine-q7713331.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7713331; https://amazingpizzamachine.com/; https://amazingpizzamachine.com; https://amazingpizzamachine.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- Record: `src/content/parks/the-amazing-pizza-machine-q7713331.json`; outcome: `notFound`.
+- Gap: The official site was opened on 2026-12-09. The homepage, about, rides, FAQ, hours, location, privacy, facility, Hologate and field-trip pages do not publish a social-account URL. A direct homepage download was refused with HTTP 403, so icon links in the raw HTML were not read.
+- Evidence/discovery: https://amazingpizzamachine.com/; https://www.linkedin.com/company/the-amazing-pizza-machine; https://www.ibegin.com/directory/us/nebraska/omaha/amazing-pizza-machine-13955-s-plaza-1/
+- Next: Open facebook.com/amazingpizzamachine, instagram.com/amazingpizzamachine, twitter.com/amzpizzamachine or the YouTube channel listed by those directories, and add an account only if it links back to amazingpizzamachine.com and the Omaha address. Instagram returned HTTP 429 on 2026-12-09.
 
 ### The American Adventure Theme Park — q2842839
 
