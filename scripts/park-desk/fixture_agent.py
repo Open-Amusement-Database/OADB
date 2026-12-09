@@ -57,10 +57,12 @@ for line in sys.stdin:
                 }
             }
         }
-    elif method == "session/new":
+    elif method in ("session/new", "session/load"):
         root = Path(m["params"]["cwd"])
+        if method == "session/load":
+            (control / "loaded").write_text(m["params"]["sessionId"])
         result = {
-            "sessionId": "fresh-fixture",
+            "sessionId": m["params"].get("sessionId", "fresh-fixture") if method == "session/load" else "fresh-fixture",
             "configOptions": [
                 {
                     "id": "engine",
@@ -117,6 +119,20 @@ for line in sys.stdin:
             with (control / "assignments").open("a") as log:
                 print(cli, key, file=log)
             (control / "last-prompt").write_text(message)
+            emit(
+                {
+                    "method": "session/update",
+                    "params": {
+                        "update": {
+                            "sessionUpdate": "agent_thought_chunk",
+                            "content": {
+                                "type": "text",
+                                "text": "Whether Alpha is still operating.\n",
+                            },
+                        }
+                    },
+                }
+            )
             emit(
                 {
                     "method": "session/update",

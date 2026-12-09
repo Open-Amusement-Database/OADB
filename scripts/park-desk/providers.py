@@ -126,8 +126,33 @@ class RPC:
         self.process.stdout.close()
 
 
+def looks_like_command(sentence):
+    lowered = sentence.lower().strip()
+    if lowered.startswith(("file ", "run ", "exec ", "cat ", "git ", "/", "http://", "https://")):
+        return True
+    return sentence.count("/") >= 2 and sentence.count(" ") <= 1
+
+
+def latest_question(text):
+    """Last stated question, skipping tool lines and the research-tools preamble."""
+    lines = [
+        line
+        for line in text.replace("\r", "\n").splitlines()
+        if not line.strip().lower().startswith("research tools:")
+    ]
+    blob = " ".join(" ".join(lines).split())
+    if not blob:
+        return ""
+    parts = re.split(r"(?<=[.?!])\s+", blob)
+    for sentence in reversed(parts):
+        sentence = sentence.strip(" -")
+        if 12 <= len(sentence) <= 240 and " " in sentence and not looks_like_command(sentence):
+            return sentence
+    return ""
+
+
 def tool_detail(update):
-    """Short URL, query, or path from a tool call, for the live activity line."""
+    """Short URL, query, or path from a tool call, kept for the capabilities list."""
     raw = update.get("rawInput")
     if isinstance(raw, dict):
         for key in ("url", "uri", "query", "search_term", "q", "pattern", "path", "file", "command"):
@@ -155,9 +180,11 @@ def choices(options):
 
 
 class Session:
-    def __init__(self, rpc, root, event, permission):
+    def __init__(self, rpc, root, event, permission, session_id=None):
         self.rpc, self.event, self.permission = rpc, event, permission
         self.text = []
+        self.narration = []
+        self.published_question = ""
         self.reported_tools = False
         init = rpc.ask(
             "initialize",
@@ -178,7 +205,24 @@ class Session:
             "models": [],
             "modes": [],
         }
-        session = rpc.ask("session/new", {"cwd": str(root), "mcpServers": []}, self.message)
+        params = {"cwd": str(root), "mcpServers": []}
+        self.resumed = False
+        if session_id:
+            try:
+                session = rpc.ask(
+                    "session/load",
+                    {**params, "sessionId": session_id},
+                    self.message,
+                    timeout=180,
+                )
+                self.resumed = True
+            except ValueError:
+                session = None
+        else:
+            session = None
+        if session is None:
+            session = rpc.ask("session/new", params, self.message)
+            self.resumed = False
         self.sid = session["sessionId"]
         self.options = {}
         for category in ("model", "mode"):
@@ -232,17 +276,26 @@ class Session:
         if method == "session/update":
             update = params["update"]
             kind = update["sessionUpdate"]
-            if kind == "agent_message_chunk" and update["content"]["type"] == "text":
-                self.text.append(update["content"]["text"])
-                if not self.reported_tools:
-                    first = "".join(self.text)[:1000]
-                    line, newline, _ = first.partition("\n")
-                    if line.startswith("Research tools:") and newline:
-                        self.event("researchTools", line)
-                        self.reported_tools = True
-                    elif newline or len(first) == 1000:
-                        self.reported_tools = True
+            if kind in ("agent_message_chunk", "agent_thought_chunk") and update.get("content", {}).get("type") == "text":
+                chunk = update["content"]["text"]
+                if kind == "agent_message_chunk":
+                    self.text.append(chunk)
+                    if not self.reported_tools:
+                        first = "".join(self.text)[:1000]
+                        line, newline, _ = first.partition("\n")
+                        if line.startswith("Research tools:") and newline:
+                            self.event("researchTools", line)
+                            self.reported_tools = True
+                        elif newline or len(first) == 1000:
+                            self.reported_tools = True
+                self.note_narration(chunk)
+            elif kind == "plan":
+                for entry in update.get("entries") or []:
+                    if entry.get("status") == "in_progress" and entry.get("content"):
+                        self.event("question", " ".join(str(entry["content"]).split())[:240])
+                        break
             elif kind in ("tool_call", "tool_call_update") and update.get("title"):
+                self.note_narration("", flush=True)
                 self.event(
                     "tool",
                     {"title": update["title"][:160], "detail": tool_detail(update)},
@@ -251,6 +304,18 @@ class Session:
                 self.event("commands", [c["name"] for c in update["availableCommands"]])
             elif kind == "config_option_update" and hasattr(self, "sid"):
                 self.event("config", [c.get("name", c["id"]) for c in update["configOptions"]])
+
+    def note_narration(self, chunk, *, flush=False):
+        if chunk:
+            self.narration.append(chunk)
+        if not flush and chunk and not re.search(r"[.?!]\s*$|\n", chunk):
+            return
+        question = latest_question("".join(self.narration))
+        if question and question != self.published_question:
+            self.published_question = question
+            self.event("question", question)
+        if sum(len(part) for part in self.narration) > 4000:
+            self.narration = ["".join(self.narration)[-1500:]]
 
     def prompt(self, message):
         self.text.clear()
@@ -266,11 +331,11 @@ class Session:
 
 
 @contextmanager
-def connect(provider, root, event, permission, fd=None):
+def connect(provider, root, event, permission, fd=None, session_id=None):
     rpc = None
     try:
         rpc = RPC(command(provider), root, fd)
-        yield Session(rpc, root, event, permission)
+        yield Session(rpc, root, event, permission, session_id)
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
         raise ValueError(f"{provider}: {e} {HINT[provider]}") from e
     finally:

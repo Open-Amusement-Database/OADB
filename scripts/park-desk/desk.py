@@ -5,6 +5,7 @@ import re
 import subprocess
 import tempfile
 import threading
+from datetime import datetime, timezone
 from pathlib import Path
 
 from handoff import export
@@ -28,13 +29,32 @@ from runs import (
 
 
 def status_note(run):
-    """First line of the worker's live status file, or empty when it is missing."""
+    """The worker's current question and when it was written, or empty strings."""
+    path = run.folder / "status.txt"
     try:
-        line = (run.folder / "status.txt").read_text(encoding="utf-8", errors="replace")
+        line = path.read_text(encoding="utf-8", errors="replace")
+        stamp = path.stat().st_mtime
     except OSError:
-        return ""
+        return "", ""
     lines = line.strip().splitlines()
-    return " ".join(lines[0].split())[:240] if lines else ""
+    if not lines:
+        return "", ""
+    text = " ".join(lines[0].split())[:240]
+    at = datetime.fromtimestamp(stamp, timezone.utc).isoformat(timespec="seconds")
+    return text, at
+
+
+def checklist_question(run):
+    """Label of the checklist item the worker has marked in progress."""
+    claim = run.state.get("claim") or {}
+    key = claim.get("id")
+    if not key:
+        return ""
+    for items in run.checklist(key).values():
+        for item in items:
+            if item["status"] == "In progress":
+                return item["label"]
+    return ""
 
 
 def quota_settings(state, data):
@@ -57,7 +77,7 @@ def quota_settings(state, data):
     return limits
 
 
-def worker_prompt(run, row, base):
+def worker_prompt(run, row, base, resume=False):
     marker, ledger = run.paths(row["id"])
     status = run.folder.relative_to(run.root) / "status.txt"
     notes = run.root / ".oadb-agent/research-notes"
@@ -68,14 +88,14 @@ def worker_prompt(run, row, base):
             body = p.read_text(errors="replace").casefold()
             if any(t in body or t in p.stem for t in terms):
                 relevant.append(str(p.relative_to(run.root)))
-    return f"""Research one OADB starting park. Read AGENTS.md and {SKILL} and its applicable references.
+    prompt = f"""Research one OADB starting park. Read AGENTS.md and {SKILL} and its applicable references.
 Original operator instruction: {run.spec["prompt"]}
 Assigned starting row: {json.dumps(row, ensure_ascii=False)}
 Frozen queue and prior receipt index: {run.folder.relative_to(run.root)}/run.json and state.json in the same directory.
 Relevant prior notes: {json.dumps(relevant)}. Search the checkout's research notes and prior ledgers by aliases and retained IDs too.
 Inspect Git status and preserve unrelated edits. Inspect partial work for this assignment before continuing after interruption.
 At the start, send a single line beginning "Research tools:" naming the browsing, source-opening, repository and Commons tools actually available in this session. Identify any missing capability and use available equivalents. If missing capabilities prevent a complete audit, report the blocker and leave the result unfinished.
-As soon as the assignment starts, before opening sources, overwrite {status} with one sentence naming the question you are trying to answer and the page or search you are about to use. Overwrite that file again whenever the question changes. Keep it to a single line. It is live status for the desk; do not stage or commit it.
+As soon as the assignment starts, and again whenever the question changes, overwrite {status} with one sentence: the question you are trying to answer. Do not name the file, command, or search. Example: "Whether the park is still operating, or only closed for the season." The desk shows that sentence instead of your commands. Keep it to a single line and do not stage or commit it.
 First check the park's identity, operating status and how the operator presents the whole venue. Apply this queue priority before the original instruction's full audit:
 - If reliable evidence confirms the park permanently stopped operating, defer it to "historical". Seasonal closures, temporary shutdowns and renamed parks that continue operating do not qualify.
 - Otherwise, if the operator primarily presents the whole park as a water park, defer it to "waterparks", even if it has some dry rides. A water area inside a broader amusement park alone does not qualify. Continue normal research when evidence is inconclusive.
@@ -88,6 +108,13 @@ For either outcome, after applicable checks pass (pnpm check after content chang
 {{"parkId":"{row["id"]}","complete":true,"base":"{base}","merges":[]}}
 Each confirmed merge entry has "retired" and "retained" in collection/id form. Include a second starting park in the same merge only if its entire scope is resolved. Include every merge supported by this audit.
 Stage only the assignment's changes. Force-add the exact ledger and result paths in the ignored run folder, plus relevant changed research backlog files. Run git diff --cached --check. Commit locally once, with parent {base}. A no-content-change audit still commits the ledger and result. Leave the commit unpushed. End the turn after this park. The GUI owns the queue, receipts and state.json."""
+    if resume:
+        prompt = (
+            "This session is resumed after an interruption. Continue from the conversation and the files already on disk. "
+            "Do not restart completed research or repeat source reads whose results are already in the conversation.\n\n"
+            + prompt
+        )
+    return prompt
 
 
 def propose(root, provider, model, prompt, event, permission):
@@ -126,7 +153,7 @@ class Desk:
         self.root = checkout(root)
         self.run = self.preview = None
         self.preview_quota = {}
-        self.busy = self.error = self.tool = self.pending = None
+        self.busy = self.error = self.tool = self.question = self.pending = None
         self.tools, self.commands, self.connection = [], [], {}
         self.pause = threading.Event()
         self.condition = threading.Condition(threading.RLock())
@@ -142,10 +169,12 @@ class Desk:
                 self.commands = value
             elif kind == "researchTools":
                 self.connection["researchTools"] = value
+            elif kind == "question":
+                text = " ".join(str(value).split())[:240]
+                if text:
+                    self.question = {"text": text, "at": now()}
             elif kind == "tool":
                 title = value["title"] if isinstance(value, dict) else value
-                detail = value.get("detail", "") if isinstance(value, dict) else ""
-                self.tool = {"title": title, "detail": detail, "at": now()}
                 if title not in self.tools:
                     self.tools = (self.tools + [title])[-12:]
 
@@ -209,13 +238,17 @@ class Desk:
             }
 
     def activity_view(self, run):
-        current = self.tool if isinstance(self.tool, dict) else {}
-        return {
-            "status": status_note(run) if run else "",
-            "tool": current.get("title", ""),
-            "detail": current.get("detail", ""),
-            "at": current.get("at"),
-        }
+        note, noted_at = status_note(run) if run else ("", "")
+        asked = self.question if isinstance(self.question, dict) else {}
+        asked_text = asked.get("text") or ""
+        asked_at = asked.get("at") or ""
+        if note and (not asked_at or noted_at >= asked_at):
+            text, at = note, noted_at
+        elif asked_text:
+            text, at = asked_text, asked_at
+        else:
+            text, at = (checklist_question(run) if run else ""), ""
+        return {"status": text, "at": at or None}
 
     def action(self, action, data):
         with self.condition:
@@ -330,7 +363,7 @@ class Desk:
         if provider not in HINT:
             raise ValueError("Unknown provider.")
         self.connection, self.tools, self.commands, self.probed = {}, [], [], provider
-        self.tool = None
+        self.tool = self.question = None
 
     def plan(self, d):
         head = git(self.root, "rev-parse", "HEAD")
@@ -425,8 +458,11 @@ class Desk:
                     raise ValueError(
                         "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
                     )
+                resume_id = None
+                if claim and claim.get("provider") == provider and claim.get("sessionId"):
+                    resume_id = claim["sessionId"]
                 try:
-                    with connect(provider, self.root, self.event, self.permission, fd) as agent:
+                    with connect(provider, self.root, self.event, self.permission, fd, resume_id) as agent:
                         agent.select("model", d.get("model"))
                         agent.select("mode", d.get("mode"))
                         if self.pause.is_set():
@@ -436,15 +472,17 @@ class Desk:
                             "base": base,
                             "provider": provider,
                             "at": now(),
+                            "sessionId": agent.sid,
                         }
                         run.write()
-                        with self.condition:
-                            self.tool = None
-                        try:
-                            (run.folder / "status.txt").unlink()
-                        except OSError:
-                            pass
-                        reply = agent.prompt(worker_prompt(run, row, base))
+                        if not agent.resumed:
+                            with self.condition:
+                                self.tool = self.question = None
+                            try:
+                                (run.folder / "status.txt").unlink()
+                            except OSError:
+                                pass
+                        reply = agent.prompt(worker_prompt(run, row, base, resume=agent.resumed))
                 except Exception:
                     run.reconcile()
                     if row["id"] in run.done:
