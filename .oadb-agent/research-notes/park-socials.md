@@ -585,13 +585,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5774785; https://www.museums.yamato-kenkou.com/hokkaido/coal-history-village/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Columbia Gardens — q48778741
-
-- Record: `src/content/parks/columbia-gardens-q48778741.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q48778741; https://www.columbiagardenscemetery.org/wp-content/uploads/2017/12/Map-Columbia-Gardens.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Coney Beach Pleasure Park — q5159577
 
 - Record: `src/content/parks/coney-beach-pleasure-park-q5159577.json`; outcome: `blocked`.
