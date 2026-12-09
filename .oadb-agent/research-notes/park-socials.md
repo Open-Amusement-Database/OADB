@@ -39,13 +39,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6340385; https://mparklodz.pl/adventure-world-warsaw-co-sie-stalo-i-gdzie-jechac-dzis
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Adventuredome — q379978
-
-- Record: `src/content/parks/adventuredome-q379978.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q379978; https://www.circuscircus.com/en/adventuredome.html; https://parks.nv.gov/learn; https://parks.nv.gov/learn
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Agartala Amusement Park — q28180204
 
 - Record: `src/content/parks/agartala-amusement-park-q28180204.json`; outcome: `notInvestigated`.
