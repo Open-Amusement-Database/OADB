@@ -2565,10 +2565,10 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Nickelodeon Universe — q3339833
 
-- Record: `src/content/parks/nickelodeon-universe-q3339833.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3339833; https://www.americandream.com:443/venue/nickelodeon-universe; https://nickelodeonuniverse.com/; https://nickelodeonuniverse.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
+- Record: `src/content/parks/nickelodeon-universe-q3339833.json`; outcome: `confirmed` for Facebook and Instagram, `notFound` for X.
+- Gap: Wikidata lists X username `nickuniverse`. The Mall of America ride pages opened on 2026-12-09 link Facebook and Instagram only. Those two are stored. X was not linked, so it is not stored.
+- Evidence: https://nickelodeonuniverse.com/rides/avatar-airbender/; https://www.wikidata.org/wiki/Q3339833
+- Next: Add `socials.x` only if an official Mall of America park page or the profile itself identifies this park rather than the American Dream location.
 
 ### Nickelodeon Universe — q59563752
 
@@ -4966,7 +4966,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/nagoya-port-sea-train-land-q11415200.json` — https://www.wikidata.org/wiki/Q11415200: youtube = UCCR4ycGffai3sbMEXAADQhQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/namco-namja-town-q5364305.json` — https://www.wikidata.org/wiki/Q5364305: facebook = namjatown. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/national-amusement-park-q110014267.json` — https://www.wikidata.org/wiki/Q110014267: facebook = park.mongolia. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/nickelodeon-universe-q3339833.json` — https://www.wikidata.org/wiki/Q3339833: x = nickuniverse; instagram = nickelodeonuniverse; facebook = NickUniverse. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/nijigen-no-mori-q130563661.json` — https://www.wikidata.org/wiki/Q130563661: threads = nijigennomori. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/ninja-kingdom-ise-q11378931.json` — https://www.wikidata.org/wiki/Q11378931: x = IseNinjaKingdom; instagram = ise_jokamachi_; facebook = iseninjakingdom; youtube = UC89ytQ1PPhV723q8JLh9gTg. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/okinawa-fruits-land-q85866572.json` — https://www.wikidata.org/wiki/Q85866572: youtube = UC7CMFsyItbXgnzECaHltgpQ. Next: verify against the official website or the profile’s own matching park identity.
