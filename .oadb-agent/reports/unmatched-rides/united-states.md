@@ -2,7 +2,6 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
-| [Avatar Airbender](https://www.intamin.com/project/avatar-airbender/) | Nickelodeon Universe, Mall of America | [Intamin Surf Rider](../../../src/content/rideModels/intamin-half-pipe-coaster.json) |
 | [Catapult Falls](https://www.intamin.com/project/catapult-falls/) | SeaWorld San Antonio | [Intamin Flume Ride](../../../src/content/rideModels/intamin-flume-ride.json) |
 | [Cyborg Cyber Spin](https://www.intamin.com/project/cyborg-cyber-spin/) | Six Flags Great Adventure | [Intamin Tourbillon](../../../src/content/rideModels/intamin-tourbillon.json) |
 | [DarKoaster](https://www.intamin.com/project/darkoaster/) | Busch Gardens Williamsburg | [Intamin Family Launch Coaster](../../../src/content/rideModels/intamin-family-launch-coaster.json) |
