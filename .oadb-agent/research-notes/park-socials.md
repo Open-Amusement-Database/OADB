@@ -354,13 +354,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q112334574; https://bosquemagico.com.mx/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Bowcraft Amusement Park — q4950720
-
-- Record: `src/content/parks/bowcraft-amusement-park-q4950720.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4950720; http://www.bowcraft.com/; https://www.watchunghistory.org/bow-craft
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Brean Leisure Park — q4959732
 
 - Record: `src/content/parks/brean-leisure-park-q4959732.json`; outcome: `blocked`.
