@@ -4278,13 +4278,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q116763593; https://snaphooria.id/event/custom-war-2025
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Tashmoo Park — q7687236
-
-- Record: `src/content/parks/tashmoo-park-q7687236.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7687236; https://tr.aroundus.com/p/13685751-tashmoo-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Tatilya — q6037020
 
 - Record: `src/content/parks/tatilya-q6037020.json`; outcome: `notInvestigated`.
