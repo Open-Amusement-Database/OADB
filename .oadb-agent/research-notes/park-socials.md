@@ -557,13 +557,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q125688922; https://afghanistan.worldplaces.me/view-place/83927948-city-park.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Clementon Amusement Park — q5131502
-
-- Record: `src/content/parks/clementon-amusement-park-q5131502.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5131502; https://www.clementonpark.com/; https://www.inquirer.com/south-jersey/clementon-park-amusement-water-closing-20260910.html
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Coal History Village — q5774785
 
 - Record: `src/content/parks/coal-history-village-q5774785.json`; outcome: `notInvestigated`.
