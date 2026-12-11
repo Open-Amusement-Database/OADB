@@ -5,7 +5,7 @@ import EntityHero from "../../../components/EntityHero.astro";
 import EventProgramme from "../../../components/EventProgramme.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import SourceList from "../../../components/SourceList.astro";
-import { getEventPages, getPublishedCollection, imagePathToPublicUrl } from "../../../lib/data";
+import { getEventPages, getPublishedCollection, photoDisplay } from "../../../lib/data";
 import { imageAttribution } from "../../../lib/image-attribution";
 import { editionParticipants, eventDateRange, eventEditionSummary, newestEventRuns, unassignedParticipants, type EventParticipant } from "../../../lib/events";
 
@@ -54,7 +54,7 @@ const organizationNames = new Map(organizations.map(({ data }) => [data.id, data
 
 <BaseLayout title={event.data.name} description={event.data.description} flush>
   <EntityHero title={event.data.name} location={parks.map(({ data }) => data.name).join(" · ")}
-    operationLabel="Event" imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.path) : undefined}
+    operationLabel="Event" photo={primaryImage ? photoDisplay(primaryImage) : undefined}
     attribution={primaryImage ? { ...imageAttribution(primaryImage, contributorById), licenseName: license?.name, licenseUrl: license?.canonicalUrl } : undefined} />
   <section class="content-section" aria-label="Event details">
     <ul class="flex flex-wrap gap-x-4 gap-y-2">

@@ -1,14 +1,52 @@
 {
   "id": "q2562111",
   "slug": "six-flags-mexico",
+  "draft": false,
   "wikidataId": "Q2562111",
-  "name": "Six Flags México",
+  "name": "Six Flags Mexico",
+  "localName": "Six Flags México",
   "status": "operating",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Carretera Picacho-Ajusco Km 1.5",
+    "locality": "Mexico City",
+    "region": "Mexico City",
     "countryCode": "MX"
   },
-  "draft": true,
+  "geo": {
+    "lat": 19.2953005,
+    "lng": -99.2097863
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Mexico City"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Tlalpan"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Mexico City"
+    }
+  ],
+  "timezone": "America/Mexico_City",
+  "website": "https://www.sixflags.com/mexico",
+  "areaHectares": 44.52,
+  "operation": [
+    {
+      "organizationId": "six-flags-entertainment-corporation",
+      "effectiveFrom": "2024-07-01",
+      "notes": "The combined company's 2024 Form 10-K lists this park in its portfolio. The same filing reports an approximate 110-acre lease from the Federal District of Mexico City expiring in 2034. Earlier Six Flags operating companies, from the 2000 reopening until the merger, were not separated here.",
+      "sources": [
+        {
+          "name": "SEC — Six Flags Entertainment Corporation 2024 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900125000052/fun-20241231.htm",
+          "description": "Lists Six Flags Mexico in Mexico City and an approximate 110-acre lease from the Federal District of Mexico City expiring in 2034. Hurricane Harbor Oaxtepec is a separate leased water park in Morelos."
+        }
+      ]
+    }
+  ],
   "socials": {
     "facebook": "https://www.facebook.com/sixflagsmexico",
     "instagram": "https://www.instagram.com/sixflagsmexico",
@@ -16,16 +54,90 @@
     "x": "https://x.com/SixFlagsMexico",
     "tiktok": "https://www.tiktok.com/@sixflags"
   },
+  "imageIds": ["05b02fdb-937a-4584-8231-74ae66a64697"],
+  "primaryImageId": "05b02fdb-937a-4584-8231-74ae66a64697",
   "sources": [
+    {
+      "name": "Six Flags México — directions",
+      "url": "https://www.sixflags.com/mexico/directions",
+      "description": "Current directions. The English address line and the Spanish location paragraph both use Carretera Picacho-Ajusco Km 1.5 in Tlalpan, Mexico City. They disagree on the colonia and postal code: Jardines del Ajusco, 14219, versus Héroes de Padierna, C.P. 14200. The postal code is left unset. The Spanish paragraph uses the local name Six Flags México."
+    },
     {
       "name": "Six Flags México — official social accounts",
       "url": "https://www.sixflags.com/mexico",
-      "description": "Official website links the facebook, instagram, youtube, x accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the facebook, instagram, youtube, x accounts recorded in socials. Checked 2026-11-18."
     },
     {
       "name": "Six Flags México — additional official social links",
       "url": "https://www.sixflags.com/mexico",
-      "description": "Official website links or structured page metadata identify the tiktok accounts recorded in socials.  These are shared Six Flags group accounts promoted in this park’s website metadata. Checked 2026-11-18."
+      "description": "Official website links or structured page metadata identify the tiktok accounts recorded in socials. These are shared Six Flags group accounts promoted in this park’s website metadata. Checked 2026-11-18."
+    },
+    {
+      "name": "SEC — Six Flags Entertainment Corporation 2024 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900125000052/fun-20241231.htm",
+      "description": "Lists Six Flags Mexico in Mexico City among the combined company's parks and reports an approximate 110-acre lease from the Federal District of Mexico City expiring in 2034. Area is that acreage converted to hectares. Hurricane Harbor Oaxtepec is a separate water park."
+    },
+    {
+      "name": "Wikipedia — Six Flags México",
+      "url": "https://en.wikipedia.org/wiki/Six_Flags_M%C3%A9xico",
+      "description": "Records opening as Reino Aventura on 3 March 1982 and reopening as Six Flags México on 14 April 2000 after Premier Parks bought the park in 1999. Wikidata Q2562111 instead dates the Six Flags opening to 14 April 2003; the 2000 date is preferred because this article describes the purchase and reopening, while the Wikidata year repeats the same day and month."
+    },
+    {
+      "name": "Wikidata — Reino Aventura (Q7310407)",
+      "url": "https://www.wikidata.org/wiki/Q7310407",
+      "description": "CC0. Inception 3 March 1982 and the same coordinates as Six Flags México. The former name is the same park, so the separate Reino Aventura record was merged into this one."
+    },
+    {
+      "name": "OpenStreetMap contributors — Six Flags Mexico",
+      "url": "https://www.openstreetmap.org/way/25103113",
+      "description": "ODbL. Theme-park polygon. The point is the Nominatim centroid of this way. English administrative labels from that feature are Mexico City (admin_level 4 and 8) and Tlalpan (admin_level 6). The way's own address tag uses postal code 14209, a third unresolved code, so no postal code is stored. Checked 6 December 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "1982-03-03",
+      "title": "Opened as Reino Aventura",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Reino Aventura"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia — Six Flags México",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_M%C3%A9xico",
+          "description": "Says Reino Aventura opened on 3 March 1982."
+        },
+        {
+          "name": "Wikidata — Reino Aventura (Q7310407)",
+          "url": "https://www.wikidata.org/wiki/Q7310407",
+          "description": "CC0. Inception 3 March 1982, followed by Six Flags México."
+        }
+      ]
+    },
+    {
+      "date": "2000-04-14",
+      "title": "Reopened as Six Flags Mexico",
+      "description": "Premier Parks bought Reino Aventura in 1999 and reopened the same Tlalpan park under the Six Flags name. Wikidata dates that opening to 14 April 2003; 14 April 2000 is preferred.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Reino Aventura",
+          "newValue": "Six Flags Mexico"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia — Six Flags México",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_M%C3%A9xico",
+          "description": "Purchase in 1999 and reopening as Six Flags México on 14 April 2000."
+        }
+      ]
     }
   ]
 }

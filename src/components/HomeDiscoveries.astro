@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { getPublishedCollection, photoDisplay } from "../lib/data";
+import { getParkLocationLabel } from "../lib/entity-display";
+import { randomDiscovery } from "../lib/home-discoveries";
+import { imageAttribution } from "../lib/image-attribution";
+
+const [parks, attractions, imageEntries, licenses, contributors] = await Promise.all([
+  getPublishedCollection("parks"),
+  getPublishedCollection("attractions"),
+  getPublishedCollection("images"),
+  getPublishedCollection("licenses"),
+  getCollection("contributors"),
+]);
+const licenseById = new Map(licenses.map(({ data }) => [data.id, data]));
+const images = new Map(
+  imageEntries.flatMap(({ data }) => licenseById.has(data.licenseId) ? [[data.id, data] as const] : []),
+);
+// Each response is a new draw. A shared cache would pin one pair on every visitor.
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.set("Netlify-CDN-Cache-Control", "no-store");
+
+const parkById = new Map(parks.map(({ data }) => [data.id, data]));
+const park = randomDiscovery([...parkById.values()], images);
+const attraction = randomDiscovery(
+  attractions.map(({ data }) => data).filter((data) => parkById.has(data.parkId)),
+  images,
+);
+const host = attraction && parkById.get(attraction.parkId);
+const cards = [
+  ...(attraction && host ? [{
+    label: "Random attraction", entry: attraction, context: host.name,
+    href: `/parks/${host.slug}/${attraction.slug}`,
+  }] : []),
+  ...(park ? [{
+    label: "Random park", entry: park, context: getParkLocationLabel(park),
+    href: `/parks/${park.slug}`,
+  }] : []),
+];
+const credits = new Map(contributors.map(({ data }) => [data.id, data]));
+---
+
+<div class="mt-6 grid gap-4 md:grid-cols-2">
+  {cards.map(({ label, entry, href, context }) => {
+    const image = images.get(entry.primaryImageId ?? "") ?? entry.imageIds?.map((id) => images.get(id)).find(Boolean);
+    const photo = image && photoDisplay(image);
+    const credit = image && imageAttribution(image, credits);
+    const license = image && licenseById.get(image.licenseId);
+    return (
+      <section class="glass-card min-w-0" aria-label={label}>
+        <h2 class="text-xl font-semibold">{label}</h2>
+        <a href={href} class="mt-4 block">
+          {photo && <Image src={photo.url} alt="" width={720} height={405} widths={[360, 720, 1080]}
+            sizes="(min-width: 1152px) 520px, (min-width: 768px) 45vw, 90vw" fit={photo.fit}
+            class:list={["mb-3 aspect-video w-full rounded-lg bg-slate-950", photo.fit === "contain" ? "object-contain" : "object-cover"]} />}
+          <span class="text-lg font-semibold">{entry.name}</span>
+        </a>
+        <p class="mt-1 text-sm text-slate-300">{context}</p>
+        {credit && license && <p class="mt-3 text-xs text-slate-400">
+          Photo by {credit.url ? <a href={credit.url}>{credit.name}</a> : credit.name}
+          {" · "}<a href={license.canonicalUrl}>{license.shortName}</a>
+          {photo?.fit === "cover" && " · Cropped for display"}
+        </p>}
+      </section>
+    );
+  })}
+</div>

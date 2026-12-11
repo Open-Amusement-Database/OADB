@@ -2,40 +2,106 @@
   "id": "q3518520",
   "slug": "terra-encantada",
   "wikidataId": "Q3518520",
+  "draft": false,
   "name": "Terra Encantada",
   "status": "defunct",
   "address": {
+    "streetAddress": "Avenida Ayrton Senna, 2800",
     "locality": "Rio de Janeiro",
+    "region": "Rio de Janeiro",
     "countryCode": "BR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Rio de Janeiro",
-    "wikidataId": "Q41428"
+  "geo": {
+    "lat": -22.9841,
+    "lng": -43.36256
   },
-  "draft": true,
-  "history": [
+  "administrativeHierarchy": [
     {
-      "date": "2010",
-      "description": "Terra Encantada permanently ceased operation in 2010. DW4 Cenografia confirms operation from 1998 to 2010; Guia da Semana’s 2024 retrospective confirms permanent closure and subsequent dismantling and demolition.",
-      "title": "Closed",
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "defunct"
-        }
-      ]
+      "adminLevel": 4,
+      "name": "Rio de Janeiro"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Rio de Janeiro"
     }
   ],
+  "timezone": "America/Sao_Paulo",
+  "imageIds": ["f91e9924-ad2a-422e-9f14-7e7d53b13489"],
+  "primaryImageId": "f91e9924-ad2a-422e-9f14-7e7d53b13489",
   "sources": [
     {
       "name": "DW4 Cenografia — Terra Encantada",
       "url": "https://dw4cenografia.com.br/case/terra-encantada/",
-      "description": "Primary account by the park theming contractor states Terra Encantada operated from 1998 to 2010. Supports the closure year. Checked 2026-11-15."
+      "description": "The park's theming contractor says Terra Encantada operated from 1998 to 2010. No operating company is named."
     },
     {
       "name": "Guia da Semana — Terra Encantada retrospective",
       "url": "https://amp.guiadasemana.com.br/na-cidade/noticia/terra-encantada-relembre-historia-parque-que-quase-se-tornou-disney-brasileira",
-      "description": "Retrospective dated 2024-10-29 confirms permanent closure in 2010, dismantling beginning in 2015 and demolition in 2016. Supports defunct status. Checked 2026-11-15."
+      "description": "29 October 2024. Confirms permanent closure in 2010, dismantling from 2015 and demolition in 2016."
+    },
+    {
+      "name": "O Globo — Terra Encantada é demolido",
+      "url": "https://oglobo.globo.com/rio/parque-terra-encantada-demolido-mas-futuro-do-terreno-ainda-incerto-19054387",
+      "description": "10 April 2016. The park in Barra da Tijuca opened in 1998 and had been closed since 2010, after a woman died in a fall from a roller coaster. Demolition was nearly finished and the future of the land was undecided. No legal operator is named."
+    },
+    {
+      "name": "Guia da Semana — Parque Terra Encantada listing",
+      "url": "https://www.guiadasemana.com.br/rio-de-janeiro/turismo/estabelecimento/parque-terra-encantada",
+      "description": "Listing updated 29 July 2012, after closure. Address: Avenida Ayrton Senna, 2800, Barra da Tijuca, CEP 22775-003. Nearby avenue segments now carry other postal codes, so none is stored."
+    },
+    {
+      "name": "OpenStreetMap contributors — Avenida Nelson Mufarrej",
+      "url": "https://www.openstreetmap.org/way/956915398",
+      "description": "ODbL. Checked 6 December 2026. No park polygon remains. The pin is the former coordinate of the park, which now reverse-geocodes to Avenida Nelson Mufarrej, a road through the demolished site in Barra da Tijuca. English administrative labels are Rio de Janeiro at admin_level 4 and admin_level 8."
+    },
+    {
+      "name": "Wikimedia Commons — Terra Encantada search",
+      "url": "https://commons.wikimedia.org/wiki/File:Cabhum....jpg",
+      "description": "Checked 6 December 2026. A title search returns the Cabhum drop tower, which is imported, and Monte Makaya. Cabhum is one ride rather than a view of the park, so it is not marked as a hero image. No manufacturer was identified."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DW4 Cenografia — Terra Encantada",
+          "url": "https://dw4cenografia.com.br/case/terra-encantada/"
+        },
+        {
+          "name": "O Globo — Terra Encantada é demolido",
+          "url": "https://oglobo.globo.com/rio/parque-terra-encantada-demolido-mas-futuro-do-terreno-ainda-incerto-19054387"
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Closed",
+      "description": "The park closed in 2010 and was demolished by 2016.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "DW4 Cenografia — Terra Encantada",
+          "url": "https://dw4cenografia.com.br/case/terra-encantada/"
+        },
+        {
+          "name": "O Globo — Terra Encantada é demolido",
+          "url": "https://oglobo.globo.com/rio/parque-terra-encantada-demolido-mas-futuro-do-terreno-ainda-incerto-19054387"
+        }
+      ]
     }
   ]
 }

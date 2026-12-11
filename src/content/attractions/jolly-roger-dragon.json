@@ -1,0 +1,73 @@
+{
+  "id": "jolly-roger-dragon",
+  "slug": "dragon",
+  "draft": false,
+  "parkId": "q15229708",
+  "name": "Dragon",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Former Zamperla powered family roller coaster that operated at Jolly Roger Amusement Park in the mid-1980s.",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-powered-coaster"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackMaterial": "steel"
+  },
+  "sources": [
+    {
+      "name": "RCDB: Dragon (Jolly Roger Amusement Park)",
+      "url": "https://rcdb.com/596.htm",
+      "description": "Documents Zamperla Powered Coaster Dragon operating around 1984-1985 at Jolly Roger Amusement Park."
+    },
+    {
+      "name": "Coasterpedia: Dragon (Jolly Roger Amusement Park)",
+      "url": "https://coasterpedia.net/wiki/Dragon_(Jolly_Roger_Amusement_Park)",
+      "description": "Lists Dragon as a former powered coaster at Jolly Roger Amusement Park."
+    }
+  ],
+  "history": [
+    {
+      "date": "1984",
+      "title": "Documented operating by mid-1980s",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Dragon (Jolly Roger Amusement Park)",
+          "url": "https://rcdb.com/596.htm"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Removed from Jolly Roger Amusement Park",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Dragon (Jolly Roger Amusement Park)",
+          "url": "https://rcdb.com/596.htm"
+        }
+      ]
+    }
+  ]
+}

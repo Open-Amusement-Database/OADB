@@ -563,6 +563,9 @@ const zPark = z
     name: z.string().min(1),
     localName: z.string().trim().min(1).optional(),
     destinationId: zEntityId.optional(),
+    featuredAttractionIds: z.array(zEntityId)
+      .refine((ids) => new Set(ids).size === ids.length, "Featured attractions must be unique")
+      .optional(),
     status: zParkStatus,
     seasonal: z.boolean().optional(),
     waterparks: z.array(zWaterpark).max(100).optional(),

@@ -2,22 +2,74 @@
   "id": "q10344817",
   "slug": "park-do-gorilao",
   "wikidataId": "Q10344817",
+  "draft": false,
   "name": "Park do Gorilão",
   "status": "operating",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Avenida Presidente Kennedy, 1500",
+    "locality": "Ribeirão Preto",
+    "region": "São Paulo",
+    "postalCode": "14096-901",
     "countryCode": "BR"
   },
-  "draft": true,
+  "geo": {
+    "lat": -21.2062538,
+    "lng": -47.7650177
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "São Paulo"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Ribeirão Preto"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
+  "website": "https://www.gorilao.com.br/",
   "socials": {
     "facebook": "https://www.facebook.com/parkdogorilao",
     "instagram": "https://www.instagram.com/gorilaopark"
   },
   "sources": [
     {
-      "name": "Park do Gorilão — official social accounts",
+      "name": "Park do Gorilão — home",
       "url": "https://www.gorilao.com.br/",
-      "description": "Official website links the facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Checked 6 December 2026. Places the amusement park inside Novo Shopping at Avenida Presidente Kennedy, 1500, Ribeirânia, Ribeirão Preto, CEP 14096-901."
+    },
+    {
+      "name": "Gazeta de São Paulo — Park do Gorilão",
+      "url": "https://www.gazetasp.com.br/cotidiano/park-do-gorilao-diversao-garantida-para-toda-a-familia/1140804/",
+      "description": "28 June 2024. Says the park was founded in 2001 inside Novo Shopping and has more than 15 attractions, including a roller coaster and a drop tower."
+    },
+    {
+      "name": "OpenStreetMap contributors — Novo Shopping",
+      "url": "https://www.openstreetmap.org/way/208653081",
+      "description": "ODbL. Checked 6 December 2026. No separate park polygon was found. The pin is the representative point of Novo Shopping, the mall that contains the park, in Ribeirão Preto, São Paulo. The mall postal code matches the operator."
+    },
+    {
+      "name": "Wikimedia Commons search — Park do Gorilão",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Park+do+Goril%C3%A3o&ns6=1",
+      "description": "Checked 6 December 2026. The only result was the park's mascot logo, so no photograph was imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "2001",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Gazeta de São Paulo — Park do Gorilão",
+          "url": "https://www.gazetasp.com.br/cotidiano/park-do-gorilao-diversao-garantida-para-toda-a-familia/1140804/"
+        }
+      ]
     }
   ]
 }

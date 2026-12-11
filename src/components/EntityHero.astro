@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import type { PhotoDisplay } from "../lib/data";
 
 type Attribution = {
   name: string;
@@ -12,27 +13,28 @@ type Props = {
   title: string;
   location: string;
   operationLabel: string;
-  imageUrl?: string;
+  photo?: PhotoDisplay;
   attribution?: Attribution;
 };
 
-const { title, location, operationLabel, imageUrl, attribution } = Astro.props;
+const { title, location, operationLabel, photo, attribution } = Astro.props;
+const fullFrame = photo?.fit === "contain";
 ---
 
 <header class="entity-hero">
-  <div class="relative -mx-4 h-[clamp(20rem,54vh,35rem)] overflow-hidden bg-slate-900 sm:-mx-6">
+  <div class:list={["relative -mx-4 overflow-hidden bg-slate-900 sm:-mx-6", !fullFrame && "h-[clamp(20rem,54vh,35rem)]"]}>
     {
-      imageUrl ? (
+      photo ? (
         <Image
-          src={imageUrl}
+          src={photo.url}
           alt={title}
           width={1600}
           height={1000}
           widths={[640, 1024, 1600]}
           sizes="(min-width: 73rem) 72rem, calc(100vw - 1rem)"
-          fit="cover"
+          fit={photo.fit}
           priority
-          class="h-full w-full object-cover"
+          class:list={["w-full", fullFrame ? "h-[clamp(20rem,54vh,35rem)] object-contain" : "h-full object-cover"]}
         />
       ) : (
         <div
@@ -42,9 +44,9 @@ const { title, location, operationLabel, imageUrl, attribution } = Astro.props;
       )
     }
 
-    <div class="entity-hero-overlay absolute inset-0" aria-hidden="true"></div>
+    {!fullFrame && <div class="entity-hero-overlay absolute inset-0" aria-hidden="true"></div>}
 
-    <div class="absolute inset-x-0 bottom-0 px-4 pb-6 pt-20 sm:px-6 sm:pb-8">
+    <div class:list={["px-4 pb-6 sm:px-6 sm:pb-8", fullFrame ? "pt-4" : "absolute inset-x-0 bottom-0 pt-20"]}>
       <h1 class="max-w-4xl text-4xl font-bold leading-[0.98] text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
         {title}
       </h1>
@@ -86,7 +88,7 @@ const { title, location, operationLabel, imageUrl, attribution } = Astro.props;
   </div>
 
   {
-    imageUrl && attribution && (
+    photo && attribution && (
       <p class="pt-2 text-xs text-slate-400">
         Image: {attribution.url ? (
           <a href={attribution.url}>{attribution.name}</a>

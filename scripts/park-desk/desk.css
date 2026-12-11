@@ -103,6 +103,26 @@ h2 {
 h3 {
   font-size: 15px;
 }
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #23372e;
+  text-transform: none;
+  letter-spacing: 0;
+}
+label.check input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+#alwaysApproveField small {
+  display: block;
+  margin-top: 4px;
+}
 label,
 .eyebrow {
   display: block;
@@ -393,6 +413,12 @@ pre {
   margin-bottom: 20px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
+}
+#activity {
+  margin: 8px 0 2px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 #checklistSummary {
   margin: 4px 0;

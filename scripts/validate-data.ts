@@ -104,7 +104,7 @@ async function run() {
   const issues = [
     // Registry relationships validate event images and historical field values, including nested subjects.
     // Shared checks also cover event membership (including dated appearances), show/run locations
-    // and park-region containment.
+    // and park-region containment, as well as the park installations of featured attractions.
     ...validateRepository(entries, repositoryPaths),
     ...validateRideModelHierarchy(entries),
     ...validateAttractionRideModels(entries),

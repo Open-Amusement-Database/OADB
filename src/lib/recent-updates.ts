@@ -1,10 +1,13 @@
 import type { HistoryEvent } from "../content/schemas";
+import type { EventPlace } from "./history-place";
 
 export type HistorySubject = {
   name: string;
   href?: string;
   imageId?: string;
   history: HistoryEvent[];
+  /** Installations of a relocated ride, so an event can name the park it happened at. */
+  places?: EventPlace[];
 };
 
 function dateStart(date: string) {

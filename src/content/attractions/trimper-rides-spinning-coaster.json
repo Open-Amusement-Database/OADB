@@ -1,0 +1,110 @@
+{
+  "id": "trimper-rides-spinning-coaster",
+  "slug": "trimper-rides-spinning-coaster",
+  "parkId": "q7842260",
+  "draft": false,
+  "name": "Spinning Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "SBF-VISA Group figure-eight family spinning coaster opened in May 2015, measuring 58 m long and 4.3 m tall with a 4-car 16-rider train. Riders 36-48 in (91-122 cm) must ride with an adult; 48 in+ may ride solo.",
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-spinning-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 122
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "ridersPerCycle": 16
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "sbf-visa-group"
+    ],
+    "count": 1,
+    "carsPerTrain": 4,
+    "seatsPerVehicle": 4,
+    "restraintType": "lapBar"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 58,
+    "metrics": {
+      "heightM": 4.3,
+      "inversionsCount": 0
+    }
+  },
+  "imageIds": [
+    "76105a9a-3d45-456a-89f2-bdb6a8b37d9a",
+    "48273efd-8bd2-48e4-9238-52eec8038d17"
+  ],
+  "primaryImageId": "76105a9a-3d45-456a-89f2-bdb6a8b37d9a",
+  "sources": [
+    {
+      "name": "Trimper Rides: Spinning Coaster",
+      "url": "https://trimperrides.com/ride/spinning-coaster/",
+      "description": "Official ride page with height requirement and attraction overview. Checked 2026-12-08."
+    },
+    {
+      "name": "Trimper Rides: Ride Directory",
+      "url": "https://trimperrides.com/rides/",
+      "description": "Official 2026 ride directory listing active rides and height rules. Checked 2026-12-08."
+    },
+    {
+      "name": "Trimper Rides: Accessibility Guide (March 2025)",
+      "url": "https://trimperrides.com/wp-content/uploads/2025/03/binder_low_acc.pdf",
+      "description": "33-page operator accessibility guide documenting ride locations, onboarding notes, sensory cues, and height limits."
+    },
+    {
+      "name": "Trimper Rides: Official Park Map (July 2025)",
+      "url": "https://trimperrides.com/wp-content/uploads/2025/07/map-scaled.png",
+      "description": "Official July 2025 illustrated campus map locating indoor Carousel Building and outdoor lot attractions."
+    },
+    {
+      "name": "RCDB: Spinning Coaster (Trimper Rides)",
+      "url": "https://rcdb.com/7532.htm",
+      "description": "Roller Coaster DataBase entry #7532."
+    },
+    {
+      "name": "Coasterpedia: Trimper's Rides",
+      "url": "https://coasterpedia.net/wiki/Trimper%27s_Rides",
+      "description": "Secondary enthusiast inventory checked for manufacturer and model details."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-05",
+      "title": "Opens at Trimper's Rides",
+      "sources": [
+        {
+          "name": "RCDB: Spinning Coaster (Trimper Rides)",
+          "url": "https://rcdb.com/7532.htm",
+          "description": "Roller Coaster DataBase entry #7532."
+        },
+        {
+          "name": "Coasterpedia: Trimper's Rides",
+          "url": "https://coasterpedia.net/wiki/Trimper%27s_Rides",
+          "description": "Secondary enthusiast inventory checked for manufacturer and model details."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

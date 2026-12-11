@@ -1,0 +1,69 @@
+{
+  "id": "riverside-park-enterprises-inc",
+  "slug": "riverside-park-enterprises-inc",
+  "draft": false,
+  "name": "Riverside Park Enterprises, Inc.",
+  "legalName": "Riverside Park Enterprises, Inc.",
+  "orgType": "operator",
+  "countryCode": "US",
+  "parentOrganizationId": "six-flags-entertainment-corporation",
+  "hqAddress": {
+    "streetAddress": "1623 Main Street",
+    "locality": "Agawam",
+    "region": "Massachusetts",
+    "postalCode": "01001",
+    "countryCode": "US"
+  },
+  "sources": [
+    {
+      "name": "Six Flags Entertainment Corporation: Subsidiaries at year-end 2025 (Form 10-K Exhibit 21)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/sixflags-q4x2025xex21subsi.htm",
+      "description": "Lists Riverside Park Enterprises, Inc., incorporated in Massachusetts, as an active subsidiary of Six Flags Entertainment Corporation."
+    },
+    {
+      "name": "Premier Parks Inc.: Form 10-K405 (filed March 31, 1997)",
+      "url": "https://www.sec.gov/Archives/edgar/data/701374/000091205797010959/0000912057-97-010959.txt",
+      "description": "Identifies Riverside Park Enterprises, Inc. (RPE) as the operating company of Riverside Park under Stuart Amusement Company, acquired February 5, 1997."
+    },
+    {
+      "name": "Premier Parks Inc.: Form 10-K405 (filed March 30, 2000)",
+      "url": "https://www.sec.gov/Archives/edgar/data/701374/000091205700014666/0000912057-00-014666.txt",
+      "description": "Exhibit 21 lists Riverside Park Enterprises, Inc. (Massachusetts) alongside Stuart Amusement Company following the Six Flags New England rebranding."
+    }
+  ],
+  "history": [
+    {
+      "date": "1997-02-05",
+      "title": "Acquired by Premier Parks via Stuart Amusement Company purchase",
+      "sources": [
+        {
+          "name": "Premier Parks Inc.: Form 10-K405 (filed March 31, 1997)",
+          "url": "https://www.sec.gov/Archives/edgar/data/701374/000091205797010959/0000912057-97-010959.txt"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parentOrganizationId",
+          "newValue": "premier-parks"
+        }
+      ]
+    },
+    {
+      "date": "2024-07-01",
+      "title": "Became a subsidiary of combined Six Flags Entertainment Corporation",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: Subsidiaries at year-end 2025 (Form 10-K Exhibit 21)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/sixflags-q4x2025xex21subsi.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parentOrganizationId",
+          "oldValue": "premier-parks",
+          "newValue": "six-flags-entertainment-corporation"
+        }
+      ]
+    }
+  ]
+}

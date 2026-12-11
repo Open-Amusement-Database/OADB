@@ -1,0 +1,188 @@
+{
+  "id": "selva-magica-titan",
+  "slug": "titan",
+  "draft": false,
+  "parkId": "q6124403",
+  "name": "Titán",
+  "status": "defunct",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Sansei Yusoki steel coaster that opened at Boblo Island in 1973 as Thunderbolt, later ran there as Sky Streak, and reopened at Selva Mágica in August 1994. It closed with that park in 2026.",
+  "manufacturerIds": ["sansei-technologies"],
+  "location": {
+    "lat": 20.724176,
+    "lng": -103.310703
+  },
+  "trajectory": {
+    "guidance": ["track"],
+    "trackMaterial": "steel",
+    "propulsion": ["chainLift"],
+    "lengthM": 762,
+    "metrics": {
+      "heightM": 22.9,
+      "maxSpeedKmh": 88.5,
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "ridersPerCycle": 24
+  },
+  "sources": [
+    {
+      "name": "Coasterpedia — Titán",
+      "url": "https://coasterpedia.net/wiki/Tit%C3%A1n",
+      "description": "Opened at Boblo Island on 25 May 1973 as Thunderbolt, later renamed Sky Streak or Sky Streek, closed with Boblo on 30 September 1993, sold in 1994, and reopened at Selva Mágica in August 1994 as El Cascabel. Known as Titán by 2006. Steel, chain lift, 22.9 m, 88.5 km/h, 762 m, no inversions, 24 riders per train."
+    },
+    {
+      "name": "Wikipedia — Boblo Island Amusement Park",
+      "url": "https://en.wikipedia.org/wiki/Boblo_Island_Amusement_Park",
+      "description": "Sky Streak, previously Thunder Bolt, was relocated to Selva Mágica and renamed Titán. The sentence cites RCDB."
+    },
+    {
+      "name": "El Informador — Selva Mágica closure",
+      "url": "https://www.informador.mx/amp/jalisco/Selva-Magica-Confirman-cierre-de-operaciones-del-parque-liquidan-a-175-trabajadores-del-parque-20260901-0161.html",
+      "description": "The park's permanent closure was confirmed for 1 September 2026. Coasterpedia dates this coaster's closure to 30 August 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "1973-05-25",
+      "title": "Opens at Boblo Island as Thunderbolt",
+      "description": "Later renamed Sky Streak. Coasterpedia also records the spelling Sky Streek and dates the rename only as 1976 or later.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q4935834"
+        },
+        {
+          "path": "name",
+          "newValue": "Thunderbolt"
+        },
+        {
+          "path": "slug",
+          "newValue": "thunderbolt"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Titán",
+          "url": "https://coasterpedia.net/wiki/Tit%C3%A1n"
+        }
+      ]
+    },
+    {
+      "date": "1993-09-30",
+      "title": "Closes with Boblo Island",
+      "description": "By the time the park closed, the coaster was known as Sky Streak.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Thunderbolt",
+          "newValue": "Sky Streak"
+        },
+        {
+          "path": "slug",
+          "oldValue": "thunderbolt",
+          "newValue": "sky-streak"
+        },
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Titán",
+          "url": "https://coasterpedia.net/wiki/Tit%C3%A1n"
+        },
+        {
+          "name": "Wikipedia — Boblo Island Amusement Park",
+          "url": "https://en.wikipedia.org/wiki/Boblo_Island_Amusement_Park"
+        }
+      ]
+    },
+    {
+      "date": "1994-08",
+      "title": "Reopens at Selva Mágica as El Cascabel",
+      "description": "Sold at auction in 1994 and rebuilt at Selva Mágica.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q4935834",
+          "newValue": "q6124403"
+        },
+        {
+          "path": "name",
+          "oldValue": "Sky Streak",
+          "newValue": "El Cascabel"
+        },
+        {
+          "path": "slug",
+          "oldValue": "sky-streak",
+          "newValue": "el-cascabel"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Titán",
+          "url": "https://coasterpedia.net/wiki/Tit%C3%A1n"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Known as Titán",
+      "description": "Coasterpedia says the coaster had been renamed Titán, and its track repainted cyan, by 2006. The rename day is not given.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "El Cascabel",
+          "newValue": "Titán"
+        },
+        {
+          "path": "slug",
+          "oldValue": "el-cascabel",
+          "newValue": "titan"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Titán",
+          "url": "https://coasterpedia.net/wiki/Tit%C3%A1n"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "title": "Closes with Selva Mágica",
+      "description": "The park's closure was confirmed for 1 September 2026. Coasterpedia dates this coaster's last day to 30 August 2026 and still lists it as standing.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "El Informador — Selva Mágica closure",
+          "url": "https://www.informador.mx/amp/jalisco/Selva-Magica-Confirman-cierre-de-operaciones-del-parque-liquidan-a-175-trabajadores-del-parque-20260901-0161.html"
+        },
+        {
+          "name": "Coasterpedia — Titán",
+          "url": "https://coasterpedia.net/wiki/Tit%C3%A1n"
+        }
+      ]
+    }
+  ]
+}

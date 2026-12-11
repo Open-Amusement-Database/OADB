@@ -2,13 +2,34 @@
   "id": "q6117317",
   "slug": "salitre-magico",
   "wikidataId": "Q6117317",
-  "name": "Salitre Magico",
+  "draft": false,
+  "name": "Salitre Mágico",
   "status": "operating",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Calle 63 No. 60-80",
+    "locality": "Bogotá",
+    "region": "Bogota, Capital District",
+    "postalCode": "111221",
     "countryCode": "CO"
   },
-  "draft": true,
+  "geo": {
+    "lat": 4.6683521,
+    "lng": -74.0909821
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Bogota, Capital District"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Localidad Barrios Unidos"
+    }
+  ],
+  "timezone": "America/Bogota",
+  "website": "https://salitremagico.com.co/",
+  "imageIds": ["6149d51b-8e66-415e-92a4-0b10bc4ed922"],
+  "primaryImageId": "6149d51b-8e66-415e-92a4-0b10bc4ed922",
   "socials": {
     "facebook": "https://www.facebook.com/ParqueSalitreMagico",
     "instagram": "https://www.instagram.com/salitremagico",
@@ -17,16 +38,60 @@
     "youtube": "https://www.youtube.com/user/SalitreMagico",
     "x": "https://x.com/SALITREMAGICO"
   },
+  "operation": [
+    {
+      "organizationId": "concesion-parque-salitre-magico",
+      "sources": [
+        {
+          "name": "Salitre Mágico — terms",
+          "url": "https://salitremagico.com.co/terminos-y-condiciones-parque-general/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Salitre Magico — official social accounts",
-      "url": "https://salitremagico.com.co/politicas-del-parque/",
-      "description": "Official website links the facebook, instagram, linkedin, tiktok, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "name": "Salitre Mágico — hours",
+      "url": "https://salitremagico.com.co/horarios/",
+      "description": "Checked 6 December 2026. Address Calle 63 No. 60-80, Bogotá. The main schedule says Wednesday to Friday and weekends 11:00–21:00, while the footer prints a different weekly schedule. The page says hours can change, so none is stored."
     },
     {
-      "name": "Salitre Magico — official social accounts",
-      "url": "https://salitremagico.com.co/politicas-del-parque/",
-      "description": "Official website social links or structured page metadata identify the x accounts recorded in socials.  Checked 2026-11-18."
+      "name": "Salitre Mágico — terms",
+      "url": "https://salitremagico.com.co/terminos-y-condiciones-parque-general/",
+      "description": "Checked 6 December 2026. Concesión Parque Salitre Mágico S.A.S., NIT 901.345.206-1, sells the passports for the rides."
+    },
+    {
+      "name": "Salitre Mágico — LinkedIn",
+      "url": "https://www.linkedin.com/company/salitre-m%C3%A1gico",
+      "description": "The park's account says Salitre Mágico opened in December 2000 after a renovation, and that the operation is linked to Corporación Interamericana de Entretenimiento. The earlier park on the site is not given a separate record."
+    },
+    {
+      "name": "OpenStreetMap contributors — Salitre Mágico",
+      "url": "https://www.openstreetmap.org/way/24546981",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park way, postal code 111221. English administrative labels are Bogota, Capital District (admin_level 4) and Localidad Barrios Unidos (admin_level 8). The capital district is the first-level boundary; the level 3 planning region is not used. Colombian departments use the same admin_level 4."
+    },
+    {
+      "name": "Wikimedia Commons — File:Bogotá Parque Salitre Mágico.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bogot%C3%A1_Parque_Salitre_M%C3%A1gico.JPG",
+      "description": "Checked 6 December 2026. A CC BY-SA 3.0 photograph of one roller coaster was imported. It is not a view of the whole park, so it is not a hero image."
+    }
+  ],
+  "history": [
+    {
+      "date": "2000-12",
+      "title": "Opened as Salitre Mágico",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Salitre Mágico — LinkedIn",
+          "url": "https://www.linkedin.com/company/salitre-m%C3%A1gico"
+        }
+      ]
     }
   ]
 }

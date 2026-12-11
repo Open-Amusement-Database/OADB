@@ -2,25 +2,142 @@
   "id": "q18465807",
   "slug": "cidade-da-crianca",
   "wikidataId": "Q18465807",
+  "draft": false,
   "name": "Cidade da Criança",
   "status": "operating",
   "address": {
-    "locality": "São Paulo",
+    "streetAddress": "Rua Tasman, 301",
+    "locality": "São Bernardo do Campo",
+    "region": "São Paulo",
+    "postalCode": "09750-390",
     "countryCode": "BR"
   },
-  "administrativeRegionLevel1": {
-    "name": "São Paulo",
-    "wikidataId": "Q175"
+  "geo": {
+    "lat": -23.6877737,
+    "lng": -46.5568565
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "São Paulo"
+    },
+    {
+      "adminLevel": 8,
+      "name": "São Bernardo do Campo"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
+  "website": "https://www.saobernardo.sp.gov.br/cidade-da-crianca",
+  "imageIds": ["d5b4c954-3c52-4830-b02f-8d4224078424"],
+  "primaryImageId": "d5b4c954-3c52-4830-b02f-8d4224078424",
   "socials": {
     "facebook": "https://www.facebook.com/cidadecriancas"
   },
+  "operation": [
+    {
+      "organizationId": "prefeitura-de-sao-bernardo-do-campo",
+      "effectiveFrom": "2010",
+      "notes": "The municipality has owned the park since it opened. It closed for rebuilding in 2005 and the city reopened it in 2010. A separate concessionaire is not named on the current city page.",
+      "sources": [
+        {
+          "name": "São Bernardo do Campo — Cidade da Criança",
+          "url": "https://www.saobernardo.sp.gov.br/cidade-da-crianca"
+        },
+        {
+          "name": "São Bernardo do Campo — Cidade da Criança, 55 years",
+          "url": "https://saobernardo.sp.gov.br/web/cultura/cidade-da-crianca-55-anos"
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "prefeitura-de-sao-bernardo-do-campo",
+      "sources": [
+        {
+          "name": "São Bernardo do Campo — Cidade da Criança heritage record",
+          "url": "https://www.saobernardo.sp.gov.br/web/cultura/cidade-da-crianca"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Cidade da Criança — additional official social links",
-      "url": "https://www.cidadedascriancas.com.br/",
-      "description": "Official website links or structured page metadata identify the facebook accounts recorded in socials.  Checked 2026-11-18."
+      "name": "São Bernardo do Campo — Cidade da Criança",
+      "url": "https://www.saobernardo.sp.gov.br/cidade-da-crianca",
+      "description": "Checked 6 December 2026. The city calls it Parque Temático Cidade da Criança “Rubens Freire”, at Rua Tasman 301, Jardim do Mar, reached from km 18B of Rodovia Anchieta. It lists about 35 attractions, including a Ferris wheel, a carousel, a Viking ship, a drop tower and a splash ride. Hours are Thursday to Sunday and holidays, 09:00–17:00, a regular week rather than a holiday season. The ticket site named on the page, cidadedacriancasbc.com.br, returned an error on this check. The Facebook account was recorded from the previous official site."
+    },
+    {
+      "name": "São Bernardo do Campo — Cidade da Criança, 55 years",
+      "url": "https://saobernardo.sp.gov.br/web/cultura/cidade-da-crianca-55-anos",
+      "description": "Municipal history. The park was inaugurated on 10 October 1968. It closed for rebuilding in October 2005 and reopened in 2010. No area figure is given."
+    },
+    {
+      "name": "São Bernardo do Campo — Cidade da Criança heritage record",
+      "url": "https://www.saobernardo.sp.gov.br/web/cultura/cidade-da-crianca",
+      "description": "Checked 6 December 2026. Address Rua Tasman, 301, Jardim do Mar. Use is a theme park. Property of the municipality. The CEP 09750-901 printed with the city switchboard is the civic address, not the park."
+    },
+    {
+      "name": "OpenStreetMap contributors — Cidade da Criança",
+      "url": "https://www.openstreetmap.org/way/169281808",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park way at Rua Tasman 301. English administrative labels are São Paulo (admin_level 4) and São Bernardo do Campo (admin_level 8). Postal code 09750-390."
+    },
+    {
+      "name": "Wikimedia Commons — File:Entrada da Cidade da Criança SBC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrada_da_Cidade_da_Crian%C3%A7a_SBC.jpg",
+      "description": "Checked 6 December 2026. A title search returns the entrance, which is imported, plus photographs of the submarine and a fountain that were not imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "1968-10-10",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "São Bernardo do Campo — Cidade da Criança, 55 years",
+          "url": "https://saobernardo.sp.gov.br/web/cultura/cidade-da-crianca-55-anos"
+        }
+      ]
+    },
+    {
+      "date": "2005-10",
+      "title": "Closed for rebuilding",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "São Bernardo do Campo — Cidade da Criança, 55 years",
+          "url": "https://saobernardo.sp.gov.br/web/cultura/cidade-da-crianca-55-anos"
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Reopened",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "São Bernardo do Campo — Cidade da Criança, 55 years",
+          "url": "https://saobernardo.sp.gov.br/web/cultura/cidade-da-crianca-55-anos"
+        }
+      ]
     }
   ]
 }

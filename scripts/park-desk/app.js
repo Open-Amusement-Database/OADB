@@ -8,10 +8,11 @@ const show = (id, value) => {
 };
 const value = (id) => el(id).value;
 let state, runKey, queueKey, checklistKey, optionsKey, savedKey, permissionKey, previewInputs;
-let usageKey;
+let usageKey, cutoffSource;
 let requestedModel = "",
   requestedMode = "",
-  pendingAction = false;
+  pendingAction = false,
+  permissionInFlight = false;
 const nationalPrompt =
   "Resume the existing US park inventory audit in the original national queue order, including drafts. Verify operating status, current and former attractions, relocations, publication and outstanding evidence. Commit each completed park locally.";
 
@@ -19,7 +20,8 @@ function params() {
   return {
     provider: value("provider"),
     model: value("model"),
-    mode: value("mode"),
+    mode: el("modeField").hidden ? null : value("mode"),
+    alwaysApprove: value("provider") === "Grok Build" && el("alwaysApprove").checked,
     cutoff: value("cutoff") === "" ? null : el("cutoff").valueAsNumber,
     antigravityCutoffs: Object.fromEntries(
       [...el("antigravityWindows").querySelectorAll("input")]
@@ -38,30 +40,83 @@ function inputs() {
   };
 }
 async function action(name, extra = {}) {
-  if (pendingAction) return;
+  if (name === "permission") {
+    if (permissionInFlight) return;
+    permissionInFlight = true;
+  } else if (pendingAction) return;
   if (name === "preview") previewInputs = JSON.stringify(inputs());
-  pendingAction = true;
+  if (name !== "permission") pendingAction = true;
   try {
     const r = await fetch("/api/action", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: name, ...params(), ...extra }),
     });
-    if (!r.ok) throw Error((await r.json()).error);
+    if (!r.ok) {
+      // The open page can be showing an older request than the one still waiting.
+      if (name === "permission") permissionKey = "";
+      const error = Error((await r.json()).error);
+      await refresh();
+      throw error;
+    }
     await refresh();
   } catch (e) {
     text("message", e.message);
     show("message", true);
   } finally {
-    pendingAction = false;
+    if (name === "permission") permissionInFlight = false;
+    else pendingAction = false;
   }
 }
 function button(label, click, className) {
   const b = document.createElement("button");
+  b.type = "button";
   b.textContent = label;
   b.onclick = click;
   b.className = className || "";
   return b;
+}
+function permissionButton(label, requestId, choice) {
+  const b = button(label, (event) => {
+    const node = event.currentTarget;
+    action("permission", {
+      requestId: node.dataset.requestId,
+      choice: node.dataset.cancel ? null : node.dataset.choice,
+    });
+  });
+  b.dataset.requestId = requestId;
+  if (choice == null) b.dataset.cancel = "true";
+  else b.dataset.choice = choice;
+  return b;
+}
+function renderPermission(s) {
+  const pending = s.permission;
+  show("permission", pending);
+  if (!pending) {
+    permissionKey = "";
+    el("permissionChoices").replaceChildren();
+    return;
+  }
+  text("permissionTitle", pending.title || "");
+  let detail = "";
+  if (pending.detail) {
+    try {
+      detail = JSON.stringify(pending.detail, null, 2);
+    } catch {
+      detail = String(pending.detail);
+    }
+  }
+  text("permissionDetail", detail);
+  const sameRequest = pending.id === permissionKey && el("permissionChoices").childElementCount;
+  if (sameRequest) return;
+  permissionKey = pending.id;
+  const options = Array.isArray(pending.options) ? pending.options : [];
+  el("permissionChoices").replaceChildren(
+    ...options.map((option) =>
+      permissionButton(option.name || option.optionId, pending.id, option.optionId),
+    ),
+    permissionButton("Cancel", pending.id, null),
+  );
 }
 function setOptions(id, options, wanted) {
   const select = el(id);
@@ -72,10 +127,29 @@ function setOptions(id, options, wanted) {
   if (wanted && !options.length) select.add(new Option(wanted, wanted));
   if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
 }
+function ago(iso) {
+  const then = Date.parse(iso);
+  if (!then) return "";
+  const seconds = Math.max(0, Math.round((Date.now() - then) / 1000));
+  if (seconds < 10) return "just now";
+  if (seconds < 60) return seconds + "s ago";
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return minutes + " min ago";
+  return Math.round(minutes / 60) + " h ago";
+}
+function activityText(s) {
+  const activity = s.activity || {};
+  if (activity.status) return activity.at ? activity.status + " · " + ago(activity.at) : activity.status;
+  if (s.busy === "Researching") return "Waiting for the current question.";
+  return "";
+}
 function renderChecklist(s) {
   const id = s.state.claim?.id;
   show("parkChecklist", Boolean(id));
   if (!id) return;
+  const note = activityText(s);
+  show("activity", Boolean(note));
+  text("activity", note);
   const groups = Object.entries(s.checklist || {});
   const name = s.rows.find((row) => row.id === id)?.name || id;
   const key = JSON.stringify([id, name, groups]);
@@ -161,14 +235,21 @@ function render(s) {
     el("root").value = s.root;
     requestedModel = s.state.model || "";
     requestedMode = s.state.mode || "";
+    el("alwaysApprove").checked = Boolean(s.state.alwaysApprove);
     if (s.state.provider) el("provider").value = s.state.provider;
-    el("cutoff").value = s.state.codexWeeklyCutoff ?? "";
+    cutoffSource = null;
     usageKey = null;
     el("antigravityWindows").replaceChildren();
     optionsKey = null;
   }
   const current = value("provider"),
-    codex = current === "Codex";
+    codex = current === "Codex",
+    grok = current === "Grok Build";
+  const source = grok ? "grok" : "codex";
+  if (cutoffSource !== source) {
+    cutoffSource = source;
+    el("cutoff").value = (grok ? s.state.grokCutoff : s.state.codexWeeklyCutoff) ?? "";
+  }
   const conn = current === s.provider ? s.connection : {};
   const optKey = JSON.stringify([current, conn]);
   if (optionsKey !== optKey) {
@@ -177,6 +258,8 @@ function render(s) {
     setOptions("mode", conn.modes || [], requestedMode);
   }
   const apiAvailable = Boolean(conn.agent);
+  show("modeField", current !== "Grok Build" && (!apiAvailable || (conn.modes || []).length > 0));
+  show("alwaysApproveField", grok);
   text(
     "connected",
     apiAvailable
@@ -278,7 +361,7 @@ function render(s) {
             : "Queued";
     });
   }
-  const reading = codex && s.state.weekly;
+  const reading = grok ? s.state.grokUsage : codex && s.state.weekly;
   const agy = current === "Antigravity";
   const quotaState = s.state;
   const usage = quotaState.antigravityUsage;
@@ -286,7 +369,14 @@ function render(s) {
   show("reading", !agy);
   show("antigravityWindows", agy);
   if (agy) renderUsage(s, usage, quotaState.antigravityCutoffs || {});
-  text("window", codex ? "Codex account · 7-day window" : current + " account");
+  text(
+    "window",
+    grok
+      ? "Grok Build · " + ((reading && reading.period) || "included") + " pool"
+      : codex
+        ? "Codex account · 7-day window"
+        : current + " account",
+  );
   text("reading", reading ? reading.remaining + "% remaining" : "—");
   text(
     "times",
@@ -302,10 +392,12 @@ function render(s) {
     "quotaHelp",
     codex
       ? s.state.quotaError || "Leave blank to turn off the cutoff."
-      : agy
-        ? quotaState.antigravityQuotaError ||
-          (usage ? "Leave a cutoff blank to turn it off." : "Check connection to read usage.")
-        : "This integration has no verified machine-readable quota window.",
+      : grok
+        ? s.state.grokQuotaError || "Leave blank to turn off the cutoff."
+        : agy
+          ? quotaState.antigravityQuotaError ||
+            (usage ? "Leave a cutoff blank to turn it off." : "Check connection to read usage.")
+          : "This integration has no verified machine-readable quota window.",
   );
   const working = s.busy === "Researching";
   for (const id of [
@@ -328,10 +420,12 @@ function render(s) {
   el("start").disabled ||= s.count === s.total;
   el("model").disabled = Boolean(s.busy) || !conn.models?.length;
   el("mode").disabled = Boolean(s.busy) || !conn.modes?.length;
-  el("cutoff").disabled = Boolean(s.busy) || !codex;
+  el("alwaysApprove").disabled = Boolean(s.busy);
+  el("cutoff").disabled = Boolean(s.busy) || !(codex || grok);
   const failedQuota =
     s.state.blocker &&
     ((codex && s.state.quotaError && s.state.codexWeeklyCutoff != null) ||
+      (grok && s.state.grokQuotaError && s.state.grokCutoff != null) ||
       (agy &&
         s.state.antigravityQuotaError &&
         Object.keys(s.state.antigravityCutoffs || {}).length));
@@ -358,18 +452,7 @@ function render(s) {
       : s.state.blocker || (s.state.claim ? "Interrupted assignment · " + s.state.claim.id : ""));
   text("message", msg);
   show("message", msg);
-  show("permission", s.permission);
-  const pk = JSON.stringify(s.permission);
-  if (pk !== permissionKey && s.permission) {
-    const p = s.permission;
-    text("permissionTitle", p.title);
-    text("permissionDetail", p.detail ? JSON.stringify(p.detail, null, 2) : "");
-    el("permissionChoices").replaceChildren(
-      ...p.options.map((o) => button(o.name, () => action("permission", { choice: o.optionId }))),
-      button("Cancel", () => action("permission", { choice: null })),
-    );
-  }
-  permissionKey = pk;
+  renderPermission(s);
 }
 function curTools(s) {
   return s.tools.length && s.provider === value("provider")
@@ -377,32 +460,39 @@ function curTools(s) {
     : "Tool activity appears when the provider uses a research tool.";
 }
 // A foreground refresh supersedes an old request from before sleep or tab suspension.
-let pollTimer, currentRequest, lastSync;
+let pollTimer, currentRequest, lastSync, pollGeneration = 0;
 async function refresh() {
+  const generation = ++pollGeneration;
   clearTimeout(pollTimer);
   currentRequest?.abort();
   const request = new AbortController();
   currentRequest = request;
-  const deadline = setTimeout(() => request.abort(), 5000);
+  let timer;
   try {
-    const r = await fetch("/api/state", { signal: request.signal, cache: "no-store" });
-    if (!r.ok) throw Error("Cannot read the local workspace.");
-    const snapshot = await r.json();
-    if (currentRequest !== request) return;
+    const response = await Promise.race([
+      fetch("/api/state", { signal: request.signal, cache: "no-store" }),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          request.abort();
+          reject(Error("timeout"));
+        }, 5000);
+      }),
+    ]);
+    if (generation !== pollGeneration) return;
+    if (!response.ok) throw Error("Cannot read the local workspace.");
+    const snapshot = await response.json();
+    if (generation !== pollGeneration) return;
     render(snapshot);
     lastSync = new Date().toLocaleTimeString();
     text("checklistSync", "Synced " + lastSync);
   } catch {
-    if (currentRequest !== request) return;
+    if (generation !== pollGeneration) return;
     text("checklistSync", lastSync ? "Last synced " + lastSync : "Reconnecting…");
     text("message", "Live updates interrupted. Reconnecting to Park Desk…");
     show("message", true);
   } finally {
-    clearTimeout(deadline);
-    if (currentRequest === request) {
-      currentRequest = null;
-      pollTimer = setTimeout(refresh, 1000);
-    }
+    clearTimeout(timer);
+    if (generation === pollGeneration) pollTimer = setTimeout(refresh, 1000);
   }
 }
 el("switch").onclick = () => action("workspace", { root: value("root") });

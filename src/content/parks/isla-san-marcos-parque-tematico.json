@@ -1,25 +1,73 @@
 {
   "id": "isla-san-marcos-parque-tematico",
   "slug": "isla-san-marcos-parque-tematico",
+  "draft": false,
   "name": "Isla San Marcos Parque Temático",
   "status": "operating",
   "seasonal": true,
-  "draft": true,
   "address": {
+    "streetAddress": "Bulevar San Marcos",
     "locality": "Aguascalientes",
     "region": "Aguascalientes",
     "countryCode": "MX"
   },
-  "timezone": "America/Mexico_City",
-  "sources": [
+  "geo": {
+    "lat": 21.8613584,
+    "lng": -102.321475
+  },
+  "administrativeHierarchy": [
     {
-      "name": "Roller Coaster DataBase — Isla San Marcos Parque Temático",
-      "url": "https://rcdb.com/6285.htm"
+      "adminLevel": 4,
+      "name": "Aguascalientes"
     },
     {
-      "name": "Gobierno de Aguascalientes — Feria Nacional de San Marcos 2026",
+      "adminLevel": 6,
+      "name": "Municipio de Aguascalientes"
+    }
+  ],
+  "timezone": "America/Mexico_City",
+  "areaHectares": 44,
+  "imageIds": ["69c9c488-ff74-4648-ac2d-4549bea1ff92"],
+  "primaryImageId": "69c9c488-ff74-4648-ac2d-4549bea1ff92",
+  "sources": [
+    {
+      "name": "Government of Aguascalientes — Feria Nacional de San Marcos 2026 programme",
       "url": "https://informacion.aguascalientes.gob.mx/news/tere-jim%C3%A9nez-presenta-el-programa-oficial-de-la-feria-nacional-de-san-marcos-2026",
-      "description": "Identifies Isla San Marcos as a venue used for the April–May fair. The current fixed ride inventory was not independently established."
+      "description": "15 January 2026. The governor presented the fair for 18 April to 10 May 2026 and named Isla San Marcos among its venues. The state presents the fair; a separate ride-park operating company was not identified."
+    },
+    {
+      "name": "Feria San Marcos guide — Isla San Marcos",
+      "url": "https://feriasanmarcos.mx/isla-san-marcos/",
+      "description": "Updated 6 November 2026. Describes a 44-hectare fair park on Bulevar San Marcos, between Bulevar Juan Pablo II and Avenida Aguascalientes, inaugurated in 2006. The mechanical rides are the fair's ride zone. The grounds also hold the livestock show, pavilions and a convention center."
+    },
+    {
+      "name": "Roller Coaster DataBase — Isla San Marcos Parque Temático",
+      "url": "https://rcdb.com/6285.htm",
+      "description": "Treats the ride park as part of the Feria de San Marcos. A 2010 note on the park website was read there as fair-only ride operation."
+    },
+    {
+      "name": "OpenStreetMap contributors — Isla San Marcos",
+      "url": "https://www.openstreetmap.org/way/222416239",
+      "description": "ODbL. Park polygon named Isla San Marcos. The point is the Nominatim centroid. A reverse lookup of that point returns Aguascalientes at admin_level 4 and Municipio de Aguascalientes at admin_level 6. No English name was returned for the municipality. Checked 6 December 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "2006",
+      "title": "Isla San Marcos opened for the fair",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Feria San Marcos guide — Isla San Marcos",
+          "url": "https://feriasanmarcos.mx/isla-san-marcos/",
+          "description": "Says the island opened in 2006 between the San Pedro and Morcinique rivers, on land formerly called Isla de Guadalupe."
+        }
+      ]
     }
   ]
 }

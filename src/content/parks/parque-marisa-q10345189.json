@@ -2,22 +2,69 @@
   "id": "q10345189",
   "slug": "parque-marisa",
   "wikidataId": "Q10345189",
+  "draft": false,
   "name": "Parque Marisa",
   "status": "operating",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Rua Doutor Aureliano Barreiros, 183",
+    "locality": "São Paulo",
+    "region": "São Paulo",
+    "postalCode": "08210-450",
     "countryCode": "BR"
   },
-  "draft": true,
+  "geo": {
+    "lat": -23.5355304,
+    "lng": -46.4534414
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "São Paulo"
+    },
+    {
+      "adminLevel": 8,
+      "name": "São Paulo"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
   "socials": {
     "facebook": "https://www.facebook.com/parquemarisa",
     "instagram": "https://www.instagram.com/parquemarisa"
   },
   "sources": [
     {
-      "name": "Parque Marisa — official social accounts",
-      "url": "https://www.parquemarisa.com.br/",
-      "description": "Official website links the facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "name": "Gazeta de São Paulo — Parque Marisa",
+      "url": "https://www.gazetasp.com.br/cotidiano/parque-marisa-diversao-de-geracao-em-geracao-em-itaquera/1140795/",
+      "description": "28 June 2024. Says the park began in 1973, has been in Itaquera since 1987, and stands at Rua Doutor Aureliano Barreiros, 183. It describes about 20 rides, including a roller coaster, and gives https://www.parquemarisa.com.br/, which returned HTTP 404 on 6 December 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parque de Diversões Marisa",
+      "url": "https://www.openstreetmap.org/way/59432876",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park way in Itaquera, São Paulo, with postal code 08210-450. English administrative labels are São Paulo at admin_level 4 and admin_level 8."
+    },
+    {
+      "name": "Wikimedia Commons search — Parque Marisa Itaquera",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Parque+Marisa+Itaquera&ns6=1",
+      "description": "Checked 6 December 2026. The only result was an unrelated oral-history PDF."
+    }
+  ],
+  "history": [
+    {
+      "date": "1973",
+      "title": "Opened",
+      "description": "The park began in 1973 and has been at the Itaquera site since 1987.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Gazeta de São Paulo — Parque Marisa",
+          "url": "https://www.gazetasp.com.br/cotidiano/parque-marisa-diversao-de-geracao-em-geracao-em-itaquera/1140795/"
+        }
+      ]
     }
   ]
 }

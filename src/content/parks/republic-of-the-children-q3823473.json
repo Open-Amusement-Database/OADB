@@ -2,15 +2,84 @@
   "id": "q3823473",
   "slug": "republic-of-the-children",
   "wikidataId": "Q3823473",
-  "name": "Republic of the Children",
+  "draft": false,
+  "name": "República de los Niños",
   "status": "operating",
   "address": {
-    "locality": "Manuel Bernardo Gonnet",
+    "streetAddress": "Camino General Belgrano y 501",
+    "locality": "Manuel B. Gonnet",
+    "region": "Buenos Aires",
+    "postalCode": "B1897",
     "countryCode": "AR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Buenos Aires Province",
-    "wikidataId": "Q44754"
+  "geo": {
+    "lat": -34.887917,
+    "lng": -58.021361
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Buenos Aires"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Manuel B. Gonnet"
+    }
+  ],
+  "timezone": "America/Argentina/Buenos_Aires",
+  "website": "https://republica.laplata.gob.ar/",
+  "areaHectares": 53,
+  "imageIds": ["5055ef8e-0527-4667-bcc3-70ec002624f3"],
+  "primaryImageId": "5055ef8e-0527-4667-bcc3-70ec002624f3",
+  "operation": [
+    {
+      "organizationId": "municipalidad-de-la-plata",
+      "sources": [
+        {
+          "name": "InfoProvincia — nueva web de la República de los Niños",
+          "url": "https://infoprovincia.com.ar/la-plata-la-repu-renovo-su-pagina-web-y-ahora-se-podra-consultar-cada-una-de-las-actividades/"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Argentina.gob.ar — República de los Niños",
+      "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/republica-de-los-ninos",
+      "description": "National historic monument. Construction began in 1949 on 53 hectares and the president opened it on 26 November 1951. The address is Camino General Belgrano and calles 501, 496 and 16, Gonnet, La Plata. The miniature city is the main feature."
+    },
+    {
+      "name": "InfoProvincia — nueva web de la República de los Niños",
+      "url": "https://infoprovincia.com.ar/la-plata-la-repu-renovo-su-pagina-web-y-ahora-se-podra-consultar-cada-una-de-las-actividades/",
+      "description": "14 January 2022. The municipality of La Plata places the park at Camino General Belgrano y 501 and lists mechanical rides among its activities. The provincial culture institute prints the corner as calle 500."
+    },
+    {
+      "name": "Wikidata — República de los Niños",
+      "url": "https://www.wikidata.org/wiki/Q3823473",
+      "description": "CC0. The stored coordinate is the item's coordinate. OpenStreetMap has no park polygon; reverse geocoding snaps to Camino General Belgrano, way 284626054, postal code B1897. English administrative labels are Buenos Aires (admin_level 4) and Manuel B. Gonnet (admin_level 8)."
+    },
+    {
+      "name": "Wikimedia Commons — File:La República de los Niños 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Rep%C3%BAblica_de_los_Ni%C3%B1os_01.jpg",
+      "description": "Checked 6 December 2026. A CC BY-SA 4.0 photograph of the doll museum's Europe room was imported. It is one interior, so it is not a hero image. Exterior photographs were also in the search."
+    }
+  ],
+  "history": [
+    {
+      "date": "1951-11-26",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Argentina.gob.ar — República de los Niños",
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/republica-de-los-ninos"
+        }
+      ]
+    }
+  ]
 }

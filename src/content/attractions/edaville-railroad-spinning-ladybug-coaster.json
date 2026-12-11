@@ -1,0 +1,113 @@
+{
+  "id": "edaville-railroad-spinning-ladybug-coaster",
+  "slug": "edaville-railroad-spinning-ladybug-coaster",
+  "draft": false,
+  "name": "Spinning Ladybug Coaster",
+  "parkId": "q5335725",
+  "enclosingParkRegionId": "edaville-railroad-cran-central",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-mx608-park-model-a"
+  },
+  "heightRestrictionCm": {
+    "min": 107,
+    "minUnaccompanied": 119
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 4,
+    "seatsPerVehicle": 4
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "frictionWheelDrive"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 57.9,
+    "metrics": {
+      "heightM": 4.3,
+      "inversionsCount": 0
+    }
+  },
+  "description": "SBF Visa Group MX608 Park Model A figure-eight spinning coaster built in 2014 and opened in Cran Central on June 20, 2015. Operated through 2024 and sold for $24,000 at the April 30, 2025 ride auction.",
+  "sources": [
+    {
+      "name": "Roller Coaster DataBase: Spinning Lady Bug Coaster",
+      "url": "https://rcdb.com/12210.htm",
+      "description": "Confirms June 20, 2015 opening, 2024 closure, SBF Visa MX608 Park Model A classification, 190 ft (57.9 m) length, 14 ft (4.3 m) height, four-car train (16 riders), and $24,000 auction sale."
+    },
+    {
+      "name": "Edaville Family Theme Park: Attractions (archived May 28, 2024)",
+      "url": "https://web.archive.org/web/20240528105340/https://edaville.com/attractions/",
+      "description": "Official 2024 directory listing Spinning Ladybug Coaster in Cran Central with 42 in minimum height and under 47 in adult-required rule."
+    },
+    {
+      "name": "Norton Auctioneers of Michigan: Edaville Family Theme Park Auction Brochure (April 30, 2025)",
+      "url": "https://www.spiethandsatow.com/uploads/1/4/5/4/145422038/6794_full_norton_auction_brochure_2025-website.pdf",
+      "description": "Lists 2014 Visa Spinning Lady Bug Coaster for April 30, 2025 auction."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-06-20",
+      "title": "Opened in Cran Central",
+      "description": "2014-built SBF Visa MX608 Park Model A opened to guests on June 20, 2015.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase: Spinning Lady Bug Coaster",
+          "url": "https://rcdb.com/12210.htm",
+          "description": "Documents June 20, 2015 opening date."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Final season at Edaville",
+      "sources": [
+        {
+          "name": "Edaville Family Theme Park: Attractions (archived May 28, 2024)",
+          "url": "https://web.archive.org/web/20240528105340/https://edaville.com/attractions/",
+          "description": "Confirms active operation during 2024 season."
+        }
+      ]
+    },
+    {
+      "date": "2025-04-30",
+      "title": "Sold at auction for $24,000 and removed",
+      "description": "Auctioned April 30, 2025 for $24,000 with May 15 removal deadline.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase: Spinning Lady Bug Coaster",
+          "url": "https://rcdb.com/12210.htm",
+          "description": "Reports $24,000 auction sale."
+        },
+        {
+          "name": "Norton Auctioneers of Michigan: Edaville Family Theme Park Auction Brochure (April 30, 2025)",
+          "url": "https://www.spiethandsatow.com/uploads/1/4/5/4/145422038/6794_full_norton_auction_brochure_2025-website.pdf",
+          "description": "Confirms auction inclusion and May 15, 2025 removal deadline."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

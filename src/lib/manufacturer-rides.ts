@@ -1,5 +1,5 @@
 import { attractionListType } from "./attractions";
-import { byId, getPublishedCollection, imagePathToPublicUrl } from "./data";
+import { type PhotoDisplay, byId, getPublishedCollection, photoDisplay } from "./data";
 
 export const manufacturerRidePreviewLimit = 6;
 
@@ -7,7 +7,7 @@ type ManufacturerRide = {
   name: string;
   href: string;
   subtitle: string;
-  imageUrl?: string;
+  photo?: PhotoDisplay;
 };
 
 export async function getRidesByManufacturer() {
@@ -42,7 +42,7 @@ export async function getRidesByManufacturer() {
       name: data.name,
       href: `/parks/${park.data.slug}/${data.slug}`,
       subtitle: park.data.name,
-      imageUrl: image ? imagePathToPublicUrl(image.data.path) : undefined,
+      photo: image ? photoDisplay(image.data) : undefined,
     };
     for (const id of manufacturers) {
       const rides = ridesByManufacturer.get(id);

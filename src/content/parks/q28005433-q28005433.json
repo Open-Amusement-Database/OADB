@@ -2,15 +2,87 @@
   "id": "q28005433",
   "slug": "american-park-guayaquil",
   "wikidataId": "Q28005433",
+  "draft": false,
   "name": "American Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Malecón del Salado",
     "locality": "Guayaquil",
+    "region": "Guayas",
     "countryCode": "EC"
   },
-  "administrativeRegionLevel1": {
-    "name": "Guayas Province",
-    "wikidataId": "Q335464"
+  "geo": {
+    "lat": -2.1862553,
+    "lng": -79.8985406
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Guayas"
+    }
+  ],
+  "timezone": "America/Guayaquil",
+  "sources": [
+    {
+      "name": "Alcaldía de Guayaquil — American Park",
+      "url": "https://guayaquil.gob.ec/american-park-huella-historica-entretenimiento-ciudad/",
+      "description": "30 April 2026. Rodolfo Baquerizo Moreno opened American Park in 1922 as an entertainment centre on the site of today's Malecón del Salado and Plaza Rodolfo Baquerizo Moreno. Attractions included a slide brought from Germany. It operated into the 1960s."
+    },
+    {
+      "name": "Expreso — Los lugares que el porteño no olvida",
+      "url": "https://www.expreso.ec/guayaquil/lugares-porteno-olvida-205932.html",
+      "description": "6 July 2024. Citing historian Rodolfo Pérez Pimentel, says the park opened in 1922 beside the estuary, had mechanical rides, and closed in 1967 to make way for Parque Guayaquil. That year is preferred over El Universo's 1962."
+    },
+    {
+      "name": "El Universo — plaza Rodolfo Baquerizo Moreno",
+      "url": "https://www.eluniverso.com/guayaquil/2020/07/28/nota/7921221/modernidad-actividades-aire-libre-atraen-visitas-plaza-rodolfo/",
+      "description": "28 July 2020. Says American Park occupied the site from 1922 to 1962 and had mechanical rides. The closing year is not stored as 1962 because Expreso's historian gives 1967."
+    },
+    {
+      "name": "OpenStreetMap contributors — Puente 5 de Junio",
+      "url": "https://www.openstreetmap.org/way/852122339",
+      "description": "ODbL. Checked 6 December 2026. The plaza was not found as its own polygon. The pin is Puente 5 de Junio, the bridge beside the former site. English administrative label Guayas is admin_level 4."
+    },
+    {
+      "name": "Wikimedia Commons search — American Park Guayaquil",
+      "url": "https://commons.wikimedia.org/w/index.php?search=American+Park+Guayaquil&ns6=1",
+      "description": "Checked 6 December 2026. The results were unrelated consulate photographs and a book scan."
+    }
+  ],
+  "history": [
+    {
+      "date": "1922",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Alcaldía de Guayaquil — American Park",
+          "url": "https://guayaquil.gob.ec/american-park-huella-historica-entretenimiento-ciudad/"
+        }
+      ]
+    },
+    {
+      "date": "1967",
+      "title": "Closed",
+      "description": "El Universo dates the end to 1962. The 1967 date follows the historian cited by Expreso.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Expreso — Los lugares que el porteño no olvida",
+          "url": "https://www.expreso.ec/guayaquil/lugares-porteno-olvida-205932.html"
+        }
+      ]
+    }
+  ]
 }

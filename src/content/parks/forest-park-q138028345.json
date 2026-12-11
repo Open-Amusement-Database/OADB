@@ -4,9 +4,78 @@
   "slug": "forest-park",
   "wikidataId": "Q138028345",
   "name": "Forest Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Southwest corner of Independence and Hardesty Avenues",
     "locality": "Kansas City",
+    "region": "Missouri",
     "countryCode": "US"
-  }
+  },
+  "wikipedia": "https://en.wikipedia.org/wiki/Forest_Park_(Kansas_City,_Missouri)",
+  "sources": [
+    {
+      "name": "Wikidata — Forest Park (Q138028345)",
+      "url": "https://www.wikidata.org/wiki/Q138028345",
+      "description": "Identifies Q138028345 as the defunct amusement park Forest Park in Kansas City, Missouri, distinct from the Illinois amusement park, Forest Park Highlands in St. Louis, and municipal parks named Forest Park."
+    },
+    {
+      "name": "English Wikipedia — Forest Park (Kansas City, Missouri)",
+      "url": "https://en.wikipedia.org/wiki/Forest_Park_(Kansas_City,_Missouri)",
+      "description": "Places the private amusement park at Independence and Hardesty Avenues and marks it defunct, with a 1903 opening and a 1912 closure. The 14 June 1903 day is not stored; it depends on newspaper citations that were not opened."
+    },
+    {
+      "name": "Northeast News — Amusement park, beer garden once stood on the Avenue",
+      "url": "https://northeastnews.net/pages/amusement-park-beer-garden-once-stood-on-the-avenue/",
+      "description": "Michael Bushnell, 26 October 2022. Forest Park occupied the southwest corner of Independence and Hardesty Avenues from 1903 to 1912 as an amusement park with rides, a theater spectacle, a dance hall, a swimming pool and a beer garden. It was shuttered for good in 1912; the Collins family sold the machinery, metal and buildings to a scrap dealer and platted the land as the Forest Park subdivision. Checked 9 December 2026."
+    },
+    {
+      "name": "Jackson County Historical Society Journal — Before Electric Park",
+      "url": "https://kcbackstories.com/wp-content/uploads/2021/07/e260e-vol47-1.pdf",
+      "description": "Spring 2006 journal, volume 47 number 1, hosted by KC Backstories. Reports that by 4 October 1912 J. H. Koffler had sold the buildings, machinery and appurtenances for $5,000 because the lease expired on 1 January, that dismantling began 15 October, and that everything was removed by 1 January 1913. Cites the Kansas City Times of 4 October 1912. The original newspaper was not opened."
+    }
+  ],
+  "history": [
+    {
+      "date": "1903",
+      "title": "Opened as an amusement park",
+      "description": "Colonel John D. Hopkins opened Forest Park on land leased from the Collins family at the southwest corner of Independence and Hardesty Avenues. Year precision only.",
+      "sources": [
+        {
+          "name": "Northeast News — Amusement park, beer garden once stood on the Avenue",
+          "url": "https://northeastnews.net/pages/amusement-park-beer-garden-once-stood-on-the-avenue/",
+          "description": "States Hopkins leased the site and opened Forest Park amusement park in 1903."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1912",
+      "title": "Closed permanently",
+      "description": "The park was shuttered for good after the 1912 season. Fixtures were sold and the site was platted for housing and commerce. A day-specific last operating date was not stored.",
+      "sources": [
+        {
+          "name": "Northeast News — Amusement park, beer garden once stood on the Avenue",
+          "url": "https://northeastnews.net/pages/amusement-park-beer-garden-once-stood-on-the-avenue/",
+          "description": "States the park was shuttered for good in 1912 and the site was platted as the Forest Park subdivision."
+        },
+        {
+          "name": "Jackson County Historical Society Journal — Before Electric Park",
+          "url": "https://kcbackstories.com/wp-content/uploads/2021/07/e260e-vol47-1.pdf",
+          "description": "Reports the October 1912 sale of all park fixtures and removal by 1 January 1913, when the land lease expired."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }

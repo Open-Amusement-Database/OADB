@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { getEventPages, getPublishedCollection, imagePathToPublicUrl } from "../../lib/data";
+import { getEventPages, getPublishedCollection, photoDisplay } from "../../lib/data";
 import { imageAttribution } from "../../lib/image-attribution";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 
@@ -134,20 +134,21 @@ const location = resort.data.address
             {group.facilities.map((facility) => {
               const image = facility.imageId ? imageById.get(facility.imageId) : undefined;
               const license = image ? licenseById.get(image.licenseId) : undefined;
+              const photo = image ? photoDisplay(image) : undefined;
               const credit = image ? imageAttribution(image, contributorById) : undefined;
               return (
               <li class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
-                {image && <figure class="mb-3">
+                {photo && <figure class="mb-3">
                   <a href={facility.href} tabindex="-1" aria-hidden="true">
                     <Image
-                      src={imagePathToPublicUrl(image.path)}
+                      src={photo.url}
                       alt=""
                       width={640}
                       height={480}
                       widths={[320, 640, 960]}
                       sizes="(min-width: 1152px) 512px, (min-width: 640px) 50vw, 100vw"
-                      fit="cover"
-                      class="aspect-[4/3] w-full rounded-lg bg-slate-950 object-cover"
+                      fit={photo.fit}
+                      class:list={["aspect-[4/3] w-full rounded-lg bg-slate-950", photo.fit === "contain" ? "object-contain" : "object-cover"]}
                     />
                   </a>
                   <figcaption class="mt-2 text-xs text-slate-400">

@@ -1,5 +1,6 @@
 import { collections, type CollectionName } from "./collections";
 import { historyReferences, valuesAtPath } from "./history-references";
+import { attractionWasAtPark } from "../../lib/attraction-installations";
 
 export type JsonRecord = Record<string, unknown>;
 export interface RepositoryEntry {
@@ -87,6 +88,12 @@ export function validateRepository(
             path: entry.path,
             field: relation.path,
             message: "The event must include this entity's park",
+          });
+        else if (relation.path === "featuredAttractionIds.*" && !attractionWasAtPark(target.data, entry.data.id))
+          issues.push({
+            path: entry.path,
+            field: relation.path,
+            message: `Featured attraction '${value}' must have an installation at this park`,
           });
         else if (relation.taxonomyKind && target.data.kind !== relation.taxonomyKind)
           issues.push({

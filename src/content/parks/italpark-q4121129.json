@@ -2,15 +2,95 @@
   "id": "q4121129",
   "slug": "italpark",
   "wikidataId": "Q4121129",
+  "draft": false,
   "name": "Italpark",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Avenida del Libertador y Callao",
     "locality": "Buenos Aires",
+    "region": "Autonomous City of Buenos Aires",
     "countryCode": "AR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Buenos Aires",
-    "wikidataId": "Q1486"
+  "geo": {
+    "lat": -34.58555556,
+    "lng": -58.38611111
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Autonomous City of Buenos Aires"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Buenos Aires"
+    }
+  ],
+  "timezone": "America/Argentina/Buenos_Aires",
+  "sources": [
+    {
+      "name": "La Nación — El accidente que sepultó al Italpark",
+      "url": "https://www.lanacion.com.ar/el-mundo/el-accidente-que-sepulto-al-italpark-nid712997/",
+      "description": "15 June 2005, updated 11 July 2020. A ride failure on 29 July 1990 killed a teenager at the park on Avenida del Libertador and Callao. The park was closed, reopened on 10 and 11 November 1990, and then shut for good. The site is now Plaza Carlos Thays."
+    },
+    {
+      "name": "Clarín — a 30 años de la tragedia del Italpark",
+      "url": "https://www.clarin.com/ciudades/maldicion-parques-diversiones-portenos-30-anos-tragedia-puso-fin-italpark_0_-EeY0_dzb.html",
+      "description": "Says Luigi and Avelino Zanón opened the park at Libertador and Callao, and that the city closed it for good on Monday 12 November 1990. Its 4,500 m² figure conflicts with the much larger area given elsewhere, so no area is stored."
+    },
+    {
+      "name": "Spanish Wikipedia — Italpark",
+      "url": "https://es.wikipedia.org/wiki/Italpark",
+      "description": "Gives the opening as 1960 and the coordinate used here. It says the Zanon family owned the park and that it covered about 45,000 m², which is not stored because Clarín prints a conflicting area."
+    },
+    {
+      "name": "OpenStreetMap contributors — former Italpark site",
+      "url": "https://www.openstreetmap.org/way/205216883",
+      "description": "ODbL. Checked 6 December 2026. No park polygon remains. Reverse geocoding the stored coordinate hits a playground on the Libertador cycleway in Recoleta. English administrative labels are Autonomous City of Buenos Aires (admin_level 4) and Buenos Aires (admin_level 8)."
+    },
+    {
+      "name": "Wikimedia Commons search — Italpark Buenos Aires",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Italpark+Buenos+Aires&ns6=1",
+      "description": "Checked 6 December 2026. Results include a 1961 public-domain photograph and a bumper-car picture. None was imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "1960",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Spanish Wikipedia — Italpark",
+          "url": "https://es.wikipedia.org/wiki/Italpark"
+        }
+      ]
+    },
+    {
+      "date": "1990-11-12",
+      "title": "Closed for good",
+      "description": "A fatal ride failure on 29 July 1990 led to a closure. The park reopened for the weekend of 10 and 11 November and was closed definitively on 12 November.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Clarín — a 30 años de la tragedia del Italpark",
+          "url": "https://www.clarin.com/ciudades/maldicion-parques-diversiones-portenos-30-anos-tragedia-puso-fin-italpark_0_-EeY0_dzb.html"
+        },
+        {
+          "name": "La Nación — El accidente que sepultó al Italpark",
+          "url": "https://www.lanacion.com.ar/el-mundo/el-accidente-que-sepulto-al-italpark-nid712997/"
+        }
+      ]
+    }
+  ]
 }

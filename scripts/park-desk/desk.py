@@ -5,10 +5,11 @@ import re
 import subprocess
 import tempfile
 import threading
+from datetime import datetime, timezone
 from pathlib import Path
 
 from handoff import export
-from providers import HINT, antigravity_usage, codex_quota, connect
+from providers import HINT, antigravity_usage, codex_quota, connect, grok_quota
 from runs import (
     CONTINUATION,
     RUNS,
@@ -27,6 +28,35 @@ from runs import (
 )
 
 
+def status_note(run):
+    """The worker's current question and when it was written, or empty strings."""
+    path = run.folder / "status.txt"
+    try:
+        line = path.read_text(encoding="utf-8", errors="replace")
+        stamp = path.stat().st_mtime
+    except OSError:
+        return "", ""
+    lines = line.strip().splitlines()
+    if not lines:
+        return "", ""
+    text = " ".join(lines[0].split())[:240]
+    at = datetime.fromtimestamp(stamp, timezone.utc).isoformat(timespec="seconds")
+    return text, at
+
+
+def checklist_question(run):
+    """Label of the checklist item the worker has marked in progress."""
+    claim = run.state.get("claim") or {}
+    key = claim.get("id")
+    if not key:
+        return ""
+    for items in run.checklist(key).values():
+        for item in items:
+            if item["status"] == "In progress":
+                return item["label"]
+    return ""
+
+
 def quota_settings(state, data):
     provider = data.get("provider")
     if provider == "Antigravity":
@@ -36,6 +66,12 @@ def quota_settings(state, data):
     elif provider == "Codex":
         cutoff = data.get("cutoff")
         limits = {} if cutoff is None else {"Weekly": cutoff}
+    elif provider == "Grok Build":
+        cutoff = data.get("cutoff")
+        if cutoff is not None and (type(cutoff) not in (int, float) or not 0 <= cutoff <= 100):
+            raise ValueError("Quota cutoffs must be between 0 and 100.")
+        state["grokCutoff"] = cutoff
+        return {}
     else:
         return {}
     if any(type(v) not in (int, float) or not 0 <= v <= 100 for v in limits.values()):
@@ -47,8 +83,9 @@ def quota_settings(state, data):
     return limits
 
 
-def worker_prompt(run, row, base):
+def worker_prompt(run, row, base, resume=False):
     marker, ledger = run.paths(row["id"])
+    status = run.folder.relative_to(run.root) / "status.txt"
     notes = run.root / ".oadb-agent/research-notes"
     terms = [row["id"], row["name"].casefold()]
     relevant = []
@@ -57,33 +94,45 @@ def worker_prompt(run, row, base):
             body = p.read_text(errors="replace").casefold()
             if any(t in body or t in p.stem for t in terms):
                 relevant.append(str(p.relative_to(run.root)))
-    return f"""Research one OADB starting park. Read AGENTS.md and {SKILL} and its applicable references.
+    prompt = f"""Research one OADB starting park. Read AGENTS.md and {SKILL} and its applicable references.
 Original operator instruction: {run.spec["prompt"]}
 Assigned starting row: {json.dumps(row, ensure_ascii=False)}
 Frozen queue and prior receipt index: {run.folder.relative_to(run.root)}/run.json and state.json in the same directory.
 Relevant prior notes: {json.dumps(relevant)}. Search the checkout's research notes and prior ledgers by aliases and retained IDs too.
 Inspect Git status and preserve unrelated edits. Inspect partial work for this assignment before continuing after interruption.
 At the start, send a single line beginning "Research tools:" naming the browsing, source-opening, repository and Commons tools actually available in this session. Identify any missing capability and use available equivalents. If missing capabilities prevent a complete audit, report the blocker and leave the result unfinished.
+As soon as the assignment starts, and again whenever the question changes, overwrite {status} with one sentence: the question you are trying to answer. Do not name the file, command, or search. Example: "Whether the park is still operating, or only closed for the season." The desk shows that sentence instead of your commands. Keep it to a single line and do not stage or commit it.
 First check the park's identity, operating status and how the operator presents the whole venue. Apply this queue priority before the original instruction's full audit:
 - If reliable evidence confirms the park permanently stopped operating, defer it to "historical". Seasonal closures, temporary shutdowns and renamed parks that continue operating do not qualify.
 - Otherwise, if the operator primarily presents the whole park as a water park, defer it to "waterparks", even if it has some dry rides. A water area inside a broader amusement park alone does not qualify. Continue normal research when evidence is inconclusive.
 - For a deferral, set the assigned park record to draft: true, including if previously published. Record the reason, source URL and remaining research in its ledger. Stop before the ride inventory or publication audit. Follow the shared checks and commit steps below, adding "backlog" with the selected value to the result and leaving "merges" empty.
 For a park continuing to a full audit:
-As soon as you establish the initial roster, create or update a "## Research checklist" section in {ledger}. Under "### Rides" list each named current or former attraction in scope. Group other concrete assignments under headings such as "### Park research" or "### Relocations". Include applicable final checks. Use one plain-text Markdown task per line: "- [ ] Item" for queued, "- [~] Item" for in progress, "- [x] Item" for reviewed with an outcome documented in the ledger, or "- [!] Item — reason" for blocked work. Update the ledger on disk as you start and finish each item or small batch, and add newly discovered work. On resume reconcile the existing checklist with the evidence and partial edits. Keep the checklist in the final ledger.
+Immediately create or update a "## Research checklist" section in {ledger}, before the ride roster is known. Under "### Park research" list identity, operating status, and the deferral decision first, then add other park-research checks as they become concrete. Once the initial roster is known, add "### Rides" with each named current or former attraction. Group other concrete assignments under headings such as "### Relocations". Include applicable final checks. Use one plain-text Markdown task per line: "- [ ] Item" for queued, "- [~] Item" for in progress, "- [x] Item" for reviewed with an outcome documented in the ledger, or "- [!] Item — reason" for blocked work. Mark the active item in progress when you start it. Update the ledger on disk as you start and finish each item or small batch, and add newly discovered work. On resume reconcile the existing checklist with the evidence and partial edits. Keep the checklist in the final ledger.
 Verify operating status, current and former attractions, transfers and other in-scope facts. Open eligible sources, apply verified edits, publish eligible records, and document evidence, draft holds and unresolved leads. Follow the skill's publication and merge rules. Research a transfer dependency without adding it to the starting queue. Audit only this park, including a confirmed duplicate of it.
 Write {ledger} as a human-readable ledger covering reviewed IDs, inventory, applied or unchanged findings, URLs, publication decisions, holds, leads, merge evidence, and check results. Reconcile the research backlog and include outstanding evidence in the ledger for handoff.
 For either outcome, after applicable checks pass (pnpm check after content changes), write {marker} as JSON:
 {{"parkId":"{row["id"]}","complete":true,"base":"{base}","merges":[]}}
 Each confirmed merge entry has "retired" and "retained" in collection/id form. Include a second starting park in the same merge only if its entire scope is resolved. Include every merge supported by this audit.
 Stage only the assignment's changes. Force-add the exact ledger and result paths in the ignored run folder, plus relevant changed research backlog files. Run git diff --cached --check. Commit locally once, with parent {base}. A no-content-change audit still commits the ledger and result. Leave the commit unpushed. End the turn after this park. The GUI owns the queue, receipts and state.json."""
+    if resume:
+        prompt = (
+            "This session is resumed after an interruption. Continue from the conversation and the files already on disk. "
+            "Do not restart completed research or repeat source reads whose results are already in the conversation.\n\n"
+            + prompt
+        )
+    return prompt
 
 
-def propose(root, provider, model, prompt, event, permission):
+def always_approve(provider, data):
+    return provider == "Grok Build" and data.get("alwaysApprove") is True
+
+
+def propose(root, provider, model, prompt, event, permission, always_approve=False):
     catalog = inventory(root)
     with tempfile.TemporaryDirectory(prefix="oadb-plan-") as tmp:
         folder = Path(tmp).resolve()
         save(folder / "parks.json", catalog)
-        with connect(provider, folder, event, permission) as agent:
+        with connect(provider, folder, event, permission, always_approve=always_approve) as agent:
             agent.select("model", model)
             response = agent.prompt(
                 "Plan an OADB park queue from the operator instruction below. Read parks.json in this "
@@ -109,12 +158,45 @@ def propose(root, provider, model, prompt, event, permission):
     return [by_id[i] for i in ids]
 
 
+def permission_options(options):
+    flat = []
+    for option in options or []:
+        if not isinstance(option, dict):
+            continue
+        if "options" in option and "optionId" not in option and "id" not in option:
+            flat.extend(permission_options(option["options"]))
+            continue
+        option_id = option.get("optionId", option.get("id"))
+        if not option_id:
+            continue
+        flat.append(
+            {
+                "optionId": option_id,
+                "name": option.get("name") or option_id,
+                "kind": option.get("kind"),
+            }
+        )
+    return flat
+
+
+def permission_view(pending):
+    if not pending:
+        return None
+    return {
+        "id": pending["id"],
+        "title": pending["title"],
+        "options": pending["options"],
+        "detail": pending["detail"],
+    }
+
+
 class Desk:
     def __init__(self, root):
         self.root = checkout(root)
         self.run = self.preview = None
         self.preview_quota = {}
-        self.busy = self.error = self.tool = self.pending = None
+        self.busy = self.error = self.tool = self.question = self.pending = None
+        self.permission_seq = 0
         self.tools, self.commands, self.connection = [], [], {}
         self.pause = threading.Event()
         self.condition = threading.Condition(threading.RLock())
@@ -130,27 +212,33 @@ class Desk:
                 self.commands = value
             elif kind == "researchTools":
                 self.connection["researchTools"] = value
+            elif kind == "question":
+                text = " ".join(str(value).split())[:240]
+                if text:
+                    self.question = {"text": text, "at": now()}
             elif kind == "tool":
-                self.tool = value
-                if value not in self.tools:
-                    self.tools = (self.tools + [value])[-12:]
+                title = value["title"] if isinstance(value, dict) else value
+                if title not in self.tools:
+                    self.tools = (self.tools + [title])[-12:]
 
     def permission(self, params):
         with self.condition:
-            p = {
-                "title": params.get("toolCall", {}).get("title", "Tool permission"),
-                "options": params["options"],
-                "detail": params.get("toolCall", {}).get("rawInput"),
+            self.permission_seq += 1
+            tool = params.get("toolCall") or {}
+            request = {
+                "id": str(self.permission_seq),
+                "title": tool.get("title") or "Tool permission",
+                "options": permission_options(params.get("options")),
+                "detail": tool.get("rawInput"),
             }
-            self.pending = p
-            self.condition.wait_for(lambda: "choice" in p, timeout=1800)
-            self.pending = None
-            choice = p.get("choice")
-            return {
-                "outcome": {"outcome": "selected", "optionId": choice}
-                if choice
-                else {"outcome": "cancelled"}
-            }
+            self.pending = request
+            self.condition.wait_for(lambda: "choice" in request, timeout=1800)
+            if self.pending is request:
+                self.pending = None
+            choice = request.get("choice")
+            if not choice:
+                return {"outcome": {"outcome": "cancelled"}}
+            return {"outcome": {"outcome": "selected", "optionId": choice}}
 
     def snapshot(self):
         with self.condition:
@@ -180,12 +268,13 @@ class Desk:
                 "count": len(done),
                 "active": active,
                 "checklist": run.checklist(claim["id"]) if claim else {},
+                "activity": self.activity_view(run),
                 "next": next((r for r in remaining if r["id"] != active), None),
                 "state": state,
                 "busy": self.busy,
                 "error": self.error,
                 "pausing": self.pause.is_set(),
-                "permission": self.pending,
+                "permission": permission_view(self.pending),
                 "connection": self.connection,
                 "tools": self.tools,
                 "exported": self.exported,
@@ -193,14 +282,34 @@ class Desk:
                 "provider": self.probed,
             }
 
+    def activity_view(self, run):
+        note, noted_at = status_note(run) if run else ("", "")
+        asked = self.question if isinstance(self.question, dict) else {}
+        asked_text = asked.get("text") or ""
+        asked_at = asked.get("at") or ""
+        if note and (not asked_at or noted_at >= asked_at):
+            text, at = note, noted_at
+        elif asked_text:
+            text, at = asked_text, asked_at
+        else:
+            text, at = (checklist_question(run) if run else ""), ""
+        return {"status": text, "at": at or None}
+
     def action(self, action, data):
         with self.condition:
             if action == "permission":
-                p = self.pending
+                pending = self.pending
                 choice = data.get("choice")
-                if not p or choice and choice not in {o["optionId"] for o in p["options"]}:
+                request_id = data.get("requestId")
+                option_ids = {option["optionId"] for option in pending["options"]} if pending else set()
+                stale = (
+                    not pending
+                    or (request_id not in (None, "") and request_id != pending["id"])
+                    or (choice and choice not in option_ids)
+                )
+                if stale:
                     raise ValueError("This permission request has expired.")
-                p["choice"] = choice
+                pending["choice"] = choice
                 self.condition.notify_all()
                 return
             if action == "pause" and self.busy == "Researching":
@@ -261,24 +370,38 @@ class Desk:
                         {k: dict(v) for k, v in p["legacy"].items()},
                         p.get("original"),
                     )
+                    provider = d.get("provider", "Codex")
                     run.state.update(
-                        provider=d.get("provider", "Codex"),
+                        provider=provider,
                         model=d.get("model"),
-                        mode=d.get("mode"),
+                        mode=None if provider == "Grok Build" else d.get("mode"),
                     )
+                    if provider == "Grok Build":
+                        run.state["alwaysApprove"] = always_approve(provider, d)
+                    else:
+                        run.state.pop("alwaysApprove", None)
                     run.state.update(settings)
                     run.reconcile()
                     self.run, self.preview = run, None
             elif action == "connect":
                 self.reset_connection(d["provider"])
-                with connect(d["provider"], self.root, self.event, self.permission):
+                with connect(
+                    d["provider"],
+                    self.root,
+                    self.event,
+                    self.permission,
+                    always_approve=always_approve(d["provider"], d),
+                ):
                     pass
-                if self.run and d["provider"] in ("Codex", "Antigravity"):
+                if self.run and d["provider"] in ("Codex", "Antigravity", "Grok Build"):
                     with exclusive(self.root):
                         self.run = Run(self.root, self.run.spec["id"])
                         self.run.reconcile()
+                        if d["provider"] == "Grok Build":
+                            self.run.state["alwaysApprove"] = always_approve(d["provider"], d)
+                            self.run.write()
                         self.quota(self.run, d)
-                elif d["provider"] == "Antigravity":
+                elif d["provider"] in ("Antigravity", "Grok Build"):
                     self.quota(None, d)
             elif action == "export":
                 if not self.run:
@@ -306,6 +429,7 @@ class Desk:
         if provider not in HINT:
             raise ValueError("Unknown provider.")
         self.connection, self.tools, self.commands, self.probed = {}, [], [], provider
+        self.tool = self.question = None
 
     def plan(self, d):
         head = git(self.root, "rev-parse", "HEAD")
@@ -317,7 +441,13 @@ class Desk:
         if mode == "prompt":
             self.reset_connection(d["provider"])
             p["rows"] = propose(
-                self.root, d["provider"], d.get("model"), prompt, self.event, self.permission
+                self.root,
+                d["provider"],
+                d.get("model"),
+                prompt,
+                self.event,
+                self.permission,
+                always_approve=always_approve(d["provider"], d),
             )
         elif mode in ("national", "tsv"):
             if mode == "national":
@@ -350,17 +480,26 @@ class Desk:
 
     def quota(self, run, d):
         provider = d["provider"]
-        if provider not in ("Codex", "Antigravity"):
+        if provider not in ("Codex", "Antigravity", "Grok Build"):
             return
         state = run.state if run else self.preview_quota
         limits = quota_settings(state, d)
         codex = provider == "Codex"
-        error_key = "quotaError" if codex else "antigravityQuotaError"
+        grok = provider == "Grok Build"
+        error_key = (
+            "quotaError" if codex else "grokQuotaError" if grok else "antigravityQuotaError"
+        )
         blocker = None
         try:
             if codex:
                 state["weekly"] = codex_quota(self.root)
                 windows = {"Weekly": state["weekly"]}
+            elif grok:
+                state["grokUsage"] = grok_quota(self.root)
+                period = state["grokUsage"]["period"]
+                windows = {period: state["grokUsage"]}
+                cutoff = state.get("grokCutoff")
+                limits = {} if cutoff is None else {period: cutoff}
             else:
                 state["antigravityUsage"] = antigravity_usage(self.root)
                 windows = state["antigravityUsage"]["windows"]
@@ -372,9 +511,12 @@ class Desk:
         except (ValueError, OSError, OverflowError, KeyError, TypeError, subprocess.SubprocessError):
             state[error_key] = (
                 "Cannot read the weekly limit. Check codex login and the app-server connection."
-                if codex else 'Cannot read Antigravity quota. Check agy -p "/usage" and the configured windows.'
+                if codex
+                else "Cannot read Grok Build usage. Check grok login."
+                if grok
+                else 'Cannot read Antigravity quota. Check agy -p "/usage" and the configured windows.'
             )
-            if limits:
+            if limits or (grok and state.get("grokCutoff") is not None):
                 blocker = f"{provider} quota check failed. Retry or explicitly continue without the cutoff."
         else:
             state.pop(error_key, None)
@@ -388,7 +530,12 @@ class Desk:
     def work(self, run, d, fd):
         provider = d["provider"]
         self.reset_connection(provider)
-        run.state.update(provider=provider, model=d.get("model"), mode=d.get("mode"), blocker=None)
+        mode = None if provider == "Grok Build" else d.get("mode")
+        run.state.update(provider=provider, model=d.get("model"), mode=mode, blocker=None)
+        if provider == "Grok Build":
+            run.state["alwaysApprove"] = always_approve(provider, d)
+        else:
+            run.state.pop("alwaysApprove", None)
         run.write()
         try:
             self.quota(run, d)
@@ -400,10 +547,21 @@ class Desk:
                     raise ValueError(
                         "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
                     )
+                resume_id = None
+                if claim and claim.get("provider") == provider and claim.get("sessionId"):
+                    resume_id = claim["sessionId"]
                 try:
-                    with connect(provider, self.root, self.event, self.permission, fd) as agent:
+                    with connect(
+                        provider,
+                        self.root,
+                        self.event,
+                        self.permission,
+                        fd,
+                        resume_id,
+                        always_approve=always_approve(provider, d),
+                    ) as agent:
                         agent.select("model", d.get("model"))
-                        agent.select("mode", d.get("mode"))
+                        agent.select("mode", mode)
                         if self.pause.is_set():
                             break
                         run.state["claim"] = {
@@ -411,9 +569,17 @@ class Desk:
                             "base": base,
                             "provider": provider,
                             "at": now(),
+                            "sessionId": agent.sid,
                         }
                         run.write()
-                        reply = agent.prompt(worker_prompt(run, row, base))
+                        if not agent.resumed:
+                            with self.condition:
+                                self.tool = self.question = None
+                            try:
+                                (run.folder / "status.txt").unlink()
+                            except OSError:
+                                pass
+                        reply = agent.prompt(worker_prompt(run, row, base, resume=agent.resumed))
                 except Exception:
                     run.reconcile()
                     if row["id"] in run.done:

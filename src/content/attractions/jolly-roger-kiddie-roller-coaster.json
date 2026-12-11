@@ -1,0 +1,79 @@
+{
+  "id": "jolly-roger-kiddie-roller-coaster",
+  "slug": "kiddie-roller-coaster",
+  "draft": false,
+  "parkId": "q15229708",
+  "name": "Kiddie Roller Coaster",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Original Allan Herschell Little Dipper oval kiddie steel coaster added among the first mechanical amusement rides at Jolly Roger Amusement Park around 1964-1965 and removed by 1981.",
+  "manufacturerIds": [
+    "allan-herschell-company"
+  ],
+  "rideModel": {
+    "rideModelId": "allan-herschell-little-dipper"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel"
+  },
+  "sources": [
+    {
+      "name": "Jolly Roger Amusement Parks: History",
+      "url": "https://jollyrogerpark.com/park-info/history/",
+      "description": "Official 1965 timeline entry listing Kiddie Roller Coaster among the park's initial mechanical rides."
+    },
+    {
+      "name": "RCDB: unknown (Jolly Roger Amusement Park, 1964 to <=1981)",
+      "url": "https://rcdb.com/19016.htm",
+      "description": "Identifies the Allan Herschell Little Dipper kiddie coaster from circa-1964 aerial photography, removed by 1981."
+    }
+  ],
+  "history": [
+    {
+      "date": "1965",
+      "title": "Opens among original 30th Street amusement rides",
+      "description": "Installed around 1964-1965 as part of the park's initial mechanical ride lineup.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Jolly Roger Amusement Parks: History",
+          "url": "https://jollyrogerpark.com/park-info/history/"
+        },
+        {
+          "name": "RCDB: unknown (Jolly Roger Amusement Park, 1964 to <=1981)",
+          "url": "https://rcdb.com/19016.htm"
+        }
+      ]
+    },
+    {
+      "date": "1981",
+      "title": "Removed by 1981",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: unknown (Jolly Roger Amusement Park, 1964 to <=1981)",
+          "url": "https://rcdb.com/19016.htm"
+        }
+      ]
+    }
+  ]
+}

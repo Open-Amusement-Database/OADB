@@ -2,17 +2,33 @@
   "id": "q931256",
   "slug": "parque-de-la-costa",
   "wikidataId": "Q931256",
+  "draft": false,
   "name": "Parque de la Costa",
   "status": "operating",
   "address": {
+    "streetAddress": "Vivanco 1509",
     "locality": "Tigre",
+    "region": "Buenos Aires",
+    "postalCode": "B1648AAB",
     "countryCode": "AR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Buenos Aires Province",
-    "wikidataId": "Q44754"
+  "geo": {
+    "lat": -34.4170932,
+    "lng": -58.5765018
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Buenos Aires"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Tigre"
+    }
+  ],
+  "timezone": "America/Argentina/Buenos_Aires",
+  "website": "https://www.parquedelacosta.com.ar/",
+  "areaHectares": 14,
   "socials": {
     "x": "https://x.com/ParquedelaCosta",
     "facebook": "https://www.facebook.com/Parque-de-la-Costa-Pagina-Oficial-289311225557",
@@ -20,11 +36,55 @@
     "tiktok": "https://www.tiktok.com/@parquedelacostaok",
     "youtube": "https://www.youtube.com/user/viviparquedelacosta"
   },
+  "operation": [
+    {
+      "organizationId": "fenix",
+      "sources": [
+        {
+          "name": "Fenix — Parque de la Costa",
+          "url": "https://www.fenix.com.ar/parque-de-la-costa"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Parque de la Costa — official social accounts",
+      "name": "Parque de la Costa — home",
       "url": "https://www.parquedelacosta.com.ar/",
-      "description": "Official website links the x, facebook, instagram, tiktok, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Checked 6 December 2026. Gives the address as Vivanco 1509, B1648AAB, Tigre, and sells passports for adrenaline, family and children's rides. The site previously linked the recorded social accounts on 18 November 2026."
+    },
+    {
+      "name": "Fenix — Parque de la Costa",
+      "url": "https://www.fenix.com.ar/parque-de-la-costa",
+      "description": "Checked 6 December 2026. Says Fenix's park in Tigre opened in May 1997 on 14 hectares. A claim of more than one million visitors a year is not stored as attendance because no year is given."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parque de la Costa",
+      "url": "https://www.openstreetmap.org/relation/3608969",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park relation. Its postal code is B1648AAJ; the stored code follows the park. English administrative labels are Buenos Aires (admin_level 4) and Tigre (admin_level 8). Argentine provinces and the Autonomous City of Buenos Aires are both admin_level 4, so that level is the first-level boundary."
+    },
+    {
+      "name": "Wikimedia Commons search — Parque de la Costa Tigre",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Parque+de+la+Costa+Tigre&ns6=1",
+      "description": "Checked 6 December 2026. Results include a public-domain view from the river and ride photographs. None was imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "1997-05",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Fenix — Parque de la Costa",
+          "url": "https://www.fenix.com.ar/parque-de-la-costa"
+        }
+      ]
     }
   ]
 }

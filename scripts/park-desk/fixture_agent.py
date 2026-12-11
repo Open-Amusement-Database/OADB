@@ -25,8 +25,12 @@ def emit(data):
     print(json.dumps({"jsonrpc": "2.0", **data}), flush=True)
 
 
-if cli == "grok" and sys.argv[1:] != ["agent", "stdio"]:
-    sys.exit("Expected grok agent stdio")
+if cli == "grok":
+    grok_args = [arg for arg in sys.argv[1:] if arg != "--no-auto-update"]
+    if grok_args not in (["agent", "stdio"], ["agent", "--always-approve", "stdio"]):
+        sys.exit("Expected grok agent stdio")
+    with (control / "grok-argv").open("a") as log:
+        log.write(" ".join(grok_args) + "\n")
 if "--help" in sys.argv:
     print("Commands:\n  acp    Agent Client Protocol")
     sys.exit()
@@ -57,10 +61,41 @@ for line in sys.stdin:
                 }
             }
         }
-    elif method == "session/new":
+    elif method == "_x.ai/billing":
+        file = control / "billing"
+        if file.exists():
+            readings = json.loads(file.read_text())
+            result = readings[0]
+            file.write_text(json.dumps(readings[1:] or readings))
+        else:
+            result = {
+                "subscriptionTier": "Super",
+                "config": {
+                    "creditUsagePercent": 20,
+                    "currentPeriod": {
+                        "type": "USAGE_PERIOD_TYPE_WEEKLY",
+                        "end": "2026-12-14T00:00:00Z",
+                    },
+                },
+            }
+        if result == "error":
+            emit({"id": m["id"], "error": {"code": -1, "message": "Billing temporarily unavailable"}})
+            continue
+    elif method in ("session/new", "session/load"):
         root = Path(m["params"]["cwd"])
+        if cli == "grok":
+            (control / "grok-session-meta").write_text(
+                json.dumps(
+                    {
+                        "method": method,
+                        "yoloMode": (m["params"].get("_meta") or {}).get("yoloMode"),
+                    }
+                )
+            )
+        if method == "session/load":
+            (control / "loaded").write_text(m["params"]["sessionId"])
         result = {
-            "sessionId": "fresh-fixture",
+            "sessionId": m["params"].get("sessionId", "fresh-fixture") if method == "session/load" else "fresh-fixture",
             "configOptions": [
                 {
                     "id": "engine",
@@ -75,6 +110,18 @@ for line in sys.stdin:
                 }
             ],
         }
+        if cli == "grok":
+            result["modes"] = {
+                "currentModeId": "default",
+                "availableModes": [
+                    {"id": "default", "name": "Agent"},
+                    {"id": "plan", "name": "Plan"},
+                    {"id": "ask", "name": "Ask"},
+                ],
+            }
+    elif method == "session/set_mode":
+        (control / "set-mode").write_text(m["params"].get("modeId", ""))
+        result = {}
     elif method == "session/set_config_option":
         assert m["params"]["value"] == "m2"
         result = {}
@@ -116,6 +163,21 @@ for line in sys.stdin:
                     subprocess.run(["git", "add", park], cwd=root, check=True)
             with (control / "assignments").open("a") as log:
                 print(cli, key, file=log)
+            (control / "last-prompt").write_text(message)
+            emit(
+                {
+                    "method": "session/update",
+                    "params": {
+                        "update": {
+                            "sessionUpdate": "agent_thought_chunk",
+                            "content": {
+                                "type": "text",
+                                "text": "Whether Alpha is still operating.\n",
+                            },
+                        }
+                    },
+                }
+            )
             emit(
                 {
                     "method": "session/update",
@@ -125,6 +187,7 @@ for line in sys.stdin:
                             "title": "Read fixture evidence",
                             "toolCallId": "fixture-1",
                             "kind": "read",
+                            "rawInput": {"url": "https://example.test/alpha"},
                         }
                     },
                 }

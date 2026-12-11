@@ -2,17 +2,32 @@
   "id": "q7943581",
   "slug": "vulqano-park",
   "wikidataId": "Q7943581",
+  "draft": false,
   "name": "Vulqano Park",
   "status": "operating",
   "address": {
+    "streetAddress": "Calle Juana Miranda y Avenida Mariscal Sucre",
     "locality": "Quito",
+    "region": "Pichincha",
+    "postalCode": "170527",
     "countryCode": "EC"
   },
-  "administrativeRegionLevel1": {
-    "name": "Pichincha Province",
-    "wikidataId": "Q272586"
+  "geo": {
+    "lat": -0.1915881,
+    "lng": -78.5184191
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Pichincha"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Quito Canton"
+    }
+  ],
+  "timezone": "America/Guayaquil",
+  "website": "https://vulqanopark.com/",
   "socials": {
     "facebook": "https://www.facebook.com/vulqanopark",
     "instagram": "https://www.instagram.com/vulqanoparkuio",
@@ -20,9 +35,37 @@
   },
   "sources": [
     {
-      "name": "Vulqano Park — official social accounts",
-      "url": "https://vulqanopark.com/",
-      "description": "Official website links the facebook, instagram, youtube accounts recorded in socials.  Checked 2026-11-18."
+      "name": "Pichincha es turismo — Vulqano Park",
+      "url": "https://pichinchaesturismo.com/es-ec/pichincha/quito/complejos-turisticos/vulqano-park-a5vp0hhvo",
+      "description": "Presents the park as a current amusement park at the base of the Quito cable car, open since April 2005, at Calle Juana Miranda and Avenida Mariscal Sucre. It lists more than 26 attractions, including roller coasters. The park's own site returned HTTP 403 and a FAQ URL returned HTTP 404 on 6 December 2026, so no legal operator was confirmed. The recorded social accounts were linked from the site on 18 November 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Vulqano Park bus stop",
+      "url": "https://www.openstreetmap.org/node/4642687693",
+      "description": "ODbL. Checked 6 December 2026. No park polygon was found. The pin is the bus stop named Vulqano Park on Calle Juana Miranda, postal code 170527. English administrative labels are Pichincha (admin_level 4) and Quito Canton (admin_level 6). Ecuadorian provinces are admin_level 4."
+    },
+    {
+      "name": "Wikimedia Commons search — Vulqano Park Quito",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Vulqano+Park+Quito&ns6=1",
+      "description": "Checked 6 December 2026. No file results."
+    }
+  ],
+  "history": [
+    {
+      "date": "2005-04",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Pichincha es turismo — Vulqano Park",
+          "url": "https://pichinchaesturismo.com/es-ec/pichincha/quito/complejos-turisticos/vulqano-park-a5vp0hhvo"
+        }
+      ]
     }
   ]
 }

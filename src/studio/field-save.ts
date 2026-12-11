@@ -50,6 +50,7 @@ export function anchorReferencedRecords(entries: RepositoryEntry[], subject: Rep
   const stub = (relation: RelationshipDefinition) => {
     const data: Record<string, unknown> = {};
     if (relation.taxonomyKind) data.kind = relation.taxonomyKind;
+    if (relation.path === "featuredAttractionIds.*") data.parkId = subject.data.id;
     if (relation.collection === "events" && typeof subject.data.parkId === "string")
       data.parkIds = [subject.data.parkId];
     if (relation.collection === "parkRegions" && typeof subject.data.parkId === "string")
@@ -87,6 +88,15 @@ export async function prepareFieldPhotos(state: StudioState, photos: PhotoContri
   }
   for (const subject of subjects.values()) {
     await hydrateFieldEntry(state, subject);
+    // The compact catalog omits the relocation history needed to verify former installations.
+    const featuredIds = subject.data.featuredAttractionIds;
+    if (subject.collection === "parks" && Array.isArray(featuredIds)) {
+      const formerRides = state.entries.filter((entry) =>
+        entry.collection === "attractions" && featuredIds.includes(entry.data.id) &&
+        entry.data.parkId !== subject.data.id && entry.data.history === undefined,
+      );
+      for (const ride of formerRides) await hydrateFieldEntry(state, ride);
+    }
     anchorReferencedRecords(state.entries, subject);
   }
 }

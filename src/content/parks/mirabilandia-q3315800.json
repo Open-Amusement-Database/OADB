@@ -2,27 +2,138 @@
   "id": "q3315800",
   "slug": "mirabilandia-olinda",
   "wikidataId": "Q3315800",
+  "draft": false,
   "name": "Mirabilandia",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Avenida Professor Andrade Bezerra, 1285",
     "locality": "Olinda",
+    "region": "Pernambuco",
+    "postalCode": "53110-110",
     "countryCode": "BR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Pernambuco",
-    "wikidataId": "Q40942"
+  "geo": {
+    "lat": -8.0331453,
+    "lng": -34.8739993
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Pernambuco"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Olinda"
+    }
+  ],
+  "timezone": "America/Recife",
+  "website": "https://mirabilandia.com.br/",
+  "imageIds": ["7d4eeab1-0731-4c8c-9f1b-26d44da4a3aa"],
+  "primaryImageId": "7d4eeab1-0731-4c8c-9f1b-26d44da4a3aa",
   "socials": {
     "x": "https://x.com/mirabilandiape",
     "facebook": "https://www.facebook.com/MirabilandiaPE",
     "instagram": "https://www.instagram.com/mirabilandiape"
   },
+  "operation": [
+    {
+      "organizationId": "grupo-peixoto",
+      "effectiveFrom": "2006",
+      "effectiveTo": "2025-02-02",
+      "notes": "Grupo Playcenter opened the park in 1994. Leisure Park bought it in 2002, in association with Grupo Peixoto. Peixoto administered it alone from 2006.",
+      "sources": [
+        {
+          "name": "Diario de Pernambuco — Mirabilandia encerra atividades",
+          "url": "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2025/02/mirabilandia-encerra-atividades-neste-domingo.html"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Mirabilandia — additional official social links",
+      "name": "Mirabilandia — home",
       "url": "https://mirabilandia.com.br/",
-      "description": "Official website links or structured page metadata identify the x, facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Checked 6 December 2026. The live site is a former-park page. It gives the address as Avenida Professor Andrade Bezerra, 1285, Salgadinho, CEP 53110-110, under the heading of where the park used to be. It still links the recorded social accounts. This is the Olinda park, not Mirabilandia in Italy."
+    },
+    {
+      "name": "Mirabilandia — calendar",
+      "url": "https://mirabilandia.com.br/calendario/",
+      "description": "Checked 6 December 2026. States that the park ended its activities on 2 February 2025."
+    },
+    {
+      "name": "Diario de Pernambuco — Mirabilandia encerra atividades",
+      "url": "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2025/02/mirabilandia-encerra-atividades-neste-domingo.html",
+      "description": "2 February 2025. The park in Olinda closed that Sunday because the land lease ended and the Centro de Convenções asked for the site back. It opened in 1994 as Playcenter Pernambuco, was renamed Mirabilandia in 2002 after a sale to Leisure Park, and was administered by Grupo Peixoto from 2006. No area figure is given."
+    },
+    {
+      "name": "OpenStreetMap contributors — Avenida Professor Andrade Bezerra 1285",
+      "url": "https://www.openstreetmap.org/way/541739692",
+      "description": "ODbL. Checked 6 December 2026. No theme-park polygon remains. The pin is the mapped address 1285 on Avenida Professor Andrade Bezerra, which the operator's site gives as the former park. English administrative labels are Pernambuco (admin_level 4) and Olinda (admin_level 8), neighbourhood Salgadinho. Postal code 53110-110. A nearby bus stop named Mirabilândia is not the pin."
+    },
+    {
+      "name": "Wikimedia Commons — Mirabilandia Olinda search",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirabilandia_Parque_de_Divers%C3%B5es_(Brasil-Brazil).jpg",
+      "description": "Checked 6 December 2026. The search returns the Olinda entrance sign, which is imported, and an unrelated file. The entrance image is small, so it is not marked as a hero image."
+    }
+  ],
+  "history": [
+    {
+      "date": "1994",
+      "title": "Opened as Playcenter Pernambuco",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Playcenter Pernambuco"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Diario de Pernambuco — Mirabilandia encerra atividades",
+          "url": "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2025/02/mirabilandia-encerra-atividades-neste-domingo.html"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Renamed Mirabilandia",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Playcenter Pernambuco",
+          "newValue": "Mirabilandia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Diario de Pernambuco — Mirabilandia encerra atividades",
+          "url": "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2025/02/mirabilandia-encerra-atividades-neste-domingo.html"
+        }
+      ]
+    },
+    {
+      "date": "2025-02-02",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Mirabilandia — calendar",
+          "url": "https://mirabilandia.com.br/calendario/"
+        },
+        {
+          "name": "Diario de Pernambuco — Mirabilandia encerra atividades",
+          "url": "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2025/02/mirabilandia-encerra-atividades-neste-domingo.html"
+        }
+      ]
     }
   ]
 }

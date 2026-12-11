@@ -1,21 +1,126 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q3098940",
-  "slug": "pandemonium",
+  "slug": "sfne-pandemonium",
   "wikidataId": "Q3098940",
   "parkId": "q846548",
+  "enclosingParkRegionId": "sfne-north-end",
   "name": "Pandemonium",
   "status": "operating",
-  "description": "roller coaster at Six Flags New England, Agawam, Massachusetts, United States",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "gerstlauer-spinning-coaster"
+  },
+  "description": "Gerstlauer spinning roller coaster in the North End of Six Flags New England. Opened April 16, 2005 as Mr. Six's Pandemonium and renamed Pandemonium for the 2007 season.",
   "location": {
     "lat": 42.0405444,
     "lng": -72.6146146
   },
+  "heightRestrictionCm": {
+    "min": 109,
+    "minUnaccompanied": 119
+  },
+  "capacity": {
+    "seatsPerVehicle": 4
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "gerstlauer-amusement-rides"
+    ],
+    "seatsPerVehicle": 4,
+    "restraintType": "lapBar",
+    "notes": "Four-passenger spinning cars with a 440 lb maximum car weight reported in the 2026 Guest Accessibility Guide."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "imageIds": [
+    "3ae5726b-2e0b-480d-b880-0c7f16a80088"
+  ],
+  "primaryImageId": "3ae5726b-2e0b-480d-b880-0c7f16a80088",
   "sources": [
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/657705400",
       "description": "Center of the mapped way for Pandemonium. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Six Flags New England: Pandemonium",
+      "url": "https://www.sixflags.com/newengland/attractions/pandemonium",
+      "description": "Official attraction page identifying North End location, 2005 introduction, 47-inch unaccompanied / 43-inch accompanied height limits, and Gerstlauer 4-seat spinning cars. Checked 2026-12-08."
+    },
+    {
+      "name": "Six Flags New England: 2026 Guest Accessibility Guide, page 37",
+      "url": "https://media.qrtiger.com/files/2026/05/sfne-26-0015-guest-accessibility-guide-(1).pdf",
+      "description": "Specifies 47 inches alone or 43 inches accompanied (119 cm / 109 cm) and 440 lb per car limit. Checked 2026-12-08."
+    },
+    {
+      "name": "Gerstlauer Amusement Rides: Spinning Coaster product brochure",
+      "url": "https://www.gerstlauer-rides.de/assets/downloads/brochures/SpinningCoaster.pdf",
+      "description": "Manufacturer catalog documenting the 380, 405, and 700 family layouts; no official park/manufacturer source confirms 420 specifically for SFNE, so the parent Gerstlauer Spinning Coaster family is assigned."
+    },
+    {
+      "name": "Coasterpedia: Pandemonium (Six Flags New England)",
+      "url": "https://coasterpedia.net/wiki/Pandemonium_(Six_Flags_New_England)",
+      "description": "Documents April 16, 2005 opening as Mr. Six's Pandemonium and 2007 rename to Pandemonium."
+    }
+  ],
+  "history": [
+    {
+      "date": "2005-04-16",
+      "title": "Opened to the public as Mr. Six's Pandemonium",
+      "sources": [
+        {
+          "name": "Coasterpedia: Pandemonium (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Pandemonium_(Six_Flags_New_England)"
+        },
+        {
+          "name": "Six Flags New England: Pandemonium",
+          "url": "https://www.sixflags.com/newengland/attractions/pandemonium"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Mr. Six's Pandemonium"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Renamed Pandemonium",
+      "sources": [
+        {
+          "name": "Coasterpedia: Pandemonium (Six Flags New England)",
+          "url": "https://coasterpedia.net/wiki/Pandemonium_(Six_Flags_New_England)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Mr. Six's Pandemonium",
+          "newValue": "Pandemonium"
+        }
+      ]
     }
   ]
 }

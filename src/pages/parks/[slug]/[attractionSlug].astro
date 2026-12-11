@@ -15,7 +15,7 @@ import { formatHistoryDate } from "../../../lib/history-display";
 import {
   getPublishedCollection,
   getTaxonomyLabelMap,
-  imagePathToPublicUrl,
+  photoDisplay,
   rideModelPath,
 } from "../../../lib/data";
 
@@ -142,7 +142,7 @@ const photos = [...installationImageIds].flatMap((id) => {
   if (!image) return [];
   const license = licenseById.get(image.licenseId)?.data;
   return [{
-    url: imagePathToPublicUrl(image.path),
+    ...photoDisplay(image),
     caption: image.description,
     attribution: {
       ...imageAttribution(image, contributorById),
@@ -163,7 +163,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     title={attraction.data.name}
     location={locationLabel}
     operationLabel={isTheater ? `Venue · ${operationLabel}` : operationLabel}
-    imageUrl={primaryImage?.url}
+    photo={primaryImage}
     attribution={primaryImage?.attribution}
   />
 
@@ -224,7 +224,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
     </section>
 
-    {photos.length > 1 && <AttractionGallery photos={photos} attractionName={attraction.data.name} />}
+    {photos.length > 1 && <AttractionGallery photos={photos} subjectName={attraction.data.name} />}
   </div>
 
   {(isTheater || venueShows.length > 0) && <section class="content-section" aria-labelledby="shows-heading">

@@ -1,0 +1,130 @@
+{
+  "id": "niagara-gunslinger",
+  "slug": "gunslinger",
+  "draft": false,
+  "parkId": "q6774786",
+  "name": "Gunslinger",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Eli Bridge Scrambler that ran at La Feria Chapultepec Mágico as Batidora. IB Parks & Entertainment bought it after the park closed and opened it at Niagara Amusement Park and Splash World in 2022 as Gunslinger. It was standing but not operating after closing in 2025.",
+  "manufacturerIds": ["eli-bridge-company"],
+  "rideModel": {
+    "rideModelId": "eli-bridge-scrambler"
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 122
+  },
+  "capacity": {
+    "notes": "Coasterpedia lists 24 to 36 riders per cycle."
+  },
+  "sources": [
+    {
+      "name": "Coasterpedia — Gunslinger",
+      "url": "https://coasterpedia.net/wiki/Gunslinger_(Niagara_Amusement_Park_and_Splash_World)",
+      "description": "Eli Bridge Scrambler built in 1963, operated at La Feria as Batidora until 28 September 2019, and opened at Niagara in 2022 as Gunslinger. Standing but not operating after a 2025 closure. Minimum height 36 inches, 48 inches unaccompanied."
+    },
+    {
+      "name": "Wikipedia — Niagara Amusement Park & Splash World",
+      "url": "https://en.wikipedia.org/wiki/Niagara_Amusement_Park_%26_Splash_World",
+      "description": "Ride list at closure includes Gunslinger, an Eli Bridge Scrambler opened in 2022, formerly Batidora at La Feria de Chapultepec. The page spells the former name Baltidora."
+    }
+  ],
+  "history": [
+    {
+      "date": "2019-09-28",
+      "title": "Batidora closes with La Feria",
+      "description": "The Scrambler was built in 1963 and operated at La Feria Chapultepec Mágico as Batidora. Its opening day there is not recorded. It closed with the park.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1811321"
+        },
+        {
+          "path": "name",
+          "newValue": "Batidora"
+        },
+        {
+          "path": "slug",
+          "newValue": "batidora"
+        },
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Gunslinger",
+          "url": "https://coasterpedia.net/wiki/Gunslinger_(Niagara_Amusement_Park_and_Splash_World)"
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Bought by IB Parks & Entertainment",
+      "description": "One of the rides purchased from the closed park in late 2020 and later sent to Niagara.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Gunslinger",
+          "url": "https://coasterpedia.net/wiki/Gunslinger_(Niagara_Amusement_Park_and_Splash_World)"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Opens at Niagara as Gunslinger",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1811321",
+          "newValue": "q6774786"
+        },
+        {
+          "path": "name",
+          "oldValue": "Batidora",
+          "newValue": "Gunslinger"
+        },
+        {
+          "path": "slug",
+          "oldValue": "batidora",
+          "newValue": "gunslinger"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Gunslinger",
+          "url": "https://coasterpedia.net/wiki/Gunslinger_(Niagara_Amusement_Park_and_Splash_World)"
+        },
+        {
+          "name": "Wikipedia — Niagara Amusement Park & Splash World",
+          "url": "https://en.wikipedia.org/wiki/Niagara_Amusement_Park_%26_Splash_World"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Stops operating",
+      "description": "The cars were refurbished for 2025. Coasterpedia lists the ride as closed that year and standing but not operating.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Gunslinger",
+          "url": "https://coasterpedia.net/wiki/Gunslinger_(Niagara_Amusement_Park_and_Splash_World)"
+        }
+      ]
+    }
+  ]
+}

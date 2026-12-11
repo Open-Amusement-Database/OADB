@@ -2,21 +2,195 @@
   "id": "traumlandpark-super-spirale",
   "slug": "traumlandpark-super-spirale",
   "draft": false,
-  "name": "Super-Spirale",
-  "parkId": "q2450363",
+  "name": "Corkscrew",
+  "parkId": "q111961812",
   "attractionType": "ride",
-  "status": "defunct",
-  "sources": [
-    {
-      "name": "RCDB — Super Spirale",
-      "url": "https://rcdb.com/1364.htm",
-      "description": "Identifies the Traumlandpark installation and Vekoma Corkscrew with Bayerncurve."
-    }
-  ],
+  "status": "removed",
+  "environment": "outdoor",
+  "description": "Vekoma Corkscrew with Bayerncurve double-corkscrew steel roller coaster that debuted with German showmen Fritz Kinzler and Oskar Bruch in 1979 before operating as Super-Spirale at Traumlandpark (1979-1986), Time Twister at Jolly Roger Amusement Park (1987-1993), and Corkscrew at Genting Outdoor Theme Park in Malaysia (1994-2013).",
   "manufacturerIds": [
     "vekoma"
   ],
   "rideModel": {
     "rideModelId": "vekoma-corkscrew-with-bayerncurve"
-  }
+  },
+  "heightRestrictionCm": {
+    "min": 140,
+    "max": 204
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 731,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 22.9,
+      "inversionsCount": 2
+    }
+  },
+  "sources": [
+    {
+      "name": "RCDB: Super Spirale (Movie Park Germany / Traumlandpark)",
+      "url": "https://rcdb.com/1364.htm",
+      "description": "Documents 1979-1986 Super-Spirale operation at Traumlandpark and Vekoma Corkscrew with Bayerncurve model."
+    },
+    {
+      "name": "RCDB: Time Twister (Jolly Roger Amusement Park)",
+      "url": "https://rcdb.com/1363.htm",
+      "description": "Documents 1987-1993 Time Twister operation at Jolly Roger Amusement Park with 2,398.3 ft length, 75 ft height, 40 mph speed, and 2 inversions."
+    },
+    {
+      "name": "RCDB: Corkscrew (Genting SkyWorlds / Genting Theme Park)",
+      "url": "https://rcdb.com/1242.htm",
+      "description": "Documents Genting installation operating by 1994-1997 through its August 31, 2013 closure."
+    },
+    {
+      "name": "German Wikipedia: Corkscrew with Bayerncurve",
+      "url": "https://de.wikipedia.org/wiki/Corkscrew_with_Bayerncurve",
+      "description": "Corroborates the Traumlandpark Super-Spirale, Jolly Roger Time Twister, and Genting Corkscrew relocation sequence."
+    },
+    {
+      "name": "Coasterpedia: Corkscrew (Genting Theme Park)",
+      "url": "https://coasterpedia.net/wiki/Corkscrew_(Genting_Theme_Park)",
+      "description": "Documents the 1979 Kinzler/Bruch debut, 1979-1986 Traumlandpark run, 1987-1993 Time Twister run, and 140-204 cm Genting height limits."
+    }
+  ],
+  "history": [
+    {
+      "date": "1979",
+      "title": "Opens as Super-Spirale at Traumlandpark",
+      "description": "Debuted in 1979 under showmen Fritz Kinzler and Oskar Bruch before opening at Traumlandpark in Bottrop as Super-Spirale (operated through 1986).",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2450363"
+        },
+        {
+          "path": "name",
+          "newValue": "Super-Spirale"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Super Spirale (Movie Park Germany / Traumlandpark)",
+          "url": "https://rcdb.com/1364.htm"
+        },
+        {
+          "name": "Coasterpedia: Corkscrew (Genting Theme Park)",
+          "url": "https://coasterpedia.net/wiki/Corkscrew_(Genting_Theme_Park)"
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Closes at Traumlandpark",
+      "description": "Final operating season at Traumlandpark prior to relocation to the United States.",
+      "sources": [
+        {
+          "name": "RCDB: Super Spirale (Movie Park Germany / Traumlandpark)",
+          "url": "https://rcdb.com/1364.htm"
+        },
+        {
+          "name": "German Wikipedia: Corkscrew with Bayerncurve",
+          "url": "https://de.wikipedia.org/wiki/Corkscrew_with_Bayerncurve"
+        }
+      ]
+    },
+    {
+      "date": "1987",
+      "title": "Relocates to Jolly Roger Amusement Park as Time Twister",
+      "description": "Installed and opened in 1987 at Jolly Roger Amusement Park in Ocean City, Maryland as Time Twister.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2450363",
+          "newValue": "q15229708"
+        },
+        {
+          "path": "name",
+          "oldValue": "Super-Spirale",
+          "newValue": "Time Twister"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Time Twister (Jolly Roger Amusement Park)",
+          "url": "https://rcdb.com/1363.htm"
+        },
+        {
+          "name": "German Wikipedia: Corkscrew with Bayerncurve",
+          "url": "https://de.wikipedia.org/wiki/Corkscrew_with_Bayerncurve"
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Removed from Jolly Roger Amusement Park",
+      "description": "Concluded its seven-season Ocean City run after 1993 and relocated to Malaysia.",
+      "sources": [
+        {
+          "name": "RCDB: Time Twister (Jolly Roger Amusement Park)",
+          "url": "https://rcdb.com/1363.htm"
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "title": "Reopens as Corkscrew at Genting Outdoor Theme Park",
+      "description": "Relocated to Genting Highlands, Malaysia and reopened around 1994-1997 as Corkscrew.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q15229708",
+          "newValue": "q111961812"
+        },
+        {
+          "path": "name",
+          "oldValue": "Time Twister",
+          "newValue": "Corkscrew"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Corkscrew (Genting SkyWorlds / Genting Theme Park)",
+          "url": "https://rcdb.com/1242.htm"
+        },
+        {
+          "name": "German Wikipedia: Corkscrew with Bayerncurve",
+          "url": "https://de.wikipedia.org/wiki/Corkscrew_with_Bayerncurve"
+        }
+      ]
+    },
+    {
+      "date": "2013-08-31",
+      "title": "Closes permanently at Genting Outdoor Theme Park",
+      "description": "Closed on August 31, 2013 with the retirement of Genting Outdoor Theme Park prior to the SkyWorlds redevelopment.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB: Corkscrew (Genting SkyWorlds / Genting Theme Park)",
+          "url": "https://rcdb.com/1242.htm"
+        },
+        {
+          "name": "Coasterpedia: Corkscrew (Genting Theme Park)",
+          "url": "https://coasterpedia.net/wiki/Corkscrew_(Genting_Theme_Park)"
+        }
+      ]
+    }
+  ]
 }

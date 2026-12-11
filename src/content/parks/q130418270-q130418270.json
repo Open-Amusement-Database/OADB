@@ -2,26 +2,86 @@
   "id": "q130418270",
   "slug": "animalia-park",
   "wikidataId": "Q130418270",
+  "draft": false,
   "name": "Animália Park",
   "status": "operating",
   "address": {
+    "streetAddress": "Estrada do Furquim, 1490",
     "locality": "Cotia",
+    "region": "São Paulo",
+    "postalCode": "06734-316",
     "countryCode": "BR"
   },
-  "administrativeRegionLevel1": {
-    "name": "São Paulo",
-    "wikidataId": "Q175"
+  "geo": {
+    "lat": -23.6224014,
+    "lng": -46.9670659
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "São Paulo"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Cotia"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
+  "website": "https://animaliapark.com.br/",
+  "areaHectares": 35,
   "socials": {
     "facebook": "https://www.facebook.com/animaliaparkoficial",
     "instagram": "https://www.instagram.com/animaliapark"
   },
+  "operation": [
+    {
+      "organizationId": "animalia-empreendimentos",
+      "sources": [
+        {
+          "name": "Animália Park — home",
+          "url": "https://animaliapark.com.br/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Animália Park — official social accounts",
+      "name": "Animália Park — home",
       "url": "https://animaliapark.com.br/",
-      "description": "Official website links the facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Checked 6 December 2026. Describes a 350,000 m² reserve, aviary and amusement park, including a covered 10,000 m² ride hall. The footer names Animália Empreendimentos e Participações S.A., CNPJ 14.457.815/0001-09, at Estrada do Furquim, 1490, Cotia, at km 39 of Rodovia Raposo Tavares. December hours vary by week and close on 24, 25 and 31 December, so no regular schedule is stored."
+    },
+    {
+      "name": "Gazeta de São Paulo — Animália Park",
+      "url": "https://www.gazetasp.com.br/cotidiano/conheca-animalia-park-parque-tematico-com-mais-de-70-animais-e-17-atracoes/1140792/",
+      "description": "28 June 2024. Says the park opened in July 2023 and that the ride area has 17 attractions, including a roller coaster, a zip line and a Viking ship."
+    },
+    {
+      "name": "OpenStreetMap contributors — Animália Park",
+      "url": "https://www.openstreetmap.org/relation/11657883",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park relation in Cotia, São Paulo, with postal code 06734-316. English administrative labels are São Paulo (admin_level 4) and Cotia (admin_level 8)."
+    },
+    {
+      "name": "Wikimedia Commons search — Animália Park Cotia",
+      "url": "https://commons.wikimedia.org/w/index.php?search=Anim%C3%A1lia+Park+Cotia&ns6=1",
+      "description": "Checked 6 December 2026. No file results."
+    }
+  ],
+  "history": [
+    {
+      "date": "2023-07",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Gazeta de São Paulo — Animália Park",
+          "url": "https://www.gazetasp.com.br/cotidiano/conheca-animalia-park-parque-tematico-com-mais-de-70-animais-e-17-atracoes/1140792/"
+        }
+      ]
     }
   ]
 }

@@ -2,11 +2,100 @@
   "id": "q10334045",
   "slug": "mutirama",
   "wikidataId": "Q10334045",
-  "name": "Mutirama",
-  "status": "operating",
+  "draft": false,
+  "name": "Parque Mutirama",
+  "status": "closed",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Avenidas Independência, Araguaia e Contorno",
+    "locality": "Goiânia",
+    "region": "Goiás",
+    "postalCode": "74055-070",
     "countryCode": "BR"
   },
-  "draft": true
+  "geo": {
+    "lat": -16.6649918,
+    "lng": -49.2532172
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Goiás"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Goiânia"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
+  "imageIds": ["e64b0842-8f02-4c4b-b409-633211ba393b"],
+  "primaryImageId": "e64b0842-8f02-4c4b-b409-633211ba393b",
+  "operation": [
+    {
+      "organizationId": "prefeitura-de-goiania",
+      "sources": [
+        {
+          "name": "O Popular — Mutirama reopening",
+          "url": "https://opopular.com.br/cidades/mutirama-tem-7-promessa-de-reabertura-em-14-meses-1.3407420"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "O Popular — Mutirama reopening",
+      "url": "https://opopular.com.br/cidades/mutirama-tem-7-promessa-de-reabertura-em-14-meses-1.3407420",
+      "description": "7 May 2026. Says the municipal amusement park closed to the public on 20 March 2025. Some rides operated only for a food festival in May 2026, which the city said was not a reopening. The roller coaster was condemned; the city expected 24 of 27 attractions back."
+    },
+    {
+      "name": "Portuguese Wikipedia — Parque Mutirama",
+      "url": "https://pt.wikipedia.org/wiki/Parque_Mutirama",
+      "description": "Gives the opening as 15 November 1969 and places the park between avenidas Independência, Araguaia and Contorno. It names Agetul as the administrator; the 2026 O Popular article describes the current operator as the Prefeitura de Goiânia."
+    },
+    {
+      "name": "OpenStreetMap contributors — Parque Mutirama",
+      "url": "https://www.openstreetmap.org/way/161698895",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park way in Setor Central, Goiânia, Goiás, with postal code 74055-070. English administrative labels are Goiás (admin_level 4) and Goiânia (admin_level 8)."
+    },
+    {
+      "name": "Wikimedia Commons — File:Roda Gigante do Parque Mutirama - Goiânia.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Roda_Gigante_do_Parque_Mutirama_-_Goi%C3%A2nia.jpg",
+      "description": "Checked 6 December 2026. A CC BY 2.0 night photograph of the Ferris wheel was imported. A public-domain park overview was also found."
+    }
+  ],
+  "history": [
+    {
+      "date": "1969-11-15",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Portuguese Wikipedia — Parque Mutirama",
+          "url": "https://pt.wikipedia.org/wiki/Parque_Mutirama"
+        }
+      ]
+    },
+    {
+      "date": "2025-03-20",
+      "title": "Closed to the public",
+      "description": "The rides remain on site. A May 2026 food-festival operation was not a reopening.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "O Popular — Mutirama reopening",
+          "url": "https://opopular.com.br/cidades/mutirama-tem-7-promessa-de-reabertura-em-14-meses-1.3407420"
+        }
+      ]
+    }
+  ]
 }

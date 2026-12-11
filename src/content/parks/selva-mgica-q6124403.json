@@ -1,16 +1,121 @@
 {
   "id": "q6124403",
   "slug": "selva-magica",
+  "draft": false,
   "wikidataId": "Q6124403",
   "name": "Selva Mágica",
-  "status": "operating",
+  "status": "defunct",
   "address": {
+    "streetAddress": "Paseo del Zoológico 600",
     "locality": "Guadalajara",
+    "region": "Jalisco",
+    "postalCode": "44390",
     "countryCode": "MX"
   },
-  "administrativeRegionLevel1": {
-    "name": "Jalisco",
-    "wikidataId": "Q13160"
+  "geo": {
+    "lat": 20.72373,
+    "lng": -103.31211
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Jalisco"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Región Centro"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Guadalajara"
+    }
+  ],
+  "timezone": "America/Mexico_City",
+  "areaHectares": 8,
+  "operation": [
+    {
+      "organizationId": "the-dolphin-company",
+      "effectiveFrom": "2022",
+      "effectiveTo": "2026-09-01",
+      "notes": "The operator fact sheet says the park was part of The Dolphin Company from 2022. El Informador says Servicios Compartidos para el Entretenimiento issued the closure notice and that the land belongs to the city of Guadalajara. Earlier operators were not given their own records.",
+      "sources": [
+        {
+          "name": "The Dolphin Company — Selva Mágica fact sheet",
+          "url": "https://thedolphinco.com/wp-content/uploads/OE_FICHAS-TECNICAS_ESP_Selva-Magica.pdf",
+          "description": "Operator sheet: address, 8 hectares, and part of The Dolphin Company from 2022."
+        },
+        {
+          "name": "El Informador — Selva Mágica closure confirmed",
+          "url": "https://www.informador.mx/jalisco/Selva-Magica-Confirman-cierre-de-operaciones-del-parque-liquidan-a-175-trabajadores-del-parque-20260901-0161.html",
+          "description": "1 September 2026. The Dolphin Company operated the park. SECOEN communicated the closure. The land is municipal."
+        }
+      ]
+    }
+  ],
+  "imageIds": ["30147902-cdbc-466d-aef0-bc1df1eb6dc7"],
+  "primaryImageId": "30147902-cdbc-466d-aef0-bc1df1eb6dc7",
+  "sources": [
+    {
+      "name": "The Dolphin Company — Selva Mágica fact sheet",
+      "url": "https://thedolphinco.com/wp-content/uploads/OE_FICHAS-TECNICAS_ESP_Selva-Magica.pdf",
+      "description": "Address Paseo del Zoológico 600, Huentitán El Bajo, 44390 Guadalajara, Jalisco. Eight hectares. Part of The Dolphin Company from 2022. The listed website selvamagica.com.mx did not respond on 6 December 2026, so it is not stored as the current website."
+    },
+    {
+      "name": "El Informador — Selva Mágica closure confirmed",
+      "url": "https://www.informador.mx/jalisco/Selva-Magica-Confirman-cierre-de-operaciones-del-parque-liquidan-a-175-trabajadores-del-parque-20260901-0161.html",
+      "description": "1 September 2026. The park beside Zoológico Guadalajara closed that day. It opened in 1988. The state labor secretary confirmed the closure and settlement of 175 workers during The Dolphin Company's insolvency."
+    },
+    {
+      "name": "Roller Coaster DataBase — Selva Mágica",
+      "url": "https://rcdb.com/4778.htm",
+      "description": "Lists the park as defunct at Paseo Zoológico 600, adjacent to Zoológico Guadalajara, with The Dolphin Company as the last operator."
+    },
+    {
+      "name": "Wikidata — Selva Mágica (Q6124403)",
+      "url": "https://www.wikidata.org/wiki/Q6124403",
+      "description": "CC0. Coordinate 20.72373, -103.31211, used as the pin. OpenStreetMap has no named park polygon there."
+    },
+    {
+      "name": "OpenStreetMap contributors — reverse lookup beside the Guadalajara zoo",
+      "url": "https://www.openstreetmap.org/way/180776118",
+      "description": "ODbL. Reverse lookup of the Wikidata coordinate on 6 December 2026 hit this pedestrian way, not a park polygon. English administrative labels at that point are Jalisco (admin_level 4), Región Centro (admin_level 5) and Guadalajara (admin_level 6). The coordinate is about 700 metres from the mapped Zoológico Guadalajara, which matches the reported location beside the zoo."
+    }
+  ],
+  "history": [
+    {
+      "date": "1988",
+      "title": "Opened beside the Guadalajara zoo",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "El Informador — Selva Mágica closure confirmed",
+          "url": "https://www.informador.mx/jalisco/Selva-Magica-Confirman-cierre-de-operaciones-del-parque-liquidan-a-175-trabajadores-del-parque-20260901-0161.html",
+          "description": "Says the park opened in Guadalajara in 1988. The day is not stated."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "title": "Closed permanently",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "El Informador — Selva Mágica closure confirmed",
+          "url": "https://www.informador.mx/jalisco/Selva-Magica-Confirman-cierre-de-operaciones-del-parque-liquidan-a-175-trabajadores-del-parque-20260901-0161.html",
+          "description": "Reports that operations ended on 1 September 2026 and that SECOEN issued the closure notice."
+        }
+      ]
+    }
+  ]
 }

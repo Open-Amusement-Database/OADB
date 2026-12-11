@@ -1,0 +1,89 @@
+{
+  "id": "edaville-railroad-bone-shaker",
+  "slug": "edaville-railroad-bone-shaker",
+  "draft": false,
+  "name": "Bone Shaker",
+  "parkId": "q5335725",
+  "enclosingParkRegionId": "edaville-railroad-dino-land",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "arm-rides"
+  ],
+  "rideModel": "unknown",
+  "description": "1994 ARM Rides tower-mounted kiddie car ride positioned near the Dino Land entrance on the 2019 park map (reported as Flintstone-styled in a July 2019 visit). Inactive post-pandemic and sold at the April 30, 2025 auction.",
+  "sources": [
+    {
+      "name": "Edaville Family Theme Park: 2019 Park Map",
+      "url": "https://www.themeparkbrochures.net/wp-content/uploads/2024/01/Edaville-Family-Theme-ParkMap-2019.png",
+      "description": "Maps Bone Shaker in 2019 near Dino Land."
+    },
+    {
+      "name": "Karen and Jay's Excursions: Edaville Family Theme Park trip report (July 1, 2019)",
+      "url": "http://www.karenandjay.com/trips/edaville19/edaville19.html",
+      "description": "Describes Bone Shaker at the entrance to Dino Land in July 2019."
+    },
+    {
+      "name": "Norton Auctioneers of Michigan: Edaville Family Theme Park Auction Brochure (April 30, 2025)",
+      "url": "https://www.spiethandsatow.com/uploads/1/4/5/4/145422038/6794_full_norton_auction_brochure_2025-website.pdf",
+      "description": "Catalogs the ride as 1994 ARM Bone Shaker (T.M.)."
+    }
+  ],
+  "history": [
+    {
+      "date": "2019",
+      "title": "Documented operating near Dino Land",
+      "description": "Built in 1994 by ARM Rides; documented operating at Dino Land entrance in 2019.",
+      "sources": [
+        {
+          "name": "Karen and Jay's Excursions: Edaville Family Theme Park trip report (July 1, 2019)",
+          "url": "http://www.karenandjay.com/trips/edaville19/edaville19.html",
+          "description": "Confirms active operation in July 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Inactive following Dino Land closure",
+      "sources": [
+        {
+          "name": "Edaville Family Theme Park: 2024 Park Map",
+          "url": "https://www.themeparkbrochures.net/wp-content/uploads/2024/01/Edaville-Family-Theme-Park-Map-2024.pdf",
+          "description": "Omitted from 2024 operating map."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-30",
+      "title": "Sold at auction and removed",
+      "sources": [
+        {
+          "name": "Norton Auctioneers of Michigan: Edaville Family Theme Park Auction Brochure (April 30, 2025)",
+          "url": "https://www.spiethandsatow.com/uploads/1/4/5/4/145422038/6794_full_norton_auction_brochure_2025-website.pdf",
+          "description": "Confirms April 30, 2025 auction sale and May 15 removal deadline."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

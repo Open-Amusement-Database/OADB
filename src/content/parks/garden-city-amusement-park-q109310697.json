@@ -1,27 +1,70 @@
 {
   "id": "q109310697",
   "slug": "garden-city-amusement-park",
+  "draft": false,
   "wikidataId": "Q109310697",
   "name": "Garden City Amusement Park",
   "status": "operating",
   "address": {
+    "streetAddress": "Birabi Street",
     "locality": "Port Harcourt",
-    "countryCode": "NG"
+    "region": "Rivers State",
+    "countryCode": "NG",
+    "full": "Birabi Street, Port Harcourt, Rivers State, Nigeria"
   },
-  "administrativeRegionLevel1": {
-    "name": "Rivers State",
-    "wikidataId": "Q503923"
+  "geo": {
+    "lat": 4.828253,
+    "lng": 6.997575
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Rivers State"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Obio/Akpor"
+    }
+  ],
+  "timezone": "Africa/Lagos",
+  "website": "https://gardencityamusementpark.com/",
   "socials": {
     "facebook": "https://www.facebook.com/gardencityamusementpark",
     "instagram": "https://www.instagram.com/gardencityamusementpark"
   },
   "sources": [
     {
+      "name": "Garden City Amusement Park — about",
+      "url": "https://gardencityamusementpark.com/about-us/",
+      "description": "Checked 6 December 2026. The park says it opened in Port Harcourt in October 2013 and names a Ferris wheel, a helicopter ride, a flying chair, an 18 m twist tower and a flying car. The page footer still shows a Brooklyn address and email@example.com from an unused theme. That footer is not the park address, and the page does not name a company."
+    },
+    {
       "name": "Garden City Amusement Park — official social accounts",
       "url": "https://gardencityamusementpark.com/",
-      "description": "Official website links the facebook, instagram accounts recorded in socials. Checked 2026-11-18."
+      "description": "The site links the Facebook and Instagram accounts recorded in socials. Checked 18 November 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Birabi Street",
+      "url": "https://www.openstreetmap.org/way/561455464",
+      "description": "ODbL. Checked 6 December 2026. No named park feature was returned. The pin is the Wikidata coordinate, and a reverse lookup lands on Birabi Street. English labels are Rivers State (admin_level 4) and Obio/Akpor (admin_level 6). Nigerian states are admin_level 4. No suitable Commons photograph was found."
+    }
+  ],
+  "history": [
+    {
+      "date": "2013-10",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Garden City Amusement Park — about",
+          "url": "https://gardencityamusementpark.com/about-us/"
+        }
+      ]
     }
   ]
 }

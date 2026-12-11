@@ -1,16 +1,135 @@
 {
   "id": "q2940908",
   "slug": "casela-world-of-adventures",
+  "draft": false,
   "wikidataId": "Q2940908",
-  "name": "Casela World of Adventures",
+  "name": "Casela Nature Parks",
   "status": "operating",
   "address": {
+    "streetAddress": "Royal Road",
     "locality": "Cascavelle",
-    "countryCode": "MU"
+    "region": "Black River",
+    "countryCode": "MU",
+    "full": "Royal Road, Cascavelle, Mauritius"
   },
-  "administrativeRegionLevel1": {
-    "name": "Rivière Noire District",
-    "wikidataId": "Q873740"
+  "geo": {
+    "lat": -20.3050626,
+    "lng": 57.4079745
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Black River"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Cascavelle VCA West"
+    }
+  ],
+  "timezone": "Indian/Mauritius",
+  "website": "https://caselaparks.com/",
+  "areaHectares": 350,
+  "operation": [
+    {
+      "organizationId": "casela-limited",
+      "sources": [
+        {
+          "name": "Medine — integrated report 2019",
+          "url": "https://medine.com/wp-content/uploads/2023/11/MEDINE-IR-2019_SPREAD-BD.pdf",
+          "description": "Casela Limited is the group’s leisure company for the park."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "medine",
+      "stakePercent": 100,
+      "sources": [
+        {
+          "name": "Medine — integrated report 2019",
+          "url": "https://medine.com/wp-content/uploads/2023/11/MEDINE-IR-2019_SPREAD-BD.pdf",
+          "description": "Medine Limited owns Casela Limited outright."
+        }
+      ]
+    }
+  ],
+  "imageIds": ["08768921-8b8d-488b-b906-b2550113864a"],
+  "primaryImageId": "08768921-8b8d-488b-b906-b2550113864a",
+  "sources": [
+    {
+      "name": "Casela Nature Parks — home",
+      "url": "https://caselaparks.com/",
+      "description": "Checked 6 December 2026. The park is open daily 09:00–17:00 except 25 December and 1 January, gives Royal Road, Cascavelle, and says the grounds cover 350 hectares. A foot-and-mouth notice says the park remains open."
+    },
+    {
+      "name": "Casela Nature Parks — about",
+      "url": "https://caselaparks.com/about-us/",
+      "description": "Checked 6 December 2026. Open since 1979 as a bird park. The timeline includes the Tulawaka Gold Coaster in 2018 and Pangia Kids Park in 2020."
+    },
+    {
+      "name": "Casela Nature Parks — Bumper Dashers",
+      "url": "https://caselaparks.com/activity/bumper-dashers/",
+      "description": "Checked 6 December 2026. Bumper cars in Pangia Kids Park. The same activities menu lists the Little Travellers carousel and Tulawaka."
+    },
+    {
+      "name": "Casela Nature Parks — Tulawaka",
+      "url": "https://caselaparks.com/activity/tulawaka/",
+      "description": "Checked 6 December 2026. A 760 metre summer toboggan is included with admission."
+    },
+    {
+      "name": "Business Magazine — L’ambition régionale de Casela World of Adventures",
+      "url": "https://www.business-magazine.mu/actualites/autres/lambition-regionale-de-casela-world-adventures/",
+      "description": "7 January 2015. Says Casela was renamed Casela World of Adventures on 15 December 2014. Press was already using that name on 23 October 2014, so the day is not treated as the first use."
+    },
+    {
+      "name": "Medine — integrated report 2019",
+      "url": "https://medine.com/wp-content/uploads/2023/11/MEDINE-IR-2019_SPREAD-BD.pdf",
+      "description": "Calls Casela the leading amusement park in Mauritius. Wikidata Q107100671 is the same Cascavelle park and was removed as a duplicate of this record."
+    },
+    {
+      "name": "OpenStreetMap contributors — Casela Nature Parks",
+      "url": "https://www.openstreetmap.org/way/996645321",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park way tagged name:en Casela Nature Parks and Wikidata Q2940908. English labels are Black River (admin_level 4) and Cascavelle VCA West (admin_level 8). Mauritian districts are admin_level 4. The way’s Thursday-to-Sunday hours are not used; the park site says it is open daily."
+    },
+    {
+      "name": "Wikimedia Commons — File:Casela nature park and zoo - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Casela_nature_park_and_zoo_-_panoramio.jpg",
+      "description": "Checked 6 December 2026. A CC BY 3.0 photograph of the grounds, taken 25 January 2006, was imported. It shows the park rather than the later coaster."
+    }
+  ],
+  "history": [
+    {
+      "date": "1979",
+      "title": "Opened as a bird park",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Casela Nature Parks — about",
+          "url": "https://caselaparks.com/about-us/"
+        }
+      ]
+    },
+    {
+      "date": "2014-12",
+      "title": "Relaunched as Casela World of Adventures",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Casela World of Adventures"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Business Magazine — L’ambition régionale de Casela World of Adventures",
+          "url": "https://www.business-magazine.mu/actualites/autres/lambition-regionale-de-casela-world-adventures/"
+        }
+      ]
+    }
+  ]
 }

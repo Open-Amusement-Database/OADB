@@ -1,21 +1,78 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q5170868",
   "slug": "corkscrew",
   "wikidataId": "Q5170868",
   "parkId": "q3311504",
   "name": "Corkscrew",
   "status": "operating",
-  "description": "corkscrew roller coaster at Michigan's Adventure in Muskegon, Michigan",
+  "description": "Arrow Development steel coaster opened in 1979, the park's first roller coaster. The accessibility guide says it turns riders upside down twice. The ride-model catalog's Arrow Loop & Corkscrew includes a vertical loop, which this installation does not, so no model is assigned. Wikipedia's ride table says Arrow Dynamics; the history section and Coasterpedia say Arrow Development, which matches the 1979 company.",
   "location": {
     "lat": 43.3430403,
     "lng": -86.2794482
   },
   "sources": [
     {
+      "name": "Michigan's Adventure — All Attractions",
+      "url": "https://miadventure.enchantedparks.com/rides-and-experiences/attractions/",
+      "description": "Official attractions directory. Checked 2026-12-09."
+    },
+    {
+      "name": "Michigan's Adventure — Guest Accessibility Guide (ma-25-0011, March 2026 PDF)",
+      "url": "https://miadventure.enchantedparks.com/wp-content/uploads/sites/13/2026/03/ma-25-0011-guest-accessibility-guide_web.pdf",
+      "description": "Guests must be 48 inches tall to ride. The guide says the coaster turns riders upside down twice. Checked 2026-12-09."
+    },
+    {
+      "name": "Wikipedia — Michigan's Adventure",
+      "url": "https://en.wikipedia.org/wiki/Michigan%27s_Adventure",
+      "description": "Opened 2026-12-09. Used for opening years and manufacturers where the page agrees with Coasterpedia or the operator."
+    },
+    {
+      "name": "Coasterpedia — Michigan's Adventure",
+      "url": "https://coasterpedia.net/wiki/Michigan%27s_Adventure",
+      "description": "Opened 2026-12-09. Used with Wikipedia or the operator for opening years, manufacturers, and former attractions."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1204273897",
-      "description": "Center of the mapped way for Corkscrew. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+      "description": "Center of the mapped Corkscrew way. OpenStreetMap data is available under the ODbL."
+    }
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "trajectory": {
+    "metrics": {
+      "inversionsCount": 2
+    }
+  },
+  "history": [
+    {
+      "date": "1979",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Wikipedia — Michigan's Adventure",
+          "url": "https://en.wikipedia.org/wiki/Michigan%27s_Adventure",
+          "description": "Opened 2026-12-09. Used for opening years and manufacturers where the page agrees with Coasterpedia or the operator."
+        },
+        {
+          "name": "Coasterpedia — Michigan's Adventure",
+          "url": "https://coasterpedia.net/wiki/Michigan%27s_Adventure",
+          "description": "Opened 2026-12-09. Used with Wikipedia or the operator for opening years, manufacturers, and former attractions."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }

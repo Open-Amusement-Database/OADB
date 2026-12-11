@@ -25,6 +25,7 @@ Choose cases relevant to the changed behavior:
 | Height audit for a park with a populated but incomplete roster | Compares the official directory and a complementary roster with OADB before researching heights. Accounts for a source-only ride, a former name, and a repository-only entry. Records any additions outside the user's scope in the backlog. |
 | Targeted status correction whose source names an unlisted successor | Checks OADB for the successor and records the missing ride as a sourced lead without expanding the correction into a park audit. |
 | Region audit with a map and an attraction index | Spatial regions distinguished from filters and legend headings; current map contents checked; existing children placed only with location evidence. |
+| Park whose name and address have no OpenStreetMap feature | GeoNames searched before `notFound`. A matching feature supplies the pin with CC BY 4.0 credit, and OpenStreetMap supplies the hierarchy from a reverse lookup of that coordinate. A matching OpenStreetMap park feature remains the coordinate source. |
 | Compound area listed as an attraction | Existing identity preserved during any supported reclassification; constituent attractions remain separate; nested enclosure supported independently. |
 | Conflicting area names and historical rides | Conflicting candidates retained in the ledger; current regions not projected onto removed rides; an unsupported placement remains unset. |
 

@@ -1,11 +1,12 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import AttractionGallery from "../../../../components/AttractionGallery.astro";
 import EntityHero from "../../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../../components/HistoryTimeline.astro";
 import ShowRuns from "../../../../components/ShowRuns.astro";
 import SourceList from "../../../../components/SourceList.astro";
-import { getPublishedCollection, imagePathToPublicUrl } from "../../../../lib/data";
+import { byId, getPublishedCollection, photoDisplay } from "../../../../lib/data";
 import { imageAttribution } from "../../../../lib/image-attribution";
 
 export async function getStaticPaths() {
@@ -33,11 +34,28 @@ const [attractions, images, licenses, organizations, regions] = await Promise.al
 ]);
 const venue = attractions.find((entry) => entry.data.id === show.data.venueId);
 const region = regions.find((entry) => entry.data.id === (venue?.data.enclosingParkRegionId ?? show.data.enclosingParkRegionId));
-const primaryImageId = show.data.primaryImageId ?? show.data.imageIds?.[0];
-const primaryImage = images.find((entry) => entry.data.id === primaryImageId);
-const license = licenses.find((entry) => entry.data.id === primaryImage?.data.licenseId);
-const contributors = primaryImage?.data.contributorId ? await getCollection("contributors") : [];
+const imageById = byId(images);
+const licenseById = byId(licenses);
+const showImages = [...new Set([show.data.primaryImageId, ...(show.data.imageIds ?? [])])]
+  .flatMap((id) => {
+    const image = id ? imageById.get(id)?.data : undefined;
+    return image ? [image] : [];
+  });
+const contributors = showImages.some((image) => image.contributorId) ? await getCollection("contributors") : [];
 const contributorById = new Map(contributors.map((entry) => [entry.data.id, entry.data]));
+const photos = showImages.map((image) => {
+  const license = licenseById.get(image.licenseId)?.data;
+  return {
+    ...photoDisplay(image),
+    caption: image.description,
+    attribution: {
+      ...imageAttribution(image, contributorById),
+      licenseName: license?.name ?? image.licenseId,
+      licenseUrl: license?.canonicalUrl,
+    },
+  };
+});
+const primaryPhoto = photos[0];
 const organizationNames = new Map(organizations.map((entry) => [entry.data.id, entry.data.name]));
 const format = show.data.showFormat === "live" ? "Live performance"
   : show.data.showFormat === "automated" ? "Automated show"
@@ -49,12 +67,8 @@ const format = show.data.showFormat === "live" ? "Live performance"
     title={show.data.name}
     location={park.data.name}
     operationLabel={show.data.status === "retired" ? "Retired production" : show.data.status === "planned" ? "Planned production" : show.data.seasonal ? "Seasonal production" : "Show"}
-    imageUrl={primaryImage ? imagePathToPublicUrl(primaryImage.data.path) : undefined}
-    attribution={primaryImage ? {
-      ...imageAttribution(primaryImage.data, contributorById),
-      licenseName: license?.data.name,
-      licenseUrl: license?.data.canonicalUrl,
-    } : undefined}
+    photo={primaryPhoto}
+    attribution={primaryPhoto?.attribution}
   />
   <section class="content-section" aria-label="Show details">
     <p>Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a></p>
@@ -63,6 +77,7 @@ const format = show.data.showFormat === "live" ? "Live performance"
     <p class="meta-text mt-2">{format}{show.data.presentationMode && ` · ${show.data.presentationMode === "fixed" ? "Fixed location" : show.data.presentationMode === "roaming" ? "Roaming act" : "Parade"}`}{show.data.seasonal && " · Seasonal"}</p>
     {show.data.description && <p class="mt-3">{show.data.description}</p>}
   </section>
+  {photos.length > 1 && <AttractionGallery photos={photos} subjectName={show.data.name} />}
   <section class="content-section" aria-labelledby="runs-heading">
     <h2 id="runs-heading" class="mb-4 text-xl font-semibold">Performance runs</h2>
     {show.data.runs?.length ? <ShowRuns runs={show.data.runs} /> : <p class="meta-text">No performance runs recorded yet.</p>}

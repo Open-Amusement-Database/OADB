@@ -3,7 +3,7 @@ import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import RideCard from "../../../../components/RideCard.astro";
 import HistoryTimeline from "../../../../components/HistoryTimeline.astro";
 import { rideMaterials, rideModelLineage, sortAttractionsByName, splitRidesByStatus } from "../../../../lib/attractions";
-import { byId, getPublishedCollection, imagePathToPublicUrl, rideModelPath } from "../../../../lib/data";
+import { byId, getPublishedCollection, photoDisplay, rideModelPath } from "../../../../lib/data";
 
 export async function getStaticPaths() {
   const [rideModels, organizations] = await Promise.all([
@@ -67,7 +67,7 @@ function installationImageProps(attraction: (typeof installations)[number]) {
   const imageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
   const image = imageId ? imageById.get(imageId) : undefined;
   return {
-    imageUrl: image ? imagePathToPublicUrl(image.data.path) : undefined,
+    photo: image ? photoDisplay(image.data) : undefined,
   };
 }
 ---

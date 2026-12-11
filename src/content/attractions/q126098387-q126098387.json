@@ -3,10 +3,42 @@
   "slug": "ridderstrijd",
   "wikidataId": "Q126098387",
   "parkId": "q2874483",
-  "name": "Ridderstrijd",
+  "name": "RidderStrijd",
   "status": "operating",
   "draft": false,
   "enclosingParkRegionId": "hellendoorn-drakenburcht",
+  "description": "Reverchon spinning wild mouse that opened in 1999 as Ratón Loco at La Feria Chapultepec Mágico. After that park closed in 2019, Hellendoorn installed the coaster and, following TÜV-required changes, opened it as RidderStrijd in 2024.",
+  "attractionType": "ride",
+  "manufacturerIds": ["reverchon-industries"],
+  "rideModel": {
+    "rideModelId": "reverchon-spinning-coaster"
+  },
+  "trajectory": {
+    "guidance": ["track"],
+    "trackMaterial": "steel",
+    "propulsion": ["chainLift"],
+    "lengthM": 420,
+    "metrics": {
+      "heightM": 13,
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "seatsPerVehicle": 4
+  },
+  "location": {
+    "lat": 52.3896184,
+    "lng": 6.4371434
+  },
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 140
+  },
+  "imageIds": [
+    "a3e94b85-8158-52e8-8bc2-2a7bf8c2a965",
+    "6a9d97c4-c466-5433-be30-f2f5517f202d"
+  ],
+  "primaryImageId": "a3e94b85-8158-52e8-8bc2-2a7bf8c2a965",
   "sources": [
     {
       "name": "Avonturenpark Hellendoorn — DrakenBurcht",
@@ -22,20 +54,201 @@
       "name": "Avonturenpark Hellendoorn — rider height requirements",
       "url": "https://www.avonturenpark.nl/attraction-detail/ridderstrijd",
       "description": "Official rider height requirements."
+    },
+    {
+      "name": "Toeristisch Bureau Hellendoorn — RidderStrijd announcement",
+      "url": "https://www.visithellendoorn.nl/nieuws/6144/nieuwe-achtbaan-ridderstrijd-/",
+      "description": "Preview rides from 30 March 2024 and the official opening on Koningsdag, 27 April 2024. States a 13-metre height, a 420-metre course, and a control system developed with U.W. Controls and TÜV Nederland, with modifications to the track and columns."
+    },
+    {
+      "name": "Looopings — RidderStrijd approved, 25 January 2024",
+      "url": "https://www.looopings.nl/weblog/24633/Beter-laat-dan-nooit-nieuwe-achtbaan-RidderStrijd-in-Avonturenpark-Hellendoorn-werkt.html",
+      "description": "Hellendoorn bought the 420-metre Reverchon coaster from a Mexican park that closed in 2019 after a fatal accident on a different attraction. A spring 2022 opening did not happen. Guests could ride from 30 March 2024, with the official opening on 27 April."
+    },
+    {
+      "name": "Looopings — opening moved to 2024",
+      "url": "https://www.looopings.nl/weblog/23725/Avonturenpark-Hellendoorn-verplaatst-opening-nieuwe-achtbaan-RidderStrijd-naar-2024.html",
+      "description": "3 October 2023. A park spokesperson said TÜV required a stronger structure under Dutch standards for coasters not previously inspected in the Netherlands. Most Revisie rebuilt it with evacuation platforms, a different support structure, a new restraint system, a new control system and a new type of sensor."
+    },
+    {
+      "name": "U.W. Controls — RidderStrijd control system",
+      "url": "http://uwcontrols.nl/projecten/achtbaan/",
+      "description": "The contractor supplied the control cabinet, software and on-site installation after a functional design made with TÜV."
+    },
+    {
+      "name": "Coasterpedia — RidderStrijd",
+      "url": "https://coasterpedia.net/wiki/RidderStrijd",
+      "description": "Opened in 1999 as Ratón Loco at La Feria Chapultepec Mágico, a Reverchon Spinning Coaster. Moved within that park in 2007 when Montaña Infinitum was built. Closed with the park on 28 September 2019 and relocated to Hellendoorn in 2022."
+    },
+    {
+      "name": "SEDEMA — La Feria closed after the Quimera accident",
+      "url": "https://www.sedema.cdmx.gob.mx/comunicacion/nota/otorgara-gobierno-de-la-ciudad-de-mexico-seguro-de-desempleo-las-personas-que-laboraban-en-la-feria-de-chapultepec",
+      "description": "31 October 2019. La Feria was closed from 28 September 2019 after the Quimera accident. That accident was on a different coaster."
     }
   ],
-  "attractionType": "ride",
-  "location": {
-    "lat": 52.3896184,
-    "lng": 6.4371434
-  },
-  "heightRestrictionCm": {
-    "min": 120,
-    "minUnaccompanied": 140
-  },
-  "imageIds": [
-    "a3e94b85-8158-52e8-8bc2-2a7bf8c2a965",
-    "6a9d97c4-c466-5433-be30-f2f5517f202d"
-  ],
-  "primaryImageId": "a3e94b85-8158-52e8-8bc2-2a7bf8c2a965"
+  "history": [
+    {
+      "date": "1999",
+      "title": "Opened as Ratón Loco at La Feria Chapultepec Mágico",
+      "description": "Reverchon spinning wild mouse. Ratón Loco is Spanish for crazy mouse.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1811321"
+        },
+        {
+          "path": "name",
+          "newValue": "Ratón Loco"
+        },
+        {
+          "path": "slug",
+          "newValue": "raton-loco"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — RidderStrijd",
+          "url": "https://coasterpedia.net/wiki/RidderStrijd",
+          "description": "Opened at La Feria Chapultepec Mágico in 1999 as Ratón Loco, built by Reverchon."
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Moved within La Feria",
+      "description": "The coaster first stood on the site later used for Montaña Infinitum and was relocated elsewhere in the park when that coaster was built.",
+      "sources": [
+        {
+          "name": "Coasterpedia — RidderStrijd",
+          "url": "https://coasterpedia.net/wiki/RidderStrijd",
+          "description": "Relocated within La Feria when Montaña Infinitum was constructed in 2007."
+        }
+      ]
+    },
+    {
+      "date": "2019-09-28",
+      "title": "La Feria closed after the Quimera accident",
+      "description": "The park closed permanently after a fatal accident on Quimera, a different roller coaster. Ratón Loco stopped operating with the park and was later dismantled.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "SEDEMA — La Feria closed after the Quimera accident",
+          "url": "https://www.sedema.cdmx.gob.mx/comunicacion/nota/otorgara-gobierno-de-la-ciudad-de-mexico-seguro-de-desempleo-las-personas-que-laboraban-en-la-feria-de-chapultepec",
+          "description": "The park was closed from 28 September 2019 after the Quimera accident."
+        },
+        {
+          "name": "Looopings — RidderStrijd approved, 25 January 2024",
+          "url": "https://www.looopings.nl/weblog/24633/Beter-laat-dan-nooit-nieuwe-achtbaan-RidderStrijd-in-Avonturenpark-Hellendoorn-werkt.html",
+          "description": "The coaster came from a Mexican park that closed in 2019 because of a fatal accident on another attraction."
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Relocated to Avonturenpark Hellendoorn",
+      "description": "The coaster was installed at Hellendoorn for a planned spring 2022 opening. That opening slipped after TÜV required structural changes, and the ride stayed closed through the 2022 and 2023 seasons.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1811321",
+          "newValue": "q2874483"
+        },
+        {
+          "path": "name",
+          "oldValue": "Ratón Loco",
+          "newValue": "RidderStrijd"
+        },
+        {
+          "path": "slug",
+          "oldValue": "raton-loco",
+          "newValue": "ridderstrijd"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "underConstruction"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — RidderStrijd",
+          "url": "https://coasterpedia.net/wiki/RidderStrijd",
+          "description": "Relocated to Avonturenpark Hellendoorn in 2022. Track pieces arrived in January 2022."
+        },
+        {
+          "name": "Looopings — opening moved to 2024",
+          "url": "https://www.looopings.nl/weblog/23725/Avonturenpark-Hellendoorn-verplaatst-opening-nieuwe-achtbaan-RidderStrijd-naar-2024.html",
+          "description": "The coaster was supposed to open in spring 2022. TÜV then required a stronger structure, and it remained closed."
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Rebuilt to Dutch inspection standards",
+      "description": "Most Revisie, later Solidum Revisie, rebuilt the coaster after TÜV required a stronger structure. The park said the work added evacuation platforms, a different support structure, a new restraint system, a new control system and a new type of sensor. U.W. Controls supplied the controls with TÜV.",
+      "sources": [
+        {
+          "name": "Looopings — opening moved to 2024",
+          "url": "https://www.looopings.nl/weblog/23725/Avonturenpark-Hellendoorn-verplaatst-opening-nieuwe-achtbaan-RidderStrijd-naar-2024.html",
+          "description": "Spokesperson described evacuation platforms, a changed support structure, a new restraint system, a new control system and new sensors, after TÜV required a stronger structure."
+        },
+        {
+          "name": "U.W. Controls — RidderStrijd control system",
+          "url": "http://uwcontrols.nl/projecten/achtbaan/",
+          "description": "Built the RidderStrijd control system with TÜV."
+        }
+      ]
+    },
+    {
+      "date": "2024-03-30",
+      "title": "Opened for preview rides",
+      "description": "Guests could ride from 30 March 2024, after several postponed opening seasons.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Toeristisch Bureau Hellendoorn — RidderStrijd announcement",
+          "url": "https://www.visithellendoorn.nl/nieuws/6144/nieuwe-achtbaan-ridderstrijd-/",
+          "description": "Preview days from 30 March 2024, before the public opening on 27 April."
+        },
+        {
+          "name": "Looopings — RidderStrijd approved, 25 January 2024",
+          "url": "https://www.looopings.nl/weblog/24633/Beter-laat-dan-nooit-nieuwe-achtbaan-RidderStrijd-in-Avonturenpark-Hellendoorn-werkt.html",
+          "description": "Visitors could try the coaster from Saturday 30 March 2024."
+        }
+      ]
+    },
+    {
+      "date": "2024-04-27",
+      "title": "Official opening",
+      "description": "The public opening ceremony was on Koningsdag, 27 April 2024. Preview rides had already started on 30 March.",
+      "sources": [
+        {
+          "name": "Toeristisch Bureau Hellendoorn — RidderStrijd announcement",
+          "url": "https://www.visithellendoorn.nl/nieuws/6144/nieuwe-achtbaan-ridderstrijd-/",
+          "description": "Official opening on Koningsdag, 27 April."
+        },
+        {
+          "name": "Looopings — RidderStrijd approved, 25 January 2024",
+          "url": "https://www.looopings.nl/weblog/24633/Beter-laat-dan-nooit-nieuwe-achtbaan-RidderStrijd-in-Avonturenpark-Hellendoorn-werkt.html",
+          "description": "Official opening on Koningsdag, Saturday 27 April."
+        }
+      ]
+    }
+  ]
 }

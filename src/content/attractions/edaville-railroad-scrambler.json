@@ -1,0 +1,93 @@
+{
+  "id": "edaville-railroad-scrambler",
+  "slug": "edaville-railroad-scrambler",
+  "draft": false,
+  "name": "The Scrambler",
+  "parkId": "q5335725",
+  "enclosingParkRegionId": "edaville-railroad-cran-central",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "eli-bridge-company"
+  ],
+  "rideModel": {
+    "rideModelId": "eli-bridge-scrambler"
+  },
+  "heightRestrictionCm": {
+    "min": 122,
+    "minUnaccompanied": 152
+  },
+  "description": "1962 Eli Bridge Scrambler ride in Cran Central (listed as Scrambler on the 2019 map and 2020 website, and The Scrambler on the 2024 map). Sold for $14,000 at the April 30, 2025 auction.",
+  "sources": [
+    {
+      "name": "Edaville Family Theme Park: Attractions (archived May 28, 2024)",
+      "url": "https://web.archive.org/web/20240528105340/https://edaville.com/attractions/",
+      "description": "Lists Scrambler in Cran Central with 48 in minimum height and under 60 in adult-required rule."
+    },
+    {
+      "name": "Edaville Family Theme Park: 2024 Park Map",
+      "url": "https://www.themeparkbrochures.net/wp-content/uploads/2024/01/Edaville-Family-Theme-Park-Map-2024.pdf",
+      "description": "Labels attraction #18 as The Scrambler."
+    },
+    {
+      "name": "Norton Auctioneers of Michigan: Edaville Family Theme Park Auction Brochure (April 30, 2025)",
+      "url": "https://www.spiethandsatow.com/uploads/1/4/5/4/145422038/6794_full_norton_auction_brochure_2025-website.pdf",
+      "description": "Lists 1962 Eli Scrambler among the auctioned rides."
+    },
+    {
+      "name": "WBSM: Carver's Edaville Auction: How Much Each Ride Went For (May 1, 2025)",
+      "url": "https://wbsm.com/carver-edaville-ride-auction-prices/",
+      "description": "Reports the 1962 Scrambler sold for $14,000 on April 30, 2025."
+    }
+  ],
+  "history": [
+    {
+      "date": "2019",
+      "title": "Documented operating in Cran Central",
+      "description": "Built in 1962 by Eli Bridge Company; documented operating at Edaville by 2019 (exact Edaville installation year unverified).",
+      "sources": [
+        {
+          "name": "Edaville Family Theme Park: 2019 Park Map",
+          "url": "https://www.themeparkbrochures.net/wp-content/uploads/2024/01/Edaville-Family-Theme-ParkMap-2019.png",
+          "description": "Maps Scrambler in Cran Central in 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Final season at Edaville",
+      "sources": [
+        {
+          "name": "Edaville Family Theme Park: Attractions (archived May 28, 2024)",
+          "url": "https://web.archive.org/web/20240528105340/https://edaville.com/attractions/",
+          "description": "Confirms 2024 operation."
+        }
+      ]
+    },
+    {
+      "date": "2025-04-30",
+      "title": "Sold at auction for $14,000 and removed",
+      "sources": [
+        {
+          "name": "WBSM: Carver's Edaville Auction: How Much Each Ride Went For (May 1, 2025)",
+          "url": "https://wbsm.com/carver-edaville-ride-auction-prices/",
+          "description": "Documents $14,000 winning bid on April 30, 2025."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

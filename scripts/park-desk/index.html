@@ -89,6 +89,7 @@
               <h3 id="checklistTitle">Park research checklist</h3>
               <small id="checklistSync" title="Last successful check for ledger updates"></small>
             </div>
+            <p id="activity" hidden></p>
             <small id="checklistSummary" role="status"></small>
             <progress id="checklistBar" aria-labelledby="checklistTitle" hidden></progress>
             <div id="checklistItems"></div>
@@ -139,10 +140,18 @@
           ><select id="model">
             <option value="">Provider default</option>
           </select>
-          <label for="mode">Permission mode</label
-          ><select id="mode">
-            <option value="">Provider default</option>
-          </select>
+          <div id="modeField">
+            <label for="mode">Permission mode</label
+            ><select id="mode">
+              <option value="">Provider default</option>
+            </select>
+          </div>
+          <div id="alwaysApproveField" hidden>
+            <label class="check" for="alwaysApprove"
+              ><input id="alwaysApprove" type="checkbox" />Always approve</label
+            >
+            <small>Launch Grok with --always-approve. Deny rules still apply.</small>
+          </div>
           <details>
             <summary>Research tools &amp; capabilities</summary>
             <pre id="caps"></pre>

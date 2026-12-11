@@ -2,25 +2,109 @@
   "id": "q510648",
   "slug": "beto-carrero-world",
   "wikidataId": "Q510648",
+  "draft": false,
   "name": "Beto Carrero World",
   "status": "operating",
   "address": {
+    "streetAddress": "Rua Inácio Francisco de Souza, 1597",
     "locality": "Penha",
+    "region": "Santa Catarina",
+    "postalCode": "88385-000",
     "countryCode": "BR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Santa Catarina",
-    "wikidataId": "Q41115"
+  "geo": {
+    "lat": -26.8041971,
+    "lng": -48.6204422
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Santa Catarina"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Penha"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
+  "website": "https://www.betocarrero.com.br/",
+  "areaHectares": 1400,
+  "imageIds": ["e4fd4a45-02bf-43c8-ae10-ee36497ca6fd"],
+  "primaryImageId": "e4fd4a45-02bf-43c8-ae10-ee36497ca6fd",
   "socials": {
     "instagram": "https://www.instagram.com/betocarreroworld"
   },
+  "operation": [
+    {
+      "organizationId": "jb-world-entretenimentos",
+      "effectiveFrom": "1991-12-28",
+      "sources": [
+        {
+          "name": "Beto Carrero World — annual passport contract",
+          "url": "https://info.betocarrero.com.br/contrato-anual.pdf"
+        },
+        {
+          "name": "Beto Carrero World — frequently asked questions",
+          "url": "https://www.betocarrero.com.br/duvidas-frequentes"
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "jb-world-entretenimentos",
+      "notes": "The annual passport contract says the company owns the theme park. It does not date the acquisition.",
+      "sources": [
+        {
+          "name": "Beto Carrero World — annual passport contract",
+          "url": "https://info.betocarrero.com.br/contrato-anual.pdf"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
-      "name": "Beto Carrero World — additional official social links",
-      "url": "https://www2.betocarrero.com.br/",
-      "description": "Official website links or structured page metadata identify the instagram accounts recorded in socials.  Checked 2026-11-18."
+      "name": "Beto Carrero World — frequently asked questions",
+      "url": "https://www.betocarrero.com.br/duvidas-frequentes",
+      "description": "Checked 6 December 2026. The park opened on 28 December 1991. It says the park occupies 14 million square metres, which is 1,400 hectares, and gives the visitor location as Rodovia Beto Carrero, Armação, Penha, Santa Catarina. The home page lists opening hours of 10:00–20:00, a regular daily schedule, so the park is not marked seasonal. The same site links the Instagram account."
+    },
+    {
+      "name": "Beto Carrero World — annual passport contract",
+      "url": "https://info.betocarrero.com.br/contrato-anual.pdf",
+      "description": "JB World Entretenimentos S/A, CNPJ 85.248.987/0001-10, states that it owns Parque Temático Beto Carrero World and grants visitors access. Address: Rua Inácio Francisco de Souza, 1597, Armação, Penha, CEP 88385-000. That street address is stored; the FAQ's Rodovia Beto Carrero names the same site."
+    },
+    {
+      "name": "Ministério do Turismo — Beto Carrero World at 25 years",
+      "url": "https://www.gov.br/turismo/pt-br/assuntos/noticias/beto-carrero-world-completa-25-anos-de-contribuicao-ao-turismo",
+      "description": "13 December 2016. Confirms the 28 December 1991 opening in Penha and says the park receives two million tourists a year. That figure has no stated year or method, so it is not stored as annual attendance."
+    },
+    {
+      "name": "OpenStreetMap contributors — Beto Carrero World",
+      "url": "https://www.openstreetmap.org/way/25101921",
+      "description": "ODbL. Checked 6 December 2026. The pin is the representative point of the tourism=theme_park way named Beto Carrero World, at Rua Inácio Francisco de Souza 1597. English administrative labels are Santa Catarina (admin_level 4) and Penha (admin_level 8). Postal code 88385-000. A ticket-office node of the same name is a different feature and is not the pin."
+    },
+    {
+      "name": "Wikimedia Commons — Beto Carrero World search",
+      "url": "https://commons.wikimedia.org/wiki/File:Vila_Germ%C3%A2nica_no_Beto_Carrero_World,_Penha_SC.JPG",
+      "description": "Checked 6 December 2026. Several entrance and area photographs are CC BY-SA 2.5, which this catalogue cannot import. File:Vila Germânica no Beto Carrero World, Penha SC.JPG is CC BY 4.0 and shows the Vila Germânica area and the park's direction sign. It is imported."
+    }
+  ],
+  "history": [
+    {
+      "date": "1991-12-28",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Beto Carrero World — frequently asked questions",
+          "url": "https://www.betocarrero.com.br/duvidas-frequentes"
+        }
+      ]
     }
   ]
 }
