@@ -900,13 +900,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5354182; https://eldridgepark.org/new/; https://eldridgepark.org/new/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Seven Peaks Waterpark Duneland — q5375360
-
-- Record: `src/content/parks/enchanted-forest-q5375360.json`; outcome: `blocked`.
-- Gap: A park-specific social account from the water park's operating years still lacks an archived operator link.
-- Historical lead: https://www.sevenpeaks.com/duneland/ was the Duneland URL identified in the earlier search. The park advertised under its final name in the [May 2014 chamber bulletin](https://greatnews.life/article/duneland-chamber-express-may-9-2014/?region=nwi).
-- Next: Check 2013–2017 captures of the Duneland page for a link identifying a Porter-specific account.
-
 ### Enchanted Forest — q5375363
 
 - Record: `src/content/parks/enchanted-forest-q5375363.json`; outcome: `notInvestigated`.
