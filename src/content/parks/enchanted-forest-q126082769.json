@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q126082769",
   "slug": "enchanted-forest-porter",
   "wikidataId": "Q126082769",
@@ -8,7 +8,8 @@
   "address": {
     "locality": "Porter",
     "region": "Indiana",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "Waverly Road north of U.S. 20"
   },
   "sources": [
     {
@@ -20,9 +21,93 @@
       "name": "Town of Porter — Porter History",
       "url": "https://www.in.gov/towns/porter/community/porter-history/",
       "description": "The town records permanent closure after the 1990 season, an auction in 1991 and the opening of Splash Down Dunes Water Park on the former site in 1994."
+    },
+    {
+      "name": "OpenStreetMap contributors — historical Splash Down Dunes node",
+      "url": "https://www.openstreetmap.org/node/2174895079/history/2",
+      "description": "The 2013 named water park node locates the shared historical grounds. Its coordinates represent a site point, not a surveyed gate. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "State of Indiana — time zones",
+      "url": "https://faqs.in.gov/hc/en-us/articles/115005225448-Indiana-Time-Zone-Information",
+      "description": "Porter County follows Central Time."
+    },
+    {
+      "name": "OpenStreetMap contributors — Indiana",
+      "url": "https://www.openstreetmap.org/relation/161816",
+      "description": "Indiana has administrative level 4. The historical park point falls within the town boundary. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Porter County",
+      "url": "https://www.openstreetmap.org/relation/13101746",
+      "description": "Porter County has administrative level 6. The historical park point falls within the town boundary. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Porter",
+      "url": "https://www.openstreetmap.org/relation/127216",
+      "description": "Porter has administrative level 8. The historical park point falls within the town boundary. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Norton Auctioneers — sale parcels and site diagram",
+      "url": "https://www.inportercounty.org/Data/Misc/EnchantedForest-AuctionFlier-October19-1991-SS.pdf#page=5",
+      "description": "The diagram shows improved Parcel A east of Waverly Road and north of US 20, opposite the second parcel. The sale brochure describes approximately 33 acres across both parcels."
+    },
+    {
+      "name": "The Billboard — first-season interview with Ted Kruse, February 23, 1957",
+      "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1957/Billboard%201957-02-23.pdf#page=82",
+      "description": "Reports a May 1956 opening and an estimated 150,000 visits over four months. Kruse describes six rides, the animal collection and the miniature golf concession."
+    },
+    {
+      "name": "The Billboard — July 7, 1958",
+      "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1958/Billboard%201958-07-07.pdf#page=51",
+      "description": "Reports that Ted Kruse bought out his partners and added an Allan Herschell Helicopter and Twister."
+    },
+    {
+      "name": "Steven R. Shook — Enchanted Forest postcard and local newspaper references",
+      "url": "https://www.flickr.com/photos/shookphotos/5705154837/",
+      "description": "The collection history identifies the founders, Story Book Lane and Santa Claus Workshop, and traces the April and December 1990 bankruptcy filings to local press."
     }
   ],
   "history": [
+    {
+      "date": "1956-05",
+      "title": "Opened in Porter",
+      "sources": [
+        {
+          "name": "The Billboard — first-season interview with Ted Kruse, February 23, 1957",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1957/Billboard%201957-02-23.pdf#page=82",
+          "description": "Reports a May 1956 opening and an estimated 150,000 visits over four months. Kruse describes six rides, the animal collection and the miniature golf concession."
+        },
+        {
+          "name": "Steven R. Shook — Enchanted Forest postcard and local newspaper references",
+          "url": "https://www.flickr.com/photos/shookphotos/5705154837/",
+          "description": "The collection history identifies the founders, Story Book Lane and Santa Claus Workshop, and traces the April and December 1990 bankruptcy filings to local press."
+        }
+      ],
+      "description": "Ted Kruse developed the park with Joseph Karras and James Marzano. Billboard estimated 150,000 visits in the first four months."
+    },
+    {
+      "date": "1958",
+      "title": "Kruse reported as sole owner after buying out his partners",
+      "sources": [
+        {
+          "name": "The Billboard — July 7, 1958",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1958/Billboard%201958-07-07.pdf#page=51",
+          "description": "Reports that Ted Kruse bought out his partners and added an Allan Herschell Helicopter and Twister."
+        }
+      ]
+    },
+    {
+      "date": "1990-04",
+      "title": "Filed for Chapter 11 reorganization",
+      "sources": [
+        {
+          "name": "Steven R. Shook — Enchanted Forest postcard and local newspaper references",
+          "url": "https://www.flickr.com/photos/shookphotos/5705154837/",
+          "description": "The collection history identifies the founders, Story Book Lane and Santa Claus Workshop, and traces the April and December 1990 bankruptcy filings to local press."
+        }
+      ]
+    },
     {
       "date": "1990",
       "title": "Closed after the 1990 season",
@@ -38,6 +123,81 @@
           "path": "status",
           "oldValue": "operating",
           "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "1990-12",
+      "title": "Entered Chapter 7 liquidation",
+      "sources": [
+        {
+          "name": "Steven R. Shook — Enchanted Forest postcard and local newspaper references",
+          "url": "https://www.flickr.com/photos/shookphotos/5705154837/",
+          "description": "The collection history identifies the founders, Story Book Lane and Santa Claus Workshop, and traces the April and December 1990 bankruptcy filings to local press."
+        }
+      ]
+    },
+    {
+      "date": "1991-10-19",
+      "title": "Park equipment and property went to auction",
+      "sources": [
+        {
+          "name": "Norton Auctioneers — Enchanted Forest sale catalogue, October 19, 1991",
+          "url": "https://www.inportercounty.org/Data/Misc/EnchantedForest-AuctionFlier-October19-1991-SS.pdf#page=6",
+          "description": "The onsite liquidation catalogue identifies rides, equipment and games stored after the final season. Sale listings do not identify their buyers."
+        },
+        {
+          "name": "Norton Auctioneers — sale parcels and site diagram",
+          "url": "https://www.inportercounty.org/Data/Misc/EnchantedForest-AuctionFlier-October19-1991-SS.pdf#page=5",
+          "description": "The diagram shows improved Parcel A east of Waverly Road and north of US 20, opposite the second parcel. The sale brochure describes approximately 33 acres across both parcels."
+        },
+        {
+          "name": "Westchester Township History Museum — Porter chronology",
+          "url": "https://www.in.gov/towns/porter/community/porter-history/",
+          "description": "Identifies the Enchanted Forest site on Waverly Road north of US 20 and the subsequent opening of Splash Down Dunes on the same grounds in 1994."
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": 41.6340327,
+    "lng": -87.0651257
+  },
+  "timezone": "America/Chicago",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Indiana"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Porter County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Porter"
+    }
+  ],
+  "areaHectares": 13.35,
+  "operation": [
+    {
+      "organizationId": "enchanted-forest-amusement-park-inc",
+      "effectiveTo": "1990",
+      "notes": "The 1986 advertisement names the operating company. The park’s last season was 1990.",
+      "sources": [
+        {
+          "name": "Enchanted Forest Amusement Park, Inc. — 1986 Porter County sesquicentennial advertisement",
+          "url": "https://www.inportercounty.org/Data/Misc/PorterCountySesquicentennial-1986.pdf#page=26",
+          "description": "The park’s 1986 advertisement identifies its company, location, operating history and a selection of its rides."
+        },
+        {
+          "name": "Westchester Township History Museum — Porter chronology",
+          "url": "https://www.in.gov/towns/porter/community/porter-history/",
+          "description": "Identifies the Enchanted Forest site on Waverly Road north of US 20 and the subsequent opening of Splash Down Dunes on the same grounds in 1994."
         }
       ]
     }
