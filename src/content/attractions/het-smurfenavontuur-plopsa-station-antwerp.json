@@ -1,10 +1,10 @@
 {
   "id": "het-smurfenavontuur-plopsa-station-antwerp",
-  "slug": "het-smurfenavontuur-plopsa-station-antwerp",
+  "slug": "bommelwereld-interactive-dark-ride",
   "draft": false,
-  "parkId": "q56849085",
-  "name": "Het Smurfenavontuur",
-  "status": "removed",
+  "parkId": "q136404867",
+  "name": "Bommelwereld interactive dark ride",
+  "status": "planned",
   "environment": "indoor",
   "rideModel": "unknown",
   "sources": [
@@ -17,6 +17,11 @@
       "name": "Plopsa Station Antwerp — closure notice",
       "url": "https://www.plopsa.com/nl/plopsa-station-antwerp",
       "description": "Official confirmation that the park permanently closed on 4 January 2026."
+    },
+    {
+      "name": "Looopings — interview with Bommelwereld owner Edwin Bomers",
+      "url": "https://www.looopings.nl/weblog/34451/Bommelwereld-neemt-twee-attracties-over-van-gesloten-Plopsa-pretpark--waaronder-darkride.html",
+      "description": "Bomers confirmed the purchase of both Antwerp rides and receipt of the dark ride components. The report identifies Gosetto, Alterface and the planned new theme."
     }
   ],
   "history": [
@@ -27,10 +32,55 @@
       "changes": [
         {
           "path": "status",
-          "newValue": "defunct"
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "title": "Acquisition and arrival confirmed",
+      "description": "Edwin Bomers confirmed the components had arrived in Groenlo. The park was developing the replacement story and had not announced an opening date.",
+      "sources": [
+        {
+          "name": "Looopings — interview with Bommelwereld owner Edwin Bomers",
+          "url": "https://www.looopings.nl/weblog/34451/Bommelwereld-neemt-twee-attracties-over-van-gesloten-Plopsa-pretpark--waaronder-darkride.html",
+          "description": "Bomers confirmed the purchase of both Antwerp rides and receipt of the dark ride components. The report identifies Gosetto, Alterface and the planned new theme."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q56849085",
+          "newValue": "q136404867"
+        },
+        {
+          "path": "name",
+          "oldValue": "Het Smurfenavontuur",
+          "newValue": "Bommelwereld interactive dark ride"
+        },
+        {
+          "path": "slug",
+          "oldValue": "het-smurfenavontuur-plopsa-station-antwerp",
+          "newValue": "bommelwereld-interactive-dark-ride"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "planned"
         }
       ]
     }
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "gosetto"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "alterface",
+      "role": "supplier",
+      "notes": "Interactive system for the original Antwerp installation."
+    }
+  ],
+  "description": "Gosetto dark ride acquired from Plopsa Station Antwerp. Bommelwereld is developing a new Olivier B. Bommel and Tom Poes story. The project is listed under a descriptive name pending an official title."
 }
