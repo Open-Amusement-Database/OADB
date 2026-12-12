@@ -1,12 +1,14 @@
 {
   "id": "de-vliegende-fietsen-plopsa-station-antwerp",
-  "slug": "de-vliegende-fietsen-plopsa-station-antwerp",
+  "slug": "de-vliegende-kalief",
   "draft": false,
-  "parkId": "q56849085",
-  "name": "De Vliegende Fietsen",
-  "status": "removed",
+  "parkId": "q136404867",
+  "name": "De Vliegende Kalief",
+  "status": "operating",
   "environment": "indoor",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "zamperla-magic-bikes"
+  },
   "sources": [
     {
       "name": "Pretparken.be — Plopsa Station Antwerp",
@@ -17,6 +19,16 @@
       "name": "Plopsa Station Antwerp — closure notice",
       "url": "https://www.plopsa.com/nl/plopsa-station-antwerp",
       "description": "Official confirmation that the park permanently closed on 4 January 2026."
+    },
+    {
+      "name": "Bommelwereld — De Vliegende Kalief",
+      "url": "https://bommelwereld.nl/attracties/vliegende-kalief/",
+      "description": "The operator describes the pedal-controlled Magic Bikes ride and sets an 85 cm minimum height."
+    },
+    {
+      "name": "Looopings — opening of De Vliegende Kalief",
+      "url": "https://www.looopings.nl/weblog/35198/Bommelwereld-opent-attractie-uit-gesloten-Plopsa-pretpark-hoe-harder-je-trapt--hoe-hoger-je-vliegt.html",
+      "description": "Documents the 11 December public opening, traces the Zamperla ride to Antwerp and credits the new scenery to Jora Vision."
     }
   ],
   "history": [
@@ -27,10 +39,67 @@
       "changes": [
         {
           "path": "status",
-          "newValue": "defunct"
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Opened in Groenlo as De Vliegende Kalief",
+      "description": "The former Antwerp pedal ride reopened with a flying machine from the Tom Poes story. Jora Vision supplied the new scenery.",
+      "sources": [
+        {
+          "name": "Looopings — opening of De Vliegende Kalief",
+          "url": "https://www.looopings.nl/weblog/35198/Bommelwereld-opent-attractie-uit-gesloten-Plopsa-pretpark-hoe-harder-je-trapt--hoe-hoger-je-vliegt.html",
+          "description": "Documents the 11 December public opening, traces the Zamperla ride to Antwerp and credits the new scenery to Jora Vision."
+        },
+        {
+          "name": "Bommelwereld — De Vliegende Kalief",
+          "url": "https://bommelwereld.nl/attracties/vliegende-kalief/",
+          "description": "The operator describes the pedal-controlled Magic Bikes ride and sets an 85 cm minimum height."
+        },
+        {
+          "name": "Looopings — interview with Bommelwereld owner Edwin Bomers",
+          "url": "https://www.looopings.nl/weblog/34451/Bommelwereld-neemt-twee-attracties-over-van-gesloten-Plopsa-pretpark--waaronder-darkride.html",
+          "description": "Bomers confirmed the purchase of both Antwerp rides and receipt of the dark ride components. The report identifies Gosetto, Alterface and the planned new theme."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q56849085",
+          "newValue": "q136404867"
+        },
+        {
+          "path": "name",
+          "oldValue": "De Vliegende Fietsen",
+          "newValue": "De Vliegende Kalief"
+        },
+        {
+          "path": "slug",
+          "oldValue": "de-vliegende-fietsen-plopsa-station-antwerp",
+          "newValue": "de-vliegende-kalief"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "heightRestrictionCm",
+          "oldValue": null,
+          "newValue": {
+            "min": 85
+          }
         }
       ]
     }
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "heightRestrictionCm": {
+    "min": 85
+  }
 }
