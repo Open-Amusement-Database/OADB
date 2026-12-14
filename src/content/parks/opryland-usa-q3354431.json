@@ -4,9 +4,57 @@
   "slug": "opryland-usa",
   "wikidataId": "Q3354431",
   "name": "Opryland USA",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Tennessee",
+    "locality": "Nashville",
+    "region": "Tennessee",
     "countryCode": "US"
-  }
+  },
+  "sources": [
+    {
+      "name": "Gaylord Entertainment Company, 2000 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1040829/000095014401004631/g68099e10-k.txt",
+      "description": "Gaylord identifies the musical theme park within its Nashville, Tennessee complex and reports that Opry Mills occupied the former park site from May 2000."
+    },
+    {
+      "name": "Grand Ole Opry, Opry House FAQs",
+      "url": "https://www.opry.com/opry-house-faqs",
+      "description": "Distinguishes Opryland USA, the amusement park replaced by Opry Mills, from the Grand Ole Opry and Gaylord Opryland Resort."
+    }
+  ],
+  "history": [
+    {
+      "date": "1972",
+      "title": "Opryland opened in Nashville",
+      "sources": [
+        {
+          "name": "Tennessee Encyclopedia, Opry House and Opryland Hotel",
+          "url": "https://tennesseeencyclopedia.net/entries/opry-house-and-opryland-hotel/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1997",
+      "title": "Gaylord closed the park to develop Opry Mills",
+      "sources": [
+        {
+          "name": "Gaylord Entertainment Company, 2000 Form 10-K, Opry Mills",
+          "url": "https://www.sec.gov/Archives/edgar/data/1040829/000095014401004631/g68099e10-k.txt"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
