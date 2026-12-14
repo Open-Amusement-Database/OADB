@@ -6,7 +6,7 @@
   "parkId": "q567864",
   "name": "Wave Breaker: The Rescue Coaster",
   "status": "operating",
-  "description": "roller coaster at SeaWorld San Antonio",
+  "description": "A launched family coaster over the park’s central lake.",
   "location": {
     "lat": 29.4531708,
     "lng": -98.696382
@@ -21,6 +21,21 @@
       "name": "Intamin — Wave Breaker",
       "url": "https://www.intamin.com/project/wave-breaker/",
       "description": "Intamin lists Wave Breaker as a Family Launch Coaster installation."
+    },
+    {
+      "name": "SeaWorld San Antonio — Wave Breaker Roller Coaster",
+      "url": "https://seaworld.com/san-antonio/rides/wave-breaker-roller-coaster/",
+      "description": "Identifies this ride at the Texas park and describes the experience."
+    },
+    {
+      "name": "SeaWorld San Antonio — accessibility guide, March 2026",
+      "url": "https://seaworld.com/san-antonio/-/media/commercial/seaworld-san-antonio/files/texas-accessibility-guide--rev-03112026.pdf",
+      "description": "Parts 4 and 5 describe the rides, play facilities, habitats and performance venues."
+    },
+    {
+      "name": "Amusement Today — August 2017, pp. 20–21",
+      "url": "https://amusementtoday.com/backissues/AT-August-2017-LoRes.pdf#page=20",
+      "description": "Reports Wave Breaker’s June 16 opening and identifies the Morgan, B&M, Intamin and Mack rides, including the 2007 Super Splash."
     }
   ],
   "rideModel": {
@@ -29,5 +44,24 @@
   "manufacturerIds": [
     "intamin"
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "history": [
+    {
+      "date": "2017-06-16",
+      "title": "Wave Breaker: The Rescue Coaster opens",
+      "sources": [
+        {
+          "name": "Amusement Today — August 2017, pp. 20–21",
+          "url": "https://amusementtoday.com/backissues/AT-August-2017-LoRes.pdf#page=20",
+          "description": "Reports Wave Breaker’s June 16 opening and identifies the Morgan, B&M, Intamin and Mack rides, including the 2007 Super Splash."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
