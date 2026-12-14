@@ -59,6 +59,10 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/199987290",
       "description": "Center of the mapped way for Boomerang. ODbL."
+    },
+    {
+      "name": "SFOT Source — former attractions",
+      "url": "https://www.sfotsource.com/past-attractions?offset=1765232865316"
     }
   ],
   "history": [
@@ -75,6 +79,14 @@
           "name": "Wikipedia — Mid America Adventure",
           "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure",
           "description": "Opened 2026-12-09. Used with the operator or Coasterpedia. Former-attraction rows used alone are draft records."
+        },
+        {
+          "name": "SFOT Source — former attractions",
+          "url": "https://www.sfotsource.com/past-attractions?offset=1765232865316"
+        },
+        {
+          "name": "Amusement Today — 50 years of Six Flags Over Texas, September 2011",
+          "url": "https://www.amusementtoday.com/backissues/at_september_2011_web.pdf"
         }
       ],
       "changes": [
@@ -89,6 +101,18 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "boomerang-coaster"
+          }
         }
       ]
     },
