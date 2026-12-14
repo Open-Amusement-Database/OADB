@@ -774,12 +774,10 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q22080800; https://en.tamatsulab.com/wgi/nigeria/dreamworld.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dry Gulch, U.S.A. — q28368855
+### New Life Ranch – Frontier Cove (Dry Gulch, U.S.A.) — q28368855
 
-- Record: `src/content/parks/dry-gulch-usa-q28368855.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q28368855; https://pl.aroundus.com/p/3924021-dry-gulch-u.s.a.
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The [Adair campus page](https://www.newliferanch.com/retreats/frontier-cove) and [contact page](https://www.newliferanch.com/about/contact) link shared New Life Ranch profiles. These are stored on `organizations/new-life-ranch`. No dedicated Frontier Cove account was verified on 2026-12-14.
+- Add a park account only if the operator links or identifies a separate profile for the Adair campus.
 
 ### Dubai Parks and Resorts — q27890232
 
