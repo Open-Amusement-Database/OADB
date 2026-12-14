@@ -2605,13 +2605,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10345378; http://www.parquetematicodamadeira.pt/pt/index.php; https://www.parquetematicodamadeira.pt/pt/index.php; https://www.parquetematicodamadeira.pt/pt/index.php
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Peppermint Park — q7166426
-
-- Record: `src/content/parks/peppermint-park-q7166426.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7166426; https://www.peppermintpark.net/blank
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Peter Pans Playground — q107610522
 
 - Record: `src/content/parks/peter-pans-playground-q107610522.json`; outcome: `notInvestigated`.
