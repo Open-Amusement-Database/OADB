@@ -4052,13 +4052,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7600665; https://starcity.com.ph/; https://starcity.com.ph/rides.php/; https://www.smtickets.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Starin's Glen Island — q18392862
-
-- Record: `src/content/parks/starins-glen-island-q18392862.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q18392862; http://parks.westchestergov.com/glen-island-park; https://nyheritage.contentdm.oclc.org/digital/collection/nrpl/id/3213/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Starlight Garden Space — q137534503
 
 - Record: `src/content/parks/starlight-garden-space-q137534503.json`; outcome: `notInvestigated`.
