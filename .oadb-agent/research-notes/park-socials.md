@@ -361,13 +361,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2934740; http://www.camelotthemepark.co.uk/; https://scarecity.co.uk/?path=my-account%2F
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Camp Snoopy — q5027597
-
-- Record: `src/content/parks/camp-snoopy-q5027597.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5027597; https://www.apple.com/tv-pr/originals/camp-snoopy/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Campos Elíseos — q21396189
 
 - Record: `src/content/parks/campos-elseos-q21396189.json`; outcome: `notInvestigated`.
