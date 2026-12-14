@@ -4437,13 +4437,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3566486; https://www.tropiclandia.fi/; https://ytunnus.fi/foretag/8400083/puuharyhma-oyj-wasalandia/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Wedgewood Village Amusement Park — q7979185
-
-- Record: `src/content/parks/wedgewood-village-amusement-park-q7979185.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7979185; https://aroundus.com/p/5830738-wedgewood-village-amusement-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### West View Park — q7986790
 
 - Record: `src/content/parks/west-view-park-q7986790.json`; outcome: `notInvestigated`.
