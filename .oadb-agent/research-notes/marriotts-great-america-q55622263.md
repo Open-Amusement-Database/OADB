@@ -1,0 +1,5 @@
+# Marriott’s Great America (Maryland–Virginia) · parks/q55622263
+
+**Publication hold for geography.** [Wikidata](https://www.wikidata.org/wiki/Q55622263) places the project at 38.805, −77.570833 without a source. The [National Park Service history](https://www.npshistory.com/publications/mana/adhi/chap7.htm) assigns only 80 acres of the 513-acre Virginia tract to the theme park. [Marriott also proposed different Maryland sites](https://www.washingtonpost.com/archive/local/1977/03/03/marriott-returns-to-howard-county-for-theme-park/63380921-936b-47aa-898e-4f6cea92a8ad/).
+
+Check the [16 March 1973 Prince William County staff report for rezoning case 73-18](https://npshistory.com/publications/mana/adhi/endnotes.htm) in the A. Snyder files at Manassas National Battlefield Park for a dated site plan showing the amusement footprint. Verify a representative point against OpenStreetMap and establish which proposal the map should represent before assigning coordinates and a state hierarchy. The entire battlefield and the wider development tract would both overstate the park footprint.
