@@ -4285,13 +4285,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q114056501; https://www.unitypark.et/vac/; https://www.visitethiopia.et/space/unity-park
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Universal Kids Resort — q123878029
-
-- Record: `src/content/parks/universal-kids-resort-q123878029.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q123878029; https://www.universalkidsresort.com/en/us; https://www.universalkidsresort.com/; https://www.universalkidsresort.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Universal Studios Beijing — q18233530
 
 - Record: `src/content/parks/universal-studios-beijing-q18233530.json`; outcome: `blocked`.
