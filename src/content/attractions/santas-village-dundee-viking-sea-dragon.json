@@ -1,12 +1,12 @@
 {
   "id": "santas-village-dundee-viking-sea-dragon",
-  "slug": "santas-village-dundee-viking-sea-dragon",
+  "slug": "sea-dragon",
   "draft": false,
-  "name": "Viking Sea Dragon",
-  "parkId": "q7419125",
-  "status": "removed",
+  "name": "Sea Dragon",
+  "parkId": "q6774786",
+  "status": "sbno",
   "attractionType": "ride",
-  "description": "Chance swinging ship from Fun Spot in Angola. Replaced by Pirate’s Revenge ahead of the 2023 season.",
+  "description": "Chance swinging ship from Fun Spot in Angola. It ran as Viking Sea Dragon at Santa’s Village in East Dundee before moving to Grand Island.",
   "sources": [
     {
       "name": "Indiana state ride history — Fun Spot, p. 31",
@@ -27,6 +27,29 @@
     {
       "name": "Santa’s Village — 2023 attractions and replacements",
       "url": "https://www.globenewswire.com/news-release/2023/05/11/2666909/0/en/Hold-on-Tight-Santa-s-Village-Reveals-New-Attractions-and-Restaurants-Set-to-Open-Throughout-2023-Season.html"
+    },
+    {
+      "name": "Coasterpedia contributors — Sea Dragon",
+      "url": "https://coasterpedia.net/wiki/Sea_Dragon_(Niagara_Amusement_Park_and_Splash_World)",
+      "description": "Explicitly identifies the East Dundee unit as the ship at Niagara. No independent serial match was located."
+    },
+    {
+      "name": "Niagara Action — 2024 additions and returning rides",
+      "url": "https://www.niagaraaction.com/upgrades-at-niagara-amusement-park-complete-for-2024-new-rides-and-attractions-await/"
+    },
+    {
+      "name": "Niagara Amusement Park & Splash World — Sea Dragon",
+      "url": "https://niagaraamusementpark.com/sea-dragon/"
+    },
+    {
+      "name": "Niagara Amusement Park & Splash World — 2025 park map",
+      "url": "https://niagaraamusementpark.com/wp-content/uploads/2025/05/NAPSW-MAP-2025.pdf",
+      "description": "Last operating season map. Includes installations still being assembled."
+    },
+    {
+      "name": "IB Parks & Entertainment — 2026 season notice",
+      "url": "https://niagaraamusementpark.com/",
+      "description": "No public season in 2026. Management left the future of the property open."
     }
   ],
   "rideModel": {
@@ -64,6 +87,76 @@
           "path": "slug",
           "newValue": "santas-village-dundee-viking-sea-dragon",
           "oldValue": "sea-dragon"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Final season at Santa’s Village",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Sea Dragon",
+          "url": "https://coasterpedia.net/wiki/Sea_Dragon_(Niagara_Amusement_Park_and_Splash_World)"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Opens on Grand Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q7419125",
+          "newValue": "q6774786"
+        },
+        {
+          "path": "name",
+          "oldValue": "Viking Sea Dragon",
+          "newValue": "Sea Dragon"
+        },
+        {
+          "path": "slug",
+          "oldValue": "santas-village-dundee-viking-sea-dragon",
+          "newValue": "sea-dragon"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Sea Dragon",
+          "url": "https://coasterpedia.net/wiki/Sea_Dragon_(Niagara_Amusement_Park_and_Splash_World)"
+        },
+        {
+          "name": "Niagara Action — 2024 additions and returning rides",
+          "url": "https://www.niagaraaction.com/upgrades-at-niagara-amusement-park-complete-for-2024-new-rides-and-attractions-await/"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Park remains closed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "IB Parks & Entertainment — 2026 season notice",
+          "url": "https://niagaraamusementpark.com/",
+          "description": "No public season in 2026. Management left the future of the property open."
         }
       ]
     }
