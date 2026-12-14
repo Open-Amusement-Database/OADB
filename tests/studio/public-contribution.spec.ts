@@ -113,7 +113,9 @@ test("email confirmation in another tab resumes the guest's exact review", async
     expect(route.request().postDataJSON()).toEqual({ email: "visitor@example.org" });
     return route.fulfill({ json: puzzle });
   });
-  await page.goto("/contribute?attractions=q15727");
+  await page.goto("/parks/efteling/python/");
+  await page.locator("main > :last-child").getByRole("link", { name: "Suggest changes" }).click();
+  await expect(page).toHaveURL(/\/contribute\/?\?attractions=/);
   await page.getByLabel("What should we add or change?").fill("Add Vekoma.");
   await page.getByLabel("How do you know?").fill("Ride manual.");
   await page.getByLabel("Public contributor name").fill("Visitor");
@@ -179,7 +181,8 @@ test("a public photo and correction survive reload locally and upload only after
   await page.route("https://cloud.umami.is/script.js", (route) => route.abort());
   await page.route("**/.netlify/images?*", (route) => route.abort());
   await page.goto("/parks/efteling/");
-  await page.getByRole("link", { name: "Suggest an edit or add photos" }).click();
+  await page.locator("main > :last-child").getByRole("link", { name: "Suggest changes" }).click();
+  await expect(page).toHaveURL(/\/contribute\/?\?parks=/);
   await page.getByLabel("Corrected name").fill("Proposed park name");
   await page.getByLabel("How do you know?").fill("I saw this on the entrance sign.");
   await page.getByLabel("Public contributor name").fill("Park Visitor");

@@ -157,7 +157,6 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     photo={primaryImage}
     attribution={primaryImage?.attribution}
   />
-  {Astro.props.currentInstallation && <p class="mt-4 text-sm"><a href={`/contribute?attractions=${encodeURIComponent(attraction.data.id)}`}>Suggest an edit or add photos</a></p>}
 
   <div class:list={[photos.length > 1 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
     <section class="content-section" aria-labelledby="attraction-core-heading">
@@ -289,4 +288,10 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       organizationNames={organizationNames}
     />
   </section>
+
+  {Astro.props.currentInstallation && (
+    <p class="mt-4 text-sm">
+      <a href={`/contribute?attractions=${encodeURIComponent(attraction.data.id)}`}>Suggest changes</a>
+    </p>
+  )}
 </BaseLayout>

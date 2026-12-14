@@ -192,7 +192,6 @@ const historyItems = [
         }
       : undefined}
   />
-  <p class="mt-4 text-sm"><a href={`/contribute?parks=${encodeURIComponent(park.data.id)}`}>Suggest an edit or add photos</a></p>
 
   {destination?.data.kind === "resort" ? (
     <p class="mt-4 text-sm text-slate-300 sm:text-base">
@@ -361,6 +360,9 @@ const historyItems = [
     )}
   </section>
 
+  <p class="mt-4 text-sm">
+    <a href={`/contribute?parks=${encodeURIComponent(park.data.id)}`}>Suggest changes</a>
+  </p>
 </BaseLayout>
 
 <style>

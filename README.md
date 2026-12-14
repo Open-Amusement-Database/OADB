@@ -93,7 +93,7 @@ See [`.env.example`](.env.example) for a template. Restart the dev server (or re
 
 ## Public contributions
 
-Open a published park or current attraction page and choose **Suggest an edit or add photos**.
+Choose **Suggest changes** at the bottom of a published park or current attraction page.
 Describe any missing or incorrect information and how you know. You can also correct the name,
 move the park or attraction entrance pin, and attach original photos of that subject.
 **Save on this device** keeps the draft and prepared photos in IndexedDB.
