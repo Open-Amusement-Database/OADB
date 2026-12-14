@@ -4607,13 +4607,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q23044897; https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?menuSn=351&vcontsId=193704
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### ZDT's Amusement Park — q18589096
-
-- Record: `src/content/parks/zdts-amusement-park-q18589096.json`; outcome: `conflicting`.
-- Gap: Current ZDT Plaza website links a tenant restaurant, not the closed amusement park.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q18589096; https://www.zdtamusement.com/; https://www.zdtamusement.com/
-- Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
-
 ### Zygofolis — q3576402
 
 - Record: `src/content/parks/zygofolis-q3576402.json`; outcome: `notInvestigated`.
