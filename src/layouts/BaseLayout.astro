@@ -12,6 +12,7 @@ type Props = {
 };
 
 const { title, description = "Open Amusement Database", flush = false, hideHeader = false } = Astro.props;
+const page = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <!doctype html>
@@ -22,7 +23,17 @@ const { title, description = "Open Amusement Database", flush = false, hideHeade
     <title>{title} | OADB</title>
     <meta name="description" content={description} />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="e99e1aa1-b10f-40ac-88d3-099ac1fdb975"></script>
+    {(page === "" || page === "/contribute") && (
+      <script is:inline>
+        // Netlify returns email links and OAuth callbacks to the site root.
+        if (/^#(?:access_token|confirmation_token|recovery_token|invite_token|email_change_token)=/.test(location.hash)) {
+          const target = "/account" + location.hash;
+          history.replaceState(null, "", location.pathname + location.search);
+          location.replace(target);
+        }
+      </script>
+    )}
+    {page !== "/account" && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="e99e1aa1-b10f-40ac-88d3-099ac1fdb975"></script>}
   </head>
   <body class="mx-auto w-[calc(100%-1rem)] max-w-6xl selection:bg-sky-400/30">
     <a
