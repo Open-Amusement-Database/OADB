@@ -3716,13 +3716,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641304; https://hankore.jp/ko/stamps/84f45153-3794-4ef7-906c-66bc269364b5
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Rockaways' Playland — q7354964
-
-- Record: `src/content/parks/rockaways-playland-q7354964.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7354964; https://rcdb.com/4701.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Roey amusement park — q108917524
 
 - Record: `src/content/parks/roey-amusement-park-q108917524.json`; outcome: `notInvestigated`.
