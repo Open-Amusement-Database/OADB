@@ -158,13 +158,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q55604314; https://aroundus.com/p/164662517-askari-amusement-park
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Astroland — q903812
-
-- Record: `src/content/parks/astroland-q903812.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q903812; https://extapps.dec.ny.gov/data/DecDocs/C224310/Report.BCP.C224310.2019-08-16.Phase%20I%20ESA.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Autotron — q1880060
 
 - Record: `src/content/parks/autotron-q1880060.json`; outcome: `notInvestigated`.
