@@ -38,6 +38,26 @@ export const CLUSTER_MAX_ZOOM = 13;
 
 export const DEFAULT_CLUSTER_TEXT_FONT = ["Noto Sans Bold", "Noto Sans Regular"];
 
+// Compare the usual longitude range with one continuous across the date line.
+// The Aleutians, for example, put the US outline on both sides of ±180°.
+export function countryMapBounds(points: readonly number[][]): [number, number, number, number] | undefined {
+  if (!points.length) return;
+  let west = Infinity, east = -Infinity, south = Infinity, north = -Infinity;
+  let pacificWest = Infinity, pacificEast = -Infinity;
+  for (const [lng, lat] of points) {
+    west = Math.min(west, lng);
+    east = Math.max(east, lng);
+    south = Math.min(south, lat);
+    north = Math.max(north, lat);
+    const shifted = lng < 0 ? lng + 360 : lng;
+    pacificWest = Math.min(pacificWest, shifted);
+    pacificEast = Math.max(pacificEast, shifted);
+  }
+  return east - west > 180 && pacificEast - pacificWest < east - west
+    ? [pacificWest, south, pacificEast, north]
+    : [west, south, east, north];
+}
+
 export function isCountryMapParkVisible(
   park: Pick<CountryMapPark, "status">,
   filters: CountryMapFilters,

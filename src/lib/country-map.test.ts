@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildCountryParksGeoJson,
+  countryMapBounds,
   DEFAULT_CLUSTER_TEXT_FONT,
   extractClickedParks,
   isCountryMapParkVisible,
@@ -43,6 +44,17 @@ const sampleParks: CountryMapPark[] = [
 ];
 
 describe("country-map helpers", () => {
+  it("keeps the Aleutians and mainland US together across the date line", () => {
+    const points = [[179, 52], [-179, 51], [-157, 21], [-67, 45], [-155, 71]];
+    expect(countryMapBounds(points)).toEqual([179, 21, 293, 71]);
+  });
+
+  it("keeps ordinary bounds across Greenwich and handles sparse locations", () => {
+    expect(countryMapBounds([[-6, 50], [2, 59]])).toEqual([-6, 50, 2, 59]);
+    expect(countryMapBounds([[-75, 42]])).toEqual([-75, 42, -75, 42]);
+    expect(countryMapBounds([])).toBeUndefined();
+  });
+
   it("filters parks according to defunct and planned toggles", () => {
     expect(
       sampleParks
