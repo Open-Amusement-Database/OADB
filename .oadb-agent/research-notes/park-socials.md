@@ -4241,13 +4241,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7801123; https://www.sec.org.ar/novedades.php?cat_id=&p=7&pid=624&search=tierra+santa
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Time Town — q24885392
-
-- Record: `src/content/parks/time-town-q24885392.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q24885392; https://www.toytimetown.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Tir Prince — q136952105
 
 - Record: `src/content/parks/tir-prince-q136952105.json`; outcome: `notInvestigated`.
