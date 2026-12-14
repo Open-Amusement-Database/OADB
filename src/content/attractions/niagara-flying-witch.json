@@ -1,13 +1,39 @@
 {
   "id": "niagara-flying-witch",
   "slug": "flying-witch",
-  "name": "Flying Witch",
   "draft": false,
+  "name": "Flying Witch",
   "parkId": "q6774786",
   "status": "sbno",
   "attractionType": "ride",
-  "description": "Multi-level Pinfari dark ride from Playland in Rye. Visitors ride past scenes inside a haunted house.",
   "sources": [
+    {
+      "name": "MyRye — final 2026 ride watch, September 10",
+      "url": "https://myrye.com/2026/09/rye-playland-season-closing-soon/"
+    },
+    {
+      "name": "Laff in the Dark — dark rides",
+      "url": "https://www.laffinthedark.com/lists/operating.htm",
+      "description": "Identifies the portable Pinfari dark ride moved from Rye to Grand Island."
+    },
+    {
+      "name": "Coasterpedia — Flying Witch",
+      "url": "https://coasterpedia.net/wiki/Flying_Witch",
+      "description": "Rye from 1971 through 2021. Gives May 26 for the 2025 reopening, against May 15 in Dark Ride Database. Only the month is used."
+    },
+    {
+      "name": "Dark Ride Database — Flying Witch",
+      "url": "https://darkridedatabase.com/rides/flying-witch-2/"
+    },
+    {
+      "name": "Niagara Amusement Park — 2026 closure",
+      "url": "https://niagaraamusementpark.com/",
+      "description": "No summer season in 2026. No evidence of removal."
+    },
+    {
+      "name": "Laff in the Dark — Zombie Castle and the Trahanas family",
+      "url": "https://www.laffinthedark.com/articles/rye/zombie.htm"
+    },
     {
       "name": "Niagara Amusement Park & Splash World — Flying Witch",
       "url": "https://niagaraamusementpark.com/flying-witch/"
@@ -21,15 +47,6 @@
       "name": "Bayern Kurve Blog — 2023 and 2025 visits",
       "url": "https://bayernkurveblog.blogspot.com/2026/09/niagara-amusement-parkfantasy-island.html",
       "description": "Firsthand account and site photographs published September 16, 2026."
-    },
-    {
-      "name": "Coasterpedia contributors — Flying Witch",
-      "url": "https://coasterpedia.net/wiki/Flying_Witch"
-    },
-    {
-      "name": "IB Parks & Entertainment — 2026 season notice",
-      "url": "https://niagaraamusementpark.com/",
-      "description": "No public season in 2026. Management left the future of the property open."
     }
   ],
   "history": [
@@ -46,14 +63,28 @@
           "newValue": "Flying Witch"
         },
         {
+          "path": "slug",
+          "newValue": "flying-witch"
+        },
+        {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "pinfari"
+          ]
         }
       ],
       "sources": [
         {
           "name": "Coasterpedia contributors — Flying Witch",
           "url": "https://coasterpedia.net/wiki/Flying_Witch"
+        },
+        {
+          "name": "Dark Ride Database — Flying Witch",
+          "url": "https://darkridedatabase.com/rides/flying-witch-2/"
         }
       ]
     },
@@ -63,8 +94,8 @@
       "changes": [
         {
           "path": "status",
-          "oldValue": "operating",
-          "newValue": "defunct"
+          "newValue": "removed",
+          "oldValue": "operating"
         }
       ],
       "sources": [
@@ -72,6 +103,18 @@
           "name": "Bayern Kurve Blog — 2023 and 2025 visits",
           "url": "https://bayernkurveblog.blogspot.com/2026/09/niagara-amusement-parkfantasy-island.html",
           "description": "Firsthand account and site photographs published September 16, 2026."
+        },
+        {
+          "name": "Coasterpedia — Flying Witch",
+          "url": "https://coasterpedia.net/wiki/Flying_Witch"
+        },
+        {
+          "name": "Dark Ride Database — Flying Witch",
+          "url": "https://darkridedatabase.com/rides/flying-witch-2/"
+        },
+        {
+          "name": "MyRye — final 2026 ride watch, September 10",
+          "url": "https://myrye.com/2026/09/rye-playland-season-closing-soon/"
         }
       ]
     },
@@ -98,7 +141,7 @@
       ]
     },
     {
-      "date": "2025-05-26",
+      "date": "2025-05",
       "title": "Opens at Niagara",
       "changes": [
         {
@@ -116,6 +159,14 @@
           "name": "Bayern Kurve Blog — 2023 and 2025 visits",
           "url": "https://bayernkurveblog.blogspot.com/2026/09/niagara-amusement-parkfantasy-island.html",
           "description": "Firsthand account and site photographs published September 16, 2026."
+        },
+        {
+          "name": "Laff in the Dark — dark rides",
+          "url": "https://www.laffinthedark.com/lists/operating.htm"
+        },
+        {
+          "name": "Dark Ride Database — Flying Witch",
+          "url": "https://darkridedatabase.com/rides/flying-witch-2/"
         }
       ]
     },
@@ -134,11 +185,16 @@
           "name": "IB Parks & Entertainment — 2026 season notice",
           "url": "https://niagaraamusementpark.com/",
           "description": "No public season in 2026. Management left the future of the property open."
+        },
+        {
+          "name": "Coasterpedia — Flying Witch",
+          "url": "https://coasterpedia.net/wiki/Flying_Witch"
         }
       ]
     }
   ],
   "manufacturerIds": [
     "pinfari"
-  ]
+  ],
+  "description": "Multi-level Pinfari dark ride from Playland in Rye. Visitors ride past scenes inside a haunted house."
 }
