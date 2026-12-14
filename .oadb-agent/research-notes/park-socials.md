@@ -767,13 +767,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3039270; https://www.dreamworld-th.com/; http://www.dreamworld-th.com/; https://www.thailandtourismdirectory.go.th/en/attraction/1391
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Dreamland — q30716992
-
-- Record: `src/content/parks/dreamland-q30716992.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q30716992; https://www.dreamland-anime.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Dreamland (Seoul) — q65247202
 
 - Record: `src/content/parks/dreamland-seoul-q65247202.json`; outcome: `notInvestigated`.
