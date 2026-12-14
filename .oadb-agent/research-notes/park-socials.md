@@ -1994,13 +1994,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10323036; https://dmp5lmf6xm59p.cloudfront.net/90591/SM2iKl2aw7n3Jeh7yWFGIjq1MIh3Z4-metaTU4gRUQgOTMxNiAtIDI4MDQyMDI0LnBkZg%3D%3D-.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Magic Forest — q6730692
-
-- Record: `src/content/parks/magic-forest-q6730692.json`; outcome: `conflicting`.
-- Gap: Website now represents Lake George Expedition Park; determine whether to model shared successor-destination accounts for the historic Magic Forest record.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6730692; https://magicforestpark.com/; https://lgepark.com/; https://magicforestpark.com/about
-- Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
-
 ### Magic Kingdom — q6730737
 
 - Record: `src/content/parks/magic-kingdom-q6730737.json`; outcome: `notInvestigated`.
