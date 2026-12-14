@@ -8,9 +8,8 @@ For park and ride research, use the [OADB research skill](.agents/skills/oadb-re
 
 For a manual draft on a unique preview URL, build separately so Astro leaves the deploy ID out of asset URLs and Netlify can reuse unchanged HTML. Keep the standard Netlify build for production and Git-triggered deploys.
 
-1. From the requested worktree, run `env -u DEPLOY_ID pnpm build` with any required public preview settings. Wait for a successful build.
-2. Run `netlify deploy --site oadb --no-build --skip-functions-cache` from the same directory. Netlify assigns the draft to `deploy-preview` automatically. The CLI accepts `--context` only when it builds. Leave the build output untouched until the upload finishes.
-3. Check the changed pages and any affected functions on the returned draft URL before sharing it.
+1. From the requested worktree, run `env -u DEPLOY_ID NETLIFY_SITE_ID=bb8926ad-7c32-4d14-979c-8ca27b6d4737 netlify build --context deploy-preview && netlify deploy --site oadb --no-build`. Keep both commands together so the CLI uses the fresh Functions manifest. Rebundling with `--skip-functions-cache` can let Astro’s catch-all route shadow the API.
+2. Leave the build output untouched until the upload finishes. Check changed pages on the draft URL and confirm that a signed-out GET to `/api/contributions` returns JSON with status 401.
 
 ## Content model changes
 

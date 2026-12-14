@@ -7,6 +7,9 @@ import { collectionNames } from "./src/studio/core/collections";
 import { preserveStudioOnContentReload } from "./src/studio/vite-plugin-admin-hmr";
 import { studioPhotoRecognition } from "./src/studio/server/vite-plugin-photo-recognition";
 
+// Standalone Netlify builds use "0" as a placeholder. Only pin assets to real deploys.
+if (process.env.DEPLOY_ID === "0") delete process.env.DEPLOY_ID;
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://oadb.fyi",
