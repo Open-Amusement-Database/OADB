@@ -835,13 +835,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5354080; https://hardincountyiaecondev.org/wp-content/uploads/2025/03/Hardin-County-Business-Resource-Directory_1.2025.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Seven Peaks Waterpark Duneland — q5375360
-
-- Record: `src/content/parks/enchanted-forest-q5375360.json`; outcome: `blocked`.
-- Gap: A park-specific social account from the water park's operating years still lacks an archived operator link.
-- Historical lead: https://www.sevenpeaks.com/duneland/ was the Duneland URL identified in the earlier search. The park advertised under its final name in the [May 2014 chamber bulletin](https://greatnews.life/article/duneland-chamber-express-may-9-2014/?region=nwi).
-- Next: Check 2013–2017 captures of the Duneland page for a link identifying a Porter-specific account.
-
 ### Erlebnispark Anderswelt — q1355392
 
 - Record: `src/content/parks/erlebnispark-anderswelt-q1355392.json`; outcome: `notInvestigated`.
