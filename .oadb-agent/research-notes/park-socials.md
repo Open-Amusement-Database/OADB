@@ -3620,13 +3620,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7310407; https://www.reinoaventura.com.mx/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Remlinger Farms — q7312006
-
-- Record: `src/content/parks/remlinger-farms-q7312006.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7312006; https://remlingerfarms.com/; https://remlingerfarms.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Republic of the Children — q3823473
 
 - Record: `src/content/parks/republic-of-the-children-q3823473.json`; outcome: `notFound`.
