@@ -87,6 +87,52 @@ describe("repository validation", () => {
     expect(messages).toContain("Unknown parks ID 'missing'");
   });
 
+  it("checks former installation slugs in either editing order", () => {
+    const moved: RepositoryEntry = {
+      collection: "attractions",
+      path: "src/content/attractions/moved.json",
+      data: {
+        id: "moved",
+        name: "New name",
+        slug: "new-name",
+        parkId: "destination",
+        status: "operating",
+        history: [{
+          date: "2012",
+          changes: [
+            { path: "parkId", oldValue: "origin", newValue: "destination" },
+            { path: "slug", oldValue: "old-name", newValue: "new-name" },
+          ],
+        }],
+      },
+    };
+    const other: RepositoryEntry = {
+      collection: "attractions",
+      path: "src/content/attractions/other.json",
+      data: { id: "other", name: "Old name", slug: "old-name", parkId: "origin", status: "removed" },
+    };
+    const conflicts = (...rides: RepositoryEntry[]) =>
+      validateRepository([park("origin"), park("destination"), ...rides])
+        .filter((issue) => issue.message.startsWith("Duplicate slug"));
+
+    expect(conflicts(other, moved)).toEqual([{
+      path: moved.path,
+      field: "history",
+      message: `Duplicate slug 'old-name' at park 'origin' (also in ${other.path})`,
+    }]);
+    expect(conflicts(moved, other)).toEqual([{
+      path: other.path,
+      field: "slug",
+      message: `Duplicate slug 'old-name' at park 'origin' (also in ${moved.path})`,
+    }]);
+
+    // The destination slug is available in the original park.
+    other.data.slug = "new-name";
+    expect(conflicts(moved, other)).toEqual([]);
+    other.data.parkId = "destination";
+    expect(conflicts(moved, other)).toHaveLength(1);
+  });
+
   it("reports inbound references", () => {
     const entries = [
       park("park"),
