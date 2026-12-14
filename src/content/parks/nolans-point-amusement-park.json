@@ -1,0 +1,46 @@
+{
+  "id": "nolans-point-amusement-park",
+  "slug": "nolans-point-amusement-park",
+  "draft": true,
+  "status": "defunct",
+  "name": "Nolan’s Point Amusement Park",
+  "address": {
+    "locality": "Lake Hopatcong",
+    "region": "New Jersey",
+    "countryCode": "US"
+  },
+  "sources": [
+    {
+      "name": "Lake Hopatcong Historical Museum · Nolan’s Point",
+      "url": "https://lakehopatconghistory.com/the-crowds-still-come-to-nolans-point/",
+      "description": "The 1928 park incorporated Allen’s Pavilion and included a carousel. The museum distinguishes it from Bertrand Island and dates permanent closure to 1933."
+    },
+    {
+      "name": "Lake Hopatcong Historical Museum · The Lake’s Famous Coaster",
+      "url": "https://lakehopatconghistory.com/the-lakes-famous-coaster/"
+    }
+  ],
+  "history": [
+    {
+      "date": "1928",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1933",
+      "title": "Closed permanently",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
