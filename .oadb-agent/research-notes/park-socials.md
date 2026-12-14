@@ -3718,13 +3718,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q105100510; https://www.discoverjb.com/events/hello-kittyhellopost/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Santafair — q7420003
-
-- Record: `src/content/parks/santafair-q7420003.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7420003; https://stayhappening.com/e/santa-fair-season-9-E2ISYUYB5HP
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Santaworld — q10699808
 
 - Record: `src/content/parks/santaworld-q10699808.json`; outcome: `conflicting`.
