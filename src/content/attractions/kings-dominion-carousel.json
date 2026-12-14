@@ -16,7 +16,7 @@
   "heightRestrictionCm": {
     "minUnaccompanied": 107
   },
-  "description": "Historic four-row Philadelphia Toboggan Company Carousel (#44, built 1917) with 66 hand-carved wooden horses and two chariots. Originally opened at Riverside Park (now Six Flags New England) in 1917, moved to Roger Williams Park in Providence circa 1938, and purchased in 1973 for Kings Dominion's 1975 opening.",
+  "description": "Philadelphia Toboggan Company carousel No. 44 has four rows, 66 carved horses and two chariots. It ran at Riverside Park in Agawam and Roger Williams Park in Providence before its restoration for Kings Dominion.",
   "sources": [
     {
       "name": "Kings Dominion: Carousel",
@@ -37,6 +37,25 @@
       "name": "Dale Brumfield: Part 6 Old Reliables - Carousel",
       "url": "https://www.dalebrumfield.net/single-post/2014/04/25/part-6-old-reliables-2-rides-that-refuse-to-break-down",
       "description": "Documents 1917 debut at Riverside Park (Springfield/Agawam, MA), c. 1938 relocation to Roger Williams Park, and 1973 sale to Kings Dominion."
+    },
+    {
+      "name": "Kings Dominion — 2026 Guest Accessibility Guide",
+      "url": "https://media.qrtiger.com/files/2026/05/kd-26-0029-guest-accessibility-guide-gag_proof-2_13.pdf",
+      "description": "KD-26-0029. Ride descriptions on pages 22–48, water attractions on pages 52–60 and entertainment venues on pages 61–62."
+    },
+    {
+      "name": "Kings Dominion — 2026 park map",
+      "url": "https://media.qrtiger.com/files/2026/03/kd-26-0012-in-park-mapc_24x36.jpg"
+    },
+    {
+      "name": "Carousel News & Trader — PTC #44, April 2013",
+      "url": "https://carouselhistory.com/wp-content/uploads/2017/05/Carousel-News-and-Trader-April-2013.pdf#page=27",
+      "description": "The author inspected the January 1936 sales contract and documents the move that winter, overriding the circa 1938 estimate. Arrival in Doswell in December 1973 precedes the 1974 purchase date in later reporting. Restoration took fourteen months."
+    },
+    {
+      "name": "Roger Williams Park Conservancy — Carousel Village",
+      "url": "https://www.rwpconservancy.org/explore/places-to-go/carousel-village/",
+      "description": "Identifies the former PTC #44 concession and subsequent replacements at the park. Its 1893 date predates construction of this machine and is not used."
     }
   ],
   "history": [
@@ -61,34 +80,53 @@
       ]
     },
     {
-      "date": "1938",
-      "title": "Relocated to Roger Williams Park in Providence, Rhode Island",
-      "description": "Removed from Riverside Park circa 1938 and operated at Roger Williams Park (park not yet represented in OADB) until sold to Kings Dominion in 1973.",
+      "date": "1936",
+      "title": "Moved to Roger Williams Park in Providence",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q846548",
+          "newValue": "roger-williams-park-providence"
+        }
+      ],
       "sources": [
         {
-          "name": "Dale Brumfield: Part 6 Old Reliables - Carousel",
-          "url": "https://www.dalebrumfield.net/single-post/2014/04/25/part-6-old-reliables-2-rides-that-refuse-to-break-down"
+          "name": "Carousel News & Trader — PTC #44, April 2013",
+          "url": "https://carouselhistory.com/wp-content/uploads/2017/05/Carousel-News-and-Trader-April-2013.pdf#page=27",
+          "description": "The author inspected the January 1936 sales contract and documents the move that winter, overriding the circa 1938 estimate. Arrival in Doswell in December 1973 precedes the 1974 purchase date in later reporting. Restoration took fourteen months."
+        }
+      ]
+    },
+    {
+      "date": "1973-12",
+      "title": "Arrived at Kings Dominion for restoration",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "roger-williams-park-providence",
+          "newValue": "q2720654"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Carousel News & Trader — PTC #44, April 2013",
+          "url": "https://carouselhistory.com/wp-content/uploads/2017/05/Carousel-News-and-Trader-April-2013.pdf#page=27",
+          "description": "The author inspected the January 1936 sales contract and documents the move that winter, overriding the circa 1938 estimate. Arrival in Doswell in December 1973 precedes the 1974 purchase date in later reporting. Restoration took fourteen months."
         }
       ]
     },
     {
       "date": "1975",
       "title": "Reopened at Kings Dominion",
-      "changes": [
-        {
-          "path": "parkId",
-          "oldValue": "q846548",
-          "newValue": "q2720654"
-        }
-      ],
       "sources": [
+        {
+          "name": "Carousel News & Trader — PTC #44, April 2013",
+          "url": "https://carouselhistory.com/wp-content/uploads/2017/05/Carousel-News-and-Trader-April-2013.pdf#page=27",
+          "description": "The author inspected the January 1936 sales contract and documents the move that winter, overriding the circa 1938 estimate. Arrival in Doswell in December 1973 precedes the 1974 purchase date in later reporting. Restoration took fourteen months."
+        },
         {
           "name": "Theme Parks By Don: Kings Dominion Carousel Rich in History, Craftsmanship",
           "url": "https://themeparksbydon.com/kings-dominion-carousel-rich-in-history-craftsmanship/"
-        },
-        {
-          "name": "Kings Dominion: Carousel",
-          "url": "https://www.sixflags.com/kingsdominion/attractions/carousel"
         }
       ]
     }
