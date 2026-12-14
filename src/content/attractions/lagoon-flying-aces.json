@@ -1,0 +1,76 @@
+{
+  "id": "lagoon-flying-aces",
+  "slug": "lagoon-flying-aces",
+  "draft": false,
+  "name": "Flying Aces",
+  "parkId": "q3216196",
+  "status": "sbno",
+  "attractionType": "ride",
+  "description": "Flying scooter ride with steerable fins. Lagoon dismantled it during work on J3 Grand Prix.",
+  "rideModel": {
+    "rideModelId": "bisch-rocco-flying-scooters"
+  },
+  "manufacturerIds": [
+    "bisch-rocco"
+  ],
+  "sources": [
+    {
+      "name": "Lagoon — 2026 accessibility guide",
+      "url": "https://www.datocms-assets.com/198192/1784721120-optimized_2026_disibility_guide_web.pdf"
+    },
+    {
+      "name": "Lagoon History Project — current and former attractions",
+      "url": "https://lagoonhistory.com/project/attractions/"
+    },
+    {
+      "name": "Lagoon History Project — Flying Aces",
+      "url": "https://lagoonhistory.com/project/attractions/flying-aces/",
+      "description": "Documents the 2026 dismantling and prospective new site. The current attractions list describes a temporary closure."
+    }
+  ],
+  "history": [
+    {
+      "date": "1941",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "title": "Ride taken out of service",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1986-04-19",
+      "title": "Reopened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2026-08",
+      "title": "Dismantled pending relocation within the park",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}
