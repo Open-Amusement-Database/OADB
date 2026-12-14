@@ -124,3 +124,34 @@ it("requires explicit photo permission and restricts the target file", () => {
   expect(suggestion.safeParse({ ...input, ownsPhotos: false }).success).toBe(false);
   expect(suggestion.safeParse({ ...input, file: "../licenses/license" }).success).toBe(false);
 });
+
+it("publishes all ride pins together and rejects stale or misplaced edits", async () => {
+  const { git, api, pulls } = github();
+  const pins = {
+    pin: { from: record.entranceLocation ?? null, to: { lat: 51, lng: 4 } },
+    ridePin: { from: record.location ?? null, to: { lat: 51.1, lng: 4.1 } },
+    exitPin: { from: record.exitLocation ?? null, to: { lat: 51.2, lng: 4.2 } },
+  };
+  const proposal = suggestion.parse({ ...input, ...pins, name: undefined, photoCaptions: [] });
+  expect(suggestion.safeParse({ ...proposal, collection: "parks" }).success).toBe(false);
+  expect(suggestion.safeParse({ ...proposal, evidence: "" }).success).toBe(false);
+  await expect(
+    publishSuggestion(
+      api,
+      "visitor",
+      { ...proposal, exitPin: { ...pins.exitPin, from: { lat: 0, lng: 0 } } },
+      [],
+    ),
+  ).rejects.toThrow("pin has changed");
+  expect(git.createTree).not.toHaveBeenCalled();
+  await publishSuggestion(api, "visitor", proposal, []);
+  const file = git.createTree.mock.calls[0][0].tree.find(
+    (item: { path: string }) => item.path === path,
+  );
+  expect(JSON.parse(file.content)).toMatchObject({
+    location: pins.ridePin.to,
+    entranceLocation: pins.pin.to,
+    exitLocation: pins.exitPin.to,
+  });
+  expect(pulls.create.mock.calls[0][0].body).toContain("Exit location");
+});

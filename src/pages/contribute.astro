@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EntitySearch from "../components/EntitySearch.astro";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { pinLabel } from "../contributions/model";
 
 const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/main/LICENSE.md#contributions";
 ---
@@ -36,17 +37,27 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
           Use your own words and check your <a target="_blank" rel="noreferrer" href={contributionTerms}>right to share</a>.
         </p>
         <label>Corrected name <span>(optional)</span><input id="new-name" maxlength="240" class="input-field" /></label>
-        <details id="pin-panel">
-          <summary id="pin-label" class="cursor-pointer font-semibold"></summary>
-          <p class="meta-text mt-3">Choose a spot on the map or enter its coordinates.</p>
-          <div id="pin-map" class="my-3 h-64 rounded-lg bg-slate-800" aria-label="Choose the new location"></div>
-          <div class="grid grid-cols-2 gap-3">
-            <label>Latitude<input id="lat" class="input-field" type="number" step="any" min="-90" max="90" /></label>
-            <label>Longitude<input id="lng" class="input-field" type="number" step="any" min="-180" max="180" /></label>
-          </div>
-          <button type="button" id="use-gps" class="secondary mt-3">Use my location</button>
-          <button type="button" id="clear-pin" class="secondary mt-3">Clear suggested pin</button>
-        </details>
+        <div id="locations" class="space-y-2">
+          {(["ridePin", "pin", "exitPin"] as const).map(key => (
+            <details id={key} class="rounded-xl border border-slate-600 px-3 py-2" hidden>
+              <summary class="cursor-pointer py-1 font-semibold">
+                <span data-label>{pinLabel("attractions", key)}</span>
+                <span data-status class="meta-text ml-2"></span>
+              </summary>
+              <div class="my-3 flex flex-wrap gap-2">
+                <button type="button" data-gps class="secondary">Use my location</button>
+                <button type="button" data-map-button class="secondary">Choose on map</button>
+              </div>
+              <p data-message role="status" class="meta-text"></p>
+              <div data-map hidden class="my-3 h-64 rounded-lg bg-slate-800"></div>
+              <div class="mt-2 grid grid-cols-2 gap-3">
+                <label>Latitude<input data-lat class="input-field" type="number" step="any" min="-90" max="90" /></label>
+                <label>Longitude<input data-lng class="input-field" type="number" step="any" min="-180" max="180" /></label>
+              </div>
+              <button type="button" data-clear class="mt-3 py-2 text-sky-300">Clear suggested pin</button>
+            </details>
+          ))}
+        </div>
         <div>
           <label for="evidence">How do you know? <span>(required for edits)</span></label>
           <p id="source-help" class="meta-text mt-1">

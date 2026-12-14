@@ -8,7 +8,7 @@ import {
   imagesSchema,
   contributorsSchema,
 } from "../content/schemas";
-import { pinLabel, samePoint, type Suggestion, type Point } from "./model";
+import { pinKeys, pinLabel, samePoint, type Suggestion, type Point } from "./model";
 
 const repo = { owner: "Open-Amusement-Database", repo: "OADB" };
 export class ContributionError extends Error {
@@ -80,7 +80,8 @@ export async function publishSuggestion(
   for (const bytes of photos) digest.update(createHash("sha256").update(bytes).digest());
   const key = digest.digest("hex").slice(0, 32);
   const branch = "contributions/" + key;
-  const noteOnly = input.change && !input.name && !input.pin && !photos.length;
+  const pins = pinKeys.filter((key) => input[key]);
+  const noteOnly = input.change && !input.name && !pins.length && !photos.length;
   async function existingPR() {
     const response = await pulls.list({
       ...repo,
@@ -126,21 +127,26 @@ export async function publishSuggestion(
       subject.name = input.name.to;
       lines.push("Name: " + quote(originalName) + " → " + quote(input.name.to));
     }
-    if (input.pin) {
-      const field = input.collection === "parks" ? "geo" : "entranceLocation";
-      if (!samePoint(subject[field] as Point | undefined, input.pin.from))
+    for (const key of pins) {
+      const pin = input[key]!;
+      const field = {
+        pin: input.collection === "parks" ? "geo" : "entranceLocation",
+        ridePin: "location",
+        exitPin: "exitLocation",
+      }[key];
+      if (!samePoint(subject[field] as Point | undefined, pin.from))
         throw new ContributionError(
           "The published pin has changed. Check the current record.",
           409,
         );
-      subject[field] = input.pin.to;
+      subject[field] = pin.to;
       const coords = (p: Point) => p.lat + ", " + p.lng;
       lines.push(
-        pinLabel(input.collection) +
+        pinLabel(input.collection, key) +
           ": " +
-          (input.pin.from ? coords(input.pin.from) : "unrecorded") +
+          (pin.from ? coords(pin.from) : "unrecorded") +
           " → " +
-          coords(input.pin.to),
+          coords(pin.to),
       );
     }
     type TreeEntry = { path: string; mode: "100644"; type: "blob"; content?: string; sha?: string };
@@ -221,7 +227,7 @@ export async function publishSuggestion(
     const changes = [
       ...(input.change ? ["review suggested change"] : []),
       ...(input.name ? ["correct name"] : []),
-      ...(input.pin ? ["update pin"] : []),
+      ...pins.map((key) => "update " + pinLabel(input.collection, key).toLowerCase()),
       ...(photos.length ? [`add ${photos.length} photo${photos.length === 1 ? "" : "s"}`] : []),
     ];
     const title = originalName.replace(/[\r\n]/g, " ").slice(0, 160) + " · " + changes.join(", ");

@@ -3,7 +3,8 @@ import {
   maxPhotos,
   maxPhotoBytes,
   pinLabel,
-  samePoint,
+  pinKeys,
+  type PinKey,
   suggestion,
   type Point,
   type Suggestion,
@@ -11,18 +12,20 @@ import {
 import { getUser, onAuthChange, type User } from "@netlify/identity";
 import { solveChallenge } from "./challenge";
 import type { FieldCatalog } from "../studio/field-catalog";
-import type { Map as LocationMap, Marker } from "../lib/maplibre";
+import { editPin, type DraftPin } from "./pins";
 
 interface Draft {
   id: string;
   collection: Suggestion["collection"];
   subjectId: string;
   subjectName: string;
-  originalPin: Point | null;
+  pins?: Partial<Record<PinKey, DraftPin>>;
+  // Drafts from the original single-pin editor.
+  originalPin?: Point | null;
   change?: string;
   name: string;
-  lat: string;
-  lng: string;
+  lat?: string;
+  lng?: string;
   credit: string;
   evidence: string;
   owns: boolean;
@@ -96,10 +99,7 @@ async function init() {
     collection,
     subjectId,
     subjectName: subject.name,
-    originalPin,
     name: "",
-    lat: "",
-    lng: "",
     credit: "",
     evidence: "",
     owns: false,
@@ -108,7 +108,6 @@ async function init() {
   };
   $("page-title").textContent = "Contribute to " + subject.name;
   $("context").textContent = "parkId" in subject ? (park?.name ?? "") : "Park";
-  $("pin-label").textContent = "Suggest a change to the " + pinLabel(collection).toLowerCase();
   const change = $<HTMLTextAreaElement>("change");
   change.placeholder =
     collection === "parks"
@@ -118,16 +117,12 @@ async function init() {
   input("new-name").placeholder = draft.subjectName;
   input("new-name").value = draft.name;
   input("credit").value = draft.credit;
-  input("lat").value = draft.lat;
-  input("lng").value = draft.lng;
   input("owns").checked = draft.owns;
   $<HTMLTextAreaElement>("evidence").value = draft.evidence;
   const editor = $<HTMLFormElement>("editor");
   const review = $("review");
   let dirty = false;
   let busy = false;
-  let map: LocationMap | undefined;
-  let marker: Marker | undefined;
   let prepared: Suggestion | undefined;
   const dirtyDraft = () => {
     dirty = true;
@@ -144,8 +139,6 @@ async function init() {
   function readFields() {
     draft.change = change.value.trim() || undefined;
     draft.name = input("new-name").value.trim();
-    draft.lat = input("lat").value;
-    draft.lng = input("lng").value;
     draft.owns = input("owns").checked;
     draft.evidence = $<HTMLTextAreaElement>("evidence").value.trim();
     draft.credit = input("credit").value.trim();
@@ -228,67 +221,21 @@ async function init() {
       showPhotos();
       notice("Photos ready on this device.");
     });
-  function point(): Point | undefined {
-    const lat = input("lat").value;
-    const lng = input("lng").value;
-    return lat && lng ? { lat: Number(lat), lng: Number(lng) } : undefined;
+  draft.pins ??= {
+    pin: {
+      from: draft.originalPin === undefined ? originalPin : draft.originalPin,
+      lat: draft.lat ?? "",
+      lng: draft.lng ?? "",
+    },
+  };
+  if ("parkId" in subject) {
+    draft.pins.ridePin ??= { from: subject.location ?? null, lat: "", lng: "" };
+    draft.pins.exitPin ??= { from: subject.exitLocation ?? null, lat: "", lng: "" };
   }
-  function setPin(p: Point) {
-    input("lat").value = p.lat.toFixed(6);
-    input("lng").value = p.lng.toFixed(6);
-    marker?.setLngLat([p.lng, p.lat]);
-    if (map) marker?.addTo(map);
-    dirtyDraft();
-  }
-  for (const field of ["lat", "lng"])
-    input(field).onchange = () => {
-      const p = point();
-      if (p && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180 && map)
-        marker?.setLngLat([p.lng, p.lat]).addTo(map);
-    };
-  $("clear-pin").onclick = () => {
-    input("lat").value = input("lng").value = "";
-    marker?.remove();
-    dirtyDraft();
-  };
-  $("use-gps").onclick = () => {
-    if (!navigator.geolocation) {
-      notice("Location is unavailable. Enter coordinates or choose a spot on the map.");
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        if (busy || editor.hidden) return;
-        const p = { lat: position.coords.latitude, lng: position.coords.longitude };
-        setPin(p);
-        map?.jumpTo({ center: [p.lng, p.lat], zoom: 17 });
-      },
-      () => notice("Could not get your location. Choose a spot on the map or enter coordinates."),
-    );
-  };
-  $<HTMLDetailsElement>("pin-panel").ontoggle = async () => {
-    if (!$<HTMLDetailsElement>("pin-panel").open || map) return;
-    try {
-      const lib = await import("../lib/maplibre");
-      const active = point() ?? originalPin;
-      const center = active ?? park?.geo;
-      map = new lib.Map({
-        container: $("pin-map"),
-        style:
-          import.meta.env.PUBLIC_MAP_STYLE_URL ?? "https://tiles.openfreemap.org/styles/liberty",
-        center: center ? [center.lng, center.lat] : [0, 0],
-        zoom: center ? 16 : 1,
-      });
-      marker = new lib.Marker({ draggable: true });
-      marker.on("dragend", () => {
-        if (marker) setPin(marker.getLngLat());
-      });
-      if (active) marker.setLngLat([active.lng, active.lat]).addTo(map);
-      map.on("click", (event) => setPin(event.lngLat));
-    } catch {
-      notice("Map unavailable. You can still enter coordinates.");
-    }
-  };
+  const pinEditors = pinKeys.flatMap((key) => {
+    const pin = draft.pins![key];
+    return pin ? [{ key, read: editPin(key, collection, pin, park?.geo, dirtyDraft) }] : [];
+  });
   $("save").onclick = () =>
     void run(async () => {
       await save();
@@ -307,9 +254,6 @@ async function init() {
     signIn.href = visible ? "/account?draft=" + encodeURIComponent(draft.id) : "/account";
   }
   const showReview = () => {
-    if (Boolean(draft.lat) !== Boolean(draft.lng))
-      throw new Error("Enter both latitude and longitude.");
-    const to = point();
     const result = suggestion.safeParse({
       draftId: draft.id,
       collection,
@@ -326,7 +270,7 @@ async function init() {
         draft.name && draft.name !== draft.subjectName
           ? { from: draft.subjectName, to: draft.name }
           : undefined,
-      pin: to && !samePoint(draft.originalPin, to) ? { from: draft.originalPin, to } : undefined,
+      ...Object.fromEntries(pinEditors.map(({ key, read }) => [key, read()])),
       photoCaptions: draft.photos.map((photo) => photo.caption),
     });
     if (!result.success) throw new Error(result.error.issues[0].message);
@@ -335,15 +279,18 @@ async function init() {
     const rows = [
       ...(prepared.change ? ["Suggested change: " + prepared.change] : []),
       ...(prepared.name ? ["Name: " + prepared.name.from + " → " + prepared.name.to] : []),
-      ...(prepared.pin
-        ? [
-            pinLabel(collection) +
-              ": " +
-              (prepared.pin.from ? coords(prepared.pin.from) : "unrecorded") +
-              " → " +
-              coords(prepared.pin.to),
-          ]
-        : []),
+      ...pinKeys.flatMap((key) => {
+        const pin = result.data[key];
+        return pin
+          ? [
+              pinLabel(collection, key) +
+                ": " +
+                (pin.from ? coords(pin.from) : "unrecorded") +
+                " → " +
+                coords(pin.to),
+            ]
+          : [];
+      }),
       ...(prepared.evidence ? ["Evidence: " + prepared.evidence] : []),
       ...(draft.photos.length ? [draft.photos.length + " photos · CC BY 4.0"] : []),
       "Public credit: " + prepared.credit,
