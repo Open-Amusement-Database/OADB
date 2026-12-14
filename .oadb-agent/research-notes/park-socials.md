@@ -4017,13 +4017,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7581109; https://www.springfieldfunpark.co.uk/; https://www.springfieldfunpark.co.uk/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Springlake Amusement Park — q7581147
-
-- Record: `src/content/parks/springlake-amusement-park-q7581147.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7581147; https://www.retrometrookc.org/collections/springlake-amusement-park-collection/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Stanley Waters — q113484820
 
 - Record: `src/content/parks/stanley-waters-q113484820.json`; outcome: `notInvestigated`.
