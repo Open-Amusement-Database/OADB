@@ -155,3 +155,29 @@ it("publishes all ride pins together and rejects stale or misplaced edits", asyn
   });
   expect(pulls.create.mock.calls[0][0].body).toContain("Exit location");
 });
+
+it("adds a verified manufacturer without replacing other manufacturers", async () => {
+  const { repos, git, api } = github();
+  const data = (record: unknown) => ({
+    data: { type: "file", content: Buffer.from(JSON.stringify(record)).toString("base64") },
+  });
+  const org = { id: "new-company", name: "New Company" };
+  const edit = suggestion.parse({
+    ...input,
+    name: undefined,
+    photoCaptions: [],
+    manufacturer: { id: org.id, file: "company-file" },
+  });
+  repos.getContent
+    .mockResolvedValueOnce(data(record))
+    .mockResolvedValueOnce(data({ ...org, id: "unrelated" }));
+  await expect(publishSuggestion(api, "visitor", edit, [])).rejects.toThrow(
+    "Manufacturer unavailable",
+  );
+  repos.getContent.mockResolvedValueOnce(data(record)).mockResolvedValueOnce(data(org));
+  await publishSuggestion(api, "visitor", edit, []);
+  const file = git.createTree.mock.calls[0][0].tree.find(
+    (item: { path: string }) => item.path === path,
+  );
+  expect(JSON.parse(file.content).manufacturerIds).toEqual(["vekoma", "new-company"]);
+});

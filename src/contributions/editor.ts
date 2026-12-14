@@ -11,7 +11,9 @@ import {
 } from "./model";
 import { getUser, onAuthChange, type User } from "@netlify/identity";
 import { solveChallenge } from "./challenge";
-import { loadCatalog, setupVisit } from "./visit";
+import { checkProposal, proposalFromHash } from "./proposal";
+import { loadCatalog } from "./catalog";
+import { setupVisit } from "./visit";
 import { editPin, type DraftPin } from "./pins";
 
 interface Draft {
@@ -20,6 +22,7 @@ interface Draft {
   subjectId: string;
   subjectName: string;
   visiting?: boolean;
+  addManufacturerId?: string;
   pins?: Partial<Record<PinKey, DraftPin>>;
   // Drafts from the original single-pin editor.
   originalPin?: Point | null;
@@ -60,8 +63,11 @@ async function init() {
   updateSubmit(await getUser());
   onAuthChange((_, user) => updateSubmit(user));
 
+  const incoming = proposalFromHash(location.hash);
   const resumeId = query.get("review");
   const requestedId = resumeId || query.get("draft");
+  if (incoming && requestedId)
+    throw new Error("Open the suggestion separately from your saved draft.");
   const saved = requestedId ? await get<Draft>(requestedId, store) : undefined;
   if (resumeId && !saved) notice("This draft is no longer saved in this browser.");
   const collection =
@@ -87,6 +93,11 @@ async function init() {
     return;
   }
   const catalog = await loadCatalog();
+  if (incoming) {
+    if (incoming.collection !== collection || incoming.subjectId !== subjectId)
+      throw new Error("This suggestion is for a different record.");
+    checkProposal(catalog, incoming);
+  }
   const subject = catalog[collection].find((item) => item.id === subjectId && !item.draft);
   if (!subject) throw new Error("This subject is unavailable. Return to its current OADB page.");
   const park = "parkId" in subject ? catalog.parks.find((p) => p.id === subject.parkId) : subject;
@@ -99,9 +110,11 @@ async function init() {
     subjectId,
     subjectName: subject.name,
     visiting: query.has("visit"),
-    name: "",
+    name: incoming?.correctedName ?? "",
+    change: incoming?.change,
+    addManufacturerId: incoming?.addManufacturerId,
     credit: "",
-    evidence: "",
+    evidence: incoming?.evidence ?? "",
     owns: false,
     photos: [],
     revision: 0,
@@ -119,6 +132,14 @@ async function init() {
   input("credit").value = draft.credit;
   input("owns").checked = draft.owns;
   $<HTMLTextAreaElement>("evidence").value = draft.evidence;
+  const manufacturer = catalog.organizations.find((o) => o.id === draft.addManufacturerId);
+  if (draft.addManufacturerId && !manufacturer)
+    throw new Error("This manufacturer is unavailable.");
+  if (manufacturer) {
+    $("manufacturer-field").hidden = false;
+    $("manufacturer-name").textContent = manufacturer.name;
+    input("manufacturer").checked = true;
+  }
   const editor = $<HTMLFormElement>("editor");
   const review = $("review");
   if (draft.visiting && park) {
@@ -140,6 +161,8 @@ async function init() {
     if (dirty) event.preventDefault();
   });
   editor.hidden = false;
+  if (incoming)
+    notice("Check the suggested edits and sources, then enter your public name to review.");
   if (saved) notice("Restored your draft from this device.");
   if (requestedId && !saved)
     notice("That draft is no longer on this device. You can start a new suggestion.");
@@ -149,6 +172,7 @@ async function init() {
     draft.name = input("new-name").value.trim();
     draft.owns = input("owns").checked;
     draft.evidence = $<HTMLTextAreaElement>("evidence").value.trim();
+    draft.addManufacturerId = input("manufacturer").checked ? manufacturer?.id : undefined;
     draft.credit = input("credit").value.trim();
   }
   async function save() {
@@ -240,6 +264,21 @@ async function init() {
     draft.pins.ridePin ??= { from: subject.location ?? null, lat: "", lng: "" };
     draft.pins.exitPin ??= { from: subject.exitLocation ?? null, lat: "", lng: "" };
   }
+  if (incoming) {
+    const points = {
+      pin: collection === "parks" ? incoming.location : incoming.entranceLocation,
+      ridePin: incoming.location,
+      exitPin: incoming.exitLocation,
+    };
+    for (const key of pinKeys) {
+      const pin = draft.pins[key];
+      const p = points[key];
+      if (pin && p) {
+        pin.lat = String(p.lat);
+        pin.lng = String(p.lng);
+      }
+    }
+  }
   const pinEditors = pinKeys.flatMap((key) => {
     const pin = draft.pins![key];
     return pin ? [{ key, read: editPin(key, collection, pin, park?.geo, dirtyDraft) }] : [];
@@ -272,6 +311,16 @@ async function init() {
         .replace(/\.json$/, ""),
       credit: draft.credit,
       change: draft.change,
+      manufacturer:
+        draft.addManufacturerId && manufacturer
+          ? {
+              id: manufacturer.id,
+              file: manufacturer.path
+                .split("/")
+                .pop()!
+                .replace(/\.json$/, ""),
+            }
+          : undefined,
       evidence: draft.evidence,
       ownsPhotos: draft.owns,
       name:
@@ -286,6 +335,9 @@ async function init() {
     const coords = (p: Point) => p.lat + ", " + p.lng;
     const rows = [
       ...(prepared.change ? ["Suggested change: " + prepared.change] : []),
+      ...(prepared.manufacturer
+        ? ["Add manufacturer: " + manufacturer!.name + " (" + manufacturer!.id + ")"]
+        : []),
       ...(prepared.name ? ["Name: " + prepared.name.from + " → " + prepared.name.to] : []),
       ...pinKeys.flatMap((key) => {
         const pin = result.data[key];

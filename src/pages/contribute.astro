@@ -54,6 +54,7 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
         <p id="sharing-help" class="meta-text">
           Use your own words and check your <a target="_blank" rel="noreferrer" href={contributionTerms}>right to share</a>.
         </p>
+        <label id="manufacturer-field" hidden><input type="checkbox" id="manufacturer" /> Add <strong id="manufacturer-name"></strong> as a manufacturer</label>
         <label>Corrected name <span>(optional)</span><input id="new-name" maxlength="240" class="input-field" /></label>
         <div id="locations" class="space-y-2">
           {(["ridePin", "pin", "exitPin"] as const).map(key => (

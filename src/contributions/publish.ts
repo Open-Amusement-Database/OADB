@@ -81,7 +81,8 @@ export async function publishSuggestion(
   const key = digest.digest("hex").slice(0, 32);
   const branch = "contributions/" + key;
   const pins = pinKeys.filter((key) => input[key]);
-  const noteOnly = input.change && !input.name && !pins.length && !photos.length;
+  const noteOnly =
+    input.change && !input.name && !input.manufacturer && !pins.length && !photos.length;
   async function existingPR() {
     const response = await pulls.list({
       ...repo,
@@ -126,6 +127,22 @@ export async function publishSuggestion(
         );
       subject.name = input.name.to;
       lines.push("Name: " + quote(originalName) + " → " + quote(input.name.to));
+    }
+    if (input.manufacturer) {
+      const { id, file } = input.manufacturer;
+      const org = await readRecord("src/content/organizations/" + file + ".json", base.sha).catch(
+        (error) => {
+          if (hasStatus(error, 404)) throw new ContributionError("Manufacturer unavailable.", 409);
+          throw error;
+        },
+      );
+      if (org.id !== id || org.draft === true)
+        throw new ContributionError("Manufacturer unavailable.", 409);
+      const existing = (subject.manufacturerIds ?? []) as string[];
+      if (existing.includes(id))
+        throw new ContributionError("This manufacturer is already listed.", 409);
+      subject.manufacturerIds = [...existing, id];
+      lines.push("Add manufacturer: " + quote(String(org.name)) + " (" + id + ")");
     }
     for (const key of pins) {
       const pin = input[key]!;
@@ -227,6 +244,7 @@ export async function publishSuggestion(
     const changes = [
       ...(input.change ? ["review suggested change"] : []),
       ...(input.name ? ["correct name"] : []),
+      ...(input.manufacturer ? ["add manufacturer"] : []),
       ...pins.map((key) => "update " + pinLabel(input.collection, key).toLowerCase()),
       ...(photos.length ? [`add ${photos.length} photo${photos.length === 1 ? "" : "s"}`] : []),
     ];

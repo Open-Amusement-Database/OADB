@@ -1,12 +1,7 @@
 import { distanceKm } from "../lib/distance";
-import type { FieldCatalog, FieldPark } from "../studio/field-catalog";
+import type { FieldPark } from "../studio/field-catalog";
+import { loadCatalog, type ContributionCatalog } from "./catalog";
 import { locate } from "./pins";
-
-export async function loadCatalog(): Promise<FieldCatalog> {
-  const response = await fetch("/admin/field-data.json");
-  if (!response.ok) throw new Error("Could not load parks and attractions. Reload to try again.");
-  return response.json();
-}
 
 export function setupVisit(parkId: string | null) {
   const button = document.querySelector<HTMLButtonElement>("#at-park")!;
@@ -16,7 +11,7 @@ export function setupVisit(parkId: string | null) {
   const filter = document.querySelector<HTMLInputElement>("#visit-filter")!;
   const list = document.getElementById("visit-list")!;
   const reset = document.getElementById("change-park")!;
-  let catalog: FieldCatalog | undefined;
+  let catalog: ContributionCatalog | undefined;
   let park: FieldPark | undefined;
   let nearby: FieldPark[] = [];
   const distances = new Map<string, number>();

@@ -8,23 +8,22 @@ const edit = z.strictObject({ from: point.nullable(), to: point });
 export const pinKeys = ["pin", "ridePin", "exitPin"] as const;
 export type PinKey = (typeof pinKeys)[number];
 
+export const recordKey = z
+  .string()
+  .max(250)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const label = z.string().trim().min(1).max(240);
 export const maxPhotoBytes = 3 * 1024 * 1024;
 export const maxPhotos = 8;
 
 export const suggestion = z
   .object({
-    draftId: z.string().uuid(),
+    draftId: z.uuid(),
     collection: z.enum(["parks", "attractions"]),
     // File stems and immutable entity IDs sometimes differ in imported records.
-    file: z
-      .string()
-      .max(250)
-      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-    subjectId: z
-      .string()
-      .max(250)
-      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    file: recordKey,
+    subjectId: recordKey,
+    manufacturer: z.strictObject({ id: recordKey, file: recordKey }).optional(),
     credit: label,
     change: z.string().trim().min(1).max(2000).optional(),
     name: z.object({ from: label, to: label }).optional(),
@@ -38,10 +37,13 @@ export const suggestion = z
   .strict()
   .superRefine((value, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: "custom", message });
-    const hasEdit = value.change || value.name || pinKeys.some((key) => value[key]);
+    const hasEdit =
+      value.change || value.name || value.manufacturer || pinKeys.some((key) => value[key]);
     if (!hasEdit && !value.photoCaptions.length)
       fail("Describe a change, correct a name or pin, or add a photo.");
     if (value.name && value.name.from === value.name.to) fail("The name is already the same.");
+    if (value.collection === "parks" && value.manufacturer)
+      fail("Only attractions can have a manufacturer.");
     if (value.collection === "parks" && (value.ridePin || value.exitPin))
       fail("Ride and exit pins require an attraction.");
     for (const key of pinKeys) {
