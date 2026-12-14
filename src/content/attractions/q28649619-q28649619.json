@@ -5,7 +5,7 @@
   "parkId": "q1483280",
   "name": "Golden Loop",
   "status": "operating",
-  "draft": true,
+  "draft": false,
   "location": {
     "lat": -26.2356939,
     "lng": 28.0134868
@@ -15,6 +15,95 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/5291419689",
       "description": "OpenStreetMap node coordinates for Golden Loop. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Golden Loop — installation history",
+      "url": "https://coasterpedia.net/wiki/Golden_Loop",
+      "description": "Identifies White Lightnin’ as the same Schwarzkopf shuttle coaster, including the 1988 closure and 1989 reopening in Johannesburg."
+    },
+    {
+      "name": "Tsogo Sun — Golden Loop",
+      "url": "https://www.tsogosun.com/casino/gold-reef-city-golden-loop/"
+    },
+    {
+      "name": "Coaster101 — 50 years of family fun at carowinds part 1 the taft broadcasting years 1975 1992",
+      "url": "https://www.coaster101.com/2024/07/17/50-years-of-family-fun-at-carowinds-part-1-the-taft-broadcasting-years-1975-1992/"
+    },
+    {
+      "name": "Carowinds — historical overview and timeline",
+      "url": "https://en.wikipedia.org/wiki/Carowinds"
+    },
+    {
+      "name": "ImagiNERDing — White Lightnin’ and the sale to Gold Reef City",
+      "url": "https://www.imaginerding.com/2015/10/26/carowinds-attraction-tombstones/"
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "history": [
+    {
+      "date": "1977",
+      "title": "White Lightnin’ opened at Carowinds",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2940113"
+        },
+        {
+          "path": "name",
+          "newValue": "White Lightnin'"
+        },
+        {
+          "path": "slug",
+          "newValue": "white-lightnin"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1988",
+      "title": "Last season at Carowinds",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1989",
+      "title": "Reopened at Gold Reef City",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1483280",
+          "oldValue": "q2940113"
+        },
+        {
+          "path": "name",
+          "newValue": "Golden Loop",
+          "oldValue": "White Lightnin'"
+        },
+        {
+          "path": "slug",
+          "newValue": "golden-loop",
+          "oldValue": "white-lightnin"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
+  "rideModel": {
+    "rideModelId": "schwarzkopf-shuttle-loop"
+  }
 }
