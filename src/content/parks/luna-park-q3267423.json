@@ -4,9 +4,60 @@
   "slug": "luna-park-seattle",
   "wikidataId": "Q3267423",
   "name": "Luna Park",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Seattle",
+    "region": "Washington",
     "countryCode": "US"
-  }
+  },
+  "sources": [
+    {
+      "name": "City of Seattle — Alki Beach Park Bathhouse historical inventory",
+      "url": "https://web.seattle.gov/DPD/HistoricalSite/QueryResult.aspx?ID=191867477",
+      "description": "Seattle’s Department of Neighborhoods places Luna Park at Duwamish Head in West Seattle and dates its operation to 1907–1913. The city acquired the former site in 1946."
+    },
+    {
+      "name": "Wikidata — Luna Park (Q3267423)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3267423.json",
+      "description": "Identifies this Luna Park as the former amusement park in Seattle, Washington, United States."
+    }
+  ],
+  "history": [
+    {
+      "date": "1907-06-27",
+      "title": "Luna Park opened at Duwamish Head",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Southwest Seattle Historical Society — Luna Park",
+          "url": "https://loghousemuseum.org/history/luna-park/",
+          "description": "The March 2026 history gives June 27, 1907 as opening day and describes the amusement park and its swimming facilities."
+        }
+      ]
+    },
+    {
+      "date": "1913",
+      "title": "Luna Park closed permanently",
+      "description": "The rides were sold or dismantled. The swimming facility continued to operate until a fire destroyed it in 1931.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "HistoryLink — Luna Park, the Coney Island of the West (1907–1913)",
+          "url": "https://www.historylink.org/File/1390",
+          "description": "Alan J. Stein dates the amusement park’s closure to 1913 and distinguishes it from the loss of the natatorium on April 14, 1931."
+        }
+      ]
+    }
+  ]
 }
