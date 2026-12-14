@@ -872,13 +872,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5354080; https://hardincountyiaecondev.org/wp-content/uploads/2025/03/Hardin-County-Business-Resource-Directory_1.2025.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Eldridge Park — q5354182
-
-- Record: `src/content/parks/eldridge-park-q5354182.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5354182; https://eldridgepark.org/new/; https://eldridgepark.org/new/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Seven Peaks Waterpark Duneland — q5375360
 
 - Record: `src/content/parks/enchanted-forest-q5375360.json`; outcome: `blocked`.
