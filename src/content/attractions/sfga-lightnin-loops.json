@@ -1,17 +1,42 @@
 {
   "id": "sfga-lightnin-loops",
-  "slug": "sfga-lightnin-loops",
-  "draft": false,
-  "parkId": "q1064760",
-  "name": "Lightnin' Loops",
-  "status": "removed",
+  "slug": "diamondback",
+  "name": "Diamondback",
+  "parkId": "q3088620",
   "attractionType": "ride",
-  "environment": "outdoor",
-  "description": "Arrow shuttle coaster with two looping tracks, opened in 1978 and removed at the end of July 1992 for Batman: The Ride. Wikipedia says Premier Parks sent one track to Frontier City, where it was still operating when that article was written, and the other to Adventure World in Largo, Maryland, as Python, removed in 1999. Coasterpedia assigns the top track to Wild World and the bottom track to Frontier City. Neither successor is recorded at Frontier City or Six Flags America, so the tracks were not given separate records or park moves.",
+  "status": "operating",
+  "draft": false,
+  "description": "The lower of the two interlocking Lightnin’ Loops shuttles at Six Flags Great Adventure. The train passes through the vertical loop once in each direction.",
+  "rideModel": {
+    "rideModelId": "arrow-launched-loop"
+  },
   "manufacturerIds": [
     "arrow-development"
   ],
+  "environment": "outdoor",
   "sources": [
+    {
+      "name": "Six Flags Frontier City — Diamondback",
+      "url": "https://www.sixflags.com/frontiercity/attractions/diamondback",
+      "description": "The park dates its Arrow shuttle to 1994. Arrow Development was the builder in 1978, before the Arrow Dynamics name used by the park."
+    },
+    {
+      "name": "Great Adventure History — Lightnin’ Loops",
+      "url": "https://www.greatadventurehistory.com/LightninLoops.htm"
+    },
+    {
+      "name": "Coasterpedia — Python at Adventure World",
+      "url": "https://coasterpedia.net/wiki/Python_(Adventure_World)",
+      "description": "Identifies the upper track as Python and the lower as Diamondback. Its installation history supports 1993 for Python, also given in the Wikipedia summary table. The Wikipedia narrative gives 1994."
+    },
+    {
+      "name": "Wikipedia contributors — Lightnin’ Loops",
+      "url": "https://en.wikipedia.org/wiki/Lightnin%27_Loops"
+    },
+    {
+      "name": "Six Flags Frontier City — 2026 park guide",
+      "url": "https://media.qrtiger.com/files/2026/04/fc-2026-park-map-directory-2_85.jpg"
+    },
     {
       "name": "English Wikipedia — Six Flags Great Adventure",
       "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
@@ -26,17 +51,15 @@
   "history": [
     {
       "date": "1978",
-      "title": "Opened",
+      "title": "Opens",
       "sources": [
         {
-          "name": "English Wikipedia — Six Flags Great Adventure",
-          "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
-          "description": "Former table opens Lightnin' Loops in 1978."
+          "name": "Great Adventure History — Lightnin’ Loops",
+          "url": "https://www.greatadventurehistory.com/LightninLoops.htm"
         },
         {
-          "name": "Coasterpedia — Six Flags Great Adventure",
-          "url": "https://coasterpedia.net/wiki/Six_Flags_Great_Adventure",
-          "description": "Past roller coasters open Lightnin' Loops in 1978."
+          "name": "Coasterpedia — Python at Adventure World",
+          "url": "https://coasterpedia.net/wiki/Python_(Adventure_World)"
         }
       ],
       "changes": [
@@ -47,29 +70,97 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Lightnin' Loops (lower track)"
+        },
+        {
+          "path": "slug",
+          "newValue": "sfga-lightnin-loops"
         }
       ]
     },
     {
-      "date": "1992",
-      "title": "Removed and the tracks were sold separately",
+      "date": "1987",
+      "title": "Lower track stops operating",
       "sources": [
         {
-          "name": "English Wikipedia — Six Flags Great Adventure",
-          "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
-          "description": "Narrative: disassembled at the end of July 1992. Former table closes the ride in 1992."
+          "name": "Coasterpedia — Python at Adventure World",
+          "url": "https://coasterpedia.net/wiki/Python_(Adventure_World)"
         },
         {
-          "name": "Coasterpedia — Six Flags Great Adventure",
-          "url": "https://coasterpedia.net/wiki/Six_Flags_Great_Adventure",
-          "description": "Past roller coasters close the ride in 1992 and split the tracks between Wild World and Frontier City."
+          "name": "Great Adventure History — Lightnin’ Loops",
+          "url": "https://www.greatadventurehistory.com/LightninLoops.htm"
         }
       ],
       "changes": [
         {
           "path": "status",
           "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "1992-07",
+      "title": "Both tracks leave Great Adventure",
+      "sources": [
+        {
+          "name": "Coasterpedia — Python at Adventure World",
+          "url": "https://coasterpedia.net/wiki/Python_(Adventure_World)"
+        },
+        {
+          "name": "Wikipedia contributors — Lightnin’ Loops",
+          "url": "https://en.wikipedia.org/wiki/Lightnin%27_Loops"
+        },
+        {
+          "name": "English Wikipedia — Six Flags Great Adventure",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
+          "description": "Narrative: construction began in 1977, the ride was removed at the end of July 1992, and the two tracks went to Frontier City and Adventure World. Former table: Arrow Dynamics, 1978–1992."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
           "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "title": "Relocates to Frontier City",
+      "sources": [
+        {
+          "name": "Six Flags Frontier City — Diamondback",
+          "url": "https://www.sixflags.com/frontiercity/attractions/diamondback"
+        },
+        {
+          "name": "Coasterpedia — Python at Adventure World",
+          "url": "https://coasterpedia.net/wiki/Python_(Adventure_World)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1064760",
+          "newValue": "q3088620"
+        },
+        {
+          "path": "name",
+          "oldValue": "Lightnin' Loops (lower track)",
+          "newValue": "Diamondback"
+        },
+        {
+          "path": "slug",
+          "oldValue": "sfga-lightnin-loops",
+          "newValue": "diamondback"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
         }
       ]
     }
