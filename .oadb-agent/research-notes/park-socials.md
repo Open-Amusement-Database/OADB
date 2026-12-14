@@ -1845,13 +1845,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6538591; https://www.adanione.com/international-hotels/hotels-in-lingshui-ct-china
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Libertyland — q6542212
-
-- Record: `src/content/parks/libertyland-q6542212.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6542212; https://www.rememberlibertyland.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Lidolande — q126055957
 
 - Record: `src/content/parks/lidolande-q126055957.json`; outcome: `blocked`.
