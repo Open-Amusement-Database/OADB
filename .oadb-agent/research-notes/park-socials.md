@@ -4416,13 +4416,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2512799; https://sammlung.wienmuseum.at/objekt/432159-venedig-in-wien/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Veterans Memorial Park Auburn, New York — q39054016
-
-- Record: `src/content/parks/veterans-memorial-park-auburn-new-york-q39054016.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q39054016; https://www.loc.gov/item/2018700254/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Vialand — q15078111
 
 - Record: `src/content/parks/vialand-q15078111.json`; outcome: `blocked`.
