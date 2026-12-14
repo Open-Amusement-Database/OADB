@@ -91,6 +91,47 @@ OADB includes a built-in browser CMS built with vanilla TypeScript and [Declarat
 
 See [`.env.example`](.env.example) for a template. Restart the dev server (or redeploy) after changing environment variables.
 
+## Public contributions
+
+Choose **Suggest changes** at the bottom of a published park or current attraction page.
+Describe any missing or incorrect information and how you know. You can also correct the name,
+move the park or attraction entrance pin, and attach original photos of that subject.
+**Save on this device** keeps the draft and prepared photos in IndexedDB.
+Reopen it from `/contribute` in the same browser. **Review suggestion** saves the draft and shows
+the public credit, evidence, coordinates and photos before upload. Only **Submit for review**
+sends the contribution to the server. Each submission supports eight photos and 3 MB of prepared
+JPEGs in total. The photos are published under CC BY 4.0.
+
+The Netlify function verifies the contributor's Netlify Identity session. The OADB GitHub App
+writes the changes against a snapshot of main, creates a contribution branch and opens a PR.
+GitHub sign-in uses Netlify Identity. Every PR is authored by the app and credits the contributor's
+chosen public name and OADB profile. Account emails stay out of the repository. CI validates the
+data on the PR. A retry of the same submission recovers the original PR.
+
+Written suggestions open draft PRs so an editor can apply the change before merging. When the
+submission contains only a written suggestion, remove the temporary JSON note in `.contributions/`
+after updating the record. Name, pin and photo edits are applied to the branch automatically.
+
+To enable submissions on a Netlify deployment:
+
+- Enable Netlify Identity on the project. Enable email confirmation for open registration and
+  optionally enable GitHub under external providers. Invite-only users can accept their
+  invitation on the account page by choosing a password. Guests who sign in or confirm their
+  email in the same browser return to their saved suggestion for a final review.
+- Set `OADB_POW_SECRET` for Netlify Functions to a random 32-byte key encoded as hex. Use a
+  separate key per deploy context. The browser solves a small proof of work in a worker on
+  email signup or the first GitHub submission. Invitations bypass the check. The Identity
+  hook verifies the proof against the signup email. For GitHub, the submission function
+  verifies it against the authenticated user ID and saves the verification flag in the
+  `contributor-verification` Blobs store. The server signs the purpose, data, timestamp, salt
+  and solution with HMAC-SHA256. A proof can be retried for the same purpose and data for
+  five minutes. No challenge records are stored.
+- Install a GitHub App on this repository with **Contents: read and write** and **Pull requests:
+  read and write**. Set `OADB_GITHUB_APP_ID`, `OADB_GITHUB_INSTALLATION_ID` and
+  `OADB_GITHUB_PRIVATE_KEY` as server-only Function environment variables.
+- Use Node 22.12 or newer. Local Astro development supports composing, saving and previewing
+  drafts. Testing real account callbacks and PR creation requires a configured Netlify deployment.
+
 ## Contributing
 
 Contributions of park research, corrections, photos, and code are welcome!

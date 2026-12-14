@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FontAwesomeIcon from "../components/FontAwesomeIcon.astro";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
+---
+<BaseLayout title="Account" hideHeader>
+  <div class="mx-auto flex min-h-[72svh] max-w-md flex-col justify-center gap-8 py-8">
+    <a href="/" class="self-center">
+      <img src="/oadb-logo.svg" alt="OADB — Open Amusement Database" width="190" height="53" />
+    </a>
+    <section id="account" class="glass-card sm:p-8" aria-labelledby="auth-title">
+      <h1 id="auth-title" class="text-2xl font-bold" tabindex="-1">Opening your account…</h1>
+      <p id="notice" role="status" class="meta-text mt-2 empty:hidden"></p>
+      <noscript>Enable JavaScript to sign in or set your password.</noscript>
+      <form id="auth-form" class="mt-6 space-y-4" method="post" hidden>
+        <div id="github-option" hidden>
+          <button id="github-login" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-500 py-2.5 font-semibold hover:bg-slate-700">
+            <FontAwesomeIcon icon={faGithub} /> Continue with GitHub
+          </button>
+          <div class="mt-5 flex items-center gap-3 text-sm text-slate-400">
+            <hr class="flex-1 border-slate-600" />or use email<hr class="flex-1 border-slate-600" />
+          </div>
+        </div>
+        <label id="email-label" class="block font-semibold" hidden>
+          Email<input id="email" class="input-field mt-1.5 font-normal" type="email" autocomplete="username" autocapitalize="none" required disabled />
+        </label>
+        <div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <label id="password-label" for="password" class="font-semibold">Password</label>
+            <button id="recover" type="button" class="text-sm text-sky-300 hover:underline" hidden>Forgot password?</button>
+          </div>
+          <input id="password" class="input-field mt-1.5 font-normal" type="password" autocomplete="current-password" required />
+        </div>
+        <p id="error" role="alert" class="text-sm text-rose-200 empty:hidden"></p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button id="login" type="submit" class="grow rounded-xl bg-sky-300 px-4 py-2.5 font-semibold text-sky-950 hover:bg-sky-200">Sign in</button>
+          <button id="register" type="submit" class="grow rounded-xl border border-sky-300 px-4 py-2.5 font-semibold text-sky-200 hover:bg-sky-300/10" hidden>Create account</button>
+        </div>
+      </form>
+      <p id="signup-status" role="status" class="meta-text mt-2 empty:hidden"></p>
+      <a id="continue" class="mt-6 inline-block font-semibold" href="/" hidden>Go to OADB →</a>
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  [hidden] { display: none; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  form[inert] { opacity: .7; }
+</style>
+<script>
+  import "../contributions/account";
+</script>

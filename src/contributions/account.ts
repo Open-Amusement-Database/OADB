@@ -1,0 +1,203 @@
+import {
+  acceptInvite,
+  getSettings,
+  getUser,
+  handleAuthCallback,
+  login,
+  oauthLogin,
+  requestPasswordRecovery,
+  signup,
+  updateUser,
+} from "@netlify/identity";
+import { solveChallenge } from "./challenge";
+
+function element<T extends HTMLElement = HTMLElement>(id: string) {
+  return document.getElementById(id) as T;
+}
+
+const form = element<HTMLFormElement>("auth-form");
+const title = element("auth-title");
+const notice = element("notice");
+const email = element<HTMLInputElement>("email");
+const password = element<HTMLInputElement>("password");
+const submit = element("login");
+const register = element("register");
+const recover = element("recover");
+const next = element<HTMLAnchorElement>("continue");
+const draftId = new URLSearchParams(location.search).get("draft");
+const oauthDraft = "oadb:oauth-draft";
+
+function reviewUrl(id: string) {
+  return "/contribute?review=" + encodeURIComponent(id);
+}
+
+function showMessage(heading: string, text: string) {
+  form.hidden = true;
+  password.value = "";
+  title.textContent = heading;
+  notice.textContent = text;
+  next.hidden = false;
+  title.focus();
+}
+
+function finish(id: string | null, heading: string) {
+  if (id) {
+    location.replace(reviewUrl(id));
+    return;
+  }
+  showMessage(heading, "You’re signed in to OADB.");
+}
+
+async function act(operation: () => Promise<void>) {
+  if (form.inert) return;
+  form.inert = true;
+  element("error").textContent = "";
+  try {
+    await operation();
+  } catch (error) {
+    element("error").textContent = error instanceof Error ? error.message : "Please try again.";
+  } finally {
+    element("signup-status").textContent = "";
+    form.inert = false;
+  }
+}
+
+// Email links often open a new tab. Match the return draft to this specific account.
+function takeDraft(key: string) {
+  const id = localStorage.getItem(key);
+  localStorage.removeItem(key);
+  return id;
+}
+
+async function init() {
+  const callback = await handleAuthCallback();
+  if (callback?.type === "invite" || callback?.type === "recovery") {
+    const invite = callback.type === "invite";
+    title.textContent = invite ? "Choose your password" : "Reset your password";
+    notice.textContent = invite ? "Set a password to accept your OADB invitation." : "";
+    element("password-label").textContent = "New password";
+    password.autocomplete = "new-password";
+    submit.textContent = invite ? "Create account" : "Save password";
+    form.hidden = false;
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      void act(async () => {
+        if (callback.token && invite) {
+          const user = await acceptInvite(callback.token, password.value);
+          // Some Identity installations accept the invite without setting a session cookie.
+          if (!(await getUser()) && user.email) await login(user.email, password.value);
+          finish(null, "Your account is ready");
+        } else {
+          const user = await updateUser({ password: password.value });
+          finish(takeDraft("oadb:reset:" + user.email?.toLowerCase()), "Password updated");
+        }
+      });
+    };
+    return;
+  }
+  if (callback?.user) {
+    if (callback.type === "oauth") {
+      const id = sessionStorage.getItem(oauthDraft);
+      sessionStorage.removeItem(oauthDraft);
+      finish(id, "You’re signed in");
+    } else if (callback.type === "confirmation") {
+      const id = takeDraft("oadb:signup:" + callback.user.id);
+      if (id) finish(id, "Your account is ready");
+      else
+        showMessage(
+          "Your account is ready",
+          "To finish a saved suggestion, open it in the browser where you started it.",
+        );
+    } else {
+      finish(null, "Email updated");
+    }
+    return;
+  }
+
+  if (await getUser()) {
+    finish(draftId, "Welcome back");
+    return;
+  }
+  if (draftId) {
+    next.href = reviewUrl(draftId);
+    next.textContent = "← Back to your suggestion";
+    next.hidden = false;
+  }
+  const settings = await getSettings().catch(() => null);
+  if (!settings) {
+    showMessage(
+      "Sign-in is unavailable",
+      draftId
+        ? "Your suggestion is saved in this browser. You can return to it and sign in later."
+        : "Please try again later.",
+    );
+    return;
+  }
+  const canRegister = !settings.disableSignup;
+  title.textContent = canRegister ? "Sign in or create an account" : "Sign in to OADB";
+  notice.textContent = draftId ? "We’ll return you to your suggestion for review." : "";
+  email.disabled = false;
+  element("email-label").hidden = false;
+  element("github-option").hidden = !settings.providers.github;
+  recover.hidden = false;
+  register.hidden = !canRegister;
+  element("github-login").onclick = () => {
+    if (draftId) sessionStorage.setItem(oauthDraft, draftId);
+    else sessionStorage.removeItem(oauthDraft);
+    try {
+      oauthLogin("github");
+    } catch (err) {
+      // The SDK starts navigation and then throws this sentinel.
+      if (!(err instanceof Error) || !err.message.includes("Redirecting")) {
+        sessionStorage.removeItem(oauthDraft);
+        element("error").textContent = "GitHub sign-in could not start.";
+      }
+    }
+  };
+  recover.onclick = () => {
+    if (!email.reportValidity()) return;
+    void act(async () => {
+      await requestPasswordRecovery(email.value);
+      if (draftId) localStorage.setItem("oadb:reset:" + email.value.toLowerCase(), draftId);
+      showMessage("Check your email", "Follow the link to reset your password.");
+    });
+  };
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    void act(async () => {
+      if (canRegister && event.submitter === register) {
+        const address = email.value.trim();
+        element("signup-status").textContent = "Checking your signup…";
+        const response = await fetch("/api/signup-challenge", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: address }),
+        });
+        if (!response.ok) throw new Error("Couldn’t start signup. Please try again later.");
+        const signupChallenge = await solveChallenge(await response.json());
+        const user = await signup(address, password.value, { signupChallenge });
+        if (!user.confirmedAt) {
+          if (draftId) localStorage.setItem("oadb:signup:" + user.id, draftId);
+          showMessage(
+            "Check your email",
+            draftId
+              ? "Open the confirmation link in this browser to return to your suggestion."
+              : "Open the confirmation link to finish creating your account.",
+          );
+          return;
+        }
+      }
+      await login(email.value, password.value);
+      finish(draftId, "Welcome to OADB");
+    });
+  };
+  form.hidden = false;
+}
+
+void init().catch((error) => {
+  history.replaceState(null, "", location.pathname + location.search);
+  showMessage(
+    "Couldn’t open your account",
+    error instanceof Error ? error.message : "Please try again.",
+  );
+});

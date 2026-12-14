@@ -1,0 +1,239 @@
+import { expect, test, type BrowserContext } from "@playwright/test";
+import { createHash } from "node:crypto";
+import jpeg from "jpeg-js";
+
+const puzzle = {
+  salt: "0123456789abcdef0123456789abcdef",
+  iat: 1700000000000,
+  signature: "a".repeat(64),
+  limit: 262144,
+  target: createHash("sha256").update("0123456789abcdef0123456789abcdef:123456").digest("hex"),
+};
+
+async function mockIdentity(context: BrowserContext, avatarUrl?: string) {
+  const user = {
+    id: "test-user",
+    email: "visitor@example.org",
+    app_metadata: { provider: avatarUrl ? "github" : "email" },
+    user_metadata: { avatar_url: avatarUrl },
+  };
+  const claims = { sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600 };
+  const session = {
+    access_token: "e30." + Buffer.from(JSON.stringify(claims)).toString("base64url") + ".test",
+    token_type: "bearer",
+    expires_in: 3600,
+    refresh_token: "test-refresh",
+  };
+  await context.route("**/.netlify/identity/settings", (route) =>
+    route.fulfill({ json: { external: { github: true }, disable_signup: false } }),
+  );
+  await context.route("**/.netlify/identity/token*", (route) => route.fulfill({ json: session }));
+  await context.route("**/.netlify/identity/verify", (route) => route.fulfill({ json: session }));
+  await context.route("**/.netlify/identity/user", (route) => route.fulfill({ json: user }));
+  await context.route("**/.netlify/identity/signup", (route) => route.fulfill({ json: user }));
+  await context.route("**/.netlify/identity/logout", (route) => route.fulfill({ status: 204 }));
+  await context.route("https://gravatar.com/**", (route) => route.fulfill({ status: 404 }));
+}
+
+test("the header shows the GitHub avatar and the repository link lives in the footer", async ({
+  page,
+  context,
+}) => {
+  const picture = "https://avatars.githubusercontent.com/u/123?v=4";
+  await mockIdentity(context, picture);
+  let gravatars = 0;
+  await page.route("https://gravatar.com/**", (route) => {
+    gravatars++;
+    return route.fulfill({ status: 404 });
+  });
+  const photo = {
+    contentType: "image/svg+xml",
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><circle r="36" cx="36" cy="36"/></svg>',
+  };
+  await page.route(picture, (route) => route.fulfill(photo));
+  await page.goto("/about");
+  const header = page.locator("header").first();
+  await expect(header.getByRole("link", { name: /GitHub/ })).toHaveCount(0);
+  await expect(
+    page.getByRole("contentinfo").getByRole("link", { name: "View OADB on GitHub" }),
+  ).toHaveAttribute("href", "https://github.com/Open-Amusement-Database/OADB");
+  await header.getByRole("link", { name: "Sign in" }).click();
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByText("You’re signed in to OADB.")).toBeVisible();
+  await page.goto("/about");
+  const image = header.locator("summary img");
+  await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute("src", picture);
+  expect(gravatars).toBe(0);
+  await page.route(picture, (route) => route.fulfill({ status: 404 }));
+  await page.reload();
+  const hash = createHash("sha256").update("visitor@example.org").digest("hex");
+  await expect(image).toHaveAttribute("src", `https://gravatar.com/avatar/${hash}?s=72&d=404`);
+  await expect(image).toBeHidden();
+  await expect(header.locator("summary")).toHaveText("V");
+  await page.route("https://gravatar.com/**", (route) => route.fulfill(photo));
+  await page.reload();
+  await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute("src", /gravatar\.com/);
+});
+
+test("an invitation opens only password setup and finishes independently of any draft", async ({
+  page,
+  context,
+}) => {
+  await mockIdentity(context);
+  await page.goto("/#invite_token=example-invitation", { waitUntil: "commit" });
+  await expect(page.getByRole("heading", { name: "Choose your password" })).toBeVisible();
+  await expect(page).toHaveURL(/\/account\/?$/);
+  await expect(page.getByLabel("Email")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Continue with GitHub" })).toBeHidden();
+  await expect(page.locator("#contribution")).toHaveCount(0);
+  await page.getByLabel("New password").fill("example-pass");
+  const verification = page.waitForRequest("**/.netlify/identity/verify");
+  await page.getByRole("button", { name: "Create account" }).click();
+  expect((await verification).postDataJSON()).toMatchObject({
+    token: "example-invitation",
+    password: "example-pass",
+  });
+  await expect(page.getByRole("heading", { name: "Your account is ready" })).toBeVisible();
+  await expect(page).toHaveURL(/\/account\/?$/);
+});
+
+test("email confirmation in another tab resumes the guest's exact review", async ({
+  page,
+  context,
+}) => {
+  await mockIdentity(context);
+  await context.route("https://cloud.umami.is/script.js", (route) => route.abort());
+  let challenges = 0;
+  await page.route("**/api/signup-challenge", (route) => {
+    challenges++;
+    expect(route.request().postDataJSON()).toEqual({ email: "visitor@example.org" });
+    return route.fulfill({ json: puzzle });
+  });
+  await page.goto("/parks/efteling/python/");
+  await page.locator("main > :last-child").getByRole("link", { name: "Suggest changes" }).click();
+  await expect(page).toHaveURL(/\/contribute\/?\?attractions=/);
+  await page.getByLabel("What should we add or change?").fill("Add Vekoma.");
+  await page.getByLabel("How do you know?").fill("Ride manual.");
+  await page.getByLabel("Public contributor name").fill("Visitor");
+  await page.getByRole("button", { name: "Review suggestion" }).click();
+  await expect(page.locator("#review")).toBeVisible();
+  const draftUrl = page.url();
+  await page.getByRole("button", { name: "Sign in to submit" }).click();
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Create account" })).toBeVisible();
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  let signups = 0;
+  page.on("request", (request) => {
+    if (request.url().endsWith("/.netlify/identity/signup")) signups++;
+  });
+  await page.route("**/.netlify/identity/token*", (route) =>
+    route.fulfill({ status: 400, json: { msg: "Invalid login credentials" } }),
+  );
+  await page.getByLabel("Password", { exact: true }).press("Enter");
+  await expect(page.getByRole("alert")).toContainText("Invalid login credentials");
+  expect(signups).toBe(0);
+  expect(challenges).toBe(0);
+  const signup = page.waitForRequest("**/.netlify/identity/signup");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  expect(challenges).toBe(1);
+  expect(JSON.parse((await signup).postDataJSON().data.signupChallenge)).toMatchObject({
+    answer: 123456,
+    signature: puzzle.signature,
+  });
+  expect(signups).toBe(1);
+  const callback = await context.newPage();
+  await callback.goto("/#confirmation_token=example-confirmation", { waitUntil: "commit" });
+  await expect(callback.locator("#summary")).toContainText("Add Vekoma.");
+  await expect(callback).toHaveURL(draftUrl);
+  await expect(callback.getByRole("button", { name: "Submit for review" })).toBeVisible();
+});
+
+test("a written suggestion can be saved and reviewed on its own", async ({ page }) => {
+  await page.route("https://cloud.umami.is/script.js", (route) => route.abort());
+  await page.goto("/contribute?attractions=q15727");
+  const change = "Add Vekoma as the manufacturer.";
+  const description = page.getByLabel("What should we add or change?");
+  await description.fill(change);
+  await page.getByLabel("Public contributor name").fill("Park Visitor");
+  await page.getByRole("button", { name: "Review suggestion" }).click();
+  await expect(page.locator("#notice")).toContainText("Tell the reviewer how you know.");
+  await page.getByLabel("How do you know?").fill("The manufacturer's plaque at the entrance.");
+  await page.getByRole("button", { name: "Review suggestion" }).click();
+  await expect(page.locator("#summary")).toContainText(change);
+  await expect(page.getByRole("button", { name: "Sign in to submit" })).toBeVisible();
+  await page.reload();
+  await expect(description).toHaveValue(change);
+});
+
+test("a public photo and correction survive reload locally and upload only after review and sign-in", async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on("request", (req) => {
+    if (req.method() === "POST") posts.push(new URL(req.url()).pathname);
+  });
+  await page.route("https://cloud.umami.is/script.js", (route) => route.abort());
+  await page.route("**/.netlify/images?*", (route) => route.abort());
+  await page.goto("/parks/efteling/");
+  await page.locator("main > :last-child").getByRole("link", { name: "Suggest changes" }).click();
+  await expect(page).toHaveURL(/\/contribute\/?\?parks=/);
+  await page.getByLabel("Corrected name").fill("Proposed park name");
+  await page.getByLabel("How do you know?").fill("I saw this on the entrance sign.");
+  await page.getByLabel("Public contributor name").fill("Park Visitor");
+  await page.getByLabel("Add your photos").setInputFiles({
+    name: "camera.jpg",
+    mimeType: "image/jpeg",
+    buffer: Buffer.from(jpeg.encode({ width: 2, height: 2, data: Buffer.alloc(16) }).data),
+  });
+  await page.getByLabel("Caption for photo 1").fill("Entrance sign");
+  await page.getByLabel("I took these photos").check();
+  await page.getByRole("button", { name: "Save on this device" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Draft saved on this device." }),
+  ).toBeVisible();
+  await page.goto("/contribute");
+  await page.getByRole("link", { name: "Efteling · 1 photo" }).click();
+  await expect(page.getByLabel("Caption for photo 1")).toHaveValue("Entrance sign");
+  await page.getByRole("button", { name: "Review suggestion" }).click();
+  await expect(page.locator("#summary")).toContainText("Efteling → Proposed park name");
+  expect(posts).toEqual([]);
+  await mockIdentity(page.context());
+  await page.route("**/api/contributions", (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { challenge: puzzle } });
+    expect(route.request().postDataBuffer()?.includes(Buffer.from("Entrance sign"))).toBe(true);
+    expect(route.request().postDataBuffer()?.includes(Buffer.from('"answer":123456'))).toBe(true);
+    return route.fulfill({
+      json: { url: "https://github.com/Open-Amusement-Database/OADB/pull/123" },
+    });
+  });
+  await page.locator("#submit").click();
+  await expect(page.getByRole("button", { name: "Continue with GitHub" })).toBeVisible();
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByRole("button", { name: "Submit for review" })).toBeVisible();
+  await expect(page.locator("#summary")).toContainText("Efteling → Proposed park name");
+  await expect(page.locator("#review-images")).toContainText("Entrance sign");
+  expect(posts).not.toContain("/api/contributions");
+  await page.getByLabel("Account", { exact: true }).click();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("button", { name: "Sign in to submit" })).toBeVisible();
+  await page.getByRole("link", { name: "Sign in", exact: true }).click();
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByRole("button", { name: "Submit for review" })).toBeVisible();
+  await page.locator("#submit").click();
+  await expect(page.getByRole("link", { name: "View your pull request" })).toHaveAttribute(
+    "href",
+    /pull\/123$/,
+  );
+  await page.goto("/contribute");
+  await expect(page.locator("#saved-list")).toBeHidden();
+});

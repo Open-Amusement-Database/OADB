@@ -1,0 +1,283 @@
+import { createHash } from "node:crypto";
+import { Octokit } from "@octokit/rest";
+import { createAppAuth } from "@octokit/auth-app";
+import jpeg from "jpeg-js";
+import {
+  attractionsSchema,
+  parksSchema,
+  imagesSchema,
+  contributorsSchema,
+} from "../content/schemas";
+import { pinLabel, samePoint, type Suggestion, type Point } from "./model";
+
+const repo = { owner: "Open-Amusement-Database", repo: "OADB" };
+export class ContributionError extends Error {
+  constructor(
+    message: string,
+    readonly status = 400,
+  ) {
+    super(message);
+  }
+}
+
+export function githubApp() {
+  const {
+    OADB_GITHUB_APP_ID: appId,
+    OADB_GITHUB_INSTALLATION_ID: installationId,
+    OADB_GITHUB_PRIVATE_KEY: key,
+  } = process.env;
+  if (!appId || !installationId || !key)
+    throw new ContributionError(
+      "Submissions are awaiting GitHub App configuration. Your draft is still on this device.",
+      503,
+    );
+  return new Octokit({
+    authStrategy: createAppAuth,
+    auth: { appId, installationId, privateKey: key.replace(/\\n/g, "\n") },
+  });
+}
+
+function hasStatus(error: unknown, status: number) {
+  return error instanceof Error && "status" in error && error.status === status;
+}
+
+// Treat submitted prose as plain text, including in GitHub's Markdown renderer.
+function quote(value: string) {
+  return value
+    .replace(/[\r\n]+/g, " ")
+    .replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!)
+    .replace(/([\\`*_~[\]|#!])/g, "\\$1")
+    .replace(/@/g, "@\u200b");
+}
+function json(value: unknown) {
+  return JSON.stringify(value, null, 2) + "\n";
+}
+
+function prepareJpeg(bytes: Buffer) {
+  try {
+    const { width, height, data } = jpeg.decode(bytes, {
+      maxResolutionInMP: 6,
+      maxMemoryUsageInMB: 160,
+    });
+    if (Math.max(width, height) > 2400) throw new Error();
+    // Re-encode decoded pixels only. Direct API callers cannot attach EXIF or arbitrary files.
+    return jpeg.encode({ width, height, data }, 88).data;
+  } catch {
+    throw new ContributionError("One photo could not be read as a prepared JPEG.");
+  }
+}
+
+export async function publishSuggestion(
+  api: Octokit,
+  userId: string,
+  input: Suggestion,
+  photos: Buffer[],
+) {
+  const { git, repos, pulls } = api.rest;
+  const contributorId =
+    "contributor-" + createHash("sha256").update(userId).digest("hex").slice(0, 24);
+  const digest = createHash("sha256").update(contributorId).update(JSON.stringify(input));
+  for (const bytes of photos) digest.update(createHash("sha256").update(bytes).digest());
+  const key = digest.digest("hex").slice(0, 32);
+  const branch = "contributions/" + key;
+  const noteOnly = input.change && !input.name && !input.pin && !photos.length;
+  async function existingPR() {
+    const response = await pulls.list({
+      ...repo,
+      head: repo.owner + ":" + branch,
+      base: "main",
+      state: "all",
+    });
+    return response.data[0]?.html_url;
+  }
+  const previous = await existingPR();
+  if (previous) return previous;
+
+  async function readRecord(path: string, ref: string) {
+    const { data } = await repos.getContent({ ...repo, path, ref });
+    if (!("content" in data) || data.type !== "file")
+      throw new ContributionError("The selected record is unavailable.", 409);
+    return JSON.parse(Buffer.from(data.content, "base64").toString()) as Record<string, unknown>;
+  }
+  // A retry after a branch was created can finish opening its PR from the saved commit.
+  let commit: { message: string; sha: string };
+  try {
+    const ref = await git.getRef({ ...repo, ref: "heads/" + branch });
+    commit = (await git.getCommit({ ...repo, commit_sha: ref.data.object.sha })).data;
+  } catch (error) {
+    if (!hasStatus(error, 404)) throw error;
+    const base = (await repos.getCommit({ ...repo, ref: "main" })).data;
+    const path = "src/content/" + input.collection + "/" + input.file + ".json";
+    const subject = await readRecord(path, base.sha).catch((error) => {
+      if (hasStatus(error, 404))
+        throw new ContributionError("This record has moved. Open its current OADB page.", 409);
+      throw error;
+    });
+    if (subject.id !== input.subjectId || subject.draft === true)
+      throw new ContributionError("This record is no longer available for contributions.", 409);
+    const originalName = String(subject.name);
+    const lines: string[] = [];
+    if (input.name) {
+      if (subject.name !== input.name.from)
+        throw new ContributionError(
+          "The name changed since you started. Check the current record.",
+          409,
+        );
+      subject.name = input.name.to;
+      lines.push("Name: " + quote(originalName) + " → " + quote(input.name.to));
+    }
+    if (input.pin) {
+      const field = input.collection === "parks" ? "geo" : "entranceLocation";
+      if (!samePoint(subject[field] as Point | undefined, input.pin.from))
+        throw new ContributionError(
+          "The published pin has changed. Check the current record.",
+          409,
+        );
+      subject[field] = input.pin.to;
+      const coords = (p: Point) => p.lat + ", " + p.lng;
+      lines.push(
+        pinLabel(input.collection) +
+          ": " +
+          (input.pin.from ? coords(input.pin.from) : "unrecorded") +
+          " → " +
+          coords(input.pin.to),
+      );
+    }
+    type TreeEntry = { path: string; mode: "100644"; type: "blob"; content?: string; sha?: string };
+    const tree: TreeEntry[] = [];
+    const addJSON = (path: string, value: unknown) =>
+      tree.push({ path, type: "blob", mode: "100644", content: json(value) });
+    const profilePath = "src/content/contributors/" + contributorId + ".json";
+    let publicName = input.credit;
+    try {
+      const existing = contributorsSchema.parse(await readRecord(profilePath, base.sha));
+      publicName = existing.name;
+      if (publicName !== input.credit)
+        throw new ContributionError("Use your existing public credit: " + publicName, 409);
+    } catch (error) {
+      if (!hasStatus(error, 404)) throw error;
+      addJSON(
+        profilePath,
+        contributorsSchema.parse({
+          id: contributorId,
+          name: publicName,
+          url: "https://oadb.fyi/contributors/" + contributorId,
+        }),
+      );
+    }
+    const ids = (subject.imageIds ?? []) as string[];
+    if (ids.length + photos.length > 50)
+      throw new ContributionError("This record cannot hold that many additional photos.");
+    for (const [index, bytes] of photos.entries()) {
+      const id = "photo-" + key + "-" + (index + 1);
+      const upload = "public/uploads/" + id + ".jpg";
+      const { data } = await git.createBlob({
+        ...repo,
+        encoding: "base64",
+        content: prepareJpeg(bytes).toString("base64"),
+      });
+      tree.push({ path: upload, mode: "100644", type: "blob", sha: data.sha });
+      const description = input.photoCaptions[index];
+      addJSON(
+        "src/content/images/" + id + ".json",
+        imagesSchema.parse({
+          id,
+          path: "/uploads/" + id + ".jpg",
+          contributorId,
+          licenseId: "cc-by-4-0",
+          ...(description && { description }),
+        }),
+      );
+      ids.push(id);
+      lines.push(
+        "Photo " +
+          (index + 1) +
+          (description ? " — " + quote(description) : "") +
+          " ([preview](https://github.com/" +
+          repo.owner +
+          "/" +
+          repo.repo +
+          "/blob/" +
+          branch +
+          "/" +
+          upload +
+          "))",
+      );
+    }
+    if (photos.length) subject.imageIds = ids;
+    // A standalone suggestion needs a diff even when the contributor already has a profile.
+    const notePath = `.contributions/${key}.json`;
+    if (noteOnly) {
+      addJSON(notePath, { path, change: input.change, evidence: input.evidence });
+    } else {
+      const schema = input.collection === "parks" ? parksSchema : attractionsSchema;
+      if (!schema.safeParse(subject).success)
+        throw new ContributionError(
+          "This edit conflicts with the record’s existing data. Please check the suggested changes.",
+          409,
+        );
+      addJSON(path, subject); // Preserve the repository's original optional fields and ordering.
+    }
+    const changes = [
+      ...(input.change ? ["review suggested change"] : []),
+      ...(input.name ? ["correct name"] : []),
+      ...(input.pin ? ["update pin"] : []),
+      ...(photos.length ? [`add ${photos.length} photo${photos.length === 1 ? "" : "s"}`] : []),
+    ];
+    const title = originalName.replace(/[\r\n]/g, " ").slice(0, 160) + " · " + changes.join(", ");
+    const body = [
+      "Submitted by **" +
+        quote(publicName) +
+        "** · [OADB contributor profile](https://oadb.fyi/contributors/" +
+        contributorId +
+        ").",
+      ...(input.change
+        ? [
+            "**Suggested change**\n\n> " + quote(input.change),
+            `Apply the suggestion to \`${path}\` before merging.` +
+              (noteOnly ? ` Remove the temporary note at \`${notePath}\`.` : ""),
+          ]
+        : []),
+      ...lines.map((line) => "- " + line),
+      ...(input.evidence ? ["**Contributor’s evidence**\n\n> " + quote(input.evidence)] : []),
+      ...(photos.length
+        ? ["The contributor confirms ownership and releases the photos under CC BY 4.0."]
+        : []),
+    ].join("\n\n");
+    const built = await git.createTree({ ...repo, base_tree: base.commit.tree.sha, tree });
+    commit = (
+      await git.createCommit({
+        ...repo,
+        tree: built.data.sha,
+        parents: [base.sha],
+        message: title + "\n\n" + body,
+      })
+    ).data;
+    try {
+      await git.createRef({ ...repo, ref: "refs/heads/" + branch, sha: commit.sha });
+    } catch (error) {
+      if (!hasStatus(error, 422)) throw error;
+      const ref = await git.getRef({ ...repo, ref: "heads/" + branch });
+      commit = (await git.getCommit({ ...repo, commit_sha: ref.data.object.sha })).data;
+    }
+  }
+  const [title, ...body] = commit.message.split("\n\n");
+  try {
+    return (
+      await pulls.create({
+        ...repo,
+        base: "main",
+        head: branch,
+        title,
+        body: body.join("\n\n"),
+        draft: Boolean(input.change),
+      })
+    ).data.html_url;
+  } catch (error) {
+    if (hasStatus(error, 422)) {
+      const concurrent = await existingPR();
+      if (concurrent) return concurrent;
+    }
+    throw error;
+  }
+}

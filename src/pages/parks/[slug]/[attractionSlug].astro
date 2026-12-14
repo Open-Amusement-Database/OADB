@@ -43,6 +43,7 @@ export async function getStaticPaths() {
       params: { slug: park.data.slug, attractionSlug: data.slug },
       cacheKey,
       props: {
+        currentInstallation: park.data.id === attraction.data.parkId,
         attraction: { ...attraction, data },
         park,
         timeline: attraction.data.history,
@@ -287,4 +288,10 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       organizationNames={organizationNames}
     />
   </section>
+
+  {Astro.props.currentInstallation && (
+    <p class="mt-4 text-sm">
+      <a href={`/contribute?attractions=${encodeURIComponent(attraction.data.id)}`}>Suggest changes</a>
+    </p>
+  )}
 </BaseLayout>

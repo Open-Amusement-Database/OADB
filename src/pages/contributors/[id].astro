@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { imagePathToPublicUrl } from "../../lib/data";
+export async function getStaticPaths() {
+  const [contributors, images] = await Promise.all([getCollection("contributors"), getCollection("images")]);
+  return contributors.map(({ data }) => ({ params: { id: data.id }, props: {
+    profile: data, photos: images.filter(image => !image.data.draft && image.data.contributorId === data.id)
+  } }));
+}
+const { profile, photos } = Astro.props;
+---
+<BaseLayout title={profile.name}>
+  <h1 class="text-3xl font-bold">{profile.name}</h1>
+  <p class="meta-text mt-2">OADB contributor</p>
+  {photos.length > 0 && <section class="content-section">
+    <h2 class="text-xl font-semibold">Credited photos</h2>
+    <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+      {photos.map(({ data }) => <li><a href={imagePathToPublicUrl(data.path)}>
+        <img src={imagePathToPublicUrl(data.path)} loading="lazy" alt={data.description ?? `Photo by ${profile.name}`} class="aspect-video w-full rounded-lg object-cover" />
+        {data.description}
+      </a></li>)}
+    </ul>
+  </section>}
+</BaseLayout>
