@@ -4,9 +4,70 @@
   "slug": "land-of-makebelieve",
   "wikidataId": "Q6484157",
   "name": "Land of Makebelieve",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
+    "locality": "Upper Jay",
+    "region": "New York",
     "countryCode": "US"
-  }
+  },
+  "sources": [
+    {
+      "name": "Town of Jay — Community Spotlight Briefing, page 4",
+      "url": "https://apa.ny.gov/meeting/2026/03/files/comms/Spotlight-Jay.pdf#page=4",
+      "description": "The March 19, 2026 briefing places Arto Monaco’s Land of Makebelieve in Upper Jay and dates its operation to 1954–1979."
+    },
+    {
+      "name": "Center for Land Use Interpretation — Land of Makebelieve Site",
+      "url": "https://clui.org/projects/adirondack/explore-adirondack_park/land-makebelieve-site",
+      "description": "Arto Monaco built and operated the family attraction in Upper Jay. It opened in 1954 and closed in 1979 after flooding along the Ausable River."
+    },
+    {
+      "name": "People Near Here — Arto Monaco and the Land of Makebelieve",
+      "url": "https://americanarchive.org/catalog/cpb-aacip-113-20fttksf",
+      "description": "Monaco describes the Upper Jay, New York park he designed for children. The documentary confirms permanent closure in 1979 after repeated floods."
+    }
+  ],
+  "history": [
+    {
+      "date": "1954",
+      "title": "Park opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Town of Jay — Community Spotlight Briefing, page 4",
+          "url": "https://apa.ny.gov/meeting/2026/03/files/comms/Spotlight-Jay.pdf#page=4",
+          "description": "The March 19, 2026 briefing places Arto Monaco’s Land of Makebelieve in Upper Jay and dates its operation to 1954–1979."
+        }
+      ]
+    },
+    {
+      "date": "1979",
+      "title": "Park closed permanently",
+      "description": "Repeated flooding of the Ausable River forced the park to close.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Center for Land Use Interpretation — Land of Makebelieve Site",
+          "url": "https://clui.org/projects/adirondack/explore-adirondack_park/land-makebelieve-site",
+          "description": "Arto Monaco built and operated the family attraction in Upper Jay. It opened in 1954 and closed in 1979 after flooding along the Ausable River."
+        },
+        {
+          "name": "People Near Here — Arto Monaco and the Land of Makebelieve",
+          "url": "https://americanarchive.org/catalog/cpb-aacip-113-20fttksf",
+          "description": "Monaco describes the Upper Jay, New York park he designed for children. The documentary confirms permanent closure in 1979 after repeated floods."
+        }
+      ]
+    }
+  ]
 }

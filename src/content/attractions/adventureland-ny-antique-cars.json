@@ -1,0 +1,120 @@
+{
+  "id": "adventureland-ny-antique-cars",
+  "slug": "adventureland-ny-antique-cars",
+  "draft": false,
+  "parkId": "q4033432",
+  "name": "Antique Cars",
+  "status": "defunct",
+  "attractionType": "ride",
+  "description": "An Arrow antique car ride brought to Long Island after appearing at the New York World’s Fair.",
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-development-antique-car-ride"
+  },
+  "sources": [
+    {
+      "name": "Adventureland — Antique Cars",
+      "url": "https://adventureland.us/antique-cars/",
+      "description": "Official attraction page; listed for visitors in the park’s 2026 lineup."
+    },
+    {
+      "name": "Amusement Today — Adventureland book review, November 2014, p. 85",
+      "url": "https://www.amusementtoday.com/backissues/at_nov_2014_web.pdf#page=85",
+      "description": "Identifies the Arrow ride at Adventureland as the Avis cars from the 1964–65 fair."
+    },
+    {
+      "name": "World’s Fair Photos — Avis Antique Car Ride",
+      "url": "https://www.worldsfairphotos.com/nywf64/avis.htm",
+      "description": "Documents the Avis installation and its name at the fair."
+    },
+    {
+      "name": "Coaster101 — Long Island park visit and history (2022)",
+      "url": "https://www.coaster101.com/2022/05/25/small-park-showcase-long-islands-adventureland/",
+      "description": "Reports installation at Adventureland in 1978."
+    },
+    {
+      "name": "I LOVE NY — Adventureland 65th anniversary announcement, November 2, 2026",
+      "url": "https://www.iloveny.com/thebeat/post/adventureland-celebrates-65th-anniversary-with-two-new-rides/",
+      "description": "Confirms retirement in 2026; cars in various forms since 1965 does not date this particular relocation."
+    },
+    {
+      "name": "Wikipedia — Adventureland (New York)",
+      "url": "https://en.wikipedia.org/wiki/Adventureland_(New_York)",
+      "description": "Describes a 1995 update; extent of hardware changes unknown."
+    }
+  ],
+  "history": [
+    {
+      "date": "1964",
+      "title": "At the New York World’s Fair",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1189910"
+        },
+        {
+          "path": "name",
+          "newValue": "Avis Antique Car Ride"
+        },
+        {
+          "path": "slug",
+          "newValue": "avis-antique-car-ride"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1965",
+      "title": "Fair closes",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1978",
+      "title": "Installed at Adventureland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1189910",
+          "newValue": "q4033432"
+        },
+        {
+          "path": "name",
+          "oldValue": "Avis Antique Car Ride",
+          "newValue": "Antique Cars"
+        },
+        {
+          "path": "slug",
+          "oldValue": "avis-antique-car-ride",
+          "newValue": "adventureland-ny-antique-cars"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Retired",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
+}

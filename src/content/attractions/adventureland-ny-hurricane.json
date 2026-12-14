@@ -1,0 +1,81 @@
+{
+  "id": "adventureland-ny-hurricane",
+  "slug": "adventureland-ny-hurricane",
+  "draft": false,
+  "parkId": "race-city-pcb",
+  "name": "Hurricane",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A steel coaster at Race City that previously operated at Adventureland in New York.",
+  "manufacturerIds": [
+    "sdc"
+  ],
+  "rideModel": {
+    "rideModelId": "sdc-hurricane"
+  },
+  "sources": [
+    {
+      "name": "Amusement Today — 2015 preview and Turbulence feature",
+      "url": "https://amusementtoday.com/backissues/May-2015-LoRes.pdf",
+      "description": "Identifies the S.D.C. Hurricane, its 1991–2014 New York run and 2015 relocation to Race City."
+    },
+    {
+      "name": "Coaster101 — Long Island park visit and history (2022)",
+      "url": "https://www.coaster101.com/2022/05/25/small-park-showcase-long-islands-adventureland/",
+      "description": "Confirms the same coaster operating in Panama City Beach."
+    },
+    {
+      "name": "Race City — Hurricane Rollercoaster",
+      "url": "https://racecitypcb.com/rides/byid/1",
+      "description": "The destination park still lists Hurricane."
+    },
+    {
+      "name": "CBS New York — Hurricane farewell",
+      "url": "https://www.cbsnews.com/newyork/news/long-islanders-bid-farewell-to-hurricane-roller-coaster-at-adventureland/",
+      "description": "Reports the October 2014 farewell."
+    }
+  ],
+  "history": [
+    {
+      "date": "1991",
+      "title": "Opened at Adventureland",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q4033432"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2014-10",
+      "title": "Closed at Adventureland",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Relocated to Race City",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q4033432",
+          "newValue": "race-city-pcb"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

@@ -67,13 +67,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q123524426; https://www.airarabia.com/sites/airarabia/files/Al%20Nawras.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Al-Tro Island Park — q4703297
-
-- Record: `src/content/parks/al-tro-island-park-q4703297.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4703297; https://linktr.ee/nystateparks
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Alhambra — q12301022
 
 - Record: `src/content/parks/alhambra-copenhagen-q12301022.json`; outcome: `notInvestigated`.
@@ -165,13 +158,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q55604314; https://aroundus.com/p/164662517-askari-amusement-park
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Astroland — q903812
-
-- Record: `src/content/parks/astroland-q903812.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q903812; https://extapps.dec.ny.gov/data/DecDocs/C224310/Report.BCP.C224310.2019-08-16.Phase%20I%20ESA.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Autotron — q1880060
 
 - Record: `src/content/parks/autotron-q1880060.json`; outcome: `notInvestigated`.
@@ -241,13 +227,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q4873935; https://greenbaywi.gov/445/Bay-Beach; https://www.greenbaywi.gov/BayBeach; https://www.greenbaywi.gov/BayBeach
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Beachland Amusements — q4875870
-
-- Record: `src/content/parks/beachland-amusements-q4875870.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4875870; https://rcdb.com/9143.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Beast Land — q136842116
 
@@ -788,13 +767,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3039270; https://www.dreamworld-th.com/; http://www.dreamworld-th.com/; https://www.thailandtourismdirectory.go.th/en/attraction/1391
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Dreamland — q30716992
-
-- Record: `src/content/parks/dreamland-q30716992.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q30716992; https://www.dreamland-anime.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Dreamland (Seoul) — q65247202
 
 - Record: `src/content/parks/dreamland-seoul-q65247202.json`; outcome: `notInvestigated`.
@@ -893,12 +865,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5354080; https://hardincountyiaecondev.org/wp-content/uploads/2025/03/Hardin-County-Business-Resource-Directory_1.2025.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Eldridge Park — q5354182
-
-- Record: `src/content/parks/eldridge-park-q5354182.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5354182; https://eldridgepark.org/new/; https://eldridgepark.org/new/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
 ### Enchanted Forest — q5375363
 
@@ -1198,13 +1164,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5554860; https://web.archive.org/web/20010417071509/http://www.gumoland.co.kr/; https://www.gumi.go.kr/en/contents.do?mid=0501000000
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Ghost Town in the Sky — q942719
-
-- Record: `src/content/parks/ghost-town-in-the-sky-q942719.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q942719; http://www.ghosttowninthesky.com/; https://www.ghosttowninthesky.com/; https://meadowlarkmotel.com/ghost-town/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Giant Affairs Limited — q113484873
 
 - Record: `src/content/parks/giant-affairs-limited-q113484873.json`; outcome: `notInvestigated`.
@@ -1459,10 +1418,8 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Hoffman's Playland — q39058150
 
-- Record: `src/content/parks/hoffmans-playland-q39058150.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q39058150; https://nysm.nysed.gov/windows-new-york/hoffmans-playland-ticket-booth
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Historical research only. Check an archived Hoffman family website or closing announcement from 2014 for a link to a park-run account. No such link has been verified.
+- [The Spotlight, June 24, 2015, p. 5](https://webapps.bethlehempubliclibrary.org/spotlight/years/2015/2015-06-24.pdf#page=5) describes a community preservation group and the equipment purchase by Huck Finn's. Neither the group nor the Albany successor's accounts establish an official Latham account.
 
 ### Hokkaido Green Land — q11402472
 
@@ -2023,13 +1980,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10323036; https://dmp5lmf6xm59p.cloudfront.net/90591/SM2iKl2aw7n3Jeh7yWFGIjq1MIh3Z4-metaTU4gRUQgOTMxNiAtIDI4MDQyMDI0LnBkZg%3D%3D-.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Magic Forest — q6730692
-
-- Record: `src/content/parks/magic-forest-q6730692.json`; outcome: `conflicting`.
-- Gap: Website now represents Lake George Expedition Park; determine whether to model shared successor-destination accounts for the historic Magic Forest record.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6730692; https://magicforestpark.com/; https://lgepark.com/; https://magicforestpark.com/about
-- Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
 
 ### Magic Kingdom — q6730737
 
@@ -3753,13 +3703,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641304; https://hankore.jp/ko/stamps/84f45153-3794-4ef7-906c-66bc269364b5
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Rockaways' Playland — q7354964
-
-- Record: `src/content/parks/rockaways-playland-q7354964.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7354964; https://rcdb.com/4701.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Roey amusement park — q108917524
 
 - Record: `src/content/parks/roey-amusement-park-q108917524.json`; outcome: `notInvestigated`.
@@ -4047,13 +3990,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q168754; http://www.spaceworld.co.jp/english/; https://camp-fire.jp/profile/SPACE-WORLD
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Spaceplex — q7572709
-
-- Record: `src/content/parks/spaceplex-q7572709.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7572709; https://spaceplex.xyz.atlaq.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Spanish City — q7573171
 
 - Record: `src/content/parks/spanish-city-q7573171.json`; outcome: `notFound`.
@@ -4101,13 +4037,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/star-city-manila-q7600665.json`; outcome: `blocked`.
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7600665; https://starcity.com.ph/; https://starcity.com.ph/rides.php/; https://www.smtickets.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Starin's Glen Island — q18392862
-
-- Record: `src/content/parks/starins-glen-island-q18392862.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q18392862; http://parks.westchestergov.com/glen-island-park; https://nyheritage.contentdm.oclc.org/digital/collection/nrpl/id/3213/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### Starlight Garden Space — q137534503
@@ -4306,13 +4235,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7801123; https://www.sec.org.ar/novedades.php?cat_id=&p=7&pid=624&search=tierra+santa
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Time Town — q24885392
-
-- Record: `src/content/parks/time-town-q24885392.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q24885392; https://www.toytimetown.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Tir Prince — q136952105
 
 - Record: `src/content/parks/tir-prince-q136952105.json`; outcome: `notInvestigated`.
@@ -4479,13 +4401,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/venedig-in-wien-q2512799.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2512799; https://sammlung.wienmuseum.at/objekt/432159-venedig-in-wien/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Veterans Memorial Park Auburn, New York — q39054016
-
-- Record: `src/content/parks/veterans-memorial-park-auburn-new-york-q39054016.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q39054016; https://www.loc.gov/item/2018700254/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Vialand — q15078111

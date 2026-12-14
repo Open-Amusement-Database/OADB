@@ -1,0 +1,78 @@
+{
+  "id": "luna-park-coney-island-wild-river",
+  "slug": "luna-park-coney-island-wild-river",
+  "draft": false,
+  "parkId": "q19864620",
+  "name": "Wild River",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "Reverchon log flume relocated from Seattle to the original Luna Park lot.",
+  "sources": [
+    {
+      "name": "Amusement Today · August 2010",
+      "url": "https://amusementtoday.com/backissues/at_august_2010_web.pdf#page=5"
+    },
+    {
+      "name": "Coasterpedia · Wild River",
+      "url": "https://coasterpedia.net/wiki/Wild_River_(Luna_Park)",
+      "description": "Reports operation in Seattle by 1994 through 2009, then July 2010 to September 2019 at Luna Park."
+    },
+    {
+      "name": "Luna Park · 2015 visitor map",
+      "url": "https://mode-et-voyages.com/wp-content/uploads/2014/08/2015MAP.sm_.pdf"
+    },
+    {
+      "name": "Theme Park Review · Coney Island, page 58",
+      "url": "https://themeparkreview.com/forum/topic/29248-coney-island-luna-park-denos-development-discussion-thread/page/58/",
+      "description": "Reports a September 8, 2019 farewell announcement by Luna Park."
+    }
+  ],
+  "history": [
+    {
+      "date": "1994",
+      "title": "In operation at Seattle’s Fun Forest by this year",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "fun-forest-amusement-park"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Final season at the former site"
+    },
+    {
+      "date": "2010-07",
+      "title": "Opened at Luna Park in Coney Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q19864620",
+          "oldValue": "fun-forest-amusement-park"
+        }
+      ]
+    },
+    {
+      "date": "2019-09",
+      "title": "Final month in Brooklyn",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "reverchon-industries"
+  ],
+  "rideModel": {
+    "rideModelId": "reverchon-log-flume"
+  }
+}
