@@ -1170,13 +1170,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5554860; https://web.archive.org/web/20010417071509/http://www.gumoland.co.kr/; https://www.gumi.go.kr/en/contents.do?mid=0501000000
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Ghost Town in the Sky — q942719
-
-- Record: `src/content/parks/ghost-town-in-the-sky-q942719.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q942719; http://www.ghosttowninthesky.com/; https://www.ghosttowninthesky.com/; https://meadowlarkmotel.com/ghost-town/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Giant Affairs Limited — q113484873
 
 - Record: `src/content/parks/giant-affairs-limited-q113484873.json`; outcome: `notInvestigated`.
