@@ -46,9 +46,10 @@ const { title, description = "Open Amusement Database", flush = false, hideHeade
           <ul class="flex items-center gap-4 text-sm font-medium">
             <li><a href="/">Home</a></li>
             <li><a href="/parks">Parks</a></li>
+            <li><a href="/query">Query</a></li>
             <li><a href="/about">About</a></li>
           </ul>
-          <div class="min-w-0 flex-1 sm:w-56 sm:flex-none"><EntitySearch /></div>
+          <div class="min-w-0 max-sm:order-last max-sm:w-full sm:w-56"><EntitySearch /></div>
           <a
             href="https://github.com/Open-Amusement-Database/OADB"
             aria-label="OADB on GitHub"
@@ -82,6 +83,7 @@ const { title, description = "Open Amusement Database", flush = false, hideHeade
         <nav aria-label="Footer" class="flex flex-wrap items-center gap-4">
           <a href="/about">About</a>
           <a href="/parks">Parks</a>
+          <a href="/query">Query</a>
           <a href="https://github.com/Open-Amusement-Database/OADB">GitHub</a>
         </nav>
       </div>

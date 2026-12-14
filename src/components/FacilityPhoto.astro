@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import type { Contributor, Image as ImageRecord, License } from "../content/schemas";
+import { photoDisplay } from "../lib/data";
+import { imageAttribution } from "../lib/image-attribution";
+
+type Props = {
+  image: ImageRecord;
+  href?: string;
+  contributors: ReadonlyMap<string, Contributor>;
+  license?: License;
+};
+
+const { image, href, contributors, license } = Astro.props;
+const photo = photoDisplay(image);
+const credit = imageAttribution(image, contributors);
+---
+
+<figure class="mb-3 max-w-lg">
+  <a href={href} tabindex="-1" aria-hidden="true">
+    <Image
+      src={photo.url}
+      alt=""
+      width={640}
+      height={480}
+      widths={[320, 640, 960]}
+      sizes="(min-width: 1152px) 512px, (min-width: 640px) 50vw, 100vw"
+      fit={photo.fit}
+      class:list={["aspect-[4/3] w-full rounded-lg bg-slate-950", photo.fit === "contain" ? "object-contain" : "object-cover"]}
+    />
+  </a>
+  <figcaption class="mt-2 text-xs text-slate-400">
+    {image.description && <p class="mb-1 text-slate-300">{image.description}</p>}
+    Image: {credit.url ? <a href={credit.url}>{credit.name}</a> : credit.name}
+    {license && <> · <a href={license.canonicalUrl}>{license.name}</a></>}
+    {photo.fit === "cover" && " · Cropped for display"}
+  </figcaption>
+</figure>

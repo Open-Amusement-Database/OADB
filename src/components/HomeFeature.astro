@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets";
+import type { Contributor, Image as ImageRecord, License } from "../content/schemas";
+import { photoDisplay } from "../lib/data";
+import { imageAttribution } from "../lib/image-attribution";
+
+type Props = {
+  label: string;
+  image?: ImageRecord;
+  fallbackSrc?: string;
+  license?: License;
+  contributors: ReadonlyMap<string, Contributor>;
+  wide?: boolean;
+};
+
+const { label, image, fallbackSrc, license, contributors, wide } = Astro.props;
+const photo = image && license && photoDisplay(image);
+const credit = image && imageAttribution(image, contributors);
+const overlay = photo ? photo.fit === "cover" : Boolean(fallbackSrc);
+---
+
+<section aria-label={label} class:list={[
+  "relative isolate flex min-w-0 flex-col justify-end rounded-xl bg-slate-950 text-white [overflow-wrap:anywhere]",
+  wide && "mt-6",
+  overlay && (wide ? "min-h-80 sm:min-h-[clamp(22rem,43vw,32rem)]" : "min-h-60 lg:min-h-72"),
+  !photo && !fallbackSrc && "bg-linear-to-br from-teal-900 via-slate-900 to-slate-950",
+]}>
+  {photo ? <Image
+    src={photo.url} alt="" width={wide ? 1440 : 960} height={wide ? 720 : 540}
+    widths={wide ? [480, 800, 1152, 1600, 2160] : [360, 720, 1080]}
+    sizes={wide ? "(min-width: 1152px) 1104px, 100vw" : "(min-width: 1152px) 544px, (min-width: 768px) 47vw, 100vw"}
+    fit={photo.fit}
+    class:list={["w-full", overlay ? "absolute inset-0 -z-10 h-full rounded-xl object-cover" : "h-52 object-contain"]}
+  /> : fallbackSrc && (
+    <img src={fallbackSrc} alt="" loading="lazy" class="absolute inset-0 -z-10 h-full max-h-60 w-full rounded-xl object-cover sm:max-h-72 lg:max-h-none" />
+  )}
+  <div class:list={[
+    "rounded-b-xl p-5",
+    wide && "sm:p-8",
+    overlay && "bg-linear-to-b from-transparent via-slate-950/70 to-slate-950/95",
+    overlay && (photo ? "via-[7rem] pt-28 sm:pt-28" : "via-[9rem] pt-36 sm:pt-36"),
+  ]}>
+    <h2 class="mb-2 text-xs font-bold tracking-widest text-teal-200 uppercase">{label}</h2>
+    <h3 class:list={[
+      "text-balance font-extrabold leading-tight text-shadow-md [&_a]:text-white",
+      wide ? "max-w-4xl text-3xl sm:text-4xl lg:text-5xl" : "text-2xl lg:text-3xl",
+    ]}><slot name="title" /></h3>
+    <slot />
+    <div class="mt-2 flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-slate-200">
+      <slot name="meta" />
+      {photo && credit && license && (
+        <details class="relative ml-auto text-xs">
+          <summary class="cursor-pointer rounded bg-black/50 px-2.5 py-2 font-semibold hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-oadb-mint">Photo credit</summary>
+          <div class="absolute right-0 bottom-full z-10 mb-1 max-h-48 w-64 max-w-[calc(100vw-6rem)] overflow-auto rounded-lg border border-slate-700 bg-slate-950 p-3 leading-relaxed shadow-lg">
+            {image?.description && <p class="mb-1">{image.description}</p>}
+            Photo by {credit.url ? <a href={credit.url}>{credit.name}</a> : credit.name}
+            {" · "}<a href={license.canonicalUrl}>{license.shortName}</a>
+            {overlay && " · Displayed with cropping and a dark overlay."}
+          </div>
+        </details>
+      )}
+    </div>
+  </div>
+</section>

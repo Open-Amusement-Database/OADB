@@ -15,6 +15,7 @@ import { formatHistoryDate } from "../../../lib/history-display";
 import {
   getPublishedCollection,
   getTaxonomyLabelMap,
+  fallbackImages,
   photoDisplay,
   rideModelPath,
 } from "../../../lib/data";
@@ -32,7 +33,7 @@ export async function getStaticPaths() {
   const venues = new Set(shows.flatMap(({ data }) =>
     [data.venueId, ...(data.runs ?? []).map((run) => run.venueId)].filter(Boolean),
   ));
-  const paths = attractions.flatMap((attraction) => {
+  return attractions.flatMap((attraction) => {
     const installations = attractionInstallations(attraction.data).flatMap((data) => {
       const park = parkById.get(data.parkId);
       return park ? [{ data, park }] : [];
@@ -57,18 +58,6 @@ export async function getStaticPaths() {
       },
     }));
   });
-  // Some historical records share a public URL. Preserve Astro's normal rendering order there.
-  const seen = new Set<string>();
-  const duplicates = new Set<string>();
-  for (const { params } of paths) {
-    const url = `${params.slug}/${params.attractionSlug}`;
-    if (seen.has(url)) duplicates.add(url);
-    seen.add(url);
-  }
-  for (const path of paths) {
-    if (duplicates.has(`${path.params.slug}/${path.params.attractionSlug}`)) path.cacheKey = undefined;
-  }
-  return paths;
 }
 
 const { attraction, park, timeline, otherInstallations } = Astro.props;
@@ -160,6 +149,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
 
 <BaseLayout title={attraction.data.name} flush>
   <EntityHero
+    fallbackSrc={fallbackImages.attractions}
     title={attraction.data.name}
     location={locationLabel}
     operationLabel={isTheater ? `Venue · ${operationLabel}` : operationLabel}
