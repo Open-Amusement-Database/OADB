@@ -1,0 +1,58 @@
+{
+  "id": "galveston-pier-pirates-plunge",
+  "slug": "galveston-pier-pirates-plunge",
+  "draft": false,
+  "parkId": "q3094882",
+  "name": "Pirate's Plunge",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Five-seat logs climb two lifts and splash down along the edge of the pier.",
+  "rideModel": {
+    "rideModelId": "interlink-log-flume"
+  },
+  "manufacturerIds": [
+    "interlink-lg"
+  ],
+  "trajectory": {
+    "lengthM": 280,
+    "guidance": [
+      "trough"
+    ],
+    "metrics": {
+      "dropM": 12
+    }
+  },
+  "vehicles": {
+    "count": 7,
+    "seatsPerVehicle": 5
+  },
+  "sources": [
+    {
+      "name": "Pleasure Pier — Rides & Amusements",
+      "url": "https://www.pleasurepier.com/rides",
+      "description": "Lists Pirate's Plunge in the current lineup and describes the ride."
+    },
+    {
+      "name": "Pleasure Pier — Property map",
+      "url": "https://www.pleasurepier.com/property-map",
+      "description": "Map key 25 locates the attraction on the pier."
+    },
+    {
+      "name": "InPark Magazine — Interlink installation report, August 20, 2012",
+      "url": "https://www.inparkmagazine.com/interlink-log-flume-key-attraction-at-galveston-island-historic-pleasure-pier/",
+      "description": "Interlink reports a late May soft opening, two lifts, roughly 280 m of trough and seven five-seat logs. Prefer its installed drops of 6 and 12 m over the park’s approximate 22 and 40 ft."
+    }
+  ],
+  "history": [
+    {
+      "date": "2012-05",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
