@@ -1,0 +1,82 @@
+{
+  "id": "darien-lake-mind-eraser",
+  "slug": "darien-lake-mind-eraser",
+  "draft": false,
+  "name": "Mind Eraser",
+  "parkId": "q3016111",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "An inverted coaster with five inversions. The park reopened it in 2025 after refurbishment.",
+  "rideModel": {
+    "rideModelId": "vekoma-slc-689m-standard"
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "sources": [
+    {
+      "name": "Six Flags Darien Lake — 2026 park map",
+      "url": "https://media.qrtiger.com/files/2026/03/six-flags-darien-lake-2026-park-map.pdf",
+      "description": "Identifies the attraction in the 2026 lineup."
+    },
+    {
+      "name": "Six Flags Darien Lake — 2026 Guest Accessibility Guide",
+      "url": "https://media.qrtiger.com/files/2026/07/sfdl-guest-accessibility-guide-2026.pdf",
+      "description": "The July guide lists the attraction and describes the experience."
+    },
+    {
+      "name": "Vekoma suspended looping coaster — installation history",
+      "url": "https://en.wikipedia.org/wiki/Suspended_Looping_Coaster",
+      "description": "Identifies the Darien Lake installation as the 689 m standard layout and dates it to 1997."
+    },
+    {
+      "name": "Spectrum News — Mind Eraser returns",
+      "url": "https://spectrumlocalnews.com/nys/buffalo/news/2025/05/13/six-flags-darien-lake-reopens-for-the-season-friday",
+      "description": "May 2025 report on the return of the refurbished coaster."
+    },
+    {
+      "name": "Six Flags Darien Lake — park history and ride tables",
+      "url": "https://en.wikipedia.org/wiki/Six_Flags_Darien_Lake",
+      "description": "Describes the renovation and 2024 downtime."
+    },
+    {
+      "name": "Six Flags — Mind Eraser",
+      "url": "https://www.sixflags.com/darienlake/attractions/mind-eraser",
+      "description": "Confirms the 1997 Vekoma installation."
+    }
+  ],
+  "history": [
+    {
+      "date": "1997",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Closed for refurbishment",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Reopened",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
