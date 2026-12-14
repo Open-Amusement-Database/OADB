@@ -4003,13 +4003,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q168754; http://www.spaceworld.co.jp/english/; https://camp-fire.jp/profile/SPACE-WORLD
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Spaceplex — q7572709
-
-- Record: `src/content/parks/spaceplex-q7572709.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7572709; https://spaceplex.xyz.atlaq.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Spanish City — q7573171
 
 - Record: `src/content/parks/spanish-city-q7573171.json`; outcome: `notFound`.
