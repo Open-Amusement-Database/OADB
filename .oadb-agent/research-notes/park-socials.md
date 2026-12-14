@@ -1198,10 +1198,8 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Grand Texas Theme Park — q16994390
 
-- Record: `src/content/parks/grand-texas-theme-park-q16994390.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16994390; https://lharotary.com/stories/grand-texas-theme-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- No current account verified for the proposed New Caney theme park (`notFound`, 2026-12-14). The [district website](https://www.chron.com/neighborhood/humble/news/article/Grand-Texas-Sports-and-Entertainment-District-9516629.php) no longer loaded and [Chron](https://www.chron.com/news/houston-texas/article/big-rivers-waterpark-homes-crossing-22305680.php/) reported a possible Facebook page replacement.
+- Recheck when the developer issues a new project update linking a theme park account. [Big Rivers](https://media.bigriverswaterpark.com/prod/uploads/2021/09/Local-Destination-Adds-New-Attractions.pdf) has separate attractions and channels.
 
 ### Grand World Scenic Park — q5595274
 
