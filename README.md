@@ -29,6 +29,20 @@ Content collections live under `src/content/*`. They are validated by Zod schema
 - **Photos:** Each photograph carries its own license and attribution stored in `src/content/images/` (linking to `licenses` and `contributors`).
 - **Coordinates:** Coordinates citing OpenStreetMap are © OpenStreetMap contributors and are available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
 
+### Querying parks and attractions
+
+Open `/query` to combine filters, sort results, or edit the generated SQLite query. The SQL editor lists the columns and includes examples. Join `attractions.park_id` to `parks.id`. A relocated attraction keeps its ID and has a row for each park where it was installed. Park counts include historical installations.
+
+`pnpm build` generates `generated/query.sqlite` from published records when Astro renders the page. The JSON files remain the source of truth. In development, open `/query` once after starting `pnpm dev` to generate the snapshot before calling the API.
+
+```sh
+curl -X POST http://localhost:4321/api/query \
+  -H 'Content-Type: application/json' \
+  -d '{"sql":"SELECT country, count(*) AS parks FROM parks GROUP BY country ORDER BY parks DESC, country","offset":0}'
+```
+
+The response contains `columns`, an array of `rows` in column order and a boolean `more`. Use a stable `ORDER BY` and increment `offset` by 50 for each subsequent page. The endpoint accepts one read-only `SELECT` or `WITH` query, allows 8 KiB per request, and stops the SQLite process after 1.5 seconds. Each page allows up to 50 rows, 32 columns and 256 KiB of result data. Netlify rate limiting is configured for 30 requests per minute per IP and domain.
+
 ## Getting started
 
 ### Prerequisites

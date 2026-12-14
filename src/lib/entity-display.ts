@@ -95,11 +95,7 @@ function yearOf(date?: string) {
   return date?.slice(0, 4);
 }
 
-export function getOperationLabel(
-  history: HistoryEvent[],
-  status: string,
-  seasonal = false,
-): string {
+export function getOperationYears(history: HistoryEvent[]) {
   const transitions = history.flatMap((event) =>
     (event.changes ?? [])
       .filter((change) => change.path === "status")
@@ -120,6 +116,15 @@ export function getOperationLabel(
         .filter((year): year is string => Boolean(year))
         .sort()
         .at(-1);
+  return { openingYear, closureYear };
+}
+
+export function getOperationLabel(
+  history: HistoryEvent[],
+  status: string,
+  seasonal = false,
+): string {
+  const { openingYear, closureYear } = getOperationYears(history);
   if (status === "operating")
     return openingYear
       ? `${seasonal ? "Seasonal operation" : "Operating"} since ${openingYear}`
