@@ -228,13 +228,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q4873935; https://greenbaywi.gov/445/Bay-Beach; https://www.greenbaywi.gov/BayBeach; https://www.greenbaywi.gov/BayBeach
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Beachland Amusements — q4875870
-
-- Record: `src/content/parks/beachland-amusements-q4875870.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4875870; https://rcdb.com/9143.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Beast Land — q136842116
 
 - Record: `src/content/parks/beast-land-q136842116.json`; outcome: `notInvestigated`.
