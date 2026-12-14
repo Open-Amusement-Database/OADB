@@ -3634,13 +3634,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q108690842; https://regalos.andalucia.org/img/cms/RA%C3%8DCES%20IBEROAMERCICANAS/EN%20web_raices%20iberoamericanas.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Riverfront Park — q7338195
-
-- Record: `src/content/parks/riverfront-park-q7338195.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7338195; https://www.visitspokane.com/directory/riverfront-park/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Roadside station Ai-land Yubetsu — q11641304
 
 - Record: `src/content/parks/roadside-station-ai-land-yubetsu-q11641304.json`; outcome: `notInvestigated`.
