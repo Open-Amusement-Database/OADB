@@ -1,0 +1,90 @@
+{
+  "id": "dollywood-rocky-springs-carousel",
+  "slug": "rocky-springs-carousel",
+  "name": "Rocky Springs Carousel",
+  "parkId": "q530744",
+  "status": "removed",
+  "attractionType": "ride",
+  "draft": false,
+  "description": "A Dentzel carousel rebuilt in 1924 with animals from the earlier Lancaster machine. After runs in Pennsylvania and Michigan it operated in The Village at Dollywood. It returned to Lancaster for preservation.",
+  "manufacturerIds": [
+    "dentzel-carousel-company"
+  ],
+  "rideModel": "unknown",
+  "sources": [
+    {
+      "name": "Rocky Springs Carousel Association — history",
+      "url": "https://rockyspringscarousel.org/history"
+    },
+    {
+      "name": "National Carousel Association — Dollywood dedication and Dentzel history",
+      "url": "https://www.carousels.org/CRG/NCA_Carousel_Resource_Guide005.pdf#page=24",
+      "description": "Reports the 1983 move to Lake Lansing, rides through the close of 1986 and April 1990 dedication at Dollywood. The 1924 rebuild retained parts of the 1901 machine."
+    },
+    {
+      "name": "Rocky Springs Carousel Association — 2025 gallery release",
+      "url": "https://img1.wsimg.com/blobby/go/42a982d3-1120-42eb-a376-b052af8025e4/RSCA_Museum_Grand_Opening_Press_Release%20FINAL%20.pdf",
+      "description": "Last operated at Dollywood. Back in Lancaster in 1999 for storage and subsequent display."
+    }
+  ],
+  "history": [
+    {
+      "date": "1901",
+      "title": "Original carousel at Rocky Springs Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "rocky-springs-park"
+        }
+      ]
+    },
+    {
+      "date": "1924",
+      "title": "Dentzel rebuilds the carousel with three rows"
+    },
+    {
+      "date": "1981",
+      "title": "Rocky Springs Park closes"
+    },
+    {
+      "date": "1983",
+      "title": "Moves to Lake Lansing Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "rocky-springs-park",
+          "newValue": "lake-lansing-park-south"
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Final Michigan season"
+    },
+    {
+      "date": "1990-04",
+      "title": "Dedicated in The Village at Dollywood",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "lake-lansing-park-south",
+          "newValue": "q530744"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Dollywood declines to renew the lease"
+    },
+    {
+      "date": "1999",
+      "title": "Returns to Lancaster for preservation",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

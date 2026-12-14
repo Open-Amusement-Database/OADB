@@ -718,13 +718,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5286984; https://www.cornwall-online.co.uk/attractions/dobwalls/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dollywood — q530744
-
-- Record: `src/content/parks/dollywood-q530744.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q530744; https://www.dollywood.com/; https://www.dollywood.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Dongchon Amusement Park — q108417160
 
 - Record: `src/content/parks/dongchon-amusement-park-q108417160.json`; outcome: `notInvestigated`.
@@ -4682,7 +4675,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/dennlys-park-q3023222.json` — https://www.wikidata.org/wiki/Q3023222: instagram = dennlysparc. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/diggerland-usa-q112620639.json` — https://www.wikidata.org/wiki/Q112620639: youtube = UCwkoRL78mK--5z714VLCwjw. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/discovery-cove-q1228570.json` — https://www.wikidata.org/wiki/Q1228570: x = DiscoveryCoveCP. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/dollywood-q530744.json` — https://www.wikidata.org/wiki/Q530744: x = Dollywood; instagram = dollywood; facebook = dollywood; youtube = UCq9QhpqEXcsvp6ZC9LK7j_g. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/donhu-jurassic-garden-q61366790.json` — https://www.wikidata.org/wiki/Q61366790: facebook = Donhujurassicgarden. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/dorney-park-wildwater-kingdom-q3037111.json` — https://www.wikidata.org/wiki/Q3037111: linkedin = dorney-park-&-wildwater-kingdom. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/dream-island-q25395425.json` — https://www.wikidata.org/wiki/Q25395425: instagram = dream_island_park; facebook = ostrovmechtipark. Next: verify against the official website or the profile’s own matching park identity.
