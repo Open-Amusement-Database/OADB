@@ -1,12 +1,11 @@
 {
   "id": "eldridge-pony-carts",
   "slug": "pony-carts",
-  "name": "Pony Carts",
   "draft": false,
+  "name": "Pony Carts",
   "parkId": "q5354182",
   "status": "operating",
   "attractionType": "ride",
-  "description": "An Allan Herschell kiddie ride acquired from Fun Spot in Indiana. An earlier pony cart ride had been part of the old Kiddieland.",
   "sources": [
     {
       "name": "Eldridge Park — 2026 hours, tickets and management",
@@ -34,15 +33,33 @@
     {
       "name": "Eldridge Park — illustrated park history",
       "url": "https://eldridgepark.org/new/park-history/"
+    },
+    {
+      "name": "Eldridge Park — Thunderbirds and Pony Carts",
+      "url": "https://www.eldridgepark.org/attractions.html"
+    },
+    {
+      "name": "Fun Spot — 2008 ride directory",
+      "url": "https://web.archive.org/web/20080509085227/http://funspotpark.com/rides.htm"
     }
   ],
-  "manufacturerIds": [
-    "allan-herschell-company"
-  ],
-  "heightRestrictionCm": {
-    "max": 137
-  },
   "history": [
+    {
+      "date": "2007",
+      "title": "Listed in Fun Spot’s Kiddieland",
+      "sources": [
+        {
+          "name": "Fun Spot — 2007 ride directory",
+          "url": "https://web.archive.org/web/20071222034231/http://www.funspotpark.com/rides.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5508689"
+        }
+      ]
+    },
     {
       "date": "2008",
       "title": "Fun Spot closes after its last season",
@@ -60,13 +77,13 @@
           "name": "Preservation society — original purchase announcement",
           "url": "https://web.archive.org/web/20200224181743/http://www.eldridgepark.us/www.eldridgepark.us/carousel/flying-scooter/index.html",
           "description": "The society explicitly describes buying both replacement rides from Fun Spot in Indiana. This contemporary account takes priority over later references to the original rides returning."
+        },
+        {
+          "name": "Fun Spot — 2008 ride directory",
+          "url": "https://web.archive.org/web/20080509085227/http://funspotpark.com/rides.htm"
         }
       ],
       "changes": [
-        {
-          "path": "parkId",
-          "newValue": "q5508689"
-        },
         {
           "path": "status",
           "oldValue": "operating",
@@ -108,6 +125,14 @@
         {
           "name": "Eldridge Park — attractions and ride histories",
           "url": "https://eldridgepark.org/new/eldridge-park-attractions/"
+        },
+        {
+          "name": "Flyer Addicts — June 2012 acquisition and equipment history",
+          "url": "https://web.archive.org/web/20120808003531/http://flyeraddicts.com/research/2012/06/eldridge-park-rescues-flying-scooter/"
+        },
+        {
+          "name": "Eldridge Park — Thunderbirds and Pony Carts",
+          "url": "https://www.eldridgepark.org/attractions.html"
         }
       ],
       "changes": [
@@ -119,5 +144,13 @@
       ]
     }
   ],
+  "rideModel": "unknown",
+  "manufacturerIds": [
+    "allan-herschell-company"
+  ],
+  "description": "An Allan Herschell kiddie ride acquired from Fun Spot in Indiana. An earlier pony cart ride had been part of the old Kiddieland.",
+  "heightRestrictionCm": {
+    "max": 137
+  },
   "enclosingParkRegionId": "eldridge-kiddieland"
 }

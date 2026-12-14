@@ -1,4 +1,3 @@
 # Fun Spot Bayern Kurve unresolved work
 
-- Commons candidate pending coordinator inspection/import: https://commons.wikimedia.org/wiki/File:Fun_Spot_047_(3246743484).jpg . Indexed metadata: Jeremy Thompson, July 6, 2008, CC BY 2.0, Flickr original https://flickr.com/photos/32916425@N04/3246743484, reviewed by FlickreviewR September 29, 2017; 2112×2816, 2.96 MB. Caption identifies Bayern Curve in shrink wrap. Commons full page returned cache misses/403; original bytes not inspected or downloaded under assigned ownership. Inspect subject/license and import if suitable when access recovers.
 - Pre-Fun Spot provenance: Expo 67 claim in https://www.yahoo.com/news/knoebels-debut-bayern-kurve-ride-181700403.html; conflicting speculative Riverside/Old Indiana chains in https://themeparkreview.com/forum/topic/41564-schwarzkopf-bayern-kurve/ and https://onride.de/viewtopic.php?t=70747 . Seek serial-number or operator records before adding earlier relocation events.
