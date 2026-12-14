@@ -95,6 +95,7 @@ function typeName(schema: AnySchema) {
   return unwrap(schema).schema.def.type as string;
 }
 function label(name: string) {
+  if (name === "geo.approximate") return "Approximate location";
   if (name === "featuredAttractionIds") return "Featured attractions";
   if (name === "enclosingParkRegionId") return "Enclosing area";
   return name
@@ -110,6 +111,8 @@ function fieldTooltip(path: string) {
   if (path.endsWith("history.*.dateCandidates"))
     return "For a disputed date, leave Date empty and add at least two distinct dates with their sources.";
   switch (pathPattern(path)) {
+    case "geo.approximate":
+      return "Use for an estimated site. Explain the estimate in Sources. Maps will label it as approximate and hide directions.";
     case "featuredAttractionIds":
       return "Pick attractions in display order. Leave empty to automatically show up to six, prioritizing operating attractions and primary photos.";
     case "plannedClosureDate":
@@ -661,6 +664,8 @@ export function normalizeRecord(schema: AnySchema, values: FormValues): Record<s
     if (!childSchema) continue;
     // An emptied candidates editor switches the event back to its single date.
     if (path === "dateCandidates" && Array.isArray(value) && value.length === 0) continue;
+    // An unchecked estimate must not create an empty optional geo object.
+    if (path === "geo.approximate" && value === false) continue;
     if (path.includes(".")) setPath(output, path, value);
     else output[path] = normalizeValue(childSchema, value);
   }

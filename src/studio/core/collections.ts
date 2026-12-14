@@ -194,7 +194,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       ...waterparkRelationships(),
     ],
     presentation: {
-      sections: ["Identity", "Location", "Links", "Organizations", "Images", "History"],
+      sections: ["Identity", "Location and accuracy", "Links", "Organizations", "Images", "History"],
       modalArrays: ["waterparks"],
       tabs: [
         { name: "Main details" },

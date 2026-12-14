@@ -1,15 +1,18 @@
 ---
 import "maplibre-gl/dist/maplibre-gl.css";
+import type { Park } from "../content/schemas";
 
 type Props = {
   addressLines: string[];
-  directionsUrl: string;
-  latitude: number;
-  longitude: number;
+  geo: NonNullable<Park["geo"]>;
   parkName: string;
 };
 
-const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.props;
+const { addressLines, geo, parkName } = Astro.props;
+const { lat: latitude, lng: longitude, approximate } = geo;
+const directionsUrl = new URL("https://www.google.com/maps/dir/");
+directionsUrl.searchParams.set("api", "1");
+directionsUrl.searchParams.set("destination", `${latitude},${longitude}`);
 ---
 
 <div
@@ -19,7 +22,7 @@ const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.pro
   data-longitude={longitude}
   data-park-name={parkName}
   role="region"
-  aria-label={`Map showing the location of ${parkName}`}
+  aria-label={`Map showing the ${approximate ? "approximate " : ""}location of ${parkName}`}
 >
   <p
     class="absolute inset-0 z-10 grid place-items-center text-sm text-slate-400"
@@ -32,14 +35,18 @@ const { addressLines, directionsUrl, latitude, longitude, parkName } = Astro.pro
       <address class="text-sm not-italic leading-relaxed text-slate-700">
         {addressLines.map((line) => <span class="block">{line}</span>)}
       </address>
-      <a
-        class="mt-3 inline-block text-sm font-semibold text-sky-700 hover:text-sky-900"
-        href={directionsUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Directions
-      </a>
+      {approximate ? (
+        <p class="mt-3 text-sm font-semibold">Approximate location</p>
+      ) : (
+        <a
+          class="mt-3 inline-block text-sm font-semibold text-sky-700 hover:text-sky-900"
+          href={directionsUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Directions
+        </a>
+      )}
     </div>
   </template>
 </div>

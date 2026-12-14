@@ -310,6 +310,7 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
                 ? "seasonal"
                 : `${park.status} · seasonal`
               : park.status;
+            if (park.approximate) detail.textContent += " · approximate location";
             item.append(link, detail);
             content.append(item);
           }

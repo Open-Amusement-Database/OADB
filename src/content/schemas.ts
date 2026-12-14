@@ -570,7 +570,7 @@ const zPark = z
     seasonal: z.boolean().optional(),
     waterparks: z.array(zWaterpark).max(100).optional(),
     address: zAddress,
-    geo: zGeo.optional(),
+    geo: zGeo.extend({ approximate: z.literal(true).optional() }).optional(),
     timezone: z.string().min(1).optional(),
     website: zUrl.optional(),
     wikipedia: zUrl.optional(),

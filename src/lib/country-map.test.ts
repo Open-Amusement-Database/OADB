@@ -69,6 +69,16 @@ describe("country-map helpers", () => {
     ).toEqual(["efteling", "toverland", "future-park", "unmapped-park"]);
   });
 
+  it("carries estimated locations through to the country map popup", () => {
+    const { features } = buildCountryParksGeoJson(
+      [{ ...sampleParks[2], geo: { lat: 32, lng: -91, approximate: true } }],
+      { includeDefunct: true, includePlanned: false },
+    );
+    expect(extractClickedParks(features)).toEqual([
+      { name: "Land van Ooit", slug: "land-van-ooit", status: "defunct", approximate: true },
+    ]);
+  });
+
   it("builds a GeoJSON FeatureCollection containing only mapped visible parks", () => {
     const geoJson = buildCountryParksGeoJson(sampleParks, {
       includeDefunct: false,

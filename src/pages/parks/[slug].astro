@@ -142,13 +142,6 @@ const addressLines = park.data.address.full
       getCountryName(park.data.address.countryCode),
     ].filter((line): line is string => Boolean(line));
 
-const directionsDestination = park.data.geo
-  ? `${park.data.geo.lat},${park.data.geo.lng}`
-  : addressLines.join(", ");
-const directionsUrl = new URL("https://www.google.com/maps/dir/");
-directionsUrl.searchParams.set("api", "1");
-directionsUrl.searchParams.set("destination", directionsDestination);
-
 const featuredAttractions = featuredAttractionsForPark(parkAttractions, park.data.featuredAttractionIds)
   .map((attraction) => {
     const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
@@ -280,9 +273,7 @@ const historyItems = [
         {park.data.geo && (
           <ParkMap
             addressLines={addressLines}
-            directionsUrl={directionsUrl.toString()}
-            latitude={park.data.geo.lat}
-            longitude={park.data.geo.lng}
+            geo={park.data.geo}
             parkName={park.data.name}
           />
         )}

@@ -15,6 +15,7 @@ export type CountryMapParkProperties = {
   slug: string;
   status: CountryMapPark["status"];
   seasonal?: boolean;
+  approximate?: boolean;
 };
 
 export type CountryParksFeatureCollection = {
@@ -67,6 +68,7 @@ export function buildCountryParksGeoJson(
             name: park.name,
             slug: park.slug,
             status: park.status,
+            ...(park.geo.approximate ? { approximate: true } : {}),
             ...(park.seasonal ? { seasonal: true } : {}),
           },
         },
@@ -118,7 +120,13 @@ export function extractClickedParks(
       typeof props.status === "string" ? (props.status as CountryMapPark["status"]) : undefined;
     if (!name || !slug || !status || seen.has(slug)) continue;
     seen.add(slug);
-    clicked.push({ name, slug, status, ...(props.seasonal === true ? { seasonal: true } : {}) });
+    clicked.push({
+      name,
+      slug,
+      status,
+      ...(props.seasonal === true ? { seasonal: true } : {}),
+      ...(props.approximate === true ? { approximate: true } : {}),
+    });
   }
   return clicked;
 }

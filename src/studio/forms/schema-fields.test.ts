@@ -318,6 +318,29 @@ describe("schema form coverage", () => {
     }
   });
 
+  it("keeps the approximate location checkbox optional and tied to park coordinates", () => {
+    const schema = collections.parks.schema as never;
+    const field = schemaFields(collections.parks, emptyState, {}).find(
+      (field) => field.name === "geo.approximate",
+    );
+    expect(field).toMatchObject({ kind: "checkbox", displayName: "Approximate location" });
+    const park = {
+      id: "park", slug: "park", draft: false, name: "Park",
+      status: "defunct", address: { countryCode: "US", locality: "Example" },
+    };
+    const point = { "geo.lat": 32, "geo.lng": -91 };
+    const estimated = normalizeRecord(schema, { ...park, ...point, "geo.approximate": true });
+    expect(collections.parks.schema.parse(estimated)).toMatchObject({
+      geo: { lat: 32, lng: -91, approximate: true },
+    });
+    expect(normalizeRecord(schema, { ...point, "geo.approximate": false })).toEqual({
+      geo: { lat: 32, lng: -91 },
+    });
+    expect(normalizeRecord(schema, { "geo.approximate": false })).toEqual({});
+    expect(collections.parks.schema.safeParse({ ...park, geo: { approximate: true } }).success)
+      .toBe(false);
+  });
+
   it("renders park image relationships as selectors with pending image options", async () => {
     const fields = schemaFields(collections.parks, emptyState, {});
     const imageIds = fields.find((field) => field.name === "imageIds");
