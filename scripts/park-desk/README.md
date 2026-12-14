@@ -27,12 +27,14 @@ The worker saves its evidence in the park ledger and keeps the park record in dr
 
 | Provider | Local connection | Quota cutoff |
 | --- | --- | --- |
-| Codex | `codex-acp` on PATH, with a pinned `npx --yes @agentclientprotocol/codex-acp@2.13.0` fallback. Sign in with `codex login`. The quota reader needs `codex` on PATH. | Signed-in Codex seven-day account window |
+| Codex | `codex-acp` on PATH, with an `npx` fallback using `@agentclientprotocol/codex-acp@2.14.0` and `@openai/codex@0.177.1`. Sign in with `codex login`. The quota reader needs `codex` on PATH. | Signed-in Codex seven-day account window |
 | Google Antigravity | Install the CLI, sign in with `agy acp --login`, then connect with `agy acp`. | Separate weekly and five-hour cutoffs for each model group reported by `agy -p "/usage"` |
 | Grok Build | The unified CLI (`grok` 2.x). Sign in with `grok`, then Park Desk opens `grok --no-auto-update agent stdio`. **Always approve** launches `grok agent --always-approve stdio` and sends `_meta.yoloMode` on session creation and resume. [Grok Build ACP documentation](https://docs.grok.com/build/cli/headless-scripting) | Included pool from `_x.ai/billing` (`creditUsagePercent`, weekly or monthly) |
 | Cursor | Legacy Cursor CLI: a local `cursor-agent` or `agent` with an advertised `acp` subcommand. The merged client is Grok Build. | Unavailable |
 
 **Check connection** creates a session and reads its advertised options. Park Desk handles ACP permission requests in the browser. The capabilities panel shows advertised commands, the worker’s research-tool report and observed tool calls. Research follows the checkout’s OADB skill. Tool availability depends on each CLI’s configuration and sign-in. [ACP session options](https://agentclientprotocol.com/protocol/v1/session-config-options) · [Codex adapter](https://github.com/agentclientprotocol/codex-acp) · [Antigravity ACP](https://antigravity.google/docs/cli/acp)
+
+To use **6.3 Astra**, select **Codex**, click **Check connection**, then choose **6.3 Astra** under **Model**. If it is missing, check whether a local `codex-acp` or `CODEX_PATH` is overriding the fallback. The model list comes from the signed-in Codex session.
 
 The Codex quota reader calls `account/rateLimits/read` over `codex app-server --stdio`. It identifies the account window with `windowDurationMins == 10080` and displays `100 - usedPercent`, the observation time and reset time. It checks at dispatch boundaries, including resume and the boundary after a verified commit. Exactly 50% passes a 50% cutoff. An unreadable enabled cutoff or a reading below the cutoff pauses dispatch. Retry reads the quota again. **Continue without cutoff** turns off that run’s Codex cutoff. A blank field also disables it.
 
