@@ -4432,13 +4432,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q17064913; https://www.findlay.pa.us/ArchiveCenter/ViewFile/Item/421
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Wild Waves Theme Park — q3568128
-
-- Record: `src/content/parks/wild-waves-theme-park-q3568128.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3568128; https://wildwaves.com/; https://wildwaves.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Williams Grove Amusement Park — q8021034
 
 - Record: `src/content/parks/williams-grove-amusement-park-q8021034.json`; outcome: `notFound`.
@@ -4740,7 +4733,7 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/vulcania-q1475214.json` — https://www.wikidata.org/wiki/Q1475214: linkedin = parcvulcania. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/walibi-rhne-alpes-q258524.json` — https://www.wikidata.org/wiki/Q258524: x = WalibiRA. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/walt-disney-world-resort-q206859.json` — https://www.wikidata.org/wiki/Q206859: linkedin = walt-disney-world. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/wild-waves-theme-park-q3568128.json` — https://www.wikidata.org/wiki/Q3568128: x = WildWavesPark; instagram = wildwavespark; facebook = enchantedparks, wildwavespark; youtube = UC_T0j61tBRycjWP_2i-2q-g; linkedin = 946618. Next: verify against the official website or the profile’s own matching park identity.
+- `src/content/parks/wild-waves-theme-park-q3568128.json` — Historical leads from https://www.wikidata.org/wiki/Q3568128 include X WildWavesPark, Instagram wildwavespark, Facebook enchantedparks and wildwavespark, YouTube UC_T0j61tBRycjWP_2i-2q-g and LinkedIn 946618. The farewell at https://wildwaves.com/ identifies the Federal Way park but lists no accounts. Verify against an archived operator page or park-specific profile from before the November 2026 closure.
 - `src/content/parks/wunderland-kalkar-q442538.json` — https://www.wikidata.org/wiki/Q442538: x = Kalkar_DE. Next: verify against the official website or the profile’s own matching park identity.
 
 ## Specific platform ambiguities
