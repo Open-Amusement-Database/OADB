@@ -1,10 +1,67 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q483518",
   "slug": "anaconda",
   "wikidataId": "Q483518",
   "parkId": "q2720654",
   "name": "Anaconda",
-  "status": "operating",
-  "description": "amusement ride"
+  "status": "removed",
+  "description": "Steel looping coaster with a tunnel under Lake Charles.",
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "arrow-multi-loop-coaster"
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "history": [
+    {
+      "date": "1991",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Last operating season"
+    },
+    {
+      "date": "2025",
+      "title": "Demolished",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Kings Dominion — archived park plan (1991 file)",
+      "url": "https://www.themeparkbrochures.net/wp-content/uploads/2023/11/Kings-Dominion-Map-1991.webp"
+    },
+    {
+      "name": "Kings Dominion — 1996 park map",
+      "url": "https://cpfoodblog.com/wp-content/uploads/2019/02/1996-Kings-Dominion-Guide-Map.pdf"
+    },
+    {
+      "name": "Coaster101 — 2024 coaster retirements",
+      "url": "https://www.coaster101.com/2024/12/30/in-memoriam-2024/"
+    },
+    {
+      "name": "Axios Richmond — demolition of Anaconda and Berserker",
+      "url": "https://www.axios.com/local/richmond/2025/01/29/kings-dominion-cancel-winterfest-50th-anniversary",
+      "description": "January 2025 demolition report. The park inventories distinguish the looping ship from the roller coaster."
+    },
+    {
+      "name": "Kings Dominion — historical timeline and attraction lists",
+      "url": "https://en.wikipedia.org/wiki/Kings_Dominion"
+    }
+  ]
 }
