@@ -79,18 +79,8 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
     selectClusterTextFont,
     type CountryMapPark,
     type CountryMapParkProperties,
+    type CountryOutline,
   } from "../lib/country-map";
-
-  type CountryOutline = {
-    type: "FeatureCollection";
-    features: {
-      type: "Feature";
-      properties: Record<string, unknown>;
-      geometry:
-        | { type: "Polygon"; coordinates: number[][][] }
-        | { type: "MultiPolygon"; coordinates: number[][][][] };
-    }[];
-  };
 
   const initializeMap = async (section: HTMLElement) => {
     const canvas = section.querySelector<HTMLElement>("[data-map-canvas]")!;
@@ -105,19 +95,10 @@ const hasPlannedParks = parks.some((park) => park.status === "planned");
       const outline: CountryOutline | undefined = response.ok
         ? await response.json()
         : undefined;
-      const points: number[][] = [];
-      for (const feature of outline?.features ?? []) {
-        const polygons = feature.geometry.type === "Polygon"
-          ? [feature.geometry.coordinates]
-          : feature.geometry.coordinates;
-        for (const polygon of polygons) {
-          for (const point of polygon[0]) points.push(point);
-        }
-      }
-      for (const park of parks) {
-        if (park.geo) points.push([park.geo.lng, park.geo.lat]);
-      }
-      const bounds = countryMapBounds(points);
+      // Use just the pins if the static outline is unavailable.
+      const bounds = outline?.overviewBounds ?? countryMapBounds(
+        parks.flatMap(({ geo }) => geo ? [[geo.lng, geo.lat]] : []),
+      );
       if (!bounds) {
         status.textContent = "No map locations available yet. See the park list below.";
         return;

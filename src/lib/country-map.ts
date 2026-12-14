@@ -38,6 +38,45 @@ export const CLUSTER_MAX_ZOOM = 13;
 
 export const DEFAULT_CLUSTER_TEXT_FONT = ["Noto Sans Bold", "Noto Sans Regular"];
 
+export type CountryOutline = {
+  type: "FeatureCollection";
+  overviewBounds?: [number, number, number, number];
+  features: {
+    type: "Feature";
+    properties: Record<string, unknown>;
+    geometry:
+      | { type: "Polygon"; coordinates: number[][][] }
+      | { type: "MultiPolygon"; coordinates: number[][][][] };
+  }[];
+};
+
+// Count eastward ray crossings across the outer ring and any holes.
+function containsPoint(polygon: number[][][], [lng, lat]: number[]) {
+  let inside = false;
+  for (const ring of polygon) {
+    for (let i = 1; i < ring.length; i++) {
+      const [x1, y1] = ring[i - 1];
+      const [x2, y2] = ring[i];
+      if ((y1 > lat) === (y2 > lat)) continue;
+      if (lng < x1 + (lat - y1) * (x2 - x1) / (y2 - y1)) inside = !inside;
+    }
+  }
+  return inside;
+}
+
+export function countryOverviewBounds(outline: CountryOutline, parks: readonly number[][]) {
+  // Always include pins, even just outside a simplified coast (e.g. Sea Life Park Hawaii).
+  const points = [...parks];
+  for (const { geometry } of outline.features) {
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+    for (const polygon of polygons) {
+      if (parks.length && !parks.some((point) => containsPoint(polygon, point))) continue;
+      for (const point of polygon[0]) points.push(point);
+    }
+  }
+  return countryMapBounds(points);
+}
+
 // Compare the usual longitude range with one continuous across the date line.
 // The Aleutians, for example, put the US outline on both sides of ±180°.
 export function countryMapBounds(points: readonly number[][]): [number, number, number, number] | undefined {

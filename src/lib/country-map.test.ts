@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   buildCountryParksGeoJson,
   countryMapBounds,
+  countryOverviewBounds,
   DEFAULT_CLUSTER_TEXT_FONT,
   extractClickedParks,
   isCountryMapParkVisible,
   selectClusterTextFont,
   type CountryMapPark,
+  type CountryOutline,
 } from "./country-map";
 
 const sampleParks: CountryMapPark[] = [
@@ -42,6 +44,38 @@ const sampleParks: CountryMapPark[] = [
     geo: undefined,
   },
 ];
+
+describe("country overview", () => {
+  const mainland = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]];
+  const lake = [[3, 3], [3, 5], [5, 5], [5, 3], [3, 3]];
+  const island = [[20, 0], [24, 0], [20, 4], [20, 0]];
+  const outline: CountryOutline = {
+    type: "FeatureCollection",
+    features: [{
+      type: "Feature",
+      properties: {},
+      geometry: { type: "MultiPolygon", coordinates: [[mainland, lake], [island]] },
+    }],
+  };
+
+  it("frames only occupied landmasses and keeps the full outline intact", () => {
+    expect(countryOverviewBounds(outline, [[2, 2]])).toEqual([0, 0, 10, 10]);
+    expect(countryOverviewBounds(outline, [[21, 1]])).toEqual([20, 0, 24, 4]);
+    expect(countryOverviewBounds(outline, [[2, 2], [21, 1]])).toEqual([0, 0, 24, 10]);
+    expect(countryOverviewBounds(outline, [])).toEqual([0, 0, 24, 10]);
+  });
+
+  it("retains pins outside the coastline or in a hole without including empty land", () => {
+    expect(countryOverviewBounds(outline, [[4, 4], [23, 3]])).toEqual([4, 3, 23, 4]);
+  });
+
+  it("includes a single polygon and a coastal pin just beyond its edge", () => {
+    const feature = outline.features[0];
+    const geometry = { type: "Polygon" as const, coordinates: [mainland] };
+    expect(countryOverviewBounds({ ...outline, features: [{ ...feature, geometry }] }, [[2, 2], [-0.1, 2]]))
+      .toEqual([-0.1, 0, 10, 10]);
+  });
+});
 
 describe("country-map helpers", () => {
   it("keeps the Aleutians and mainland US together across the date line", () => {
