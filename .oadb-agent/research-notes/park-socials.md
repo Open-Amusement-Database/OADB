@@ -2087,13 +2087,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1043956; https://marineland.ca/; https://www.marineland.ca/; https://www.marineland.ca/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Marriott's Great America (Maryland–Virginia) — q55622263
-
-- Record: `src/content/parks/marriotts-great-america-marylandvirginia-q55622263.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q55622263; https://en.wikipedia.org/wiki/Marriott%27s_Great_America_%28Maryland%E2%80%93Virginia%29
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Mattel Adventure Park — q107612957
 
 - Record: `src/content/parks/mattel-adventure-park-q107612957.json`; outcome: `notFound`.
