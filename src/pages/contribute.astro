@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EntitySearch from "../components/EntitySearch.astro";
 import "maplibre-gl/dist/maplibre-gl.css";
+
+const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/main/LICENSE.md#contributions";
 ---
 <BaseLayout title="Contribute">
   <div id="contribution" class="mx-auto max-w-2xl">
@@ -16,12 +18,23 @@ import "maplibre-gl/dist/maplibre-gl.css";
         <h2 class="text-xl font-semibold">Drafts on this device</h2>
         <ul id="draft-links" class="mt-3 space-y-2"></ul>
       </section>
+      <section class="mt-8" aria-labelledby="guidelines">
+        <h2 id="guidelines" class="text-xl font-semibold">Before you contribute</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-slate-200">
+          <li>Only share information you can publish under the <a href={contributionTerms}>OADB licenses</a>.</li>
+          <li>Cite your source or say what you saw, where and when.</li>
+          <li>Only upload photos you took and can license under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+        </ul>
+      </section>
     </section>
     <form id="editor" class="space-y-5" hidden>
       <section class="glass-card space-y-4">
         <label>What should we add or change?
-          <textarea id="change" rows="3" maxlength="2000" class="input-field" placeholder="Describe any missing or incorrect information."></textarea>
+          <textarea id="change" rows="3" maxlength="2000" class="input-field" placeholder="Describe any missing or incorrect information." aria-describedby="sharing-help"></textarea>
         </label>
+        <p id="sharing-help" class="meta-text">
+          Use your own words and check your <a target="_blank" rel="noreferrer" href={contributionTerms}>right to share</a>.
+        </p>
         <label>Corrected name <span>(optional)</span><input id="new-name" maxlength="240" class="input-field" /></label>
         <details id="pin-panel">
           <summary id="pin-label" class="cursor-pointer font-semibold"></summary>
@@ -34,13 +47,19 @@ import "maplibre-gl/dist/maplibre-gl.css";
           <button type="button" id="use-gps" class="secondary mt-3">Use my location</button>
           <button type="button" id="clear-pin" class="secondary mt-3">Clear suggested pin</button>
         </details>
-        <label>How do you know? <span>(required for edits)</span><textarea id="evidence" rows="2" maxlength="1000" placeholder="Share a source link or describe what you saw." class="input-field"></textarea></label>
+        <div>
+          <label for="evidence">How do you know? <span>(required for edits)</span></label>
+          <p id="source-help" class="meta-text mt-1">
+            Link to your source or say what you saw, where and when.
+          </p>
+          <textarea id="evidence" rows="3" maxlength="1000" aria-describedby="source-help" placeholder="The ride entrance plaque listed Vekoma in May 2026." class="input-field mt-1.5"></textarea>
+        </div>
       </section>
       <section class="glass-card space-y-3">
         <label>Add your photos<input type="file" id="files" multiple accept="image/*,.heic,.heif" class="input-field" /></label>
         <p class="meta-text">Up to 8 photos of this subject, 3 MB combined after resizing.</p>
         <ul id="photo-list" class="space-y-3"></ul>
-        <label id="license-field" hidden><input type="checkbox" id="owns" /> I took these photos and release them under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</label>
+        <label id="license-field" hidden><input type="checkbox" id="owns" /> I took these photos, have the right to share them and release them under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</label>
       </section>
       <label>Public contributor name<input id="credit" maxlength="240" class="input-field" required autocomplete="nickname" /></label>
       <div class="flex flex-wrap gap-3">
@@ -54,7 +73,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
       <h2 class="text-xl font-semibold">Review your suggestion</h2>
       <ul id="summary" class="list-disc space-y-2 pl-5"></ul>
       <div id="review-images" class="flex flex-wrap gap-2"></div>
-      <p class="meta-text">Submitting publishes these changes and your contributor name in a public GitHub pull request for an OADB editor to review.</p>
+      <p class="meta-text">Your changes, sources, photos and contributor name will be public on GitHub. Remove any private details.</p>
       <div class="flex flex-wrap gap-3">
         <button class="primary" id="submit" type="button">Submit for review</button>
         <button class="secondary" id="edit" type="button">Back to editing</button>
