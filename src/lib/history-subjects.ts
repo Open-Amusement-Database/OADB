@@ -58,7 +58,8 @@ export async function getHistorySubjects() {
     const park = "parkId" in data && typeof data.parkId === "string" ? parks.get(data.parkId) : undefined;
     if ("parkId" in data && data.parkId && !park) continue;
     let href: string | undefined;
-    if ("slug" in data && typeof data.slug === "string") {
+    // Astro can expose a deprecated slug getter even on images, which have no slug.
+    if (collection !== "images" && "slug" in data) {
       if (collection === "parks") href = `/parks/${data.slug}`;
       else if (collection === "organizations") href = `/organizations/${data.slug}`;
       else if (collection === "events") href = eventLinks.get(data.id);
