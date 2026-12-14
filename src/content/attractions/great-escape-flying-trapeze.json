@@ -6,7 +6,7 @@
   "name": "Flying Trapeze",
   "status": "removed",
   "attractionType": "ride",
-  "description": "A chair swing ride acquired in exchange for the AstroWheel.",
+  "description": "A Chance Yo-Yo chair swing that replaced the AstroWheel at Great Escape after its Lake George run.",
   "sources": [
     {
       "name": "Wikipedia contributors — Great Escape ride history",
@@ -23,9 +23,73 @@
     {
       "name": "Great Escape visitor guide, 2022",
       "url": "https://gemap.cbi-games.org/maps/SFGE-22.pdf"
+    },
+    {
+      "name": "Coasterpedia — Lake George Action Park",
+      "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+      "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+    },
+    {
+      "name": "Coasterpedia — Flying Trapeze at Great Escape",
+      "url": "https://coasterpedia.net/wiki/Flying_Trapeze_%28Six_Flags_Great_Escape%29",
+      "description": "Traces the Chance Yo-Yo to Ride and Fun Park through 1992 and identifies the 1993 arrival at Great Escape."
+    },
+    {
+      "name": "Storytown USA — timeline",
+      "url": "https://stusa.wordpress.com/information/timeline/",
+      "description": "The Queensbury chronology lists Trabant in both 1969 and 1993, and Flying Trapeze among the 1993 arrivals."
     }
   ],
   "history": [
+    {
+      "date": "1992",
+      "title": "In service at Lake George",
+      "sources": [
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        },
+        {
+          "name": "Coasterpedia — Flying Trapeze at Great Escape",
+          "url": "https://coasterpedia.net/wiki/Flying_Trapeze_%28Six_Flags_Great_Escape%29",
+          "description": "Traces the Chance Yo-Yo to Ride and Fun Park through 1992 and identifies the 1993 arrival at Great Escape."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5526490"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Last season at Ride and Fun Park",
+      "sources": [
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        },
+        {
+          "name": "Coasterpedia — Flying Trapeze at Great Escape",
+          "url": "https://coasterpedia.net/wiki/Flying_Trapeze_%28Six_Flags_Great_Escape%29",
+          "description": "Traces the Chance Yo-Yo to Ride and Fun Park through 1992 and identifies the 1993 arrival at Great Escape."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
     {
       "date": "1993",
       "title": "Opens at Great Escape",
@@ -33,11 +97,27 @@
         {
           "name": "Wikipedia contributors — Great Escape ride history",
           "url": "https://en.wikipedia.org/wiki/Great_Escape_(amusement_park)"
+        },
+        {
+          "name": "Storytown USA — timeline",
+          "url": "https://stusa.wordpress.com/information/timeline/",
+          "description": "The Queensbury chronology lists Trabant in both 1969 and 1993, and Flying Trapeze among the 1993 arrivals."
+        },
+        {
+          "name": "Coasterpedia — Flying Trapeze at Great Escape",
+          "url": "https://coasterpedia.net/wiki/Flying_Trapeze_%28Six_Flags_Great_Escape%29",
+          "description": "Traces the Chance Yo-Yo to Ride and Fun Park through 1992 and identifies the 1993 arrival at Great Escape."
         }
       ],
       "changes": [
         {
+          "path": "parkId",
+          "oldValue": "q5526490",
+          "newValue": "q2496825"
+        },
+        {
           "path": "status",
+          "oldValue": "removed",
           "newValue": "operating"
         }
       ]
