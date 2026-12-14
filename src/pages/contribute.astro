@@ -13,6 +13,23 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
     <p id="notice" role="status" aria-live="polite" class="my-3 text-sky-200"></p>
     <noscript>Enable JavaScript to prepare and save a local contribution.</noscript>
     <section id="hub" hidden>
+      <section class="glass-card mb-6">
+        <button id="at-park" class="primary inline-flex items-center gap-2" aria-controls="visit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" />
+          </svg>
+          I'm at a park
+        </button>
+        <p class="meta-text mt-2">Find nearby parks on this device to add photos or mark a ride, entrance or exit.</p>
+        <div id="visit" class="mt-4" hidden>
+          <p id="visit-status" class="mb-2 text-sky-200" role="status"></p>
+          <button type="button" class="mb-3 text-sky-300" id="change-park" hidden>Choose another park</button>
+          <label><span id="visit-label">Find a park</span>
+            <input id="visit-filter" type="search" class="input-field" autocomplete="off" />
+          </label>
+          <ul id="visit-list" class="mt-3 max-h-80 divide-y divide-slate-700 overflow-y-auto"></ul>
+        </div>
+      </section>
       <p>Open a park or attraction and choose <strong>Suggest changes</strong> at the bottom of the page.</p>
       <div class="mt-4"><EntitySearch large inlineResults /></div>
       <section id="saved-list" class="content-section" hidden>
@@ -28,6 +45,7 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
         </ul>
       </section>
     </section>
+    <a id="park-return" hidden class="mb-4 inline-block"></a>
     <form id="editor" class="space-y-5" hidden>
       <section class="glass-card space-y-4">
         <label>What should we add or change?
@@ -66,7 +84,7 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
           <textarea id="evidence" rows="3" maxlength="1000" aria-describedby="source-help" placeholder="The ride entrance plaque listed Vekoma in May 2026." class="input-field mt-1.5"></textarea>
         </div>
       </section>
-      <section class="glass-card space-y-3">
+      <section id="photos" class="glass-card space-y-3">
         <label>Add your photos<input type="file" id="files" multiple accept="image/*,.heic,.heif" class="input-field" /></label>
         <p class="meta-text">Up to 8 photos of this subject, 3 MB combined after resizing.</p>
         <ul id="photo-list" class="space-y-3"></ul>

@@ -237,3 +237,60 @@ test("a public photo and correction survive reload locally and upload only after
   await page.goto("/contribute");
   await expect(page.locator("#saved-list")).toBeHidden();
 });
+
+test("a park visitor can find a ride and save independent GPS fixes on mobile", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 51.65, longitude: 5.048 });
+  await page.route("https://cloud.umami.is/script.js", (route) => route.abort());
+  await page.goto("/contribute");
+  await page.getByRole("button", { name: "I'm at a park" }).click();
+  await page.getByRole("button", { name: /^Efteling .*km/ }).click();
+  await expect(page.getByRole("link", { name: "Add park photos" })).toHaveAttribute(
+    "href",
+    /parks=q733234/,
+  );
+  await page.getByLabel("Find a ride or attraction").fill("Python");
+  await page.getByRole("link", { name: "Python", exact: true }).click();
+  await expect(page.locator("#editor > :first-child")).toHaveId("photos");
+  for (const [index, key] of ["ridePin", "pin", "exitPin"].entries()) {
+    await context.setGeolocation({ latitude: 51.65 + index / 1000, longitude: 5.048, accuracy: 4 });
+    const panel = page.locator("#" + key);
+    await panel.locator("summary").click();
+    await panel.getByRole("button", { name: "Use my location" }).click();
+    await expect(panel.getByRole("status")).toContainText("±4 m");
+  }
+  await page.getByLabel("How do you know?").fill("GPS on site this morning.");
+  await page.getByLabel("Public contributor name").fill("Visitor");
+  await page.locator("#preview").click();
+  for (const [label, lat] of [
+    ["Ride", "51.65"],
+    ["Entrance", "51.651"],
+    ["Exit", "51.652"],
+  ]) {
+    await expect(
+      page.locator("#summary li").filter({ hasText: label + " location" }),
+    ).toContainText("→ " + lat + ", 5.048");
+  }
+  await page.reload();
+  await expect(page.locator("#exitPin [data-lat]")).toHaveValue("51.652000");
+  await page.getByRole("link", { name: /More at Efteling/ }).click();
+  await expect(page.getByLabel("Find a ride or attraction")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("visitors can search for their park when location is denied", async ({ page, context }) => {
+  await context.grantPermissions([]);
+  await page.goto("/contribute");
+  await page.locator("#at-park").click();
+  await expect(page.locator("#visit-status")).toContainText("Location unavailable");
+  await page.getByLabel("Find a park", { exact: true }).fill("Efteling");
+  await page.locator("#visit-list button").first().click();
+  await page.getByRole("link", { name: "Add park photos" }).click();
+  await expect(page.locator("#photos")).toBeVisible();
+  await expect(page.locator("#ridePin")).toBeHidden();
+  await expect(page.locator("#pin summary")).toContainText("Park location");
+});

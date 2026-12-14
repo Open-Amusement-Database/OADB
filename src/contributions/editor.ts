@@ -11,7 +11,7 @@ import {
 } from "./model";
 import { getUser, onAuthChange, type User } from "@netlify/identity";
 import { solveChallenge } from "./challenge";
-import type { FieldCatalog } from "../studio/field-catalog";
+import { loadCatalog, setupVisit } from "./visit";
 import { editPin, type DraftPin } from "./pins";
 
 interface Draft {
@@ -19,6 +19,7 @@ interface Draft {
   collection: Suggestion["collection"];
   subjectId: string;
   subjectName: string;
+  visiting?: boolean;
   pins?: Partial<Record<PinKey, DraftPin>>;
   // Drafts from the original single-pin editor.
   originalPin?: Point | null;
@@ -68,6 +69,7 @@ async function init() {
   const subjectId = resumeId ? saved?.subjectId : query.get(collection);
   if (!subjectId) {
     $("hub").hidden = false;
+    setupVisit(query.get("visit"));
     const drafts = await entries<string, Draft>(store);
     for (const [, draft] of drafts) {
       const link = document.createElement("a");
@@ -84,10 +86,7 @@ async function init() {
     $("saved-list").hidden = !drafts.length;
     return;
   }
-  const response = await fetch("/admin/field-data.json");
-  if (!response.ok)
-    throw new Error("OADB could not load this park or attraction. Reload to try again.");
-  const catalog: FieldCatalog = await response.json();
+  const catalog = await loadCatalog();
   const subject = catalog[collection].find((item) => item.id === subjectId && !item.draft);
   if (!subject) throw new Error("This subject is unavailable. Return to its current OADB page.");
   const park = "parkId" in subject ? catalog.parks.find((p) => p.id === subject.parkId) : subject;
@@ -99,6 +98,7 @@ async function init() {
     collection,
     subjectId,
     subjectName: subject.name,
+    visiting: query.has("visit"),
     name: "",
     credit: "",
     evidence: "",
@@ -121,6 +121,14 @@ async function init() {
   $<HTMLTextAreaElement>("evidence").value = draft.evidence;
   const editor = $<HTMLFormElement>("editor");
   const review = $("review");
+  if (draft.visiting && park) {
+    const back = $<HTMLAnchorElement>("park-return");
+    back.textContent = "← More at " + park.name;
+    back.href = "/contribute?visit=" + encodeURIComponent(park.id);
+    back.hidden = false;
+    editor.prepend($("photos"));
+    $("locations").parentElement!.prepend($("locations"));
+  }
   let dirty = false;
   let busy = false;
   let prepared: Suggestion | undefined;
