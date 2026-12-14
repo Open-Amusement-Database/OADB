@@ -3865,13 +3865,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10916203; https://tickikids.com/hk/snoopy-s-world/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Snow King Mountain — q7548259
-
-- Record: `src/content/parks/snow-king-mountain-q7548259.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7548259; https://snowkingmountain.com/; http://www.snowkingmountain.com/; https://snowkingmountain.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Sochi Park — q17333518
 
 - Record: `src/content/parks/sochi-park-q17333518.json`; outcome: `notFound`.
