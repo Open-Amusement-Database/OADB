@@ -4066,13 +4066,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7602080; https://www.nyc.gov/site/ddc/about/press-releases/2024/pr-042924-StarlightPark.page
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Steeplechase Park — q741612
-
-- Record: `src/content/parks/steeplechase-park-q741612.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q741612; https://static.nycgovparks.org/images/pagefiles/203/Coney-Island-Carousel-Notice-of-Public-Hearing-Final__676adfb5bd991.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Storybook Land — q7620441
 
 - Record: `src/content/parks/storybook-land-q7620441.json`; outcome: `notFound`.
