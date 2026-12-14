@@ -6,15 +6,126 @@
   "name": "Mistral Flying Machine",
   "status": "removed",
   "attractionType": "ride",
-  "description": "The 2007 rescue campaign reported removal into storage for a proposed heritage park; later installation has not been established.",
+  "description": "The Flying Scooters at Clementon are reported to have reached Southport after a period in storage. The ten-tub ride entered the Dreamland collection in 2007. By 2015 key parts were missing.",
   "sources": [
     {
       "name": "Save Dreamland Campaign — 2007 ride rescue",
       "url": "https://www.joylandbooks.com/scenicrailway/documents/PRESSRELEASE070611.pdf",
       "description": "Contemporary first-party rescue campaign lists distinct Southport attractions removed into storage in 2007; proposed Dreamland placement does not establish later installation."
+    },
+    {
+      "name": "Coasterpedia — Mistral Flying Machine",
+      "url": "https://coasterpedia.net/wiki/Mistral_Flying_Machine",
+      "description": "Tracks the Clementon Flying Scooters through storage and export to England. The Southport campaign confirms the model and reopening year but does not document the American sale."
+    },
+    {
+      "name": "Save Dreamland Campaign — Flying Scooters",
+      "url": "https://www.joylandbooks.com/scenicrailway/images/conceptplan2/concept33.htm",
+      "description": "Ten tubs, Bisch Rocco, 1997 installation as Mistral Flying Machine with photos taken in 2000 and 2007."
+    },
+    {
+      "name": "Trust Ride Review and Assessment, March 2015",
+      "url": "https://web.archive.org/web/20250723113437id_/https://www.whatdotheyknow.com/request/information_regarding_dreamland/response/663022/attach/21/Trust%20Ride%20Review%20Final.docx?cookie_passthrough=1",
+      "description": "The Dreamland review identifies the Southport machine and missing parts. The Trust allocated it for reuse in theming or education rather than restoration."
+    },
+    {
+      "name": "Clementon Park and Splash World — ride history",
+      "url": "https://coasterpedia.net/wiki/Clementon_Park_and_Splash_World",
+      "description": "Historical roster with manufacturers and operating periods. Use permit records for equipment and contemporary sources where dates differ."
     }
   ],
   "history": [
+    {
+      "date": "1987",
+      "title": "Flying Scooters leave service in New Jersey",
+      "sources": [
+        {
+          "name": "Coasterpedia — Mistral Flying Machine",
+          "url": "https://coasterpedia.net/wiki/Mistral_Flying_Machine",
+          "description": "Tracks the Clementon Flying Scooters through storage and export to England. The Southport campaign confirms the model and reopening year but does not document the American sale."
+        },
+        {
+          "name": "Clementon Park and Splash World — ride history",
+          "url": "https://coasterpedia.net/wiki/Clementon_Park_and_Splash_World",
+          "description": "Historical roster with manufacturers and operating periods. Use permit records for equipment and contemporary sources where dates differ."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5131502"
+        },
+        {
+          "path": "name",
+          "newValue": "Flying Scooters"
+        },
+        {
+          "path": "slug",
+          "newValue": "clementon-flying-scooters"
+        },
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "1997",
+      "title": "Rebuilt as Mistral Flying Machine in Southport",
+      "sources": [
+        {
+          "name": "Coasterpedia — Mistral Flying Machine",
+          "url": "https://coasterpedia.net/wiki/Mistral_Flying_Machine",
+          "description": "Tracks the Clementon Flying Scooters through storage and export to England. The Southport campaign confirms the model and reopening year but does not document the American sale."
+        },
+        {
+          "name": "Save Dreamland Campaign — Flying Scooters",
+          "url": "https://www.joylandbooks.com/scenicrailway/images/conceptplan2/concept33.htm",
+          "description": "Ten tubs, Bisch Rocco, 1997 installation as Mistral Flying Machine with photos taken in 2000 and 2007."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5131502",
+          "newValue": "q3338999"
+        },
+        {
+          "path": "name",
+          "oldValue": "Flying Scooters",
+          "newValue": "Mistral Flying Machine"
+        },
+        {
+          "path": "slug",
+          "oldValue": "clementon-flying-scooters",
+          "newValue": "southport-mistral-flying-machine-former"
+        },
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Last reported season in Southport",
+      "sources": [
+        {
+          "name": "Coasterpedia — Mistral Flying Machine",
+          "url": "https://coasterpedia.net/wiki/Mistral_Flying_Machine",
+          "description": "Tracks the Clementon Flying Scooters through storage and export to England. The Southport campaign confirms the model and reopening year but does not document the American sale."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
     {
       "date": "2007",
       "title": "Removed into storage",
@@ -25,6 +136,23 @@
           "description": "Contemporary first-party rescue campaign lists distinct Southport attractions removed into storage in 2007; proposed Dreamland placement does not establish later installation."
         }
       ]
+    },
+    {
+      "date": "2015-03",
+      "title": "Review rules out restoration for Dreamland",
+      "sources": [
+        {
+          "name": "Trust Ride Review and Assessment, March 2015",
+          "url": "https://web.archive.org/web/20250723113437id_/https://www.whatdotheyknow.com/request/information_regarding_dreamland/response/663022/attach/21/Trust%20Ride%20Review%20Final.docx?cookie_passthrough=1",
+          "description": "The Dreamland review identifies the Southport machine and missing parts. The Trust allocated it for reuse in theming or education rather than restoration."
+        }
+      ]
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "bisch-rocco"
+  ],
+  "rideModel": {
+    "rideModelId": "bisch-rocco-flying-scooters"
+  }
 }
