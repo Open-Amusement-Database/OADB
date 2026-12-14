@@ -221,13 +221,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11657519; http://www.ithiroba.net/~barutononiwa/; https://www.ithiroba.net/~barutononiwa/; https://aroundus.com/p/11766472-baruto-no-niwa
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Bay Beach Amusement Park — q4873935
-
-- Record: `src/content/parks/bay-beach-amusement-park-q4873935.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4873935; https://greenbaywi.gov/445/Bay-Beach; https://www.greenbaywi.gov/BayBeach; https://www.greenbaywi.gov/BayBeach
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Beast Land — q136842116
 
 - Record: `src/content/parks/beast-land-q136842116.json`; outcome: `notInvestigated`.

@@ -1,0 +1,80 @@
+{
+  "id": "bay-beach-east-end-train",
+  "slug": "east-end-train",
+  "name": "East End Train",
+  "draft": false,
+  "parkId": "q4873935",
+  "status": "sbno",
+  "attractionType": "ride",
+  "description": "The older train route follows the waterfront behind the pavilion. The city plans to reopen it in 2027 after track repairs.",
+  "rideModel": "unknown",
+  "sources": [
+    {
+      "name": "City of Green Bay — East End Train",
+      "url": "https://www.greenbaywi.gov/486/Train",
+      "description": "The city and NBC 26 date this ride to 1956. The earlier train was replaced in the mid-1950s. Purchase dates for individual locomotives differ from opening dates for the line."
+    },
+    {
+      "name": "City of Green Bay — Bay Beach park map",
+      "url": "https://www.greenbaywi.gov/DocumentCenter/View/1157/Bay-Beach-Park-Map-PDF#page=1",
+      "description": "The map distinguishes two train lines. The ride list still includes Chairplane and predates the 2023 changes."
+    },
+    {
+      "name": "Amusement Today — Bay Beach management interview, November 2018",
+      "url": "https://amusementtoday.com/backissues/AT-Nov-I-2018-LR.pdf#page=24"
+    },
+    {
+      "name": "NBC 26 — Historic Bay Beach train to undergo repairs",
+      "url": "https://www.nbc26.com/greenbay/historic-bay-beach-train-to-undergo-118-000-repairs"
+    },
+    {
+      "name": "City of Green Bay — 2027 budget, previous year’s accomplishments",
+      "url": "https://www.greenbaywi.gov/ArchiveCenter/ViewFile/Item/871#page=117"
+    },
+    {
+      "name": "Green Bay Park and Recreation Department — historical outline",
+      "url": "https://parchive.pivotrock.net/baybeach/history.html",
+      "description": "Archived departmental chronology. Its compiler marks the outline incomplete and unverified."
+    },
+    {
+      "name": "City of Green Bay — Bay Beach ride directory and ticket chart",
+      "url": "https://www.greenbaywi.gov/456/Rides"
+    }
+  ],
+  "history": [
+    {
+      "date": "1956",
+      "title": "Opens at Bay Beach",
+      "sources": [
+        {
+          "name": "City of Green Bay — East End Train",
+          "url": "https://www.greenbaywi.gov/486/Train",
+          "description": "The city and NBC 26 date this ride to 1956. The earlier train was replaced in the mid-1950s. Purchase dates for individual locomotives differ from opening dates for the line."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Track inspection keeps the east line closed",
+      "sources": [
+        {
+          "name": "NBC 26 — Historic Bay Beach train to undergo repairs",
+          "url": "https://www.nbc26.com/greenbay/historic-bay-beach-train-to-undergo-118-000-repairs"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ]
+}
