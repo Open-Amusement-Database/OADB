@@ -4084,13 +4084,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7757103; https://www.thepikelbc.com/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Thrill-Ville USA — q7798170
-
-- Record: `src/content/parks/thrill-ville-usa-q7798170.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7798170; https://web.archive.org/web/20071007170553/http://www.thrillvilleusa.homestead.com/; https://themeparkspot.com/park/thrill-ville-us/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Tianjin TEDA Aircraft Carrier Theme Park — q136850265
 
 - Record: `src/content/parks/tianjin-teda-aircraft-carrier-theme-park-q136850265.json`; outcome: `blocked`.
