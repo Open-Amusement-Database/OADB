@@ -9,7 +9,7 @@ import {
   type Suggestion,
 } from "./model";
 import { getUser, onAuthChange, type User } from "@netlify/identity";
-import { challenge } from "./challenge";
+import { solveChallenge } from "./challenge";
 import type { FieldCatalog } from "../studio/field-catalog";
 import type { Map as LocationMap, Marker } from "../lib/maplibre";
 
@@ -393,7 +393,8 @@ async function init() {
         throw new Error("Contributor submissions are unavailable. Your draft is saved.");
       const data = new FormData();
       data.set("suggestion", JSON.stringify(prepared));
-      if (!(await state.json()).verified) data.set("challenge", await challenge());
+      const { challenge } = await state.json();
+      if (challenge) data.set("challenge", await solveChallenge(challenge));
       draft.photos.forEach(({ file }) => data.append("photo", file, "photo.jpg"));
       notice("Opening your pull request…");
       const response = await fetch("/api/contributions", { method: "POST", body: data });

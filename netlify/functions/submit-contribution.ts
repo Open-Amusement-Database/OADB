@@ -1,6 +1,6 @@
 import { getUser, verifyRequestOrigin } from "@netlify/identity";
 import { getStore } from "@netlify/blobs";
-import { verifyChallenge } from "../../src/contributions/verification";
+import { createChallenge, verifyChallenge } from "../../src/contributions/verification";
 import { maxPhotoBytes, suggestion } from "../../src/contributions/model";
 import { ContributionError, githubApp, publishSuggestion } from "../../src/contributions/publish";
 
@@ -21,8 +21,10 @@ export default async function submit(request: Request) {
     const verified = Boolean(
       user.invitedAt || user.appMetadata?.oadbVerified === true || (await store.get(user.id)),
     );
-    if (request.method === "GET")
-      return Response.json({ verified }, { headers: { "Cache-Control": "private, no-store" } });
+    if (request.method === "GET") {
+      const challenge = verified ? null : createChallenge("contributor", user.id);
+      return Response.json({ challenge }, { headers: { "Cache-Control": "private, no-store" } });
+    }
     const form = await request.formData().catch(() => {
       throw new ContributionError("Invalid contribution form.");
     });
@@ -51,7 +53,7 @@ export default async function submit(request: Request) {
       photos.push(Buffer.from(await file.arrayBuffer()));
     }
     if (!verified) {
-      if (!(await verifyChallenge(form.get("challenge"))))
+      if (!verifyChallenge("contributor", user.id, form.get("challenge")))
         throw new ContributionError("Complete the one-time account check and try again.", 403);
       await store.set(user.id, "verified");
     }

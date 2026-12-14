@@ -118,11 +118,14 @@ To enable submissions on a Netlify deployment:
   optionally enable GitHub under external providers. Invite-only users can accept their
   invitation on the account page by choosing a password. Guests who sign in or confirm their
   email in the same browser return to their saved suggestion for a final review.
-- For self-registration, configure an invisible Cloudflare Turnstile widget for the deployed
-  hostname. Set `PUBLIC_TURNSTILE_SITE_KEY` at build time and `TURNSTILE_SECRET_KEY` for Functions.
-  The Identity validation hook checks email signups. GitHub users complete the check on their
-  first submission. The site-wide Blobs store `contributor-verification` holds their verification
-  flag. Explicitly invited users can contribute without this check.
+- Set `OADB_POW_SECRET` for Netlify Functions to a random 32-byte key encoded as hex. Use a
+  separate key per deploy context. The browser solves a small proof of work in a worker on
+  email signup or the first GitHub submission. Invitations bypass the check. The Identity
+  hook verifies the proof against the signup email. For GitHub, the submission function
+  verifies it against the authenticated user ID and saves the verification flag in the
+  `contributor-verification` Blobs store. The server signs the purpose, data, timestamp, salt
+  and solution with HMAC-SHA256. A proof can be retried for the same purpose and data for
+  five minutes. No challenge records are stored.
 - Install a GitHub App on this repository with **Contents: read and write** and **Pull requests:
   read and write**. Set `OADB_GITHUB_APP_ID`, `OADB_GITHUB_INSTALLATION_ID` and
   `OADB_GITHUB_PRIVATE_KEY` as server-only Function environment variables.

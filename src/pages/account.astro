@@ -36,9 +36,8 @@ import { faGithub } from "@fortawesome/free-brands-svg-icons";
           <button id="login" type="submit" class="grow rounded-xl bg-sky-300 px-4 py-2.5 font-semibold text-sky-950 hover:bg-sky-200">Sign in</button>
           <button id="register" type="submit" class="grow rounded-xl border border-sky-300 px-4 py-2.5 font-semibold text-sky-200 hover:bg-sky-300/10" hidden>Create account</button>
         </div>
-        <p id="signup-unavailable" class="meta-text" hidden>Email sign-up is temporarily unavailable.</p>
       </form>
-      <div id="challenge" data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? ""}></div>
+      <p id="signup-status" role="status" class="meta-text mt-2 empty:hidden"></p>
       <a id="continue" class="mt-6 inline-block font-semibold" href="/" hidden>Go to OADB →</a>
     </section>
   </div>

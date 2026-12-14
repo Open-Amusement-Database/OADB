@@ -9,7 +9,7 @@ import {
   signup,
   updateUser,
 } from "@netlify/identity";
-import { challenge } from "./challenge";
+import { solveChallenge } from "./challenge";
 
 function element<T extends HTMLElement = HTMLElement>(id: string) {
   return document.getElementById(id) as T;
@@ -57,6 +57,7 @@ async function act(operation: () => Promise<void>) {
   } catch (error) {
     element("error").textContent = error instanceof Error ? error.message : "Please try again.";
   } finally {
+    element("signup-status").textContent = "";
     form.inert = false;
   }
 }
@@ -132,7 +133,7 @@ async function init() {
     );
     return;
   }
-  const canRegister = !settings.disableSignup && Boolean(element("challenge").dataset.sitekey);
+  const canRegister = !settings.disableSignup;
   title.textContent = canRegister ? "Sign in or create an account" : "Sign in to OADB";
   notice.textContent = draftId ? "We’ll return you to your suggestion for review." : "";
   email.disabled = false;
@@ -140,7 +141,6 @@ async function init() {
   element("github-option").hidden = !settings.providers.github;
   recover.hidden = false;
   register.hidden = !canRegister;
-  element("signup-unavailable").hidden = settings.disableSignup || canRegister;
   element("github-login").onclick = () => {
     if (draftId) sessionStorage.setItem(oauthDraft, draftId);
     else sessionStorage.removeItem(oauthDraft);
@@ -166,9 +166,16 @@ async function init() {
     event.preventDefault();
     void act(async () => {
       if (canRegister && event.submitter === register) {
-        const user = await signup(email.value, password.value, {
-          signupChallenge: await challenge(),
+        const address = email.value.trim();
+        element("signup-status").textContent = "Checking your signup…";
+        const response = await fetch("/api/signup-challenge", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: address }),
         });
+        if (!response.ok) throw new Error("Couldn’t start signup. Please try again later.");
+        const signupChallenge = await solveChallenge(await response.json());
+        const user = await signup(address, password.value, { signupChallenge });
         if (!user.confirmedAt) {
           if (draftId) localStorage.setItem("oadb:signup:" + user.id, draftId);
           showMessage(

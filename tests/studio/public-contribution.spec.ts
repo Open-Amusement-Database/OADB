@@ -2,6 +2,14 @@ import { expect, test, type BrowserContext } from "@playwright/test";
 import { createHash } from "node:crypto";
 import jpeg from "jpeg-js";
 
+const puzzle = {
+  salt: "0123456789abcdef0123456789abcdef",
+  iat: 1700000000000,
+  signature: "a".repeat(64),
+  limit: 262144,
+  target: createHash("sha256").update("0123456789abcdef0123456789abcdef:123456").digest("hex"),
+};
+
 async function mockIdentity(context: BrowserContext, avatarUrl?: string) {
   const user = {
     id: "test-user",
@@ -99,20 +107,12 @@ test("email confirmation in another tab resumes the guest's exact review", async
 }) => {
   await mockIdentity(context);
   await context.route("https://cloud.umami.is/script.js", (route) => route.abort());
-  await page.route("**/account?draft=*", async (route) => {
-    const response = await route.fetch();
-    const body = (await response.text()).replace(
-      /data-sitekey(?:="[^"]*")?/,
-      'data-sitekey="test"',
-    );
-    await route.fulfill({ response, body });
+  let challenges = 0;
+  await page.route("**/api/signup-challenge", (route) => {
+    challenges++;
+    expect(route.request().postDataJSON()).toEqual({ email: "visitor@example.org" });
+    return route.fulfill({ json: puzzle });
   });
-  await page.route("https://challenges.cloudflare.com/**", (route) =>
-    route.fulfill({
-      contentType: "application/javascript",
-      body: 'window.turnstile = { render(node, options) { options.callback("test") }, remove() {} }',
-    }),
-  );
   await page.goto("/contribute?attractions=q15727");
   await page.getByLabel("What should we add or change?").fill("Add Vekoma.");
   await page.getByLabel("How do you know?").fill("Ride manual.");
@@ -135,8 +135,15 @@ test("email confirmation in another tab resumes the guest's exact review", async
   await page.getByLabel("Password", { exact: true }).press("Enter");
   await expect(page.getByRole("alert")).toContainText("Invalid login credentials");
   expect(signups).toBe(0);
+  expect(challenges).toBe(0);
+  const signup = page.waitForRequest("**/.netlify/identity/signup");
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  expect(challenges).toBe(1);
+  expect(JSON.parse((await signup).postDataJSON().data.signupChallenge)).toMatchObject({
+    answer: 123456,
+    signature: puzzle.signature,
+  });
   expect(signups).toBe(1);
   const callback = await context.newPage();
   await callback.goto("/#confirmation_token=example-confirmation", { waitUntil: "commit" });
@@ -195,8 +202,9 @@ test("a public photo and correction survive reload locally and upload only after
   expect(posts).toEqual([]);
   await mockIdentity(page.context());
   await page.route("**/api/contributions", (route) => {
-    if (route.request().method() === "GET") return route.fulfill({ json: { verified: true } });
+    if (route.request().method() === "GET") return route.fulfill({ json: { challenge: puzzle } });
     expect(route.request().postDataBuffer()?.includes(Buffer.from("Entrance sign"))).toBe(true);
+    expect(route.request().postDataBuffer()?.includes(Buffer.from('"answer":123456'))).toBe(true);
     return route.fulfill({
       json: { url: "https://github.com/Open-Amusement-Database/OADB/pull/123" },
     });
