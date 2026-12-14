@@ -1,0 +1,90 @@
+<div class="relative flex min-w-12 justify-end text-sm font-medium">
+  <a id="nav-sign-in" class="py-2" href="/account">Sign in</a>
+  <details id="account-menu" hidden>
+    <summary
+      aria-label="Account"
+      title="Account"
+      class="relative grid size-9 cursor-pointer list-none place-items-center overflow-hidden rounded-full bg-sky-200 font-bold text-sky-950 ring-1 ring-sky-300/50 hover:ring-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 [&::-webkit-details-marker]:hidden"
+    ></summary>
+    <div class="absolute right-0 z-50 mt-2 w-60 rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl">
+      <p class="border-b border-slate-700 px-3 py-2 text-xs text-slate-400">
+        Signed in as
+        <strong class="mt-1 block text-sm break-words text-white"></strong>
+      </p>
+      <button type="button" class="mt-1 w-full cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-slate-800">Sign out</button>
+      <p role="alert" class="px-3 py-2 text-rose-200 empty:hidden"></p>
+    </div>
+  </details>
+</div>
+
+<script>
+  import { getUser, logout, onAuthChange, type User } from "@netlify/identity";
+
+  async function gravatar(email: string) {
+    const bytes = new TextEncoder().encode(email.trim().toLowerCase());
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    return `https://gravatar.com/avatar/${hash}?s=72&d=404`;
+  }
+
+  const menu = document.querySelector<HTMLDetailsElement>("#account-menu");
+  if (menu) {
+    const signIn = document.getElementById("nav-sign-in")!;
+    const avatar = menu.querySelector("summary")!;
+    const signOut = menu.querySelector("button")!;
+    const error = menu.querySelector('[role="alert"]')!;
+
+    const render = (user: User | null) => {
+      signIn.hidden = !!user;
+      menu.hidden = !user;
+      menu.open = false;
+      error.textContent = "";
+      menu.querySelector("strong")!.textContent = user?.email || user?.name || "";
+      avatar.replaceChildren();
+      if (!user) return;
+      avatar.textContent = (user.name?.trim() || user.email || "O").slice(0, 1).toUpperCase();
+
+      // Keep the initial visible until the photo loads. Each session gets its own image.
+      const photo = new Image(36, 36);
+      photo.alt = "";
+      photo.referrerPolicy = "no-referrer";
+      photo.className = "absolute inset-0 rounded-full bg-sky-200 object-cover";
+      photo.hidden = true;
+      photo.onload = () => { photo.hidden = false; };
+      avatar.append(photo);
+      const tryGravatar = async () => {
+        photo.onerror = null;
+        if (user.email && crypto.subtle) photo.src = await gravatar(user.email);
+      };
+      if (user.pictureUrl?.startsWith("https://avatars.githubusercontent.com/")) {
+        photo.onerror = tryGravatar;
+        photo.src = user.pictureUrl;
+      } else {
+        void tryGravatar();
+      }
+    };
+
+    void getUser().then(render);
+    onAuthChange((_, user) => render(user));
+    document.addEventListener("click", event => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        menu.open = false;
+        avatar.focus();
+      }
+    });
+    signOut.onclick = async () => {
+      signOut.disabled = true;
+      try {
+        await logout();
+        signIn.focus();
+      } catch {
+        error.textContent = "Couldn’t sign out. Please try again.";
+      } finally {
+        signOut.disabled = false;
+      }
+    };
+  }
+</script>
