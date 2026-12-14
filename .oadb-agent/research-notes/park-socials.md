@@ -1198,6 +1198,13 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q63762656; https://www.globe.com.ph/sites/default/files/reports/secpse/2023/A.%20Annual/I.%20General%20Information%20Sheet/Globe-Telecom-Amended-GIS-2023-wbo-Redacted-MBT.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
+### Golden City Amusement Park — q49494388
+
+- Record: `src/content/parks/golden-city-amusement-park-q49494388.json`; outcome: `notInvestigated`.
+- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
+- Evidence/discovery: https://www.wikidata.org/wiki/Q49494388; https://www.nyc.gov/assets/planning/downloads/pdf/our-work/plans/brooklyn/canarsie/summary-report-canarsie.pdf
+- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+
 ### Gopal Fun Park — q97279927
 
 - Record: `src/content/parks/gopal-fun-park-q97279927.json`; outcome: `notFound`.
