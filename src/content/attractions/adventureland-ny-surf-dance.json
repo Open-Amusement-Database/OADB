@@ -1,0 +1,85 @@
+{
+  "id": "adventureland-ny-surf-dance",
+  "slug": "adventureland-ny-surf-dance",
+  "draft": false,
+  "parkId": "q7600665",
+  "name": "Surf Dance",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A Mondial Super Nova platform ride now at Star City in the Philippines.",
+  "manufacturerIds": [
+    "mondial-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "mondial-super-nova"
+  },
+  "sources": [
+    {
+      "name": "Amusement Today — Adventureland book review, November 2014, p. 85",
+      "url": "https://www.amusementtoday.com/backissues/at_nov_2014_web.pdf#page=85",
+      "description": "Identifies the former Long Island ride as a Mondial Supernova."
+    },
+    {
+      "name": "Ride-Index — Surf Dance",
+      "url": "https://ride-index.de/2005/02/28/surf-dance/",
+      "description": "Traces the 1991 traveling ride from Schäfer to Adventureland in 1993 and Star City from 2007. Gives 2006 as the New York end year."
+    },
+    {
+      "name": "onride.de — Mondial Super Nova history",
+      "url": "https://klassik.onride.de/viewtopic.php?start=0&t=11688",
+      "description": "A January 2006 report in the thread specifically dates disassembly to October 2005 and describes shipping to Manila. Preferred over the retrospective 2006 end year."
+    },
+    {
+      "name": "Star City — rides and attractions",
+      "url": "https://starcity.com.ph/rides-and-attractions",
+      "description": "Official destination directory lists Surf Dance as open."
+    }
+  ],
+  "history": [
+    {
+      "date": "1991",
+      "title": "Traveled with Schäfer in Germany"
+    },
+    {
+      "date": "1993",
+      "title": "Opened at Adventureland",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q4033432"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2005-10",
+      "title": "Dismantled for shipment to Manila",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Installed at Star City",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q4033432",
+          "newValue": "q7600665"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
