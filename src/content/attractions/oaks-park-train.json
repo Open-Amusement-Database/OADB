@@ -1,0 +1,145 @@
+{
+  "id": "oaks-park-train",
+  "slug": "oaks-park-train",
+  "draft": false,
+  "name": "Oaks Park Train",
+  "sources": [
+    {
+      "name": "Oaks Amusement Park — Ride Guide",
+      "url": "https://www.oakspark.com/ride-guide",
+      "description": "Listed in the 2026 ride lineup. The park schedules the regular ride season to resume on March 20, 2027."
+    },
+    {
+      "name": "Oaks Amusement Park — 2026 park map",
+      "url": "https://www.oakspark.com/pub/doc/Park-Map-2026.pdf",
+      "description": "Construction edition showing the rides, train circuit, games pavilion, rink, arcade and miniature golf."
+    },
+    {
+      "name": "TrainPages — Oaks Amusement Park, May 2014",
+      "url": "https://trainpages.blogspot.com/2014/05/farewell-is-not-forever-part-4-oaks.html",
+      "description": "Identifies the Seattle zoo train, its 1980 removal and the pictured May 17, 1981 christening button. Prefer the dated artifact for the dedication over the later 1985 service claim. Also describes the steam and G-16 predecessors."
+    },
+    {
+      "name": "Seattle Now & Then — July 2023",
+      "url": "https://pauldorpat.com/2023/07/",
+      "description": "Distinguishes the miniature train at Woodland Park Zoo from the full-size locomotive on display."
+    },
+    {
+      "name": "Robert D. West — Portland Places, January 2015",
+      "url": "https://placespages.blogspot.com/2015/01/portland-places-oaks-amusement-park.html",
+      "description": "The author links the previous Seattle zoo directly to zoo.org despite spelling it Woodlawn. Identifies Chance and the 24-inch gauge."
+    },
+    {
+      "name": "Amusement Today — December 2026, p. 50",
+      "url": "https://amusementtoday.com/issues/2026/202612/",
+      "description": "The park confirms its original railroad owner and operator. The train closed in July for rerouting. A spring return and new Chance electric locomotive are planned for 2027, retaining the cars."
+    }
+  ],
+  "history": [
+    {
+      "date": "1980",
+      "title": "Miniature train removed from Woodland Park Zoo",
+      "sources": [
+        {
+          "name": "TrainPages — Oaks Amusement Park, May 2014",
+          "url": "https://trainpages.blogspot.com/2014/05/farewell-is-not-forever-part-4-oaks.html",
+          "description": "Identifies the Seattle zoo train, its 1980 removal and the pictured May 17, 1981 christening button. Prefer the dated artifact for the dedication over the later 1985 service claim. Also describes the steam and G-16 predecessors."
+        },
+        {
+          "name": "Seattle Now & Then — July 2023",
+          "url": "https://pauldorpat.com/2023/07/",
+          "description": "Distinguishes the miniature train at Woodland Park Zoo from the full-size locomotive on display."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q8032871"
+        },
+        {
+          "path": "name",
+          "newValue": "Miniature Train"
+        },
+        {
+          "path": "slug",
+          "newValue": "miniature-train"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "chance-rides"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "chance-cp-huntington"
+          }
+        },
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ],
+      "description": "This Chance C.P. Huntington ran at the zoo before its move to Portland."
+    },
+    {
+      "date": "1981-05-17",
+      "title": "C.P. Huntington christened at Oaks Park",
+      "sources": [
+        {
+          "name": "TrainPages — Oaks Amusement Park, May 2014",
+          "url": "https://trainpages.blogspot.com/2014/05/farewell-is-not-forever-part-4-oaks.html",
+          "description": "Identifies the Seattle zoo train, its 1980 removal and the pictured May 17, 1981 christening button. Prefer the dated artifact for the dedication over the later 1985 service claim. Also describes the steam and G-16 predecessors."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q14709151",
+          "oldValue": "q8032871"
+        },
+        {
+          "path": "name",
+          "newValue": "Oaks Park Train",
+          "oldValue": "Miniature Train"
+        },
+        {
+          "path": "slug",
+          "newValue": "oaks-park-train",
+          "oldValue": "miniature-train"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2026-07",
+      "title": "Service pauses for track relocation within the park",
+      "sources": [
+        {
+          "name": "Amusement Today — December 2026, p. 50",
+          "url": "https://amusementtoday.com/issues/2026/202612/",
+          "description": "The park confirms its original railroad owner and operator. The train closed in July for rerouting. A spring return and new Chance electric locomotive are planned for 2027, retaining the cars."
+        }
+      ]
+    }
+  ],
+  "parkId": "q14709151",
+  "status": "operating",
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "chance-cp-huntington"
+  },
+  "trajectory": {
+    "trackGaugeMm": 609.6
+  },
+  "manufacturerIds": [
+    "chance-rides"
+  ],
+  "description": "The C.P. Huntington train runs through the picnic grounds. Track work interrupted service in July 2026. The park plans to keep the passenger cars when it introduces an electric locomotive in 2027."
+}
