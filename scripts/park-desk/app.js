@@ -22,6 +22,7 @@ function params() {
     model: value("model"),
     mode: el("modeField").hidden ? null : value("mode"),
     alwaysApprove: value("provider") === "Grok Build" && el("alwaysApprove").checked,
+    workers: Number.isInteger(el("workers").valueAsNumber) ? el("workers").valueAsNumber : 1,
     cutoff: value("cutoff") === "" ? null : el("cutoff").valueAsNumber,
     antigravityCutoffs: Object.fromEntries(
       [...el("antigravityWindows").querySelectorAll("input")]
@@ -143,32 +144,11 @@ function activityText(s) {
   if (s.busy === "Researching") return "Waiting for the current question.";
   return "";
 }
-function renderChecklist(s) {
-  const id = s.state.claim?.id;
-  show("parkChecklist", Boolean(id));
-  if (!id) return;
-  const note = activityText(s);
-  show("activity", Boolean(note));
-  text("activity", note);
-  const groups = Object.entries(s.checklist || {});
-  const name = s.rows.find((row) => row.id === id)?.name || id;
-  const key = JSON.stringify([id, name, groups]);
-  if (checklistKey === key) return;
-  checklistKey = key;
-  const items = groups.flatMap(([, entries]) => entries);
-  const reviewed = items.filter((item) => item.status === "Reviewed").length;
-  text("checklistTitle", name + " research checklist");
-  text(
-    "checklistSummary",
-    items.length
-      ? reviewed + " of " + items.length + " listed items reviewed"
-      : "Waiting for the worker’s first checklist.",
-  );
-  show("checklistBar", items.length > 0);
-  el("checklistBar").max = items.length || 1;
-  el("checklistBar").value = reviewed;
-  const container = el("checklistItems");
-  container.replaceChildren();
+function checklistEntries(groups) {
+  return groups.flatMap(([, entries]) => entries);
+}
+function checklistList(groups) {
+  const fragment = document.createDocumentFragment();
   for (const [group, entries] of groups) {
     const heading = document.createElement("h4");
     heading.textContent = group;
@@ -182,7 +162,81 @@ function renderChecklist(s) {
       row.append(badge, document.createTextNode(label));
       list.append(row);
     }
-    container.append(heading, list);
+    fragment.append(heading, list);
+  }
+  return fragment;
+}
+function renderChecklist(s) {
+  const ids = s.inflight?.length ? s.inflight : s.state.claim?.id ? [s.state.claim.id] : [];
+  show("parkChecklist", ids.length > 0);
+  if (!ids.length) {
+    checklistKey = "";
+    return;
+  }
+  if (ids.length === 1) {
+    const note = activityText(s);
+    show("activity", Boolean(note));
+    text("activity", note);
+    const groups = Object.entries(s.checklist || {});
+    const name = s.rows.find((row) => row.id === ids[0])?.name || ids[0];
+    const key = JSON.stringify([ids[0], name, groups]);
+    if (checklistKey === key) return;
+    checklistKey = key;
+    const items = checklistEntries(groups);
+    const reviewed = items.filter((item) => item.status === "Reviewed").length;
+    text("checklistTitle", name + " research checklist");
+    text(
+      "checklistSummary",
+      items.length
+        ? reviewed + " of " + items.length + " listed items reviewed"
+        : "Waiting for the worker’s first checklist.",
+    );
+    show("checklistBar", items.length > 0);
+    el("checklistBar").max = items.length || 1;
+    el("checklistBar").value = reviewed;
+    el("checklistItems").replaceChildren(checklistList(groups));
+    return;
+  }
+  show("activity", false);
+  const blocks = ids.map((id) => ({
+    id,
+    name: s.rows.find((row) => row.id === id)?.name || id,
+    groups: Object.entries((s.checklists || {})[id] || {}),
+    status: (s.activities || {})[id]?.status || "",
+    at: (s.activities || {})[id]?.at || "",
+  }));
+  const items = blocks.flatMap((block) => checklistEntries(block.groups));
+  const reviewed = items.filter((item) => item.status === "Reviewed").length;
+  text("checklistTitle", "Research checklists");
+  text(
+    "checklistSummary",
+    items.length
+      ? reviewed + " of " + items.length + " listed items reviewed"
+      : "Waiting for the workers’ first checklists.",
+  );
+  show("checklistBar", items.length > 0);
+  el("checklistBar").max = items.length || 1;
+  el("checklistBar").value = reviewed;
+  const key = JSON.stringify(blocks.map(({ at, ...block }) => block));
+  if (checklistKey === key) {
+    for (const block of blocks) {
+      const note = el("checklistItems").querySelector(`[data-park="${block.id}"] p`);
+      if (note) note.textContent = block.at ? block.status + " · " + ago(block.at) : block.status;
+    }
+    return;
+  }
+  checklistKey = key;
+  const container = el("checklistItems");
+  container.replaceChildren();
+  for (const block of blocks) {
+    const section = document.createElement("section");
+    section.dataset.park = block.id;
+    const heading = document.createElement("h4");
+    heading.textContent = block.name;
+    const note = document.createElement("p");
+    note.textContent = block.status ? (block.at ? block.status + " · " + ago(block.at) : block.status) : "";
+    section.append(heading, note, checklistList(block.groups));
+    container.append(section);
   }
 }
 
@@ -236,6 +290,7 @@ function render(s) {
     requestedModel = s.state.model || "";
     requestedMode = s.state.mode || "";
     el("alwaysApprove").checked = Boolean(s.state.alwaysApprove);
+    el("workers").value = s.state.workers || 1;
     if (s.state.provider) el("provider").value = s.state.provider;
     cutoffSource = null;
     usageKey = null;
@@ -316,8 +371,12 @@ function render(s) {
       (s.total - s.count) +
       " remaining",
   );
-  const active = s.rows.find((x) => x.id === s.active);
-  text("active", active?.name || "—");
+  const activeIds = s.actives?.length ? s.actives : s.active ? [s.active] : [];
+  text("activeLabel", activeIds.length > 1 ? "Active parks" : "Active park");
+  text(
+    "active",
+    activeIds.map((id) => s.rows.find((row) => row.id === id)?.name || id).join(", ") || "—",
+  );
   text("next", s.next ? s.next.name + " · " + s.next.id : "—");
   text(
     "status",
@@ -325,7 +384,15 @@ function render(s) {
   );
   renderChecklist(s);
   show("backlogs", Boolean(s.id && s.backlogs));
-  const qKey = JSON.stringify([s.root, s.startRevision, s.rows, s.completed, backlogs, s.active]);
+  const qKey = JSON.stringify([
+    s.root,
+    s.startRevision,
+    s.rows,
+    s.completed,
+    backlogs,
+    s.active,
+    activeIds,
+  ]);
   if (qKey !== queueKey) {
     queueKey = qKey;
     el("rows").replaceChildren();
@@ -356,7 +423,7 @@ function render(s) {
         ? "Deferred"
         : done.has(r.id)
           ? "Complete"
-          : r.id === s.active
+          : activeIds.includes(r.id)
             ? "Active"
             : "Queued";
     });
@@ -415,6 +482,7 @@ function render(s) {
     "provider",
     "start",
     "export",
+    "workers",
   ])
     el(id).disabled = Boolean(s.busy);
   el("start").disabled ||= s.count === s.total;
@@ -433,15 +501,25 @@ function render(s) {
     "start",
     failedQuota
       ? "Retry quota check"
-      : s.count || s.state.claim
-        ? "Resume research"
-        : "Start research",
+      :     s.count || s.inflight?.length || s.state.claim
+      ? "Resume research"
+      : "Start research",
   );
   show("start", !working);
   show("waive", failedQuota && !s.busy);
   show("pause", working);
   el("pause").disabled = s.pausing;
-  text("pause", s.pausing ? "Pausing after this park…" : "Pause after this park");
+  const several = (s.state.workers || 1) > 1;
+  text(
+    "pause",
+    s.pausing
+      ? several
+        ? "Pausing after current parks…"
+        : "Pausing after this park…"
+      : several
+        ? "Pause after current parks"
+        : "Pause after this park",
+  );
   const msg =
     s.error ||
     (s.exported && "Handoff saved to " + s.root + "/" + s.exported) ||
@@ -449,7 +527,12 @@ function render(s) {
       ? s.pausing
         ? "Finishing the current operation before pausing."
         : s.busy + "…"
-      : s.state.blocker || (s.state.claim ? "Interrupted assignment · " + s.state.claim.id : ""));
+      : s.state.blocker ||
+        (s.inflight?.length && !s.busy
+          ? "Interrupted assignment · " + s.inflight.join(", ")
+          : s.state.claim
+            ? "Interrupted assignment · " + s.state.claim.id
+            : ""));
   text("message", msg);
   show("message", msg);
   renderPermission(s);
@@ -500,6 +583,7 @@ el("new").onclick = () => action("new");
 el("preview").onclick = () => action("preview", inputs());
 el("save").onclick = () => action("save");
 el("start").onclick = () => {
+  if (!el("workers").reportValidity()) return;
   if (
     value("provider") === "Antigravity"
       ? [...el("antigravityWindows").querySelectorAll("input")].every((input) =>
