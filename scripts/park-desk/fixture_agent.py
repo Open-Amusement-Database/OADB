@@ -92,10 +92,7 @@ for line in sys.stdin:
                     }
                 )
             )
-        if method == "session/load":
-            (control / "loaded").write_text(m["params"]["sessionId"])
         result = {
-            "sessionId": m["params"].get("sessionId", "fresh-fixture") if method == "session/load" else "fresh-fixture",
             "configOptions": [
                 {
                     "id": "engine",
@@ -110,6 +107,12 @@ for line in sys.stdin:
                 }
             ],
         }
+        if method == "session/load":
+            session_id = m["params"]["sessionId"]
+            (control / "loaded").write_text(session_id)
+        else:
+            session_id = "fresh-fixture"
+            result["sessionId"] = session_id
         if cli == "grok":
             result["modes"] = {
                 "currentModeId": "default",
@@ -123,9 +126,11 @@ for line in sys.stdin:
         (control / "set-mode").write_text(m["params"].get("modeId", ""))
         result = {}
     elif method == "session/set_config_option":
+        assert m["params"]["sessionId"] == session_id
         assert m["params"]["value"] == "m2"
         result = {}
     elif method == "session/prompt":
+        assert m["params"]["sessionId"] == session_id
         message = m["params"]["prompt"][0]["text"]
         if (root / "parks.json").exists():
             parks = json.loads((root / "parks.json").read_text())

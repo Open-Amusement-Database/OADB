@@ -270,7 +270,7 @@ class Session:
         params = {"cwd": str(root), "mcpServers": []}
         if always_approve:
             params["_meta"] = {"yoloMode": True}
-        self.resumed = False
+        session = None
         if session_id:
             try:
                 session = rpc.ask(
@@ -279,15 +279,17 @@ class Session:
                     self.message,
                     timeout=180,
                 )
-                self.resumed = True
             except ValueError:
-                session = None
+                pass
+        self.resumed = session is not None
+        if self.resumed:
+            # ACP session/load can return only settings for the requested session.
+            self.sid = session.get("sessionId", session_id)
         else:
-            session = None
-        if session is None:
             session = rpc.ask("session/new", params, self.message)
-            self.resumed = False
-        self.sid = session["sessionId"]
+            self.sid = session.get("sessionId")
+            if not self.sid:
+                raise ValueError("session/new did not return a session ID.")
         self.options = {}
         for category in ("model",):
             plural = category + "s"
