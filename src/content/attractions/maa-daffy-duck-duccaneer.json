@@ -7,7 +7,7 @@
   "id": "maa-daffy-duck-duccaneer",
   "slug": "maa-daffy-duck-duccaneer",
   "name": "Daffy Duck Duccaneer",
-  "description": "Sartori children's swinging ship. Both sources say it was removed after 2007. Wikipedia says it came from Six Flags Fiesta Texas.",
+  "description": "A children’s swinging ship that operated in San Antonio before moving to Six Flags St. Louis.",
   "sources": [
     {
       "name": "Wikipedia — Mid America Adventure",
@@ -18,12 +18,75 @@
       "name": "Coasterpedia — Mid America Adventure",
       "url": "https://coasterpedia.net/wiki/Mid_America_Adventure",
       "description": "Opened 2026-12-09. Current and past attraction tables."
+    },
+    {
+      "name": "SFFT Source — Former rides and attractions",
+      "url": "https://www.sfftsource.com/past-attractions",
+      "description": "Operated from 1999 to 2000, then went into storage before shipment to St. Louis."
+    },
+    {
+      "name": "Coasterpedia — Daffy Duck Duccaneer",
+      "url": "https://coasterpedia.net/wiki/Daffy_Duck_Duccaneer",
+      "description": "Links the Texas and Missouri installations of this ship."
     }
   ],
   "history": [
     {
+      "date": "1999",
+      "title": "Opened as Daffy's Duckaneer",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2521644"
+        },
+        {
+          "path": "name",
+          "newValue": "Daffy's Duckaneer"
+        },
+        {
+          "path": "slug",
+          "newValue": "daffys-duckaneer"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "sartori-rides"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Last Texas season before storage"
+    },
+    {
       "date": "2006",
-      "title": "Opened",
+      "title": "Installed at Six Flags St. Louis as Daffy Duck Duccaneer",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q261618",
+          "oldValue": "q2521644"
+        },
+        {
+          "path": "name",
+          "newValue": "Daffy Duck Duccaneer",
+          "oldValue": "Daffy's Duckaneer"
+        },
+        {
+          "path": "slug",
+          "newValue": "maa-daffy-duck-duccaneer",
+          "oldValue": "daffys-duckaneer"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Opened at Six Flags St. Louis",
       "sources": [
         {
           "name": "Wikipedia — Mid America Adventure",
