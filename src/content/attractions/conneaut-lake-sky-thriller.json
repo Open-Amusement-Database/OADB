@@ -7,7 +7,9 @@
   "description": "Former Ranger-type revolving pendulum ride. Previously operated at Old Indiana Fun Park.",
   "status": "defunct",
   "attractionType": "ride",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "huss-ranger"
+  },
   "manufacturerIds": [
     "huss-park-attractions"
   ],
@@ -32,12 +34,20 @@
       "name": "Coasterpedia — Conneaut Lake Park installation index",
       "url": "https://coasterpedia.net/wiki/Conneaut_Lake_Park",
       "description": "Targeted lookup for individual installations and lead references; dates and status compared with primary sources and current reporting."
+    },
+    {
+      "name": "John Peck and Dave Althoff Jr. — Old Indiana equipment dispersal, 2001",
+      "url": "https://coasterbuzz.com/Forums/Topic/euclid-beachshady-lake-flat-rides"
+    },
+    {
+      "name": "Norton Auctioneers — February 1997 equipment list, page 7",
+      "url": "https://carouselhistory.com/wp-content/uploads/2017/03/Carousel-news-trader-february-1997.pdf#page=7"
     }
   ],
   "history": [
     {
       "date": "1996",
-      "title": "Previously installed at Old Indiana",
+      "title": "Documented at Old Indiana",
       "description": "The used ride was documented in the outgoing Old Indiana equipment roster.",
       "sources": [
         {
@@ -49,12 +59,40 @@
           "name": "Coasterpedia — Conneaut Lake Park installation index",
           "url": "https://coasterpedia.net/wiki/Conneaut_Lake_Park",
           "description": "Targeted lookup for individual installations and lead references; dates and status compared with primary sources and current reporting."
+        },
+        {
+          "name": "John Peck and Dave Althoff Jr. — Old Indiana equipment dispersal, 2001",
+          "url": "https://coasterbuzz.com/Forums/Topic/euclid-beachshady-lake-flat-rides"
+        },
+        {
+          "name": "Norton Auctioneers — February 1997 equipment list, page 7",
+          "url": "https://carouselhistory.com/wp-content/uploads/2017/03/Carousel-news-trader-february-1997.pdf#page=7"
         }
       ],
       "changes": [
         {
           "path": "parkId",
           "newValue": "q7084273"
+        },
+        {
+          "path": "name",
+          "newValue": "Ranger"
+        },
+        {
+          "path": "slug",
+          "newValue": "ranger"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-ranger"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-park-attractions"
+          ]
         }
       ]
     },
@@ -79,6 +117,16 @@
           "path": "parkId",
           "newValue": "q5161353",
           "oldValue": "q7084273"
+        },
+        {
+          "path": "name",
+          "newValue": "Sky Thriller",
+          "oldValue": "Ranger"
+        },
+        {
+          "path": "slug",
+          "newValue": "conneaut-lake-sky-thriller",
+          "oldValue": "ranger"
         }
       ]
     },
