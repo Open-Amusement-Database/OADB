@@ -1369,11 +1369,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11276750; https://www.tripadvisor.com/Attraction_Review-g298561-d13015612-Reviews-Hiroshima_Dog_Park-Hiroshima_Hiroshima_Prefecture_Chugoku.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Hoffman's Playland — q39058150
-
-- Historical research only. Check an archived Hoffman family website or closing announcement from 2014 for a link to a park-run account. No such link has been verified.
-- [The Spotlight, June 24, 2015, p. 5](https://webapps.bethlehempubliclibrary.org/spotlight/years/2015/2015-06-24.pdf#page=5) describes a community preservation group and the equipment purchase by Huck Finn's. Neither the group nor the Albany successor's accounts establish an official Latham account.
-
 ### Hokkaido Green Land — q11402472
 
 - Record: `src/content/parks/hokkaido-green-land-q11402472.json`; outcome: `notFound`.
