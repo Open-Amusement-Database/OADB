@@ -1,0 +1,56 @@
+{
+  "id": "darien-lake-ranger",
+  "slug": "darien-lake-ranger",
+  "draft": false,
+  "name": "Ranger",
+  "parkId": "q3016111",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "A fully inverting swinging gondola from the park’s HUSS showcase.",
+  "rideModel": {
+    "rideModelId": "huss-ranger"
+  },
+  "manufacturerIds": [
+    "huss-park-attractions"
+  ],
+  "sources": [
+    {
+      "name": "Six Flags Darien Lake — park history and ride tables",
+      "url": "https://en.wikipedia.org/wiki/Six_Flags_Darien_Lake",
+      "description": "The former attraction list identifies the installation and reports its type and history."
+    },
+    {
+      "name": "Darien Lake — 1990 brochure",
+      "url": "https://www.themeparkbrochures.net/wp-content/uploads/2015/11/Darien-Lake-Brochure-1990_4.jpg",
+      "description": "Names Grizzly Run, Ranger, Viper, Pirate and the petting farm among park attractions."
+    },
+    {
+      "name": "Darien Lake Wiki — retired flats",
+      "url": "https://darienlake.fandom.com/wiki/List_of_flat_rides_at_Darien_Lake",
+      "description": "Lists former rides. Approximate removal dates can follow the last operating season."
+    }
+  ],
+  "history": [
+    {
+      "date": "1982",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
+}
