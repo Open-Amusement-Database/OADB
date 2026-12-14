@@ -2,7 +2,7 @@
 import HomeFeature from "./HomeFeature.astro";
 import { getCollection } from "astro:content";
 import { formatHistoryChange, formatHistoryDate } from "../lib/history-display";
-import { placeForEvent, relocationLead } from "../lib/history-place";
+import { relocationLead } from "../lib/history-place";
 import { getHistorySubjects } from "../lib/history-subjects";
 import { historyAnniversary } from "../lib/home-discoveries";
 
@@ -17,8 +17,8 @@ const ttl = Math.floor((midnight - now.getTime()) / 1000);
 Astro.response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
 Astro.response.headers.set("Netlify-CDN-Cache-Control", `public, durable, s-maxage=${ttl}, must-revalidate`);
 
-const anniversary = historyAnniversary(subjects, today);
-const place = anniversary ? placeForEvent(anniversary.subject, anniversary.event) : undefined;
+const anniversary = historyAnniversary(subjects, today, images);
+const place = anniversary?.place;
 const detail = anniversary
   ? anniversary.event.description ?? anniversary.event.title ?? anniversary.event.changes
     ?.map((change) => formatHistoryChange(change, names))
@@ -28,13 +28,7 @@ const relocation = place?.relocation;
 const lead = relocation ? relocationLead(detail, relocation.destinationName) : undefined;
 const headingHref = place?.entityHref ?? anniversary?.subject.href;
 const credits = new Map(contributors.map(({ data }) => [data.id, data]));
-const illustratedIds = [
-  ...(anniversary?.event.imageIds ?? []),
-  ...(place?.imageIds ?? []),
-];
-const eventImage = illustratedIds.map((id) => images.get(id)).find(Boolean);
-const anniversaryImage = eventImage
-  ?? (place?.atCurrentPark === false ? undefined : images.get(anniversary?.subject.imageId ?? ""));
+const anniversaryImage = anniversary?.imageId ? images.get(anniversary.imageId) : undefined;
 ---
 
 {anniversary && (
