@@ -1133,13 +1133,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q113484873; https://www.wikidata.org/wiki/Q113484873
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Gillian’s Wonderland Pier — q5562315
-
-- Record: `src/content/parks/gillians-wonderland-pier-and-island-waterpark-q5562315.json`; outcome: `notFound`.
-- Gap: No official social-account URL was opened for the closed Ocean City pier. The former website http://www.gillians.com no longer presents the park (observed 2026-12-09 as an unrelated site). Earlier discovery URLs https://www.jkhandicrafts.com/ and https://pl.aroundus.com/p/13603533-gillians-wonderland-pier-and-island-waterpark do not identify an operator account.
-- Evidence: The 9 August 2024 Philadelphia Inquirer report says Jay Gillian’s closure letter was published on social media and posted on the pier’s ticket booths, without giving the account URL. https://www.inquirer.com/news/new-jersey/gillians-wonderland-pier-ocean-city-boardwalk-closing-20240809.html · https://www.wikidata.org/wiki/Q5562315
-- Next: On the historical pass, open the archived social post of that 9 August 2024 letter and keep only an account that links to Gillian’s Wonderland Pier at 600 Boardwalk, Ocean City. Do not treat OC Waterpark’s accounts as this park’s; that water park says it has not been affiliated with Gillian’s since 2014. https://ocwaterpark.com/faq/
-
 ### Globe Tower — q63762656
 
 - Record: `src/content/parks/globe-tower-q63762656.json`; outcome: `notInvestigated`.
