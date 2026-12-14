@@ -4059,13 +4059,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q137534503; https://winterfriend.com/Overview/?bmode=view&idx=17036706&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Starlight Park — q7602080
-
-- Record: `src/content/parks/starlight-park-q7602080.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7602080; https://www.nyc.gov/site/ddc/about/press-releases/2024/pr-042924-StarlightPark.page
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Steeplechase Park — q741612
 
 - Record: `src/content/parks/steeplechase-park-q741612.json`; outcome: `notInvestigated`.
