@@ -242,13 +242,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q814725; http://www.bs-amusement-park.com/ChinaIn/about-e.asp; https://www.bjsjsyly.com/communal/index?action=topnavigation_63; https://english.bjsjs.gov.cn/latest/shijingshanlifeonthesubway/Landmarks_along_the_subway_line1/202302/t20230213_66569.html
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Bell's Amusement Park — q4883059
-
-- Record: `src/content/parks/bells-amusement-park-q4883059.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4883059; https://www.publicradiotulsa.org/local-regional/2019-09-13/bells-coming-back?_amp=true
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Ben Aknoun Park — q3364125
 
 - Record: `src/content/parks/ben-aknoun-park-q3364125.json`; outcome: `notInvestigated`.
