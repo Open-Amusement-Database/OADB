@@ -1,0 +1,70 @@
+{
+  "id": "kemah-drop-zone",
+  "slug": "drop-zone",
+  "draft": false,
+  "parkId": "q6386811",
+  "name": "Drop Zone",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A ring of twelve seats climbs the tower before a free fall.",
+  "rideModel": {
+    "rideModelId": "arm-super-shot"
+  },
+  "manufacturerIds": [
+    "arm-rides",
+    "larson-international"
+  ],
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "ridersPerCycle": 12,
+    "cycleTimeSeconds": 120
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 42.67,
+      "maxSpeedKmh": 75.64
+    }
+  },
+  "sources": [
+    {
+      "name": "Kemah Boardwalk — All rides",
+      "url": "https://www.kemahboardwalk.com/all-rides",
+      "description": "Lists the current drop ride and 48-inch minimum."
+    },
+    {
+      "name": "Kemah Boardwalk — Drop Zone opening",
+      "url": "https://www.kemahboardwalk.com/drop-zone-press-release-2026",
+      "description": "March 6, 2026 release confirms the new ARM tower was open. Reports 140 feet, 47 mph, two minutes and twelve single seats."
+    },
+    {
+      "name": "Amusement Today — Drop Zone replacement, April 2026 p. 17",
+      "url": "https://amusementtoday.com/issues/2026/202604/assets/downloads/AT-April-2026i.pdf#page=17",
+      "description": "Management confirms replacement of the previous Larson/ARM tower and foundation after extended downtime. ARM and Larson discuss joint manufacture and the 140-foot installation."
+    },
+    {
+      "name": "Larson International — Super Shot",
+      "url": "https://larsonintl.com/ride/super-shot/",
+      "description": "Joint ARM and Larson product with twelve seats. The catalog height does not supersede the installation measurements."
+    },
+    {
+      "name": "Texas Department of Insurance — operation 415",
+      "url": "https://www.tdi.texas.gov/COMMERCIAL/lcamcurrentsticker.html",
+      "description": "Lists the replacement as Super Shot."
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-03",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

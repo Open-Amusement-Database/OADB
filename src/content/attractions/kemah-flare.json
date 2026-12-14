@@ -1,0 +1,55 @@
+{
+  "id": "kemah-flare",
+  "slug": "flare",
+  "draft": false,
+  "parkId": "q6386811",
+  "name": "Flare",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "The train circles a vertical loop in both directions.",
+  "rideModel": {
+    "rideModelId": "larson-super-loop-22m"
+  },
+  "manufacturerIds": [
+    "larson-international"
+  ],
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 22.25,
+      "maxSpeedKmh": 40.23
+    }
+  },
+  "sources": [
+    {
+      "name": "Kemah Boardwalk — All rides",
+      "url": "https://www.kemahboardwalk.com/all-rides",
+      "description": "Reports 73 feet, 25 mph, reversible motion and a 48-inch minimum."
+    },
+    {
+      "name": "Coasterpedia — Flare",
+      "url": "https://coasterpedia.net/wiki/Flare",
+      "description": "Explicit 22M Giant Loop identification with matching height."
+    },
+    {
+      "name": "Beaumont Enterprise — Flare opening",
+      "url": "https://www.beaumontenterprise.com/news/article/new-kemah-ride-is-first-of-its-kind-in-texas-one-5472240.php",
+      "description": "Confirms May 9, 2014 opening and removal of Inverter to make room. Prefer the current park specifications to the report’s 75 ft and 27 mph."
+    }
+  ],
+  "history": [
+    {
+      "date": "2014-05-09",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
