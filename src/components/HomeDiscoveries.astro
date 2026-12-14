@@ -1,7 +1,7 @@
 ---
 import HomeFeature from "./HomeFeature.astro";
 import { getCollection } from "astro:content";
-import { getPublishedCollection } from "../lib/data";
+import { fallbackImages, getPublishedCollection } from "../lib/data";
 import { getParkLocationLabel } from "../lib/entity-display";
 import { randomDiscovery } from "../lib/home-discoveries";
 
@@ -29,11 +29,11 @@ const attraction = randomDiscovery(
 const host = attraction && parkById.get(attraction.parkId);
 const cards = [
   ...(attraction && host ? [{
-    label: "Random attraction", entry: attraction, context: host.name,
+    label: "Random attraction", entry: attraction, fallbackSrc: fallbackImages.attractions, context: host.name,
     href: `/parks/${host.slug}/${attraction.slug}`,
   }] : []),
   ...(park ? [{
-    label: "Random park", entry: park, context: getParkLocationLabel(park),
+    label: "Random park", entry: park, fallbackSrc: fallbackImages.parks, context: getParkLocationLabel(park),
     href: `/parks/${park.slug}`,
   }] : []),
 ];
@@ -41,10 +41,10 @@ const credits = new Map(contributors.map(({ data }) => [data.id, data]));
 ---
 
 <div class="mt-4 grid gap-4 md:grid-cols-2">
-  {cards.map(({ label, entry, href, context }) => {
+  {cards.map(({ label, entry, href, context, fallbackSrc }) => {
     const image = images.get(entry.primaryImageId ?? "") ?? entry.imageIds?.map((id) => images.get(id)).find(Boolean);
     return (
-      <HomeFeature label={label} image={image} license={image && licenseById.get(image.licenseId)} contributors={credits}>
+      <HomeFeature label={label} fallbackSrc={fallbackSrc} image={image} license={image && licenseById.get(image.licenseId)} contributors={credits}>
         <a slot="title" href={href} class="after:absolute after:inset-0 after:rounded-xl">{entry.name}</a>
         <p slot="meta">{context}</p>
       </HomeFeature>

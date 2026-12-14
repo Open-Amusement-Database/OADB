@@ -42,6 +42,7 @@ const anniversaryImage = eventImage
     wide
     label="Today in amusement park history"
     image={anniversaryImage}
+    fallbackSrc={anniversary.subject.fallbackSrc}
     license={anniversaryImage && licenses.get(anniversaryImage.licenseId)}
     contributors={credits}
   >

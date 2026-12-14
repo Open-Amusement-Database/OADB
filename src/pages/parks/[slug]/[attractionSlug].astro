@@ -15,6 +15,7 @@ import { formatHistoryDate } from "../../../lib/history-display";
 import {
   getPublishedCollection,
   getTaxonomyLabelMap,
+  fallbackImages,
   photoDisplay,
   rideModelPath,
 } from "../../../lib/data";
@@ -160,6 +161,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
 
 <BaseLayout title={attraction.data.name} flush>
   <EntityHero
+    fallbackSrc={fallbackImages.attractions}
     title={attraction.data.name}
     location={locationLabel}
     operationLabel={isTheater ? `Venue · ${operationLabel}` : operationLabel}

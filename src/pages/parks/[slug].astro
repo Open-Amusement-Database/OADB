@@ -29,7 +29,7 @@ import { getOperationLabel, getParkDisplayName, getParkLocationLabel } from "../
 import { getCountryName } from "../../lib/countries";
 import { featuredAttractionsForPark, sortAttractionsByName } from "../../lib/attractions";
 import { waterparksForPark } from "../../lib/waterparks";
-import { getEventPages, getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../lib/data";
+import { fallbackImages, getEventPages, getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../lib/data";
 
 export async function getStaticPaths() {
   const [paths, eventPages] = await Promise.all([getParkAttractionPaths(), getEventPages()]);
@@ -186,6 +186,7 @@ const historyItems = [
 
 <BaseLayout title={park.data.name} flush>
   <EntityHero
+    fallbackSrc={fallbackImages.parks}
     title={getParkDisplayName(park.data)}
     location={locationLabel}
     operationLabel={operationLabel}

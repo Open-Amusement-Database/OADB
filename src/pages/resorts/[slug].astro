@@ -2,7 +2,7 @@
 import FacilityPhoto from "../../components/FacilityPhoto.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { getEventPages, getPublishedCollection } from "../../lib/data";
+import { fallbackImages, getEventPages, getPublishedCollection } from "../../lib/data";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 
 export async function getStaticPaths() {
@@ -137,6 +137,9 @@ const location = resort.data.address
               return (
               <li class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
                 {image && <FacilityPhoto image={image} href={facility.href} contributors={contributorById} license={licenseById.get(image.licenseId)} />}
+                {!image && group.id === "parks" && (
+                  <img src={fallbackImages.parks} alt="" loading="lazy" class="mb-3 aspect-[4/3] w-full rounded-lg object-cover" />
+                )}
                 <h3 class="text-lg font-semibold">{facility.href ? <a href={facility.href}>{facility.name}</a> : facility.name}</h3>
                 {facility.detail && <p class="meta-text mt-1">{facility.detail}</p>}
                 {facility.parent && <p class="meta-text mt-1">At {facility.parent.href ? <a href={facility.parent.href}>{facility.parent.name}</a> : facility.parent.name}</p>}

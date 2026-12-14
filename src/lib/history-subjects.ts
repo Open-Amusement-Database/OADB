@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { getEventPages, getPublishedCollection, rideModelPath } from "./data";
+import { fallbackImages, getEventPages, getPublishedCollection, rideModelPath } from "./data";
 import { eventPlaces } from "./history-place";
 import type { HistorySubject } from "./recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
@@ -72,6 +72,9 @@ export async function getHistorySubjects() {
       ? data.name.en ?? Object.values(data.name)[0]
       : entryTitle(collections[collection], data);
     const subject = addSubject(data, park ? `${name} · ${park.name}` : name, href, park ? subjectImageId(park) : undefined);
+    if (subject && (collection === "parks" || collection === "attractions")) {
+      subject.fallbackSrc = fallbackImages[collection];
+    }
     if (subject && collection === "attractions") {
       const places = eventPlaces(data as Attraction, allParks);
       if (places.length) subject.places = places;
