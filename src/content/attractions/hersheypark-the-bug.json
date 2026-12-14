@@ -11,22 +11,33 @@
     {
       "name": "Amusement Parkives — original park maps",
       "url": "https://amusementparkives.com/hersheypark/anthology/maps/"
+    },
+    {
+      "name": "Amusement Parkives — The Bug, 1933–1981",
+      "url": "https://amusementparkives.com/2021/01/05/the-bug-1933-1981-2/",
+      "description": "Chicago origin, August 1933 to October 1981 at Hershey, cars to Whalom and other parts to Kennywood. Whalom’s own Tumble Bug went into storage at Edaville and was scrapped in 2010 without operating there."
     }
   ],
   "parkId": "q3107826",
   "attractionType": "ride",
   "status": "removed",
-  "description": "Former separately named Hersheypark installation documented in period maps or an installation chronology.",
-  "rideModel": "unknown",
+  "description": "Cars went to Whalom Park after the ride closed. Kennywood bought other parts.",
+  "rideModel": {
+    "rideModelId": "traver-tumble-bug"
+  },
   "manufacturerIds": [
     "traver-engineering-company"
   ],
   "history": [
     {
-      "date": "1933",
-      "title": "First documented or reported installation year",
-      "description": "Historical sources document this attraction in the operating roster.",
+      "date": "1933-08",
+      "title": "The Bug opens at Hershey after Chicago’s Century of Progress exposition engagement",
       "sources": [
+        {
+          "name": "Amusement Parkives — The Bug, 1933–1981",
+          "url": "https://amusementparkives.com/2021/01/05/the-bug-1933-1981-2/",
+          "description": "Chicago origin, August 1933 to October 1981 at Hershey, cars to Whalom and other parts to Kennywood. Whalom’s own Tumble Bug went into storage at Edaville and was scrapped in 2010 without operating there."
+        },
         {
           "name": "Amusement Parkives — dated Hersheypark installation research and maps 1923-1944",
           "url": "https://amusementparkives.com/hersheypark/anthology/rides-list/rides-1923-1944/"
@@ -35,13 +46,28 @@
           "name": "Amusement Parkives — original park maps",
           "url": "https://amusementparkives.com/hersheypark/anthology/maps/"
         }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q300347",
+          "newValue": "q3107826"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
       ]
     },
     {
-      "date": "1981",
-      "title": "Reported final operating season",
-      "description": "This was the final year identified for this attraction at Hersheypark.",
+      "date": "1981-10",
+      "title": "Final month of operation before dismantling",
       "sources": [
+        {
+          "name": "Amusement Parkives — The Bug, 1933–1981",
+          "url": "https://amusementparkives.com/2021/01/05/the-bug-1933-1981-2/",
+          "description": "Chicago origin, August 1933 to October 1981 at Hershey, cars to Whalom and other parts to Kennywood. Whalom’s own Tumble Bug went into storage at Edaville and was scrapped in 2010 without operating there."
+        },
         {
           "name": "Amusement Parkives — dated Hersheypark installation research and maps 1923-1944",
           "url": "https://amusementparkives.com/hersheypark/anthology/rides-list/rides-1923-1944/"
@@ -49,6 +75,13 @@
         {
           "name": "Amusement Parkives — original park maps",
           "url": "https://amusementparkives.com/hersheypark/anthology/maps/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
         }
       ]
     }
