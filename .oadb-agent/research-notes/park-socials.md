@@ -4198,13 +4198,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1658620; https://www.bizkontakte.com/TM/world-of-turkmenbashi-tales-8-61-931590
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Wuhu Fangte Happy World — q8039103
-
-- Record: `src/content/parks/wuhu-fangte-happy-world-q8039103.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8039103; http://wuhu.fangte.com/dreamland/index.shtml; https://www.fantawild.com/en/company.shtml
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Wyandot Lake — wyandot-lake
 
 - Record: `src/content/parks/wyandot-lake.json`; outcome: `notInvestigated`.
