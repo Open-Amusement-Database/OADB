@@ -11,7 +11,7 @@ import {
   type Suggestion,
 } from "./model";
 import { getUser, onAuthChange, type User } from "@netlify/identity";
-import { publicCredit } from "./credit";
+import { contributorProfile, type Profile } from "./profile-client";
 import { solveChallenge } from "./challenge";
 import { checkProposal, proposalFromHash } from "./proposal";
 import { loadCatalog } from "./catalog";
@@ -139,15 +139,16 @@ async function init() {
   if (media) $("evidence-hint").textContent = "(required for locations)";
   const change = $<HTMLTextAreaElement>("change");
   change.value = draft.change ?? "";
+  let profile: Profile | null = null;
   const updateSubmit = (user: User | null) => {
-    const credit = publicCredit(user);
+    const credit = profile?.credit;
     $("submit").textContent = credit
       ? "Submit for review"
       : user
         ? "Choose public name"
         : "Sign in to submit";
     $(media ? "media-credit" : "credit-label").textContent = credit
-      ? "Public credit: " + credit
+      ? "Public credit: " + credit + (profile?.githubId ? " · GitHub #" + profile.githubId : "")
       : "";
     if (media)
       $("preview").textContent = credit ? "Submit photos & locations" : $("submit").textContent;
@@ -168,7 +169,7 @@ async function init() {
     $("grouping").hidden = true;
     $("grouping-status").textContent = "";
     pending.replaceChildren();
-    if (!user || !publicCredit(user)) return;
+    if (!user) return;
     const params = new URLSearchParams({ parkId: park.id, timeZone });
     try {
       const response = await fetch("/api/contributions/history?" + params, { cache: "no-store" });
@@ -204,13 +205,19 @@ async function init() {
     }
   }
   let account = await getUser();
-  void loadPending(account);
-  updateSubmit(account);
-  onAuthChange((_, user) => {
+  async function showAccount(user: User | null) {
     account = user;
+    profile = null;
     void loadPending(user);
+    if (user) {
+      const loaded = await contributorProfile().catch(() => null);
+      if (account !== user) return;
+      profile = loaded;
+    }
     updateSubmit(user);
-  });
+  }
+  onAuthChange((_, user) => void showAccount(user));
+  await showAccount(account);
   change.oninput = () => updateSubmit(account);
 
   $("page-title").textContent = "Contribute to " + subject.name;
@@ -432,7 +439,7 @@ async function init() {
     const status = $("extraction-status");
     status.textContent = "";
     if (!value.change) return showReview(value);
-    if (!publicCredit(await getUser())) {
+    if (!profile?.credit || (await getUser())?.id !== account?.id) {
       if (!resume) location.assign(accountUrl);
       return;
     }
@@ -555,7 +562,7 @@ async function init() {
       if (prepared) await submit(prepared);
     });
   async function submit(value: Suggestion) {
-    if (!publicCredit(await getUser())) {
+    if (!profile?.credit || (await getUser())?.id !== account?.id) {
       location.assign(accountUrl);
       return;
     }
@@ -566,6 +573,8 @@ async function init() {
       throw new Error("Contributor submissions are unavailable. Your draft is saved.");
     const data = new FormData();
     data.set("suggestion", JSON.stringify(value));
+    data.set("displayedCredit", profile.credit);
+    data.set("displayedGitHub", String(profile?.githubId ?? ""));
     if (append) {
       data.set("appendTo", append);
       data.set("timeZone", timeZone);

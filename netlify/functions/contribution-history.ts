@@ -9,11 +9,13 @@ export default async function history(request: Request) {
   const user = await getUser();
   if (!user) return new Response(null, { status: 401, headers });
   const params = new URL(request.url).searchParams;
-  if (!params.has("parkId")) return Response.json(await listHistory(user.id), { headers });
+  if (!params.has("parkId")) return Response.json(await listHistory(user), { headers });
   const park = recordKey.safeParse(params.get("parkId"));
   if (!park.success) return new Response(null, { status: 400, headers });
-  const history = await listHistory(user.id, park.data);
-  const options = history.flatMap(({ status, entries }) => {
+  const history = await listHistory(user, park.data);
+  const options = history.flatMap((item) => {
+    if (!("entries" in item)) return [];
+    const { status, entries } = item;
     const first = entries[0];
     if (
       status !== "pending" ||

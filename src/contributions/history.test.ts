@@ -20,9 +20,13 @@ vi.mock("@netlify/blobs", () => ({
     setJSON: async (key: string, value: unknown) => mocks.blobs.set(key, value),
   }),
 }));
+vi.mock("./github", async (original) => ({
+  ...(await original<typeof import("./github")>()),
+  githubApp: vi.fn(),
+  readProfile: async () => ({ record: { name: "Visitor" } }),
+}));
 vi.mock("./publish", async (original) => ({
   ...(await original<typeof import("./publish")>()),
-  githubApp: vi.fn(),
   publishSuggestion: mocks.publish,
 }));
 vi.mock("./server-catalog", () => ({

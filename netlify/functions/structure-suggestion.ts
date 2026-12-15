@@ -3,7 +3,7 @@ import type { Config } from "@netlify/functions";
 import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 import { z } from "zod";
-import { publicCredit } from "../../src/contributions/credit";
+import { profileFor } from "../../src/contributions/profiles";
 import { serverCatalog } from "../../src/contributions/server-catalog";
 import { target, getSubject } from "../../src/contributions/proposal";
 import { structuredEdits } from "../../src/contributions/model";
@@ -29,7 +29,7 @@ export default async function structure(request: Request) {
   }
   const user = await getUser();
   if (!user) return new Response(null, { status: 401 });
-  if (!publicCredit(user)) return new Response(null, { status: 403 });
+  if (!(await profileFor(user)).credit) return new Response(null, { status: 403 });
   const parsed = input.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return new Response(null, { status: 400 });
 

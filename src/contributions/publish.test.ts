@@ -72,7 +72,7 @@ it("includes written feedback alongside structured edits without a separate note
   const change = "Check the opening date.";
   await publishSuggestion(api, contributor, { ...input, change }, [image]);
   const { tree } = git.createTree.mock.calls[0][0];
-  expect(tree).toHaveLength(4);
+  expect(tree).toHaveLength(3);
   expect(tree).toContainEqual(expect.objectContaining({ path }));
   expect(pulls.create).toHaveBeenCalledWith(
     expect.objectContaining({ draft: true, body: expect.stringContaining(change) }),
@@ -88,7 +88,7 @@ it("prepares reviewed dataset files in one commit and recovers the same PR after
   expect(git.createTree).toHaveBeenCalledOnce();
   const { tree, base_tree } = git.createTree.mock.calls[0][0];
   expect(base_tree).toBe("base-tree");
-  expect(tree).toHaveLength(4);
+  expect(tree).toHaveLength(3);
   const photo = JSON.parse(
     tree.find((f: { path: string }) => f.path.startsWith("src/content/images/")).content,
   );
@@ -314,4 +314,13 @@ it("starts a fresh PR if a reviewer merges during a photo upload", async () => {
   expect(pulls.update).not.toHaveBeenCalled();
   expect(pulls.create).toHaveBeenCalledOnce();
   expect(pulls.create.mock.calls[0][0].body).not.toContain(open.head.ref);
+});
+
+it("attributes GitHub users without writing profile changes through a contribution branch", async () => {
+  const { api, git } = github();
+  await publishSuggestion(api, { ...contributor, githubId: 123 }, media, [image]);
+  const tree = git.createTree.mock.calls[0][0].tree;
+  expect(JSON.stringify(tree)).toContain("github-123");
+  expect(JSON.stringify(tree)).not.toContain("src/content/contributors/");
+  expect(JSON.stringify(tree)).not.toContain(contributor.id);
 });

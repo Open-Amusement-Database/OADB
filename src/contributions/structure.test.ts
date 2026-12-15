@@ -3,6 +3,7 @@ import structure from "../../netlify/functions/structure-suggestion";
 
 const auth = vi.hoisted(() => ({ getUser: vi.fn(), verifyRequestOrigin: vi.fn() }));
 vi.mock("@netlify/identity", () => auth);
+vi.mock("./profiles", () => ({ profileFor: async () => ({ credit: "Visitor" }) }));
 vi.mock("./server-catalog", () => ({
   serverCatalog: async () => ({
     attractions: [{ id: "ride", name: "Ride", parkId: "park", minHeightCm: 90 }],

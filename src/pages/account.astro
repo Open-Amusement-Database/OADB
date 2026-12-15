@@ -1,4 +1,5 @@
 ---
+import NameCheck from "../components/NameCheck.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FontAwesomeIcon from "../components/FontAwesomeIcon.astro";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
@@ -40,7 +41,8 @@ import { faGithub } from "@fortawesome/free-brands-svg-icons";
         <label class="block font-semibold">Public contributor name
           <input id="credit" class="input-field mt-1.5 font-normal" required maxlength="240" autocomplete="nickname" />
         </label>
-        <button type="submit" class="w-full rounded-xl bg-sky-300 px-4 py-2.5 font-semibold text-sky-950 hover:bg-sky-200">Save and continue</button>
+        <NameCheck label="Save and continue" />
+        <a id="link-github" href="/profile?link" class="block font-semibold" hidden>Link GitHub first to use one contributor profile →</a>
       </form>
       <p id="error" role="alert" class="mt-3 text-sm text-rose-200 empty:hidden"></p>
       <p id="signup-status" role="status" class="meta-text mt-2 empty:hidden"></p>

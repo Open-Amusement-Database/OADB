@@ -56,11 +56,11 @@ test("proofs bind the purpose, data and solution, allowing retries only until ex
     email: "VISITOR@example.org",
     userMetadata: { signupChallenge: token, name: "Visitor" },
   };
-  const result = signup.userValidate({ user, deny });
+  const result = await signup.userValidate({ user, deny });
   expect(result?.user.appMetadata?.oadbVerified).toBe(true);
   expect(result?.user.userMetadata).toEqual({ name: "Visitor" });
   expect(deny).not.toHaveBeenCalled();
-  signup.userValidate({ user: { ...user, email: "other@example.org" }, deny });
+  await signup.userValidate({ user: { ...user, email: "other@example.org" }, deny });
   expect(deny).toHaveBeenCalledOnce();
 
   vi.setSystemTime(proof.iat - 1);
@@ -75,9 +75,9 @@ test("missing configuration and malformed proofs fail closed without blocking in
   vi.stubEnv("OADB_POW_SECRET", "");
   expect((await signupChallenge(request())).status).toBe(503);
   const deny = vi.fn();
-  signup.userValidate({ user: { id: "visitor", email }, deny });
-  signup.userValidate({ user: { id: "visitor", email, invitedAt: "2026-01-01" }, deny });
-  signup.userValidate({ user: { id: "visitor", provider: "github" }, deny });
+  await signup.userValidate({ user: { id: "visitor", email }, deny });
+  await signup.userValidate({ user: { id: "visitor", email, invitedAt: "2026-01-01" }, deny });
+  await signup.userValidate({ user: { id: "visitor", provider: "github" }, deny });
   expect(deny).toHaveBeenCalledOnce();
   vi.stubEnv("OADB_POW_SECRET", "test-key");
   for (const value of ["", null, 123, "{}", "{", "a".repeat(513)]) {

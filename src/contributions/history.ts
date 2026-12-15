@@ -1,4 +1,5 @@
-import { createHash } from "node:crypto";
+import type { User } from "@netlify/identity";
+import { identityKey, members, linkFor } from "./profiles";
 import { getStore } from "@netlify/blobs";
 import { pinKeys, pinLabel, type Suggestion } from "./model";
 import type { ContributionCatalog } from "./catalog";
@@ -21,12 +22,8 @@ export type Receipt = {
   submittedAt: string;
 };
 
-function prefix(userId: string) {
-  return "users/" + createHash("sha256").update(userId).digest("hex") + "/";
-}
-
 export function receiptKey(userId: string, parkId: string, key: string) {
-  return prefix(userId) + parkId + "/" + key;
+  return "users/" + identityKey(userId) + "/" + parkId + "/" + key;
 }
 
 export function describeEntry(catalog: ContributionCatalog, input: Suggestion) {
@@ -54,12 +51,36 @@ export function isToday(submittedAt: string, timeZone: string) {
   }
 }
 
-export async function listHistory(userId: string, parkId?: string) {
+type GitHubPull = {
+  number: number;
+  title: string;
+  url: string;
+  submittedAt: string;
+  status: ReviewStatus;
+};
+type AppContribution = { entries: Receipt[]; status: ReviewStatus };
+export type ContributionHistory = (GitHubPull | AppContribution)[];
+
+export async function listHistory(user: User, parkId?: string) {
   const store = historyStore();
-  const { blobs } = await store.list({ prefix: prefix(userId) + (parkId ? parkId + "/" : "") });
-  const receipts = await Promise.all(
-    blobs.map(({ key }) => store.get(key, { type: "json" }) as Promise<Receipt | null>),
+  const owner = identityKey(user.id);
+  // Only the original login can append to a PR. Other linked logins have read-only history.
+  const githubId = parkId ? undefined : (await linkFor(user))?.githubId;
+  const keys = new Set([owner, ...(githubId ? await members(githubId) : [])]);
+  const pages = await Promise.all(
+    [...keys].map(async (hash) => {
+      const { blobs } = await store.list({
+        prefix: "users/" + hash + "/" + (parkId ? parkId + "/" : ""),
+      });
+      return Promise.all(
+        blobs.map(async ({ key }) => {
+          const row: Receipt | null = await store.get(key, { type: "json" });
+          return row && hash !== owner ? { ...row, batchKey: undefined } : row;
+        }),
+      );
+    }),
   );
+  const receipts = pages.flat();
   const groups = new Map<number, Receipt[]>();
   for (const receipt of receipts) {
     if (!receipt) continue;
@@ -67,7 +88,7 @@ export async function listHistory(userId: string, parkId?: string) {
     entries.push(receipt);
     groups.set(receipt.number, entries);
   }
-  const history = await Promise.all(
+  const history: ContributionHistory = await Promise.all(
     Array.from(groups, async ([number, entries]) => {
       entries.sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
       const review = (await store.get("reviews/" + number, { type: "json" })) as {
@@ -76,9 +97,14 @@ export async function listHistory(userId: string, parkId?: string) {
       return { entries, status: review?.status ?? "pending" };
     }),
   );
-  return history.sort((a, b) =>
-    b.entries.at(-1)!.submittedAt.localeCompare(a.entries.at(-1)!.submittedAt),
-  );
+  if (githubId) {
+    const { blobs } = await store.list({ prefix: "github/" + githubId + "/" });
+    const pulls = await Promise.all(
+      blobs.map(({ key }) => store.get(key, { type: "json" }) as Promise<GitHubPull | null>),
+    );
+    for (const pull of pulls) if (pull && !groups.has(pull.number)) history.push(pull);
+  }
+  const time = (item: ContributionHistory[number]) =>
+    "entries" in item ? item.entries.at(-1)!.submittedAt : item.submittedAt;
+  return history.sort((a, b) => Date.parse(time(b)) - Date.parse(time(a)));
 }
-
-export type ContributionHistory = Awaited<ReturnType<typeof listHistory>>;

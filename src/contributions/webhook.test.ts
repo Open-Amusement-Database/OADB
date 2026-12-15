@@ -71,3 +71,36 @@ it("distinguishes merges from closures and ignores older deliveries after reopen
   await deliver();
   expect(store.setJSON).toHaveBeenCalledTimes(3);
 });
+
+it("records fork PRs under the GitHub author and ignores other bots", async () => {
+  vi.stubEnv("OADB_GITHUB_WEBHOOK_SECRET", "secret");
+  store.setJSON.mockResolvedValue({ modified: true });
+  const manual = {
+    ...pull,
+    title: "Add missing ride",
+    user: { id: 123, type: "User" },
+    created_at: "2026-03-01T09:00:00Z",
+    head: { ref: "new-ride", repo: { full_name: "fork/OADB" } },
+  };
+  await deliver("opened", manual);
+  expect(store.setJSON).toHaveBeenLastCalledWith(
+    "github/123/42",
+    expect.objectContaining({
+      title: manual.title,
+      submittedAt: manual.created_at,
+      status: "pending",
+      url: "https://github.com/Open-Amusement-Database/OADB/pull/42",
+    }),
+    { onlyIfNew: true },
+  );
+  const merged = { ...manual, merged: true };
+  await deliver("closed", merged);
+  expect(store.setJSON).toHaveBeenLastCalledWith(
+    "github/123/42",
+    expect.objectContaining({ status: "merged" }),
+    { onlyIfNew: true },
+  );
+  const bot = { ...manual, user: { id: 123, type: "Bot" } };
+  await deliver("opened", bot);
+  expect(store.setJSON).toHaveBeenCalledTimes(2);
+});

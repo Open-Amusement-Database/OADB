@@ -1,0 +1,17 @@
+---
+const { label } = Astro.props as { label: string };
+---
+<p class="meta-text">Jev checks your name before we publish it on GitHub. You have five checks per day, resetting at midnight UTC.</p>
+<button id="name-save" class="rounded-xl bg-sky-300 px-4 py-2.5 font-semibold text-sky-950 hover:bg-sky-200" type="submit">{label}</button>
+<div id="name-review" class="space-y-3 rounded-xl border border-amber-300/40 bg-amber-950/30 p-4" hidden>
+  <p id="name-warning" class="text-amber-100" role="status" tabindex="-1"></p>
+  <a id="name-pr" target="_blank" rel="noreferrer" class="inline-block font-semibold" hidden>View review request on GitHub →</a>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" id="name-edit" class="rounded-lg bg-sky-300 px-3 py-2 font-semibold text-sky-950">Choose another name</button>
+    <button type="submit" id="name-request" class="rounded-lg border border-slate-400 px-3 py-2 font-semibold text-slate-100">Request manual review</button>
+  </div>
+</div>
+<style>
+  [hidden] { display: none; }
+  button { cursor: pointer; }
+</style>

@@ -1,14 +1,10 @@
 import { getUser, verifyRequestOrigin } from "@netlify/identity";
 import { getStore } from "@netlify/blobs";
 import { createChallenge, verifyChallenge } from "../../src/contributions/verification";
-import { publicCredit } from "../../src/contributions/credit";
+import { profileFor } from "../../src/contributions/profiles";
 import { maxPhotoBytes, suggestion } from "../../src/contributions/model";
-import {
-  ContributionError,
-  githubApp,
-  publishSuggestion,
-  submissionKey,
-} from "../../src/contributions/publish";
+import { ContributionError, githubApp } from "../../src/contributions/github";
+import { publishSuggestion, submissionKey } from "../../src/contributions/publish";
 import {
   describeEntry,
   historyStore,
@@ -31,7 +27,7 @@ export default async function submit(request: Request) {
   try {
     const user = await getUser();
     if (!user) throw new ContributionError("Sign in to submit your contribution.", 401);
-    const credit = publicCredit(user);
+    const { credit, githubId } = await profileFor(user);
     if (!credit) throw new ContributionError("Choose your public name in account setup.", 403);
     const store = getStore({ name: "contributor-verification", consistency: "strong" });
     const verified = Boolean(
@@ -44,6 +40,14 @@ export default async function submit(request: Request) {
     const form = await request.formData().catch(() => {
       throw new ContributionError("Invalid contribution form.");
     });
+    if (
+      (form.has("displayedCredit") && form.get("displayedCredit") !== credit) ||
+      (form.has("displayedGitHub") && form.get("displayedGitHub") !== String(githubId ?? ""))
+    )
+      throw new ContributionError(
+        "Your public credit changed. Reload your saved draft to confirm it.",
+        409,
+      );
     const payload = form.get("suggestion");
     if (typeof payload !== "string" || payload.length > 16000)
       throw new ContributionError("Invalid contribution.");
@@ -101,7 +105,7 @@ export default async function submit(request: Request) {
     }
     const pull = await publishSuggestion(
       githubApp(),
-      { id: user.id, credit },
+      { id: user.id, credit, githubId },
       parsed.data,
       photos,
       batch,

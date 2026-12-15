@@ -9,6 +9,7 @@ import {
   signup,
   updateUser,
 } from "@netlify/identity";
+import { contributorProfile, nameEditor } from "./profile-client";
 import { publicCredit } from "./credit";
 import { solveChallenge } from "./challenge";
 
@@ -27,6 +28,9 @@ const recover = element("recover");
 const next = element<HTMLAnchorElement>("continue");
 const draftId = new URLSearchParams(location.search).get("draft");
 const oauthDraft = "oadb:oauth-draft";
+const addPassword = "oadb:add-password";
+let duplicateEmail = "";
+let destination = new URLSearchParams(location.search).has("profile") ? "/profile" : "";
 
 function reviewUrl(id: string) {
   return "/contribute?review=" + encodeURIComponent(id);
@@ -41,27 +45,39 @@ function showMessage(heading: string, text: string) {
   title.focus();
 }
 
-async function finish(id: string | null, heading: string) {
+async function finish(id: string | null, heading: string, githubLogin = false) {
   const user = await getUser();
   if (!user) throw new Error("Please sign in again to finish setting up your account.");
   const profile = element<HTMLFormElement>("profile-form");
-  if (!publicCredit(user)) {
+  const link = await contributorProfile();
+  if (githubLogin && user.provider === "email" && !link.githubId)
+    destination = "/profile?link&match";
+  if (!link.credit && !destination) {
     if (id) history.replaceState(null, "", "/account?draft=" + encodeURIComponent(id));
     form.hidden = next.hidden = true;
     password.value = "";
     title.textContent = "Choose your public name";
     notice.textContent =
       "This name appears with your contributions on OADB and GitHub. A nickname is fine.";
+    if (link.githubId)
+      notice.textContent =
+        "Your public name and contribution history are shared with other OADB sign-ins linked to GitHub account #" +
+        link.githubId +
+        ".";
+    else {
+      const connect = element<HTMLAnchorElement>("link-github");
+      if (id) connect.href = "/profile?link&draft=" + encodeURIComponent(id);
+      connect.hidden = false;
+    }
     profile.hidden = false;
     const credit = element<HTMLInputElement>("credit");
+    credit.value = publicCredit(user);
+    const editor = nameEditor(credit);
     credit.focus();
     profile.onsubmit = (event) => {
       event.preventDefault();
       void act(async () => {
-        const name = credit.value.trim();
-        if (!name) throw new Error("Enter a public name.");
-        const updated = await updateUser({ data: { oadb_credit: name } });
-        if (!publicCredit(updated)) throw new Error("Couldn’t save your public name. Try again.");
+        if (!(await editor.submit(event))) return;
         profile.hidden = true;
         complete(id, heading);
       });
@@ -72,6 +88,12 @@ async function finish(id: string | null, heading: string) {
 }
 
 function complete(id: string | null, heading: string) {
+  if (destination) {
+    const target = new URL(destination, location.origin);
+    if (id) target.searchParams.set("draft", id);
+    location.replace(target);
+    return;
+  }
   if (id) {
     location.replace(reviewUrl(id));
     return;
@@ -131,7 +153,15 @@ async function init() {
     if (callback.type === "oauth") {
       const id = sessionStorage.getItem(oauthDraft);
       sessionStorage.removeItem(oauthDraft);
-      await finish(id, "You’re signed in");
+      const requestedEmail = sessionStorage.getItem(addPassword);
+      sessionStorage.removeItem(addPassword);
+      if (
+        callback.user.provider === "github" &&
+        requestedEmail &&
+        requestedEmail === callback.user.email?.toLowerCase()
+      )
+        destination = "/profile?password";
+      await finish(id, "You’re signed in", true);
     } else if (callback.type === "confirmation") {
       const id = takeDraft("oadb:signup:" + callback.user.id);
       await finish(id, "Your account is ready");
@@ -169,6 +199,9 @@ async function init() {
   recover.hidden = false;
   register.hidden = !canRegister;
   element("github-login").onclick = () => {
+    if (duplicateEmail && duplicateEmail === email.value.trim().toLowerCase())
+      sessionStorage.setItem(addPassword, duplicateEmail);
+    else sessionStorage.removeItem(addPassword);
     if (draftId) sessionStorage.setItem(oauthDraft, draftId);
     else sessionStorage.removeItem(oauthDraft);
     try {
@@ -202,7 +235,24 @@ async function init() {
         });
         if (!response.ok) throw new Error("Couldn’t start signup. Please try again later.");
         const signupChallenge = await solveChallenge(await response.json());
-        const user = await signup(address, password.value, { signupChallenge });
+        let user;
+        try {
+          user = await signup(address, password.value, { signupChallenge });
+        } catch (reason) {
+          if (
+            !(reason instanceof Error) ||
+            !/already (?:been )?(?:registered|in use|exists|taken)/i.test(reason.message)
+          )
+            throw reason;
+          duplicateEmail = address.toLowerCase();
+          password.value = "";
+          title.textContent = "Sign in to your existing account";
+          notice.textContent = settings.providers.github
+            ? "If you joined with GitHub, continue with GitHub to add a password to the same account. Otherwise, sign in with your existing password."
+            : "Enter your existing password or choose Forgot password.";
+          password.focus();
+          return;
+        }
         if (!user.confirmedAt) {
           if (draftId) localStorage.setItem("oadb:signup:" + user.id, draftId);
           showMessage(
