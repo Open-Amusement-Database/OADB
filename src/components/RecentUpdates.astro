@@ -1,70 +1,51 @@
 ---
 import { Image } from "astro:assets";
-import { photoDisplay } from "../lib/data";
-import { formatHistoryChange, formatHistoryDate, historyEventTitle } from "../lib/history-display";
-import { getHistorySubjects } from "../lib/history-subjects";
-import { recentHistoryUpdates } from "../lib/recent-updates";
+import { formatHistoryDate } from "../lib/history-display";
+import type { HistoryUpdate } from "../lib/history-subjects";
 
-const { subjects, names, images, licenses } = await getHistorySubjects();
-const updates = recentHistoryUpdates(subjects, new Date().toISOString().slice(0, 10));
+type Props = { updates: HistoryUpdate[]; preview?: boolean };
+const { updates, preview = false } = Astro.props;
+const Heading = preview ? "h3" : "h2";
 ---
 
-<section aria-labelledby="recent-updates-heading" class="glass-card min-w-0">
-  <h2 id="recent-updates-heading" class="text-xl font-semibold">Recent updates</h2>
-  {updates.length ? (
-    <ol class="mt-4 divide-y divide-slate-800">
-      {updates.map(({ subject, event }) => {
-        const image = subject.imageId ? images.get(subject.imageId) : undefined;
-        const license = image ? licenses.get(image.licenseId) : undefined;
-        const photo = image ? photoDisplay(image) : undefined;
-        const title = historyEventTitle(event);
-        const detail = event.description ?? event.changes
-          ?.map((change) => formatHistoryChange(change, names))
-          .filter((fact) => fact.replace(/\.$/, "") !== title)
-          .join(" ");
-        const source = (event.sources ?? event.dateCandidates?.flatMap((candidate) => candidate.sources))
-          ?.find((source) => source.url);
-        return (
-          <li class="flex items-start gap-4 py-4 first:pt-0 last:pb-0 sm:gap-5">
-            {photo && license ? (
-              <div class="w-24 shrink-0 sm:w-40">
-                <Image
-                  src={photo.url}
-                  alt=""
-                  width={320}
-                  height={240}
-                  widths={[160, 320]}
-                  sizes="(min-width: 640px) 160px, 96px"
-                  fit={photo.fit}
-                  class:list={["aspect-[4/3] w-full rounded-lg bg-slate-900", photo.fit === "contain" ? "object-contain" : "object-cover"]}
-                />
-              </div>
-            ) : subject.fallbackSrc && (
-              <img src={subject.fallbackSrc} alt="" loading="lazy" class="aspect-[4/3] w-24 shrink-0 rounded-lg object-cover sm:w-40" />
+{updates.length ? (
+  <ol class="divide-y divide-slate-800">
+    {updates.map(({ name, href, photo, fallbackSrc, date, alternatives, source, title, detail }) => (
+      <li class="flex items-start gap-4 py-4 first:pt-0 last:pb-0 sm:gap-5">
+        {photo ? (
+          <div class="w-24 shrink-0 sm:w-40">
+            <Image
+              src={photo.url}
+              alt=""
+              width={320}
+              height={240}
+              widths={[160, 320]}
+              sizes="(min-width: 640px) 160px, 96px"
+              fit={photo.fit}
+              class:list={["aspect-[4/3] w-full rounded-lg bg-slate-900", photo.fit === "contain" ? "object-contain" : "object-cover"]}
+            />
+          </div>
+        ) : fallbackSrc && (
+          <img src={fallbackSrc} alt="" loading="lazy" class="aspect-[4/3] w-24 shrink-0 rounded-lg object-cover sm:w-40" />
+        )}
+        <div class="min-w-0 flex-1 wrap-anywhere">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs">
+            {date ? (
+              <time datetime={date} class="font-medium text-oadb-mint">{formatHistoryDate(date)}</time>
+            ) : (
+              <span class="font-medium text-oadb-mint">
+                {alternatives?.map(formatHistoryDate).join(" or ")} — disputed
+              </span>
             )}
-            <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs">
-              {event.date ? (
-                <time datetime={event.date} class="font-medium text-oadb-mint">{formatHistoryDate(event.date)}</time>
-              ) : (
-                <span class="font-medium text-oadb-mint">
-                  {event.dateCandidates?.map(({ date }) => formatHistoryDate(date)).join(" or ")} — disputed
-                </span>
-              )}
-              {subject.isOrganization && <span class="text-slate-300">Organization</span>}
-              {source && <a href={source.url}>Source</a>}
-            </div>
-            <p class="mt-1 text-sm font-medium">
-              {subject.href ? (
-                <a href={subject.isOrganization ? `${subject.href}#history-heading` : subject.href}>{subject.name}</a>
-              ) : <span>{subject.name}</span>}
-            </p>
-            <h3 class="mt-1 text-sm font-semibold">{title}</h3>
-            {detail && <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-300">{detail}</p>}
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  ) : <p class="meta-text mt-4">No recent history recorded yet.</p>}
-</section>
+            {source && <a href={source}>Source</a>}
+          </div>
+          <p class="mt-1 text-sm font-medium">
+            {href ? <a href={href}>{name}</a> : <span>{name}</span>}
+          </p>
+          <Heading class="mt-1 text-sm font-semibold">{title}</Heading>
+          {detail && <p class:list={["mt-1 text-sm leading-relaxed text-slate-300", preview && "line-clamp-2"]}>{detail}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+) : <p class="meta-text">No recent history recorded yet.</p>}

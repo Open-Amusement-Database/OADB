@@ -1,7 +1,8 @@
 import { getCollection } from "astro:content";
-import { fallbackImages, getEventPages, getPublishedCollection, rideModelPath } from "./data";
-import { eventPlaces } from "./history-place";
-import type { HistorySubject } from "./recent-updates";
+import { fallbackImages, getEventPages, getPublishedCollection, photoDisplay, rideModelPath } from "./data";
+import { formatHistoryChange, historyEventTitle } from "./history-display";
+import { eventPlaces, placeForEvent } from "./history-place";
+import { recentHistoryUpdates, type HistorySubject } from "./recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
 import type { Attraction, HistoryEvent, Image as ImageRecord, License, Organization, Park } from "../content/schemas";
 
@@ -73,7 +74,6 @@ export async function getHistorySubjects() {
       ? data.name.en ?? Object.values(data.name)[0]
       : entryTitle(collections[collection], data);
     const subject = addSubject(data, park ? `${name} · ${park.name}` : name, href, park ? subjectImageId(park) : undefined);
-    if (subject && collection === "organizations") subject.isOrganization = true;
     if (subject && (collection === "parks" || collection === "attractions")) {
       subject.fallbackSrc = fallbackImages[collection];
     }
@@ -84,3 +84,36 @@ export async function getHistorySubjects() {
   }
   return { subjects, names, images, licenses };
 }
+
+// Resolve names and photos once so each static page only needs its own rows.
+export async function getHistoryUpdates(limit?: number) {
+  const { subjects, names, images } = await getHistorySubjects();
+  const events = recentHistoryUpdates(subjects, new Date().toISOString().slice(0, 10));
+  const updates = events.slice(0, limit).map(({ subject, event }) => {
+    const place = placeForEvent(subject, event);
+    const image = place.atCurrentPark !== false && subject.imageId
+      ? images.get(subject.imageId)
+      : undefined;
+    const title = historyEventTitle(event);
+    const detail = event.description ?? event.changes
+      ?.map((change) => formatHistoryChange(change, names))
+      .filter((fact) => fact.replace(/\.$/, "") !== title)
+      .join(" ");
+    const source = (event.sources ?? event.dateCandidates?.flatMap((candidate) => candidate.sources))
+      ?.find((source) => source.url);
+    return {
+      name: place.parkName ? `${place.entityName} · ${place.parkName}` : place.entityName,
+      href: place.entityHref,
+      photo: image ? photoDisplay(image) : undefined,
+      fallbackSrc: subject.fallbackSrc,
+      date: event.date,
+      alternatives: event.dateCandidates?.map(({ date }) => date),
+      title,
+      detail,
+      source: source?.url,
+    };
+  });
+  return { updates, hasMore: events.length > updates.length };
+}
+
+export type HistoryUpdate = Awaited<ReturnType<typeof getHistoryUpdates>>["updates"][number];
