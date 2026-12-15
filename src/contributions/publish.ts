@@ -1,45 +1,9 @@
 import { createHash } from "node:crypto";
-import { Octokit } from "@octokit/rest";
-import { createAppAuth } from "@octokit/auth-app";
+import type { Octokit } from "@octokit/rest";
+import { ContributionError, hasStatus, repo, profileId } from "./github";
 import jpeg from "jpeg-js";
-import {
-  attractionsSchema,
-  parksSchema,
-  imagesSchema,
-  contributorsSchema,
-} from "../content/schemas";
+import { attractionsSchema, parksSchema, imagesSchema } from "../content/schemas";
 import { pinKeys, pinLabel, samePoint, type Suggestion, type Point } from "./model";
-
-const repo = { owner: "Open-Amusement-Database", repo: "OADB" };
-export class ContributionError extends Error {
-  constructor(
-    message: string,
-    readonly status = 400,
-  ) {
-    super(message);
-  }
-}
-
-export function githubApp() {
-  const {
-    OADB_GITHUB_APP_ID: appId,
-    OADB_GITHUB_INSTALLATION_ID: installationId,
-    OADB_GITHUB_PRIVATE_KEY: key,
-  } = process.env;
-  if (!appId || !installationId || !key)
-    throw new ContributionError(
-      "Submissions are awaiting GitHub App configuration. Your draft is still on this device.",
-      503,
-    );
-  return new Octokit({
-    authStrategy: createAppAuth,
-    auth: { appId, installationId, privateKey: key.replace(/\\n/g, "\n") },
-  });
-}
-
-function hasStatus(error: unknown, status: number) {
-  return error instanceof Error && "status" in error && error.status === status;
-}
 
 // Treat submitted prose as plain text, including in GitHub's Markdown renderer.
 function quote(value: string) {
@@ -67,10 +31,6 @@ function prepareJpeg(bytes: Buffer) {
   }
 }
 
-function profileId(id: string) {
-  return "contributor-" + createHash("sha256").update(id).digest("hex").slice(0, 24);
-}
-
 export function submissionKey(userId: string, input: Suggestion, photos: Buffer[]) {
   const digest = createHash("sha256").update(profileId(userId)).update(JSON.stringify(input));
   for (const bytes of photos) digest.update(createHash("sha256").update(bytes).digest());
@@ -85,9 +45,7 @@ export async function publishSuggestion(
   batch?: { key: string; number: number; parkId: string; parkName: string },
 ) {
   const { git, repos, pulls } = api.rest;
-  const contributorId = contributor.githubId
-    ? "github-" + contributor.githubId
-    : profileId(contributor.id);
+  const contributorId = profileId(contributor.id, contributor.githubId);
   const key = submissionKey(contributor.id, input, photos);
   const branch = "contributions/" + key;
   const pins = pinKeys.filter((key) => input[key]);
@@ -206,24 +164,8 @@ export async function publishSuggestion(
     const tree: TreeEntry[] = [];
     const addJSON = (path: string, value: unknown) =>
       tree.push({ path, type: "blob", mode: "100644", content: json(value) });
-    const profilePath = "src/content/contributors/" + contributorId + ".json";
+    // Data PRs reference the approved profile without changing it.
     const publicName = contributor.credit;
-    try {
-      const existing = contributorsSchema.parse(await readRecord(profilePath, base.sha));
-      if (existing.id !== contributorId)
-        throw new ContributionError("Contributor profile changed.", 409);
-      if (existing.name !== publicName) addJSON(profilePath, { ...existing, name: publicName });
-    } catch (error) {
-      if (!hasStatus(error, 404)) throw error;
-      addJSON(
-        profilePath,
-        contributorsSchema.parse({
-          id: contributorId,
-          name: publicName,
-          url: "https://oadb.fyi/contributors/" + contributorId,
-        }),
-      );
-    }
     const ids = (subject.imageIds ?? []) as string[];
     if (ids.length + photos.length > 50)
       throw new ContributionError("This record cannot hold that many additional photos.");

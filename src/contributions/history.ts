@@ -1,5 +1,5 @@
 import type { User } from "@netlify/identity";
-import { identityKey, members, profileFor } from "./profiles";
+import { identityKey, members, linkFor } from "./profiles";
 import { getStore } from "@netlify/blobs";
 import { pinKeys, pinLabel, type Suggestion } from "./model";
 import type { ContributionCatalog } from "./catalog";
@@ -65,7 +65,7 @@ export async function listHistory(user: User, parkId?: string) {
   const store = historyStore();
   const owner = identityKey(user.id);
   // Only the original login can append to a PR. Other linked logins have read-only history.
-  const githubId = parkId ? undefined : (await profileFor(user)).githubId;
+  const githubId = parkId ? undefined : (await linkFor(user))?.githubId;
   const keys = new Set([owner, ...(githubId ? await members(githubId) : [])]);
   const pages = await Promise.all(
     [...keys].map(async (hash) => {

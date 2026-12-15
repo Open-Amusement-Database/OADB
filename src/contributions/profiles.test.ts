@@ -6,6 +6,13 @@ import { connect, disconnect, members, profileFor } from "./profiles";
 
 const auth = vi.hoisted(() => ({ getUser: vi.fn(), verifyRequestOrigin: vi.fn(), login: vi.fn() }));
 vi.mock("@netlify/identity", () => auth);
+vi.mock("./github", async (original) => ({
+  ...(await original<typeof import("./github")>()),
+  githubApp: vi.fn(),
+  readProfile: async (_api: unknown, id: string) => ({
+    record: { name: id === "github-123" ? "Rider" : "Visitor" },
+  }),
+}));
 const blobs = new Map<string, unknown>();
 function put(key: string, value: unknown, options?: { onlyIfNew?: boolean }) {
   if (!options?.onlyIfNew || !blobs.has(key)) blobs.set(key, value);
@@ -125,9 +132,7 @@ it("shares credit and history between verified identities and separates them aga
     { entries: [first] },
   ]);
   expect(await listHistory(email, "park")).toHaveLength(1);
-  expect((await profileFor(github)).credit).toBe("Visitor");
-  auth.getUser.mockResolvedValueOnce(github);
-  await request({ action: "credit" });
+  expect((await profileFor(github)).credit).toBe("Rider");
   expect((await profileFor(email)).credit).toBe("Rider");
   expect((await request({ action: "unlink" })).status).toBe(200);
   expect(await listHistory(email)).toMatchObject([{ entries: [first] }]);

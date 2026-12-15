@@ -3,12 +3,8 @@ import { getStore } from "@netlify/blobs";
 import { createChallenge, verifyChallenge } from "../../src/contributions/verification";
 import { profileFor } from "../../src/contributions/profiles";
 import { maxPhotoBytes, suggestion } from "../../src/contributions/model";
-import {
-  ContributionError,
-  githubApp,
-  publishSuggestion,
-  submissionKey,
-} from "../../src/contributions/publish";
+import { ContributionError, githubApp } from "../../src/contributions/github";
+import { publishSuggestion, submissionKey } from "../../src/contributions/publish";
 import {
   describeEntry,
   historyStore,

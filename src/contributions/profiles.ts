@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import type { User } from "@netlify/identity";
-import { publicCredit } from "./credit";
+import { githubApp, profileId, readProfile } from "./github";
 
 export function identityKey(id: string) {
   return createHash("sha256").update(id).digest("hex");
@@ -13,13 +13,17 @@ export function profileStore() {
 
 type Link = { githubId: number; login?: string };
 
+export async function linkFor(user: User): Promise<Link | null> {
+  const link = await profileStore().get("links/" + identityKey(user.id), { type: "json" });
+  return link?.githubId ? link : null;
+}
+
+// A merged manual review and an automatic approval have the same source of truth.
+// User-editable Identity metadata can only suggest a name, never authorize one.
 export async function profileFor(user: User) {
-  const store = profileStore();
-  const link: Link | null = await store.get("links/" + identityKey(user.id), { type: "json" });
-  const sharedName = link?.githubId
-    ? await store.get("names/" + link.githubId, { type: "text" })
-    : null;
-  return { githubId: link?.githubId, login: link?.login, credit: sharedName || publicCredit(user) };
+  const link = await linkFor(user);
+  const { record } = await readProfile(githubApp(), profileId(user.id, link?.githubId));
+  return { ...link, credit: record?.name ?? "" };
 }
 
 export async function connect(userId: string, link: Link, initial = false) {
