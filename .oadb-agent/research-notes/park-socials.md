@@ -1364,9 +1364,9 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 ### Jinjiang Action Park — q3179183
 
 - Record: `src/content/parks/jinjiang-action-park-q3179183.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3179183; http://www.jjlysh.com; https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250121/f51cb97b4d594cac9b18c2a3c557e25d.html
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- Gap: The former website has expired TLS. WeChat subscription 上海锦江乐园 and service account 锦江乐园 are named, but no current verified profile URL is available during reconstruction.
+- Evidence: [Shanghai Tourism Trade Association](https://www.shtour.org/s7yf2Le9pbv) identifies http://www.jjlysh.com. [Booking instructions](https://sh.bendibao.com/news/20221019/261247.shtm) distinguish the accounts. [Municipal promotion](https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20231227/8edcd6774fd84a49817101a097e46a7a.html) names 上海锦江乐园.
+- Next: Check the reopening notice for a park-specific website or profile link distinct from the separate wheel and studio operators.
 
 ### Joypolis — q11310533
 
