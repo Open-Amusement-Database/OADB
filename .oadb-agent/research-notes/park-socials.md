@@ -1517,10 +1517,8 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Knight Valley — q131740511
 
-- Record: `src/content/parks/knight-valley-q131740511.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q131740511; https://parkworld-online.com/knight-valley/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- [Southcn](https://news.southcn.com/node_54a44f01a2/02863ff829.shtml) and [Shenzhen News](https://www.sznews.com/news/content/2026-04/28/content_32032037.htm) identify 深圳东部华侨城 as the resort WeChat account issuing 大侠谷 notices. No direct account link verified. The [former domain](https://www.octeast.com/) currently shows a generic travel blog.
+- Look for an operator-issued QR code or verified account page in the reopening materials. Check whether it serves the entire resort or Knight Valley alone before linking it.
 
 ### Knoebels Amusement Resort — q3198042
 
