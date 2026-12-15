@@ -2585,12 +2585,10 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q109364150; https://www.o-2.jp/contents/%E5%85%AB%E6%99%AF%E5%9C%92%E8%B7%A1/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### 富华游乐园 — q109475330
+### Fuhua Amusement Park · 富华游乐园 — q109475330
 
-- Record: `src/content/parks/q109475330-q109475330.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q109475330; https://rcdb.com/5635.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The [Weifang visitor guide](https://www.sohu.com/a/392357575_99956894) identifies the WeChat display name 富华游乐园. The [November 2026 notice](https://www.sina.cn/news/detail/5370886385042127.html) directs visitors to WeChat and Douyin. The [ticket shop](https://jqb.9uhd.com/store/member_id/879) does not identify stable profile links.
+- Check a park-issued QR code or in-app verified profile for each account before adding social URLs.
 
 ### むしむしランド — q109594915
 
