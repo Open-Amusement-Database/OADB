@@ -2163,13 +2163,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11363007; https://www.wikidata.org/wiki/Q106407467
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Nan Hu Amusement Park — q32168672
-
-- Record: `src/content/parks/nan-hu-amusement-park-q32168672.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q32168672; https://mapcarta.com/W315632166
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Nanchang Sunac Land — q113865806
 
 - Record: `src/content/parks/nanchang-sunac-land-q113865806.json`; outcome: `notInvestigated`.
