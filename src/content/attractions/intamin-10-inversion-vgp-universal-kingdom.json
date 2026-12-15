@@ -7,7 +7,7 @@
   "status": "underConstruction",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Intamin ten-inversion roller coaster. It opened with Chimelong Paradise on 7 April 2006, stopped taking guests there on 8 December 2025, and is under construction at VGP Universal Kingdom.",
+  "description": "An Intamin ten-inversion coaster formerly at Chimelong Paradise in Guangzhou. The ride has been reported under construction at VGP Universal Kingdom in Chennai.",
   "manufacturerIds": [
     "intamin"
   ],
@@ -30,13 +30,30 @@
       "name": "Ride Review — coaster delivery at VGP Universal Kingdom",
       "url": "https://www.facebook.com/story.php?story_fbid=891063213566365&id=100079880824575",
       "description": "Posted 30 January 2026. Ride Review reports that @dod_doc saw a roller coaster being delivered at VGP Universal Kingdom in Chennai, and that nobody on site could identify it. Commenters identify the track as Chimelong Paradise's 10 Inversion Roller Coaster. Checked 2026-12-07."
+    },
+    {
+      "name": "Intamin · Multi Inversion Coaster projects",
+      "url": "https://www.intamin.com/products-list/multi-inversion-coaster/",
+      "description": "The Tenth Ring Roller Coaster entry links the Chimelong Paradise ride video. The family is confirmed, but a specific production revision is not."
+    },
+    {
+      "name": "Sohu · park profile, 10 April 2006",
+      "url": "https://news.sohu.com/20060410/n242727039.shtml",
+      "description": "Opening-period account of the original lands, rides, theatres and indoor play centre."
+    },
+    {
+      "name": "Themeparkfreaks · 23 February 2026",
+      "url": "https://themeparkfreaks.eu/2026/02/achtbaan-met-10-inversies-uit-china-vindt-nieuwe-thuis-in-india/",
+      "description": "Reports the move from Guangzhou to VGP Universal Kingdom in Chennai, citing RCDB. No commissioning date is established."
     }
   ],
   "history": [
     {
       "date": "2006-04-07",
       "title": "Opened at Chimelong Paradise as Ten Inversion Roller Coaster",
-      "imageIds": ["198580e0-c91b-44ed-86e2-e9b4093e3018"],
+      "imageIds": [
+        "198580e0-c91b-44ed-86e2-e9b4093e3018"
+      ],
       "changes": [
         {
           "path": "status",
@@ -49,6 +66,36 @@
         {
           "path": "name",
           "newValue": "Ten Inversion Roller Coaster"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "intamin"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "intamin-multi-inversion-coaster"
+          }
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "propulsion": [
+              "chainLift",
+              "gravity"
+            ],
+            "trackMaterial": "steel",
+            "supportMaterial": "steel",
+            "metrics": {
+              "inversionsCount": 10
+            },
+            "lengthM": 850
+          }
         }
       ],
       "sources": [
@@ -61,6 +108,26 @@
           "name": "Chimelong Paradise 10th-anniversary report",
           "url": "http://www.you1688.com/newsviews_17_209.html",
           "description": "Published 8 April 2016. The park officially opened on 7 April 2006 and, at opening, introduced Asia's first and the world's second ten-inversion roller coaster."
+        },
+        {
+          "name": "Intamin · Multi Inversion Coaster projects",
+          "url": "https://www.intamin.com/products-list/multi-inversion-coaster/",
+          "description": "The Tenth Ring Roller Coaster entry links the Chimelong Paradise ride video. The family is confirmed, but a specific production revision is not."
+        },
+        {
+          "name": "Sohu · park profile, 10 April 2006",
+          "url": "https://news.sohu.com/20060410/n242727039.shtml",
+          "description": "Opening-period account of the original lands, rides, theatres and indoor play centre."
+        },
+        {
+          "name": "Guangzhou park guide · illustrated visitor routes",
+          "url": "https://www.sohu.com/a/158338852_99924795",
+          "description": "Records the earlier visitor names and numbered map locations."
+        },
+        {
+          "name": "Information Times via Sina, 19 March 2006",
+          "url": "https://news.sina.com.cn/c/2006-03-19/04339383858.shtml",
+          "description": "Reports discounted public trial admission beginning that day. Lists the ten-inversion, motorbike and half-pipe rides, water battle and indoor children’s area."
         }
       ]
     },
@@ -85,6 +152,16 @@
           "name": "Southern+ — Guangzhou Chimelong ten-ring coaster to close",
           "url": "https://static.nfnews.com/content/202512/06/c11972214.html",
           "description": "Cai Huafeng, 6 December 2025. Reports the park's 5 December notice that the ride would stop taking guests from 8 December 2025, and says it set the inversion record in the park's 2006 opening year."
+        },
+        {
+          "name": "Chimelong Paradise · 十环过山车 removal notice",
+          "url": "https://www.chimelong.com/gz/chimelongparadise/news/3002.html",
+          "description": "Confirms the Chinese name, shutdown and removal plans."
+        },
+        {
+          "name": "Chimelong Paradise · visitor timetable, 15 December 2026",
+          "url": "https://cdn.chimelong.com/upload/faceacdae37e40c8/693c8f980937237d.jpg",
+          "description": "Dated chart with area assignments, height bands, shows, opening times and December maintenance. A scheduled inspection does not imply retirement."
         }
       ]
     },
@@ -106,6 +183,38 @@
           "path": "status",
           "oldValue": "removed",
           "newValue": "underConstruction"
+        },
+        {
+          "path": "trajectory",
+          "oldValue": {
+            "guidance": [
+              "track"
+            ],
+            "propulsion": [
+              "chainLift",
+              "gravity"
+            ],
+            "trackMaterial": "steel",
+            "supportMaterial": "steel",
+            "metrics": {
+              "inversionsCount": 10
+            },
+            "lengthM": 850
+          },
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "propulsion": [
+              "chainLift",
+              "gravity"
+            ],
+            "trackMaterial": "steel",
+            "supportMaterial": "steel",
+            "metrics": {
+              "inversionsCount": 10
+            }
+          }
         }
       ],
       "sources": [
@@ -113,8 +222,16 @@
           "name": "Ride Review — coaster delivery at VGP Universal Kingdom",
           "url": "https://www.facebook.com/story.php?story_fbid=891063213566365&id=100079880824575",
           "description": "Posted 30 January 2026. Ride Review reports that @dod_doc saw a roller coaster being delivered at VGP Universal Kingdom in Chennai, and that nobody on site could identify it. Commenters identify the track as Chimelong Paradise's 10 Inversion Roller Coaster. Checked 2026-12-07."
+        },
+        {
+          "name": "Themeparkfreaks · 23 February 2026",
+          "url": "https://themeparkfreaks.eu/2026/02/achtbaan-met-10-inversies-uit-china-vindt-nieuwe-thuis-in-india/",
+          "description": "Reports the move from Guangzhou to VGP Universal Kingdom in Chennai, citing RCDB. No commissioning date is established."
         }
       ]
     }
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-multi-inversion-coaster"
+  }
 }

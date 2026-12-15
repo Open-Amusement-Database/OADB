@@ -1,0 +1,90 @@
+{
+  "id": "chimelong-paradise-super-rapids",
+  "slug": "chimelong-paradise-super-rapids",
+  "name": "超级激流",
+  "draft": false,
+  "parkId": "q2963655",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Boats pass through a misty mine adventure before a rotating lift raises them for the plunge.",
+  "trajectory": {
+    "metrics": {
+      "heightM": 21.5,
+      "maxSpeedKmh": 64.4
+    },
+    "lengthM": 336
+  },
+  "environment": "mixed",
+  "enclosingParkRegionId": "chimelong-paradise-carnival",
+  "heightRestrictionCm": {
+    "min": 120,
+    "max": 195,
+    "minUnaccompanied": 140
+  },
+  "sources": [
+    {
+      "name": "Chimelong Paradise · 超级激流",
+      "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7717.html"
+    },
+    {
+      "name": "Chimelong Paradise · visitor timetable, 15 December 2026",
+      "url": "https://cdn.chimelong.com/upload/faceacdae37e40c8/693c8f980937237d.jpg",
+      "description": "Dated chart with area assignments, height bands, shows, opening times and December maintenance. A scheduled inspection does not imply retirement."
+    },
+    {
+      "name": "Guangzhou Daily · 21 December 2025",
+      "url": "https://huacheng.gz-cmc.com/pages/2025/12/21/SF14863071eb1320d5cab149c197abdb.html",
+      "description": "Confirms opening of the rotating double-lift boat ride. Compares its 336 m course and 21.5 m running height with the previous 165 m course and 15 m height."
+    },
+    {
+      "name": "Jinma · October 2026 prospectus",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-12/1225600538.PDF#page=21",
+      "description": "Describes this rotating lift and a related patent without explicitly attributing the installation to Jinma."
+    },
+    {
+      "name": "Chimelong · December visitor schedule",
+      "url": "https://www.chimelong.com/gz/chimelongparadise/news/1802.html",
+      "description": "The dated chart and map require accompaniment below 140 cm. The individual page gives 130 cm. The dated limit is used here."
+    },
+    {
+      "name": "Jinma · Guangzhou water ride, 30 January 2026",
+      "url": "https://www.jinmabrand.com/companynews/info.aspx?itemid=3128",
+      "description": "Jinma identifies itself as co-developer and manufacturer of the rotating-lift chute ride. Boats seat 20 and the design accommodates 120 riders at once. The number of boats in service varies."
+    }
+  ],
+  "history": [
+    {
+      "date": "2025-12-21",
+      "title": "Opened to visitors",
+      "sources": [
+        {
+          "name": "Chimelong · 10 December 2025",
+          "url": "https://www.chimelong.com/gz/chimelongparadise/news/3017.html",
+          "description": "Announces dismantling for refurbishment from 21 December and the opening of 超级激流."
+        },
+        {
+          "name": "Guangzhou Daily · 21 December 2025",
+          "url": "https://huacheng.gz-cmc.com/pages/2025/12/21/SF14863071eb1320d5cab149c197abdb.html",
+          "description": "Confirms opening of the rotating double-lift boat ride. Compares its 336 m course and 21.5 m running height with the previous 165 m course and 15 m height."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "jinma-chute-ride"
+  },
+  "manufacturerIds": [
+    "jinma-rides"
+  ],
+  "capacity": {
+    "simultaneousRiders": 120,
+    "seatsPerVehicle": 20,
+    "notes": "The number of boats in service varies with demand."
+  }
+}
