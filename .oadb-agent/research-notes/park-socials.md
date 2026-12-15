@@ -827,9 +827,8 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 ### Fantasy Land — q109366865
 
 - Record: `src/content/parks/fantasy-land-q109366865.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q109366865; https://fantasyland-amusementpark.business.site; https://www.dfantasyland.online/contact-us/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- Gap: The [Wikidata](https://www.wikidata.org/wiki/Q109366865) [business site](https://fantasyland-amusementpark.business.site/) was inaccessible. The [Lekki event](https://www.dfantasyland.online/) has no established connection to the former Ikoyi park.
+- Next: Check archived operator publicity for [11 Bayo Kuku Road](https://www.bellanaija.com/2011/12/something-for-the-family-this-xmas-bubble-entertainment-presents-christmas-fantasy-at-fantasyland-ikoyi/) for a park account predating the closure report.
 
 ### Fantasy Park — q18354746
 
