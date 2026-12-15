@@ -2135,12 +2135,9 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6063236; https://www.thrillwiki.com/parks/musipan-el-reino
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Mysterious Island — mysterious-island-zhuhai
+### Mysterious Island Theme Park — mysterious-island-zhuhai
 
-- Record: `src/content/parks/mysterious-island-zhuhai.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.gobybus.hk/bus/en/hkctsbus/stationList/station/mysterious-island-15434/GBP
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The [verified resort Weibo](https://www.sina.cn/media/1721911550) belongs to 港中旅（珠海）海泉湾有限公司 and covers the whole resort. No separate account for 神秘岛乐园 was found. Add one to the park only if the resort identifies a park-specific channel.
 
 ### Nagasaki Holland Village — q11652324
 
