@@ -459,10 +459,8 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Chimelong Spaceship — q137970396
 
-- Record: `src/content/parks/chimelong-spaceship-q137970396.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q137970396; https://spaceship.chimelonghotels.cn/en
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The [park website](https://www.chimelong.com/zh/zh-park-science/) confirms 长隆飞船乐园 in Hengqin. It promotes the shared 长隆旅游 WeChat channel. The [group directory](https://www.chimelong.com/group/contact/) lists the hotel separately.
+- A dedicated park account remains unverified. Check for a direct profile link from the park or a verified account naming this venue before adding a social handle.
 
 ### China Dinosaurs Park — q2963705
 

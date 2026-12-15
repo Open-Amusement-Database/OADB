@@ -1,0 +1,96 @@
+{
+  "id": "chimelong-spaceship-bermuda-storm",
+  "slug": "chimelong-spaceship-bermuda-storm",
+  "draft": false,
+  "name": "Bermuda Storm",
+  "parkId": "q137970396",
+  "status": "sbno",
+  "attractionType": "ride",
+  "description": "百慕大历险 simulates a storm at sea on a single moving platform surrounded by a 270-degree screen.",
+  "sources": [
+    {
+      "name": "Chimelong · Bermuda Storm",
+      "url": "https://www.chimelong.com/zh/zh-park-science/exhibition/6538.html",
+      "description": "The park describes the attraction and its rider rules."
+    },
+    {
+      "name": "Chimelong Spaceship · bilingual visitor map",
+      "url": "https://cdn.chimelong.com/upload/fc0964d4973d0b58/e64cc2291e9ab8d3.jpg",
+      "description": "Two-floor plan and attraction key from the Hengqin resort map page. The matching download is dated October 5, 2026."
+    },
+    {
+      "name": "Brogent · Bermuda Storm",
+      "url": "https://www.brogent.com/EN/Bermuda-Storm-cv-17.html",
+      "description": "Brogent identifies its v-Ride Vessel project, engineering, fabrication and installation, September 2023 opening and 304 seats on one platform. The operator rounds to 300. The manufacturer and trade report give the more precise count."
+    },
+    {
+      "name": "EuroAmusement Professional · September 20, 2023",
+      "url": "https://www.eap-magazin.de/Article/Chimelong-Spaceship-Starts-into-Soft-Opening.html",
+      "description": "The soft-opening report identifies the Mack Rides Submarine Dark Ride and Brogent’s 304-passenger simulator. It counts eleven Zamperla rides without identifying them individually."
+    },
+    {
+      "name": "Inavate · Bermuda Storm production",
+      "url": "https://www.inavateonthenet.net/case-studies/article/inside-bermuda-storm-the-recordbreaking-awardwinning-immersive-attraction",
+      "description": "Identifies Mack Animation as media producer and Brogent as motion platform supplier. Technifex provided mechanical and special effects, Visual Terrain lighting and Yessian audio."
+    },
+    {
+      "name": "Chimelong · inspection notice",
+      "url": "https://www.chimelong.com/zh/zh-park-science/news/2792.html",
+      "description": "The park suspended operation on November 19, 2026 pending inspection and a further announcement."
+    }
+  ],
+  "capacity": {
+    "simultaneousRiders": 304
+  },
+  "rideModel": {
+    "rideModelId": "brogent-v-ride-vessel"
+  },
+  "manufacturerIds": [
+    "brogent-technologies"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "mack-animation",
+      "role": "supplier",
+      "notes": "Media production"
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 110
+  },
+  "enclosingParkRegionId": "chimelong-spaceship-ocean-playground",
+  "history": [
+    {
+      "date": "2023-09",
+      "title": "Opened",
+      "description": "The motion simulator opened during the trial season.",
+      "sources": [
+        {
+          "name": "Brogent · Bermuda Storm",
+          "url": "https://www.brogent.com/EN/Bermuda-Storm-cv-17.html",
+          "description": "Brogent identifies its v-Ride Vessel project, engineering, fabrication and installation, September 2023 opening and 304 seats on one platform. The operator rounds to 300. The manufacturer and trade report give the more precise count."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Operation suspended",
+      "description": "The park temporarily closed the simulator for inspection.",
+      "sources": [
+        {
+          "name": "Chimelong · inspection notice",
+          "url": "https://www.chimelong.com/zh/zh-park-science/news/2792.html",
+          "description": "The park suspended operation on November 19, 2026 pending inspection and a further announcement."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ],
+  "environment": "indoor"
+}
