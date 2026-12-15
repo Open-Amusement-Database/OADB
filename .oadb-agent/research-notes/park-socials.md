@@ -447,10 +447,8 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Chimelong Ocean Kingdom — q16258099
 
-- Record: `src/content/parks/chimelong-ocean-kingdom-q16258099.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16258099; http://zh.chimelong.com/oceankingdom/; https://www.chimelong.com/zh/oceankingdom/; https://chimelongoceankingdom.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- The [park website](https://www.chimelong.com/zh/oceankingdom/) links group channels. [Wikidata](https://www.wikidata.org/wiki/Q16258099) lists [Weibo 2601297945](https://weibo.com/u/2601297945) from Wikipedia. The profile could not be verified on 2026-12-15.
+- Confirm a park-specific verified profile or an operator link directly naming this account before adding it.
 
 ### Chimelong Paradise — q2963655
 
