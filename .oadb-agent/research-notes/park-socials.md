@@ -2981,13 +2981,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11419683; https://mazii.net/ja-JP/search/japanese/jaja/%25E5%259B%259B%25E5%259B%25BD%25E3%2583%258B%25E3%2583%25A5%25E3%2583%25BC%25E3%2582%25B8%25E3%2583%25BC%25E3%2583%25A9%25E3%2583%25B3%25E3%2583%2589%25E6%259D%2591
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Colorful World — q114198616
-
-- Record: `src/content/parks/q114198616-q114198616.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q114198616; https://english.beijing.gov.cn/latest/activities/colorfulworld/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### 大川寺遊園 — q11435149
 
 - Record: `src/content/parks/q11435149-q11435149.json`; outcome: `notInvestigated`.
@@ -4289,13 +4282,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8021034; http://www.williamsgrovepark.com; https://www.williamsgrovepark.com/; https://aroundus.com/p/164951370-williams-grove-amusement-park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Window of the World — q15925112
-
-- Record: `src/content/parks/window-of-the-world-q15925112.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q15925112; http://www.colorfulworld.cn/; https://www.loongwander.com/en-US/article/window-of-the-world-changsha
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### Wisata Bahari Lamongan — q12524642
 
