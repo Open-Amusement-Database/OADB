@@ -4152,13 +4152,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8035693; https://english.shanghai.gov.cn/en-Parks/20231229/78434aa35b184c8c91bc0419313ebdd6.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### World Joyland — q3569978
-
-- Record: `src/content/parks/world-joyland-q3569978.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3569978; http://joyland.ccjoy.com/; https://aroundus.com/p/6452356-world-joyland
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### World of Turkmenbashi Tales — q1658620
 
 - Record: `src/content/parks/world-of-turkmenbashi-tales-q1658620.json`; outcome: `notInvestigated`.
