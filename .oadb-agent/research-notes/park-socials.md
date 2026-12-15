@@ -2743,13 +2743,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q111628330; https://cn.linkedin.com/company/visionland-co-ltd
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Fantawild Dreamland — q111698150
-
-- Record: `src/content/parks/q111698150-q111698150.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q111698150; https://www.fantawild.com/en/park.shtml
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Fantawild Dreamland — q111698151
 
 - Record: `src/content/parks/q111698151-q111698151.json`; outcome: `notInvestigated`.
