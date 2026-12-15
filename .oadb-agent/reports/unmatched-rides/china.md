@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | [All Speeds](https://www.intamin.com/project/all-speeds/) | Sunac Land Chengdu | [Intamin LSM Launch Coaster](../../../src/content/rideModels/intamin-lsm-launch-coaster.json) |
 | [Back Splash](https://www.intamin.com/project/back-splash/) | Park to identify | [Intamin Flume Ride](../../../src/content/rideModels/intamin-flume-ride.json) |
+| [Bush Express / 花丛过山车](https://www.chimelong.com/qy/forestkingdom/exhibition/7309.html) | [Chimelong Forest Kingdom, Qingyuan](../../../src/content/attractions/chimelong-qingyuan-bush-express.json) | Confirm the manufacturer and model from a ride plate or project credit. [Index lead only](https://rcdb.com/r.htm?ii=&mo=24766&ot=2) suggests Jinma KSC-18B. The [supplier’s 18A page](https://www.jinmarides.com/junior-coaster-ksc-18a.html) does not establish this installation. |
 | [Canton Tower](https://www.intamin.com/project/canton-tower/) | Canton Tower, Guangzhou | [Intamin Giant Drop on Building](../../../src/content/rideModels/intamin-giant-drop-on-building.json) |
 | [Coaster through the clouds](https://www.intamin.com/project/coaster-through-the-clouds/) | Nanchang Sunac Land | [Intamin Mega Coaster](../../../src/content/rideModels/mega-coaster.json) |
 | [Crazy Coaster](https://www.intamin.com/project/crazy-coaster/) | Loca Joy Holiday Theme Park, Chongqing | [Intamin Multi Inversion Coaster](../../../src/content/rideModels/intamin-multi-inversion-coaster.json) |
