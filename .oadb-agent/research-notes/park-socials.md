@@ -3310,13 +3310,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q97312067; https://www.tohokukanko.jp/sozaishu/detail_1004062.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### 飞龙世界游乐城 — q97349432
-
-- Record: `src/content/parks/q97349432-q97349432.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q97349432; https://www.rddl.com.cn/CN/Y2001/V21/I2/156
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Qiddiya — q54872003
 
 - Record: `src/content/parks/qiddiya-q54872003.json`; outcome: `blocked`.
