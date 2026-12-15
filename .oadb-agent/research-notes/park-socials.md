@@ -1003,13 +1003,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q4798544; https://nine.com.tw/?lang=EN; https://www.nine.com.tw/webe/html/information/index.aspx; https://nine.com.tw/?lang=EN
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Freestyle Music Park — q3087377
-
-- Record: `src/content/parks/freestyle-music-park-q3087377.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3087377; http://freestylemusicpark.com/blog/; https://www.signalhire.com/companies/freestyle-music-park
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Fränkisches Wunderland — q1417123
 
 - Record: `src/content/parks/frnkisches-wunderland-q1417123.json`; outcome: `notInvestigated`.
