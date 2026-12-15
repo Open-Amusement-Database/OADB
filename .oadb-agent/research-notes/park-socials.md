@@ -900,13 +900,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q18354746; https://www.fantasypark.in/; https://fantasypark.in/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Fantawild Land — q113671214
-
-- Record: `src/content/parks/fantawild-land-q113671214.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113671214; https://www.fantawild.com/en/; https://www.fantawild.com/en/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Fantazy Land — q105248848
 
 - Record: `src/content/parks/fantazy-land-q105248848.json`; outcome: `notInvestigated`.
