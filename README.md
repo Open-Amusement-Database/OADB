@@ -113,15 +113,28 @@ account, confirm your OADB password and authorize GitHub. If you already signed 
 sign in with GitHub and set a password in Profile settings to use email sign-in too.
 
 Sign-ins linked to the same GitHub account share the public `github-<id>` contributor profile used
-by Studio. The next submission proposes any display name change in Git. Unlinking separates future
+by Studio. Link GitHub before saving your first name to avoid creating a separate profile. Unlinking separates future
 credit and history without changing published credits or disabling Netlify Identity sign-in with a
 matching verified email. Only the original sign-in can append to a pending submission.
 
-The server uses the shared display name when linked and otherwise reads `oadb_credit` from Netlify
-Identity. The private `contributor-profiles` store keeps hashed Identity IDs, GitHub IDs, the GitHub
-login when available and shared names. OADB does not persist GitHub tokens from profile linking.
-The OADB GitHub App creates a branch from `main` and opens a PR with the public contributor profile,
-original suggestion and evidence. Account emails stay out of Git. CI validates the data.
+OADB sends only the proposed public name to Jev through Netlify AI Gateway. Each contributor
+profile gets five checks per UTC day, including initial setup, rejected names and failed model
+calls. Saving the current name or requesting manual review uses no additional check.
+
+- **Allow** commits the contributor file directly to `main` through the OADB GitHub App.
+- **Reject** asks for another name. Nothing is published.
+- **Review** lets you change the name or explicitly request a **public** GitHub pull request.
+  The review option expires at midnight UTC or if the profile changes. Once opened, the PR can
+  be reviewed later. The previous name stays in effect until the PR merges.
+
+The contributor file on `main` determines the active name. The public site updates after deployment.
+An older Netlify Identity `oadb_credit` value can prefill setup. The private `contributor-profiles`
+store keeps hashed Identity IDs, GitHub IDs, the GitHub login when available and up to five reusable
+check records per profile. Each check records the UTC date and, for review, a hash binding the
+proposed name to that profile and file version. OADB does not persist GitHub tokens from linking.
+
+For data contributions the GitHub App creates a branch from `main` and opens a PR referencing the
+approved contributor profile, original suggestion and evidence. Account emails stay out of Git. CI validates the data.
 Each addition commits against the current branch and extends the PR description. If the PR has
 closed or merged, the app opens a new one. Retrying a recorded submission returns the same link.
 
@@ -162,6 +175,8 @@ To enable submissions on a Netlify deployment:
   callback `https://api.netlify.com/auth/done`. Linking requests only `read:user`. The Netlify Function
   checks the token with [GitHub's authenticated user endpoint](https://docs.github.com/en/rest/users/users#get-the-authenticated-user).
 - Enable Netlify AI Gateway for text extraction. The function uses Netlify’s runtime gateway credentials independently of Studio’s OpenAI key. Missing credentials or an unavailable model leave the original text available for manual review.
+- Name checks use the same gateway with TypeSafe's `jev-latest` and the automatically supplied
+  `TYPESAFE_API_KEY` and `TYPESAFE_BASE_URL`. If a check fails, the name stays unchanged.
 - Set `OADB_POW_SECRET` for Netlify Functions to a random 32-byte key encoded as hex. Use a
   separate key per deploy context. The browser solves a small proof of work in a worker on
   email signup or the first GitHub submission. Invitations bypass the check. The Identity
@@ -172,7 +187,9 @@ To enable submissions on a Netlify deployment:
   five minutes. No challenge records are stored.
 - Install a GitHub App on this repository with **Contents: read and write** and **Pull requests:
   read and write**. Set `OADB_GITHUB_APP_ID`, `OADB_GITHUB_INSTALLATION_ID` and
-  `OADB_GITHUB_PRIVATE_KEY` as server-only Function environment variables.
+  `OADB_GITHUB_PRIVATE_KEY` as server-only Function environment variables. Check that the repository's
+  branch rules allow this App to update contributor files directly on `main`. A preview configured
+  with these credentials also writes to the real repository.
 - To keep **My contributions** up to date, enable webhooks in the GitHub App, subscribe to **Pull request**
   events and set the URL to `https://oadb.fyi/api/contributions/webhook`. Generate a separate random
   webhook secret and set the same value as `OADB_GITHUB_WEBHOOK_SECRET` in Netlify Functions.

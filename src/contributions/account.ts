@@ -9,7 +9,7 @@ import {
   signup,
   updateUser,
 } from "@netlify/identity";
-import { contributorProfile } from "./profile-client";
+import { contributorProfile, nameEditor } from "./profile-client";
 import { publicCredit } from "./credit";
 import { solveChallenge } from "./challenge";
 
@@ -49,40 +49,35 @@ async function finish(id: string | null, heading: string, githubLogin = false) {
   const user = await getUser();
   if (!user) throw new Error("Please sign in again to finish setting up your account.");
   const profile = element<HTMLFormElement>("profile-form");
-  const link = await contributorProfile().catch(() => null);
-  if (githubLogin && user.provider === "email" && !link?.githubId)
+  const link = await contributorProfile();
+  if (githubLogin && user.provider === "email" && !link.githubId)
     destination = "/profile?link&match";
-  if (link?.githubId && !publicCredit(user) && link.credit) {
-    await updateUser({ data: { oadb_credit: link.credit } });
-    complete(id, heading);
-    return;
-  }
-  if (!publicCredit(user)) {
+  if (!link.credit && !destination) {
     if (id) history.replaceState(null, "", "/account?draft=" + encodeURIComponent(id));
     form.hidden = next.hidden = true;
     password.value = "";
     title.textContent = "Choose your public name";
     notice.textContent =
       "This name appears with your contributions on OADB and GitHub. A nickname is fine.";
-    if (link?.githubId)
+    if (link.githubId)
       notice.textContent =
         "Your public name and contribution history are shared with other OADB sign-ins linked to GitHub account #" +
         link.githubId +
         ".";
-    element("suggest-link").hidden = !!link?.githubId || !!destination;
+    else {
+      const connect = element<HTMLAnchorElement>("link-github");
+      if (id) connect.href = "/profile?link&draft=" + encodeURIComponent(id);
+      connect.hidden = false;
+    }
     profile.hidden = false;
     const credit = element<HTMLInputElement>("credit");
+    credit.value = publicCredit(user);
+    const editor = nameEditor(credit);
     credit.focus();
     profile.onsubmit = (event) => {
       event.preventDefault();
       void act(async () => {
-        const name = credit.value.trim();
-        if (!name) throw new Error("Enter a public name.");
-        const updated = await updateUser({ data: { oadb_credit: name } });
-        if (!publicCredit(updated)) throw new Error("Couldn’t save your public name. Try again.");
-        if (link?.githubId) await contributorProfile({ action: "credit" });
-        if (element<HTMLInputElement>("link-after").checked) destination = "/profile?link";
-        else if (!link?.githubId) element("link-github").hidden = false;
+        if (!(await editor.submit(event))) return;
         profile.hidden = true;
         complete(id, heading);
       });

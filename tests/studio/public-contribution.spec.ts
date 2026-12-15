@@ -24,9 +24,14 @@ async function mockIdentity(context: BrowserContext, avatarUrl?: string, credit 
     expires_in: 3600,
     refresh_token: "test-refresh",
   };
-  await context.route("**/api/profile", (route) =>
-    route.fulfill({ json: { credit: user.user_metadata.oadb_credit } }),
-  );
+  let approved = credit;
+  await context.route("**/api/profile", (route) => {
+    if (route.request().method() === "POST") {
+      const data = route.request().postDataJSON();
+      if (data.action === "credit") approved = data.name;
+    }
+    return route.fulfill({ json: { credit: approved } });
+  });
   await context.route("**/api/contributions/history?*", (route) => route.fulfill({ json: [] }));
   await context.route("**/.netlify/identity/settings", (route) =>
     route.fulfill({ json: { external: { github: true }, disable_signup: false } }),
@@ -169,7 +174,10 @@ test("email confirmation in another tab resumes the guest's exact review", async
   expect(signups).toBe(1);
   const callback = await context.newPage();
   await callback.goto("/#confirmation_token=example-confirmation", { waitUntil: "commit" });
-  await expect(callback.getByLabel("Link GitHub next")).toBeVisible();
+  await expect(callback.getByRole("link", { name: /Link GitHub first/ })).toHaveAttribute(
+    "href",
+    "/profile?link&draft=" + draftId,
+  );
   await callback.getByLabel("Public contributor name").fill("Visitor");
   await callback.getByRole("button", { name: "Save and continue" }).click();
   await expect(callback.locator("#credit-label")).toContainText("Visitor");
@@ -463,6 +471,59 @@ test("add more from history selects the right pending PR and supports submitting
   expect(posts[1]).not.toContain("appendTo");
 });
 
+test("signup name moderation requires consent before a public review and lets people choose another name", async ({
+  page,
+  context,
+}) => {
+  const { session } = await mockIdentity(
+    context,
+    "https://avatars.githubusercontent.com/u/123",
+    "",
+  );
+  const posts: unknown[] = [];
+  const reviewUrl = "https://github.com/Open-Amusement-Database/OADB/pull/42";
+  await page.route("**/api/profile", async (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { credit: "" } });
+    const data = route.request().postDataJSON();
+    posts.push(data);
+    if (data.name === "Rejected")
+      return route.fulfill({
+        status: 422,
+        json: { error: "This display name isn’t allowed. Choose a different name." },
+      });
+    if (data.name === "Uncertain")
+      return route.fulfill({
+        json: data.reviewSlot ? { credit: "", reviewUrl } : { credit: "", reviewSlot: 2 },
+      });
+    return route.fulfill({ json: { credit: data.name } });
+  });
+  await page.goto("/account#access_token=" + session.access_token + "&refresh_token=test-refresh");
+  const name = page.getByLabel("Public contributor name");
+  const save = page.getByRole("button", { name: "Save and continue" });
+  const request = page.getByRole("button", { name: "Request manual review" });
+  await name.fill("Rejected");
+  await save.click();
+  await expect(page.getByRole("alert")).toContainText("isn’t allowed");
+  await expect(request).toBeHidden();
+  await name.fill("Uncertain");
+  await save.click();
+  await expect(page.locator("#name-warning")).toContainText("public in a GitHub pull request");
+  await expect(request).toBeVisible();
+  expect(posts).toHaveLength(2);
+  await request.click();
+  await expect(page.locator("#name-pr")).toHaveAttribute("href", reviewUrl);
+  await expect(page.locator("#name-pr")).toBeVisible();
+  expect(posts[2]).toEqual({ action: "credit", name: "Uncertain", reviewSlot: 2 });
+  await expect(request).toBeHidden();
+  await page.getByRole("button", { name: "Choose another name" }).click();
+  await expect(name).toBeFocused();
+  await expect(page.locator("#name-pr")).toBeHidden();
+  await name.fill("Visitor");
+  await save.click();
+  await expect(page.locator("#profile-form")).toBeHidden();
+  expect(posts[3]).toEqual({ action: "credit", name: "Visitor" });
+});
+
 test("profile settings edit credit, request an email change, verify GitHub and unlink", async ({
   page,
   context,
@@ -470,6 +531,7 @@ test("profile settings edit credit, request an email change, verify GitHub and u
   await page.setViewportSize({ width: 390, height: 844 });
   const { user } = await mockIdentity(context);
   let githubId: number | undefined;
+  let published = user.user_metadata.oadb_credit;
   await page.route("**/api/profile", async (route) => {
     if (route.request().method() === "POST") {
       const data = route.request().postDataJSON();
@@ -477,8 +539,9 @@ test("profile settings edit credit, request an email change, verify GitHub and u
         expect(data).toMatchObject({ password: "example-pass", token: "verified-test-token" });
         githubId = 123;
       } else if (data.action === "unlink") githubId = undefined;
+      else if (data.action === "credit") published = data.name;
     }
-    await route.fulfill({ json: { credit: user.user_metadata.oadb_credit, githubId } });
+    await route.fulfill({ json: { credit: published, githubId } });
   });
   await context.route("https://api.netlify.com/auth?*", async (route) => {
     expect(new URL(route.request().url()).searchParams.get("scope")).toBe("read:user");
@@ -504,7 +567,8 @@ test("profile settings edit credit, request an email change, verify GitHub and u
   await page.getByLabel("Display name").fill("Visitor 2");
   await page.getByRole("button", { name: "Save name" }).click();
   await expect(page.locator("#profile-status")).toContainText("Display name saved");
-  expect(user.user_metadata.oadb_credit).toBe("Visitor 2");
+  expect(published).toBe("Visitor 2");
+  expect(user.user_metadata.oadb_credit).toBe("Park Visitor");
   await page.getByLabel("Email address").fill("new@example.org");
   const emailRequest = page.waitForRequest(
     (req) => req.method() === "PUT" && req.url().endsWith("/identity/user"),

@@ -12,7 +12,6 @@ import {
 } from "./model";
 import { getUser, onAuthChange, type User } from "@netlify/identity";
 import { contributorProfile, type Profile } from "./profile-client";
-import { publicCredit } from "./credit";
 import { solveChallenge } from "./challenge";
 import { checkProposal, proposalFromHash } from "./proposal";
 import { loadCatalog } from "./catalog";
@@ -142,7 +141,7 @@ async function init() {
   change.value = draft.change ?? "";
   let profile: Profile | null = null;
   const updateSubmit = (user: User | null) => {
-    const credit = profile?.credit || publicCredit(user);
+    const credit = profile?.credit;
     $("submit").textContent = credit
       ? "Submit for review"
       : user
@@ -170,7 +169,7 @@ async function init() {
     $("grouping").hidden = true;
     $("grouping-status").textContent = "";
     pending.replaceChildren();
-    if (!user || !publicCredit(user)) return;
+    if (!user) return;
     const params = new URLSearchParams({ parkId: park.id, timeZone });
     try {
       const response = await fetch("/api/contributions/history?" + params, { cache: "no-store" });
@@ -210,7 +209,7 @@ async function init() {
     account = user;
     profile = null;
     void loadPending(user);
-    if (publicCredit(user)) {
+    if (user) {
       const loaded = await contributorProfile().catch(() => null);
       if (account !== user) return;
       profile = loaded;
@@ -440,7 +439,7 @@ async function init() {
     const status = $("extraction-status");
     status.textContent = "";
     if (!value.change) return showReview(value);
-    if (!publicCredit(await getUser())) {
+    if (!profile?.credit || (await getUser())?.id !== account?.id) {
       if (!resume) location.assign(accountUrl);
       return;
     }
@@ -563,7 +562,7 @@ async function init() {
       if (prepared) await submit(prepared);
     });
   async function submit(value: Suggestion) {
-    if (!publicCredit(await getUser())) {
+    if (!profile?.credit || (await getUser())?.id !== account?.id) {
       location.assign(accountUrl);
       return;
     }
@@ -574,7 +573,7 @@ async function init() {
       throw new Error("Contributor submissions are unavailable. Your draft is saved.");
     const data = new FormData();
     data.set("suggestion", JSON.stringify(value));
-    data.set("displayedCredit", profile?.credit || publicCredit(account));
+    data.set("displayedCredit", profile.credit);
     data.set("displayedGitHub", String(profile?.githubId ?? ""));
     if (append) {
       data.set("appendTo", append);
