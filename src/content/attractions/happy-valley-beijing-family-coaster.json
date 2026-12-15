@@ -1,0 +1,86 @@
+{
+  "id": "happy-valley-beijing-family-coaster",
+  "slug": "happy-valley-beijing-family-coaster",
+  "draft": false,
+  "parkId": "q3127206",
+  "name": "家庭过山车",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "An inverted family coaster that traces a figure eight above Sweet Kingdom.",
+  "sources": [
+    {
+      "name": "Happy Valley Beijing — 家庭过山车",
+      "url": "https://bjmnapi.happyvalley.link/api/Playitems/GetPlayDetails?id=19",
+      "description": "The park reports 13 m/s. Its phase four guide gives 405 m of track and a 22.3 m lift, preferred to the rounded 400 m and 20 m in the trip report."
+    },
+    {
+      "name": "Happy Valley Beijing — attractions",
+      "url": "https://bjmnapi.happyvalley.link/api/Playitems/GetPlay?filtrate=",
+      "description": "The official directory lists 家庭过山车 in 甜品王国. Check the entrance sign for current access requirements."
+    },
+    {
+      "name": "Happy Valley Beijing — Sweet Kingdom",
+      "url": "https://bj.happyvalley.cn/activity/fourthqi/index.shtml",
+      "description": "The fourth phase guide lists the rides, play spaces and technical specifications. It also describes the indoor ocean pavilion and the Odyssey experience."
+    },
+    {
+      "name": "China News Service — 29 April 2018",
+      "url": "https://www.chinanews.com/sh/2018/04-29/8503034.shtml",
+      "description": "The reporter witnessed the opening of Sweet Kingdom on 29 April, also the date advertised by the park. This is stronger evidence of public access than the retrospective’s 1 May date."
+    },
+    {
+      "name": "Amusement Today — May 2018",
+      "url": "https://amusementtoday.com/backissues/AT-MAY-2018-LoRes.pdf#page=46",
+      "description": "The Beijing entry identifies Bolliger & Mabillard’s family inverted and music hyper coasters. The music ride opened in 2019."
+    },
+    {
+      "name": "Roller Coaster Traveller — 3 November 2025",
+      "url": "https://rollercoastertraveller.com/2025/11/03/happy-valley-beijing/",
+      "description": "The visitor describes the installed coaster layouts and manufacturers, Happy World and the haunted passage. Extreme Rusher was standing after two years out of service."
+    }
+  ],
+  "enclosingParkRegionId": "happy-valley-beijing-sweet-kingdom",
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-family-inverted-coaster"
+  },
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "history": [
+    {
+      "date": "2018-04-29",
+      "title": "The family coaster opens in Sweet Kingdom",
+      "sources": [
+        {
+          "name": "China News Service — 29 April 2018",
+          "url": "https://www.chinanews.com/sh/2018/04-29/8503034.shtml",
+          "description": "The reporter witnessed the opening of Sweet Kingdom on 29 April, also the date advertised by the park. This is stronger evidence of public access than the retrospective’s 1 May date."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "simultaneousRiders": 20
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 405,
+    "metrics": {
+      "heightM": 22.3,
+      "maxSpeedKmh": 46.8
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 115,
+    "max": 195
+  }
+}

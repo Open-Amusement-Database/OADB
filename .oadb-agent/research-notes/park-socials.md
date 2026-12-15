@@ -1150,13 +1150,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - [Songcheng’s park page](https://www.songcn.com/theme/1) confirms 杭州乐园 and offers WeChat scheduling plus Douyin and Xiaohongshu QR codes. No stable park-specific account URL verified. [Hangzhou News](https://hznews.hangzhou.com.cn/chengshi/content/2011-09/28/content_3899028.htm) mentions @杭州乐园 in 2011.
 - Check the profile reached from the current codes for the operator identity and a shareable account link. Distinguish shared Songcheng booking channels from the park’s own account.
 
-### Happy Valley Beijing — q3127206
-
-- Record: `src/content/parks/happy-valley-beijing-q3127206.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3127206; http://bj.happyvalley.cn/; https://bj.happyvalley.cn/; https://www.wikidata.org/wiki/Q3127206
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Happy Valley Chengdu — q3127198
 
 - Record: `src/content/parks/happy-valley-chengdu-q3127198.json`; outcome: `notFound`.
