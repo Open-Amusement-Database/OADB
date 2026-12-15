@@ -79,13 +79,15 @@ export function submissionKey(userId: string, input: Suggestion, photos: Buffer[
 
 export async function publishSuggestion(
   api: Octokit,
-  contributor: { id: string; credit: string },
+  contributor: { id: string; credit: string; githubId?: number },
   input: Suggestion,
   photos: Buffer[],
   batch?: { key: string; number: number; parkId: string; parkName: string },
 ) {
   const { git, repos, pulls } = api.rest;
-  const contributorId = profileId(contributor.id);
+  const contributorId = contributor.githubId
+    ? "github-" + contributor.githubId
+    : profileId(contributor.id);
   const key = submissionKey(contributor.id, input, photos);
   const branch = "contributions/" + key;
   const pins = pinKeys.filter((key) => input[key]);
@@ -205,12 +207,12 @@ export async function publishSuggestion(
     const addJSON = (path: string, value: unknown) =>
       tree.push({ path, type: "blob", mode: "100644", content: json(value) });
     const profilePath = "src/content/contributors/" + contributorId + ".json";
-    let publicName = contributor.credit;
+    const publicName = contributor.credit;
     try {
       const existing = contributorsSchema.parse(await readRecord(profilePath, base.sha));
-      publicName = existing.name;
-      if (publicName !== contributor.credit)
-        throw new ContributionError("Use your existing public credit: " + publicName, 409);
+      if (existing.id !== contributorId)
+        throw new ContributionError("Contributor profile changed.", 409);
+      if (existing.name !== publicName) addJSON(profilePath, { ...existing, name: publicName });
     } catch (error) {
       if (!hasStatus(error, 404)) throw error;
       addJSON(

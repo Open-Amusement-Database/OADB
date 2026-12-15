@@ -315,3 +315,19 @@ it("starts a fresh PR if a reviewer merges during a photo upload", async () => {
   expect(pulls.create).toHaveBeenCalledOnce();
   expect(pulls.create.mock.calls[0][0].body).not.toContain(open.head.ref);
 });
+
+it("updates the verified contributor's display name while preserving their custom profile URL", async () => {
+  const { api, repos, git } = github();
+  const data = (record: unknown) => ({
+    data: { type: "file", content: Buffer.from(JSON.stringify(record)).toString("base64") },
+  });
+  const profile = { id: "github-123", name: "Original", url: "https://example.org/profile" };
+  repos.getContent.mockResolvedValueOnce(data(record)).mockResolvedValueOnce(data(profile));
+  await publishSuggestion(api, { ...contributor, githubId: 123 }, media, [image]);
+  const tree = git.createTree.mock.calls[0][0].tree;
+  const entry = tree.find(
+    (file: { path: string }) => file.path === "src/content/contributors/github-123.json",
+  );
+  expect(JSON.parse(entry.content)).toEqual({ ...profile, name: contributor.credit });
+  expect(JSON.stringify(tree)).not.toContain(contributor.id);
+});
