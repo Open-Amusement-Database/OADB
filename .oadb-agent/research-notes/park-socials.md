@@ -2620,13 +2620,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11103124; https://www.legco.gov.hk/yr2025/chinese/fc/fc/w_q/cstb-c.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Oriental Land — q11103446
-
-- Record: `src/content/parks/q11103446-q11103446.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q11103446; https://gdee.gd.gov.cn/attachment/0/358/358865/2476017.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Veneland — q111310216
 
 - Record: `src/content/parks/q111310216-q111310216.json`; outcome: `notInvestigated`.
