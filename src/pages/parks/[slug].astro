@@ -2,9 +2,11 @@
 import { getCollection } from "astro:content";
 import { imageAttribution } from "../../lib/image-attribution";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import FacilityPhoto from "../../components/FacilityPhoto.astro";
 import EntityHero from "../../components/EntityHero.astro";
 import FontAwesomeIcon from "../../components/FontAwesomeIcon.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
+import CanYouHelp from "../../components/CanYouHelp.astro";
 import ParkMap from "../../components/ParkMap.astro";
 import RideCard from "../../components/RideCard.astro";
 import ShowList from "../../components/ShowList.astro";
@@ -28,7 +30,7 @@ import { getOperationLabel, getParkDisplayName, getParkLocationLabel } from "../
 import { getCountryName } from "../../lib/countries";
 import { featuredAttractionsForPark, sortAttractionsByName } from "../../lib/attractions";
 import { waterparksForPark } from "../../lib/waterparks";
-import { getEventPages, getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../lib/data";
+import { fallbackImages, getEventPages, getParkAttractionPaths, getPublishedCollection, photoDisplay } from "../../lib/data";
 
 export async function getStaticPaths() {
   const [paths, eventPages] = await Promise.all([getParkAttractionPaths(), getEventPages()]);
@@ -142,13 +144,6 @@ const addressLines = park.data.address.full
       getCountryName(park.data.address.countryCode),
     ].filter((line): line is string => Boolean(line));
 
-const directionsDestination = park.data.geo
-  ? `${park.data.geo.lat},${park.data.geo.lng}`
-  : addressLines.join(", ");
-const directionsUrl = new URL("https://www.google.com/maps/dir/");
-directionsUrl.searchParams.set("api", "1");
-directionsUrl.searchParams.set("destination", directionsDestination);
-
 const featuredAttractions = featuredAttractionsForPark(parkAttractions, park.data.featuredAttractionIds)
   .map((attraction) => {
     const attractionImageId = attraction.data.primaryImageId ?? attraction.data.imageIds?.[0];
@@ -185,6 +180,7 @@ const historyItems = [
 
 <BaseLayout title={park.data.name} flush>
   <EntityHero
+    fallbackSrc={fallbackImages.parks}
     title={getParkDisplayName(park.data)}
     location={locationLabel}
     operationLabel={operationLabel}
@@ -280,9 +276,7 @@ const historyItems = [
         {park.data.geo && (
           <ParkMap
             addressLines={addressLines}
-            directionsUrl={directionsUrl.toString()}
-            latitude={park.data.geo.lat}
-            longitude={park.data.geo.lng}
+            geo={park.data.geo}
             parkName={park.data.name}
           />
         )}
@@ -295,15 +289,18 @@ const historyItems = [
     {waterparks.length > 0 && <section aria-labelledby="waterparks-heading" class="content-section">
       <h2 id="waterparks-heading" class="mb-4 text-xl font-semibold">Water parks</h2>
       <ul class="space-y-4">
-        {waterparks.map((waterpark) => (
-          <li>
+        {waterparks.map((waterpark) => {
+          const imageId = waterpark.primaryImageId ?? waterpark.imageIds?.[0];
+          const image = imageId ? imageById.get(imageId)?.data : undefined;
+          return <li>
+            {image && <FacilityPhoto image={image} href={waterpark.website} contributors={contributorById} license={licenseById.get(image.licenseId)?.data} />}
             <h3 class="text-lg font-semibold">
               {waterpark.website ? <a href={waterpark.website}>{waterpark.name}</a> : waterpark.name}
             </h3>
             {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal)}</p>}
             {waterpark.description && <p class="mt-1">{waterpark.description}</p>}
-          </li>
-        ))}
+          </li>;
+        })}
       </ul>
     </section>}
   </div>
@@ -329,6 +326,8 @@ const historyItems = [
       organizationNames={organizationNames}
     />
   </section>
+
+  <CanYouHelp subject={park.data} />
 
   <section aria-labelledby="operators-heading" class="content-section">
     <h2 id="operators-heading" class="text-xl font-semibold">Ownership and operation</h2>
@@ -364,6 +363,9 @@ const historyItems = [
     )}
   </section>
 
+  <p class="mt-4 text-sm">
+    <a href={`/contribute?parks=${encodeURIComponent(park.data.id)}`}>Suggest changes</a>
+  </p>
 </BaseLayout>
 
 <style>

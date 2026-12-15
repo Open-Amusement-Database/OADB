@@ -18,20 +18,32 @@ from runs import now
 HINT = {
     "Codex": "Install @agentclientprotocol/codex-acp or enable npx, then run codex login.",
     "Antigravity": "Install the Antigravity CLI with agy acp support, then run agy acp --login.",
-    "Grok Build": "Install the Grok Build CLI and run grok to sign in.",
+    "Grok Build": "Install the unified Grok Build CLI (grok 2.x) and run grok to sign in.",
     "Cursor": "Use a Cursor Agent CLI release with ACP support and run agent login.",
 }
 
 
-def command(provider):
+def command(provider, always_approve=False):
     if provider == "Codex":
         if shutil.which("codex-acp"):
             return ["codex-acp"]
-        return ["npx", "--yes", "@agentclientprotocol/codex-acp@2.13.0"]
+        adapter = "@agentclientprotocol/codex-acp@2.14.0"
+        if os.environ.get("CODEX_PATH"):
+            return ["npx", "--yes", adapter]
+        # The adapter bundles Codex 0.176.x, whose catalog can omit GPT-6.3 Astra.
+        # Resolve the newer CLI on the PATH that npx creates for these packages.
+        return [
+            "npx", "--yes", f"--package={adapter}", "--package=@openai/codex@0.177.1",
+            "env", "CODEX_PATH=codex", "codex-acp",
+        ]
     if provider == "Antigravity":
         return ["agy", "acp"]
     if provider == "Grok Build":
-        return ["grok", "agent", "stdio"]
+        args = ["grok", "--no-auto-update", "agent"]
+        if always_approve:
+            args.append("--always-approve")
+        args.append("stdio")
+        return args
     if provider == "Cursor":
         seen = set()
         for name in ("cursor-agent", "agent"):
@@ -126,8 +138,33 @@ class RPC:
         self.process.stdout.close()
 
 
+def looks_like_command(sentence):
+    lowered = sentence.lower().strip()
+    if lowered.startswith(("file ", "run ", "exec ", "cat ", "git ", "/", "http://", "https://")):
+        return True
+    return sentence.count("/") >= 2 and sentence.count(" ") <= 1
+
+
+def latest_question(text):
+    """Last stated question, skipping tool lines and the research-tools preamble."""
+    lines = [
+        line
+        for line in text.replace("\r", "\n").splitlines()
+        if not line.strip().lower().startswith("research tools:")
+    ]
+    blob = " ".join(" ".join(lines).split())
+    if not blob:
+        return ""
+    parts = re.split(r"(?<=[.?!])\s+", blob)
+    for sentence in reversed(parts):
+        sentence = sentence.strip(" -")
+        if 12 <= len(sentence) <= 240 and " " in sentence and not looks_like_command(sentence):
+            return sentence
+    return ""
+
+
 def tool_detail(update):
-    """Short URL, query, or path from a tool call, for the live activity line."""
+    """Short URL, query, or path from a tool call, kept for the capabilities list."""
     raw = update.get("rawInput")
     if isinstance(raw, dict):
         for key in ("url", "uri", "query", "search_term", "q", "pattern", "path", "file", "command"):
@@ -154,10 +191,60 @@ def choices(options):
     return values
 
 
+# Ask, Agent, and Plan select how the agent works. They do not choose when it asks.
+INTERACTION_MODE_IDS = {"ask", "plan", "agent", "default"}
+
+
+def advertised_modes(session):
+    """Return (options, current id, config id) for an ACP mode control."""
+    config = next(
+        (
+            c
+            for c in session.get("configOptions") or []
+            if c.get("category", c.get("id")) == "mode" and c.get("type") == "select"
+        ),
+        None,
+    )
+    if config:
+        return choices(config.get("options") or []), config.get("currentValue"), config.get("id")
+    legacy = session.get("modes") or {}
+    options = []
+    for item in legacy.get("availableModes") or []:
+        if not isinstance(item, dict):
+            continue
+        option_id = item["modeId"] if "modeId" in item else item.get("id")
+        if option_id and item.get("name"):
+            options.append({"id": option_id, "name": item["name"]})
+    return options, legacy.get("currentModeId"), None
+
+
+def permission_mode_options(options):
+    if not options or {option["id"] for option in options} <= INTERACTION_MODE_IDS:
+        return []
+    return options
+
+
+def sign_in(rpc, init, notify=None):
+    methods = {m.get("id") for m in init.get("authMethods") or []}
+    if not methods:
+        return
+    if os.environ.get("XAI_API_KEY") and "xai.api_key" in methods:
+        method_id = "xai.api_key"
+    elif "cached_token" in methods:
+        method_id = "cached_token"
+    else:
+        raise ValueError("Run grok login first, or set XAI_API_KEY.")
+    rpc.ask("authenticate", {"methodId": method_id, "_meta": {"headless": True}}, notify)
+
+
 class Session:
-    def __init__(self, rpc, root, event, permission):
+    def __init__(
+        self, rpc, root, event, permission, session_id=None, authenticate=False, always_approve=False
+    ):
         self.rpc, self.event, self.permission = rpc, event, permission
         self.text = []
+        self.narration = []
+        self.published_question = ""
         self.reported_tools = False
         init = rpc.ask(
             "initialize",
@@ -171,17 +258,40 @@ class Session:
         )
         if init.get("protocolVersion") != 1:
             raise ValueError("The CLI did not negotiate ACP v1.")
+        if authenticate:
+            sign_in(rpc, init, self.message)
         self.info = {
             "agent": init.get("agentInfo", {}).get("name", "ACP agent"),
-            "auth": [m["name"] for m in init.get("authMethods", [])],
+            "auth": [m.get("name", m.get("id", "")) for m in init.get("authMethods", [])],
             "capabilities": init.get("agentCapabilities", {}),
             "models": [],
             "modes": [],
         }
-        session = rpc.ask("session/new", {"cwd": str(root), "mcpServers": []}, self.message)
-        self.sid = session["sessionId"]
+        params = {"cwd": str(root), "mcpServers": []}
+        if always_approve:
+            params["_meta"] = {"yoloMode": True}
+        session = None
+        if session_id:
+            try:
+                session = rpc.ask(
+                    "session/load",
+                    {**params, "sessionId": session_id},
+                    self.message,
+                    timeout=180,
+                )
+            except ValueError:
+                pass
+        self.resumed = session is not None
+        if self.resumed:
+            # ACP session/load can return only settings for the requested session.
+            self.sid = session.get("sessionId", session_id)
+        else:
+            session = rpc.ask("session/new", params, self.message)
+            self.sid = session.get("sessionId")
+            if not self.sid:
+                raise ValueError("session/new did not return a session ID.")
         self.options = {}
-        for category in ("model", "mode"):
+        for category in ("model",):
             plural = category + "s"
             config = next(
                 (
@@ -206,12 +316,22 @@ class Session:
                     for x in old.get("available" + label + "s", [])
                 ]
                 self.info[category] = old.get("current" + label + "Id")
+        mode_options, mode_current, mode_config = advertised_modes(session)
+        mode_options = permission_mode_options(mode_options)
+        if mode_options and mode_config:
+            self.options["mode"] = mode_config
+        self.info["modes"] = mode_options
+        self.info["mode"] = mode_current if mode_options else None
         self.event("connection", self.info)
 
     def select(self, category, value):
         if not value or self.info.get(category) == value:
             return
-        if value not in {o["id"] for o in self.info[category + "s"]}:
+        available = self.info.get(category + "s") or []
+        # Grok advertises Ask/Agent/Plan here. Those are not permission settings.
+        if category == "mode" and not available:
+            return
+        if value not in {o["id"] for o in available}:
             raise ValueError(f"Selected {category} is unavailable. Reconnect to refresh choices.")
         if category in self.options:
             self.rpc.ask(
@@ -232,17 +352,26 @@ class Session:
         if method == "session/update":
             update = params["update"]
             kind = update["sessionUpdate"]
-            if kind == "agent_message_chunk" and update["content"]["type"] == "text":
-                self.text.append(update["content"]["text"])
-                if not self.reported_tools:
-                    first = "".join(self.text)[:1000]
-                    line, newline, _ = first.partition("\n")
-                    if line.startswith("Research tools:") and newline:
-                        self.event("researchTools", line)
-                        self.reported_tools = True
-                    elif newline or len(first) == 1000:
-                        self.reported_tools = True
+            if kind in ("agent_message_chunk", "agent_thought_chunk") and update.get("content", {}).get("type") == "text":
+                chunk = update["content"]["text"]
+                if kind == "agent_message_chunk":
+                    self.text.append(chunk)
+                    if not self.reported_tools:
+                        first = "".join(self.text)[:1000]
+                        line, newline, _ = first.partition("\n")
+                        if line.startswith("Research tools:") and newline:
+                            self.event("researchTools", line)
+                            self.reported_tools = True
+                        elif newline or len(first) == 1000:
+                            self.reported_tools = True
+                self.note_narration(chunk)
+            elif kind == "plan":
+                for entry in update.get("entries") or []:
+                    if entry.get("status") == "in_progress" and entry.get("content"):
+                        self.event("question", " ".join(str(entry["content"]).split())[:240])
+                        break
             elif kind in ("tool_call", "tool_call_update") and update.get("title"):
+                self.note_narration("", flush=True)
                 self.event(
                     "tool",
                     {"title": update["title"][:160], "detail": tool_detail(update)},
@@ -251,6 +380,18 @@ class Session:
                 self.event("commands", [c["name"] for c in update["availableCommands"]])
             elif kind == "config_option_update" and hasattr(self, "sid"):
                 self.event("config", [c.get("name", c["id"]) for c in update["configOptions"]])
+
+    def note_narration(self, chunk, *, flush=False):
+        if chunk:
+            self.narration.append(chunk)
+        if not flush and chunk and not re.search(r"[.?!]\s*$|\n", chunk):
+            return
+        question = latest_question("".join(self.narration))
+        if question and question != self.published_question:
+            self.published_question = question
+            self.event("question", question)
+        if sum(len(part) for part in self.narration) > 4000:
+            self.narration = ["".join(self.narration)[-1500:]]
 
     def prompt(self, message):
         self.text.clear()
@@ -266,11 +407,20 @@ class Session:
 
 
 @contextmanager
-def connect(provider, root, event, permission, fd=None):
+def connect(provider, root, event, permission, fd=None, session_id=None, always_approve=False):
     rpc = None
+    approve = always_approve and provider == "Grok Build"
     try:
-        rpc = RPC(command(provider), root, fd)
-        yield Session(rpc, root, event, permission)
+        rpc = RPC(command(provider, always_approve=approve), root, fd)
+        yield Session(
+            rpc,
+            root,
+            event,
+            permission,
+            session_id,
+            authenticate=provider == "Grok Build",
+            always_approve=approve,
+        )
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
         raise ValueError(f"{provider}: {e} {HINT[provider]}") from e
     finally:
@@ -299,6 +449,70 @@ def seven_day(response):
                 else None,
             }
     raise ValueError("Codex did not return a seven-day account quota window.")
+
+
+def amount(value):
+    if isinstance(value, dict):
+        value = value.get("val")
+    if type(value) not in (int, float) or not math.isfinite(value):
+        return None
+    return value
+
+
+def grok_window(payload):
+    """Included-pool remaining percent from an `_x.ai/billing` result."""
+    if not isinstance(payload, dict):
+        raise ValueError("Grok Build billing response was empty.")
+    config = payload.get("config")
+    if not isinstance(config, dict):
+        config = payload
+    used = amount(config.get("creditUsagePercent"))
+    if used is None:
+        limit = amount(config.get("monthlyLimit"))
+        spent = amount(config.get("used"))
+        if limit and spent is not None:
+            used = 100 * spent / limit
+    if used is None or not 0 <= used <= 100:
+        raise ValueError("Grok Build did not return included usage.")
+    period = config.get("currentPeriod")
+    if not isinstance(period, dict):
+        period = {}
+    kind = str(period.get("type") or "")
+    if "WEEK" in kind.upper():
+        label = "Weekly"
+    elif "MONTH" in kind.upper():
+        label = "Monthly"
+    else:
+        label = "Included"
+    end = period.get("end") or config.get("billingPeriodEnd")
+    if end is not None and not isinstance(end, str):
+        raise ValueError("Invalid Grok Build reset time.")
+    return {
+        "remaining": 100 - used,
+        "resetsAt": end,
+        "at": now(),
+        "period": label,
+        "tier": payload.get("subscriptionTier"),
+    }
+
+
+def grok_quota(root):
+    rpc = RPC(command("Grok Build"), root)
+    try:
+        init = rpc.ask(
+            "initialize",
+            {
+                "protocolVersion": 1,
+                "clientCapabilities": {},
+                "clientInfo": {"name": "oadb-park-desk", "version": "1"},
+            },
+        )
+        if init.get("protocolVersion") != 1:
+            raise ValueError("The CLI did not negotiate ACP v1.")
+        sign_in(rpc, init)
+        return grok_window(rpc.ask("_x.ai/billing", {}))
+    finally:
+        rpc.close()
 
 
 def codex_quota(root):

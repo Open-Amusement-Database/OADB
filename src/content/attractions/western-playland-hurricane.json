@@ -9,7 +9,8 @@
   "sources": [
     {
       "name": "Western Playland — current ride directory",
-      "url": "https://westernplayland.com/rides/"
+      "url": "https://westernplayland.com/rides/",
+      "description": "Operator height block: minimum 50 inches. Minimum stored as 127 cm. The park says the drop is 35 feet, stored as 10.67 m. Checked 9 December 2026; Hurricane is still listed."
     },
     {
       "name": "Santa Cruz Beach Boardwalk — historic Boardwalk chronology",
@@ -33,6 +34,21 @@
       "name": "Hurricane — ride photograph",
       "url": "https://unsplash.com/photos/PaFEcOj8Kqo",
       "description": "Steel supports inferred from the white tubular columns beneath the blue track visible in the ride photograph."
+    },
+    {
+      "name": "Wikimedia Commons — File:Wester Playland.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wester_Playland.jpeg",
+      "description": "14 May 2013 photograph of the blue steel coaster with white supports at Western Playland, captioned as the new coaster. Used as the installation photograph. The previous Unsplash photo remains in the gallery."
+    },
+    {
+      "name": "Amusement Today — August 2013, page 13",
+      "url": "https://amusementtoday.com/backissues/at_august_2013_web.pdf#page=13",
+      "description": "Owner Pat Thomson describes buying the Santa Cruz coaster, moving it in November 2012, rebuilding it and opening it on Memorial Day weekend 2013. The report calls the SDC coaster a Windstorm; CoasterGallery distinguishes the original SDC Hurricane model from later copies. Also confirms a Pinfari Zyklon at the park."
+    },
+    {
+      "name": "CoasterGallery — Western Playland",
+      "url": "https://www.coastergallery.com/USA/western_playland.html",
+      "description": "Attributes the Santa Cruz ride to SDC and reports 1,427 feet of track (434.95 m) and two three-car trains seating 12 each. The length agrees with Amusement Today's approximate 1,400 feet. CoasterGallery's 59-foot lift and the trade report's approximate 50-foot height do not measure the park's 35-foot drop."
     }
   ],
   "history": [
@@ -98,6 +114,29 @@
       ]
     },
     {
+      "date": "2012-11",
+      "title": "Hurricane moves from Santa Cruz to Western Playland",
+      "sources": [
+        {
+          "name": "Amusement Today — August 2013, page 13",
+          "url": "https://amusementtoday.com/backissues/at_august_2013_web.pdf#page=13",
+          "description": "Owner Pat Thomson describes buying the Santa Cruz coaster, moving it in November 2012, rebuilding it and opening it on Memorial Day weekend 2013. The report calls the SDC coaster a Windstorm; CoasterGallery distinguishes the original SDC Hurricane model from later copies. Also confirms a Pinfari Zyklon at the park."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7988171",
+          "oldValue": "q3472599"
+        },
+        {
+          "path": "slug",
+          "oldValue": "hurricane",
+          "newValue": "western-playland-hurricane"
+        }
+      ]
+    },
+    {
       "date": "2013-05-25",
       "title": "Reopens at Western Playland",
       "sources": [
@@ -114,14 +153,14 @@
         {
           "name": "Western Playland — current ride directory",
           "url": "https://westernplayland.com/rides/"
+        },
+        {
+          "name": "Amusement Today — August 2013, page 13",
+          "url": "https://amusementtoday.com/backissues/at_august_2013_web.pdf#page=13",
+          "description": "Owner Pat Thomson describes buying the Santa Cruz coaster, moving it in November 2012, rebuilding it and opening it on Memorial Day weekend 2013. The report calls the SDC coaster a Windstorm; CoasterGallery distinguishes the original SDC Hurricane model from later copies. Also confirms a Pinfari Zyklon at the park."
         }
       ],
       "changes": [
-        {
-          "path": "parkId",
-          "newValue": "q7988171",
-          "oldValue": "q3472599"
-        },
         {
           "path": "status",
           "newValue": "operating"
@@ -130,10 +169,11 @@
     }
   ],
   "imageIds": [
-    "b06c8f85-80b8-5854-baed-9333b8882233"
+    "b06c8f85-80b8-5854-baed-9333b8882233",
+    "28dd5be6-b25d-415e-bae2-1df4af942978"
   ],
   "primaryImageId": "b06c8f85-80b8-5854-baed-9333b8882233",
-  "description": "The S.D.C. steel coaster previously operated at Santa Cruz Beach Boardwalk. It moved to Western Playland in 2013.",
+  "description": "The SDC steel coaster ran at Santa Cruz Beach Boardwalk before Western Playland bought it in 2012 and rebuilt it in Sunland Park.",
   "environment": "outdoor",
   "rideModel": {
     "rideModelId": "sdc-hurricane"
@@ -150,8 +190,20 @@
       "gravity"
     ],
     "metrics": {
-      "inversionsCount": 0
+      "inversionsCount": 0,
+      "dropM": 10.67,
+      "maxSpeedKmh": 48.28
     },
-    "supportMaterial": "steel"
+    "supportMaterial": "steel",
+    "lengthM": 434.95
+  },
+  "heightRestrictionCm": {
+    "min": 127
+  },
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 3,
+    "seatsPerVehicle": 4,
+    "notes": "Amusement Today reports two trains with four riders per car and a top speed of 30 mph (48.28 km/h)."
   }
 }

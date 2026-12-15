@@ -1,47 +1,52 @@
 {
   "id": "family-kingdom-colossus",
-  "slug": "family-kingdom-colossus",
-  "draft": false,
+  "slug": "colossus",
   "name": "The Colossus",
+  "draft": false,
   "parkId": "q5433160",
   "status": "operating",
   "attractionType": "ride",
-  "description": "KMG X-Drive thrill ride.",
-  "sources": [
-    {
-      "name": "Family Kingdom — Thrill rides",
-      "url": "https://www.familykingdomfun.com/thrill-rides",
-      "description": "The park lists the attraction under its guest-facing name."
-    },
-    {
-      "name": "Amusement Today — Family Kingdom owner on delayed coaster",
-      "url": "https://amusementtoday.com/2026/05/opening-of-family-kingdoms-new-raptor-coaster-delayed-until-next-year/",
-      "description": "The owner confirms the postponed opening. The report gives the track length as 1,920 feet, height as 100 feet and top speed as 50 mph, and identifies the park’s new 2026 rides and their suppliers."
-    }
-  ],
-  "history": [
-    {
-      "date": "2026",
-      "title": "Added for the 2026 season",
-      "description": "The park added this ride to its 2026 lineup.",
-      "sources": [
-        {
-          "name": "Amusement Today — Family Kingdom owner on delayed coaster",
-          "url": "https://amusementtoday.com/2026/05/opening-of-family-kingdoms-new-raptor-coaster-delayed-until-next-year/",
-          "description": "The owner confirms the postponed opening. The report gives the track length as 1,920 feet, height as 100 feet and top speed as 50 mph, and identifies the park’s new 2026 rides and their suppliers."
-        },
-        {
-          "name": "Family Kingdom — Thrill rides",
-          "url": "https://www.familykingdomfun.com/thrill-rides",
-          "description": "The park lists the attraction under its guest-facing name."
-        }
-      ]
-    }
-  ],
+  "description": "A KMG X-Drive added for the 2026 season.",
   "manufacturerIds": [
     "kmg"
   ],
   "rideModel": {
     "rideModelId": "kmg-x-drive"
-  }
+  },
+  "history": [
+    {
+      "date": "2026",
+      "title": "Opens at Family Kingdom",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Amusement Today — Family Kingdom owner on delayed coaster",
+          "url": "https://amusementtoday.com/2026/05/opening-of-family-kingdoms-new-raptor-coaster-delayed-until-next-year/",
+          "description": "Identifies The Colossus as a KMG X-Drive added in 2026."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Family Kingdom — Thrill Rides",
+      "url": "https://www.familykingdomfun.com/thrill-rides",
+      "description": "Operator ride description and rider guidelines, checked December 14, 2026."
+    },
+    {
+      "name": "Amusement Today — June 2026, p. 20",
+      "url": "https://amusementtoday.com/issues/2026/202606/assets/downloads/AT-June-2026i.pdf#page=20",
+      "description": "Confirms the four additions operating this season, identifies manufacturers and reports the Raptor delay and continuing investment in Swamp Fox."
+    },
+    {
+      "name": "Powers Great American Midways — spectacular rides",
+      "url": "https://powersgreatamericanmidways.com/spectacular-rides.htm",
+      "description": "Lunartic photos include the Air Maxx name. Amusement Today uses both Air Maxx and Tekno Fly. No second ride established."
+    }
+  ]
 }

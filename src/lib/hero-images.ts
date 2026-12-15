@@ -1,6 +1,9 @@
+type HeroLink = { name: string; href: string };
+
 export type HeroImage = {
   id: string;
   src: string;
+  subject: HeroLink & { park?: HeroLink };
   description?: string;
   attribution: string;
   attributionUrl?: string;

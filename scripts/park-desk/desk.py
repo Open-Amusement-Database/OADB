@@ -1,14 +1,17 @@
-"""Single checkout, one worker, and explicit operator actions."""
+"""One checkout and one desk process. A run may research several parks at once."""
 
 import json
+import queue
 import re
+import shutil
 import subprocess
 import tempfile
 import threading
+from datetime import datetime, timezone
 from pathlib import Path
 
 from handoff import export
-from providers import HINT, antigravity_usage, codex_quota, connect
+from providers import HINT, antigravity_usage, codex_quota, connect, grok_quota
 from runs import (
     CONTINUATION,
     RUNS,
@@ -16,6 +19,7 @@ from runs import (
     US,
     Run,
     checkout,
+    claims_of,
     create,
     exclusive,
     git,
@@ -23,18 +27,42 @@ from runs import (
     inventory,
     now,
     save,
+    stable,
+    store_claims,
     tsv,
 )
 
 
-def status_note(run):
-    """First line of the worker's live status file, or empty when it is missing."""
+def status_note(run, park_id=None, root=None):
+    """The worker's current question and when it was written, or empty strings."""
+    root = root or run.root
+    folder = root / run.folder.relative_to(run.root)
+    path = folder / "status" / f"{park_id}.txt" if park_id else folder / "status.txt"
     try:
-        line = (run.folder / "status.txt").read_text(encoding="utf-8", errors="replace")
+        line = path.read_text(encoding="utf-8", errors="replace")
+        stamp = path.stat().st_mtime
     except OSError:
-        return ""
+        return "", ""
     lines = line.strip().splitlines()
-    return " ".join(lines[0].split())[:240] if lines else ""
+    if not lines:
+        return "", ""
+    text = " ".join(lines[0].split())[:240]
+    at = datetime.fromtimestamp(stamp, timezone.utc).isoformat(timespec="seconds")
+    return text, at
+
+
+def checklist_question(run, key=None, root=None):
+    """Label of the checklist item the worker has marked in progress."""
+    if not key:
+        claim = run.state.get("claim") or {}
+        key = claim.get("id")
+    if not key:
+        return ""
+    for items in run.checklist(key, root).values():
+        for item in items:
+            if item["status"] == "In progress":
+                return item["label"]
+    return ""
 
 
 def quota_settings(state, data):
@@ -46,6 +74,12 @@ def quota_settings(state, data):
     elif provider == "Codex":
         cutoff = data.get("cutoff")
         limits = {} if cutoff is None else {"Weekly": cutoff}
+    elif provider == "Grok Build":
+        cutoff = data.get("cutoff")
+        if cutoff is not None and (type(cutoff) not in (int, float) or not 0 <= cutoff <= 100):
+            raise ValueError("Quota cutoffs must be between 0 and 100.")
+        state["grokCutoff"] = cutoff
+        return {}
     else:
         return {}
     if any(type(v) not in (int, float) or not 0 <= v <= 100 for v in limits.values()):
@@ -57,9 +91,10 @@ def quota_settings(state, data):
     return limits
 
 
-def worker_prompt(run, row, base):
+def worker_prompt(run, row, base, resume=False, parallel=False):
     marker, ledger = run.paths(row["id"])
-    status = run.folder.relative_to(run.root) / "status.txt"
+    status = run.folder.relative_to(run.root)
+    status = status / "status" / f"{row['id']}.txt" if parallel else status / "status.txt"
     notes = run.root / ".oadb-agent/research-notes"
     terms = [row["id"], row["name"].casefold()]
     relevant = []
@@ -68,14 +103,14 @@ def worker_prompt(run, row, base):
             body = p.read_text(errors="replace").casefold()
             if any(t in body or t in p.stem for t in terms):
                 relevant.append(str(p.relative_to(run.root)))
-    return f"""Research one OADB starting park. Read AGENTS.md and {SKILL} and its applicable references.
+    prompt = f"""Research one OADB starting park. Read AGENTS.md and {SKILL} and its applicable references.
 Original operator instruction: {run.spec["prompt"]}
 Assigned starting row: {json.dumps(row, ensure_ascii=False)}
 Frozen queue and prior receipt index: {run.folder.relative_to(run.root)}/run.json and state.json in the same directory.
 Relevant prior notes: {json.dumps(relevant)}. Search the checkout's research notes and prior ledgers by aliases and retained IDs too.
 Inspect Git status and preserve unrelated edits. Inspect partial work for this assignment before continuing after interruption.
 At the start, send a single line beginning "Research tools:" naming the browsing, source-opening, repository and Commons tools actually available in this session. Identify any missing capability and use available equivalents. If missing capabilities prevent a complete audit, report the blocker and leave the result unfinished.
-As soon as the assignment starts, before opening sources, overwrite {status} with one sentence naming the question you are trying to answer and the page or search you are about to use. Overwrite that file again whenever the question changes. Keep it to a single line. It is live status for the desk; do not stage or commit it.
+As soon as the assignment starts, and again whenever the question changes, overwrite {status} with one sentence: the question you are trying to answer. Do not name the file, command, or search. Example: "Whether the park is still operating, or only closed for the season." The desk shows that sentence instead of your commands. Keep it to a single line and do not stage or commit it.
 First check the park's identity, operating status and how the operator presents the whole venue. Apply this queue priority before the original instruction's full audit:
 - If reliable evidence confirms the park permanently stopped operating, defer it to "historical". Seasonal closures, temporary shutdowns and renamed parks that continue operating do not qualify.
 - Otherwise, if the operator primarily presents the whole park as a water park, defer it to "waterparks", even if it has some dry rides. A water area inside a broader amusement park alone does not qualify. Continue normal research when evidence is inconclusive.
@@ -88,14 +123,68 @@ For either outcome, after applicable checks pass (pnpm check after content chang
 {{"parkId":"{row["id"]}","complete":true,"base":"{base}","merges":[]}}
 Each confirmed merge entry has "retired" and "retained" in collection/id form. Include a second starting park in the same merge only if its entire scope is resolved. Include every merge supported by this audit.
 Stage only the assignment's changes. Force-add the exact ledger and result paths in the ignored run folder, plus relevant changed research backlog files. Run git diff --cached --check. Commit locally once, with parent {base}. A no-content-change audit still commits the ledger and result. Leave the commit unpushed. End the turn after this park. The GUI owns the queue, receipts and state.json."""
+    if parallel:
+        prompt += (
+            "\nThis directory is a private Git worktree for this park. Commit on the current branch. "
+            "Do not merge, rebase, switch branches, or push. Other parks may commit at the same time."
+        )
+    if resume:
+        prompt = (
+            "This session is resumed after an interruption. Continue from the conversation and the files already on disk. "
+            "Do not restart completed research or repeat source reads whose results are already in the conversation.\n\n"
+            + prompt
+        )
+    return prompt
 
 
-def propose(root, provider, model, prompt, event, permission):
+def always_approve(provider, data):
+    return provider == "Grok Build" and data.get("alwaysApprove") is True
+
+
+class MergeConflict(ValueError):
+    """Two park branches edit the same file. The park branch is left untouched."""
+
+
+def check_git_operation(root):
+    directory = Path(git(root, "rev-parse", "--absolute-git-dir"))
+    for name in ("rebase-merge", "rebase-apply", "MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD"):
+        if (directory / name).exists():
+            raise ValueError("Finish the Git operation in the checkout, then resume Park Desk.")
+
+
+def is_ancestor(root, rev):
+    result = subprocess.run(["git", "merge-base", "--is-ancestor", rev, "HEAD"], cwd=root)
+    if result.returncode not in (0, 1):
+        raise ValueError(f"Cannot check the ancestry of {rev}.")
+    return result.returncode == 0
+
+
+def resolution_prompt(park_id, branch, paths):
+    listed = "\n".join(f"- {path}" for path in paths)
+    return (
+        "Resolve every conflicted file in this in-progress git merge for park "
+        f"{park_id}. The branch {branch} edits the same files as another park already on this checkout.\n"
+        f"Conflicted files:\n{listed}\n"
+        "Keep every fact from both sides. Do not drop either park's rows, records, or evidence. Do not invent content. "
+        "Remove every conflict marker. Stage only the resolved files with git add. "
+        "Do not abort the merge, rebase, switch branches, or push. Do not commit. "
+        "End the turn when the conflicted files are staged and contain no conflict markers."
+    )
+
+
+def worker_count(data, state):
+    raw = data["workers"] if "workers" in data and data["workers"] is not None else state.get("workers", 1)
+    if isinstance(raw, bool) or not isinstance(raw, int) or not 1 <= raw <= 8:
+        raise ValueError("Workers must be a whole number from 1 to 8.")
+    return raw
+
+
+def propose(root, provider, model, prompt, event, permission, always_approve=False):
     catalog = inventory(root)
     with tempfile.TemporaryDirectory(prefix="oadb-plan-") as tmp:
         folder = Path(tmp).resolve()
         save(folder / "parks.json", catalog)
-        with connect(provider, folder, event, permission) as agent:
+        with connect(provider, folder, event, permission, always_approve=always_approve) as agent:
             agent.select("model", model)
             response = agent.prompt(
                 "Plan an OADB park queue from the operator instruction below. Read parks.json in this "
@@ -121,18 +210,61 @@ def propose(root, provider, model, prompt, event, permission):
     return [by_id[i] for i in ids]
 
 
+def permission_options(options):
+    flat = []
+    for option in options or []:
+        if not isinstance(option, dict):
+            continue
+        if "options" in option and "optionId" not in option and "id" not in option:
+            flat.extend(permission_options(option["options"]))
+            continue
+        option_id = option.get("optionId", option.get("id"))
+        if not option_id:
+            continue
+        flat.append(
+            {
+                "optionId": option_id,
+                "name": option.get("name") or option_id,
+                "kind": option.get("kind"),
+            }
+        )
+    return flat
+
+
+def permission_view(pending):
+    if not pending:
+        return None
+    return {
+        "id": pending["id"],
+        "title": pending["title"],
+        "options": pending["options"],
+        "detail": pending["detail"],
+    }
+
+
 class Desk:
     def __init__(self, root):
         self.root = checkout(root)
         self.run = self.preview = None
         self.preview_quota = {}
-        self.busy = self.error = self.tool = self.pending = None
+        self.busy = self.error = self.tool = self.question = self.pending = None
+        self.permission_seq = 0
+        self.permission_queue = []
         self.tools, self.commands, self.connection = [], [], {}
         self.pause = threading.Event()
+        self.stop_new = threading.Event()
+        self.git_lock = threading.RLock()
+        self.live = set()
+        self.skipped = set()
+        self.resolving = set()
+        self.slot_errors = []
+        self.lock_fd = None
+        self.resolve_queue = queue.Queue()
         self.condition = threading.Condition(threading.RLock())
         self.thread = None
         self.exported = None
         self.probed = None
+        threading.Thread(target=self.resolve_loop, name="park-resolve", daemon=True).start()
 
     def event(self, kind, value):
         with self.condition:
@@ -142,31 +274,41 @@ class Desk:
                 self.commands = value
             elif kind == "researchTools":
                 self.connection["researchTools"] = value
+            elif kind == "question":
+                text = " ".join(str(value).split())[:240]
+                if text:
+                    self.question = {"text": text, "at": now()}
             elif kind == "tool":
                 title = value["title"] if isinstance(value, dict) else value
-                detail = value.get("detail", "") if isinstance(value, dict) else ""
-                self.tool = {"title": title, "detail": detail, "at": now()}
                 if title not in self.tools:
                     self.tools = (self.tools + [title])[-12:]
 
     def permission(self, params):
         with self.condition:
-            p = {
-                "title": params.get("toolCall", {}).get("title", "Tool permission"),
-                "options": params["options"],
-                "detail": params.get("toolCall", {}).get("rawInput"),
+            self.permission_seq += 1
+            tool = params.get("toolCall") or {}
+            request = {
+                "id": str(self.permission_seq),
+                "title": tool.get("title") or "Tool permission",
+                "options": permission_options(params.get("options")),
+                "detail": tool.get("rawInput"),
             }
-            self.pending = p
-            self.condition.wait_for(lambda: "choice" in p, timeout=1800)
-            self.pending = None
-            choice = p.get("choice")
-            return {
-                "outcome": {"outcome": "selected", "optionId": choice}
-                if choice
-                else {"outcome": "cancelled"}
-            }
+            self.permission_queue.append(request)
+            if self.pending is None:
+                self.pending = request
+            self.condition.notify_all()
+            self.condition.wait_for(lambda: "choice" in request, timeout=1800)
+            self.permission_queue = [item for item in self.permission_queue if item is not request]
+            if self.pending is request:
+                self.pending = self.permission_queue[0] if self.permission_queue else None
+            choice = request.get("choice")
+            if not choice:
+                return {"outcome": {"outcome": "cancelled"}}
+            return {"outcome": {"outcome": "selected", "optionId": choice}}
 
     def snapshot(self):
+        # Poll the last published progress while workers verify Git history.
+        # Reconciliation builds a new done mapping before replacing the old one.
         with self.condition:
             run = self.run
             queue = run.rows if run else (self.preview or {}).get("rows", [])
@@ -174,8 +316,18 @@ class Desk:
             backlogs = {key: receipt["backlog"] for key, receipt in done.items() if "backlog" in receipt}
             remaining = [r for r in queue if r["id"] not in done]
             state = dict(run.state if run else self.preview_quota)
-            claim = state.get("claim", {})
-            active = claim.get("id") if self.busy == "Researching" else None
+            inflight = [c for c in claims_of(state) if c["id"] not in done]
+            actives = [c["id"] for c in inflight] if self.busy == "Researching" else []
+            checklists = {}
+            activities = {}
+            for claim in inflight:
+                checklists[claim["id"]] = run.checklist(claim["id"], self.assignment_root(claim)) if run else {}
+                activities[claim["id"]] = self.activity_for(run, claim) if run else {"status": "", "at": None}
+            first = inflight[0]["id"] if inflight else None
+            nxt = remaining
+            if self.busy == "Researching":
+                busy_ids = set(actives)
+                nxt = [r for r in remaining if r["id"] not in busy_ids]
             return {
                 "root": str(self.root),
                 "runs": sorted(
@@ -192,15 +344,19 @@ class Desk:
                 "backlogs": backlogs,
                 "total": len(queue),
                 "count": len(done),
-                "active": active,
-                "checklist": run.checklist(claim["id"]) if claim else {},
-                "activity": self.activity_view(run),
-                "next": next((r for r in remaining if r["id"] != active), None),
+                "active": actives[0] if actives else None,
+                "actives": actives,
+                "inflight": [c["id"] for c in inflight],
+                "checklists": checklists,
+                "activities": activities,
+                "checklist": checklists.get(first, {}),
+                "activity": activities.get(first) or self.activity_view(run),
+                "next": nxt[0] if nxt else None,
                 "state": state,
                 "busy": self.busy,
                 "error": self.error,
                 "pausing": self.pause.is_set(),
-                "permission": self.pending,
+                "permission": permission_view(self.pending),
                 "connection": self.connection,
                 "tools": self.tools,
                 "exported": self.exported,
@@ -209,22 +365,52 @@ class Desk:
             }
 
     def activity_view(self, run):
-        current = self.tool if isinstance(self.tool, dict) else {}
-        return {
-            "status": status_note(run) if run else "",
-            "tool": current.get("title", ""),
-            "detail": current.get("detail", ""),
-            "at": current.get("at"),
-        }
+        note, noted_at = status_note(run) if run else ("", "")
+        asked = self.question if isinstance(self.question, dict) else {}
+        asked_text = asked.get("text") or ""
+        asked_at = asked.get("at") or ""
+        if note and (not asked_at or noted_at >= asked_at):
+            text, at = note, noted_at
+        elif asked_text:
+            text, at = asked_text, asked_at
+        else:
+            text, at = (checklist_question(run) if run else ""), ""
+        return {"status": text, "at": at or None}
+
+    def activity_for(self, run, claim):
+        if claim["id"] in self.resolving:
+            return {"status": "Resolving a merge conflict with another park.", "at": None}
+        if not claim.get("worktree"):
+            return self.activity_view(run)
+        root = self.assignment_root(claim)
+        note, noted_at = status_note(run, claim["id"], root)
+        if note:
+            return {"status": note, "at": noted_at or None}
+        return {"status": checklist_question(run, claim["id"], root), "at": None}
 
     def action(self, action, data):
         with self.condition:
             if action == "permission":
-                p = self.pending
                 choice = data.get("choice")
-                if not p or choice and choice not in {o["optionId"] for o in p["options"]}:
+                request_id = data.get("requestId")
+                if request_id in (None, ""):
+                    pending = self.pending
+                else:
+                    pending = next(
+                        (item for item in self.permission_queue if item["id"] == request_id), None
+                    )
+                option_ids = {option["optionId"] for option in pending["options"]} if pending else set()
+                stale = (
+                    not pending
+                    or "choice" in pending
+                    or (choice and choice not in option_ids)
+                )
+                if stale:
                     raise ValueError("This permission request has expired.")
-                p["choice"] = choice
+                pending["choice"] = choice
+                self.permission_queue = [item for item in self.permission_queue if item is not pending]
+                if self.pending is pending:
+                    self.pending = self.permission_queue[0] if self.permission_queue else None
                 self.condition.notify_all()
                 return
             if action == "pause" and self.busy == "Researching":
@@ -264,7 +450,7 @@ class Desk:
                 self.run = self.preview = None
                 with exclusive(self.root):
                     run = Run(self.root, d["id"])
-                    run.reconcile()
+                    self.recover(run)
                     self.run = run
                 self.connection = {}
             elif action == "preview":
@@ -285,52 +471,71 @@ class Desk:
                         {k: dict(v) for k, v in p["legacy"].items()},
                         p.get("original"),
                     )
+                    provider = d.get("provider", "Codex")
                     run.state.update(
-                        provider=d.get("provider", "Codex"),
+                        provider=provider,
                         model=d.get("model"),
-                        mode=d.get("mode"),
+                        mode=None if provider == "Grok Build" else d.get("mode"),
                     )
+                    if provider == "Grok Build":
+                        run.state["alwaysApprove"] = always_approve(provider, d)
+                    else:
+                        run.state.pop("alwaysApprove", None)
                     run.state.update(settings)
-                    run.reconcile()
+                    self.recover(run)
                     self.run, self.preview = run, None
             elif action == "connect":
                 self.reset_connection(d["provider"])
-                with connect(d["provider"], self.root, self.event, self.permission):
+                with connect(
+                    d["provider"],
+                    self.root,
+                    self.event,
+                    self.permission,
+                    always_approve=always_approve(d["provider"], d),
+                ):
                     pass
-                if self.run and d["provider"] in ("Codex", "Antigravity"):
+                if self.run and d["provider"] in ("Codex", "Antigravity", "Grok Build"):
                     with exclusive(self.root):
                         self.run = Run(self.root, self.run.spec["id"])
-                        self.run.reconcile()
+                        self.recover(self.run)
+                        if d["provider"] == "Grok Build":
+                            self.run.state["alwaysApprove"] = always_approve(d["provider"], d)
+                            self.run.write()
                         self.quota(self.run, d)
-                elif d["provider"] == "Antigravity":
+                elif d["provider"] in ("Antigravity", "Grok Build"):
                     self.quota(None, d)
             elif action == "export":
                 if not self.run:
                     raise ValueError("Open a saved run before exporting.")
                 with exclusive(self.root):
                     self.run = Run(self.root, self.run.spec["id"])
-                    self.run.reconcile()
+                    self.recover(self.run)
                     self.exported = export(self.run)
             elif action == "start":
                 if not self.run:
                     raise ValueError("Save or open a run first.")
                 with exclusive(self.root) as fd:
-                    run = Run(self.root, self.run.spec["id"])
-                    run.reconcile()
-                    self.run = run
-                    self.work(run, d, fd)
+                    self.lock_fd = fd
+                    try:
+                        run = Run(self.root, self.run.spec["id"])
+                        self.recover(run)
+                        self.run = run
+                        self.work(run, d, fd)
+                    finally:
+                        self.lock_fd = None
         except Exception as e:  # noqa: BLE001 — surface errors at the GUI thread boundary.
             self.error = str(e) or type(e).__name__
         finally:
             with self.condition:
                 self.busy = None
                 self.pending = None
+                self.permission_queue = []
 
     def reset_connection(self, provider):
         if provider not in HINT:
             raise ValueError("Unknown provider.")
         self.connection, self.tools, self.commands, self.probed = {}, [], [], provider
-        self.tool = None
+        self.tool = self.question = None
 
     def plan(self, d):
         head = git(self.root, "rev-parse", "HEAD")
@@ -342,7 +547,13 @@ class Desk:
         if mode == "prompt":
             self.reset_connection(d["provider"])
             p["rows"] = propose(
-                self.root, d["provider"], d.get("model"), prompt, self.event, self.permission
+                self.root,
+                d["provider"],
+                d.get("model"),
+                prompt,
+                self.event,
+                self.permission,
+                always_approve=always_approve(d["provider"], d),
             )
         elif mode in ("national", "tsv"):
             if mode == "national":
@@ -375,17 +586,26 @@ class Desk:
 
     def quota(self, run, d):
         provider = d["provider"]
-        if provider not in ("Codex", "Antigravity"):
+        if provider not in ("Codex", "Antigravity", "Grok Build"):
             return
         state = run.state if run else self.preview_quota
         limits = quota_settings(state, d)
         codex = provider == "Codex"
-        error_key = "quotaError" if codex else "antigravityQuotaError"
+        grok = provider == "Grok Build"
+        error_key = (
+            "quotaError" if codex else "grokQuotaError" if grok else "antigravityQuotaError"
+        )
         blocker = None
         try:
             if codex:
                 state["weekly"] = codex_quota(self.root)
                 windows = {"Weekly": state["weekly"]}
+            elif grok:
+                state["grokUsage"] = grok_quota(self.root)
+                period = state["grokUsage"]["period"]
+                windows = {period: state["grokUsage"]}
+                cutoff = state.get("grokCutoff")
+                limits = {} if cutoff is None else {period: cutoff}
             else:
                 state["antigravityUsage"] = antigravity_usage(self.root)
                 windows = state["antigravityUsage"]["windows"]
@@ -397,9 +617,12 @@ class Desk:
         except (ValueError, OSError, OverflowError, KeyError, TypeError, subprocess.SubprocessError):
             state[error_key] = (
                 "Cannot read the weekly limit. Check codex login and the app-server connection."
-                if codex else 'Cannot read Antigravity quota. Check agy -p "/usage" and the configured windows.'
+                if codex
+                else "Cannot read Grok Build usage. Check grok login."
+                if grok
+                else 'Cannot read Antigravity quota. Check agy -p "/usage" and the configured windows.'
             )
-            if limits:
+            if limits or (grok and state.get("grokCutoff") is not None):
                 blocker = f"{provider} quota check failed. Retry or explicitly continue without the cutoff."
         else:
             state.pop(error_key, None)
@@ -410,62 +633,68 @@ class Desk:
         if blocker:
             raise ValueError(blocker)
 
+    def recover(self, run):
+        check_git_operation(self.root)
+        run.reconcile()
+
     def work(self, run, d, fd):
         provider = d["provider"]
         self.reset_connection(provider)
-        run.state.update(provider=provider, model=d.get("model"), mode=d.get("mode"), blocker=None)
+        mode = None if provider == "Grok Build" else d.get("mode")
+        workers = worker_count(d, run.state)
+        self.skipped = set()
+        self.live = set()
+        self.slot_errors = []
+        self.stop_new.clear()
+        run.state.update(
+            provider=provider, model=d.get("model"), mode=mode, blocker=None, workers=workers
+        )
+        if provider == "Grok Build":
+            run.state["alwaysApprove"] = always_approve(provider, d)
+        else:
+            run.state.pop("alwaysApprove", None)
         run.write()
         try:
             self.quota(run, d)
-            while run.remaining() and not self.pause.is_set():
-                row = run.remaining()[0]
-                base = git(self.root, "rev-parse", "HEAD")
-                claim = run.state.get("claim")
-                if claim and (claim["id"] != row["id"] or claim["base"] != base):
+            main = next(
+                (
+                    c
+                    for c in claims_of(run.state)
+                    if c["id"] not in run.done and not c.get("worktree") and not c.get("branch")
+                ),
+                None,
+            )
+            # A checkout claim has files in the main tree. Finish it before other
+            # workers merge, including when this run uses a different worker count.
+            if main and (workers > 1 or self.worktree_claims(run)):
+                first = run.remaining()[0]["id"] if run.remaining() else None
+                if main["id"] != first:
                     raise ValueError(
                         "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
                     )
-                try:
-                    with connect(provider, self.root, self.event, self.permission, fd) as agent:
-                        agent.select("model", d.get("model"))
-                        agent.select("mode", d.get("mode"))
-                        if self.pause.is_set():
-                            break
-                        run.state["claim"] = {
-                            "id": row["id"],
-                            "base": base,
-                            "provider": provider,
-                            "at": now(),
-                        }
-                        run.write()
-                        with self.condition:
-                            self.tool = None
-                        try:
-                            (run.folder / "status.txt").unlink()
-                        except OSError:
-                            pass
-                        reply = agent.prompt(worker_prompt(run, row, base))
-                except Exception:
-                    run.reconcile()
-                    if row["id"] in run.done:
-                        self.quota(run, d)
-                    raise
-                run.reconcile()
-                if row["id"] not in run.done:
-                    # Provider prose can include private tool output. Keep it in the UI only.
-                    self.error = (
-                        reply[-600:] or "The provider returned without a committed receipt."
-                    )
-                    raise ValueError(
-                        "Park unfinished. Inspect the ledger, partial edits and available research tools."
-                    )
-                self.quota(run, d)
+                self.work_linear(run, d, fd, provider, mode, once=True)
+            if self.pause.is_set() or not run.remaining():
+                return
+            if workers == 1 and not self.worktree_claims(run):
+                self.work_linear(run, d, fd, provider, mode)
+                return
+            self.work_parallel(run, d, fd, provider, mode, claims_only=workers == 1)
+            if (
+                workers == 1
+                and not self.pause.is_set()
+                and run.remaining()
+                and not self.worktree_claims(run)
+            ):
+                self.work_linear(run, d, fd, provider, mode)
         except Exception as e:
             # ACP errors can contain provider-local paths or conversation fragments.
             # Only a coordinator-owned status belongs in the portable run.
-            if run.state.get("claim"):
+            # Claims stay in the checkpoint, including their worktree and session.
+            # The next run resumes them at whatever worker count is selected.
+            unfinished = [c["id"] for c in claims_of(run.state) if c["id"] not in run.done]
+            if unfinished and "quota" not in str(e).lower():
                 run.state["blocker"] = (
-                    f"Unfinished park {run.state['claim']['id']}. Inspect partial work and reconnect. "
+                    f"Unfinished park {', '.join(unfinished)}. Resume continues these assignments. "
                     + HINT[provider]
                 )
             else:
@@ -476,3 +705,564 @@ class Desk:
             if self.error:
                 raise ValueError(f"{e} {self.error}") from e
             raise
+        finally:
+            self.resolve_queue.join()
+
+    def work_linear(self, run, d, fd, provider, mode, once=False):
+        while run.remaining() and not self.pause.is_set():
+            row = run.remaining()[0]
+            base = git(self.root, "rev-parse", "HEAD")
+            claims = claims_of(run.state)
+            claim = next((c for c in claims if c["id"] == row["id"]), None)
+            if claim and claim.get("worktree") or (claim is None and claims):
+                raise ValueError(
+                    "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
+                )
+            if claim and claim["base"] != base:
+                raise ValueError(
+                    "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
+                )
+            resume_id = None
+            if claim and claim.get("provider") == provider and claim.get("sessionId"):
+                resume_id = claim["sessionId"]
+            try:
+                with connect(
+                    provider,
+                    self.root,
+                    self.event,
+                    self.permission,
+                    fd,
+                    resume_id,
+                    always_approve=always_approve(provider, d),
+                ) as agent:
+                    agent.select("model", d.get("model"))
+                    agent.select("mode", mode)
+                    if self.pause.is_set():
+                        break
+                    kept = [c for c in claims_of(run.state) if c["id"] != row["id"]]
+                    store_claims(
+                        run.state,
+                        [
+                            {
+                                "id": row["id"],
+                                "base": base,
+                                "provider": provider,
+                                "at": now(),
+                                "sessionId": agent.sid,
+                            },
+                            *kept,
+                        ],
+                    )
+                    run.write()
+                    if not agent.resumed:
+                        with self.condition:
+                            self.tool = self.question = None
+                        try:
+                            (run.folder / "status.txt").unlink()
+                        except OSError:
+                            pass
+                    reply = agent.prompt(worker_prompt(run, row, base, resume=agent.resumed))
+            except Exception:
+                self.recover(run)
+                if row["id"] in run.done:
+                    self.quota(run, d)
+                raise
+            self.recover(run)
+            if row["id"] not in run.done:
+                # Provider prose can include private tool output. Keep it in the UI only.
+                self.error = reply[-600:] or "The provider returned without a committed receipt."
+                raise ValueError(
+                    "Park unfinished. Inspect the ledger, partial edits and available research tools."
+                )
+            self.quota(run, d)
+            if once:
+                return
+
+    def worktree_claims(self, run):
+        return [
+            claim
+            for claim in claims_of(run.state)
+            if claim["id"] not in run.done and (claim.get("worktree") or claim.get("branch"))
+        ]
+
+    def work_parallel(self, run, d, fd, provider, mode, claims_only=False):
+        threads = [
+            threading.Thread(
+                target=self.worker_slot,
+                args=(run, d, fd, provider, mode, claims_only),
+                name=f"park-worker-{index}",
+                daemon=True,
+            )
+            for index in range(run.state["workers"])
+        ]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.resolve_queue.join()
+        if self.slot_errors:
+            raise self.slot_errors[0]
+        held = [c for c in claims_of(run.state) if c.get("hold")]
+        if held:
+            run.state["blocker"] = held[0]["hold"]
+            run.write()
+
+    def worker_slot(self, run, d, fd, provider, mode, claims_only=False):
+        while not self.pause.is_set() and not self.stop_new.is_set():
+            try:
+                claim = self.take_claim(run, d, provider, claims_only=claims_only)
+            except Exception as error:
+                self.fail(error)
+                return
+            if claim is None:
+                return
+            try:
+                self.research_claim(run, d, fd, provider, mode, claim)
+            except Exception as error:
+                self.fail(error)
+                return
+            finally:
+                with self.git_lock:
+                    self.live.discard(claim["id"])
+            if self.pause.is_set() or self.stop_new.is_set():
+                return
+            try:
+                with self.git_lock:
+                    self.quota(run, d)
+            except Exception as error:
+                self.fail(error)
+                return
+
+    def fail(self, error):
+        with self.git_lock:
+            self.stop_new.set()
+            if not self.slot_errors:
+                self.slot_errors.append(error)
+
+    def take_claim(self, run, d, provider, claims_only=False):
+        with self.git_lock:
+            if self.pause.is_set() or self.stop_new.is_set():
+                return None
+            check_git_operation(self.root)
+            # Start already verified the queue. Each merge reconciles it again.
+            self.integrate_finished(run)
+            for claim in claims_of(run.state):
+                legacy = not claim.get("worktree") and not claim.get("branch")
+                if (
+                    claim["id"] in run.done
+                    or claim["id"] in self.live
+                    or claim["id"] in self.skipped
+                    or claim["id"] in self.resolving
+                    or legacy
+                ):
+                    continue
+                path, branch = self.add_worktree(run, claim["id"], claim["base"])
+                claim = dict(claim)
+                claim["worktree"] = path.relative_to(self.root).as_posix()
+                claim["branch"] = branch
+                # Keep the saved provider paired with its session until connected.
+                self.write_claim(run, claim)
+                self.live.add(claim["id"])
+                return claim
+            if claims_only:
+                return None
+            remaining = [
+                row
+                for row in run.remaining()
+                if row["id"] not in self.live
+                and row["id"] not in self.skipped
+                and row["id"] not in self.resolving
+            ]
+            if not remaining:
+                return None
+            row = remaining[0]
+            base = git(self.root, "rev-parse", "HEAD")
+            path, branch = self.add_worktree(run, row["id"], base)
+            claim = {
+                "id": row["id"],
+                "base": base,
+                "provider": provider,
+                "at": now(),
+                "worktree": path.relative_to(self.root).as_posix(),
+                "branch": branch,
+            }
+            self.write_claim(run, claim)
+            self.publish_run_files(run, path)
+            self.live.add(row["id"])
+            return claim
+
+    def research_claim(self, run, d, fd, provider, mode, claim):
+        row = next(item for item in run.rows if item["id"] == claim["id"])
+        worktree = self.root / claim["worktree"]
+        with self.git_lock:
+            if self.claim_ready(run, claim):
+                self.integrate_claim(run, claim)
+                return
+            tip = git(worktree, "rev-parse", "HEAD")
+        resume_id = None
+        if tip == claim["base"] and claim.get("provider") == provider and claim.get("sessionId"):
+            resume_id = claim["sessionId"]
+        with connect(
+            provider,
+            worktree,
+            self.event,
+            self.permission,
+            fd,
+            resume_id,
+            always_approve=always_approve(provider, d),
+        ) as agent:
+            agent.select("model", d.get("model"))
+            agent.select("mode", mode)
+            if self.pause.is_set():
+                return
+            with self.git_lock:
+                current = dict(claim)
+                current["sessionId"] = agent.sid
+                current["provider"] = provider
+                self.write_claim(run, current)
+                claim = current
+                self.publish_run_files(run, worktree)
+            if not agent.resumed:
+                try:
+                    (
+                        worktree
+                        / run.folder.relative_to(run.root)
+                        / "status"
+                        / f"{claim['id']}.txt"
+                    ).unlink()
+                except OSError:
+                    pass
+            reply = agent.prompt(
+                worker_prompt(run, row, claim["base"], resume=agent.resumed, parallel=True)
+            )
+        with self.git_lock:
+            if self.claim_ready(run, claim):
+                if not self.integrate_claim(run, claim):
+                    return
+            else:
+                run.reconcile()
+        if claim["id"] not in run.done:
+            self.error = reply[-600:] or "The provider returned without a committed receipt."
+            raise ValueError(
+                "Park unfinished. Inspect the ledger, partial edits and available research tools."
+            )
+
+    def write_claim(self, run, claim):
+        claims = [item for item in claims_of(run.state) if item["id"] != claim["id"]]
+        claims.insert(0, claim)
+        store_claims(run.state, claims)
+        run.write()
+
+    def worktree_path(self, run, park_id):
+        return self.root / ".oadb-agent" / "worktrees" / run.spec["id"] / stable(park_id)
+
+    def branch_name(self, run, park_id):
+        return f"park-desk/{run.spec['id']}/{stable(park_id)}"
+
+    def add_worktree(self, run, park_id, base):
+        path = self.worktree_path(run, park_id)
+        branch = self.branch_name(run, park_id)
+        if not (path / ".git").exists():
+            if path.exists():
+                raise ValueError(f"Remove {path.relative_to(self.root)} before resuming {park_id}.")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                git(self.root, "rev-parse", "--verify", "--quiet", branch)
+                has_branch = True
+            except ValueError:
+                has_branch = False
+            if has_branch:
+                git(self.root, "worktree", "add", str(path), branch)
+            else:
+                git(self.root, "worktree", "add", "-b", branch, str(path), base)
+        self.prepare_worktree(run, path)
+        return path, branch
+
+    def prepare_worktree(self, run, path):
+        modules = self.root / "node_modules"
+        link = path / "node_modules"
+        if modules.is_dir() and not link.exists():
+            link.symlink_to(modules, target_is_directory=True)
+        notes = self.root / ".oadb-agent" / "research-notes"
+        notes_link = path / ".oadb-agent" / "research-notes"
+        if notes.is_dir() and not notes_link.exists():
+            notes_link.parent.mkdir(parents=True, exist_ok=True)
+            notes_link.symlink_to(notes, target_is_directory=True)
+        self.publish_run_files(run, path)
+
+    def publish_run_files(self, run, path):
+        dest = path / run.folder.relative_to(run.root)
+        dest.mkdir(parents=True, exist_ok=True)
+        for name in ("run.json", "state.json"):
+            source = run.folder / name
+            if source.is_file():
+                shutil.copyfile(source, dest / name)
+
+    def assignment_root(self, claim):
+        rel = claim.get("worktree") if claim else None
+        if rel and ((self.root / rel) / ".git").exists():
+            return self.root / rel
+        return self.root
+
+    def claim_ready(self, run, claim):
+        branch = claim.get("branch")
+        base = claim.get("base")
+        if not branch or not base:
+            return False
+        try:
+            tip = git(self.root, "rev-parse", "--verify", branch)
+            parent = git(self.root, "rev-parse", f"{tip}^")
+        except ValueError:
+            return False
+        if tip == base or parent != base:
+            return False
+        marker, _ledger = run.paths(claim["id"])
+        try:
+            payload = json.loads(git(self.root, "show", f"{tip}:{marker}"))
+        except (ValueError, json.JSONDecodeError):
+            return False
+        return (
+            payload.get("parkId") == claim["id"]
+            and payload.get("complete") is True
+            and payload.get("base") == base
+        )
+
+    def integrate_claim(self, run, claim):
+        """Merge a finished claim. A content conflict is queued and returns False."""
+        try:
+            self.merge_claim(claim)
+        except MergeConflict:
+            self.queue_resolution(run, claim)
+            return False
+        run.reconcile()
+        self.retire_worktree(claim)
+        return True
+
+    def integrate_finished(self, run):
+        with self.git_lock:
+            for claim in list(claims_of(run.state)):
+                if claim["id"] in self.live or claim["id"] in self.skipped or claim["id"] in self.resolving:
+                    continue
+                if not self.claim_ready(run, claim):
+                    continue
+                try:
+                    self.integrate_claim(run, claim)
+                except ValueError as error:
+                    self.skipped.add(claim["id"])
+                    updated = dict(claim)
+                    updated["hold"] = str(error)
+                    self.write_claim(run, updated)
+
+    def merge_claim(self, claim):
+        branch = claim["branch"]
+        tip = git(self.root, "rev-parse", "--verify", branch)
+        check_git_operation(self.root)
+        if not is_ancestor(self.root, claim["base"]):
+            # Merging this branch would bring the whole pre-rebase history back.
+            raise MergeConflict("Replay the worker commit on the updated checkout.")
+        self.merge_tip(tip, claim["id"])
+
+    def queue_resolution(self, run, claim):
+        with self.git_lock:
+            if claim["id"] in self.resolving:
+                return
+            self.resolving.add(claim["id"])
+            if claim.get("hold"):
+                updated = dict(claim)
+                updated.pop("hold", None)
+                self.write_claim(run, updated)
+            self.resolve_queue.put(
+                {
+                    "run_id": run.spec["id"],
+                    "id": claim["id"],
+                    "branch": claim["branch"],
+                    "provider": run.state.get("provider"),
+                    "model": run.state.get("model"),
+                    "mode": run.state.get("mode"),
+                    "always_approve": run.state.get("alwaysApprove") is True,
+                }
+            )
+
+    def resolve_loop(self):
+        while True:
+            job = self.resolve_queue.get()
+            try:
+                self.resolve_job(job)
+            except Exception as error:
+                self.fail_resolution(job, error)
+            finally:
+                with self.git_lock:
+                    self.resolving.discard(job["id"])
+                self.resolve_queue.task_done()
+
+    def resolve_job(self, job):
+        path = None
+        try:
+            with self.git_lock:
+                run = self.open_run(job["run_id"])
+                claim = next((c for c in claims_of(run.state) if c["id"] == job["id"]), None)
+                if not claim or not self.claim_ready(run, claim):
+                    return
+                try:
+                    self.merge_claim(claim)
+                except MergeConflict:
+                    pass
+                else:
+                    run.reconcile()
+                    self.retire_worktree(claim)
+                    return
+                path = self.resolve_path(run, claim["id"])
+                self.reset_resolve_worktree(run, path)
+                branch = claim["branch"]
+            replay = not is_ancestor(path, claim["base"])
+            conflicted = self.open_merge(path, branch, replay)
+            if conflicted:
+                with connect(
+                    job["provider"],
+                    path,
+                    self.event,
+                    self.permission,
+                    self.lock_fd,
+                    always_approve=job["always_approve"],
+                ) as agent:
+                    agent.select("model", job.get("model"))
+                    agent.select("mode", job.get("mode"))
+                    agent.prompt(resolution_prompt(job["id"], branch, conflicted))
+            with self.git_lock:
+                self.finish_resolution(job, path, conflicted, replay)
+        except Exception:
+            if path is not None:
+                with self.git_lock:
+                    self.remove_resolve_worktree(path)
+            raise
+
+    def open_run(self, run_id):
+        if self.run and self.run.spec["id"] == run_id:
+            return self.run
+        return Run(self.root, run_id)
+
+    def resolve_path(self, run, park_id):
+        return self.root / ".oadb-agent" / "worktrees" / run.spec["id"] / f"resolve-{stable(park_id)}"
+
+    def reset_resolve_worktree(self, run, path):
+        self.remove_resolve_worktree(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        git(self.root, "worktree", "add", "--detach", str(path), "HEAD")
+        self.prepare_worktree(run, path)
+
+    def remove_resolve_worktree(self, path):
+        if self.merge_in_progress(path):
+            try:
+                git(path, "merge", "--abort")
+            except ValueError:
+                pass
+        if not path.exists():
+            return
+        try:
+            git(self.root, "worktree", "remove", "--force", str(path))
+        except ValueError:
+            shutil.rmtree(path, ignore_errors=True)
+
+    def merge_in_progress(self, path):
+        if not path.exists():
+            return False
+        try:
+            git(path, "rev-parse", "-q", "--verify", "MERGE_HEAD")
+            return True
+        except ValueError:
+            return False
+
+    def open_merge(self, path, branch, replay):
+        try:
+            if replay:
+                git(path, "cherry-pick", "--no-commit", branch)
+            else:
+                git(path, "merge", "--no-ff", "--no-commit", branch)
+        except ValueError:
+            conflicts = git(path, "diff", "--name-only", "--diff-filter=U").splitlines()
+            if not conflicts:
+                raise
+            return conflicts
+        return []
+
+    def finish_resolution(self, job, path, conflicted, replay):
+        unmerged = git(path, "diff", "--name-only", "--diff-filter=U").splitlines()
+        marked = []
+        for rel in list(conflicted) + unmerged:
+            file = path / rel
+            if not file.is_file():
+                continue
+            text = file.read_text(errors="replace")
+            if "<<<<<<<" in text or ">>>>>>>" in text:
+                marked.append(rel)
+        if unmerged or marked:
+            self.remove_resolve_worktree(path)
+            raise ValueError(
+                f"Could not resolve {job['id']} because conflict markers remain. Branch {job['branch']} is unchanged."
+            )
+        check_git_operation(self.root)
+        if not is_ancestor(self.root, git(path, "rev-parse", "HEAD")):
+            raise ValueError("The checkout changed during resolution. Resume to retry on the new base.")
+        run = self.open_run(job["run_id"])
+        claim = next((c for c in claims_of(run.state) if c["id"] == job["id"]), None)
+        if replay:
+            if not claim or not self.claim_ready(run, claim):
+                raise ValueError("The worker branch changed during replay. Review it before resuming.")
+            # A conflict resolution may combine content, never rewrite the worker's evidence.
+            git(path, "diff", "--cached", "--quiet", job["branch"], "--", *run.paths(job["id"]))
+            git(path, "commit", "-C", job["branch"])
+            # Pin the exact replay before publishing it, including across a crash.
+            claim = dict(claim, replayCommit=git(path, "rev-parse", "HEAD"))
+            self.write_claim(run, claim)
+        elif self.merge_in_progress(path):
+            git(path, "commit", "-m", f"Merge park {job['id']}")
+        tip = git(path, "rev-parse", "HEAD")
+        self.merge_tip(tip, job["id"])
+        run.reconcile()
+        if claim and claim["id"] in run.done:
+            self.retire_worktree(claim)
+        elif claim:
+            self.remove_resolve_worktree(path)
+            raise ValueError(
+                f"Could not resolve {job['id']} because its receipt is not on HEAD. Branch {job['branch']} is unchanged."
+            )
+        self.remove_resolve_worktree(path)
+
+    def merge_tip(self, tip, park_id):
+        try:
+            git(self.root, "merge", "--ff", "-m", f"Merge park {park_id}", tip)
+        except ValueError as error:
+            if not self.merge_in_progress(self.root):
+                raise
+            git(self.root, "merge", "--abort")
+            raise MergeConflict(f"Merge conflict while integrating park {park_id}.") from error
+
+    def fail_resolution(self, job, error):
+        with self.git_lock:
+            try:
+                run = self.open_run(job["run_id"])
+            except ValueError:
+                return
+            claim = next((c for c in claims_of(run.state) if c["id"] == job["id"]), None)
+            if not claim:
+                return
+            self.skipped.add(claim["id"])
+            updated = dict(claim)
+            updated["hold"] = str(error)
+            self.write_claim(run, updated)
+
+    def retire_worktree(self, claim):
+        rel = claim.get("worktree")
+        if rel:
+            path = self.root / rel
+            if path.exists():
+                try:
+                    git(self.root, "worktree", "remove", "--force", str(path))
+                except ValueError:
+                    pass
+        branch = claim.get("branch")
+        if branch:
+            try:
+                git(self.root, "branch", "-D", branch)
+            except ValueError:
+                pass

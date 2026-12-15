@@ -1,6 +1,20 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "pnpm build"
   publish = "dist"
+
+[functions.mcp]
+included_files = ["dist/contribution-data.json"]
+
+[functions.submit-contribution]
+included_files = ["dist/contribution-data.json"]
+
+[functions.structure-suggestion]
+included_files = ["dist/contribution-data.json"]
+
+[functions.query]
+  included_files = ["generated/query.sqlite", "scripts/query-runner.mjs"]
 
 [[redirects]]
   from = "/sitemap.xml"

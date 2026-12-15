@@ -5,6 +5,7 @@ import { selectDailyHeroImages, type HeroImage } from "./hero-images";
 const images: HeroImage[] = Array.from({ length: 20 }, (_, i) => ({
   id: `photo-${i}`,
   src: `/uploads/photo-${i}.jpg`,
+  subject: { name: `Park ${i}`, href: `/parks/park-${i}` },
   attribution: "Photographer",
   licenseName: "CC BY 4.0",
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",

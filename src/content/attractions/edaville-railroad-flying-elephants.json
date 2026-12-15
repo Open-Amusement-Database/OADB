@@ -9,7 +9,7 @@
   "attractionType": "ride",
   "environment": "outdoor",
   "rideModel": "unknown",
-  "description": "Rider-controlled flying elephant aerial ride documented in Cran Central on the 2019 park map and December 2020 website; removed prior to the November 2023 roster.",
+  "description": "Riders controlled the altitude of their elephant cars. The ride continued at Edaville after two runs at Lake George.",
   "sources": [
     {
       "name": "Edaville Family Theme Park: 2019 Park Map",
@@ -25,9 +25,152 @@
       "name": "Edaville Family Theme Park: Attractions (archived December 12, 2023)",
       "url": "https://web.archive.org/web/20231212055430/https://edaville.com/attractions/",
       "description": "Omitted from the late-2023 official park roster."
+    },
+    {
+      "name": "Coasterpedia — Lake George Action Park",
+      "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+      "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+    },
+    {
+      "name": "Coasterpedia — Flying Elephants at Edaville",
+      "url": "https://coasterpedia.net/wiki/Flying_Elephants_%28Edaville_Family_Theme_Park%29",
+      "description": "Identifies Barbieri J73-43A at both Lake George operations, then at Edaville from 2002."
+    },
+    {
+      "name": "Coasterpedia — Edaville Family Theme Park",
+      "url": "https://coasterpedia.net/wiki/Edaville_Family_Theme_Park",
+      "description": "Records both children’s rides from 2002 through 2024. The table does not establish their individual sale dates."
+    },
+    {
+      "name": "WBSM — Carver’s Edaville auction, May 1, 2025",
+      "url": "https://wbsm.com/carver-edaville-ride-auction-prices/",
+      "description": "Reports the clearance of the amusement rides in April 2025."
     }
   ],
   "history": [
+    {
+      "date": "1988",
+      "title": "In service at Lake George",
+      "sources": [
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        },
+        {
+          "name": "Coasterpedia — Flying Elephants at Edaville",
+          "url": "https://coasterpedia.net/wiki/Flying_Elephants_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies Barbieri J73-43A at both Lake George operations, then at Edaville from 2002."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5526490"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Ride and Fun Park run ends",
+      "sources": [
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        },
+        {
+          "name": "Coasterpedia — Flying Elephants at Edaville",
+          "url": "https://coasterpedia.net/wiki/Flying_Elephants_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies Barbieri J73-43A at both Lake George operations, then at Edaville from 2002."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1996",
+      "title": "Reopens at Lake George Action Park",
+      "sources": [
+        {
+          "name": "Coasterpedia — Flying Elephants at Edaville",
+          "url": "https://coasterpedia.net/wiki/Flying_Elephants_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies Barbieri J73-43A at both Lake George operations, then at Edaville from 2002."
+        },
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1997",
+      "title": "Final season at Lake George",
+      "sources": [
+        {
+          "name": "Coasterpedia — Flying Elephants at Edaville",
+          "url": "https://coasterpedia.net/wiki/Flying_Elephants_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies Barbieri J73-43A at both Lake George operations, then at Edaville from 2002."
+        },
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Opens at Edaville",
+      "sources": [
+        {
+          "name": "Coasterpedia — Flying Elephants at Edaville",
+          "url": "https://coasterpedia.net/wiki/Flying_Elephants_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies Barbieri J73-43A at both Lake George operations, then at Edaville from 2002."
+        },
+        {
+          "name": "Coasterpedia — Edaville Family Theme Park",
+          "url": "https://coasterpedia.net/wiki/Edaville_Family_Theme_Park",
+          "description": "Records both children’s rides from 2002 through 2024. The table does not establish their individual sale dates."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5526490",
+          "newValue": "q5335725"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "2019",
       "title": "Documented operating in Cran Central",
@@ -37,22 +180,44 @@
           "url": "https://www.themeparkbrochures.net/wp-content/uploads/2024/01/Edaville-Family-Theme-ParkMap-2019.png",
           "description": "Maps Flying Elephants in 2019."
         }
-      ],
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "operating"
-        }
       ]
     },
     {
       "date": "2023-11",
-      "title": "Confirmed removed from active roster",
+      "title": "Absent from the winter roster",
       "sources": [
         {
           "name": "Edaville Family Theme Park: Attractions (archived December 12, 2023)",
           "url": "https://web.archive.org/web/20231212055430/https://edaville.com/attractions/",
           "description": "Omitted from Fall/Winter 2023 roster."
+        }
+      ],
+      "description": "The seasonal directory omitted the ride. A later inventory lists it through 2024."
+    },
+    {
+      "date": "2024",
+      "title": "Last listed season",
+      "sources": [
+        {
+          "name": "Coasterpedia — Edaville Family Theme Park",
+          "url": "https://coasterpedia.net/wiki/Edaville_Family_Theme_Park",
+          "description": "Records both children’s rides from 2002 through 2024. The table does not establish their individual sale dates."
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Edaville clears its amusement rides",
+      "sources": [
+        {
+          "name": "WBSM — Carver’s Edaville auction, May 1, 2025",
+          "url": "https://wbsm.com/carver-edaville-ride-auction-prices/",
+          "description": "Reports the clearance of the amusement rides in April 2025."
+        },
+        {
+          "name": "Coasterpedia — Edaville Family Theme Park",
+          "url": "https://coasterpedia.net/wiki/Edaville_Family_Theme_Park",
+          "description": "Records both children’s rides from 2002 through 2024. The table does not establish their individual sale dates."
         }
       ],
       "changes": [

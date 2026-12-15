@@ -7,6 +7,9 @@ import { collectionNames } from "./src/studio/core/collections";
 import { preserveStudioOnContentReload } from "./src/studio/vite-plugin-admin-hmr";
 import { studioPhotoRecognition } from "./src/studio/server/vite-plugin-photo-recognition";
 
+// Standalone Netlify builds use "0" as a placeholder. Only pin assets to real deploys.
+if (process.env.DEPLOY_ID === "0") delete process.env.DEPLOY_ID;
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://oadb.fyi",
@@ -14,6 +17,8 @@ export default defineConfig({
   integrations: [sitemap({ filter: (url) => !/^\/admin(?:\/|$)/.test(new URL(url).pathname) })],
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
+    "/parks/six-flags-fiesta-texas/spinnaker": "/parks/six-flags-fiesta-texas/wagon-wheel",
+    "/parks/indiana-beach/la-feria-cascabel": "/parks/la-feria-chapultepec-magico/la-feria-cascabel",
     "/ride-models/intamin-rapids-ride": "/organizations/intamin/ride-models/rapids-ride",
     "/ride-models/powered-coaster": "/organizations/mack-rides/ride-models/mack-powered-coaster",
     "/parks/skara-sommarland/skara-sune-kaos-pa-campingen":

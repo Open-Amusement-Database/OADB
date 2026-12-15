@@ -1,0 +1,96 @@
+{
+  "id": "chimelong-paradise-launch-coaster",
+  "slug": "chimelong-paradise-launch-coaster",
+  "name": "弹射过山车",
+  "draft": false,
+  "parkId": "q2963655",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A custom Jinma coaster that launches 20 riders through a steampunk tunnel.",
+  "capacity": {
+    "seatsPerVehicle": 20,
+    "notes": "Twenty riders per train."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 36.2,
+      "maxSpeedKmh": 97
+    },
+    "lengthM": 830,
+    "propulsion": [
+      "lsmLaunch",
+      "gravity"
+    ]
+  },
+  "environment": "outdoor",
+  "enclosingParkRegionId": "chimelong-paradise-punk",
+  "heightRestrictionCm": {
+    "min": 130,
+    "max": 195
+  },
+  "rideModel": {
+    "rideModelId": "jinma-lsm-launch-coaster-tsc-20c"
+  },
+  "manufacturerIds": [
+    "jinma-rides"
+  ],
+  "sources": [
+    {
+      "name": "Chimelong Paradise · 弹射过山车",
+      "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7607.html"
+    },
+    {
+      "name": "Chimelong Paradise · visitor timetable, 15 December 2026",
+      "url": "https://cdn.chimelong.com/upload/faceacdae37e40c8/693c8f980937237d.jpg",
+      "description": "Dated chart with area assignments, height bands, shows, opening times and December maintenance. A scheduled inspection does not imply retirement."
+    },
+    {
+      "name": "Jinma · Guangzhou launch coaster, 5 September 2025",
+      "url": "https://www.jinmabrand.com/CompanyNews/info.aspx?itemid=3116",
+      "description": "Jinma describes a commissioned LSM layout, trains for 20 people, 830 m of track, 36 m peak and 97 km/h. The manufacturer calls this installation 电音狂飙."
+    },
+    {
+      "name": "Jinma · product catalogue",
+      "url": "https://www.jinmarides.com/sitemap_products.html",
+      "description": "Identifies multiple designs within this product family."
+    },
+    {
+      "name": "Jinma · TSC-20C",
+      "url": "https://www.jinmarides.com/lsm-launch-coaster-tsc-20c.html",
+      "description": "The 830 m layout, 36.2 m height, 97 km/h speed, 20-seat trains, restraint design and illuminated steam tunnel match Jinma’s Guangzhou project report. That report rounds the height to 36 m."
+    },
+    {
+      "name": "Jinma · TSC-20A",
+      "url": "https://www.jinmarides.com/lsm-launch-roller-coaster.html",
+      "description": "The other 830 m design has a 39.5 m track height and 98 km/h top speed. The TSC-20C is the closer match across the full set of installation details."
+    }
+  ],
+  "history": [
+    {
+      "date": "2025",
+      "title": "Opened to visitors",
+      "sources": [
+        {
+          "name": "Guangzhou Daily · 29 August 2025",
+          "url": "https://huacheng.gz-cmc.com/pages/2025/08/29/SF14325692e85453fdcde84d0f9c3770.html",
+          "description": "Reports visitors using the five new summer attractions, including this installation."
+        },
+        {
+          "name": "Chimelong Paradise · visitor information",
+          "url": "https://www.chimelong.com/gz/chimelongparadise/",
+          "description": "The current park page identifies 长隆欢乐世界, its formal opening date and the December 2026 operating calendar. The resort lists its water park separately."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

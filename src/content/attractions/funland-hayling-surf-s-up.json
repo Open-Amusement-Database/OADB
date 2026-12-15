@@ -11,10 +11,133 @@
       "name": "Funland — current directory",
       "url": "https://funland.info/thrill-rides/",
       "description": "Operator names attraction; rides operate seasonally."
+    },
+    {
+      "name": "Coasterpedia — Surf’s Up",
+      "url": "https://coasterpedia.net/wiki/Surf%27s_Up_%28Funland_Hayling_Island%29",
+      "description": "Traces Grizzly to Hayling Island, including both opening dates. The IRM listing and Lubbock seating description support the Super Miami identification."
+    },
+    {
+      "name": "IRM — Joyland equipment, August 2023, p. 8",
+      "url": "https://amusementtoday.com/issues/2023/202308/assets/downloads/AT-AUG-2023i.pdf#page=8",
+      "description": "Identifies individual manufacturers and equipment, including the 1957 Hampton antique cars, 1979 Hopkins and Mack rides, and 1917 Parker carousel. Manufacturing years are not installation dates."
+    },
+    {
+      "name": "Joyland — thrill rides, August 2022",
+      "url": "https://web.archive.org/web/20220811060140/https://joylandpark.com/index.php/rides/thrill-rides",
+      "description": "Final-season operator guide to the rides with names and rider requirements."
+    },
+    {
+      "name": "Technical Park — Super Miami",
+      "url": "https://www.technicalpark.com/amusement-rides/super-miami/",
+      "description": "Manufacturer identifies this product separately from the standard Miami."
+    },
+    {
+      "name": "Texas Department of Insurance — July 2021 inspection stickers",
+      "url": "https://web.archive.org/web/20210706235259/https://www.tdi.texas.gov/commercial/lcamcurrentsticker.html",
+      "description": "Lubbock equipment names and serials, including G-16 650, Galaxi 72T4-8, dragon coaster 833650, Tilt-A-Whirl 808 and Rock O Plane 6051."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Grizzly opens in Lubbock",
+      "sources": [
+        {
+          "name": "Coasterpedia — Surf’s Up",
+          "url": "https://coasterpedia.net/wiki/Surf%27s_Up_%28Funland_Hayling_Island%29",
+          "description": "Traces Grizzly to Hayling Island, including both opening dates. The IRM listing and Lubbock seating description support the Super Miami identification."
+        },
+        {
+          "name": "IRM — Joyland equipment, August 2023, p. 8",
+          "url": "https://amusementtoday.com/issues/2023/202308/assets/downloads/AT-AUG-2023i.pdf#page=8",
+          "description": "Identifies individual manufacturers and equipment, including the 1957 Hampton antique cars, 1979 Hopkins and Mack rides, and 1917 Parker carousel. Manufacturing years are not installation dates."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Grizzly"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q1906703"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Last season at Joyland",
+      "sources": [
+        {
+          "name": "Joyland — thrill rides, August 2022",
+          "url": "https://web.archive.org/web/20220811060140/https://joylandpark.com/index.php/rides/thrill-rides",
+          "description": "Final-season operator guide to the rides with names and rider requirements."
+        },
+        {
+          "name": "Amusement Today — IRM and Kristi Dean, February 2024",
+          "url": "https://amusementtoday.com/issues/2024/202402/pages/assets/downloads/AT-FEB-2024i.pdf#page=17",
+          "description": "All rides were sold by Christmas Eve 2023. Physical removal continued into 2024."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2024-04-20",
+      "title": "Reopens on Hayling Island",
+      "sources": [
+        {
+          "name": "Coasterpedia — Surf’s Up",
+          "url": "https://coasterpedia.net/wiki/Surf%27s_Up_%28Funland_Hayling_Island%29",
+          "description": "Traces Grizzly to Hayling Island, including both opening dates. The IRM listing and Lubbock seating description support the Super Miami identification."
+        },
+        {
+          "name": "Funland — current directory",
+          "url": "https://funland.info/thrill-rides/",
+          "description": "Operator names attraction; rides operate seasonally."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1906703",
+          "newValue": "q23926547"
+        },
+        {
+          "path": "name",
+          "oldValue": "Grizzly",
+          "newValue": "Surf’s Up"
+        },
+        {
+          "path": "slug",
+          "oldValue": "joyland-lubbock-grizzly",
+          "newValue": "funland-hayling-surf-s-up"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "heightRestrictionCm": {
     "min": 140
-  }
+  },
+  "rideModel": {
+    "rideModelId": "technical-park-super-miami"
+  },
+  "manufacturerIds": [
+    "technical-park"
+  ]
 }

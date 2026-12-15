@@ -1,13 +1,13 @@
 {
   "id": "busch-gardens-williamsburg-corkscrew-hill",
   "slug": "busch-gardens-williamsburg-corkscrew-hill",
-  "draft": true,
-  "name": "Corkscrew Hill",
+  "draft": false,
+  "name": "Battle for Eire",
   "parkId": "q2928695",
   "status": "defunct",
   "attractionType": "ride",
   "environment": "indoor",
-  "description": "A simulator ride in the park’s Ireland section. Europe in the Air followed it in the same theatre.",
+  "description": "Motion simulator in the former Hastings section, later part of Ireland. Its five programs ran from Questor through Battle for Eire, which added virtual reality headsets.",
   "sources": [
     {
       "name": "CAVU Designwerks — Battle For Eire media day",
@@ -21,6 +21,26 @@
     {
       "name": "HTC VIVE — Battle For Eire project",
       "url": "https://image.go.htc.com/lib/fe2c1173736404787d1676/m/1/a69b3f55-f8c1-42f8-9b3b-ab007860f4e2.pdf"
+    },
+    {
+      "name": "Park Lore — simulator conversion in 2010",
+      "url": "https://parklore.com/main/declassified-disaster/europe-in-the-air/2/",
+      "description": "Describes Europe in the Air as a refit of the same simulator."
+    },
+    {
+      "name": "Park Lore — dual motion bases",
+      "url": "https://parklore.com/main/declassified-disaster/europe-in-the-air/3/",
+      "description": "Explicitly reports reuse of the two motion bases for Battle for Eire. Together with HTC and park engineering this supports one installation across the five programs, without establishing a serial history for each component."
+    },
+    {
+      "name": "BGWFans — January 2022 site report",
+      "url": "https://bgwfans.com/2022/january-2022-photo-update/",
+      "description": "Reports no operation since the end of 2019. Prefer this contemporary account of rides over the retrospective 2021 end date for the attraction."
+    },
+    {
+      "name": "Theme Park Tribune — simulator succession",
+      "url": "https://www.themeparktribune.com/return-to-corkscrew-hill-busch-gardens-williamsburg-revamps-classic-ride-in-2027/",
+      "description": "Lists Battle for Eire through 2021 and describes subsequent use of the building. A final guest operating day is uncertain."
     }
   ],
   "history": [
@@ -33,6 +53,12 @@
           "url": "https://cavudw.com/battle-for-eire-at-busch-gardens-williamsburg/",
           "description": "Traces the simulator theatre’s earlier productions and dates the original Corkscrew Hill to 2001–2009."
         }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
       ]
     },
     {
@@ -44,33 +70,41 @@
           "url": "https://cavudw.com/battle-for-eire-at-busch-gardens-williamsburg/",
           "description": "Traces the simulator theatre’s earlier productions and dates the original Corkscrew Hill to 2001–2009."
         }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Questor",
+          "newValue": "King Arthur’s Challenge"
+        }
       ]
     },
     {
       "date": "2001",
-      "title": "Opened",
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "operating"
-        }
-      ],
+      "title": "Corkscrew Hill opened",
       "description": "Corkscrew Hill reused the two 59-seat motion bases installed for Questor.",
       "sources": [
         {
           "name": "Live Design — interview with park engineering",
           "url": "https://www.livedesignonline.com/ireland-uncorked-a-twist"
         }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "King Arthur’s Challenge",
+          "newValue": "Corkscrew Hill"
+        }
       ]
     },
     {
       "date": "2009",
-      "title": "Last season",
-      "changes": [
+      "title": "Last season of Corkscrew Hill",
+      "sources": [
         {
-          "path": "status",
-          "oldValue": "operating",
-          "newValue": "defunct"
+          "name": "Park Lore — simulator conversion in 2010",
+          "url": "https://parklore.com/main/declassified-disaster/europe-in-the-air/2/",
+          "description": "Describes Europe in the Air as a refit of the same simulator."
         }
       ]
     },
@@ -82,6 +116,18 @@
           "name": "CAVU Designwerks — Battle For Eire media day",
           "url": "https://cavudw.com/battle-for-eire-at-busch-gardens-williamsburg/",
           "description": "Traces the simulator theatre’s earlier productions and dates the original Corkscrew Hill to 2001–2009."
+        },
+        {
+          "name": "Park Lore — simulator conversion in 2010",
+          "url": "https://parklore.com/main/declassified-disaster/europe-in-the-air/2/",
+          "description": "Describes Europe in the Air as a refit of the same simulator."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Corkscrew Hill",
+          "newValue": "Europe in the Air"
         }
       ]
     },
@@ -97,6 +143,41 @@
         {
           "name": "HTC VIVE — Battle For Eire project",
           "url": "https://image.go.htc.com/lib/fe2c1173736404787d1676/m/1/a69b3f55-f8c1-42f8-9b3b-ab007860f4e2.pdf"
+        },
+        {
+          "name": "Park Lore — dual motion bases",
+          "url": "https://parklore.com/main/declassified-disaster/europe-in-the-air/3/",
+          "description": "Explicitly reports reuse of the two motion bases for Battle for Eire. Together with HTC and park engineering this supports one installation across the five programs, without establishing a serial history for each component."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Europe in the Air",
+          "newValue": "Battle for Eire"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Last reported season of guest rides",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "BGWFans — January 2022 site report",
+          "url": "https://bgwfans.com/2022/january-2022-photo-update/",
+          "description": "Reports no operation since the end of 2019. Prefer this contemporary account of rides over the retrospective 2021 end date for the attraction."
+        },
+        {
+          "name": "Theme Park Tribune — simulator succession",
+          "url": "https://www.themeparktribune.com/return-to-corkscrew-hill-busch-gardens-williamsburg-revamps-classic-ride-in-2027/",
+          "description": "Lists Battle for Eire through 2021 and describes subsequent use of the building. A final guest operating day is uncertain."
         }
       ]
     }

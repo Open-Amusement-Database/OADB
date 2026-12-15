@@ -8,11 +8,12 @@ import sys
 import tempfile
 import time
 import unittest
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
 
-from providers import seven_day
+from providers import advertised_modes, permission_mode_options, seven_day
 from runs import RUNS, SKILL, git, read, save
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +29,105 @@ def launch(root, env):
     )
     url = proc.stdout.readline().strip().split()[-1]
     return proc, url
+
+
+class GrokQuota(unittest.TestCase):
+    def test_weekly_and_legacy_monthly(self):
+        from providers import grok_window
+
+        weekly = grok_window(
+            {
+                "subscriptionTier": "Super",
+                "config": {
+                    "creditUsagePercent": 26,
+                    "currentPeriod": {
+                        "type": "USAGE_PERIOD_TYPE_WEEKLY",
+                        "end": "2026-12-14T19:00:00Z",
+                    },
+                },
+            }
+        )
+        self.assertEqual(74, weekly["remaining"])
+        self.assertEqual("Weekly", weekly["period"])
+        self.assertEqual("2026-12-14T19:00:00Z", weekly["resetsAt"])
+        self.assertEqual("Super", weekly["tier"])
+        monthly = grok_window(
+            {
+                "config": {
+                    "monthlyLimit": {"val": 2000},
+                    "used": {"val": 500},
+                    "billingPeriodEnd": "2026-12-31T00:00:00Z",
+                }
+            }
+        )
+        self.assertEqual(75, monthly["remaining"])
+        self.assertEqual("Included", monthly["period"])
+
+
+class PermissionModes(unittest.TestCase):
+    def test_grok_agent_modes_are_not_permission_settings(self):
+        options, current, config_id = advertised_modes(
+            {
+                "configOptions": [
+                    {
+                        "id": "model",
+                        "category": "model",
+                        "type": "select",
+                        "currentValue": "grok-4.7",
+                        "options": [{"value": "grok-4.7", "name": "Grok 4.7"}],
+                    }
+                ],
+                "modes": {
+                    "currentModeId": "default",
+                    "availableModes": [
+                        {"id": "default", "name": "Agent"},
+                        {"id": "plan", "name": "Plan"},
+                        {"id": "ask", "name": "Ask"},
+                    ],
+                },
+            }
+        )
+        self.assertEqual("default", current)
+        self.assertIsNone(config_id)
+        self.assertEqual([], permission_mode_options(options))
+
+    def test_codex_approval_presets_stay_selectable(self):
+        options, current, config_id = advertised_modes(
+            {
+                "configOptions": [
+                    {
+                        "id": "mode",
+                        "name": "Mode",
+                        "category": "mode",
+                        "type": "select",
+                        "currentValue": "read-only",
+                        "options": [
+                            {"value": "read-only", "name": "Read-only"},
+                            {"value": "workspace-write", "name": "Workspace access"},
+                        ],
+                    }
+                ]
+            }
+        )
+        self.assertEqual("read-only", current)
+        self.assertEqual("mode", config_id)
+        self.assertEqual(
+            ["read-only", "workspace-write"],
+            [option["id"] for option in permission_mode_options(options)],
+        )
+
+
+class QuestionText(unittest.TestCase):
+    def test_latest_question_skips_commands(self):
+        from providers import latest_question
+
+        text = (
+            "Research tools: browser and git\n"
+            "Whether Alpha is still operating.\n"
+            "File src/content/parks/alpha.json"
+        )
+        self.assertEqual("Whether Alpha is still operating.", latest_question(text))
+        self.assertEqual("", latest_question("File src/content/parks/alpha.json"))
 
 
 class Acceptance(unittest.TestCase):
@@ -78,7 +178,44 @@ class Acceptance(unittest.TestCase):
 
     def test_grok_build_connection(self):
         self.action("connect", provider="Grok Build")
-        self.assertEqual("grok", self.wait()["connection"]["agent"])
+        state = self.wait()
+        self.assertEqual("grok", state["connection"]["agent"])
+        self.assertEqual([], state["connection"]["modes"])
+        self.assertEqual(80, state["state"]["grokUsage"]["remaining"])
+        self.assertEqual("Weekly", state["state"]["grokUsage"]["period"])
+        self.assertNotIn("--always-approve", (self.ctl / "grok-argv").read_text())
+        self.assertIsNone(json.loads((self.ctl / "grok-session-meta").read_text())["yoloMode"])
+        self.action("connect", provider="Grok Build", alwaysApprove=True)
+        state = self.wait()
+        self.assertTrue(state["state"]["alwaysApprove"])
+        self.assertIn("agent --always-approve stdio", (self.ctl / "grok-argv").read_text())
+        meta = json.loads((self.ctl / "grok-session-meta").read_text())
+        self.assertEqual("session/new", meta["method"])
+        self.assertIs(True, meta["yoloMode"])
+
+    def test_grok_included_cutoff(self):
+        (self.ctl / "billing").write_text(
+            json.dumps(
+                [
+                    {
+                        "config": {
+                            "creditUsagePercent": 91,
+                            "currentPeriod": {
+                                "type": "USAGE_PERIOD_TYPE_WEEKLY",
+                                "end": "2026-12-14T00:00:00Z",
+                            },
+                        }
+                    }
+                ]
+            )
+        )
+        self.start(provider="Grok Build", cutoff=20, mode="plan")
+        state = self.wait(error=True)
+        self.assertIn("9%", state["error"])
+        self.assertIsNone(state["state"]["mode"])
+        self.assertFalse((self.ctl / "set-mode").exists())
+        self.assertEqual(0, state["count"])
+        self.assertFalse((self.ctl / "assignments").exists())
 
     def readings(self, values):
         (self.ctl / "quota").write_text(json.dumps(values))
@@ -117,8 +254,23 @@ class Acceptance(unittest.TestCase):
             time.sleep(0.04)
         self.fail(str(self.state()))
 
-    def start(self, provider="Codex", cutoff=50):
-        self.action("start", provider=provider, cutoff=cutoff, model="m2")
+    def start(self, provider="Codex", cutoff=50, mode=None):
+        args = {"provider": provider, "cutoff": cutoff, "model": "m2"}
+        if mode is not None:
+            args["mode"] = mode
+        self.action("start", **args)
+
+    def post(self, name, **args):
+        request = urllib.request.Request(
+            self.url + "/api/action",
+            data=json.dumps(dict(action=name, **args)).encode(),
+            headers={"Content-Type": "application/json", "Origin": self.url},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=5) as response:
+                return response.status, {}
+        except urllib.error.HTTPError as error:
+            return error.code, json.load(error)
 
     def test_cutoff_and_handoff(self):
         self.start()
@@ -250,13 +402,128 @@ class Acceptance(unittest.TestCase):
         self.assertIn("Cannot verify", self.wait(error=True)["error"])
         self.assertEqual(prior, checkpoint.read_bytes())
 
+    def test_resume_leaves_an_in_progress_rebase_alone(self):
+        git(self.root, "switch", "-c", "upstream")
+        (self.root / "note").write_text("upstream")
+        git(self.root, "add", "note")
+        git(self.root, "commit", "-m", "Upstream work")
+        git(self.root, "switch", "-c", "local", "HEAD^")
+        (self.root / "note").write_text("local")
+        git(self.root, "add", "note")
+        git(self.root, "commit", "-m", "Local work")
+        with self.assertRaises(ValueError):
+            git(self.root, "rebase", "upstream")
+        checkpoint = self.root / RUNS / self.run_id / "state.json"
+        prior = checkpoint.read_bytes()
+        self.start()
+        self.assertIn("Finish the Git operation", self.wait(error=True)["error"])
+        self.assertEqual("note", git(self.root, "diff", "--name-only", "--diff-filter=U"))
+        self.assertEqual(prior, checkpoint.read_bytes())
+        self.assertFalse((self.ctl / "assignments").exists())
+
+    def test_interrupted_workers_replay_only_their_own_commits_after_rebase(self):
+        self.start()
+        original = self.wait(error=True)["state"]["receipts"]["alpha"]
+        self.readings([100])
+        (self.ctl / "overlap").touch()
+        (self.ctl / "fail").touch()
+        self.action("start", provider="Codex", workers=2, model="m2")
+        failed = self.wait(error=True)
+        self.assertEqual({"beta", "gamma"}, {c["id"] for c in failed["state"]["claims"]})
+
+        branch = git(self.root, "branch", "--show-current")
+        git(self.root, "switch", "-c", "upstream", original + "^")
+        note = self.root / "src/shared-note.md"
+        note.write_text("upstream\n")
+        git(self.root, "add", note)
+        git(self.root, "commit", "-m", "Upstream work")
+        git(self.root, "switch", branch)
+        git(self.root, "rebase", "--onto", "upstream", original + "^")
+        rebased = git(self.root, "rev-parse", "HEAD")
+        (self.ctl / "fail").unlink()
+        (self.ctl / "share").touch()
+        self.action("start", provider="Codex", workers=2, model="m2")
+        done = self.wait()
+        self.assertEqual(3, done["count"], done["state"].get("blocker"))
+        self.assertEqual(rebased, done["state"]["receipts"]["alpha"])
+        self.assertNotIn(original, git(self.root, "rev-list", "HEAD").splitlines())
+        self.assertEqual({"upstream", "beta"}, set(note.read_text().splitlines()))
+        self.assertFalse(done["state"].get("claims"))
+        # Simulate interruption after publishing the replay but before saving its receipt.
+        checkpoint = self.root / RUNS / self.run_id / "state.json"
+        interrupted = read(checkpoint)
+        claim = next(c for c in failed["state"]["claims"] if c["id"] == "beta")
+        claim["replayCommit"] = interrupted["receipts"].pop("beta")
+        interrupted["claims"] = [claim]
+        save(checkpoint, interrupted)
+        self.action("open", id=self.run_id)
+        recovered = self.wait()["state"]
+        self.assertEqual(done["state"]["receipts"], recovered["receipts"])
+        self.assertFalse(recovered.get("claims"))
+
+    def test_worker_merge_brings_back_pre_rebase_history(self):
+        self.start()
+        original = self.wait(error=True)["state"]["receipts"]["alpha"]
+        git(self.root, "switch", "-c", "upstream", original + "^")
+        git(self.root, "commit", "--allow-empty", "-m", "Upstream work")
+        git(self.root, "cherry-pick", original)
+        replay = git(self.root, "rev-parse", "HEAD")
+        self.action("open", id=self.run_id)
+        self.assertEqual({"alpha": replay}, self.wait()["state"]["receipts"])
+
+        # A worker started before the rebase finishes another park on the old branch.
+        git(self.root, "switch", "-c", "worker", original)
+        folder = RUNS / self.run_id
+        marker, ledger = folder / "results/beta.json", folder / "ledgers/beta.md"
+        save(self.root / marker, {"parkId": "beta", "base": original, "complete": True, "merges": []})
+        (self.root / ledger).write_text("Reviewed Beta")
+        git(self.root, "add", "-f", marker, ledger)
+        git(self.root, "commit", "-m", "Review Beta")
+        beta = git(self.root, "rev-parse", "HEAD")
+        git(self.root, "switch", "upstream")
+        git(self.root, "merge", "--no-edit", "worker")
+        for _ in range(2):
+            self.action("open", id=self.run_id)
+            state = self.wait()
+            self.assertEqual({"alpha": replay, "beta": beta}, state["state"]["receipts"])
+            self.assertEqual("gamma", state["next"]["id"])
+
+        # Matching result files alone cannot excuse different content changes.
+        git(self.root, "switch", "-c", "divergent", original)
+        (self.root / "extra.txt").write_text("Different research content")
+        git(self.root, "add", "extra.txt")
+        git(self.root, "commit", "--amend", "--no-edit")
+        git(self.root, "switch", "upstream")
+        git(self.root, "merge", "--no-edit", "divergent")
+        checkpoint = self.root / folder / "state.json"
+        prior = checkpoint.read_bytes()
+        self.action("open", id=self.run_id)
+        self.assertIn("Multiple completion records for alpha", self.wait(error=True)["error"])
+        self.assertEqual(prior, checkpoint.read_bytes())
+
+    def test_stale_permission_click_keeps_the_request(self):
+        (self.ctl / "permission").touch()
+        self.start("Antigravity")
+        pending = self.wait(lambda s: s["permission"])["permission"]
+        self.assertEqual("once", pending["options"][0]["optionId"])
+        for choice, request_id in (("once", "stale"), ("nope", pending["id"])):
+            code, body = self.post("permission", choice=choice, requestId=request_id)
+            self.assertEqual(400, code)
+            self.assertIn("expired", body["error"])
+            self.assertEqual(pending["id"], self.state()["permission"]["id"])
+        self.action("pause")
+        self.action("permission", choice="once", requestId=pending["id"])
+        self.assertEqual(1, self.wait()["count"])
+        self.assertIsNone(self.state()["permission"])
+
     def test_live_park_checklist(self):
         (self.ctl / "permission").touch()
         self.start("Antigravity")
         first = self.wait(lambda s: s["permission"])
         self.assertEqual({}, first["checklist"])
-        self.assertEqual("Read fixture evidence", first["activity"]["tool"])
-        self.assertEqual("https://example.test/alpha", first["activity"]["detail"])
+        self.assertEqual("Whether Alpha is still operating.", first["activity"]["status"])
+        self.assertNotIn("Read fixture", first["activity"]["status"])
+        self.assertNotIn("tool", first["activity"])
         self.assertTrue(first["activity"]["at"])
         prompt = (self.ctl / "last-prompt").read_text()
         self.assertIn("status.txt", prompt)
@@ -286,6 +553,34 @@ class Acceptance(unittest.TestCase):
         self.action("permission", choice="once")
         finished = self.wait()
         self.assertEqual((1, {}), (finished["count"], finished["checklist"]))
+
+    def test_resume_loads_saved_session(self):
+        path = self.root / RUNS / self.run_id / "state.json"
+        state = json.loads(path.read_text())
+        state["claim"] = {
+            "id": "alpha",
+            "base": git(self.root, "rev-parse", "HEAD"),
+            "provider": "Codex",
+            "at": "2026-12-08T00:00:00+00:00",
+            "sessionId": "prior-session",
+        }
+        path.write_text(json.dumps(state))
+        self.start()
+        resumed = self.wait(error=True)
+        self.assertIn("49%", resumed["error"])
+        self.assertEqual("prior-session", (self.ctl / "loaded").read_text())
+        self.assertIn("alpha", resumed["state"]["receipts"])
+        self.assertIn("This session is resumed", (self.ctl / "last-prompt").read_text())
+
+    def test_worktree_resume_with_another_provider_starts_a_new_session(self):
+        (self.ctl / "fail").touch()
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        failed = self.wait(error=True)
+        self.assertTrue(failed["state"]["claims"][0]["sessionId"])
+        (self.ctl / "fail").unlink()
+        self.action("start", provider="Antigravity", workers=1, model="m2")
+        self.assertEqual(3, self.wait()["count"])
+        self.assertFalse((self.ctl / "loaded").exists())
 
     def test_window_identity(self):
         with self.assertRaises(ValueError):
@@ -339,6 +634,75 @@ class Acceptance(unittest.TestCase):
             report = z.read(str(RUNS / self.run_id / "RESUME.md")).decode()
             self.assertIn("## Historical parks\n\n- [Alpha]", report)
             self.assertIn("## Primarily water parks\n\n- [Beta]", report)
+
+    def test_two_workers_merge_from_their_own_bases(self):
+        (self.ctl / "overlap").touch()
+        self.readings([100])
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        done = self.wait()
+        self.assertEqual(3, done["count"])
+        self.assertEqual(2, done["state"]["workers"])
+        self.assertFalse(done["state"].get("claims"))
+        folder = f".oadb-agent/park-runs/{self.run_id}/results"
+        parents = set()
+        for key, commit in done["state"]["receipts"].items():
+            payload = json.loads(git(self.root, "show", f"{commit}:{folder}/{key}.json"))
+            parent = git(self.root, "rev-parse", f"{commit}^")
+            self.assertEqual(payload["base"], parent)
+            if key in ("alpha", "beta"):
+                parents.add(parent)
+        self.assertEqual(1, len(parents))
+        self.assertIn("Merge park", git(self.root, "log", "--format=%s"))
+        self.assertEqual("", git(self.root, "branch", "--list", "park-desk/*"))
+
+    def test_conflicting_workers_keep_both_edits(self):
+        (self.ctl / "overlap").touch()
+        (self.ctl / "share").touch()
+        self.readings([100])
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        done = self.wait()
+        note = (self.root / "src/shared-note.md").read_text()
+        self.assertIn("alpha", note)
+        self.assertIn("beta", note)
+        self.assertNotIn("<<<<<<<", note)
+        self.assertEqual(3, done["count"])
+        self.assertFalse(done["state"].get("claims"))
+        self.assertFalse(done["error"])
+
+    def test_failed_workers_resume_with_a_different_count(self):
+        (self.ctl / "overlap").touch()
+        (self.ctl / "fail").touch()
+        self.readings([100])
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        failed = self.wait(error=True)
+        claims = failed["state"]["claims"]
+        self.assertEqual({"alpha", "beta"}, {claim["id"] for claim in claims})
+        for claim in claims:
+            self.assertTrue(claim["worktree"])
+            self.assertTrue(claim["branch"])
+            self.assertEqual(40, len(claim["base"]))
+            self.assertTrue(claim["sessionId"])
+            self.assertNotIn("hold", claim)
+        self.assertFalse(failed["state"].get("receipts"))
+        disk = json.loads((self.root / RUNS / self.run_id / "state.json").read_text())
+        self.assertEqual({"alpha", "beta"}, {claim["id"] for claim in disk["claims"]})
+        self.stop()
+        (self.ctl / "fail").unlink()
+        (self.ctl / "overlap").unlink()
+        self.open_server()
+        self.action("open", id=self.run_id)
+        reopened = self.wait()
+        self.assertEqual({"alpha", "beta"}, {claim["id"] for claim in reopened["state"]["claims"]})
+        self.action("start", provider="Codex", cutoff=None, workers=1, model="m2")
+        done = self.wait()
+        self.assertEqual(3, done["count"])
+        self.assertEqual(1, done["state"]["workers"])
+        self.assertFalse(done["state"].get("claims"))
+        lines = (self.ctl / "assignments").read_text().splitlines()
+        self.assertEqual(2, lines.count("codex-acp alpha"))
+        self.assertEqual(2, lines.count("codex-acp beta"))
+        self.assertEqual(["codex-acp gamma"], lines[-1:])
+        self.assertEqual("fresh-fixture", (self.ctl / "loaded").read_text())
 
     def test_deferred_park_must_be_draft(self):
         (self.ctl / "beta.backlog").write_text("waterparks")

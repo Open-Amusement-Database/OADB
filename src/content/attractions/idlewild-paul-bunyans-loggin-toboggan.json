@@ -8,7 +8,9 @@
   "attractionType": "ride",
   "enclosingParkRegionId": "idlewild-hootin-holler",
   "description": "Outdoor log flume with a splashdown.",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "arrow-dynamics-log-flume"
+  },
   "sources": [
     {
       "name": "Idlewild — Paul Bunyan’s Loggin’ Toboggan",
@@ -22,7 +24,104 @@
     {
       "name": "Idlewild — 2025 safety and accessibility guide",
       "url": "https://www.idlewild.com/content/dam/idw/files/accessibility-guides/Idlewild%20and%20SoakZone%202025%20Safety%20and%20Accessibility%20Guide.pdf"
+    },
+    {
+      "name": "Old Indiana — 1988 visitor map",
+      "url": "https://www.themeparkbrochures.net/wp-content/uploads/2016/03/Old-Indiana-Fun-Park-Map-1988.jpg"
+    },
+    {
+      "name": "Old Indiana — 1994 visitor map",
+      "url": "https://www.themeparkbrochures.net/wp-content/uploads/2016/03/Old-Indiana-Fun-Park-Map-1994.jpg"
+    },
+    {
+      "name": "Norton Auctioneers — February 1997 equipment list, page 7",
+      "url": "https://carouselhistory.com/wp-content/uploads/2017/03/Carousel-news-trader-february-1997.pdf#page=7"
+    },
+    {
+      "name": "NewsPlusNotes — Idlewild visit with park marketing manager, August 2009",
+      "url": "https://newsplusnotes.blogspot.com/2009/08/idlewild-and-crazy-adventure-part-1.html"
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1988",
+      "title": "Waterfull Flume opens in Thorntown",
+      "sources": [
+        {
+          "name": "Old Indiana — 1988 visitor map",
+          "url": "https://www.themeparkbrochures.net/wp-content/uploads/2016/03/Old-Indiana-Fun-Park-Map-1988.jpg"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7084273"
+        },
+        {
+          "path": "name",
+          "newValue": "Waterfull Flume"
+        },
+        {
+          "path": "slug",
+          "newValue": "waterfull-flume"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "arrow-dynamics-log-flume"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arrow-dynamics"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1997",
+      "title": "Idlewild purchases the flume",
+      "sources": [
+        {
+          "name": "Norton Auctioneers — February 1997 equipment list, page 7",
+          "url": "https://carouselhistory.com/wp-content/uploads/2017/03/Carousel-news-trader-february-1997.pdf#page=7"
+        },
+        {
+          "name": "NewsPlusNotes — Idlewild visit with park marketing manager, August 2009",
+          "url": "https://newsplusnotes.blogspot.com/2009/08/idlewild-and-crazy-adventure-part-1.html"
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Flume opens at Idlewild",
+      "sources": [
+        {
+          "name": "NewsPlusNotes — Idlewild visit with park marketing manager, August 2009",
+          "url": "https://newsplusnotes.blogspot.com/2009/08/idlewild-and-crazy-adventure-part-1.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3147882",
+          "oldValue": "q7084273"
+        },
+        {
+          "path": "name",
+          "newValue": "Paul Bunyan’s Loggin’ Toboggan",
+          "oldValue": "Waterfull Flume"
+        },
+        {
+          "path": "slug",
+          "newValue": "idlewild-paul-bunyans-loggin-toboggan",
+          "oldValue": "waterfull-flume"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ]
 }

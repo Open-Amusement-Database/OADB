@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 cli = Path(sys.argv[0]).name
@@ -25,8 +26,12 @@ def emit(data):
     print(json.dumps({"jsonrpc": "2.0", **data}), flush=True)
 
 
-if cli == "grok" and sys.argv[1:] != ["agent", "stdio"]:
-    sys.exit("Expected grok agent stdio")
+if cli == "grok":
+    grok_args = [arg for arg in sys.argv[1:] if arg != "--no-auto-update"]
+    if grok_args not in (["agent", "stdio"], ["agent", "--always-approve", "stdio"]):
+        sys.exit("Expected grok agent stdio")
+    with (control / "grok-argv").open("a") as log:
+        log.write(" ".join(grok_args) + "\n")
 if "--help" in sys.argv:
     print("Commands:\n  acp    Agent Client Protocol")
     sys.exit()
@@ -57,10 +62,38 @@ for line in sys.stdin:
                 }
             }
         }
-    elif method == "session/new":
+    elif method == "_x.ai/billing":
+        file = control / "billing"
+        if file.exists():
+            readings = json.loads(file.read_text())
+            result = readings[0]
+            file.write_text(json.dumps(readings[1:] or readings))
+        else:
+            result = {
+                "subscriptionTier": "Super",
+                "config": {
+                    "creditUsagePercent": 20,
+                    "currentPeriod": {
+                        "type": "USAGE_PERIOD_TYPE_WEEKLY",
+                        "end": "2026-12-14T00:00:00Z",
+                    },
+                },
+            }
+        if result == "error":
+            emit({"id": m["id"], "error": {"code": -1, "message": "Billing temporarily unavailable"}})
+            continue
+    elif method in ("session/new", "session/load"):
         root = Path(m["params"]["cwd"])
+        if cli == "grok":
+            (control / "grok-session-meta").write_text(
+                json.dumps(
+                    {
+                        "method": method,
+                        "yoloMode": (m["params"].get("_meta") or {}).get("yoloMode"),
+                    }
+                )
+            )
         result = {
-            "sessionId": "fresh-fixture",
             "configOptions": [
                 {
                     "id": "engine",
@@ -75,12 +108,47 @@ for line in sys.stdin:
                 }
             ],
         }
+        if method == "session/load":
+            session_id = m["params"]["sessionId"]
+            (control / "loaded").write_text(session_id)
+        else:
+            session_id = "fresh-fixture"
+            result["sessionId"] = session_id
+        if cli == "grok":
+            result["modes"] = {
+                "currentModeId": "default",
+                "availableModes": [
+                    {"id": "default", "name": "Agent"},
+                    {"id": "plan", "name": "Plan"},
+                    {"id": "ask", "name": "Ask"},
+                ],
+            }
+    elif method == "session/set_mode":
+        (control / "set-mode").write_text(m["params"].get("modeId", ""))
+        result = {}
     elif method == "session/set_config_option":
+        assert m["params"]["sessionId"] == session_id
         assert m["params"]["value"] == "m2"
         result = {}
     elif method == "session/prompt":
+        assert m["params"]["sessionId"] == session_id
         message = m["params"]["prompt"][0]["text"]
-        if (root / "parks.json").exists():
+        if "Resolve every conflicted file" in message:
+            for path in root.rglob("*"):
+                if not path.is_file() or ".git" in path.parts:
+                    continue
+                text = path.read_text(errors="replace")
+                if "<<<<<<<" not in text:
+                    continue
+                kept = [
+                    line
+                    for line in text.splitlines(keepends=True)
+                    if not line.startswith(("<<<<<<<", "=======", ">>>>>>>"))
+                ]
+                path.write_text("".join(kept))
+                subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            result = {"stopReason": "end_turn"}
+        elif (root / "parks.json").exists():
             parks = json.loads((root / "parks.json").read_text())
             ids = [
                 p["id"]
@@ -117,6 +185,29 @@ for line in sys.stdin:
             with (control / "assignments").open("a") as log:
                 print(cli, key, file=log)
             (control / "last-prompt").write_text(message)
+            if (control / "overlap").exists():
+                deadline = time.time() + 5
+                while time.time() < deadline:
+                    logged = (control / "assignments").read_text().splitlines()
+                    if len(logged) >= 2:
+                        break
+                    time.sleep(0.02)
+            if (control / "fail").exists():
+                sys.exit(0)
+            emit(
+                {
+                    "method": "session/update",
+                    "params": {
+                        "update": {
+                            "sessionUpdate": "agent_thought_chunk",
+                            "content": {
+                                "type": "text",
+                                "text": "Whether Alpha is still operating.\n",
+                            },
+                        }
+                    },
+                }
+            )
             emit(
                 {
                     "method": "session/update",
@@ -155,6 +246,12 @@ for line in sys.stdin:
                 )
             marker.parent.mkdir(parents=True, exist_ok=True)
             ledger.parent.mkdir(parents=True, exist_ok=True)
+            if (control / "share").exists() and key in ("alpha", "beta"):
+                note = root / "src/shared-note.md"
+                note.parent.mkdir(parents=True, exist_ok=True)
+                previous = note.read_text() if note.exists() else ""
+                note.write_text(previous + key + "\n")
+                subprocess.run(["git", "add", "--", note], cwd=root, check=True)
             ledger.write_text(
                 f"# {key}\n\nFixture inventory and operating status reviewed; no content changes required.\n"
             )

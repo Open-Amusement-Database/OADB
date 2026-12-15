@@ -15,6 +15,7 @@ export type CountryMapParkProperties = {
   slug: string;
   status: CountryMapPark["status"];
   seasonal?: boolean;
+  approximate?: boolean;
 };
 
 export type CountryParksFeatureCollection = {
@@ -37,6 +38,65 @@ export const CLUSTER_RADIUS = 22;
 export const CLUSTER_MAX_ZOOM = 13;
 
 export const DEFAULT_CLUSTER_TEXT_FONT = ["Noto Sans Bold", "Noto Sans Regular"];
+
+export type CountryOutline = {
+  type: "FeatureCollection";
+  overviewBounds?: [number, number, number, number];
+  features: {
+    type: "Feature";
+    properties: Record<string, unknown>;
+    geometry:
+      | { type: "Polygon"; coordinates: number[][][] }
+      | { type: "MultiPolygon"; coordinates: number[][][][] };
+  }[];
+};
+
+// Count eastward ray crossings across the outer ring and any holes.
+function containsPoint(polygon: number[][][], [lng, lat]: number[]) {
+  let inside = false;
+  for (const ring of polygon) {
+    for (let i = 1; i < ring.length; i++) {
+      const [x1, y1] = ring[i - 1];
+      const [x2, y2] = ring[i];
+      if ((y1 > lat) === (y2 > lat)) continue;
+      if (lng < x1 + (lat - y1) * (x2 - x1) / (y2 - y1)) inside = !inside;
+    }
+  }
+  return inside;
+}
+
+export function countryOverviewBounds(outline: CountryOutline, parks: readonly number[][]) {
+  // Always include pins, even just outside a simplified coast (e.g. Sea Life Park Hawaii).
+  const points = [...parks];
+  for (const { geometry } of outline.features) {
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+    for (const polygon of polygons) {
+      if (parks.length && !parks.some((point) => containsPoint(polygon, point))) continue;
+      for (const point of polygon[0]) points.push(point);
+    }
+  }
+  return countryMapBounds(points);
+}
+
+// Compare the usual longitude range with one continuous across the date line.
+// The Aleutians, for example, put the US outline on both sides of ±180°.
+export function countryMapBounds(points: readonly number[][]): [number, number, number, number] | undefined {
+  if (!points.length) return;
+  let west = Infinity, east = -Infinity, south = Infinity, north = -Infinity;
+  let pacificWest = Infinity, pacificEast = -Infinity;
+  for (const [lng, lat] of points) {
+    west = Math.min(west, lng);
+    east = Math.max(east, lng);
+    south = Math.min(south, lat);
+    north = Math.max(north, lat);
+    const shifted = lng < 0 ? lng + 360 : lng;
+    pacificWest = Math.min(pacificWest, shifted);
+    pacificEast = Math.max(pacificEast, shifted);
+  }
+  return east - west > 180 && pacificEast - pacificWest < east - west
+    ? [pacificWest, south, pacificEast, north]
+    : [west, south, east, north];
+}
 
 export function isCountryMapParkVisible(
   park: Pick<CountryMapPark, "status">,
@@ -67,6 +127,7 @@ export function buildCountryParksGeoJson(
             name: park.name,
             slug: park.slug,
             status: park.status,
+            ...(park.geo.approximate ? { approximate: true } : {}),
             ...(park.seasonal ? { seasonal: true } : {}),
           },
         },
@@ -118,7 +179,13 @@ export function extractClickedParks(
       typeof props.status === "string" ? (props.status as CountryMapPark["status"]) : undefined;
     if (!name || !slug || !status || seen.has(slug)) continue;
     seen.add(slug);
-    clicked.push({ name, slug, status, ...(props.seasonal === true ? { seasonal: true } : {}) });
+    clicked.push({
+      name,
+      slug,
+      status,
+      ...(props.seasonal === true ? { seasonal: true } : {}),
+      ...(props.approximate === true ? { approximate: true } : {}),
+    });
   }
   return clicked;
 }

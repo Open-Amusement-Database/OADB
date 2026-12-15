@@ -27,6 +27,8 @@ export interface FieldAttraction {
   name: string;
   parkId: string;
   status?: string;
+  manufacturerIds?: string[];
+  minHeightCm?: number;
   draft?: boolean;
   location?: FieldPoint;
   entranceLocation?: FieldPoint;
@@ -83,13 +85,10 @@ function contentPath(collection: CollectionName, id: string) {
   return `src/content/${collection}/${id}.json`;
 }
 
-export function buildFieldCatalog(source: {
+export function buildFieldSubjects(source: {
   parks: FieldSourceRecord[];
   attractions: FieldSourceRecord[];
-  restaurants: FieldSourceRecord[];
-  shops: FieldSourceRecord[];
-  licenses: FieldSourceRecord[];
-}): FieldCatalog {
+}) {
   const parks = source.parks.flatMap((entry): FieldPark[] => {
     const data = record(entry.data);
     const id = text(data.id);
@@ -115,6 +114,7 @@ export function buildFieldCatalog(source: {
     const name = text(data.name);
     const parkId = text(data.parkId);
     if (!id || !name || !parkId) return [];
+    const minHeightCm = (data.heightRestrictionCm as { min?: number } | undefined)?.min;
     const location = point(data.location);
     const entranceLocation = point(data.entranceLocation);
     const exitLocation = point(data.exitLocation);
@@ -124,6 +124,8 @@ export function buildFieldCatalog(source: {
         path: contentPath("attractions", entry.id),
         name,
         parkId,
+        ...(typeof minHeightCm === "number" ? { minHeightCm } : {}),
+        ...(Array.isArray(data.manufacturerIds) ? { manufacturerIds: data.manufacturerIds } : {}),
         ...(text(data.status) ? { status: text(data.status) } : {}),
         ...(data.draft === true ? { draft: true } : {}),
         ...(location ? { location } : {}),
@@ -132,6 +134,17 @@ export function buildFieldCatalog(source: {
       },
     ];
   });
+  return { parks, attractions };
+}
+
+export function buildFieldCatalog(source: {
+  parks: FieldSourceRecord[];
+  attractions: FieldSourceRecord[];
+  restaurants: FieldSourceRecord[];
+  shops: FieldSourceRecord[];
+  licenses: FieldSourceRecord[];
+}): FieldCatalog {
+  const { parks, attractions } = buildFieldSubjects(source);
   const places = (collection: "restaurants" | "shops", entries: FieldSourceRecord[]) =>
     entries.flatMap((entry): FieldPlace[] => {
       const data = record(entry.data);

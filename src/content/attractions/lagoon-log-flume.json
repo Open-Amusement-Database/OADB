@@ -1,0 +1,126 @@
+{
+  "id": "lagoon-log-flume",
+  "slug": "lagoon-log-flume",
+  "draft": false,
+  "name": "Log Flume",
+  "parkId": "q3216196",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "Arrow flume formerly at Pixieland in Oregon. The District replaced the ride in Pioneer Village.",
+  "rideModel": {
+    "rideModelId": "arrow-development-log-flume"
+  },
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "sources": [
+    {
+      "name": "The Oregon Encyclopedia — Pixieland",
+      "url": "https://www.oregonencyclopedia.org/articles/pixieland/",
+      "description": "Documents operation in Oregon and the 1974 sale of the flume and Little Pixie to Lagoon. The park reopened with fewer attractions in 1975."
+    },
+    {
+      "name": "Lagoon History Project — 1975 season",
+      "url": "https://lagoonhistory.com/project/media/lagoon1975/",
+      "description": "Reconstructs that season’s midway and identifies both Pixieland purchases in operation in Utah by 1975."
+    },
+    {
+      "name": "Lagoon History Project — Log Flume",
+      "url": "https://lagoonhistory.com/project/attractions/pioneer-village/log-flume/",
+      "description": "Records both installations and the final operating month. The 1975 season account supports the Utah opening a year before the village."
+    },
+    {
+      "name": "Lagoon History Project — historical timeline",
+      "url": "https://lagoonhistory.com/project/quick-facts/timeline/"
+    }
+  ],
+  "history": [
+    {
+      "date": "1969-06",
+      "title": "Log flume opens at Pixieland",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q7199740"
+        },
+        {
+          "path": "name",
+          "newValue": "Log Flume Ride"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Lagoon History Project — Log Flume",
+          "url": "https://lagoonhistory.com/project/attractions/pioneer-village/log-flume/",
+          "description": "Gives June 1969 through September 2, 1974 for the Oregon installation and March 29, 1975 for Utah. Also reports some early concessions in 1968."
+        }
+      ]
+    },
+    {
+      "date": "1974-09-02",
+      "title": "Final day at Pixieland",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ],
+      "description": "Lagoon bought the flume and train after the season.",
+      "sources": [
+        {
+          "name": "Lagoon History Project — Log Flume",
+          "url": "https://lagoonhistory.com/project/attractions/pioneer-village/log-flume/",
+          "description": "Gives June 1969 through September 2, 1974 for the Oregon installation and March 29, 1975 for Utah. Also reports some early concessions in 1968."
+        }
+      ]
+    },
+    {
+      "date": "1975-03-29",
+      "title": "Opens at Lagoon",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3216196",
+          "oldValue": "q7199740"
+        },
+        {
+          "path": "name",
+          "newValue": "Log Flume",
+          "oldValue": "Log Flume Ride"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2022-09",
+      "title": "Closed permanently",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "New rides occupy the former site",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "defunct"
+        }
+      ]
+    }
+  ]
+}

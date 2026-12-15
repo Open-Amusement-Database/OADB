@@ -1,0 +1,126 @@
+{
+  "id": "dollywood-country-fair-falls",
+  "slug": "country-fair-falls",
+  "name": "Country Fair Falls",
+  "parkId": "q530744",
+  "status": "removed",
+  "attractionType": "ride",
+  "draft": false,
+  "environment": "outdoor",
+  "description": "A log flume transferred from the New York World’s Fair and retained through the Goldrush Junction, Silver Dollar City and Dollywood eras.",
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-development-log-flume"
+  },
+  "sources": [
+    {
+      "name": "Dollywood — park history and milestones",
+      "url": "https://www.dollywood.com/about-us/"
+    },
+    {
+      "name": "TheSmokies — former rides at Dollywood",
+      "url": "https://www.thesmokies.com/old-dollywood-rides/"
+    },
+    {
+      "name": "Arrow rides — two distinct fair flumes",
+      "url": "https://en.wikipedia.org/wiki/List_of_Arrow_Dynamics_rides",
+      "description": "Distinguishes the Pigeon Forge equipment from the unit sent to Pirates World. Reports 1966 at this site, while other accounts place the transfer later in the 1960s. The park confirms operation by the Goldrush Junction period."
+    },
+    {
+      "name": "Coaster101 — Goldrush Junction flume",
+      "url": "https://www.coaster101.com/2016/03/17/the-history-of-dollywood/"
+    },
+    {
+      "name": "What’s Up at Dollywood — photographic retrospective",
+      "url": "https://whatsupatdollywood.blogspot.com/2022/06/post-1-welcome.html",
+      "description": "The reproduced Fun Country brochure names the flume Logger’s Log Flume. The retrospective distinguishes the two World’s Fair flumes."
+    }
+  ],
+  "history": [
+    {
+      "date": "1964",
+      "title": "Operates at the New York World’s Fair",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1189910"
+        },
+        {
+          "path": "name",
+          "newValue": "Log Flume Ride"
+        },
+        {
+          "path": "slug",
+          "newValue": "log-flume-ride"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arrow-development"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "arrow-development-log-flume"
+          }
+        }
+      ]
+    },
+    {
+      "date": "1965",
+      "title": "World’s Fair ends",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1970",
+      "title": "Transferred flume at Goldrush Junction",
+      "description": "The date marks the start of the Goldrush Junction era, by which time the transferred ride is reported at this site. The precise transfer date and first use of the later Country Fair name remain uncertain.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1189910",
+          "newValue": "q530744"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "oldValue": "Log Flume Ride",
+          "newValue": "Country Fair Falls"
+        },
+        {
+          "path": "slug",
+          "oldValue": "log-flume-ride",
+          "newValue": "country-fair-falls"
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "Removed for the Country Fair redevelopment",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

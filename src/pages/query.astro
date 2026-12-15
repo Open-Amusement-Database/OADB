@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { buildQueryDatabase } from "../lib/query-database";
+import { fields } from "../lib/query";
+
+export const prerender = true;
+const { parks, attractions, countries, preview } = await buildQueryDatabase();
+---
+
+<BaseLayout title="Query" description="Filter, compare and sort OADB parks and attractions or write a read-only SQL query.">
+  <h1 class="text-3xl font-bold sm:text-4xl">Query explorer</h1>
+  <p class="meta-text mt-2">Filter and compare parks and attractions, or write your own SQLite query.</p>
+  <noscript>Enable JavaScript to build and run queries.</noscript>
+  <form id="query" class="glass-card mt-6 flex flex-col gap-5" data-countries={JSON.stringify(countries)}>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex rounded-xl bg-slate-950/80 p-1" role="group" aria-label="Search in">
+        <button type="button" data-table="parks" aria-pressed="true">Parks <span>{parks.toLocaleString("en")}</span></button>
+        <button type="button" data-table="attractions" aria-pressed="false">Attractions <span>{attractions.toLocaleString("en")}</span></button>
+      </div>
+      <button type="button" id="toggle-sql" aria-expanded="false" aria-controls="editor" class="quiet text-sky-300">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+        </svg>
+        <span>SQL editor</span>
+      </button>
+    </div>
+
+    <fieldset id="builder" class="min-w-0 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-semibold">Filters</h2>
+        <select id="match" aria-label="How to combine filters">
+          <option value="all">Match all filters</option>
+          <option value="any">Match any filter</option>
+        </select>
+      </div>
+      <div id="filters" class="space-y-3"></div>
+      <button class="quiet text-teal-300" id="add" type="button">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>
+        Add filter
+      </button>
+    </fieldset>
+
+    <fieldset id="editor" hidden disabled class="min-w-0 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label for="sql" class="font-semibold">SQL editor</label>
+        <select id="examples" aria-label="Load an example query">
+          <option value="">Load an example…</option>
+          <option value="countries">Parks by country</option>
+          <option value="rides">Tallest operating rides</option>
+          <option value="join">Rides per park · join</option>
+        </select>
+      </div>
+      <textarea id="sql" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-help" required></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p id="sql-help" class="text-sm text-slate-300">One read-only SELECT or WITH query. Each page returns up to 50 rows within 1.5 seconds.</p>
+        <button type="button" id="load-builder" class="quiet text-sky-300">Use builder SQL</button>
+      </div>
+      <details class="text-sm text-slate-300">
+        <summary class="w-fit cursor-pointer font-semibold text-sky-300">Tables and columns</summary>
+        {Object.entries(fields).map(([name, columns]) => (
+          <div class="mt-3">
+            <h3 class="font-mono font-semibold text-teal-300">{name}</h3>
+            <p class="mt-1 font-mono text-xs leading-6">{["id", ...(name === "attractions" ? ["park_id"] : []), ...Object.keys(columns), "url"].join(", ")}</p>
+          </div>
+        ))}
+        <p class="mt-3">Join attractions.park_id to parks.id. A relocated attraction has a row per park and keeps its ID. Flags use 1 and 0. Missing values are NULL.</p>
+      </details>
+    </fieldset>
+
+    <div class="flex flex-wrap items-center justify-end gap-4 border-t border-slate-700/80 pt-4">
+      <div id="sorting" class="mr-auto flex flex-wrap items-center gap-3">
+        <label for="sort" class="text-sm font-semibold">Sort by</label>
+        <select id="sort"></select>
+        <select id="direction" aria-label="Sort direction">
+          <option value="asc">Ascending</option><option value="desc" selected>Descending</option>
+        </select>
+      </div>
+      <button id="reset" class="quiet text-slate-300" type="button">Reset</button>
+      <button id="run" class="inline-flex items-center gap-2 rounded-lg bg-oadb-mint px-5 py-3 font-bold text-slate-950 hover:bg-teal-300" type="submit">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2v12l11-6z"/></svg>
+        Run query
+      </button>
+    </div>
+    <p hidden id="query-error" role="alert" class="rounded-lg border border-rose-400/40 bg-rose-950/60 p-3 text-sm text-rose-100"></p>
+  </form>
+
+  <section id="results" class="mt-7" aria-labelledby="results-heading" data-preview={JSON.stringify(preview)}>
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-baseline gap-3">
+        <h2 id="results-heading" class="text-xl font-semibold">Results</h2>
+        <span id="range" class="meta-text tabular-nums" role="status"></span>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" id="previous" class="page" disabled>‹ Previous</button>
+        <button type="button" id="next" class="page" disabled>Next ›</button>
+      </div>
+    </div>
+    <p hidden id="empty" class="glass-card">No results. Try removing a filter or broadening your search.</p>
+    <div id="grid" tabindex="0" role="region" aria-label="Query results" class="max-h-[65vh] overflow-auto rounded-xl border border-slate-700 bg-oadb-card text-sm">
+      <table class="w-full text-left" aria-labelledby="results-heading">
+        <thead class="sticky top-0 bg-slate-800"></thead>
+        <tbody class="divide-y divide-slate-800"></tbody>
+      </table>
+    </div>
+    <p class="meta-text mt-3">Counts include all recorded installations, including former ones. Opening and closing years use dated operating history. A dash means the value is unknown.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../lib/query-client";
+</script>
+
+<style>
+  button { cursor: pointer; font-size: .9rem; }
+  button:disabled { cursor: default; opacity: .48; }
+  .quiet, .page { display: inline-flex; gap: .45rem; align-items: center; min-height: 2rem; font-weight: 600; }
+  .quiet:hover { text-decoration: underline; text-underline-offset: .25rem; }
+  .page { background: #0f172a; border: 1px solid #475569; padding: .45rem .8rem; border-radius: .5rem; }
+  .page:enabled:hover { border-color: #2dd4bf; }
+  [data-table] { padding: .6rem .9rem; border-radius: .5rem; font-weight: 600; color: #cbd5e1; }
+  [data-table] span { font-size: .75rem; margin-left: .3rem; opacity: .85; }
+  [data-table][aria-pressed=true] { background: #1d4255; color: #99f6e4; }
+  #query :global(select), #query :global(input), textarea {
+    min-width: 0; max-width: 100%; color-scheme: dark; font-size: .9rem; background: #080f21;
+    color: #f1f5f9; border: 1px solid #415473; padding: .6rem .8rem; border-radius: .5rem;
+  }
+  #query :global(:focus-visible), #results :global(:focus-visible) { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  #query :global(.filter) { display: grid; grid-template-columns: 1fr 1fr 1.4fr 2.5rem; gap: .65rem; }
+  #query :global(.remove) { cursor: pointer; color: #94a3b8; font-size: 1.5rem; }
+  #query :global(.remove:hover) { color: #fda4af; }
+  #sorting[hidden] { display: none; }
+  #query #match { padding: .3rem .6rem; font-size: .8rem; }
+  textarea { display: block; width: 100%; resize: vertical; font-family: ui-monospace, monospace; line-height: 1.6; }
+  #results :global(th), #results :global(td) { padding: .8rem 1rem; min-width: 6rem; }
+  #results :global(th) { white-space: nowrap; color: #cbd5e1; font-weight: 600; }
+  #results :global(td) { max-width: 30rem; overflow-wrap: anywhere; }
+  #results :global(tbody tr:hover) { background: #1a2941; }
+  #results :global(.number) { text-align: right; font-variant-numeric: tabular-nums; }
+  #results :global(.active) { color: #5eead4; }
+  #results :global(.active::before) { content: "●"; margin-right: .4rem; font-size: .7rem; }
+  @media (max-width: 660px) {
+    #query :global(.filter) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2rem; gap: .5rem; }
+    #query :global(.value) { grid-column: 1 / 3; }
+    #query :global(.remove) { grid-column: 3; grid-row: 1; }
+    #query :global(.filter + .filter) { padding-top: .75rem; border-top: 1px solid #334155; }
+    [data-table] { padding: .55rem .65rem; }
+    #results :global(td) { min-width: 8rem; }
+    #sorting { width: 100%; }
+    #sorting label { width: 100%; }
+    #sorting select { flex: 1; }
+  }
+  @media (max-width: 430px) { [data-table] span { display: none; } }
+</style>

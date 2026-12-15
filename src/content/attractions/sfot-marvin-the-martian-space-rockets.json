@@ -24,12 +24,27 @@
     {
       "name": "SFOT Source: Marvin the Martian Space Rockets",
       "url": "https://www.sfotsource.com/rides/marvin-the-martian-space-rockets",
-      "description": "Documents 2014 Bugs Bunny Boomtown opening and relocation details. Checked 2026-12-08."
+      "description": "Confirms the 2014 installation, Zamperla credit and rider-controlled elevation. Photographs show tandem rockets on individual lifting arms."
     },
     {
       "name": "English Wikipedia: Six Flags New England",
       "url": "https://en.wikipedia.org/wiki/Six_Flags_New_England",
       "description": "Documents 2000-2011 operation as Marvin the Martian Earthbound Journey and relocation to Six Flags Over Texas."
+    },
+    {
+      "name": "Zamperla — Mini Jet",
+      "url": "https://www.zamperla.com/product/mini-jet6",
+      "description": "Two-seat vehicles with pilot-controlled height. The installation photos support the family only."
+    },
+    {
+      "name": "Coasterpedia — Marvin the Martian Space Rockets",
+      "url": "https://coasterpedia.net/wiki/Marvin_the_Martian_Space_Rockets",
+      "description": "Mini Jet model and transfer from Agawam to Arlington."
+    },
+    {
+      "name": "Six Flags Over Texas — 2026 Guest Accessibility Guide",
+      "url": "https://media.qrtiger.com/files/2026/07/sfot-26-0049-guest-accesibility-guide-(1).pdf",
+      "description": "Ride list on pages 10–11 and individual ride descriptions. Checked December 14, 2026."
     }
   ],
   "history": [
@@ -48,12 +63,29 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "zamperla"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "zamperla-mini-jet"
+          }
         }
       ],
       "sources": [
         {
           "name": "English Wikipedia: Six Flags New England",
           "url": "https://en.wikipedia.org/wiki/Six_Flags_New_England"
+        },
+        {
+          "name": "Coasterpedia — Marvin the Martian Space Rockets",
+          "url": "https://coasterpedia.net/wiki/Marvin_the_Martian_Space_Rockets",
+          "description": "Mini Jet model and transfer from Agawam to Arlington."
         }
       ]
     },
@@ -102,8 +134,16 @@
         {
           "name": "Six Flags Over Texas: Marvin the Martian Space Rockets",
           "url": "https://www.sixflags.com/overtexas/attractions/marvin-martian-space-rockets"
+        },
+        {
+          "name": "English Wikipedia: Six Flags New England",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_New_England",
+          "description": "Documents 2000-2011 operation as Marvin the Martian Earthbound Journey and relocation to Six Flags Over Texas."
         }
       ]
     }
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-mini-jet"
+  }
 }

@@ -89,6 +89,27 @@ const zSourceRef = z
 
 const zSources = z.array(zSourceRef).max(80).default([]);
 
+const zQuestionLead = z.strictObject({
+  name: z.string().trim().min(1).max(160),
+  url: z.url({ protocol: /^https?$/ }),
+});
+
+const zOpenQuestions = z
+  .array(
+    z.strictObject({
+      question: z.string().trim().min(1).max(200),
+      description: z.string().trim().min(1).max(600),
+      leads: z.array(zQuestionLead).min(1).max(3).optional(),
+    }),
+  )
+  .min(1)
+  .max(3)
+  .refine(
+    (items) => new Set(items.map((item) => item.question)).size === items.length,
+    "Open questions must be distinct",
+  )
+  .optional();
+
 const zProgrammeRun = z
   .object({
     label: z.string().min(1).max(240),
@@ -570,7 +591,7 @@ const zPark = z
     seasonal: z.boolean().optional(),
     waterparks: z.array(zWaterpark).max(100).optional(),
     address: zAddress,
-    geo: zGeo.optional(),
+    geo: zGeo.extend({ approximate: z.literal(true).optional() }).optional(),
     timezone: z.string().min(1).optional(),
     website: zUrl.optional(),
     wikipedia: zUrl.optional(),
@@ -591,6 +612,7 @@ const zPark = z
       .optional(),
     administrativeHierarchy: zAdministrativeHierarchy.optional(),
     administrativeRegionLevel1: zAdministrativeRegionLevel1.optional(),
+    openQuestions: zOpenQuestions,
     ...zImageReferences,
     tags: zTagList,
     sources: zSources,
@@ -919,6 +941,7 @@ const zBaseAttraction = z
     capacity: zCapacity.optional(),
     vehicles: zAttractionVehicles.optional(),
     trajectory: zTrajectory.optional(),
+    openQuestions: zOpenQuestions,
     ...zImageReferences,
     tags: zTagList,
     sources: zSources,

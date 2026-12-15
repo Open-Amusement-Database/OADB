@@ -6,14 +6,23 @@
   "parkId": "q261618",
   "status": "operating",
   "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Philadelphia Toboggan Company carousel, PTC 35. The operator lists it in Britannia. Wikipedia reports earlier names Carousel, Grand Ole Carousel and Enchanted Carousel, and a reopening in July 2025 after a restoration that began in 2021.",
   "rideModel": {
     "rideModelId": "philadelphia-toboggan-four-row-carousel"
+  },
+  "manufacturerIds": [
+    "philadelphia-toboggan-company"
+  ],
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 107
   },
   "sources": [
     {
       "name": "Amusement Today, March 2021, original Six Flags restoration interviews",
       "url": "https://amusementtoday.com/issues/2021/202103/assets/downloads/AT-MARCH-2021i.pdf",
-      "description": "PTC 35’s three Ohio sites and Missouri installation."
+      "description": "PTC 35's three Ohio sites and Missouri installation."
     },
     {
       "name": "National Carousel Association, classic carousel census",
@@ -21,9 +30,14 @@
       "description": "Individual machine history from Cleveland through Russells Point to Eureka."
     },
     {
-      "name": "Mid America Adventure, current operator directory",
-      "url": "https://midamericaadventure.enchantedparks.com/rides/page/3/",
-      "description": "Grand Ole Carousel appears on the Missouri park’s operating roster."
+      "name": "Mid America Adventure — Grand Ole Carousel",
+      "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/grand-ole-carousel/",
+      "description": "Operator page. Checked 2026-12-09. Lists the carousel as operating and names Philadelphia Toboggan Company."
+    },
+    {
+      "name": "Wikipedia — Mid America Adventure",
+      "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure",
+      "description": "Opened 2026-12-09. Reports the name sequence and the 2021-2025 restoration."
     }
   ],
   "history": [
@@ -34,7 +48,7 @@
         {
           "name": "Amusement Today, March 2021, original Six Flags restoration interviews",
           "url": "https://amusementtoday.com/issues/2021/202103/assets/downloads/AT-MARCH-2021i.pdf",
-          "description": "PTC 35’s three Ohio sites and Missouri installation."
+          "description": "PTC 35's three Ohio sites and Missouri installation."
         }
       ],
       "changes": [
@@ -87,7 +101,12 @@
         {
           "name": "Amusement Today, March 2021, original Six Flags restoration interviews",
           "url": "https://amusementtoday.com/issues/2021/202103/assets/downloads/AT-MARCH-2021i.pdf",
-          "description": "PTC 35’s three Ohio sites and Missouri installation."
+          "description": "PTC 35's three Ohio sites and Missouri installation."
+        },
+        {
+          "name": "Mid America Adventure — Grand Ole Carousel",
+          "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/grand-ole-carousel/",
+          "description": "Operator page. Checked 2026-12-09. Posted inch limits are converted to centimetres."
         }
       ],
       "changes": [
@@ -95,11 +114,12 @@
           "path": "parkId",
           "newValue": "q261618",
           "oldValue": "sandy-beach-indian-lake"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
         }
       ]
     }
-  ],
-  "manufacturerIds": [
-    "philadelphia-toboggan-company"
   ]
 }

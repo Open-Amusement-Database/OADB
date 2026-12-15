@@ -1,10 +1,71 @@
 {
-  "draft": true,
   "id": "q74420101",
   "slug": "tmnt-shellraiser",
-  "wikidataId": "Q74420101",
-  "parkId": "q59563752",
+  "draft": false,
   "name": "TMNT Shellraiser",
+  "parkId": "q59563752",
   "status": "operating",
-  "description": "roller coaster"
+  "attractionType": "ride",
+  "environment": "indoor",
+  "wikidataId": "Q74420101",
+  "description": "Gerstlauer launch Euro-Fighter, state serial 13-11. The opening account calls it the world's steepest roller coaster at 121.5 degrees and uses both TMNT Shellraiser and The Shellraiser. The 2024 height guide shortens the public name to The Shellraiser. No separate rename date was found.",
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "euro-fighter"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "steepestDropDeg": 121.5
+    }
+  },
+  "sources": [
+    {
+      "name": "New Jersey DCA — Permitted Rides by Owners for 2026",
+      "url": "https://www.nj.gov/dca/codes/publications/pdf_rides/permitted_rides.pdf",
+      "description": "Checked 2026-12-09. Owner block American Dream, 1 Meadowlands Plaza Suite 300, East Rutherford, NJ 07073. Lists Launch Euro Fighter, Gerstlauer, serial 13-11, permit S-17801. Matched as the park's only Euro-Fighter. The same owner block also lists DreamWorks Water Park slides; those are not this park."
+    },
+    {
+      "name": "Coaster101 — Nickelodeon Universe opens at American Dream",
+      "url": "https://www.coaster101.com/2019/10/27/nickelodeon-universe-officially-opens-at-american-dream/",
+      "description": "John Stevenson, October 27, 2019. Says the indoor park opened October 25, 2019, and that Governor Phil Murphy rode the TMNT Shellraiser, described as the world's steepest coaster at 121.5 degrees. The Shredder, Timmy's Half Pipe Havoc, Sandy's Blasting Bronco, and Nickelodeon Skyline Scream were not operating at the time of the article."
+    },
+    {
+      "name": "American Dream — Nickelodeon Universe height requirements",
+      "url": "https://help.americandream.com/article/192-are-there-height-or-age-requirements-and-can-my-toddler-go-on-the-rides-at-nickelodeon-universe",
+      "description": "Help article last updated September 2, 2024. Retrieved 2026-12-09; a direct fetch was refused and this wording is the article body returned that day. The Shellraiser: 48 inches to ride alone. Under 48 inches is not permitted. The article also says every ride has a 300-pound limit."
+    }
+  ],
+  "history": [
+    {
+      "date": "2019-10-25",
+      "title": "Operated on opening day",
+      "description": "The October 27, 2019 opening account says the coaster ran on October 25, including a ride by Governor Phil Murphy. The 121.5-degree figure is that account's record claim.",
+      "sources": [
+        {
+          "name": "Coaster101 — Nickelodeon Universe opens at American Dream",
+          "url": "https://www.coaster101.com/2019/10/27/nickelodeon-universe-officially-opens-at-american-dream/",
+          "description": "John Stevenson, October 27, 2019. Dates the public opening to October 25, 2019 and says Murphy rode the Shellraiser."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "TMNT Shellraiser"
+        }
+      ]
+    }
+  ]
 }

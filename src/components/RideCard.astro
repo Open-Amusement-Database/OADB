@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import type { PhotoDisplay } from "../lib/data";
+import { fallbackImages, type PhotoDisplay } from "../lib/data";
 
 type Props = {
   href: string;
@@ -28,10 +28,7 @@ const { href, photo, name, subtitle } = Astro.props;
             class:list={["h-full w-full", photo.fit === "contain" ? "object-contain" : "object-cover transition duration-300 group-hover:scale-[1.03]"]}
           />
         ) : (
-          <div
-            class="h-full w-full bg-[radial-gradient(circle_at_70%_20%,rgba(45,212,191,0.18),transparent_42%),linear-gradient(145deg,#111c34,#070b1b)]"
-            aria-hidden="true"
-          />
+          <img src={fallbackImages.attractions} alt="" loading="lazy" class="h-full w-full object-cover" />
         )
       }
     </div>

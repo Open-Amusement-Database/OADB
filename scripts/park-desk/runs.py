@@ -53,6 +53,26 @@ def stable(value):
     return value
 
 
+def claims_of(state):
+    claims = state.get("claims")
+    if isinstance(claims, list):
+        return [claim for claim in claims if isinstance(claim, dict) and claim.get("id")]
+    claim = state.get("claim")
+    if isinstance(claim, dict) and claim.get("id"):
+        return [claim]
+    return []
+
+
+def store_claims(state, claims):
+    claims = [claim for claim in claims if isinstance(claim, dict) and claim.get("id")]
+    if claims:
+        state["claims"] = claims
+        state["claim"] = claims[0]
+    else:
+        state.pop("claims", None)
+        state.pop("claim", None)
+
+
 def sha(value):
     if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{7,40}", value):
         raise ValueError("Expected a Git commit hash.")
@@ -159,27 +179,20 @@ class CommitResolver:
             self.reachable.add(rev)
             self.subjects.setdefault(title, []).append(rev)
 
+    def change(self, rev):
+        """Commit subject and exact changes, independent of the commit and parent IDs."""
+        return git(
+            self.root, "diff-tree", "--root", "-r", "--format=%s", "--no-renames", "--no-abbrev", rev
+        )
+
     def resolve(self, recorded):
         if recorded not in self.cache:
             old = git(self.root, "rev-parse", "--verify", sha(recorded) + "^{commit}")
             result = old
             if old not in self.reachable:
-
-                def delta(rev):
-                    return git(
-                        self.root,
-                        "diff-tree",
-                        "--root",
-                        "-r",
-                        "--no-commit-id",
-                        "--no-renames",
-                        "--no-abbrev",
-                        rev,
-                    )
-
-                expected = delta(old)
+                expected = self.change(old)
                 subject = git(self.root, "show", "-s", "--format=%s", old)
-                candidates = [c for c in self.subjects.get(subject, []) if delta(c) == expected]
+                candidates = [c for c in self.subjects.get(subject, []) if self.change(c) == expected]
                 if len(candidates) != 1:
                     raise ValueError(
                         f"Cannot verify a reachable equivalent of {recorded}. Open a checkout with the audit commits."
@@ -281,12 +294,12 @@ class Run:
         base = self.folder.relative_to(self.root)
         return base / "results" / (stable(key) + ".json"), base / "ledgers" / (key + ".md")
 
-    def checklist(self, key):
+    def checklist(self, key, root=None):
         """Read the current assignment’s optional checklist from its working ledger."""
         _, ledger = self.paths(key)
         groups = {}
         try:
-            path = relative(self.root, ledger)
+            path = (root or self.root) / ledger
             if not path.is_file():
                 return groups
             section = False
@@ -383,6 +396,8 @@ class Run:
         resolver = CommitResolver(self.root)
         reachable = resolver.reachable
         recorded = self.state.get("receipts", {})
+        claims = claims_of(self.state)
+        replays = {c["id"]: c["replayCommit"] for c in claims if c.get("replayCommit")}
         if sha(self.spec["startRevision"]) not in reachable:
             raise ValueError(
                 "Starting revision is missing from HEAD. Restore the run branch or fetch its bundle."
@@ -402,6 +417,7 @@ class Run:
         log = git(
             self.root,
             "log",
+            "--full-history",
             "--reverse",
             "--format=commit:%H",
             "--name-only",
@@ -417,7 +433,16 @@ class Run:
                 key = stable(Path(line).stem)
                 if key not in self.ids or Path(line) != self.paths(key)[0]:
                     raise ValueError(f"Unexpected result path {line}")
-                keys, receipt = self.verify_result(key, rev, checkpointed=key in recorded)
+                # A worker based on pre-rebase history can bring both copies into HEAD.
+                # Verify the checkpointed commit below, regardless of Git's traversal order.
+                saved = recorded.get(key)
+                if saved in reachable and rev != saved:
+                    if resolver.change(rev) != resolver.change(saved):
+                        raise ValueError(f"Multiple completion records for {key}")
+                    continue
+                keys, receipt = self.verify_result(
+                    key, rev, checkpointed=key in recorded or replays.get(key) == rev
+                )
                 if key in done:
                     raise ValueError(f"Multiple completion records for {key}")
                 for k in keys:
@@ -428,11 +453,18 @@ class Run:
                 raise ValueError(
                     f"The recorded commit for {key} is missing. Restore the run branch or bundle."
                 )
-        claim = self.state.get("claim")
-        if claim and claim["id"] in done:
-            if git(self.root, "rev-parse", done[claim["id"]]["commit"] + "^") != claim["base"]:
-                raise ValueError("Recovered receipt does not match the in-flight assignment.")
-            del self.state["claim"]
+        kept = []
+        finished_claim = False
+        for claim in claims:
+            if claim["id"] in done:
+                commit = done[claim["id"]]["commit"]
+                if commit != claim.get("replayCommit") and git(self.root, "rev-parse", commit + "^") != claim["base"]:
+                    raise ValueError("Recovered receipt does not match the in-flight assignment.")
+                finished_claim = True
+                continue
+            kept.append(claim)
+        store_claims(self.state, kept)
+        if finished_claim and not kept:
             self.state.pop("blocker", None)
         self.done = done
         self.state["receipts"] = {k: v["commit"] for k, v in done.items()}

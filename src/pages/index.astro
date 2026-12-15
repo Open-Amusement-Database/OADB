@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeHero from "../components/HomeHero.astro";
-import HomeAnniversary from "../components/HomeAnniversary.astro";
 import HomeDiscoveries from "../components/HomeDiscoveries.astro";
 import RecentUpdates from "../components/RecentUpdates.astro";
 import { getAllData, imagePathToPublicUrl } from "../lib/data";
@@ -87,7 +86,18 @@ const constructionLicense = licenses.find(({ data }) => data.id === construction
     </div>
   </section>
 
-  <HomeAnniversary server:defer />
+  <div id="home-anniversary"></div>
+  <script>
+    import { anniversaryPath } from "../lib/anniversary-path";
+
+    async function loadAnniversary() {
+      const response = await fetch(anniversaryPath(new Date()));
+      if (!response.ok) throw new Error(`Anniversary request failed (${response.status})`);
+      document.getElementById("home-anniversary")!.innerHTML = await response.text();
+    }
+
+    loadAnniversary().catch((error) => console.warn("Could not load today's anniversary", error));
+  </script>
   <HomeDiscoveries server:defer />
 
   <div class="mt-6">

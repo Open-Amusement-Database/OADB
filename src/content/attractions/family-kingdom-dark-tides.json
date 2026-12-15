@@ -1,33 +1,34 @@
 {
   "id": "family-kingdom-dark-tides",
-  "slug": "family-kingdom-dark-tides",
-  "draft": false,
+  "slug": "dark-tides",
   "name": "Dark Tides",
+  "draft": false,
   "parkId": "q5433160",
-  "status": "planned",
+  "status": "underConstruction",
   "attractionType": "ride",
-  "description": "Single-rail coaster announced for 2027 after permitting and construction delays. Its pirate-themed lead car was unveiled at IAAPA Expo in November 2026.",
-  "sources": [
-    {
-      "name": "ThemeParkNews — IAAPA Dark Tides vehicle reveal",
-      "url": "https://www.themeparknews.org/family-kingdom-reveals-pirate-themed-lead-car-for-dark-tides-coaster/",
-      "description": "Describes the pirate-themed lead car, RMC Raptor model, announced 2027 opening and 1,920-foot layout."
-    },
-    {
-      "name": "Amusement Today — Family Kingdom owner on delayed coaster",
-      "url": "https://amusementtoday.com/2026/05/opening-of-family-kingdoms-new-raptor-coaster-delayed-until-next-year/",
-      "description": "The owner confirms the postponed opening. The report gives the track length as 1,920 feet, height as 100 feet and top speed as 50 mph, and identifies the park’s new 2026 rides and their suppliers."
-    },
-    {
-      "name": "Themepark Freaks — Dark Tides train reveal",
-      "url": "https://themeparkfreaks.eu/2026/12/family-kingdom-onthult-trein-van-nieuwe-raptor-achtbaan-dark-tides/",
-      "description": "Reports three inversions and approximately 594 m of track. The 585.2 m value follows the 1,920 feet given in Amusement Today’s owner interview and the IAAPA reveal report."
+  "description": "A single-rail Raptor coaster designed for the available space at Family Kingdom. The park expects to open it in 2027.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 585.22,
+    "metrics": {
+      "heightM": 30.48,
+      "maxSpeedKmh": 80.47,
+      "inversionsCount": 3
     }
+  },
+  "manufacturerIds": [
+    "rocky-mountain-construction"
   ],
+  "rideModel": {
+    "rideModelId": "rmc-raptor-coaster"
+  },
   "history": [
     {
       "date": "2025-11",
-      "title": "Coaster announced",
+      "title": "Raptor project announced",
       "description": "The original opening target was July 2026.",
       "sources": [
         {
@@ -51,7 +52,7 @@
     },
     {
       "date": "2026-11",
-      "title": "Dark Tides train unveiled",
+      "title": "Dark Tides lead car unveiled",
       "description": "The pirate-themed lead car was shown at IAAPA Expo.",
       "sources": [
         {
@@ -62,19 +63,46 @@
       ]
     }
   ],
-  "manufacturerIds": [
-    "rocky-mountain-construction"
-  ],
-  "rideModel": {
-    "rideModelId": "rmc-raptor-coaster"
-  },
-  "trajectory": {
-    "lengthM": 585.2,
-    "trackMaterial": "steel",
-    "metrics": {
-      "heightM": 30.5,
-      "maxSpeedKmh": 80.5,
-      "inversionsCount": 3
+  "sources": [
+    {
+      "name": "ThemeParkNews — IAAPA train reveal",
+      "url": "https://www.themeparknews.org/family-kingdom-reveals-pirate-themed-lead-car-for-dark-tides-coaster/",
+      "description": "Reports the pirate-themed lead car, custom RMC Raptor layout, three inversions, 1,920 feet of track and projected 2027 opening."
+    },
+    {
+      "name": "Screamscape — Family Kingdom updates",
+      "url": "https://www.screamscape.com/html/smaller_parks.htm",
+      "description": "Track deliveries in September and lead car display in November 2026. Project in progress, opening targeted for 2027."
+    },
+    {
+      "name": "Family Kingdom Amusement Park",
+      "url": "https://www.familykingdomfun.com/",
+      "description": "Current name, social links, 1966 opening, contact address and 2027 season. Also identifies Vertigo and the new coaster."
+    },
+    {
+      "name": "South Carolina tourism — 2027 projects",
+      "url": "https://scmediaroom.com/press-releases/whats-new-in-south-carolina-2027",
+      "description": "Confirms custom single-rail layout for this property."
+    },
+    {
+      "name": "Amusement Today — June 2026, p. 20",
+      "url": "https://amusementtoday.com/issues/2026/202606/assets/downloads/AT-June-2026i.pdf#page=20",
+      "description": "Confirms the four additions operating this season, identifies manufacturers and reports the Raptor delay and continuing investment in Swamp Fox."
+    },
+    {
+      "name": "Park Rovers — June 2026 visit",
+      "url": "https://www.parkrovers.com/home/2026/6/22/family-kingdom-is-leveling-up-in-myrtle-beach",
+      "description": "Confirms the mouse coaster, flume, dark ride, train and Swamp Fox during the 2026 season and shows cleared land for the new coaster."
+    },
+    {
+      "name": "Amusement Today — Family Kingdom owner on delayed coaster",
+      "url": "https://amusementtoday.com/2026/05/opening-of-family-kingdoms-new-raptor-coaster-delayed-until-next-year/",
+      "description": "The owner confirms the postponed opening. The report gives the track length as 1,920 feet, height as 100 feet and top speed as 50 mph, and identifies the park’s new 2026 rides and their suppliers."
+    },
+    {
+      "name": "Themepark Freaks — Dark Tides train reveal",
+      "url": "https://themeparkfreaks.eu/2026/12/family-kingdom-onthult-trein-van-nieuwe-raptor-achtbaan-dark-tides/",
+      "description": "Reports three inversions and approximately 594 m of track. The recorded 585.22 m follows the 1,920 feet reported by both Amusement Today and ThemeParkNews."
     }
-  }
+  ]
 }

@@ -1,32 +1,151 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q1064760",
   "slug": "six-flags-great-adventure",
   "wikidataId": "Q1064760",
   "name": "Six Flags Great Adventure",
   "status": "operating",
+  "website": "https://www.sixflags.com/greatadventure",
+  "wikipedia": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
   "address": {
+    "streetAddress": "1 Six Flags Blvd.",
     "locality": "Jackson",
+    "region": "New Jersey",
+    "postalCode": "08527",
     "countryCode": "US"
   },
-  "destinationId": "six-flags-great-adventure-resort",
-  "sources": [
+  "geo": {
+    "lat": 40.1343634,
+    "lng": -74.4416524
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
     {
-      "name": "Six Flags Great Adventure — destination overview",
-      "url": "https://www.sixflags.com/greatadventure?lang=en",
-      "description": "Official overview identifies Hurricane Harbor New Jersey as the adjacent water park, alongside Great Adventure and the on-site Savannah Sunset Resort. Checked 2026-11-16."
+      "adminLevel": 2,
+      "name": "United States"
     },
     {
-      "name": "Six Flags Great Adventure — official social accounts",
-      "url": "https://www.sixflags.com/greatadventure",
-      "description": "Official website links the facebook, instagram, tiktok, youtube, x accounts recorded in socials. Facebook is the shared Six Flags group account; the other accounts are park-specific. Checked 2026-11-18."
+      "adminLevel": 4,
+      "name": "New Jersey"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Ocean County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Jackson Township"
     }
   ],
+  "destinationId": "six-flags-great-adventure-resort",
+  "ownership": [
+    {
+      "organizationId": "six-flags-entertainment-corporation",
+      "notes": "The 2025 Form 10-K reports fee-simple ownership of the combined Jackson property: Six Flags Great Adventure, Hurricane Harbor New Jersey and Wild Safari Adventure, about 2,105 acres. That figure is the whole property, not the amusement-park footprint, so it is not stored as the park area.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation — 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+          "description": "Properties table: Six Flags Great Adventure, Six Flags Hurricane Harbor New Jersey and Wild Safari Adventure in Jackson, New Jersey, approximately 2,105 total acres, of which 1,740 are developed. The owned-acreage note says each listed property is owned in fee simple, with stated exceptions that do not include this site."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "six-flags-great-adventure-llc",
+      "notes": "New Jersey subsidiary named in the year-end 2025 exhibit. The state ride permit is held at the park address under the Great Adventure owner account.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation — Subsidiaries at year-end 2025 (Form 10-K Exhibit 21)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/sixflags-q4x2025xex21subsi.htm",
+          "description": "Lists Six Flags Great Adventure LLC, organized in New Jersey, as a subsidiary as of December 31, 2025."
+        },
+        {
+          "name": "New Jersey DCA — Permitted Rides by Owners for 2026",
+          "url": "https://www.nj.gov/dca/codes/publications/pdf_rides/permitted_rides.pdf",
+          "description": "As of November 30, 2026, owner NJ # 00201, Six Flags/Great Adventure, 1 Six Flags Blvd., Jackson, NJ 08527, holds the amusement-park ride permits. Hurricane Harbor is a separate owner account, NJ # 03782."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "306a7464-23f8-4924-9da1-7767b6d13acd"
+  ],
+  "primaryImageId": "306a7464-23f8-4924-9da1-7767b6d13acd",
   "socials": {
     "facebook": "https://www.facebook.com/sixflags",
     "instagram": "https://www.instagram.com/sfgradventure",
     "tiktok": "https://www.tiktok.com/@sixflagsgreatadventure",
     "youtube": "https://www.youtube.com/@sixflagsgreatadventure",
     "x": "https://x.com/sfgradventure"
-  }
+  },
+  "sources": [
+    {
+      "name": "Six Flags Great Adventure — homepage",
+      "url": "https://www.sixflags.com/greatadventure",
+      "description": "Checked December 9, 2026. Presents Six Flags Great Adventure in Jackson, New Jersey as an operating thrill park with coasters and family rides. Hurricane Harbor New Jersey is the adjacent water park. Wild Safari and Savannah Sunset Resort & Spa are separate experiences at the destination. Bakunawa is announced for 2027."
+    },
+    {
+      "name": "New Jersey DCA — Permitted Rides by Owners for 2026",
+      "url": "https://www.nj.gov/dca/codes/publications/pdf_rides/permitted_rides.pdf",
+      "description": "As of November 30, 2026, the amusement-park ride permits are issued to Six Flags/Great Adventure at 1 Six Flags Blvd., Jackson, NJ 08527. Hurricane Harbor is permitted separately at the same street address."
+    },
+    {
+      "name": "OpenStreetMap — Six Flags Great Adventure",
+      "url": "https://www.openstreetmap.org/way/616142701",
+      "description": "Theme-park way 616142701, Wikidata Q1064760. The stored coordinate is the Nominatim centroid of that feature, 40.1343634, -74.4416524, from one name search on December 9, 2026. Address labels returned with the feature are United States, New Jersey, Ocean County and Jackson Township. The associated road name on that result, Presevation Lake Wildlife, is not the postal address. OpenStreetMap data is ODbL. US admin levels used here are 2 country, 4 state, 6 county and 8 township. Nominatim also returned postal code 08514 for the centroid; the stored postal code is the operator and permit address 08527."
+    },
+    {
+      "name": "Six Flags Entertainment Corporation — 2025 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+      "description": "Reports the Jackson property as operating within Six Flags Entertainment Corporation, including employee housing at Six Flags Great Adventure, and states fee-simple ownership of the combined acreage."
+    },
+    {
+      "name": "English Wikipedia — Six Flags Great Adventure",
+      "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
+      "description": "Dates the public opening to July 1, 1974 as Great Adventure and the Six Flags purchase to 1977. The newspaper citation for the purchase was not opened separately."
+    }
+  ],
+  "history": [
+    {
+      "date": "1974-07-01",
+      "title": "Opened to the public as Great Adventure",
+      "sources": [
+        {
+          "name": "English Wikipedia — Six Flags Great Adventure",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
+          "description": "Says the entertainment complex opened to the general public on July 1, 1974, after a June 30 invitation opening. The underlying newspaper pages were not opened."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Great Adventure"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1977",
+      "title": "Acquired by Six Flags",
+      "sources": [
+        {
+          "name": "English Wikipedia — Six Flags Great Adventure",
+          "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
+          "description": "Says Six Flags acquired the park in 1977. The cited Freeport Journal-Standard page was not opened."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Great Adventure",
+          "newValue": "Six Flags Great Adventure"
+        }
+      ]
+    }
+  ]
 }

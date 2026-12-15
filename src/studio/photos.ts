@@ -1,3 +1,4 @@
+import { distanceKm } from "../lib/distance";
 import type { StudioState } from "./app";
 import { contributorsSchema, type Contributor } from "../content/schemas";
 import type { ChangeSet, FileChange } from "./core/backend";
@@ -31,19 +32,13 @@ export function photoTargets(entries: RepositoryEntry[], parkId: string) {
 }
 
 export function nearbyParks(entries: RepositoryEntry[], location: PhotoLocation) {
-  const radians = (degrees: number) => (degrees * Math.PI) / 180;
   return entries
     .filter((entry) => entry.collection === "parks")
     .flatMap((entry) => {
       const geo = entry.data.geo as PhotoLocation | undefined;
       if (!geo || !Number.isFinite(geo.lat) || !Number.isFinite(geo.lng)) return [];
-      const a =
-        Math.sin(radians(geo.lat - location.lat) / 2) ** 2 +
-        Math.cos(radians(location.lat)) *
-          Math.cos(radians(geo.lat)) *
-          Math.sin(radians(geo.lng - location.lng) / 2) ** 2;
-      const distanceKm = 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, a)));
-      return distanceKm <= 25 ? [{ entry, distanceKm }] : [];
+      const distance = distanceKm(location, geo);
+      return distance <= 25 ? [{ entry, distanceKm: distance }] : [];
     })
     .sort((a, b) => a.distanceKm - b.distanceKm)
     .slice(0, 5);

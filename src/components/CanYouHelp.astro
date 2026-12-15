@@ -1,0 +1,21 @@
+---
+import type { Attraction, Park } from "../content/schemas";
+import OpenQuestion from "./OpenQuestion.astro";
+
+interface Props {
+  subject: Park | Attraction;
+}
+const { subject } = Astro.props;
+---
+{subject.openQuestions && (
+  <section id="open-questions" aria-labelledby="questions-heading" class="content-section">
+    <h2 id="questions-heading" class="mb-4 text-xl font-semibold">Can you help?</h2>
+    <ul class="max-w-2xl space-y-5">
+      {subject.openQuestions.map((item) => (
+        <li class="border-l-2 border-sky-400/60 pl-4">
+          <OpenQuestion {subject} {item} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

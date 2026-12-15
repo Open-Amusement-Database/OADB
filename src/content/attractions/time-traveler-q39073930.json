@@ -1,21 +1,65 @@
 {
-  "draft": true,
+  "draft": false,
+  "parkId": "q3483991",
+  "status": "operating",
+  "attractionType": "ride",
+  "name": "Time Traveler",
   "id": "q39073930",
   "slug": "time-traveler",
-  "wikidataId": "Q39073930",
-  "parkId": "q3483991",
-  "name": "Time Traveler",
-  "status": "operating",
-  "description": "Rollercoaster at Silver Dollar City",
-  "location": {
-    "lat": 36.6689973,
-    "lng": -93.3368792
-  },
+  "description": "A Mack Rides spinning coaster with three inversions, two launches and a 90-degree drop. The manufacturer presents the installation on its Xtreme Spinning Coaster page.",
   "sources": [
+    {
+      "name": "Silver Dollar City — Time Traveler",
+      "url": "https://www.silverdollarcity.com/theme-park/attractions/rides/time-traveler/",
+      "description": "Operating in the 2026 season from Valley Road. States 50.3 miles per hour, a 100-foot height, a 90-degree drop, three inversions including a 95-foot vertical loop, two launches, and a 51-inch minimum height. One hundred feet is 30.48 metres and 50.3 miles per hour is 80.95 kilometres per hour. Fifty-one inches is stored as 130 centimetres."
+    },
+    {
+      "name": "Silver Dollar City — Miner's Mountain Express announcement",
+      "url": "https://www.silverdollarcity.com/press/miners-mountain-express/",
+      "description": "14 August 2026 release. Identifies Mack Rides of Waldkirch as the manufacturer of Time Traveler."
+    },
+    {
+      "name": "Mack Rides — Xtreme Spinning Coaster",
+      "url": "https://www.mack-rides.com/products/xtreme-spinning-coaster",
+      "description": "Product page for the Xtreme Spinning Coaster, illustrated with a Time Traveler photograph. Describes LSM launches and controlled spinning. The installation is referenced as that product family, without a separate standardized-layout flag."
+    },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/948457175",
       "description": "Center of the mapped way for Time Traveler. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "history": [],
+  "wikidataId": "Q39073930",
+  "enclosingParkRegionId": "silver-dollar-city-valley-road",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "xtreme-spinning-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "lsmLaunch",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 30.48,
+      "maxSpeedKmh": 80.95,
+      "steepestDropDeg": 90,
+      "inversionsCount": 3
+    }
+  },
+  "location": {
+    "lat": 36.6689973,
+    "lng": -93.3368792
+  }
 }

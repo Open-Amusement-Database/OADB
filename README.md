@@ -1,85 +1,18 @@
-# OADB (Open Amusement Database)
+# Open Amusement Database (OADB)
 
-OADB is an open-source, community-maintained database of amusement parks, attractions, shows, events, and park history around the world. It is built with [Astro](https://astro.build/) and stores all structured data as versioned, [Zod](https://zod.dev/)-validated JSON files right in this repository.
+[OADB](https://oadb.fyi/) is a community-maintained database of amusement parks around the world.
+It brings together rides, shows, events and photos so you can explore what's at a park today
+and what was there years ago.
 
-## Why OADB exists
+[Browse the parks](https://oadb.fyi/parks/), follow the story of [Python at Efteling](https://oadb.fyi/parks/efteling/python/)
+from its opening to its track rebuild, or [compare rides across parks](https://oadb.fyi/query/).
 
-Enthusiast projects such as coaster trackers, trip planners, wait-time dashboards, park maps, and historical archives often end up rebuilding the same lists of parks, rides, manufacturers, and dates from scratch. OADB provides a shared, machine-readable dataset with stable IDs and documented sources so developers, researchers, and fans can focus on building tools and sharing verified information.
+Building a park map or a coaster tracker? You can [explore the dataset](src/content/README.md)
+and [reuse it in your own projects](LICENSE.md).
 
-## Scope
+## Help improve OADB
 
-OADB documents permanent amusement and theme parks around the world, including operating, seasonal, planned, and historical parks, as well as mixed venues with a dedicated mechanical ride area (and their associated attractions, shows, events, park regions, dining, shops, and resort amenities).
+Spotted a mistake? Choose **Suggest changes** on a park or attraction page.
+Visiting a park? [Share a photo or mark a ride entrance](https://oadb.fyi/contribute/).
 
-Temporary travelling fairs, standalone waterparks or swimming pools without a substantial mechanical ride offering, and standalone zoos, aquariums, or museums without a mechanical amusement area are out of scope. See [`CONTRIBUTING.md`](CONTRIBUTING.md#scope-what-belongs-in-oadb) for details.
-
-## Dataset overview
-
-Content collections live under `src/content/*`. They are validated by Zod schemas in [`src/content/schemas.ts`](src/content/schemas.ts) and registered for the editor in [`src/studio/core/collections.ts`](src/studio/core/collections.ts).
-
-| Category | Collections |
-| --- | --- |
-| Places & areas | `parks`, `destinations`, `districts`, `parkRegions` |
-| Experiences & venues | `attractions`, `shows`, `events`, `restaurants`, `shops` |
-| Industry & models | `rideModels`, `organizations` |
-| Media & lookups | `images`, `contributors`, `licenses`, `taxonomy` |
-
-### Using the data and attribution
-
-- **Structured records:** All JSON entities live in `src/content/*` and can be read directly or consumed through builds.
-- **Photos:** Each photograph carries its own license and attribution stored in `src/content/images/` (linking to `licenses` and `contributors`).
-- **Coordinates:** Coordinates citing OpenStreetMap are © OpenStreetMap contributors and are available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
-
-## Getting started
-
-### Prerequisites
-
-- Node.js 22+
-- `pnpm` 10+
-
-### Quick start
-
-```bash
-pnpm install
-pnpm dev
-```
-
-Open [http://localhost:4321](http://localhost:4321) to browse the site locally, and run `pnpm check` before committing changes.
-
-### Common commands
-
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Start the local Astro dev server and OADB Studio |
-| `pnpm build` | Build the static site (uses incremental build cache in `node_modules/.astro`; pass `--force` to rebuild all pages) |
-| `pnpm preview` | Preview the built site locally |
-| `pnpm check` | Run `astro check` and `pnpm validate:data` |
-| `pnpm validate:data` | Validate all JSON records and cross-record references |
-| `pnpm lint` | Run ESLint across the repository |
-| `pnpm format` | Format files with Prettier |
-| `pnpm research:desk` | Launch [Park Desk](scripts/park-desk/README.md) for local ACP park research and handoff |
-| `pnpm test:studio` | Run OADB Studio unit tests (Vitest) |
-| `pnpm test:studio:browser` | Run OADB Studio browser tests (Playwright) |
-
-## OADB Studio (`/admin`)
-
-OADB includes a built-in browser CMS built with vanilla TypeScript and [Declarative Forms](https://wolfoo2931.github.io/declarative-forms/). It supports all 15 collections, searchable ID relationships, nested records, Zod and cross-record validation, guarded deletion, and image uploads.
-
-- **`/admin`:** Full repository editor. Run `pnpm dev`, open [http://localhost:4321/admin](http://localhost:4321/admin) in a Chromium-based browser, and choose **Open local repository** (uses the File System Access API). On deployed builds, maintainers with repository write access can sign in with GitHub via Netlify OAuth (see [`oauth/README.md`](oauth/README.md)).
-- **`/admin/contribute`:** Mobile-friendly batch photo uploader with local GPS park suggestions, JPEG conversion, EXIF stripping, and optional AI subject suggestions.
-- **`/admin/locations`:** Map workflow for placing missing attraction, entrance, and exit coordinates park by park.
-
-### Optional environment variables
-
-- `PUBLIC_MAP_STYLE_URL`: Custom MapLibre style JSON URL (defaults to OpenFreeMap Liberty).
-- `PUBLIC_MAP_SATELLITE_STYLE_URL`: MapLibre-compatible satellite style JSON URL to enable the **Map / Satellite** toggle in location editors.
-- `OPENAI_API_KEY`: Server-only key (never prefix with `PUBLIC_`) to enable **Suggest subject with AI** in `/admin/contribute`. Manual photo assignment works without an API key.
-- `OPENAI_PHOTO_MODEL`: Optional Responses API model override for photo recognition (defaults to `gpt-6.1-terra`).
-
-See [`.env.example`](.env.example) for a template. Restart the dev server (or redeploy) after changing environment variables.
-
-## Contributing
-
-Contributions of park research, corrections, photos, and code are welcome!
-
-- Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for contributor workflows, data-modeling rules, draft review guidance, research scripts, and pull request checks.
-- Report a mistake or suggest a park or feature on [GitHub Issues](https://github.com/Open-Amusement-Database/OADB/issues), or email `frederikcreemers+oadb@gmail.com`.
+Read the [contributing guide](CONTRIBUTING.md) to add research, edit records or help build the site.

@@ -1,10 +1,128 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q826800",
   "slug": "the-jokers-jinx",
   "wikidataId": "Q826800",
   "parkId": "q1749186",
   "name": "The Joker's Jinx",
-  "status": "operating",
-  "description": "Steel roller coaster at Six Flags America"
+  "status": "defunct",
+  "description": "Linear induction motors launched the train into a compact steel course with four inversions.",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "primaryImageId": "58c2846e-60d9-49a5-a7b4-c015de74e264",
+  "imageIds": [
+    "58c2846e-60d9-49a5-a7b4-c015de74e264"
+  ],
+  "rideModel": {
+    "rideModelId": "premier-catapult-launch-coaster"
+  },
+  "manufacturerIds": [
+    "premier-rides"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "ingenieurbuero-stengel",
+      "role": "designer"
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 1100,
+    "ridersPerHourMethod": "claimed",
+    "ridersPerCycle": 24
+  },
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 6,
+    "seatsPerVehicle": 4,
+    "notes": "Four seats in each car, 24 riders per train."
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "trajectory": {
+    "lengthM": 825,
+    "trackMaterial": "steel",
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "limLaunch",
+      "gravity"
+    ],
+    "metrics": {
+      "heightM": 24,
+      "maxSpeedKmh": 96,
+      "inversionsCount": 4,
+      "maxGForce": 4.5
+    }
+  },
+  "sources": [
+    {
+      "name": "Premier Rides — Catapult Launch Coaster",
+      "url": "https://premier-rides.com/products/",
+      "description": "Joker’s Jinx entry. The manufacturer gives approximate metric specifications and a nominal capacity of 1,100 passengers per hour."
+    },
+    {
+      "name": "Coasterpedia — Joker’s Jinx",
+      "url": "https://coasterpedia.net/wiki/Joker%27s_Jinx",
+      "description": "Dates, layout, engineer, launch, rider height and inversions. The operator map agrees on the 54-inch minimum. The manufacturer quotes a higher throughput than the 975 reported here."
+    },
+    {
+      "name": "Six Flags America — 2024 park map",
+      "url": "https://static.sixflags.com/website/files/SFA%202024%20Park%20Map.pdf#page=1",
+      "description": "Operator map key. Lists maximum thrills, family and children’s attractions, water rides, venues and height limits. Inclusion does not establish operation on the last day."
+    },
+    {
+      "name": "Washington Post — Adventure World transformation, October 1998",
+      "url": "https://www.washingtonpost.com/archive/local/1998/10/29/gala-kicks-off-adventure-world-transformation/9f9d3d3a-db27-4d96-80e0-9a0891ecf998/",
+      "description": "Renaming gala before the first Six Flags season, 1992 purchase, renaming two years later, prior year’s approximate attendance and new rides."
+    },
+    {
+      "name": "Theme Park Insider: Six Flags America closes after 51 years (November 2, 2025)",
+      "url": "https://www.themeparkinsider.com/flume/202511/11148/",
+      "description": "Same-day trade report confirming November 2, 2025 as the final day of operation for Six Flags America and summarizing its 51-year history from The Wildlife Preserve (1974) through Wild Country, Wild World, Adventure World, and Six Flags America. Checked 2026-12-08."
+    }
+  ],
+  "history": [
+    {
+      "date": "1999-05-08",
+      "title": "The launched coaster opens",
+      "sources": [
+        {
+          "name": "Coasterpedia — Joker’s Jinx",
+          "url": "https://coasterpedia.net/wiki/Joker%27s_Jinx",
+          "description": "Dates, layout, engineer, launch, rider height and inversions. The operator map agrees on the 54-inch minimum. The manufacturer quotes a higher throughput than the 975 reported here."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2025-11-02",
+      "title": "Final rides at Six Flags America",
+      "sources": [
+        {
+          "name": "Coasterpedia — Joker’s Jinx",
+          "url": "https://coasterpedia.net/wiki/Joker%27s_Jinx",
+          "description": "Dates, layout, engineer, launch, rider height and inversions. The operator map agrees on the 54-inch minimum. The manufacturer quotes a higher throughput than the 975 reported here."
+        },
+        {
+          "name": "Theme Park Insider: Six Flags America closes after 51 years (November 2, 2025)",
+          "url": "https://www.themeparkinsider.com/flume/202511/11148/",
+          "description": "Same-day trade report confirming November 2, 2025 as the final day of operation for Six Flags America and summarizing its 51-year history from The Wildlife Preserve (1974) through Wild Country, Wild World, Adventure World, and Six Flags America. Checked 2026-12-08."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }

@@ -8,7 +8,9 @@
   "status": "removed",
   "attractionType": "ride",
   "environment": "outdoor",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "bradley-and-kaye-red-baron"
+  },
   "heightRestrictionCm": {
     "max": 137
   },
@@ -28,9 +30,147 @@
       "name": "Edaville Family Theme Park: Cran Central (archived December 3, 2020)",
       "url": "https://web.archive.org/web/20201203171725/https://www.edaville.com/cran-central",
       "description": "Describes Red Baron miniature biplanes in Cran Central."
+    },
+    {
+      "name": "Coasterpedia — Lake George Action Park",
+      "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+      "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+    },
+    {
+      "name": "Coasterpedia — Red Baron at Edaville",
+      "url": "https://coasterpedia.net/wiki/Red_Baron_%28Edaville_Family_Theme_Park%29",
+      "description": "Identifies the Bradley & Kaye unit in both Lake George lineups and at Edaville from 2002."
+    },
+    {
+      "name": "Coasterpedia — Edaville Family Theme Park",
+      "url": "https://coasterpedia.net/wiki/Edaville_Family_Theme_Park",
+      "description": "Records both children’s rides from 2002 through 2024. The table does not establish their individual sale dates."
     }
   ],
   "history": [
+    {
+      "date": "1992",
+      "title": "In service at Lake George",
+      "sources": [
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        },
+        {
+          "name": "Coasterpedia — Red Baron at Edaville",
+          "url": "https://coasterpedia.net/wiki/Red_Baron_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies the Bradley & Kaye unit in both Lake George lineups and at Edaville from 2002."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5526490"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Ride and Fun Park run ends",
+      "sources": [
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        },
+        {
+          "name": "Coasterpedia — Red Baron at Edaville",
+          "url": "https://coasterpedia.net/wiki/Red_Baron_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies the Bradley & Kaye unit in both Lake George lineups and at Edaville from 2002."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1996",
+      "title": "Reopens at Lake George Action Park",
+      "sources": [
+        {
+          "name": "Coasterpedia — Red Baron at Edaville",
+          "url": "https://coasterpedia.net/wiki/Red_Baron_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies the Bradley & Kaye unit in both Lake George lineups and at Edaville from 2002."
+        },
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1997",
+      "title": "Final season at Lake George",
+      "sources": [
+        {
+          "name": "Coasterpedia — Red Baron at Edaville",
+          "url": "https://coasterpedia.net/wiki/Red_Baron_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies the Bradley & Kaye unit in both Lake George lineups and at Edaville from 2002."
+        },
+        {
+          "name": "Coasterpedia — Lake George Action Park",
+          "url": "https://coasterpedia.net/wiki/Lake_George_Action_Park",
+          "description": "The local press chronology places a partial reopening in 1990 and a further change in 1996. The inventory includes the later transfers and rides visible in the 1988 film."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Opens at Edaville",
+      "sources": [
+        {
+          "name": "Coasterpedia — Red Baron at Edaville",
+          "url": "https://coasterpedia.net/wiki/Red_Baron_%28Edaville_Family_Theme_Park%29",
+          "description": "Identifies the Bradley & Kaye unit in both Lake George lineups and at Edaville from 2002."
+        },
+        {
+          "name": "Coasterpedia — Edaville Family Theme Park",
+          "url": "https://coasterpedia.net/wiki/Edaville_Family_Theme_Park",
+          "description": "Records both children’s rides from 2002 through 2024. The table does not establish their individual sale dates."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5526490",
+          "newValue": "q5335725"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "2019",
       "title": "Documented operating in Cran Central",
@@ -39,12 +179,6 @@
           "name": "Edaville Family Theme Park: 2019 Park Map",
           "url": "https://www.themeparkbrochures.net/wp-content/uploads/2024/01/Edaville-Family-Theme-ParkMap-2019.png",
           "description": "Maps Red Baron in 2019."
-        }
-      ],
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "operating"
         }
       ]
     },
@@ -77,5 +211,8 @@
         }
       ]
     }
+  ],
+  "manufacturerIds": [
+    "bradley-and-kaye"
   ]
 }

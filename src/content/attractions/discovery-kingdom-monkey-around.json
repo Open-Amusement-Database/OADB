@@ -8,7 +8,9 @@
   "attractionType": "ride",
   "environment": "outdoor",
   "description": "Sartori junior chair swing formerly operating in Tava’s Jungleland.",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "sartori-flying-chair"
+  },
   "manufacturerIds": [
     "sartori-rides"
   ],
@@ -29,13 +31,147 @@
     {
       "name": "Theme Park Review — 2006 Tava’s Jungleland opening day photographs",
       "url": "https://themeparkreview.com/forum/topic/8809-sfmw-tavas-jungleland-media-day-2006/?comment=168300&do=findComment"
+    },
+    {
+      "name": "Coasterpedia — Monkey Around",
+      "url": "https://coasterpedia.net/wiki/Monkey_Around_%28Six_Flags_Discovery_Kingdom%29",
+      "description": "Sartori Flying Chair, names and transfer to Vallejo."
+    },
+    {
+      "name": "AstroWorld maps and history — Lift Hill History",
+      "url": "https://lifthillhistory.com/astroworld/",
+      "description": "Historic maps and attraction chronology including changes of name and equipment."
+    },
+    {
+      "name": "AstroWorld — 2005 guide",
+      "url": "https://lifthillhistory.com/astroworld/assets/maps/full/2005.webp",
+      "description": "Contemporary layout, branding and attraction locations. Reproduced by Lift Hill History."
+    },
+    {
+      "name": "Texas State Historical Association — Astroworld",
+      "url": "https://www.tshaonline.org/handbook/entries/astroworld",
+      "description": "Documents public opening June 1, 1968, permanent closure October 30, 2005, and subsequent dismantling, demolition and site clearance. Supports defunct status. Checked 2026-11-15."
     }
   ],
   "history": [
     {
-      "date": "2006",
-      "title": "Opens to guests",
+      "date": "1990",
+      "title": "Operating at AstroWorld",
       "sources": [
+        {
+          "name": "Coasterpedia — Monkey Around",
+          "url": "https://coasterpedia.net/wiki/Monkey_Around_%28Six_Flags_Discovery_Kingdom%29",
+          "description": "Sartori Flying Chair, names and transfer to Vallejo."
+        },
+        {
+          "name": "AstroWorld maps and history — Lift Hill History",
+          "url": "https://lifthillhistory.com/astroworld/",
+          "description": "Historic maps and attraction chronology including changes of name and equipment."
+        },
+        {
+          "name": "AstroWorld — 2005 guide",
+          "url": "https://lifthillhistory.com/astroworld/assets/maps/full/2005.webp",
+          "description": "Contemporary layout, branding and attraction locations. Reproduced by Lift Hill History."
+        },
+        {
+          "name": "Texas State Historical Association — Astroworld",
+          "url": "https://www.tshaonline.org/handbook/entries/astroworld",
+          "description": "Documents public opening June 1, 1968, permanent closure October 30, 2005, and subsequent dismantling, demolition and site clearance. Supports defunct status. Checked 2026-11-15."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q432237"
+        },
+        {
+          "path": "name",
+          "newValue": "Tweety Twirlers"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1995",
+      "title": "New name documented",
+      "sources": [
+        {
+          "name": "Coasterpedia — Monkey Around",
+          "url": "https://coasterpedia.net/wiki/Monkey_Around_%28Six_Flags_Discovery_Kingdom%29",
+          "description": "Sartori Flying Chair, names and transfer to Vallejo."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Tweety Twirlers",
+          "newValue": "The Enchanted Tree Swing"
+        }
+      ]
+    },
+    {
+      "date": "1996",
+      "title": "New name documented",
+      "sources": [
+        {
+          "name": "Coasterpedia — Monkey Around",
+          "url": "https://coasterpedia.net/wiki/Monkey_Around_%28Six_Flags_Discovery_Kingdom%29",
+          "description": "Sartori Flying Chair, names and transfer to Vallejo."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "The Enchanted Tree Swing",
+          "newValue": "Taz’s Twister"
+        }
+      ]
+    },
+    {
+      "date": "2005-10-30",
+      "title": "Houston park closes",
+      "sources": [
+        {
+          "name": "Coasterpedia — Monkey Around",
+          "url": "https://coasterpedia.net/wiki/Monkey_Around_%28Six_Flags_Discovery_Kingdom%29",
+          "description": "Sartori Flying Chair, names and transfer to Vallejo."
+        },
+        {
+          "name": "AstroWorld maps and history — Lift Hill History",
+          "url": "https://lifthillhistory.com/astroworld/",
+          "description": "Historic maps and attraction chronology including changes of name and equipment."
+        },
+        {
+          "name": "AstroWorld — 2005 guide",
+          "url": "https://lifthillhistory.com/astroworld/assets/maps/full/2005.webp",
+          "description": "Contemporary layout, branding and attraction locations. Reproduced by Lift Hill History."
+        },
+        {
+          "name": "Texas State Historical Association — Astroworld",
+          "url": "https://www.tshaonline.org/handbook/entries/astroworld",
+          "description": "Documents public opening June 1, 1968, permanent closure October 30, 2005, and subsequent dismantling, demolition and site clearance. Supports defunct status. Checked 2026-11-15."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Reopens as Monkey Around",
+      "sources": [
+        {
+          "name": "Coasterpedia — Monkey Around",
+          "url": "https://coasterpedia.net/wiki/Monkey_Around_%28Six_Flags_Discovery_Kingdom%29",
+          "description": "Sartori Flying Chair, names and transfer to Vallejo."
+        },
         {
           "name": "Coasterpedia — Vallejo ride inventory",
           "url": "https://coasterpedia.net/wiki/Six_Flags_Discovery_Kingdom"
@@ -47,8 +183,28 @@
       ],
       "changes": [
         {
+          "path": "parkId",
+          "oldValue": "q432237",
+          "newValue": "q2001885"
+        },
+        {
+          "path": "name",
+          "oldValue": "Taz’s Twister",
+          "newValue": "Monkey Around"
+        },
+        {
+          "path": "slug",
+          "oldValue": "astroworld-tazs-twister",
+          "newValue": "monkey-around"
+        },
+        {
           "path": "status",
+          "oldValue": "removed",
           "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "discovery-kingdom-tavas-jungleland"
         }
       ]
     },

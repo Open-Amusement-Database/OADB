@@ -28,6 +28,10 @@
       "name": "Six Flags — 2023 Magic Mountain park map",
       "url": "https://d1l3ozlfphqi6o.cloudfront.net/website/SixFlagsMagicMountain_Park_Map_2023.pdf",
       "description": "Period operator artwork establishes former ride, area, entertainment venue and amenity names before the 2026 changes."
+    },
+    {
+      "name": "SFOT Source — Sidewinder",
+      "url": "https://www.sfotsource.com/rides/sidewinder"
     }
   ],
   "history": [
@@ -83,6 +87,14 @@
           "name": "Amusement Today — Six Flags Over Texas 50th anniversary history",
           "url": "https://www.amusementtoday.com/backissues/at_september_2011_web.pdf",
           "description": "Trade retrospective corroborates installation of the second Missile Chaser in Texas in 2000, distinct from the first."
+        },
+        {
+          "name": "SFOT Source — Sidewinder",
+          "url": "https://www.sfotsource.com/rides/sidewinder"
+        },
+        {
+          "name": "Amusement Today — 50 years of Six Flags Over Texas, September 2011",
+          "url": "https://www.amusementtoday.com/backissues/at_september_2011_web.pdf"
         }
       ],
       "changes": [
@@ -99,6 +111,39 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "eli-bridge-company"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "eli-bridge-scrambler"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Last Texas season",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "SFOT Source — Sidewinder",
+          "url": "https://www.sfotsource.com/rides/sidewinder"
+        },
+        {
+          "name": "SFOT Source — former attractions",
+          "url": "https://www.sfotsource.com/past-attractions?offset=1765249073080"
         }
       ]
     },
@@ -131,7 +176,8 @@
         },
         {
           "path": "status",
-          "newValue": "operating"
+          "newValue": "operating",
+          "oldValue": "removed"
         }
       ]
     },

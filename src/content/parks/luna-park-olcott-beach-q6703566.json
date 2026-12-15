@@ -1,12 +1,143 @@
 {
-  "draft": true,
+  "draft": false,
   "id": "q6703566",
   "slug": "luna-park-olcott-beach",
   "wikidataId": "Q6703566",
   "name": "Luna Park, Olcott Beach",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "US"
-  }
+    "locality": "Olcott",
+    "countryCode": "US",
+    "region": "New York"
+  },
+  "sources": [
+    {
+      "name": "Town of Newfane Historical Society — Town History",
+      "url": "https://www.newfanehistoricalsociety.com/townhistory.html",
+      "description": "Places Luna Amusement Park at Main and Cooper Streets in Olcott, separate from the Rialto. The 1927 Cooper Street fire destroyed Luna Park. The damaged businesses were demolished and the park was never rebuilt."
+    },
+    {
+      "name": "Olcott Beach Carousel Park — About Our Historic Park",
+      "url": "https://www.olcottbeachcarouselpark.org/about/",
+      "description": "The modern park opened in 2003 after volunteers restored the roundhouse of the later Olcott Amusement Park. Its history distinguishes that project from Luna Park."
+    },
+    {
+      "name": "Town of Newfane — Olcott’s Dancehall and Big-Band Era, April 2024",
+      "url": "https://townofnewfane.com/Newsletters/April2024.pdf#page=26",
+      "description": "Identifies the former silent movie theater, its conversion into Dreamland and the loss of the hall in the 1927 fire."
+    },
+    {
+      "name": "Christine Smyczynski — Olcott Carousel",
+      "url": "https://www.christinesmyczynski.com/olcott-carousel.html",
+      "description": "Locates Luna southeast of the harbor and identifies the figure eight as a Rialto ride."
+    },
+    {
+      "name": "Wikidata — Q6703566",
+      "url": "https://www.wikidata.org/wiki/Q6703566",
+      "description": "Identifies the Olcott park. The point estimates the block on the lake side of Main Street near Cooper Street."
+    },
+    {
+      "name": "OpenStreetMap contributors — Cooper Street",
+      "url": "https://www.openstreetmap.org/way/5719339",
+      "description": "Street alignment used to estimate the historic corner. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — East Main Street",
+      "url": "https://www.openstreetmap.org/way/1419574386",
+      "description": "Street alignment used to estimate the historic corner. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — United States",
+      "url": "https://www.openstreetmap.org/relation/148838",
+      "description": "Present-day administrative boundary at level 2. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — New York",
+      "url": "https://www.openstreetmap.org/relation/61320",
+      "description": "Present-day administrative boundary at level 4. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Niagara County",
+      "url": "https://www.openstreetmap.org/relation/36267",
+      "description": "Present-day administrative boundary at level 6. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Town of Newfane",
+      "url": "https://www.openstreetmap.org/relation/5448008",
+      "description": "Present-day administrative boundary at level 7. OpenStreetMap data © contributors, ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 43.33783,
+    "lng": -78.71606,
+    "approximate": true
+  },
+  "timezone": "America/New_York",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "United States"
+    },
+    {
+      "adminLevel": 4,
+      "name": "New York"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Niagara County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Town of Newfane"
+    }
+  ],
+  "history": [
+    {
+      "date": "1898",
+      "title": "Luna Park opens on Lake Ontario",
+      "sources": [
+        {
+          "name": "Town of Newfane Historical Society — Town History",
+          "url": "https://www.newfanehistoricalsociety.com/townhistory.html",
+          "description": "Places Luna Amusement Park at Main and Cooper Streets in Olcott, separate from the Rialto. The 1927 Cooper Street fire destroyed Luna Park. The damaged businesses were demolished and the park was never rebuilt."
+        }
+      ],
+      "description": "Also known as Luna Amusement Park, the grounds drew swimmers to the beach. The sign for Dreamland Dance Hall above the entrance gave the park its nickname, Dreamland.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1927",
+      "title": "Cooper Street fire destroys the park",
+      "sources": [
+        {
+          "name": "Town of Newfane Historical Society — Town History",
+          "url": "https://www.newfanehistoricalsociety.com/townhistory.html",
+          "description": "Places Luna Amusement Park at Main and Cooper Streets in Olcott, separate from the Rialto. The 1927 Cooper Street fire destroyed Luna Park. The damaged businesses were demolished and the park was never rebuilt."
+        },
+        {
+          "name": "Town of Newfane — Olcott’s Dancehall and Big-Band Era, April 2024",
+          "url": "https://townofnewfane.com/Newsletters/April2024.pdf#page=26",
+          "description": "Identifies the former silent movie theater, its conversion into Dreamland and the loss of the hall in the 1927 fire."
+        },
+        {
+          "name": "Christine Smyczynski — Olcott Carousel",
+          "url": "https://www.christinesmyczynski.com/olcott-carousel.html",
+          "description": "Locates Luna southeast of the harbor and identifies the figure eight as a Rialto ride."
+        }
+      ],
+      "description": "The fire ended any prospect of reopening. The last season of public operation is uncertain.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
