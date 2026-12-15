@@ -73,6 +73,7 @@ export async function getHistorySubjects() {
       ? data.name.en ?? Object.values(data.name)[0]
       : entryTitle(collections[collection], data);
     const subject = addSubject(data, park ? `${name} · ${park.name}` : name, href, park ? subjectImageId(park) : undefined);
+    if (subject && collection === "organizations") subject.isOrganization = true;
     if (subject && (collection === "parks" || collection === "attractions")) {
       subject.fallbackSrc = fallbackImages[collection];
     }

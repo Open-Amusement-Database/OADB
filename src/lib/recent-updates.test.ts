@@ -19,6 +19,31 @@ describe("recent history updates", () => {
     expect(subjects).toEqual(before);
   });
 
+  it("keeps the newest organization announcement visible for seven days on a busy feed", () => {
+    const parks = Array.from({ length: 7 }, (_, i) => ({
+      name: `Park ${i}`,
+      history: [{ date: "2026-12-14", title: "Opened" }],
+    }));
+    const merlin = {
+      name: "Merlin Entertainments",
+      isOrganization: true,
+      href: "/organizations/merlin-entertainments",
+      history: [
+        { date: "2026-12-10", title: "Earlier news" },
+        { date: "2026-12-11", title: "Acquisition agreed" },
+        { date: "2027", title: "Future event" },
+      ],
+    };
+    const subjects = [...parks, merlin];
+    const updates = recentHistoryUpdates(subjects, "2026-12-17");
+    expect(updates.map(({ subject }) => subject)).toEqual([...parks.slice(0, 5), merlin]);
+    expect(updates.at(-1)?.event.title).toBe("Acquisition agreed");
+    expect(recentHistoryUpdates(subjects, "2026-12-18").map(({ subject }) => subject))
+      .toEqual(parks.slice(0, 6));
+    expect(recentHistoryUpdates(subjects, "2026-12-11").map(({ event }) => event.title))
+      .toEqual(["Acquisition agreed", "Earlier news"]);
+  });
+
   it("includes announcements of future changes but excludes future events", () => {
     const updates = recentHistoryUpdates([{
       name: "Ride",
