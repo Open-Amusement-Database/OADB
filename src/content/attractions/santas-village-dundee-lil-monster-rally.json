@@ -23,6 +23,21 @@
     {
       "name": "Illinois Department of Labor — ride owners and corresponding equipment columns, pp. 125–126 and 280–281",
       "url": "https://labor.illinois.gov/content/dam/soi/en/web/idol/rides/documents/OWN-RIDE%202024.pdf#page=280"
+    },
+    {
+      "name": "Joyland — kiddie rides, August 2022",
+      "url": "https://web.archive.org/web/20220811054229/https://joylandpark.com/index.php/rides/kiddie-rides",
+      "description": "Final-season operator guide to the rides with names and rider requirements."
+    },
+    {
+      "name": "IRM — Joyland equipment, August 2023, p. 8",
+      "url": "https://amusementtoday.com/issues/2023/202308/assets/downloads/AT-AUG-2023i.pdf#page=8",
+      "description": "Identifies individual manufacturers and equipment, including the 1957 Hampton antique cars, 1979 Hopkins and Mack rides, and 1917 Parker carousel. Manufacturing years are not installation dates."
+    },
+    {
+      "name": "Texas Department of Insurance — July 2021 inspection stickers",
+      "url": "https://web.archive.org/web/20210706235259/https://www.tdi.texas.gov/commercial/lcamcurrentsticker.html",
+      "description": "Lubbock equipment names and serials, including G-16 650, Galaxi 72T4-8, dragon coaster 833650, Tilt-A-Whirl 808 and Rock O Plane 6051."
     }
   ],
   "rideModel": {
@@ -32,6 +47,64 @@
     "hampton-amusement-corporation"
   ],
   "history": [
+    {
+      "date": "2021",
+      "title": "Antique Cars in the Lubbock roster",
+      "sources": [
+        {
+          "name": "Texas Department of Insurance — July 2021 inspection stickers",
+          "url": "https://web.archive.org/web/20210706235259/https://www.tdi.texas.gov/commercial/lcamcurrentsticker.html",
+          "description": "Lubbock equipment names and serials, including G-16 650, Galaxi 72T4-8, dragon coaster 833650, Tilt-A-Whirl 808 and Rock O Plane 6051."
+        },
+        {
+          "name": "Joyland — kiddie rides, August 2022",
+          "url": "https://web.archive.org/web/20220811054229/https://joylandpark.com/index.php/rides/kiddie-rides",
+          "description": "Final-season operator guide to the rides with names and rider requirements."
+        },
+        {
+          "name": "IRM — Joyland equipment, August 2023, p. 8",
+          "url": "https://amusementtoday.com/issues/2023/202308/assets/downloads/AT-AUG-2023i.pdf#page=8",
+          "description": "Identifies individual manufacturers and equipment, including the 1957 Hampton antique cars, 1979 Hopkins and Mack rides, and 1917 Parker carousel. Manufacturing years are not installation dates."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Antique Cars"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q1906703"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Final season before sale",
+      "sources": [
+        {
+          "name": "Joyland — kiddie rides, August 2022",
+          "url": "https://web.archive.org/web/20220811054229/https://joylandpark.com/index.php/rides/kiddie-rides",
+          "description": "Final-season operator guide to the rides with names and rider requirements."
+        },
+        {
+          "name": "Amusement Today — IRM and Kristi Dean, February 2024",
+          "url": "https://amusementtoday.com/issues/2024/202402/pages/assets/downloads/AT-FEB-2024i.pdf#page=17",
+          "description": "All rides were sold by Christmas Eve 2023. Physical removal continued into 2024."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
     {
       "date": "2025",
       "title": "Former Joyland ride installed at Santa’s Village",
@@ -43,6 +116,16 @@
         {
           "name": "Santa's Village — 2026 visitor map",
           "url": "https://santasvillagedundee.com/wp-content/uploads/2026/08/Your-paragraph-text-43.png"
+        },
+        {
+          "name": "IRM — Joyland equipment, August 2023, p. 8",
+          "url": "https://amusementtoday.com/issues/2023/202308/assets/downloads/AT-AUG-2023i.pdf#page=8",
+          "description": "Identifies individual manufacturers and equipment, including the 1957 Hampton antique cars, 1979 Hopkins and Mack rides, and 1917 Parker carousel. Manufacturing years are not installation dates."
+        },
+        {
+          "name": "Joyland — kiddie rides, August 2022",
+          "url": "https://web.archive.org/web/20220811054229/https://joylandpark.com/index.php/rides/kiddie-rides",
+          "description": "Final-season operator guide to the rides with names and rider requirements."
         }
       ],
       "changes": [
@@ -50,6 +133,21 @@
           "path": "parkId",
           "newValue": "q7419125",
           "oldValue": "q1906703"
+        },
+        {
+          "path": "name",
+          "oldValue": "Antique Cars",
+          "newValue": "Lil' Monster Rally"
+        },
+        {
+          "path": "slug",
+          "oldValue": "joyland-lubbock-antique-cars",
+          "newValue": "santas-village-dundee-lil-monster-rally"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
         }
       ]
     }

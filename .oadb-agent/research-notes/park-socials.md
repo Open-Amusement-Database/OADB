@@ -1474,12 +1474,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3179183; http://www.jjlysh.com; https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250121/f51cb97b4d594cac9b18c2a3c557e25d.html
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Joyland Amusement Park — q1906703
-
-- Record: `src/content/parks/joyland-amusement-park-q1906703.json`; outcome: `blocked`.
-- The [Lubbock park](https://www.wikidata.org/wiki/Q1906703) [closed permanently](https://www.kcbd.com/2023/01/10/joyland-not-reopen-investors-back-out/). Its [former website](https://www.joylandpark.com/) returned HTTP 503 on 2026-12-14. The [opening times page](https://joyland-gy-funpark.squarespace.com/opening-times) identifies Great Yarmouth, England.
-- Check operating-period snapshots of joylandpark.com for links to a Lubbock account and verify the account against the Dean family's closure statement before attribution.
-
 ### Joypolis — q11310533
 
 - Record: `src/content/parks/joypolis-q11310533.json`; outcome: `notInvestigated`.
