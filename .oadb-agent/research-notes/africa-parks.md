@@ -8,13 +8,14 @@ Checked 6 December 2026. Park enrichment only. Attraction inventories are out of
 - `q30640902` Ratanga Junction. Defunct 1 May 2018.
 - `q103963818` Mostaland. Operating. Opening date and the public establishment’s registered name are still unset.
 - `q23058301` Hi-Impact Planet. Operating at Ibafo. Area is the operator’s 80,000 m², not the 2015 figure of 185,000 m². Company name was not on the about page.
-- `q22080800` Dreamworld Africana. Operating. The Lekki street address is the operator’s. The Wikidata pin reverses to Sangotedo and no park polygon was found.
 - `q109563614` Oaklands, Enugu. Operating. The imported name Oaksland was corrected. Slug kept.
 - `q109310697` Garden City Amusement Park. Opened October 2013. The Brooklyn footer on the about page is an unused theme.
 
 OSM admin_level 4 is the first-level boundary for DZ, EG, ET, GM, MU, NG, TD and ZA. Egypt’s `name:en` for Giza is `Aj Jiza`.
 
 ## Kept as drafts
+
+- `q22080800` Dreamworld Africana, Lekki. Deferred to historical on 15 December 2026. Compare the [operator’s directions](https://web.archive.org/web/20131223183453id_/http://dreamworldafricana.com/wp-content/uploads/2013/05/location_map.jpg) and [site clearance evidence](../park-runs/20261215-201456b1e6/ledgers/q22080800.md) with a dated admissions notice or building permit to narrow the closure date. Verify the former entrance on Orchid Road before restoring a pin. The historical pass should reconcile ownership names and the archived roster.
 
 - `q1256152` Dream Park, Senegambia, deferred to historical on 15 December 2026. [Hendon Court occupies the site](https://www.my-gambia.com/mymagazine/tip-stop-by-my-gambia-office/). Check gate records or a dated shutdown notice against the [April 2011 order](https://thepoint.gm/africa/gambia/article/gambia-recognizes-libya-rebel-council) and [May report of continued business](https://thegambiavoice.blogspot.com/2011/05/gambia-fails-in-freezing-so-called.html). Verify the African Safari Company and Libyan asset history separately. See the [deferral ledger](../park-runs/20261215-201456b1e6/ledgers/q1256152.md).
 

@@ -658,13 +658,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65247202; https://seoulwindow.com/en/guides/beondong-dream-forest-local-eats/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dreamworld Africana — q22080800
-
-- Record: `src/content/parks/dreamworld-africana-q22080800.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q22080800; https://en.tamatsulab.com/wgi/nigeria/dreamworld.html
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### New Life Ranch – Frontier Cove (Dry Gulch, U.S.A.) — q28368855
 
 - The [Adair campus page](https://www.newliferanch.com/retreats/frontier-cove) and [contact page](https://www.newliferanch.com/about/contact) link shared New Life Ranch profiles. These are stored on `organizations/new-life-ranch`. No dedicated Frontier Cove account was verified on 2026-12-14.
