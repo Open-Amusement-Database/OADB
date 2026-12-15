@@ -1269,13 +1269,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11402472; https://www.h-greenland.com/; https://www.mod.go.jp/gsdf/nae/11d/jgsdf-post/images/iwamizawa/p8/pdf/r5_no4.pdf
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Hong Kong Disneyland — q605959
-
-- Record: `src/content/parks/hong-kong-disneyland-q605959.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q605959; https://www.hongkongdisneyland.com/destinations/theme-park/; https://www.hongkongdisneyland.com/destinations/theme-park/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Hot Go Spring Paradise — q28407265
 
 - Record: `src/content/parks/hot-go-spring-paradise-q28407265.json`; outcome: `notInvestigated`.
@@ -4395,7 +4388,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/hirakata-park-q302897.json` — https://www.wikidata.org/wiki/Q302897: facebook = hirakatapark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/hiruzen-kgen-center-q11330326.json` — https://www.wikidata.org/wiki/Q11330326: x = joyfulpark1970; youtube = UCm1YYq8RSlk4Z4H5JcVVeJQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/hokkaido-green-land-q11402472.json` — https://www.wikidata.org/wiki/Q11402472: x = Hgreenland1015; instagram = hgreenland1025; facebook = hokkaidogreenland. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/hong-kong-disneyland-q605959.json` — https://www.wikidata.org/wiki/Q605959: instagram = hkdisneyland; facebook = hkdisneyland.pa. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/hopi-hari-q3038760.json` — https://www.wikidata.org/wiki/Q3038760: x = hopihari. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/immersive-fort-tokyo-q130711537.json` — https://www.wikidata.org/wiki/Q130711537: instagram = immersive_fort_tokyo; tiktok = immersive_fort_tokyo. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/j-world-tokyo-q17211017.json` — https://www.wikidata.org/wiki/Q17211017: x = jworldtokyo; facebook = 1005619602829554. Next: verify against the official website or the profile’s own matching park identity.

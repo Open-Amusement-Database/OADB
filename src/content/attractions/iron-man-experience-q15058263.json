@@ -5,17 +5,85 @@
   "parkId": "q605959",
   "name": "Iron Man Experience",
   "status": "operating",
-  "description": "attraction at Hong Kong Disneyland",
-  "draft": true,
+  "description": "After touring the Stark Expo, guests board an Iron Wing flight simulator for a flight over Hong Kong.",
+  "draft": false,
   "location": {
     "lat": 22.3143954,
     "lng": 114.0425424
   },
   "sources": [
     {
+      "name": "Hong Kong Disneyland — Iron Man Experience",
+      "url": "https://www.hongkongdisneyland.com/attractions/iron-man-experience/"
+    },
+    {
+      "name": "Hong Kong Disneyland — Attractions",
+      "url": "https://www.hongkongdisneyland.com/attractions/",
+      "description": "The park directory lists this attraction and its access requirements."
+    },
+    {
+      "name": "Hong Kong Electrical and Mechanical Services Department — Amusement rides",
+      "url": "https://www.emsd.gov.hk/filemanager/en/content_629/Ride%20List.pdf",
+      "description": "Bilingual ride register for Penny’s Bay, pages 1–2."
+    },
+    {
+      "name": "Hong Kong Disneyland map reproduced by Deep Arrival, June 2026",
+      "url": "https://deeparrival.com/wp-content/uploads/2026/06/Hong-Kong-Disneyland-Map-2026.pdf",
+      "description": "The numbered key places attractions in the eight lands. Some names are historical."
+    },
+    {
+      "name": "Hong Kong Disneyland Resort — Milestones",
+      "url": "https://hkcorporate.hongkongdisneyland.com/about/our-company/milestones.html"
+    },
+    {
+      "name": "Wikipedia — Iron Man Experience",
+      "url": "https://en.wikipedia.org/wiki/Iron_Man_Experience",
+      "description": "Reports the design credit, 45-seat simulator and ride time. The simulator manufacturer could not be independently confirmed."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/494339244",
       "description": "Center of the mapped way for 鐵甲奇俠飛行之旅 Iron Man Experience. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Wikidata — Iron Man Experience",
+      "url": "https://www.wikidata.org/wiki/Q15058263"
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "rideModel": "unknown",
+  "environment": "indoor",
+  "enclosingParkRegionId": "hkdl-tomorrowland",
+  "imageIds": [
+    "55e3a5a1-e81f-42aa-9f9f-9664cf9ed5f2"
+  ],
+  "primaryImageId": "55e3a5a1-e81f-42aa-9f9f-9664cf9ed5f2",
+  "heightRestrictionCm": {
+    "min": 102
+  },
+  "capacity": {
+    "cycleTimeSeconds": 270,
+    "notes": "Approximate ride time."
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "walt-disney-imagineering",
+      "role": "designer"
+    }
+  ],
+  "history": [
+    {
+      "date": "2017-01-11",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "seatsPerVehicle": 45
+  }
 }

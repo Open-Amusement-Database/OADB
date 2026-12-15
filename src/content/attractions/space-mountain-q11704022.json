@@ -3,19 +3,137 @@
   "slug": "space-mountain",
   "wikidataId": "Q11704022",
   "parkId": "q605959",
-  "name": "Space Mountain",
+  "name": "Hyperspace Mountain",
   "status": "operating",
-  "description": "roller coaster at Hong Kong Disneyland, China",
-  "draft": true,
+  "description": "The indoor coaster opened as Space Mountain. The Star Wars version sends riders on a reconnaissance mission near Jakku.",
+  "draft": false,
   "location": {
     "lat": 22.3140361,
     "lng": 114.0411692
   },
   "sources": [
     {
+      "name": "Hong Kong Disneyland — Hyperspace Mountain",
+      "url": "https://www.hongkongdisneyland.com/attractions/hyperspace-mountain/"
+    },
+    {
+      "name": "Hong Kong Disneyland — Attractions",
+      "url": "https://www.hongkongdisneyland.com/attractions/",
+      "description": "The park directory lists this attraction and its access requirements."
+    },
+    {
+      "name": "Hong Kong Electrical and Mechanical Services Department — Amusement rides",
+      "url": "https://www.emsd.gov.hk/filemanager/en/content_629/Ride%20List.pdf",
+      "description": "Bilingual ride register for Penny’s Bay, pages 1–2. The register retains the original Space Mountain name."
+    },
+    {
+      "name": "Hong Kong Disneyland map reproduced by Deep Arrival, June 2026",
+      "url": "https://deeparrival.com/wp-content/uploads/2026/06/Hong-Kong-Disneyland-Map-2026.pdf",
+      "description": "The numbered key places attractions in the eight lands. Some names are historical."
+    },
+    {
+      "name": "The Walt Disney Company — Grand opening, September 12, 2005",
+      "url": "https://thewaltdisneycompany.com/press-releases/hong-kong-welcomes-a-new-era-of-family-entertainment-with-grand-opening-of-hong-kong-disneyland-resort/"
+    },
+    {
+      "name": "Disney A to Z — Space Mountain",
+      "url": "https://d23.com/a-to-z/space-mountain/"
+    },
+    {
+      "name": "Hong Kong Disneyland — Fiscal 2016 review",
+      "url": "https://hkcorporate.hongkongdisneyland.com/pdf/AnnualBusinessReview16.pdf"
+    },
+    {
+      "name": "Wikipedia — Hong Kong Disneyland chronology",
+      "url": "https://en.wikipedia.org/wiki/Hong_Kong_Disneyland"
+    },
+    {
+      "name": "Wikipedia — Space Mountain (Hong Kong Disneyland), Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Space_Mountain_%28Hong_Kong_Disneyland%29",
+      "description": "Credits Vekoma and Walt Disney Imagineering and describes two-car, 12-seat trains. Published track lengths and speeds vary, so these measurements remain unconfirmed."
+    },
+    {
+      "name": "Wikipedia — Space Mountain, French edition",
+      "url": "https://fr.wikipedia.org/wiki/Space_Mountain",
+      "description": "Also identifies Vekoma and a steel track without inversions. Reports 49 km/h versus around 52 km/h in the Spanish account."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/111784781",
       "description": "Center of the mapped way for 星戰極速穿梭 Hyperspace Mountain. Matched by reviewed local spelling or name variant. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Wikidata — Q11704022",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11704022.json",
+      "description": "Identifies this attraction at Hong Kong Disneyland."
+    }
+  ],
+  "attractionType": "ride",
+  "rideModel": "unknown",
+  "environment": "indoor",
+  "enclosingParkRegionId": "hkdl-tomorrowland",
+  "imageIds": [
+    "00c5ab5f-d621-439a-9095-055a462bf9c7"
+  ],
+  "primaryImageId": "00c5ab5f-d621-439a-9095-055a462bf9c7",
+  "heightRestrictionCm": {
+    "min": 102
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "walt-disney-imagineering",
+      "role": "designer"
+    }
+  ],
+  "history": [
+    {
+      "date": "2005-09-12",
+      "title": "Opened as Space Mountain",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2016-06-11",
+      "title": "Star Wars: Tomorrowland Takeover began",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Space Mountain",
+          "newValue": "Hyperspace Mountain"
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "carsPerTrain": 2,
+    "seatsPerVehicle": 12
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "overlays": [
+    {
+      "name": "Space Mountain Ghost Galaxy",
+      "description": "A Halloween version debuted in Hong Kong in 2007.",
+      "sources": [
+        {
+          "name": "Disney A to Z — Space Mountain",
+          "url": "https://d23.com/a-to-z/space-mountain/"
+        }
+      ]
     }
   ]
 }
