@@ -91,7 +91,6 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
         <ul id="photo-list" class="space-y-3"></ul>
         <label id="license-field" hidden><input type="checkbox" id="owns" /> I took these photos, have the right to share them and release them under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</label>
       </section>
-      <label>Public contributor name<input id="credit" maxlength="240" class="input-field" required autocomplete="nickname" /></label>
       <div class="flex flex-wrap gap-3">
         <button id="preview" class="primary" type="submit">Review suggestion</button>
         <button id="save" class="secondary" type="button">Save on this device</button>
@@ -101,6 +100,7 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
     </form>
     <section id="review" hidden class="glass-card space-y-4">
       <h2 class="text-xl font-semibold">Review your suggestion</h2>
+      <p id="credit-label" class="font-semibold empty:hidden"></p>
       <ul id="summary" class="list-disc space-y-2 pl-5"></ul>
       <div id="review-images" class="flex flex-wrap gap-2"></div>
       <p class="meta-text">Your changes, sources, photos and contributor name will be public on GitHub. Remove any private details.</p>

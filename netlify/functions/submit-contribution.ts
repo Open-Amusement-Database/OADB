@@ -1,6 +1,7 @@
 import { getUser, verifyRequestOrigin } from "@netlify/identity";
 import { getStore } from "@netlify/blobs";
 import { createChallenge, verifyChallenge } from "../../src/contributions/verification";
+import { publicCredit } from "../../src/contributions/credit";
 import { maxPhotoBytes, suggestion } from "../../src/contributions/model";
 import { ContributionError, githubApp, publishSuggestion } from "../../src/contributions/publish";
 
@@ -17,6 +18,8 @@ export default async function submit(request: Request) {
   try {
     const user = await getUser();
     if (!user) throw new ContributionError("Sign in to submit your contribution.", 401);
+    const credit = publicCredit(user);
+    if (!credit) throw new ContributionError("Choose your public name in account setup.", 403);
     const store = getStore({ name: "contributor-verification", consistency: "strong" });
     const verified = Boolean(
       user.invitedAt || user.appMetadata?.oadbVerified === true || (await store.get(user.id)),
@@ -57,7 +60,7 @@ export default async function submit(request: Request) {
         throw new ContributionError("Complete the one-time account check and try again.", 403);
       await store.set(user.id, "verified");
     }
-    const url = await publishSuggestion(githubApp(), user.id, parsed.data, photos);
+    const url = await publishSuggestion(githubApp(), { id: user.id, credit }, parsed.data, photos);
     return Response.json({ url });
   } catch (error) {
     if (error instanceof ContributionError)

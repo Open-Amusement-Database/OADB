@@ -36,7 +36,6 @@ test("a sourced suggestion opens in the editor for human review", async ({ page 
   await page.goto(url);
   await expect(page.getByLabel("Add Vekoma as a manufacturer")).toBeChecked();
   await expect(page.getByLabel("How do you know?")).toHaveValue("Example only — park guide #5");
-  await page.getByLabel("Public contributor name").fill("Visitor");
   await page.locator("#preview").click();
   await expect(page.locator("#summary")).toContainText("Add manufacturer: Vekoma (vekoma)");
   await expect(page.locator("#summary")).toContainText("→ 52, 5");

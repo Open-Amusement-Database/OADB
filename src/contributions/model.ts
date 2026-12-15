@@ -24,7 +24,6 @@ export const suggestion = z
     file: recordKey,
     subjectId: recordKey,
     manufacturer: z.strictObject({ id: recordKey, file: recordKey }).optional(),
-    credit: label,
     change: z.string().trim().min(1).max(2000).optional(),
     name: z.object({ from: label, to: label }).optional(),
     pin: edit.optional(),

@@ -9,6 +9,7 @@ import {
   signup,
   updateUser,
 } from "@netlify/identity";
+import { publicCredit } from "./credit";
 import { solveChallenge } from "./challenge";
 
 function element<T extends HTMLElement = HTMLElement>(id: string) {
@@ -40,7 +41,37 @@ function showMessage(heading: string, text: string) {
   title.focus();
 }
 
-function finish(id: string | null, heading: string) {
+async function finish(id: string | null, heading: string) {
+  const user = await getUser();
+  if (!user) throw new Error("Please sign in again to finish setting up your account.");
+  const profile = element<HTMLFormElement>("profile-form");
+  if (!publicCredit(user)) {
+    if (id) history.replaceState(null, "", "/account?draft=" + encodeURIComponent(id));
+    form.hidden = next.hidden = true;
+    password.value = "";
+    title.textContent = "Choose your public name";
+    notice.textContent =
+      "This name appears with your contributions on OADB and GitHub. A nickname is fine.";
+    profile.hidden = false;
+    const credit = element<HTMLInputElement>("credit");
+    credit.focus();
+    profile.onsubmit = (event) => {
+      event.preventDefault();
+      void act(async () => {
+        const name = credit.value.trim();
+        if (!name) throw new Error("Enter a public name.");
+        const updated = await updateUser({ data: { oadb_credit: name } });
+        if (!publicCredit(updated)) throw new Error("Couldn’t save your public name. Try again.");
+        profile.hidden = true;
+        complete(id, heading);
+      });
+    };
+    return;
+  }
+  complete(id, heading);
+}
+
+function complete(id: string | null, heading: string) {
   if (id) {
     location.replace(reviewUrl(id));
     return;
@@ -50,7 +81,8 @@ function finish(id: string | null, heading: string) {
 
 async function act(operation: () => Promise<void>) {
   if (form.inert) return;
-  form.inert = true;
+  const profile = element("profile-form");
+  form.inert = profile.inert = true;
   element("error").textContent = "";
   try {
     await operation();
@@ -58,7 +90,7 @@ async function act(operation: () => Promise<void>) {
     element("error").textContent = error instanceof Error ? error.message : "Please try again.";
   } finally {
     element("signup-status").textContent = "";
-    form.inert = false;
+    form.inert = profile.inert = false;
   }
 }
 
@@ -86,10 +118,10 @@ async function init() {
           const user = await acceptInvite(callback.token, password.value);
           // Some Identity installations accept the invite without setting a session cookie.
           if (!(await getUser()) && user.email) await login(user.email, password.value);
-          finish(null, "Your account is ready");
+          await finish(null, "Your account is ready");
         } else {
           const user = await updateUser({ password: password.value });
-          finish(takeDraft("oadb:reset:" + user.email?.toLowerCase()), "Password updated");
+          await finish(takeDraft("oadb:reset:" + user.email?.toLowerCase()), "Password updated");
         }
       });
     };
@@ -99,23 +131,18 @@ async function init() {
     if (callback.type === "oauth") {
       const id = sessionStorage.getItem(oauthDraft);
       sessionStorage.removeItem(oauthDraft);
-      finish(id, "You’re signed in");
+      await finish(id, "You’re signed in");
     } else if (callback.type === "confirmation") {
       const id = takeDraft("oadb:signup:" + callback.user.id);
-      if (id) finish(id, "Your account is ready");
-      else
-        showMessage(
-          "Your account is ready",
-          "To finish a saved suggestion, open it in the browser where you started it.",
-        );
+      await finish(id, "Your account is ready");
     } else {
-      finish(null, "Email updated");
+      await finish(null, "Email updated");
     }
     return;
   }
 
   if (await getUser()) {
-    finish(draftId, "Welcome back");
+    await finish(draftId, "Welcome back");
     return;
   }
   if (draftId) {
@@ -188,7 +215,7 @@ async function init() {
         }
       }
       await login(email.value, password.value);
-      finish(draftId, "Welcome to OADB");
+      await finish(draftId, "Welcome to OADB");
     });
   };
   form.hidden = false;

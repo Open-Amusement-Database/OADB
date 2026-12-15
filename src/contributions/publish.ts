@@ -69,13 +69,13 @@ function prepareJpeg(bytes: Buffer) {
 
 export async function publishSuggestion(
   api: Octokit,
-  userId: string,
+  contributor: { id: string; credit: string },
   input: Suggestion,
   photos: Buffer[],
 ) {
   const { git, repos, pulls } = api.rest;
   const contributorId =
-    "contributor-" + createHash("sha256").update(userId).digest("hex").slice(0, 24);
+    "contributor-" + createHash("sha256").update(contributor.id).digest("hex").slice(0, 24);
   const digest = createHash("sha256").update(contributorId).update(JSON.stringify(input));
   for (const bytes of photos) digest.update(createHash("sha256").update(bytes).digest());
   const key = digest.digest("hex").slice(0, 32);
@@ -171,11 +171,11 @@ export async function publishSuggestion(
     const addJSON = (path: string, value: unknown) =>
       tree.push({ path, type: "blob", mode: "100644", content: json(value) });
     const profilePath = "src/content/contributors/" + contributorId + ".json";
-    let publicName = input.credit;
+    let publicName = contributor.credit;
     try {
       const existing = contributorsSchema.parse(await readRecord(profilePath, base.sha));
       publicName = existing.name;
-      if (publicName !== input.credit)
+      if (publicName !== contributor.credit)
         throw new ContributionError("Use your existing public credit: " + publicName, 409);
     } catch (error) {
       if (!hasStatus(error, 404)) throw error;

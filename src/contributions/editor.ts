@@ -10,6 +10,7 @@ import {
   type Suggestion,
 } from "./model";
 import { getUser, onAuthChange, type User } from "@netlify/identity";
+import { publicCredit } from "./credit";
 import { solveChallenge } from "./challenge";
 import { checkProposal, proposalFromHash } from "./proposal";
 import { loadCatalog } from "./catalog";
@@ -30,7 +31,6 @@ interface Draft {
   name: string;
   lat?: string;
   lng?: string;
-  credit: string;
   evidence: string;
   owns: boolean;
   photos: { file: Blob; caption: string }[];
@@ -58,7 +58,13 @@ function thumb(file: Blob, alt: string) {
 }
 async function init() {
   const updateSubmit = (user: User | null) => {
-    $("submit").textContent = user ? "Submit for review" : "Sign in to submit";
+    const credit = publicCredit(user);
+    $("submit").textContent = credit
+      ? "Submit for review"
+      : user
+        ? "Choose public name"
+        : "Sign in to submit";
+    $("credit-label").textContent = credit ? "Public credit: " + credit : "";
   };
   updateSubmit(await getUser());
   onAuthChange((_, user) => updateSubmit(user));
@@ -113,7 +119,6 @@ async function init() {
     name: incoming?.correctedName ?? "",
     change: incoming?.change,
     addManufacturerId: incoming?.addManufacturerId,
-    credit: "",
     evidence: incoming?.evidence ?? "",
     owns: false,
     photos: [],
@@ -129,7 +134,6 @@ async function init() {
   change.value = draft.change ?? "";
   input("new-name").placeholder = draft.subjectName;
   input("new-name").value = draft.name;
-  input("credit").value = draft.credit;
   input("owns").checked = draft.owns;
   $<HTMLTextAreaElement>("evidence").value = draft.evidence;
   const manufacturer = catalog.organizations.find((o) => o.id === draft.addManufacturerId);
@@ -161,8 +165,7 @@ async function init() {
     if (dirty) event.preventDefault();
   });
   editor.hidden = false;
-  if (incoming)
-    notice("Check the suggested edits and sources, then enter your public name to review.");
+  if (incoming) notice("Check the suggested edits and sources before submitting.");
   if (saved) notice("Restored your draft from this device.");
   if (requestedId && !saved)
     notice("That draft is no longer on this device. You can start a new suggestion.");
@@ -173,7 +176,6 @@ async function init() {
     draft.owns = input("owns").checked;
     draft.evidence = $<HTMLTextAreaElement>("evidence").value.trim();
     draft.addManufacturerId = input("manufacturer").checked ? manufacturer?.id : undefined;
-    draft.credit = input("credit").value.trim();
   }
   async function save() {
     readFields();
@@ -309,7 +311,6 @@ async function init() {
         .split("/")
         .pop()!
         .replace(/\.json$/, ""),
-      credit: draft.credit,
       change: draft.change,
       manufacturer:
         draft.addManufacturerId && manufacturer
@@ -353,7 +354,6 @@ async function init() {
       }),
       ...(prepared.evidence ? ["Evidence: " + prepared.evidence] : []),
       ...(draft.photos.length ? [draft.photos.length + " photos · CC BY 4.0"] : []),
-      "Public credit: " + prepared.credit,
     ];
     $("summary").replaceChildren(
       ...rows.map((text) => {
@@ -390,7 +390,7 @@ async function init() {
   $("submit").onclick = () =>
     void run(async () => {
       if (!prepared) return;
-      if (!(await getUser())) {
+      if (!publicCredit(await getUser())) {
         location.assign(signIn.href);
         return;
       }

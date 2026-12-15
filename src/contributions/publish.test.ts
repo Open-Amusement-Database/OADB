@@ -7,6 +7,7 @@ import { suggestion } from "./model";
 
 const path = "src/content/attractions/efteling-ravenring.json";
 const record = JSON.parse(readFileSync(path, "utf8"));
+const contributor = { id: "private-identity-id", credit: "Park Visitor" };
 const input = suggestion.parse({
   draftId: "a8b5cc3b-eb7a-406e-8938-01380622df14",
   collection: "attractions",
@@ -14,7 +15,6 @@ const input = suggestion.parse({
   subjectId: record.id,
   name: { from: record.name, to: "Proposed name" },
   evidence: "The name on the sign.",
-  credit: "Park Visitor",
   photoCaptions: ["Entrance sign"],
   ownsPhotos: true,
 });
@@ -54,7 +54,7 @@ it("opens a draft PR for a written suggestion without changing the subject", asy
   const written = { ...input, change, name: undefined, photoCaptions: [], ownsPhotos: false };
   expect(suggestion.safeParse({ ...written, evidence: "" }).success).toBe(false);
   expect(suggestion.safeParse({ ...written, change: "   " }).success).toBe(false);
-  await publishSuggestion(api, "user", suggestion.parse(written), []);
+  await publishSuggestion(api, contributor, suggestion.parse(written), []);
   const { tree } = git.createTree.mock.calls[0][0];
   const note = tree.find((file: { path: string }) => file.path.startsWith(".contributions/"));
   expect(JSON.parse(note.content)).toEqual({ path, change, evidence: input.evidence });
@@ -67,7 +67,7 @@ it("opens a draft PR for a written suggestion without changing the subject", asy
 it("includes written feedback alongside structured edits without a separate note", async () => {
   const { git, pulls, api } = github();
   const change = "Check the opening date.";
-  await publishSuggestion(api, "user", { ...input, change }, [image]);
+  await publishSuggestion(api, contributor, { ...input, change }, [image]);
   const { tree } = git.createTree.mock.calls[0][0];
   expect(tree).toHaveLength(4);
   expect(tree).toContainEqual(expect.objectContaining({ path }));
@@ -79,7 +79,7 @@ it("includes written feedback alongside structured edits without a separate note
 it("prepares reviewed dataset files in one commit and recovers the same PR after a partial failure", async () => {
   const { git, pulls, api } = github();
   pulls.create.mockRejectedValueOnce(new Error("temporarily unavailable"));
-  await expect(publishSuggestion(api, "private-identity-id", input, [image])).rejects.toThrow(
+  await expect(publishSuggestion(api, contributor, input, [image])).rejects.toThrow(
     "temporarily unavailable",
   );
   expect(git.createTree).toHaveBeenCalledOnce();
@@ -102,22 +102,22 @@ it("prepares reviewed dataset files in one commit and recovers the same PR after
   expect(message).toContain("The name on the sign.");
   git.getRef.mockResolvedValue({ data: { object: { sha: "commit" } } });
   git.getCommit.mockResolvedValue({ data: { sha: "commit", message } });
-  expect(await publishSuggestion(api, "private-identity-id", input, [image])).toBe("pr-url");
+  expect(await publishSuggestion(api, contributor, input, [image])).toBe("pr-url");
   expect(git.createCommit).toHaveBeenCalledOnce();
   pulls.list.mockResolvedValue({ data: [{ html_url: "pr-url" }] });
-  await publishSuggestion(api, "private-identity-id", input, [image]);
+  await publishSuggestion(api, contributor, input, [image]);
   expect(pulls.create).toHaveBeenCalledTimes(2);
 });
 it("rejects a stale change and invalid images before publishing a branch", async () => {
   const { git, api } = github();
   await expect(
-    publishSuggestion(api, "user", { ...input, name: { from: "Old name", to: "New name" } }, [
+    publishSuggestion(api, contributor, { ...input, name: { from: "Old name", to: "New name" } }, [
       image,
     ]),
   ).rejects.toThrow("changed since");
-  await expect(publishSuggestion(api, "user", input, [Buffer.from("invalid")])).rejects.toThrow(
-    "JPEG",
-  );
+  await expect(
+    publishSuggestion(api, contributor, input, [Buffer.from("invalid")]),
+  ).rejects.toThrow("JPEG");
   expect(git.createRef).not.toHaveBeenCalled();
 });
 it("requires explicit photo permission and restricts the target file", () => {
@@ -138,13 +138,13 @@ it("publishes all ride pins together and rejects stale or misplaced edits", asyn
   await expect(
     publishSuggestion(
       api,
-      "visitor",
+      contributor,
       { ...proposal, exitPin: { ...pins.exitPin, from: { lat: 0, lng: 0 } } },
       [],
     ),
   ).rejects.toThrow("pin has changed");
   expect(git.createTree).not.toHaveBeenCalled();
-  await publishSuggestion(api, "visitor", proposal, []);
+  await publishSuggestion(api, contributor, proposal, []);
   const file = git.createTree.mock.calls[0][0].tree.find(
     (item: { path: string }) => item.path === path,
   );
@@ -171,11 +171,11 @@ it("adds a verified manufacturer without replacing other manufacturers", async (
   repos.getContent
     .mockResolvedValueOnce(data(record))
     .mockResolvedValueOnce(data({ ...org, id: "unrelated" }));
-  await expect(publishSuggestion(api, "visitor", edit, [])).rejects.toThrow(
+  await expect(publishSuggestion(api, contributor, edit, [])).rejects.toThrow(
     "Manufacturer unavailable",
   );
   repos.getContent.mockResolvedValueOnce(data(record)).mockResolvedValueOnce(data(org));
-  await publishSuggestion(api, "visitor", edit, []);
+  await publishSuggestion(api, contributor, edit, []);
   const file = git.createTree.mock.calls[0][0].tree.find(
     (item: { path: string }) => item.path === path,
   );

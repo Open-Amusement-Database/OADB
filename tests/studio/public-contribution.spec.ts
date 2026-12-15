@@ -10,12 +10,12 @@ const puzzle = {
   target: createHash("sha256").update("0123456789abcdef0123456789abcdef:123456").digest("hex"),
 };
 
-async function mockIdentity(context: BrowserContext, avatarUrl?: string) {
+async function mockIdentity(context: BrowserContext, avatarUrl?: string, credit = "Park Visitor") {
   const user = {
     id: "test-user",
     email: "visitor@example.org",
     app_metadata: { provider: avatarUrl ? "github" : "email" },
-    user_metadata: { avatar_url: avatarUrl },
+    user_metadata: { avatar_url: avatarUrl, oadb_credit: credit },
   };
   const claims = { sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600 };
   const session = {
@@ -29,7 +29,11 @@ async function mockIdentity(context: BrowserContext, avatarUrl?: string) {
   );
   await context.route("**/.netlify/identity/token*", (route) => route.fulfill({ json: session }));
   await context.route("**/.netlify/identity/verify", (route) => route.fulfill({ json: session }));
-  await context.route("**/.netlify/identity/user", (route) => route.fulfill({ json: user }));
+  await context.route("**/.netlify/identity/user", (route) => {
+    if (route.request().method() === "PUT")
+      Object.assign(user.user_metadata, route.request().postDataJSON().data);
+    return route.fulfill({ json: user });
+  });
   await context.route("**/.netlify/identity/signup", (route) => route.fulfill({ json: user }));
   await context.route("**/.netlify/identity/logout", (route) => route.fulfill({ status: 204 }));
   await context.route("https://gravatar.com/**", (route) => route.fulfill({ status: 404 }));
@@ -105,7 +109,7 @@ test("email confirmation in another tab resumes the guest's exact review", async
   page,
   context,
 }) => {
-  await mockIdentity(context);
+  await mockIdentity(context, undefined, "");
   await context.route("https://cloud.umami.is/script.js", (route) => route.abort());
   let challenges = 0;
   await page.route("**/api/signup-challenge", (route) => {
@@ -118,7 +122,6 @@ test("email confirmation in another tab resumes the guest's exact review", async
   await expect(page).toHaveURL(/\/contribute\/?\?attractions=/);
   await page.getByLabel("What should we add or change?").fill("Add Vekoma.");
   await page.getByLabel("How do you know?").fill("Ride manual.");
-  await page.getByLabel("Public contributor name").fill("Visitor");
   await page.getByRole("button", { name: "Review suggestion" }).click();
   await expect(page.locator("#review")).toBeVisible();
   const draftUrl = page.url();
@@ -149,6 +152,9 @@ test("email confirmation in another tab resumes the guest's exact review", async
   expect(signups).toBe(1);
   const callback = await context.newPage();
   await callback.goto("/#confirmation_token=example-confirmation", { waitUntil: "commit" });
+  await callback.getByLabel("Public contributor name").fill("Visitor");
+  await callback.getByRole("button", { name: "Save and continue" }).click();
+  await expect(callback.locator("#credit-label")).toContainText("Visitor");
   await expect(callback.locator("#summary")).toContainText("Add Vekoma.");
   await expect(callback).toHaveURL(draftUrl);
   await expect(callback.getByRole("button", { name: "Submit for review" })).toBeVisible();
@@ -160,7 +166,6 @@ test("a written suggestion can be saved and reviewed on its own", async ({ page 
   const change = "Add Vekoma as the manufacturer.";
   const description = page.getByLabel("What should we add or change?");
   await description.fill(change);
-  await page.getByLabel("Public contributor name").fill("Park Visitor");
   await page.getByRole("button", { name: "Review suggestion" }).click();
   await expect(page.locator("#notice")).toContainText("Tell the reviewer how you know.");
   await page.getByLabel("How do you know?").fill("The manufacturer's plaque at the entrance.");
@@ -185,7 +190,6 @@ test("a public photo and correction survive reload locally and upload only after
   await expect(page).toHaveURL(/\/contribute\/?\?parks=/);
   await page.getByLabel("Corrected name").fill("Proposed park name");
   await page.getByLabel("How do you know?").fill("I saw this on the entrance sign.");
-  await page.getByLabel("Public contributor name").fill("Park Visitor");
   await page.getByLabel("Add your photos").setInputFiles({
     name: "camera.jpg",
     mimeType: "image/jpeg",
@@ -264,7 +268,6 @@ test("a park visitor can find a ride and save independent GPS fixes on mobile", 
     await expect(panel.getByRole("status")).toContainText("±4 m");
   }
   await page.getByLabel("How do you know?").fill("GPS on site this morning.");
-  await page.getByLabel("Public contributor name").fill("Visitor");
   await page.locator("#preview").click();
   for (const [label, lat] of [
     ["Ride", "51.65"],

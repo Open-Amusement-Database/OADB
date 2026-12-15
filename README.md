@@ -111,7 +111,7 @@ JPEGs in total. The photos are published under CC BY 4.0.
 The Netlify function verifies the contributor's Netlify Identity session. The OADB GitHub App
 writes the changes against a snapshot of main, creates a contribution branch and opens a PR.
 GitHub sign-in uses Netlify Identity. Every PR is authored by the app and credits the contributor's
-chosen public name and OADB profile. Account emails stay out of the repository. CI validates the
+chosen public name and OADB profile. Account setup saves the name in Netlify Identity user metadata (`oadb_credit`). The server reads it from the signed-in account. Account emails stay out of the repository. CI validates the
 data on the PR. A retry of the same submission recovers the original PR.
 
 Written suggestions open draft PRs so an editor can apply the change before merging. When the

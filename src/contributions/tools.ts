@@ -90,7 +90,7 @@ export function contributionTools(origin: string, load: () => Promise<Contributi
           subject: subject.name,
           reviewUrl: url.href,
           nextStep:
-            "Open the link to check the edits, add public credit and submit for review. Nothing has been submitted.",
+            "Open the link to check the edits, sign in and submit for review. Nothing has been submitted.",
         };
       },
     ),
