@@ -4,6 +4,9 @@
   command = "pnpm build"
   publish = "dist"
 
+[functions.mcp]
+included_files = ["dist/contribution-data.json"]
+
 [functions.query]
   included_files = ["generated/query.sqlite", "scripts/query-runner.mjs"]
 
