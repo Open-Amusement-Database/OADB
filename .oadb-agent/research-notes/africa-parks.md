@@ -6,7 +6,6 @@ Checked 6 December 2026. Park enrichment only. Attraction inventories are out of
 
 - `q1483280` Gold Reef City. Operating. Tsogo Sun.
 - `q30640902` Ratanga Junction. Defunct 1 May 2018.
-- `q12211738` Dream Park, 6th of October. Operating since 1999. Area uses the park’s 150 acres. Arabic Wikipedia’s 150 feddans is the competing figure.
 - `q103963818` Mostaland. Operating. Opening date and the public establishment’s registered name are still unset.
 - `q1256152` Dream Park, Senegambia. Defunct 21 April 2011. African Safari Company in 2008; the 2011 statement treats it as a Gaddafi-government asset.
 - `q23058301` Hi-Impact Planet. Operating at Ibafo. Area is the operator’s 80,000 m², not the 2015 figure of 185,000 m². Company name was not on the about page.
