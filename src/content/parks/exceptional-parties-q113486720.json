@@ -8,9 +8,38 @@
     "locality": "Surulere",
     "countryCode": "NG"
   },
-  "administrativeRegionLevel1": {
-    "name": "Lagos State",
-    "wikidataId": "Q815913"
-  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Lagos State"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Surulere"
+    }
+  ],
+  "timezone": "Africa/Lagos",
+  "sources": [
+    {
+      "name": "Wikidata · Exceptional Parties",
+      "url": "https://www.wikidata.org/wiki/Q113486720",
+      "description": "Gives the imported name and Surulere locality in Lagos, Nigeria. The amusement park classification relies on a directory entry. Public rides and current park operation remain unverified."
+    },
+    {
+      "name": "OpenStreetMap contributors · Lagos State",
+      "url": "https://www.openstreetmap.org/relation/3718182",
+      "description": "OpenStreetMap (ODbL) gives Lagos State as the English name of the level 4 boundary NG-LA (Q815913)."
+    },
+    {
+      "name": "OpenStreetMap contributors · Surulere",
+      "url": "https://www.openstreetmap.org/relation/3718200",
+      "description": "The OpenStreetMap level 6 boundary for Surulere (Q994119) contains the Wikidata point. This confirms the locality only. Administrative data under ODbL."
+    },
+    {
+      "name": "IANA Time Zone Database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone1970.tab",
+      "description": "Lists Africa/Lagos for Nigeria."
+    }
+  ],
   "draft": true
 }

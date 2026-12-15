@@ -782,13 +782,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q18712212; http://www.evpworld.com/; https://en.everybodywiki.com/EVP_World
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Exceptional Parties — q113486720
-
-- Record: `src/content/parks/exceptional-parties-q113486720.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113486720; https://ngex.com/bd/b/Exceptional-Parties-Surulere-Lagos-Nigeria
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Expoland — q1384663
 
 - Record: `src/content/parks/expoland-q1384663.json`; outcome: `blocked`.
