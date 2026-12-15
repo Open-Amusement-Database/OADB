@@ -37,17 +37,24 @@ export function profileId(id: string, githubId?: number) {
     : "contributor-" + createHash("sha256").update(id).digest("hex").slice(0, 24);
 }
 
+export async function readRecord(api: Octokit, path: string, ref: string) {
+  const { data } = await api.rest.repos.getContent({ ...repo, path, ref });
+  if (!("content" in data) || data.type !== "file")
+    throw new ContributionError("The selected record is unavailable.", 409);
+  const record = JSON.parse(Buffer.from(data.content, "base64").toString()) as Record<
+    string,
+    unknown
+  >;
+  return { record, sha: data.sha };
+}
+
 export async function readProfile(api: Octokit, id: string, ref = "main") {
   if (!/^(github-[1-9]\d*|contributor-[0-9a-f]{24})$/.test(id))
     throw new ContributionError("Invalid contributor profile.", 409);
   const path = "src/content/contributors/" + id + ".json";
   try {
-    const { data } = await api.rest.repos.getContent({ ...repo, path, ref });
-    if (!("content" in data) || data.type !== "file")
-      throw new ContributionError("Contributor record unavailable.", 409);
-    const record = contributorsSchema.parse(
-      JSON.parse(Buffer.from(data.content, "base64").toString()),
-    );
+    const data = await readRecord(api, path, ref);
+    const record = contributorsSchema.parse(data.record);
     if (record.id !== id) throw new ContributionError("Contributor profile changed.", 409);
     return { path, record, sha: data.sha };
   } catch (error) {

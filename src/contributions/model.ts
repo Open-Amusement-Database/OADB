@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import { fieldPatch, fieldPaths } from "./patch";
 
 export const point = z.strictObject({
   lat: z.number().min(-90).max(90),
@@ -19,6 +20,7 @@ export const maxPhotos = 8;
 const note = z.string().trim().min(1).max(2000);
 const height = z.number().int().positive();
 export const structuredEdits = z.strictObject({
+  patches: z.array(fieldPatch).min(1).max(12).optional(),
   manufacturer: z.strictObject({ id: recordKey, file: recordKey }).optional(),
   name: z.strictObject({ from: label, to: label }).optional(),
   minimumHeight: z.strictObject({ from: height.nullable(), to: height.max(300) }).optional(),
@@ -44,12 +46,13 @@ export const suggestion = z
   .strict()
   .superRefine((value, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: "custom", message });
-    const hasEdit =
-      value.change ||
-      value.name ||
-      value.minimumHeight ||
-      value.manufacturer ||
-      pinKeys.some((key) => value[key]);
+    const hasEdit = value.change || hasStructuredEdit(value) || pinKeys.some((key) => value[key]);
+    const paths = value.patches?.map((patch) => patch.path) ?? [];
+    if (
+      new Set(paths).size !== paths.length ||
+      paths.some((path) => !fieldPaths[value.collection].some((allowed) => allowed === path))
+    )
+      fail("Choose distinct fields that belong to this record.");
     if (!hasEdit && !value.photoCaptions.length)
       fail("Describe a change, correct a name or pin, or add a photo.");
     if (value.name && value.name.from === value.name.to) fail("The name is already the same.");
@@ -58,10 +61,7 @@ export const suggestion = z
       (value.collection === "parks" || value.minimumHeight.from === value.minimumHeight.to)
     )
       fail("Choose a different minimum height for this attraction.");
-    if (
-      value.originalText &&
-      (value.change || !(value.name || value.manufacturer || value.minimumHeight))
-    )
+    if (value.originalText && (value.change || !hasStructuredEdit(value)))
       fail("Original text requires a structured suggestion.");
     if (value.collection === "parks" && value.manufacturer)
       fail("Only attractions can have a manufacturer.");
@@ -77,6 +77,9 @@ export const suggestion = z
   });
 
 export type Suggestion = z.infer<typeof suggestion>;
+export function hasStructuredEdit(value: z.infer<typeof structuredEdits>) {
+  return Boolean(value.name || value.minimumHeight || value.manufacturer || value.patches?.length);
+}
 export type Point = z.infer<typeof point>;
 export function samePoint(a: Point | null | undefined, b: Point | null | undefined) {
   return a?.lat === b?.lat && a?.lng === b?.lng;

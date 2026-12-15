@@ -77,7 +77,8 @@ export default async function submit(request: Request) {
         throw new ContributionError("Complete the one-time account check and try again.", 403);
       await store.set(user.id, "verified");
     }
-    const entry = describeEntry(await serverCatalog(new URL(request.url)), parsed.data);
+    const catalog = await serverCatalog(new URL(request.url));
+    const entry = describeEntry(catalog, parsed.data);
     if (!entry) throw new ContributionError("Open the current OADB page for this record.", 409);
     const history = historyStore();
     const key = submissionKey(user.id, parsed.data, photos);
@@ -109,6 +110,7 @@ export default async function submit(request: Request) {
       parsed.data,
       photos,
       batch,
+      catalog.attractions,
     );
     const appended = pull.number === batch?.number;
     const receipt: Receipt = {

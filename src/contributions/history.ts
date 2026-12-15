@@ -1,7 +1,7 @@
 import type { User } from "@netlify/identity";
 import { identityKey, members, linkFor } from "./profiles";
 import { getStore } from "@netlify/blobs";
-import { pinKeys, pinLabel, type Suggestion } from "./model";
+import { hasStructuredEdit, pinKeys, pinLabel, type Suggestion } from "./model";
 import type { ContributionCatalog } from "./catalog";
 
 export function historyStore() {
@@ -35,7 +35,7 @@ export function describeEntry(catalog: ContributionCatalog, input: Suggestion) {
     parkId: park.id,
     parkName: park.name,
     subject: subject.name,
-    written: !!(input.change || input.name || input.manufacturer || input.minimumHeight),
+    written: !!input.change || hasStructuredEdit(input),
     photos: input.photoCaptions.length,
     locations: pinKeys.filter((key) => input[key]).map((key) => pinLabel(input.collection, key)),
   };

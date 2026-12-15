@@ -1,9 +1,19 @@
 import { createHash } from "node:crypto";
 import type { Octokit } from "@octokit/rest";
-import { ContributionError, hasStatus, repo, profileId } from "./github";
+import { ContributionError, hasStatus, repo, profileId, readRecord } from "./github";
 import jpeg from "jpeg-js";
-import { attractionsSchema, parksSchema, imagesSchema } from "../content/schemas";
-import { pinKeys, pinLabel, samePoint, type Suggestion, type Point } from "./model";
+import { imagesSchema } from "../content/schemas";
+import type { ContributionCatalog } from "./catalog";
+import { describePatch, patchLabel } from "./patch";
+import { checkEntity, setField } from "./entity-patch";
+import {
+  hasStructuredEdit,
+  pinKeys,
+  pinLabel,
+  samePoint,
+  type Suggestion,
+  type Point,
+} from "./model";
 
 // Treat submitted prose as plain text, including in GitHub's Markdown renderer.
 function quote(value: string) {
@@ -43,19 +53,14 @@ export async function publishSuggestion(
   input: Suggestion,
   photos: Buffer[],
   batch?: { key: string; number: number; parkId: string; parkName: string },
+  attractions: ContributionCatalog["attractions"] = [],
 ) {
   const { git, repos, pulls } = api.rest;
   const contributorId = profileId(contributor.id, contributor.githubId);
   const key = submissionKey(contributor.id, input, photos);
   const branch = "contributions/" + key;
   const pins = pinKeys.filter((key) => input[key]);
-  const noteOnly =
-    input.change &&
-    !input.name &&
-    !input.minimumHeight &&
-    !input.manufacturer &&
-    !pins.length &&
-    !photos.length;
+  const noteOnly = input.change && !hasStructuredEdit(input) && !pins.length && !photos.length;
   async function existingPR() {
     const response = await pulls.list({
       ...repo,
@@ -68,12 +73,6 @@ export async function publishSuggestion(
   const previous = await existingPR();
   if (previous) return previous;
 
-  async function readRecord(path: string, ref: string) {
-    const { data } = await repos.getContent({ ...repo, path, ref });
-    if (!("content" in data) || data.type !== "file")
-      throw new ContributionError("The selected record is unavailable.", 409);
-    return JSON.parse(Buffer.from(data.content, "base64").toString()) as Record<string, unknown>;
-  }
   const marker = `<!-- oadb-entry:${key} -->`;
   async function buildCommit(ref: string, targetBranch: string) {
     const base = (await repos.getCommit({ ...repo, ref })).data;
@@ -82,7 +81,7 @@ export async function publishSuggestion(
     if (appending && base.commit.message?.includes(marker))
       return { sha: base.sha, message: base.commit.message };
     const path = "src/content/" + input.collection + "/" + input.file + ".json";
-    const subject = await readRecord(path, base.sha).catch((error) => {
+    const { record: subject } = await readRecord(api, path, base.sha).catch((error) => {
       if (hasStatus(error, 404))
         throw new ContributionError("This record has moved. Open its current OADB page.", 409);
       throw error;
@@ -112,11 +111,6 @@ export async function publishSuggestion(
           "The minimum height has changed. Check the current record.",
           409,
         );
-      if (
-        (current?.max && to > current.max) ||
-        (current?.minUnaccompanied && to > current.minUnaccompanied)
-      )
-        throw new ContributionError("The minimum conflicts with another height restriction.", 409);
       subject.heightRestrictionCm = { ...current, min: to };
       lines.push(
         "Minimum height: " + (from === null ? "unrecorded" : from + " cm") + " → " + to + " cm",
@@ -124,12 +118,14 @@ export async function publishSuggestion(
     }
     if (input.manufacturer) {
       const { id, file } = input.manufacturer;
-      const org = await readRecord("src/content/organizations/" + file + ".json", base.sha).catch(
-        (error) => {
-          if (hasStatus(error, 404)) throw new ContributionError("Manufacturer unavailable.", 409);
-          throw error;
-        },
-      );
+      const { record: org } = await readRecord(
+        api,
+        "src/content/organizations/" + file + ".json",
+        base.sha,
+      ).catch((error) => {
+        if (hasStatus(error, 404)) throw new ContributionError("Manufacturer unavailable.", 409);
+        throw error;
+      });
       if (org.id !== id || org.draft === true)
         throw new ContributionError("Manufacturer unavailable.", 409);
       const existing = (subject.manufacturerIds ?? []) as string[];
@@ -137,6 +133,39 @@ export async function publishSuggestion(
         throw new ContributionError("This manufacturer is already listed.", 409);
       subject.manufacturerIds = [...existing, id];
       lines.push("Add manufacturer: " + quote(String(org.name)) + " (" + id + ")");
+    }
+    for (const patch of input.patches ?? []) {
+      setField(subject, patch.path, patch.value, patch.from);
+      if (Array.isArray(patch.value)) {
+        // Resolve paths from the published catalog, then recheck each reference
+        // at the exact same commit as the park. A ride may have moved since preview.
+        await Promise.all(
+          patch.value.map(async (id) => {
+            const ride = attractions.find(
+              (r) => r.id === id && r.parkId === subject.id && !r.draft,
+            );
+            const unavailable = new ContributionError(
+              "A featured attraction is unavailable. Review the list again.",
+              409,
+            );
+            if (!ride) throw unavailable;
+            const { record } = await readRecord(api, ride.path, base.sha).catch((error) => {
+              if (hasStatus(error, 404)) throw unavailable;
+              throw error;
+            });
+            if (
+              record.id !== id ||
+              record.parkId !== subject.id ||
+              record.draft === true ||
+              record.name !== ride.name
+            )
+              throw unavailable;
+          }),
+        );
+      }
+      lines.push(
+        quote(describePatch(patch, (id) => attractions.find((ride) => ride.id === id)?.name)),
+      );
     }
     for (const key of pins) {
       const pin = input[key]!;
@@ -211,12 +240,7 @@ export async function publishSuggestion(
     if (noteOnly) {
       addJSON(notePath, { path, change: input.change, evidence: input.evidence });
     } else {
-      const schema = input.collection === "parks" ? parksSchema : attractionsSchema;
-      if (!schema.safeParse(subject).success)
-        throw new ContributionError(
-          "This edit conflicts with the record’s existing data. Please check the suggested changes.",
-          409,
-        );
+      checkEntity(input.collection, subject);
       addJSON(path, subject); // Preserve the repository's original optional fields and ordering.
     }
     const changes = [
@@ -224,6 +248,7 @@ export async function publishSuggestion(
       ...(input.name ? ["correct name"] : []),
       ...(input.minimumHeight ? ["update minimum height"] : []),
       ...(input.manufacturer ? ["add manufacturer"] : []),
+      ...(input.patches ?? []).map((patch) => "update " + patchLabel(patch.path)),
       ...pins.map((key) => "update " + pinLabel(input.collection, key).toLowerCase()),
       ...(photos.length ? [`add ${photos.length} photo${photos.length === 1 ? "" : "s"}`] : []),
     ];
