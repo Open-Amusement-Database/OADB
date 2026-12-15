@@ -6,6 +6,7 @@ import {
   pinKeys,
   type PinKey,
   suggestion,
+  structuredEdits,
   type Point,
   type Suggestion,
 } from "./model";
@@ -136,6 +137,8 @@ async function init() {
   $("locations").hidden = !media && !hasPins;
   $("media-notice").hidden = !media;
   if (media) $("evidence-hint").textContent = "(required for locations)";
+  const change = $<HTMLTextAreaElement>("change");
+  change.value = draft.change ?? "";
   const updateSubmit = (user: User | null) => {
     const credit = publicCredit(user);
     $("submit").textContent = credit
@@ -148,20 +151,34 @@ async function init() {
       : "";
     if (media)
       $("preview").textContent = credit ? "Submit photos & locations" : $("submit").textContent;
+    else
+      $("preview").textContent =
+        credit || !change.value.trim()
+          ? "Review suggestion"
+          : user
+            ? "Choose public name"
+            : "Sign in to review";
   };
-  updateSubmit(await getUser());
-  onAuthChange((_, user) => updateSubmit(user));
+  let account = await getUser();
+  updateSubmit(account);
+  onAuthChange((_, user) => {
+    account = user;
+    updateSubmit(user);
+  });
+  change.oninput = () => updateSubmit(account);
 
   $("page-title").textContent = "Contribute to " + subject.name;
   $("context").textContent = "parkId" in subject ? (park?.name ?? "") : "Park";
-  const change = $<HTMLTextAreaElement>("change");
   change.placeholder =
     collection === "parks"
       ? "Describe a missing ride, a new opening date, or anything else we should update."
       : "Tell us about the manufacturer, a height restriction, an opening date, or any other detail.";
-  change.value = draft.change ?? "";
-  input("new-name").placeholder = draft.subjectName;
-  input("new-name").value = draft.name;
+  const proposedName = draft.name;
+  if (proposedName) {
+    $("rename-field").hidden = false;
+    $("proposed-name").textContent = proposedName;
+    input("rename").checked = true;
+  }
   input("owns").checked = draft.owns;
   $<HTMLTextAreaElement>("evidence").value = draft.evidence;
   const manufacturer = catalog.organizations.find((o) => o.id === draft.addManufacturerId);
@@ -199,7 +216,7 @@ async function init() {
 
   function readFields() {
     draft.change = change.value.trim() || undefined;
-    draft.name = input("new-name").value.trim();
+    draft.name = input("rename").checked ? proposedName : "";
     draft.owns = input("owns").checked;
     draft.evidence = $<HTMLTextAreaElement>("evidence").value.trim();
     draft.addManufacturerId = input("manufacturer").checked ? manufacturer?.id : undefined;
@@ -332,7 +349,7 @@ async function init() {
     review.hidden = !visible;
     $("modes").hidden = visible;
   }
-  function prepare() {
+  const prepare = () => {
     const result = suggestion.safeParse({
       draftId: draft.id,
       collection,
@@ -363,14 +380,79 @@ async function init() {
     });
     if (!result.success) throw new Error(result.error.issues[0].message);
     return result.data;
+  };
+  async function reviewSuggestion(value: Suggestion, resume = false) {
+    $("as-written").hidden = true;
+    const status = $("extraction-status");
+    status.textContent = "";
+    if (!value.change) return showReview(value);
+    if (!publicCredit(await getUser())) {
+      if (!resume) location.assign(accountUrl);
+      return;
+    }
+    notice("Preparing your suggested edits…");
+    try {
+      const response = await fetch("/api/contributions/structure", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ collection, subjectId, change: value.change }),
+      });
+      if (!response.ok) throw new Error();
+      const result = await response.json();
+      const edits = structuredEdits.parse(result.edits);
+      if ((edits.name && value.name) || (edits.manufacturer && value.manufacturer))
+        throw new Error();
+      if (!Object.keys(edits).length) {
+        status.textContent = "An editor will review your suggestion as written.";
+        return showReview(value);
+      }
+      const merged = suggestion.parse({
+        ...value,
+        ...edits,
+        ...(result.needsEditor === false ? { originalText: value.change, change: undefined } : {}),
+      });
+      status.textContent = merged.change
+        ? "Check the AI edits below. An editor will handle the remaining changes."
+        : "Check the AI edits against your original suggestion.";
+      $("as-written").hidden = false;
+      $("as-written").onclick = () => {
+        $("as-written").hidden = true;
+        status.textContent = "An editor will review your suggestion as written.";
+        showReview(value);
+      };
+      showReview(merged);
+    } catch {
+      status.textContent =
+        "AI edits are unavailable. You can still send your original suggestion to an editor.";
+      showReview(value);
+    }
   }
   function showReview(value: Suggestion) {
     prepared = value;
     const coords = (p: Point) => p.lat + ", " + p.lng;
+    const maker = catalog.organizations.find((o) => o.id === value.manufacturer?.id);
     const rows = [
+      ...(prepared.originalText ? ["Your suggestion: " + prepared.originalText] : []),
+      ...(prepared.minimumHeight
+        ? [
+            "Minimum height: " +
+              (prepared.minimumHeight.from === null
+                ? "unrecorded"
+                : prepared.minimumHeight.from + " cm") +
+              " → " +
+              prepared.minimumHeight.to +
+              " cm",
+          ]
+        : []),
       ...(prepared.change ? ["Suggested change: " + prepared.change] : []),
       ...(prepared.manufacturer
-        ? ["Add manufacturer: " + manufacturer!.name + " (" + manufacturer!.id + ")"]
+        ? [
+            "Add manufacturer: " +
+              (maker?.name ?? prepared.manufacturer.id) +
+              " (" +
+              prepared.manufacturer.id +
+              ")",
+          ]
         : []),
       ...(prepared.name ? ["Name: " + prepared.name.from + " → " + prepared.name.to] : []),
       ...pinKeys.flatMap((key) => {
@@ -414,7 +496,7 @@ async function init() {
       await save();
       const value = prepare();
       if (media) await submit(value);
-      else showReview(value);
+      else await reviewSuggestion(value);
     });
   };
   $("edit").onclick = () => {
@@ -456,7 +538,7 @@ async function init() {
   }
   if (resumeId && saved) {
     history.replaceState(null, "", draftUrl(saved));
-    if (!media) showReview(prepare());
+    if (!media) await run(() => reviewSuggestion(prepare(), true));
   }
 }
 void init().catch((error) => notice(message(error)));

@@ -82,7 +82,12 @@ export async function publishSuggestion(
   const branch = "contributions/" + key;
   const pins = pinKeys.filter((key) => input[key]);
   const noteOnly =
-    input.change && !input.name && !input.manufacturer && !pins.length && !photos.length;
+    input.change &&
+    !input.name &&
+    !input.minimumHeight &&
+    !input.manufacturer &&
+    !pins.length &&
+    !photos.length;
   async function existingPR() {
     const response = await pulls.list({
       ...repo,
@@ -127,6 +132,26 @@ export async function publishSuggestion(
         );
       subject.name = input.name.to;
       lines.push("Name: " + quote(originalName) + " → " + quote(input.name.to));
+    }
+    if (input.minimumHeight) {
+      const current = subject.heightRestrictionCm as
+        | { min?: number; max?: number; minUnaccompanied?: number }
+        | undefined;
+      const { from, to } = input.minimumHeight;
+      if ((current?.min ?? null) !== from)
+        throw new ContributionError(
+          "The minimum height has changed. Check the current record.",
+          409,
+        );
+      if (
+        (current?.max && to > current.max) ||
+        (current?.minUnaccompanied && to > current.minUnaccompanied)
+      )
+        throw new ContributionError("The minimum conflicts with another height restriction.", 409);
+      subject.heightRestrictionCm = { ...current, min: to };
+      lines.push(
+        "Minimum height: " + (from === null ? "unrecorded" : from + " cm") + " → " + to + " cm",
+      );
     }
     if (input.manufacturer) {
       const { id, file } = input.manufacturer;
@@ -244,6 +269,7 @@ export async function publishSuggestion(
     const changes = [
       ...(input.change ? ["review suggested change"] : []),
       ...(input.name ? ["correct name"] : []),
+      ...(input.minimumHeight ? ["update minimum height"] : []),
       ...(input.manufacturer ? ["add manufacturer"] : []),
       ...pins.map((key) => "update " + pinLabel(input.collection, key).toLowerCase()),
       ...(photos.length ? [`add ${photos.length} photo${photos.length === 1 ? "" : "s"}`] : []),
@@ -255,10 +281,11 @@ export async function publishSuggestion(
         "** · [OADB contributor profile](https://oadb.fyi/contributors/" +
         contributorId +
         ").",
+      ...(input.originalText ? ["**Original suggestion**\n\n> " + quote(input.originalText)] : []),
       ...(input.change
         ? [
             "**Suggested change**\n\n> " + quote(input.change),
-            `Apply the suggestion to \`${path}\` before merging.` +
+            `Check and apply any remaining edits to \`${path}\` before merging.` +
               (noteOnly ? ` Remove the temporary note at \`${notePath}\`.` : ""),
           ]
         : []),

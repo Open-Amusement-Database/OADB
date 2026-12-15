@@ -16,6 +16,14 @@ const label = z.string().trim().min(1).max(240);
 export const maxPhotoBytes = 3 * 1024 * 1024;
 export const maxPhotos = 8;
 
+const note = z.string().trim().min(1).max(2000);
+const height = z.number().int().positive();
+export const structuredEdits = z.strictObject({
+  manufacturer: z.strictObject({ id: recordKey, file: recordKey }).optional(),
+  name: z.strictObject({ from: label, to: label }).optional(),
+  minimumHeight: z.strictObject({ from: height.nullable(), to: height.max(300) }).optional(),
+});
+
 export const suggestion = z
   .object({
     draftId: z.uuid(),
@@ -23,9 +31,9 @@ export const suggestion = z
     // File stems and immutable entity IDs sometimes differ in imported records.
     file: recordKey,
     subjectId: recordKey,
-    manufacturer: z.strictObject({ id: recordKey, file: recordKey }).optional(),
-    change: z.string().trim().min(1).max(2000).optional(),
-    name: z.object({ from: label, to: label }).optional(),
+    ...structuredEdits.shape,
+    change: note.optional(),
+    originalText: note.optional(),
     pin: edit.optional(),
     ridePin: edit.optional(),
     exitPin: edit.optional(),
@@ -37,10 +45,24 @@ export const suggestion = z
   .superRefine((value, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: "custom", message });
     const hasEdit =
-      value.change || value.name || value.manufacturer || pinKeys.some((key) => value[key]);
+      value.change ||
+      value.name ||
+      value.minimumHeight ||
+      value.manufacturer ||
+      pinKeys.some((key) => value[key]);
     if (!hasEdit && !value.photoCaptions.length)
       fail("Describe a change, correct a name or pin, or add a photo.");
     if (value.name && value.name.from === value.name.to) fail("The name is already the same.");
+    if (
+      value.minimumHeight &&
+      (value.collection === "parks" || value.minimumHeight.from === value.minimumHeight.to)
+    )
+      fail("Choose a different minimum height for this attraction.");
+    if (
+      value.originalText &&
+      (value.change || !(value.name || value.manufacturer || value.minimumHeight))
+    )
+      fail("Original text requires a structured suggestion.");
     if (value.collection === "parks" && value.manufacturer)
       fail("Only attractions can have a manufacturer.");
     if (value.collection === "parks" && (value.ridePin || value.exitPin))

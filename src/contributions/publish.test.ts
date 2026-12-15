@@ -181,3 +181,24 @@ it("adds a verified manufacturer without replacing other manufacturers", async (
   );
   expect(JSON.parse(file.content).manufacturerIds).toEqual(["vekoma", "new-company"]);
 });
+
+it("publishes reviewed height changes, preserves the original text and rejects stale values", async () => {
+  const { api, git, pulls } = github();
+  const edit = suggestion.parse({
+    ...input,
+    name: undefined,
+    photoCaptions: [],
+    minimumHeight: { from: 90, to: 100 },
+    originalText: "Minimum height is now 100 cm.",
+  });
+  await expect(
+    publishSuggestion(api, contributor, { ...edit, minimumHeight: { from: null, to: 100 } }, []),
+  ).rejects.toThrow("height has changed");
+  await publishSuggestion(api, contributor, edit, []);
+  const file = git.createTree.mock.calls[0][0].tree.find(
+    (item: { path: string }) => item.path === path,
+  );
+  expect(JSON.parse(file.content).heightRestrictionCm).toEqual({ min: 100, minUnaccompanied: 120 });
+  expect(pulls.create.mock.calls[0][0].body).toContain(edit.originalText);
+  expect(pulls.create.mock.calls[0][0].draft).toBe(false);
+});

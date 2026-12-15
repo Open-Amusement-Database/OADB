@@ -60,7 +60,8 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
             Use your own words and check your <a target="_blank" rel="noreferrer" href={contributionTerms}>right to share</a>.
           </p>
           <label id="manufacturer-field" hidden><input type="checkbox" id="manufacturer" /> Add <strong id="manufacturer-name"></strong> as a manufacturer</label>
-          <label>Corrected name <span>(optional)</span><input id="new-name" maxlength="240" class="input-field" /></label>
+          <label id="rename-field" hidden><input type="checkbox" id="rename" /> Change the name to <strong id="proposed-name"></strong></label>
+          <p class="meta-text">After sign-in, AI turns your text into proposed edits for you to check. Leave out personal details.</p>
         </div>
         <div id="locations" class="space-y-2">
           {(["ridePin", "pin", "exitPin"] as const).map(key => (
@@ -109,11 +110,13 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
     <section id="review" hidden class="glass-card space-y-4">
       <h2 class="text-xl font-semibold">Review your suggestion</h2>
       <p id="credit-label" class="font-semibold empty:hidden"></p>
+      <p id="extraction-status" class="text-sm text-sky-200 empty:hidden"></p>
       <ul id="summary" class="list-disc space-y-2 pl-5"></ul>
       <div id="review-images" class="flex flex-wrap gap-2"></div>
       <p class="meta-text">Your changes, sources, photos and contributor name will be public on GitHub. Remove any private details.</p>
       <div class="flex flex-wrap gap-3">
         <button class="primary" id="submit" type="button">Submit for review</button>
+        <button class="secondary" id="as-written" type="button" hidden>Use my text without AI edits</button>
         <button class="secondary" id="edit" type="button">Back to editing</button>
       </div>
     </section>

@@ -4,7 +4,7 @@ OADB is an open-source, community-maintained database of amusement parks, attrac
 
 ## Help improve OADB
 
-- **Found a mistake?** Choose **Suggest changes** at the bottom of a park or attraction page. Include a source. You can sign in with email when you submit.
+- **Found a mistake?** Choose **Suggest changes** at the bottom of a park or attraction page. Include a source. You can sign in with email to review your suggestion.
 - **Visiting a park?** Open [Contribute](https://oadb.fyi/contribute) and tap **I'm at a park** to share photos or mark rides, entrances and exits.
 - **Working with an AI agent?** [With GitHub](CONTRIBUTING.md#with-a-github-account), have it prepare a sourced change in your fork. [Without GitHub](CONTRIBUTING.md#without-a-github-account), connect the agent to `https://oadb.fyi/mcp` or use WebMCP and review the suggestion on OADB.
 
@@ -99,24 +99,20 @@ See [`.env.example`](.env.example) for a template. Restart the dev server (or re
 
 ## Public contributions
 
-Choose **Suggest changes** at the bottom of a published park or current attraction page.
-Describe any missing or incorrect information and how you know. You can also correct the name,
-update a park location, mark a ride, entrance or exit, and attach original photos.
-**Photos & locations** opens a separate form with direct submission and no extra preview.
-**Save on this device** keeps the draft and prepared photos in IndexedDB.
-Reopen it from `/contribute` in the same browser. **Review suggestion** saves the draft and shows
-the proposed edits and evidence. Photos and coordinates upload only when you submit. Each submission supports eight photos and 3 MB of prepared
-JPEGs in total. The photos are published under CC BY 4.0.
+Choose **Suggest changes** at the bottom of a published park or attraction page.
 
-The Netlify function verifies the contributor's Netlify Identity session. The OADB GitHub App
-writes the changes against a snapshot of main, creates a contribution branch and opens a PR.
-GitHub sign-in uses Netlify Identity. Every PR is authored by the app and credits the contributor's
-chosen public name and OADB profile. Account setup saves the name in Netlify Identity user metadata (`oadb_credit`). The server reads it from the signed-in account. Account emails stay out of the repository. CI validates the
-data on the PR. A retry of the same submission recovers the original PR.
+- **Suggest changes** opens the editor. After sign-in, **Review suggestion** sends only the suggestion text and target identifiers to a Netlify Function. The function sends the collection, current name and text to GPT-6 Luna through Netlify AI Gateway. Check the proposed name, manufacturer or minimum rider height before submitting. You can discard the AI edits and send the original text to an editor.
+- **Photos & locations** accepts park, ride, entrance and exit pins plus up to eight original photos (3 MB total after resizing). Sign in and submit directly from this form. Photos are published under CC BY 4.0.
+- **Save on this device** keeps a draft and prepared photos in IndexedDB. Reopen it from `/contribute` in the same browser. Successful submission removes the local draft.
 
-Written suggestions open draft PRs so an editor can apply the change before merging. When the
-submission contains only a written suggestion, remove the temporary JSON note in `.contributions/`
-after updating the record. OADB applies name corrections, pins, manufacturer additions and photos to the branch automatically.
+The server reads the chosen public name from Netlify Identity user metadata (`oadb_credit`).
+The OADB GitHub App creates a branch from `main` and opens a PR with the public contributor profile,
+original suggestion and evidence. Account emails stay out of Git. CI validates the data.
+Retries of an identical submission recover the same PR.
+
+Unsupported or unresolved suggestions open draft PRs. When the submission is entirely freeform,
+apply it to the record and remove the temporary JSON note in `.contributions/` before merging.
+The only contribution data written to Netlify Blobs is the one-time verification flag described below.
 
 ### Agent tools
 
@@ -136,7 +132,8 @@ To enable submissions on a Netlify deployment:
 - Enable Netlify Identity on the project. Enable email confirmation for open registration and
   optionally enable GitHub under external providers. Invite-only users can accept their
   invitation on the account page by choosing a password. Guests who sign in or confirm their
-  email in the same browser return to their saved suggestion for a final review.
+  email in the same browser return to their saved draft.
+- Enable Netlify AI Gateway for text extraction. The function uses Netlify’s runtime gateway credentials independently of Studio’s OpenAI key. Missing credentials or an unavailable model leave the original text available for manual review.
 - Set `OADB_POW_SECRET` for Netlify Functions to a random 32-byte key encoded as hex. Use a
   separate key per deploy context. The browser solves a small proof of work in a worker on
   email signup or the first GitHub submission. Invitations bypass the check. The Identity

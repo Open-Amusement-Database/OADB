@@ -122,10 +122,22 @@ test("email confirmation in another tab resumes the guest's exact review", async
   await expect(page).toHaveURL(/\/contribute\/?\?attractions=/);
   await page.getByLabel("What should we add or change?").fill("Add Vekoma.");
   await page.getByLabel("How do you know?").fill("Ride manual.");
-  await page.getByRole("button", { name: "Review suggestion" }).click();
-  await expect(page.locator("#review")).toBeVisible();
-  const draftUrl = page.url();
-  await page.getByRole("button", { name: "Sign in to submit" }).click();
+  let calls = 0;
+  await context.route("**/api/contributions/structure", (route) => {
+    calls++;
+    expect(route.request().postDataJSON()).toEqual({
+      collection: "attractions",
+      subjectId: "q15727",
+      change: "Add Vekoma.",
+    });
+    return route.fulfill({
+      json: { edits: { manufacturer: { id: "vekoma", file: "vekoma" } }, needsEditor: false },
+    });
+  });
+  await page.getByRole("button", { name: "Sign in to review" }).click();
+  await page.waitForURL(/account.*draft=/);
+  const draftId = new URL(page.url()).searchParams.get("draft")!;
+  expect(calls).toBe(0);
   await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Create account" })).toBeVisible();
   await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
@@ -156,24 +168,57 @@ test("email confirmation in another tab resumes the guest's exact review", async
   await callback.getByRole("button", { name: "Save and continue" }).click();
   await expect(callback.locator("#credit-label")).toContainText("Visitor");
   await expect(callback.locator("#summary")).toContainText("Add Vekoma.");
-  await expect(callback).toHaveURL(draftUrl);
+  expect(new URL(callback.url()).searchParams.get("draft")).toBe(draftId);
+  expect(calls).toBe(1);
+  await expect(callback.locator("#summary")).toContainText("Add manufacturer: Vekoma");
+  await callback.locator("#as-written").click();
+  await expect(callback.locator("#summary")).not.toContainText("Add manufacturer:");
+  await expect(callback.locator("#summary")).toContainText("Add Vekoma.");
   await expect(callback.getByRole("button", { name: "Submit for review" })).toBeVisible();
 });
 
-test("a written suggestion can be saved and reviewed on its own", async ({ page }) => {
-  await page.route("https://cloud.umami.is/script.js", (route) => route.abort());
+test("signed-in review falls back to the original suggestion if inference is unavailable", async ({
+  page,
+  context,
+}) => {
+  await mockIdentity(context);
+  await page.goto("/account");
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByText("You’re signed in to OADB.")).toBeVisible();
   await page.goto("/contribute?attractions=q15727");
-  const change = "Add Vekoma as the manufacturer.";
+  await expect(page.getByLabel("Corrected name")).toHaveCount(0);
+  await expect(page.getByLabel("Public contributor name")).toHaveCount(0);
   const description = page.getByLabel("What should we add or change?");
-  await description.fill(change);
-  await page.getByRole("button", { name: "Review suggestion" }).click();
+  await description.fill("Correct the name to New Python");
+  await page.locator("#preview").click();
   await expect(page.locator("#notice")).toContainText("Tell the reviewer how you know.");
-  await page.getByLabel("How do you know?").fill("The manufacturer's plaque at the entrance.");
-  await page.getByRole("button", { name: "Review suggestion" }).click();
-  await expect(page.locator("#summary")).toContainText(change);
-  await expect(page.getByRole("button", { name: "Sign in to submit" })).toBeVisible();
+  await page.getByLabel("How do you know?").fill("Ride manual.");
+  await page.route("**/api/contributions/structure", (route) => route.fulfill({ status: 503 }));
+  await page.locator("#preview").click();
+  await expect(page.locator("#extraction-status")).toContainText("unavailable");
+  await expect(page.locator("#summary")).toContainText("Correct the name to New Python");
   await page.reload();
-  await expect(description).toHaveValue(change);
+  await expect(description).toHaveValue("Correct the name to New Python");
+  await page.route("**/api/contributions/structure", (route) =>
+    route.fulfill({
+      json: { edits: { name: { from: "Python", to: "New Python" } }, needsEditor: false },
+    }),
+  );
+  await page.locator("#preview").click();
+  await expect(page.locator("#summary")).toContainText("Python → New Python");
+  await page.route("**/api/contributions", (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { challenge: null } });
+    expect(route.request().postDataBuffer()?.toString()).toContain(
+      '"name":{"from":"Python","to":"New Python"}',
+    );
+    return route.fulfill({
+      json: { url: "https://github.com/Open-Amusement-Database/OADB/pull/123" },
+    });
+  });
+  await page.locator("#submit").click();
+  await expect(page.locator("#result")).toBeVisible();
 });
 
 test("photos survive reload and sign-in and submit directly from the media form", async ({
@@ -225,6 +270,7 @@ test("photos survive reload and sign-in and submit directly from the media form"
   await expect(page.locator("#review")).toBeHidden();
   await expect(page.getByLabel("Caption for photo 1")).toHaveValue("Entrance sign");
   expect(posts).not.toContain("/api/contributions");
+  expect(posts).not.toContain("/api/contributions/structure");
   await page.getByLabel("Account", { exact: true }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page.getByRole("button", { name: "Sign in to submit" })).toBeVisible();

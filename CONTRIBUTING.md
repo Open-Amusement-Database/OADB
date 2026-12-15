@@ -43,7 +43,7 @@ Choose one connection. All three expose the same tools.
 
 #### Reviewing a suggestion
 
-Open the link to edit the suggestion. Choose your public name once during account setup. Choose **Review suggestion**, sign in or register with email, then **Submit for review**. Stay in the same browser for email confirmation so OADB can restore the local draft. The OADB GitHub App opens a PR with your credit. Preparing a link alone sends nothing to GitHub.
+Open the link to edit the suggestion. Choose your public name once during account setup. Sign in or register with email, check the proposed changes, then choose **Submit for review**. OADB uses AI to extract edits from freeform suggestions after sign-in. You can send your original wording instead. Photos and locations have a separate form with direct submission. Stay in the same browser for email confirmation so OADB can restore the local draft. The OADB GitHub App opens a PR with your credit. Preparing a link alone sends nothing to GitHub.
 
 ## Scope: what belongs in OADB
 
