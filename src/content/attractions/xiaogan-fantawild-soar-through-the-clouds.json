@@ -2,29 +2,89 @@
   "id": "xiaogan-fantawild-soar-through-the-clouds",
   "slug": "xiaogan-fantawild-soar-through-the-clouds",
   "draft": false,
-  "name": "Soar Through the Clouds",
+  "name": "Cloud Shuttle",
   "parkId": "xiaogan-fantawild-wild-continent",
   "status": "operating",
   "attractionType": "ride",
+  "description": "A linear synchronous motor launches the train onto more than 800 metres of track, with a top hat, camelback hills and zero-gravity rolls.",
+  "rideModel": {
+    "rideModelId": "jinma-lsm-launch-coaster",
+    "customConfiguration": true
+  },
+  "enclosingParkRegionId": "xiaogan-fantawild-dragon-altar",
+  "environment": "outdoor",
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 20
+  },
+  "heightRestrictionCm": {
+    "min": 120,
+    "max": 195,
+    "minUnaccompanied": 140
+  },
+  "history": [
+    {
+      "date": "2026-06-17",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Xiaogan Daily · opening day",
+          "url": "https://news.xgrb.cn/xgrb/site1/mweb/ja9o9/c30032909.html",
+          "description": "Reports visitors riding 冲上云霄 and 飞翔 on June 17, 2026."
+        }
+      ]
+    }
+  ],
   "manufacturerIds": [
     "jinma-rides"
   ],
-  "description": "Jinma launched coaster at the dinosaur-themed park in Xiaogan. Its track extends over 800 metres.",
   "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "lsmLaunch"
+    ],
     "metrics": {
       "maxSpeedKmh": 90
-    }
+    },
+    "elements": [
+      {
+        "elementId": "camelback-hill"
+      }
+    ]
   },
   "sources": [
     {
-      "name": "Jinma Rides — Soar Through the Clouds at Xiaogan",
-      "url": "https://www.jinmarides.com/jinma-rides-new-lsm-launch-coaster-soar-through-the-clouds-at-xiaogan-fantawild.html",
-      "description": "The supplier reports public operation of the park, names the launched coaster and gives a maximum speed of 90 km/h."
+      "name": "Fantawild Xiaogan · 冲上云霄",
+      "url": "https://leyou.fangte.com/project/api/ParkItem/GetItemDetail?Id=2210",
+      "description": "The park identifies 冲上云霄 and describes the experience."
     },
     {
-      "name": "InterPark — Golden Crown Awards 2026",
+      "name": "FT Wild Land · visitor map, 25 May 2026, version 1.0",
+      "url": "https://xiaogan.fangte.com/wildland/images/map.jpg",
+      "description": "The park lists 冲上云霄 in 龙坛圣地 and marks its location on the plan."
+    },
+    {
+      "name": "Jinma · Xiaogan launch coaster",
+      "url": "https://www.jinmarides.com/jinma-rides-new-lsm-launch-coaster-soar-through-the-clouds-at-xiaogan-fantawild.html",
+      "description": "Jinma calls 冲上云霄 “Soar Through the Clouds” and describes a custom LSM coaster with two alternating trains of 20 riders. Its 90 km/h maximum operating speed is preferred to the 92 km/h advertised in the visitor guide because the manufacturer specifies the operating figure."
+    },
+    {
+      "name": "Jinma · 冲上云霄, 26 June 2026",
+      "url": "https://www.jinmabrand.com/CompanyNews/info.aspx?itemid=3141",
+      "description": "Identifies the custom launch coaster in Xiaogan by its Chinese name. Fantawild uses Cloud Shuttle on the park map."
+    },
+    {
+      "name": "InterPark · Golden Crown Awards",
       "url": "https://interpark.co.uk/latest-news/golden-crown-awards-2026-ai-ip-and-park-renewal-take-centre-stage-in-xiaogan/",
-      "description": "The award report credits Jinma for the Qingyuan observation tower and the launched coaster in Xiaogan. It uses Star Ring as the tower’s English name."
+      "description": "Credits Jinma with the launched coaster at Fantawild Wild Continent."
     }
   ]
 }
