@@ -3937,13 +3937,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q114056501; https://www.unitypark.et/vac/; https://www.visitethiopia.et/space/unity-park
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Universal Studios Beijing — q18233530
-
-- Record: `src/content/parks/universal-studios-beijing-q18233530.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q18233530; https://www.universalbeijingresort.com/en; https://www.universalbeijingresort.com/en/contact/faq; https://www.universalbeijingresort.com/en/contact/faq
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Universal Studios Dubailand — q1135517
 
 - Record: `src/content/parks/universal-studios-dubailand-q1135517.json`; outcome: `notInvestigated`.
