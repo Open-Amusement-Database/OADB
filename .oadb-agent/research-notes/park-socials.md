@@ -1166,13 +1166,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3127206; http://bj.happyvalley.cn/; https://bj.happyvalley.cn/; https://www.wikidata.org/wiki/Q3127206
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Happy Valley Chengdu — q3127198
-
-- Record: `src/content/parks/happy-valley-chengdu-q3127198.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3127198; https://cd.happyvalley.cn/; https://realchengdu.com/en/attractions/happy-valley-chengdu
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Happy Valley Chongqing — q28224500
 
 - Record: `src/content/parks/happy-valley-chongqing-q28224500.json`; outcome: `notInvestigated`.
