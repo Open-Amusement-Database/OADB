@@ -476,13 +476,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5161353; https://pgsofts.pro/; http://www.conneautlakepark.com/; https://visitcrawford.org/wp-content/uploads/2022/06/Recreation-Directory.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Consolidated Hall Ilupeju — q113489544
-
-- Record: `src/content/parks/consolidated-hall-ilupeju-q113489544.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113489544; http://www.consolidatedhallmark.com/; https://www.wikidata.org/wiki/Q113489544
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Crinkley Bottom — q65122159
 
 - Record: `src/content/parks/crinkley-bottom-q65122159.json`; outcome: `notInvestigated`.

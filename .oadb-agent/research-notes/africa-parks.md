@@ -29,7 +29,9 @@ OSM admin_level 4 is the first-level boundary for DZ, EG, ET, GM, MU, NG, TD and
 
 ## Out of scope, left in draft rather than deleted
 
-Consolidated Hall Ilupeju (insurer), Exceptional Parties, Funtopia hills (water park), Giant Affairs Limited, Midas (a shop), Play Zone (mall games), Rojenny Tourist Village (a merry-go-round in a resort), Solomon Lar Amusement Park (pool and playground), Stanley Waters (a house), World Class and Unique Amusement park.
+- `q113489544` Consolidated Hall Ilupeju (15 December 2026). The [2022 directory entry](https://web.archive.org/web/20220810224231id_/https://cumaps.net/en/NG/consolidated-hall-ilupeju-lagos-p276491) matches an insurer’s office. The [Somolu listing](https://babymigo.com/lagos/consolidated-hall) lacks a street number and repeats [generic copy](https://babymigo.com/lagos/majidun-lagoon). Reconsider only with dated visitor material or a permit identifying a public ride venue, its entrance and operating period. Verify its operator and accounts separately from the insurer.
+
+Exceptional Parties, Funtopia hills (water park), Giant Affairs Limited, Midas (a shop), Play Zone (mall games), Rojenny Tourist Village (a merry-go-round in a resort), Solomon Lar Amusement Park (pool and playground), Stanley Waters (a house), World Class and Unique Amusement park.
 
 Removed `q130474195`, the street rides beside the Abu el-Abbas mosque in Alexandria. They are small swings on a public street, with no link to another park. Archived at `.oadb-agent/research/excluded-venues/2026-12-07/parks/amusement-attractions-at-abu-el-abbas-el-mursi-mosque-q130474195.json`. https://www.shorouknews.com/news/view.aspx?cdate=15062025&id=316eeb68-ae45-4d89-a174-118136a78eca
 
