@@ -466,13 +466,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q137970396; https://spaceship.chimelonghotels.cn/en
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### China Dinosaurs Park — q2963705
-
-- Record: `src/content/parks/china-dinosaurs-park-q2963705.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q2963705; http://www.cnkly.com/; http://www.cnkly.com/english/index.htm; https://visitcn.com.cn/en/attractions/changzhou-dinosaur-park
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Chinese Culture and Movie Center — q5100431
 
 - Record: `src/content/parks/chinese-culture-and-movie-center-q5100431.json`; outcome: `notInvestigated`.
