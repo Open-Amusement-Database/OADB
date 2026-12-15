@@ -588,13 +588,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q17995979; http://www.daikeien.jp/; https://hamoni.jp/en/shop/a3jkBVq9TdgP2M2LIzyK
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Dalian Discovery Kingdom — q5210918
-
-- Record: `src/content/parks/dalian-discovery-kingdom-q5210918.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5210918; http://www.discoveryland.cn/; https://www.wikidata.org/wiki/Q5210918
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Dam Sen Cultural Park — q2056423
 
 - Record: `src/content/parks/dam-sen-cultural-park-q2056423.json`; outcome: `notInvestigated`.
