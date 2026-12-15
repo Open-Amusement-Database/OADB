@@ -2662,13 +2662,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q111698151; https://www.fantawild.com/en/layout.shtml
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Oriental Heritage — q112228617
-
-- Record: `src/content/parks/q112228617-q112228617.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q112228617; https://www.cr.gov.hk/docs/wrpt/wk_new%26changednamecoys_20251006.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Oriental Heritage — q112232215
 
 - Record: `src/content/parks/q112232215-q112232215.json`; outcome: `notInvestigated`.

@@ -1,0 +1,101 @@
+{
+  "id": "wuhu-oriental-stress-express",
+  "slug": "wuhu-oriental-stress-express",
+  "draft": false,
+  "name": "The Stress Express",
+  "parkId": "q112228617",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "极地快车 · A shuttle coaster that pulls the train backwards up a lift before sending it through the same inversions in both directions.",
+  "rideModel": {
+    "rideModelId": "boomerang-coaster"
+  },
+  "capacity": {
+    "ridersPerCycle": 28,
+    "cycleTimeSeconds": 120
+  },
+  "sources": [
+    {
+      "name": "Wuhu Fantawild · 极地快车",
+      "url": "https://leyou.fangte.com/project/api/ParkItem/GetItemDetail?Id=120",
+      "description": "Mobile guide checked 15 December 2026. Reverse lift, 80 km/h and six inversions over the round trip. Annual inspection was in progress. Listed capacity of 28 and duration of 2 minutes."
+    },
+    {
+      "name": "Wuhu Fantawild · Visitor map",
+      "url": "https://wuhu.fangte.com/oriental/img/map_park.bd0bd26b.jpg",
+      "description": "The bilingual park map identifies 极地快车 at Oriental Heritage."
+    },
+    {
+      "name": "Oriental Heritage · Operating timetable",
+      "url": "https://parkm.fangte.com/api/web/getParkDetailById?park_id=20",
+      "description": "The park lists 极地快车 in its regular programme."
+    },
+    {
+      "name": "Wuhu Fantawild · Visitor guide",
+      "url": "https://wuhu.fangte.com/oriental/static/cityMsg/wuhu.json",
+      "description": "The park describes its attractions and suggested itineraries and gives its address and directions."
+    },
+    {
+      "name": "Vekoma · Wuhu Boomerang",
+      "url": "https://www.vekoma.com/references/boomerang-7",
+      "description": "The manufacturer lists 2014 and Fantawild Adventure Wuhu. The park map and a visit to both parks place the Boomerang at Oriental Heritage. The reference does not establish a former installation."
+    },
+    {
+      "name": "Richard Bannister · Wuhu, 2 May 2019",
+      "url": "https://www.bannister.org/coasters/trips/2019/0502.htm",
+      "description": "The visitor distinguishes all three gates. He reports two trains running on Jungle Trailblazer, an indoor Golden Horse mine train and a standard Vekoma Boomerang with vest restraints at Oriental Heritage."
+    },
+    {
+      "name": "German Wikipedia · Oriental Heritage in Wuhu",
+      "url": "https://de.wikipedia.org/wiki/Oriental_Heritage_(Wuhu)",
+      "description": "Lists three coasters at this park, all opened in 2015, and identifies their manufacturers."
+    },
+    {
+      "name": "Wuhu Oriental Heritage · 2026-11-15",
+      "url": "https://leyou.fangte.com/project/api/ParkItem/GetItemBusinessList?ParkId=49&SortType=1&SelectedDate=2026-11-15%2000%3A00%3A00",
+      "description": "The visitor schedule lists this attraction and its height policy."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 130,
+    "max": 200
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "vehicles": {
+    "restraintType": "vest"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "maxSpeedKmh": 80,
+      "inversionsCount": 6
+    }
+  },
+  "history": [
+    {
+      "date": "2015",
+      "title": "The Stress Express opens at Oriental Heritage",
+      "sources": [
+        {
+          "name": "German Wikipedia · Oriental Heritage in Wuhu",
+          "url": "https://de.wikipedia.org/wiki/Oriental_Heritage_(Wuhu)",
+          "description": "Lists three coasters at this park, all opened in 2015, and identifies their manufacturers."
+        },
+        {
+          "name": "Vekoma · Wuhu Boomerang",
+          "url": "https://www.vekoma.com/references/boomerang-7",
+          "description": "The manufacturer lists 2014 and Fantawild Adventure Wuhu. The park map and a visit to both parks place the Boomerang at Oriental Heritage. The reference does not establish a former installation."
+        }
+      ]
+    }
+  ]
+}
