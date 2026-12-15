@@ -2662,12 +2662,18 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q111698151; https://www.fantawild.com/en/layout.shtml
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Oriental Heritage — q112232215
+### Oriental Heritage — q112228617
 
-- Record: `src/content/parks/q112232215-q112232215.json`; outcome: `notInvestigated`.
+- Record: `src/content/parks/q112228617-q112228617.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q112232215; https://www.cr.gov.hk/docs/wrpt/wk_new%26changednamecoys_20251006.pdf
+- Evidence/discovery: https://www.wikidata.org/wiki/Q112228617; https://www.cr.gov.hk/docs/wrpt/wk_new%26changednamecoys_20251006.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+
+### Jinan Fantawild Oriental Heritage — q112232215
+
+- Record: `src/content/parks/q112232215-q112232215.json` · park-specific account not found on 2026-12-15.
+- [Visitor guide](https://jinan.fangte.com/oriental/static/cityMsg/jinan.json) mentions city WeChat accounts. The [operator contact page](https://www.fangte.com/help/contact.html) advertises the chain account. The [reopening post](https://www.sina.cn/news/detail/5256385086621500.html) is from the city tourism bureau.
+- Check an official Jinan QR code or verified account page identifying the park operator before attributing a WeChat, Douyin or Weibo profile.
 
 ### Oriental Heritage — q112255523
 
