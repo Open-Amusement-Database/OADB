@@ -1659,13 +1659,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q14704940; https://semspub.epa.gov/work/07/30023110.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Lewa Adventure — q55185408
-
-- Record: `src/content/parks/lewa-adventure-q55185408.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q55185408; https://coasterpedia.net/wiki/Lewa_Adventure
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Lidolande — q126055957
 
 - Record: `src/content/parks/lidolande-q126055957.json`; outcome: `blocked`.
