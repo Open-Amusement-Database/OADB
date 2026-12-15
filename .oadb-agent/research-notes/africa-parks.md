@@ -10,7 +10,6 @@ Checked 6 December 2026. Park enrichment only. Attraction inventories are out of
 - `q103963818` Mostaland. Operating. Opening date and the public establishment’s registered name are still unset.
 - `q2940908` Casela Nature Parks. Operating. Former name Casela World of Adventures. `q107100671` was the same park and was removed.
 - `q1256152` Dream Park, Senegambia. Defunct 21 April 2011. African Safari Company in 2008; the 2011 statement treats it as a Gaddafi-government asset.
-- `q3364125` Ben Aknoun Park. Opened 1982. Wilaya of Algiers is rebuilding the play area. The September 2025 report does not say the grounds are closed.
 - `q23058301` Hi-Impact Planet. Operating at Ibafo. Area is the operator’s 80,000 m², not the 2015 figure of 185,000 m². Company name was not on the about page.
 - `q22080800` Dreamworld Africana. Operating. The Lekki street address is the operator’s. The Wikidata pin reverses to Sangotedo and no park polygon was found.
 - `q109563614` Oaklands, Enugu. Operating. The imported name Oaksland was corrected. Slug kept.

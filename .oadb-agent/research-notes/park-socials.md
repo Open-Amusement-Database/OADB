@@ -222,13 +222,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q136842116; https://outlines.sa/hub/news/detail/16
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Ben Aknoun Park — q3364125
-
-- Record: `src/content/parks/ben-aknoun-park-q3364125.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3364125; https://www.algdz.com/en/tourism/amusement-parks-algiers
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Beothuck Village Park — q111569768
 
 - Record: `src/content/parks/beothuck-village-park-q111569768.json`; outcome: `notInvestigated`.
