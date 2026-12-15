@@ -228,13 +228,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q136842116; https://outlines.sa/hub/news/detail/16
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Beijing Shijingshan Amusement Park — q814725
-
-- Record: `src/content/parks/beijing-shijingshan-amusement-park-q814725.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q814725; http://www.bs-amusement-park.com/ChinaIn/about-e.asp; https://www.bjsjsyly.com/communal/index?action=topnavigation_63; https://english.bjsjs.gov.cn/latest/shijingshanlifeonthesubway/Landmarks_along_the_subway_line1/202302/t20230213_66569.html
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Ben Aknoun Park — q3364125
 
 - Record: `src/content/parks/ben-aknoun-park-q3364125.json`; outcome: `notInvestigated`.
