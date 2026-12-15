@@ -2,7 +2,7 @@ import type { StudioState } from "./app";
 import { FieldGitHubBackend } from "./backends/github";
 import { collections, type CollectionName, type RelationshipDefinition } from "./core/collections";
 import { historyReferences, valuesAtPath } from "./core/history-references";
-import type { RepositoryEntry } from "./core/repository";
+import { eventRunReferences, type RepositoryEntry } from "./core/repository";
 import { photoTargetKey, photoTargets, type PhotoContribution } from "./photos";
 
 function fieldBackend(state: StudioState) {
@@ -47,22 +47,26 @@ export function anchorReferencedRecords(entries: RepositoryEntry[], subject: Rep
       data: { id, ...data },
     });
   };
-  const stub = (relation: RelationshipDefinition) => {
+  const editions = eventRunReferences(subject);
+  const stub = (relation: RelationshipDefinition, id: string) => {
     const data: Record<string, unknown> = {};
     if (relation.taxonomyKind) data.kind = relation.taxonomyKind;
     if (relation.path === "featuredAttractionIds.*") data.parkId = subject.data.id;
-    if (relation.collection === "events" && typeof subject.data.parkId === "string")
+    if (relation.collection === "events" && typeof subject.data.parkId === "string") {
       data.parkIds = [subject.data.parkId];
+      data.runs = editions.filter((ref) => ref.eventId === id).map((ref) => ({ id: ref.eventRunId }));
+    }
     if (relation.collection === "parkRegions" && typeof subject.data.parkId === "string")
       data.parkId = subject.data.parkId;
     return data;
   };
   const relations = collections[subject.collection].relationships;
-  for (const relation of relations)
+  for (const relation of relations) {
     for (const value of valuesAtPath(subject.data, relation.path.split(".")))
-      if (typeof value === "string" && value) add(relation.collection, value, stub(relation));
+      if (typeof value === "string" && value) add(relation.collection, value, stub(relation, value));
+  }
   for (const reference of historyReferences(subject.data, relations))
-    add(reference.relation.collection, reference.value, stub(reference.relation));
+    add(reference.relation.collection, reference.value, stub(reference.relation, reference.value));
 }
 
 async function refresh(state: StudioState) {

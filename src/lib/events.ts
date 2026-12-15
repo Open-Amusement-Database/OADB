@@ -48,9 +48,13 @@ export function eventEditionSummary(
     : `${count} since ${firstYear}`;
 }
 
-// Require definite overlap at the recorded precision. A single known endpoint
+// Without an explicit edition, require definite overlap at the recorded precision. A single known endpoint
 // establishes participation at that date, not an indefinitely recurring booking.
-export function appearanceMatchesEdition(appearance: RunDates, edition: RunDates) {
+export function appearanceMatchesEdition(
+  appearance: RunDates & { eventRunId?: string },
+  edition: RunDates & { id?: string },
+) {
+  if (appearance.eventRunId) return appearance.eventRunId === edition.id;
   const appearanceStart = appearance.startDate ?? appearance.endDate;
   const appearanceEnd = appearance.endDate ?? appearance.startDate;
   if (!appearanceStart || !appearanceEnd || !edition.startDate || !edition.endDate) return false;
@@ -62,9 +66,9 @@ export type EventParticipant = {
   name: string;
   href?: string;
   parkName: string;
-  kind: "Show" | "Attraction" | "Area";
+  kind: "Show" | "Attraction" | "Area" | "Overlay";
   description?: string;
-  runs: EventRun[];
+  runs: (EventRun & { eventRunId?: string })[];
 };
 
 export function editionParticipants(participants: EventParticipant[], edition: EventRun) {

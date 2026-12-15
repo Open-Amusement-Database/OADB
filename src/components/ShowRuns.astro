@@ -21,6 +21,7 @@ const sortedRuns = [...runs].sort((a, b) =>
 <ul class="space-y-4">
   {sortedRuns.map((run) => {
     const event = run.eventId ? eventById.get(run.eventId) : undefined;
+    const edition = run.eventRunId && event?.event.data.runs?.find(({ id }) => id === run.eventRunId);
     const venue = run.venueId ? venueById.get(run.venueId) : undefined;
     const region = run.enclosingParkRegionId ? regionById.get(run.enclosingParkRegionId) : undefined;
     const parkSlug = venue ? parkSlugs.get(venue.parkId) : undefined;
@@ -30,10 +31,10 @@ const sortedRuns = [...runs].sort((a, b) =>
       <p class="meta-text">
         {run.startDate ? <time datetime={run.startDate}>{run.startDate}</time> : "Start date unknown"}
         {" — "}
-        {run.endDate ? <time datetime={run.endDate}>{run.endDate}</time> : "present"}
+        {run.endDate ? <time datetime={run.endDate}>{run.endDate}</time> : run.eventRunId ? "End date unknown" : "present"}
         {" · "}{run.status === "announced" ? "Announced dates; occurrence not verified" : "Confirmed run"}
       </p>
-      {event && <p class="meta-text">Event: <a href={event.href}>{event.event.data.name}</a></p>}
+      {event && <p class="meta-text">Event: <a href={edition ? `${event.href}#edition-${edition.id}` : event.href}>{event.event.data.name}{edition && ` · ${edition.label}`}</a></p>}
       {venue && <p class="meta-text">Venue: {parkSlug ? <a href={`/parks/${parkSlug}/${venue.slug}`}>{venue.name}</a> : venue.name}</p>}
       {region && <p class="meta-text">Area: {region.name}{region.status === "former" && " · Former area"}</p>}
       {run.scheduleNote && <p class="mt-1 text-sm">{run.scheduleNote}</p>}

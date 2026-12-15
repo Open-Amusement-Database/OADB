@@ -25,6 +25,19 @@ export function parseEntryPath(path: string): CollectionName | undefined {
   )?.name;
 }
 
+// Runs are nested in their event. Resolve the two IDs from the same appearance.
+export function eventRunReferences(entry: RepositoryEntry) {
+  return collections[entry.collection].relationships.flatMap((relation) => {
+    if (relation.collection !== "events" || !relation.path.endsWith(".eventId")) return [];
+    const parent = relation.path.split(".").slice(0, -1);
+    return valuesAtPath(entry.data, parent).flatMap((item) => {
+      const run = item as JsonRecord | null;
+      if (typeof run?.eventRunId !== "string" || typeof run.eventId !== "string") return [];
+      return [{ eventId: run.eventId, eventRunId: run.eventRunId, field: [...parent, "eventRunId"].join(".") }];
+    });
+  });
+}
+
 export function validateRepository(
   entries: RepositoryEntry[],
   repositoryPaths: Set<string> = new Set(),
@@ -120,6 +133,16 @@ export function validateRepository(
             message: "A show's location must belong to the same park",
           });
       }
+    }
+    for (const { eventId, eventRunId, field } of eventRunReferences(entry)) {
+      const event = ids.get("events")!.get(eventId);
+      if (!event) continue; // Missing events are reported by the relationship check.
+      const editions = event.data.runs;
+      if (!Array.isArray(editions) || !editions.some((r) => r?.id === eventRunId))
+        issues.push({
+          path: entry.path, field,
+          message: `Unknown edition '${eventRunId}' for event '${eventId}'`,
+        });
     }
     for (const reference of historyReferences(
       entry.data,
