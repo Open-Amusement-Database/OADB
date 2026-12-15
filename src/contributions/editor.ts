@@ -159,10 +159,56 @@ async function init() {
             ? "Choose public name"
             : "Sign in to review";
   };
+  const pending = $<HTMLSelectElement>("pending");
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  let loadedFor: string | undefined;
+  async function loadPending(user: User | null) {
+    if (!media || !park || loadedFor === user?.id) return;
+    loadedFor = user?.id;
+    $("grouping").hidden = true;
+    $("grouping-status").textContent = "";
+    pending.replaceChildren();
+    if (!user || !publicCredit(user)) return;
+    const params = new URLSearchParams({ parkId: park.id, timeZone });
+    try {
+      const response = await fetch("/api/contributions/history?" + params, { cache: "no-store" });
+      if (!response.ok) throw new Error();
+      const options: { key: string; number: number; subject: string; count: number }[] =
+        await response.json();
+      if (loadedFor !== user.id || !options.length) return;
+      $("append-label").textContent = "Add to today’s pending contribution at " + park.name;
+      for (const option of options) {
+        const description =
+          "#" +
+          option.number +
+          " · " +
+          option.subject +
+          (option.count > 1 ? " and " + (option.count - 1) + " more" : "");
+        pending.add(
+          new Option(description, option.key, false, String(option.number) === query.get("batch")),
+        );
+      }
+      pending.hidden = options.length === 1;
+      $("append-detail").textContent = pending.hidden ? pending.options[0].text : "";
+      input("append").checked =
+        !query.has("batch") || options.some((o) => String(o.number) === query.get("batch"));
+      input("append").onchange = () => {
+        pending.disabled = !input("append").checked;
+      };
+      pending.disabled = !input("append").checked;
+      $("grouping").hidden = false;
+    } catch {
+      if (loadedFor === user.id)
+        $("grouping-status").textContent =
+          "Couldn’t check for pending contributions. This will be submitted separately.";
+    }
+  }
   let account = await getUser();
+  void loadPending(account);
   updateSubmit(account);
   onAuthChange((_, user) => {
     account = user;
+    void loadPending(user);
     updateSubmit(user);
   });
   change.oninput = () => updateSubmit(account);
@@ -191,11 +237,11 @@ async function init() {
   }
   const editor = $<HTMLFormElement>("editor");
   const review = $("review");
-  if (draft.visiting && park) {
+  if (media && park) {
     const back = $<HTMLAnchorElement>("park-return");
     back.textContent = "← More at " + park.name;
     back.href = "/contribute?visit=" + encodeURIComponent(park.id);
-    back.hidden = false;
+    back.hidden = !draft.visiting;
   }
   if (media) editor.prepend($("photos"));
   let dirty = false;
@@ -513,16 +559,21 @@ async function init() {
       location.assign(accountUrl);
       return;
     }
+    const append = media && !$("grouping").hidden && input("append").checked ? pending.value : "";
     notice("Checking your contributor account…");
     const state = await fetch("/api/contributions", { cache: "no-store" });
     if (!state.ok || !state.headers.get("content-type")?.includes("application/json"))
       throw new Error("Contributor submissions are unavailable. Your draft is saved.");
     const data = new FormData();
     data.set("suggestion", JSON.stringify(value));
+    if (append) {
+      data.set("appendTo", append);
+      data.set("timeZone", timeZone);
+    }
     const { challenge } = await state.json();
     if (challenge) data.set("challenge", await solveChallenge(challenge));
     draft.photos.forEach(({ file }) => data.append("photo", file, "photo.jpg"));
-    notice("Opening your pull request…");
+    notice(append ? "Adding to your contribution…" : "Opening your pull request…");
     const response = await fetch("/api/contributions", { method: "POST", body: data });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Could not submit. Your draft is saved.");
@@ -533,7 +584,14 @@ async function init() {
     setReviewVisible(false);
     editor.hidden = true;
     signIn.href = "/account";
-    notice("Submitted for review.");
+    if (media && park) $("park-return").hidden = false;
+    notice(
+      result.appended
+        ? "Added to your pending contribution."
+        : append && result.appended === false
+          ? "Submitted separately. The earlier contribution is no longer available."
+          : "Submitted for review.",
+    );
     await del(draft.id, store);
     history.replaceState(null, "", "/contribute");
   }

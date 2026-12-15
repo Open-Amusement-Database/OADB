@@ -24,6 +24,7 @@ async function mockIdentity(context: BrowserContext, avatarUrl?: string, credit 
     expires_in: 3600,
     refresh_token: "test-refresh",
   };
+  await context.route("**/api/contributions/history?*", (route) => route.fulfill({ json: [] }));
   await context.route("**/.netlify/identity/settings", (route) =>
     route.fulfill({ json: { external: { github: true }, disable_signup: false } }),
   );
@@ -387,4 +388,72 @@ test("My contributions groups park entries and clears private history on sign-ou
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(card).toHaveCount(0);
   await expect(page.locator("#history-login")).toBeVisible();
+});
+
+test("add more from history selects the right pending PR and supports submitting separately", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockIdentity(context);
+  const entry = {
+    parkId: "q733234",
+    parkName: "Efteling",
+    subject: "Ravenring",
+    photos: 1,
+    locations: [],
+    written: false,
+    number: 42,
+    submittedAt: new Date().toISOString(),
+    batchKey: "a".repeat(32),
+    url: "https://github.com/Open-Amusement-Database/OADB/pull/42",
+  };
+  await page.route("**/api/contributions/history", (route) =>
+    route.fulfill({ json: [{ status: "pending", entries: [entry] }] }),
+  );
+  await page.route("**/api/contributions/history?*", (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    expect(params.get("parkId")).toBe("q733234");
+    expect(params.get("timeZone")).toBeTruthy();
+    return route.fulfill({
+      json: [
+        { key: "b".repeat(32), number: 43, subject: "Baron", count: 2 },
+        { key: entry.batchKey, number: 42, subject: "Ravenring", count: 1 },
+      ],
+    });
+  });
+  const posts: string[] = [];
+  await page.route("**/api/contributions", (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { challenge: null } });
+    posts.push(route.request().postDataBuffer()!.toString());
+    return route.fulfill({ json: { url: entry.url, appended: posts.length === 1 } });
+  });
+  await page.goto("/account");
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByText("You’re signed in to OADB.")).toBeVisible();
+  await page.goto("/my-contributions");
+  await page.getByRole("link", { name: "Add photos or locations" }).click();
+  for (const separate of [false, true]) {
+    await page.getByLabel("Find a ride or attraction").fill("Python");
+    await page.getByRole("link", { name: "Python", exact: true }).click();
+    const group = page.getByLabel("Add to today’s pending contribution at Efteling");
+    await expect(group).toBeChecked();
+    await expect(page.locator("#pending")).toHaveValue(separate ? "b".repeat(32) : entry.batchKey);
+    if (separate) await group.uncheck();
+    await page.locator("#exitPin summary").click();
+    await page.locator("#exitPin [data-lat]").fill("51.6");
+    await page.locator("#exitPin [data-lng]").fill("5.1");
+    await page.getByLabel("How do you know?").fill("GPS at the exit");
+    await page.locator("#preview").click();
+    await expect(page.locator("#notice")).toHaveText(
+      separate ? "Submitted for review." : "Added to your pending contribution.",
+    );
+    if (!separate) await page.getByRole("link", { name: /More at Efteling/ }).click();
+  }
+  expect(posts).toHaveLength(2);
+  expect(posts[0]).toContain(entry.batchKey);
+  expect(posts[0]).toContain("timeZone");
+  expect(posts[1]).not.toContain("appendTo");
 });

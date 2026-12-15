@@ -17,7 +17,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <time class="meta-text mt-1 block"></time>
         <ul class="my-4 divide-y divide-slate-700 border-y border-slate-700"></ul>
-        <a class="font-semibold"></a>
+        <div class="flex flex-wrap justify-between gap-3">
+          <a class="font-semibold"></a>
+          <a data-add class="font-semibold" hidden>Add photos or locations →</a>
+        </div>
       </article>
     </template>
     <noscript>Enable JavaScript to view your contributions.</noscript>
@@ -62,6 +65,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     const link = card.querySelector("a")!;
     link.href = first.url;
     link.textContent = "View pull request #" + first.number + " on GitHub →";
+    if (status === "pending" && first.batchKey &&
+        new Date(first.submittedAt).toDateString() === new Date().toDateString()) {
+      const more = card.querySelector<HTMLAnchorElement>("[data-add]")!;
+      more.href = "/contribute?" + new URLSearchParams({ visit: first.parkId, batch: String(first.number) });
+      more.hidden = false;
+    }
     list.append(card);
   }
 

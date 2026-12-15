@@ -4,6 +4,7 @@ import { loadCatalog, type ContributionCatalog } from "./catalog";
 import { locate } from "./pins";
 
 export function setupVisit(parkId: string | null) {
+  const batch = new URLSearchParams(location.search).get("batch");
   const button = document.querySelector<HTMLButtonElement>("#at-park")!;
   const visit = document.getElementById("visit")!;
   const status = document.getElementById("visit-status")!;
@@ -35,8 +36,10 @@ export function setupVisit(parkId: string | null) {
       const row = document.createElement("li");
       const item =
         typeof action === "string" ? document.createElement("a") : document.createElement("button");
-      if (item instanceof HTMLAnchorElement) item.href = String(action);
-      else if (typeof action === "function") item.onclick = action;
+      if (item instanceof HTMLAnchorElement) {
+        item.href = String(action);
+        if (batch && park?.id === parkId) item.href += "&batch=" + encodeURIComponent(batch);
+      } else if (typeof action === "function") item.onclick = action;
       item.className =
         "flex w-full items-center justify-between gap-3 py-3 text-left font-semibold text-sky-300";
       item.textContent = name;

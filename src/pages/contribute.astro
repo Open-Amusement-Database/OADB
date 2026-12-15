@@ -99,6 +99,13 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
         <label id="license-field" hidden><input type="checkbox" id="owns" /> I took these photos, have the right to share them and release them under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</label>
       </section>
       <p id="media-notice" class="meta-text" hidden>Photos, captions, submitted coordinates, sources and your public name will appear on GitHub.</p>
+      <div id="grouping" hidden class="glass-card space-y-2">
+        <label><input id="append" type="checkbox" checked /> <strong id="append-label"></strong></label>
+        <select id="pending" class="input-field w-full" aria-label="Pending contribution" hidden></select>
+        <p id="append-detail" class="meta-text"></p>
+        <p class="meta-text">Uncheck to submit separately.</p>
+      </div>
+      <p id="grouping-status" class="meta-text empty:hidden" role="status"></p>
       <p id="media-credit" class="font-semibold empty:hidden"></p>
       <div class="flex flex-wrap gap-3">
         <button id="preview" class="primary" type="submit">Review suggestion</button>

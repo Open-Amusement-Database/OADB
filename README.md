@@ -103,12 +103,14 @@ Choose **Suggest changes** at the bottom of a published park or attraction page.
 
 - **Suggest changes** opens the editor. After sign-in, **Review suggestion** sends only the suggestion text and target identifiers to a Netlify Function. The function sends the collection, current name and text to GPT-6 Luna through Netlify AI Gateway. Check the proposed name, manufacturer or minimum rider height before submitting. You can discard the AI edits and send the original text to an editor.
 - **Photos & locations** accepts park, ride, entrance and exit pins plus up to eight original photos (3 MB total after resizing). Sign in and submit directly from this form. Photos are published under CC BY 4.0.
+- **Add to today’s pending contribution** groups photos and locations from the same park in one pull request. Choose an earlier submission or uncheck the box to start another. You can also pick **Add photos or locations** in **My contributions**. The day follows your device’s time zone. Written suggestions always open separately.
 - **Save on this device** keeps a draft and prepared photos in IndexedDB. Reopen it from `/contribute` in the same browser. Successful submission removes the local draft.
 
 The server reads the chosen public name from Netlify Identity user metadata (`oadb_credit`).
 The OADB GitHub App creates a branch from `main` and opens a PR with the public contributor profile,
 original suggestion and evidence. Account emails stay out of Git. CI validates the data.
-Retries of an identical submission recover the same PR.
+Each addition commits against the current branch and extends the PR description. If the PR has
+closed or merged, the app opens a new one. Retrying a recorded submission returns the same link.
 
 Unsupported or unresolved suggestions open draft PRs. When the submission is entirely freeform,
 apply it to the record and remove the temporary JSON note in `.contributions/` before merging.
@@ -116,7 +118,8 @@ apply it to the record and remove the temporary JSON note in `.contributions/` b
 Open **My contributions** in the account menu to see submissions made through OADB since tracking began.
 The private `contribution-history` Blobs store groups receipts by hashed Identity ID and park.
 Each receipt records the pull request number and link, submission time, park and subject names,
-whether it includes a suggestion, photo count and location labels. Photos, coordinates, captions,
+whether it includes a suggestion, photo count and location labels. The first receipt for a group
+also records its Git branch identifier. Photos, coordinates, captions,
 suggestion text and evidence stay out of Blobs. A separate record per pull request stores its latest
 review status and update time. The verification flag is stored separately.
 
