@@ -2274,10 +2274,8 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Ocean Flower Island Fairyland Ocean Park — q137382946
 
-- Record: `src/content/parks/ocean-flower-island-fairyland-ocean-park-q137382946.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q137382946; https://www.ttgasia.com/edm/events/ITCMChina/ITCMC%202019%20Show%20Directory.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The [marine park guide](https://www.hnhhd.com/theme-park/ocean-park) links to a [resort Douyin code](https://www.hnhhd.com/images/dy.jpg) and [WeChat booking](https://www.hnhhd.com/images/order.png). Neither identifies a park-specific account.
+- Look for an official profile linked from a future marine park announcement or a photograph of the account sign at the entrance.
 
 ### Ocean Park Ha Long — q28449757
 
