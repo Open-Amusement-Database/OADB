@@ -909,10 +909,8 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Five Tigers Island — q106079842
 
-- Record: `src/content/parks/five-tigers-island-q106079842.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q106079842; https://coasteratlas.app/parks/five-tigers-island-fengman
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Five Tigers Island (五虎岛), Fengman, Jilin — no park-specific account verified. The [lake administration site](https://www.songhuahujqt.com/) advertises a wider-area mini-program and had an expired certificate on 15 December 2026.
+- Check an island ticket or the [park entrance](https://commons.wikimedia.org/wiki/File:Five_Tigers_Island_-_entrada.jpg) for a current QR code and verify the account publisher before linking it.
 
 ### Flevohof — q2265232
 
