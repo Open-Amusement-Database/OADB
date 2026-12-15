@@ -3,7 +3,8 @@
   "slug": "guangzhou-space-wonders",
   "wikidataId": "Q32170412",
   "name": "Guangzhou Space Wonders",
-  "status": "operating",
+  "localName": "广州航天奇观",
+  "status": "defunct",
   "address": {
     "locality": "Huangcun Subdistrict",
     "countryCode": "CN"
@@ -12,5 +13,37 @@
     "name": "Guangdong",
     "wikidataId": "Q15175"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Tianhe District Government, local history of Daguan Road",
+      "url": "https://www.thnet.gov.cn/zjth/thgk/lswh/",
+      "description": "Identifies 广州航天奇观 as a space science park in Dongpu and distinguishes it from the nearby 广州世界大观."
+    },
+    {
+      "name": "Tianhe District Government, Xiaoxintang redevelopment plan, 21 March 2024",
+      "url": "https://www.thnet.gov.cn/zjth/tzth/tzdt/content/post_9551773.html",
+      "description": "Confirms that 航天奇观 and 世界大观 had both closed and stood idle for years. The plan identifies the two former theme park sites separately."
+    }
+  ],
+  "history": [
+    {
+      "date": "2011",
+      "title": "Guangzhou Space Wonders closed",
+      "sources": [
+        {
+          "name": "Nanfang Daily via Sina, 5 November 2015",
+          "url": "https://news.sina.cn/gn/2015-11-05/detail-ifxkniur2854226.d.html",
+          "description": "Reports that the park on Daguan Road ceased operating in 2011 and that a driving school subsequently used the site."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
