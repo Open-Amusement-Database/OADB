@@ -1298,13 +1298,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q125952458; https://inguat.gob.gt/en/descargas-inguat-guatemala/46-guias-turisticas.html?download=592%3Aguia-de-espeleoturismo
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Ice and Snow World — q10895490
-
-- Record: `src/content/parks/ice-and-snow-world-q10895490.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q10895490; https://www.harbiniceandsnowworld.com/?lang=en; https://www.harbiniceandsnowworld.com/?lang=en
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Idlewild and Soak Zone — q3147882
 
 - Record: `src/content/parks/idlewild-and-soak-zone-q3147882.json`; outcome: `blocked`.
