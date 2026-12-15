@@ -73,20 +73,6 @@
       ]
     }
   ],
-  "eventAppearances": [
-    {
-      "label": "Dark rides",
-      "status": "confirmed",
-      "sources": [
-        {
-          "name": "Hersheypark — 2026 Halloween and Dark Nights operating programme",
-          "url": "https://www.hersheypark.com/plan-your-visit/blog/hersheypark-halloween-and-dark-nights-2026-now-open"
-        }
-      ],
-      "eventId": "hersheypark-halloween",
-      "scheduleNote": "Selected rides operate with lights out during the last hour. Laff Trakk offers the experience throughout the day."
-    }
-  ],
   "imageIds": [
     "eaafad19-e1db-4055-9978-d2303f1f1f0c",
     "835cd26c-8ca8-4cd1-a057-9f90c59ccb90",
@@ -100,5 +86,25 @@
     "6991cdf6-1964-43e9-813c-05d9b22eb556",
     "0465e7c0-ad56-4ff0-968c-26ff60192b7a"
   ],
-  "primaryImageId": "eaafad19-e1db-4055-9978-d2303f1f1f0c"
+  "primaryImageId": "eaafad19-e1db-4055-9978-d2303f1f1f0c",
+  "overlays": [
+    {
+      "name": "Lights-out rides",
+      "runs": [
+        {
+          "label": "2026",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Hersheypark — 2026 Halloween and Dark Nights operating programme",
+              "url": "https://www.hersheypark.com/plan-your-visit/blog/hersheypark-halloween-and-dark-nights-2026-now-open"
+            }
+          ],
+          "eventId": "hersheypark-halloween",
+          "scheduleNote": "Selected rides operate with lights out during the last hour. Laff Trakk offers the experience throughout the day.",
+          "eventRunId": "hersheypark-halloween-2026"
+        }
+      ]
+    }
+  ]
 }

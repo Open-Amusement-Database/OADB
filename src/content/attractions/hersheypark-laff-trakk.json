@@ -74,38 +74,51 @@
       ]
     }
   ],
-  "eventAppearances": [
-    {
-      "label": "Holly Jolly Laff Trakk",
-      "status": "confirmed",
-      "sources": [
-        {
-          "name": "Hersheypark — 2026 Christmas Candylane guide",
-          "url": "https://www.hersheypark.com/plan-your-visit/blog/hersheypark-christmas-candylane-guide-2026",
-          "description": "The park identifies current shows, overlays, and the former Tidal Force basin."
-        },
-        {
-          "name": "Hersheypark — official 2026 Christmas Candylane map",
-          "url": "https://files.uniform.global/p/4rqjlaIgTq-OB50VwU2dgA/TZqkvTf9TVyakNd7H5mZrQ-hersheypark-christmas-candylane-map.pdf"
-        }
-      ],
-      "eventId": "hersheypark-christmas-candylane"
-    },
-    {
-      "label": "Dark rides",
-      "status": "confirmed",
-      "sources": [
-        {
-          "name": "Hersheypark — 2026 Halloween and Dark Nights operating programme",
-          "url": "https://www.hersheypark.com/plan-your-visit/blog/hersheypark-halloween-and-dark-nights-2026-now-open"
-        }
-      ],
-      "eventId": "hersheypark-halloween",
-      "scheduleNote": "Selected rides operate with lights out during the last hour. Laff Trakk offers the experience throughout the day."
-    }
-  ],
   "imageIds": [
     "fe196ae3-c261-4780-b99c-a7fd1367f961"
   ],
-  "primaryImageId": "fe196ae3-c261-4780-b99c-a7fd1367f961"
+  "primaryImageId": "fe196ae3-c261-4780-b99c-a7fd1367f961",
+  "overlays": [
+    {
+      "name": "Holly Jolly Laff Trakk",
+      "runs": [
+        {
+          "label": "2026",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Hersheypark — 2026 Christmas Candylane guide",
+              "url": "https://www.hersheypark.com/plan-your-visit/blog/hersheypark-christmas-candylane-guide-2026",
+              "description": "The park identifies current shows, overlays, and the former Tidal Force basin."
+            },
+            {
+              "name": "Hersheypark — official 2026 Christmas Candylane map",
+              "url": "https://files.uniform.global/p/4rqjlaIgTq-OB50VwU2dgA/TZqkvTf9TVyakNd7H5mZrQ-hersheypark-christmas-candylane-map.pdf"
+            }
+          ],
+          "eventId": "hersheypark-christmas-candylane",
+          "eventRunId": "hersheypark-christmas-candylane-2026",
+          "description": "A Christmas tree stands at the center of the coaster, and a holiday soundtrack plays during the ride."
+        }
+      ]
+    },
+    {
+      "name": "Lights-out rides",
+      "runs": [
+        {
+          "label": "2026",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Hersheypark — 2026 Halloween and Dark Nights operating programme",
+              "url": "https://www.hersheypark.com/plan-your-visit/blog/hersheypark-halloween-and-dark-nights-2026-now-open"
+            }
+          ],
+          "eventId": "hersheypark-halloween",
+          "scheduleNote": "Selected rides operate with lights out during the last hour. Laff Trakk offers the experience throughout the day.",
+          "eventRunId": "hersheypark-halloween-2026"
+        }
+      ]
+    }
+  ]
 }

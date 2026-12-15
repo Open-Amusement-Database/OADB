@@ -29,27 +29,30 @@
     "min": 90,
     "minUnaccompanied": 110
   },
-  "eventIds": [
-    "great-yarmouth-fairground-frights"
-  ],
-  "eventAppearances": [
+  "overlays": [
     {
-      "eventId": "great-yarmouth-fairground-frights",
-      "label": "Not So Fun Factory",
-      "startDate": "2026-10-25",
-      "endDate": "2026-10-31",
-      "status": "confirmed",
-      "scheduleNote": "Event window, excluding 26 October; 24 October was cancelled.",
-      "sources": [
+      "name": "Not So Fun Factory",
+      "runs": [
         {
-          "name": "Pleasure Beach — Fairground Frights",
-          "url": "https://pleasure-beach.co.uk/news-events/fairground-frights/",
-          "description": "2026 event lists named mazes and overlays on established rides; also documents 2022 and 2023 editions."
-        },
-        {
-          "name": "Pleasure Beach — event cancellation",
-          "url": "https://pleasure-beach.co.uk/important-announcement-regarding-fairground-frights-24-10-26/",
-          "description": "24 October 2026 was cancelled due to weather."
+          "eventId": "great-yarmouth-fairground-frights",
+          "label": "2026",
+          "startDate": "2026-10-25",
+          "endDate": "2026-10-31",
+          "status": "confirmed",
+          "scheduleNote": "Event window, excluding 26 October; 24 October was cancelled.",
+          "sources": [
+            {
+              "name": "Pleasure Beach — Fairground Frights",
+              "url": "https://pleasure-beach.co.uk/news-events/fairground-frights/",
+              "description": "2026 event lists named mazes and overlays on established rides; also documents 2022 and 2023 editions."
+            },
+            {
+              "name": "Pleasure Beach — event cancellation",
+              "url": "https://pleasure-beach.co.uk/important-announcement-regarding-fairground-frights-24-10-26/",
+              "description": "24 October 2026 was cancelled due to weather."
+            }
+          ],
+          "eventRunId": "great-yarmouth-fairground-frights-2026"
         }
       ]
     }
