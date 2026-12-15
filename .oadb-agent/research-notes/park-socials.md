@@ -1098,13 +1098,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - No current account verified for the proposed New Caney theme park (`notFound`, 2026-12-14). The [district website](https://www.chron.com/neighborhood/humble/news/article/Grand-Texas-Sports-and-Entertainment-District-9516629.php) no longer loaded and [Chron](https://www.chron.com/news/houston-texas/article/big-rivers-waterpark-homes-crossing-22305680.php/) reported a possible Facebook page replacement.
 - Recheck when the developer issues a new project update linking a theme park account. [Big Rivers](https://media.bigriverswaterpark.com/prod/uploads/2021/09/Local-Destination-Adds-New-Attractions.pdf) has separate attractions and channels.
 
-### Grand World Scenic Park — q5595274
-
-- Record: `src/content/parks/grand-world-scenic-park-q5595274.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5595274; https://workspaceupdates.googleblog.com/2023/04/new-community-features-for-google-chat-and-an-update-currents%20.html; https://en.wikipedia.org/wiki/Grand_World_Scenic_Park
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Greenhills Adventure Park — q5604131
 
 - Record: `src/content/parks/greenhills-adventure-park-q5604131.json`; outcome: `blocked`.
