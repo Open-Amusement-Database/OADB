@@ -96,26 +96,32 @@
       "description": "Same ride platforms and vehicles, with a new music presentation."
     }
   ],
-  "eventAppearances": [
-    {
-      "label": "Alien Swirling Saucers holiday playlist",
-      "status": "confirmed",
-      "sources": [
-        {
-          "name": "Disney Parks Blog — 2026 holiday calendar and Sunset Seasons Greetings overlays",
-          "url": "https://disneyparksblog.com/wdw/holidays-at-disney-world-christmas-lights-deals-and-more/"
-        },
-        {
-          "name": "Walt Disney World — Alien Swirling Saucers",
-          "url": "https://disneyworld.disney.go.com/attractions/hollywood-studios/alien-swirling-saucers/"
-        }
-      ],
-      "startDate": "2026-11-04",
-      "endDate": "2027-01-06",
-      "eventId": "hollywood-studios-holidays"
-    }
-  ],
   "manufacturerIds": [
     "zamperla"
+  ],
+  "overlays": [
+    {
+      "name": "Alien Swirling Saucers holiday playlist",
+      "runs": [
+        {
+          "label": "2026 resort holiday season",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Disney Parks Blog — 2026 holiday calendar and Sunset Seasons Greetings overlays",
+              "url": "https://disneyparksblog.com/wdw/holidays-at-disney-world-christmas-lights-deals-and-more/"
+            },
+            {
+              "name": "Walt Disney World — Alien Swirling Saucers",
+              "url": "https://disneyworld.disney.go.com/attractions/hollywood-studios/alien-swirling-saucers/"
+            }
+          ],
+          "startDate": "2026-11-04",
+          "endDate": "2027-01-06",
+          "eventId": "hollywood-studios-holidays",
+          "eventRunId": "hollywood-studios-holidays-2026"
+        }
+      ]
+    }
   ]
 }

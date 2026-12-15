@@ -92,24 +92,30 @@
       ]
     }
   ],
-  "eventAppearances": [
-    {
-      "label": "Living with the Land — Glimmering Greenhouses",
-      "startDate": "2026-11-27",
-      "endDate": "2027-01-06",
-      "status": "confirmed",
-      "sources": [
-        {
-          "name": "Walt Disney World — 2026 Living with the Land — Glimmering Greenhouses",
-          "url": "https://disneyworld.disney.go.com/es-mx/attractions/epcot/glimmering-greenhouses/",
-          "description": "The operator gives November 27, 2026 through January 6, 2027 for the seasonal ride overlay."
-        }
-      ],
-      "eventId": "epcot-festival-of-the-holidays"
-    }
-  ],
   "location": {
     "lat": 28.373973,
     "lng": -81.5528405
-  }
+  },
+  "overlays": [
+    {
+      "name": "Living with the Land — Glimmering Greenhouses",
+      "runs": [
+        {
+          "label": "2026",
+          "startDate": "2026-11-27",
+          "endDate": "2027-01-06",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Walt Disney World — 2026 Living with the Land — Glimmering Greenhouses",
+              "url": "https://disneyworld.disney.go.com/es-mx/attractions/epcot/glimmering-greenhouses/",
+              "description": "The operator gives November 27, 2026 through January 6, 2027 for the seasonal ride overlay."
+            }
+          ],
+          "eventId": "epcot-festival-of-the-holidays",
+          "eventRunId": "epcot-festival-of-the-holidays-2026"
+        }
+      ]
+    }
+  ]
 }
