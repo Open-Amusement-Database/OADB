@@ -62,6 +62,6 @@ const anniversaryImage = anniversary?.imageId ? images.get(anniversary.imageId) 
         </p>
       ) : detail && <p>{detail}</p>}
     </div>
-    <a slot="meta" href={anniversary.source.url} class="text-sky-200">{anniversary.source.name}</a>
+    <p slot="meta">source: <a href={anniversary.source.url} class="text-sky-200">{anniversary.source.name}</a></p>
   </HomeFeature>
 )}
