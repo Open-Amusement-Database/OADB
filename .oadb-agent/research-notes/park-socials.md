@@ -1131,13 +1131,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q17216562; http://haikarat.com/; https://kanmon.gr.jp/kanmon2020/en/detail/51.html
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Hainan Ocean Paradise — q56300348
-
-- Record: `src/content/parks/hainan-ocean-paradise-q56300348.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q56300348; https://www.cmas.org/media/com_eventbooking/2026%20CMAS%20Mermaid%20World%20Cup%202026%20China%20Mermaid%20Open%20Event%20Announcement.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Hallyuwood — q623745
 
 - Record: `src/content/parks/hallyuwood-q623745.json`; outcome: `notInvestigated`.
@@ -1687,13 +1680,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/lewa-adventure-q55185408.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q55185408; https://coasterpedia.net/wiki/Lewa_Adventure
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Li'an Ocean Harbor Theme Park — q6538591
-
-- Record: `src/content/parks/lian-ocean-harbor-theme-park-q6538591.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6538591; https://www.adanione.com/international-hotels/hotels-in-lingshui-ct-china
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Lidolande — q126055957
