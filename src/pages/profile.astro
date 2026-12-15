@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Profile settings">
+  <div id="settings" class="mx-auto max-w-xl">
+    <h1 class="text-3xl font-bold">Profile settings</h1>
+    <p id="profile-status" class="mt-4 text-sky-200 empty:hidden" role="status">Loading your profile…</p>
+    <p id="profile-error" class="mt-4 text-rose-200 empty:hidden" role="alert"></p>
+    <a id="profile-login" href="/account?profile" hidden>Sign in to edit your profile →</a>
+    <div id="profile-fields" class="mt-6 space-y-5" hidden>
+      <form class="glass-card space-y-3" id="name-form">
+        <label>Display name<input id="display-name" class="input-field" autocomplete="nickname" maxlength="240" required /></label>
+        <p class="meta-text">Your public credit on OADB and GitHub. Your next contribution will propose the change to your published profile.</p>
+        <button>Save name</button>
+      </form>
+      <form class="glass-card space-y-3" id="email-form">
+        <label>Email address<input class="input-field" id="profile-email" type="email" autocomplete="email" required /></label>
+        <p class="meta-text" id="email-help">Private to this sign-in. Confirm a new address from your inbox.</p>
+        <button>Change email</button>
+      </form>
+      <section id="github-section" class="glass-card space-y-3">
+        <h2 class="text-xl font-semibold">GitHub</h2>
+        <p id="github-account"></p>
+        <p class="meta-text">Linked sign-ins share a public contributor profile, display name and contribution history. Your email stays private.</p>
+        <form id="link-form" class="space-y-3" hidden>
+          <label id="current-password-label">OADB password<input id="current-password" class="input-field" type="password" autocomplete="current-password" required /></label>
+          <button>Link GitHub account</button>
+        </form>
+        <div id="linked" hidden>
+          <p class="meta-text mb-3">Unlinking separates your contribution history. It won’t remove previous public credits or disable GitHub sign-in with a matching verified email.</p>
+          <button type="button" id="unlink">Unlink GitHub</button>
+        </div>
+      </section>
+      <form id="password-form" class="glass-card space-y-3" hidden>
+        <h2 class="text-xl font-semibold">Email sign-in</h2>
+        <p class="meta-text">Set a password to use this account with your email address as well as GitHub.</p>
+        <label>New password<input class="input-field" id="new-password" type="password" autocomplete="new-password" required minlength="8" /></label>
+        <button>Save password</button>
+      </form>
+      <a id="settings-return" href="/my-contributions" class="inline-block font-semibold">My contributions →</a>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  #settings [hidden] { display:none; }
+  label { display:block; font-weight:600; }
+  input { display:block; margin-top:.4rem; font-weight:400; }
+  button { padding:.55rem .95rem; border-radius:.6rem; font-weight:600; background:#7dd3fc; color:#082f49; cursor:pointer; }
+  #unlink { color:#fecdd3; background:transparent; border:1px solid #fb7185; }
+  :focus-visible { outline:2px solid #7dd3fc; outline-offset:3px; }
+  [inert] { opacity:.7; }
+</style>
+<script>
+  import "../contributions/settings";
+</script>

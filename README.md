@@ -106,7 +106,20 @@ Choose **Suggest changes** at the bottom of a published park or attraction page.
 - **Add to today’s pending contribution** groups photos and locations from the same park in one pull request. Choose an earlier submission or uncheck the box to start another. You can also pick **Add photos or locations** in **My contributions**. The day follows your device’s time zone. Written suggestions always open separately.
 - **Save on this device** keeps a draft and prepared photos in IndexedDB. Reopen it from `/contribute` in the same browser. Successful submission removes the local draft.
 
-The server reads the chosen public name from Netlify Identity user metadata (`oadb_credit`).
+Use **Profile settings** in the account menu to change your display name or email and to link or unlink GitHub.
+New GitHub signups use the numerical ID from the GitHub avatar supplied to the server at signup.
+Older accounts and accounts without a recognizable signup avatar can link manually. For an email
+account, confirm your OADB password and authorize GitHub. If you already signed up with GitHub,
+sign in with GitHub and set a password in Profile settings to use email sign-in too.
+
+Sign-ins linked to the same GitHub account share the public `github-<id>` contributor profile used
+by Studio. The next submission proposes any display name change in Git. Unlinking separates future
+credit and history without changing published credits or disabling Netlify Identity sign-in with a
+matching verified email. Only the original sign-in can append to a pending submission.
+
+The server uses the shared display name when linked and otherwise reads `oadb_credit` from Netlify
+Identity. The private `contributor-profiles` store keeps hashed Identity IDs, GitHub IDs, the GitHub
+login when available and shared names. OADB does not persist GitHub tokens from profile linking.
 The OADB GitHub App creates a branch from `main` and opens a PR with the public contributor profile,
 original suggestion and evidence. Account emails stay out of Git. CI validates the data.
 Each addition commits against the current branch and extends the PR description. If the PR has
@@ -115,7 +128,9 @@ closed or merged, the app opens a new one. Retrying a recorded submission return
 Unsupported or unresolved suggestions open draft PRs. When the submission is entirely freeform,
 apply it to the record and remove the temporary JSON note in `.contributions/` before merging.
 
-Open **My contributions** in the account menu to see submissions made through OADB since tracking began.
+Open **My contributions** to see submissions from linked sign-ins and pull requests opened directly
+on GitHub, including from forks. The webhook records public PR titles, numbers, links, timestamps and
+status under the GitHub author's numerical ID. Older PRs appear only if a webhook event arrives for them.
 The private `contribution-history` Blobs store groups receipts by hashed Identity ID and park.
 Each receipt records the pull request number and link, submission time, park and subject names,
 whether it includes a suggestion, photo count and location labels. The first receipt for a group
@@ -142,6 +157,10 @@ To enable submissions on a Netlify deployment:
   optionally enable GitHub under external providers. Invite-only users can accept their
   invitation on the account page by choosing a password. Guests who sign in or confirm their
   email in the same browser return to their saved draft.
+- For manual account linking, check the [GitHub OAuth provider](https://docs.netlify.com/manage/security/secure-access-to-sites/oauth-provider-tokens/)
+  under **Project configuration → Security → OAuth**. This uses Studio's existing provider and the
+  callback `https://api.netlify.com/auth/done`. Linking requests only `read:user`. The Netlify Function
+  checks the token with [GitHub's authenticated user endpoint](https://docs.github.com/en/rest/users/users#get-the-authenticated-user).
 - Enable Netlify AI Gateway for text extraction. The function uses Netlify’s runtime gateway credentials independently of Studio’s OpenAI key. Missing credentials or an unavailable model leave the original text available for manual review.
 - Set `OADB_POW_SECRET` for Netlify Functions to a random 32-byte key encoded as hex. Use a
   separate key per deploy context. The browser solves a small proof of work in a worker on

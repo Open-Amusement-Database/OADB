@@ -40,10 +40,14 @@ import { faGithub } from "@fortawesome/free-brands-svg-icons";
         <label class="block font-semibold">Public contributor name
           <input id="credit" class="input-field mt-1.5 font-normal" required maxlength="240" autocomplete="nickname" />
         </label>
+        <label id="suggest-link" class="block text-sm text-slate-200" hidden>
+          <input type="checkbox" id="link-after" /> Link GitHub next to include my pull requests
+        </label>
         <button type="submit" class="w-full rounded-xl bg-sky-300 px-4 py-2.5 font-semibold text-sky-950 hover:bg-sky-200">Save and continue</button>
       </form>
       <p id="error" role="alert" class="mt-3 text-sm text-rose-200 empty:hidden"></p>
       <p id="signup-status" role="status" class="meta-text mt-2 empty:hidden"></p>
+      <a id="link-github" href="/profile?link" class="mt-4 block font-semibold" hidden>Link GitHub to include your pull requests →</a>
       <a id="continue" class="mt-6 inline-block font-semibold" href="/" hidden>Go to OADB →</a>
     </section>
   </div>
