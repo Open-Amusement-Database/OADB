@@ -422,12 +422,10 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q60767896; https://en.wikipedia.org/wiki/Changying_Global_100_Fantasy_Park
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Chengdu World Sci-fi Park — q131151002
+### World Science Fiction Park — q131151002
 
-- Record: `src/content/parks/chengdu-world-sci-fi-park-q131151002.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q131151002; https://www.trip.com/moments/poi-chengdu-science-fiction-museum-144562466/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- No park-specific account found for 世界科幻公园 at Jingrong Lake, Pidu, Chengdu. [Pidu district's 2026 guide](https://m.thepaper.cn/newsDetail_forward_32611432) directs visitors to the 成都科幻馆 WeChat account for museum programming.
+- Check an entrance QR code or a new park-wide management notice for an account explicitly serving the entire park.
 
 ### Chōgen no Sato — q11644816
 
