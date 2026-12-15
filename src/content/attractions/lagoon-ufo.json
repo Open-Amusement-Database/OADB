@@ -1,0 +1,54 @@
+{
+  "id": "lagoon-ufo",
+  "slug": "lagoon-ufo",
+  "draft": false,
+  "name": "UFO",
+  "parkId": "q3216196",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "A standing spinning ride that operated for one season.",
+  "rideModel": {
+    "rideModelId": "huss-ufo"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "sources": [
+    {
+      "name": "Lagoon History Project — current and former attractions",
+      "url": "https://lagoonhistory.com/project/attractions/"
+    },
+    {
+      "name": "Lagoon History Project — UFO",
+      "url": "https://lagoonhistory.com/project/attractions/ufo/"
+    },
+    {
+      "name": "Deseret News — Changes traditional at Lagoon",
+      "url": "https://www.deseret.com/1993/4/12/19041738/changes-traditional-at-lagoon/",
+      "description": "The 1993 retrospective lists attractions and changes by season. Some dates differ from detailed installation histories."
+    }
+  ],
+  "history": [
+    {
+      "date": "1982-04-17",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "title": "Public operation ends",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    }
+  ]
+}

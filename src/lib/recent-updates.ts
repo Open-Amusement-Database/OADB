@@ -5,6 +5,7 @@ export type HistorySubject = {
   name: string;
   href?: string;
   imageId?: string;
+  fallbackSrc?: string;
   history: HistoryEvent[];
   /** Installations of a relocated ride, so an event can name the park it happened at. */
   places?: EventPlace[];

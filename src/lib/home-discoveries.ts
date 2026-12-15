@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { placeForEvent } from "./history-place";
 import type { HistorySubject } from "./recent-updates";
 
 // Stable for a calendar day, including when a CDN cache misses.
@@ -23,18 +24,32 @@ export function randomDiscovery<T extends { primaryImageId?: string }>(
   return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
 }
 
-export function historyAnniversary(subjects: readonly HistorySubject[], today: string) {
+export function historyAnniversary(
+  subjects: readonly HistorySubject[],
+  today: string,
+  images: ReadonlyMap<string, unknown>,
+) {
   const matches = subjects.flatMap((subject) => {
     if (!subject.href) return [];
     return subject.history.flatMap((event) => {
       const date = event.date;
       if (!date || date >= today || date.slice(4) !== today.slice(4)) return [];
       const source = event.sources?.find((source) => source.url);
-      return source ? [{ subject, event, date, source }] : [];
+      if (!source) return [];
+      const place = placeForEvent(subject, event);
+      // A relocated ride's current photo may show a different park.
+      const imageId = [
+        ...(event.imageIds ?? []),
+        ...(place.imageIds ?? []),
+        place.atCurrentPark === false ? undefined : subject.imageId,
+      ].find((id) => id && images.has(id));
+      return [{ subject, event, date, source, place, imageId }];
     });
   });
-  const milestones = matches.filter(({ event }) => event.changes?.some(({ path }) =>
+  const illustrated = matches.filter(({ imageId }) => imageId);
+  const pool = illustrated.length ? illustrated : matches;
+  const milestones = pool.filter(({ event }) => event.changes?.some(({ path }) =>
     ["status", "parkId", "name", "ownership"].includes(path),
   ));
-  return dailyPick(milestones.length ? milestones : matches, today);
+  return dailyPick(milestones.length ? milestones : pool, today);
 }

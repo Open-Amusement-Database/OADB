@@ -1,0 +1,147 @@
+{
+  "id": "cotaland-tumbleweed-stampede",
+  "slug": "cotaland-tumbleweed-stampede",
+  "name": "Tumbleweed Stampede",
+  "parkId": "cotaland-austin",
+  "draft": false,
+  "status": "underConstruction",
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-big-air-spinning-coaster"
+  },
+  "sources": [
+    {
+      "name": "Amusement Today — Myrtle Beach Funplex opening",
+      "url": "https://amusementtoday.com/issues/2021/202106/assets/downloads/AT-JUNE-2021i.pdf#page=10",
+      "description": "May 21 opening, Fun in the Sun name, SBF-Visa Big Air Coaster and two looping cars."
+    },
+    {
+      "name": "Attractions Magazine — Funplex closure and dispersal",
+      "url": "https://attractionsmagazine.com/fun-spot-america-rides-funplex/",
+      "description": "Reports September 2024 closure. This coaster was not among the five rides reported going to Fun Spot."
+    },
+    {
+      "name": "American Coaster Enthusiasts — COTALand Opens at Last",
+      "url": "https://www.ridewithace.com/blogs/ace-news/2026/11/05/cotaland-opens-at-last",
+      "description": "Traces Fun in the Sun and its two looping cars to Tumbleweed Stampede. Describes a late fall debut prospectively, without a confirmed public opening date."
+    },
+    {
+      "name": "Screamscape — COTA Land, October 10, 2026",
+      "url": "https://www.screamscape.com/html/cota_land.htm",
+      "description": "Reports track behind construction walls at opening. The December park directory still omits this coaster. A later guest opening remains unverified."
+    },
+    {
+      "name": "Theme Park Archive — COTALAND photographs",
+      "url": "https://www.themeparkarchive.com/parks/cotaland/big-air-coaster",
+      "description": "October 2026 photos show the assembled yellow coaster track at the new site."
+    },
+    {
+      "name": "SBF-Visa — Big Air Spinning Coaster",
+      "url": "https://www.sbfvisagroup.com/rides/family-rides/spinning-coasters/big-air-spinning-coaster/",
+      "description": "Mixed spinning cars and one or two forward looping cars. Several layouts are offered."
+    },
+    {
+      "name": "COTALAND — attraction directory",
+      "url": "https://cotaland.com/rides/",
+      "description": "December 14, 2026 check. No listing yet for the sixth coaster."
+    }
+  ],
+  "history": [
+    {
+      "date": "2021-05-21",
+      "title": "Opened as Fun in the Sun at The Funplex Myrtle Beach",
+      "sources": [
+        {
+          "name": "Amusement Today — Myrtle Beach Funplex opening",
+          "url": "https://amusementtoday.com/issues/2021/202106/assets/downloads/AT-JUNE-2021i.pdf#page=10",
+          "description": "May 21 opening, Fun in the Sun name, SBF-Visa Big Air Coaster and two looping cars."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "funplex-myrtle-beach"
+        },
+        {
+          "path": "name",
+          "newValue": "Fun in the Sun"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "sbf-visa-group"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "sbf-visa-big-air-spinning-coaster"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2024-09",
+      "title": "Myrtle Beach park closed",
+      "sources": [
+        {
+          "name": "Attractions Magazine — Funplex closure and dispersal",
+          "url": "https://attractionsmagazine.com/fun-spot-america-rides-funplex/",
+          "description": "Reports September 2024 closure. This coaster was not among the five rides reported going to Fun Spot."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Installed in Austin as Tumbleweed Stampede",
+      "sources": [
+        {
+          "name": "American Coaster Enthusiasts — COTALand Opens at Last",
+          "url": "https://www.ridewithace.com/blogs/ace-news/2026/11/05/cotaland-opens-at-last",
+          "description": "Traces Fun in the Sun and its two looping cars to Tumbleweed Stampede. Describes a late fall debut prospectively, without a confirmed public opening date."
+        },
+        {
+          "name": "Screamscape — COTA Land, October 10, 2026",
+          "url": "https://www.screamscape.com/html/cota_land.htm",
+          "description": "Reports track behind construction walls at opening. The December park directory still omits this coaster. A later guest opening remains unverified."
+        },
+        {
+          "name": "Theme Park Archive — COTALAND photographs",
+          "url": "https://www.themeparkarchive.com/parks/cotaland/big-air-coaster",
+          "description": "October 2026 photos show the assembled yellow coaster track at the new site."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "funplex-myrtle-beach",
+          "newValue": "cotaland-austin"
+        },
+        {
+          "path": "name",
+          "oldValue": "Fun in the Sun",
+          "newValue": "Tumbleweed Stampede"
+        },
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "underConstruction"
+        }
+      ]
+    }
+  ]
+}

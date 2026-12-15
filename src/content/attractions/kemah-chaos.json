@@ -1,0 +1,81 @@
+{
+  "id": "kemah-chaos",
+  "slug": "chaos",
+  "draft": false,
+  "parkId": "q6386811",
+  "name": "Chaos",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A spinning Chance ride that came from Six Flags Fiesta Texas and was damaged in Hurricane Ike.",
+  "rideModel": {
+    "rideModelId": "chance-chaos"
+  },
+  "manufacturerIds": [
+    "chance-rides"
+  ],
+  "sources": [
+    {
+      "name": "SFFT Source — Former attractions",
+      "url": "https://www.sfftsource.com/past-attractions",
+      "description": "Identifies Chance Chaos, 1999–2005, and explicitly reports relocation from Fiesta Texas to Kemah."
+    },
+    {
+      "name": "Coasterpedia — Chaos (Kemah Boardwalk)",
+      "url": "https://coasterpedia.net/wiki/Chaos_(Kemah_Boardwalk)",
+      "description": "Reports both sites and the 2008 Kemah season, with June and July photographs. Damaged in September and subsequently removed."
+    },
+    {
+      "name": "Landry’s — Hurricane Ike",
+      "url": "https://www.sec.gov/Archives/edgar/data/908652/000119312509228328/d10qa.htm",
+      "description": "The September 13, 2008 storm damaged the rides, restaurants, boardwalk and infrastructure."
+    }
+  ],
+  "history": [
+    {
+      "date": "1999",
+      "title": "Opened at Six Flags Fiesta Texas",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q2521644"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "chance-rides"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "chance-chaos"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Last season at Six Flags Fiesta Texas"
+    },
+    {
+      "date": "2008",
+      "title": "Opened at Kemah Boardwalk after relocation",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q6386811",
+          "oldValue": "q2521644"
+        }
+      ]
+    },
+    {
+      "date": "2008-09",
+      "title": "Damaged by Hurricane Ike and subsequently removed"
+    }
+  ]
+}

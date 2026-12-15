@@ -1,25 +1,61 @@
 ---
 import { getCollection } from "astro:content";
 import EntitySearch from "./EntitySearch.astro";
-import { getPublishedCollection, imagePathToPublicUrl } from "../lib/data";
+import { byId, getPublishedCollection, imagePathToPublicUrl } from "../lib/data";
 import { imageAttribution } from "../lib/image-attribution";
 import { isNoDerivatives } from "../lib/photo-license";
 import type { HeroImage } from "../lib/hero-images";
+import { waterparksForPark } from "../lib/waterparks";
 
-const [images, licenses, contributors] = await Promise.all([
+const [images, licenses, contributors, parks, destinations, attractions] = await Promise.all([
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
   getCollection("contributors"),
+  getPublishedCollection("parks"),
+  getPublishedCollection("destinations"),
+  getPublishedCollection("attractions"),
 ]);
 const licenseById = new Map(licenses.map(({ data }) => [data.id, data]));
 const contributorById = new Map(contributors.map(({ data }) => [data.id, data]));
+const parkById = byId(parks);
+const destinationById = byId(destinations);
+const subjects = new Map<string, HeroImage["subject"]>();
+
+function linkImages(
+  entity: { name: string; imageIds?: string[]; primaryImageId?: string },
+  href: string,
+  park?: HeroImage["subject"]["park"],
+) {
+  const subject = { name: entity.name, href, park };
+  for (const id of entity.imageIds ?? []) subjects.set(id, subject);
+  if (entity.primaryImageId) subjects.set(entity.primaryImageId, subject);
+}
+
+for (const { data } of parks) {
+  const href = `/parks/${data.slug}`;
+  linkImages(data, href);
+  const destination = destinationById.get(data.destinationId ?? "")?.data;
+  for (const waterpark of waterparksForPark(data, destination)) {
+    linkImages(waterpark, `${href}#waterparks-heading`);
+  }
+}
+// A ride photo can also illustrate its park. Prefer the ride's own page.
+for (const { data } of attractions) {
+  const park = parkById.get(data.parkId)?.data;
+  if (!park) continue;
+  const parkHref = `/parks/${park.slug}`;
+  linkImages(data, `${parkHref}/${data.slug}`, { name: park.name, href: parkHref });
+}
+
 const candidates: HeroImage[] = images.flatMap(({ data }) => {
   const license = licenseById.get(data.licenseId);
-  if (!data.suitableHeroImage || !license || isNoDerivatives(data.licenseId)) return [];
+  const subject = subjects.get(data.id);
+  if (!data.suitableHeroImage || !subject || !license || isNoDerivatives(data.licenseId)) return [];
   const credit = imageAttribution(data, contributorById);
   return [{
     id: data.id,
     src: imagePathToPublicUrl(data.path),
+    subject,
     description: data.description,
     attribution: credit.name,
     attributionUrl: credit.url,
@@ -49,13 +85,19 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
   />
   <h1 id="hero-heading" class="mt-6 text-xl font-semibold drop-shadow-lg sm:text-3xl">Open Amusement Database</h1>
   <div class="relative z-20 mx-auto mt-8 max-w-2xl"><EntitySearch large /></div>
-  <p class="mt-4 text-sm text-slate-200">Looking for inspiration? <a href="/parks">Browse parks by country</a></p>
+  <p class="mt-4 text-sm text-slate-200">Looking for inspiration? <a href="/parks">Browse parks by country</a> or <a href="/query">build a query</a>.</p>
 
   <div class="mt-12 flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2 text-left text-xs text-slate-300 sm:mt-16">
-    <p data-hero-credit hidden class="min-w-0 flex-1">
-      <a data-hero-source>Photo</a>: <a data-hero-author></a>
-      {" · "}<a data-hero-license></a>{" · Cropped for display"}
+    <p class="min-w-0 text-sm font-semibold">
+      <a data-hero-subject></a><span data-hero-at-park hidden>{" at "}<a data-hero-park></a></span>
     </p>
+    <details data-hero-credit hidden class="relative z-10 ml-auto leading-relaxed">
+      <summary class="min-h-8 cursor-pointer rounded px-2 py-1.5 hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oadb-mint">Photo credit</summary>
+      <p class="absolute bottom-full right-0 mb-1 w-64 max-w-[calc(100vw-3rem)] rounded-lg border border-slate-700 bg-slate-950 p-3 shadow-lg">
+        <a data-hero-source>Photo</a> by <a data-hero-author></a>
+        {" · "}<a data-hero-license></a>{" · Displayed with cropping and a dark overlay."}
+      </p>
+    </details>
   </div>
 </section>
 
@@ -92,7 +134,10 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
   if (hero) {
     const candidates: HeroImage[] = JSON.parse(hero.dataset.images ?? "[]");
     const container = hero.querySelector<HTMLElement>("[data-hero-slides]")!;
-    const credit = hero.querySelector<HTMLElement>("[data-hero-credit]")!;
+    const subject = hero.querySelector<HTMLAnchorElement>("[data-hero-subject]")!;
+    const atPark = hero.querySelector<HTMLElement>("[data-hero-at-park]")!;
+    const parkLink = hero.querySelector<HTMLAnchorElement>("[data-hero-park]")!;
+    const credit = hero.querySelector<HTMLDetailsElement>("[data-hero-credit]")!;
     const source = hero.querySelector<HTMLAnchorElement>("[data-hero-source]")!;
     const author = hero.querySelector<HTMLAnchorElement>("[data-hero-author]")!;
     const license = hero.querySelector<HTMLAnchorElement>("[data-hero-license]")!;
@@ -143,19 +188,24 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
           incoming.src = photo.src;
           await incoming.decode();
         }
-        if (day !== selectedDay) return;
+        if (day !== selectedDay || credit.open) return;
         layers[activeLayer].classList.remove("is-active");
         incoming.classList.add("is-active");
         activeLayer = 1 - activeLayer;
+        setLink(subject, photo.subject.name, photo.subject.href);
+        const park = photo.subject.park;
+        setLink(parkLink, park?.name ?? "", park?.href);
+        atPark.hidden = !park;
         setLink(source, "Photo", photo.sourceUrl);
         source.title = photo.description ?? "Original photo";
         setLink(author, photo.attribution, photo.attributionUrl);
         setLink(license, photo.licenseName, photo.licenseUrl);
         credit.hidden = false;
+        index = nextIndex;
       } catch {
-        // Retain the last successfully loaded background and its credit.
-      } finally {
+        // Keep the displayed photo and skip the failed one on the next rotation.
         if (day === selectedDay) index = nextIndex;
+      } finally {
         loading = false;
         // Finish a midnight refresh even if yesterday's photo was still loading.
         if (day !== selectedDay) void showPhoto(0);
@@ -164,7 +214,7 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
 
     function updateRotation() {
       clearInterval(rotation);
-      if (!motion.matches && !document.hidden && photos.length > 1) {
+      if (!motion.matches && !document.hidden && !credit.open && photos.length > 1) {
         rotation = setInterval(() => { void showPhoto((index + 1) % photos.length); }, 15000);
       }
     }
@@ -172,12 +222,12 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
     function refreshDay() {
       const now = new Date();
       const nextDay = now.toISOString().slice(0, 10);
-      if (day !== nextDay) {
+      if (day !== nextDay && !credit.open) {
         day = nextDay;
         photos = selectDailyHeroImages(candidates, day);
         index = -1;
-        void showPhoto(0);
       }
+      if (index < 0 && !credit.open) void showPhoto(0);
       updateRotation();
       clearTimeout(midnight);
       const tomorrow = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
@@ -185,6 +235,7 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
     }
 
     motion.addEventListener("change", updateRotation);
+    credit.addEventListener("toggle", refreshDay);
     document.addEventListener("visibilitychange", refreshDay);
     refreshDay();
   }

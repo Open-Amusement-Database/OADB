@@ -1,6 +1,7 @@
 import { collections, type CollectionName } from "./collections";
 import { historyReferences, valuesAtPath } from "./history-references";
-import { attractionWasAtPark } from "../../lib/attraction-installations";
+import type { Attraction } from "../../content/schemas";
+import { attractionInstallations, attractionWasAtPark } from "../../lib/attraction-installations";
 
 export type JsonRecord = Record<string, unknown>;
 export interface RepositoryEntry {
@@ -30,6 +31,7 @@ export function validateRepository(
 ): RepositoryIssue[] {
   const issues: RepositoryIssue[] = [];
   const ids = new Map<CollectionName, Map<string, RepositoryEntry>>();
+  const slugKeys = new Map<string, RepositoryEntry>();
   for (const name of Object.keys(collections) as CollectionName[]) ids.set(name, new Map());
 
   for (const entry of entries) {
@@ -48,24 +50,30 @@ export function validateRepository(
         });
       else ids.get(entry.collection)!.set(id, entry);
     }
-  }
 
-  const slugKeys = new Map<string, RepositoryEntry>();
-  for (const entry of entries.filter((entry) => entry.collection !== "images")) {
-    const slug = entry.data.slug;
-    if (typeof slug !== "string") continue;
-    const key =
-      entry.collection === "attractions" || entry.collection === "shows"
-        ? `${entry.collection}:${String(entry.data.parkId)}:${slug}`
+    if (entry.collection === "images") continue;
+    // Use the same former names and park-specific slugs as the public routes.
+    // Incomplete Studio edits may lack a valid history, so only project parsed rides.
+    const subjects =
+      entry.collection === "attractions" && result.success
+        ? attractionInstallations(result.data as Attraction)
+        : [entry.data];
+    for (const { slug, parkId } of subjects) {
+      if (typeof slug !== "string") continue;
+      const scoped = entry.collection === "attractions" || entry.collection === "shows";
+      const key = scoped
+        ? `${entry.collection}:${String(parkId)}:${slug}`
         : `${entry.collection}:${slug}`;
-    const previous = slugKeys.get(key);
-    if (previous)
-      issues.push({
-        path: entry.path,
-        field: "slug",
-        message: `Duplicate slug '${slug}' (also in ${previous.path})`,
-      });
-    else slugKeys.set(key, entry);
+      const previous = slugKeys.get(key);
+      if (previous) {
+        const location = entry.collection === "attractions" ? ` at park '${parkId}'` : "";
+        issues.push({
+          path: entry.path,
+          field: parkId !== entry.data.parkId ? "history" : "slug",
+          message: `Duplicate slug '${slug}'${location} (also in ${previous.path})`,
+        });
+      } else slugKeys.set(key, entry);
+    }
   }
 
   for (const entry of entries) {

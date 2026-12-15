@@ -5,7 +5,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from runs import git, relative
+from runs import claims_of, git, relative
 
 
 def resume_report(run, head):
@@ -44,18 +44,31 @@ def resume_report(run, head):
     return "\n".join(lines) + "\n"
 
 
+def interrupted_claim(run, claim, head):
+    root = run.root
+    rel = claim.get("worktree")
+    tree = root / rel if rel else root
+    if not rel and (claim.get("base") != head or git(root, "status", "--porcelain")):
+        return True
+    branch = claim.get("branch")
+    if branch:
+        try:
+            tip = git(root, "rev-parse", "--verify", branch)
+        except ValueError:
+            tip = claim.get("base")
+        if tip != claim.get("base"):
+            return True
+    return any((tree / path).exists() for path in run.paths(claim["id"]))
+
+
 def export(run):
     root = run.root
     head = git(root, "rev-parse", "HEAD")
-    claim = run.state.get("claim")
-    if claim and (
-        claim["base"] != head
-        or git(root, "status", "--porcelain")
-        or any((root / path).exists() for path in run.paths(claim["id"]))
-    ):
-        raise ValueError(
-            "The interrupted park has partial work. Finish or reconcile it before exporting."
-        )
+    for claim in claims_of(run.state):
+        if interrupted_claim(run, claim, head):
+            raise ValueError(
+                "The interrupted park has partial work. Finish or reconcile it before exporting."
+            )
     base = None
     # A fresh clone of origin already has this ancestry. With no shared origin
     # reference, include the entire HEAD history, including an unpushed start.

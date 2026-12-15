@@ -27,7 +27,15 @@ def command(provider, always_approve=False):
     if provider == "Codex":
         if shutil.which("codex-acp"):
             return ["codex-acp"]
-        return ["npx", "--yes", "@agentclientprotocol/codex-acp@2.13.0"]
+        adapter = "@agentclientprotocol/codex-acp@2.14.0"
+        if os.environ.get("CODEX_PATH"):
+            return ["npx", "--yes", adapter]
+        # The adapter bundles Codex 0.176.x, whose catalog can omit GPT-6.3 Astra.
+        # Resolve the newer CLI on the PATH that npx creates for these packages.
+        return [
+            "npx", "--yes", f"--package={adapter}", "--package=@openai/codex@0.177.1",
+            "env", "CODEX_PATH=codex", "codex-acp",
+        ]
     if provider == "Antigravity":
         return ["agy", "acp"]
     if provider == "Grok Build":
@@ -262,7 +270,7 @@ class Session:
         params = {"cwd": str(root), "mcpServers": []}
         if always_approve:
             params["_meta"] = {"yoloMode": True}
-        self.resumed = False
+        session = None
         if session_id:
             try:
                 session = rpc.ask(
@@ -271,15 +279,17 @@ class Session:
                     self.message,
                     timeout=180,
                 )
-                self.resumed = True
             except ValueError:
-                session = None
+                pass
+        self.resumed = session is not None
+        if self.resumed:
+            # ACP session/load can return only settings for the requested session.
+            self.sid = session.get("sessionId", session_id)
         else:
-            session = None
-        if session is None:
             session = rpc.ask("session/new", params, self.message)
-            self.resumed = False
-        self.sid = session["sessionId"]
+            self.sid = session.get("sessionId")
+            if not self.sid:
+                raise ValueError("session/new did not return a session ID.")
         self.options = {}
         for category in ("model",):
             plural = category + "s"

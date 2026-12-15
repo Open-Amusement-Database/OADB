@@ -1,0 +1,65 @@
+{
+  "id": "happy-valley-beijing-submarines",
+  "slug": "happy-valley-beijing-submarines",
+  "draft": false,
+  "parkId": "q3127206",
+  "name": "潜艇总动员",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Six submarines chase each other around two rotating platforms.",
+  "sources": [
+    {
+      "name": "Happy Valley Beijing — 潜艇总动员",
+      "url": "https://bjmnapi.happyvalley.link/api/Playitems/GetPlayDetails?id=30",
+      "description": "The park describes the experience and visitor requirements for 潜艇总动员 in its official guide."
+    },
+    {
+      "name": "Happy Valley Beijing — attractions",
+      "url": "https://bjmnapi.happyvalley.link/api/Playitems/GetPlay?filtrate=",
+      "description": "The official directory lists 潜艇总动员 in 爱琴港. Check the entrance sign for current access requirements."
+    },
+    {
+      "name": "Qianggen — family route",
+      "url": "https://www.qianggen.net/2009/tuan97499/",
+      "description": "Places the indoor rides in 奇幻海洋馆 within 爱琴港 and lists rider heights by attraction."
+    },
+    {
+      "name": "China National Radio — 6 June 2014",
+      "url": "https://hn.cnr.cn/zyjjq/jjqshxt/201406/t20140606_515629543.shtml",
+      "description": "The third phase opened on 31 May with Happy World and the separate eleven-attraction pavilion. It describes the observation tower, the submarine ride, the simulator and the interactive space."
+    }
+  ],
+  "enclosingParkRegionId": "happy-valley-beijing-ocean-pavilion",
+  "environment": "indoor",
+  "capacity": {
+    "simultaneousRiders": 24,
+    "trainsOrVehicles": 6,
+    "cycleTimeSeconds": 150,
+    "ridersPerHour": 600,
+    "ridersPerHourMethod": "claimed"
+  },
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 120
+  },
+  "history": [
+    {
+      "date": "2014-05-31",
+      "title": "Opens with the third phase",
+      "sources": [
+        {
+          "name": "China National Radio — 6 June 2014",
+          "url": "https://hn.cnr.cn/zyjjq/jjqshxt/201406/t20140606_515629543.shtml",
+          "description": "The third phase opened on 31 May with Happy World and the separate eleven-attraction pavilion. It describes the observation tower, the submarine ride, the simulator and the interactive space."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "rideModel": "unknown"
+}

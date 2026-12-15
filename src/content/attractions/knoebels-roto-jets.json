@@ -24,6 +24,26 @@
     {
       "name": "Coasterpedia — historical and present roster",
       "url": "https://coasterpedia.net/wiki/Knoebels_Amusement_Resort"
+    },
+    {
+      "name": "Rocky Point’s Jet Set — Kaspar Klaus rides",
+      "url": "https://amusementparksandbeyond.wordpress.com/2017/10/11/rocky-points-jet-set/",
+      "description": "Traces the Knoebels machine from St. Louis through the Bronx to Elysburg."
+    },
+    {
+      "name": "Coasterpedia — Roto Jets at Knoebels",
+      "url": "https://coasterpedia.net/wiki/Roto_Jets_%28Knoebels_Amusement_Park_%26_Resort%29",
+      "description": "Gives 1956–63 at Forest Park Highlands, 1964 at Freedomland and 1965 at Knoebels."
+    },
+    {
+      "name": "Forest Park Highlands — The Glory Years",
+      "url": "https://forestparkhighlands.com/gloryyears",
+      "description": "The Aero Jets caption describes visitor control of the height and the 1956 opening."
+    },
+    {
+      "name": "Forest Park Highlands — The Removal",
+      "url": "https://forestparkhighlands.com/removal",
+      "description": "A photograph shows the Satellite Jets after the fire. The caption traces them through Freedomland to Knoebels, but places the transfer too late for Freedomland’s final season."
     }
   ],
   "rideModel": {
@@ -33,6 +53,129 @@
     "kaspar-klaus"
   ],
   "history": [
+    {
+      "date": "1956",
+      "title": "Aero Jets opens at Forest Park Highlands",
+      "sources": [
+        {
+          "name": "Forest Park Highlands — The Glory Years",
+          "url": "https://forestparkhighlands.com/gloryyears",
+          "description": "The Aero Jets caption describes visitor control of the height and the 1956 opening."
+        },
+        {
+          "name": "Coasterpedia — Roto Jets at Knoebels",
+          "url": "https://coasterpedia.net/wiki/Roto_Jets_%28Knoebels_Amusement_Park_%26_Resort%29",
+          "description": "Gives 1956–63 at Forest Park Highlands, 1964 at Freedomland and 1965 at Knoebels."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "forest-park-highlands-st-louis"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Aero Jets"
+        },
+        {
+          "path": "slug",
+          "newValue": "highlands-aero-jets"
+        }
+      ]
+    },
+    {
+      "date": "1963-07",
+      "title": "St. Louis operation ends",
+      "sources": [
+        {
+          "name": "Forest Park Highlands — The Removal",
+          "url": "https://forestparkhighlands.com/removal",
+          "description": "A photograph shows the Satellite Jets after the fire. The caption traces them through Freedomland to Knoebels, but places the transfer too late for Freedomland’s final season."
+        },
+        {
+          "name": "Coasterpedia — Roto Jets at Knoebels",
+          "url": "https://coasterpedia.net/wiki/Roto_Jets_%28Knoebels_Amusement_Park_%26_Resort%29",
+          "description": "Gives 1956–63 at Forest Park Highlands, 1964 at Freedomland and 1965 at Knoebels."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1964",
+      "title": "Roto Jets operates at Freedomland",
+      "sources": [
+        {
+          "name": "Coasterpedia — Roto Jets at Knoebels",
+          "url": "https://coasterpedia.net/wiki/Roto_Jets_%28Knoebels_Amusement_Park_%26_Resort%29",
+          "description": "Gives 1956–63 at Forest Park Highlands, 1964 at Freedomland and 1965 at Knoebels."
+        },
+        {
+          "name": "Rocky Point’s Jet Set — Kaspar Klaus rides",
+          "url": "https://amusementparksandbeyond.wordpress.com/2017/10/11/rocky-points-jet-set/",
+          "description": "Traces the Knoebels machine from St. Louis through the Bronx to Elysburg."
+        },
+        {
+          "name": "Forest Park Highlands — The Removal",
+          "url": "https://forestparkhighlands.com/removal",
+          "description": "A photograph shows the Satellite Jets after the fire. The caption traces them through Freedomland to Knoebels, but places the transfer too late for Freedomland’s final season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "forest-park-highlands-st-louis",
+          "newValue": "q5500854"
+        },
+        {
+          "path": "name",
+          "oldValue": "Aero Jets",
+          "newValue": "Roto Jets"
+        },
+        {
+          "path": "slug",
+          "oldValue": "highlands-aero-jets",
+          "newValue": "freedomland-roto-jets"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1964",
+      "title": "Freedomland closes",
+      "sources": [
+        {
+          "name": "Coasterpedia — Roto Jets at Knoebels",
+          "url": "https://coasterpedia.net/wiki/Roto_Jets_%28Knoebels_Amusement_Park_%26_Resort%29",
+          "description": "Gives 1956–63 at Forest Park Highlands, 1964 at Freedomland and 1965 at Knoebels."
+        },
+        {
+          "name": "Frank Lovece, Vintage family fun, Newsday",
+          "url": "https://newsday.atexcloud.io/entertainment/freedomland-palisades-rockaways-playland-mxv1zzzp",
+          "description": "Reports that Freedomland closed on the night of September 13, 1964, shortly before filing for bankruptcy."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
     {
       "date": "1965",
       "title": "Public operation at Knoebels begins",
@@ -48,12 +191,33 @@
         {
           "name": "Knoebels — operating map and current guest program",
           "url": "https://knoebels.com/map/?location=Fascination&v=cfcdc267f6a0"
+        },
+        {
+          "name": "Rocky Point’s Jet Set — Kaspar Klaus rides",
+          "url": "https://amusementparksandbeyond.wordpress.com/2017/10/11/rocky-points-jet-set/",
+          "description": "Traces the Knoebels machine from St. Louis through the Bronx to Elysburg."
+        },
+        {
+          "name": "Coasterpedia — Roto Jets at Knoebels",
+          "url": "https://coasterpedia.net/wiki/Roto_Jets_%28Knoebels_Amusement_Park_%26_Resort%29",
+          "description": "Gives 1956–63 at Forest Park Highlands, 1964 at Freedomland and 1965 at Knoebels."
         }
       ],
       "changes": [
         {
+          "path": "parkId",
+          "oldValue": "q5500854",
+          "newValue": "q3198042"
+        },
+        {
           "path": "status",
+          "oldValue": "removed",
           "newValue": "operating"
+        },
+        {
+          "path": "slug",
+          "oldValue": "freedomland-roto-jets",
+          "newValue": "roto-jets"
         }
       ]
     }

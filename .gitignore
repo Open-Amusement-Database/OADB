@@ -17,6 +17,7 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+/.sensitive/
 
 # Keep shared research and reports in Git alongside local agent state.
 /.oadb-agent/*
@@ -29,3 +30,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Published query snapshot (bundled with the Netlify function)
+/generated/*.sqlite*

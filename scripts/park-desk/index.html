@@ -81,7 +81,7 @@
           <div class="counts"><strong id="count"></strong><span id="percent"></span></div>
           <progress id="bar" max="100" value="0"></progress>
           <div class="pair">
-            <div><label>Active park</label><b id="active"></b></div>
+            <div><label id="activeLabel">Active park</label><b id="active"></b></div>
             <div><label>Next park</label><b id="next"></b></div>
           </div>
           <div id="parkChecklist" hidden>
@@ -152,6 +152,9 @@
             >
             <small>Launch Grok with --always-approve. Deny rules still apply.</small>
           </div>
+          <label for="workers">Workers</label>
+          <input id="workers" type="number" min="1" max="8" step="1" value="1" />
+          <small>Each worker takes a different park. Extra workers commit in their own Git worktrees.</small>
           <details>
             <summary>Research tools &amp; capabilities</summary>
             <pre id="caps"></pre>

@@ -1,0 +1,189 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EntitySearch from "../components/EntitySearch.astro";
+import OpenQuestion from "../components/OpenQuestion.astro";
+import { getPublishedCollection } from "../lib/data";
+import { getParkLocationLabel } from "../lib/entity-display";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { pinLabel } from "../contributions/model";
+
+const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/main/LICENSE.md#contributions";
+const [parks, attractions] = await Promise.all([
+  getPublishedCollection("parks"),
+  getPublishedCollection("attractions"),
+]);
+const parkById = new Map(parks.map(({ data }) => [data.id, data]));
+const questions = [...parks, ...attractions].flatMap(({ data: subject }) => {
+  if (!subject.openQuestions) return [];
+  const park = "parkId" in subject ? parkById.get(subject.parkId) : subject;
+  if (!park) return [];
+  const path = "/parks/" + park.slug + ("parkId" in subject ? "/" + subject.slug : "");
+  const context = "parkId" in subject ? park.name : getParkLocationLabel(park);
+  return subject.openQuestions.map((item) => ({ subject, item, path, context }));
+}).sort((a, b) => a.subject.name.localeCompare(b.subject.name, "en"));
+const batchSize = 4;
+---
+<BaseLayout title="Contribute">
+  <div id="contribution" class="mx-auto max-w-2xl">
+    <h1 class="text-3xl font-bold" id="page-title">Contribute to OADB</h1>
+    <p class="meta-text mt-2" id="context"></p>
+    <p id="notice" role="status" aria-live="polite" class="my-3 text-sky-200"></p>
+    <noscript>Enable JavaScript to prepare and save a local contribution.</noscript>
+    <section id="hub" hidden>
+      <section class="glass-card mb-6">
+        <button id="at-park" class="primary inline-flex items-center gap-2" aria-controls="visit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" />
+          </svg>
+          I'm at a park
+        </button>
+        <p class="meta-text mt-2">Find nearby parks on this device to add photos or mark a ride, entrance or exit.</p>
+        <div id="visit" class="mt-4" hidden>
+          <p id="visit-status" class="mb-2 text-sky-200" role="status"></p>
+          <button type="button" class="mb-3 text-sky-300" id="change-park" hidden>Choose another park</button>
+          <label><span id="visit-label">Find a park</span>
+            <input id="visit-filter" type="search" class="input-field" autocomplete="off" />
+          </label>
+          <ul id="visit-list" class="mt-3 max-h-80 divide-y divide-slate-700 overflow-y-auto"></ul>
+        </div>
+      </section>
+      <p>Open a park or attraction and choose <strong>Suggest changes</strong> at the bottom of the page.</p>
+      <div class="mt-4"><EntitySearch large inlineResults /></div>
+      <section id="saved-list" class="content-section" hidden>
+        <h2 class="text-xl font-semibold">Drafts on this device</h2>
+        <ul id="draft-links" class="mt-3 space-y-2"></ul>
+      </section>
+      {questions.length > 0 && (
+        <section class="content-section" aria-labelledby="questions-heading">
+          <h2 id="questions-heading" class="text-xl font-semibold">Open questions</h2>
+          <ul id="question-list" class="divide-y divide-slate-700">
+            {questions.map(({ subject, item, path, context }, index) => (
+              <li class="py-5" hidden={index >= batchSize}>
+                <p class="meta-text mb-2">
+                  <a href={path}>{subject.name}</a> · {context}
+                </p>
+                <OpenQuestion {subject} {item} />
+              </li>
+            ))}
+          </ul>
+          {questions.length > batchSize && (
+            <button type="button" class="secondary" id="more-questions" aria-controls="question-list" data-batch={batchSize}>
+              Show more open questions
+            </button>
+          )}
+        </section>
+      )}
+      <section class="mt-8" aria-labelledby="guidelines">
+        <h2 id="guidelines" class="text-xl font-semibold">Before you contribute</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-slate-200">
+          <li>Only share information you can publish under the <a href={contributionTerms}>OADB licenses</a>.</li>
+          <li>Cite your source or say what you saw, where and when.</li>
+          <li>Only upload photos you took and can license under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+        </ul>
+      </section>
+    </section>
+    <a id="park-return" hidden class="mb-4 inline-block"></a>
+    <nav id="modes" aria-label="Contribution type" class="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-slate-950/60 p-1 text-center text-sm font-semibold" hidden>
+      <a id="suggest-mode" class="rounded-lg py-3">Suggest changes</a>
+      <a id="media-mode" class="rounded-lg py-3">Photos &amp; locations</a>
+    </nav>
+    <form id="editor" class="space-y-5" hidden>
+      <section id="answering" class="border-l-2 border-sky-400/60 pl-4" hidden>
+        <h2 class="meta-text mb-1">You're helping answer</h2>
+      </section>
+      <section class="glass-card space-y-4">
+        <div id="written" class="space-y-4">
+          <label>What should we add or change?
+            <textarea id="change" rows="3" maxlength="2000" class="input-field" placeholder="Describe any missing or incorrect information." aria-describedby="sharing-help"></textarea>
+          </label>
+          <p id="sharing-help" class="meta-text">
+            Use your own words and check your <a target="_blank" rel="noreferrer" href={contributionTerms}>right to share</a>.
+          </p>
+          <label id="manufacturer-field" hidden><input type="checkbox" id="manufacturer" /> Add <strong id="manufacturer-name"></strong> as a manufacturer</label>
+          <label id="rename-field" hidden><input type="checkbox" id="rename" /> Change the name to <strong id="proposed-name"></strong></label>
+          <p class="meta-text">After sign-in, AI turns your text into proposed edits for you to check. Leave out personal details.</p>
+        </div>
+        <div id="locations" class="space-y-2">
+          {(["ridePin", "pin", "exitPin"] as const).map(key => (
+            <details id={key} class="rounded-xl border border-slate-600 px-3 py-2" hidden>
+              <summary class="cursor-pointer py-1 font-semibold">
+                <span data-label>{pinLabel("attractions", key)}</span>
+                <span data-status class="meta-text ml-2"></span>
+              </summary>
+              <div class="my-3 flex flex-wrap gap-2">
+                <button type="button" data-gps class="secondary">Use my location</button>
+                <button type="button" data-map-button class="secondary">Choose on map</button>
+              </div>
+              <p data-message role="status" class="meta-text"></p>
+              <div data-map hidden class="my-3 h-64 rounded-lg bg-slate-800"></div>
+              <div class="mt-2 grid grid-cols-2 gap-3">
+                <label>Latitude<input data-lat class="input-field" type="number" step="any" min="-90" max="90" /></label>
+                <label>Longitude<input data-lng class="input-field" type="number" step="any" min="-180" max="180" /></label>
+              </div>
+              <button type="button" data-clear class="mt-3 py-2 text-sky-300">Clear suggested pin</button>
+            </details>
+          ))}
+        </div>
+        <div>
+          <label for="evidence">How do you know? <span id="evidence-hint">(required for edits)</span></label>
+          <p id="source-help" class="meta-text mt-1">
+            Link to your source or say what you saw, where and when.
+          </p>
+          <textarea id="evidence" rows="3" maxlength="1000" aria-describedby="source-help" placeholder="The ride entrance plaque listed Vekoma in May 2026." class="input-field mt-1.5"></textarea>
+        </div>
+      </section>
+      <section id="photos" class="glass-card space-y-3">
+        <label>Add your photos<input type="file" id="files" multiple accept="image/*,.heic,.heif" class="input-field" /></label>
+        <p class="meta-text">Up to 8 photos of this subject, 3 MB combined after resizing.</p>
+        <ul id="photo-list" class="space-y-3"></ul>
+        <label id="license-field" hidden><input type="checkbox" id="owns" /> I took these photos, have the right to share them and release them under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</label>
+      </section>
+      <p id="media-notice" class="meta-text" hidden>Photos, captions, submitted coordinates, sources and your public name will appear on GitHub.</p>
+      <div id="grouping" hidden class="glass-card space-y-2">
+        <label><input id="append" type="checkbox" checked /> <strong id="append-label"></strong></label>
+        <select id="pending" class="input-field w-full" aria-label="Pending contribution" hidden></select>
+        <p id="append-detail" class="meta-text"></p>
+        <p class="meta-text">Uncheck to submit separately.</p>
+      </div>
+      <p id="grouping-status" class="meta-text empty:hidden" role="status"></p>
+      <p id="media-credit" class="font-semibold empty:hidden"></p>
+      <div class="flex flex-wrap gap-3">
+        <button id="preview" class="primary" type="submit">Review suggestion</button>
+        <button id="save" class="secondary" type="button">Save on this device</button>
+        <button id="discard" class="secondary" type="button">Discard draft</button>
+      </div>
+      <p class="meta-text">Drafts and photos stay in this browser until you submit them.</p>
+    </form>
+    <section id="review" hidden class="glass-card space-y-4">
+      <h2 class="text-xl font-semibold">Review your suggestion</h2>
+      <p id="credit-label" class="font-semibold empty:hidden"></p>
+      <p id="extraction-status" class="text-sm text-sky-200 empty:hidden" role="status"></p>
+      <div id="featured-matches" class="space-y-3 empty:hidden"></div>
+      <ul id="summary" class="list-disc space-y-2 pl-5"></ul>
+      <div id="review-images" class="flex flex-wrap gap-2"></div>
+      <p class="meta-text">Your changes, sources, photos and contributor name will be public on GitHub. Remove any private details.</p>
+      <div class="flex flex-wrap gap-3">
+        <button class="primary" id="submit" type="button">Submit for review</button>
+        <button class="secondary" id="as-written" type="button" hidden>Use my text without AI edits</button>
+        <button class="secondary" id="edit" type="button">Back to editing</button>
+      </div>
+    </section>
+    <a id="result" class="mt-4 inline-block font-semibold" hidden>View your pull request on GitHub →</a>
+    <a id="history-link" class="mt-4 block" href="/my-contributions" hidden>My contributions →</a>
+  </div>
+</BaseLayout>
+<style>
+  #contribution [hidden] { display: none; }
+  #modes a[aria-current] { background:#334155; color:white; }
+  label { display:block; font-weight:600; }
+  label span { font-weight:400; color:#cbd5e1; }
+  label input:not([type=checkbox]), textarea { display:block; margin-top:.35rem; }
+  .primary,.secondary { border-radius:.6rem; padding:.6rem .9rem; font-weight:600; cursor:pointer; }
+  .primary { background:#7dd3fc; color:#082f49; }
+  .secondary { border:1px solid #475569; color:#e2e8f0; }
+  button:disabled { opacity:.55; cursor:wait; }
+  :focus-visible { outline:2px solid #7dd3fc; outline-offset:3px; }
+</style>
+<script>
+  import "../contributions/editor";
+</script>

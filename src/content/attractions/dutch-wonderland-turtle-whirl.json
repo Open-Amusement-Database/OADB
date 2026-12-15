@@ -22,6 +22,21 @@
       "name": "Dutch Wonderland — 2026 Winter Wonderland site map",
       "url": "https://hfe.widen.net/content/kkxs9kibes/original/2026_DWW_Kiosk_Map-V1-36X25.5.pdf?download=true&x.app=portals",
       "description": "2026 winter site map identifies operating program, regions, foods and entertainment. Water rides and some general-season rides are omitted."
+    },
+    {
+      "name": "Coasterpedia — Turtle Whirl",
+      "url": "https://coasterpedia.net/wiki/Turtle_Whirl",
+      "description": "Sellner ride, 2000–06 in New Jersey and 2007 in Pennsylvania."
+    },
+    {
+      "name": "SouthJersey.com — Clementon Amusement Park, July 1, 2003",
+      "url": "https://www.southjersey.com/articles/?articleID=6884",
+      "description": "Detailed attraction and entertainment roster, with water slides, Pirate Ship play area and enclosed Kiddie Land. Repeats some earlier brochure text."
+    },
+    {
+      "name": "Melissa Kossler Dutton — Old roller coasters don’t die, May 3, 2007",
+      "url": "https://web.archive.org/web/20210702110901/https://www.starnewsonline.com/article/NC/20070503/news/605104275/WM",
+      "description": "Ride broker Len Soled identifies the sale of Clementon’s Turtle Whirl to Dutch Wonderland and the water park expansion."
     }
   ],
   "parkId": "q3041729",
@@ -29,6 +44,107 @@
   "attractionType": "ride",
   "description": "Family ride with turtle-shaped cars that whirl around a circular course.",
   "environment": "outdoor",
-  "history": [],
-  "rideModel": "unknown"
+  "history": [
+    {
+      "date": "2000",
+      "title": "Opens at Clementon Park",
+      "sources": [
+        {
+          "name": "Coasterpedia — Turtle Whirl",
+          "url": "https://coasterpedia.net/wiki/Turtle_Whirl",
+          "description": "Sellner ride, 2000–06 in New Jersey and 2007 in Pennsylvania."
+        },
+        {
+          "name": "SouthJersey.com — Clementon Amusement Park, July 1, 2003",
+          "url": "https://www.southjersey.com/articles/?articleID=6884",
+          "description": "Detailed attraction and entertainment roster, with water slides, Pirate Ship play area and enclosed Kiddie Land. Repeats some earlier brochure text."
+        },
+        {
+          "name": "English Wikipedia: Clementon Park and Splash World",
+          "url": "https://en.wikipedia.org/wiki/Clementon_Park_and_Splash_World",
+          "description": "History, early amusements and former ride list. The attribution of antique animals to the final carousel conflicts with the earlier auction and replacement records."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5131502"
+        },
+        {
+          "path": "slug",
+          "newValue": "clementon-turtle-whirl"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Final season at Clementon",
+      "sources": [
+        {
+          "name": "Coasterpedia — Turtle Whirl",
+          "url": "https://coasterpedia.net/wiki/Turtle_Whirl",
+          "description": "Sellner ride, 2000–06 in New Jersey and 2007 in Pennsylvania."
+        },
+        {
+          "name": "English Wikipedia: Clementon Park and Splash World",
+          "url": "https://en.wikipedia.org/wiki/Clementon_Park_and_Splash_World",
+          "description": "History, early amusements and former ride list. The attribution of antique animals to the final carousel conflicts with the earlier auction and replacement records."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Moves to Dutch Wonderland",
+      "sources": [
+        {
+          "name": "Coasterpedia — Turtle Whirl",
+          "url": "https://coasterpedia.net/wiki/Turtle_Whirl",
+          "description": "Sellner ride, 2000–06 in New Jersey and 2007 in Pennsylvania."
+        },
+        {
+          "name": "Melissa Kossler Dutton — Old roller coasters don’t die, May 3, 2007",
+          "url": "https://web.archive.org/web/20210702110901/https://www.starnewsonline.com/article/NC/20070503/news/605104275/WM",
+          "description": "Ride broker Len Soled identifies the sale of Clementon’s Turtle Whirl to Dutch Wonderland and the water park expansion."
+        },
+        {
+          "name": "Dutch Wonderland — Turtle Whirl",
+          "url": "https://www.dutchwonderland.com/discover-the-park/attractions/turtle-whirl/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5131502",
+          "newValue": "q3041729"
+        },
+        {
+          "path": "slug",
+          "oldValue": "clementon-turtle-whirl",
+          "newValue": "dutch-wonderland-turtle-whirl"
+        },
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "sellner-tilt-a-whirl"
+  },
+  "manufacturerIds": [
+    "sellner-manufacturing"
+  ]
 }

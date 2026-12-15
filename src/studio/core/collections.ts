@@ -194,11 +194,12 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       ...waterparkRelationships(),
     ],
     presentation: {
-      sections: ["Identity", "Location", "Links", "Organizations", "Images", "History"],
+      sections: ["Identity", "Location and accuracy", "Links", "Organizations", "Images", "History"],
       modalArrays: ["waterparks"],
       tabs: [
         { name: "Main details" },
         { name: "Water parks", fields: ["waterparks"] },
+        { name: "Open questions", fields: ["openQuestions"] },
         { name: "History", fields: ["history"] },
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
       ],
@@ -288,6 +289,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
           fields: ["__locationsMap", "location", "entranceLocation", "exitLocation"],
         },
         { name: "Stations", fields: ["stations"] },
+        { name: "Open questions", fields: ["openQuestions"] },
         { name: "History", fields: ["plannedClosureDate", "history"] },
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
       ],

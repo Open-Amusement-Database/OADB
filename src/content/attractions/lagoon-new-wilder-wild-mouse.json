@@ -1,0 +1,109 @@
+{
+  "id": "lagoon-new-wilder-wild-mouse",
+  "slug": "lagoon-new-wilder-wild-mouse",
+  "draft": false,
+  "name": "New Wilder Wild Mouse",
+  "parkId": "q3216196",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "Wooden-support Wild Mouse acquired from Seattle. Rebuilt on the South Midway before the later steel coaster occupied the site.",
+  "rideModel": {
+    "rideModelId": "mack-wilde-maus"
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "sources": [
+    {
+      "name": "Lagoon History Project — Original Wild Mouse",
+      "url": "https://lagoonhistory.com/project/attractions/wild-mouse/",
+      "description": "Describes the purchase, dismantling and rebuild. Standing in 1989, with the exact last operating season disputed. The retrospective in Deseret News groups the retirement with 1990."
+    },
+    {
+      "name": "Deseret News — Changes traditional at Lagoon",
+      "url": "https://www.deseret.com/1993/4/12/19041738/changes-traditional-at-lagoon/",
+      "description": "The 1993 retrospective lists attractions and changes by season. Some dates differ from detailed installation histories."
+    },
+    {
+      "name": "Lagoon History Project — historical timeline",
+      "url": "https://lagoonhistory.com/project/quick-facts/timeline/"
+    },
+    {
+      "name": "HistoryLink — Seattle Center after Century 21",
+      "url": "https://historylink.org/File/22588",
+      "description": "The Gayway midway continued as Fun Forest, operating by 1964."
+    },
+    {
+      "name": "City of Seattle — Seattle Center history",
+      "url": "https://www.seattle.gov/documents/Departments/CityArchive/Sherwood/SeattleCenter.pdf#page=2",
+      "description": "Confirms retention of the fair rides for the Seattle Center."
+    }
+  ],
+  "history": [
+    {
+      "date": "1962",
+      "title": "Operated at Seattle’s Century 21 Exposition and its continuing midway",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "fun-forest-amusement-park"
+        },
+        {
+          "path": "name",
+          "newValue": "Wild Mouse"
+        }
+      ]
+    },
+    {
+      "date": "1964",
+      "title": "Lagoon buys the Seattle coaster"
+    },
+    {
+      "date": "1965",
+      "title": "Opened on the North Midway",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3216196",
+          "oldValue": "fun-forest-amusement-park"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1971",
+      "title": "Dismantled",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "sbno",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1973-03-31",
+      "title": "Rebuilt on the South Midway",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "New Wilder Wild Mouse",
+          "oldValue": "Wild Mouse"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Replacement steel Wild Mouse opens on the former site",
+      "description": "The wooden ride had already been removed. Sources disagree on the last year it carried passengers."
+    }
+  ]
+}

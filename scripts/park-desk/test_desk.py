@@ -402,6 +402,105 @@ class Acceptance(unittest.TestCase):
         self.assertIn("Cannot verify", self.wait(error=True)["error"])
         self.assertEqual(prior, checkpoint.read_bytes())
 
+    def test_resume_leaves_an_in_progress_rebase_alone(self):
+        git(self.root, "switch", "-c", "upstream")
+        (self.root / "note").write_text("upstream")
+        git(self.root, "add", "note")
+        git(self.root, "commit", "-m", "Upstream work")
+        git(self.root, "switch", "-c", "local", "HEAD^")
+        (self.root / "note").write_text("local")
+        git(self.root, "add", "note")
+        git(self.root, "commit", "-m", "Local work")
+        with self.assertRaises(ValueError):
+            git(self.root, "rebase", "upstream")
+        checkpoint = self.root / RUNS / self.run_id / "state.json"
+        prior = checkpoint.read_bytes()
+        self.start()
+        self.assertIn("Finish the Git operation", self.wait(error=True)["error"])
+        self.assertEqual("note", git(self.root, "diff", "--name-only", "--diff-filter=U"))
+        self.assertEqual(prior, checkpoint.read_bytes())
+        self.assertFalse((self.ctl / "assignments").exists())
+
+    def test_interrupted_workers_replay_only_their_own_commits_after_rebase(self):
+        self.start()
+        original = self.wait(error=True)["state"]["receipts"]["alpha"]
+        self.readings([100])
+        (self.ctl / "overlap").touch()
+        (self.ctl / "fail").touch()
+        self.action("start", provider="Codex", workers=2, model="m2")
+        failed = self.wait(error=True)
+        self.assertEqual({"beta", "gamma"}, {c["id"] for c in failed["state"]["claims"]})
+
+        branch = git(self.root, "branch", "--show-current")
+        git(self.root, "switch", "-c", "upstream", original + "^")
+        note = self.root / "src/shared-note.md"
+        note.write_text("upstream\n")
+        git(self.root, "add", note)
+        git(self.root, "commit", "-m", "Upstream work")
+        git(self.root, "switch", branch)
+        git(self.root, "rebase", "--onto", "upstream", original + "^")
+        rebased = git(self.root, "rev-parse", "HEAD")
+        (self.ctl / "fail").unlink()
+        (self.ctl / "share").touch()
+        self.action("start", provider="Codex", workers=2, model="m2")
+        done = self.wait()
+        self.assertEqual(3, done["count"], done["state"].get("blocker"))
+        self.assertEqual(rebased, done["state"]["receipts"]["alpha"])
+        self.assertNotIn(original, git(self.root, "rev-list", "HEAD").splitlines())
+        self.assertEqual({"upstream", "beta"}, set(note.read_text().splitlines()))
+        self.assertFalse(done["state"].get("claims"))
+        # Simulate interruption after publishing the replay but before saving its receipt.
+        checkpoint = self.root / RUNS / self.run_id / "state.json"
+        interrupted = read(checkpoint)
+        claim = next(c for c in failed["state"]["claims"] if c["id"] == "beta")
+        claim["replayCommit"] = interrupted["receipts"].pop("beta")
+        interrupted["claims"] = [claim]
+        save(checkpoint, interrupted)
+        self.action("open", id=self.run_id)
+        recovered = self.wait()["state"]
+        self.assertEqual(done["state"]["receipts"], recovered["receipts"])
+        self.assertFalse(recovered.get("claims"))
+
+    def test_worker_merge_brings_back_pre_rebase_history(self):
+        self.start()
+        original = self.wait(error=True)["state"]["receipts"]["alpha"]
+        git(self.root, "switch", "-c", "upstream", original + "^")
+        git(self.root, "commit", "--allow-empty", "-m", "Upstream work")
+        git(self.root, "cherry-pick", original)
+        replay = git(self.root, "rev-parse", "HEAD")
+        self.action("open", id=self.run_id)
+        self.assertEqual({"alpha": replay}, self.wait()["state"]["receipts"])
+
+        # A worker started before the rebase finishes another park on the old branch.
+        git(self.root, "switch", "-c", "worker", original)
+        folder = RUNS / self.run_id
+        marker, ledger = folder / "results/beta.json", folder / "ledgers/beta.md"
+        save(self.root / marker, {"parkId": "beta", "base": original, "complete": True, "merges": []})
+        (self.root / ledger).write_text("Reviewed Beta")
+        git(self.root, "add", "-f", marker, ledger)
+        git(self.root, "commit", "-m", "Review Beta")
+        beta = git(self.root, "rev-parse", "HEAD")
+        git(self.root, "switch", "upstream")
+        git(self.root, "merge", "--no-edit", "worker")
+        for _ in range(2):
+            self.action("open", id=self.run_id)
+            state = self.wait()
+            self.assertEqual({"alpha": replay, "beta": beta}, state["state"]["receipts"])
+            self.assertEqual("gamma", state["next"]["id"])
+
+        # Matching result files alone cannot excuse different content changes.
+        git(self.root, "switch", "-c", "divergent", original)
+        (self.root / "extra.txt").write_text("Different research content")
+        git(self.root, "add", "extra.txt")
+        git(self.root, "commit", "--amend", "--no-edit")
+        git(self.root, "switch", "upstream")
+        git(self.root, "merge", "--no-edit", "divergent")
+        checkpoint = self.root / folder / "state.json"
+        prior = checkpoint.read_bytes()
+        self.action("open", id=self.run_id)
+        self.assertIn("Multiple completion records for alpha", self.wait(error=True)["error"])
+        self.assertEqual(prior, checkpoint.read_bytes())
+
     def test_stale_permission_click_keeps_the_request(self):
         (self.ctl / "permission").touch()
         self.start("Antigravity")
@@ -473,6 +572,16 @@ class Acceptance(unittest.TestCase):
         self.assertIn("alpha", resumed["state"]["receipts"])
         self.assertIn("This session is resumed", (self.ctl / "last-prompt").read_text())
 
+    def test_worktree_resume_with_another_provider_starts_a_new_session(self):
+        (self.ctl / "fail").touch()
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        failed = self.wait(error=True)
+        self.assertTrue(failed["state"]["claims"][0]["sessionId"])
+        (self.ctl / "fail").unlink()
+        self.action("start", provider="Antigravity", workers=1, model="m2")
+        self.assertEqual(3, self.wait()["count"])
+        self.assertFalse((self.ctl / "loaded").exists())
+
     def test_window_identity(self):
         with self.assertRaises(ValueError):
             seven_day({"rateLimits": {"primary": {"windowDurationMins": 300, "usedPercent": 50}}})
@@ -525,6 +634,75 @@ class Acceptance(unittest.TestCase):
             report = z.read(str(RUNS / self.run_id / "RESUME.md")).decode()
             self.assertIn("## Historical parks\n\n- [Alpha]", report)
             self.assertIn("## Primarily water parks\n\n- [Beta]", report)
+
+    def test_two_workers_merge_from_their_own_bases(self):
+        (self.ctl / "overlap").touch()
+        self.readings([100])
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        done = self.wait()
+        self.assertEqual(3, done["count"])
+        self.assertEqual(2, done["state"]["workers"])
+        self.assertFalse(done["state"].get("claims"))
+        folder = f".oadb-agent/park-runs/{self.run_id}/results"
+        parents = set()
+        for key, commit in done["state"]["receipts"].items():
+            payload = json.loads(git(self.root, "show", f"{commit}:{folder}/{key}.json"))
+            parent = git(self.root, "rev-parse", f"{commit}^")
+            self.assertEqual(payload["base"], parent)
+            if key in ("alpha", "beta"):
+                parents.add(parent)
+        self.assertEqual(1, len(parents))
+        self.assertIn("Merge park", git(self.root, "log", "--format=%s"))
+        self.assertEqual("", git(self.root, "branch", "--list", "park-desk/*"))
+
+    def test_conflicting_workers_keep_both_edits(self):
+        (self.ctl / "overlap").touch()
+        (self.ctl / "share").touch()
+        self.readings([100])
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        done = self.wait()
+        note = (self.root / "src/shared-note.md").read_text()
+        self.assertIn("alpha", note)
+        self.assertIn("beta", note)
+        self.assertNotIn("<<<<<<<", note)
+        self.assertEqual(3, done["count"])
+        self.assertFalse(done["state"].get("claims"))
+        self.assertFalse(done["error"])
+
+    def test_failed_workers_resume_with_a_different_count(self):
+        (self.ctl / "overlap").touch()
+        (self.ctl / "fail").touch()
+        self.readings([100])
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        failed = self.wait(error=True)
+        claims = failed["state"]["claims"]
+        self.assertEqual({"alpha", "beta"}, {claim["id"] for claim in claims})
+        for claim in claims:
+            self.assertTrue(claim["worktree"])
+            self.assertTrue(claim["branch"])
+            self.assertEqual(40, len(claim["base"]))
+            self.assertTrue(claim["sessionId"])
+            self.assertNotIn("hold", claim)
+        self.assertFalse(failed["state"].get("receipts"))
+        disk = json.loads((self.root / RUNS / self.run_id / "state.json").read_text())
+        self.assertEqual({"alpha", "beta"}, {claim["id"] for claim in disk["claims"]})
+        self.stop()
+        (self.ctl / "fail").unlink()
+        (self.ctl / "overlap").unlink()
+        self.open_server()
+        self.action("open", id=self.run_id)
+        reopened = self.wait()
+        self.assertEqual({"alpha", "beta"}, {claim["id"] for claim in reopened["state"]["claims"]})
+        self.action("start", provider="Codex", cutoff=None, workers=1, model="m2")
+        done = self.wait()
+        self.assertEqual(3, done["count"])
+        self.assertEqual(1, done["state"]["workers"])
+        self.assertFalse(done["state"].get("claims"))
+        lines = (self.ctl / "assignments").read_text().splitlines()
+        self.assertEqual(2, lines.count("codex-acp alpha"))
+        self.assertEqual(2, lines.count("codex-acp beta"))
+        self.assertEqual(["codex-acp gamma"], lines[-1:])
+        self.assertEqual("fresh-fixture", (self.ctl / "loaded").read_text())
 
     def test_deferred_park_must_be_draft(self):
         (self.ctl / "beta.backlog").write_text("waterparks")

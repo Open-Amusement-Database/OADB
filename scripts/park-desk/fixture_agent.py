@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 cli = Path(sys.argv[0]).name
@@ -92,10 +93,7 @@ for line in sys.stdin:
                     }
                 )
             )
-        if method == "session/load":
-            (control / "loaded").write_text(m["params"]["sessionId"])
         result = {
-            "sessionId": m["params"].get("sessionId", "fresh-fixture") if method == "session/load" else "fresh-fixture",
             "configOptions": [
                 {
                     "id": "engine",
@@ -110,6 +108,12 @@ for line in sys.stdin:
                 }
             ],
         }
+        if method == "session/load":
+            session_id = m["params"]["sessionId"]
+            (control / "loaded").write_text(session_id)
+        else:
+            session_id = "fresh-fixture"
+            result["sessionId"] = session_id
         if cli == "grok":
             result["modes"] = {
                 "currentModeId": "default",
@@ -123,11 +127,28 @@ for line in sys.stdin:
         (control / "set-mode").write_text(m["params"].get("modeId", ""))
         result = {}
     elif method == "session/set_config_option":
+        assert m["params"]["sessionId"] == session_id
         assert m["params"]["value"] == "m2"
         result = {}
     elif method == "session/prompt":
+        assert m["params"]["sessionId"] == session_id
         message = m["params"]["prompt"][0]["text"]
-        if (root / "parks.json").exists():
+        if "Resolve every conflicted file" in message:
+            for path in root.rglob("*"):
+                if not path.is_file() or ".git" in path.parts:
+                    continue
+                text = path.read_text(errors="replace")
+                if "<<<<<<<" not in text:
+                    continue
+                kept = [
+                    line
+                    for line in text.splitlines(keepends=True)
+                    if not line.startswith(("<<<<<<<", "=======", ">>>>>>>"))
+                ]
+                path.write_text("".join(kept))
+                subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            result = {"stopReason": "end_turn"}
+        elif (root / "parks.json").exists():
             parks = json.loads((root / "parks.json").read_text())
             ids = [
                 p["id"]
@@ -164,6 +185,15 @@ for line in sys.stdin:
             with (control / "assignments").open("a") as log:
                 print(cli, key, file=log)
             (control / "last-prompt").write_text(message)
+            if (control / "overlap").exists():
+                deadline = time.time() + 5
+                while time.time() < deadline:
+                    logged = (control / "assignments").read_text().splitlines()
+                    if len(logged) >= 2:
+                        break
+                    time.sleep(0.02)
+            if (control / "fail").exists():
+                sys.exit(0)
             emit(
                 {
                     "method": "session/update",
@@ -216,6 +246,12 @@ for line in sys.stdin:
                 )
             marker.parent.mkdir(parents=True, exist_ok=True)
             ledger.parent.mkdir(parents=True, exist_ok=True)
+            if (control / "share").exists() and key in ("alpha", "beta"):
+                note = root / "src/shared-note.md"
+                note.parent.mkdir(parents=True, exist_ok=True)
+                previous = note.read_text() if note.exists() else ""
+                note.write_text(previous + key + "\n")
+                subprocess.run(["git", "add", "--", note], cwd=root, check=True)
             ledger.write_text(
                 f"# {key}\n\nFixture inventory and operating status reviewed; no content changes required.\n"
             )

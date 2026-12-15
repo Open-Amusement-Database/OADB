@@ -2,11 +2,11 @@
   "id": "cedar-point-scamper",
   "slug": "cedar-point-scamper",
   "name": "Scamper",
-  "parkId": "q859230",
+  "parkId": "q530744",
   "status": "removed",
   "attractionType": "ride",
   "draft": false,
-  "description": "Compact former wooden coaster.",
+  "description": "A wooden Wild Mouse that ran at Cedar Point through 1969 and then at Goldrush Junction in Pigeon Forge in the early 1970s.",
   "rideModel": "unknown",
   "environment": "outdoor",
   "sources": [
@@ -21,6 +21,20 @@
     {
       "name": "Insiders of the Point — former attraction photo archive",
       "url": "https://www.insidersofthepoint.com/rides-of-the-past.html"
+    },
+    {
+      "name": "Insiders of the Point — Scamper",
+      "url": "https://www.insidersofthepoint.com/index1.html",
+      "description": "Identifies the wooden Wild Mouse removed from the Main Midway after 1969 as the unit sent to Goldrush Junction."
+    },
+    {
+      "name": "CoasterGallery — Dollywood, former rides and annotated ride photographs",
+      "url": "https://www.coastergallery.com/2002T/Dolly.html"
+    },
+    {
+      "name": "List of Dollywood attractions — Scamper chronology",
+      "url": "https://en.wikipedia.org/wiki/List_of_Dollywood_attractions",
+      "description": "The reported 1970 start agrees with the transfer after 1969 and CoasterGallery’s early 1970s operation. The 1977 endpoint conflicts with 1974 reported at https://coasterpedia.net/wiki/Scamper_(Dollywood). No final year adopted."
     }
   ],
   "history": [
@@ -37,11 +51,38 @@
           "name": "Roller Coaster DataBase — Cedar Point coaster catalog",
           "url": "https://rcdb.com/4529.htm"
         }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q859230"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "rideModel",
+          "newValue": "unknown"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "trackMaterial": "wood"
+          }
+        }
       ]
     },
     {
       "date": "1969",
-      "title": "Last verified operating season",
+      "title": "Last season at Cedar Point",
       "description": "The historical catalog records the end of this Cedar Point installation’s public operation.",
       "sources": [
         {
@@ -51,6 +92,45 @@
         {
           "name": "Roller Coaster DataBase — Cedar Point coaster catalog",
           "url": "https://rcdb.com/4529.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1970",
+      "title": "Scamper moves to Goldrush Junction",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q859230",
+          "newValue": "q530744"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Insiders of the Point — Scamper",
+          "url": "https://www.insidersofthepoint.com/index1.html",
+          "description": "Identifies the wooden Wild Mouse removed from the Main Midway after 1969 as the unit sent to Goldrush Junction."
+        },
+        {
+          "name": "CoasterGallery — Dollywood, former rides and annotated ride photographs",
+          "url": "https://www.coastergallery.com/2002T/Dolly.html"
+        },
+        {
+          "name": "List of Dollywood attractions — Scamper chronology",
+          "url": "https://en.wikipedia.org/wiki/List_of_Dollywood_attractions",
+          "description": "The reported 1970 start agrees with the transfer after 1969 and CoasterGallery’s early 1970s operation. The 1977 endpoint conflicts with 1974 reported at https://coasterpedia.net/wiki/Scamper_(Dollywood). No final year adopted."
         }
       ]
     }

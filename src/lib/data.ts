@@ -73,6 +73,11 @@ export function imagePathToPublicUrl(repositoryPath: string) {
     : `/${repositoryPath.replace(/^public\//, "")}`;
 }
 
+export const fallbackImages = {
+  parks: "/fallbacks/park.svg",
+  attractions: "/fallbacks/roller-coaster.svg",
+};
+
 export type PhotoDisplay = { url: string; fit: "contain" | "cover" };
 
 export function photoDisplay(image: Pick<ImageEntry["data"], "path" | "licenseId">): PhotoDisplay {

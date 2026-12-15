@@ -6,7 +6,7 @@
   "parkId": "chimelong-forest-kingdom",
   "status": "operating",
   "attractionType": "ride",
-  "description": "Aerial cable ride at Qingyuan Chimelong Forest Kingdom.",
+  "description": "Forest Cable Car crosses the animal habitats and lake in eight-seat gondolas. The return journey covers about eight kilometres.",
   "history": [
     {
       "date": "2026-07",
@@ -17,6 +17,11 @@
           "name": "Chimelong — Qingyuan Forest Kingdom",
           "url": "https://www.chimelong.com/qy/forestkingdom/",
           "description": "The operator names the July 2026 gold mine coaster, observation tower and aerial cable ride and identifies the park at its Qingyuan resort."
+        },
+        {
+          "name": "China Tourism News — Qingyuan resort",
+          "url": "https://www.ctnews.com.cn/dongtai/m/content/2026-07/25/content_190070.html",
+          "description": "The July 25 report lists the three summer additions at Forest Kingdom, including the eight-kilometre round trip by cable car. July 22 concerns Wild Expedition."
         }
       ]
     }
@@ -26,6 +31,83 @@
       "name": "Chimelong — Qingyuan Forest Kingdom",
       "url": "https://www.chimelong.com/qy/forestkingdom/",
       "description": "The operator names the July 2026 gold mine coaster, observation tower and aerial cable ride and identifies the park at its Qingyuan resort."
+    },
+    {
+      "name": "Chimelong — Forest Kingdom visitor map",
+      "url": "https://cdn.chimelong.com/upload/5d78d20a1bf5cced/42de705000058370.png",
+      "description": "Bilingual map from the Qingyuan resort map page. Identifies the park areas, attractions and transport stops."
+    },
+    {
+      "name": "Chimelong — 15 December 2026 operating guide",
+      "url": "https://cdn.chimelong.com/upload/2873007b45c52783/295ffba9ec91abac.jpg",
+      "description": "The daily guide gives names, locations, hours, maintenance and the height chart. Additional age and accompaniment rules apply."
+    },
+    {
+      "name": "Nanfang Daily — summer additions",
+      "url": "https://static.nfnews.com/content/202607/11/c12615935.html",
+      "description": "Reports the debut of the mine coaster and observation tower on July 11, 2026. The four-kilometre cable car was still to follow."
+    },
+    {
+      "name": "China Tourism News — Qingyuan resort",
+      "url": "https://www.ctnews.com.cn/dongtai/m/content/2026-07/25/content_190070.html",
+      "description": "The July 25 report lists the three summer additions at Forest Kingdom, including the eight-kilometre round trip by cable car. July 22 concerns Wild Expedition."
+    },
+    {
+      "name": "Sinomach — Qingyuan cableway acceptance",
+      "url": "https://www.thepaper.cn/newsDetail_forward_33594381",
+      "description": "The parent group credits 北起院 with design and manufacture of the Qingyuan resort forest line with twin-ring direct drive."
+    },
+    {
+      "name": "BMHRI project report — Qingyuan",
+      "url": "https://field.10jqka.com.cn/20260713/c678120813.shtml",
+      "description": "The eight-seat detachable monocable installation has 98 cabins and a design maximum of 6 m/s and 2,000 passengers per hour per direction. The 3,909.18 m measurement is horizontal span. The park reports about 4 km one way."
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "bmhri"
+  ],
+  "rideModel": {
+    "rideModelId": "bmhri-mono-cable-detachable-grip-ropeway"
+  },
+  "environment": "outdoor",
+  "stations": [
+    {
+      "name": "长颈鹿站",
+      "sources": [
+        {
+          "name": "Chimelong — Forest Kingdom visitor map",
+          "url": "https://cdn.chimelong.com/upload/5d78d20a1bf5cced/42de705000058370.png",
+          "description": "Bilingual map from the Qingyuan resort map page. Identifies the park areas, attractions and transport stops."
+        }
+      ]
+    },
+    {
+      "name": "鹈鹕站",
+      "sources": [
+        {
+          "name": "Chimelong — Forest Kingdom visitor map",
+          "url": "https://cdn.chimelong.com/upload/5d78d20a1bf5cced/42de705000058370.png",
+          "description": "Bilingual map from the Qingyuan resort map page. Identifies the park areas, attractions and transport stops."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "trainsOrVehicles": 98,
+    "seatsPerVehicle": 8,
+    "ridersPerHour": 2000,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Maximum in one direction."
+  },
+  "trajectory": {
+    "guidance": [
+      "cable"
+    ],
+    "propulsion": [
+      "cableTow"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 21.6
+    }
+  }
 }

@@ -14,23 +14,31 @@
       "url": "https://www.greenbaywi.gov/457/Bay-Beast"
     },
     {
-      "name": "City of Green Bay — FY2024 and FY2025 budgets, used tower acquired and opened for the 2024 season",
-      "url": "https://www.greenbaywi.gov/Archive/ViewFile/Item/614"
-    },
-    {
-      "name": "City of Green Bay — FY2025 budget records the new Bay Beast’s debut",
-      "url": "https://www.greenbaywi.gov/Archive/ViewFile/Item/701"
-    },
-    {
       "name": "Coasterpedia — Orlando Screamer and Green Bay Bay Beast identity",
-      "url": "https://coasterpedia.net/wiki/Bay_Beast_%282024%29"
+      "url": "https://coasterpedia.net/wiki/Bay_Beast_%282024%29",
+      "description": "The individual history identifies Screamer and its successor name as a Moser Spring Ride. The parts shipment reported in 2022 places the transfer earlier than the 2023 date here."
     },
     {
       "name": "Coasterpedia — Orlando installation inventory and date notes",
       "url": "https://coasterpedia.net/wiki/Fun_Spot_America_%28Orlando%29"
+    },
+    {
+      "name": "Amusement Today — purchases and removals, October 2022",
+      "url": "https://amusementtoday.com/issues/2022/202210/assets/downloads/AT-OCT-2022i.pdf#page=18",
+      "description": "A 2022 interview reports delivery of parts from Orlando by July. This outweighs the 2023 Orlando end date in Coasterpedia. The city ride page also says 2023, but budgets document refurbishment then and the debut in 2024."
+    },
+    {
+      "name": "City of Green Bay — 2024 budget, previous year’s accomplishments",
+      "url": "https://www.greenbaywi.gov/ArchiveCenter/ViewFile/Item/614#page=121"
+    },
+    {
+      "name": "City of Green Bay — 2025 budget, previous year’s accomplishments",
+      "url": "https://www.greenbaywi.gov/ArchiveCenter/ViewFile/Item/701#page=115"
     }
   ],
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "moser-spring-ride"
+  },
   "manufacturerIds": [
     "moser-rides"
   ],
@@ -64,61 +72,71 @@
       ]
     },
     {
-      "date": "2023",
-      "title": "Orlando installation closes",
+      "date": "2022",
+      "title": "Screamer leaves Orlando by July",
       "sources": [
         {
-          "name": "Coasterpedia — Orlando Screamer and Green Bay Bay Beast identity",
-          "url": "https://coasterpedia.net/wiki/Bay_Beast_%282024%29"
-        },
-        {
-          "name": "City of Green Bay — FY2024 and FY2025 budgets, used tower acquired and opened for the 2024 season",
-          "url": "https://www.greenbaywi.gov/Archive/ViewFile/Item/614"
+          "name": "Amusement Today — purchases and removals, October 2022",
+          "url": "https://amusementtoday.com/issues/2022/202210/assets/downloads/AT-OCT-2022i.pdf#page=18",
+          "description": "A 2022 interview reports delivery of parts from Orlando by July. This outweighs the 2023 Orlando end date in Coasterpedia. The city ride page also says 2023, but budgets document refurbishment then and the debut in 2024."
         }
       ],
       "changes": [
         {
           "path": "status",
-          "newValue": "removed",
-          "oldValue": "operating"
+          "oldValue": "operating",
+          "newValue": "removed"
         }
       ]
     },
     {
-      "date": "2024",
-      "title": "Operating installation at Bay Beach Amusement Park",
+      "date": "2022",
+      "title": "Parts arrive at Bay Beach for refurbishment",
       "sources": [
         {
-          "name": "City of Green Bay — Bay Beast current ride details and introduction of a replacement",
-          "url": "https://www.greenbaywi.gov/457/Bay-Beast"
-        },
-        {
-          "name": "City of Green Bay — FY2024 and FY2025 budgets, used tower acquired and opened for the 2024 season",
-          "url": "https://www.greenbaywi.gov/Archive/ViewFile/Item/614"
-        },
-        {
-          "name": "City of Green Bay — FY2025 budget records the new Bay Beast’s debut",
-          "url": "https://www.greenbaywi.gov/Archive/ViewFile/Item/701"
-        },
-        {
-          "name": "Coasterpedia — Orlando Screamer and Green Bay Bay Beast identity",
-          "url": "https://coasterpedia.net/wiki/Bay_Beast_%282024%29"
+          "name": "Amusement Today — purchases and removals, October 2022",
+          "url": "https://amusementtoday.com/issues/2022/202210/assets/downloads/AT-OCT-2022i.pdf#page=18"
         }
       ],
       "changes": [
         {
           "path": "parkId",
-          "newValue": "q4873935",
-          "oldValue": "q23994724"
+          "oldValue": "q23994724",
+          "newValue": "q4873935"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Reopens as Bay Beast",
+      "sources": [
+        {
+          "name": "City of Green Bay — 2025 budget, previous year’s accomplishments",
+          "url": "https://www.greenbaywi.gov/ArchiveCenter/ViewFile/Item/701#page=115"
         },
         {
+          "name": "City of Green Bay — 2024 budget, previous year’s accomplishments",
+          "url": "https://www.greenbaywi.gov/ArchiveCenter/ViewFile/Item/614#page=121"
+        },
+        {
+          "name": "City of Green Bay — Bay Beast current ride details and introduction of a replacement",
+          "url": "https://www.greenbaywi.gov/457/Bay-Beast"
+        },
+        {
+          "name": "Coasterpedia — Orlando Screamer and Green Bay Bay Beast identity",
+          "url": "https://coasterpedia.net/wiki/Bay_Beast_%282024%29"
+        }
+      ],
+      "changes": [
+        {
           "path": "status",
+          "oldValue": "removed",
           "newValue": "operating"
         },
         {
           "path": "name",
-          "newValue": "Bay Beast",
-          "oldValue": "Screamer"
+          "oldValue": "Screamer",
+          "newValue": "Bay Beast"
         }
       ]
     }

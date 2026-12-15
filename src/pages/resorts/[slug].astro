@@ -1,9 +1,8 @@
 ---
-import { Image } from "astro:assets";
+import FacilityPhoto from "../../components/FacilityPhoto.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { getEventPages, getPublishedCollection, photoDisplay } from "../../lib/data";
-import { imageAttribution } from "../../lib/image-attribution";
+import { fallbackImages, getEventPages, getPublishedCollection } from "../../lib/data";
 import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 
 export async function getStaticPaths() {
@@ -72,12 +71,14 @@ const groups: { id: string; title: string; facilities: Facility[] }[] = [
     facilities: [
       ...(resort.data.waterparks ?? []).filter((waterpark) => !waterpark.draft).map((waterpark) => ({
         name: waterpark.name, href: waterpark.website, description: waterpark.description,
+        imageId: waterpark.primaryImageId ?? waterpark.imageIds?.[0],
         detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal) : undefined,
       })),
       ...resortParks.flatMap(({ data }) => (data.waterparks ?? [])
         .filter((waterpark) => !waterpark.draft)
         .map((waterpark) => ({
           name: waterpark.name, href: waterpark.website, description: waterpark.description,
+          imageId: waterpark.primaryImageId ?? waterpark.imageIds?.[0],
           detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal) : undefined,
           parent: { name: data.name, href: `/parks/${data.slug}` },
         }))),
@@ -133,29 +134,12 @@ const location = resort.data.address
           <ul class="grid gap-4 sm:grid-cols-2">
             {group.facilities.map((facility) => {
               const image = facility.imageId ? imageById.get(facility.imageId) : undefined;
-              const license = image ? licenseById.get(image.licenseId) : undefined;
-              const photo = image ? photoDisplay(image) : undefined;
-              const credit = image ? imageAttribution(image, contributorById) : undefined;
               return (
               <li class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
-                {photo && <figure class="mb-3">
-                  <a href={facility.href} tabindex="-1" aria-hidden="true">
-                    <Image
-                      src={photo.url}
-                      alt=""
-                      width={640}
-                      height={480}
-                      widths={[320, 640, 960]}
-                      sizes="(min-width: 1152px) 512px, (min-width: 640px) 50vw, 100vw"
-                      fit={photo.fit}
-                      class:list={["aspect-[4/3] w-full rounded-lg bg-slate-950", photo.fit === "contain" ? "object-contain" : "object-cover"]}
-                    />
-                  </a>
-                  <figcaption class="mt-2 text-xs text-slate-400">
-                    Image: {credit?.url ? <a href={credit.url}>{credit.name}</a> : credit?.name}
-                    {license && <> · <a href={license.canonicalUrl}>{license.name}</a></>}
-                  </figcaption>
-                </figure>}
+                {image && <FacilityPhoto image={image} href={facility.href} contributors={contributorById} license={licenseById.get(image.licenseId)} />}
+                {!image && group.id === "parks" && (
+                  <img src={fallbackImages.parks} alt="" loading="lazy" class="mb-3 aspect-[4/3] w-full rounded-lg object-cover" />
+                )}
                 <h3 class="text-lg font-semibold">{facility.href ? <a href={facility.href}>{facility.name}</a> : facility.name}</h3>
                 {facility.detail && <p class="meta-text mt-1">{facility.detail}</p>}
                 {facility.parent && <p class="meta-text mt-1">At {facility.parent.href ? <a href={facility.parent.href}>{facility.parent.name}</a> : facility.parent.name}</p>}
