@@ -839,10 +839,7 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Fantazy Land — q105248848
 
-- Record: `src/content/parks/fantazy-land-q105248848.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105248848; https://www.govserv.org/RO/Satu-Mare/127291977135834/Fantazy-Land
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Historical only. No verified operator account found for the Alexandria park. Check archived publicity under فانتزي لاند and فانتازي لاند for material matching [Moharram Bek Bridge](https://shbabbek.com/show/115708) and predating the [closure](https://coasterpedia.net/wiki/Fantazy_Land). Exclude Satu Mare, Romania.
 
 ### Five Tigers Island — q106079842
 
