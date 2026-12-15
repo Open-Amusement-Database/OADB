@@ -3606,12 +3606,9 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q60967671; https://aland.se/platser/smart-park/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Snoopy World — q10916203
+### Snoopy's World — q10916203
 
-- Record: `src/content/parks/snoopy-world-q10916203.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q10916203; https://tickikids.com/hk/snoopy-s-world/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirms the Sha Tin venue. [Tickikids](https://tickikids.com/hk/snoopy-s-world/) links New Town Plaza's Facebook account. No dedicated park account found under Snoopy's World or 史諾比開心世界 on 15 December 2026. Revisit if the plaza links a profile specific to the playground.
 
 ### Sochi Park — q17333518
 
