@@ -41,5 +41,5 @@ Published: Kouta Park (operating; koutapark.com is dead), Luna Park in Heliopoli
 Still draft:
 
 - Kooky Park in Giza has no ride inventory.
-- Cairo Land was being offered as redevelopment land by 6 March 2017. Published with a roadside pin on Salah Salem at Ain El Sira (way 28864715). It is not a gate.
+- `q105248739` Cairo Land (كايرو لاند), deferred to historical on 15 December 2026. The [2017 tender report](https://www.elwatannews.com/news/details/1926197) leaves the closing date open. Seek a closure notice or dated operating records. Compare [GeoNames 7913028](https://www.geonames.org/7913028/cairo-land-park.html) and the [Cabinet map, p. 88](https://gate.ahram.org.eg/media/News/2021/8/14/2021-637645326019467771-946.pdf#page=88) with a period site plan to replace the roadside pin. See the [deferral ledger](../park-runs/20261215-201456b1e6/ledgers/q105248739.md) for the redevelopment evidence and remaining work.
 - Fantazy Land in Alexandria was standing but not operating before February 2019. Published. Pin 31.18015, 29.93092 is GeoNames 9496144. Satellite imagery of the ride area, about 30 metres away, confirms it. OpenStreetMap reverses the pin to a house on the Cairo–Alexandria Desert Road. No check after February 2019.

@@ -327,13 +327,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q15206076; https://www.bushkillparkandgrove.com/; https://www.paamusementparks.com/attractions/bushkill-park/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Cairo Land — q105248739
-
-- Record: `src/content/parks/cairo-land-q105248739.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105248739; https://www.cairo.gov.eg/en/tourism/tourism-destinations/entertainment/amusement-parks/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Camelot Theme Park — q2934740
 
 - Record: `src/content/parks/camelot-theme-park-q2934740.json`; outcome: `blocked`.
