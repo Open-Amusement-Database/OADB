@@ -330,6 +330,7 @@ it("commits only Efteling's ordered featured IDs and keeps the contributor's rea
   const file = "efteling-q733234";
   const parkPath = "src/content/parks/" + file + ".json";
   const park = JSON.parse(readFileSync(parkPath, "utf8"));
+  delete park.featuredAttractionIds; // Reproduce the pre-contribution state after the PR merges.
   const rides = [
     "baron-1898-q18285730",
     "symbolica-q21516609",
@@ -357,7 +358,8 @@ it("commits only Efteling's ordered featured IDs and keeps the contributor's rea
   });
   repos.getContent.mockImplementation(async ({ path, ref }) => {
     expect(ref).toBe("base");
-    return { data: { type: "file", content: readFileSync(path).toString("base64") } };
+    const file = path === parkPath ? Buffer.from(JSON.stringify(park)) : readFileSync(path);
+    return { data: { type: "file", content: file.toString("base64") } };
   });
   await expect(
     publishSuggestion(api, contributor, edit, [], undefined, rides.slice(1)),

@@ -7,6 +7,7 @@ vi.mock("@netlify/identity", () => auth);
 vi.mock("./profiles", () => ({ profileFor: async () => ({ credit: "Visitor" }) }));
 const parkPath = "src/content/parks/efteling-q733234.json";
 const park = JSON.parse(readFileSync(parkPath, "utf8"));
+delete park.featuredAttractionIds; // Start from automatic selection even after the PR merges.
 const current = {
   id: "ride",
   slug: "ride",
@@ -186,7 +187,14 @@ it.each([null, "draft", "ride", "unknown"])(
         selection.map((r, i) => (i === 2 ? { ...r, id } : r)),
       ),
     );
-    expect(await (await run(requestText, true)).json()).toEqual({ edits: {}, needsEditor: true });
+    expect(await (await run(requestText, true)).json()).toEqual({
+      edits: {},
+      needsEditor: true,
+      featuredChoices: {
+        from: null,
+        matches: selection.map((r, i) => (i === 2 ? { ...r, id: null } : r)),
+      },
+    });
   },
 );
 
@@ -210,5 +218,27 @@ it.each([
 
 it("rejects a truncated featured list even when the remaining matches are valid", async () => {
   gateway(proposed("/featuredAttractionIds", selection.slice(0, -1)));
-  expect(await (await run(requestText, true)).json()).toEqual({ edits: {}, needsEditor: true });
+  expect(await (await run(requestText, true)).json()).toEqual({
+    edits: {},
+    needsEditor: true,
+    featuredChoices: { from: null, matches: selection },
+  });
+});
+
+it("recovers a complete replacement from bullets but never turns an addition or mixed request into a replacement", async () => {
+  gateway({ ...proposed("/featuredAttractionIds", []), patches: [], needsEditor: true });
+  expect(await (await run(requestText, true)).json()).toEqual({
+    edits: {},
+    needsEditor: true,
+    featuredChoices: {
+      from: null,
+      matches: selection.map((r, i) => (i === 2 || i === 3 ? { ...r, id: null } : r)),
+    },
+  });
+  for (const text of [
+    "Add to the featured rides\n- Baron 1898",
+    requestText + "\nAlso correct the name.",
+  ]) {
+    expect(await (await run(text, true)).json()).toEqual({ edits: {}, needsEditor: true });
+  }
 });

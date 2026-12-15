@@ -462,8 +462,55 @@ async function init() {
     if (!result.success) throw new Error(result.error.issues[0].message);
     return result.data;
   };
-  async function reviewSuggestion(value: Suggestion, resume = false) {
+  const matches = $("featured-matches");
+  const submitButton = $<HTMLButtonElement>("submit");
+  function resetChoices() {
+    matches.replaceChildren();
+    submitButton.disabled = false;
     $("as-written").hidden = true;
+  }
+  function matchFeatured(
+    value: Suggestion,
+    choices: { from: string[] | null; matches: { mention: string; id: string | null }[] },
+  ) {
+    const rides = catalog.attractions
+      .filter((r) => r.parkId === subjectId && !r.draft)
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const selects = choices.matches.map(({ mention, id }) => {
+      const label = document.createElement("label");
+      label.className = "block";
+      const select = document.createElement("select");
+      select.className = "input-field mt-1 w-full";
+      select.add(new Option("Choose an attraction…", ""));
+      for (const ride of rides) select.add(new Option(ride.name, ride.id));
+      select.value = id ?? "";
+      select.onchange = refresh;
+      label.append(mention, select);
+      matches.append(label);
+      return select;
+    });
+    function refresh() {
+      const ids = selects.map((s) => s.value);
+      const result = suggestion.safeParse({
+        ...value,
+        originalText: value.change,
+        change: undefined,
+        patches: [{ path: "/featuredAttractionIds", from: choices.from, value: ids }],
+      });
+      $("extraction-status").textContent = ids.includes("")
+        ? "Match each name to an attraction at this park to replace the featured list."
+        : new Set(ids).size < ids.length
+          ? "Choose each attraction only once."
+          : result.success
+            ? "Check the names and order before replacing the featured list."
+            : "This list is already featured. Choose a different selection or order.";
+      submitButton.disabled = !result.success;
+      showReview(result.success ? result.data : value);
+    }
+    refresh();
+  }
+  async function reviewSuggestion(value: Suggestion, resume = false) {
+    resetChoices();
     const status = $("extraction-status");
     status.textContent = "";
     if (!value.change) return showReview(value);
@@ -483,11 +530,18 @@ async function init() {
       const edits = structuredEdits.parse(result.edits);
       if ((edits.name && value.name) || (edits.manufacturer && value.manufacturer))
         throw new Error();
-      if (!Object.keys(edits).length) {
+      if (!Object.keys(edits).length && !result.featuredChoices) {
         status.textContent =
           "No automatic edits matched. This will open a draft pull request with your text for an editor.";
         return showReview(value);
       }
+      $("as-written").hidden = false;
+      $("as-written").onclick = () => {
+        resetChoices();
+        status.textContent = "This will open a draft pull request with your text for an editor.";
+        showReview(value);
+      };
+      if (result.featuredChoices) return matchFeatured(value, result.featuredChoices);
       const merged = suggestion.parse({
         ...value,
         ...edits,
@@ -496,14 +550,9 @@ async function init() {
       status.textContent = merged.change
         ? "Check the AI edits below. An editor will handle the remaining changes."
         : "Check the AI edits against your original suggestion.";
-      $("as-written").hidden = false;
-      $("as-written").onclick = () => {
-        $("as-written").hidden = true;
-        status.textContent = "This will open a draft pull request with your text for an editor.";
-        showReview(value);
-      };
       showReview(merged);
     } catch {
+      resetChoices();
       status.textContent =
         "AI edits are unavailable. You can still send your original suggestion to an editor.";
       showReview(value);
