@@ -837,13 +837,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3059351; https://www.etnaland.eu/en/PD/91/Company-info.html; http://www.etnaland.eu/; https://www.schoolandcollegelistings.com/IT/Catania/79440463750/Etnaland
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Europe Street — q5412166
-
-- Record: `src/content/parks/europe-street-q5412166.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5412166; https://english.cctv.com.cctvcontent.com/opinion/panview_en/index.shtml
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Everland — q494673
 
 - Record: `src/content/parks/everland-q494673.json`; outcome: `notFound`.
