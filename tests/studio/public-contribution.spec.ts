@@ -709,7 +709,36 @@ test("a park suggestion previews the resolved featured list and submits only the
   await expect(summary).not.toContainText("Featured attractions:");
   await expect(summary).toContainText(change);
   await page.locator("#edit").click();
+  await page.route("**/api/contributions/structure", (route) =>
+    route.fulfill({
+      json: {
+        edits: {},
+        needsEditor: true,
+        featuredChoices: {
+          from: null,
+          matches: [
+            { mention: "Baron 1898", id: "q18285730" },
+            { mention: "Pagode", id: "q2200466" },
+            { mention: "De dansende waterlelies", id: null },
+          ],
+        },
+      },
+    }),
+  );
   await page.locator("#preview").click();
+  const unresolved = page.getByLabel("De dansende waterlelies");
+  await expect(unresolved).toHaveValue("");
+  await expect(page.locator("#submit")).toBeDisabled();
+  await page.locator("#as-written").click();
+  await expect(unresolved).toHaveCount(0);
+  await expect(page.locator("#submit")).toBeEnabled();
+  await page.locator("#edit").click();
+  await page.locator("#preview").click();
+  await unresolved.selectOption("q18285730");
+  await expect(page.locator("#extraction-status")).toContainText("only once");
+  await expect(page.locator("#submit")).toBeDisabled();
+  await unresolved.selectOption("q2124296");
+  await expect(page.locator("#submit")).toBeEnabled();
   await expect(summary).toContainText("Featured attractions:");
   await page.route("**/api/contributions", (route) => {
     if (route.request().method() === "GET") return route.fulfill({ json: { challenge: null } });

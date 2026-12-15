@@ -8,7 +8,7 @@ how to cite sources and which rights you need. This guide covers how submissions
 
 Choose **Suggest changes** on a park or attraction page or open [Contribute](https://oadb.fyi/contribute/).
 
-- **Suggest changes** opens the editor. After sign-in, **Review suggestion** shows the proposed edits next to your original text. Check the matched names and order for featured attractions. You can discard the AI edits and send the original text to an editor.
+- **Suggest changes** opens the editor. After sign-in, **Review suggestion** shows the proposed edits next to your original text. To replace a park’s featured list, write “Change the featured attractions to” followed by one bullet per attraction. Check the order and match any unresolved names before submitting. You can also send the original text to an editor.
 - **Photos & locations** accepts park, ride, entrance and exit pins plus up to eight original photos (3 MB total after resizing). Sign in and submit directly from this form. Photos are published under CC BY 4.0.
 - **Add to today’s pending contribution** groups photos and locations from the same park in one pull request. Choose an earlier submission or uncheck the box to start another. You can also pick **Add photos or locations** in **My contributions**. The day follows your device’s time zone. Written suggestions always open separately.
 - **Save on this device** keeps a draft and prepared photos in IndexedDB. Reopen it from `/contribute` in the same browser. Successful submission removes the local draft.
