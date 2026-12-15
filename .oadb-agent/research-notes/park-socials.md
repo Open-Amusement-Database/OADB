@@ -3578,13 +3578,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1289155; https://www.cityguide-dubai.com/things-to-do/attractions/six-flags-dubai/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Six Flags Zhejiang — q29469142
-
-- Record: `src/content/parks/six-flags-zhejiang-q29469142.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q29469142; http://hzwpark.sunacctg.com/index.html; https://content.sixflags.com/haiyan/; https://pl.aroundus.com/p/56531464-six-flags-zhejiang
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Six Gun Territory — q29641514
 
 - Record: `src/content/parks/six-gun-territory-q29641514.json`; outcome: `notInvestigated`.
