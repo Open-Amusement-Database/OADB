@@ -10,12 +10,12 @@ const puzzle = {
   target: createHash("sha256").update("0123456789abcdef0123456789abcdef:123456").digest("hex"),
 };
 
-async function mockIdentity(context: BrowserContext, avatarUrl?: string) {
+async function mockIdentity(context: BrowserContext, avatarUrl?: string, credit = "Park Visitor") {
   const user = {
     id: "test-user",
     email: "visitor@example.org",
     app_metadata: { provider: avatarUrl ? "github" : "email" },
-    user_metadata: { avatar_url: avatarUrl },
+    user_metadata: { avatar_url: avatarUrl, oadb_credit: credit },
   };
   const claims = { sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600 };
   const session = {
@@ -24,12 +24,17 @@ async function mockIdentity(context: BrowserContext, avatarUrl?: string) {
     expires_in: 3600,
     refresh_token: "test-refresh",
   };
+  await context.route("**/api/contributions/history?*", (route) => route.fulfill({ json: [] }));
   await context.route("**/.netlify/identity/settings", (route) =>
     route.fulfill({ json: { external: { github: true }, disable_signup: false } }),
   );
   await context.route("**/.netlify/identity/token*", (route) => route.fulfill({ json: session }));
   await context.route("**/.netlify/identity/verify", (route) => route.fulfill({ json: session }));
-  await context.route("**/.netlify/identity/user", (route) => route.fulfill({ json: user }));
+  await context.route("**/.netlify/identity/user", (route) => {
+    if (route.request().method() === "PUT")
+      Object.assign(user.user_metadata, route.request().postDataJSON().data);
+    return route.fulfill({ json: user });
+  });
   await context.route("**/.netlify/identity/signup", (route) => route.fulfill({ json: user }));
   await context.route("**/.netlify/identity/logout", (route) => route.fulfill({ status: 204 }));
   await context.route("https://gravatar.com/**", (route) => route.fulfill({ status: 404 }));
@@ -105,7 +110,7 @@ test("email confirmation in another tab resumes the guest's exact review", async
   page,
   context,
 }) => {
-  await mockIdentity(context);
+  await mockIdentity(context, undefined, "");
   await context.route("https://cloud.umami.is/script.js", (route) => route.abort());
   let challenges = 0;
   await page.route("**/api/signup-challenge", (route) => {
@@ -118,11 +123,22 @@ test("email confirmation in another tab resumes the guest's exact review", async
   await expect(page).toHaveURL(/\/contribute\/?\?attractions=/);
   await page.getByLabel("What should we add or change?").fill("Add Vekoma.");
   await page.getByLabel("How do you know?").fill("Ride manual.");
-  await page.getByLabel("Public contributor name").fill("Visitor");
-  await page.getByRole("button", { name: "Review suggestion" }).click();
-  await expect(page.locator("#review")).toBeVisible();
-  const draftUrl = page.url();
-  await page.getByRole("button", { name: "Sign in to submit" }).click();
+  let calls = 0;
+  await context.route("**/api/contributions/structure", (route) => {
+    calls++;
+    expect(route.request().postDataJSON()).toEqual({
+      collection: "attractions",
+      subjectId: "q15727",
+      change: "Add Vekoma.",
+    });
+    return route.fulfill({
+      json: { edits: { manufacturer: { id: "vekoma", file: "vekoma" } }, needsEditor: false },
+    });
+  });
+  await page.getByRole("button", { name: "Sign in to review" }).click();
+  await page.waitForURL(/account.*draft=/);
+  const draftId = new URL(page.url()).searchParams.get("draft")!;
+  expect(calls).toBe(0);
   await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Create account" })).toBeVisible();
   await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
@@ -149,29 +165,64 @@ test("email confirmation in another tab resumes the guest's exact review", async
   expect(signups).toBe(1);
   const callback = await context.newPage();
   await callback.goto("/#confirmation_token=example-confirmation", { waitUntil: "commit" });
+  await callback.getByLabel("Public contributor name").fill("Visitor");
+  await callback.getByRole("button", { name: "Save and continue" }).click();
+  await expect(callback.locator("#credit-label")).toContainText("Visitor");
   await expect(callback.locator("#summary")).toContainText("Add Vekoma.");
-  await expect(callback).toHaveURL(draftUrl);
+  expect(new URL(callback.url()).searchParams.get("draft")).toBe(draftId);
+  expect(calls).toBe(1);
+  await expect(callback.locator("#summary")).toContainText("Add manufacturer: Vekoma");
+  await callback.locator("#as-written").click();
+  await expect(callback.locator("#summary")).not.toContainText("Add manufacturer:");
+  await expect(callback.locator("#summary")).toContainText("Add Vekoma.");
   await expect(callback.getByRole("button", { name: "Submit for review" })).toBeVisible();
 });
 
-test("a written suggestion can be saved and reviewed on its own", async ({ page }) => {
-  await page.route("https://cloud.umami.is/script.js", (route) => route.abort());
+test("signed-in review falls back to the original suggestion if inference is unavailable", async ({
+  page,
+  context,
+}) => {
+  await mockIdentity(context);
+  await page.goto("/account");
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByText("You’re signed in to OADB.")).toBeVisible();
   await page.goto("/contribute?attractions=q15727");
-  const change = "Add Vekoma as the manufacturer.";
+  await expect(page.getByLabel("Corrected name")).toHaveCount(0);
+  await expect(page.getByLabel("Public contributor name")).toHaveCount(0);
   const description = page.getByLabel("What should we add or change?");
-  await description.fill(change);
-  await page.getByLabel("Public contributor name").fill("Park Visitor");
-  await page.getByRole("button", { name: "Review suggestion" }).click();
+  await description.fill("Correct the name to New Python");
+  await page.locator("#preview").click();
   await expect(page.locator("#notice")).toContainText("Tell the reviewer how you know.");
-  await page.getByLabel("How do you know?").fill("The manufacturer's plaque at the entrance.");
-  await page.getByRole("button", { name: "Review suggestion" }).click();
-  await expect(page.locator("#summary")).toContainText(change);
-  await expect(page.getByRole("button", { name: "Sign in to submit" })).toBeVisible();
+  await page.getByLabel("How do you know?").fill("Ride manual.");
+  await page.route("**/api/contributions/structure", (route) => route.fulfill({ status: 503 }));
+  await page.locator("#preview").click();
+  await expect(page.locator("#extraction-status")).toContainText("unavailable");
+  await expect(page.locator("#summary")).toContainText("Correct the name to New Python");
   await page.reload();
-  await expect(description).toHaveValue(change);
+  await expect(description).toHaveValue("Correct the name to New Python");
+  await page.route("**/api/contributions/structure", (route) =>
+    route.fulfill({
+      json: { edits: { name: { from: "Python", to: "New Python" } }, needsEditor: false },
+    }),
+  );
+  await page.locator("#preview").click();
+  await expect(page.locator("#summary")).toContainText("Python → New Python");
+  await page.route("**/api/contributions", (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { challenge: null } });
+    expect(route.request().postDataBuffer()?.toString()).toContain(
+      '"name":{"from":"Python","to":"New Python"}',
+    );
+    return route.fulfill({
+      json: { url: "https://github.com/Open-Amusement-Database/OADB/pull/123" },
+    });
+  });
+  await page.locator("#submit").click();
+  await expect(page.locator("#result")).toBeVisible();
 });
 
-test("a public photo and correction survive reload locally and upload only after review and sign-in", async ({
+test("photos survive reload and sign-in and submit directly from the media form", async ({
   page,
 }) => {
   const posts: string[] = [];
@@ -183,9 +234,10 @@ test("a public photo and correction survive reload locally and upload only after
   await page.goto("/parks/efteling/");
   await page.locator("main > :last-child").getByRole("link", { name: "Suggest changes" }).click();
   await expect(page).toHaveURL(/\/contribute\/?\?parks=/);
-  await page.getByLabel("Corrected name").fill("Proposed park name");
-  await page.getByLabel("How do you know?").fill("I saw this on the entrance sign.");
-  await page.getByLabel("Public contributor name").fill("Park Visitor");
+  await expect(page.getByLabel("Add your photos")).toBeHidden();
+  await page.getByRole("link", { name: "Photos & locations" }).click();
+  await expect(page.getByLabel("Add your photos")).toBeVisible();
+  await expect(page.locator("#written")).toBeHidden();
   await page.getByLabel("Add your photos").setInputFiles({
     name: "camera.jpg",
     mimeType: "image/jpeg",
@@ -200,8 +252,6 @@ test("a public photo and correction survive reload locally and upload only after
   await page.goto("/contribute");
   await page.getByRole("link", { name: "Efteling · 1 photo" }).click();
   await expect(page.getByLabel("Caption for photo 1")).toHaveValue("Entrance sign");
-  await page.getByRole("button", { name: "Review suggestion" }).click();
-  await expect(page.locator("#summary")).toContainText("Efteling → Proposed park name");
   expect(posts).toEqual([]);
   await mockIdentity(page.context());
   await page.route("**/api/contributions", (route) => {
@@ -212,15 +262,16 @@ test("a public photo and correction survive reload locally and upload only after
       json: { url: "https://github.com/Open-Amusement-Database/OADB/pull/123" },
     });
   });
-  await page.locator("#submit").click();
+  await page.locator("#preview").click();
   await expect(page.getByRole("button", { name: "Continue with GitHub" })).toBeVisible();
   await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
   await page.getByLabel("Password", { exact: true }).fill("example-pass");
   await page.locator("#login").click();
-  await expect(page.getByRole("button", { name: "Submit for review" })).toBeVisible();
-  await expect(page.locator("#summary")).toContainText("Efteling → Proposed park name");
-  await expect(page.locator("#review-images")).toContainText("Entrance sign");
+  await expect(page.getByRole("button", { name: "Submit photos & locations" })).toBeVisible();
+  await expect(page.locator("#review")).toBeHidden();
+  await expect(page.getByLabel("Caption for photo 1")).toHaveValue("Entrance sign");
   expect(posts).not.toContain("/api/contributions");
+  expect(posts).not.toContain("/api/contributions/structure");
   await page.getByLabel("Account", { exact: true }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page.getByRole("button", { name: "Sign in to submit" })).toBeVisible();
@@ -228,12 +279,181 @@ test("a public photo and correction survive reload locally and upload only after
   await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
   await page.getByLabel("Password", { exact: true }).fill("example-pass");
   await page.locator("#login").click();
-  await expect(page.getByRole("button", { name: "Submit for review" })).toBeVisible();
-  await page.locator("#submit").click();
+  await expect(page.getByRole("button", { name: "Submit photos & locations" })).toBeVisible();
+  await page.locator("#preview").click();
   await expect(page.getByRole("link", { name: "View your pull request" })).toHaveAttribute(
     "href",
     /pull\/123$/,
   );
   await page.goto("/contribute");
   await expect(page.locator("#saved-list")).toBeHidden();
+});
+
+test("a park visitor can find a ride and save independent GPS fixes on mobile", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 51.65, longitude: 5.048 });
+  await page.route("https://cloud.umami.is/script.js", (route) => route.abort());
+  await page.goto("/contribute");
+  await page.getByRole("button", { name: "I'm at a park" }).click();
+  await page.getByRole("button", { name: /^Efteling .*km/ }).click();
+  await expect(page.getByRole("link", { name: "Add park photos" })).toHaveAttribute(
+    "href",
+    /parks=q733234/,
+  );
+  await page.getByLabel("Find a ride or attraction").fill("Python");
+  await page.getByRole("link", { name: "Python", exact: true }).click();
+  await expect(page.locator("#editor > :first-child")).toHaveId("photos");
+  for (const [index, key] of ["ridePin", "pin", "exitPin"].entries()) {
+    await context.setGeolocation({ latitude: 51.65 + index / 1000, longitude: 5.048, accuracy: 4 });
+    const panel = page.locator("#" + key);
+    await panel.locator("summary").click();
+    await panel.getByRole("button", { name: "Use my location" }).click();
+    await expect(panel.getByRole("status")).toContainText("±4 m");
+  }
+  await page.getByLabel("How do you know?").fill("GPS on site this morning.");
+  await page.locator("#save").click();
+  await expect(page.locator("#notice")).toContainText("Draft saved");
+  await expect(page.locator("#review")).toBeHidden();
+  await page.reload();
+  await expect(page.locator("#exitPin [data-lat]")).toHaveValue("51.652000");
+  await page.getByRole("link", { name: /More at Efteling/ }).click();
+  await expect(page.getByLabel("Find a ride or attraction")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("visitors can search for their park when location is denied", async ({ page, context }) => {
+  await context.grantPermissions([]);
+  await page.goto("/contribute");
+  await page.locator("#at-park").click();
+  await expect(page.locator("#visit-status")).toContainText("Location unavailable");
+  await page.getByLabel("Find a park", { exact: true }).fill("Efteling");
+  await page.locator("#visit-list button").first().click();
+  await page.getByRole("link", { name: "Add park photos" }).click();
+  await expect(page.locator("#photos")).toBeVisible();
+  await expect(page.locator("#ridePin")).toBeHidden();
+  await expect(page.locator("#pin summary")).toContainText("Park location");
+});
+
+test("My contributions groups park entries and clears private history on sign-out", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockIdentity(context);
+  const entry = {
+    parkId: "q733234",
+    parkName: "Efteling",
+    subject: "Python",
+    photos: 2,
+    locations: [],
+    written: false,
+    number: 42,
+    submittedAt: "2026-03-01T14:00:00Z",
+    url: "https://github.com/Open-Amusement-Database/OADB/pull/42",
+  };
+  await page.route("**/api/contributions/history", (route) =>
+    route.fulfill({
+      json: [
+        {
+          status: "merged",
+          entries: [
+            entry,
+            { ...entry, subject: "Ravenring", photos: 0, locations: ["Exit location"] },
+          ],
+        },
+      ],
+    }),
+  );
+  await page.goto("/account");
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByText("You’re signed in to OADB.")).toBeVisible();
+  await page.goto("/contribute");
+  await page.getByLabel("Account", { exact: true }).click();
+  await page.getByRole("link", { name: "My contributions" }).click();
+  const card = page.locator("#history article");
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText("Efteling");
+  await expect(card).toContainText("Merged");
+  await expect(card.locator("li").first()).toContainText("2 photos");
+  await expect(card.locator("li").last()).toContainText("Exit location");
+  await expect(card.getByRole("link")).toHaveAttribute("href", entry.url);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByLabel("Account", { exact: true }).click();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(card).toHaveCount(0);
+  await expect(page.locator("#history-login")).toBeVisible();
+});
+
+test("add more from history selects the right pending PR and supports submitting separately", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockIdentity(context);
+  const entry = {
+    parkId: "q733234",
+    parkName: "Efteling",
+    subject: "Ravenring",
+    photos: 1,
+    locations: [],
+    written: false,
+    number: 42,
+    submittedAt: new Date().toISOString(),
+    batchKey: "a".repeat(32),
+    url: "https://github.com/Open-Amusement-Database/OADB/pull/42",
+  };
+  await page.route("**/api/contributions/history", (route) =>
+    route.fulfill({ json: [{ status: "pending", entries: [entry] }] }),
+  );
+  await page.route("**/api/contributions/history?*", (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    expect(params.get("parkId")).toBe("q733234");
+    expect(params.get("timeZone")).toBeTruthy();
+    return route.fulfill({
+      json: [
+        { key: "b".repeat(32), number: 43, subject: "Baron", count: 2 },
+        { key: entry.batchKey, number: 42, subject: "Ravenring", count: 1 },
+      ],
+    });
+  });
+  const posts: string[] = [];
+  await page.route("**/api/contributions", (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { challenge: null } });
+    posts.push(route.request().postDataBuffer()!.toString());
+    return route.fulfill({ json: { url: entry.url, appended: posts.length === 1 } });
+  });
+  await page.goto("/account");
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByText("You’re signed in to OADB.")).toBeVisible();
+  await page.goto("/my-contributions");
+  await page.getByRole("link", { name: "Add photos or locations" }).click();
+  for (const separate of [false, true]) {
+    await page.getByLabel("Find a ride or attraction").fill("Python");
+    await page.getByRole("link", { name: "Python", exact: true }).click();
+    const group = page.getByLabel("Add to today’s pending contribution at Efteling");
+    await expect(group).toBeChecked();
+    await expect(page.locator("#pending")).toHaveValue(separate ? "b".repeat(32) : entry.batchKey);
+    if (separate) await group.uncheck();
+    await page.locator("#exitPin summary").click();
+    await page.locator("#exitPin [data-lat]").fill("51.6");
+    await page.locator("#exitPin [data-lng]").fill("5.1");
+    await page.getByLabel("How do you know?").fill("GPS at the exit");
+    await page.locator("#preview").click();
+    await expect(page.locator("#notice")).toHaveText(
+      separate ? "Submitted for review." : "Added to your pending contribution.",
+    );
+    if (!separate) await page.getByRole("link", { name: /More at Efteling/ }).click();
+  }
+  expect(posts).toHaveLength(2);
+  expect(posts[0]).toContain(entry.batchKey);
+  expect(posts[0]).toContain("timeZone");
+  expect(posts[1]).not.toContain("appendTo");
 });

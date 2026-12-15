@@ -23,6 +23,16 @@ const page = Astro.url.pathname.replace(/\/$/, "");
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} | OADB</title>
     <meta name="description" content={description} />
+    <script>
+      // Older WebMCP previews used navigator instead of document.
+      type Host = { modelContext?: import("../contributions/webmcp").ModelContext };
+      const context = (document as Host).modelContext ?? (navigator as Host).modelContext;
+      if (context?.registerTool) {
+        const ready = import("../contributions/webmcp").then(({registerTools}) => registerTools(context));
+        context.waitForToolsUntil?.(ready);
+        ready.catch(() => console.warn("WebMCP tools unavailable."));
+      }
+    </script>
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     {(page === "" || page === "/contribute") && (
       <script is:inline>

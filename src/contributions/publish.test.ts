@@ -7,6 +7,7 @@ import { suggestion } from "./model";
 
 const path = "src/content/attractions/efteling-ravenring.json";
 const record = JSON.parse(readFileSync(path, "utf8"));
+const contributor = { id: "private-identity-id", credit: "Park Visitor" };
 const input = suggestion.parse({
   draftId: "a8b5cc3b-eb7a-406e-8938-01380622df14",
   collection: "attractions",
@@ -14,7 +15,6 @@ const input = suggestion.parse({
   subjectId: record.id,
   name: { from: record.name, to: "Proposed name" },
   evidence: "The name on the sign.",
-  credit: "Park Visitor",
   photoCaptions: ["Entrance sign"],
   ownsPhotos: true,
 });
@@ -28,6 +28,7 @@ function github() {
       .fn()
       .mockImplementation(async ({ message }) => ({ data: { sha: "commit", message } })),
     createRef: vi.fn(),
+    updateRef: vi.fn(),
     getCommit: vi.fn(),
   };
   const repos = {
@@ -43,6 +44,8 @@ function github() {
   };
   const pulls = {
     list: vi.fn().mockResolvedValue({ data: [] }),
+    get: vi.fn(),
+    update: vi.fn(),
     create: vi.fn().mockResolvedValue({ data: { html_url: "pr-url" } }),
   };
   return { git, repos, pulls, api: { rest: { git, repos, pulls } } as unknown as Octokit };
@@ -54,7 +57,7 @@ it("opens a draft PR for a written suggestion without changing the subject", asy
   const written = { ...input, change, name: undefined, photoCaptions: [], ownsPhotos: false };
   expect(suggestion.safeParse({ ...written, evidence: "" }).success).toBe(false);
   expect(suggestion.safeParse({ ...written, change: "   " }).success).toBe(false);
-  await publishSuggestion(api, "user", suggestion.parse(written), []);
+  await publishSuggestion(api, contributor, suggestion.parse(written), []);
   const { tree } = git.createTree.mock.calls[0][0];
   const note = tree.find((file: { path: string }) => file.path.startsWith(".contributions/"));
   expect(JSON.parse(note.content)).toEqual({ path, change, evidence: input.evidence });
@@ -67,7 +70,7 @@ it("opens a draft PR for a written suggestion without changing the subject", asy
 it("includes written feedback alongside structured edits without a separate note", async () => {
   const { git, pulls, api } = github();
   const change = "Check the opening date.";
-  await publishSuggestion(api, "user", { ...input, change }, [image]);
+  await publishSuggestion(api, contributor, { ...input, change }, [image]);
   const { tree } = git.createTree.mock.calls[0][0];
   expect(tree).toHaveLength(4);
   expect(tree).toContainEqual(expect.objectContaining({ path }));
@@ -79,7 +82,7 @@ it("includes written feedback alongside structured edits without a separate note
 it("prepares reviewed dataset files in one commit and recovers the same PR after a partial failure", async () => {
   const { git, pulls, api } = github();
   pulls.create.mockRejectedValueOnce(new Error("temporarily unavailable"));
-  await expect(publishSuggestion(api, "private-identity-id", input, [image])).rejects.toThrow(
+  await expect(publishSuggestion(api, contributor, input, [image])).rejects.toThrow(
     "temporarily unavailable",
   );
   expect(git.createTree).toHaveBeenCalledOnce();
@@ -102,25 +105,213 @@ it("prepares reviewed dataset files in one commit and recovers the same PR after
   expect(message).toContain("The name on the sign.");
   git.getRef.mockResolvedValue({ data: { object: { sha: "commit" } } });
   git.getCommit.mockResolvedValue({ data: { sha: "commit", message } });
-  expect(await publishSuggestion(api, "private-identity-id", input, [image])).toBe("pr-url");
+  expect((await publishSuggestion(api, contributor, input, [image])).html_url).toBe("pr-url");
   expect(git.createCommit).toHaveBeenCalledOnce();
   pulls.list.mockResolvedValue({ data: [{ html_url: "pr-url" }] });
-  await publishSuggestion(api, "private-identity-id", input, [image]);
+  await publishSuggestion(api, contributor, input, [image]);
   expect(pulls.create).toHaveBeenCalledTimes(2);
 });
 it("rejects a stale change and invalid images before publishing a branch", async () => {
   const { git, api } = github();
   await expect(
-    publishSuggestion(api, "user", { ...input, name: { from: "Old name", to: "New name" } }, [
+    publishSuggestion(api, contributor, { ...input, name: { from: "Old name", to: "New name" } }, [
       image,
     ]),
   ).rejects.toThrow("changed since");
-  await expect(publishSuggestion(api, "user", input, [Buffer.from("invalid")])).rejects.toThrow(
-    "JPEG",
-  );
+  await expect(
+    publishSuggestion(api, contributor, input, [Buffer.from("invalid")]),
+  ).rejects.toThrow("JPEG");
   expect(git.createRef).not.toHaveBeenCalled();
 });
 it("requires explicit photo permission and restricts the target file", () => {
   expect(suggestion.safeParse({ ...input, ownsPhotos: false }).success).toBe(false);
   expect(suggestion.safeParse({ ...input, file: "../licenses/license" }).success).toBe(false);
+});
+
+it("publishes all ride pins together and rejects stale or misplaced edits", async () => {
+  const { git, api, pulls } = github();
+  const pins = {
+    pin: { from: record.entranceLocation ?? null, to: { lat: 51, lng: 4 } },
+    ridePin: { from: record.location ?? null, to: { lat: 51.1, lng: 4.1 } },
+    exitPin: { from: record.exitLocation ?? null, to: { lat: 51.2, lng: 4.2 } },
+  };
+  const proposal = suggestion.parse({ ...input, ...pins, name: undefined, photoCaptions: [] });
+  expect(suggestion.safeParse({ ...proposal, collection: "parks" }).success).toBe(false);
+  expect(suggestion.safeParse({ ...proposal, evidence: "" }).success).toBe(false);
+  await expect(
+    publishSuggestion(
+      api,
+      contributor,
+      { ...proposal, exitPin: { ...pins.exitPin, from: { lat: 0, lng: 0 } } },
+      [],
+    ),
+  ).rejects.toThrow("pin has changed");
+  expect(git.createTree).not.toHaveBeenCalled();
+  await publishSuggestion(api, contributor, proposal, []);
+  const file = git.createTree.mock.calls[0][0].tree.find(
+    (item: { path: string }) => item.path === path,
+  );
+  expect(JSON.parse(file.content)).toMatchObject({
+    location: pins.ridePin.to,
+    entranceLocation: pins.pin.to,
+    exitLocation: pins.exitPin.to,
+  });
+  expect(pulls.create.mock.calls[0][0].body).toContain("Exit location");
+});
+
+it("adds a verified manufacturer without replacing other manufacturers", async () => {
+  const { repos, git, api } = github();
+  const data = (record: unknown) => ({
+    data: { type: "file", content: Buffer.from(JSON.stringify(record)).toString("base64") },
+  });
+  const org = { id: "new-company", name: "New Company" };
+  const edit = suggestion.parse({
+    ...input,
+    name: undefined,
+    photoCaptions: [],
+    manufacturer: { id: org.id, file: "company-file" },
+  });
+  repos.getContent
+    .mockResolvedValueOnce(data(record))
+    .mockResolvedValueOnce(data({ ...org, id: "unrelated" }));
+  await expect(publishSuggestion(api, contributor, edit, [])).rejects.toThrow(
+    "Manufacturer unavailable",
+  );
+  repos.getContent.mockResolvedValueOnce(data(record)).mockResolvedValueOnce(data(org));
+  await publishSuggestion(api, contributor, edit, []);
+  const file = git.createTree.mock.calls[0][0].tree.find(
+    (item: { path: string }) => item.path === path,
+  );
+  expect(JSON.parse(file.content).manufacturerIds).toEqual(["vekoma", "new-company"]);
+});
+
+it("publishes reviewed height changes, preserves the original text and rejects stale values", async () => {
+  const { api, git, pulls } = github();
+  const edit = suggestion.parse({
+    ...input,
+    name: undefined,
+    photoCaptions: [],
+    minimumHeight: { from: 90, to: 100 },
+    originalText: "Minimum height is now 100 cm.",
+  });
+  await expect(
+    publishSuggestion(api, contributor, { ...edit, minimumHeight: { from: null, to: 100 } }, []),
+  ).rejects.toThrow("height has changed");
+  await publishSuggestion(api, contributor, edit, []);
+  const file = git.createTree.mock.calls[0][0].tree.find(
+    (item: { path: string }) => item.path === path,
+  );
+  expect(JSON.parse(file.content).heightRestrictionCm).toEqual({ min: 100, minUnaccompanied: 120 });
+  expect(pulls.create.mock.calls[0][0].body).toContain(edit.originalText);
+  expect(pulls.create.mock.calls[0][0].draft).toBe(false);
+});
+
+const batch = { key: "a".repeat(32), number: 42, parkId: record.parkId, parkName: "Efteling" };
+const media = suggestion.parse({ ...input, name: undefined });
+const open = {
+  head: {
+    ref: "contributions/" + batch.key,
+    repo: { full_name: "Open-Amusement-Database/OADB" },
+    sha: "base",
+  },
+  base: { ref: "main" },
+  title: "Python · Add entrance",
+  body: "First evidence",
+  number: 42,
+  state: "open",
+  html_url: "existing-url",
+};
+
+it("appends to the PR snapshot and recovers a failed summary update without re-uploading", async () => {
+  const { api, git, repos, pulls } = github();
+  pulls.get.mockResolvedValue({ data: open });
+  pulls.update.mockRejectedValueOnce(new Error("network"));
+  const previous = { ...record, imageIds: ["prior-photo"] };
+  repos.getContent.mockResolvedValueOnce({
+    data: { type: "file", content: Buffer.from(JSON.stringify(previous)).toString("base64") },
+  });
+  await expect(publishSuggestion(api, contributor, media, [image], batch)).rejects.toThrow(
+    "network",
+  );
+  expect(repos.getCommit).toHaveBeenCalledWith(expect.objectContaining({ ref: "base" }));
+  const file = git.createTree.mock.calls[0][0].tree.find(
+    (item: { path: string }) => item.path === path,
+  );
+  expect(JSON.parse(file.content).imageIds).toEqual([
+    "prior-photo",
+    expect.stringMatching(/^photo-/),
+  ]);
+  expect(git.createCommit.mock.calls[0][0].parents).toEqual(["base"]);
+  expect(git.updateRef).toHaveBeenCalledWith(
+    expect.objectContaining({
+      ref: "heads/" + open.head.ref,
+      force: false,
+      sha: "commit",
+    }),
+  );
+  const message = git.createCommit.mock.calls[0][0].message;
+  const pushed = { ...open, head: { ...open.head, sha: "commit" } };
+  pulls.get.mockResolvedValue({ data: pushed });
+  repos.getCommit.mockResolvedValue({ data: { sha: "commit", commit: { message } } });
+  expect((await publishSuggestion(api, contributor, media, [image], batch)).number).toBe(42);
+  const { body, title } = pulls.update.mock.calls[1][0];
+  expect(title).toContain("Efteling");
+  for (const text of [
+    "First evidence",
+    "Python",
+    "Ravenring",
+    open.head.ref,
+    "Entrance sign",
+    input.evidence,
+  ])
+    expect(body).toContain(text);
+  pulls.get.mockResolvedValue({ data: { ...pushed, body } });
+  await publishSuggestion(api, contributor, media, [image], batch);
+  expect(git.updateRef).toHaveBeenCalledOnce();
+  expect(git.createBlob).toHaveBeenCalledOnce();
+  expect(pulls.update).toHaveBeenCalledTimes(2);
+  expect(pulls.create).not.toHaveBeenCalled();
+});
+
+it("never force-pushes over a concurrent update or writes to an unrelated branch or park", async () => {
+  const { api, git, pulls } = github();
+  pulls.get.mockResolvedValueOnce({ data: { ...open, head: { ...open.head, ref: "main" } } });
+  await expect(publishSuggestion(api, contributor, media, [image], batch)).rejects.toThrow(
+    "branch",
+  );
+  pulls.get.mockResolvedValue({ data: open });
+  await expect(
+    publishSuggestion(api, contributor, media, [image], { ...batch, parkId: "other" }),
+  ).rejects.toThrow("different park");
+  expect(git.createCommit).not.toHaveBeenCalled();
+  git.updateRef.mockRejectedValueOnce(Object.assign(new Error(), { status: 422 }));
+  await expect(publishSuggestion(api, contributor, media, [image], batch)).rejects.toThrow(
+    "changed",
+  );
+  expect(pulls.update).not.toHaveBeenCalled();
+  expect(pulls.create).not.toHaveBeenCalled();
+});
+
+it.each([true, false])(
+  "starts a separate PR when the original has closed (merged %s)",
+  async (merged) => {
+    const { api, git, pulls, repos } = github();
+    pulls.get.mockResolvedValue({ data: { ...open, state: "closed", merged } });
+    await publishSuggestion(api, contributor, media, [image], batch);
+    expect(git.updateRef).not.toHaveBeenCalled();
+    expect(repos.getCommit).toHaveBeenCalledWith(expect.objectContaining({ ref: "main" }));
+    expect(pulls.create).toHaveBeenCalledOnce();
+  },
+);
+
+it("starts a fresh PR if a reviewer merges during a photo upload", async () => {
+  const { api, git, pulls } = github();
+  pulls.get.mockResolvedValueOnce({ data: open }).mockResolvedValueOnce({
+    data: { ...open, state: "closed", merged: true },
+  });
+  await publishSuggestion(api, contributor, media, [image], batch);
+  expect(git.updateRef).not.toHaveBeenCalled();
+  expect(pulls.update).not.toHaveBeenCalled();
+  expect(pulls.create).toHaveBeenCalledOnce();
+  expect(pulls.create.mock.calls[0][0].body).not.toContain(open.head.ref);
 });

@@ -1,5 +1,9 @@
 # Repository guidance
 
+## Helping someone contribute
+
+For a public data suggestion, follow [Contributing with an agent](CONTRIBUTING.md#contributing-with-an-agent). Guide GitHub users through a sourced change in their fork and an upstream PR. For contributors without GitHub, prepare an OADB review link through WebMCP or MCP and leave submission to the contributor.
+
 ## Research
 
 For park and ride research, use the [OADB research skill](.agents/skills/oadb-research/SKILL.md). Consult the [research workspace](.oadb-agent/README.md) to find prior evidence, open leads, or a run handoff.

@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="My contributions">
+  <div class="mx-auto max-w-2xl">
+    <h1 class="text-3xl font-bold">My contributions</h1>
+    <p class="meta-text mt-2">Submissions made through OADB. Only you can see this list. The pull requests are public.</p>
+    <p id="history-status" role="status" class="my-5 text-sky-200">Loading contributions…</p>
+    <a id="history-login" href="/account" hidden>Sign in to see your contributions →</a>
+    <div class="space-y-4" id="history"></div>
+    <a href="/contribute" class="mt-6 inline-block font-semibold">Make a contribution →</a>
+    <template id="contribution-card">
+      <article class="glass-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-semibold"></h2>
+          <span class="rounded-full px-3 py-1 text-sm font-medium"></span>
+        </div>
+        <time class="meta-text mt-1 block"></time>
+        <ul class="my-4 divide-y divide-slate-700 border-y border-slate-700"></ul>
+        <div class="flex flex-wrap justify-between gap-3">
+          <a class="font-semibold"></a>
+          <a data-add class="font-semibold" hidden>Add photos or locations →</a>
+        </div>
+      </article>
+    </template>
+    <noscript>Enable JavaScript to view your contributions.</noscript>
+  </div>
+</BaseLayout>
+<script>
+  import { getUser, onAuthChange, type User } from "@netlify/identity";
+  import type { ContributionHistory } from "../contributions/history";
+
+  const list = document.getElementById("history")!;
+  const message = document.getElementById("history-status")!;
+  const login = document.getElementById("history-login")!;
+  const template = document.querySelector<HTMLTemplateElement>("#contribution-card")!;
+  const states = {
+    pending: ["Pending review", "bg-amber-400/15 text-amber-200"],
+    closed: ["Closed", "bg-slate-700 text-slate-200"],
+    merged: ["Merged", "bg-emerald-400/15 text-emerald-200"],
+  };
+  function render({ entries, status }: ContributionHistory[number]) {
+    const first = entries[0];
+    const card = template.content.cloneNode(true) as DocumentFragment;
+    card.querySelector("h2")!.textContent = first.parkName;
+    const badge = card.querySelector("span")!;
+    badge.textContent = states[status][0];
+    badge.className += " " + states[status][1];
+    const date = card.querySelector("time")!;
+    date.dateTime = first.submittedAt;
+    date.textContent = new Date(first.submittedAt).toLocaleDateString(undefined, { dateStyle: "long" });
+    for (const entry of entries) {
+      const row = document.createElement("li");
+      row.className = "flex flex-wrap justify-between gap-x-4 gap-y-1 py-3";
+      const detail = document.createElement("span");
+      detail.className = "text-slate-300";
+      detail.textContent = [
+        entry.written && "Suggestion",
+        entry.photos && (entry.photos === 1 ? "1 photo" : entry.photos + " photos"),
+        ...entry.locations,
+      ].filter(Boolean).join(" · ");
+      row.append(entry.subject, detail);
+      card.querySelector("ul")!.append(row);
+    }
+    const link = card.querySelector("a")!;
+    link.href = first.url;
+    link.textContent = "View pull request #" + first.number + " on GitHub →";
+    if (status === "pending" && first.batchKey &&
+        new Date(first.submittedAt).toDateString() === new Date().toDateString()) {
+      const more = card.querySelector<HTMLAnchorElement>("[data-add]")!;
+      more.href = "/contribute?" + new URLSearchParams({ visit: first.parkId, batch: String(first.number) });
+      more.hidden = false;
+    }
+    list.append(card);
+  }
+
+  let pending: AbortController | undefined;
+  async function load(user: User | null) {
+    pending?.abort();
+    list.replaceChildren();
+    login.hidden = !!user;
+    message.textContent = user ? "Loading contributions…" : "";
+    if (!user) return;
+    const controller = pending = new AbortController();
+    try {
+      const response = await fetch("/api/contributions/history", { signal: controller.signal, cache: "no-store" });
+      if (!response.ok) throw new Error();
+      const history: ContributionHistory = await response.json();
+      if (controller.signal.aborted) return;
+      message.textContent = history.length ? "" : "You haven’t submitted any contributions yet.";
+      history.forEach(render);
+    } catch {
+      if (!controller.signal.aborted) message.textContent = "Couldn’t load your contributions. Reload to try again.";
+    }
+  }
+  void getUser().then(load);
+  onAuthChange((_, user) => void load(user));
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) void getUser().then(load);
+  });
+</script>

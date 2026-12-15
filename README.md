@@ -2,6 +2,12 @@
 
 OADB is an open-source, community-maintained database of amusement parks, attractions, shows, events, and park history around the world. It is built with [Astro](https://astro.build/) and stores all structured data as versioned, [Zod](https://zod.dev/)-validated JSON files right in this repository.
 
+## Help improve OADB
+
+- **Found a mistake?** Choose **Suggest changes** at the bottom of a park or attraction page. Include a source. You can sign in with email to review your suggestion.
+- **Visiting a park?** Open [Contribute](https://oadb.fyi/contribute) and tap **I'm at a park** to share photos or mark rides, entrances and exits.
+- **Working with an AI agent?** [With GitHub](CONTRIBUTING.md#with-a-github-account), have it prepare a sourced change in your fork. [Without GitHub](CONTRIBUTING.md#without-a-github-account), connect the agent to `https://oadb.fyi/mcp` or use WebMCP and review the suggestion on OADB.
+
 ## Why OADB exists
 
 Enthusiast projects such as coaster trackers, trip planners, wait-time dashboards, park maps, and historical archives often end up rebuilding the same lists of parks, rides, manufacturers, and dates from scratch. OADB provides a shared, machine-readable dataset with stable IDs and documented sources so developers, researchers, and fans can focus on building tools and sharing verified information.
@@ -93,31 +99,50 @@ See [`.env.example`](.env.example) for a template. Restart the dev server (or re
 
 ## Public contributions
 
-Choose **Suggest changes** at the bottom of a published park or current attraction page.
-Describe any missing or incorrect information and how you know. You can also correct the name,
-move the park or attraction entrance pin, and attach original photos of that subject.
-**Save on this device** keeps the draft and prepared photos in IndexedDB.
-Reopen it from `/contribute` in the same browser. **Review suggestion** saves the draft and shows
-the public credit, evidence, coordinates and photos before upload. Only **Submit for review**
-sends the contribution to the server. Each submission supports eight photos and 3 MB of prepared
-JPEGs in total. The photos are published under CC BY 4.0.
+Choose **Suggest changes** at the bottom of a published park or attraction page.
 
-The Netlify function verifies the contributor's Netlify Identity session. The OADB GitHub App
-writes the changes against a snapshot of main, creates a contribution branch and opens a PR.
-GitHub sign-in uses Netlify Identity. Every PR is authored by the app and credits the contributor's
-chosen public name and OADB profile. Account emails stay out of the repository. CI validates the
-data on the PR. A retry of the same submission recovers the original PR.
+- **Suggest changes** opens the editor. After sign-in, **Review suggestion** sends only the suggestion text and target identifiers to a Netlify Function. The function sends the collection, current name and text to GPT-6 Luna through Netlify AI Gateway. Check the proposed name, manufacturer or minimum rider height before submitting. You can discard the AI edits and send the original text to an editor.
+- **Photos & locations** accepts park, ride, entrance and exit pins plus up to eight original photos (3 MB total after resizing). Sign in and submit directly from this form. Photos are published under CC BY 4.0.
+- **Add to today’s pending contribution** groups photos and locations from the same park in one pull request. Choose an earlier submission or uncheck the box to start another. You can also pick **Add photos or locations** in **My contributions**. The day follows your device’s time zone. Written suggestions always open separately.
+- **Save on this device** keeps a draft and prepared photos in IndexedDB. Reopen it from `/contribute` in the same browser. Successful submission removes the local draft.
 
-Written suggestions open draft PRs so an editor can apply the change before merging. When the
-submission contains only a written suggestion, remove the temporary JSON note in `.contributions/`
-after updating the record. Name, pin and photo edits are applied to the branch automatically.
+The server reads the chosen public name from Netlify Identity user metadata (`oadb_credit`).
+The OADB GitHub App creates a branch from `main` and opens a PR with the public contributor profile,
+original suggestion and evidence. Account emails stay out of Git. CI validates the data.
+Each addition commits against the current branch and extends the PR description. If the PR has
+closed or merged, the app opens a new one. Retrying a recorded submission returns the same link.
+
+Unsupported or unresolved suggestions open draft PRs. When the submission is entirely freeform,
+apply it to the record and remove the temporary JSON note in `.contributions/` before merging.
+
+Open **My contributions** in the account menu to see submissions made through OADB since tracking began.
+The private `contribution-history` Blobs store groups receipts by hashed Identity ID and park.
+Each receipt records the pull request number and link, submission time, park and subject names,
+whether it includes a suggestion, photo count and location labels. The first receipt for a group
+also records its Git branch identifier. Photos, coordinates, captions,
+suggestion text and evidence stay out of Blobs. A separate record per pull request stores its latest
+review status and update time. The verification flag is stored separately.
+
+### Agent tools
+
+The [agent contribution guide](CONTRIBUTING.md#contributing-with-an-agent) covers setup, examples and the two submission paths.
+WebMCP, the local stdio server and the Netlify function at `/mcp` share [three read-only tools](src/contributions/tools.ts).
+The build generates `/contribution-data.json` from published records. Netlify bundles this snapshot with the function.
+The tools require no account or additional secrets. Submission still requires the contributor's OADB session.
+
+For local development, run `pnpm dev`, then point an MCP client at `http://localhost:4321/mcp` or use
+`pnpm --silent mcp http://localhost:4321` for stdio. Substitute the actual dev origin.
+Run `pnpm exec vitest run src/contributions` for the protocol and publishing tests.
+
+### Deployment
 
 To enable submissions on a Netlify deployment:
 
 - Enable Netlify Identity on the project. Enable email confirmation for open registration and
   optionally enable GitHub under external providers. Invite-only users can accept their
   invitation on the account page by choosing a password. Guests who sign in or confirm their
-  email in the same browser return to their saved suggestion for a final review.
+  email in the same browser return to their saved draft.
+- Enable Netlify AI Gateway for text extraction. The function uses Netlify’s runtime gateway credentials independently of Studio’s OpenAI key. Missing credentials or an unavailable model leave the original text available for manual review.
 - Set `OADB_POW_SECRET` for Netlify Functions to a random 32-byte key encoded as hex. Use a
   separate key per deploy context. The browser solves a small proof of work in a worker on
   email signup or the first GitHub submission. Invitations bypass the check. The Identity
@@ -129,6 +154,12 @@ To enable submissions on a Netlify deployment:
 - Install a GitHub App on this repository with **Contents: read and write** and **Pull requests:
   read and write**. Set `OADB_GITHUB_APP_ID`, `OADB_GITHUB_INSTALLATION_ID` and
   `OADB_GITHUB_PRIVATE_KEY` as server-only Function environment variables.
+- To keep **My contributions** up to date, enable webhooks in the GitHub App, subscribe to **Pull request**
+  events and set the URL to `https://oadb.fyi/api/contributions/webhook`. Generate a separate random
+  webhook secret and set the same value as `OADB_GITHUB_WEBHOOK_SECRET` in Netlify Functions.
+  The endpoint checks [GitHub’s webhook signature](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries).
+  Merging, closing or reopening a contribution updates its status. Without webhook deliveries,
+  submissions appear pending. Redeliver missed events from the GitHub App settings.
 - Use Node 22.12 or newer. Local Astro development supports composing, saving and previewing
   drafts. Testing real account callbacks and PR creation requires a configured Netlify deployment.
 
