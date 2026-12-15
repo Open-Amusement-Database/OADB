@@ -131,6 +131,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     searchFields: ["name", "slug", "id", "abbreviation", "website", "wikipedia"],
     relationships: [
       { path: "parentOrganizationId", collection: "organizations" },
+      ...ownershipRelationships(),
       ...imageRelationships(),
     ],
     presentation: { sections: ["Identity", "Organization", "Links", "Images", "History"] },
@@ -360,10 +361,17 @@ function imageRelationships(): RelationshipDefinition[] {
   ];
 }
 
+function ownershipRelationships(): RelationshipDefinition[] {
+  return [
+    { path: "ownership.*.organizationId", collection: "organizations", multiple: true },
+    { path: "ownership.*.sources.*.imageId", collection: "images" },
+  ];
+}
+
 function commonPlaceRelationships(): RelationshipDefinition[] {
   return [
     ...imageRelationships(),
-    { path: "ownership.*.organizationId", collection: "organizations", multiple: true },
+    ...ownershipRelationships(),
     { path: "operation.*.organizationId", collection: "organizations", multiple: true },
   ];
 }

@@ -431,6 +431,7 @@ const zOrganization = z
     wikidataId: zWikidataId.optional(),
     name: z.string().min(1),
     parentOrganizationId: zEntityId.optional(),
+    ownership: z.array(zOwnership).max(20).optional(),
     legalName: z.string().min(1).optional(),
     orgType: zOrgType,
     countryCode: z.string().regex(/^[A-Z]{2}$/),

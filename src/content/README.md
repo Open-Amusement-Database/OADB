@@ -58,8 +58,11 @@ sourced from OpenStreetMap. Check each photograph's [image record](images/) for 
 - Use `wikidataId` for an optional Wikidata QID such as `Q15727` where supported.
 - Store each relationship on the child or subject. OADB derives the reverse links.
   Attractions reference parks via `parkId`. Parks and districts reference destinations via
-  `destinationId`. Child organizations use `parentOrganizationId`. Restaurants and shops
-  have exactly one of `parkId` or `districtId`.
+  `destinationId`. Child organizations use `parentOrganizationId` for a corporate parent.
+  Organizations, parks and destinations can list owners in `ownership` with an `organizationId`,
+  optional `stakePercent`, effective dates, notes and sources. Identify indirect interests in
+  `notes`. An acquisition agreement belongs in history until the transfer takes effect.
+  Restaurants and shops have exactly one of `parkId` or `districtId`.
 
 ### Sources and history
 

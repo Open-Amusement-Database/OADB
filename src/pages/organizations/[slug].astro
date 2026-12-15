@@ -3,6 +3,7 @@ import ManufacturerRideGrid from "../../components/ManufacturerRideGrid.astro";
 import RideModelTree, { type ModelBranch } from "../../components/RideModelTree.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
+import SourceList from "../../components/SourceList.astro";
 import { rideModelLineage } from "../../lib/attractions";
 import { byId, getPublishedCollection, rideModelPath } from "../../lib/data";
 import { getRidesByManufacturer, manufacturerRidePreviewLimit } from "../../lib/manufacturer-rides";
@@ -16,15 +17,22 @@ export async function getStaticPaths() {
     getRidesByManufacturer(),
   ]);
   const organizationById = byId(organizations);
+  const organizationsWithOwners = organizations.filter(({ data }) => data.ownership?.length);
   const modelById = byId(models);
   const today = new Date().toISOString().slice(0, 10);
+  function isCurrent(role: { effectiveFrom?: string; effectiveTo?: string }) {
+    return (!role.effectiveFrom || role.effectiveFrom <= today.slice(0, role.effectiveFrom.length)) &&
+      (!role.effectiveTo || role.effectiveTo >= today.slice(0, role.effectiveTo.length));
+  }
   return organizations.map(({ data: organization }) => {
     const rides = ridesByManufacturer.get(organization.id) ?? [];
     function hasCurrentRole(role: { organizationId: string; effectiveFrom?: string; effectiveTo?: string }) {
-      return role.organizationId === organization.id &&
-        (!role.effectiveFrom || role.effectiveFrom <= today.slice(0, role.effectiveFrom.length)) &&
-        (!role.effectiveTo || role.effectiveTo >= today.slice(0, role.effectiveTo.length));
+      return role.organizationId === organization.id && isCurrent(role);
     }
+    const owners = (organization.ownership ?? []).filter(isCurrent).flatMap((stake) => {
+      const owner = organizationById.get(stake.organizationId)?.data;
+      return owner ? [{ ...stake, name: owner.name, slug: owner.slug }] : [];
+    });
     const modelTree: ModelBranch[] = [];
     for (const { data } of models) {
       if (data.manufacturerId !== organization.id) continue;
@@ -55,6 +63,12 @@ export async function getStaticPaths() {
         .map(({ data }) => ({ name: data.name, href: data.kind === "resort" ? `/resorts/${data.slug}` : undefined })),
     }));
     const sections = [
+      {
+        id: "organization-ownership",
+        title: "Stakes in other organizations",
+        entries: organizationsWithOwners.filter(({ data }) => data.ownership?.some(hasCurrentRole))
+          .map(({ data }) => ({ name: data.name, href: `/organizations/${data.slug}#owners` })),
+      },
       ...parkSections,
       ...destinationSections,
     ].filter(({ entries }) => entries.length > 0);
@@ -65,6 +79,7 @@ export async function getStaticPaths() {
       params: { slug: organization.slug },
       props: {
         organization,
+        owners,
         modelTree,
         parent: organization.parentOrganizationId ? organizationById.get(organization.parentOrganizationId)?.data : undefined,
         children: organizations.filter(({ data }) => data.parentOrganizationId === organization.id),
@@ -76,7 +91,7 @@ export async function getStaticPaths() {
   });
 }
 
-const { organization, parent, children, modelTree, sections, previewRides, rideCount } = Astro.props;
+const { organization, owners, parent, children, modelTree, sections, previewRides, rideCount } = Astro.props;
 ---
 
 <BaseLayout title={organization.name}>
@@ -111,6 +126,27 @@ const { organization, parent, children, modelTree, sections, previewRides, rideC
           </ul>
         </>
       )}
+    </section>
+  )}
+
+  {owners.length > 0 && (
+    <section class="content-section" aria-labelledby="owners">
+      <h2 id="owners" class="text-xl font-semibold">Current owners</h2>
+      <ul class="mt-3 space-y-3">
+        {owners.map(({ name, slug, stakePercent, notes, sources }) => (
+          <li>
+            <a href={`/organizations/${slug}`}>{name}</a>
+            {stakePercent !== undefined && ` (${stakePercent}%)`}
+            {notes && <p class="meta-text">{notes}</p>}
+            {sources && sources.length > 0 && (
+              <details class="mt-1 text-sm">
+                <summary class="cursor-pointer">Sources</summary>
+                <SourceList sources={sources} />
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 

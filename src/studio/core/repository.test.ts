@@ -172,12 +172,38 @@ describe("repository validation", () => {
     ]);
   });
 
-  it("validates current and historical vehicle manufacturer references", () => {
-    const org = (id: string, name: string): RepositoryEntry => ({
-      collection: "organizations",
-      path: `src/content/organizations/${id}.json`,
-      data: { id, slug: id, name, orgType: "company", countryCode: "NL", draft: false },
+  const org = (id: string, name = id): RepositoryEntry => ({
+    collection: "organizations",
+    path: `src/content/organizations/${id}.json`,
+    data: { id, slug: id, name, orgType: "company", countryCode: "NL", draft: false },
+  });
+
+  it("resolves organization stakes and validates dated ownership changes", () => {
+    const company = org("company");
+    const stake = { organizationId: "owner", stakePercent: 47.5, effectiveFrom: "2025" };
+    company.data.ownership = [stake];
+    company.data.history = [{
+      date: "2025",
+      changes: [{ path: "ownership", oldValue: [{ organizationId: "former" }], newValue: [stake] }],
+    }];
+    const entries = [company, org("owner"), org("former")];
+    expect(validateRepository(entries)).toEqual([]);
+    expect(inboundReferences(entries, "organizations", "owner")).toContainEqual({
+      entry: company, field: "ownership.*.organizationId",
     });
+    expect(validateRepository([company]).map(({ message }) => message)).toEqual(
+      expect.arrayContaining([
+        "Unknown organizations ID 'owner'",
+        "Unknown or incompatible historical organizations ID 'former'",
+      ]),
+    );
+    company.data.ownership = [{ ...stake, stakePercent: 101, effectiveTo: "2024" }];
+    expect(validateRepository(entries).map(({ field }) => field)).toEqual(
+      expect.arrayContaining(["ownership.0.stakePercent", "ownership.0"]),
+    );
+  });
+
+  it("validates current and historical vehicle manufacturer references", () => {
     const ride: RepositoryEntry = {
       collection: "attractions",
       path: "src/content/attractions/python.json",
