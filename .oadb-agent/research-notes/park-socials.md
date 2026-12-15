@@ -410,13 +410,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q126002097; http://www.cshdsj.com.cn/; https://zh.wikipedia.org/wiki/%E9%95%BF%E6%B2%99%E6%B5%B7%E5%BA%95%E4%B8%96%E7%95%8C
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Changchun Movie Wonderland — q74567548
-
-- Record: `src/content/parks/changchun-movie-wonderland-q74567548.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q74567548; https://www.gojilin.gov.cn/changchun/2021/08/12/c_6947.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Changying Global 100 Fantasty Park — q60767896
 
 - Record: `src/content/parks/changying-global-100-fantasty-park-q60767896.json`; outcome: `notInvestigated`.
