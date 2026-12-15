@@ -2264,13 +2264,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6063236; https://www.thrillwiki.com/parks/musipan-el-reino
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Myrtle Beach Pavilion — q3331644
-
-- Record: `src/content/parks/myrtle-beach-pavilion-q3331644.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3331644; http://www.mbpavilion.com/; https://cms6.revize.com/revize/myrtlebeachsc/FF120922.pdf
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Mysterious Island — mysterious-island-zhuhai
 
 - Record: `src/content/parks/mysterious-island-zhuhai.json`; outcome: `notInvestigated`.
