@@ -1112,13 +1112,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5604131; http://www.greenhills.com.au/; https://aroundus.com/p/4630689-greenhills-adventure-park
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Guangzhou Space Wonders — q32170412
-
-- Record: `src/content/parks/guangzhou-space-wonders-q32170412.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q32170412; https://commons.wikimedia.org/wiki/Category%3AGuangzhou_Space_Wonders
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Guangzhou Sunac Land Resort — q104829877
 
 - Record: `src/content/parks/guangzhou-sunac-land-resort-q104829877.json`; outcome: `blocked`.
