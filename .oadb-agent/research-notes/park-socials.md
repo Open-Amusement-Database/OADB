@@ -452,10 +452,9 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Chimelong Paradise — q2963655
 
-- Record: `src/content/parks/chimelong-paradise-q2963655.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q2963655; http://int.chimelong.com/en_US/GZ/paradise; https://visitcn.com.cn/en/attractions/chimelong-paradise
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- Record: `src/content/parks/chimelong-paradise-q2963655.json`; outcome: `notFound`.
+- Gap: The [park website](https://www.chimelong.com/gz/chimelongparadise/) links group Weibo and 长隆旅游 WeChat. The [verified 广州长隆 account](https://www.sina.cn/news/detail/5354347989041975.html) covers the entire Guangzhou resort.
+- Next: Check for a dedicated 长隆欢乐世界 account when the operator adds park-specific social links or publishes an account directory.
 
 ### Chimelong Spaceship — q137970396
 
