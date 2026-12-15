@@ -1,0 +1,40 @@
+{
+  "id": "xiaogan-fantawild-parachute-tower",
+  "slug": "xiaogan-fantawild-parachute-tower",
+  "draft": false,
+  "name": "跳伞塔",
+  "parkId": "xiaogan-fantawild-wild-continent",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Parachute gondolas lift riders for a view over the park before gently descending.",
+  "rideModel": "unknown",
+  "enclosingParkRegionId": "xiaogan-fantawild-dragon-altar",
+  "environment": "outdoor",
+  "capacity": {
+    "cycleTimeSeconds": 120,
+    "notes": "Duration of the experience listed by Fantawild.",
+    "simultaneousRiders": 24
+  },
+  "heightRestrictionCm": {
+    "min": 100,
+    "max": 190,
+    "minUnaccompanied": 140
+  },
+  "sources": [
+    {
+      "name": "Fantawild Xiaogan · 跳伞塔",
+      "url": "https://leyou.fangte.com/project/api/ParkItem/GetItemDetail?Id=2220",
+      "description": "The park identifies 跳伞塔 and describes the experience. The general listing says 100 cm and up. Detailed guidance advises against riding above 190 cm, while the map gives 190 cm as the limit."
+    },
+    {
+      "name": "FT Wild Land · visitor timetable",
+      "url": "https://leyou.fangte.com/project/api/ParkItem/GetItemBusinessList?ParkId=129&SortType=1&SelectedDate=2026-12-19%2000%3A00%3A00",
+      "description": "The December 19, 2026 schedule for park 129 lists this attraction and its current height guidance."
+    },
+    {
+      "name": "FT Wild Land · visitor map, 25 May 2026, version 1.0",
+      "url": "https://xiaogan.fangte.com/wildland/images/map.jpg",
+      "description": "The park lists 跳伞塔 in 龙坛圣地 and marks its location on the plan."
+    }
+  ]
+}
