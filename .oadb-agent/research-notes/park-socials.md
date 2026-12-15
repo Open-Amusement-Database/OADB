@@ -3722,13 +3722,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q114196506; https://serviciodeguardacostas.mil.sv/?p=1615
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Suzhou Amusement Park — q15923965
-
-- Record: `src/content/parks/suzhou-amusement-park-q15923965.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q15923965; https://coasterpedia.net/wiki/Suzhou_Amusement_Land_Forest_World
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Sydney's Wonderland — q18640540
 
 - Record: `src/content/parks/sydneys-wonderland-q18640540.json`; outcome: `notFound`.
