@@ -2750,13 +2750,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q111698151; https://www.fantawild.com/en/layout.shtml
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Fantawild Dreamland — q111698152
-
-- Record: `src/content/parks/q111698152-q111698152.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q111698152; https://www.fantawild.com/en/park.shtml
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Oriental Heritage — q112228617
 
 - Record: `src/content/parks/q112228617-q112228617.json`; outcome: `notInvestigated`.
