@@ -408,12 +408,9 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Remaining links for `parks/q126002097` — the [park’s account directory](https://www.sohu.com/a/469219052_99896926) identifies WeChat `cshdsj2013`, Douyin `cshdsj` and Kuaishou `cshdsj2020` in 2021. The [ticket guide](https://cs.bendibao.com/tour/202164/74267.shtm) still names the WeChat service. The [Douyin candidate](https://www.douyin.com/user/MS4wLjABAAAAi3GNBmXelZSiT6-IiS49h5A883YDZeCrJskeiQfx4f0) returned a shell and [Bilibili](https://space.bilibili.com/1187664081) a challenge.
 - Check current in-app profiles or QR links published by the park before adding further direct URLs.
 
-### Changying Global 100 Fantasty Park — q60767896
+### Hainan Changying Wonderland — q60767896
 
-- Record: `src/content/parks/changying-global-100-fantasty-park-q60767896.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q60767896; https://en.wikipedia.org/wiki/Changying_Global_100_Fantasy_Park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The [park's summer notice](https://news.hainan.net/zixun/2026/07/03/4805599.shtml) and [August promotion](https://news.hainan.net/zixun/2026/08/19/4806657.shtml) identify 海南长影奇幻乐园 on WeChat. The [2024 website](https://web.archive.org/web/20240623222001/http://www.changying100.com/schedule/) linked [Weibo](https://weibo.com/u/6359614995) and its [QR code](https://web.archive.org/web/20240623222001im_/http://www.changying100.com/Activities/Uploadimgs/201906/20190612153053812490.jpg) decodes to [WeChat](https://weixin.qq.com/r/sCnD2yvEIHZfrW_493yi). These return visitor and generic redirects. Verify the IDs in a current park channel or in-app profile after the 2025 rename before linking.
 
 ### Chengdu World Sci-fi Park — q131151002
 
