@@ -1,0 +1,6 @@
+# Mauritius
+
+| Installation and source | Park or location to check | Model or follow-up |
+| --- | --- | --- |
+| [Avalanche Mines, Tubby Slide and Tubby Jump](https://powc.govmu.org/Documents/activities/family%20fun%20day/2017/Circular%20-%20Casela.pdf) | Casela Nature Parks, Cascavelle (`q2940908`) | [Le Mauricien](https://www.lemauricien.com/le-mauricien/casela-world-adventures-sensations-fortes-garanties/43094/) describes the 80 m winding slide and 30 m airbag jump in 2015. [ICT.io](https://ict.io/casela-we-overcame-our-fears-for-you/) confirms both alongside Tulawaka in 2018. Find later operating photos, a dated closure notice or redevelopment evidence for each before assigning a required status. Check equipment plates before inferring a supplier from the Tubby name. |
+| [Zip and Splash and the 400 m route](https://mautourco.com/casela-ziplines/) | Casela, Thrill Mountain / Mountain Kingdom (`q2940908`) | [Zipline Europe](https://ziplineeurope.com/projects/project-casela) installed five lines in 2019. Compare an as-built plan and the [December 2026 reopening](https://lexpress.mu/node/565524) with older endpoints to distinguish separate former lines from routes shared with `casela-zip-and-race` and `casela-doub-doub-racer`. |

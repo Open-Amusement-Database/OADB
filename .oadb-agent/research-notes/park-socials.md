@@ -355,20 +355,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5048153; https://cascadepark.mikeshistoricamusementparks.com/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Casela Nature Parks — q107100671
-
-- Record: `src/content/parks/casela-nature-parks-q107100671.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q107100671; https://caselaparks.com/; https://caselaparks.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Casela World of Adventures — q2940908
-
-- Record: `src/content/parks/casela-world-of-adventures-q2940908.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q2940908; https://caselaparks.com/; https://powc.govmu.org/Documents/Archive/2022/Casela%20Circular%20and%20Participation%20Form.pdf
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Casino Pier — q5048868
 
 - Record: `src/content/parks/casino-pier-q5048868.json`; outcome: `blocked`.
