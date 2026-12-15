@@ -3,15 +3,17 @@
   "slug": "casino-pier-hells-angels",
   "draft": false,
   "name": "Hells Angels",
-  "parkId": "q5048868",
+  "parkId": "q7355970",
   "status": "removed",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Pinfari sit-down coaster. Coasterpedia gives the opening as 1967–1968 and the closing as 1969.",
+  "description": "Casino Pier’s Pinfari coaster moved to Rhode Island for 1970. The later Zyclon name may refer to this same installation.",
   "manufacturerIds": [
     "pinfari"
   ],
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "pinfari-zyklon"
+  },
   "trajectory": {
     "guidance": [
       "track"
@@ -23,6 +25,16 @@
       "name": "Coasterpedia — Casino Pier",
       "url": "https://coasterpedia.net/wiki/Casino_Pier",
       "description": "Opened park page listing present and past installations, manufacturers, and years. Checked 9 December 2026."
+    },
+    {
+      "name": "George LaCross — Kloning coasters, part I",
+      "url": "https://amusementparksandbeyond.wordpress.com/2018/02/18/kloning-cloning-coasters-at-rocky-point-park-part-i/",
+      "description": "Compares Casino Pier and Warwick photos, the 1970 move and 1971 advertisement. Notes uncertainty about a possible replacement before 1982."
+    },
+    {
+      "name": "Roller Coaster DataBase — Warwick",
+      "url": "https://rcdb.com/4728.htm",
+      "description": "Separates the wooden and steel Wildcats, Zyklon and Cyclone. Notes brief 1996 operation."
     }
   ],
   "history": [
@@ -91,6 +103,41 @@
           "newValue": "removed"
         }
       ]
+    },
+    {
+      "date": "1970",
+      "title": "Hells Angels opens at Rocky Point",
+      "sources": [
+        {
+          "name": "George LaCross — Kloning coasters, part I",
+          "url": "https://amusementparksandbeyond.wordpress.com/2018/02/18/kloning-cloning-coasters-at-rocky-point-park-part-i/",
+          "description": "Compares Casino Pier and Warwick photos, the 1970 move and 1971 advertisement. Notes uncertainty about a possible replacement before 1982."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5048868",
+          "newValue": "q7355970"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1971",
+      "title": "The park advertises Zyclone",
+      "sources": [
+        {
+          "name": "George LaCross — Kloning coasters, part I",
+          "url": "https://amusementparksandbeyond.wordpress.com/2018/02/18/kloning-cloning-coasters-at-rocky-point-park-part-i/",
+          "description": "Compares Casino Pier and Warwick photos, the 1970 move and 1971 advertisement. Notes uncertainty about a possible replacement before 1982."
+        }
+      ],
+      "description": "Later photographs show Zyclon. It is unclear whether the ride was renamed or replaced."
     }
   ]
 }
