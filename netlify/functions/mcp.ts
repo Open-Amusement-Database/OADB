@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { readFile } from "node:fs/promises";
 import type { Config } from "@netlify/functions";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
@@ -7,7 +8,7 @@ import { loadCatalog, type ContributionCatalog } from "../../src/contributions/c
 // Cache only this deploy's immutable public snapshot. Sessions and drafts stay out of MCP.
 let snapshot: Promise<ContributionCatalog> | undefined;
 function loadSnapshot() {
-  return (snapshot ??= readFile("dist/contribution-data.json", "utf8")
+  return (snapshot ??= readFile(resolve("dist/contribution-data.json"), "utf8")
     .then((text) => JSON.parse(text))
     .catch(() => {
       snapshot = undefined;
