@@ -405,10 +405,8 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Chang Sha Sea World — q126002097
 
-- Record: `src/content/parks/chang-sha-sea-world-q126002097.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q126002097; http://www.cshdsj.com.cn/; https://zh.wikipedia.org/wiki/%E9%95%BF%E6%B2%99%E6%B5%B7%E5%BA%95%E4%B8%96%E7%95%8C
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- Remaining links for `parks/q126002097` — the [park’s account directory](https://www.sohu.com/a/469219052_99896926) identifies WeChat `cshdsj2013`, Douyin `cshdsj` and Kuaishou `cshdsj2020` in 2021. The [ticket guide](https://cs.bendibao.com/tour/202164/74267.shtm) still names the WeChat service. The [Douyin candidate](https://www.douyin.com/user/MS4wLjABAAAAi3GNBmXelZSiT6-IiS49h5A883YDZeCrJskeiQfx4f0) returned a shell and [Bilibili](https://space.bilibili.com/1187664081) a challenge.
+- Check current in-app profiles or QR links published by the park before adding further direct URLs.
 
 ### Changchun Movie Wonderland — q74567548
 
