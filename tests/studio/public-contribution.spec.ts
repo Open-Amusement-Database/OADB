@@ -675,3 +675,52 @@ test("a new GitHub sign-in sees the shared name and PRs opened directly on GitHu
   await expect(card).toContainText("Merged");
   await expect(card.getByRole("link")).toHaveAttribute("href", /pull\/123$/);
 });
+
+test("a park suggestion previews the resolved featured list and submits only the reviewed patch", async ({
+  page,
+  context,
+}) => {
+  await mockIdentity(context);
+  await page.goto("/account");
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByText("You’re signed in to OADB.")).toBeVisible();
+  await page.goto("/contribute?parks=q733234");
+  const change =
+    "Change the featured attractions to Baron 1898, Pagode and De dansende waterlelies";
+  const patch = {
+    path: "/featuredAttractionIds",
+    from: null,
+    value: ["q18285730", "q2200466", "q2124296"],
+  };
+  await page.route("**/api/contributions/structure", (route) =>
+    route.fulfill({ json: { edits: { patches: [patch] }, needsEditor: false } }),
+  );
+  await page.getByLabel("What should we add or change?").fill(change);
+  await page.getByLabel("How do you know?").fill("My preference.");
+  await page.locator("#preview").click();
+  const summary = page.locator("#summary");
+  await expect(summary).toContainText(
+    "Featured attractions: automatic selection → Baron 1898, Pagoda, Indian Water-lilies",
+  );
+  await expect(summary).toContainText(change);
+  await page.locator("#as-written").click();
+  await expect(summary).not.toContainText("Featured attractions:");
+  await expect(summary).toContainText(change);
+  await page.locator("#edit").click();
+  await page.locator("#preview").click();
+  await expect(summary).toContainText("Featured attractions:");
+  await page.route("**/api/contributions", (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { challenge: null } });
+    const body = route.request().postDataBuffer()?.toString();
+    expect(body).toContain(JSON.stringify(patch));
+    expect(body).toContain('"originalText":' + JSON.stringify(change));
+    expect(body).not.toContain('"change":');
+    return route.fulfill({
+      json: { url: "https://github.com/Open-Amusement-Database/OADB/pull/42" },
+    });
+  });
+  await page.locator("#submit").click();
+  await expect(page.locator("#result")).toBeVisible();
+});

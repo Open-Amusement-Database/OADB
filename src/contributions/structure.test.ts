@@ -1,12 +1,43 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import structure from "../../netlify/functions/structure-suggestion";
 
 const auth = vi.hoisted(() => ({ getUser: vi.fn(), verifyRequestOrigin: vi.fn() }));
 vi.mock("@netlify/identity", () => auth);
 vi.mock("./profiles", () => ({ profileFor: async () => ({ credit: "Visitor" }) }));
+const parkPath = "src/content/parks/efteling-q733234.json";
+const park = JSON.parse(readFileSync(parkPath, "utf8"));
+const current = {
+  id: "ride",
+  slug: "ride",
+  name: "Ride",
+  parkId: "park",
+  status: "operating",
+  heightRestrictionCm: { min: 90 },
+};
+const featured = [
+  ["Baron 1898", "q18285730", "Baron 1898"],
+  ["Symbolica", "q21516609", "Symbolica"],
+  ["Pagode", "q2200466", "Pagoda"],
+  ["De dansende waterlelies", "q2124296", "Indian Water-lilies"],
+  ["Droomvlucht", "q1260226", "Droomvlucht"],
+  ["Joris en de Draak", "q1130871", "Joris en de Draak"],
+];
+vi.mock("./github", async (original) => ({
+  ...(await original<typeof import("./github")>()),
+  githubApp: vi.fn(),
+  readRecord: async (_api: unknown, path: string) => ({
+    record: structuredClone(path === parkPath ? park : current),
+  }),
+}));
 vi.mock("./server-catalog", () => ({
   serverCatalog: async () => ({
-    attractions: [{ id: "ride", name: "Ride", parkId: "park", minHeightCm: 90 }],
+    parks: [{ id: park.id, name: park.name, path: parkPath }],
+    attractions: [
+      current,
+      ...featured.map(([, id, name]) => ({ id, name, parkId: park.id })),
+      { id: "draft", name: "Draft", parkId: park.id, draft: true },
+    ],
     organizations: [
       { name: "Vekoma", id: "vekoma", path: "src/content/organizations/vekoma-file.json" },
     ],
@@ -14,12 +45,16 @@ vi.mock("./server-catalog", () => ({
 }));
 const change =
   "Correct the name to Fast Ride, add Vekoma as manufacturer and set minimum height to 110 cm.";
-function run(text = change) {
+function run(text = change, isPark = false) {
   return structure(
     new Request("https://oadb.fyi/api/contributions/structure", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ collection: "attractions", subjectId: "ride", change: text }),
+      body: JSON.stringify({
+        collection: isPark ? "parks" : "attractions",
+        subjectId: isPark ? park.id : "ride",
+        change: text,
+      }),
     }),
   );
 }
@@ -28,9 +63,10 @@ const extracted = {
   correctedName: "Fast Ride",
   manufacturerName: "Vekoma",
   minimumHeightCm: 110,
+  patches: [],
   needsEditor: false,
 };
-function gateway() {
+function gateway(result: object = extracted) {
   vi.stubEnv("NETLIFY_AI_GATEWAY_KEY", "gateway-token");
   vi.stubEnv("NETLIFY_AI_GATEWAY_URL", "https://gateway.example/v1");
   vi.stubEnv("OPENAI_API_KEY", "unrelated-key");
@@ -44,7 +80,7 @@ function gateway() {
           type: "message",
           role: "assistant",
           status: "completed",
-          content: [{ type: "output_text", text: JSON.stringify(extracted), annotations: [] }],
+          content: [{ type: "output_text", text: JSON.stringify(result), annotations: [] }],
         },
       ],
     }),
@@ -95,9 +131,10 @@ it("uses the gateway with a strict schema and resolves names against published d
     store: false,
     text: { format: { strict: true } },
   });
-  expect(JSON.parse(request.input)).toEqual({
+  expect(JSON.parse(request.input)).toMatchObject({
     collection: "attractions",
-    currentName: "Ride",
+    entity: current,
+    schema: { properties: { heightRestrictionCm: expect.anything() } },
     change,
   });
 });
@@ -112,4 +149,66 @@ it("keeps unsupported or invented facts for human review", async () => {
     edits: { name: { from: "Ride", to: "Fast Ride" } },
     needsEditor: true,
   });
+});
+
+const proposed = (path: string, value: unknown) => ({
+  correctedName: null,
+  manufacturerName: null,
+  minimumHeightCm: null,
+  needsEditor: false,
+  patches: [{ path, value }],
+});
+const selection = featured.map(([mention, id]) => ({ mention, id }));
+const requestText =
+  "Change the featured attractions to \n\n- " + selection.map((r) => r.mention).join("\n- ");
+
+it("previews PR #20 against the complete park file, its schema and only this park's published rides", async () => {
+  const fetcher = gateway(proposed("/featuredAttractionIds", selection));
+  const result = await run(requestText, true);
+  expect(await result.json()).toEqual({
+    edits: {
+      patches: [{ path: "/featuredAttractionIds", from: null, value: selection.map((r) => r.id) }],
+    },
+    needsEditor: false,
+  });
+  const payload = JSON.parse(JSON.parse(String(fetcher.mock.calls[0][1].body)).input);
+  expect(payload.entity).toEqual(park);
+  expect(payload.schema.properties.featuredAttractionIds).toBeDefined();
+  expect(payload.candidates).toEqual(featured.map(([, id, name]) => ({ id, name })));
+});
+
+it.each([null, "draft", "ride", "unknown"])(
+  "does not partially replace a list with an unresolved or foreign reference %s",
+  async (id) => {
+    gateway(
+      proposed(
+        "/featuredAttractionIds",
+        selection.map((r, i) => (i === 2 ? { ...r, id } : r)),
+      ),
+    );
+    expect(await (await run(requestText, true)).json()).toEqual({ edits: {}, needsEditor: true });
+  },
+);
+
+it("proposes nested updates with original values from the file", async () => {
+  gateway(proposed("/trajectory/metrics/heightM", 42));
+  expect(await (await run("The ride is 42 m tall.")).json()).toEqual({
+    edits: { patches: [{ path: "/trajectory/metrics/heightM", from: null, value: 42 }] },
+    needsEditor: false,
+  });
+});
+
+it.each([
+  ["/status", "fictional"],
+  ["/capacity/seatsPerVehicle", 32],
+  ["/heightRestrictionCm/max", 80],
+  ["/areaHectares", 80],
+])("returns invalid %s edits to the reviewer", async (path, value) => {
+  gateway(proposed(String(path), value));
+  expect(await (await run("80 cm")).json()).toEqual({ edits: {}, needsEditor: true });
+});
+
+it("rejects a truncated featured list even when the remaining matches are valid", async () => {
+  gateway(proposed("/featuredAttractionIds", selection.slice(0, -1)));
+  expect(await (await run(requestText, true)).json()).toEqual({ edits: {}, needsEditor: true });
 });
