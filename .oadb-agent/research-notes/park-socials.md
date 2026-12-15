@@ -3536,13 +3536,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q865312; http://en.shanghaidisneyresort.com.cn/en/; https://www.shanghaidisneyresort.com/en/; https://www.shanghaidisneyresort.com/en/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Shanghai Haichang Ocean Park — q19851614
-
-- Record: `src/content/parks/shanghai-haichang-ocean-park-q19851614.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q19851614; https://www.haichangoceanpark.com/shanghai; http://www.shhcoceanpark.com; https://english.shanghai.gov.cn/en-Parks/20240618/91679073e79a4376a90edb76414836d4.html
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Shangrila Paradise — q49583389
 
 - Record: `src/content/parks/shangrila-paradise-q49583389.json`; outcome: `notFound`.
