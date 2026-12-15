@@ -176,7 +176,7 @@ test("a written suggestion can be saved and reviewed on its own", async ({ page 
   await expect(description).toHaveValue(change);
 });
 
-test("a public photo and correction survive reload locally and upload only after review and sign-in", async ({
+test("photos survive reload and sign-in and submit directly from the media form", async ({
   page,
 }) => {
   const posts: string[] = [];
@@ -188,8 +188,10 @@ test("a public photo and correction survive reload locally and upload only after
   await page.goto("/parks/efteling/");
   await page.locator("main > :last-child").getByRole("link", { name: "Suggest changes" }).click();
   await expect(page).toHaveURL(/\/contribute\/?\?parks=/);
-  await page.getByLabel("Corrected name").fill("Proposed park name");
-  await page.getByLabel("How do you know?").fill("I saw this on the entrance sign.");
+  await expect(page.getByLabel("Add your photos")).toBeHidden();
+  await page.getByRole("link", { name: "Photos & locations" }).click();
+  await expect(page.getByLabel("Add your photos")).toBeVisible();
+  await expect(page.locator("#written")).toBeHidden();
   await page.getByLabel("Add your photos").setInputFiles({
     name: "camera.jpg",
     mimeType: "image/jpeg",
@@ -204,8 +206,6 @@ test("a public photo and correction survive reload locally and upload only after
   await page.goto("/contribute");
   await page.getByRole("link", { name: "Efteling · 1 photo" }).click();
   await expect(page.getByLabel("Caption for photo 1")).toHaveValue("Entrance sign");
-  await page.getByRole("button", { name: "Review suggestion" }).click();
-  await expect(page.locator("#summary")).toContainText("Efteling → Proposed park name");
   expect(posts).toEqual([]);
   await mockIdentity(page.context());
   await page.route("**/api/contributions", (route) => {
@@ -216,14 +216,14 @@ test("a public photo and correction survive reload locally and upload only after
       json: { url: "https://github.com/Open-Amusement-Database/OADB/pull/123" },
     });
   });
-  await page.locator("#submit").click();
+  await page.locator("#preview").click();
   await expect(page.getByRole("button", { name: "Continue with GitHub" })).toBeVisible();
   await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
   await page.getByLabel("Password", { exact: true }).fill("example-pass");
   await page.locator("#login").click();
-  await expect(page.getByRole("button", { name: "Submit for review" })).toBeVisible();
-  await expect(page.locator("#summary")).toContainText("Efteling → Proposed park name");
-  await expect(page.locator("#review-images")).toContainText("Entrance sign");
+  await expect(page.getByRole("button", { name: "Submit photos & locations" })).toBeVisible();
+  await expect(page.locator("#review")).toBeHidden();
+  await expect(page.getByLabel("Caption for photo 1")).toHaveValue("Entrance sign");
   expect(posts).not.toContain("/api/contributions");
   await page.getByLabel("Account", { exact: true }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
@@ -232,8 +232,8 @@ test("a public photo and correction survive reload locally and upload only after
   await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
   await page.getByLabel("Password", { exact: true }).fill("example-pass");
   await page.locator("#login").click();
-  await expect(page.getByRole("button", { name: "Submit for review" })).toBeVisible();
-  await page.locator("#submit").click();
+  await expect(page.getByRole("button", { name: "Submit photos & locations" })).toBeVisible();
+  await page.locator("#preview").click();
   await expect(page.getByRole("link", { name: "View your pull request" })).toHaveAttribute(
     "href",
     /pull\/123$/,
@@ -268,16 +268,9 @@ test("a park visitor can find a ride and save independent GPS fixes on mobile", 
     await expect(panel.getByRole("status")).toContainText("±4 m");
   }
   await page.getByLabel("How do you know?").fill("GPS on site this morning.");
-  await page.locator("#preview").click();
-  for (const [label, lat] of [
-    ["Ride", "51.65"],
-    ["Entrance", "51.651"],
-    ["Exit", "51.652"],
-  ]) {
-    await expect(
-      page.locator("#summary li").filter({ hasText: label + " location" }),
-    ).toContainText("→ " + lat + ", 5.048");
-  }
+  await page.locator("#save").click();
+  await expect(page.locator("#notice")).toContainText("Draft saved");
+  await expect(page.locator("#review")).toBeHidden();
   await page.reload();
   await expect(page.locator("#exitPin [data-lat]")).toHaveValue("51.652000");
   await page.getByRole("link", { name: /More at Efteling/ }).click();

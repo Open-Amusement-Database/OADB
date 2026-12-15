@@ -23,6 +23,7 @@ interface Draft {
   subjectId: string;
   subjectName: string;
   visiting?: boolean;
+  media?: boolean;
   addManufacturerId?: string;
   pins?: Partial<Record<PinKey, DraftPin>>;
   // Drafts from the original single-pin editor.
@@ -57,18 +58,6 @@ function thumb(file: Blob, alt: string) {
   return img;
 }
 async function init() {
-  const updateSubmit = (user: User | null) => {
-    const credit = publicCredit(user);
-    $("submit").textContent = credit
-      ? "Submit for review"
-      : user
-        ? "Choose public name"
-        : "Sign in to submit";
-    $("credit-label").textContent = credit ? "Public credit: " + credit : "";
-  };
-  updateSubmit(await getUser());
-  onAuthChange((_, user) => updateSubmit(user));
-
   const incoming = proposalFromHash(location.hash);
   const resumeId = query.get("review");
   const requestedId = resumeId || query.get("draft");
@@ -124,6 +113,45 @@ async function init() {
     photos: [],
     revision: 0,
   };
+  const hasText = !!(draft.change || draft.name || draft.addManufacturerId);
+  const hasPins = !!(
+    incoming?.location ||
+    incoming?.entranceLocation ||
+    incoming?.exitLocation ||
+    draft.lat ||
+    Object.values(draft.pins ?? {}).some((p) => p.lat || p.lng)
+  );
+  // Older drafts and agent proposals can contain both kinds of change. Keep those together for review.
+  const media =
+    !hasText &&
+    (draft.visiting || query.has("media") || draft.media || draft.photos.length > 0 || hasPins);
+  draft.media = media;
+  $("modes").hidden = false;
+  const target = "/contribute?" + new URLSearchParams({ [collection]: subjectId });
+  $<HTMLAnchorElement>("suggest-mode").href = target;
+  $<HTMLAnchorElement>("media-mode").href = target + "&media";
+  $(media ? "media-mode" : "suggest-mode").setAttribute("aria-current", "page");
+  $("written").hidden = media;
+  $("photos").hidden = !media && !draft.photos.length;
+  $("locations").hidden = !media && !hasPins;
+  $("media-notice").hidden = !media;
+  if (media) $("evidence-hint").textContent = "(required for locations)";
+  const updateSubmit = (user: User | null) => {
+    const credit = publicCredit(user);
+    $("submit").textContent = credit
+      ? "Submit for review"
+      : user
+        ? "Choose public name"
+        : "Sign in to submit";
+    $(media ? "media-credit" : "credit-label").textContent = credit
+      ? "Public credit: " + credit
+      : "";
+    if (media)
+      $("preview").textContent = credit ? "Submit photos & locations" : $("submit").textContent;
+  };
+  updateSubmit(await getUser());
+  onAuthChange((_, user) => updateSubmit(user));
+
   $("page-title").textContent = "Contribute to " + subject.name;
   $("context").textContent = "parkId" in subject ? (park?.name ?? "") : "Park";
   const change = $<HTMLTextAreaElement>("change");
@@ -151,9 +179,8 @@ async function init() {
     back.textContent = "← More at " + park.name;
     back.href = "/contribute?visit=" + encodeURIComponent(park.id);
     back.hidden = false;
-    editor.prepend($("photos"));
-    $("locations").parentElement!.prepend($("locations"));
   }
+  if (media) editor.prepend($("photos"));
   let dirty = false;
   let busy = false;
   let prepared: Suggestion | undefined;
@@ -191,6 +218,7 @@ async function init() {
     );
     draft.revision = next.revision;
     history.replaceState(null, "", draftUrl(draft));
+    signIn.href = accountUrl;
     dirty = false;
   }
   async function run(action: () => Promise<void>) {
@@ -298,11 +326,13 @@ async function init() {
       location.assign("/contribute");
     });
   const signIn = $<HTMLAnchorElement>("nav-sign-in");
+  const accountUrl = "/account?draft=" + encodeURIComponent(draft.id);
+  if (saved) signIn.href = accountUrl;
   function setReviewVisible(visible: boolean) {
     review.hidden = !visible;
-    signIn.href = visible ? "/account?draft=" + encodeURIComponent(draft.id) : "/account";
+    $("modes").hidden = visible;
   }
-  const showReview = () => {
+  function prepare() {
     const result = suggestion.safeParse({
       draftId: draft.id,
       collection,
@@ -332,7 +362,10 @@ async function init() {
       photoCaptions: draft.photos.map((photo) => photo.caption),
     });
     if (!result.success) throw new Error(result.error.issues[0].message);
-    prepared = result.data;
+    return result.data;
+  }
+  function showReview(value: Suggestion) {
+    prepared = value;
     const coords = (p: Point) => p.lat + ", " + p.lng;
     const rows = [
       ...(prepared.change ? ["Suggested change: " + prepared.change] : []),
@@ -341,7 +374,7 @@ async function init() {
         : []),
       ...(prepared.name ? ["Name: " + prepared.name.from + " → " + prepared.name.to] : []),
       ...pinKeys.flatMap((key) => {
-        const pin = result.data[key];
+        const pin = value[key];
         return pin
           ? [
               pinLabel(collection, key) +
@@ -374,12 +407,14 @@ async function init() {
     notice("");
     editor.hidden = true;
     setReviewVisible(true);
-  };
+  }
   editor.onsubmit = (event) => {
     event.preventDefault();
     void run(async () => {
       await save();
-      showReview();
+      const value = prepare();
+      if (media) await submit(value);
+      else showReview(value);
     });
   };
   $("edit").onclick = () => {
@@ -389,35 +424,39 @@ async function init() {
   };
   $("submit").onclick = () =>
     void run(async () => {
-      if (!prepared) return;
-      if (!publicCredit(await getUser())) {
-        location.assign(signIn.href);
-        return;
-      }
-      notice("Checking your contributor account…");
-      const state = await fetch("/api/contributions", { cache: "no-store" });
-      if (!state.ok || !state.headers.get("content-type")?.includes("application/json"))
-        throw new Error("Contributor submissions are unavailable. Your draft is saved.");
-      const data = new FormData();
-      data.set("suggestion", JSON.stringify(prepared));
-      const { challenge } = await state.json();
-      if (challenge) data.set("challenge", await solveChallenge(challenge));
-      draft.photos.forEach(({ file }) => data.append("photo", file, "photo.jpg"));
-      notice("Opening your pull request…");
-      const response = await fetch("/api/contributions", { method: "POST", body: data });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Could not submit. Your draft is saved.");
-      const link = $<HTMLAnchorElement>("result");
-      link.href = result.url;
-      link.hidden = false;
-      setReviewVisible(false);
-      notice("Submitted for review.");
-      await del(draft.id, store);
-      history.replaceState(null, "", "/contribute");
+      if (prepared) await submit(prepared);
     });
+  async function submit(value: Suggestion) {
+    if (!publicCredit(await getUser())) {
+      location.assign(accountUrl);
+      return;
+    }
+    notice("Checking your contributor account…");
+    const state = await fetch("/api/contributions", { cache: "no-store" });
+    if (!state.ok || !state.headers.get("content-type")?.includes("application/json"))
+      throw new Error("Contributor submissions are unavailable. Your draft is saved.");
+    const data = new FormData();
+    data.set("suggestion", JSON.stringify(value));
+    const { challenge } = await state.json();
+    if (challenge) data.set("challenge", await solveChallenge(challenge));
+    draft.photos.forEach(({ file }) => data.append("photo", file, "photo.jpg"));
+    notice("Opening your pull request…");
+    const response = await fetch("/api/contributions", { method: "POST", body: data });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Could not submit. Your draft is saved.");
+    const link = $<HTMLAnchorElement>("result");
+    link.href = result.url;
+    link.hidden = false;
+    setReviewVisible(false);
+    editor.hidden = true;
+    signIn.href = "/account";
+    notice("Submitted for review.");
+    await del(draft.id, store);
+    history.replaceState(null, "", "/contribute");
+  }
   if (resumeId && saved) {
     history.replaceState(null, "", draftUrl(saved));
-    showReview();
+    if (!media) showReview(prepare());
   }
 }
 void init().catch((error) => notice(message(error)));

@@ -46,16 +46,22 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
       </section>
     </section>
     <a id="park-return" hidden class="mb-4 inline-block"></a>
+    <nav id="modes" aria-label="Contribution type" class="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-slate-950/60 p-1 text-center text-sm font-semibold" hidden>
+      <a id="suggest-mode" class="rounded-lg py-3">Suggest changes</a>
+      <a id="media-mode" class="rounded-lg py-3">Photos &amp; locations</a>
+    </nav>
     <form id="editor" class="space-y-5" hidden>
       <section class="glass-card space-y-4">
-        <label>What should we add or change?
-          <textarea id="change" rows="3" maxlength="2000" class="input-field" placeholder="Describe any missing or incorrect information." aria-describedby="sharing-help"></textarea>
-        </label>
-        <p id="sharing-help" class="meta-text">
-          Use your own words and check your <a target="_blank" rel="noreferrer" href={contributionTerms}>right to share</a>.
-        </p>
-        <label id="manufacturer-field" hidden><input type="checkbox" id="manufacturer" /> Add <strong id="manufacturer-name"></strong> as a manufacturer</label>
-        <label>Corrected name <span>(optional)</span><input id="new-name" maxlength="240" class="input-field" /></label>
+        <div id="written" class="space-y-4">
+          <label>What should we add or change?
+            <textarea id="change" rows="3" maxlength="2000" class="input-field" placeholder="Describe any missing or incorrect information." aria-describedby="sharing-help"></textarea>
+          </label>
+          <p id="sharing-help" class="meta-text">
+            Use your own words and check your <a target="_blank" rel="noreferrer" href={contributionTerms}>right to share</a>.
+          </p>
+          <label id="manufacturer-field" hidden><input type="checkbox" id="manufacturer" /> Add <strong id="manufacturer-name"></strong> as a manufacturer</label>
+          <label>Corrected name <span>(optional)</span><input id="new-name" maxlength="240" class="input-field" /></label>
+        </div>
         <div id="locations" class="space-y-2">
           {(["ridePin", "pin", "exitPin"] as const).map(key => (
             <details id={key} class="rounded-xl border border-slate-600 px-3 py-2" hidden>
@@ -78,7 +84,7 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
           ))}
         </div>
         <div>
-          <label for="evidence">How do you know? <span>(required for edits)</span></label>
+          <label for="evidence">How do you know? <span id="evidence-hint">(required for edits)</span></label>
           <p id="source-help" class="meta-text mt-1">
             Link to your source or say what you saw, where and when.
           </p>
@@ -91,6 +97,8 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
         <ul id="photo-list" class="space-y-3"></ul>
         <label id="license-field" hidden><input type="checkbox" id="owns" /> I took these photos, have the right to share them and release them under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</label>
       </section>
+      <p id="media-notice" class="meta-text" hidden>Photos, captions, submitted coordinates, sources and your public name will appear on GitHub.</p>
+      <p id="media-credit" class="font-semibold empty:hidden"></p>
       <div class="flex flex-wrap gap-3">
         <button id="preview" class="primary" type="submit">Review suggestion</button>
         <button id="save" class="secondary" type="button">Save on this device</button>
@@ -114,6 +122,7 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
 </BaseLayout>
 <style>
   #contribution [hidden] { display: none; }
+  #modes a[aria-current] { background:#334155; color:white; }
   label { display:block; font-weight:600; }
   label span { font-weight:400; color:#cbd5e1; }
   label input:not([type=checkbox]), textarea { display:block; margin-top:.35rem; }

@@ -102,10 +102,10 @@ See [`.env.example`](.env.example) for a template. Restart the dev server (or re
 Choose **Suggest changes** at the bottom of a published park or current attraction page.
 Describe any missing or incorrect information and how you know. You can also correct the name,
 update a park location, mark a ride, entrance or exit, and attach original photos.
+**Photos & locations** opens a separate form with direct submission and no extra preview.
 **Save on this device** keeps the draft and prepared photos in IndexedDB.
 Reopen it from `/contribute` in the same browser. **Review suggestion** saves the draft and shows
-the public credit, evidence, coordinates and photos before upload. Only **Submit for review**
-sends the contribution to the server. Each submission supports eight photos and 3 MB of prepared
+the proposed edits and evidence. Photos and coordinates upload only when you submit. Each submission supports eight photos and 3 MB of prepared
 JPEGs in total. The photos are published under CC BY 4.0.
 
 The Netlify function verifies the contributor's Netlify Identity session. The OADB GitHub App
