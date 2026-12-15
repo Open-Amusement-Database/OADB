@@ -336,3 +336,55 @@ test("visitors can search for their park when location is denied", async ({ page
   await expect(page.locator("#ridePin")).toBeHidden();
   await expect(page.locator("#pin summary")).toContainText("Park location");
 });
+
+test("My contributions groups park entries and clears private history on sign-out", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockIdentity(context);
+  const entry = {
+    parkId: "q733234",
+    parkName: "Efteling",
+    subject: "Python",
+    photos: 2,
+    locations: [],
+    written: false,
+    number: 42,
+    submittedAt: "2026-03-01T14:00:00Z",
+    url: "https://github.com/Open-Amusement-Database/OADB/pull/42",
+  };
+  await page.route("**/api/contributions/history", (route) =>
+    route.fulfill({
+      json: [
+        {
+          status: "merged",
+          entries: [
+            entry,
+            { ...entry, subject: "Ravenring", photos: 0, locations: ["Exit location"] },
+          ],
+        },
+      ],
+    }),
+  );
+  await page.goto("/account");
+  await page.getByLabel("Email", { exact: true }).fill("visitor@example.org");
+  await page.getByLabel("Password", { exact: true }).fill("example-pass");
+  await page.locator("#login").click();
+  await expect(page.getByText("You’re signed in to OADB.")).toBeVisible();
+  await page.goto("/contribute");
+  await page.getByLabel("Account", { exact: true }).click();
+  await page.getByRole("link", { name: "My contributions" }).click();
+  const card = page.locator("#history article");
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText("Efteling");
+  await expect(card).toContainText("Merged");
+  await expect(card.locator("li").first()).toContainText("2 photos");
+  await expect(card.locator("li").last()).toContainText("Exit location");
+  await expect(card.getByRole("link")).toHaveAttribute("href", entry.url);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByLabel("Account", { exact: true }).click();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(card).toHaveCount(0);
+  await expect(page.locator("#history-login")).toBeVisible();
+});

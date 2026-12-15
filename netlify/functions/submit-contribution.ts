@@ -3,7 +3,20 @@ import { getStore } from "@netlify/blobs";
 import { createChallenge, verifyChallenge } from "../../src/contributions/verification";
 import { publicCredit } from "../../src/contributions/credit";
 import { maxPhotoBytes, suggestion } from "../../src/contributions/model";
-import { ContributionError, githubApp, publishSuggestion } from "../../src/contributions/publish";
+import {
+  ContributionError,
+  githubApp,
+  publishSuggestion,
+  submissionKey,
+} from "../../src/contributions/publish";
+
+import {
+  describeEntry,
+  historyStore,
+  receiptKey,
+  type Receipt,
+} from "../../src/contributions/history";
+import { serverCatalog } from "../../src/contributions/server-catalog";
 
 export default async function submit(request: Request) {
   if (!["GET", "POST"].includes(request.method))
@@ -60,8 +73,22 @@ export default async function submit(request: Request) {
         throw new ContributionError("Complete the one-time account check and try again.", 403);
       await store.set(user.id, "verified");
     }
-    const url = await publishSuggestion(githubApp(), { id: user.id, credit }, parsed.data, photos);
-    return Response.json({ url });
+    const entry = describeEntry(await serverCatalog(new URL(request.url)), parsed.data);
+    if (!entry) throw new ContributionError("Open the current OADB page for this record.", 409);
+    const history = historyStore();
+    const key = submissionKey(user.id, parsed.data, photos);
+    const path = receiptKey(user.id, entry.parkId, key);
+    const previous: Receipt | null = await history.get(path, { type: "json" });
+    if (previous) return Response.json({ url: previous.url });
+    const pull = await publishSuggestion(githubApp(), { id: user.id, credit }, parsed.data, photos);
+    const receipt: Receipt = {
+      ...entry,
+      number: pull.number,
+      url: pull.html_url,
+      submittedAt: new Date().toISOString(),
+    };
+    await history.setJSON(path, receipt, { onlyIfNew: true });
+    return Response.json({ url: receipt.url });
   } catch (error) {
     if (error instanceof ContributionError)
       return Response.json({ error: error.message }, { status: error.status });

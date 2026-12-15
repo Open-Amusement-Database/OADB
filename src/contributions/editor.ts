@@ -528,6 +528,7 @@ async function init() {
     if (!response.ok) throw new Error(result.error || "Could not submit. Your draft is saved.");
     const link = $<HTMLAnchorElement>("result");
     link.href = result.url;
+    $("history-link").hidden = false;
     link.hidden = false;
     setReviewVisible(false);
     editor.hidden = true;

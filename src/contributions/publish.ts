@@ -67,6 +67,16 @@ function prepareJpeg(bytes: Buffer) {
   }
 }
 
+function profileId(id: string) {
+  return "contributor-" + createHash("sha256").update(id).digest("hex").slice(0, 24);
+}
+
+export function submissionKey(userId: string, input: Suggestion, photos: Buffer[]) {
+  const digest = createHash("sha256").update(profileId(userId)).update(JSON.stringify(input));
+  for (const bytes of photos) digest.update(createHash("sha256").update(bytes).digest());
+  return digest.digest("hex").slice(0, 32);
+}
+
 export async function publishSuggestion(
   api: Octokit,
   contributor: { id: string; credit: string },
@@ -74,11 +84,8 @@ export async function publishSuggestion(
   photos: Buffer[],
 ) {
   const { git, repos, pulls } = api.rest;
-  const contributorId =
-    "contributor-" + createHash("sha256").update(contributor.id).digest("hex").slice(0, 24);
-  const digest = createHash("sha256").update(contributorId).update(JSON.stringify(input));
-  for (const bytes of photos) digest.update(createHash("sha256").update(bytes).digest());
-  const key = digest.digest("hex").slice(0, 32);
+  const contributorId = profileId(contributor.id);
+  const key = submissionKey(contributor.id, input, photos);
   const branch = "contributions/" + key;
   const pins = pinKeys.filter((key) => input[key]);
   const noteOnly =
@@ -95,7 +102,7 @@ export async function publishSuggestion(
       base: "main",
       state: "all",
     });
-    return response.data[0]?.html_url;
+    return response.data[0];
   }
   const previous = await existingPR();
   if (previous) return previous;
@@ -323,7 +330,7 @@ export async function publishSuggestion(
         body: body.join("\n\n"),
         draft: Boolean(input.change),
       })
-    ).data.html_url;
+    ).data;
   } catch (error) {
     if (hasStatus(error, 422)) {
       const concurrent = await existingPR();

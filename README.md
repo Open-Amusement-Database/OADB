@@ -112,7 +112,12 @@ Retries of an identical submission recover the same PR.
 
 Unsupported or unresolved suggestions open draft PRs. When the submission is entirely freeform,
 apply it to the record and remove the temporary JSON note in `.contributions/` before merging.
-The only contribution data written to Netlify Blobs is the one-time verification flag described below.
+
+Open **My contributions** in the account menu to see submissions made through OADB since tracking began.
+The private `contribution-history` Blobs store groups receipts by hashed Identity ID and park.
+Each receipt records the pull request number and link, submission time, park and subject names,
+whether it includes a suggestion, photo count and location labels. Photos, coordinates, captions,
+suggestion text and evidence stay out of Blobs. The verification flag is stored separately.
 
 ### Agent tools
 

@@ -102,7 +102,7 @@ it("prepares reviewed dataset files in one commit and recovers the same PR after
   expect(message).toContain("The name on the sign.");
   git.getRef.mockResolvedValue({ data: { object: { sha: "commit" } } });
   git.getCommit.mockResolvedValue({ data: { sha: "commit", message } });
-  expect(await publishSuggestion(api, contributor, input, [image])).toBe("pr-url");
+  expect((await publishSuggestion(api, contributor, input, [image])).html_url).toBe("pr-url");
   expect(git.createCommit).toHaveBeenCalledOnce();
   pulls.list.mockResolvedValue({ data: [{ html_url: "pr-url" }] });
   await publishSuggestion(api, contributor, input, [image]);
