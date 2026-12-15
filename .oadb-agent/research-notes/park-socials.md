@@ -1112,13 +1112,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q32170412; https://commons.wikimedia.org/wiki/Category%3AGuangzhou_Space_Wonders
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Guangzhou Sunac Land Resort — q104829877
-
-- Record: `src/content/parks/guangzhou-sunac-land-resort-q104829877.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q104829877; https://guangzhoupark.sunacctg.com/; https://commons.wikimedia.org/wiki/Category%3AGuangzhou_Sunac_Resort
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Gulf World Marine Park — q111181792
 
 - Record: `src/content/parks/gulf-world-marine-park-q111181792.json`; outcome: `blocked`.
