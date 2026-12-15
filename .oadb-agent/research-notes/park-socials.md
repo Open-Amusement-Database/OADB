@@ -412,12 +412,10 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 - The [park's summer notice](https://news.hainan.net/zixun/2026/07/03/4805599.shtml) and [August promotion](https://news.hainan.net/zixun/2026/08/19/4806657.shtml) identify 海南长影奇幻乐园 on WeChat. The [2024 website](https://web.archive.org/web/20240623222001/http://www.changying100.com/schedule/) linked [Weibo](https://weibo.com/u/6359614995) and its [QR code](https://web.archive.org/web/20240623222001im_/http://www.changying100.com/Activities/Uploadimgs/201906/20190612153053812490.jpg) decodes to [WeChat](https://weixin.qq.com/r/sCnD2yvEIHZfrW_493yi). These return visitor and generic redirects. Verify the IDs in a current park channel or in-app profile after the 2025 rename before linking.
 
-### Chengdu World Sci-fi Park — q131151002
+### World Science Fiction Park — q131151002
 
-- Record: `src/content/parks/chengdu-world-sci-fi-park-q131151002.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q131151002; https://www.trip.com/moments/poi-chengdu-science-fiction-museum-144562466/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- No park-specific account found for 世界科幻公园 at Jingrong Lake, Pidu, Chengdu. [Pidu district's 2026 guide](https://m.thepaper.cn/newsDetail_forward_32611432) directs visitors to the 成都科幻馆 WeChat account for museum programming.
+- Check an entrance QR code or a new park-wide management notice for an account explicitly serving the entire park.
 
 ### Chōgen no Sato — q11644816
 
