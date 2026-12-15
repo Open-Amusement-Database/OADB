@@ -15,6 +15,7 @@ import { contributorProfile, type Profile } from "./profile-client";
 import { solveChallenge } from "./challenge";
 import { checkProposal, proposalFromHash } from "./proposal";
 import { loadCatalog } from "./catalog";
+import { describePatch } from "./patch";
 import { setupVisit } from "./visit";
 import { editPin, type DraftPin } from "./pins";
 
@@ -75,7 +76,9 @@ async function init() {
     const more = document.getElementById("more-questions");
     if (more) {
       more.onclick = () => {
-        const remaining = Array.from($("question-list").querySelectorAll<HTMLElement>("li[hidden]"));
+        const remaining = Array.from(
+          $("question-list").querySelectorAll<HTMLElement>("li[hidden]"),
+        );
         const batch = remaining.slice(0, Number(more.dataset.batch));
         for (const row of batch) row.hidden = false;
         more.hidden = batch.length === remaining.length;
@@ -481,7 +484,8 @@ async function init() {
       if ((edits.name && value.name) || (edits.manufacturer && value.manufacturer))
         throw new Error();
       if (!Object.keys(edits).length) {
-        status.textContent = "An editor will review your suggestion as written.";
+        status.textContent =
+          "No automatic edits matched. This will open a draft pull request with your text for an editor.";
         return showReview(value);
       }
       const merged = suggestion.parse({
@@ -495,7 +499,7 @@ async function init() {
       $("as-written").hidden = false;
       $("as-written").onclick = () => {
         $("as-written").hidden = true;
-        status.textContent = "An editor will review your suggestion as written.";
+        status.textContent = "This will open a draft pull request with your text for an editor.";
         showReview(value);
       };
       showReview(merged);
@@ -523,6 +527,9 @@ async function init() {
           ]
         : []),
       ...(prepared.change ? ["Suggested change: " + prepared.change] : []),
+      ...(prepared.patches ?? []).map((patch) =>
+        describePatch(patch, (id) => catalog.attractions.find((ride) => ride.id === id)?.name),
+      ),
       ...(prepared.manufacturer
         ? [
             "Add manufacturer: " +

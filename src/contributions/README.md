@@ -8,7 +8,7 @@ how to cite sources and which rights you need. This guide covers how submissions
 
 Choose **Suggest changes** on a park or attraction page or open [Contribute](https://oadb.fyi/contribute/).
 
-- **Suggest changes** opens the editor. After sign-in, **Review suggestion** sends only the suggestion text and target identifiers to a Netlify Function. The function sends the collection, current name and text to GPT-6 Luna through Netlify AI Gateway. Check the proposed name, manufacturer or minimum rider height before submitting. You can discard the AI edits and send the original text to an editor.
+- **Suggest changes** opens the editor. After sign-in, **Review suggestion** shows the proposed edits next to your original text. Check the matched names and order for featured attractions. You can discard the AI edits and send the original text to an editor.
 - **Photos & locations** accepts park, ride, entrance and exit pins plus up to eight original photos (3 MB total after resizing). Sign in and submit directly from this form. Photos are published under CC BY 4.0.
 - **Add to today’s pending contribution** groups photos and locations from the same park in one pull request. Choose an earlier submission or uncheck the box to start another. You can also pick **Add photos or locations** in **My contributions**. The day follows your device’s time zone. Written suggestions always open separately.
 - **Save on this device** keeps a draft and prepared photos in IndexedDB. Reopen it from `/contribute` in the same browser. Successful submission removes the local draft.
@@ -43,6 +43,16 @@ check records per profile. Each check records the UTC date and, for review, a ha
 proposed name to that profile and file version. OADB does not persist GitHub tokens from linking.
 
 ## Pull requests and contribution history
+
+The [suggestion function](../../netlify/functions/structure-suggestion.ts) reads the published entity
+from GitHub and sends its JSON, the collection schema and your suggestion to GPT-6 Luna through
+Netlify AI Gateway. For parks, it includes the names and IDs of published attractions at that park.
+Account details and the separate evidence field stay out of the model request.
+
+The server checks [which fields can change](patch.ts), validates the resulting entity and shows
+the current and proposed values. On submission it checks those values and referenced attractions
+against the Git commit used for the PR. A changed field requires a fresh review. Supported edits
+change the park or attraction JSON directly, with the original wording and evidence in the PR body.
 
 For data contributions the GitHub App creates a branch from `main` and opens a PR referencing the
 approved contributor profile, original suggestion and evidence. Account emails stay out of Git. CI validates the data.

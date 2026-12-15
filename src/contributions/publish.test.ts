@@ -324,3 +324,91 @@ it("attributes GitHub users without writing profile changes through a contributi
   expect(JSON.stringify(tree)).not.toContain("src/content/contributors/");
   expect(JSON.stringify(tree)).not.toContain(contributor.id);
 });
+
+it("commits only Efteling's ordered featured IDs and keeps the contributor's reasoning in the PR", async () => {
+  const { api, git, repos, pulls } = github();
+  const file = "efteling-q733234";
+  const parkPath = "src/content/parks/" + file + ".json";
+  const park = JSON.parse(readFileSync(parkPath, "utf8"));
+  const rides = [
+    "baron-1898-q18285730",
+    "symbolica-q21516609",
+    "pagoda-q2200466",
+    "indian-water-lilies-q2124296",
+    "dreamflight-q1260226",
+    "george-and-the-dragon-q1130871",
+  ].map((file) => {
+    const path = "src/content/attractions/" + file + ".json";
+    const { id, name, parkId } = JSON.parse(readFileSync(path, "utf8"));
+    return { path, id, name, parkId };
+  });
+  const featuredAttractionIds = rides.map((r) => r.id);
+  const edit = suggestion.parse({
+    ...input,
+    collection: "parks",
+    file,
+    subjectId: park.id,
+    name: undefined,
+    patches: [{ path: "/featuredAttractionIds", from: null, value: featuredAttractionIds }],
+    originalText: "Change the featured attractions to these six.",
+    evidence: "This is my preference.",
+    photoCaptions: [],
+    ownsPhotos: false,
+  });
+  repos.getContent.mockImplementation(async ({ path, ref }) => {
+    expect(ref).toBe("base");
+    return { data: { type: "file", content: readFileSync(path).toString("base64") } };
+  });
+  await expect(
+    publishSuggestion(api, contributor, edit, [], undefined, rides.slice(1)),
+  ).rejects.toThrow("featured attraction");
+  expect(git.createTree).not.toHaveBeenCalled();
+  await publishSuggestion(api, contributor, edit, [], undefined, rides);
+  const { tree } = git.createTree.mock.calls[0][0];
+  expect(tree).toHaveLength(1);
+  expect(tree[0].path).toBe(parkPath);
+  expect(JSON.parse(tree[0].content)).toEqual({ ...park, featuredAttractionIds });
+  const pr = pulls.create.mock.calls[0][0];
+  expect(pr.draft).toBe(false);
+  expect(pr.body).toContain(edit.originalText);
+  expect(pr.body).toContain(edit.evidence);
+  expect(pr.body).toContain(
+    "Baron 1898, Symbolica, Pagoda, Indian Water-lilies, Droomvlucht, Joris en de Draak",
+  );
+});
+
+it("checks submitted patch paths, current values, and the final schema before writing", async () => {
+  const { api, git } = github();
+  const replacement = { path: "/capacity/seatsPerVehicle", from: 2, value: 4 };
+  const proposed = {
+    ...input,
+    name: undefined,
+    photoCaptions: [],
+    originalText: "Each vehicle has four seats.",
+  };
+  const submit = (patch: object) =>
+    publishSuggestion(api, contributor, suggestion.parse({ ...proposed, patches: [patch] }), []);
+  for (const path of [
+    "/id",
+    "/slug",
+    "/draft",
+    "/parkId",
+    "/history",
+    "/__proto__/name",
+    "/featuredAttractionIds",
+    "/address/locality",
+  ]) {
+    expect(suggestion.safeParse({ ...proposed, patches: [{ ...replacement, path }] }).success).toBe(
+      false,
+    );
+  }
+  expect(suggestion.safeParse({ ...proposed, patches: [replacement, replacement] }).success).toBe(
+    false,
+  );
+  await expect(submit({ ...replacement, from: 3 })).rejects.toThrow("record changed");
+  await expect(submit({ ...replacement, value: -1 })).rejects.toThrow("conflicts");
+  expect(git.createTree).not.toHaveBeenCalled();
+  await submit(replacement);
+  const updated = JSON.parse(git.createTree.mock.calls[0][0].tree[0].content);
+  expect(updated).toEqual({ ...record, capacity: { ...record.capacity, seatsPerVehicle: 4 } });
+});
