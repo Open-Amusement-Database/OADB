@@ -7,6 +7,8 @@ import CanYouHelp from "../../../components/CanYouHelp.astro";
 import AttractionGallery from "../../../components/AttractionGallery.astro";
 import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
+import SourceList from "../../../components/SourceList.astro";
+import { eventDateRange } from "../../../lib/events";
 import ShowList from "../../../components/ShowList.astro";
 import { attractionInstallations } from "../../../lib/attraction-installations";
 import { attractionTypeLabels, rideMaterials, vehicleRestraintLabels } from "../../../lib/attractions";
@@ -14,6 +16,7 @@ import { showsAtVenue } from "../../../lib/shows";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
 import { formatHistoryDate } from "../../../lib/history-display";
 import {
+  getEventPages,
   getPublishedCollection,
   getTaxonomyLabelMap,
   fallbackImages,
@@ -39,7 +42,7 @@ export async function getStaticPaths() {
       const park = parkById.get(data.parkId);
       return park ? [{ data, park }] : [];
     });
-    const cacheKey = venues.has(attraction.data.id) ? undefined : cacheKeyFor(attraction.data);
+    const cacheKey = venues.has(attraction.data.id) || attraction.data.overlays?.length ? undefined : cacheKeyFor(attraction.data);
     return installations.filter(({ park }) => !park.data.draft).map(({ data, park }) => ({
       params: { slug: park.data.slug, attractionSlug: data.slug },
       cacheKey,
@@ -128,7 +131,7 @@ const installationImageIds = new Set([
   ...(attraction.data.imageIds ?? []),
   ...attraction.data.history.flatMap((event) => event.imageIds ?? []),
 ]);
-const photos = [...installationImageIds].flatMap((id) => {
+const photosFor = (ids: Iterable<string | undefined>) => [...ids].flatMap((id) => {
   const image = id && imageById.get(id)?.data;
   if (!image) return [];
   const license = licenseById.get(image.licenseId)?.data;
@@ -142,7 +145,10 @@ const photos = [...installationImageIds].flatMap((id) => {
     },
   }];
 });
+const photos = photosFor(installationImageIds);
 const primaryImage = photos[0];
+const overlays = attraction.data.overlays ?? [];
+const overlayEvents = overlays.length ? await getEventPages() : [];
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const operationLabel = getOperationLabel(attraction.data.history, attraction.data.status, attraction.data.seasonal);
 const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
@@ -279,6 +285,51 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
           </ul>
         </>
       )}
+    </section>
+  )}
+
+  {overlays.length > 0 && (
+    <section class="content-section" aria-labelledby="overlays-heading">
+      <h2 id="overlays-heading" class="mb-4 text-xl font-semibold">Seasonal overlays</h2>
+      <div class="space-y-6">
+        {overlays.map((overlay, index) => {
+          const gallery = photosFor(overlay.imageIds ?? []);
+          const runs = overlay.runs ?? [];
+          return (
+            <article id={`overlay-${index}`} class="scroll-mt-4 rounded-lg border border-slate-700 p-4 sm:p-5">
+              <h3 class="text-lg font-semibold">{overlay.name}</h3>
+              {overlay.description && <p class="mt-2">{overlay.description}</p>}
+              {gallery.length > 0 && <AttractionGallery embedded photos={gallery} subjectName={overlay.name} />}
+              {!!overlay.sources?.length && <details class="mt-3 text-sm">
+                <summary class="cursor-pointer">Overlay sources</summary>
+                <div class="mt-2"><SourceList sources={overlay.sources} /></div>
+              </details>}
+              {runs.length > 0 && <>
+                <h4 class="mt-5 font-semibold">Recorded editions ({runs.length})</h4>
+                <ul class="mt-2 divide-y divide-slate-700">
+                  {runs.map((run) => {
+                    const page = overlayEvents.find(({ event }) => event.data.id === run.eventId);
+                    const images = photosFor(run.imageIds ?? []);
+                    return <li class="py-3 last:pb-0">
+                      <p class="font-medium">{run.label} <span class="meta-text">· {run.status === "confirmed" ? "Confirmed" : "Announced"}</span></p>
+                      {(run.startDate || run.endDate) && <p class="meta-text">{eventDateRange(run)}</p>}
+                      {page && <p class="mt-1 text-sm"><a href={run.eventRunId ? `${page.href}#edition-${run.eventRunId}` : page.href}>{page.event.data.name}</a></p>}
+                      {run.description && <p class="mt-2">{run.description}</p>}
+                      {run.scheduleNote && <p class="meta-text mt-1">{run.scheduleNote}</p>}
+                      {run.scheduleUrl && <a class="text-sm" href={run.scheduleUrl}>Official schedule</a>}
+                      {images.length > 0 && <AttractionGallery embedded photos={images} subjectName={`${overlay.name} · ${run.label}`} />}
+                      <details class="mt-2 text-sm">
+                        <summary class="cursor-pointer">Edition sources</summary>
+                        <div class="mt-2"><SourceList sources={run.sources} /></div>
+                      </details>
+                    </li>;
+                  })}
+                </ul>
+              </>}
+            </article>
+          );
+        })}
+      </div>
     </section>
   )}
 

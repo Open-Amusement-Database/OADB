@@ -188,6 +188,13 @@ function enumValues(schema: AnySchema): string[] {
   if (current.def.type === "literal") return current.def.values.map(String);
   return Object.values(current.def.entries ?? {}) as string[];
 }
+function editionOptions(state: StudioState, eventId: unknown) {
+  const event = state.entries.find((entry) => entry.collection === "events" && entry.data.id === eventId);
+  return Array.isArray(event?.data.runs)
+    ? event.data.runs.flatMap((run) => run.id ? [{ value: run.id, label: run.label }] : [])
+    : [];
+}
+
 function relationOptions(state: StudioState, relation: RelationshipDefinition, data?: FormValues) {
   const persisted = state.entries
     .filter((entry) => entry.collection === relation.collection)
@@ -668,6 +675,8 @@ export function normalizeRecord(schema: AnySchema, values: FormValues): Record<s
     if (path === "dateCandidates" && Array.isArray(value) && value.length === 0) continue;
     // An unchecked estimate must not create an empty optional geo object.
     if (path === "geo.approximate" && value === false) continue;
+    // The empty multi-select alone must not create a vehicles object on rides without one.
+    if (path === "vehicles.manufacturerIds" && Array.isArray(value) && !value.length) continue;
     if (path.includes(".")) setPath(output, path, value);
     else output[path] = normalizeValue(childSchema, value);
   }
@@ -723,6 +732,20 @@ function fieldsForShape(
       defaultValue: initial[path],
       ...(tooltip ? { tooltip } : {}),
     };
+    if (name === "eventRunId") {
+      return [{
+        ...common,
+        kind: "select",
+        displayName: "Event edition",
+        placeholder: "Choose an edition…",
+        reloadOnChangeOf: ["eventId"],
+        tooltip: "Optional. A specific edition takes precedence over date matching.",
+        options: ({ data }) => editionOptions(state, data.eventId),
+      }];
+    }
+    if (name === "id" && semanticPath === "runs.*.id")
+      return [{ ...common, displayName: "Edition ID",
+        tooltip: "Leave blank to generate an ID on save. Keep existing IDs unchanged when dates or labels change." }];
     if (name === "id" && definition.name === "contributors")
       return [{ ...common, kind: "computed", compute: () => initial[path] }];
     if (name === "id")
@@ -829,6 +852,16 @@ function fieldsForShape(
                 item.def.type === "object"
                   ? fieldsForShape(definition, state, shapeOf(item), {}, "", `${semanticPath}.*`)
                   : unionFields(definition, state, item, {}, `${semanticPath}.*`),
+              // Array dialogs load options before they apply the saved event selector value.
+              mapFieldsOnEdit: name !== "runs" && name !== "eventAppearances" ? undefined : (fields, entry) => fields.map((field) => {
+                if (field.name !== "eventRunId" || field.kind !== "select") return field;
+                let initial = true;
+                return { ...field, options: ({ data }: { data: FormValues }) => {
+                  const eventId = initial ? entry.eventId : data.eventId;
+                  initial = false;
+                  return editionOptions(state, eventId);
+                } };
+              }),
               newButtonLabel: `Add ${label(name).toLowerCase()}`,
               renderEntry: (entry) =>
                 String(

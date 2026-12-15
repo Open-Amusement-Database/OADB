@@ -8,6 +8,7 @@ const { participants, multipleParks } = Astro.props;
 const groups = [
   { kind: "Show", title: "Shows & entertainment" },
   { kind: "Attraction", title: "Rides & activities" },
+  { kind: "Overlay", title: "Seasonal overlays" },
   { kind: "Area", title: "Areas" },
 ].map((group) => ({
   ...group,

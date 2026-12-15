@@ -19,6 +19,10 @@ const liveRide = {
   manufacturerIds: ["maker"],
   enclosingParkRegionId: "region",
   eventIds: ["event"],
+  overlays: [{ name: "Holiday", runs: [{
+    label: "2026", eventId: "event", eventRunId: "holiday-26", status: "confirmed",
+    sources: [{ name: "Programme" }],
+  }] }],
   sources: [{ name: "Park notes", imageId: "source-photo" }],
   history: [
     {

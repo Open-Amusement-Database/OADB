@@ -241,13 +241,18 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "wikipedia"],
+    searchFields: ["name", "slug", "id", "wikipedia", "overlays"],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "eventIds.*", collection: "events", multiple: true },
       { path: "eventAppearances.*.eventId", collection: "events" },
       { path: "eventAppearances.*.sources.*.imageId", collection: "images" },
+      { path: "overlays.*.imageIds.*", collection: "images", multiple: true },
+      { path: "overlays.*.sources.*.imageId", collection: "images" },
+      { path: "overlays.*.runs.*.eventId", collection: "events" },
+      { path: "overlays.*.runs.*.imageIds.*", collection: "images", multiple: true },
+      { path: "overlays.*.runs.*.sources.*.imageId", collection: "images" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
       { path: "companiesInvolved.*.orgId", collection: "organizations", multiple: true },
       { path: "vehicles.manufacturerIds.*", collection: "organizations", multiple: true },
@@ -283,7 +288,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       tabs: [
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity", "vehicles"] },
-        { name: "Events", fields: ["eventIds", "eventAppearances"] },
+        { name: "Events", fields: ["overlays", "eventIds", "eventAppearances"] },
         {
           name: "Locations",
           fields: ["__locationsMap", "location", "entranceLocation", "exitLocation"],

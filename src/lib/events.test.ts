@@ -62,6 +62,17 @@ describe("event edition summaries", () => {
 });
 
 describe("event editions", () => {
+  it("uses an explicit edition even without dates and never falls back to another one", () => {
+    const linked = { ...edition, eventRunId: "winter-2025" };
+    expect(appearanceMatchesEdition({ eventRunId: "winter-2025" }, { id: "winter-2025" })).toBe(true);
+    expect(appearanceMatchesEdition(linked, { ...edition, id: "winter-2026" })).toBe(false);
+    expect(appearanceMatchesEdition(linked, edition)).toBe(false);
+    const overlay: EventParticipant = { name: "Lights", parkName: "Park", kind: "Overlay", runs: [linked] };
+    expect(unassignedParticipants([overlay], [edition])).toEqual([overlay]);
+    expect(editionParticipants([overlay], { ...edition, id: "winter-2025" })).toEqual([overlay]);
+    expect(unassignedParticipants([overlay], [{ ...edition, id: "winter-2025" }])).toEqual([]);
+  });
+
   it("finds the latest dated edition without mutating source order or treating missing dates as present", () => {
     const runs = [{ ...edition, startDate: undefined, endDate: undefined },
       { ...edition, startDate: "2024-11", endDate: "2025-01" }, edition];

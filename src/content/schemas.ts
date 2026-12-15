@@ -122,7 +122,12 @@ const zProgrammeRun = z
   })
   .strict();
 
-const zEventAppearance = zProgrammeRun
+const zParticipation = zProgrammeRun.extend({
+  eventId: zEntityId.optional(),
+  eventRunId: zEntityId.optional(),
+});
+
+const zEventAppearance = zParticipation
   .extend({ eventId: zEntityId })
   .refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
     message: "Appearance endDate must be on or after startDate",
@@ -623,10 +628,17 @@ const zPark = z
 const zAttractionEnvironment = z.enum(["indoor", "outdoor", "mixed"]);
 const zAttractionType = z.enum(["ride", "activity", "exhibit", "theater", "movieTheater"]);
 
-const zEventRun = zProgrammeRun.refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
-  message: "Run endDate must be on or after startDate",
-  path: ["endDate"],
-});
+const zEventRun = zProgrammeRun
+  .extend({ id: zEntityId.optional() })
+  .refine((run) => isPossibleDateOrder(run.startDate, run.endDate), {
+    message: "Run endDate must be on or after startDate",
+    path: ["endDate"],
+  });
+
+function uniqueRunIds(runs: { id?: string }[]) {
+  const ids = runs.flatMap((run) => run.id ? [run.id] : []);
+  return new Set(ids).size === ids.length;
+}
 
 const zEvent = z
   .object({
@@ -651,19 +663,36 @@ const zEvent = z
       .refine((themes) => new Set(themes).size === themes.length, "Event themes must be unique")
       .optional(),
     website: zUrl.optional(),
-    runs: z.array(zEventRun).max(200).optional(),
+    runs: z.array(zEventRun).max(200)
+      .refine(uniqueRunIds, "Edition IDs must be unique within an event")
+      .optional(),
     ...zImageReferences,
     sources: zSources,
     history: zHistory,
   })
   .strict();
 
-const zShowRun = zProgrammeRun
+const zOverlay = z.strictObject({
+  name: z.string().trim().min(1).max(240),
+  description: z.string().trim().min(1).max(5000).optional(),
+  imageIds: zImageReferences.imageIds,
+  sources: z.array(zSourceRef).max(20).optional(),
+  runs: z.array(zParticipation.extend({
+    description: z.string().trim().min(1).max(5000).optional(),
+    imageIds: zImageReferences.imageIds,
+  })
+    .refine((run) => !run.eventRunId || run.eventId, "Choose an event for this edition")
+    .refine((run) => isPossibleDateOrder(run.startDate, run.endDate), "Invalid overlay date order")
+  ).max(200).optional(),
+}).refine((overlay) => overlay.sources?.length || overlay.runs?.length,
+  "Provide overlay sources or a sourced edition");
+
+const zShowRun = zParticipation
   .extend({
-    eventId: zEntityId.optional(),
     venueId: zEntityId.optional(),
     enclosingParkRegionId: zEntityId.optional(),
   })
+  .refine((run) => !run.eventRunId || run.eventId, "Choose an event for this edition")
   .refine((run) => !run.venueId || !run.enclosingParkRegionId, {
     message: "Choose a venue or an area for this run",
     path: ["enclosingParkRegionId"],
@@ -921,6 +950,7 @@ const zBaseAttraction = z
     status: zAttractionStatus,
     seasonal: z.boolean().optional(),
     plannedClosureDate: zHistoricalDate.optional(),
+    overlays: z.array(zOverlay).max(100).optional(),
     attractionType: zAttractionType.optional(),
     environment: zAttractionEnvironment.optional(),
     description: z.string().max(5000).optional(),

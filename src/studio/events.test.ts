@@ -36,6 +36,54 @@ const run = {
 const region = record("parkRegions", { id: "area", slug: "area", name: "Area", parkId: "park" });
 
 describe("event programmes", () => {
+  it("scopes explicit edition references to the selected event across programme types", () => {
+    const named = { ...run, id: "winter-26" };
+    const festival = record("events", { ...event.data, runs: [named] });
+    const ride = { ...show, status: "operating" };
+    const appearance = { ...run, eventId: "winter", eventRunId: named.id };
+    expect(eventsSchema.safeParse({ ...event.data, runs: [named, named] }).success).toBe(false);
+    for (const subject of [
+      record("shows", { ...show, runs: [appearance] }),
+      record("attractions", { ...ride, eventAppearances: [appearance] }),
+      record("parkRegions", { ...region.data, eventAppearances: [appearance] }),
+      record("attractions", { ...ride, overlays: [{ name: "Ice", runs: [appearance] }] }),
+    ]) {
+      expect(validateRepository([...parks, festival, subject])).toEqual([]);
+      expect(validateRepository([...parks, event, subject])).toContainEqual(
+        expect.objectContaining({ message: "Unknown edition 'winter-26' for event 'winter'" }),
+      );
+    }
+    expect(showsSchema.safeParse({ ...show, runs: [{ ...run, eventRunId: named.id }] }).success).toBe(false);
+  });
+
+  it("supports standalone overlays and validates dates, sources and nested images", () => {
+    const ride = { ...show, status: "operating" };
+    const overlay = { name: "Holiday", runs: [{ ...run, imageIds: ["photo"] }] };
+    for (const invalid of [{ eventRunId: "winter" }, { sources: [] }, { endDate: "2020" }]) {
+      expect(attractionsSchema.safeParse({ ...ride, overlays: [
+        { ...overlay, runs: [{ ...run, ...invalid }] },
+      ] }).success).toBe(false);
+    }
+    const data = { ...ride, overlays: [overlay] };
+    const subject = record("attractions", data);
+    expect(validateRepository([...parks, subject])).toEqual([
+      expect.objectContaining({ field: "overlays.*.runs.*.imageIds.*" }),
+    ]);
+    expect(attractionsSchema.parse(normalizeRecord(collections.attractions.schema as never, data)))
+      .toEqual(attractionsSchema.parse(data));
+    const state = { entries: [...parks, event], files: [], revision: "test", backend: {} } as never;
+    const fields = schemaFields(collections.attractions, state, data);
+    expect(fields.find((field) => field.name === "overlays")).toMatchObject({
+      kind: "array", of: expect.arrayContaining([expect.objectContaining({
+        name: "runs", of: expect.arrayContaining([
+          expect.objectContaining({ name: "eventId", kind: "select" }),
+          expect.objectContaining({ name: "eventRunId", kind: "select", reloadOnChangeOf: ["eventId"] }),
+          expect.objectContaining({ name: "imageIds", kind: "select", multiple: true }),
+        ]),
+      })]),
+    });
+  });
+
   it("supports optional dated appearances without requiring duplicate event-wide links", () => {
     for (const collection of ["attractions", "parkRegions"] as const) {
       const schema = collection === "attractions" ? attractionsSchema : parkRegionsSchema;

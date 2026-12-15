@@ -102,6 +102,15 @@ the show's default location. If it references an `eventId`, source the show date
 Events span one or more parks via `parkIds`. Reuse the same event across editions and record
 each return in `runs`. Optional `themes` include `winter`, `christmas`, `halloween` and `music`.
 Use `eventIds` on attractions and regions only for an event-specific experience.
+An event run can have an immutable `id` scoped to its event. Show runs, attraction and area
+`eventAppearances`, and overlay runs can pair `eventId` with `eventRunId` to identify a specific
+edition even when performance dates are unknown. Otherwise the event page uses definite date
+overlap. Labels and array positions do not establish participation.
+
+Record a seasonal version of an existing ride in its `overlays` array. Each overlay has a
+`name` and sources or sourced `runs`. Descriptions and `imageIds` can apply to the entire
+overlay or an individual run. Use the same labels, dates, status and evidence as show runs.
+Keep the underlying ride's operating season and its history independent of the overlay.
 
 Use sourced `aliases` for seasonal names of the same region. Give a temporary area its own
 record when it has a distinct identity and mark it `seasonal` where appropriate. Create a
