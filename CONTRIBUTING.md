@@ -4,11 +4,46 @@ Thank you for helping grow the Open Amusement Database! Every park record, sourc
 
 ## Ways to contribute
 
-- **Report mistakes or suggest additions:** Open an issue on [GitHub Issues](https://github.com/Open-Amusement-Database/OADB/issues), or email `frederikcreemers+oadb@gmail.com` if you prefer not to create a GitHub account.
-- **Add, enrich, or verify data:** Use OADB Studio locally (recommended) or edit JSON files under `src/content/*`, then open a pull request.
-- **Review Wikidata drafts:** Help verify and publish draft parks, destinations, and attractions imported from Wikidata.
-- **Contribute photos:** Upload properly licensed photos via `/admin/contribute` or import eligible Wikimedia Commons images with full attribution.
-- **Improve the site, Studio, or schemas:** Submit bug fixes, UI enhancements, validation checks, or schema updates via pull requests.
+- **Suggest a correction** from the bottom of a park or attraction page. Describe missing attractions on the park page. For a missing park, [open an issue](https://github.com/Open-Amusement-Database/OADB/issues) or email `frederikcreemers+oadb@gmail.com`.
+- **Share photos and coordinates** from [Contribute](https://oadb.fyi/contribute). Tap **I'm at a park**, choose a nearby park or search by name, then pick the park or a ride. At each spot, open the matching location panel and tap **Use my location**. Check GPS accuracy. You can also use the map or enter coordinates.
+- **Work with an agent** using [your GitHub fork](#with-a-github-account) or [a review link](#without-a-github-account).
+- **Edit the dataset directly** with [OADB Studio](#editing-data-with-oadb-studio-recommended) or [JSON](#editing-json-files-directly). For site improvements, see [code and schema changes](#contributing-code-and-schema-changes).
+
+Use your own words and check that OADB may redistribute what you share under [its licenses](LICENSE.md#contributions). Cite the exact page supporting each claim or describe what you observed, where and when. Upload only your own photos through the public form and confirm you can release them under CC BY 4.0. Suggestions, evidence, photos and public credit appear on GitHub.
+
+## Contributing with an agent
+
+Try asking your agent to “Check whether Python at Efteling lists Vekoma as a manufacturer. Verify the claim, cite the source and show me the proposed edit.”
+
+First identify the park and ride. Check existing data, including the ride model and history. A train supplier can differ from the original ride manufacturer. If the record already reflects the evidence, explain what you found and stop. If the match or evidence is ambiguous, resolve that before proposing an edit.
+
+### With a GitHub account
+
+Ask your agent to walk you through these steps. Sign in to GitHub yourself. Keep credentials out of chat.
+
+1. [Fork OADB](https://github.com/Open-Amusement-Database/OADB/fork) or sync your existing fork. Clone the fork, start a branch from current upstream `main` and run `pnpm install`.
+2. Have the agent locate the actual files under `src/content/`. Match records by immutable ID and parent park. File names can differ from IDs. Follow the [modeling guidelines](#data-modeling-guidelines) and edit the structured JSON directly. For a manufacturer addition, append the verified organization's ID to the attraction's `manufacturerIds`, preserve other entries and add supporting `sources`.
+3. Run `pnpm check`. Review the diff, citations and any uncertainties together. Commit only the intended files.
+4. With the contributor's approval, push the branch to their fork and open a draft pull request targeting [Open-Amusement-Database/OADB](https://github.com/Open-Amusement-Database/OADB) on `main`. On GitHub, choose **Compare across forks** and select the fork's branch. Summarize the changes, link the evidence and report validation results. Return the PR link to the contributor.
+
+### Without a GitHub account
+
+Choose one connection. All three expose the same tools.
+
+- **Remote MCP** — Add `https://oadb.fyi/mcp` as a Streamable HTTP server in your agent's connector settings. Choose no authentication.
+- **WebMCP** — Open [OADB](https://oadb.fyi/contribute) in a compatible browser and ask your browser agent to use the page's tools.
+- **Local MCP** — In a checkout with dependencies installed, configure a stdio client to run `pnpm --dir /absolute/path/to/OADB --silent mcp`. This reads the public site. Pass a local dev origin as the last argument to test against your own build.
+
+#### Preparing a suggestion
+
+1. Call `search_oadb` with the park name. Use its ID as `parkId` when searching for a ride. Search `organizations` separately to resolve a manufacturer.
+2. Call `get_oadb_entity` with `collection` and `subjectId`. Inspect the linked full record and verify claims independently. Never invent evidence or claim a personal visit on the contributor's behalf.
+3. Call `prepare_contribution` with the same target, `evidence` and the proposed fields. Supported edits include `correctedName`, `addManufacturerId`, `location`, `entranceLocation` and `exitLocation`. Points use decimal degrees as `{"lat": 52.1, "lng": 4.3}`. Use `change` for other requests that need an editor.
+4. Return the complete `reviewUrl`, including everything after `#`. Explain what will change. Anyone with the link can read the proposal. Leave account sign-in, credit, photo licensing and submission to the contributor.
+
+#### Reviewing a suggestion
+
+Open the link to edit the suggestion, attach photos and enter a public name. Choose **Review suggestion**, sign in or register with email, then **Submit for review**. Stay in the same browser for email confirmation so OADB can restore the local draft. The OADB GitHub App opens a PR with your credit. Preparing a link alone sends nothing to GitHub.
 
 ## Scope: what belongs in OADB
 

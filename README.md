@@ -2,6 +2,12 @@
 
 OADB is an open-source, community-maintained database of amusement parks, attractions, shows, events, and park history around the world. It is built with [Astro](https://astro.build/) and stores all structured data as versioned, [Zod](https://zod.dev/)-validated JSON files right in this repository.
 
+## Help improve OADB
+
+- **Found a mistake?** Choose **Suggest changes** at the bottom of a park or attraction page. Include a source. You can sign in with email when you submit.
+- **Visiting a park?** Open [Contribute](https://oadb.fyi/contribute) and tap **I'm at a park** to share photos or mark rides, entrances and exits.
+- **Working with an AI agent?** [With GitHub](CONTRIBUTING.md#with-a-github-account), have it prepare a sourced change in your fork. [Without GitHub](CONTRIBUTING.md#without-a-github-account), connect the agent to `https://oadb.fyi/mcp` or use WebMCP and review the suggestion on OADB.
+
 ## Why OADB exists
 
 Enthusiast projects such as coaster trackers, trip planners, wait-time dashboards, park maps, and historical archives often end up rebuilding the same lists of parks, rides, manufacturers, and dates from scratch. OADB provides a shared, machine-readable dataset with stable IDs and documented sources so developers, researchers, and fans can focus on building tools and sharing verified information.
@@ -95,7 +101,7 @@ See [`.env.example`](.env.example) for a template. Restart the dev server (or re
 
 Choose **Suggest changes** at the bottom of a published park or current attraction page.
 Describe any missing or incorrect information and how you know. You can also correct the name,
-move the park or attraction entrance pin, and attach original photos of that subject.
+update a park location, mark a ride, entrance or exit, and attach original photos.
 **Save on this device** keeps the draft and prepared photos in IndexedDB.
 Reopen it from `/contribute` in the same browser. **Review suggestion** saves the draft and shows
 the public credit, evidence, coordinates and photos before upload. Only **Submit for review**
@@ -110,7 +116,20 @@ data on the PR. A retry of the same submission recovers the original PR.
 
 Written suggestions open draft PRs so an editor can apply the change before merging. When the
 submission contains only a written suggestion, remove the temporary JSON note in `.contributions/`
-after updating the record. Name, pin and photo edits are applied to the branch automatically.
+after updating the record. OADB applies name corrections, pins, manufacturer additions and photos to the branch automatically.
+
+### Agent tools
+
+The [agent contribution guide](CONTRIBUTING.md#contributing-with-an-agent) covers setup, examples and the two submission paths.
+WebMCP, the local stdio server and the Netlify function at `/mcp` share [three read-only tools](src/contributions/tools.ts).
+The build generates `/contribution-data.json` from published records. Netlify bundles this snapshot with the function.
+The tools require no account or additional secrets. Submission still requires the contributor's OADB session.
+
+For local development, run `pnpm dev`, then point an MCP client at `http://localhost:4321/mcp` or use
+`pnpm --silent mcp http://localhost:4321` for stdio. Substitute the actual dev origin.
+Run `pnpm exec vitest run src/contributions` for the protocol and publishing tests.
+
+### Deployment
 
 To enable submissions on a Netlify deployment:
 
