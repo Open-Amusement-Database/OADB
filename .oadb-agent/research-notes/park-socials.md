@@ -3161,12 +3161,10 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3068102; https://aroundus.com/p/8130111-felifonte
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### 百萬葵園 — q32169382
+### Sunflower Garden / 百万葵园 — q32169382
 
-- Record: `src/content/parks/q32169382-q32169382.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q32169382; https://www.cr.gov.hk/docs/wrpt/wk_new%26changednamecoys_20191209.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- [China National Radio](https://stcn.com/article/detail/1303782.html) identifies the resort WeChat account 百万葵园度假区 that carried the closure notice. The [archived park site](https://web.archive.org/web/20230601id_/http://www.bwky.cn/) shows a suspended site.
+- Check any new [operator notice](https://gz.bendibao.com/news/2024828/content353179.shtml) for a working primary profile or QR link and confirm who controls it after closure.
 
 ### Areál hier Radosť — q37813516
 
