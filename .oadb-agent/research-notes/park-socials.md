@@ -644,13 +644,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641726; https://www.nic-nagoya.or.jp/en/living-in-nagoya/living-information/living_information/2022/05251101.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dream Park — q1256152
-
-- Record: `src/content/parks/dream-park-q1256152.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q1256152; https://mosiahs.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Dream World — q3039270
 
 - Record: `src/content/parks/dream-world-q3039270.json`; outcome: `notFound`.

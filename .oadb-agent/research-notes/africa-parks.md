@@ -7,7 +7,6 @@ Checked 6 December 2026. Park enrichment only. Attraction inventories are out of
 - `q1483280` Gold Reef City. Operating. Tsogo Sun.
 - `q30640902` Ratanga Junction. Defunct 1 May 2018.
 - `q103963818` Mostaland. Operating. Opening date and the public establishment’s registered name are still unset.
-- `q1256152` Dream Park, Senegambia. Defunct 21 April 2011. African Safari Company in 2008; the 2011 statement treats it as a Gaddafi-government asset.
 - `q23058301` Hi-Impact Planet. Operating at Ibafo. Area is the operator’s 80,000 m², not the 2015 figure of 185,000 m². Company name was not on the about page.
 - `q22080800` Dreamworld Africana. Operating. The Lekki street address is the operator’s. The Wikidata pin reverses to Sangotedo and no park polygon was found.
 - `q109563614` Oaklands, Enugu. Operating. The imported name Oaksland was corrected. Slug kept.
@@ -16,6 +15,8 @@ Checked 6 December 2026. Park enrichment only. Attraction inventories are out of
 OSM admin_level 4 is the first-level boundary for DZ, EG, ET, GM, MU, NG, TD and ZA. Egypt’s `name:en` for Giza is `Aj Jiza`.
 
 ## Kept as drafts
+
+- `q1256152` Dream Park, Senegambia, deferred to historical on 15 December 2026. [Hendon Court occupies the site](https://www.my-gambia.com/mymagazine/tip-stop-by-my-gambia-office/). Check gate records or a dated shutdown notice against the [April 2011 order](https://thepoint.gm/africa/gambia/article/gambia-recognizes-libya-rebel-council) and [May report of continued business](https://thegambiavoice.blogspot.com/2011/05/gambia-fails-in-freezing-so-called.html). Verify the African Safari Company and Libyan asset history separately. See the [deferral ledger](../park-runs/20261215-201456b1e6/ledgers/q1256152.md).
 
 - `q114056501` Unity Park. Palace zoo and museum, not a ride park. https://en.wikipedia.org/wiki/Unity_Park
 - `q134369487` KisneLand. Opened 5 January 2024 with a ferris wheel, airplane, carousel and coffee cups, operated by Société Tchadienne de Parc d’Attraction et de Loisirs KISNELAND. Published. Pin is the Facebook location link, which opens Bing Maps at 12.1131, 15.0492. OpenStreetMap has no park feature there; the reverse lookup is the WHO Chad office on Rue de Mongo, in the 2nd arrondissement. https://www.facebook.com/kisneland
