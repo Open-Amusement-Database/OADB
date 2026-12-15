@@ -2613,13 +2613,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q109603910; https://familyland.info/; https://familyland.info/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### 東區遊樂場 — q11103124
-
-- Record: `src/content/parks/q11103124-q11103124.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q11103124; https://www.legco.gov.hk/yr2025/chinese/fc/fc/w_q/cstb-c.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Veneland — q111310216
 
 - Record: `src/content/parks/q111310216-q111310216.json`; outcome: `notInvestigated`.
