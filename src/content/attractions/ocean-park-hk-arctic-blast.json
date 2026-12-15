@@ -1,0 +1,66 @@
+{
+  "id": "ocean-park-hk-arctic-blast",
+  "slug": "ocean-park-hk-arctic-blast",
+  "draft": false,
+  "name": "Arctic Blast",
+  "parkId": "q1207908",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A powered family coaster with sleigh-shaped cars in Polar Adventure.",
+  "sources": [
+    {
+      "name": "Ocean Park Hong Kong — Arctic Blast",
+      "url": "https://www.oceanpark.cn/en/a-day-at-the-park/attractions/arctic-blast"
+    },
+    {
+      "name": "Ocean Park Hong Kong — attractions and ride tables",
+      "url": "https://en.wikipedia.org/wiki/Ocean_Park_Hong_Kong",
+      "description": "Lists Mack Rides and the Powered Coaster family, opening with Polar Adventure in 2012."
+    },
+    {
+      "name": "香港海洋公園 — 極地時速",
+      "url": "https://zh.wikipedia.org/wiki/香港海洋公園",
+      "description": "Reports 10 m/s. Sources differ on the July opening day, so only the month is shown."
+    }
+  ],
+  "enclosingParkRegionId": "ocean-park-hk-polar-adventure",
+  "rideModel": {
+    "rideModelId": "mack-powered-coaster"
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "history": [
+    {
+      "date": "2012-07",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Ocean Park Corporation — milestones",
+          "url": "https://corporate.oceanpark.cn/en/about-us/milestones"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 120
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 36
+    }
+  }
+}
