@@ -2230,13 +2230,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11378931; https://www.ise-jokamachi.jp/wp-content/uploads/2026/07/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2026-07-22-16.27.27.png; https://www.kankomie.or.jp/lsc/upfile/ENPamphlet/00/07/7_1_file.pdf
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Noah's Ark (Hong Kong) — q10968241
-
-- Record: `src/content/parks/noahs-ark-hong-kong-q10968241.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q10968241; https://www.noahsark.com.hk/; https://www.discoverhongkong.com/eng/place-to-go/travel.guide-noah-s-ark-hong-kong.html
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Oaksland Park — q109563614
 
 - Record: `src/content/parks/oaksland-park-q109563614.json`; outcome: `blocked`.
