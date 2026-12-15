@@ -27,10 +27,11 @@ OSM admin_level 4 is the first-level boundary for DZ, EG, ET, GM, MU, NG, TD and
 - `q109366865` Fantasy Land, Ikoyi. No corroborated ride list.
 - `q109366708` Mickey’s World Fun Park, Osogbo. Only a holiday listicle.
 - `q108917524` Roey, Port Harcourt. Name and coordinate only.
+- `q113486109` Arts and Crafts Children Club, Lagos (rechecked 15 December 2026). [Wikidata](https://www.wikidata.org/wiki/Q113486109) relies on a [2022 directory entry](https://web.archive.org/web/20220810111351id_/https://cumaps.net/en/NG/arts-and-crafts-childrens-club-p279983) headed Mushin but giving Anthony Village. [Ire-Akari Estate Road](https://www.openstreetmap.org/way/535357582) is mapped near the listed point without a matching venue. Seek a dated operator guide or municipal permit tying the entrance and public rides to a specific site, then confirm present operation or closure before publishing.
 
 ## Out of scope, left in draft rather than deleted
 
-Arts and Crafts Children Club, Consolidated Hall Ilupeju (insurer), Exceptional Parties, Funtopia hills (water park), Giant Affairs Limited, Midas (a shop), Play Zone (mall games), Rojenny Tourist Village (a merry-go-round in a resort), Solomon Lar Amusement Park (pool and playground), Stanley Waters (a house), World Class and Unique Amusement park.
+Consolidated Hall Ilupeju (insurer), Exceptional Parties, Funtopia hills (water park), Giant Affairs Limited, Midas (a shop), Play Zone (mall games), Rojenny Tourist Village (a merry-go-round in a resort), Solomon Lar Amusement Park (pool and playground), Stanley Waters (a house), World Class and Unique Amusement park.
 
 Removed `q130474195`, the street rides beside the Abu el-Abbas mosque in Alexandria. They are small swings on a public street, with no link to another park. Archived at `.oadb-agent/research/excluded-venues/2026-12-07/parks/amusement-attractions-at-abu-el-abbas-el-mursi-mosque-q130474195.json`. https://www.shorouknews.com/news/view.aspx?cdate=15062025&id=316eeb68-ae45-4d89-a174-118136a78eca
 

@@ -143,10 +143,7 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Arts and Crafts Children Club — q113486109
 
-- Record: `src/content/parks/arts-and-crafts-children-club-q113486109.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113486109; https://www.uuack.com/ko/parks?page=7
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- `notFound` on 15 December 2026. The [2022 directory capture](https://web.archive.org/web/20220810111351id_/https://cumaps.net/en/NG/arts-and-crafts-childrens-club-p279983) uses “Arts and Crafts Childrens Club” and gives no operator link. [UUACK](https://www.uuack.com/ko/parks/park/arts-and-crafts-children-club) identifies no official account. Check for an account linked by a verified operator once the [Lagos venue](africa-parks.md) is identified.
 
 ### Askari Amusement Park — q55604314
 
