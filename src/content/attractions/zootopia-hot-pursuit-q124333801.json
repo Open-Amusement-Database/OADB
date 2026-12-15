@@ -5,17 +5,72 @@
   "parkId": "q865312",
   "name": "Zootopia: Hot Pursuit",
   "status": "operating",
-  "description": "trackless dark ride at Shanghai Disneyland",
-  "draft": true,
+  "description": "Trackless police cars follow Judy Hopps and Nick Wilde through Zootopia.",
+  "draft": false,
   "location": {
     "lat": 31.148863,
     "lng": 121.6552587
   },
   "sources": [
     {
+      "name": "Shanghai Disney Resort",
+      "url": "https://www.shanghaidisneyresort.com/en/experience?group=attraction",
+      "description": "Current Shanghai Disneyland attraction, land and visitor requirements."
+    },
+    {
+      "name": "Shanghai Disney Resort",
+      "url": "https://shcorporate.shanghaidisneyresort.com/wp-content/uploads/2023/12/Press-Release-First-Official-Guests-Welcomed-to-Zootopia-at-Shanghai-Disneyland.pdf#page=1",
+      "description": "The eighth land opened to the public on December 20, 2023."
+    },
+    {
+      "name": "Shanghai Disney Resort",
+      "url": "https://shcorporate.shanghaidisneyresort.com/wp-content/uploads/2023/12/Press-Release-Worlds-First-Zootopia-Themed-Land-Opens-at-Shanghai-Disney-Resort.pdf#page=1",
+      "description": "The opening presentation identifies the trackless system."
+    },
+    {
+      "name": "Wikipedia — Zootopia: Hot Pursuit",
+      "url": "https://en.wikipedia.org/wiki/Zootopia%3A_Hot_Pursuit",
+      "description": "Police vehicles and Imagineering design credit."
+    },
+    {
+      "name": "Wikidata — CC0",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q124333801.json",
+      "description": "Part of Shanghai Disneyland (Q865312)."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1234934044",
       "description": "Center of the mapped way for 疯狂动物城：热力追踪. Matched by name and park location. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "rideModel": "unknown",
+  "enclosingParkRegionId": "shdl-zootopia",
+  "environment": "indoor",
+  "heightRestrictionCm": {
+    "min": 81
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "walt-disney-imagineering",
+      "role": "designer"
+    }
+  ],
+  "history": [
+    {
+      "date": "2023-12-20",
+      "title": "Opened to guests",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "programmed"
+    ]
+  }
 }

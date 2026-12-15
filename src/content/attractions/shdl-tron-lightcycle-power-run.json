@@ -1,0 +1,96 @@
+{
+  "id": "shdl-tron-lightcycle-power-run",
+  "slug": "shdl-tron-lightcycle-power-run",
+  "parkId": "q865312",
+  "name": "TRON Lightcycle Power Run",
+  "status": "operating",
+  "draft": false,
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "vekoma-tron"
+  },
+  "enclosingParkRegionId": "shdl-tomorrowland",
+  "environment": "mixed",
+  "description": "Motorcycle-style trains launch beneath a canopy before entering the darkened Grid.",
+  "location": {
+    "lat": 31.1442283,
+    "lng": 121.6517788
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "walt-disney-imagineering",
+      "role": "designer"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Shanghai Disney Resort",
+      "url": "https://www.shanghaidisneyresort.com/en/experience?group=attraction",
+      "description": "Disney lists the attraction in Tomorrowland, presented by Chevrolet, with a 122 cm minimum height."
+    },
+    {
+      "name": "Disney A to Z",
+      "url": "https://d23.com/a-to-z/tron-lightcycle-power-run/",
+      "description": "Opening date and Lightcycle vehicles."
+    },
+    {
+      "name": "Vekoma — TRON Light Cycle Power Run",
+      "url": "https://www.vekoma.com/custom-designed-coasters/tron-light-cycle-power-run",
+      "description": "Vekoma lists the Shanghai installation and the joint engineering effort with Imagineering."
+    },
+    {
+      "name": "Disney Experiences — Facts & Firsts",
+      "url": "https://disneyexperiences.com/app/uploads/2024/11/fact_sheet_shanghai_disney_resort_EN.pdf#page=4",
+      "description": "Disney specifies 756 m inside and 210 m outside. This breakdown explains the mixed setting despite the indoor directory tag."
+    },
+    {
+      "name": "Wikipedia — Tron Lightcycle Power Run",
+      "url": "https://en.wikipedia.org/wiki/Tron_Lightcycle_Power_Run",
+      "description": "Shared specifications give a linear synchronous motor launch, 23.8 m height and 95.4 km/h speed. The latter agrees with the local guide after rounding."
+    },
+    {
+      "name": "SmartShanghai — resort guide",
+      "url": "https://www.smartshanghai.com/articles/travelsightseeing/essential-guide-shanghai-disney-resort",
+      "description": "Reports acceleration to 95 km/h and the outdoor and indoor sections."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/495378407",
+      "description": "Mapped footprint, with an interior point for 创极速光轮 at Shanghai Disneyland. OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2016-06-16",
+      "title": "Opened to guests",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 966,
+    "propulsion": [
+      "lsmLaunch",
+      "gravity"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 95.4,
+      "heightM": 23.8,
+      "inversionsCount": 0
+    }
+  }
+}
