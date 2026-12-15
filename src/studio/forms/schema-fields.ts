@@ -111,6 +111,8 @@ function fieldTooltip(path: string) {
   if (path.endsWith("history.*.dateCandidates"))
     return "For a disputed date, leave Date empty and add at least two distinct dates with their sources.";
   switch (pathPattern(path)) {
+    case "openQuestions":
+      return "Public on this page and Contribute. Ask for specific evidence visitors can share. Check any links and remove each question once answered.";
     case "geo.approximate":
       return "Use for an estimated site. Explain the estimate in Sources. Maps will label it as approximate and hide directions.";
     case "featuredAttractionIds":
