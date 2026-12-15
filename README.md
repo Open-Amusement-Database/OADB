@@ -117,7 +117,8 @@ Open **My contributions** in the account menu to see submissions made through OA
 The private `contribution-history` Blobs store groups receipts by hashed Identity ID and park.
 Each receipt records the pull request number and link, submission time, park and subject names,
 whether it includes a suggestion, photo count and location labels. Photos, coordinates, captions,
-suggestion text and evidence stay out of Blobs. The verification flag is stored separately.
+suggestion text and evidence stay out of Blobs. A separate record per pull request stores its latest
+review status and update time. The verification flag is stored separately.
 
 ### Agent tools
 
@@ -150,6 +151,12 @@ To enable submissions on a Netlify deployment:
 - Install a GitHub App on this repository with **Contents: read and write** and **Pull requests:
   read and write**. Set `OADB_GITHUB_APP_ID`, `OADB_GITHUB_INSTALLATION_ID` and
   `OADB_GITHUB_PRIVATE_KEY` as server-only Function environment variables.
+- To keep **My contributions** up to date, enable webhooks in the GitHub App, subscribe to **Pull request**
+  events and set the URL to `https://oadb.fyi/api/contributions/webhook`. Generate a separate random
+  webhook secret and set the same value as `OADB_GITHUB_WEBHOOK_SECRET` in Netlify Functions.
+  The endpoint checks [GitHub’s webhook signature](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries).
+  Merging, closing or reopening a contribution updates its status. Without webhook deliveries,
+  submissions appear pending. Redeliver missed events from the GitHub App settings.
 - Use Node 22.12 or newer. Local Astro development supports composing, saving and previewing
   drafts. Testing real account callbacks and PR creation requires a configured Netlify deployment.
 
