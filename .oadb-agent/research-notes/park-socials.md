@@ -3763,13 +3763,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q105248997; https://www.findglocal.com/EG/Sadat-City/182468693467503/Sindbad-City-AquaPark
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Six Flags AstroWorld — q432237
-
-- Record: `src/content/parks/six-flags-astroworld-q432237.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q432237; http://www.sixflags.com/parks/astroworld/index.asp; https://www.click2houston.com/news/local/2020/11/16/ask-2-why-did-six-flags-astroworld-close-when-will-houston-get-another-theme-park/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Six Flags Dubailand — q1289155
 
 - Record: `src/content/parks/six-flags-dubailand-q1289155.json`; outcome: `notInvestigated`.
