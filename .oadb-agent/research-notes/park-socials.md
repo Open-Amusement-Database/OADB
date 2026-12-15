@@ -408,13 +408,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Remaining links for `parks/q126002097` — the [park’s account directory](https://www.sohu.com/a/469219052_99896926) identifies WeChat `cshdsj2013`, Douyin `cshdsj` and Kuaishou `cshdsj2020` in 2021. The [ticket guide](https://cs.bendibao.com/tour/202164/74267.shtm) still names the WeChat service. The [Douyin candidate](https://www.douyin.com/user/MS4wLjABAAAAi3GNBmXelZSiT6-IiS49h5A883YDZeCrJskeiQfx4f0) returned a shell and [Bilibili](https://space.bilibili.com/1187664081) a challenge.
 - Check current in-app profiles or QR links published by the park before adding further direct URLs.
 
-### Changchun Movie Wonderland — q74567548
-
-- Record: `src/content/parks/changchun-movie-wonderland-q74567548.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q74567548; https://www.gojilin.gov.cn/changchun/2021/08/12/c_6947.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Changying Global 100 Fantasty Park — q60767896
 
 - Record: `src/content/parks/changying-global-100-fantasty-park-q60767896.json`; outcome: `notInvestigated`.
