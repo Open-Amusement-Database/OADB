@@ -1269,12 +1269,27 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11402472; https://www.h-greenland.com/; https://www.mod.go.jp/gsdf/nae/11d/jgsdf-post/images/iwamizawa/p8/pdf/r5_no4.pdf
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
+<!-- Earlier screening removed from the active backlog
+### Hong Kong Disneyland — q605959
+
+- Record: `src/content/parks/hong-kong-disneyland-q605959.json`; outcome: `notFound`.
+- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
+- Evidence/discovery: https://www.wikidata.org/wiki/Q605959; https://www.hongkongdisneyland.com/destinations/theme-park/; https://www.hongkongdisneyland.com/destinations/theme-park/
+- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
+-->
+
+### Hotgo Sea — q28407265
+
+- [The park page](https://www.hotgopark.com/h-col-108.html) links the [shared resort QR](https://33262096.s21i.faiusr.com/4/ABUIABAEGAAgkI2IvwYo6dnLjAIwmQQ4qAQ.png). Check a future 热高海底两万里 or 热高童世界 ticket or entrance sign for a separate park account before adding one.
+
+<!-- Earlier screening for q28407265
 ### Hot Go Spring Paradise — q28407265
 
 - Record: `src/content/parks/hot-go-spring-paradise-q28407265.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q28407265; https://thetaiwantimes.com/en/urban-parks/hot-go-spring-paradise
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+-->
 
 ### Hun Nal Ye — q125952458
 
