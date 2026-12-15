@@ -2927,13 +2927,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q115602343; https://www.twtainan.net/zh-tw/attractions/detail/816/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Oriental Heritage (Mianyang) — q115929599
-
-- Record: `src/content/parks/q115929599-q115929599.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q115929599; https://rcdb.com/15680.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### 細倉マインパーク — q11605806
 
 - Record: `src/content/parks/q11605806-q11605806.json`; outcome: `notInvestigated`.
