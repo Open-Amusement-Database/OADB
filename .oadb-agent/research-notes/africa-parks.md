@@ -1,0 +1,45 @@
+# African draft parks
+
+Checked 6 December 2026. Park enrichment only. Attraction inventories are out of scope.
+
+## Published
+
+- `q1483280` Gold Reef City. Operating. Tsogo Sun.
+- `q30640902` Ratanga Junction. Defunct 1 May 2018.
+- `q12211738` Dream Park, 6th of October. Operating since 1999. Area uses the park’s 150 acres. Arabic Wikipedia’s 150 feddans is the competing figure.
+- `q103963818` Mostaland. Operating. Opening date and the public establishment’s registered name are still unset.
+- `q2940908` Casela Nature Parks. Operating. Former name Casela World of Adventures. `q107100671` was the same park and was removed.
+- `q1256152` Dream Park, Senegambia. Defunct 21 April 2011. African Safari Company in 2008; the 2011 statement treats it as a Gaddafi-government asset.
+- `q3364125` Ben Aknoun Park. Opened 1982. Wilaya of Algiers is rebuilding the play area. The September 2025 report does not say the grounds are closed.
+- `q23058301` Hi-Impact Planet. Operating at Ibafo. Area is the operator’s 80,000 m², not the 2015 figure of 185,000 m². Company name was not on the about page.
+- `q22080800` Dreamworld Africana. Operating. The Lekki street address is the operator’s. The Wikidata pin reverses to Sangotedo and no park polygon was found.
+- `q109563614` Oaklands, Enugu. Operating. The imported name Oaksland was corrected. Slug kept.
+- `q109310697` Garden City Amusement Park. Opened October 2013. The Brooklyn footer on the about page is an unused theme.
+
+OSM admin_level 4 is the first-level boundary for DZ, EG, ET, GM, MU, NG, TD and ZA. Egypt’s `name:en` for Giza is `Aj Jiza`.
+
+## Kept as drafts
+
+- `q114056501` Unity Park. Palace zoo and museum, not a ride park. https://en.wikipedia.org/wiki/Unity_Park
+- `q134369487` KisneLand. Opened 5 January 2024 with a ferris wheel, airplane, carousel and coffee cups, operated by Société Tchadienne de Parc d’Attraction et de Loisirs KISNELAND. Published. Pin is the Facebook location link, which opens Bing Maps at 12.1131, 15.0492. OpenStreetMap has no park feature there; the reverse lookup is the WHO Chad office on Rue de Mongo, in the 2nd arrondissement. https://www.facebook.com/kisneland
+- `q25056751` Trans Wonderland, Ibadan. Closed for housing after 21 September 2023. Published as defunct on 21 September 2023, when the governor assigned the land to housing. Pin 7.4328917, 3.9041333 is on the open ground of the old Ibadan Airport in Samonda, about 600 metres west of the airport marker. https://insideoyo.com/why-we-want-to-convert-trans-amusement-park-into-housing-estate-makinde/
+- `q108908742` Magic Land, Abuja. Formerly Wonderland; `q109303171` was the same grounds and was removed. Last opened evidence is a 31 October 2022 photograph. Blocker: no later operating report. https://www.icirnigeria.org/its-the-season-of-park-rides-but-how-safe-are-abujas-amusement-parks/
+- `q109366865` Fantasy Land, Ikoyi. No corroborated ride list.
+- `q109366708` Mickey’s World Fun Park, Osogbo. Only a holiday listicle.
+- `q108917524` Roey, Port Harcourt. Name and coordinate only.
+
+## Out of scope, left in draft rather than deleted
+
+Arts and Crafts Children Club, Consolidated Hall Ilupeju (insurer), Exceptional Parties, Funtopia hills (water park), Giant Affairs Limited, Midas (a shop), Play Zone (mall games), Rojenny Tourist Village (a merry-go-round in a resort), Solomon Lar Amusement Park (pool and playground), Stanley Waters (a house), World Class and Unique Amusement park.
+
+Removed `q130474195`, the street rides beside the Abu el-Abbas mosque in Alexandria. They are small swings on a public street, with no link to another park. Archived at `.oadb-agent/research/excluded-venues/2026-12-07/parks/amusement-attractions-at-abu-el-abbas-el-mursi-mosque-q130474195.json`. https://www.shorouknews.com/news/view.aspx?cdate=15062025&id=316eeb68-ae45-4d89-a174-118136a78eca
+
+## Egypt, checked 6 December 2026
+
+Published: Kouta Park (operating; koutapark.com is dead), Luna Park in Heliopolis (defunct 19 January 1915), Geroland in El Obour (still selling tickets in December 2025; pin is only accurate to about a kilometre), Magic Land at the Media Production City (defunct 27 November 2011; not Dream Park), Sindbad City (closed around August 2016; roadside pin on Joseph Tito along the airport’s northern edge, way 973285700).
+
+Still draft:
+
+- Kooky Park in Giza has no ride inventory.
+- Cairo Land was being offered as redevelopment land by 6 March 2017. Published with a roadside pin on Salah Salem at Ain El Sira (way 28864715). It is not a gate.
+- Fantazy Land in Alexandria was standing but not operating before February 2019. Published. Pin 31.18015, 29.93092 is GeoNames 9496144. Satellite imagery of the ride area, about 30 metres away, confirms it. OpenStreetMap reverses the pin to a house on the Cairo–Alexandria Desert Road. No check after February 2019.

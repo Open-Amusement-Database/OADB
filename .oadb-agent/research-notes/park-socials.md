@@ -125,10 +125,7 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Apapa Amusement Park — q24886996
 
-- Record: `src/content/parks/apapa-amusement-park-q24886996.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q24886996; https://www.discoverlagos.ng/post/apapa-amusement-park-lagos-ultimate-family-fun-spot
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- [Discover Lagos](https://www.discoverlagos.ng/post/apapa-amusement-park-lagos-ultimate-family-fun-spot) links [apapa_amusement_park](https://www.instagram.com/apapa_amusement_park), while [Pulse Nigeria](https://www.pulse.ng/story/best-parks-in-lagos-2025062714085256676) links [apapaamusementpark](https://www.instagram.com/apapaamusementpark). The [archived park site](https://web.archive.org/web/20190528102844id_/http://www.apapapark.com/contactus.aspx) linked an Instagram location and [Facebook](https://www.facebook.com/amusementPark/). Confirm which profiles show current park management and matching contact details before adding them.
 
 ### Appu Ghar — q2722311
 
