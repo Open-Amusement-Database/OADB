@@ -1230,9 +1230,9 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 ### Hello Kitty Park — q18651701
 
 - Record: `src/content/parks/hello-kitty-park-q18651701.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q18651701; http://www.hellokittypark.cn/; https://www.jetro.go.jp/ext_images/_Reports/02/2018/ab0ab7636de81fe2/game.pdf
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- Gap: The official domain returned a 405 page on 2026-12-15. The historical account names have no verified current profile links.
+- Evidence: [2016 visitor information](https://m.sohu.com/a/116773106_439114/) gives Weibo 凯蒂猫家园HelloKittyPark and WeChat hellokitty-park. The [2017 rebrand](https://www.sohu.com/a/123138858_101238) confirms the WeChat handle. [2026 promotion](https://tidenews.com.cn/news.html?id=3383140) mentions QR codes under the Anji branding.
+- Next: Match a current park QR code or a verified profile to the Anji operator before adding a clickable account to the record.
 
 ### Heritage Square — q28178720
 
