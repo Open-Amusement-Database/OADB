@@ -1154,10 +1154,8 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Hangzhou Paradise — q11102395
 
-- Record: `src/content/parks/hangzhou-paradise-q11102395.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q11102395; https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3148/site/attach/0/27429998fa2444a899abcec658deafe8.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- [Songcheng’s park page](https://www.songcn.com/theme/1) confirms 杭州乐园 and offers WeChat scheduling plus Douyin and Xiaohongshu QR codes. No stable park-specific account URL verified. [Hangzhou News](https://hznews.hangzhou.com.cn/chengshi/content/2011-09/28/content_3899028.htm) mentions @杭州乐园 in 2011.
+- Check the profile reached from the current codes for the operator identity and a shareable account link. Distinguish shared Songcheng booking channels from the park’s own account.
 
 ### Happy Valley Beijing — q3127206
 
