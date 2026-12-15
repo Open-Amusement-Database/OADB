@@ -82,6 +82,7 @@ export async function publishSuggestion(
   contributor: { id: string; credit: string },
   input: Suggestion,
   photos: Buffer[],
+  batch?: { key: string; number: number; parkId: string; parkName: string },
 ) {
   const { git, repos, pulls } = api.rest;
   const contributorId = profileId(contributor.id);
@@ -113,14 +114,13 @@ export async function publishSuggestion(
       throw new ContributionError("The selected record is unavailable.", 409);
     return JSON.parse(Buffer.from(data.content, "base64").toString()) as Record<string, unknown>;
   }
-  // A retry after a branch was created can finish opening its PR from the saved commit.
-  let commit: { message: string; sha: string };
-  try {
-    const ref = await git.getRef({ ...repo, ref: "heads/" + branch });
-    commit = (await git.getCommit({ ...repo, commit_sha: ref.data.object.sha })).data;
-  } catch (error) {
-    if (!hasStatus(error, 404)) throw error;
-    const base = (await repos.getCommit({ ...repo, ref: "main" })).data;
+  const marker = `<!-- oadb-entry:${key} -->`;
+  async function buildCommit(ref: string, targetBranch: string) {
+    const base = (await repos.getCommit({ ...repo, ref })).data;
+    const appending = targetBranch !== branch;
+    // A previous attempt can have pushed its commit before the PR description was updated.
+    if (appending && base.commit.message?.includes(marker))
+      return { sha: base.sha, message: base.commit.message };
     const path = "src/content/" + input.collection + "/" + input.file + ".json";
     const subject = await readRecord(path, base.sha).catch((error) => {
       if (hasStatus(error, 404))
@@ -129,6 +129,8 @@ export async function publishSuggestion(
     });
     if (subject.id !== input.subjectId || subject.draft === true)
       throw new ContributionError("This record is no longer available for contributions.", 409);
+    if (appending && (input.collection === "parks" ? subject.id : subject.parkId) !== batch?.parkId)
+      throw new ContributionError("This record belongs to a different park.", 409);
     const originalName = String(subject.name);
     const lines: string[] = [];
     if (input.name) {
@@ -253,7 +255,7 @@ export async function publishSuggestion(
           "/" +
           repo.repo +
           "/blob/" +
-          branch +
+          targetBranch +
           "/" +
           upload +
           "))",
@@ -303,14 +305,81 @@ export async function publishSuggestion(
         : []),
     ].join("\n\n");
     const built = await git.createTree({ ...repo, base_tree: base.commit.tree.sha, tree });
-    commit = (
+    return (
       await git.createCommit({
         ...repo,
         tree: built.data.sha,
         parents: [base.sha],
-        message: title + "\n\n" + body,
+        message: title + "\n\n" + body + (appending ? "\n\n" + marker : ""),
       })
     ).data;
+  }
+
+  async function tryAppend() {
+    if (!batch) return;
+    const params = { ...repo, pull_number: batch.number };
+    const target = "contributions/" + batch.key;
+    async function readPull() {
+      const { data: pull } = await pulls.get(params);
+      if (
+        pull.head.ref !== target ||
+        pull.head.repo?.full_name !== repo.owner + "/" + repo.repo ||
+        pull.base.ref !== "main"
+      )
+        throw new ContributionError("The pull request branch has changed. Submit separately.", 409);
+      return pull;
+    }
+    const original = await readPull();
+    if (original.body?.includes(marker)) return original;
+    if (original.state !== "open" || original.merged) return;
+    const commit = await buildCommit(original.head.sha, target);
+    // Preparing photos can take a while. Preserve any intervening edits to the description
+    // and check that the reviewer hasn't already merged or closed the PR.
+    const pull = await readPull();
+    if (pull.body?.includes(marker)) return pull;
+    if (pull.state !== "open" || pull.merged) return;
+    if (pull.head.sha !== original.head.sha && pull.head.sha !== commit.sha)
+      throw new ContributionError("The pull request changed. Try submitting again.", 409);
+    const [heading, , ...details] = commit.message.split("\n\n");
+    const title = batch.parkName.replace(/[\r\n]/g, " ").slice(0, 160) + " · Photos and locations";
+    const first = pull.body?.includes("<!-- oadb-entry:")
+      ? ""
+      : "### " + quote(pull.title) + "\n\n";
+    const body =
+      first +
+      (pull.body ?? "") +
+      "\n\n---\n\n### " +
+      quote(heading) +
+      "\n\n" +
+      details.join("\n\n");
+    if (body.length > 65000)
+      throw new ContributionError(
+        "This pull request is full. Uncheck the grouping option to submit separately.",
+        409,
+      );
+    if (commit.sha !== pull.head.sha) {
+      try {
+        await git.updateRef({ ...repo, ref: "heads/" + target, sha: commit.sha, force: false });
+      } catch (error) {
+        if (hasStatus(error, 422) || hasStatus(error, 409))
+          throw new ContributionError("The pull request changed. Try submitting again.", 409);
+        throw error;
+      }
+    }
+    await pulls.update({ ...params, title, body });
+    return pull;
+  }
+  const appended = await tryAppend();
+  if (appended) return appended;
+
+  // A retry after a branch was created can finish opening its PR from the saved commit.
+  let commit: { message: string; sha: string };
+  try {
+    const ref = await git.getRef({ ...repo, ref: "heads/" + branch });
+    commit = (await git.getCommit({ ...repo, commit_sha: ref.data.object.sha })).data;
+  } catch (error) {
+    if (!hasStatus(error, 404)) throw error;
+    commit = await buildCommit("main", branch);
     try {
       await git.createRef({ ...repo, ref: "refs/heads/" + branch, sha: commit.sha });
     } catch (error) {

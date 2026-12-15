@@ -10,6 +10,7 @@ export function historyStore() {
 export type ReviewStatus = "pending" | "merged" | "closed";
 export type Receipt = {
   number: number;
+  batchKey?: string;
   url: string;
   parkId: string;
   parkName: string;
@@ -43,9 +44,19 @@ export function describeEntry(catalog: ContributionCatalog, input: Suggestion) {
   };
 }
 
-export async function listHistory(userId: string) {
+// Both dates come from the server. Use the contributor's calendar day, including DST.
+export function isToday(submittedAt: string, timeZone: string) {
+  try {
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone });
+    return day.format(new Date(submittedAt)) === day.format(new Date());
+  } catch {
+    return false;
+  }
+}
+
+export async function listHistory(userId: string, parkId?: string) {
   const store = historyStore();
-  const { blobs } = await store.list({ prefix: prefix(userId) });
+  const { blobs } = await store.list({ prefix: prefix(userId) + (parkId ? parkId + "/" : "") });
   const receipts = await Promise.all(
     blobs.map(({ key }) => store.get(key, { type: "json" }) as Promise<Receipt | null>),
   );

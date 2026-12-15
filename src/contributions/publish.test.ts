@@ -28,6 +28,7 @@ function github() {
       .fn()
       .mockImplementation(async ({ message }) => ({ data: { sha: "commit", message } })),
     createRef: vi.fn(),
+    updateRef: vi.fn(),
     getCommit: vi.fn(),
   };
   const repos = {
@@ -43,6 +44,8 @@ function github() {
   };
   const pulls = {
     list: vi.fn().mockResolvedValue({ data: [] }),
+    get: vi.fn(),
+    update: vi.fn(),
     create: vi.fn().mockResolvedValue({ data: { html_url: "pr-url" } }),
   };
   return { git, repos, pulls, api: { rest: { git, repos, pulls } } as unknown as Octokit };
@@ -201,4 +204,114 @@ it("publishes reviewed height changes, preserves the original text and rejects s
   expect(JSON.parse(file.content).heightRestrictionCm).toEqual({ min: 100, minUnaccompanied: 120 });
   expect(pulls.create.mock.calls[0][0].body).toContain(edit.originalText);
   expect(pulls.create.mock.calls[0][0].draft).toBe(false);
+});
+
+const batch = { key: "a".repeat(32), number: 42, parkId: record.parkId, parkName: "Efteling" };
+const media = suggestion.parse({ ...input, name: undefined });
+const open = {
+  head: {
+    ref: "contributions/" + batch.key,
+    repo: { full_name: "Open-Amusement-Database/OADB" },
+    sha: "base",
+  },
+  base: { ref: "main" },
+  title: "Python · Add entrance",
+  body: "First evidence",
+  number: 42,
+  state: "open",
+  html_url: "existing-url",
+};
+
+it("appends to the PR snapshot and recovers a failed summary update without re-uploading", async () => {
+  const { api, git, repos, pulls } = github();
+  pulls.get.mockResolvedValue({ data: open });
+  pulls.update.mockRejectedValueOnce(new Error("network"));
+  const previous = { ...record, imageIds: ["prior-photo"] };
+  repos.getContent.mockResolvedValueOnce({
+    data: { type: "file", content: Buffer.from(JSON.stringify(previous)).toString("base64") },
+  });
+  await expect(publishSuggestion(api, contributor, media, [image], batch)).rejects.toThrow(
+    "network",
+  );
+  expect(repos.getCommit).toHaveBeenCalledWith(expect.objectContaining({ ref: "base" }));
+  const file = git.createTree.mock.calls[0][0].tree.find(
+    (item: { path: string }) => item.path === path,
+  );
+  expect(JSON.parse(file.content).imageIds).toEqual([
+    "prior-photo",
+    expect.stringMatching(/^photo-/),
+  ]);
+  expect(git.createCommit.mock.calls[0][0].parents).toEqual(["base"]);
+  expect(git.updateRef).toHaveBeenCalledWith(
+    expect.objectContaining({
+      ref: "heads/" + open.head.ref,
+      force: false,
+      sha: "commit",
+    }),
+  );
+  const message = git.createCommit.mock.calls[0][0].message;
+  const pushed = { ...open, head: { ...open.head, sha: "commit" } };
+  pulls.get.mockResolvedValue({ data: pushed });
+  repos.getCommit.mockResolvedValue({ data: { sha: "commit", commit: { message } } });
+  expect((await publishSuggestion(api, contributor, media, [image], batch)).number).toBe(42);
+  const { body, title } = pulls.update.mock.calls[1][0];
+  expect(title).toContain("Efteling");
+  for (const text of [
+    "First evidence",
+    "Python",
+    "Ravenring",
+    open.head.ref,
+    "Entrance sign",
+    input.evidence,
+  ])
+    expect(body).toContain(text);
+  pulls.get.mockResolvedValue({ data: { ...pushed, body } });
+  await publishSuggestion(api, contributor, media, [image], batch);
+  expect(git.updateRef).toHaveBeenCalledOnce();
+  expect(git.createBlob).toHaveBeenCalledOnce();
+  expect(pulls.update).toHaveBeenCalledTimes(2);
+  expect(pulls.create).not.toHaveBeenCalled();
+});
+
+it("never force-pushes over a concurrent update or writes to an unrelated branch or park", async () => {
+  const { api, git, pulls } = github();
+  pulls.get.mockResolvedValueOnce({ data: { ...open, head: { ...open.head, ref: "main" } } });
+  await expect(publishSuggestion(api, contributor, media, [image], batch)).rejects.toThrow(
+    "branch",
+  );
+  pulls.get.mockResolvedValue({ data: open });
+  await expect(
+    publishSuggestion(api, contributor, media, [image], { ...batch, parkId: "other" }),
+  ).rejects.toThrow("different park");
+  expect(git.createCommit).not.toHaveBeenCalled();
+  git.updateRef.mockRejectedValueOnce(Object.assign(new Error(), { status: 422 }));
+  await expect(publishSuggestion(api, contributor, media, [image], batch)).rejects.toThrow(
+    "changed",
+  );
+  expect(pulls.update).not.toHaveBeenCalled();
+  expect(pulls.create).not.toHaveBeenCalled();
+});
+
+it.each([true, false])(
+  "starts a separate PR when the original has closed (merged %s)",
+  async (merged) => {
+    const { api, git, pulls, repos } = github();
+    pulls.get.mockResolvedValue({ data: { ...open, state: "closed", merged } });
+    await publishSuggestion(api, contributor, media, [image], batch);
+    expect(git.updateRef).not.toHaveBeenCalled();
+    expect(repos.getCommit).toHaveBeenCalledWith(expect.objectContaining({ ref: "main" }));
+    expect(pulls.create).toHaveBeenCalledOnce();
+  },
+);
+
+it("starts a fresh PR if a reviewer merges during a photo upload", async () => {
+  const { api, git, pulls } = github();
+  pulls.get.mockResolvedValueOnce({ data: open }).mockResolvedValueOnce({
+    data: { ...open, state: "closed", merged: true },
+  });
+  await publishSuggestion(api, contributor, media, [image], batch);
+  expect(git.updateRef).not.toHaveBeenCalled();
+  expect(pulls.update).not.toHaveBeenCalled();
+  expect(pulls.create).toHaveBeenCalledOnce();
+  expect(pulls.create.mock.calls[0][0].body).not.toContain(open.head.ref);
 });

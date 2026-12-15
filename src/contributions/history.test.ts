@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import history from "../../netlify/functions/contribution-history";
 import submit from "../../netlify/functions/submit-contribution";
-import { receiptKey } from "./history";
+import { isToday, receiptKey } from "./history";
 
 const mocks = vi.hoisted(() => ({
   user: vi.fn(),
@@ -46,9 +46,13 @@ const input = {
   ownsPhotos: false,
   exitPin: { from: null, to: { lat: 51.123, lng: 4.567 } },
 };
-function send(value: object) {
+function send(value: object, appendTo?: string) {
   const body = new FormData();
   body.set("suggestion", JSON.stringify(value));
+  if (appendTo) {
+    body.set("appendTo", appendTo);
+    body.set("timeZone", "Europe/Amsterdam");
+  }
   return submit(new Request("https://oadb.fyi/api/contributions", { method: "POST", body }));
 }
 const request = new Request("https://oadb.fyi/api/contributions/history?userId=private-user");
@@ -60,8 +64,8 @@ beforeEach(() => {
 });
 
 it("keeps a minimal private receipt per submission and returns the same link on retry", async () => {
-  expect(await (await send(input)).json()).toEqual({ url });
-  expect(await (await send(input)).json()).toEqual({ url });
+  expect(await (await send(input)).json()).toMatchObject({ url });
+  expect(await (await send(input)).json()).toMatchObject({ url });
   expect(mocks.publish).toHaveBeenCalledOnce();
   expect(mocks.blobs.size).toBe(1);
   expect(JSON.stringify([...mocks.blobs])).not.toMatch(/private-user|on site|51.123|4.567/);
@@ -99,4 +103,68 @@ it("groups submissions by pull request and shows the latest activity first", asy
     { status: "merged", entries: [{ subject: "First" }, { subject: "Last" }] },
     { status: "pending", entries: [{ number: 3 }] },
   ]);
+});
+
+async function pending(parkId = "park") {
+  return (
+    await history(new Request(request.url + "&parkId=" + parkId + "&timeZone=Europe/Amsterdam"))
+  ).json();
+}
+
+it("only offers this account’s pending media for the selected park and appends once", async () => {
+  await send(input);
+  const [{ key }] = await pending();
+  expect(await pending("other")).toEqual([]);
+  const next = { ...input, exitPin: undefined, ridePin: input.exitPin };
+  const otherPark = {
+    ...input,
+    collection: "parks",
+    subjectId: "other",
+    file: "other",
+    exitPin: undefined,
+    pin: input.exitPin,
+  };
+  expect((await send(otherPark, key)).status).toBe(409);
+  expect((await send({ ...next, change: "A written edit" }, key)).status).toBe(400);
+  mocks.user.mockReturnValueOnce({ ...user, id: "another" });
+  expect((await send(next, key)).status).toBe(409);
+  expect(await (await send(next, key)).json()).toEqual({ url, appended: true });
+  expect(mocks.publish.mock.lastCall?.[4]).toEqual({
+    key,
+    number: 42,
+    parkId: "park",
+    parkName: "Park",
+  });
+  await send(next, key);
+  expect(mocks.publish).toHaveBeenCalledTimes(2);
+  expect(await pending()).toEqual([{ key, number: 42, subject: "Ride", count: 2 }]);
+  mocks.blobs.set("reviews/42", { status: "closed" });
+  expect(await pending()).toEqual([]);
+});
+
+it("keeps written suggestions and a new day's entries separate", async () => {
+  await send({ ...input, exitPin: undefined, change: "A written suggestion." });
+  expect(await pending()).toEqual([]);
+  const key = "a".repeat(32);
+  mocks.blobs.set(receiptKey(user.id, "park", key), {
+    number: 20,
+    parkId: "park",
+    batchKey: key,
+    submittedAt: "2001-01-01T10:00:00Z",
+  });
+  expect(await pending()).toEqual([]);
+  await send(input, key);
+  expect(mocks.publish.mock.lastCall?.[4]).toBeUndefined();
+});
+
+it("uses the contributor's calendar day at midnight", () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date("2026-03-01T23:05:00Z"));
+    expect(isToday("2026-03-01T22:55:00Z", "Europe/Amsterdam")).toBe(false);
+    expect(isToday("2026-03-01T22:55:00Z", "UTC")).toBe(true);
+    expect(isToday("2026-03-01T22:55:00Z", "invalid")).toBe(false);
+  } finally {
+    vi.useRealTimers();
+  }
 });

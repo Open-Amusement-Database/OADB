@@ -9,10 +9,10 @@ import {
   publishSuggestion,
   submissionKey,
 } from "../../src/contributions/publish";
-
 import {
   describeEntry,
   historyStore,
+  isToday,
   receiptKey,
   type Receipt,
 } from "../../src/contributions/history";
@@ -80,15 +80,42 @@ export default async function submit(request: Request) {
     const path = receiptKey(user.id, entry.parkId, key);
     const previous: Receipt | null = await history.get(path, { type: "json" });
     if (previous) return Response.json({ url: previous.url });
-    const pull = await publishSuggestion(githubApp(), { id: user.id, credit }, parsed.data, photos);
+    const appendTo = form.get("appendTo");
+    let batch;
+    if (appendTo !== null) {
+      if (entry.written || typeof appendTo !== "string" || !/^[0-9a-f]{32}$/.test(appendTo))
+        throw new ContributionError("Only photos and locations can be grouped.");
+      // Scope the lookup to the authenticated account and the park from the published catalog.
+      const first: Receipt | null = await history.get(receiptKey(user.id, entry.parkId, appendTo), {
+        type: "json",
+      });
+      if (!first || first.written || first.batchKey !== appendTo)
+        throw new ContributionError("This contribution is unavailable. Reload to try again.", 409);
+      if (isToday(first.submittedAt, String(form.get("timeZone"))))
+        batch = {
+          key: appendTo,
+          number: first.number,
+          parkId: first.parkId,
+          parkName: first.parkName,
+        };
+    }
+    const pull = await publishSuggestion(
+      githubApp(),
+      { id: user.id, credit },
+      parsed.data,
+      photos,
+      batch,
+    );
+    const appended = pull.number === batch?.number;
     const receipt: Receipt = {
       ...entry,
+      ...(!entry.written && !appended && { batchKey: key }),
       number: pull.number,
       url: pull.html_url,
       submittedAt: new Date().toISOString(),
     };
     await history.setJSON(path, receipt, { onlyIfNew: true });
-    return Response.json({ url: receipt.url });
+    return Response.json({ url: receipt.url, appended });
   } catch (error) {
     if (error instanceof ContributionError)
       return Response.json({ error: error.message }, { status: error.status });
@@ -99,7 +126,7 @@ export default async function submit(request: Request) {
     return Response.json(
       {
         error:
-          "OADB could not finish opening the pull request. Your draft is saved locally. Try again.",
+          "OADB could not finish submitting the contribution. Your draft is saved locally. Try again.",
       },
       { status: 502 },
     );
