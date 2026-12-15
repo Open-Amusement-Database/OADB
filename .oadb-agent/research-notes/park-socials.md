@@ -3410,13 +3410,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q108908767; https://nigerianheritage.ng/tour-detail.php?id=1013
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Romon U-Park — q20819471
-
-- Record: `src/content/parks/romon-u-park-q20819471.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q20819471; https://www.romonupark.com/; http://en.romonupark.com/index.php; https://nl.aroundus.com/p/6511254-romon-u-park
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Rosellas Amusement parks — q113486557
 
 - Record: `src/content/parks/rosellas-amusement-parks-q113486557.json`; outcome: `blocked`.
