@@ -2209,13 +2209,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6774786; https://niagaraamusementpark.com/; https://niagaraamusementpark.com/wp-content/uploads/2026/04/napsw-statement-1.pdf
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Nickelodeon Cultural Resort — q28224584
-
-- Record: `src/content/parks/nickelodeon-cultural-resort-q28224584.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q28224584; https://thetaiwantimes.com/en/urban-parks/nickelodeon-cultural-resort
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Nickelodeon Universe — q3339833
 
 - Record: `src/content/parks/nickelodeon-universe-q3339833.json`; outcome: `confirmed` for Facebook and Instagram, `notFound` for X.
