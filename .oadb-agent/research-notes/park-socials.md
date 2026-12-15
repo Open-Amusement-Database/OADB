@@ -4142,13 +4142,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q109303171; https://www.nevisfsrc.com/wp-content/uploads/2024/04/OFAC-Specially-Designated-Nationals-and-Blocked-Persons-List-April-25-2024.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Wonderland Amusement Park — q8031892
-
-- Record: `src/content/parks/wonderland-amusement-park-q8031892.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8031892; https://aroundus.com/p/56518443-wonderland-amusement-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Wonderland Amusement Park — q8031896
 
 - Record: `src/content/parks/wonderland-amusement-park-q8031896.json`; outcome: `conflicting`.
