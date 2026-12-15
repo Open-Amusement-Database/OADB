@@ -1632,12 +1632,11 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q21817068; https://legolandshanghai.cn/; https://english.shanghai.gov.cn/en-TravelTips/20250624/cb7759d6ef1141a99750ddf83d95e17d.html
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Legoland Sichuan — q123367272
+### LEGOLAND Sichuan — q123367272
 
-- Record: `src/content/parks/legoland-sichuan-q123367272.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q123367272; https://thetaiwantimes.com/en/urban-parks/legoland-sichuan
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/legoland-sichuan-q123367272.json` and `destinations/legoland-sichuan-resort`. Account URL unverified on 2026-12-15.
+- [Merlin’s launch](https://www.tripvivid.com/36810.html) describes a MINILAND campaign. [Local coverage](https://www.sohu.com/a/802755941_121902205) mentions a 2023 post by 四川乐高乐园度假区. The [park directory](https://www.legoland.com/) gives no Sichuan link.
+- Verify a Weibo profile through a Merlin link or verified account details matching Meishan. Check whether it represents the resort or the theme park before linking it.
 
 ### Les Poussins, Parc de la Citadelle — q3234867
 
