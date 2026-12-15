@@ -2652,13 +2652,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10726132; https://aventyrslandetkinnekulle.se; https://sv.aroundus.com/p/9520603-aventyrslandet-kinnekulle
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Fantawild Dreamland — q108092398
-
-- Record: `src/content/parks/q108092398-q108092398.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108092398; https://www.fantawild.com/en/park.shtml
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### オタモイ遊園地 — q109357120
 
 - Record: `src/content/parks/q109357120-q109357120.json`; outcome: `notInvestigated`.
