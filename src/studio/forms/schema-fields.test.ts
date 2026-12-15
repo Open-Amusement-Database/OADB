@@ -367,11 +367,12 @@ describe("schema form coverage", () => {
     });
   });
 
-  it("splits park editing into ordered main, water parks, history, and image tabs", () => {
+  it("orders the park editor tabs with open questions before history", () => {
     const fields = schemaFields(collections.parks, emptyState, {});
     expect([...new Set(fields.map((field) => field.tab))]).toEqual([
       "Main details",
       "Water parks",
+      "Open questions",
       "History",
       "Images",
     ]);
@@ -389,6 +390,7 @@ describe("schema form coverage", () => {
       "Events",
       "Locations",
       "Stations",
+      "Open questions",
       "History",
       "Images",
     ]);
