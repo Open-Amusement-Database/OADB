@@ -3834,13 +3834,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7757103; https://www.thepikelbc.com/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Tianjin TEDA Aircraft Carrier Theme Park — q136850265
-
-- Record: `src/content/parks/tianjin-teda-aircraft-carrier-theme-park-q136850265.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136850265; https://en.binhaipark.cn/en/jingqujieshao/; https://www.binhaipark.cn/; https://en.tj.gov.cn/tianjininfo/AdministrativeDistricts/202401/t20240125_6519899.html
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Tier- und Freizeitpark Thüle — q1373447
 
 - Record: `src/content/parks/tier-und-freizeitpark-thle-q1373447.json`; outcome: `notFound`.
