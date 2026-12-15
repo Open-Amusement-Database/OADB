@@ -2986,13 +2986,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q126284650; https://comune.avezzano.aq.it/archiviositoistituzionale/inaugurato-stamattina-il-nuovo-parco-della-fauna-della-riserva-naturale-del-monte-salviano-da-un-sogno-dei-ragazzi-di-avezzano-alla-realta/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### 深圳乐高乐园 — q126725729
-
-- Record: `src/content/parks/q126725729-q126725729.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q126725729; https://cn.linkedin.com/company/legoland%C2%AEshenzhen-resort
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### KisneLand — q134369487
 
 - Record: `src/content/parks/q134369487-q134369487.json`; outcome: `notInvestigated`.
