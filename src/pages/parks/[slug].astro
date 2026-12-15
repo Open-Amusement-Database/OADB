@@ -6,6 +6,7 @@ import FacilityPhoto from "../../components/FacilityPhoto.astro";
 import EntityHero from "../../components/EntityHero.astro";
 import FontAwesomeIcon from "../../components/FontAwesomeIcon.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
+import CanYouHelp from "../../components/CanYouHelp.astro";
 import ParkMap from "../../components/ParkMap.astro";
 import RideCard from "../../components/RideCard.astro";
 import ShowList from "../../components/ShowList.astro";
@@ -325,6 +326,8 @@ const historyItems = [
       organizationNames={organizationNames}
     />
   </section>
+
+  <CanYouHelp subject={park.data} />
 
   <section aria-labelledby="operators-heading" class="content-section">
     <h2 id="operators-heading" class="text-xl font-semibold">Ownership and operation</h2>

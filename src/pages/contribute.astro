@@ -1,10 +1,27 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EntitySearch from "../components/EntitySearch.astro";
+import OpenQuestion from "../components/OpenQuestion.astro";
+import { getPublishedCollection } from "../lib/data";
+import { getParkLocationLabel } from "../lib/entity-display";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { pinLabel } from "../contributions/model";
 
 const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/main/LICENSE.md#contributions";
+const [parks, attractions] = await Promise.all([
+  getPublishedCollection("parks"),
+  getPublishedCollection("attractions"),
+]);
+const parkById = new Map(parks.map(({ data }) => [data.id, data]));
+const questions = [...parks, ...attractions].flatMap(({ data: subject }) => {
+  if (!subject.openQuestions) return [];
+  const park = "parkId" in subject ? parkById.get(subject.parkId) : subject;
+  if (!park) return [];
+  const path = "/parks/" + park.slug + ("parkId" in subject ? "/" + subject.slug : "");
+  const context = "parkId" in subject ? park.name : getParkLocationLabel(park);
+  return subject.openQuestions.map((item) => ({ subject, item, path, context }));
+}).sort((a, b) => a.subject.name.localeCompare(b.subject.name, "en"));
+const batchSize = 4;
 ---
 <BaseLayout title="Contribute">
   <div id="contribution" class="mx-auto max-w-2xl">
@@ -36,6 +53,26 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
         <h2 class="text-xl font-semibold">Drafts on this device</h2>
         <ul id="draft-links" class="mt-3 space-y-2"></ul>
       </section>
+      {questions.length > 0 && (
+        <section class="content-section" aria-labelledby="questions-heading">
+          <h2 id="questions-heading" class="text-xl font-semibold">Open questions</h2>
+          <ul id="question-list" class="divide-y divide-slate-700">
+            {questions.map(({ subject, item, path, context }, index) => (
+              <li class="py-5" hidden={index >= batchSize}>
+                <p class="meta-text mb-2">
+                  <a href={path}>{subject.name}</a> · {context}
+                </p>
+                <OpenQuestion {subject} {item} />
+              </li>
+            ))}
+          </ul>
+          {questions.length > batchSize && (
+            <button type="button" class="secondary" id="more-questions" aria-controls="question-list" data-batch={batchSize}>
+              Show more open questions
+            </button>
+          )}
+        </section>
+      )}
       <section class="mt-8" aria-labelledby="guidelines">
         <h2 id="guidelines" class="text-xl font-semibold">Before you contribute</h2>
         <ul class="mt-3 list-disc space-y-2 pl-5 text-slate-200">
@@ -51,6 +88,9 @@ const contributionTerms = "https://github.com/Open-Amusement-Database/OADB/blob/
       <a id="media-mode" class="rounded-lg py-3">Photos &amp; locations</a>
     </nav>
     <form id="editor" class="space-y-5" hidden>
+      <section id="answering" class="border-l-2 border-sky-400/60 pl-4" hidden>
+        <h2 class="meta-text mb-1">You're helping answer</h2>
+      </section>
       <section class="glass-card space-y-4">
         <div id="written" class="space-y-4">
           <label>What should we add or change?

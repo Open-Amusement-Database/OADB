@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { attractionCacheKeys } from "../../../lib/prerender-cache";
 import { imageAttribution } from "../../../lib/image-attribution";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import CanYouHelp from "../../../components/CanYouHelp.astro";
 import AttractionGallery from "../../../components/AttractionGallery.astro";
 import EntityHero from "../../../components/EntityHero.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
@@ -289,6 +290,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     />
   </section>
 
+  {Astro.props.currentInstallation && <CanYouHelp subject={attraction.data} />}
   {Astro.props.currentInstallation && (
     <p class="mt-4 text-sm">
       <a href={`/contribute?attractions=${encodeURIComponent(attraction.data.id)}`}>Suggest changes</a>

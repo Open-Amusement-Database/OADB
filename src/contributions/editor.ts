@@ -23,6 +23,7 @@ interface Draft {
   collection: Suggestion["collection"];
   subjectId: string;
   subjectName: string;
+  question?: string;
   visiting?: boolean;
   media?: boolean;
   addManufacturerId?: string;
@@ -71,6 +72,16 @@ async function init() {
   const subjectId = resumeId ? saved?.subjectId : query.get(collection);
   if (!subjectId) {
     $("hub").hidden = false;
+    const more = document.getElementById("more-questions");
+    if (more) {
+      more.onclick = () => {
+        const remaining = Array.from($("question-list").querySelectorAll<HTMLElement>("li[hidden]"));
+        const batch = remaining.slice(0, Number(more.dataset.batch));
+        for (const row of batch) row.hidden = false;
+        more.hidden = batch.length === remaining.length;
+        batch[0]?.querySelector("a")?.focus({ preventScroll: true });
+      };
+    }
     setupVisit(query.get("visit"));
     const drafts = await entries<string, Draft>(store);
     for (const [, draft] of drafts) {
@@ -128,7 +139,21 @@ async function init() {
     (draft.visiting || query.has("media") || draft.media || draft.photos.length > 0 || hasPins);
   draft.media = media;
   $("modes").hidden = false;
-  const target = "/contribute?" + new URLSearchParams({ [collection]: subjectId });
+  let target = "/contribute?" + new URLSearchParams({ [collection]: subjectId });
+  const question = saved ? saved.question : query.get("question");
+  if (question && !incoming) {
+    const href = target + "&question=" + encodeURIComponent(question);
+    // Only display a published prompt belonging to this subject, including on draft restore.
+    const prompt = Array.from(document.querySelectorAll<HTMLElement>("[data-question]")).find(
+      (item) => item.dataset.question === href,
+    );
+    if (prompt) {
+      target = href;
+      draft.question = question;
+      $("answering").append(prompt);
+      $("answering").hidden = false;
+    }
+  }
   $<HTMLAnchorElement>("suggest-mode").href = target;
   $<HTMLAnchorElement>("media-mode").href = target + "&media";
   $(media ? "media-mode" : "suggest-mode").setAttribute("aria-current", "page");

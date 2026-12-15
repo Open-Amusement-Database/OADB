@@ -1,0 +1,28 @@
+---
+import type { Attraction, Park } from "../content/schemas";
+import { pageCacheKey } from "../lib/prerender-cache";
+
+interface Props {
+  subject: Park | Attraction;
+  item: NonNullable<Park["openQuestions"]>[number];
+}
+const { subject, item } = Astro.props;
+const collection = "parkId" in subject ? "attractions" : "parks";
+// A reordering or removal must never send a bookmarked link to a different question.
+const question = pageCacheKey(collection, subject.id, item.question).slice(0, 16);
+const href = "/contribute?" + new URLSearchParams({ [collection]: subject.id, question });
+---
+<div data-question={href} class="space-y-2">
+  <h3 id={`question-${question}`} class="text-lg font-semibold leading-snug">{item.question}</h3>
+  <p class="text-slate-200">{item.description}</p>
+  {item.leads && (
+    <p class="meta-text">
+      Follow the {item.leads.length === 1 ? "lead" : "leads"} · {item.leads.map((lead, index) => (
+        <>{index > 0 && " · "}<a href={lead.url}>{lead.name}</a></>
+      ))}
+    </p>
+  )}
+</div>
+<a class="mt-3 inline-block font-semibold" href={href} aria-describedby={`question-${question}`}>
+  Share what you know <span aria-hidden="true">→</span>
+</a>
