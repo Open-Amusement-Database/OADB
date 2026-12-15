@@ -1178,13 +1178,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q855246; http://www.happyvalley.cn/; https://visitcn.com.cn/en/attractions/shanghai-happy-valley
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Happy Valley Shenzhen — q3127204
-
-- Record: `src/content/parks/happy-valley-shenzhen-q3127204.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3127204; http://www.happyvalley.com.cn/; http://www.happyvalley.cn/; https://www.haoliday.com/zh/sources/shenzhen
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Happy Valley Wuhan — q11124693
 
 - Record: `src/content/parks/happy-valley-wuhan-q11124693.json`; outcome: `blocked`.
