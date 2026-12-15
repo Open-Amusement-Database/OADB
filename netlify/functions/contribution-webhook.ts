@@ -27,31 +27,54 @@ export default async function webhook(request: Request) {
   }
   const pull = event?.pull_request;
   if (
-    !["closed", "reopened"].includes(event?.action) ||
+    !["opened", "edited", "closed", "reopened"].includes(event?.action) ||
     event.repository?.full_name !== repository ||
-    pull?.head?.repo?.full_name !== repository ||
-    pull.base?.ref !== "main" ||
-    !/^contributions\/[a-f0-9]{32}$/.test(pull.head.ref) ||
+    event.repository.private === true ||
+    pull?.base?.ref !== "main" ||
     !Number.isSafeInteger(pull.number) ||
     !Number.isFinite(Date.parse(pull.updated_at))
   )
     return done;
 
+  const app =
+    pull.head?.repo?.full_name === repository &&
+    /^contributions\/[a-f0-9]{32}$/.test(pull.head.ref);
+  if (app) {
+    if (!["closed", "reopened"].includes(event.action)) return done;
+  } else if (
+    pull.user?.type !== "User" ||
+    !Number.isSafeInteger(pull.user.id) ||
+    typeof pull.title !== "string" ||
+    !Number.isFinite(Date.parse(pull.created_at))
+  )
+    return done;
+
   const status: ReviewStatus = pull.merged
     ? "merged"
-    : event.action === "closed"
+    : event.action === "closed" || pull.state === "closed"
       ? "closed"
       : "pending";
   const updatedAt = Date.parse(pull.updated_at);
   const store = historyStore();
-  const key = "reviews/" + pull.number;
+  // For forks the author is pull.user, not the person who merged or edited the PR.
+  const key = app ? "reviews/" + pull.number : "github/" + pull.user.id + "/" + pull.number;
+  const record = app
+    ? { status, updatedAt }
+    : {
+        status,
+        updatedAt,
+        number: pull.number,
+        title: pull.title,
+        submittedAt: pull.created_at,
+        url: "https://github.com/" + repository + "/pull/" + pull.number,
+      };
   // A redelivery can arrive after a reopen. Never roll back a newer decision.
   const current = await store.getWithMetadata(key, { type: "json" });
   if (current && (current.data.status === "merged" || current.data.updatedAt > updatedAt))
     return done;
   const result = await store.setJSON(
     key,
-    { status, updatedAt },
+    record,
     current ? { onlyIfMatch: current.etag } : { onlyIfNew: true },
   );
   return result.modified ? done : new Response(null, { status: 409 });
