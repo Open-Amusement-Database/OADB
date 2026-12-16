@@ -1,0 +1,124 @@
+{
+  "id": "gold-reef-city-tower-of-terror",
+  "slug": "tower-of-terror",
+  "draft": false,
+  "parkId": "q1483280",
+  "name": "Tower of Terror",
+  "status": "operating",
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Tsogo Sun — Tower of Terror",
+      "url": "https://www.tsogosun.com/casino/tower-of-terror/",
+      "description": "Ride page checked 16 December 2026. The operator lists this attraction as open."
+    },
+    {
+      "name": "Tsogo Sun — Theme Park Guide",
+      "url": "https://zb2g8qspmxpc-u2909.pressidiumcdn.com/wp-content/uploads/2026/03/GRC22_TP22_GuideMapAlwaysOn-1.pdf",
+      "description": "The operator maps this attraction inside the theme park. Guide linked on 16 December 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Tower of Terror",
+      "url": "https://www.openstreetmap.org/node/5291444184",
+      "description": "ODbL. Named point within the theme park."
+    },
+    {
+      "name": "Park World — Tower of Terror, 28 January 2009",
+      "url": "https://parkworld-online.com/tower-of-terror-johannesburg/",
+      "description": "Interview with project manager Dave Ashby. The 300 m course has a 50 m drop. After the rebuild, one car holds eight people and runs about 25 cycles an hour. Tunnel forces approach 4 g. Nauta Bussink designed the original ride."
+    },
+    {
+      "name": "Park World — Gold Reef City, 1 June 2008",
+      "url": "https://parkworld-online.com/gold-reef-city/",
+      "description": "The park built the coaster with local mining equipment specialists."
+    },
+    {
+      "name": "Coasterpedia — Tower of Terror (Gold Reef City)",
+      "url": "https://coasterpedia.net/wiki/Tower_of_Terror_(Gold_Reef_City)",
+      "description": "Dates initial operation to December 2001 and reports a 34 m height, steel track and no inversions. Its manufacturer field says Giovanola, but its account describes local construction, consistent with the engineering interview. Its 95 km/h has no independent measurement."
+    }
+  ],
+  "history": [
+    {
+      "date": "2001-12",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Vertical lift replaced the original lift hill",
+      "description": "Hoist-tec and Coilmec assisted with the lift. SAT Rides supplied new seating."
+    },
+    {
+      "date": "2008",
+      "title": "Relaunched after the overhaul"
+    }
+  ],
+  "rideModel": "unknown",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "location": {
+    "lat": -26.2377084,
+    "lng": 28.0140397
+  },
+  "imageIds": [
+    "a039956a-f06c-4cc0-9445-c61618a9d4db"
+  ],
+  "primaryImageId": "a039956a-f06c-4cc0-9445-c61618a9d4db",
+  "description": "An elevator raises the car inside a mine headframe. The track drops vertically into a tunnel before returning to the station.",
+  "trajectory": {
+    "trackMaterial": "steel",
+    "lengthM": 300,
+    "metrics": {
+      "heightM": 34,
+      "dropM": 50,
+      "steepestDropDeg": 90,
+      "inversionsCount": 0,
+      "maxGForce": 4
+    },
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 90,
+          "sources": [
+            {
+              "name": "Park World — January 2009",
+              "url": "https://parkworld-online.com/tower-of-terror-johannesburg/",
+              "description": "Preferred as the engineering account of the rebuilt single car. Reports up to 90 km/h."
+            }
+          ]
+        },
+        {
+          "value": 100,
+          "sources": [
+            {
+              "name": "Tsogo Sun — Tower of Terror",
+              "url": "https://www.tsogosun.com/casino/tower-of-terror/",
+              "description": "The operator advertises 100 km/h and a 50 m plunge. The plunge extends below ground."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 8,
+    "ridersPerHour": 200,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Approximate throughput reported after the rebuild."
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "nauta-bussink",
+      "role": "designer",
+      "notes": "Original design"
+    }
+  ]
+}

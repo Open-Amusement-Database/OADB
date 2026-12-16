@@ -1,0 +1,142 @@
+{
+  "id": "gold-reef-city-congo-queen",
+  "slug": "congo-queen",
+  "draft": false,
+  "parkId": "q1483280",
+  "name": "Congo Queen",
+  "status": "operating",
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Tsogo Sun — Congo Queen",
+      "url": "https://www.tsogosun.com/casino/gold-reef-city-congo-queen/",
+      "description": "Ride page checked 16 December 2026. The operator lists this attraction as open."
+    },
+    {
+      "name": "Tsogo Sun — Theme Park Guide",
+      "url": "https://zb2g8qspmxpc-u2909.pressidiumcdn.com/wp-content/uploads/2026/03/GRC22_TP22_GuideMapAlwaysOn-1.pdf",
+      "description": "The colour key places this attraction in Lost Reef. Guide linked on 16 December 2026."
+    },
+    {
+      "name": "Coasterpedia — Congo Queen (Gold Reef City)",
+      "url": "https://coasterpedia.net/wiki/Congo_Queen_(Gold_Reef_City)",
+      "description": "Links the Ratanga Junction ship to Johannesburg and reports a 2020 opening at the new park."
+    },
+    {
+      "name": "Coasterpedia — Ratanga Junction",
+      "url": "https://coasterpedia.net/wiki/Ratanga_Junction",
+      "description": "Records the relocation of the 1998 HUSS Pirate Ship to Gold Reef City after the 2018 closure."
+    },
+    {
+      "name": "HUSS — Pirate Ship",
+      "url": "https://www.hussrides.com/en/family-thrill-rides/pirate-ship/",
+      "description": "The manufacturer lists Ratanga Junction as a reference installation."
+    },
+    {
+      "name": "Onride — HUSS Pirat chronology",
+      "url": "https://onride.de/viewtopic.php?t=30895",
+      "description": "Matches the two sites, December 1998 and May 2018. It tentatively suggests 2021 at Gold Reef City. The ride history gives 2020 without qualification. The transport date is unknown."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998-12",
+      "title": "Opened at Ratanga Junction",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q30640902"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-park-attractions"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-pirate-ship"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Ratanga Junction",
+          "url": "https://coasterpedia.net/wiki/Ratanga_Junction",
+          "description": "Records the relocation of the 1998 HUSS Pirate Ship to Gold Reef City after the 2018 closure."
+        }
+      ]
+    },
+    {
+      "date": "2018-05",
+      "title": "Operation ended at Ratanga Junction",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Ratanga Junction",
+          "url": "https://coasterpedia.net/wiki/Ratanga_Junction",
+          "description": "Records the relocation of the 1998 HUSS Pirate Ship to Gold Reef City after the 2018 closure."
+        }
+      ]
+    },
+    {
+      "title": "Reopened at Gold Reef City",
+      "dateCandidates": [
+        {
+          "date": "2020",
+          "sources": [
+            {
+              "name": "Coasterpedia — Congo Queen (Gold Reef City)",
+              "url": "https://coasterpedia.net/wiki/Congo_Queen_(Gold_Reef_City)",
+              "description": "Links the Ratanga Junction ship to Johannesburg and reports a 2020 opening at the new park."
+            }
+          ]
+        },
+        {
+          "date": "2021",
+          "sources": [
+            {
+              "name": "Onride — HUSS Pirat chronology",
+              "url": "https://onride.de/viewtopic.php?t=30895",
+              "description": "Tentative year only."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1483280",
+          "oldValue": "q30640902"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "huss-pirate-ship"
+  },
+  "enclosingParkRegionId": "gold-reef-city-lost-reef",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "description": "A swinging pirate ship that previously operated at Ratanga Junction in Cape Town.",
+  "manufacturerIds": [
+    "huss-park-attractions"
+  ]
+}

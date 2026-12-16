@@ -19,11 +19,12 @@
     {
       "name": "Golden Loop — installation history",
       "url": "https://coasterpedia.net/wiki/Golden_Loop",
-      "description": "Identifies White Lightnin’ as the same Schwarzkopf shuttle coaster, including the 1988 closure and 1989 reopening in Johannesburg."
+      "description": "Reports the Carowinds dates and 1989 relocation, weight-drop launch, Stengel design, 28-seat train, 263 m steel track, 42 m height and one vertical loop traversed twice. Its 91.7 km/h launch in six seconds differs from the park’s acceleration example, so the current maximum is uncertain."
     },
     {
       "name": "Tsogo Sun — Golden Loop",
-      "url": "https://www.tsogosun.com/casino/gold-reef-city-golden-loop/"
+      "url": "https://www.tsogosun.com/casino/gold-reef-city-golden-loop/",
+      "description": "The operator describes acceleration to 85 km/h in three seconds and a rise of nearly 40 m. The launch figure is not specified as a measured maximum."
     },
     {
       "name": "Coaster101 — 50 years of family fun at carowinds part 1 the taft broadcasting years 1975 1992",
@@ -36,12 +37,27 @@
     {
       "name": "ImagiNERDing — White Lightnin’ and the sale to Gold Reef City",
       "url": "https://www.imaginerding.com/2015/10/26/carowinds-attraction-tombstones/"
+    },
+    {
+      "name": "Tsogo Sun — Theme Park Guide",
+      "url": "https://zb2g8qspmxpc-u2909.pressidiumcdn.com/wp-content/uploads/2026/03/GRC22_TP22_GuideMapAlwaysOn-1.pdf",
+      "description": "The colour key places this attraction in The Cove. Guide linked on 16 December 2026."
+    },
+    {
+      "name": "Wikidata — Golden Loop",
+      "url": "https://www.wikidata.org/wiki/Q28649619",
+      "description": "The Dutch label names Golden Loop in Johannesburg."
+    },
+    {
+      "name": "Park World — Gold Reef City, 1 June 2008",
+      "url": "https://parkworld-online.com/gold-reef-city/",
+      "description": "Confirms the Schwarzkopf shuttle coaster."
     }
   ],
   "attractionType": "ride",
   "history": [
     {
-      "date": "1977",
+      "date": "1977-05-14",
       "title": "White Lightnin’ opened at Carowinds",
       "changes": [
         {
@@ -63,7 +79,7 @@
       ]
     },
     {
-      "date": "1988",
+      "date": "1988-10-16",
       "title": "Last season at Carowinds",
       "changes": [
         {
@@ -105,5 +121,37 @@
   ],
   "rideModel": {
     "rideModelId": "schwarzkopf-shuttle-loop"
-  }
+  },
+  "enclosingParkRegionId": "gold-reef-city-the-cove",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "imageIds": [
+    "00c96b8c-01d8-4f4a-a214-d840e5b1d445"
+  ],
+  "primaryImageId": "00c96b8c-01d8-4f4a-a214-d840e5b1d445",
+  "companiesInvolved": [
+    {
+      "orgId": "ingenieurbuero-stengel",
+      "role": "designer"
+    }
+  ],
+  "trajectory": {
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 42,
+      "inversionsCount": 1,
+      "steepestDropDeg": 70
+    },
+    "lengthM": 263,
+    "propulsion": [
+      "weightDropLaunch",
+      "gravity"
+    ]
+  },
+  "capacity": {
+    "seatsPerVehicle": 28,
+    "cycleTimeSeconds": 30
+  },
+  "description": "A weight-drop launch sends the train through a vertical loop. It passes through the same loop backwards on the return trip."
 }

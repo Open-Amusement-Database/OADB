@@ -4,7 +4,7 @@ Checked 6 December 2026. Park enrichment only. Attraction inventories are out of
 
 ## Published
 
-- `q1483280` Gold Reef City. Operating. Tsogo Sun.
+- `q1483280` Gold Reef City Theme Park, Ormonde (16 December 2026). Check a live management contract and deed against the [group companies](https://zb2g8qspmxpc-u2909.pressidiumcdn.com/wp-content/uploads/2025/09/20250923-Tsogo-Sun-Limited-PAIA-Manual.pdf#page=26) and [financial statements](https://www.tsogosun.com/wp-content/uploads/2026/07/Tsogo_Group_AFS_2026-1.pdf#page=77) to distinguish legal title and day-to-day control. Confirm completion and continuity of the [planned 5D conversion](https://zb2g8qspmxpc-u2909.pressidiumcdn.com/wp-content/uploads/2026/11/Tsogo-Sun-Results_HY-30-Sept-2026.pdf#page=7) with the operator before changing the 4D listing. [Historical coverage and unresolved exhibits](../park-runs/20261215-201456b1e6/ledgers/q1483280.md#historical-holds) need a dated visitor inventory or replacement notice.
 - `q30640902` Ratanga Junction. Defunct 1 May 2018.
 - `q103963818` Mostaland. Operating. Opening date and the public establishment’s registered name are still unset.
 - `q23058301` Hi-Impact Planet. Operating at Ibafo. Area is the operator’s 80,000 m², not the 2015 figure of 185,000 m². Company name was not on the about page.
