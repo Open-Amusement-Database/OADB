@@ -1681,13 +1681,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6730737; https://disneyparks.disney.go.com/au/disneyworld/destinations/magic-kingdom/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Magic Land Abuja — q108908742
-
-- Record: `src/content/parks/magic-land-abuja-q108908742.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108908742; https://travelgrio.com/listing/magicland-amusement-park-abuja-nigeria/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Magic Land — q105248956
 
 - Record: `src/content/parks/magic-land-q105248956.json`; outcome: `notInvestigated`.
@@ -3988,13 +3981,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Record: `src/content/parks/wonderla-q137272596.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q137272596; https://vadavucodeblockpanchayat.lsgkerala.gov.in/en/page/wonderla-amusement-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Wonderland amusement park and resort, Abuja. — q109303171
-
-- Record: `src/content/parks/wonderland-amusement-park-and-resort-abuja-q109303171.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q109303171; https://www.nevisfsrc.com/wp-content/uploads/2024/04/OFAC-Specially-Designated-Nationals-and-Blocked-Persons-List-April-25-2024.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Wonderland Amusement Park — q8031896
