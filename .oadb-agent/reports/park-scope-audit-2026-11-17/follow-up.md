@@ -328,11 +328,7 @@ Remaining check: identify a current or period-specific official inventory/map; e
 
 ## Funtopia hills (`q108910345`, NG)
 
-Aquatic/activity classification needs a closer historical and dry-ride inventory check before exclusion.
-
-Evidence: https://www.wikidata.org/wiki/Q108910345
-
-Remaining check: identify a current or period-specific official inventory/map; establish the dedicated passenger rides and distinguish incidental visitor transport, play/sports equipment and component areas. For an unavailable old site, use its archived visitor inventory or a contemporary primary report.
+Resolved 16 December 2026. [Funtopia was archived](../../research/excluded-venues/2026-12-16/README.md) after the inventory review found pools, slides and games without a documented mechanical ride area.
 
 ## Giant Affairs Limited (`q113484873`, NG)
 
