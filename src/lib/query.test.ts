@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import query from "../../netlify/functions/query.mts";
-import { buildQuery } from "./query";
+import { buildQuery, rmcConversions } from "./query";
 
 const root = mkdtempSync(join(realpathSync(tmpdir()), "oadb-query-"));
 beforeAll(() => {
@@ -13,6 +13,15 @@ beforeAll(() => {
   copyFileSync("scripts/query-runner.mjs", join(root, "scripts/query-runner.mjs"));
   const db = new DatabaseSync(join(root, "generated/query.sqlite"));
   db.exec(`
+    CREATE TABLE attractions(id, park_id, park, name, converted_from_id, ride_model_id,
+                             track_material, height_m, length_m, speed_kmh);
+    INSERT INTO attractions VALUES
+      ('old','first','First','Earlier',NULL,NULL,'wood',12,430,45),
+      ('old','last','Last','Original',NULL,NULL,'wood',20,460,NULL),
+      ('new','last','Last','Converted','old','rmc-hybrid-i-box','steel',25,440,55),
+      ('other','last','Last','Ground up',NULL,'rmc-hybrid-i-box','steel',40,500,60),
+      ('later','last','Last','Later','new','rmc-hybrid-i-box','steel',30,500,60),
+      ('different','last','Last','Different','old','other','steel',30,500,60);
     CREATE TABLE parks(name, country, city, status, opened, attraction_count, url);
     INSERT INTO parks VALUES
       ('O''Brien 10%', 'Ireland', NULL, 'operating', 2000, 3, '/parks/one'),
@@ -36,6 +45,13 @@ function post(sql: string, offset = 0, download = false) {
     }),
   );
 }
+
+it("compares wooden conversions at the correct installation, preserving missing metrics", async () => {
+  const result = await post(rmcConversions);
+  expect((await result.json()).rows).toEqual([
+    ["Last", "Original", "Converted", 20, 25, 5, 460, 440, -20, null, 55, null],
+  ]);
+});
 
 it("matches literal text, missing values and numbers using all or any filters", async () => {
   const filters = [

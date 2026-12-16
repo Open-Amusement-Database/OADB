@@ -159,6 +159,10 @@ export async function buildQueryDatabase() {
                 .filter(Boolean)
                 .join(", ") || null,
             model: model?.name,
+            ride_model_id: model?.id,
+            converted_from_id: ride.convertedFromAttractionId &&
+              parkAttractions.some(({ data }) => data.id === ride.convertedFromAttractionId)
+              ? ride.convertedFromAttractionId : null,
             track_material: rideMaterials(model, models, ride.trajectory).trackMaterial,
             speed_kmh: preferredMetric(ride.trajectory, "maxSpeedKmh"),
             height_m: preferredMetric(ride.trajectory, "heightM"),

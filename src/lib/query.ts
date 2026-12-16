@@ -30,6 +30,8 @@ export const fields = {
     type: "Type",
     manufacturer: "Manufacturer",
     model: "Ride model",
+    ride_model_id: "Ride model ID",
+    converted_from_id: "Converted from (attraction ID)",
     environment: "Environment",
     track_material: "Track material",
     height_m: "Height (m)",
@@ -99,6 +101,18 @@ export const defaults = {
   attractions: { columns: ["name", "park", "country", "type", "status", "opened"], sort: "opened" },
 };
 export const initialFilter = { field: "status", operator: "=", value: "operating" };
+
+export const rmcConversions = `SELECT s.park, o.name AS original, s.name AS converted,
+       o.height_m AS old_height_m, s.height_m AS new_height_m,
+       ROUND(s.height_m - o.height_m, 2) AS height_change_m,
+       o.length_m AS old_length_m, s.length_m AS new_length_m,
+       ROUND(s.length_m - o.length_m, 2) AS length_change_m,
+       o.speed_kmh AS old_speed_kmh, s.speed_kmh AS new_speed_kmh,
+       ROUND(s.speed_kmh - o.speed_kmh, 2) AS speed_change_kmh
+FROM attractions AS s
+JOIN attractions AS o ON o.id = s.converted_from_id AND o.park_id = s.park_id
+WHERE o.track_material = 'wood' AND s.ride_model_id = 'rmc-hybrid-i-box'
+ORDER BY s.park, s.name, s.id`;
 
 export function buildQuery(
   table: Table,

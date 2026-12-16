@@ -8,6 +8,7 @@ import {
   numeric,
   pageSize,
   queryUnit,
+  rmcConversions,
   type Filter,
   type Table,
 } from "./query";
@@ -35,6 +36,7 @@ const downloadStatus = results.querySelector<HTMLElement>("#download-status")!;
 const preview: Result = JSON.parse(results.dataset.preview!);
 const countries: string[] = JSON.parse(form.dataset.countries!);
 const examples: Record<string, string> = {
+  conversions: rmcConversions,
   countries: `SELECT country, COUNT(*) AS parks
 FROM parks
 WHERE status = 'operating'
