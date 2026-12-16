@@ -976,13 +976,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5554860; https://web.archive.org/web/20010417071509/http://www.gumoland.co.kr/; https://www.gumi.go.kr/en/contents.do?mid=0501000000
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Giant Affairs Limited — q113484873
-
-- Record: `src/content/parks/giant-affairs-limited-q113484873.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113484873; https://www.wikidata.org/wiki/Q113484873
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Globe Tower — q63762656
 
 - Record: `src/content/parks/globe-tower-q63762656.json`; outcome: `notInvestigated`.
