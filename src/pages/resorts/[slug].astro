@@ -1,5 +1,6 @@
 ---
 import FacilityPhoto from "../../components/FacilityPhoto.astro";
+import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { fallbackImages, getEventPages, getPublishedCollection } from "../../lib/data";
@@ -125,8 +126,9 @@ const location = resort.data.address
 
   {groups.length > 0 ? (
     <>
-      <nav aria-label="Resort facilities" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-b border-slate-700 pb-4 text-sm">
+      <nav aria-label="Resort sections" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-b border-slate-700 pb-4 text-sm">
         {groups.map((group) => <a href={`#${group.id}`}>{group.title} ({group.facilities.length})</a>)}
+        {resort.data.history.length > 0 && <a href="#history">History</a>}
       </nav>
       {groups.map((group) => (
         <section id={group.id} aria-labelledby={`${group.id}-heading`} class="content-section scroll-mt-6">
@@ -151,4 +153,11 @@ const location = resort.data.address
       ))}
     </>
   ) : <p class="meta-text mt-6">No facilities recorded yet.</p>}
+
+  {resort.data.history.length > 0 && (
+    <section id="history" aria-labelledby="history-heading" class="content-section scroll-mt-6">
+      <h2 id="history-heading" class="mb-4 text-xl font-semibold">History</h2>
+      <HistoryTimeline items={resort.data.history.map((event) => ({ event }))} />
+    </section>
+  )}
 </BaseLayout>
