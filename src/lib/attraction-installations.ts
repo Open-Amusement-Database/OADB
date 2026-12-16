@@ -18,6 +18,37 @@ function eventDate(event: HistoryEvent) {
   return event.date ?? event.dateCandidates?.map((candidate) => candidate.date).sort()[0] ?? "";
 }
 
+function chronologicalEvents(ride: Attraction) {
+  return [...ride.history].sort((left, right) => eventDate(left).localeCompare(eventDate(right)));
+}
+
+/** Installations merge return visits, so use the actual moves to identify neighbouring parks. */
+export function relocationGroups(ride: Attraction, parkId: string) {
+  const stops: string[] = [];
+  for (const event of chronologicalEvents(ride)) {
+    const move = parkChange(event);
+    if (!move || (typeof move.newValue === "string" && move.newValue === stops.at(-1))) continue;
+    if (typeof move.oldValue === "string" && move.oldValue !== stops.at(-1)) stops.push(move.oldValue);
+    if (typeof move.newValue === "string" && move.newValue !== stops.at(-1)) stops.push(move.newValue);
+  }
+  // The current location can be known without a dated arrival.
+  if (stops.at(-1) !== ride.parkId) stops.push(ride.parkId);
+
+  const from = new Set<string>();
+  const to = new Set<string>();
+  for (const [index, stop] of stops.entries()) {
+    if (stop !== parkId) continue;
+    if (index > 0) from.add(stops[index - 1]);
+    if (index + 1 < stops.length) to.add(stops[index + 1]);
+  }
+  const others = new Set(stops.filter((id) => id !== parkId && !from.has(id) && !to.has(id)));
+  return [
+    { label: "Relocated from", parkIds: from },
+    { label: "Relocated to", parkIds: to },
+    { label: "Other locations", parkIds: others },
+  ].filter(({ parkIds }) => parkIds.size);
+}
+
 // Event images illustrate an installation. Today's gallery, location and specifications may
 // describe a different park or even a rebuild. Only copy historical details recorded for this site.
 const installationFields = new Set([
@@ -60,9 +91,7 @@ export function attractionInstallations(ride: Attraction): Attraction[] {
   });
   if (!relocated) return [ride];
 
-  const events = [...ride.history].sort((left, right) =>
-    eventDate(left).localeCompare(eventDate(right)),
-  );
+  const events = chronologicalEvents(ride);
   const firstMove = events.map(parkChange).find((move) => move !== undefined)!;
   const initialPark = firstMove.oldValue ?? firstMove.newValue;
   const installations = new Map<string, Attraction>();

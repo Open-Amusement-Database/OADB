@@ -14,7 +14,7 @@ import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import SourceList from "../../../components/SourceList.astro";
 import { eventDateRange } from "../../../lib/events";
 import ShowList from "../../../components/ShowList.astro";
-import { attractionInstallations } from "../../../lib/attraction-installations";
+import { attractionInstallations, relocationGroups } from "../../../lib/attraction-installations";
 import { attractionTypeLabels, preferredMetric, rideMaterials, vehicleRestraintLabels } from "../../../lib/attractions";
 import { showsAtVenue } from "../../../lib/shows";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
@@ -70,21 +70,23 @@ export async function getStaticPaths() {
         convertedInto: convertedInto?.filter((ride) => ride.parkId === data.parkId),
         park,
         timeline: attraction.data.history,
-        otherInstallations: installations
-          .filter((other) => other.data.parkId !== data.parkId)
-          .map((other) => ({
-            name: other.data.name,
-            park: other.park.data.name,
-            href: other.park.data.draft
-              ? undefined
-              : `/parks/${other.park.data.slug}/${other.data.slug}`,
+        relocations: installations.length < 2 ? [] : relocationGroups(attraction.data, data.parkId)
+          .map(({ label, parkIds }) => ({
+            label,
+            locations: installations.filter((other) => parkIds.has(other.data.parkId)).map((other) => ({
+              name: other.data.name,
+              park: other.park.data.name,
+              href: other.park.data.draft
+                ? undefined
+                : `/parks/${other.park.data.slug}/${other.data.slug}`,
+            })),
           })),
       },
     }));
   });
 }
 
-const { attraction, park, timeline, otherInstallations, convertedFrom, convertedInto } = Astro.props;
+const { attraction, park, timeline, relocations, convertedFrom, convertedInto } = Astro.props;
 const [taxonomyLabelMap, images, licenses, rideModels, organizations, parkRegions] = await Promise.all([
   getTaxonomyLabelMap(),
   getPublishedCollection("images"),
@@ -198,13 +200,13 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       <p class="mt-2">
         Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
       </p>
-      {otherInstallations.length > 0 && <p class="mt-2">
-        Also recorded at {otherInstallations.map((other, index) => <span>
+      {relocations.map(({ label, locations }) => <p class="mt-2">
+        {label}: {locations.map((other, index) => <span>
           {index > 0 && " · "}{other.href
             ? <a href={other.href}>{other.park} ({other.name})</a>
             : <>{other.park} ({other.name})</>}
         </span>)}
-      </p>}
+      </p>)}
       {parkRegion && (
         <p class="mt-2">
           Park area:{" "}
@@ -384,7 +386,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
   )}
 
   <section class="content-section" aria-labelledby="history-heading">
-    <h2 id="history-heading" class="mb-4 text-xl font-semibold">{otherInstallations.length ? "Ride history across parks" : "History"}</h2>
+    <h2 id="history-heading" class="mb-4 text-xl font-semibold">{relocations.length ? "Ride history across parks" : "History"}</h2>
     <HistoryTimeline
       items={timeline.map((event) => ({ event }))}
       organizationNames={organizationNames}
