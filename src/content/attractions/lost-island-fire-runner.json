@@ -8,7 +8,7 @@
   "status": "operating",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Rocky Mountain Construction single-rail Raptor roller coaster in the Mura realm, the first single-rail coaster in the Midwest. Opened July 18, 2025 with 1,950 feet of track, a 92-foot height, 52 mph top speed, three inversions, and two 12-passenger inline trains.",
+  "description": "Rocky Mountain Construction single-rail Raptor roller coaster in the Mura realm, the first single-rail coaster in the Midwest. Opened July 18, 2025 with 1,950 feet of track, 52 mph top speed, three inversions, and two 12-passenger inline trains.",
   "wikipedia": "https://en.wikipedia.org/wiki/Fire_Runner_(roller_coaster)",
   "manufacturerIds": [
     "rocky-mountain-construction"
@@ -41,9 +41,37 @@
     "trackMaterial": "steel",
     "supportMaterial": "steel",
     "metrics": {
-      "heightM": 28,
       "maxSpeedKmh": 83.7,
       "inversionsCount": 3
+    },
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 28,
+          "sources": [
+            {
+              "name": "Lost Island — Fire Runner announcement artwork",
+              "url": "https://amusementtoday.com/issues/2024/202411ii/assets/downloads/AT-NOVii-2024i.pdf#page=9",
+              "description": "The park’s graphic on page 9 distinguishes a height of 92 ft from an 88 ft first drop. The same height was reported after opening."
+            },
+            {
+              "name": "Amusement Today, republished by Lost Island",
+              "url": "https://www.thelostisland.com/park-info/news/rmcs-fire-runner/",
+              "description": "Tim Baldwin’s report after opening also gives a height of 92 ft."
+            }
+          ]
+        },
+        {
+          "value": 32,
+          "sources": [
+            {
+              "name": "Rocky Mountain Construction",
+              "url": "https://rockymtnconstruction.com/roller-coaster/raptor-united-states/",
+              "description": "RMC lists a height of 105 ft for the Lost Island installation."
+            }
+          ]
+        }
+      ]
     }
   },
   "imageIds": [
@@ -57,11 +85,6 @@
       "description": "Official attraction page confirming Mura realm, 48-inch minimum height (122 cm), 52 mph top speed, and 3 inversions. Checked 2026-12-05."
     },
     {
-      "name": "Lost Island: RMC's Fire Runner Blazes into Lost Island (2025-10-02)",
-      "url": "https://www.thelostisland.com/park-info/news/rmcs-fire-runner/",
-      "description": "Official feature confirming Rocky Mountain Construction Raptor single-rail coaster, 92-foot height (28 m), 52 mph top speed (83.7 km/h), 3 inversions, and summer 2025 debut in Mura. Checked 2026-12-05."
-    },
-    {
       "name": "Coaster101: Lost Island Announces Fire Runner RMC Coaster (2024-08-16)",
       "url": "https://www.coaster101.com/2024/08/16/lost-island-announces-fire-runner-rmc-coaster/",
       "description": "Confirms August 16, 2024 announcement, 1,950 feet track length (594.4 m), 52 mph top speed, 3 inversions, and two 12-car trains. Checked 2026-12-05."
@@ -69,7 +92,7 @@
     {
       "name": "Theme Park Tribune: Iowa's Lost Island sets opening date for new Fire Runner coaster",
       "url": "https://www.themeparktribune.com/iowas-lost-island-sets-opening-date-for-new-fire-runner-coaster/",
-      "description": "Confirms July 18, 2025 grand opening date, 92-foot height, 52 mph speed, and 3 inversions. Checked 2026-12-05."
+      "description": "Confirms July 18, 2025 grand opening date, 52 mph speed, and 3 inversions. Checked 2026-12-05."
     },
     {
       "name": "Lost Island: Voted Top 5 in the Nation (2026-05-14)",
