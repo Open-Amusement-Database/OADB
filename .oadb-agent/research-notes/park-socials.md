@@ -969,13 +969,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q111961812; https://www.gentingskyworlds.com/content/genting-skyworlds/web/en/about-us.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Geroland — q105248901
-
-- Record: `src/content/parks/geroland-q105248901.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105248901; https://virtualglobetrotting.com/map/geroland/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Geumo Land — q5554860
 
 - Record: `src/content/parks/geumo-land-q5554860.json`; outcome: `notFound`.
