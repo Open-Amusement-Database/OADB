@@ -1449,10 +1449,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Kooky Park — q105248931
 
-- Record: `src/content/parks/kooky-park-q105248931.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105248931; https://www.wikidata.org/wiki/Q105248931
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Seek a period advertisement or archived operator page tied to the [El Haram landmark](https://pwstg02.blob.core.windows.net/pwfiles/Library/Assets/Gallery/Egypt/AnnualReports/Egypt%20-%20Annual%20Report%202020.pdf#page=63) and [2009 gate](https://www.themeparks.ie/pictures/full/africa/koki/entrance.jpg). No verified account surfaced for the defunct Giza park. A [Bulaq al-Dakrur guide](https://www.elwatannews.com/news/details/7108159) does not connect that venue to this operator.
 
 ### Kouta Park — q111534202
 
