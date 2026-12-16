@@ -1,0 +1,50 @@
+{
+  "id": "bobovka-prosek-alpine-coaster",
+  "slug": "bobovka-prosek-alpine-coaster",
+  "name": "Alpine Coaster",
+  "draft": false,
+  "parkId": "bobova-draha-praha",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Rail-guided sleds with automatic spacing control. The loading area is beside the original bobsled track.",
+  "rideModel": {
+    "rideModelId": "wiegand-alpine-coaster-2"
+  },
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
+  "sources": [
+    {
+      "name": "Wiegand — Prague Prosek installation specification",
+      "url": "https://www.wiegandslide.com/en/products/alpine-coaster/references.html",
+      "description": "Lists the 2026 Alpine Coaster 2.0 with a towing lift and 590 m of track. This installation-specific engineering figure is preferred to the operator’s 650 m. Neither source defines its endpoints."
+    },
+    {
+      "name": "Bobová dráha Praha — operator track lengths",
+      "url": "https://www.bobovadraha.cz/praha-ziskala-novy-adrenalinovy-hotspot/",
+      "description": "Lists 650 m for the Alpine Coaster and 700 m for the separate trough ride. The reason for the difference from Wiegand’s 590 m Alpine Coaster figure is unresolved."
+    },
+    {
+      "name": "Wiegand — Prague installation",
+      "url": "https://www.wiegandslide.com/en/news/news-archiv/news-archiv/alpine-coaster-complements-summer-toboggan-run-in-prague-1320.html",
+      "description": "Describes the relocation of the trough ride station alongside the new Alpine Coaster and the separate courses."
+    }
+  ],
+  "trajectory": {
+    "lengthM": 590
+  },
+  "history": [
+    {
+      "date": "2026-10",
+      "title": "New track in operation",
+      "description": "The operator documented the addition by 21 October after 80 hours of testing.",
+      "sources": [
+        {
+          "name": "Bobová dráha Praha — redevelopment announcement",
+          "url": "https://www.bobovadraha.cz/praha-ziskala-novy-adrenalinovy-hotspot/",
+          "description": "On 21 October 2026 the operator described its two Wiegand tracks, the new Alpine Coaster 2.0 and Bistro Bobovka."
+        }
+      ]
+    }
+  ]
+}
