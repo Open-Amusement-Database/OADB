@@ -1935,10 +1935,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Mostaland — q103963818
 
-- Record: `src/content/parks/mostaland-q103963818.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q103963818; https://www.mostalandparc.com/ph-sys/suspended/; https://www.mostaland.dz/en; https://www.mostaland.dz/en
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
+- The [April 2025 ride directory](https://web.archive.org/web/20250428015550id_/https://www.mostalandparc.com/attractions/) links [Facebook](https://web.facebook.com/MOSTA-LAND-PARC-Dattraction-259029181242083/) and [Instagram](https://www.instagram.com/mostaland_parc_attraction/). Profiles were inaccessible on 16 December 2026. Verify current control and distinguish the ride section from the whole zoo and park using cross-links to [the booking site](https://mostaland.dz/en) before adding either.
 
 ### Motiongate — q23823579
 
