@@ -48,7 +48,9 @@ Gero Land (Geroland, q105248901), El Obour. Seek a dated opening notice and curr
 
 Kouta Park (q111534202), Mamoura. The [operator history](https://web.archive.org/web/20171011114748id_/http://koutapark.com/story.html) records family succession through 2013. Seek the current concession or commercial registration to distinguish the operating company from the site owner and any parent. Check a dated site plan and gate returns for park-only area and attendance. [Audit and transfer evidence](../park-runs/20261215-201456b1e6/ledgers/q111534202.md).
 
-Published: Magic Land at the Media Production City (defunct 27 November 2011; not Dream Park), Sindbad City (closed around August 2016; roadside pin on Joseph Tito along the airport’s northern edge, way 973285700).
+Tanza (Magic Land, q105248956), 6th of October. Seek dated tickets for the original opening and last public day before the [contract dispute](https://gate.ahram.org.eg/News/388440.aspx). Check the [shareholder filing](https://english.mubasher.info/news/4642125/Egyptian-Media-Production-City-MPRC-CA-Disclosure-Form-for-the-BoD-the-Shareholders-Structure/) for any controlling owner and obtain park-only annual admissions. Recheck the [phase map](https://www.tanzaeg.com/images/home/venue-map.webp) against the [zone guide](https://www.tanzaeg.com/experiences) before adding Waves Zone or marking the three future areas open. See the [audit](../park-runs/20261215-201456b1e6/ledgers/q105248956.md).
+
+Published: Sindbad City (closed around August 2016; roadside pin on Joseph Tito along the airport’s northern edge, way 973285700).
 
 Still draft:
 

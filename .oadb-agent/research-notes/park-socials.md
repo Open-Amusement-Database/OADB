@@ -1681,13 +1681,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6730737; https://disneyparks.disney.go.com/au/disneyworld/destinations/magic-kingdom/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Magic Land — q105248956
-
-- Record: `src/content/parks/magic-land-q105248956.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105248956; https://dalil140.com/company/en/332775-magic-land
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Magic Mountain, Glenelg — q14935735
 
 - Record: `src/content/parks/magic-mountain-glenelg-q14935735.json`; outcome: `notInvestigated`.
