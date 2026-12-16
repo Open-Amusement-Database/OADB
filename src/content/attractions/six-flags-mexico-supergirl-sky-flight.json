@@ -1,0 +1,95 @@
+{
+  "id": "six-flags-mexico-supergirl-sky-flight",
+  "slug": "six-flags-mexico-supergirl-sky-flight",
+  "draft": false,
+  "parkId": "q2562111",
+  "name": "Supergirl Sky Flight",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "This tower swing lifts pairs of riders above the park for a view of Mexico City.",
+  "manufacturerIds": [
+    "funtime-industries"
+  ],
+  "rideModel": {
+    "rideModelId": "funtime-starflyer"
+  },
+  "capacity": {
+    "trainsOrVehicles": 16,
+    "seatsPerVehicle": 2,
+    "ridersPerCycle": 32
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 74,
+      "maxSpeedKmh": 64
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 112,
+    "minUnaccompanied": 122
+  },
+  "sources": [
+    {
+      "name": "Six Flags México — Supergirl Sky Flight",
+      "url": "https://www.sixflags.com/mexico/attractions/skyscreamer-6",
+      "description": "The park gives the present name, double seating, 74 m height, 64 km/h speed and minimum heights of 112 cm accompanied and 122 cm alone."
+    },
+    {
+      "name": "Amusement Today — Six Flags Mexico debuts Funtime’s ninth StarFlyer",
+      "url": "https://amusementtoday.com/backissues/AT-July-2015-LoRes.pdf#page=4",
+      "description": "The July 2015 issue reports the opening of the 32-seat Funtime StarFlyer as SkyScreamer earlier that spring."
+    },
+    {
+      "name": "Spanish Wikipedia — Six Flags México",
+      "url": "https://es.wikipedia.org/wiki/Six_Flags_M%C3%A9xico",
+      "description": "Dates the change from SkyScreamer to Supergirl Sky Flight to the park’s 2018 retheming."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Opened as SkyScreamer",
+      "sources": [
+        {
+          "name": "Amusement Today — Six Flags Mexico debuts Funtime’s ninth StarFlyer",
+          "url": "https://amusementtoday.com/backissues/AT-July-2015-LoRes.pdf#page=4",
+          "description": "The July 2015 issue reports the opening of the 32-seat Funtime StarFlyer as SkyScreamer earlier that spring."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "SkyScreamer"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Renamed Supergirl Sky Flight",
+      "sources": [
+        {
+          "name": "Spanish Wikipedia — Six Flags México",
+          "url": "https://es.wikipedia.org/wiki/Six_Flags_M%C3%A9xico",
+          "description": "Dates the change from SkyScreamer to Supergirl Sky Flight to the park’s 2018 retheming."
+        },
+        {
+          "name": "Six Flags México — Supergirl Sky Flight",
+          "url": "https://www.sixflags.com/mexico/attractions/skyscreamer-6",
+          "description": "The park gives the present name, double seating, 74 m height, 64 km/h speed and minimum heights of 112 cm accompanied and 122 cm alone."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "SkyScreamer",
+          "newValue": "Supergirl Sky Flight"
+        }
+      ]
+    }
+  ]
+}

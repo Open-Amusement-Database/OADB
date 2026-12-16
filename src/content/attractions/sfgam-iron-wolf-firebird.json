@@ -10,7 +10,8 @@
   "sources": [
     {
       "name": "Baltimore Post-Examiner — opening of the converted Firebird",
-      "url": "https://baltimorepostexaminer.com/six-flags-america-firebird-coaster-one-smooth-thrilling-ride/2019/05/20"
+      "url": "https://baltimorepostexaminer.com/six-flags-america-firebird-coaster-one-smooth-thrilling-ride/2019/05/20",
+      "description": "The opening report describes the conversion from stand-up trains to floorless trains."
     },
     {
       "name": "Six Flags — Gurnee park chronology",
@@ -23,6 +24,16 @@
     {
       "name": "Coaster101 — park statement on Iron Wolf’s final day",
       "url": "https://www.coaster101.com/2011/08/06/iron-wolf-leaving-six-flags-great-america/"
+    },
+    {
+      "name": "Amusement Today — Six Flags America conversion plans",
+      "url": "https://amusementtoday.com/backissues/AT-OCTOBER-2018-LowRes.pdf",
+      "description": "The 2018 announcement described the planned conversion of Apocalypse to Firebird."
+    },
+    {
+      "name": "Amusement Today — Apocalypse at Six Flags America",
+      "url": "https://www.amusementtoday.com/backissues/at_july_2012_web.pdf",
+      "description": "Identifies Apocalypse as a first-generation Bolliger & Mabillard stand-up coaster."
     }
   ],
   "manufacturerIds": [
@@ -48,6 +59,18 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "bolliger-mabillard-stand-up-coaster"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "bolliger-mabillard"
+          ]
         }
       ],
       "sources": [
@@ -80,6 +103,11 @@
         {
           "name": "Baltimore Post-Examiner — opening of the converted Firebird",
           "url": "https://baltimorepostexaminer.com/six-flags-america-firebird-coaster-one-smooth-thrilling-ride/2019/05/20"
+        },
+        {
+          "name": "Amusement Today — Apocalypse at Six Flags America",
+          "url": "https://www.amusementtoday.com/backissues/at_july_2012_web.pdf",
+          "description": "Identifies Apocalypse as a first-generation Bolliger & Mabillard stand-up coaster."
         }
       ],
       "changes": [
@@ -111,6 +139,11 @@
         {
           "name": "Baltimore Post-Examiner — opening of the converted Firebird",
           "url": "https://baltimorepostexaminer.com/six-flags-america-firebird-coaster-one-smooth-thrilling-ride/2019/05/20"
+        },
+        {
+          "name": "Amusement Today — Six Flags America conversion plans",
+          "url": "https://amusementtoday.com/backissues/AT-OCTOBER-2018-LowRes.pdf",
+          "description": "The 2018 announcement described the planned conversion of Apocalypse to Firebird."
         }
       ],
       "changes": [
@@ -123,6 +156,15 @@
           "path": "slug",
           "oldValue": "apocalypse",
           "newValue": "firebird"
+        },
+        {
+          "path": "rideModel",
+          "oldValue": {
+            "rideModelId": "bolliger-mabillard-stand-up-coaster"
+          },
+          "newValue": {
+            "rideModelId": "bolliger-mabillard-floorless-coaster"
+          }
         }
       ]
     },
@@ -142,5 +184,8 @@
         }
       ]
     }
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-floorless-coaster"
+  }
 }
