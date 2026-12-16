@@ -46,7 +46,9 @@ Removed `q130474195`, the street rides beside the Abu el-Abbas mosque in Alexand
 
 Gero Land (Geroland, q105248901), El Obour. Seek a dated opening notice and current operating licence or property filing. [Design dates](https://elgoharyarchitects.com/downloads/listofprojects.pdf#page=13), [historical owner reporting](https://www.elwatannews.com/news/details/2392) and the [company renewal](https://www.itda.gov.eg/CRM/888/CRA53.pdf#page=2178) do not settle the public opening or current ownership and operation. Check a current site plan against the [documented loss of land](https://themeparkfreaks.eu/2026/01/egypte-deel-4-gero-land-pretpark-in-verval-en-smeergeld-betalen/) before using the developer’s area. [16 December 2026 audit](../park-runs/20261215-201456b1e6/ledgers/q105248901.md).
 
-Published: Kouta Park (operating; koutapark.com is dead), Luna Park in Heliopolis (defunct 19 January 1915), Magic Land at the Media Production City (defunct 27 November 2011; not Dream Park), Sindbad City (closed around August 2016; roadside pin on Joseph Tito along the airport’s northern edge, way 973285700).
+Kouta Park (q111534202), Mamoura. The [operator history](https://web.archive.org/web/20171011114748id_/http://koutapark.com/story.html) records family succession through 2013. Seek the current concession or commercial registration to distinguish the operating company from the site owner and any parent. Check a dated site plan and gate returns for park-only area and attendance. [Audit and transfer evidence](../park-runs/20261215-201456b1e6/ledgers/q111534202.md).
+
+Published: Luna Park in Heliopolis (defunct 19 January 1915), Magic Land at the Media Production City (defunct 27 November 2011; not Dream Park), Sindbad City (closed around August 2016; roadside pin on Joseph Tito along the airport’s northern edge, way 973285700).
 
 Still draft:
 

@@ -1451,13 +1451,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 - Seek a period advertisement or archived operator page tied to the [El Haram landmark](https://pwstg02.blob.core.windows.net/pwfiles/Library/Assets/Gallery/Egypt/AnnualReports/Egypt%20-%20Annual%20Report%202020.pdf#page=63) and [2009 gate](https://www.themeparks.ie/pictures/full/africa/koki/entrance.jpg). No verified account surfaced for the defunct Giza park. A [Bulaq al-Dakrur guide](https://www.elwatannews.com/news/details/7108159) does not connect that venue to this operator.
 
-### Kouta Park — q111534202
-
-- Record: `src/content/parks/kouta-park-q111534202.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q111534202; https://www.findglocal.com/EG/Alexandria/115491698651388/Kouta-Park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Krasnogorsk children park — q124034673
 
 - Record: `src/content/parks/krasnogorsk-children-park-q124034673.json`; outcome: `notInvestigated`.
@@ -4166,7 +4159,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/kijima-kgen-park-q3196520.json` — https://www.wikidata.org/wiki/Q3196520: facebook = kijimakogenpark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/kinderstad-heerlen-q79090136.json` — https://www.wikidata.org/wiki/Q79090136: youtube = UCSqQEiUpiglthb9ft6iN81w. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/knoebels-amusement-resort-q3198042.json` — https://www.wikidata.org/wiki/Q3198042: x = knoebels; instagram = knoebels; facebook = KnoebelsAmusementResort; youtube = UCPdvGLptN1KkkweICRzX9wQ; linkedin = knoebels; tiktok = knoebelsofficial. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/kouta-park-q111534202.json` — https://www.wikidata.org/wiki/Q111534202: facebook = koutapark111. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/la-rcr-des-3-curs-q3212567.json` — https://www.wikidata.org/wiki/Q3212567: x = larecre. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/lagoon-amusement-park-q3216196.json` — https://www.wikidata.org/wiki/Q3216196: x = lagoonpark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/lake-compounce-q3216454.json` — https://www.wikidata.org/wiki/Q3216454: x = LakeCompounce. Next: verify against the official website or the profile’s own matching park identity.
