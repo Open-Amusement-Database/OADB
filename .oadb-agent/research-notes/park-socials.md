@@ -913,13 +913,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11860171; https://www.huvipuisto.bellingham.fi/funpark.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Funtopia hills — q108910345
-
-- Record: `src/content/parks/funtopia-hills-q108910345.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108910345; https://www.localbusinessguide.com.au/find/childrens-party/bald-hills-sa/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Fushimi Momoyama Castle Land — q11381116
 
 - Record: `src/content/parks/fushimi-momoyama-castle-land-q11381116.json`; outcome: `notInvestigated`.
