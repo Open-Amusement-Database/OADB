@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { fallbackImages, getEventPages, getPublishedCollection, photoDisplay, rideModelPath } from "./data";
+import { unitText } from "./units";
 import { formatHistoryChange, historyEventTitle } from "./history-display";
 import { eventPlaces, placeForEvent } from "./history-place";
 import { recentHistoryUpdates, type HistorySubject } from "./recent-updates";
@@ -95,10 +96,10 @@ export async function getHistoryUpdates(limit?: number) {
       ? images.get(subject.imageId)
       : undefined;
     const title = historyEventTitle(event);
-    const detail = event.description ?? event.changes
-      ?.map((change) => formatHistoryChange(change, names))
+    const detail = event.description ?? unitText((units) => (event.changes ?? [])
+      .map((change) => formatHistoryChange(change, names, units))
       .filter((fact) => fact.replace(/\.$/, "") !== title)
-      .join(" ");
+      .join(" "));
     const source = (event.sources ?? event.dateCandidates?.flatMap((candidate) => candidate.sources))
       ?.find((source) => source.url);
     return {

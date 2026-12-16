@@ -1,4 +1,5 @@
 ---
+import UnitText from "./UnitText.astro";
 import { Image } from "astro:assets";
 import { formatHistoryDate } from "../lib/history-display";
 import type { HistoryUpdate } from "../lib/history-subjects";
@@ -43,7 +44,7 @@ const Heading = preview ? "h3" : "h2";
             {href ? <a href={href}>{name}</a> : <span>{name}</span>}
           </p>
           <Heading class="mt-1 text-sm font-semibold">{title}</Heading>
-          {detail && <p class:list={["mt-1 text-sm leading-relaxed text-slate-300", preview && "line-clamp-2"]}>{detail}</p>}
+          {detail && <p class:list={["mt-1 text-sm leading-relaxed text-slate-300", preview && "line-clamp-2"]}><UnitText value={detail} /></p>}
         </div>
       </li>
     ))}

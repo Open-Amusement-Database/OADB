@@ -1,3 +1,4 @@
+import { conversion, metric, type MeasurementUnit, type Units } from "./units";
 import { attractionTypeLabels } from "./attractions";
 
 const shared = {
@@ -40,6 +41,19 @@ export const fields = {
     riders_per_hour: "Riders per hour",
   },
 };
+const fieldUnits: Partial<Record<keyof typeof fields.attractions, MeasurementUnit>> = {
+  height_m: "m",
+  drop_m: "m",
+  length_m: "m",
+  speed_kmh: "km/h",
+  min_height_cm: "cm",
+};
+
+export function queryUnit(field: string, units: Units) {
+  const unit = fieldUnits[field as keyof typeof fields.attractions];
+  return unit && conversion(unit, units);
+}
+
 export type Table = keyof typeof fields;
 export type Filter = { field: string; operator: string; value: string };
 export const pageSize = 50;
@@ -92,6 +106,7 @@ export function buildQuery(
   sort: string,
   descending: boolean,
   matchAny = false,
+  units: Units = metric,
 ) {
   const columns = new Set([...defaults[table].columns, ...filters.map((f) => f.field), sort]);
   for (const column of columns) {
@@ -106,7 +121,10 @@ export function buildQuery(
       throw new Error("Choose a valid comparison.");
     const number = numeric.includes(field) || flags.includes(field);
     if (number && !Number.isFinite(Number(value))) throw new Error("Enter a valid number.");
-    return [field, operator, number ? Number(value) : literal].join(" ");
+    // Compare the same rounded number shown in the builder, including for equality.
+    const display = queryUnit(field, units);
+    const column = display && display.factor !== 1 ? `ROUND(${field} / ${display.factor}, 1)` : field;
+    return [column, operator, number ? Number(value) : literal].join(" ");
   });
   return [
     "SELECT " + [...columns, "url", "COUNT(*) OVER () AS total_matches"].join(", "),

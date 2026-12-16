@@ -53,3 +53,10 @@
     @apply w-full rounded-xl border border-slate-600 bg-slate-950/70 px-3 py-2 text-slate-100 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30;
   }
 }
+
+html:not([data-distance="ft"]) [data-distance-unit="ft"],
+html[data-distance="ft"] [data-distance-unit="m"],
+html:not([data-speed="mph"]) [data-speed-unit="mph"],
+html[data-speed="mph"] [data-speed-unit="km/h"] {
+  display: none;
+}

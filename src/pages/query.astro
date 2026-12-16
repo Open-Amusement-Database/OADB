@@ -1,4 +1,5 @@
 ---
+import UnitPicker from "../components/UnitPicker.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { buildQueryDatabase } from "../lib/query-database";
 import { fields } from "../lib/query";
@@ -8,7 +9,10 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
 ---
 
 <BaseLayout title="Query" description="Filter, compare and sort OADB parks and attractions or write a read-only SQL query.">
-  <h1 class="text-3xl font-bold sm:text-4xl">Query explorer</h1>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h1 class="text-3xl font-bold sm:text-4xl">Query explorer</h1>
+    <UnitPicker />
+  </div>
   <p class="meta-text mt-2">Filter and compare parks and attractions, or write your own SQLite query.</p>
   <noscript>Enable JavaScript to build and run queries.</noscript>
   <form id="query" class="glass-card mt-6 flex flex-col gap-5" data-countries={JSON.stringify(countries)}>
@@ -53,7 +57,7 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
       </div>
       <textarea id="sql" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-help" required></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <p id="sql-help" class="text-sm text-slate-300">One read-only SELECT or WITH query. Each page returns up to 50 rows within 1.5 seconds.</p>
+        <p id="sql-help" class="text-sm text-slate-300">SQL uses stored units regardless of display preferences. One read-only SELECT or WITH query. Each page returns up to 50 rows within 1.5 seconds.</p>
         <button type="button" id="load-builder" class="quiet text-sky-300">Use builder SQL</button>
       </div>
       <details class="text-sm text-slate-300">

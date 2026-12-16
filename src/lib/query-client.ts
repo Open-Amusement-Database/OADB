@@ -7,9 +7,11 @@ import {
   labels,
   numeric,
   pageSize,
+  queryUnit,
   type Filter,
   type Table,
 } from "./query";
+import { displayNumber, displayUnits } from "./units";
 
 type Result = { columns: string[]; rows: (string | number | null)[][]; more: boolean };
 const form = document.querySelector<HTMLFormElement>("#query")!;
@@ -53,6 +55,7 @@ GROUP BY p.id
 ORDER BY operating_rides DESC, p.name`,
 };
 
+let units = displayUnits();
 let table: Table = "parks";
 let offset = 0;
 let lastQuery = "";
@@ -88,12 +91,22 @@ function populate(select: HTMLSelectElement, values: Record<string, string>) {
   select.replaceChildren(...Object.entries(values).map(([key, text]) => new Option(text, key)));
 }
 
+function fieldName(key: string) {
+  const name = (fields[table] as Record<string, string>)[key];
+  const display = queryUnit(key, units);
+  return display ? name.replace(/\(.*\)$/, `(${display.unit})`) : name;
+}
+
+function populateFields(select: HTMLSelectElement) {
+  select.replaceChildren(...Object.keys(fields[table]).map((key) => new Option(fieldName(key), key)));
+}
+
 function addFilter(initial?: Filter) {
   const row = document.createElement("div");
   row.className = "filter";
   const field = document.createElement("select");
   field.setAttribute("aria-label", "Filter field");
-  populate(field, fields[table]);
+  populateFields(field);
   field.value = initial?.field ?? "country";
   const operator = document.createElement("select");
   operator.setAttribute("aria-label", "Comparison");
@@ -171,6 +184,7 @@ function builderSQL() {
     sort.value,
     direction.value === "desc",
     match.value === "any",
+    units,
   );
 }
 
@@ -221,7 +235,7 @@ sql.onkeydown = (event) => {
 };
 
 function render(data: Result, visual: boolean) {
-  const names: Record<string, string> = fields[table];
+  lastResult = data;
   const urlColumn = data.columns.indexOf("url");
   const countColumn = data.columns.indexOf("total_matches");
   const visible = data.columns.flatMap((_, i) =>
@@ -233,7 +247,7 @@ function render(data: Result, visual: boolean) {
     const th = document.createElement("th");
     const key = data.columns[i];
     th.scope = "col";
-    th.textContent = visual ? names[key] : key;
+    th.textContent = visual ? fieldName(key) : key;
     if (numeric.includes(key)) th.className = "number";
     header.append(th);
   }
@@ -250,7 +264,9 @@ function render(data: Result, visual: boolean) {
         link.textContent = String(value);
         td.append(link);
       } else {
-        td.textContent = value === null ? "—" : visual ? label(key, String(value)) : String(value);
+        const display = visual && queryUnit(key, units);
+        if (display && typeof value === "number") td.textContent = String(displayNumber(value, display.factor));
+        else td.textContent = value === null ? "—" : visual ? label(key, String(value)) : String(value);
       }
       if (numeric.includes(key)) td.className = "number";
       if (visual && key === "status" && value === "operating") td.className = "active";
@@ -317,6 +333,30 @@ async function run(text: string, start = 0, visual = editor.hidden) {
 }
 
 let lastVisual = true;
+let lastResult: Result | undefined;
+document.addEventListener("unitschange", () => {
+  const before = units;
+  units = displayUnits();
+  if (before.distance === units.distance && before.speed === units.speed) return;
+  for (const select of [sort, ...filters.querySelectorAll<HTMLSelectElement>(".filter > select:first-child")]) {
+    for (const option of select.options) option.textContent = fieldName(option.value);
+    const input = select.parentElement?.querySelector<HTMLInputElement>("input.value");
+    const from = queryUnit(select.value, before);
+    const to = queryUnit(select.value, units);
+    if (!input?.value || !from || !to || from.factor === to.factor) continue;
+    // Keep the original entry so repeated switches never accumulate rounding errors.
+    if (!input.dataset.original) {
+      input.dataset.original = input.value;
+      input.dataset.factor = String(from.factor);
+      input.oninput = () => { delete input.dataset.original; };
+    }
+    const originalFactor = Number(input.dataset.factor);
+    const stored = Number(input.dataset.original) * originalFactor;
+    input.value = originalFactor === to.factor ? input.dataset.original
+      : String(displayNumber(Number(stored.toFixed(6)), to.factor));
+  }
+  if (lastResult && lastVisual && !grid.hidden) render(lastResult, true);
+});
 previous.onclick = () => run(lastQuery, offset - pageSize, lastVisual);
 next.onclick = () => run(lastQuery, offset + pageSize, lastVisual);
 form.onsubmit = (event) => {
@@ -342,7 +382,7 @@ function reset(target: Table) {
   filters.replaceChildren();
   addFilter(initialFilter);
   match.value = "all";
-  populate(sort, fields[table]);
+  populateFields(sort);
   sort.value = defaults[table].sort;
   direction.value = "desc";
   lastBuilder = sql.value = "";

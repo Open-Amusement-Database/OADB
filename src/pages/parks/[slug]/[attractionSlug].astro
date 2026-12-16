@@ -1,4 +1,7 @@
 ---
+import UnitPicker from "../../../components/UnitPicker.astro";
+import UnitText from "../../../components/UnitText.astro";
+import { measurementText, unitText } from "../../../lib/units";
 import type { TrajectoryMetric } from "../../../content/schemas";
 import { getCollection } from "astro:content";
 import { attractionCacheKeys } from "../../../lib/prerender-cache";
@@ -101,6 +104,12 @@ const vehicleManufacturers = [...new Set(vehicles?.manufacturerIds ?? [])]
 const { trackMaterial, supportMaterial } = rideMaterials(knownRideModel?.data, rideModelById, trajectory);
 function measurement(key: TrajectoryMetric, label: string, suffix: string, plural: string) {
   return [label, preferredMetric(trajectory, key), suffix, trajectory?.metricCandidates?.[key], plural] as const;
+}
+function specificationText(value: string | number | undefined, suffix = "") {
+  const unit = suffix.trim();
+  if (typeof value === "number" && (unit === "m" || unit === "km/h" || unit === "mm"))
+    return unitText((units) => measurementText(value, unit, units));
+  return String(value) + suffix;
 }
 const capacity = attraction.data.capacity;
 const specifications = ([
@@ -264,20 +273,23 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
 
   {(specifications.length > 0 || elements.length > 0) && (
     <section class="content-section" aria-labelledby="trajectory-heading">
-      <h2 id="trajectory-heading" class="text-xl font-semibold">Ride specifications</h2>
+      <div class="flex flex-wrap items-center justify-between gap-1">
+        <h2 id="trajectory-heading" class="text-xl font-semibold">Ride specifications</h2>
+        {specifications.some(([, , suffix]) => suffix === " m" || suffix === " km/h" || suffix === " mm") && <UnitPicker />}
+      </div>
       {specifications.length > 0 && (
         <dl class="mt-3 grid gap-2 sm:grid-cols-2">
           {specifications.map(([label, value, suffix, candidates, plural]) => (
             <div>
               <dt class="inline">{label}</dt>
-              <dd class="inline"><span aria-hidden="true"> · </span>{value}{suffix}
+              <dd class="inline"><span aria-hidden="true"> · </span><UnitText value={specificationText(value, suffix)} />
                 {candidates && (
                   <details class="mt-1 text-sm">
                     <summary class="w-fit cursor-pointer text-sky-300">Different sources report different {plural}.</summary>
                     <ul class="mt-2 space-y-3 border-l border-slate-700 pl-3">
                       {candidates.map((candidate) => (
                         <li>
-                          <strong>{candidate.value}{suffix}</strong>
+                          <strong><UnitText value={specificationText(candidate.value, suffix)} /></strong>
                           <SourceList sources={candidate.sources} />
                         </li>
                       ))}

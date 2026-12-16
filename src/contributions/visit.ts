@@ -1,3 +1,4 @@
+import { displayUnits, measurementText } from "../lib/units";
 import { distanceKm } from "../lib/distance";
 import type { FieldPark } from "../studio/field-catalog";
 import { loadCatalog, type ContributionCatalog } from "./catalog";
@@ -17,6 +18,7 @@ export function setupVisit(parkId: string | null) {
   let nearby: FieldPark[] = [];
   const distances = new Map<string, number>();
   let hint = "";
+  const distanceLabel = (km: number) => measurementText(km, "km", displayUnits());
 
   function choose(selected?: FieldPark) {
     park = selected;
@@ -31,7 +33,7 @@ export function setupVisit(parkId: string | null) {
     list.replaceChildren();
     const search = filter.value.trim().toLowerCase();
     const matches = (name: string) => name.toLowerCase().includes(search);
-    status.textContent = park?.name ?? hint;
+    status.textContent = park?.name ?? (hint || `No park within ${distanceLabel(25)}. Search by name.`);
     function add(name: string, action: string | (() => void), detail?: string) {
       const row = document.createElement("li");
       const item =
@@ -72,7 +74,7 @@ export function setupVisit(parkId: string | null) {
         add(
           p.name,
           () => choose(p),
-          distance === undefined ? p.countryCode : distance.toFixed(1) + " km",
+          distance === undefined ? p.countryCode : distanceLabel(distance),
         );
       }
     }
@@ -112,7 +114,7 @@ export function setupVisit(parkId: string | null) {
             ? "Nearby parks"
             : id
               ? "Search by park name."
-              : "No park within 25 km. Search by name.";
+              : "";
       choose(data.parks.find((p) => !p.draft && p.id === id));
     } catch {
       status.textContent = "Could not load parks. Tap the button to retry.";
@@ -123,6 +125,7 @@ export function setupVisit(parkId: string | null) {
   }
   reset.onclick = () => choose();
   filter.oninput = render;
+  document.addEventListener("unitschange", () => { if (!visit.hidden && !park) render(); });
   button.onclick = () => void start();
   if (parkId) void start(parkId);
 }
