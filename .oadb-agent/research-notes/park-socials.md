@@ -1611,13 +1611,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q107642130; https://sooloiluja.com/luna-luna/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Luna Park, Cairo — q16931536
-
-- Record: `src/content/parks/luna-park-cairo-q16931536.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16931536; https://rcdb.com/12471.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Luna Park — q11281524
 
 - Record: `src/content/parks/luna-park-q11281524.json`; outcome: `blocked`.
