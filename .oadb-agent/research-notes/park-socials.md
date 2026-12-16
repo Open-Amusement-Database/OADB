@@ -1849,13 +1849,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65243130; https://www.marchen-mura.jp/; https://no.aroundus.com/p/11793028-meruhenmura
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Midas — q113489491
-
-- Record: `src/content/parks/midas-q113489491.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113489491; https://midas.com.ng/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Mikazukimura — q11355516
 
 - Record: `src/content/parks/mikazukimura-q11355516.json`; outcome: `notFound`.
