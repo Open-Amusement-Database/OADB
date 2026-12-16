@@ -12,7 +12,12 @@
     "roller-coaster-corporation-of-america"
   ],
   "trajectory": {
-    "trackMaterial": "wood"
+    "trackMaterial": "wood",
+    "lengthM": 1548.38,
+    "metrics": {
+      "heightM": 54.56,
+      "maxSpeedKmh": 104.61
+    }
   },
   "sources": [
     {
@@ -39,6 +44,16 @@
       "name": "SFFT Source — Park history timeline",
       "url": "https://www.sfftsource.com/history-timeline",
       "description": "Chronology of changes to the attraction and its surroundings."
+    },
+    {
+      "name": "Georgia Forestry — Summer 1994, vol. 47 no. 2",
+      "url": "https://dlg.usg.edu/record/dlg_ggpd_i-ga-bf600-b-pp1-bf6-b47-s2",
+      "description": "The profile of Atlanta’s Roller Coaster Corporation of America reports 179 ft and 5,080 ft of track for The Rattler. InPark also gives 179 ft. The Express-News gives a rounded 180 ft. No later measured track length was found for the revised drop."
+    },
+    {
+      "name": "San Antonio Express-News — Steel up for Iron Rattler",
+      "url": "https://www.mysanantonio.com/business/article/steel-up-for-iron-rattler-3827601.php",
+      "description": "Confirms 65 mph immediately before reconstruction and 70 mph for Iron Rattler."
     }
   ],
   "history": [
@@ -56,6 +71,24 @@
           "name": "San Antonio Express-News — Rattler rolling away",
           "url": "https://www.mysanantonio.com/default/article/Rattler-rolling-away-3754064.php",
           "description": "The wooden coaster opened with Fiesta Texas in March 1992. Its first drop was shortened in 1994."
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "title": "First drop shortened",
+      "changes": [
+        {
+          "path": "trajectory.metrics.maxSpeedKmh",
+          "oldValue": 117.48,
+          "newValue": 104.61
+        }
+      ],
+      "sources": [
+        {
+          "name": "InPark Magazine — The Rattler’s final season",
+          "url": "https://www.inparkmagazine.com/end-of-the-road-for-two-record-breaking-woodies/",
+          "description": "The 179 ft coaster’s top speed fell from 73 mph to 65 mph when the first drop was shortened in 1994."
         }
       ]
     },
