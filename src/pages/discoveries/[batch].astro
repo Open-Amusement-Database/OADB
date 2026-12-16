@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import HomeFeature from "../../components/HomeFeature.astro";
+import { fallbackImages } from "../../lib/data";
+import { getDiscoveryPools } from "../../lib/discovery-data";
+import { discoveryBatchSize } from "../../lib/discovery-pool";
+import { getParkLocationLabel } from "../../lib/entity-display";
+
+export const partial = true;
+
+export async function getStaticPaths() {
+  const { pools, images, licenseById, parkById } = await getDiscoveryPools();
+  const contributors = new Map((await getCollection("contributors")).map(({ data }) => [data.id, data]));
+
+  return pools.flatMap(({ kind, entries }) => {
+    const cards = entries.map((entry) => {
+      const image = images.get(entry.primaryImageId ?? "") ?? entry.imageIds?.map((id) => images.get(id)).find(Boolean);
+      const card = { name: entry.name, image, license: image && licenseById.get(image.licenseId) };
+      if ("parkId" in entry) {
+        const host = parkById.get(entry.parkId)!;
+        return { ...card, href: `/parks/${host.slug}/${entry.slug}`, context: host.name };
+      }
+      return { ...card, href: `/parks/${entry.slug}`, context: getParkLocationLabel(entry) };
+    });
+    return Array.from({ length: Math.ceil(cards.length / discoveryBatchSize) }, (_, batch) => ({
+      params: { batch: `${kind}-${batch}` },
+      props: {
+        label: kind === "attractions" ? "Random attraction" : "Random park",
+        fallbackSrc: fallbackImages[kind],
+        contributors,
+        cards: cards.slice(batch * discoveryBatchSize, (batch + 1) * discoveryBatchSize),
+      },
+    }));
+  });
+}
+
+const { label, fallbackSrc, contributors, cards } = Astro.props;
+---
+
+{cards.map(({ name, href, context, image, license }) => (
+  <HomeFeature label={label} fallbackSrc={fallbackSrc} image={image} license={license} contributors={contributors}>
+    <a slot="title" href={href} class="after:absolute after:inset-0 after:rounded-xl">{name}</a>
+    <p slot="meta">{context}</p>
+  </HomeFeature>
+))}
