@@ -20,6 +20,7 @@ import { showsAtVenue } from "../../../lib/shows";
 import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
 import { formatHistoryDate } from "../../../lib/history-display";
 import {
+  byId,
   getEventPages,
   getPublishedCollection,
   getTaxonomyLabelMap,
@@ -36,6 +37,11 @@ export async function getStaticPaths() {
     attractionCacheKeys(),
   ]);
   const parkById = new Map(parks.map((park) => [park.data.id, park]));
+  const attractionById = byId(attractions);
+  const conversions = attractions
+    .filter(({ data }) => data.convertedFromAttractionId)
+    .map(({ data }) => attractionInstallations(data)[0]);
+  const successors = Map.groupBy(conversions, (ride) => ride.convertedFromAttractionId);
 
   // Show schedules depend on the date at the venue, so render those pages on every build.
   const venues = new Set(shows.flatMap(({ data }) =>
@@ -46,13 +52,22 @@ export async function getStaticPaths() {
       const park = parkById.get(data.parkId);
       return park ? [{ data, park }] : [];
     });
-    const cacheKey = venues.has(attraction.data.id) || attraction.data.overlays?.length ? undefined : cacheKeyFor(attraction.data);
+    const convertedInto = successors.get(attraction.data.id);
+    const original = attraction.data.convertedFromAttractionId
+      ? attractionById.get(attraction.data.convertedFromAttractionId)?.data
+      : undefined;
+    const cacheKey = venues.has(attraction.data.id) || attraction.data.overlays?.length ||
+      convertedInto || attraction.data.convertedFromAttractionId ? undefined : cacheKeyFor(attraction.data);
     return installations.filter(({ park }) => !park.data.draft).map(({ data, park }) => ({
       params: { slug: park.data.slug, attractionSlug: data.slug },
       cacheKey,
       props: {
         currentInstallation: park.data.id === attraction.data.parkId,
         attraction: { ...attraction, data },
+        convertedFrom: original && data.convertedFromAttractionId
+          ? attractionInstallations(original).find((ride) => ride.parkId === data.parkId)
+          : undefined,
+        convertedInto: convertedInto?.filter((ride) => ride.parkId === data.parkId),
         park,
         timeline: attraction.data.history,
         otherInstallations: installations
@@ -69,7 +84,7 @@ export async function getStaticPaths() {
   });
 }
 
-const { attraction, park, timeline, otherInstallations } = Astro.props;
+const { attraction, park, timeline, otherInstallations, convertedFrom, convertedInto } = Astro.props;
 const [taxonomyLabelMap, images, licenses, rideModels, organizations, parkRegions] = await Promise.all([
   getTaxonomyLabelMap(),
   getPublishedCollection("images"),
@@ -232,6 +247,12 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
         Planned closure: <time datetime={attraction.data.plannedClosureDate}>{formatHistoryDate(attraction.data.plannedClosureDate)}</time>
       </p>}
       {attraction.data.description && <p class="mt-2">{attraction.data.description}</p>}
+      {convertedFrom && <p class="mt-2">
+        Converted from <a href={`/parks/${park.data.slug}/${convertedFrom.slug}`}>{convertedFrom.name}</a>
+      </p>}
+      {convertedInto?.map((ride) => <p class="mt-2">
+        Converted into <a href={`/parks/${park.data.slug}/${ride.slug}`}>{ride.name}</a>
+      </p>)}
     </section>
 
     {photos.length > 1 && <AttractionGallery photos={photos} subjectName={attraction.data.name} />}

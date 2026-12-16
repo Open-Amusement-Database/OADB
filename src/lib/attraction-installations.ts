@@ -106,5 +106,11 @@ export function attractionInstallations(ride: Attraction): Attraction[] {
   }
   const current = installations.get(ride.parkId);
   installations.set(ride.parkId, { ...ride, history: current?.history ?? [] });
-  return [...installations.values()];
+  const result = [...installations.values()];
+  // The conversion created the successor at its first park. Later moves keep its ID.
+  if (ride.convertedFromAttractionId && result[0].parkId !== ride.parkId) {
+    result[0].convertedFromAttractionId = ride.convertedFromAttractionId;
+    delete installations.get(ride.parkId)!.convertedFromAttractionId;
+  }
+  return result;
 }

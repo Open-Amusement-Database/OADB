@@ -18,6 +18,18 @@ const ride: Attraction = {
 };
 
 describe("attraction installations", () => {
+  it("only credits the first installation with the conversion", () => {
+    const successor = {
+      ...ride,
+      convertedFromAttractionId: "original",
+      history: [{ date: "2010", changes: [{ path: "parkId", oldValue: "west", newValue: "east" }] }],
+    };
+    const [west, east] = attractionInstallations(successor);
+    expect(west.convertedFromAttractionId).toBe("original");
+    expect(east.convertedFromAttractionId).toBeUndefined();
+    expect(successor.convertedFromAttractionId).toBe("original");
+  });
+
   it("keeps the original attraction when it has only operated at its current park", () => {
     expect(attractionInstallations(ride)).toEqual([ride]);
   });
