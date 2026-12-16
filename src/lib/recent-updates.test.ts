@@ -3,19 +3,23 @@ import { recentHistoryUpdates, type HistorySubject } from "./recent-updates";
 import { historyEventTitle } from "./history-display";
 
 describe("recent history updates", () => {
-  it("combines entities newest first, retains links, and limits the feed to six", () => {
-    const subjects: HistorySubject[] = Array.from({ length: 8 }, (_, i) => ({
+  it("keeps all eligible events in date order across subjects, including organizations", () => {
+    const parks: HistorySubject[] = Array.from({ length: 11 }, (_, i) => ({
       name: `Park ${i}`,
       href: `/parks/park-${i}`,
-      history: [{ date: `2026-11-${String(i + 1).padStart(2, "0")}`, title: "Opened" }],
+      history: [{ date: i === 10 ? "2026-12-15" : "2026-12-14", title: "Opened" }],
     }));
+    const merlin = {
+      name: "Merlin Entertainments",
+      href: "/organizations/merlin-entertainments",
+      history: [{ date: "2026-12-11", title: "Acquisition agreed" }],
+    };
+    const subjects = [...parks, merlin];
     const before = structuredClone(subjects);
-    const updates = recentHistoryUpdates(subjects, "2026-11-18");
-    expect(updates).toHaveLength(6);
-    expect(updates.map(({ subject }) => subject.name)).toEqual([
-      "Park 7", "Park 6", "Park 5", "Park 4", "Park 3", "Park 2",
-    ]);
-    expect(updates[0].subject.href).toBe("/parks/park-7");
+    const updates = recentHistoryUpdates(subjects, "2026-12-15");
+    expect(updates).toHaveLength(12);
+    expect(updates[0].subject.href).toBe("/parks/park-10");
+    expect(updates.at(-1)?.subject).toBe(merlin);
     expect(subjects).toEqual(before);
   });
 

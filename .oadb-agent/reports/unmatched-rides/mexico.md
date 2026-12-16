@@ -2,6 +2,7 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [Medusa Steel Coaster](https://www.sixflags.com/mexico/attractions/medusa-steel-coaster/) · [RMC project](https://rockymtnconstruction.com/roller-coaster/medusa-steel-coaster/) | Six Flags Mexico (`q2562111`) | Missing. The park dates the conversion of the wooden Medusa to 2014. RMC identifies a reprofiled [I-Box](../../../src/content/rideModels/rmc-hybrid-i-box.json) with three inversions. Check predecessor history. |
 | [Vidanta World Coaster Wheel](https://www.intamin.com/project/vidantawheel/) | VidantaWorld | [Intamin Coaster Wheel](../../../src/content/rideModels/intamin-coaster-wheel.json) |
 | [Coasterpedia — Policías y Ratones](https://coasterpedia.net/wiki/Bosque_M%C3%A1gico), Zamperla spinning coaster, opened 24 March 2016, closed 28 August 2022, said to be scrapped | Bosque Mágico (`q112334574`) | No OADB record. Confirm the model and that it was scrapped. |
 | [Coasterpedia — Tornado](https://coasterpedia.net/wiki/Bosque_M%C3%A1gico), Vekoma sit-down, 7 April 2001 to 28 August 2022, said to have moved to Salitre Mágico | Bosque Mágico (`q112334574`) | Not the Schwarzkopf Tornado already recorded at Salitre Mágico. Match or add the Vekoma installation. |

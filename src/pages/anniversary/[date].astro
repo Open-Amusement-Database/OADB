@@ -1,4 +1,6 @@
 ---
+import UnitText from "../../components/UnitText.astro";
+import { unitText } from "../../lib/units";
 import HomeFeature from "../../components/HomeFeature.astro";
 import { getCollection } from "astro:content";
 import { z } from "astro/zod";
@@ -26,13 +28,13 @@ const [{ subjects, names, images, licenses }, contributors] = await Promise.all(
 
 const anniversary = historyAnniversary(subjects, today, images);
 const place = anniversary?.place;
-const detail = anniversary
-  ? anniversary.event.description ?? anniversary.event.title ?? anniversary.event.changes
-    ?.map((change) => formatHistoryChange(change, names))
-    .join(" ")
-  : undefined;
 const relocation = place?.relocation;
-const lead = relocation ? relocationLead(detail, relocation.destinationName) : undefined;
+const detail = anniversary && unitText((units) =>
+  anniversary.event.description ?? anniversary.event.title ?? (anniversary.event.changes ?? [])
+    .map((change) => formatHistoryChange(change, names, units))
+    .join(" ")
+);
+const lead = relocation && typeof detail === "string" ? relocationLead(detail, relocation.destinationName) : undefined;
 const headingHref = place?.entityHref ?? anniversary?.subject.href;
 const credits = new Map(contributors.map(({ data }) => [data.id, data]));
 const anniversaryImage = anniversary?.imageId ? images.get(anniversary.imageId) : undefined;
@@ -67,7 +69,7 @@ const anniversaryImage = anniversary?.imageId ? images.get(anniversary.imageId) 
             ? <a href={relocation.destinationHref}>{relocation.destinationName}</a>
             : relocation.destinationName}.
         </p>
-      ) : detail && <p>{detail}</p>}
+      ) : detail && <p><UnitText value={detail} /></p>}
     </div>
     <p slot="meta">source: <a href={anniversary.source.url} class="text-sky-200">{anniversary.source.name}</a></p>
   </HomeFeature>

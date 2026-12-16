@@ -15,6 +15,7 @@ import {
   shopsSchema,
   showsSchema,
   taxonomySchema,
+  trajectoryMetricKeys,
 } from "../../content/schemas";
 
 export const collectionNames = [
@@ -131,6 +132,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     searchFields: ["name", "slug", "id", "abbreviation", "website", "wikipedia"],
     relationships: [
       { path: "parentOrganizationId", collection: "organizations" },
+      ...ownershipRelationships(),
       ...imageRelationships(),
     ],
     presentation: { sections: ["Identity", "Organization", "Links", "Images", "History"] },
@@ -241,13 +243,18 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "wikipedia"],
+    searchFields: ["name", "slug", "id", "wikipedia", "overlays"],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "eventIds.*", collection: "events", multiple: true },
       { path: "eventAppearances.*.eventId", collection: "events" },
       { path: "eventAppearances.*.sources.*.imageId", collection: "images" },
+      { path: "overlays.*.imageIds.*", collection: "images", multiple: true },
+      { path: "overlays.*.sources.*.imageId", collection: "images" },
+      { path: "overlays.*.runs.*.eventId", collection: "events" },
+      { path: "overlays.*.runs.*.imageIds.*", collection: "images", multiple: true },
+      { path: "overlays.*.runs.*.sources.*.imageId", collection: "images" },
       { path: "manufacturerIds.*", collection: "organizations", multiple: true },
       { path: "companiesInvolved.*.orgId", collection: "organizations", multiple: true },
       { path: "vehicles.manufacturerIds.*", collection: "organizations", multiple: true },
@@ -258,6 +265,10 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "stations.*.history.*.dateCandidates.*.sources.*.imageId", collection: "images" },
       { path: "stations.*.history.*.imageIds.*", collection: "images", multiple: true },
       { path: "stations.*.history.*.sources.*.imageId", collection: "images" },
+      ...trajectoryMetricKeys.map((key) => ({
+        path: `trajectory.metricCandidates.${key}.*.sources.*.imageId`,
+        collection: "images" as const,
+      })),
       {
         path: "trajectory.elements.*.elementId",
         collection: "taxonomy",
@@ -283,7 +294,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       tabs: [
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity", "vehicles"] },
-        { name: "Events", fields: ["eventIds", "eventAppearances"] },
+        { name: "Events", fields: ["overlays", "eventIds", "eventAppearances"] },
         {
           name: "Locations",
           fields: ["__locationsMap", "location", "entranceLocation", "exitLocation"],
@@ -355,10 +366,17 @@ function imageRelationships(): RelationshipDefinition[] {
   ];
 }
 
+function ownershipRelationships(): RelationshipDefinition[] {
+  return [
+    { path: "ownership.*.organizationId", collection: "organizations", multiple: true },
+    { path: "ownership.*.sources.*.imageId", collection: "images" },
+  ];
+}
+
 function commonPlaceRelationships(): RelationshipDefinition[] {
   return [
     ...imageRelationships(),
-    { path: "ownership.*.organizationId", collection: "organizations", multiple: true },
+    ...ownershipRelationships(),
     { path: "operation.*.organizationId", collection: "organizations", multiple: true },
   ];
 }

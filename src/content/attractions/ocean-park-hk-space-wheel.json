@@ -1,0 +1,76 @@
+{
+  "id": "ocean-park-hk-space-wheel",
+  "slug": "ocean-park-hk-space-wheel",
+  "draft": false,
+  "name": "Space Wheel",
+  "parkId": "q1207908",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "Twenty gondolas circled a wheel that tilted towards the vertical.",
+  "sources": [
+    {
+      "name": "ParkVault — the original park and 1984 expansion",
+      "url": "https://parkvault.net/2016/09/18/welcome-to-ocean-park-part-1-of-our-look-at-their-history/",
+      "description": "Huss Enterprise in the 1984 Arrow-Huss package, removed in 2015. Arrow-Huss supplied the expansion. HUSS Maschinenfabrik is the period manufacturer of this HUSS ride."
+    },
+    {
+      "name": "The News Lens — 海洋公園44年來停用了哪些設施？",
+      "url": "https://www.thenewslens.com/article/153807",
+      "description": "Reports 1989. The development history and Chinese park chronology independently place it in the first thrill ride expansion."
+    },
+    {
+      "name": "香港海洋公園 — history and former attractions",
+      "url": "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92"
+    },
+    {
+      "name": "Hong Kong EPD — Ocean Park redevelopment, appendix 3.4",
+      "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_125/eia_1632/progress/action_3007/EIA/pdf/Appendices/App3.4.pdf",
+      "description": "Existing installations, distinct from the separate tables of proposals."
+    }
+  ],
+  "enclosingParkRegionId": "ocean-park-hk-adventure-land",
+  "rideModel": {
+    "rideModelId": "huss-enterprise"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "history": [
+    {
+      "date": "1984-04-14",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "香港海洋公園 — history and former attractions",
+          "url": "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2015-01-04",
+      "title": "Closed",
+      "sources": [
+        {
+          "name": "香港海洋公園 — history and former attractions",
+          "url": "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "trainsOrVehicles": 20
+  }
+}

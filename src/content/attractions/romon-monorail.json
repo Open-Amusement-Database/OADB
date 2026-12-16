@@ -1,0 +1,69 @@
+{
+  "id": "romon-monorail",
+  "slug": "romon-monorail",
+  "draft": false,
+  "name": "Romon Train",
+  "parkId": "q20819471",
+  "status": "operating",
+  "attractionType": "ride",
+  "vehicles": {
+    "count": 7,
+    "model": "P6/18",
+    "seatsPerVehicle": 18
+  },
+  "stations": [
+    {
+      "name": "冒险之旅"
+    },
+    {
+      "name": "传奇岛"
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 1200,
+    "metrics": {
+      "maxSpeedKmh": 16
+    }
+  },
+  "environment": "mixed",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 100
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-p6"
+  },
+  "description": "罗蒙列车 · A monorail connects the third floor of the indoor park with the outdoor island.",
+  "sources": [
+    {
+      "name": "Romon U-Park · 罗蒙列车 (archived)",
+      "url": "https://web.archive.org/web/20231021134301id_/https://www.romonupark.com/index.php?m=content&a=index&classid=56&id=29",
+      "description": "The park’s ride guide gives the name, location and visitor information."
+    },
+    {
+      "name": "Ningbo Bendibao · National Day guide, September 2025",
+      "url": "https://nb.bendibao.com/xiuxian/2025923/94448.shtm",
+      "description": "The admission guide lists rides, exhibits and separately priced activities by name."
+    },
+    {
+      "name": "Romon U-Park · rider chart reproduced by Extrabux",
+      "url": "https://d11ir4eijp84g9.cloudfront.net/ueditor/php/upload/image/20190715/1563258892812127.png",
+      "description": "The floor chart distinguishes solo and accompanied heights. These published figures are historical and may have changed. Check the entrance sign before riding."
+    },
+    {
+      "name": "Intamin Transportation · Ningbo",
+      "url": "https://www.intamintransportation.com/project/ningbo/",
+      "description": "Seven automatic P6/18 monorail trains serve two stations. Each has 18 seats. Intamin reports 16 km/h, consistent with the park’s rounded 4.5 m/s. Two minutes is the dispatch interval."
+    },
+    {
+      "name": "Qunar · floor guide, July 2026",
+      "url": "https://travelnews.qunar.com/qa_strategy/ningbo-luomeng-global-park-travel-guide",
+      "description": "The July visitor itinerary identifies attractions by floor."
+    }
+  ]
+}

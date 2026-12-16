@@ -1,0 +1,95 @@
+{
+  "id": "hkdl-railroad",
+  "slug": "hkdl-railroad",
+  "draft": false,
+  "parkId": "q605959",
+  "name": "Hong Kong Disneyland Railroad",
+  "status": "sbno",
+  "attractionType": "ride",
+  "description": "The railroad circles the park with stops at Main Street and Fantasyland. Three locomotives pull two sets of five passenger coaches.",
+  "rideModel": "unknown",
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "2005-09-12",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-02",
+      "title": "Service suspended until further notice",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hong Kong Electrical and Mechanical Services Department — Amusement rides",
+      "url": "https://www.emsd.gov.hk/filemanager/en/content_629/Ride%20List.pdf",
+      "description": "Bilingual ride register for Penny’s Bay, pages 1–2."
+    },
+    {
+      "name": "Hong Kong Disneyland — Main Street Station",
+      "url": "https://www.hongkongdisneyland.com/attractions/hong-kong-disneyland-railroad-main-street-station/",
+      "description": "Both station pages announce the temporary suspension of the whole railroad from March 2, 2026 until further notice."
+    },
+    {
+      "name": "Hong Kong Disneyland — Fantasyland Station",
+      "url": "https://www.hongkongdisneyland.com/attractions/hong-kong-disneyland-railroad-fantasyland-station/"
+    },
+    {
+      "name": "Hong Kong Disneyland map reproduced by Deep Arrival, June 2026",
+      "url": "https://deeparrival.com/wp-content/uploads/2026/06/Hong-Kong-Disneyland-Map-2026.pdf",
+      "description": "The numbered key places attractions in the eight lands. Some names are historical."
+    },
+    {
+      "name": "Disney A to Z — Hong Kong Disneyland Railroad",
+      "url": "https://d23.com/a-to-z/hong-kong-disneyland-railroad/"
+    },
+    {
+      "name": "Wikipedia — Hong Kong Disneyland Railroad",
+      "url": "https://en.wikipedia.org/wiki/Hong_Kong_Disneyland_Railroad",
+      "description": "Identifies Severn Lamb as locomotive builder and reports a 5,000-foot circuit, three-foot gauge and 250 seats per train."
+    }
+  ],
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 5,
+    "seatsPerVehicle": 250,
+    "manufacturerIds": [
+      "severn-lamb"
+    ],
+    "notes": "Severn Lamb built the three locomotives."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 1524,
+    "trackGaugeMm": 914
+  },
+  "stations": [
+    {
+      "name": "Main Street Station",
+      "status": "sbno"
+    },
+    {
+      "name": "Fantasyland Station",
+      "status": "sbno"
+    }
+  ],
+  "capacity": {
+    "cycleTimeSeconds": 1200,
+    "notes": "Disney estimates 20 minutes for the tour around the park."
+  }
+}

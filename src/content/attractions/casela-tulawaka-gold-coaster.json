@@ -1,0 +1,107 @@
+{
+  "id": "casela-tulawaka-gold-coaster",
+  "slug": "casela-tulawaka-gold-coaster",
+  "draft": false,
+  "name": "Tulawaka Gold Coaster",
+  "parkId": "q2940908",
+  "rideModel": {
+    "rideModelId": "wiegand-alpine-coaster"
+  },
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A cable tows one or two riders uphill in a mine-themed sled. Riders control their speed on the descent overlooking the west coast.",
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 90
+  },
+  "vehicles": {
+    "seatsPerVehicle": 2
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "cableTow",
+      "gravity"
+    ],
+    "lengthM": 760,
+    "trackMaterial": "steel",
+    "metrics": {
+      "maxSpeedKmh": 45
+    }
+  },
+  "sources": [
+    {
+      "name": "Casela Nature Parks — Tulawaka Gold Coaster",
+      "url": "https://caselaparks.com/activity/tulawaka/",
+      "description": "The park specifies a 760 m course and a minimum height of 90 cm."
+    },
+    {
+      "name": "Wiegand — Casela Alpine Coaster",
+      "url": "https://www.wiegandslide.com/en/products/alpine-coaster/references.html?wgrls=271",
+      "description": "Wiegand lists the Cascavelle installation under Casela World of Adventures. Built in 2017 with a 760 m track and a Wiegand towing line. The manufacturer and park agree on the length, preferred over the roughly 800 m in launch coverage."
+    },
+    {
+      "name": "Casela Nature Parks — Eight activities at Casela",
+      "url": "https://caselaparks.com/news/8-amazing-activities-you-should-not-miss-at-casela-nature-parks-mauritius/",
+      "description": "The operator describes the cable ascent and 760 m track, and names Little Travellers, Hippo Ride, Monkey Swing and mini golf at Pangia."
+    },
+    {
+      "name": "L’Express — Tulawaka launch",
+      "url": "https://lexpress.mu/video/328462/tulawaka-gold-coaster-ride-casela-lance-lunique-luge-800-metres",
+      "description": "The 22 March 2018 inauguration report announces public rides from 23 March. Later coverage confirms the month."
+    },
+    {
+      "name": "Le Mauricien — Tulawaka Gold Coaster",
+      "url": "https://www.lemauricien.com/featured/le-tulawaka-gold-coaster-descentes-vertigineuses-pour-petits-et-grands/199256/",
+      "description": "Confirms a March 2018 launch. The park’s senior operations manager reports 45 km/h. This installation-specific figure takes precedence over the current general product rating. No independent measurement was found."
+    },
+    {
+      "name": "Le Défi — Tulawaka Gold Coaster",
+      "url": "https://defimedia.info/tulawaka-gold-coaster-montee-dadrenaline-au-casela",
+      "description": "Two seats, rider-controlled brakes, stainless steel rails and a reported top speed of 45 km/h."
+    },
+    {
+      "name": "Wiegand — Alpine Coaster",
+      "url": "https://www.wiegandslide.com/en/products/alpine-coaster.html",
+      "description": "The current product page gives 40 km/h for the family without identifying Casela."
+    },
+    {
+      "name": "Casela Nature Parks — visitor map",
+      "url": "https://caselaparks.com/wp-content/uploads/2026/04/websiteMap1837x1307-Apr26-1.jpg",
+      "description": "Tulawaka has its own marker, number 7, beyond Pangia."
+    }
+  ],
+  "history": [
+    {
+      "date": "2017",
+      "title": "Coaster built",
+      "sources": [
+        {
+          "name": "Wiegand — Casela Alpine Coaster",
+          "url": "https://www.wiegandslide.com/en/products/alpine-coaster/references.html?wgrls=271"
+        }
+      ]
+    },
+    {
+      "date": "2018-03",
+      "title": "Opened to the public",
+      "sources": [
+        {
+          "name": "L’Express — Tulawaka launch",
+          "url": "https://lexpress.mu/video/328462/tulawaka-gold-coaster-ride-casela-lance-lunique-luge-800-metres"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

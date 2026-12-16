@@ -4,6 +4,7 @@ import type { StudioState } from "./app";
 import { collections, type CollectionName } from "./core/collections";
 import { comparableFormValues, setEditorDirty } from "./core/dirty-state";
 import {
+  eventRunReferences,
   inboundReferences,
   serializeRecord,
   validateRepository,
@@ -88,6 +89,9 @@ export function openEditor(
 ) {
   const definition = collections[collection];
   const original = previous?.data ?? defaults ?? initialRecord(collection);
+  const linkedEditions = collection === "events" && previous
+    ? state.entries.flatMap(eventRunReferences).filter((ref) => ref.eventId === previous.data.id)
+    : [];
   let directImageFile: File | undefined;
   let current: Record<string, unknown> = original;
   const evaluate = (values: FormValues) => {
@@ -125,6 +129,13 @@ export function openEditor(
       (issue) =>
         issue.path === candidate.path || extraEntries.some((entry) => entry.path === issue.path),
     );
+    for (const { eventRunId } of linkedEditions) {
+      if (!Array.isArray(current.runs) || !current.runs.some((run) => run.id === eventRunId)) {
+        issues.push({ path: candidate.path, field: "runs",
+          message: `Edition '${eventRunId}' is still referenced. Update its appearances first.` });
+        break;
+      }
+    }
     return { candidate, resources, extraEntries, issues, schemaResult };
   };
   const fields = schemaFields(definition, state, original, (imported) => {
@@ -169,6 +180,9 @@ export function openEditor(
         action: async (values) => {
           const { resources } = evaluate(values);
           const parsed = definition.schema.parse(current) as Record<string, unknown>;
+          if (collection === "events" && Array.isArray(parsed.runs)) {
+            for (const run of parsed.runs) run.id ??= crypto.randomUUID();
+          }
           const candidate = pendingEntry(state, collection, previous, parsed);
           const oldFile = previous && state.files.find((file) => file.path === previous.path);
           const targetFile = state.files.find((file) => file.path === candidate.path);

@@ -1,0 +1,96 @@
+---
+type Props = { footer?: boolean };
+const { footer = false } = Astro.props;
+---
+
+<details hidden data-unit-picker class="relative ml-auto shrink-0 text-sm font-medium">
+  <summary class="flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 text-sky-300 hover:bg-sky-300/10 focus-visible:outline-2 focus-visible:outline-sky-300 [&::-webkit-details-marker]:hidden">
+    <span class:list={[!footer && "sr-only"]}>Units</span>
+    <span data-current-units>m · km/h</span>
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m3 6 5 5 5-5"/></svg>
+  </summary>
+  <form class:list={["absolute right-0 z-50 w-64 max-w-[calc(100vw-3rem)] space-y-3 rounded-xl border border-slate-600 bg-slate-900 p-4 text-slate-100 shadow-xl", footer ? "bottom-full mb-1" : "mt-1"]}>
+    <div class="flex items-center justify-between">
+      <p class="font-semibold text-white">Display units</p>
+      <button type="button" aria-label="Close unit picker" class="-my-2 -mr-2 grid size-9 cursor-pointer place-items-center rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 3 10 10M13 3 3 13"/></svg>
+      </button>
+    </div>
+    {[
+      { key: "distance", label: "Distance", options: [["m", "Metres"], ["ft", "Feet"]] },
+      { key: "speed", label: "Speed", options: [["km/h", "km/h"], ["mph", "mph"]] },
+    ].map(({ key, label, options }) => (
+      <fieldset>
+        <legend class="mb-1 text-slate-300">{label}</legend>
+        <div class="grid grid-cols-2 gap-1 rounded-lg bg-slate-950 p-1">
+          {options.map(([value, name]) => (
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name={key} value={value} />
+              <span class="block rounded-md py-2 text-center peer-checked:bg-oadb-mint peer-checked:font-semibold peer-checked:text-slate-950 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-300">{name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <p class="text-xs text-slate-400">Applies across OADB on this browser.</p>
+  </form>
+</details>
+
+<script>
+  import { displayUnits } from "../lib/units";
+
+  const pickers = document.querySelectorAll<HTMLDetailsElement>("[data-unit-picker]");
+  function sync() {
+    const { distance, speed } = displayUnits();
+    for (const picker of pickers) {
+      picker.hidden = false;
+      picker.querySelector("[data-current-units]")!.textContent = distance + " · " + speed;
+      for (const option of picker.querySelectorAll("input")) {
+        option.checked = option.value === (option.name === "distance" ? distance : speed);
+      }
+    }
+    document.dispatchEvent(new Event("unitschange"));
+  }
+
+  for (const picker of pickers) {
+    picker.addEventListener("change", (event) => {
+      const input = event.target as HTMLInputElement;
+      document.documentElement.dataset[input.name] = input.value;
+      try {
+        localStorage.setItem("oadb:" + input.name, input.value);
+      } catch {
+        // Preferences still apply to this page when storage is disabled.
+      }
+      sync();
+    });
+    const close = () => {
+      picker.open = false;
+      picker.querySelector("summary")!.focus();
+    };
+    picker.querySelector("button")!.onclick = close;
+    picker.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && picker.open) close();
+    });
+    picker.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !picker.contains(event.relatedTarget as Node)) picker.open = false;
+    });
+  }
+  document.addEventListener("click", (event) => {
+    for (const picker of pickers) if (!picker.contains(event.target as Node)) picker.open = false;
+  });
+  function restore() {
+    try {
+      const { dataset } = document.documentElement;
+      dataset.distance = localStorage.getItem("oadb:distance") ?? "m";
+      dataset.speed = localStorage.getItem("oadb:speed") ?? "km/h";
+      sync();
+    } catch {
+      // Keep in-page preferences if storage is unavailable.
+    }
+  }
+  window.addEventListener("pageshow", (event) => { if (event.persisted) restore(); });
+  window.addEventListener("storage", (event) => {
+    if (!event.key || event.key === "oadb:distance" || event.key === "oadb:speed") restore();
+  });
+  sync();
+</script>

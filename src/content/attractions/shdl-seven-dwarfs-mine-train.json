@@ -1,0 +1,90 @@
+{
+  "id": "shdl-seven-dwarfs-mine-train",
+  "slug": "shdl-seven-dwarfs-mine-train",
+  "parkId": "q865312",
+  "name": "Seven Dwarfs Mine Train",
+  "status": "operating",
+  "draft": false,
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "vekoma-seven-dwarfs-mine-train"
+  },
+  "enclosingParkRegionId": "shdl-fantasyland",
+  "environment": "outdoor",
+  "description": "Swinging mine cars run through the dwarfs’ diamond mine.",
+  "location": {
+    "lat": 31.1476374,
+    "lng": 121.6554942
+  },
+  "heightRestrictionCm": {
+    "min": 97
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "walt-disney-imagineering",
+      "role": "designer"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Shanghai Disney Resort",
+      "url": "https://www.shanghaidisneyresort.com/en/experience?group=attraction",
+      "description": "Current Shanghai Disneyland attraction, land and visitor requirements."
+    },
+    {
+      "name": "Disney Parks Blog",
+      "url": "https://disneyparksblog.com/disney-experiences/celebrate-snow-white-at-disney-parks-around-the-world/",
+      "description": "Confirms the Shanghai opening day."
+    },
+    {
+      "name": "Vekoma — Seven Dwarfs Mine Train",
+      "url": "https://www.vekoma.com/custom-designed-coasters/seven-dwarfs-mine-train",
+      "description": "The installed base identifies Shanghai and Florida as two installations of the same Vekoma and Imagineering design."
+    },
+    {
+      "name": "Wikipedia — Seven Dwarfs Mine Train",
+      "url": "https://en.wikipedia.org/wiki/Seven_Dwarfs_Mine_Train",
+      "description": "Reports identical layouts, steel track, two chain lifts and shared design figures. Length, drop and speed are approximate. Fleet size is not confirmed separately for Shanghai."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/4062586398",
+      "description": "Mapped location for 七个小矮人矿山车 at Shanghai Disneyland. OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2016-06-16",
+      "title": "Opened to guests",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 610,
+    "metrics": {
+      "dropM": 12,
+      "maxSpeedKmh": 55,
+      "inversionsCount": 0
+    }
+  },
+  "vehicles": {
+    "carsPerTrain": 5,
+    "notes": "The shared design has five four-seat cars per train."
+  }
+}

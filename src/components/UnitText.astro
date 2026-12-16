@@ -1,0 +1,14 @@
+---
+import type { unitText } from "../lib/units";
+
+type Props = { value: ReturnType<typeof unitText> };
+const { value } = Astro.props;
+---
+{typeof value === "string" ? value : (
+  <>
+    <span data-distance-unit={value.feet && "m"} data-speed-unit={value.mph && "km/h"}>{value.text}</span>
+    {value.feet && <span data-distance-unit="ft" data-speed-unit={value.both && "km/h"}>{value.feet}</span>}
+    {value.mph && <span data-speed-unit="mph" data-distance-unit={value.both && "m"}>{value.mph}</span>}
+    {value.both && <span data-distance-unit="ft" data-speed-unit="mph">{value.both}</span>}
+  </>
+)}

@@ -21,7 +21,7 @@
   },
   "capacity": {
     "seatsPerVehicle": 4,
-    "notes": "The park advertises an approximately 70-second ride; loading time, dispatch interval, fleet size and hourly throughput are unverified."
+    "notes": "The park gives a ride time of about 70 seconds per car."
   },
   "trajectory": {
     "guidance": [
@@ -35,7 +35,8 @@
     "trackMaterial": "steel",
     "metrics": {
       "steepestDropDeg": 120,
-      "inversionsCount": 2
+      "inversionsCount": 2,
+      "heightM": 30
     }
   },
   "sources": [
@@ -45,9 +46,9 @@
       "description": "Checked 2026-11-15. Names the El Loco coaster, locates it on the first floor of 欢乐时光, gives a 120° drop, four people per car, approximately 70 seconds and minimum rider height 1.35 m. Approximate ride duration is not a measured dispatch cycle."
     },
     {
-      "name": "Happy Valley Tianjin — daily ride operating schedule",
+      "name": "天津欢乐谷 · Equipment timetable",
       "url": "https://tj.happyvalley.cn/ajax/get_sbxx.aspx",
-      "description": "Read 2026-11-15: schedule headed November 15 lists 愤怒的小鸟 in 欢乐时光区 with operating hours 10:30–21:30. Supports current operating status; individual-day operations remain subject to the park’s posted conditions."
+      "description": "On 15 December 2026 the park listed 愤怒的小鸟 in 欢乐时光 with hours of 10:30–16:30."
     },
     {
       "name": "Happy Valley Tianjin — official park overview",
@@ -62,12 +63,27 @@
     {
       "name": "English Wikipedia — Crazy Bird",
       "url": "https://en.wikipedia.org/wiki/Crazy_Bird",
-      "description": "Checked 2026-11-15. Supports English/Chinese identity, indoor steel construction, chain lift, 390 m length, two inversions (dive loop and inline twist), and reported opening on 2013-12-22. Exact opening day lacks recovered primary corroboration. The infobox labels 30 m as drop, while other sources use 30 m as height; neither measurement is asserted here."
+      "description": "Supports the indoor steel coaster, chain lift, two inversions and reported 22 December 2013 opening. Its 390 m length is consistent with the operator’s rounded 400 m. It labels 30 m as a drop, which the operator identifies as height. Its four-car fleet lacks operator confirmation."
     },
     {
       "name": "Tianjin Enorth — pre-opening park visit, 24 July 2013",
       "url": "https://news.enorth.com.cn/system/2013/07/23/011168249.shtml",
       "description": "Contemporary local reporting identifies 愤怒的小鸟 as an Elloco, describes 欢乐时光 as an indoor hall and announces park opening for July 27. Some equipment still needed commissioning; park opening is not proof this coaster opened that day."
+    },
+    {
+      "name": "天津欢乐谷 · 2015 summer guide",
+      "url": "https://tj.happyvalley.cn/Activity/2015carnival/index2.shtml",
+      "description": "Explicitly gives a 30 m height, approximately 400 m of track, four seats per car and a 120° drop. The height is better supported than an equal drop measurement. Retain the more specific reported length of 390 m."
+    },
+    {
+      "name": "Wikidata · Crazy Bird",
+      "url": "https://www.wikidata.org/wiki/Q17986714",
+      "description": "English identity and article for Crazy Bird. CC0."
+    },
+    {
+      "name": "Richard Bannister · 7 October 2013",
+      "url": "https://www.bannister.org/coasters/trips/2013/1007.htm#happy_valley_tianjin",
+      "description": "The visitor rode Fjord Flying Dragon and reported the other three coasters and the chute ride had yet to open in early October. The July park launch alone cannot date those rides."
     }
   ],
   "history": [
@@ -81,6 +97,33 @@
           "newValue": "operating"
         }
       ]
+    },
+    {
+      "date": "2014-07",
+      "title": "Riders escorted off a stopped car",
+      "sources": [
+        {
+          "name": "Jin Wan Bao via Enorth · 31 August 2014",
+          "url": "https://news.enorth.com.cn/system/2014/08/31/012117580.shtml",
+          "description": "Reports a stop during the climb in late July. Four riders left on foot with staff assistance."
+        }
+      ]
+    },
+    {
+      "date": "2022-05-01",
+      "title": "Ride resumes after a brief stoppage",
+      "sources": [
+        {
+          "name": "Sina Finance · 2 May 2022",
+          "url": "https://finance.sina.com.cn/chanjing/wddc/2022-05-02/doc-imcwiwst5239176.shtml",
+          "description": "Park staff reported that the ride reopened after a test run about half an hour later."
+        }
+      ]
     }
-  ]
+  ],
+  "enclosingParkRegionId": "happy-valley-tianjin-happy-time",
+  "imageIds": [
+    "a77d2d90-b05e-4034-a707-8506badf58ad"
+  ],
+  "primaryImageId": "a77d2d90-b05e-4034-a707-8506badf58ad"
 }

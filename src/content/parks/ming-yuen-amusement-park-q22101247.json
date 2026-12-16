@@ -3,7 +3,8 @@
   "slug": "ming-yuen-amusement-park",
   "wikidataId": "Q22101247",
   "name": "Ming Yuen Amusement Park",
-  "status": "operating",
+  "localName": "明園遊樂場",
+  "status": "defunct",
   "address": {
     "locality": "Yau Tsim Mong District",
     "countryCode": "CN"
@@ -12,5 +13,58 @@
     "name": "Hong Kong",
     "wikidataId": "Q8646"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "University of Hong Kong Libraries, 新春行樂, p. 5",
+      "url": "https://lib.hku.hk/files/general/research/guides/newyear2007posters.pdf#page=5",
+      "description": "Lists 明園遊樂場 in Mong Kok separately from 名園 and 月園遊樂場 in North Point."
+    }
+  ],
+  "history": [
+    {
+      "date": "1950-07-07",
+      "title": "Ming Yuen Amusement Park opened",
+      "sources": [
+        {
+          "name": "百年香港華人娛樂, p. 137",
+          "url": "https://online.flipbuilder.com/pfzs/xded/files/basic-html/page137.html",
+          "description": "Dates the opening of 明園遊樂場 on part of the former Oriental Tobacco Factory site at Nathan Road and Dundas Street in Mong Kok."
+        }
+      ],
+      "changes": [{ "path": "status", "newValue": "operating" }]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1951",
+          "sources": [
+            {
+              "name": "Wikidata Q22101247",
+              "url": "https://www.wikidata.org/wiki/Special:EntityData/Q22101247.json",
+              "description": "Pairs Ming Yuen Amusement Park with 明園遊樂場 in Yau Ma Ti/Mong Kok and gives 1951 for dissolution without a supporting reference."
+            },
+            {
+              "name": "西環的黃金歲月, 淺談香港遊樂場的發展, May 2016",
+              "url": "https://oceandeeop3000.blogspot.com/2016/05/blog-post.html?m=0",
+              "description": "Places closure in early 1951 after the landowner sought to recover the site."
+            }
+          ]
+        },
+        {
+          "date": "1952",
+          "sources": [
+            {
+              "name": "鄭寶鴻, 旺角舊日風光（一）, 松柏之聲, 15 December 2021, p. 2",
+              "url": "https://charityservices.sjs.org.hk/uploads/Voice_532_Dec.pdf#page=2",
+              "description": "Reports closure in 1952 and traces redevelopment of the Nathan Road plot for a department store and a tea house. The store site later became Sino Centre."
+            }
+          ]
+        }
+      ],
+      "title": "Ming Yuen Amusement Park closed permanently",
+      "description": "Accounts disagree on the year of closure. The site was subsequently redeveloped.",
+      "changes": [{ "path": "status", "oldValue": "operating", "newValue": "defunct" }]
+    }
+  ]
 }

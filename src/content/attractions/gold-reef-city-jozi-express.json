@@ -1,0 +1,102 @@
+{
+  "id": "gold-reef-city-jozi-express",
+  "slug": "jozi-express",
+  "draft": false,
+  "parkId": "q1483280",
+  "name": "Jozi Express",
+  "status": "operating",
+  "attractionType": "ride",
+  "sources": [
+    {
+      "name": "Tsogo Sun — Jozi Express",
+      "url": "https://www.tsogosun.com/casino/gold-reef-city-jozi-express/",
+      "description": "Ride page checked 16 December 2026. The operator lists this attraction as open."
+    },
+    {
+      "name": "Tsogo Sun — Theme Park Guide",
+      "url": "https://zb2g8qspmxpc-u2909.pressidiumcdn.com/wp-content/uploads/2026/03/GRC22_TP22_GuideMapAlwaysOn-1.pdf",
+      "description": "The colour key places this attraction in Lost Reef. Guide linked on 16 December 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Jozi Express",
+      "url": "https://www.openstreetmap.org/node/5291419687",
+      "description": "ODbL. Named point within the theme park."
+    },
+    {
+      "name": "Park World — Gold Reef City, 1 June 2008",
+      "url": "https://parkworld-online.com/gold-reef-city/",
+      "description": "Reports that the Zierer coaster came from Japan."
+    },
+    {
+      "name": "Coasterpedia — Jozi Express",
+      "url": "https://coasterpedia.net/wiki/Jozi_Express",
+      "description": "Identifies a custom Force layout, December 2004 opening, seven two-seat cars, friction-wheel lift, duration, throughput and dimensions."
+    },
+    {
+      "name": "Zierer — Force Coaster",
+      "url": "https://www.zierer.com/en/products/coasters/force-coaster",
+      "description": "Manufacturer family and friction-wheel drive."
+    },
+    {
+      "name": "IOL — Get taken for a ride, January 2005",
+      "url": "https://iol.co.za/entertainment/whats-on/2005-01-13-get-taken-for-a-ride/",
+      "description": "Reports the recent launch and rounds the track length to 700 metres."
+    },
+    {
+      "name": "Navel Land — ride and layout retrospective",
+      "url": "https://ricebag.net/travelreport/navelland-defunct/",
+      "description": "The author proposes Super Dragon in Ōmuta based on layout and scale. The identification is tentative."
+    }
+  ],
+  "history": [
+    {
+      "date": "2004-12",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-force-coaster",
+    "customConfiguration": true
+  },
+  "enclosingParkRegionId": "gold-reef-city-lost-reef",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "location": {
+    "lat": -26.2347518,
+    "lng": 28.0154562
+  },
+  "description": "A roller coaster with a tyre-driven lift and a succession of sweeping turns.",
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "trajectory": {
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 24,
+      "maxSpeedKmh": 68,
+      "inversionsCount": 0
+    },
+    "lengthM": 702,
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ]
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "seatsPerVehicle": 14,
+    "ridersPerHour": 600,
+    "ridersPerHourMethod": "claimed",
+    "cycleTimeSeconds": 90
+  },
+  "vehicles": {
+    "carsPerTrain": 7
+  }
+}

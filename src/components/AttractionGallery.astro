@@ -5,17 +5,18 @@ import type { PhotoDisplay } from "../lib/data";
 
 type Props = {
   subjectName: string;
+  embedded?: boolean;
   photos: (PhotoDisplay & {
     caption?: string;
     attribution: { name: string; url?: string; licenseName: string; licenseUrl?: string };
   })[];
 };
 
-const { subjectName, photos } = Astro.props;
+const { subjectName, photos, embedded } = Astro.props;
 ---
 
-<section class="content-section min-w-0" aria-labelledby="installation-photos">
-  <h2 id="installation-photos" class="mb-4 text-xl font-semibold">Images</h2>
+<section class:list={["min-w-0", embedded ? "mt-3" : "content-section"]} aria-label={`Images of ${subjectName}`}>
+  {!embedded && <h2 class="mb-4 text-xl font-semibold">Images</h2>}
   <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
     {photos.map(({ url, fit, caption, attribution }, index) => {
       const label = `${subjectName}, image ${index + 1} of ${photos.length}`;
@@ -60,7 +61,7 @@ const { subjectName, photos } = Astro.props;
       </li>;
     })}
   </ul>
-  <dialog id="attraction-lightbox" aria-label={`Images of ${subjectName}`}
+  <dialog data-attraction-lightbox aria-label={`Images of ${subjectName}`}
     class="m-auto max-h-[94dvh] max-w-[94vw] overflow-y-auto rounded-xl border border-slate-700 bg-slate-950 text-slate-100 shadow-2xl backdrop:bg-black/85">
     <form method="dialog" class="flex justify-end p-1">
       <button autofocus class="min-h-11 cursor-pointer rounded-lg px-4 text-sm hover:bg-slate-800 focus-visible:outline-sky-400">Close</button>
@@ -70,8 +71,7 @@ const { subjectName, photos } = Astro.props;
 </section>
 
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>("#attraction-lightbox");
-  if (dialog) {
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>("[data-attraction-lightbox]")) {
     const selected = dialog.querySelector("[data-selected-photo]")!;
     for (const link of dialog.parentElement!.querySelectorAll<HTMLAnchorElement>("[data-photo]")) {
       link.addEventListener("click", (event) => {

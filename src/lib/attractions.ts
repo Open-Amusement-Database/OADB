@@ -1,4 +1,4 @@
-import type { Attraction, AttractionType, RideModel, VehicleRestraintType } from "../content/schemas";
+import type { Attraction, AttractionType, RideModel, TrajectoryMetric, VehicleRestraintType } from "../content/schemas";
 
 export const attractionTypeLabels = {
   ride: "Ride",
@@ -17,6 +17,12 @@ export const vehicleRestraintLabels = {
   none: "None",
   other: "Other",
 } satisfies Record<VehicleRestraintType, string>;
+
+export function preferredMetric(trajectory: Attraction["trajectory"], key: TrajectoryMetric) {
+  const reported = trajectory?.metricCandidates?.[key];
+  if (reported) return reported[0].value;
+  return key === "lengthM" || key === "trackGaugeMm" ? trajectory?.[key] : trajectory?.metrics?.[key];
+}
 
 export const defaultAttractionType = "ride";
 

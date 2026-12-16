@@ -1,0 +1,100 @@
+{
+  "id": "changsha-oriental-celestial-gauntlet",
+  "slug": "changsha-oriental-celestial-gauntlet",
+  "draft": false,
+  "name": "The Celestial Gauntlet",
+  "parkId": "q112256069",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "勇闯神界 · This looping coaster dives through two tunnels and crosses six airtime hills. Two of its three inversions are corkscrews.",
+  "rideModel": {
+    "rideModelId": "vekoma-hyper-space-warp"
+  },
+  "sources": [
+    {
+      "name": "Changsha Fantawild · 勇闯神界",
+      "url": "https://leyou.fangte.com/project/api/ParkItem/GetItemDetail?Id=813",
+      "description": "The guide allows 1 minutes."
+    },
+    {
+      "name": "Changsha Fantawild · Bilingual park map",
+      "url": "https://changsha.fangte.com/oriental/img/map_park.a7d7e7c3.jpg",
+      "description": "The visitor map identifies attractions, performance stages and height limits at the Changsha park."
+    },
+    {
+      "name": "Changsha Fantawild · 2026-12-13",
+      "url": "https://leyou.fangte.com/project/api/ParkItem/GetItemBusinessList?ParkId=61&SortType=1&SelectedDate=2026-12-13%2000%3A00%3A00",
+      "description": "The park lists 勇闯神界 in the day’s programme."
+    },
+    {
+      "name": "Theme Park Review · 14 July 2019",
+      "url": "https://themeparkreview.com/forum/topic/46269-photo-tr-changsha-oriental-heritage-amp-other-parks-71419/",
+      "description": "An opening-month visitor rode all three coasters and describes the junior coaster’s Wacky Worm layout, the rapids and the chute ride."
+    },
+    {
+      "name": "Vekoma · Celestial Gauntlet",
+      "url": "https://www.vekoma.com/news/vekoma-receives-golden-crown-award",
+      "description": "The builder identifies the Hyper Space Warp in Changsha, six airtime hills, three inversions including two corkscrews, two tunnels and a design throughput of 960 riders per hour."
+    },
+    {
+      "name": "Vekoma · Hyper Space Warp",
+      "url": "https://www.vekoma.com/sitdown-thrill-coasters/hyper-space-warp",
+      "description": "The matching two-tunnel layout has a 26.8 m lift, 720 m of track and two four-car trains seating 16 each. Its 78 km/h rating agrees closely with the park’s speed in metres per second."
+    },
+    {
+      "name": "Fantawild · Pre-opening coaster visit",
+      "url": "https://fantawild.com/newslist/show/7679.htm",
+      "description": "The park identifies Vekoma, two tunnels totalling almost 40 m and a top speed of 21.5 m/s, approximately 77.4 km/h. The report rounds to 80 km/h. The itinerary’s 100 km/h conflicts with both technical accounts."
+    },
+    {
+      "name": "Changsha Fantawild · Visitor guide",
+      "url": "https://changsha.fangte.com/oriental/static/cityMsg/changsha.json",
+      "description": "The park gives its address, project descriptions and recommended routes. The mobile guide uses park 61."
+    }
+  ],
+  "history": [
+    {
+      "date": "2019-07-06",
+      "title": "Opens with Oriental Heritage",
+      "sources": [
+        {
+          "name": "Fantawild · Opening day",
+          "url": "https://fantawild.com/newslist/show/7681.htm",
+          "description": "The park opened to the public in Ningxiang on 6 July 2019. The report names the two large coasters, rapids, chute ride, carousel, Swirling Hats and several indoor attractions."
+        }
+      ]
+    }
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 140
+  },
+  "capacity": {
+    "cycleTimeSeconds": 60,
+    "notes": "Hourly throughput is the manufacturer’s design figure. The park quotes the visit duration separately.",
+    "ridersPerHour": 960,
+    "ridersPerHourMethod": "claimed",
+    "ridersPerCycle": 16
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 720,
+    "metrics": {
+      "heightM": 26.8,
+      "maxSpeedKmh": 78,
+      "inversionsCount": 3
+    }
+  },
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 4,
+    "seatsPerVehicle": 16
+  }
+}

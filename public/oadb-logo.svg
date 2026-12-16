@@ -5,43 +5,74 @@
     @media (prefers-color-scheme: dark) {
       svg { color: #fff; color: var(--oadb-color, #fff); }
     }
+    /* The hero view opts into motion. Counter-rotate the cabins to keep them upright. */
+    #hero:target ~ * {
+      --turn: spin 60s linear infinite;
+    }
+    .wheel {
+      transform-origin: 66px 66px;
+      animation: var(--turn);
+    }
+    #cabin {
+      animation: var(--turn) reverse;
+    }
+    @supports (offset-path: path("M0 0H1")) {
+      #hero:target ~ .car {
+        transform: none;
+        /* Lower the car slightly at the crest so both wheels stay on the curved rail. */
+        offset-path: path("M120 112 C139 96 146 38 167 38 S193 96 213 112");
+        animation: ride 10s infinite, reveal 10s linear infinite;
+      }
+    }
+    @keyframes spin {
+      to { transform: rotate(1turn); }
+    }
+    @keyframes ride {
+      0% { offset-distance: 0%; animation-timing-function: cubic-bezier(.33,.56,.67,.91); }
+      16% { offset-distance: 50%; animation-timing-function: cubic-bezier(.33,.09,.67,.44); }
+      32%, 100% { offset-distance: 100%; }
+    }
+    @keyframes reveal {
+      0%, 1%, 31%, 100% { opacity: 0; }
+      2.5%, 29.5% { opacity: 1; }
+    }
   </style>
+  <view id="hero" viewBox="14 9 391 114"/>
   <defs>
-    <mask id="oadb-cabin-windows" maskUnits="userSpaceOnUse" x="16" y="12" width="100" height="110">
-      <path fill="#fff" d="M16 12h100v110H16z"/>
-      <rect x="58" y="19" width="16" height="10" rx="3" fill="#000"/>
-      <rect x="23" y="41" width="16" height="10" rx="3" fill="#000"/>
-      <rect x="93" y="41" width="16" height="10" rx="3" fill="#000"/>
-      <rect x="23" y="81" width="16" height="10" rx="3" fill="#000"/>
-      <rect x="93" y="81" width="16" height="10" rx="3" fill="#000"/>
-      <rect x="58" y="102" width="16" height="10" rx="3" fill="#000"/>
+    <path id="cabin" d="M-5-7H5Q8-7 9-4l-1 9Q8 8 5 8H-5Q-8 8-8 5l-1-9q1-3 4-3z M-5-3h10v5H-5z"/>
+    <g id="cabins">
+      <use href="#cabin" x="66" y="24"/>
+      <use href="#cabin" x="31" y="46"/>
+      <use href="#cabin" x="101" y="46"/>
+      <use href="#cabin" x="31" y="86"/>
+      <use href="#cabin" x="101" y="86"/>
+      <use href="#cabin" x="66" y="107"/>
+    </g>
+    <mask id="oadb-cabin-windows" maskUnits="userSpaceOnUse" x="12" y="12" width="108" height="110">
+      <path fill="#fff" d="M12 12h108v110H12z"/>
+      <use class="wheel" href="#cabins" fill="#000"/>
     </mask>
   </defs>
   <!-- O: Ferris wheel with six gondolas -->
-  <g fill="none" stroke="currentColor" mask="url(#oadb-cabin-windows)">
-    <circle cx="66" cy="66" r="40" stroke-width="5.5"/>
-    <path d="M66 26v80M31.36 46l69.28 40M31.36 86l69.28-40" stroke-width="3.5"/>
-    <path d="M66 66 52 117m14-51 14 51M46 117h40" stroke-width="4" stroke-linecap="round"/>
+  <g mask="url(#oadb-cabin-windows)">
+    <path fill="none" stroke="currentColor" d="M66 66 52 117m14-51 14 51M46 117h40" stroke-width="4" stroke-linecap="round"/>
+    <g class="wheel" fill="none" stroke="currentColor">
+      <circle cx="66" cy="66" r="40" stroke-width="5.5"/>
+      <path d="M66 26v80M31.36 46l69.28 40M31.36 86l69.28-40" stroke-width="3.5"/>
+    </g>
+    <circle cx="66" cy="66" r="7" fill="currentColor"/>
   </g>
-  <g fill="currentColor" fill-rule="evenodd">
-    <circle cx="66" cy="66" r="7"/>
-    <path transform="translate(66 24)" d="M-5-7H5Q8-7 9-4l-1 9Q8 8 5 8H-5Q-8 8-8 5l-1-9q1-3 4-3z M-5-3h10v5H-5z"/>
-    <path transform="translate(31 46)" d="M-5-7H5Q8-7 9-4l-1 9Q8 8 5 8H-5Q-8 8-8 5l-1-9q1-3 4-3z M-5-3h10v5H-5z"/>
-    <path transform="translate(101 46)" d="M-5-7H5Q8-7 9-4l-1 9Q8 8 5 8H-5Q-8 8-8 5l-1-9q1-3 4-3z M-5-3h10v5H-5z"/>
-    <path transform="translate(31 86)" d="M-5-7H5Q8-7 9-4l-1 9Q8 8 5 8H-5Q-8 8-8 5l-1-9q1-3 4-3z M-5-3h10v5H-5z"/>
-    <path transform="translate(101 86)" d="M-5-7H5Q8-7 9-4l-1 9Q8 8 5 8H-5Q-8 8-8 5l-1-9q1-3 4-3z M-5-3h10v5H-5z"/>
-    <path transform="translate(66 107)" d="M-5-7H5Q8-7 9-4l-1 9Q8 8 5 8H-5Q-8 8-8 5l-1-9q1-3 4-3z M-5-3h10v5H-5z"/>
-  </g>
+  <use class="wheel" href="#cabins" fill="currentColor" fill-rule="evenodd"/>
   <!-- A: rounded coaster hill, with a crossbeam and a car at the crest -->
   <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
     <path d="M120 112c19-16 27-76 47-76s26 60 46 76" stroke-width="8"/>
     <path d="M139 83h56" stroke-width="6"/>
   </g>
-  <g fill="currentColor" transform="rotate(10 171 30)">
-    <path d="M155 21h7l2 4h10l2-4h9l-4 8a4 4 0 0 1-4 2h-16a4 4 0 0 1-4-3z"/>
-    <circle cx="163" cy="34" r="2.5"/>
-    <circle cx="177" cy="34" r="2.5"/>
-    <circle cx="170" cy="21" r="3.5"/>
+  <g class="car" fill="currentColor" transform="rotate(10 171 30) translate(170 40)">
+    <path d="M-15-19h7l2 4h10l2-4h9l-4 8a4 4 0 0 1-4 2h-16a4 4 0 0 1-4-3z"/>
+    <circle cx="-7" cy="-6" r="2.5"/>
+    <circle cx="7" cy="-6" r="2.5"/>
+    <circle cy="-19" r="3.5"/>
   </g>
   <!-- D and B -->
   <path fill="currentColor" fill-rule="evenodd" d="

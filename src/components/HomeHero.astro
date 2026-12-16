@@ -76,13 +76,16 @@ const candidates: HeroImage[] = images.flatMap(({ data }) => {
     <div data-hero-slides class="absolute inset-0"></div>
     <div class="hero-shade absolute inset-0"></div>
   </div>
-  <img
-    src="/oadb-logo.svg"
-    alt="OADB"
-    width="379"
-    height="106"
-    class="mx-auto h-auto w-full max-w-72 drop-shadow-lg sm:max-w-md"
-  />
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="/oadb-logo.svg#hero" />
+    <img
+      src="/oadb-logo.svg"
+      alt="OADB"
+      width="379"
+      height="106"
+      class="mx-auto h-auto w-full max-w-72 drop-shadow-lg sm:max-w-md"
+    />
+  </picture>
   <h1 id="hero-heading" class="mt-6 text-xl font-semibold drop-shadow-lg sm:text-3xl">Open Amusement Database</h1>
   <div class="relative z-20 mx-auto mt-8 max-w-2xl"><EntitySearch large /></div>
   <p class="mt-4 text-sm text-slate-200">Looking for inspiration? <a href="/parks">Browse parks by country</a> or <a href="/query">build a query</a>.</p>

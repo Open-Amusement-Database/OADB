@@ -1,4 +1,5 @@
 ---
+import UnitPicker from "../components/UnitPicker.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { buildQueryDatabase } from "../lib/query-database";
 import { fields } from "../lib/query";
@@ -8,7 +9,10 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
 ---
 
 <BaseLayout title="Query" description="Filter, compare and sort OADB parks and attractions or write a read-only SQL query.">
-  <h1 class="text-3xl font-bold sm:text-4xl">Query explorer</h1>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h1 class="text-3xl font-bold sm:text-4xl">Query explorer</h1>
+    <UnitPicker />
+  </div>
   <p class="meta-text mt-2">Filter and compare parks and attractions, or write your own SQLite query.</p>
   <noscript>Enable JavaScript to build and run queries.</noscript>
   <form id="query" class="glass-card mt-6 flex flex-col gap-5" data-countries={JSON.stringify(countries)}>
@@ -47,12 +51,13 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
           <option value="">Load an example…</option>
           <option value="countries">Parks by country</option>
           <option value="rides">Tallest operating rides</option>
+          <option value="candidates">Compare reported ride measurements</option>
           <option value="join">Rides per park · join</option>
         </select>
       </div>
       <textarea id="sql" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-help" required></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <p id="sql-help" class="text-sm text-slate-300">One read-only SELECT or WITH query. Each page returns up to 50 rows within 1.5 seconds.</p>
+        <p id="sql-help" class="text-sm text-slate-300">SQL uses stored units regardless of display preferences. One read-only SELECT or WITH query. Each page returns up to 50 rows within 1.5 seconds. Downloads re-run paginated queries in batches. Use a stable ORDER BY for consistent results.</p>
         <button type="button" id="load-builder" class="quiet text-sky-300">Use builder SQL</button>
       </div>
       <details class="text-sm text-slate-300">
@@ -63,6 +68,9 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
             <p class="mt-1 font-mono text-xs leading-6">{["id", ...(name === "attractions" ? ["park_id"] : []), ...Object.keys(columns), "url"].join(", ")}</p>
           </div>
         ))}
+        <h3 class="mt-3 font-mono font-semibold text-teal-300">metric_candidates</h3>
+        <p class="mt-1 font-mono text-xs leading-6">attraction_id, park_id, metric, value, preference</p>
+        <p>Only measurements with conflicting reports appear here. Preference 1 is the value shown on the ride page and used for corresponding attractions columns. Join on both attraction_id and park_id.</p>
         <p class="mt-3">Join attractions.park_id to parks.id. A relocated attraction has a row per park and keeps its ID. Flags use 1 and 0. Missing values are NULL.</p>
       </details>
     </fieldset>
@@ -102,7 +110,22 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
         <tbody class="divide-y divide-slate-800"></tbody>
       </table>
     </div>
-    <p class="meta-text mt-3">Counts include all recorded installations, including former ones. Opening and closing years use dated operating history. A dash means the value is unknown.</p>
+    <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
+      <p class="meta-text min-w-0 flex-[1_1_32rem]">Counts include all recorded installations, including former ones. Opening and closing years use dated operating history. A dash means the value is unknown.</p>
+      <details id="download" hidden class="relative ml-auto text-sm">
+        <summary class="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-600 bg-slate-900 px-3 font-semibold text-sky-300 hover:border-teal-400 [&::-webkit-details-marker]:hidden">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M2 10v3h12v-3"/></svg>
+          Download results
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </summary>
+        <div class="absolute right-0 bottom-full z-10 mb-1 w-52 rounded-xl border border-slate-600 bg-slate-900 p-1.5 shadow-xl">
+          <p class="px-3 py-1 text-xs text-slate-400">All matching rows</p>
+          <button type="button" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-800" data-format="csv">Download as CSV</button>
+          <button type="button" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-800" data-format="json">Download as JSON</button>
+        </div>
+      </details>
+    </div>
+    <p id="download-status" role="status" class="meta-text mt-2 text-right empty:hidden"></p>
   </section>
 </BaseLayout>
 

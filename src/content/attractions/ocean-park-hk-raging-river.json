@@ -1,0 +1,100 @@
+{
+  "id": "ocean-park-hk-raging-river",
+  "slug": "ocean-park-hk-raging-river",
+  "draft": false,
+  "name": "Raging River",
+  "parkId": "q1207908",
+  "status": "defunct",
+  "attractionType": "ride",
+  "description": "A double-station log flume with two tunnels on the hillside above Tai Shue Wan.",
+  "sources": [
+    {
+      "name": "ParkVault — the original park and 1984 expansion",
+      "url": "https://parkvault.net/2016/09/18/welcome-to-ocean-park-part-1-of-our-look-at-their-history/",
+      "description": "The supplier at the time was Arrow-Huss. The model reference follows the Arrow product line."
+    },
+    {
+      "name": "Hong Kong EPD — Ocean Park redevelopment, appendix 3.4",
+      "url": "https://www.epd.gov.hk/eia/files/applications/en/pp_125/eia_1632/progress/action_3007/EIA/pdf/Appendices/App3.4.pdf",
+      "description": "Existing installations, distinct from the separate tables of proposals."
+    },
+    {
+      "name": "香港海洋公園 — history and former attractions",
+      "url": "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92"
+    },
+    {
+      "name": "Hong Kong Extras — Ocean Park and its redevelopment",
+      "url": "https://www.hongkongextras.com/_ocean_park"
+    }
+  ],
+  "enclosingParkRegionId": "ocean-park-hk-adventure-land",
+  "rideModel": {
+    "rideModelId": "arrow-dynamics-log-flume"
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "history": [
+    {
+      "date": "1984-04-14",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "香港海洋公園 — history and former attractions",
+          "url": "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Reopened after refurbishment with boats supplied by Interlink",
+      "sources": [
+        {
+          "name": "ParkVault — the original park and 1984 expansion",
+          "url": "https://parkvault.net/2016/09/18/welcome-to-ocean-park-part-1-of-our-look-at-their-history/",
+          "description": "The year is also recorded by Ocean Park, which places reopening in September rather than early 2002."
+        }
+      ]
+    },
+    {
+      "date": "2021-09-01",
+      "title": "Closed",
+      "sources": [
+        {
+          "name": "Hong Kong Extras — Ocean Park and its redevelopment",
+          "url": "https://www.hongkongextras.com/_ocean_park",
+          "description": "Permanent closure effective 1 September after the final operating day on 31 August."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ]
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "interlink-lg",
+      "role": "supplier",
+      "notes": "Replacement boats for the 2002 refurbishment."
+    }
+  ],
+  "imageIds": [
+    "51db8def-e99f-437a-afe3-ec1324dcadf8"
+  ],
+  "primaryImageId": "51db8def-e99f-437a-afe3-ec1324dcadf8"
+}

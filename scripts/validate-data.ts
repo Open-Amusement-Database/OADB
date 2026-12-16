@@ -102,7 +102,8 @@ async function run() {
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
   const issues = [
-    // Registry relationships validate event images and historical field values, including nested subjects.
+    // The registry resolves ownership organization IDs on organizations, parks and destinations,
+    // including historical stakes. Repository validation also checks event edition IDs and overlays.
     // Shared checks also cover event membership (including dated appearances), show/run locations
     // and park-region containment, as well as the park installations of featured attractions.
     ...validateRepository(entries, repositoryPaths),

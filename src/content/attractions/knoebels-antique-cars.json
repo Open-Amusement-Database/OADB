@@ -83,27 +83,33 @@
       ]
     }
   ],
-  "eventAppearances": [
+  "overlays": [
     {
-      "label": "Haunted Antique Cars 2026",
-      "status": "confirmed",
-      "sources": [
+      "name": "Haunted Antique Cars",
+      "runs": [
         {
-          "name": "Knoebels — official current ride directory",
-          "url": "https://knoebels.com/rides/?v=cfcdc267f6a0"
-        },
-        {
-          "name": "Knoebels — Hallo-Fun schedule and named seasonal attractions",
-          "url": "https://knoebels.com/hallo-fun/?v=cfcdc267f6a0"
-        },
-        {
-          "name": "Knoebels — 2026 dates and November–December program",
-          "url": "https://knoebels.com/calendar/?v=cfcdc267f6a0"
+          "label": "2026",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Knoebels — official current ride directory",
+              "url": "https://knoebels.com/rides/?v=cfcdc267f6a0"
+            },
+            {
+              "name": "Knoebels — Hallo-Fun schedule and named seasonal attractions",
+              "url": "https://knoebels.com/hallo-fun/?v=cfcdc267f6a0"
+            },
+            {
+              "name": "Knoebels — 2026 dates and November–December program",
+              "url": "https://knoebels.com/calendar/?v=cfcdc267f6a0"
+            }
+          ],
+          "startDate": "2026-10-09",
+          "endDate": "2026-11-01",
+          "eventId": "knoebels-hallo-fun",
+          "eventRunId": "knoebels-hallo-fun-2026"
         }
-      ],
-      "startDate": "2026-10-09",
-      "endDate": "2026-11-01",
-      "eventId": "knoebels-hallo-fun"
+      ]
     }
   ]
 }

@@ -40,6 +40,8 @@ export default async function query(request: Request) {
   if (!Number.isSafeInteger(offset) || offset < 0 || offset > 100_000)
     return error("Invalid row offset.");
 
+  // Bound download batches independently of the 50-row on-screen pages.
+  const download = input.download === true;
   const runner = resolve("scripts/query-runner.mjs");
   const database = resolve("generated/query.sqlite");
   return new Promise<Response>((respond) => {
@@ -57,7 +59,7 @@ export default async function query(request: Request) {
         env: {},
         timeout: 1500,
         killSignal: "SIGKILL",
-        maxBuffer: 320 * 1024,
+        maxBuffer: (download ? 1152 : 320) * 1024,
       },
       (failure, stdout) => {
         if (failure?.killed)
@@ -72,7 +74,7 @@ export default async function query(request: Request) {
       },
     );
     child.stdin?.on("error", () => respond(error("Could not start the query.", 503)));
-    child.stdin?.end(JSON.stringify({ sql, offset, limit: pageSize }));
+    child.stdin?.end(JSON.stringify({ sql, offset, limit: download ? 5000 : pageSize, download }));
   });
 }
 

@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths, Page } from "astro";
+import RecentUpdates from "../../components/RecentUpdates.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getHistoryUpdates, type HistoryUpdate } from "../../lib/history-subjects";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const { updates } = await getHistoryUpdates();
+  return paginate(updates, { pageSize: 25 });
+}) satisfies GetStaticPaths;
+
+type Props = { page: Page<HistoryUpdate> };
+const { page } = Astro.props;
+const { first, prev, next, last } = page.url;
+---
+
+<BaseLayout title={`Updates · Page ${page.currentPage}`}>
+  <h1 class="text-3xl font-bold sm:text-4xl">Updates</h1>
+  {page.total > 0 && (
+    <p class="meta-text mt-2">
+      {page.start + 1}–{page.end + 1} of {page.total.toLocaleString("en")} events · Newest first
+    </p>
+  )}
+  <div class="glass-card mt-6">
+    <RecentUpdates updates={page.data} />
+  </div>
+  {page.lastPage > 1 && (
+    <nav aria-label="Updates pagination" class="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm font-medium">
+      <div class="flex flex-wrap gap-x-4">
+        {first && first !== prev && <a class="hidden py-3 sm:block" href={first}>First</a>}
+        {prev && <a class="py-3" rel="prev" href={prev}>← Newer</a>}
+      </div>
+      <span class="meta-text">Page {page.currentPage} of {page.lastPage}</span>
+      <div class="flex flex-wrap justify-end gap-x-4">
+        {next && <a class="py-3" rel="next" href={next}>Older →</a>}
+        {last && last !== next && <a class="hidden py-3 sm:block" href={last}>Last</a>}
+      </div>
+    </nav>
+  )}
+</BaseLayout>

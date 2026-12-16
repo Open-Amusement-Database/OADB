@@ -27,6 +27,5 @@ export function recentHistoryUpdates(subjects: readonly HistorySubject[], today:
       if (!dates.length || dates.some((date) => dateStart(date) > today)) return [];
       return [{ subject, event, sortDate: dateStart(dates[0]) }];
     }))
-    .sort((a, b) => b.sortDate.localeCompare(a.sortDate) || a.subject.name.localeCompare(b.subject.name))
-    .slice(0, 6);
+    .sort((a, b) => b.sortDate.localeCompare(a.sortDate) || a.subject.name.localeCompare(b.subject.name));
 }

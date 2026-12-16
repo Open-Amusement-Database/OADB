@@ -13,8 +13,8 @@
     "full": "Avenue Lol Mht Choua (Deux châteaux), 2nd arrondissement, N'Djamena, Chad"
   },
   "geo": {
-    "lat": 12.1131,
-    "lng": 15.0492
+    "lat": 12.1324732,
+    "lng": 15.0481092
   },
   "administrativeHierarchy": [
     {
@@ -23,25 +23,119 @@
     },
     {
       "adminLevel": 9,
-      "name": "2ème Arrondissement"
+      "name": "2ème Arrondissement / الدائرة الثانية"
     },
     {
       "adminLevel": 10,
-      "name": "Mardjandjaffack"
+      "name": "Goudji Amral Goz قوجي أمرال قوز"
     }
   ],
   "timezone": "Africa/Ndjamena",
-  "sources": [
+  "socials": {
+    "facebook": "https://www.facebook.com/kisneland",
+    "tiktok": "https://www.tiktok.com/@kisneland_tchad"
+  },
+  "openQuestions": [
     {
-      "name": "Facebook — Kisneland",
-      "url": "https://www.facebook.com/kisneland",
-      "description": "Checked 7 December 2026. The page’s location link opens Bing Maps at 12.1131 N, 15.0492 E. The page address is Avenue Lol Mht Choua (Deux châteaux), N'Djamena. Those are the coordinates stored here."
-    },
-    {
-      "name": "OpenStreetMap contributors — reverse lookup of the Bing coordinate",
-      "url": "https://www.openstreetmap.org/node/4108112498",
-      "description": "ODbL. Checked 7 December 2026. No KisneLand feature is mapped. The reverse lookup of 12.1131 N, 15.0492 E returns the WHO Chad office on Rue de Mongo. English administrative labels are N'Djamena (admin_level 4), 2ème Arrondissement (admin_level 9) and Mardjandjaffack (admin_level 10). Chad’s first-level boundary is admin_level 4. The pin is the Facebook location, not that office. A Commons search on 7 December 2026 found no photograph of this park."
+      "question": "Which attractions are open at KisneLand today?",
+      "description": "A recent photo of the ticket board or a dated park guide would help confirm which opening-day attractions are still available and identify any additions.",
+      "leads": [
+        {
+          "name": "Alwihda Info · KisneLand opens to visitors",
+          "url": "https://www.alwihdainfo.com/tchad-le-parc-kisneland-ouvre-ses-portes-aux-visiteurs-a129237/"
+        }
+      ]
     }
   ],
-  "history": []
+  "sources": [
+    {
+      "name": "Kisneland · Facebook",
+      "url": "https://www.facebook.com/kisneland",
+      "description": "The park describes itself as a family amusement park in N’Djamena. Checked 16 December 2026."
+    },
+    {
+      "name": "Kisneland Tchad · TikTok",
+      "url": "https://www.tiktok.com/@kisneland_tchad",
+      "description": "The profile describes a children’s play venue and gives the address on Avenue Lol Mht Choua at Deux châteaux. Checked 16 December 2026."
+    },
+    {
+      "name": "Office National des Médias Audiovisuels · family visits in N’Djamena",
+      "url": "https://www.onama.td/ndjamena-les-parcs-dattractions-des-espaces-essentiels-pour-lepanouissement-des-enfants/",
+      "description": "The 2026 report interviews a mother visiting Kisneland with her two sons. It also covers a separate park in N’Djari."
+    },
+    {
+      "name": "Wikidata · KisneLand",
+      "url": "https://www.wikidata.org/wiki/Q134369487",
+      "description": "Matches the park name, city, street and both social accounts."
+    },
+    {
+      "name": "OpenStreetMap contributors · building in the ride area",
+      "url": "https://www.openstreetmap.org/way/1212829538",
+      "description": "ODbL. The point represents the park at the centre of an unnamed building inside the outdoor ride area. It does not mark the entrance."
+    },
+    {
+      "name": "Esri World Imagery · Deux Châteaux",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15.0465,12.1316,15.0493,12.1338&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+      "description": "The ride area beside the pool and sports grounds matches the opening accounts near the site identified by Wikidata. The mapped building is on the northeast side of the ride area."
+    },
+    {
+      "name": "OpenStreetMap contributors · OMS Tchad",
+      "url": "https://www.openstreetmap.org/node/4108112498",
+      "description": "ODbL. The previous location from the Facebook map link coincides with the WHO office, over two kilometres south of the rides."
+    },
+    {
+      "name": "OpenStreetMap contributors · N’Djamena",
+      "url": "https://www.openstreetmap.org/relation/3718330",
+      "description": "ODbL. The city is a first-level division of Chad at admin_level 4."
+    },
+    {
+      "name": "OpenStreetMap contributors · second arrondissement",
+      "url": "https://www.openstreetmap.org/relation/6597882",
+      "description": "ODbL. The ride area lies in this level 9 boundary."
+    },
+    {
+      "name": "OpenStreetMap contributors · Goudji Amral Goz",
+      "url": "https://www.openstreetmap.org/relation/6612145",
+      "description": "ODbL. This level 10 neighbourhood contains the park point."
+    },
+    {
+      "name": "IANA · time zone database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "Lists Africa/Ndjamena for Chad."
+    }
+  ],
+  "history": [
+    {
+      "date": "2024-01-05",
+      "title": "KisneLand opens to the public",
+      "description": "Souleymane Adam Kichine introduced the family park and its six opening attractions. The grounds also included a pool, a tennis court, a restaurant and an event space.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "operation",
+          "newValue": [
+            {
+              "organizationId": "societe-tchadienne-de-parc-kisneland",
+              "effectiveFrom": "2024-01-05"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Alwihda Info · KisneLand opens to visitors",
+          "url": "https://www.alwihdainfo.com/tchad-le-parc-kisneland-ouvre-ses-portes-aux-visiteurs-a129237/",
+          "description": "Reports the public opening on 5 January 2024 in the second arrondissement. The culture minister names the company behind the park and its chairman Souleymane Adam Kichine speaks as park director."
+        },
+        {
+          "name": "Toumaï Web Médias · 6 January 2024",
+          "url": "https://www.toumaiwebmedias.com/tchad-kisneland-nouveau-parc-des-loisirs-et-dattraction-ouvre-ses-portes-aux-publics/",
+          "description": "Identifies the private family park, its managing director and the inauguration date. Photographs show the carousel and swimming pool."
+        }
+      ]
+    }
+  ]
 }

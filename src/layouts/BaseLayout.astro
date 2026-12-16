@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import UnitPicker from "../components/UnitPicker.astro";
 import AccountMenu from "../components/AccountMenu.astro";
 import EntitySearch from "../components/EntitySearch.astro";
 import FontAwesomeIcon from "../components/FontAwesomeIcon.astro";
@@ -21,6 +22,14 @@ const page = Astro.url.pathname.replace(/\/$/, "");
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      // Apply saved units before the first paint. With scripts or storage disabled, use metric.
+      try {
+        const { dataset } = document.documentElement;
+        if (localStorage.getItem("oadb:distance") === "ft") dataset.distance = "ft";
+        if (localStorage.getItem("oadb:speed") === "mph") dataset.speed = "mph";
+      } catch { /* Keep the metric defaults when storage is unavailable. */ }
+    </script>
     <title>{title} | OADB</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
@@ -105,6 +114,7 @@ const page = Astro.url.pathname.replace(/\/$/, "");
             <FontAwesomeIcon icon={faGithub} /> View OADB on GitHub
           </a>
         </nav>
+        <UnitPicker footer />
       </div>
     </footer>
   </body>

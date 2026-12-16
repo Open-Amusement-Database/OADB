@@ -1,11 +1,11 @@
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { mkdirSync, renameSync, rmSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import type { HistoryEvent } from "../content/schemas";
+import type { HistoryEvent, TrajectoryMetric } from "../content/schemas";
 import { getParkAttractionPaths, getPublishedCollection, byId } from "./data";
 import { getCountryName } from "./countries";
 import { getOperationYears, getParkSubdivision } from "./entity-display";
-import { attractionListType, rideMaterials } from "./attractions";
+import { attractionListType, preferredMetric, rideMaterials } from "./attractions";
 import { hasWaterpark } from "./waterparks";
 import {
   buildQuery,
@@ -17,6 +17,17 @@ import {
   pageSize,
   type Table,
 } from "./query";
+
+const metricColumns = {
+  lengthM: "length_m",
+  trackGaugeMm: "track_gauge_mm",
+  heightM: "height_m",
+  dropM: "drop_m",
+  maxSpeedKmh: "speed_kmh",
+  steepestDropDeg: "steepest_drop_deg",
+  inversionsCount: "inversions",
+  maxGForce: "max_g_force",
+} satisfies Record<TrajectoryMetric, string>;
 
 function createTable<T extends Table>(db: DatabaseSync, table: T) {
   const keys = [
@@ -78,6 +89,11 @@ export async function buildQueryDatabase() {
       db.exec("BEGIN");
       const parkRow = createTable(db, "parks");
       const attractionRow = createTable(db, "attractions");
+      db.exec(`CREATE TABLE metric_candidates (
+        attraction_id TEXT, park_id TEXT, metric TEXT, value NUMERIC, preference INTEGER,
+        PRIMARY KEY (attraction_id, park_id, metric, preference)
+      )`);
+      const candidateRow = db.prepare("INSERT INTO metric_candidates VALUES (?, ?, ?, ?, ?)");
       for (const {
         props: {
           park: { data: park },
@@ -119,7 +135,11 @@ export async function buildQueryDatabase() {
           for (const credit of ride.companiesInvolved ?? []) {
             if (credit.role === "manufacturer") manufacturers.add(credit.orgId);
           }
-          const metrics = ride.trajectory?.metrics;
+          for (const [key, candidates] of Object.entries(ride.trajectory?.metricCandidates ?? {})) {
+            candidates.forEach(({ value }, i) =>
+              candidateRow.run(ride.id, park.id, metricColumns[key as TrajectoryMetric], value, i + 1),
+            );
+          }
           attractionRow({
             ...location,
             id: ride.id,
@@ -140,11 +160,11 @@ export async function buildQueryDatabase() {
                 .join(", ") || null,
             model: model?.name,
             track_material: rideMaterials(model, models, ride.trajectory).trackMaterial,
-            speed_kmh: metrics?.maxSpeedKmh,
-            height_m: metrics?.heightM,
-            drop_m: metrics?.dropM,
-            length_m: ride.trajectory?.lengthM,
-            inversions: metrics?.inversionsCount,
+            speed_kmh: preferredMetric(ride.trajectory, "maxSpeedKmh"),
+            height_m: preferredMetric(ride.trajectory, "heightM"),
+            drop_m: preferredMetric(ride.trajectory, "dropM"),
+            length_m: preferredMetric(ride.trajectory, "lengthM"),
+            inversions: preferredMetric(ride.trajectory, "inversionsCount"),
             min_height_cm: ride.heightRestrictionCm?.min,
             riders_per_hour: ride.capacity?.ridersPerHour,
           });

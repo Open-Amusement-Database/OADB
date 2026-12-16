@@ -58,8 +58,31 @@
     "trackMaterial": "steel",
     "metrics": {
       "inversionsCount": 3,
-      "heightM": 32.31,
       "maxSpeedKmh": 83.69
+    },
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 32.31,
+          "sources": [
+            {
+              "name": "Silverwood Theme Park",
+              "url": "https://www.silverwoodthemepark.com/rides/stunt-pilot.php",
+              "description": "Silverwood lists 106 ft and describes the climb as more than 105 ft. Both statements support the park’s figure."
+            }
+          ]
+        },
+        {
+          "value": 32,
+          "sources": [
+            {
+              "name": "Rocky Mountain Construction",
+              "url": "https://rockymtnconstruction.com/roller-coaster/stunt-pilot/",
+              "description": "The technical specifications list 105 ft. Neither source explains the one-foot difference."
+            }
+          ]
+        }
+      ]
     }
   },
   "capacity": {

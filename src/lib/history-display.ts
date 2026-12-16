@@ -1,4 +1,5 @@
 import type { HistoryChange, HistoryEvent } from "../content/schemas";
+import { measurementText, metric, type Units } from "./units";
 import type { JsonValue } from "../content/history";
 
 const statusText: Record<string, string> = {
@@ -79,19 +80,15 @@ export function formatHistoryDate(date: string) {
     ...(day ? { day: "numeric" as const } : {}),
   }).format(new Date(Date.UTC(year!, month - 1, day ?? 1)));
 }
-function valueText(value: JsonValue, path: string, names: Map<string, string>): string {
+function valueText(value: JsonValue, path: string, names: Map<string, string>, units: Units): string {
   if (value === null) return "absent";
   if (typeof value === "boolean") return value ? "yes" : "no";
   if (typeof value === "number") {
-    const unit = path.endsWith("Kmh")
-      ? " km/h"
-      : /(?:Deg|\.lat|\.lng)$/.test(path)
-        ? "°"
-        : /(?:lengthM|heightM|dropM|trackGaugeMm)$/.test(path)
-          ? path.endsWith("Mm")
-            ? " mm"
-            : " m"
-          : "";
+    if (path.endsWith("Kmh")) return measurementText(value, "km/h", units);
+    if (path.endsWith("trackGaugeMm")) return measurementText(value, "mm", units);
+    if (path.startsWith("heightRestrictionCm.")) return measurementText(value, "cm", units);
+    if (/(?:lengthM|heightM|dropM)$/.test(path)) return measurementText(value, "m", units);
+    const unit = /(?:Deg|\.lat|\.lng)$/.test(path) ? "°" : "";
     return `${value.toLocaleString("en")}${unit}`;
   }
   if (typeof value === "string") {
@@ -99,25 +96,26 @@ function valueText(value: JsonValue, path: string, names: Map<string, string>): 
     return names.get(value) ?? statusText[value] ?? value;
   }
   if (Array.isArray(value))
-    return value.length ? value.map((item) => valueText(item, path, names)).join(", ") : "none";
+    return value.length ? value.map((item) => valueText(item, path, names, units)).join(", ") : "none";
   if (typeof value.organizationId === "string") {
     const stake = typeof value.stakePercent === "number" ? ` (${value.stakePercent}%)` : "";
     return `${names.get(value.organizationId) ?? value.organizationId}${stake}`;
   }
   return Object.entries(value)
     .map(
-      ([key, child]) => `${historyFieldLabel(key)}: ${valueText(child, `${path}.${key}`, names)}`,
+      ([key, child]) => `${historyFieldLabel(key)}: ${valueText(child, `${path}.${key}`, names, units)}`,
     )
     .join("; ");
 }
 export function formatHistoryChange(
   change: HistoryChange,
   names = new Map<string, string>(),
+  units: Units = metric,
 ): string {
   const { path, oldValue, newValue } = change;
   const label = historyFieldLabel(path);
-  const before = oldValue === undefined ? undefined : valueText(oldValue, path, names);
-  const after = newValue === undefined ? undefined : valueText(newValue, path, names);
+  const before = oldValue === undefined ? undefined : valueText(oldValue, path, names, units);
+  const after = newValue === undefined ? undefined : valueText(newValue, path, names, units);
   if (path === "plannedClosureDate") {
     if (newValue === null) return "Closure plan cleared.";
     if (typeof newValue === "string")

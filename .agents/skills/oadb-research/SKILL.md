@@ -61,8 +61,18 @@ A disagreement alone does not require leaving the main field empty. Resolve each
 
 1. Check whether candidates describe the same entity, operating period, units, and quantity. Distinguish rounding, historical changes, model specifications versus installation measurements, and ride duration versus dispatch interval before treating differences as contradictions.
 2. Weigh direct knowledge, measurement method, installation specificity, relevant date, and independent corroboration. Prefer evidence suited to the fact over a fixed publisher ranking: official promotional wording may be less useful for an exact measurement than documented technical reporting. Extra decimal places and repeated claims do not establish accuracy or independence.
-3. When one candidate has a defensible evidential advantage, store it as the preferred reported value in the existing main field. In source descriptions, identify the field, competing values and sources, why the selected value is preferred, and remaining uncertainty. Label inferred explanations as hypotheses.
-4. If no candidate deserves preference, leave the field unset or preserve an existing supported value while documenting the unresolved alternatives. Use existing date candidates where applicable. Prefer source descriptions over a new conflict schema unless a concrete consumer needs structured comparisons.
+3. Use `dateCandidates` for disputed event dates. For conflicting numerical trajectory specifications, follow the metric rules below.
+4. For other claims, store the best-supported value in the main field. If evidence is tied, retain a supported existing value or leave the field unset. Document the alternatives, reasoning and uncertainty in source descriptions.
+
+### Conflicting ride metrics
+
+Compare the same installation and period. Check original units, rounding, explicit corrections and measurement boundaries. For example, distinguish lift height from drop, individual courses from combined length, and the passenger circuit from all installed track. Use separate fields or history for documented differences in meaning or configuration. Treat possible explanations as hypotheses until verified.
+
+When directly involved sources still disagree on a trajectory metric, record every credible value even if one is preferred. Trace the claim to its origin. A named engineer quoted in the press can provide direct evidence. A syndicated article on a park website remains reporting. Include secondary claims only with specific evidence such as original measurements or clear corroboration.
+
+- Replace the single value with `trajectory.metricCandidates.<metric>` using the existing field name and units, including `lengthM` and `trackGaugeMm`. Group sources for each distinct `value` in its `sources` list. Preserve original figures and units in the descriptions.
+- Put the preferred value first. The ride page and default queries use it. Favor installation-specific, as-built technical evidence for engineering measurements and the operator for operating practice. Explain the choice in the source description. When evidence is tied, keep a supported existing value first for stability.
+- Check the summary and other citations for claims that present a disputed figure as settled. When evidence resolves the disagreement, restore the single field and retain the supporting evidence.
 
 ## Apply the supported subset
 

@@ -58,8 +58,11 @@ sourced from OpenStreetMap. Check each photograph's [image record](images/) for 
 - Use `wikidataId` for an optional Wikidata QID such as `Q15727` where supported.
 - Store each relationship on the child or subject. OADB derives the reverse links.
   Attractions reference parks via `parkId`. Parks and districts reference destinations via
-  `destinationId`. Child organizations use `parentOrganizationId`. Restaurants and shops
-  have exactly one of `parkId` or `districtId`.
+  `destinationId`. Child organizations use `parentOrganizationId` for a corporate parent.
+  Organizations, parks and destinations can list owners in `ownership` with an `organizationId`,
+  optional `stakePercent`, effective dates, notes and sources. Identify indirect interests in
+  `notes`. An acquisition agreement belongs in history until the transfer takes effect.
+  Restaurants and shops have exactly one of `parkId` or `districtId`.
 
 ### Sources and history
 
@@ -102,6 +105,15 @@ the show's default location. If it references an `eventId`, source the show date
 Events span one or more parks via `parkIds`. Reuse the same event across editions and record
 each return in `runs`. Optional `themes` include `winter`, `christmas`, `halloween` and `music`.
 Use `eventIds` on attractions and regions only for an event-specific experience.
+An event run can have an immutable `id` scoped to its event. Show runs, attraction and area
+`eventAppearances`, and overlay runs can pair `eventId` with `eventRunId` to identify a specific
+edition even when performance dates are unknown. Otherwise the event page uses definite date
+overlap. Labels and array positions do not establish participation.
+
+Record a seasonal version of an existing ride in its `overlays` array. Each overlay has a
+`name` and sources or sourced `runs`. Descriptions and `imageIds` can apply to the entire
+overlay or an individual run. Use the same labels, dates, status and evidence as show runs.
+Keep the underlying ride's operating season and its history independent of the overlay.
 
 Use sourced `aliases` for seasonal names of the same region. Give a temporary area its own
 record when it has a distinct identity and mark it `seasonal` where appropriate. Create a
