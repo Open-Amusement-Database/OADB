@@ -2899,13 +2899,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q126284650; https://comune.avezzano.aq.it/archiviositoistituzionale/inaugurato-stamattina-il-nuovo-parco-della-fauna-della-riserva-naturale-del-monte-salviano-da-un-sogno-dei-ragazzi-di-avezzano-alla-realta/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### KisneLand — q134369487
-
-- Record: `src/content/parks/q134369487-q134369487.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134369487; https://www.wikidata.org/wiki/Q134369487
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### The Great Asia Afrika — q136031305
 
 - Record: `src/content/parks/q136031305-q136031305.json`; outcome: `notInvestigated`.
@@ -4224,7 +4217,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/q11263435-q11263435.json` — https://www.wikidata.org/wiki/Q11263435: facebook = okashinoshiro. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q11324028-q11324028.json` — https://www.wikidata.org/wiki/Q11324028: x = namjatown765. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q117289548-q117289548.json` — https://www.wikidata.org/wiki/Q117289548: threads = omochaoukoku. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/q134369487-q134369487.json` — https://www.wikidata.org/wiki/Q134369487: facebook = kisneland; tiktok = kisneland_tchad. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q3364234-q3364234.json` — https://www.wikidata.org/wiki/Q3364234: instagram = parquedelapapa. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q61988391-q61988391.json` — https://www.wikidata.org/wiki/Q61988391: instagram = sunshine_myoko. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q68593755-q68593755.json` — https://www.wikidata.org/wiki/Q68593755: instagram = swissvillage.azumino; facebook = azumino.swiss. Next: verify against the official website or the profile’s own matching park identity.
