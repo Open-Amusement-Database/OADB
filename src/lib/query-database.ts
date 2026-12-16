@@ -7,6 +7,7 @@ import { getCountryName } from "./countries";
 import { getOperationYears, getParkSubdivision } from "./entity-display";
 import { attractionListType, preferredMetric, rideMaterials } from "./attractions";
 import { hasWaterpark } from "./waterparks";
+import { buildApiImages, primaryApiImage } from "./api-images";
 import {
   buildQuery,
   defaults,
@@ -65,13 +66,21 @@ function years(history: HistoryEvent[]) {
 
 // Called by the static query page. The function only receives this public projection.
 export async function buildQueryDatabase() {
-  const [paths, organizations, rideModels, destinations, images] = await Promise.all([
-    getParkAttractionPaths(),
-    getPublishedCollection("organizations"),
-    getPublishedCollection("rideModels"),
-    getPublishedCollection("destinations"),
-    getPublishedCollection("images"),
-  ]);
+  const [paths, organizations, rideModels, destinations, images, licenses, contributors] =
+    await Promise.all([
+      getParkAttractionPaths(),
+      getPublishedCollection("organizations"),
+      getPublishedCollection("rideModels"),
+      getPublishedCollection("destinations"),
+      getPublishedCollection("images"),
+      getPublishedCollection("licenses"),
+      getPublishedCollection("contributors"),
+    ]);
+  const apiImages = buildApiImages(
+    images,
+    licenses,
+    new Map(contributors.map(({ data }) => [data.id, data])),
+  );
   const names = new Map(organizations.map(({ data }) => [data.id, data.name]));
   const models = byId(rideModels);
   const resorts = byId(destinations);
@@ -93,6 +102,18 @@ export async function buildQueryDatabase() {
         attraction_id TEXT, park_id TEXT, metric TEXT, value NUMERIC, preference INTEGER,
         PRIMARY KEY (attraction_id, park_id, metric, preference)
       )`);
+      // Featured image per record, with licensing, for the public API.
+      db.exec(
+        "CREATE TABLE primary_images (kind TEXT, entity_id TEXT, image TEXT, PRIMARY KEY (kind, entity_id))",
+      );
+      const imageRow = db.prepare("INSERT OR IGNORE INTO primary_images VALUES (?, ?, ?)");
+      const addImage = (
+        kind: string,
+        entry: { id: string; primaryImageId?: string; imageIds?: string[] },
+      ) => {
+        const image = primaryApiImage(entry, apiImages);
+        if (image) imageRow.run(kind, entry.id, JSON.stringify(image));
+      };
       const candidateRow = db.prepare("INSERT INTO metric_candidates VALUES (?, ?, ?, ?, ?)");
       for (const {
         props: {
@@ -108,6 +129,7 @@ export async function buildQueryDatabase() {
           city: park.address.locality,
         };
         countries.add(location.country);
+        addImage("park", park);
         parkRow({
           ...location,
           id: park.id,
@@ -137,9 +159,16 @@ export async function buildQueryDatabase() {
           }
           for (const [key, candidates] of Object.entries(ride.trajectory?.metricCandidates ?? {})) {
             candidates.forEach(({ value }, i) =>
-              candidateRow.run(ride.id, park.id, metricColumns[key as TrajectoryMetric], value, i + 1),
+              candidateRow.run(
+                ride.id,
+                park.id,
+                metricColumns[key as TrajectoryMetric],
+                value,
+                i + 1,
+              ),
             );
           }
+          addImage("attraction", ride);
           attractionRow({
             ...location,
             id: ride.id,
@@ -160,9 +189,11 @@ export async function buildQueryDatabase() {
                 .join(", ") || null,
             model: model?.name,
             ride_model_id: model?.id,
-            converted_from_id: ride.convertedFromAttractionId &&
+            converted_from_id:
+              ride.convertedFromAttractionId &&
               parkAttractions.some(({ data }) => data.id === ride.convertedFromAttractionId)
-              ? ride.convertedFromAttractionId : null,
+                ? ride.convertedFromAttractionId
+                : null,
             track_material: rideMaterials(model, models, ride.trajectory).trackMaterial,
             speed_kmh: preferredMetric(ride.trajectory, "maxSpeedKmh"),
             height_m: preferredMetric(ride.trajectory, "heightM"),
