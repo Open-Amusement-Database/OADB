@@ -9,7 +9,7 @@ Checked 6 December 2026. Park enrichment only. Attraction inventories are out of
 - `q103963818` Mostaland. Operating. Opening date and the public establishment’s registered name are still unset.
 - `q23058301` Hi-Impact Planet. Operating at Ibafo. Area is the operator’s 80,000 m², not the 2015 figure of 185,000 m². Company name was not on the about page.
 - `q109563614` Oaklands, Enugu. Operating. The imported name Oaksland was corrected. Slug kept.
-- `q109310697` Garden City Amusement Park. Opened October 2013. The Brooklyn footer on the about page is an unused theme.
+- `q109310697` Garden City Amusement Park, Port Harcourt (16 December 2026). [The 2021 profile](https://guardian.ng/guardian-woman/founders-fixers-entrepreneurial-pursuits-of-four-exceptional-women/) identifies Ifeoma Egbuonu as a manager. [RC 1803762](https://b2bhint.com/en/company/ng/garden-city-amusement-park-limited--RC-1803762) is a same-address company lead. Seek a current ticket contract or operating permit naming the operator and separate title or group filings for direct and ultimate ownership. The [park history](https://gardencityamusementpark.com/about-us/) predates that company.
 
 OSM admin_level 4 is the first-level boundary for DZ, EG, ET, GM, MU, NG, TD and ZA. Egypt’s `name:en` for Giza is `Aj Jiza`.
 
