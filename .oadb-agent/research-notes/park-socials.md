@@ -1849,13 +1849,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65243130; https://www.marchen-mura.jp/; https://no.aroundus.com/p/11793028-meruhenmura
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Mickey's World Fun Park — q109366708
-
-- Record: `src/content/parks/mickeys-world-fun-park-q109366708.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q109366708; https://www.africabizinfo.com/NG/mickeys-world-fun-park-0813-115-5042
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Midas — q113489491
 
 - Record: `src/content/parks/midas-q113489491.json`; outcome: `notInvestigated`.
