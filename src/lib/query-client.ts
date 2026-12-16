@@ -12,8 +12,8 @@ import {
   type Table,
 } from "./query";
 import { displayNumber, displayUnits } from "./units";
+import { resultsFile, type Result } from "./query-download";
 
-type Result = { columns: string[]; rows: (string | number | null)[][]; more: boolean };
 const form = document.querySelector<HTMLFormElement>("#query")!;
 const builder = form.querySelector<HTMLFieldSetElement>("#builder")!;
 const editor = form.querySelector<HTMLFieldSetElement>("#editor")!;
@@ -30,6 +30,8 @@ const grid = results.querySelector<HTMLElement>("#grid")!;
 const range = results.querySelector<HTMLElement>("#range")!;
 const previous = results.querySelector<HTMLButtonElement>("#previous")!;
 const next = results.querySelector<HTMLButtonElement>("#next")!;
+const download = results.querySelector<HTMLDetailsElement>("#download")!;
+const downloadStatus = results.querySelector<HTMLElement>("#download-status")!;
 const preview: Result = JSON.parse(results.dataset.preview!);
 const countries: string[] = JSON.parse(form.dataset.countries!);
 const examples: Record<string, string> = {
@@ -234,29 +236,44 @@ sql.onkeydown = (event) => {
   if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) form.requestSubmit();
 };
 
+// Use one projection for the table and downloaded data. SQL results pass through unchanged.
+function resultColumns(data: Result, visual: boolean) {
+  return data.columns.flatMap((key, i) => {
+    if (visual && (key === "url" || key === "total_matches")) return [];
+    const display = visual && queryUnit(key, units);
+    return [{
+      key,
+      name: visual ? fieldName(key) : key,
+      read(row: Result["rows"][number]) {
+        const value = row[i];
+        if (!visual || value === null) return value;
+        if (display && typeof value === "number") return displayNumber(value, display.factor);
+        if (flags.includes(key) || typeof value === "string") return label(key, String(value));
+        return value;
+      },
+    }];
+  });
+}
+
 function render(data: Result, visual: boolean) {
   lastResult = data;
   const urlColumn = data.columns.indexOf("url");
   const countColumn = data.columns.indexOf("total_matches");
-  const visible = data.columns.flatMap((_, i) =>
-    visual && (i === urlColumn || i === countColumn) ? [] : [i],
-  );
+  const visible = resultColumns(data, visual);
   const header = document.createElement("tr");
   const body = document.createDocumentFragment();
-  for (const i of visible) {
+  for (const { key, name } of visible) {
     const th = document.createElement("th");
-    const key = data.columns[i];
     th.scope = "col";
-    th.textContent = visual ? fieldName(key) : key;
+    th.textContent = name;
     if (numeric.includes(key)) th.className = "number";
     header.append(th);
   }
   for (const row of data.rows) {
     const tr = document.createElement("tr");
-    for (const i of visible) {
+    for (const { key, read } of visible) {
       const td = tr.insertCell();
-      const key = data.columns[i];
-      const value = row[i];
+      const value = read(row);
       const url = row[urlColumn];
       if (visual && key === "name" && typeof url === "string" && url.startsWith("/parks/")) {
         const link = document.createElement("a");
@@ -264,12 +281,10 @@ function render(data: Result, visual: boolean) {
         link.textContent = String(value);
         td.append(link);
       } else {
-        const display = visual && queryUnit(key, units);
-        if (display && typeof value === "number") td.textContent = String(displayNumber(value, display.factor));
-        else td.textContent = value === null ? "—" : visual ? label(key, String(value)) : String(value);
+        td.textContent = value === null ? "—" : String(value);
       }
       if (numeric.includes(key)) td.className = "number";
-      if (visual && key === "status" && value === "operating") td.className = "active";
+      if (visual && key === "status" && value === labels.operating) td.className = "active";
     }
     body.append(tr);
   }
@@ -289,34 +304,38 @@ function render(data: Result, visual: boolean) {
   next.disabled = !data.more;
 }
 
+async function fetchResult(sql: string, offset: number, signal: AbortSignal, download = false): Promise<Result> {
+  const response = await fetch("/api/query", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sql, offset, download }),
+    signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
+  });
+  if (response.status === 429) throw new Error("Too many queries. Try again in a minute.");
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Could not run the query.");
+  return result;
+}
+
 async function run(text: string, start = 0, visual = editor.hidden) {
   pending?.abort();
   const controller = (pending = new AbortController());
+  download.hidden = true;
+  download.open = false;
+  downloadStatus.textContent = "";
   showError();
   range.textContent = "Running…";
   previous.disabled = next.disabled = true;
   results.setAttribute("aria-busy", "true");
   try {
-    let data: Result;
-    if (text === buildQuery("parks", [initialFilter], defaults.parks.sort, true) && !start) {
-      data = preview;
-    } else {
-      const response = await fetch("/api/query", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sql: text, offset: start }),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
-      });
-      if (response.status === 429) throw new Error("Too many queries. Try again in a minute.");
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Could not run the query.");
-      data = result;
-    }
+    const data = text === buildQuery("parks", [initialFilter], defaults.parks.sort, true) && !start
+      ? preview : await fetchResult(text, start, controller.signal);
     if (controller.signal.aborted) return;
     offset = start;
     lastQuery = text;
     lastVisual = visual;
     render(data, visual);
+    download.hidden = !data.rows.length;
   } catch (e) {
     if (controller.signal.aborted) return;
     range.textContent = "Query failed";
@@ -334,6 +353,61 @@ async function run(text: string, start = 0, visual = editor.hidden) {
 
 let lastVisual = true;
 let lastResult: Result | undefined;
+
+async function downloadResults(format: "csv" | "json") {
+  if (!lastResult || !pending || download.hidden) return;
+  const { signal } = pending;
+  const source = lastResult;
+  const columns = resultColumns(source, lastVisual);
+  download.open = false;
+  download.hidden = true;
+  downloadStatus.textContent = "Preparing download…";
+  try {
+    // A paginated result needs a fresh read from the beginning, even on page two.
+    let batch = offset || source.more ? await fetchResult(lastQuery, 0, signal, true) : source;
+    const rows: Result["rows"] = [];
+    while (true) {
+      signal.throwIfAborted();
+      if (JSON.stringify(batch.columns) !== JSON.stringify(source.columns))
+        throw new Error("The result columns changed. Run the query again.");
+      for (const row of batch.rows) rows.push(columns.map((column) => column.read(row)));
+      if (rows.length > 100_000 || (batch.more && !batch.rows.length))
+        throw new Error("Too many results to download. Narrow your query to 100,000 rows or fewer.");
+      if (!batch.more) break;
+      downloadStatus.textContent = `Preparing download… ${rows.length.toLocaleString("en")} rows`;
+      batch = await fetchResult(lastQuery, rows.length, signal, true);
+    }
+    const file = resultsFile(format, columns.map(({ name }) => name), rows);
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "oadb-results." + format;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    downloadStatus.textContent = "";
+  } catch (e) {
+    if (!signal.aborted) downloadStatus.textContent = e instanceof Error && e.name === "Error"
+      ? e.message : "Download failed. Please try again.";
+  } finally {
+    if (!signal.aborted) {
+      download.hidden = false;
+      download.querySelector("summary")!.focus({ preventScroll: true });
+    }
+  }
+}
+
+for (const button of download.querySelectorAll<HTMLButtonElement>("[data-format]")) {
+  button.onclick = () => void downloadResults(button.dataset.format === "csv" ? "csv" : "json");
+}
+download.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && download.open) {
+    download.open = false;
+    download.querySelector("summary")!.focus();
+  }
+});
+document.addEventListener("click", (event) => {
+  if (!download.contains(event.target as Node)) download.open = false;
+});
+
 document.addEventListener("unitschange", () => {
   const before = units;
   units = displayUnits();

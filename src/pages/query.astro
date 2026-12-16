@@ -57,7 +57,7 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
       </div>
       <textarea id="sql" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-help" required></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <p id="sql-help" class="text-sm text-slate-300">SQL uses stored units regardless of display preferences. One read-only SELECT or WITH query. Each page returns up to 50 rows within 1.5 seconds.</p>
+        <p id="sql-help" class="text-sm text-slate-300">SQL uses stored units regardless of display preferences. One read-only SELECT or WITH query. Each page returns up to 50 rows within 1.5 seconds. Downloads re-run paginated queries in batches. Use a stable ORDER BY for consistent results.</p>
         <button type="button" id="load-builder" class="quiet text-sky-300">Use builder SQL</button>
       </div>
       <details class="text-sm text-slate-300">
@@ -110,7 +110,22 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
         <tbody class="divide-y divide-slate-800"></tbody>
       </table>
     </div>
-    <p class="meta-text mt-3">Counts include all recorded installations, including former ones. Opening and closing years use dated operating history. A dash means the value is unknown.</p>
+    <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
+      <p class="meta-text min-w-0 flex-[1_1_32rem]">Counts include all recorded installations, including former ones. Opening and closing years use dated operating history. A dash means the value is unknown.</p>
+      <details id="download" hidden class="relative ml-auto text-sm">
+        <summary class="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-600 bg-slate-900 px-3 font-semibold text-sky-300 hover:border-teal-400 [&::-webkit-details-marker]:hidden">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M2 10v3h12v-3"/></svg>
+          Download results
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </summary>
+        <div class="absolute right-0 bottom-full z-10 mb-1 w-52 rounded-xl border border-slate-600 bg-slate-900 p-1.5 shadow-xl">
+          <p class="px-3 py-1 text-xs text-slate-400">All matching rows</p>
+          <button type="button" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-800" data-format="csv">Download as CSV</button>
+          <button type="button" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-slate-800" data-format="json">Download as JSON</button>
+        </div>
+      </details>
+    </div>
+    <p id="download-status" role="status" class="meta-text mt-2 text-right empty:hidden"></p>
   </section>
 </BaseLayout>
 

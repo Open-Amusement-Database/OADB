@@ -27,12 +27,12 @@ afterAll(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-function post(sql: string, offset = 0) {
+function post(sql: string, offset = 0, download = false) {
   return query(
     new Request("http://localhost/api/query", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sql, offset }),
+      body: JSON.stringify({ sql, offset, download }),
     }),
   );
 }
@@ -86,4 +86,28 @@ it("terminates runaway work and can serve another request immediately", async ()
   );
   expect(response.status).toBe(408);
   expect(await (await post("SELECT count(*) FROM parks")).json()).toMatchObject({ rows: [[2]] });
+});
+
+it("batches downloads without changing regular pagination or losing rows", async () => {
+  const sql =
+    "WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<5001) SELECT i FROM n ORDER BY i";
+  const first = await (await post(sql, 0, true)).json();
+  expect(first.rows).toHaveLength(5000);
+  expect(first.more).toBe(true);
+  expect(await (await post(sql, first.rows.length, true)).json()).toEqual({
+    columns: ["i"],
+    rows: [[5001]],
+    more: false,
+  });
+  expect((await post("DELETE FROM parks", 0, true)).status).toBe(400);
+});
+
+it("resumes a wide download at the first row that did not fit the byte budget", async () => {
+  const sql =
+    "WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<9) SELECT i, printf('%150000s', 'a') FROM n ORDER BY i";
+  const first = await (await post(sql, 0, true)).json();
+  expect(first.more).toBe(true);
+  const rest = await (await post(sql, first.rows.length, true)).json();
+  expect(rest.more).toBe(false);
+  expect([...first.rows, ...rest.rows].map(([i]) => i)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
 });

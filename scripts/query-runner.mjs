@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import process from "node:process";
 import { Buffer } from "node:buffer";
 
-const { sql, offset, limit } = JSON.parse(readFileSync(0, "utf8"));
+const { sql, offset, limit, download } = JSON.parse(readFileSync(0, "utf8"));
 const db = new DatabaseSync(process.argv[2], { readOnly: true, allowExtension: false });
 db.exec(`
   PRAGMA query_only = ON;
@@ -25,6 +25,7 @@ function run() {
   stmt.setReturnArrays(true);
   stmt.setReadBigInts(true);
   const rows = [];
+  const budget = (download ? 1024 : 256) * 1024;
   let bytes = Buffer.byteLength(JSON.stringify(columns));
   for (const row of stmt.iterate()) {
     if (rows.length === limit) return { columns, rows, more: true };
@@ -38,8 +39,11 @@ function run() {
       if (typeof value === "number" && !Number.isFinite(value)) return String(value);
       return value;
     });
-    bytes += Buffer.byteLength(JSON.stringify(values));
-    if (bytes > 256 * 1024) return { error: "Result too large. Select fewer or shorter columns." };
+    bytes += Buffer.byteLength(JSON.stringify(values)) + 1;
+    if (bytes > budget) {
+      if (download && rows.length) return { columns, rows, more: true };
+      return { error: "Result too large. Select fewer or shorter columns." };
+    }
     rows.push(values);
   }
   return { columns, rows, more: false };
