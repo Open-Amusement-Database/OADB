@@ -97,6 +97,7 @@ function typeName(schema: AnySchema) {
 function label(name: string) {
   if (name === "geo.approximate") return "Approximate location";
   if (name === "featuredAttractionIds") return "Featured attractions";
+  if (name === "convertedFromAttractionId") return "Converted from";
   if (name === "enclosingParkRegionId") return "Enclosing area";
   return name
     .split(".")
@@ -119,6 +120,8 @@ function fieldTooltip(path: string) {
       return "Use for an estimated site. Explain the estimate in Sources. Maps will label it as approximate and hide directions.";
     case "featuredAttractionIds":
       return "Pick attractions in display order. Leave empty to automatically show up to six, prioritizing operating attractions and primary photos.";
+    case "convertedFromAttractionId":
+      return "Choose the immediate predecessor whose structure was reused for a substantially redesigned attraction. Record renames, moves and routine retracking in History.";
     case "plannedClosureDate":
       return "Announced closure date (YYYY, YYYY-MM or YYYY-MM-DD). It may be the advertised final operating day; preserve the source’s wording in history. Clear it once the plan is resolved. This does not change operating status.";
     case "attractionType":
@@ -206,6 +209,11 @@ function relationOptions(state: StudioState, relation: RelationshipDefinition, d
         (Boolean(data?.parkId) && entry.data.parkId === data?.parkId && entry.data.id !== data?.id),
     )
     .filter((entry) => !relation.taxonomyKind || entry.data.kind === relation.taxonomyKind)
+    .filter((entry) =>
+      relation.path !== "convertedFromAttractionId" ||
+      (entry.data.id !== data?.id &&
+        (entry.data.id === data?.convertedFromAttractionId || attractionWasAtPark(entry.data, data?.parkId))),
+    )
     .filter((entry) =>
       relation.path !== "featuredAttractionIds.*" || attractionWasAtPark(entry.data, data?.id),
     )
@@ -760,6 +768,7 @@ function fieldsForShape(
     if (relation) {
       const isImageRelation = relation.collection === "images";
       const isFeatured = relation.path === "featuredAttractionIds.*";
+      const isConversion = relation.path === "convertedFromAttractionId";
       const isRegionRelation = relation.collection === "parkRegions";
       const isRunLocation =
         definition.name === "shows" &&
@@ -779,18 +788,18 @@ function fieldsForShape(
           kind: "select",
           multiple: typeName(schema) === "array",
           options:
-            isImageRelation || isRegionRelation || isShowVenue || isFeatured
+            isImageRelation || isRegionRelation || isShowVenue || isFeatured || isConversion
               ? ({ data, parentData }) =>
                   relationOptions(state, relation, isRunLocation ? parentData : data)
               : relationOptions(state, relation),
           ...(isImageRelation ? { reloadOnChangeOf: ["__newImages"] } : {}),
           ...(isFeatured ? { reloadOnChangeOf: ["id"] } : {}),
           ...(isShowVenue ? { reloadOnChangeOf: ["parkId"] } : {}),
-          ...(isRegionRelation ? { reloadOnChangeOf: ["parkId", "id"] } : {}),
+          ...(isRegionRelation || isConversion ? { reloadOnChangeOf: ["parkId", "id"] } : {}),
           placeholder: `Search ${collections[relation.collection].label.toLowerCase()}…`,
         },
       ];
-      if (!semanticPath.includes("*") && relation.collection !== "images" && !isShowVenue && !isFeatured)
+      if (!semanticPath.includes("*") && relation.collection !== "images" && !isShowVenue && !isFeatured && !isConversion)
         fields.push(relatedCreationField(state, relation, path));
       return fields;
     }

@@ -246,6 +246,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
     searchFields: ["name", "slug", "id", "wikipedia", "overlays"],
     relationships: [
       { path: "parkId", collection: "parks" },
+      { path: "convertedFromAttractionId", collection: "attractions" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "eventIds.*", collection: "events", multiple: true },
       { path: "eventAppearances.*.eventId", collection: "events" },
