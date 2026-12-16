@@ -15,6 +15,7 @@ import {
   shopsSchema,
   showsSchema,
   taxonomySchema,
+  trajectoryMetricKeys,
 } from "../../content/schemas";
 
 export const collectionNames = [
@@ -264,6 +265,10 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       { path: "stations.*.history.*.dateCandidates.*.sources.*.imageId", collection: "images" },
       { path: "stations.*.history.*.imageIds.*", collection: "images", multiple: true },
       { path: "stations.*.history.*.sources.*.imageId", collection: "images" },
+      ...trajectoryMetricKeys.map((key) => ({
+        path: `trajectory.metricCandidates.${key}.*.sources.*.imageId`,
+        collection: "images" as const,
+      })),
       {
         path: "trajectory.elements.*.elementId",
         collection: "taxonomy",

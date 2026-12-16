@@ -108,6 +108,8 @@ function pathPattern(path: string) {
   return path.replace(/\.\d+(?=\.|$)/g, ".*");
 }
 function fieldTooltip(path: string) {
+  if (/^trajectory\.metricCandidates\.\w+$/.test(path))
+    return "Leave the single measurement empty. Add at least two distinct values with sources, preferred value first. The ride page and queries use the first value.";
   if (path.endsWith("history.*.dateCandidates"))
     return "For a disputed date, leave Date empty and add at least two distinct dates with their sources.";
   switch (pathPattern(path)) {
@@ -671,8 +673,11 @@ export function normalizeRecord(schema: AnySchema, values: FormValues): Record<s
     if (handledUnionRoots.has(root)) continue;
     const childSchema = shape[root];
     if (!childSchema) continue;
-    // An emptied candidates editor switches the event back to its single date.
-    if (path === "dateCandidates" && Array.isArray(value) && value.length === 0) continue;
+    // Cleared candidate lists must leave the single date or measurement usable.
+    if (
+      (path === "dateCandidates" || path.startsWith("trajectory.metricCandidates.")) &&
+      Array.isArray(value) && value.length === 0
+    ) continue;
     // An unchecked estimate must not create an empty optional geo object.
     if (path === "geo.approximate" && value === false) continue;
     // The empty multi-select alone must not create a vehicles object on rides without one.
@@ -728,7 +733,7 @@ function fieldsForShape(
       return [historyChangesField(definition, state, semanticPath, path)];
     const common = {
       name: path,
-      displayName: label(path),
+      displayName: path.startsWith("trajectory.metricCandidates.") ? `${label(path)} candidates` : label(path),
       defaultValue: initial[path],
       ...(tooltip ? { tooltip } : {}),
     };
@@ -866,6 +871,7 @@ function fieldsForShape(
               renderEntry: (entry) =>
                 String(
                   entry.name ??
+                    entry.value ??
                     entry.label ??
                     entry.date ??
                     (Array.isArray(entry.dateCandidates)

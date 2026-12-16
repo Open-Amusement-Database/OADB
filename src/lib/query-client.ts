@@ -41,6 +41,10 @@ FROM attractions
 WHERE type = 'ride' AND status = 'operating' AND height_m IS NOT NULL
 ORDER BY height_m DESC
 LIMIT 20`,
+  candidates: `SELECT a.name, a.park, m.metric, m.value, m.preference
+FROM metric_candidates AS m
+JOIN attractions AS a ON a.id = m.attraction_id AND a.park_id = m.park_id
+ORDER BY a.name, a.park, m.metric, m.preference`,
   join: `SELECT p.name, p.country, COUNT(*) AS operating_rides
 FROM parks AS p
 JOIN attractions AS a ON a.park_id = p.id

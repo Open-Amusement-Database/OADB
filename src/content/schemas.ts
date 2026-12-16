@@ -881,16 +881,43 @@ const zTrajectoryElementRef = z
   })
   .strict();
 
-const zTrajectoryMetrics = z
-  .object({
-    heightM: z.number().positive().optional(),
-    dropM: z.number().positive().optional(),
-    maxSpeedKmh: z.number().positive().optional(),
-    steepestDropDeg: z.number().positive().max(180).optional(),
-    inversionsCount: z.number().int().nonnegative().optional(),
-    maxGForce: z.number().positive().optional(),
+const zMeasurement = z.number().positive();
+const zTrajectoryMetrics = z.strictObject({
+  heightM: zMeasurement,
+  dropM: zMeasurement,
+  maxSpeedKmh: zMeasurement,
+  steepestDropDeg: zMeasurement.max(180),
+  inversionsCount: z.number().int().nonnegative(),
+  maxGForce: zMeasurement,
+});
+
+function metricCandidates(value: z.ZodNumber) {
+  return z
+    .array(z.strictObject({ value, sources: z.array(zSourceRef).min(1).max(20) }))
+    .min(2)
+    .max(20)
+    .refine(
+      (entries) => new Set(entries.map((entry) => entry.value)).size === entries.length,
+      "Candidate values must be distinct",
+    );
+}
+
+const zMetricCandidates = z
+  .strictObject({
+    lengthM: metricCandidates(zMeasurement),
+    trackGaugeMm: metricCandidates(zMeasurement),
+    heightM: metricCandidates(zTrajectoryMetrics.shape.heightM),
+    dropM: metricCandidates(zTrajectoryMetrics.shape.dropM),
+    maxSpeedKmh: metricCandidates(zTrajectoryMetrics.shape.maxSpeedKmh),
+    steepestDropDeg: metricCandidates(zTrajectoryMetrics.shape.steepestDropDeg),
+    inversionsCount: metricCandidates(zTrajectoryMetrics.shape.inversionsCount),
+    maxGForce: metricCandidates(zTrajectoryMetrics.shape.maxGForce),
   })
-  .strict();
+  .partial()
+  .refine((fields) => Object.values(fields).some(Boolean), "Provide at least one disputed metric");
+
+export const trajectoryMetricKeys = zMetricCandidates.keyof().options;
+export type TrajectoryMetric = (typeof trajectoryMetricKeys)[number];
 
 const zTrajectory = z
   .object({
@@ -906,18 +933,33 @@ const zTrajectory = z
       .max(20)
       .refine(uniqueValues, "Trajectory propulsion values must be unique")
       .optional(),
-    lengthM: z.number().positive().optional(),
+    lengthM: zMeasurement.optional(),
     trackMaterial: zMaterial.optional(),
     supportMaterial: zMaterial.optional(),
-    metrics: zTrajectoryMetrics.optional(),
-    trackGaugeMm: z.number().positive().optional(),
+    metrics: zTrajectoryMetrics.partial().optional(),
+    trackGaugeMm: zMeasurement.optional(),
+    metricCandidates: zMetricCandidates.optional(),
     elements: z.array(zTrajectoryElementRef).max(200).optional(),
   })
   .strict()
   .refine(
     (trajectory) => Object.values(trajectory).some((value) => value !== undefined),
     "Trajectory must contain at least one field",
-  );
+  )
+  .superRefine((trajectory, ctx) => {
+    if (!trajectory.metricCandidates) return;
+    for (const key of trajectoryMetricKeys) {
+      const field = key === "lengthM" || key === "trackGaugeMm"
+        ? trajectory[key]
+        : trajectory.metrics?.[key];
+      if (field !== undefined && trajectory.metricCandidates[key])
+        ctx.addIssue({
+          code: "custom",
+          path: ["metricCandidates", key],
+          message: `Provide either ${key} or its sourced candidates, never both`,
+        });
+    }
+  });
 
 const zAttractionStation = z
   .object({
