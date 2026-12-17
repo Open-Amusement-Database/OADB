@@ -207,7 +207,7 @@ export async function buildQueryDatabase() {
         }
       }
       db.exec(
-        "CREATE UNIQUE INDEX park_id ON parks(id); CREATE INDEX by_park ON attractions(park_id); COMMIT",
+        "CREATE UNIQUE INDEX park_id ON parks(id); CREATE INDEX by_park ON attractions(park_id); CREATE INDEX park_url ON parks(url); CREATE INDEX attraction_url ON attractions(url); COMMIT",
       );
       const sql = buildQuery("parks", [initialFilter], defaults.parks.sort, true);
       const statement = db.prepare(sql + " LIMIT " + (pageSize + 1));

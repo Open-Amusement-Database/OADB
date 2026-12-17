@@ -61,6 +61,10 @@ describe("public API", () => {
   it("searches and filters by type", async () => {
     expect((await get("/api/v1/search?q=eftel")).body.meta.total).toBe(2);
     const { body } = await get("/api/v1/search?q=eftel&type=park");
+    expect(body.data[0]).toMatchObject({
+      id: "p1",
+      record: "https://oadb.fyi/api/v1/parks/p1.json",
+    });
     expect(body.data.map((d: { name: string }) => d.name)).toEqual(["Efteling"]);
     expect((await get("/api/v1/search")).status).toBe(400);
   });

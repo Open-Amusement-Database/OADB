@@ -218,13 +218,29 @@ function search(params: URLSearchParams, ctx: ApiContext) {
   const matches = searchEntries(ctx.searchIndex(), q).filter(
     (entry) => !type || entry.type.toLowerCase() === type,
   );
-  const data = matches.slice(offset, offset + limit).map((entry) => ({
-    name: entry.name,
-    type: entry.type.toLowerCase(),
-    context: entry.context,
-    ...(entry.aliases ? { aliases: entry.aliases } : {}),
-    url: apiOrigin + entry.url,
-  }));
+  const idByUrl = {
+    park: ctx.db.prepare("SELECT id FROM parks WHERE url = ?"),
+    attraction: ctx.db.prepare("SELECT id FROM attractions WHERE url = ?"),
+  };
+  const data = matches.slice(offset, offset + limit).map((entry) => {
+    const type = entry.type.toLowerCase();
+    // Parks and attractions can be followed to their complete record.
+    const id =
+      type === "park" || type === "attraction" ? idByUrl[type].get(entry.url)?.id : undefined;
+    return {
+      ...(typeof id === "string"
+        ? {
+            id,
+            record: `${apiOrigin}/api/v1/${type === "park" ? "parks" : "attractions"}/${encodeURIComponent(id)}.json`,
+          }
+        : {}),
+      name: entry.name,
+      type,
+      context: entry.context,
+      ...(entry.aliases ? { aliases: entry.aliases } : {}),
+      url: apiOrigin + entry.url,
+    };
+  });
   return respond({ data, meta: { total: matches.length, limit, offset } });
 }
 
