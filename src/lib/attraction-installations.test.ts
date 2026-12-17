@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Attraction } from "../content/schemas";
-import { attractionInstallations } from "./attraction-installations";
+import { attractionInstallations, relocationGroups } from "./attraction-installations";
 
 const ride: Attraction = {
   id: "coaster",
@@ -17,7 +17,59 @@ const ride: Attraction = {
   imageIds: ["today"],
 };
 
+describe("relocation links", () => {
+  const transfer = (date: string, oldValue: string, newValue: string) => ({
+    date, changes: [{ path: "parkId", oldValue, newValue }],
+  });
+
+  it("labels direct moves from each park's perspective and keeps more distant stops separate", () => {
+    const coaster = { ...ride, history: [transfer("2005", "south", "east"), transfer("1990", "west", "south")] };
+    expect(relocationGroups(coaster, "west")).toEqual([
+      { label: "Relocated to", parkIds: new Set(["south"]) },
+      { label: "Other locations", parkIds: new Set(["east"]) },
+    ]);
+    expect(relocationGroups(coaster, "south")).toEqual([
+      { label: "Relocated from", parkIds: new Set(["west"]) },
+      { label: "Relocated to", parkIds: new Set(["east"]) },
+    ]);
+    expect(relocationGroups(coaster, "east")).toEqual([
+      { label: "Relocated from", parkIds: new Set(["south"]) },
+      { label: "Other locations", parkIds: new Set(["west"]) },
+    ]);
+  });
+
+  it("distinguishes a return trip from duplicate records of one move", () => {
+    const move = transfer("1990", "east", "west");
+    expect(relocationGroups({ ...ride, parkId: "west", history: [move, move] }, "east")).toEqual([
+      { label: "Relocated to", parkIds: new Set(["west"]) },
+    ]);
+    expect(relocationGroups({ ...ride, history: [move, transfer("2000", "west", "east")] }, "east")).toEqual([
+      { label: "Relocated from", parkIds: new Set(["west"]) },
+      { label: "Relocated to", parkIds: new Set(["west"]) },
+    ]);
+  });
+
+  it("uses the current park even if only the previous location has a date", () => {
+    const history = [{ date: "1980", changes: [{ path: "parkId", newValue: "west" }] }];
+    expect(relocationGroups({ ...ride, history }, "west")).toEqual([
+      { label: "Relocated to", parkIds: new Set(["east"]) },
+    ]);
+  });
+});
+
 describe("attraction installations", () => {
+  it("only credits the first installation with the conversion", () => {
+    const successor = {
+      ...ride,
+      convertedFromAttractionId: "original",
+      history: [{ date: "2010", changes: [{ path: "parkId", oldValue: "west", newValue: "east" }] }],
+    };
+    const [west, east] = attractionInstallations(successor);
+    expect(west.convertedFromAttractionId).toBe("original");
+    expect(east.convertedFromAttractionId).toBeUndefined();
+    expect(successor.convertedFromAttractionId).toBe("original");
+  });
+
   it("keeps the original attraction when it has only operated at its current park", () => {
     expect(attractionInstallations(ride)).toEqual([ride]);
   });

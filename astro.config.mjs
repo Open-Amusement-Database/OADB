@@ -14,7 +14,7 @@ if (process.env.DEPLOY_ID === "0") delete process.env.DEPLOY_ID;
 export default defineConfig({
   site: "https://oadb.fyi",
   adapter: netlify(),
-  integrations: [sitemap({ filter: (url) => !/^\/admin(?:\/|$)/.test(new URL(url).pathname) })],
+  integrations: [sitemap({ filter: (url) => !/^\/(?:admin|discoveries)(?:\/|$)/.test(new URL(url).pathname) })],
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
     "/parks/toverland/villa-phobia": "/parks/toverland/villa-fiasko",

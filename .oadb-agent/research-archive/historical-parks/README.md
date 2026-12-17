@@ -1,6 +1,6 @@
 # US historical park inventory
 
-All 136 historical parks are non-draft and marked defunct. No park is blocked. The table follows Park Desk run `20261203-9750522809` in order and excludes the six separate waterpark deferrals. The original ledgers, receipts and checkpoint remain unchanged. Links into `park-runs` refer to the local research workspace.
+The original review published all 136 historical parks as defunct. The [16 December scope review](../../research/excluded-venues/2026-12-16/README.md) subsequently archived Seven Peaks Waterpark Duneland and the 2009 Dreamland midway. Counts below describe the original review. No park is blocked. The table follows Park Desk run `20261203-9750522809` in order and excludes the six separate waterpark deferrals. The original ledgers, receipts and checkpoint remain unchanged. Links into `park-runs` refer to the local research workspace.
 
 The 4,682 public attraction installations count a relocated ride at each park where it appeared. Select a park ID to read its evidence review. Each of the nine estimate links opens a research note on the exact site. The [Commons inventory](commons.md) identifies 81 new originals, their subjects and credits.
 

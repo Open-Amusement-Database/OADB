@@ -4,9 +4,10 @@
   "slug": "iron-rattler",
   "wikidataId": "Q928467",
   "parkId": "q2521644",
+  "convertedFromAttractionId": "sfft-the-rattler",
   "name": "Iron Rattler",
   "status": "operating",
-  "description": "hybrid roller coaster at Six Flags Fiesta Texas in San Antonio, Texas, USA",
+  "description": "Rocky Mountain Construction built Iron Rattler with steel I-Box track on the wooden structure of The Rattler.",
   "location": {
     "lat": 29.5984456,
     "lng": -98.6137408
@@ -33,14 +34,9 @@
       "description": "Operator roster for the holiday event. Daily availability varies."
     },
     {
-      "name": "Rocky Mountain Construction",
+      "name": "Rocky Mountain Coasters — Iron Rattler",
       "url": "https://rockymtnconstruction.com/roller-coaster/iron-rattler/",
-      "description": "Identifies the reprofiled I-Box coaster in San Antonio."
-    },
-    {
-      "name": "San Antonio Express-News — Final Rattler rides",
-      "url": "https://www.mysanantonio.com/news/local/article/rattler-ends-its-run-after-20-years-3764755.php",
-      "description": "Contemporary reporting and dated photos document the last rides on Sunday, August 5, 2012. Prefer this eyewitness evidence over August 4 in the retrospective timeline."
+      "description": "RMC’s reprofiled I-Box specifications give a height of 179 ft, track length of 3,266 ft and maximum speed of 70 mph."
     }
   ],
   "attractionType": "ride",
@@ -52,23 +48,28 @@
   },
   "history": [
     {
-      "date": "1992",
-      "title": "Opened as The Rattler"
-    },
-    {
-      "date": "2012-08-05",
-      "title": "Wooden coaster closed for reconstruction"
-    },
-    {
       "date": "2013-05-25",
-      "title": "Renamed Iron Rattler",
+      "title": "Iron Rattler opened",
       "changes": [
         {
-          "path": "name",
-          "newValue": "Iron Rattler",
-          "oldValue": "The Rattler"
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "SFFT Source — Iron Rattler",
+          "url": "https://www.sfftsource.com/rides/iron-rattler",
+          "description": "Reconstruction of the wooden coaster. Current manufacturer and model refer to the 2013 hybrid."
         }
       ]
     }
-  ]
+  ],
+  "trajectory": {
+    "lengthM": 995.48,
+    "metrics": {
+      "heightM": 54.56,
+      "maxSpeedKmh": 112.65
+    }
+  }
 }

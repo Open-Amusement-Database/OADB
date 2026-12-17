@@ -983,6 +983,7 @@ const zBaseAttraction = z
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     parkId: zEntityId,
+    convertedFromAttractionId: zEntityId.optional(),
     enclosingParkRegionId: zEntityId.optional(),
     location: zGeo.optional(),
     entranceLocation: zGeo.optional(),
@@ -1022,7 +1023,10 @@ const zBaseAttraction = z
   })
   .strict();
 
-const zAttraction = zBaseAttraction;
+const zAttraction = zBaseAttraction.refine(
+  (ride) => ride.convertedFromAttractionId !== ride.id,
+  { path: ["convertedFromAttractionId"], message: "An attraction cannot be converted from itself" },
+);
 
 export const organizationsSchema = withHistoryValidation(zOrganization);
 export const licensesSchema = withHistoryValidation(zLicense);

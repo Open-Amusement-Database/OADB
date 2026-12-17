@@ -16,6 +16,9 @@ included_files = ["dist/contribution-data.json"]
 [functions.query]
   included_files = ["generated/query.sqlite", "scripts/query-runner.mjs"]
 
+[functions.api]
+  included_files = ["generated/query.sqlite", "dist/search-index.json"]
+
 [[redirects]]
   from = "/sitemap.xml"
   to = "/sitemap-index.xml"

@@ -6,7 +6,7 @@
   "parkId": "q2720654",
   "name": "Hurler",
   "status": "removed",
-  "description": "Wooden coaster in Wayne’s World. Rocky Mountain Construction reused the structure for Twisted Timbers.",
+  "description": "International Coasters, Inc. built this wooden coaster for Wayne’s World. Rocky Mountain Construction reused its structure for Twisted Timbers.",
   "attractionType": "ride",
   "history": [
     {
@@ -21,7 +21,14 @@
     },
     {
       "date": "2015",
-      "title": "Last operating season"
+      "title": "Last operating season",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "sources": [
@@ -40,6 +47,19 @@
     {
       "name": "Closed rides — Kings Dominion section",
       "url": "https://en.wikipedia.org/wiki/List_of_closed_rides_and_attractions#Kings_Dominion"
+    },
+    {
+      "name": "Twisted Timbers — Hurler comparison",
+      "url": "https://en.wikipedia.org/wiki/Twisted_Timbers",
+      "description": "The Kings Dominion comparison lists 83 ft, 3,157 ft and 50 mph for the wooden Hurler and identifies 2015 as its last season. It credits International Coasters, Inc. with the original ride."
     }
-  ]
+  ],
+  "trajectory": {
+    "trackMaterial": "wood",
+    "lengthM": 962.25,
+    "metrics": {
+      "heightM": 25.3,
+      "maxSpeedKmh": 80.47
+    }
+  }
 }

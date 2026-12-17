@@ -28,9 +28,36 @@
       "name": "OpenStreetMap contributors — shared-site coordinate basis",
       "url": "https://www.openstreetmap.org/way/1097357099",
       "description": "Coordinate basis inherited from Untamed; used as an approximate former-site pin for Robin Hood, not as evidence that this former attraction is still operating. Coordinates © OpenStreetMap contributors, licensed under ODbL."
+    },
+    {
+      "name": "Looopings — Einde van houten achtbaan Walibi Holland nadert",
+      "url": "https://www.looopings.nl/weblog/10522/Einde-van-houten-achtbaan-Walibi-Holland-nadert.html",
+      "description": "Reports the wooden Vekoma coaster’s opening in 2000, height of 32 m and length of 1,035 m."
+    },
+    {
+      "name": "Looopings — Walibi Holland onthult snelheid van Untamed",
+      "url": "https://www.looopings.nl/weblog/11242/Walibi-Holland-onthult-snelheid--lengte-en-eerste-element-van-nieuwe-achtbaan-Untamed.html",
+      "description": "Compares Robin Hood’s 80 km/h with the 92 km/h announced for Untamed."
     }
   ],
   "history": [
+    {
+      "date": "2000",
+      "title": "Robin Hood opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Einde van houten achtbaan Walibi Holland nadert",
+          "url": "https://www.looopings.nl/weblog/10522/Einde-van-houten-achtbaan-Walibi-Holland-nadert.html",
+          "description": "Reports the wooden Vekoma coaster’s opening in 2000, height of 32 m and length of 1,035 m."
+        }
+      ]
+    },
     {
       "date": "2018",
       "description": "Final operating season as Robin Hood; converted into UNTAMED for 2019.",
@@ -38,7 +65,8 @@
       "changes": [
         {
           "path": "status",
-          "newValue": "removed"
+          "oldValue": "operating",
+          "newValue": "defunct"
         }
       ]
     }
@@ -46,5 +74,16 @@
   "location": {
     "lat": 52.4431719,
     "lng": 5.7601604
-  }
+  },
+  "trajectory": {
+    "trackMaterial": "wood",
+    "lengthM": 1035,
+    "metrics": {
+      "heightM": 32,
+      "maxSpeedKmh": 80
+    }
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ]
 }

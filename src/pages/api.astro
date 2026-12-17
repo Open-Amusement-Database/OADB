@@ -1,0 +1,419 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = true;
+
+const base = "https://oadb.fyi/api/v1";
+
+type Param = { name: string; description: string; required?: boolean };
+const paging: Param[] = [
+  { name: "limit", description: "Results per page, 1 to 100. Defaults to 25." },
+  { name: "offset", description: "Number of results to skip. Defaults to 0." },
+];
+
+const endpoints: {
+  id: string;
+  path: string;
+  title: string;
+  summary: string;
+  params: Param[];
+  example: string;
+  response: string;
+}[] = [
+  {
+    id: "search",
+    path: "/search",
+    title: "Search",
+    summary:
+      "Find parks, attractions, shows, events, organizations and ride models by name. Matching ignores case and accents and also covers former names and local names. Park and attraction results include an id and a record link.",
+    params: [
+      { name: "q", description: "Search text, up to 100 characters.", required: true },
+      {
+        name: "type",
+        description:
+          "Limit results to one of park, attraction, show, event, organization or ride model.",
+      },
+      ...paging,
+    ],
+    example: `${base}/search?q=baron&type=attraction`,
+    response: JSON.stringify(
+      {
+        data: [
+          {
+            id: "q18285730",
+            record: "https://oadb.fyi/api/v1/attractions/q18285730.json",
+            name: "Baron 1898",
+            type: "attraction",
+            context: "Efteling · Kaatsheuvel, Netherlands",
+            url: "https://oadb.fyi/parks/efteling/baron-1898",
+          },
+        ],
+        meta: { total: 1, limit: 25, offset: 0 },
+      },
+      null,
+      2,
+    ),
+  },
+  {
+    id: "nearby",
+    path: "/nearby",
+    title: "Nearby",
+    summary:
+      "Find parks, or the attractions inside them, around a point. Results are sorted by distance. Attractions use the location of their park.",
+    params: [
+      { name: "lat", description: "Latitude in decimal degrees, -90 to 90.", required: true },
+      { name: "lng", description: "Longitude in decimal degrees, -180 to 180.", required: true },
+      { name: "radiusKm", description: "Search radius in kilometres, 0 to 500. Defaults to 50." },
+      {
+        name: "type",
+        description:
+          "park (default), ride (attractions classified as rides) or attraction (everything, including exhibits and show venues).",
+      },
+      ...paging,
+    ],
+    example: `${base}/nearby?lat=51.5&lng=5.5&radiusKm=100&limit=2`,
+    response: JSON.stringify(
+      {
+        data: [
+          {
+            id: "q733234",
+            name: "Efteling",
+            status: "operating",
+            address: { countryCode: "NL", locality: "Kaatsheuvel" },
+            geo: { lat: 51.649, lng: 5.043 },
+            url: "https://oadb.fyi/parks/efteling",
+            record: "https://oadb.fyi/api/v1/parks/q733234.json",
+            distanceKm: 47.12,
+          },
+        ],
+        meta: { total: 5, limit: 2, offset: 0, lat: 51.5, lng: 5.5, radiusKm: 100, type: "park" },
+      },
+      null,
+      2,
+    ),
+  },
+  {
+    id: "parks",
+    path: "/parks",
+    title: "Parks",
+    summary: "List parks. Each result has a record link to the complete park.",
+    params: [
+      { name: "country", description: "ISO 3166-1 alpha-2 country code, for example NL." },
+      { name: "region", description: "Region or subdivision name." },
+      { name: "city", description: "City or locality name." },
+      { name: "status", description: "For example operating or defunct." },
+      ...paging,
+    ],
+    example: `${base}/parks?country=NL&status=operating`,
+    response: JSON.stringify(
+      {
+        data: [
+          {
+            id: "q733234",
+            name: "Efteling",
+            status: "operating",
+            seasonal: false,
+            openingYear: 1952,
+            address: { countryCode: "NL", country: "Netherlands", locality: "Kaatsheuvel" },
+            geo: { lat: 51.649, lng: 5.043 },
+            attractionCount: 60,
+            rideCount: 35,
+            image: {
+              id: "…",
+              url: "https://oadb.fyi/uploads/….jpg",
+              attribution: { name: "Jane Doe", url: "https://example.org/jane" },
+              license: {
+                id: "cc-by-sa-4-0",
+                name: "Creative Commons Attribution-ShareAlike 4.0 International",
+                shortName: "CC BY-SA 4.0",
+                url: "https://creativecommons.org/licenses/by-sa/4.0/",
+                requiresAttribution: true,
+                requiresShareAlike: true,
+              },
+            },
+            url: "https://oadb.fyi/parks/efteling",
+            record: "https://oadb.fyi/api/v1/parks/q733234.json",
+          },
+        ],
+        meta: { total: 1, limit: 25, offset: 0 },
+      },
+      null,
+      2,
+    ),
+  },
+  {
+    id: "attractions",
+    path: "/attractions",
+    title: "Attractions",
+    summary: "List attractions. Each result has a record link to the complete attraction.",
+    params: [
+      { name: "parkId", description: "ID of the park the attraction belongs to." },
+      { name: "country", description: "ISO 3166-1 alpha-2 country code of the park." },
+      {
+        name: "attractionType",
+        description: "For example ride, exhibit, activity, theater, movieTheater or unclassified.",
+      },
+      { name: "status", description: "For example operating or removed." },
+      { name: "manufacturer", description: "Exact manufacturer name." },
+      { name: "model", description: "Exact ride model name." },
+      ...paging,
+    ],
+    example: `${base}/attractions?attractionType=ride&manufacturer=Intamin&limit=10`,
+    response: JSON.stringify(
+      {
+        data: [
+          {
+            id: "…",
+            parkId: "…",
+            parkName: "Example Park",
+            name: "Example Coaster",
+            attractionType: "ride",
+            status: "operating",
+            manufacturer: "Intamin",
+            trajectory: { lengthM: 1200, metrics: { heightM: 60, maxSpeedKmh: 120 } },
+            url: "https://oadb.fyi/parks/example-park/example-coaster",
+          },
+        ],
+        meta: { total: 1, limit: 10, offset: 0 },
+      },
+      null,
+      2,
+    ),
+  },
+];
+const quickSearch = JSON.stringify(
+  {
+    data: [
+      {
+        id: "q18285730",
+        record: `${base}/attractions/q18285730.json`,
+        name: "Baron 1898",
+        type: "attraction",
+        context: "Efteling · Kaatsheuvel, North Brabant, Netherlands",
+        url: "https://oadb.fyi/parks/efteling/baron-1898",
+      },
+    ],
+    meta: { total: 1, limit: 25, offset: 0 },
+  },
+  null,
+  2,
+);
+const quickNearby = JSON.stringify(
+  {
+    data: [
+      {
+        id: "q733234",
+        name: "Efteling",
+        status: "operating",
+        address: { countryCode: "NL", locality: "Kaatsheuvel" },
+        geo: { lat: 51.65, lng: 5.04 },
+        image: { url: "https://oadb.fyi/uploads/….jpg", license: { shortName: "CC BY-SA 4.0" } },
+        distanceKm: 47.1,
+        record: `${base}/parks/q733234.json`,
+      },
+      "…",
+    ],
+    meta: { total: 5, limit: 3, offset: 0 },
+  },
+  null,
+  2,
+);
+const quickJs = `const response = await fetch(
+  "${base}/nearby?lat=51.5&lng=5.5&radiusKm=100&type=ride&limit=5",
+);
+const { data } = await response.json();
+
+for (const ride of data) {
+  console.log(\`\${ride.name} (\${ride.parkName}): \${ride.distanceKm} km\`);
+}`;
+---
+
+<BaseLayout
+  title="API"
+  description="A free JSON API for looking up amusement parks and rides: search by name, find what is near a location, and fetch complete records."
+>
+  <section aria-labelledby="api-heading" class="content-section pt-0">
+    <p class="text-xs font-semibold uppercase tracking-wider text-oadb-mint">Developers</p>
+    <h1 id="api-heading" class="mt-2 text-3xl font-bold sm:text-4xl">The OADB API</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-200">
+      Use OADB's data in your own app, map or script. Search for parks and rides by name, find the ones near a
+      location, and fetch everything OADB knows about any of them, including photos with their licenses.
+    </p>
+    <ul class="mt-4 max-w-3xl list-disc space-y-1 pl-5 text-slate-300">
+      <li>Free and read-only. No account or API key.</li>
+      <li>Plain JSON over HTTPS, with CORS enabled, so it works from a browser too.</li>
+      <li>Everything lives under <code>{base}</code>.</li>
+    </ul>
+    <p class="mt-4 text-sm text-slate-400">
+      On this page: <a href="#quickstart">Quick start</a> · <a href="#concepts">How it works</a> ·
+      <a href="#reuse">Reusing the data</a> · <a href="#reference">Endpoint reference</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="quickstart-heading" id="quickstart" class="content-section">
+    <h2 id="quickstart-heading" class="text-2xl font-semibold">Quick start</h2>
+    <p class="mt-3 max-w-3xl text-slate-300">
+      Most uses come down to three requests. Each one works in a terminal or a browser address bar.
+    </p>
+
+    <div class="mt-6 max-w-3xl space-y-8">
+      <div>
+        <h3 class="text-lg font-semibold">1. Find something by name</h3>
+        <p class="mt-2 text-slate-300">
+          Search covers parks, attractions, shows, events, organizations and ride models. Results are short summaries.
+        </p>
+        <pre class="mt-3 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>{`curl "${base}/search?q=baron+1898"`}</code></pre>
+        <pre class="mt-2 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>{quickSearch}</code></pre>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold">2. Get everything about it</h3>
+        <p class="mt-2 text-slate-300">
+          Follow the <code>record</code> link for the complete record: history, sources, ride statistics, photos and more.
+          It is a static JSON file, so it is fast and easy to cache.
+        </p>
+        <pre class="mt-3 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>{`curl "${base}/attractions/q18285730.json"`}</code></pre>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold">3. See what is nearby</h3>
+        <p class="mt-2 text-slate-300">
+          Give a latitude and longitude to get parks within a radius, closest first. Add <code>type=ride</code> to list
+          the rides in those parks instead.
+        </p>
+        <pre class="mt-3 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>{`curl "${base}/nearby?lat=51.5&lng=5.5&radiusKm=100&limit=3"`}</code></pre>
+        <pre class="mt-2 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>{quickNearby}</code></pre>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold">From JavaScript</h3>
+        <pre class="mt-3 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>{quickJs}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="concepts-heading" id="concepts" class="content-section">
+    <h2 id="concepts-heading" class="text-2xl font-semibold">How it works</h2>
+    <div class="mt-4 max-w-3xl space-y-6 text-base leading-relaxed text-slate-300">
+      <div>
+        <h3 class="font-semibold text-white">Summaries and complete records</h3>
+        <p class="mt-1">
+          There are two kinds of response. <strong>Summaries</strong> come from search, nearby and the list endpoints.
+          They are compact, and good for lists, maps and pickers. <strong>Complete records</strong> are the full entry
+          for one thing, at <code>{base}/&lt;kind&gt;/&lt;id&gt;.json</code>. Kinds are <code>parks</code>,
+          <code>attractions</code>, <code>shows</code>, <code>organizations</code> and <code>ride-models</code>.
+        </p>
+        <p class="mt-2">
+          Summaries use the same field names and nesting as records, such as <code>address.countryCode</code>,
+          <code>geo.lat</code> and <code>trajectory.metrics.heightM</code>, so code that reads one reads the other.
+          Summaries add a few computed values (<code>openingYear</code>, <code>closingYear</code>,
+          <code>attractionCount</code>, <code>rideCount</code>, <code>hasWaterpark</code>, <code>parkName</code> and
+          <code>distanceKm</code>) and show only the preferred value of each ride statistic.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white">IDs and links</h3>
+        <p class="mt-1">
+          Every record has a stable <code>id</code>. Records refer to each other by ID, for example an attraction's
+          <code>parkId</code> or <code>manufacturerIds</code>, so you can fetch the related record in turn. Park and
+          attraction summaries carry a ready-made <code>record</code> link, and <code>url</code> points to the page on
+          oadb.fyi.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white">Images and credit</h3>
+        <p class="mt-1">
+          Park and attraction summaries include the featured photo as <code>image</code>. Complete records add an
+          <code>images</code> array with the same shape, featured photo first. Each image has everything needed to show it
+          properly: <code>url</code> (where OADB serves the file), <code>attribution</code> (who to credit and where to
+          link) and <code>license</code> (name, link, and whether it requires attribution or share-alike). Photos carry
+          individual licenses, so check <code>license</code> before reusing one.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white">Units, missing values and paging</h3>
+        <p class="mt-1">
+          Distances are in kilometres, heights and lengths in metres and speeds in km/h. Fields without a known value are
+          left out rather than set to <code>null</code>. List endpoints return <code>{"{ data, meta }"}</code>; page
+          through them with <code>limit</code> (up to 100) and <code>offset</code>, and use <code>meta.total</code> to
+          know how many results there are.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white">Errors, caching and limits</h3>
+        <p class="mt-1">
+          Only <code>GET</code> is supported. Mistakes return a 4xx status and <code>{'{ "error": "message" }'}</code>; an
+          unknown record returns 404. Responses are cached for five minutes, and each IP address may make 120
+          requests per minute (more get HTTP 429). The data is updated with each OADB release.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reuse-heading" id="reuse" class="content-section">
+    <h2 id="reuse-heading" class="text-2xl font-semibold">Reusing the data</h2>
+    <div class="mt-3 max-w-3xl space-y-3 text-base leading-relaxed text-slate-300">
+      <p>
+        OADB's data is open under the Open Database License (ODbL). If you publish something built on it, credit
+        <em>Open Amusement Database (OADB)</em> and link to <a href="https://oadb.fyi">oadb.fyi</a>. Photos are
+        licensed individually and must be credited as their <code>license</code> and <code>attribution</code> fields
+        describe. Coordinates and regions that come from OpenStreetMap also need
+        “© OpenStreetMap contributors”. See the <a href="https://github.com/Open-Amusement-Database/OADB/blob/main/LICENSE.md">full licensing terms</a>.
+      </p>
+      <p>
+        Spotted something wrong? Corrections are welcome, see <a href="/contribute">how to contribute</a>. For ad-hoc
+        analysis, the <a href="/query">query explorer</a> may be easier than the API.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="reference-heading" id="reference" class="content-section">
+    <h2 id="reference-heading" class="text-2xl font-semibold">Endpoint reference</h2>
+    <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+      {endpoints.map((endpoint) => (
+        <li><a href={`#${endpoint.id}`}><code>{endpoint.path}</code></a></li>
+      ))}
+      <li><a href="#records"><code>/&lt;kind&gt;/&lt;id&gt;.json</code></a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="records-heading" id="records" class="content-section">
+    <h2 id="records-heading" class="text-xl font-semibold">Complete records</h2>
+    <div class="mt-3 max-w-3xl space-y-3 text-base leading-relaxed text-slate-300">
+      <pre class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>{`GET ${base}/parks/{id}.json
+GET ${base}/attractions/{id}.json
+GET ${base}/shows/{id}.json
+GET ${base}/organizations/{id}.json
+GET ${base}/ride-models/{id}.json`}</code></pre>
+      <p>
+        Returns <code>{"{ data }"}</code> with the record as stored in OADB, plus <code>images</code> where it has
+        photos. Drafts and internal editorial notes are left out. Unknown IDs return 404.
+      </p>
+    </div>
+  </section>
+
+  {endpoints.map((endpoint) => (
+    <section aria-labelledby={`${endpoint.id}-heading`} id={endpoint.id} class="content-section">
+      <h2 id={`${endpoint.id}-heading`} class="text-xl font-semibold">{endpoint.title}</h2>
+      <p class="mt-2 font-mono text-sm text-sky-300"><span class="font-bold">GET</span> /api/v1{endpoint.path}</p>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-300">{endpoint.summary}</p>
+
+      <h3 class="mt-5 text-sm font-semibold uppercase tracking-wide text-slate-400">Parameters</h3>
+      <dl class="mt-2 max-w-3xl divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-slate-900/60">
+        {endpoint.params.map((param) => (
+          <div class="grid gap-1 px-4 py-3 sm:grid-cols-[10rem_1fr]">
+            <dt class="font-mono text-sm text-white">
+              {param.name}
+              {param.required && <span class="ml-1 text-xs text-amber-300">required</span>}
+            </dt>
+            <dd class="text-sm text-slate-300">{param.description}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h3 class="mt-5 text-sm font-semibold uppercase tracking-wide text-slate-400">Example</h3>
+      <pre class="mt-2 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>curl "{endpoint.example}"</code></pre>
+      <pre class="mt-2 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80 p-4 text-sm"><code>{endpoint.response}</code></pre>
+    </section>
+  ))}
+</BaseLayout>

@@ -81,13 +81,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://naturparkamager.dk/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Amaazia — q48727039
-
-- Record: `src/content/parks/amaazia-q48727039.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q48727039; https://www.amaazia.com/; https://amaazia.co.in.clearwebstats.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### American Park — q16010367
 
 - Record: `src/content/parks/american-park-q16010367.json`; outcome: `notInvestigated`.

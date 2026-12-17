@@ -100,7 +100,7 @@ const constructionLicense = licenses.find(({ data }) => data.id === construction
 
     loadAnniversary().catch((error) => console.warn("Could not load today's anniversary", error));
   </script>
-  <HomeDiscoveries server:defer />
+  <HomeDiscoveries />
 
   <section aria-labelledby="recent-updates-heading" class="glass-card mt-6 min-w-0">
     <h2 id="recent-updates-heading" class="mb-4 text-xl font-semibold">Recent updates</h2>

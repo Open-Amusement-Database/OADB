@@ -7,7 +7,7 @@
   "status": "removed",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Wooden coaster designed by William Cobb and built at Riverside Park in 1983. Operated through July 20, 2014 before Rocky Mountain Construction converted its structure into Wicked Cyclone for 2015.",
+  "description": "William Cobb designed this wooden coaster for Riverside Park. Frontier Construction Company built it in 1983. Rocky Mountain Construction reused its structure for Wicked Cyclone after the final rides on July 20, 2014.",
   "sources": [
     {
       "name": "Roller Coaster DataBase: Cyclone (Six Flags New England)",
@@ -17,7 +17,12 @@
     {
       "name": "English Wikipedia: Wicked Cyclone",
       "url": "https://en.wikipedia.org/wiki/Wicked_Cyclone",
-      "description": "Documents June 24, 1983 debut, July 20, 2014 closure, and RMC Wicked Cyclone conversion."
+      "description": "Identifies William Cobb & Associates as designer, Frontier Construction Company as builder and PTC as train supplier. The original course is listed at 112 ft, 3,600 ft and 45 mph. The June 24 opening reported in contemporary coverage of the closure is preferred to June 25 here."
+    },
+    {
+      "name": "Coaster101 — Six Flags New England’s closure announcement",
+      "url": "https://www.coaster101.com/2014/06/26/cyclone-six-flags-new-england-closing/",
+      "description": "Dates the debut to June 24, 1983. The park quotes a 112 ft climb, more than 3,400 ft of track and speeds above 50 mph. Its rounded speed is a lower bound."
     }
   ],
   "history": [
@@ -35,17 +40,22 @@
           "name": "Roller Coaster DataBase: Cyclone (Six Flags New England)",
           "url": "https://rcdb.com/180.htm",
           "description": "Documents 1983 wooden Cyclone by William Cobb, PTC trains, 3,600 ft length, 112 ft height, and 2014 closure."
+        },
+        {
+          "name": "Coaster101 — Six Flags New England’s closure announcement",
+          "url": "https://www.coaster101.com/2014/06/26/cyclone-six-flags-new-england-closing/",
+          "description": "Dates the debut to June 24, 1983. The park quotes a 112 ft climb, more than 3,400 ft of track and speeds above 50 mph. Its rounded speed is a lower bound."
         }
       ]
     },
     {
       "date": "2014-07-20",
-      "title": "Closed and removed",
+      "title": "Final rides on Cyclone",
       "changes": [
         {
           "path": "status",
           "oldValue": "operating",
-          "newValue": "removed"
+          "newValue": "defunct"
         }
       ],
       "sources": [
@@ -53,17 +63,17 @@
           "name": "Roller Coaster DataBase: Cyclone (Six Flags New England)",
           "url": "https://rcdb.com/180.htm",
           "description": "Documents 1983 wooden Cyclone by William Cobb, PTC trains, 3,600 ft length, 112 ft height, and 2014 closure."
+        },
+        {
+          "name": "Coaster101 — Six Flags New England’s closure announcement",
+          "url": "https://www.coaster101.com/2014/06/26/cyclone-six-flags-new-england-closing/",
+          "description": "Dates the debut to June 24, 1983. The park quotes a 112 ft climb, more than 3,400 ft of track and speeds above 50 mph. Its rounded speed is a lower bound."
         }
       ]
     }
   ],
   "enclosingParkRegionId": "sfne-north-end",
-  "manufacturerIds": [
-    "philadelphia-toboggan-company"
-  ],
-  "rideModel": {
-    "rideModelId": "wooden-coaster"
-  },
+  "rideModel": "unknown",
   "trajectory": {
     "guidance": [
       "track"
@@ -77,12 +87,45 @@
     "lengthM": 1097.3,
     "metrics": {
       "heightM": 34.1,
-      "maxSpeedKmh": 72.4,
       "inversionsCount": 0
+    },
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 80.47,
+          "sources": [
+            {
+              "name": "Boston.com — Cyclone’s final season",
+              "url": "https://www.boston.com/culture/new-england-travel/2014/06/24/cyclone-at-six-flags-new-england-is-retiring-july-20-riders-devastated/",
+              "description": "Reports June 24, 1983 and a 109 ft climb and 50 mph speed. Prefer the park’s 112 ft height. The 50 mph estimate is the closest numerical report to the park’s final-season description."
+            },
+            {
+              "name": "Coaster101 — Six Flags New England’s closure announcement",
+              "url": "https://www.coaster101.com/2014/06/26/cyclone-six-flags-new-england-closing/",
+              "description": "Dates the debut to June 24, 1983. The park quotes a 112 ft climb, more than 3,400 ft of track and speeds above 50 mph. Its rounded speed is a lower bound."
+            }
+          ]
+        },
+        {
+          "value": 72.4,
+          "sources": [
+            {
+              "name": "English Wikipedia: Wicked Cyclone",
+              "url": "https://en.wikipedia.org/wiki/Wicked_Cyclone",
+              "description": "Identifies William Cobb & Associates as designer, Frontier Construction Company as builder and PTC as train supplier. The original course is listed at 112 ft, 3,600 ft and 45 mph. The June 24 opening reported in contemporary coverage of the closure is preferred to June 25 here."
+            }
+          ]
+        }
+      ]
     }
   },
   "imageIds": [
     "20663df3-9888-47f1-a3ea-9715986468a0"
   ],
-  "primaryImageId": "20663df3-9888-47f1-a3ea-9715986468a0"
+  "primaryImageId": "20663df3-9888-47f1-a3ea-9715986468a0",
+  "vehicles": {
+    "manufacturerIds": [
+      "philadelphia-toboggan-company"
+    ]
+  }
 }

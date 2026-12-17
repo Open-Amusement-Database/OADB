@@ -181,6 +181,23 @@ export function validateRepository(
         });
     }
   }
+  const attractions = ids.get("attractions")!;
+  for (const entry of attractions.values()) {
+    let id = entry.data.convertedFromAttractionId;
+    if (typeof id !== "string" || id === entry.data.id) continue;
+    const field = "convertedFromAttractionId";
+    if (!entry.data.draft && attractions.get(id)?.data.draft)
+      issues.push({ path: entry.path, field, message: "Publish the original attraction first" });
+    const seen = new Set([entry.data.id]);
+    while (typeof id === "string") {
+      if (seen.has(id)) {
+        issues.push({ path: entry.path, field, message: "Attraction conversions must not form a cycle" });
+        break;
+      }
+      seen.add(id);
+      id = attractions.get(id)?.data.convertedFromAttractionId;
+    }
+  }
   issues.push(...validateParkRegionHierarchy(entries));
   return issues;
 }

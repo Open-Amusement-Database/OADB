@@ -12,18 +12,6 @@ function dailyPick<T>(entries: readonly T[], seed: string): T | undefined {
   return entries[dailyNumber(seed) % entries.length];
 }
 
-export function randomDiscovery<T extends { primaryImageId?: string }>(
-  entries: readonly T[],
-  images: ReadonlyMap<string, unknown>,
-  random: () => number = Math.random,
-) {
-  const illustrated = entries.filter((entry) => entry.primaryImageId && images.has(entry.primaryImageId));
-  // Occasionally draw from everyone so records awaiting a photo can still appear.
-  const pool = illustrated.length && random() < 0.8 ? illustrated : entries;
-  if (!pool.length) return undefined;
-  return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
-}
-
 export function historyAnniversary(
   subjects: readonly HistorySubject[],
   today: string,

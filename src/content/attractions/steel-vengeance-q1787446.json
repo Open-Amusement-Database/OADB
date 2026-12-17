@@ -4,9 +4,10 @@
   "slug": "steel-vengeance-2",
   "wikidataId": "Q1787446",
   "parkId": "q859230",
+  "convertedFromAttractionId": "cedar-point-mean-streak",
   "name": "Steel Vengeance",
   "status": "operating",
-  "description": "Hybrid roller coaster at Cedar Point",
+  "description": "Rocky Mountain Construction built Steel Vengeance on portions of Mean Streak’s wooden structure.",
   "sources": [
     {
       "name": "Wikidata — consolidated identity provenance",
@@ -16,16 +17,12 @@
     {
       "name": "Cedar Point — Steel Vengeance",
       "url": "https://www.sixflags.com/cedarpoint/attractions/steel-vengeance",
-      "description": "Official page identifies the Steel Vengeance hybrid coaster at Cedar Point. Wikidata Q112689968 now resolves to Q1787446, confirming the duplicate imported identity."
+      "description": "Official page identifies the Steel Vengeance hybrid coaster at Cedar Point. Wikidata Q112689968 now resolves to Q1787446, confirming the duplicate imported identity. Cedar Point lists the 2018 debut, 205 ft height, 200 ft drop, 5,740 ft track and 74 mph top speed."
     },
     {
       "name": "Cedar Point — 2026 operator park map and guide",
       "url": "https://media.qrtiger.com/files/2026/04/2026-cedar-point-park-map--guide.pdf",
       "description": "Six Flags 2026 printed guide. Ride tables identify individual installations, zones and access rules."
-    },
-    {
-      "name": "Cedar Point — Steel Vengeance",
-      "url": "https://www.sixflags.com/cedarpoint/attractions/steel-vengeance"
     },
     {
       "name": "Roller Coaster DataBase — installation 15411",
@@ -34,14 +31,54 @@
     {
       "name": "Cedar Point — 2026 guest accessibility guide",
       "url": "https://media.qrtiger.com/files/2026/04/cp-26-0072-guest-accessibility-guide.pdf"
+    },
+    {
+      "name": "Coaster101 — Steel Vengeance opening review",
+      "url": "https://www.coaster101.com/2018/04/30/steel-vengeance-review/",
+      "description": "A former Mean Streak employee describes the structural transformation and the new lift hill."
+    },
+    {
+      "name": "Rocky Mountain Coasters — Steel Vengeance",
+      "url": "https://rockymtnconstruction.com/roller-coaster/steel-vengeance/",
+      "description": "RMC’s reprofiled I-Box specifications give a height of 205 ft, track length of 5,740 ft and maximum speed of 74 mph."
     }
   ],
   "attractionType": "ride",
   "enclosingParkRegionId": "cedar-point-frontier-town",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "rmc-hybrid-i-box"
+  },
   "environment": "outdoor",
-  "history": [],
+  "history": [
+    {
+      "date": "2018",
+      "title": "Steel Vengeance opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Cedar Point — Steel Vengeance",
+          "url": "https://www.sixflags.com/cedarpoint/attractions/steel-vengeance",
+          "description": "Official page identifies the Steel Vengeance hybrid coaster at Cedar Point. Wikidata Q112689968 now resolves to Q1787446, confirming the duplicate imported identity."
+        }
+      ]
+    }
+  ],
   "heightRestrictionCm": {
     "min": 132
+  },
+  "manufacturerIds": [
+    "rocky-mountain-construction"
+  ],
+  "trajectory": {
+    "lengthM": 1749.55,
+    "metrics": {
+      "heightM": 62.48,
+      "maxSpeedKmh": 119.09
+    }
   }
 }

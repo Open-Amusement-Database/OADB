@@ -3,9 +3,10 @@
   "slug": "untamed",
   "wikidataId": "Q60729793",
   "parkId": "q391162",
+  "convertedFromAttractionId": "q1516621",
   "name": "Untamed",
   "status": "operating",
-  "description": "hybrid roller coaster in Walibi Holland",
+  "description": "Rocky Mountain Construction fitted steel I-Box track to the wooden structure of Robin Hood.",
   "draft": false,
   "enclosingParkRegionId": "walibi-holland-wilderness",
   "sources": [
@@ -20,9 +21,19 @@
       "description": "Center of the mapped way for Untamed. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
     },
     {
-      "name": "Walibi Holland — rider height requirements",
+      "name": "Walibi Holland — UNTAMED",
       "url": "https://www.walibi.nl/nl/park/attracties/untamed",
-      "description": "Official rider height requirements."
+      "description": "Walibi credits Rocky Mountain Construction, confirms the reuse of Robin Hood’s structure and dates the opening to July 1, 2019. The page also lists rider height requirements. Use the operator’s metric specifications of 37 m, 1,085 m and 92 km/h. RMC reports rounded imperial figures of 120 ft, 3,560 ft and 57 mph."
+    },
+    {
+      "name": "Rocky Mountain Coasters — Untamed",
+      "url": "https://rockymtnconstruction.com/roller-coaster/untamed/",
+      "description": "RMC identifies the I-Box installation at Walibi Holland."
+    },
+    {
+      "name": "Rocky Mountain Coasters — Reimagined Coasters",
+      "url": "https://rockymtnconstruction.com/reprofiled-coasters/",
+      "description": "RMC lists Untamed among its wooden coaster reconstructions with redesigned steel track."
     }
   ],
   "attractionType": "ride",
@@ -32,5 +43,37 @@
   },
   "heightRestrictionCm": {
     "min": 120
+  },
+  "manufacturerIds": [
+    "rocky-mountain-construction"
+  ],
+  "rideModel": {
+    "rideModelId": "rmc-hybrid-i-box"
+  },
+  "history": [
+    {
+      "date": "2019-07-01",
+      "title": "Untamed opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Walibi Holland — UNTAMED",
+          "url": "https://www.walibi.nl/nl/park/attracties/untamed",
+          "description": "Walibi credits Rocky Mountain Construction, confirms the reuse of Robin Hood’s structure and dates the opening to July 1, 2019. The page also lists rider height requirements."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "lengthM": 1085,
+    "metrics": {
+      "heightM": 37,
+      "maxSpeedKmh": 92
+    }
   }
 }

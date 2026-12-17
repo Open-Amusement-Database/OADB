@@ -1,0 +1,43 @@
+{
+  "id": "ofun-mine-discovery",
+  "slug": "ofun-mine-discovery",
+  "name": "Mine Discovery",
+  "draft": false,
+  "parkId": "o-fun-park",
+  "status": "planned",
+  "attractionType": "ride",
+  "description": "Family coaster themed to a western mine, planned for May 2027.",
+  "rideModel": {
+    "rideModelId": "zamperla-family-coaster"
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "sources": [
+    {
+      "name": "O’Fun Park — Nouveautés 2027",
+      "url": "https://ofunpark.fr/nouveaute/",
+      "description": "Names the four mechanical attractions, Totem Battle and the Indian Challenge obstacle course at Silver Lake."
+    },
+    {
+      "name": "Zamperla — four attractions at O’Fun Park",
+      "url": "https://www.zamperla.com/news/ofun-park-unveils-four-new-zamperla-rides-opening-in-2027",
+      "description": "The manufacturer names the four rides, gives their planned opening windows and specifies the coaster train and track, Drift Box cars and tower height."
+    }
+  ],
+  "trajectory": {
+    "lengthM": 155,
+    "metrics": {
+      "maxSpeedKmh": 26
+    }
+  },
+  "vehicles": {
+    "carsPerTrain": 11
+  },
+  "capacity": {
+    "simultaneousRiders": 22,
+    "ridersPerHour": 750,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Zamperla gives an approximate hourly capacity."
+  }
+}

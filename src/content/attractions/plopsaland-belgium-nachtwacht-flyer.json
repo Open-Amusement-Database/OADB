@@ -5,29 +5,52 @@
   "parkId": "q1414854",
   "name": "Nachtwacht-Flyer",
   "status": "sbno",
-  "rideModel": "unknown",
+  "description": "On this Nachtwacht-themed tower swing, riders sit in pairs and circle the tower as they rise above the park. On clear days they can see the North Sea.",
+  "environment": "outdoor",
+  "manufacturerIds": ["funtime-industries"],
+  "rideModel": {
+    "rideModelId": "funtime-starflyer"
+  },
+  "capacity": {
+    "trainsOrVehicles": 12,
+    "seatsPerVehicle": 2,
+    "ridersPerCycle": 24,
+    "cycleTimeSeconds": 180,
+    "notes": "Plopsa lists three minutes of ride time. The interval between departures is unknown."
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 67
+    }
+  },
   "imageIds": ["2937cb76-309f-449b-8fd5-c5b4a52ecc3f"],
   "primaryImageId": "2937cb76-309f-449b-8fd5-c5b4a52ecc3f",
   "sources": [
     {
       "name": "Plopsa — Nachtwacht-Flyer",
       "url": "https://www.plopsa.com/nl/plopsaland-belgium/attracties/nachtwacht-flyer",
-      "description": "Official attraction page. Official rider height requirements."
+      "description": "Plopsa lists a maximum height of 67 m, a three-minute ride, the Nachtwacht theme and views of the sea. Riders must be at least 120 cm tall with a companion or 140 cm to ride alone. The park still marked the ride temporarily closed on 16 December 2026."
+    },
+    {
+      "name": "Looopings — Nachtwacht-Flyer at Plopsaland Belgium",
+      "url": "https://www.looopings.nl/weblog/31780/Stoeltjes-blijven-hangen-op-25-meter-hoogte-zweefmolen-Plopsaland-staat-twintig-minuten-stil.html",
+      "description": "Identifies the 67 m Funtime StarFlyer, its 2006 opening and its former names SpringFlyer and ROX-Flyer."
+    },
+    {
+      "name": "PlopsaFansite — ROX-Flyer",
+      "url": "https://plopsafansite.be/DePanne/Attracties/043/",
+      "description": "Lists a Funtime StarFlyer with 12 chairs for two riders each, giving 24 seats. The account mentions a 68 m tower. Plopsa’s current specifications give 67 m as the maximum height."
+    },
+    {
+      "name": "Jérémy-Günther-Heinz Jähnick — Nachtwacht-Flyer at Plopsaland De Panne",
+      "imageId": "2937cb76-309f-449b-8fd5-c5b4a52ecc3f",
+      "url": "https://commons.wikimedia.org/wiki/File:Plopsaland_De_Panne_-_Nachtwacht_Flyer_(02).jpg",
+      "description": "The photograph shows the outdoor tower and 12 arms carrying paired seats in the Nachtwacht theme."
     },
     {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/168061047",
       "description": "Center of the mapped way for Nachtwacht-Flyer; matched by park-scoped name, official ride URL or Wikidata identity. Coordinates © OpenStreetMap contributors, licensed under ODbL. Checked against cached November 2026 OSM audit results on 17 November 2026."
-    },
-    {
-      "name": "Current operating-status evidence",
-      "url": "https://www.plopsa.com/nl/plopsaland-belgium/attracties/nachtwacht-flyer",
-      "description": "The current official attraction page explicitly labels Nachtwacht-Flyer temporarily closed. The 24 October report quotes a spokesperson about a failed motor, weeks of inactivity and delayed replacement parts; no reopening is confirmed. Checked 17 November 2026."
-    },
-    {
-      "name": "Looopings — persistent Nachtwacht-Flyer breakdown",
-      "url": "https://www.looopings.nl/weblog/34657/Zweefmolen-Plopsaland-hangt-al-weken-vast-op-67-meter-hoogte-stoeltjes-zwiepen-heen-en-weer-door-storm.html",
-      "description": "24 October 2026: the empty gondola has been stuck high on the tower for weeks. A park spokesperson attributes the extended closure to a defective motor and delayed spare parts. Corroborated by the current operator page’s temporary-closure label."
     }
   ],
   "attractionType": "ride",
@@ -38,5 +61,83 @@
   "location": {
     "lat": 51.0812815,
     "lng": 2.5956009
-  }
+  },
+  "history": [
+    {
+      "title": "Opened as SpringFlyer",
+      "dateCandidates": [
+        {
+          "date": "2006-05-21",
+          "sources": [
+            {
+              "name": "PlopsaFansite — Plopsa timeline",
+              "url": "https://plopsafansite.be/Plopsa/Tijdslijn/",
+              "description": "Dates the joint opening of SpringFlyer and SuperSplash to 21 May, also the date given in the site's ROX-Flyer profile."
+            }
+          ]
+        },
+        {
+          "date": "2006-05-22",
+          "sources": [
+            {
+              "name": "PlopsaFansite — SpringFlyer is open!",
+              "url": "https://plopsafansite.be/DePanne/Nieuws.htm",
+              "description": "The news item dated 22 May says SpringFlyer opened that day."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        { "path": "name", "newValue": "SpringFlyer" },
+        { "path": "status", "newValue": "operating" }
+      ]
+    },
+    {
+      "date": "2013-03-31",
+      "title": "Reopened as ROX-Flyer",
+      "sources": [
+        {
+          "name": "PlopsaFansite — ROX-Flyer",
+          "url": "https://plopsafansite.be/DePanne/Attracties/043/",
+          "description": "Dates the reopening with the ROX television theme to 31 March 2013."
+        },
+        {
+          "name": "Verkeersbureaus.info — Plopsa’s 2013 additions",
+          "url": "https://verkeersbureaus.info/nieuws/2013/03/07/17965-e-165-miljoen-aan-nieuwigheden-in-plopsa-parken/",
+          "description": "The March preview identifies SpringFlyer as the ride receiving the new ROX theme and name."
+        }
+      ],
+      "changes": [{ "path": "name", "oldValue": "SpringFlyer", "newValue": "ROX-Flyer" }]
+    },
+    {
+      "date": "2021-05-08",
+      "title": "Reopened as Nachtwacht-Flyer",
+      "sources": [
+        {
+          "name": "Plopsa — 2021 reopening announcement",
+          "url": "https://plopsanews.com/nl/persberichten/plopsaland-de-panne-en-plopsa-coo-klaar-voor-veilige-heropening-deze-nieuwigheden-mag-je-verwachten",
+          "description": "Announces the Nachtwacht theme for 8 May. The release uses a rounded 70 m, which the current ride page describes as nearly 70 m alongside its 67 m specification."
+        },
+        {
+          "name": "Focus-WTV — Plopsaland en nieuw Plopsa Hotel openen de deuren",
+          "url": "https://focus-wtv.be/nieuws/plopsaland-en-nieuw-plopsa-hotel-openen-de-deuren",
+          "description": "Reports the new theme and name on reopening day."
+        }
+      ],
+      "changes": [{ "path": "name", "oldValue": "ROX-Flyer", "newValue": "Nachtwacht-Flyer" }]
+    },
+    {
+      "date": "2026",
+      "title": "Motor failure closed the ride",
+      "description": "By 24 October the ride had been out of service for weeks. A Plopsaland spokesperson reported a delay in the delivery of a replacement part.",
+      "sources": [
+        {
+          "name": "Looopings — persistent Nachtwacht-Flyer breakdown",
+          "url": "https://www.looopings.nl/weblog/34657/Zweefmolen-Plopsaland-hangt-al-weken-vast-op-67-meter-hoogte-stoeltjes-zwiepen-heen-en-weer-door-storm.html",
+          "description": "The 24 October 2026 report identifies the failed motor and the delay without giving an exact closure date."
+        }
+      ],
+      "changes": [{ "path": "status", "oldValue": "operating", "newValue": "sbno" }]
+    }
+  ]
 }

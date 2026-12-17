@@ -3,6 +3,7 @@
   "slug": "new-texas-giant",
   "draft": false,
   "parkId": "q2074361",
+  "convertedFromAttractionId": "sfot-texas-giant",
   "name": "New Texas Giant",
   "status": "operating",
   "attractionType": "ride",
@@ -33,10 +34,6 @@
       "url": "https://www.amusementtoday.com/backissues/at_september_2011_web.pdf"
     },
     {
-      "name": "SFOT Source — former attractions",
-      "url": "https://www.sfotsource.com/past-attractions?offset=1765232865316"
-    },
-    {
       "name": "SFOT Source — New Texas Giant",
       "url": "https://www.sfotsource.com/rides/new-texas-giant"
     },
@@ -51,82 +48,21 @@
     {
       "name": "Six Flags — New Texas Giant",
       "url": "https://www.sixflags.com/overtexas/attractions/new-texas-giant"
+    },
+    {
+      "name": "Rocky Mountain Coasters — New Texas Giant",
+      "url": "https://rockymtnconstruction.com/roller-coaster/new-texas-giant/",
+      "description": "RMC’s reprofiled I-Box specifications give a height of 153 ft, track length of 4,200 ft and maximum speed of 65 mph."
     }
   ],
   "history": [
     {
-      "date": "1990-03-17",
-      "title": "Opens as Texas Giant",
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "operating"
-        },
-        {
-          "path": "name",
-          "newValue": "Texas Giant"
-        }
-      ],
-      "sources": [
-        {
-          "name": "SFOT Source — park history timeline",
-          "url": "https://www.sfotsource.com/history-timeline"
-        },
-        {
-          "name": "SFOT Source — former attractions",
-          "url": "https://www.sfotsource.com/past-attractions?offset=1765232865316"
-        }
-      ]
-    },
-    {
-      "date": "2009-11-01",
-      "title": "Closes for reconstruction",
-      "changes": [
-        {
-          "path": "status",
-          "oldValue": "operating",
-          "newValue": "sbno"
-        }
-      ],
-      "sources": [
-        {
-          "name": "SFOT Source — park history timeline",
-          "url": "https://www.sfotsource.com/history-timeline"
-        },
-        {
-          "name": "SFOT Source — former attractions",
-          "url": "https://www.sfotsource.com/past-attractions?offset=1765232865316"
-        }
-      ]
-    },
-    {
       "date": "2011-04-22",
-      "title": "Reopens with steel track",
+      "title": "New Texas Giant opened with steel I-Box track",
       "changes": [
         {
           "path": "status",
-          "oldValue": "sbno",
           "newValue": "operating"
-        },
-        {
-          "path": "name",
-          "oldValue": "Texas Giant",
-          "newValue": "New Texas Giant"
-        },
-        {
-          "path": "manufacturerIds",
-          "oldValue": [
-            "dinn-corporation"
-          ],
-          "newValue": [
-            "rocky-mountain-construction"
-          ]
-        },
-        {
-          "path": "rideModel",
-          "newValue": {
-            "rideModelId": "rmc-hybrid-i-box"
-          }
         }
       ],
       "sources": [
@@ -145,5 +81,12 @@
   "location": {
     "lat": 32.7563742,
     "lng": -97.0730201
+  },
+  "trajectory": {
+    "lengthM": 1280.16,
+    "metrics": {
+      "heightM": 46.63,
+      "maxSpeedKmh": 104.61
+    }
   }
 }

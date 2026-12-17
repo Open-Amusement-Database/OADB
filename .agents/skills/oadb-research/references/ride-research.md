@@ -12,6 +12,8 @@ Treat the attraction's public name as a theme label until evidence shows it is a
 
 Match claims to the park and operating period they describe.
 
+For rebuilds, apply the [attraction identity and circuit length rules](../../../../src/content/README.md#attractions-and-ride-models) before assigning specifications or splitting records.
+
 ## Trace relocations
 
 1. Search across parks under the current and former ride names. Check both top-level `parkId` and park changes in `history`. Look for evidence that identifies the physical unit at both sites, such as a documented transfer or matching serial number. A shared name, model or compatible dates give you candidates. Keep uncertain matches separate and record what evidence would resolve them. Record storage or a parts sale as a sourced event when relevant. A former installation requires evidence that the attraction itself was installed there.

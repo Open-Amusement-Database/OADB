@@ -1,53 +1,38 @@
 ---
-import HomeFeature from "./HomeFeature.astro";
-import { getCollection } from "astro:content";
-import { fallbackImages, getPublishedCollection } from "../lib/data";
-import { getParkLocationLabel } from "../lib/entity-display";
-import { randomDiscovery } from "../lib/home-discoveries";
+import { getDiscoveryPools } from "../lib/discovery-data";
 
-const [parks, attractions, imageEntries, licenses, contributors] = await Promise.all([
-  getPublishedCollection("parks"),
-  getPublishedCollection("attractions"),
-  getPublishedCollection("images"),
-  getPublishedCollection("licenses"),
-  getCollection("contributors"),
-]);
-const licenseById = new Map(licenses.map(({ data }) => [data.id, data]));
-const images = new Map(
-  imageEntries.flatMap(({ data }) => licenseById.has(data.licenseId) ? [[data.id, data] as const] : []),
-);
-// Each response is a new draw. A shared cache would pin one pair on every visitor.
-Astro.response.headers.set("Cache-Control", "private, no-store");
-Astro.response.headers.set("Netlify-CDN-Cache-Control", "no-store");
-
-const parkById = new Map(parks.map(({ data }) => [data.id, data]));
-const park = randomDiscovery([...parkById.values()], images);
-const attraction = randomDiscovery(
-  attractions.map(({ data }) => data).filter((data) => parkById.has(data.parkId)),
-  images,
-);
-const host = attraction && parkById.get(attraction.parkId);
-const cards = [
-  ...(attraction && host ? [{
-    label: "Random attraction", entry: attraction, fallbackSrc: fallbackImages.attractions, context: host.name,
-    href: `/parks/${host.slug}/${attraction.slug}`,
-  }] : []),
-  ...(park ? [{
-    label: "Random park", entry: park, fallbackSrc: fallbackImages.parks, context: getParkLocationLabel(park),
-    href: `/parks/${park.slug}`,
-  }] : []),
-];
-const credits = new Map(contributors.map(({ data }) => [data.id, data]));
+const { pools } = await getDiscoveryPools();
 ---
 
 <div class="mt-4 grid gap-4 md:grid-cols-2">
-  {cards.map(({ label, entry, href, context, fallbackSrc }) => {
-    const image = images.get(entry.primaryImageId ?? "") ?? entry.imageIds?.map((id) => images.get(id)).find(Boolean);
-    return (
-      <HomeFeature label={label} fallbackSrc={fallbackSrc} image={image} license={image && licenseById.get(image.licenseId)} contributors={credits}>
-        <a slot="title" href={href} class="after:absolute after:inset-0 after:rounded-xl">{entry.name}</a>
-        <p slot="meta">{context}</p>
-      </HomeFeature>
-    );
-  })}
+  {pools.map(({ kind, entries, illustrated }) => entries.length > 0 && (
+    <div data-discovery={kind} data-total={entries.length} data-illustrated={illustrated}
+      class="min-h-60 rounded-xl bg-slate-950 lg:min-h-72"></div>
+  ))}
 </div>
+
+<script>
+  import { randomDiscovery } from "../lib/discovery-pool";
+
+  async function loadDiscovery(slot: HTMLElement) {
+    const { discovery, total, illustrated } = slot.dataset;
+    const pick = randomDiscovery(Number(total), Number(illustrated));
+    if (!pick) return slot.remove();
+
+    const response = await fetch(`/discoveries/${discovery}-${pick.batch}/`);
+    if (!response.ok) throw new Error(`Discovery request failed (${response.status})`);
+    // Template contents stay inert, so only the selected card loads an image.
+    const template = document.createElement("template");
+    template.innerHTML = await response.text();
+    const card = template.content.querySelectorAll("section")[pick.offset];
+    if (!card) throw new Error("Missing discovery card");
+    slot.replaceWith(card);
+  }
+
+  for (const slot of document.querySelectorAll<HTMLElement>("[data-discovery]")) {
+    loadDiscovery(slot).catch((error) => {
+      slot.remove();
+      console.warn("Could not load discovery", error);
+    });
+  }
+</script>

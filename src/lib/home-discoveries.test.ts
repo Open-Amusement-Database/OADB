@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { historyAnniversary, randomDiscovery } from "./home-discoveries";
+import { discoveryBatchSize, discoveryPool, randomDiscovery } from "./discovery-pool";
+import { historyAnniversary } from "./home-discoveries";
 import type { HistorySubject } from "./recent-updates";
 
 const sources = [{ name: "Park archive", url: "https://example.org/archive" }];
@@ -56,19 +57,22 @@ describe("home discoveries", () => {
       let index = 0;
       return () => values[index++];
     };
-    expect(randomDiscovery([missing, photo], images, scripted(0.5, 0))).toBe(photo);
-    expect(randomDiscovery([missing, photo], images, scripted(0.9, 0.6))).toBe(photo);
-    expect(randomDiscovery([missing, photo], images, scripted(0.9, 0.4))).toBe(missing);
-    expect(randomDiscovery([missing], images, scripted(0.9, 0))).toBe(missing);
-    expect(randomDiscovery([], images, scripted(0.5))).toBeUndefined();
+    const { entries, illustrated } = discoveryPool([missing, photo], images);
+    expect(entries).toEqual([photo, missing]);
+    expect(illustrated).toBe(1);
+    expect(randomDiscovery(2, illustrated, scripted(0.79, 0.99))).toEqual({ batch: 0, offset: 0 });
+    expect(randomDiscovery(2, illustrated, scripted(0.8, 0.99))).toEqual({ batch: 0, offset: 1 });
+    expect(randomDiscovery(2, illustrated, scripted(0.9, 0))).toEqual({ batch: 0, offset: 0 });
+    expect(randomDiscovery(1, 0, scripted(0.9))).toEqual({ batch: 0, offset: 0 });
+    expect(randomDiscovery(0, 0)).toBeUndefined();
+  });
 
-    let state = 1;
-    const random = () => {
-      state = Math.imul(state, 1664525) + 1013904223 >>> 0;
-      return state / 4294967296;
-    };
-    const picks = Array.from({ length: 200 }, () => randomDiscovery([missing, photo], images, random));
-    expect(picks.filter((entry) => entry === photo).length).toBeGreaterThan(140);
-    expect(picks).toContain(missing);
+  it("draws by index across file boundaries, including a partial final batch", () => {
+    const total = discoveryBatchSize + 1;
+    for (let index = 0; index < total; index++) {
+      const pick = randomDiscovery(total, 0, () => (index + 0.5) / total)!;
+      expect(pick.batch * discoveryBatchSize + pick.offset).toBe(index);
+      expect(pick.offset).toBeLessThan(discoveryBatchSize);
+    }
   });
 });

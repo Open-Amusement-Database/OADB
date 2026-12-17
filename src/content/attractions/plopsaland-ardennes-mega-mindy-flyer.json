@@ -5,7 +5,9 @@
   "parkId": "q2197655",
   "name": "Mega Mindy Flyer",
   "status": "operating",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "funtime-starflyer"
+  },
   "sources": [
     {
       "name": "Plopsaland Ardennes — Mega Mindy Flyer",
@@ -16,6 +18,16 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/115548669",
       "description": "Center of the mapped way for Mega Mindy Flyer. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "PlopsaFansite — Mega Mindy Flyer",
+      "url": "https://plopsafansite.be/Coo/Attracties/025/",
+      "description": "Identifies the Coo installation as a Funtime StarFlyer."
+    },
+    {
+      "name": "Pretparken — Mega Mindy Flyer",
+      "url": "https://www.pretparken.be/NL/Attractie/4236/mega-mindy-flyer",
+      "description": "Confirms the manufacturer and model at Plopsa Coo."
     }
   ],
   "history": [],
@@ -27,5 +39,8 @@
   "heightRestrictionCm": {
     "min": 120,
     "minUnaccompanied": 140
-  }
+  },
+  "manufacturerIds": [
+    "funtime-industries"
+  ]
 }

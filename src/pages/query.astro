@@ -51,6 +51,7 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
           <option value="">Load an example…</option>
           <option value="countries">Parks by country</option>
           <option value="rides">Tallest operating rides</option>
+          <option value="conversions">Compare RMC conversions</option>
           <option value="candidates">Compare reported ride measurements</option>
           <option value="join">Rides per park · join</option>
         </select>
@@ -72,6 +73,7 @@ const { parks, attractions, countries, preview } = await buildQueryDatabase();
         <p class="mt-1 font-mono text-xs leading-6">attraction_id, park_id, metric, value, preference</p>
         <p>Only measurements with conflicting reports appear here. Preference 1 is the value shown on the ride page and used for corresponding attractions columns. Join on both attraction_id and park_id.</p>
         <p class="mt-3">Join attractions.park_id to parks.id. A relocated attraction has a row per park and keeps its ID. Flags use 1 and 0. Missing values are NULL.</p>
+        <p class="mt-2">For conversions, join converted_from_id to the original attraction’s id at the same park_id. Use ride_model_id for an exact model match. Changes in the RMC example are converted minus original.</p>
       </details>
     </fieldset>
 

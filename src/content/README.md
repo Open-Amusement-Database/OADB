@@ -75,6 +75,15 @@ transfers in chronological order in `history`. Match date precision to the evide
 
 ### Attractions and ride models
 
+- Give a major reconstruction its own ID when it reuses substantial physical infrastructure
+  for a newly designed layout or ride system. Set the successor’s `convertedFromAttractionId`
+  to the immediate original and cite the reuse. A replacement on the same site alone has no link.
+  Keep renames, rethemes, train changes and retracking that preserves the ride design in history.
+- For conversions, document the original’s last operating specifications and the successor’s
+  own measurements. Keep earlier configurations in history. For coasters, `trajectory.lengthM`
+  measures one complete passenger circuit. Use a shared length for equal racing courses.
+  If courses differ or only the combined length is known, leave it unset and describe the
+  courses and measurements in sources.
 - Keep one attraction ID when a physical ride moves. Record the former and new `parkId` in the
   transfer event, along with any name or slug change. A track that moves independently may have its own record.
 - Use top-level `imageIds` for the current installation. Attach earlier photos to dated events at
