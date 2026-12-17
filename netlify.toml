@@ -19,6 +19,12 @@ included_files = ["dist/contribution-data.json"]
 [functions.api]
   included_files = ["generated/query.sqlite", "dist/search-index.json"]
 
+# Allow cross-origin reads of static public API records.
+[[headers]]
+  for = "/api/v1/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
 [[redirects]]
   from = "/sitemap.xml"
   to = "/sitemap-index.xml"
