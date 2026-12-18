@@ -2,6 +2,7 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [4D coaster and elevated glass water slide](https://www.cntour.cn/h-nd-5649.html) | 丝路欢乐世界, Xi’an area | The November 2026 report describes summer additions. Check the park map for the site, local names and ride types, then confirm the coaster manufacturer and opening date. |
 | [Adventure Zone](https://cms1.shuntak.com.hk/wp-content/uploads/2026/06/Shun-Tak-Corporate-Presentation_Website-2.pdf#page=26) | Ocean Park Hong Kong | The developer lists conceptual giant swings, bungy and ziplines. [Hong Kong Extras](https://www.hongkongextras.com/_ocean_park) also mentions alpine coasters. Verify commissioned units, names and the final design on the former Adventure Land sites. |
 | [Cable Car](https://www.info.gov.hk/gia/general/202507/09/P2025070900349p.htm) | Ocean Park Hong Kong | Installation recorded. Seek original 1977 supply records for the two parallel ropeways. A French cable replacement consultant does not identify the manufacturer. |
 | [Clown A Round](https://www.epd.gov.hk/eia/files/applications/en/pp_125/eia_1632/progress/action_3007/EIA/pdf/Appendices/App3.4.pdf) and [Toto the Loco](https://www.oceanpark.cn/en/a-day-at-the-park/attractions/toto-the-loco) | Ocean Park Hong Kong | Both installations recorded. Seek supplier evidence for the six-car lifting ride and a model plate for the miniature train reported as Mack. |

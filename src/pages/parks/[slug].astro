@@ -340,6 +340,7 @@ const historyItems = [
               {ownership.organization!.data.name}
             </a>
             {ownership.stakePercent !== undefined ? ` (${ownership.stakePercent}%)` : ""}
+            {ownership.notes && <p class="meta-text">{ownership.notes}</p>}
           </li>
         ))}
       </ul>

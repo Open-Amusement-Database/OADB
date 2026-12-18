@@ -4,7 +4,7 @@
   "draft": false,
   "parkId": "q1414854",
   "name": "Nachtwacht-Flyer",
-  "status": "sbno",
+  "status": "operating",
   "description": "On this Nachtwacht-themed tower swing, riders sit in pairs and circle the tower as they rise above the park. On clear days they can see the North Sea.",
   "environment": "outdoor",
   "manufacturerIds": ["funtime-industries"],
@@ -29,7 +29,7 @@
     {
       "name": "Plopsa — Nachtwacht-Flyer",
       "url": "https://www.plopsa.com/nl/plopsaland-belgium/attracties/nachtwacht-flyer",
-      "description": "Plopsa lists a maximum height of 67 m, a three-minute ride, the Nachtwacht theme and views of the sea. Riders must be at least 120 cm tall with a companion or 140 cm to ride alone. The park still marked the ride temporarily closed on 16 December 2026."
+      "description": "Plopsa lists a maximum height of 67 m, a three-minute ride, the Nachtwacht theme and views of the sea. Riders must be at least 120 cm tall with a companion or 140 cm to ride alone. The park still marked the ride temporarily closed on 16 December 2026. The listing continued to show a closure notice after guest rides were observed."
     },
     {
       "name": "Looopings — Nachtwacht-Flyer at Plopsaland Belgium",
@@ -51,6 +51,11 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/168061047",
       "description": "Center of the mapped way for Nachtwacht-Flyer; matched by park-scoped name, official ride URL or Wikidata identity. Coordinates © OpenStreetMap contributors, licensed under ODbL. Checked against cached November 2026 OSM audit results on 17 November 2026."
+    },
+    {
+      "name": "Looopings — Nachtwacht-Flyer resumes operation",
+      "url": "https://www.looopings.nl/weblog/35220/Hoogste-attractie-van-Plopsaland-doet-het-weer-na-drie-maanden-stilstand.html",
+      "description": "Reports a first return on Sunday 13 December and further guest operation on 16 December, interrupted by weather."
     }
   ],
   "attractionType": "ride",
@@ -138,6 +143,25 @@
         }
       ],
       "changes": [{ "path": "status", "oldValue": "operating", "newValue": "sbno" }]
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Guest operation resumed",
+      "description": "The ride returned after the motor outage and carried visitors again on the next park opening day, 16 December.",
+      "sources": [
+        {
+          "name": "Looopings — Nachtwacht-Flyer resumes operation",
+          "url": "https://www.looopings.nl/weblog/35220/Hoogste-attractie-van-Plopsaland-doet-het-weer-na-drie-maanden-stilstand.html",
+          "description": "Reports a first return on Sunday 13 December and further guest operation on 16 December, interrupted by weather."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
