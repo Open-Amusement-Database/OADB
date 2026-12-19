@@ -3925,13 +3925,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11073173; https://www.findcompany.com.tw/trademark/00082217_084009728
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### World Class and Unique Amusement park — q113486904
-
-- Record: `src/content/parks/world-class-and-unique-amusement-park-q113486904.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113486904; https://www.wikidata.org/wiki/Q113486904
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### World Expo Park — q8035693
 
 - Record: `src/content/parks/world-expo-park-q8035693.json`; outcome: `notInvestigated`.
