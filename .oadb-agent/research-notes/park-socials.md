@@ -2296,13 +2296,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3392088; http://www.playcity.info/; https://job.am/en/company/play-city-24202
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Play Zone Amusement Parks — q113486620
-
-- Record: `src/content/parks/play-zone-amusement-parks-q113486620.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113486620; https://aroundus.com/p/11882046-surulere
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Playcenter — q9060830
 
 - Record: `src/content/parks/playcenter-q9060830.json`; outcome: `notFound`.
