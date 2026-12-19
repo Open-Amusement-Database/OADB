@@ -2088,13 +2088,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11378931; https://www.ise-jokamachi.jp/wp-content/uploads/2026/07/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2026-07-22-16.27.27.png; https://www.kankomie.or.jp/lsc/upfile/ENPamphlet/00/07/7_1_file.pdf
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Oaksland Park — q109563614
-
-- Record: `src/content/parks/oaksland-park-q109563614.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q109563614; https://www.theoaklands.com.ng/; https://ranked.ng/parks/enugu
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Oakwood Theme Park — q3347870
 
 - Record: `src/content/parks/oakwood-theme-park-q3347870.json`; outcome: `notFound`.
