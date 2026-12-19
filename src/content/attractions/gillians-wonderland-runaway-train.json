@@ -6,8 +6,11 @@
   "parkId": "atlantic-splash-adventure",
   "status": "defunct",
   "attractionType": "ride",
+  "environment": "outdoor",
   "description": "L&T Systems Compact Coaster, New Jersey registration 06144, serial FC4. Atlantic Splash Adventure confirmed retirement by the end of 2026.",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "l-and-t-systems-compact-coaster"
+  },
   "history": [
     {
       "date": "2006",
@@ -59,18 +62,36 @@
       ]
     },
     {
-      "date": "2024",
-      "title": "Reopens in Nova Scotia",
+      "date": "2019-07-11",
+      "title": "Relocated to Atlantic Splash Adventure and under construction",
+      "imageIds": [
+        "eb996ba4-9568-4a8a-8dd8-a3181a39f6ef"
+      ],
       "sources": [
         {
-          "name": "RCDB — Runaway Train",
-          "url": "https://rcdb.com/2966.htm",
-          "description": "L&T Systems compact family coaster transferred to Atlantic Splash Adventure."
+          "name": "Wikimedia Commons: File:Future Runaway Mine Train Roller Coaster (48295151107).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Future_Runaway_Mine_Train_Roller_Coaster_(48295151107).jpg",
+          "description": "Photograph dated 2019-07-11 shows the steel coaster under assembly at Atlantic Splash Adventure."
         },
         {
-          "name": "Coasterpedia — Runaway Mine Train",
-          "url": "https://coasterpedia.net/wiki/Runaway_Mine_Train_%28Atlantic_Splash_Adventure%29",
-          "description": "Runaway Train operated in Ocean City from 2006 through 2018. It reopened in Nova Scotia in 2024. The closing year is uncertain."
+          "name": "Atlantic Splash Adventure: Park Map (May 2019)",
+          "url": "https://splashadventure.ca/wp-content/uploads/2019/05/2019-Map.jpeg",
+          "description": "2019 map shows the relocated coaster site."
+        },
+        {
+          "name": "Atlantic Splash Adventure: Park Opening Update (June 26, 2021)",
+          "url": "https://splashadventure.ca/park-opening/",
+          "description": "Confirms the steel roller coaster remained under construction in June 2021."
+        },
+        {
+          "name": "Amusement Today: What's New 2020",
+          "url": "https://amusementtoday.com/issues/2020/whatsnew/",
+          "description": "Lists L&T Systems Compact Coaster for Atlantic Splash Adventure."
+        },
+        {
+          "name": "Amusement Today: What's New 2023",
+          "url": "https://amusementtoday.com/issues/2023/whatsnew/",
+          "description": "Identifies Runaway Mine Train at Atlantic Splash Adventure as relocated from Gillian's Wonderland Pier."
         }
       ],
       "changes": [
@@ -87,6 +108,34 @@
         {
           "path": "status",
           "oldValue": "defunct",
+          "newValue": "underConstruction"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Opens in Nova Scotia",
+      "sources": [
+        {
+          "name": "RCDB: Runaway Mine Train (18106)",
+          "url": "https://rcdb.com/18106.htm",
+          "description": "Lists Runaway Mine Train at Atlantic Splash Adventure opening in 2024."
+        },
+        {
+          "name": "RCDB — Runaway Train",
+          "url": "https://rcdb.com/2966.htm",
+          "description": "L&T Systems compact family coaster transferred to Atlantic Splash Adventure."
+        },
+        {
+          "name": "Coasterpedia — Runaway Mine Train",
+          "url": "https://coasterpedia.net/wiki/Runaway_Mine_Train_%28Atlantic_Splash_Adventure%29",
+          "description": "Runaway Train operated in Ocean City from 2006 through 2018. It reopened in Nova Scotia in 2024. The closing year is uncertain."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
           "newValue": "operating"
         }
       ]
@@ -101,6 +150,11 @@
               "name": "Coasterpedia — Runaway Mine Train",
               "url": "https://coasterpedia.net/wiki/Runaway_Mine_Train_%28Atlantic_Splash_Adventure%29",
               "description": "Runaway Train operated in Ocean City from 2006 through 2018. It reopened in Nova Scotia in 2024. The closing year is uncertain."
+            },
+            {
+              "name": "Atlantic Splash Adventure: Park Map (May 2025)",
+              "url": "https://splashadventure.ca/wp-content/uploads/2025/05/Park-Map-2025.png",
+              "description": "Still depicted on the May 2025 official park map."
             }
           ]
         },
@@ -111,6 +165,11 @@
               "name": "Coasterpedia — Runaway Mine Train",
               "url": "https://coasterpedia.net/wiki/Runaway_Mine_Train_%28Atlantic_Splash_Adventure%29",
               "description": "Runaway Train operated in Ocean City from 2006 through 2018. It reopened in Nova Scotia in 2024. The closing year is uncertain."
+            },
+            {
+              "name": "Atlantic Splash Adventure: Park Map (July 2026)",
+              "url": "https://splashadventure.ca/wp-content/uploads/2026/07/Park-Map-2026.png",
+              "description": "Former coaster pad is marked Under Construction on the July 2026 map."
             }
           ]
         }
@@ -125,6 +184,16 @@
           "name": "Atlantic Splash Adventure — ride update",
           "url": "https://splashadventure.ca/attractions/rides-slides/",
           "description": "The operator confirmed the coaster’s permanent retirement because replacement parts were unavailable. The seasonal closure of the rest of the park is separate."
+        },
+        {
+          "name": "Atlantic Splash Adventure: Park Map (May 2025)",
+          "url": "https://splashadventure.ca/wp-content/uploads/2025/05/Park-Map-2025.png",
+          "description": "Depicts Runaway Mine Train in May 2025."
+        },
+        {
+          "name": "Atlantic Splash Adventure: Park Map (July 2026)",
+          "url": "https://splashadventure.ca/wp-content/uploads/2026/07/Park-Map-2026.png",
+          "description": "Marks the former coaster pad as Under Construction in July 2026."
         }
       ],
       "changes": [
@@ -174,6 +243,46 @@
       "name": "New Jersey DCA — permitted rides, 2017, p. 33",
       "url": "https://web.archive.org/web/20170505023958id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=33",
       "description": "Ocean City continuation. Includes Scrambler 07700, Mini Bumper Car 07334, Wacky Worm 08292 and Compact Coaster 06144. Two unlike rides share the printed serial T02.012.015."
+    },
+    {
+      "name": "RCDB: Runaway Mine Train (18106)",
+      "url": "https://rcdb.com/18106.htm",
+      "description": "Lists Runaway Mine Train at Atlantic Splash Adventure as removed after opening in 2024 and closing in 2025 or 2026."
+    },
+    {
+      "name": "Amusement Today: What's New 2020",
+      "url": "https://amusementtoday.com/issues/2020/whatsnew/",
+      "description": "Lists L&T Systems Compact Coaster for Atlantic Splash Adventure, Hammonds Plains."
+    },
+    {
+      "name": "Amusement Today: What's New 2023",
+      "url": "https://amusementtoday.com/issues/2023/whatsnew/",
+      "description": "Identifies Runaway Mine Train at Atlantic Splash Adventure as an L&T Systems compact coaster relocated from Gillian's Wonderland Pier."
+    },
+    {
+      "name": "Atlantic Splash Adventure: Park Opening Update (June 26, 2021)",
+      "url": "https://splashadventure.ca/park-opening/",
+      "description": "Confirms the steel roller coaster remained under construction as of June 2021."
+    },
+    {
+      "name": "Atlantic Splash Adventure: Park Map (May 2019)",
+      "url": "https://splashadventure.ca/wp-content/uploads/2019/05/2019-Map.jpeg",
+      "description": "Depicts the future roller coaster site in May 2019."
+    },
+    {
+      "name": "Atlantic Splash Adventure: Park Map (May 2025)",
+      "url": "https://splashadventure.ca/wp-content/uploads/2025/05/Park-Map-2025.png",
+      "description": "Depicts Runaway Mine Train in May 2025."
+    },
+    {
+      "name": "Atlantic Splash Adventure: Park Map (July 2026)",
+      "url": "https://splashadventure.ca/wp-content/uploads/2026/07/Park-Map-2026.png",
+      "description": "Marks the former roller coaster pad as Under Construction in July 2026."
+    },
+    {
+      "name": "Wikimedia Commons: File:Future Runaway Mine Train Roller Coaster (48295151107).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Future_Runaway_Mine_Train_Roller_Coaster_(48295151107).jpg",
+      "description": "Photograph dated 2019-07-11 documenting assembly of the relocated roller coaster at Atlantic Splash Adventure."
     }
   ]
 }
