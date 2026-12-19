@@ -3196,13 +3196,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641304; https://hankore.jp/ko/stamps/84f45153-3794-4ef7-906c-66bc269364b5
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Rojenny Tourist Village — q108908767
-
-- Record: `src/content/parks/rojenny-tourist-village-q108908767.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108908767; https://nigerianheritage.ng/tour-detail.php?id=1013
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Round Top Park — q7371155
 
 - Record: `src/content/parks/round-top-park-q7371155.json`; outcome: `notInvestigated`.
