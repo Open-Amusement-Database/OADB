@@ -3703,10 +3703,10 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 
 ### Trans Wonderland — q25056751
 
-- Record: `src/content/parks/trans-wonderland-q25056751.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q25056751; https://www.businessadvantagepng.com/wp-content/uploads/2014/04/BusinessAdvantagePNG2014.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/trans-wonderland-q25056751.json`; outcome: `notFound` (deferred to historical on 19 December 2026).
+- Gap: No dedicated official website or verified official social account was identified for the defunct park (the earlier `businessadvantagepng.com` discovery link was an unrelated Papua New Guinea document).
+- Evidence/discovery: https://www.wikidata.org/wiki/Q25056751; https://seyimakinde.com/newsletter-72-revisiting-tourism-in-oyo-state/; [deferral ledger](../park-runs/20261215-201456b1e6/ledgers/q25056751.md)
+- Next: During the historical pass, check for any archived pre-2023 official site or operator social profile explicitly tied to Trans Wonderland (Nigeria) PLC at Samonda/Bodija, Ibadan.
 
 ### Traumlandpark — q2450363
 
