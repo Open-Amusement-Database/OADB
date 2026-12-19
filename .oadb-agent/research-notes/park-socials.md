@@ -3152,10 +3152,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Ratanga Junction — q30640902
 
-- Record: `src/content/parks/ratanga-junction-q30640902.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q30640902; http://www.ratanga.co.za/; https://tedxcapetown.org/venues/ratanga-junction
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- Historical only. The park permanently closed on 1 May 2018, and `http://www.ratanga.co.za/` now redirects to `https://www.ratanga.co.za/` with a TLS hostname mismatch (checked 19 December 2026). The [archived 1 May 2018 official homepage](https://web.archive.org/web/20180501215019id_/http://www.ratanga.co.za/) linked `https://www.facebook.com/ratangajunction`, `https://twitter.com/ratangajunction`, `https://instagram.com/ratangajunction`, and `https://www.youtube.com/channel/UCSVdQieoJoJa31OTlzqtHEg`. Verify those archived accounts and ownership during the historical pass.
 
 ### Real Madrid World — q33262691
 
