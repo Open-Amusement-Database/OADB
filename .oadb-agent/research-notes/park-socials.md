@@ -3203,13 +3203,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q108908767; https://nigerianheritage.ng/tour-detail.php?id=1013
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Rosellas Amusement parks — q113486557
-
-- Record: `src/content/parks/rosellas-amusement-parks-q113486557.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113486557; http://www.rosellasparks.com/; https://ng.worldorgs.com/catalog/lagos/amusement-park/rosellasamusementparks
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Round Top Park — q7371155
 
 - Record: `src/content/parks/round-top-park-q7371155.json`; outcome: `notInvestigated`.
