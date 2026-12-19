@@ -28,6 +28,8 @@ describe("getParkSubdivision", () => {
     ["PL", "Poland", "Lubusz Voivodeship"],
     ["RU", "Russia", "Saint Petersburg"],
     ["SK", "Slovakia", "Bratislava Region"],
+    ["TH", "Thailand", "Pathum Thani Province"],
+    ["TH", "Thailand", "Bangkok"],
     ["TR", "Türkiye", "Konya"],
     ["UA", "Ukraine", "Kyiv Oblast"],
     ["US", "United States", "Alabama"],

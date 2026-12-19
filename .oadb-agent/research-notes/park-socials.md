@@ -637,13 +637,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641726; https://www.nic-nagoya.or.jp/en/living-in-nagoya/living-information/living_information/2022/05251101.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dream World — q3039270
-
-- Record: `src/content/parks/dream-world-q3039270.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3039270; https://www.dreamworld-th.com/; http://www.dreamworld-th.com/; https://www.thailandtourismdirectory.go.th/en/attraction/1391
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Dreamland (Seoul) — q65247202
 
 - Record: `src/content/parks/dreamland-seoul-q65247202.json`; outcome: `notInvestigated`.
@@ -2088,13 +2081,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11378931; https://www.ise-jokamachi.jp/wp-content/uploads/2026/07/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2026-07-22-16.27.27.png; https://www.kankomie.or.jp/lsc/upfile/ENPamphlet/00/07/7_1_file.pdf
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Oaksland Park — q109563614
-
-- Record: `src/content/parks/oaksland-park-q109563614.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q109563614; https://www.theoaklands.com.ng/; https://ranked.ng/parks/enugu
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Oakwood Theme Park — q3347870
 
 - Record: `src/content/parks/oakwood-theme-park-q3347870.json`; outcome: `notFound`.
@@ -2309,13 +2295,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3392088; http://www.playcity.info/; https://job.am/en/company/play-city-24202
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Play Zone Amusement Parks — q113486620
-
-- Record: `src/content/parks/play-zone-amusement-parks-q113486620.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113486620; https://aroundus.com/p/11882046-surulere
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Playcenter — q9060830
 
@@ -3173,10 +3152,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Ratanga Junction — q30640902
 
-- Record: `src/content/parks/ratanga-junction-q30640902.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q30640902; http://www.ratanga.co.za/; https://tedxcapetown.org/venues/ratanga-junction
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
+- Historical only. The park permanently closed on 1 May 2018, and `http://www.ratanga.co.za/` now redirects to `https://www.ratanga.co.za/` with a TLS hostname mismatch (checked 19 December 2026). The [archived 1 May 2018 official homepage](https://web.archive.org/web/20180501215019id_/http://www.ratanga.co.za/) linked `https://www.facebook.com/ratangajunction`, `https://twitter.com/ratangajunction`, `https://instagram.com/ratangajunction`, and `https://www.youtube.com/channel/UCSVdQieoJoJa31OTlzqtHEg`. Verify those archived accounts and ownership during the historical pass.
 
 ### Real Madrid World — q33262691
 
@@ -3218,13 +3194,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/roadside-station-ai-land-yubetsu-q11641304.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641304; https://hankore.jp/ko/stamps/84f45153-3794-4ef7-906c-66bc269364b5
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Roey amusement park — q108917524
-
-- Record: `src/content/parks/roey-amusement-park-q108917524.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108917524; https://ranked.ng/parks/port-harcourt
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Rojenny Tourist Village — q108908767
@@ -3383,10 +3352,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Sindbad City — q105248997
 
-- Record: `src/content/parks/sindbad-city-q105248997.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105248997; https://www.findglocal.com/EG/Sadat-City/182468693467503/Sindbad-City-AquaPark
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Historical only (deferred 19 December 2026). No verified official account found for the defunct El Nozha, Cairo park. Exclude Sadat City's Sindbad City AquaPark, Hurghada's Sindbad Club / Aqua Park, and Mahattet El Raml's Sindbad in Alexandria. Do not link the separate 2024 New Sindbad accounts (`https://www.instagram.com/newsindbad/`, `https://www.facebook.com/people/New-Sindbad/61555693681809/`) without primary evidence tying that operator to the defunct park. Seek archived pre-2016 publicity under سندباد سيتي, مدينة سندباد, or ملاهي السندباد matching Joseph Tito Street beside Cairo International Airport.
 
 ### Six Flags Dubailand — q1289155
 

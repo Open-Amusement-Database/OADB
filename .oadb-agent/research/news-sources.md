@@ -36,6 +36,7 @@ If a direct fetch of PANROTAS or themeparX returns 403, open the dated listing w
 | Themepark Magic | Follow up park news shared on the page. Check material claims against park announcements, permit filings, or other firsthand evidence and cite what supports the edit. If the feed is unavailable, mark coverage as incomplete and retry on the next run. | [Facebook page](https://www.facebook.com/themeparkmagic1/) |
 | Efteling newsroom | Official announcements, including opening dates and seasonal programmes | [Press releases](https://www.efteling.com/nl/pers/) |
 | Efteling Blog | Park updates, refurbishments, shows, and reopenings | [RSS feed](https://www.efteling.com/nl/blog/rss) · [Blog](https://www.efteling.com/nl/blog) |
+| Six Flags Blog | Official park announcements, ride projects, refurbishments and events across the chain. Scan the full sitemap for `lastmod` dates in the coverage window. Check each relevant post for the event date. | [Blog sitemap](https://www.sixflags.com/blogPost/sitemap.xml) · [Blog](https://www.sixflags.com/blog) |
 | Plopsa News | Operator announcements for Plopsa parks | [Newsroom](https://www.plopsanews.com/nl) |
 | Walibi Belgium | Walibi Belgium and Aqualibi attractions and events | [Newsroom](https://walibibelgium.prezly.com/nl) |
 | Attractiepark Toverland | Park announcements, construction updates, shows, and events | [Press releases](https://www.toverland.com/pers/persberichten) · [Official YouTube channel](https://www.youtube.com/attractieparktoverland) |

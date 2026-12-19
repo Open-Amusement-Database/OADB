@@ -3,14 +3,115 @@
   "slug": "happyland-khlong-chan",
   "wikidataId": "Q3127208",
   "name": "Happyland",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Khlong Chan",
+    "region": "Bangkok",
     "countryCode": "TH"
   },
-  "administrativeRegionLevel1": {
-    "name": "Bangkok",
-    "wikidataId": "Q1861"
+  "draft": false,
+  "localName": "แฮปปี้แลนด์",
+  "geo": {
+    "lat": 13.770445,
+    "lng": 100.641756,
+    "approximate": true
   },
-  "draft": true
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Bangkok"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Bang Kapi District"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Khlong Chan Subdistrict"
+    }
+  ],
+  "timezone": "Asia/Bangkok",
+  "areaHectares": 3.2,
+  "wikipedia": "https://en.wikipedia.org/wiki/Happy_Land_(Bangkok)",
+  "sources": [
+    {
+      "name": "Wikidata — Happyland",
+      "url": "https://www.wikidata.org/wiki/Q3127208",
+      "description": "Identifies the former Bangkok amusement park and its English and Thai articles."
+    },
+    {
+      "name": "Happyland Group — business history",
+      "url": "https://www.happylandgroup.co.th/",
+      "description": "Traces the business to a 20 rai (3.2 ha) amusement park in Bang Kapi in 2516 (1973). Separately describes another 60 rai of development land and dates the formation of the present group company to 2002."
+    },
+    {
+      "name": "Journal of Architectural/Planning Research and Studies — Thai amusement parks",
+      "url": "https://doi.nrct.go.th/admin/doc/doc_586547.pdf#page=6",
+      "description": "Volume 18(2), 2021, pp. 199–200, identifies Happyland (แฮปปี้แลนด์) in Bang Kapi, dates its operation to 1973–1979 and describes the conversion of the site to Happyland Market."
+    },
+    {
+      "name": "Bangkok Metropolitan Administration — Happyland Central Market",
+      "url": "https://foodsanitation.bangkok.go.th/assets/uploads/document/document/20210125_22601.pdf#page=42",
+      "description": "The market guide locates the later market on Happy Land Sai 1 in Khlong Chan, Bang Kapi, and provides a street map. It gives the market address only. The park’s historical building number is unknown."
+    },
+    {
+      "name": "OpenStreetMap contributors — Happy Land Sai 1 Road",
+      "url": "https://www.openstreetmap.org/way/1479152363",
+      "description": "Approximate location on the stretch of Happy Land Sai 1 by the later market. The original boundary is unknown. Coordinates and administrative hierarchy © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Thansettakij — redevelopment of the Happyland site",
+      "url": "https://www.thansettakij.com/real-estate/511661",
+      "description": "Describes the later market, shops and housing and dates closure to 1979. The 1976 start implied by this retrospective conflicts with the earlier date in both the group history and the planning study."
+    }
+  ],
+  "history": [
+    {
+      "date": "1973",
+      "title": "Opened to the public",
+      "description": "Happyland opened on a 20 rai site in Bang Kapi. Bus services later extended to the park entrance.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Happyland Group — business history",
+          "url": "https://www.happylandgroup.co.th/",
+          "description": "Traces the business to a 20 rai (3.2 ha) amusement park in Bang Kapi in 2516 (1973). Separately describes another 60 rai of development land and dates the formation of the present group company to 2002."
+        },
+        {
+          "name": "Journal of Architectural/Planning Research and Studies — Thai amusement parks",
+          "url": "https://doi.nrct.go.th/admin/doc/doc_586547.pdf#page=6",
+          "description": "Volume 18(2), 2021, pp. 199–200, identifies Happyland (แฮปปี้แลนด์) in Bang Kapi, dates its operation to 1973–1979 and describes the conversion of the site to Happyland Market."
+        }
+      ]
+    },
+    {
+      "date": "1979",
+      "title": "Happyland closed permanently",
+      "description": "The owners sold most of the rides to other parks. Happyland Market later occupied the site.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Journal of Architectural/Planning Research and Studies — Thai amusement parks",
+          "url": "https://doi.nrct.go.th/admin/doc/doc_586547.pdf#page=6",
+          "description": "Volume 18(2), 2021, pp. 199–200, identifies Happyland (แฮปปี้แลนด์) in Bang Kapi, dates its operation to 1973–1979 and describes the conversion of the site to Happyland Market."
+        },
+        {
+          "name": "Thai PBS — a history of Thai amusement parks",
+          "url": "https://www.thaipbs.or.th/program/JakRakSuRao/episodes/103510",
+          "description": "The broadcaster places Happyland in Bang Kapi and dates the end of the business to 2522 (1979), before Suan Siam opened in 1980."
+        }
+      ]
+    }
+  ]
 }
