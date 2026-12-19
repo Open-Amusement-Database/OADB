@@ -3400,13 +3400,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3363911; https://thedesk.net/2023/11/slade-sohmer-police-affidavit-arrest-massachusetts/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Solomon Lar Amusement Park — q108908773
-
-- Record: `src/content/parks/solomon-lar-amusement-park-q108908773.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108908773; https://www.psirs.gov.ng/downloads/psirs-fees-and-procedures.pdf?v=1
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Sommerland Syd — q12336411
 
 - Record: `src/content/parks/sommerland-syd-q12336411.json`; outcome: `notInvestigated`.
