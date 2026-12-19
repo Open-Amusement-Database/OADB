@@ -637,13 +637,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641726; https://www.nic-nagoya.or.jp/en/living-in-nagoya/living-information/living_information/2022/05251101.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dream World — q3039270
-
-- Record: `src/content/parks/dream-world-q3039270.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3039270; https://www.dreamworld-th.com/; http://www.dreamworld-th.com/; https://www.thailandtourismdirectory.go.th/en/attraction/1391
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Dreamland (Seoul) — q65247202
 
 - Record: `src/content/parks/dreamland-seoul-q65247202.json`; outcome: `notInvestigated`.

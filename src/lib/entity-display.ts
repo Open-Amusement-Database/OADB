@@ -74,6 +74,7 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   SK: 4,
   SV: 4,
   TD: 4,
+  TH: 4,
   TR: 4,
   UY: 4,
   ZA: 4,
