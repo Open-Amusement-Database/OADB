@@ -215,13 +215,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q136842116; https://outlines.sa/hub/news/detail/16
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Beothuck Village Park — q111569768
-
-- Record: `src/content/parks/beothuck-village-park-q111569768.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q111569768; https://geonames.nrcan.gc.ca/search-place-names/search?category=O&id=OECOI&page=2026&province%255B0%255D=46&q=&snrc=
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Böhmerwaldpark — q112144119
 
 - Record: `src/content/parks/bhmerwaldpark-q112144119.json`; outcome: `notFound`.
