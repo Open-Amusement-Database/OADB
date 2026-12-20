@@ -8,9 +8,43 @@
     "locality": "Lagos",
     "countryCode": "NG"
   },
-  "administrativeRegionLevel1": {
-    "name": "Lagos State",
-    "wikidataId": "Q815913"
-  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Lagos State"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Ojo"
+    }
+  ],
+  "timezone": "Africa/Lagos",
+  "sources": [
+    {
+      "name": "Wikidata · Stanley Waters",
+      "url": "https://www.wikidata.org/wiki/Q113484820",
+      "description": "Supplies the imported label, Lagos locality (P131: Q8673), street address (5 Joy St, Ojo, Lagos, Nigeria), and coordinate (6.4993381, 3.1842154). Its house (Q3947) and amusement park (Q194195) classifications cite only a 2022 Cumaps Lagos directory list. Public rides, exact premises, and current operation remain unverified."
+    },
+    {
+      "name": "Wikidata · Lagos",
+      "url": "https://www.wikidata.org/wiki/Q8673",
+      "description": "Places Lagos in Lagos State (Q815913)."
+    },
+    {
+      "name": "OpenStreetMap contributors · Lagos State",
+      "url": "https://www.openstreetmap.org/relation/3718182",
+      "description": "OpenStreetMap (ODbL) supplies the English name Lagos State and administrative level 4 for NG-LA (Q815913)."
+    },
+    {
+      "name": "OpenStreetMap contributors · Ojo",
+      "url": "https://www.openstreetmap.org/relation/3718197",
+      "description": "The OpenStreetMap level 6 boundary for Ojo (Q623249) contains the Wikidata and Cumaps coordinate (6.4993381, 3.1842154) and matches the listed Ojo address. This supports the administrative area only; the venue's exact premises remain unverified. Administrative data from OpenStreetMap under ODbL."
+    },
+    {
+      "name": "IANA Time Zone Database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone1970.tab",
+      "description": "Lists Africa/Lagos for Nigeria."
+    }
+  ],
   "draft": true
 }

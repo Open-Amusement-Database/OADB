@@ -10,6 +10,7 @@ describe("getParkSubdivision", () => {
     ["BR", "Brazil", "Santa Catarina"],
     ["BG", "Bulgaria", "Sofia City"],
     ["BH", "Bahrain", "Northern Governorate"],
+    ["CA", "Canada", "Nova Scotia"],
     ["CH", "Switzerland", "Valais"],
     ["CL", "Chile", "Santiago Metropolitan Region"],
     ["CO", "Colombia", "Bogota, Capital District"],
@@ -161,9 +162,9 @@ describe("getParkSubdivision", () => {
   it("falls back to legacy location fields for countries not yet mapped", () => {
     expect(
       getParkSubdivision({
-        address: { countryCode: "CA", region: "Ontario" },
-        administrativeHierarchy: [{ adminLevel: 2, name: "Canada" }],
+        address: { countryCode: "NZ", region: "Hawke's Bay" },
+        administrativeHierarchy: [{ adminLevel: 2, name: "New Zealand" }],
       }),
-    ).toBe("Ontario");
+    ).toBe("Hawke's Bay");
   });
 });

@@ -2,27 +2,402 @@
   "id": "q5018638",
   "slug": "calaway-park",
   "wikidataId": "Q5018638",
+  "draft": false,
   "name": "Calaway Park",
+  "destinationId": "calaway-park-destination",
+  "featuredAttractionIds": [
+    "q17514642",
+    "calaway-timber-falls",
+    "calaway-riptide-racer",
+    "calaway-bumble-blast",
+    "calaway-storm"
+  ],
   "status": "operating",
   "address": {
-    "locality": "Alberta",
-    "countryCode": "CA"
+    "streetAddress": "245033 Range Road 33",
+    "locality": "Calgary",
+    "region": "Alberta",
+    "postalCode": "T3Z 2E9",
+    "countryCode": "CA",
+    "full": "245033 Range Road 33, Calgary, Alberta T3Z 2E9, Canada"
   },
-  "administrativeRegionLevel1": {
-    "name": "Alberta",
-    "wikidataId": "Q1951"
+  "geo": {
+    "lat": 51.086057,
+    "lng": -114.3585583
   },
-  "draft": true,
+  "timezone": "America/Edmonton",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Canada"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Alberta"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Rocky View County"
+    }
+  ],
+  "website": "https://www.calawaypark.com/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Calaway_Park",
   "socials": {
     "x": "https://x.com/CalawayPark",
     "facebook": "https://www.facebook.com/CalawayPark",
     "instagram": "https://www.instagram.com/calawaypark"
   },
+  "ownership": [
+    {
+      "organizationId": "calalta-amusements-limited",
+      "effectiveFrom": "1984",
+      "notes": "Calalta Amusements Limited owns and operates Calaway Park; privately owned by the Dixon family.",
+      "sources": [
+        {
+          "name": "Calaway Park: park map ticket disclaimer",
+          "url": "https://www.calawaypark.com/in-the-park/park-map/",
+          "description": "Live official disclaimer naming Calaway Park and Calalta Amusements Limited."
+        },
+        {
+          "name": "IAAPA Funworld, November 2003: Reviving Calaway",
+          "url": "https://web.archive.org/web/20111001063111id_/http://www.iaapa.org/industry/funworld/2003/Nov03/Features/Reviving_Calaway/Reviving_Calaway.html",
+          "description": "Documents Gordon Dixon purchasing Calaway Park after its first year."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "calalta-amusements-limited",
+      "effectiveFrom": "1984",
+      "notes": "Operating company named on the live official ticket disclaimer and 2026 Accessibility Guidebook.",
+      "sources": [
+        {
+          "name": "Calaway Park: park map ticket disclaimer",
+          "url": "https://www.calawaypark.com/in-the-park/park-map/",
+          "description": "Live official disclaimer naming Calaway Park and Calalta Amusements Limited."
+        },
+        {
+          "name": "Calalta Amusements: 2026 Accessibility Guidebook",
+          "url": "https://www.calawaypark.com/wp-content/uploads/2026/05/434678-Calalta-Special-Needs-Guide.pdf",
+          "description": "Official 2026 guidebook published under Calalta."
+        }
+      ]
+    }
+  ],
+  "areaHectares": 36.42,
+  "annualAttendance": [
+    {
+      "year": 1991,
+      "visitors": 210000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "IAAPA Funworld, November 2003: Reviving Calaway",
+          "url": "https://web.archive.org/web/20111001063111id_/http://www.iaapa.org/industry/funworld/2003/Nov03/Features/Reviving_Calaway/Reviving_Calaway.html",
+          "description": "Reports attendance growing from 210,000 in 1991 to almost 500,000 in 2003."
+        }
+      ]
+    },
+    {
+      "year": 2003,
+      "visitors": 500000,
+      "method": "estimated",
+      "sources": [
+        {
+          "name": "IAAPA Funworld, November 2003: Reviving Calaway",
+          "url": "https://web.archive.org/web/20111001063111id_/http://www.iaapa.org/industry/funworld/2003/Nov03/Features/Reviving_Calaway/Reviving_Calaway.html",
+          "description": "Reports almost 500,000 visitors in 2003 (approximately double 1991 attendance)."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "ed4bab56-c42d-42bf-a796-3dc8206afe16",
+    "80aaaab6-9643-4f3f-a603-7f989378e720",
+    "c9e58300-f939-4bec-86f6-16f47323050e",
+    "23579992-83f0-4a9a-bdb1-df2489983e06",
+    "58e11ad9-d326-4bec-9e38-8d9ba5741c2f",
+    "f7491abe-1223-489f-a61c-7eb73fb9f7e3"
+  ],
+  "primaryImageId": "ed4bab56-c42d-42bf-a796-3dc8206afe16",
   "sources": [
     {
-      "name": "Calaway Park — official social accounts",
+      "name": "Calaway Park: official website and social accounts",
       "url": "https://www.calawaypark.com/",
-      "description": "Official website links the x, facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Homepage links X, Facebook, and Instagram accounts; advertises 2027 season passes and 32 family-friendly rides. Checked 2026-12-20."
+    },
+    {
+      "name": "Calaway Park: Hours of Operation",
+      "url": "https://www.calawaypark.com/planning/hours-of-operation/",
+      "description": "Modified 2026-11-04. Confirms 2026 season concluded and 2027 season opens May 22, 2027."
+    },
+    {
+      "name": "Calaway Park: Contact Us",
+      "url": "https://www.calawaypark.com/contact-calaway/",
+      "description": "Confirms postal address 245033 Range Road 33, Calgary, Alberta, Canada T3Z 2E9."
+    },
+    {
+      "name": "Calaway Park: About Us",
+      "url": "https://www.calawaypark.com/news/about-us/",
+      "description": "Confirms 1982 founding, origin of name (Calgary away), 32 rides, 20 food locations, 19 games, Cinemagic 3D, Haunted Hotel, and CP Spray n' Play."
+    },
+    {
+      "name": "Calaway Park: 2026 General Park Brochure",
+      "url": "https://www.calawaypark.com/wp-content/uploads/2026/05/430803_2026_GeneralPark_Brochure_Updated.pdf",
+      "description": "Confirms 2026 operating dates (May 16 to October 12, 2026), 32 rides, 20 food locations, and 19 games."
+    },
+    {
+      "name": "Calalta Amusements: 2026 Accessibility Guidebook",
+      "url": "https://www.calawaypark.com/wp-content/uploads/2026/05/434678-Calalta-Special-Needs-Guide.pdf",
+      "description": "Official 2026 guidebook confirming ride roster, accessibility policies, and Calalta operating name."
+    },
+    {
+      "name": "Calaway Park: Road Map to Growth",
+      "url": "https://www.calawaypark.com/road-map-to-growth/",
+      "description": "Official timeline documenting 2023 to 2026 capital projects."
+    },
+    {
+      "name": "Calaway Park: Know Before You Go",
+      "url": "https://www.calawaypark.com/planning/know-before-you-go/",
+      "description": "Confirms new Township Road 245 entrance, four parking lots (Forest, Mountain, Prairie, Sky), and new admissions area opening May 16, 2026."
+    },
+    {
+      "name": "Calaway Park: History (archived 2011)",
+      "url": "https://web.archive.org/web/20111211100817id_/http://www.calawaypark.com:80/history.html",
+      "description": "Reports 160 total acres (64.75 ha) with the amusement park operating on 90 acres (36.42 ha). IAAPA Funworld (Nov 2003) gave 95 acres; OpenStreetMap polygon way/180150003 covers the 13.97 ha fenced core."
+    },
+    {
+      "name": "IAAPA Funworld, November 2003: Reviving Calaway",
+      "url": "https://web.archive.org/web/20111001063111id_/http://www.iaapa.org/industry/funworld/2003/Nov03/Features/Reviving_Calaway/Reviving_Calaway.html",
+      "description": "Documents 1982 opening (14 attractions, Hanna-Barbera theme), Gordon Dixon acquisition, turnaround, 210,000 (1991) and nearly 500,000 (2003) annual attendance, and 95 of 160 acres in use."
+    },
+    {
+      "name": "Global News, June 25, 2022: Calaway Park celebrating long-awaited 4 decade milestone",
+      "url": "https://globalnews.ca/news/8948178/calaway-park-celebrating-four-decade-milestone/",
+      "description": "Confirms June 26, 1982 opening date and active operations under GM Bob Williams."
+    },
+    {
+      "name": "Amusement Today, November II 2023: Riptide Racer",
+      "url": "https://amusementtoday.com/issues/2023/202311ii/pages/0001.html",
+      "description": "Documents 2023 Riptide Racer opening, retirement of Chaos, and winter 2022 to 2023 Main Street renovation."
+    },
+    {
+      "name": "CTV News Calgary, May 11, 2026: New admission area, park entrance",
+      "url": "https://www.ctvnews.ca/calgary/article/calaway-park-to-kick-off-2026-season-with-new-admission-area-park-entrance/",
+      "description": "Confirms May 16, 2026 opening with new admission plaza, parking lots, and Township Road 245 access."
+    },
+    {
+      "name": "OpenStreetMap contributors: Calaway Park (way/180150003)",
+      "url": "https://www.openstreetmap.org/way/180150003",
+      "description": "Canonical coordinate source (51.086057, -114.3585583, inside the mapped theme_park polygon). ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Canada (relation/1428125)",
+      "url": "https://www.openstreetmap.org/relation/1428125",
+      "description": "Country administrative boundary (admin_level 2, name:en Canada). ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Alberta (relation/391186)",
+      "url": "https://www.openstreetmap.org/relation/391186",
+      "description": "Province administrative boundary (admin_level 4, ISO3166-2 CA-AB, name:en Alberta). ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Rocky View County (relation/4167539)",
+      "url": "https://www.openstreetmap.org/relation/4167539",
+      "description": "Municipal district boundary containing the park (admin_level 6, Rocky View County). ODbL."
+    },
+    {
+      "name": "Wikipedia: Calaway Park",
+      "url": "https://en.wikipedia.org/wiki/Calaway_Park",
+      "description": "Encyclopedic background including Flintstone Fun Park pre-opening name and February 11, 1983 receivership."
+    }
+  ],
+  "history": [
+    {
+      "date": "1982-06-26",
+      "title": "Grand opening of Calaway Park",
+      "description": "Opened west of Calgary with 14 attractions (originally planned as Flintstone Fun Park before changing its name ahead of opening), featuring an Arrow-Huss package headlined by the Corkscrew roller coaster and Hanna-Barbera theming.",
+      "sources": [
+        {
+          "name": "Global News, June 25, 2022: Calaway Park 40+1 milestone",
+          "url": "https://globalnews.ca/news/8948178/calaway-park-celebrating-four-decade-milestone/",
+          "description": "Confirms June 26, 1982 opening date."
+        },
+        {
+          "name": "IAAPA Funworld, November 2003: Reviving Calaway",
+          "url": "https://web.archive.org/web/20111001063111id_/http://www.iaapa.org/industry/funworld/2003/Nov03/Features/Reviving_Calaway/Reviving_Calaway.html",
+          "description": "Documents 14 opening attractions and Hanna-Barbera licensing."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1983-02-11",
+      "title": "Park enters receivership",
+      "description": "Following recessionary headwinds and construction cost overruns, Calaway Park entered receivership under Touche Ross Ltd. while continuing to operate.",
+      "sources": [
+        {
+          "name": "Wikipedia: Calaway Park",
+          "url": "https://en.wikipedia.org/wiki/Calaway_Park",
+          "description": "Cites February 18, 1983 Canadian Press report dating receivership to February 11, 1983."
+        }
+      ]
+    },
+    {
+      "date": "1984",
+      "title": "Restructuring under Calalta Amusements Limited",
+      "description": "Acquired through restructuring under Calalta Amusements Limited (Dixon family), dropping Hanna-Barbera licensing and repositioning Calaway as an outdoor family amusement park.",
+      "sources": [
+        {
+          "name": "IAAPA Funworld, November 2003: Reviving Calaway",
+          "url": "https://web.archive.org/web/20111001063111id_/http://www.iaapa.org/industry/funworld/2003/Nov03/Features/Reviving_Calaway/Reviving_Calaway.html",
+          "description": "Documents Gordon Dixon's acquisition and turnaround."
+        },
+        {
+          "name": "Calaway Park: park map ticket disclaimer",
+          "url": "https://www.calawaypark.com/in-the-park/park-map/",
+          "description": "Names Calalta Amusements Limited as operator."
+        }
+      ],
+      "changes": [
+        {
+          "path": "ownership",
+          "newValue": [
+            {
+              "organizationId": "calalta-amusements-limited",
+              "effectiveFrom": "1984",
+              "notes": "Calalta Amusements Limited owns and operates Calaway Park; privately owned by the Dixon family."
+            }
+          ]
+        },
+        {
+          "path": "operation",
+          "newValue": [
+            {
+              "organizationId": "calalta-amusements-limited",
+              "effectiveFrom": "1984",
+              "notes": "Operating company named on the live official ticket disclaimer and 2026 Accessibility Guidebook."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Alberta Centennial refresh and Halloweekends debut",
+      "description": "Rebranded Corkscrew as The Vortex, Mountain Scrambler as Adrenaline Test Zone, and Sky Rider as Wave Rider; introduced Bumper Boat Splash Challenge, Mulligan's Island Mini Golf, and Halloweekends.",
+      "sources": [
+        {
+          "name": "Calaway Park: What's New in 2005 (archived)",
+          "url": "https://web.archive.org/web/20050622041803id_/http://www.calawaypark.com/whatsnew.html",
+          "description": "Official 2005 announcements."
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "25th anniversary expansion",
+      "description": "Opened The Storm (ex-Hersheypark Cyclops), Swirly Twirl, renovated U Drive, and a new front entrance.",
+      "sources": [
+        {
+          "name": "Calaway Park: What's New in 2006 (archived)",
+          "url": "https://web.archive.org/web/20060707010823id_/http://www.calawaypark.com/whatsnew.html",
+          "description": "Official 2006 announcements."
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Timber Falls officially opens",
+      "description": "Following a late-2014 soft opening, WhiteWater's Timber Falls Sawmill log flume officially opened as the park's first themed ride, replacing the 1982 log flume.",
+      "sources": [
+        {
+          "name": "Blooloop, June 4, 2015: WhiteWater's Timber Falls Log Flume",
+          "url": "https://blooloop.com/water-parks/news/whitewaters-timber-falls-log-flume-creates-a-splash-at-calaway-park/",
+          "description": "Official trade coverage of Timber Falls."
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Bumble Blast and CP Spray n' Play open",
+      "description": "Added Gosetto spinning family coaster Bumble Blast and the CP Spray n' Play splash pad (opened July 6, 2019).",
+      "sources": [
+        {
+          "name": "Calaway Park: What's New (archived August 15, 2020)",
+          "url": "https://web.archive.org/web/20200815075424id_/https://www.calawaypark.com/news/whats-new/",
+          "description": "Confirms 2019 debut of Bumble Blast and CP Spray n' Play."
+        },
+        {
+          "name": "Calgary Herald, July 11, 2019: Calaway Park opens new Spray n' Play splash pad",
+          "url": "https://calgaryherald.com/news/local-news/calaway-park-opens-new-spray-n-play-splash-pad",
+          "description": "Confirms July 6, 2019 splash pad opening."
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Roadmap to Growth begins",
+      "description": "Opened Riptide Racer (August 1, 2023) replacing Chaos and renovated four buildings on the west side of Main Street.",
+      "sources": [
+        {
+          "name": "Calaway Park: Road Map to Growth",
+          "url": "https://www.calawaypark.com/road-map-to-growth/",
+          "description": "Official 2023 milestone."
+        },
+        {
+          "name": "ZIERER, August 9, 2023: Public Opening of the Riptide Racer",
+          "url": "https://www.zierer.com/en/news-trade-shows/news-detail/public-opening-of-the-riptide-racer-at-calaway-park-in-canada",
+          "description": "Confirms August 1, 2023 opening."
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Yacht Club Pier and entrance road construction",
+      "description": "Opened Yacht Club Pier, renovated a fifth Main Street building, and began building two new parking lots and the Township Road 245 entrance road.",
+      "sources": [
+        {
+          "name": "Calaway Park: Road Map to Growth",
+          "url": "https://www.calawaypark.com/road-map-to-growth/",
+          "description": "Official 2024 milestone."
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Riptide Grill and Water Wars open",
+      "description": "Opened Riptide Grill restaurant beside Ocean Motion and the Water Wars game, and began constructing the new Admissions plaza.",
+      "sources": [
+        {
+          "name": "Calaway Park: Road Map to Growth",
+          "url": "https://www.calawaypark.com/road-map-to-growth/",
+          "description": "Official 2025 milestone."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-16",
+      "title": "New Township Road 245 entrance and admissions area open",
+      "description": "Opened the 2026 season with a new park access road off Township Road 245, four themed parking lots (Forest, Mountain, Prairie, Sky), and rebuilt admissions gates and ticket booths.",
+      "sources": [
+        {
+          "name": "Calaway Park: Know Before You Go",
+          "url": "https://www.calawaypark.com/planning/know-before-you-go/",
+          "description": "Details the new May 16, 2026 entrance experience."
+        },
+        {
+          "name": "CTV News Calgary, May 11, 2026: New admission area, park entrance",
+          "url": "https://www.ctvnews.ca/calgary/article/calaway-park-to-kick-off-2026-season-with-new-admission-area-park-entrance/",
+          "description": "Confirms May 16, 2026 season kickoff."
+        }
+      ]
     }
   ]
 }

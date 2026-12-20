@@ -8,9 +8,43 @@
     "locality": "Oshodi-Isolo",
     "countryCode": "NG"
   },
-  "administrativeRegionLevel1": {
-    "name": "Lagos State",
-    "wikidataId": "Q815913"
-  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Lagos State"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Oshodi/Isolo"
+    }
+  ],
+  "timezone": "Africa/Lagos",
+  "sources": [
+    {
+      "name": "Wikidata · World Class and Unique Amusement park",
+      "url": "https://www.wikidata.org/wiki/Q113486904",
+      "description": "Supplies the imported name, Oshodi-Isolo locality (P131: Q7106648), unreferenced street address at 4 Tunde Jaiyesimi Close, Ire-Akari Estate Rd, and coordinate (6.516849, 3.325696). All referenced claims cite a directory entry for World Class And Unique Amusement Park Equipments; independent existence as a public amusement park, exact visitor site, and current park operation remain unverified."
+    },
+    {
+      "name": "Wikidata · Oshodi-Isolo",
+      "url": "https://www.wikidata.org/wiki/Q7106648",
+      "description": "Places Oshodi-Isolo in Lagos State (Q815913), Nigeria."
+    },
+    {
+      "name": "OpenStreetMap contributors · Lagos State",
+      "url": "https://www.openstreetmap.org/relation/3718182",
+      "description": "OpenStreetMap (ODbL) supplies the English name Lagos State and administrative level 4 for NG-LA (Q815913)."
+    },
+    {
+      "name": "OpenStreetMap contributors · Oshodi/Isolo",
+      "url": "https://www.openstreetmap.org/relation/3718198",
+      "description": "OpenStreetMap (ODbL) supplies the level 6 Oshodi/Isolo boundary (Q7106648, default name with no name:en tag), which contains the Wikidata point. This supports the administrative locality only; no public amusement park site is established."
+    },
+    {
+      "name": "IANA Time Zone Database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone1970.tab",
+      "description": "Lists Africa/Lagos for Nigeria."
+    }
+  ],
   "draft": true
 }

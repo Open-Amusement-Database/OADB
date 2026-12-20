@@ -215,13 +215,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q136842116; https://outlines.sa/hub/news/detail/16
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Beothuck Village Park — q111569768
-
-- Record: `src/content/parks/beothuck-village-park-q111569768.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q111569768; https://geonames.nrcan.gc.ca/search-place-names/search?category=O&id=OECOI&page=2026&province%255B0%255D=46&q=&snrc=
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Böhmerwaldpark — q112144119
 
 - Record: `src/content/parks/bhmerwaldpark-q112144119.json`; outcome: `notFound`.
@@ -3196,20 +3189,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641304; https://hankore.jp/ko/stamps/84f45153-3794-4ef7-906c-66bc269364b5
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Rojenny Tourist Village — q108908767
-
-- Record: `src/content/parks/rojenny-tourist-village-q108908767.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108908767; https://nigerianheritage.ng/tour-detail.php?id=1013
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Rosellas Amusement parks — q113486557
-
-- Record: `src/content/parks/rosellas-amusement-parks-q113486557.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113486557; http://www.rosellasparks.com/; https://ng.worldorgs.com/catalog/lagos/amusement-park/rosellasamusementparks
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Round Top Park — q7371155
 
 - Record: `src/content/parks/round-top-park-q7371155.json`; outcome: `notInvestigated`.
@@ -3407,13 +3386,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3363911; https://thedesk.net/2023/11/slade-sohmer-police-affidavit-arrest-massachusetts/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Solomon Lar Amusement Park — q108908773
-
-- Record: `src/content/parks/solomon-lar-amusement-park-q108908773.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108908773; https://www.psirs.gov.ng/downloads/psirs-fees-and-procedures.pdf?v=1
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Sommerland Syd — q12336411
 
 - Record: `src/content/parks/sommerland-syd-q12336411.json`; outcome: `notInvestigated`.
@@ -3462,13 +3434,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7581109; https://www.springfieldfunpark.co.uk/; https://www.springfieldfunpark.co.uk/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Stanley Waters — q113484820
-
-- Record: `src/content/parks/stanley-waters-q113484820.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113484820; https://www.fastbase.com/countryindex/Nigeria/W/Water-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Star City, Manila — q7600665
 
@@ -3710,10 +3675,10 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 
 ### Trans Wonderland — q25056751
 
-- Record: `src/content/parks/trans-wonderland-q25056751.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q25056751; https://www.businessadvantagepng.com/wp-content/uploads/2014/04/BusinessAdvantagePNG2014.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/trans-wonderland-q25056751.json`; outcome: `notFound` (deferred to historical on 19 December 2026).
+- Gap: No dedicated official website or verified official social account was identified for the defunct park (the earlier `businessadvantagepng.com` discovery link was an unrelated Papua New Guinea document).
+- Evidence/discovery: https://www.wikidata.org/wiki/Q25056751; https://seyimakinde.com/newsletter-72-revisiting-tourism-in-oyo-state/; [deferral ledger](../park-runs/20261215-201456b1e6/ledgers/q25056751.md)
+- Next: During the historical pass, check for any archived pre-2023 official site or operator social profile explicitly tied to Trans Wonderland (Nigeria) PLC at Samonda/Bodija, Ibadan.
 
 ### Traumlandpark — q2450363
 
@@ -3728,13 +3693,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11345751; https://commons.wikimedia.org/wiki/Category%3ATokorozawa_no_Yuri-en
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Unity Park — q114056501
-
-- Record: `src/content/parks/unity-park-q114056501.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q114056501; https://www.unitypark.et/vac/; https://www.visitethiopia.et/space/unity-park
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### Universal Studios Dubailand — q1135517
 
@@ -3944,13 +3902,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Record: `src/content/parks/woozland-q11073173.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11073173; https://www.findcompany.com.tw/trademark/00082217_084009728
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### World Class and Unique Amusement park — q113486904
-
-- Record: `src/content/parks/world-class-and-unique-amusement-park-q113486904.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q113486904; https://www.wikidata.org/wiki/Q113486904
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### World Expo Park — q8035693

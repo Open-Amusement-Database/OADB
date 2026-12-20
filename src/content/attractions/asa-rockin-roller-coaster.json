@@ -1,0 +1,94 @@
+{
+  "id": "asa-rockin-roller-coaster",
+  "slug": "rockin-roller-coaster",
+  "draft": false,
+  "parkId": "atlantic-splash-adventure",
+  "name": "Rockin' Roller Coaster",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Steel sit-down kiddie oval roller coaster bearing a B. A. Schiff & Associates nameplate. RCDB reports a 15 ft height, 8 ft drop, single 5-car 10-rider train (fiberglass car bodies possibly from Molina & Sons), opening in 1995 or earlier, final operating season in 2016, SBNO from 2017 to 2019, and prior operation at an unidentified park in Ontario.",
+  "manufacturerIds": [
+    "ba-schiff-and-associates"
+  ],
+  "rideModel": "unknown",
+  "sources": [
+    {
+      "name": "RCDB: Rockin' Roller Coaster (1623)",
+      "url": "https://rcdb.com/1623.htm",
+      "description": "Documents B. A. Schiff & Associates nameplate, oval kiddie layout, 15 ft height, 8 ft drop, 5-car 10-rider train, operated <=1995 to 2016, SBNO 2017 to 2019, and reported prior Ontario park."
+    },
+    {
+      "name": "RCDB: Atlantic Splash Adventure (5141)",
+      "url": "https://rcdb.com/5141.htm",
+      "description": "Lists Rockin' Roller Coaster as a defunct kiddie coaster at Atlantic Playland / Atlantic Splash Adventure."
+    },
+    {
+      "name": "Halifax Regional Municipality: Case 17361 Staff Report (May 6, 2015)",
+      "url": "https://legacycontent.halifax.ca/Commcoun/central/documents/150615nwcc812.pdf",
+      "description": "Lists a children's rollercoaster among existing Atlantic Playland attractions in May 2015."
+    },
+    {
+      "name": "Wikipedia: B.A. Schiff & Associates",
+      "url": "https://en.wikipedia.org/wiki/B.A._Schiff_%26_Associates",
+      "description": "Lists Rockin' Roller Coaster at Atlantic Playland (1995)."
+    }
+  ],
+  "history": [
+    {
+      "date": "1995",
+      "title": "Operating by 1995",
+      "description": "RCDB lists Rockin' Roller Coaster as operating by 1995 (<= 1995) at Atlantic Playland.",
+      "sources": [
+        {
+          "name": "RCDB: Rockin' Roller Coaster (1623)",
+          "url": "https://rcdb.com/1623.htm",
+          "description": "Dates operation from 1995 or earlier through 2016."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Standing but not operating after 2016 season",
+      "sources": [
+        {
+          "name": "RCDB: Rockin' Roller Coaster (1623)",
+          "url": "https://rcdb.com/1623.htm",
+          "description": "Lists status SBNO from 2017 to 2019 after final operating year in 2016."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Removed",
+      "description": "Removed after remaining standing but not operating through 2019.",
+      "sources": [
+        {
+          "name": "RCDB: Rockin' Roller Coaster (1623)",
+          "url": "https://rcdb.com/1623.htm",
+          "description": "Marks Rockin' Roller Coaster as removed after SBNO period ending 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}
