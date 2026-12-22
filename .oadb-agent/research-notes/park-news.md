@@ -1,5 +1,7 @@
 # Park news follow-up
 
+- **Amanah Borneo Park and Soleil no Oka, park publication.** The [Banjarbaru operator](https://amanahborneopark.co.id/) and [Yokosuka park guide](https://soleil-park.jp/) establish the parks and their rides. Match each site to its mapped footprint and first-level administrative boundary, then complete the park research checklist before publishing the park pages.
+
 - **Canada’s Wonderland, Mighty Canadian Minebuster (`q1408480`).** The [Wilde Beast announcement](https://www.sixflags.com/blog/a-new-era-for-wilde-beast-inside-canadas-wonderlands-2027-roller-coaster-project) confirms that Minebuster’s recent refurbishment used vertically oriented wooden track. Check the park’s construction updates for dates and affected sections before adding the work to Minebuster’s history.
 
 - **Neo Planet, Istanbul and Antalya.** [DOF Robotics](https://www.dofrobotics.com/news/dof-roboticsten-kuresel-deneyim-ekonomisine-buyuk-hamle) identifies the intended cities and describes the named Avanos project. [The December design announcement](https://blooloop.com/kay-elliott-neo-planet/) reports three Turkish sites for the 2027 rollout. Check for the other venues’ public names, site addresses and ride lineups before creating separate records.
