@@ -1,0 +1,66 @@
+{
+  "id": "cne-great-roller-boller-coaster",
+  "slug": "cne-great-roller-boller-coaster",
+  "draft": false,
+  "parkId": "canadian-national-exhibition",
+  "name": "Great Roller Boller Coaster",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Historical wooden roller coaster recorded at the Canadian National Exhibition from 1907 to 1910, attributed by Coaster Enthusiasts of Canada to Mills.",
+  "rideModel": "unknown",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "trackMaterial": "wood",
+    "supportMaterial": "wood"
+  },
+  "sources": [
+    {
+      "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+      "url": "http://cec.chebucto.org/CoPaLoca.html",
+      "description": "Lists Great Roller Boller Coaster (Wood, Mills) operating 1907 to 1910. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "1907",
+      "title": "Opened at the Canadian National Exhibition",
+      "sources": [
+        {
+          "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+          "url": "http://cec.chebucto.org/CoPaLoca.html",
+          "description": "Operating start year 1907. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1910",
+      "title": "Removed after the 1910 season",
+      "sources": [
+        {
+          "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+          "url": "http://cec.chebucto.org/CoPaLoca.html",
+          "description": "Operating end year 1910. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

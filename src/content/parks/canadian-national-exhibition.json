@@ -1,23 +1,535 @@
 {
   "id": "canadian-national-exhibition",
   "slug": "canadian-national-exhibition",
+  "draft": false,
+  "wikidataId": "Q857399",
   "name": "Canadian National Exhibition",
-  "draft": true,
+  "featuredAttractionIds": [
+    "cne-sky-ride"
+  ],
   "status": "operating",
   "seasonal": true,
   "address": {
+    "streetAddress": "210 Princes' Blvd",
+    "postalCode": "M6K 3C3",
     "locality": "Toronto",
     "region": "Ontario",
     "countryCode": "CA"
   },
-  "sources": [
+  "geo": {
+    "lat": 43.6335207,
+    "lng": -79.4177242
+  },
+  "timezone": "America/Toronto",
+  "administrativeHierarchy": [
     {
-      "name": "Roller Coaster DataBase — installation 5315",
-      "url": "https://rcdb.com/5315.htm"
+      "adminLevel": 2,
+      "name": "Canada"
     },
     {
-      "name": "Exhibition Place — Canadian National Exhibition venue history",
-      "url": "https://www.explace.on.ca/about/story-heritage/plaques/"
+      "adminLevel": 4,
+      "name": "Ontario"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Toronto"
+    }
+  ],
+  "website": "https://www.theex.com/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+  "socials": {
+    "facebook": "https://www.facebook.com/TheEx",
+    "instagram": "https://www.instagram.com/letsgototheex/",
+    "tiktok": "https://www.tiktok.com/@letsgototheex",
+    "x": "https://twitter.com/letsgototheex",
+    "youtube": "https://www.youtube.com/user/CNEToronto"
+  },
+  "ownership": [
+    {
+      "organizationId": "canadian-national-exhibition-association",
+      "notes": "Non-share capital Agricultural Society that owns and presents the annual Canadian National Exhibition. The Exhibition Place grounds are owned by the City of Toronto and governed by the Board of Governors of Exhibition Place.",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: Board of Directors",
+          "url": "https://www.theex.com/board-of-directors/",
+          "description": "Confirms CNEA is an independent Agricultural Society responsible for planning and presenting the annual CNE at Exhibition Place. Checked 2026-12-23."
+        },
+        {
+          "name": "Exhibition Place: Members & Structure",
+          "url": "https://www.explace.on.ca/about/board-of-governors/members-structure/",
+          "description": "Confirms City of Toronto ownership and Board of Governors management of the Exhibition Place grounds. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "board-of-governors-of-exhibition-place",
+      "effectiveFrom": "1983",
+      "effectiveTo": "2013-03-31",
+      "notes": "During this period, the CNE operated as a program of the Board of Governors of Exhibition Place while the CNEA retained its status as an Agricultural Society.",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: Board of Directors",
+          "url": "https://www.theex.com/board-of-directors/",
+          "description": "Documents the 1983 to 2013 period when the CNE event was a program of Exhibition Place. Checked 2026-12-23."
+        },
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Specifies March 31, 2013 as the end of the program agreement prior to CNEA independence. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "organizationId": "canadian-national-exhibition-association",
+      "effectiveFrom": "2013-04-01",
+      "notes": "Independent tenant of Exhibition Place responsible for planning and presenting the annual 18-day fair; previously presented the fair from 1879 prior to the 1983 to 2013 Exhibition Place program arrangement.",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: Board of Directors",
+          "url": "https://www.theex.com/board-of-directors/",
+          "description": "Confirms CNEA financial and operational independence since 2013. Checked 2026-12-23."
+        },
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Gives April 1, 2013 effective date of CNEA independence. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "areaHectares": 79.72,
+  "annualAttendance": [
+    {
+      "year": 2015,
+      "visitors": 1601000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: 2023 Record Attendance Press Release",
+          "url": "https://www.theex.com/wp-content/uploads/2023/09/CNE-2023-Record-Attendance_FINAL.pdf",
+          "description": "References prior 25-year record of 1.601 million set in 2015 (excluding 1977 to 1989 Blue Jays game years). Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "visitors": 1460000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: 2024 Final Attendance Media Advisory",
+          "url": "https://www.theex.com/wp-content/uploads/2024/09/2024-CNE-Final-Attendance_FINAL.pdf",
+          "description": "Reports pre-pandemic 2019 attendance of 1.46 million visitors. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "visitors": 1560000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: 2023 Record Attendance Press Release",
+          "url": "https://www.theex.com/wp-content/uploads/2023/09/CNE-2023-Record-Attendance_FINAL.pdf",
+          "description": "Reports over 1.56 million visitors in the 2022 return season. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "visitors": 1604000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: 2023 Record Attendance Press Release",
+          "url": "https://www.theex.com/wp-content/uploads/2023/09/CNE-2023-Record-Attendance_FINAL.pdf",
+          "description": "Reports approximately 1,604,000 visitors for the 144th CNE (August 18 to September 4, 2023). Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "visitors": 1490000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: 2024 Final Attendance Media Advisory",
+          "url": "https://www.theex.com/wp-content/uploads/2024/09/2024-CNE-Final-Attendance_FINAL.pdf",
+          "description": "Reports final tally of 1.49 million visitors for the 145th CNE (August 16 to September 2, 2024). Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "visitors": 1420000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: 2025 Final Attendance Press Release",
+          "url": "https://www.theex.com/wp-content/uploads/2025/09/2025-CNE-Final-Attendance.pdf",
+          "description": "Reports final tally of 1.42 million visitors for the 146th CNE (August 15 to September 1, 2025). Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "d82fa2bf-9a22-4f29-bf58-9380b15676af",
+    "2229d5b3-9217-44db-b420-bc72bbe19bbe",
+    "e01a4b78-5ec0-4350-91b5-4713dca79454"
+  ],
+  "primaryImageId": "d82fa2bf-9a22-4f29-bf58-9380b15676af",
+  "sources": [
+    {
+      "name": "Canadian National Exhibition: Official Website",
+      "url": "https://www.theex.com/",
+      "description": "Confirms active status following the 2026 fair and announces August 20 to September 6, 2027 dates. Checked 2026-12-23."
+    },
+    {
+      "name": "Canadian National Exhibition: Our Organization",
+      "url": "https://www.theex.com/our-organization/",
+      "description": "Confirms 1879 founding as the Toronto Industrial Exhibition, 18-day annual schedule through Labour Day, and core attractions (midway, exhibits, concerts, Farm, Kids' World, Air Show). Checked 2026-12-23."
+    },
+    {
+      "name": "Canadian National Exhibition: Contact Us",
+      "url": "https://www.theex.com/contact-us/",
+      "description": "Confirms postal address 210 Princes' Blvd, Toronto, ON M6K 3C3 and official social accounts. Checked 2026-12-23."
+    },
+    {
+      "name": "Canadian National Exhibition: Board of Directors",
+      "url": "https://www.theex.com/board-of-directors/",
+      "description": "Governance structure under the Canadian National Exhibition Association, 1983 to 2013 program era, and 2013 independence. Checked 2026-12-23."
+    },
+    {
+      "name": "Canadian National Exhibition: Rides & Games",
+      "url": "https://www.theex.com/rides-games/",
+      "description": "Official overview of the annual CNE midway rides and games. Checked 2026-12-23."
+    },
+    {
+      "name": "Canadian National Exhibition: 2026 Programming Release",
+      "url": "https://www.theex.com/wp-content/uploads/2026/08/CNE-Programming-Release-2026_FINAL.pdf",
+      "description": "Confirms the 147th CNE ran August 21 to September 7, 2026 at Exhibition Place. Checked 2026-12-23."
+    },
+    {
+      "name": "Exhibition Place: Plaques",
+      "url": "https://www.explace.on.ca/about/story-heritage/plaques/",
+      "description": "Documents commemorative plaques across Exhibition Place covering the CNE, Toronto Industrial Exhibition, Bandshell, Scadding Cabin, Princes' Gates, and Air Show. Checked 2026-12-23."
+    },
+    {
+      "name": "Exhibition Place: Facts & Figures",
+      "url": "https://www.explace.on.ca/about/story-heritage/facts-figures/",
+      "description": "Chronology of Exhibition Place buildings including Princes' Gates (August 30, 1927) and note on 1912 rename (versus 1903 documented in contemporary Globe reporting cited by Wikipedia). Checked 2026-12-23."
+    },
+    {
+      "name": "CarnivalWarehouse.com: CNE 2025 report (November 7, 2025)",
+      "url": "https://carnivalwarehouse.com/newsserver/former-canadian-parliamentarian-takes-over-cne-days-before-welcoming-1-46-million-fairgoers-1762473600",
+      "description": "Quotes CNE CEO Mark Holland confirming the Exhibition Place site area of 197 acres (79.72 ha; older releases report 192 acres, and Wikipedia notes 260 acres including expanded temporary parking during the fair). Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors: Exhibition Place (way 4164234)",
+      "url": "https://www.openstreetmap.org/way/4164234",
+      "description": "Canonical fairground polygon (landuse=fairground, alt_name=Canadian National Exhibition) containing verified representative point 43.6335207, -79.4177242. OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Canada boundary (relation 1428125)",
+      "url": "https://www.openstreetmap.org/relation/1428125",
+      "description": "Administrative level 2 (Canada). OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Ontario boundary (relation 68841)",
+      "url": "https://www.openstreetmap.org/relation/68841",
+      "description": "Administrative level 4 (Ontario, ISO 3166-2 CA-ON). OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Toronto boundary (relation 324211)",
+      "url": "https://www.openstreetmap.org/relation/324211",
+      "description": "Administrative level 6 (Toronto). OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "Wikidata: Q857399 (Canadian National Exhibition)",
+      "url": "https://www.wikidata.org/wiki/Q857399",
+      "description": "Matches identity, aliases (CNE, The Ex), and Wikipedia link. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "1879-09-02",
+      "title": "Opened as the Toronto Industrial Exhibition",
+      "description": "Established by Toronto City Council and local organizers as a permanent annual fair on a 50-acre portion of the Exhibition grounds, with Scadding Cabin relocated to the site.",
+      "sources": [
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Dates inaugural Toronto Industrial Exhibition opening to September 2, 1879. Checked 2026-12-23."
+        },
+        {
+          "name": "Canadian National Exhibition: Our Organization",
+          "url": "https://www.theex.com/our-organization/",
+          "description": "Confirms 1879 founding as the Toronto Industrial Exhibition. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Toronto Industrial Exhibition"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1903",
+          "sources": [
+            {
+              "name": "Wikipedia: Canadian National Exhibition",
+              "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+              "description": "Cites The Globe (August 31, 1903, p. 1) identifying the 25th edition in 1903 as the first known as the Canadian National Exhibition. Checked 2026-12-23."
+            }
+          ]
+        },
+        {
+          "date": "1912",
+          "sources": [
+            {
+              "name": "Exhibition Place: Facts & Figures",
+              "url": "https://www.explace.on.ca/about/story-heritage/facts-figures/",
+              "description": "States the Toronto Industrial Exhibition was renamed the CNE in 1912. Checked 2026-12-23."
+            }
+          ]
+        }
+      ],
+      "title": "Renamed Canadian National Exhibition",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Toronto Industrial Exhibition",
+          "newValue": "Canadian National Exhibition"
+        }
+      ]
+    },
+    {
+      "date": "1927-08-30",
+      "title": "Princes' Gates dedicated",
+      "description": "Monumental Beaux-Arts eastern entrance gateway designed by Chapman and Oxley opened by Edward, Prince of Wales, and Prince George.",
+      "sources": [
+        {
+          "name": "Exhibition Place: Facts & Figures",
+          "url": "https://www.explace.on.ca/about/story-heritage/facts-figures/",
+          "description": "Confirms Princes' Gates ribbon-cutting on August 30, 1927. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1937",
+      "title": "Conklin Shows awarded midway contract",
+      "sources": [
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Documents 1937 start of Conklin Shows' midway contract. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1942",
+      "title": "Suspended for Second World War military use",
+      "description": "Exhibition grounds were turned over to the Canadian military year-round from 1942 through 1946.",
+      "sources": [
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Confirms suspension between 1942 and 1946. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "1947",
+      "title": "Resumed following the Second World War",
+      "sources": [
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Confirms post-war resumption in 1947. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1949",
+      "title": "Canadian International Air Show debuted at the CNE",
+      "sources": [
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Dates first CNE air show to 1949. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1953",
+      "title": "Permanent Flyer wooden roller coaster opened",
+      "sources": [
+        {
+          "name": "TorontoJourney416: Flyer Roller Coaster",
+          "url": "https://www.torontojourney416.com/cne-flyer-roller-coaster/",
+          "description": "Documents 1953 construction and debut of the Flyer roller coaster. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1966",
+      "title": "Alpine Way cable car opened",
+      "sources": [
+        {
+          "name": "CNE Heritage: CNE Alpine Way at Sunset, ca. late 1960s",
+          "url": "https://cneheritage.com/cne-media/cne-alpine-way-at-sunset-ca-late-1960s/",
+          "description": "Dates opening of the Alpine Way to 1966. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1983",
+      "title": "CNE became a program of the Board of Governors of Exhibition Place",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: Board of Directors",
+          "url": "https://www.theex.com/board-of-directors/",
+          "description": "Documents start of the 1983 to 2013 Exhibition Place program arrangement. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1992-04",
+      "title": "Flyer roller coaster demolished",
+      "description": "Demolition of the Flyer and early-1990s permanent midway buildings shifted the midway toward annual temporary ride setups.",
+      "sources": [
+        {
+          "name": "TorontoJourney416: Flyer Roller Coaster",
+          "url": "https://www.torontojourney416.com/cne-flyer-roller-coaster/",
+          "description": "Cites April 1992 demolition reporting in the Toronto Star and Globe and Mail. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "title": "Alpine Way dismantled for National Trade Centre construction",
+      "sources": [
+        {
+          "name": "CNE Heritage: CNE Alpine Way at Sunset, ca. late 1960s",
+          "url": "https://cneheritage.com/cne-media/cne-alpine-way-at-sunset-ca-late-1960s/",
+          "description": "Confirms 1994 dismantling of the Alpine Way. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2004-10-13",
+      "title": "North American Midway Entertainment acquired Conklin Shows",
+      "sources": [
+        {
+          "name": "North American Midway Entertainment: Our Company",
+          "url": "https://www.namidway.com/about",
+          "description": "Confirms organization of NAME on October 13, 2004 incorporating Conklin Shows. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2012-08-17",
+      "title": "Sky Ride debuted on permanent concrete foundations",
+      "sources": [
+        {
+          "name": "CityNews Toronto: Gates open Friday for 134th edition of the CNE (August 17, 2012)",
+          "url": "https://toronto.citynews.ca/2012/08/17/gates-open-friday-for-134th-edition-of-the-cne/",
+          "description": "Confirms Sky Ride opening day August 17, 2012. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2013-04-01",
+      "title": "CNEA became independent of Exhibition Place",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: Board of Directors",
+          "url": "https://www.theex.com/board-of-directors/",
+          "description": "Documents 2013 financial independence from Exhibition Place and the City of Toronto. Checked 2026-12-23."
+        },
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Specifies April 1, 2013 effective date. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Cancelled for 2020 and 2021 due to COVID-19",
+      "description": "First cancellations since the Second World War.",
+      "sources": [
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Documents both 2020 and 2021 cancellations due to COVID-19. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "2022-08-19",
+      "title": "Reopened following pandemic cancellations",
+      "sources": [
+        {
+          "name": "Wikipedia: Canadian National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Canadian_National_Exhibition",
+          "description": "Confirms August 19, 2022 reopening. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-21",
+      "title": "147th edition opened (August 21 to September 7, 2026)",
+      "description": "Featured the CNE Space Experience with the Canadian Space Agency, The Big Dip High Dive Show, and approximately 60 NAME midway rides; 2027 dates announced as August 20 to September 6, 2027.",
+      "sources": [
+        {
+          "name": "Canadian National Exhibition: 2026 Programming Release",
+          "url": "https://www.theex.com/wp-content/uploads/2026/08/CNE-Programming-Release-2026_FINAL.pdf",
+          "description": "Official programming release confirming 2026 dates August 21 to September 7. Checked 2026-12-23."
+        },
+        {
+          "name": "Canadian National Exhibition: Official Website",
+          "url": "https://www.theex.com/",
+          "description": "Displays 2027 dates August 20 to September 6, 2027. Checked 2026-12-23."
+        }
+      ]
     }
   ]
 }

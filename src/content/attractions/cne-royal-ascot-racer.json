@@ -1,0 +1,80 @@
+{
+  "id": "cne-royal-ascot-racer",
+  "slug": "cne-royal-ascot-racer",
+  "draft": false,
+  "parkId": "canadian-national-exhibition",
+  "name": "Royal Ascot Racer",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Dual-track wooden racing roller coaster at the Canadian National Exhibition, attributed by Coaster Enthusiasts of Canada to Lynn Welcher. Operated from approximately 1912 (1910 also cited as uncertain) through 1919.",
+  "rideModel": "unknown",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "trackMaterial": "wood",
+    "supportMaterial": "wood"
+  },
+  "sources": [
+    {
+      "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+      "url": "http://cec.chebucto.org/CoPaLoca.html",
+      "description": "Lists Royal Ascot Racer (Wood, Racer, Welcher) operating 1910? 12? to 1919. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "dateCandidates": [
+        {
+          "date": "1910",
+          "sources": [
+            {
+              "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+              "url": "http://cec.chebucto.org/CoPaLoca.html",
+              "description": "Marks 1910? as an uncertain alternate opening year alongside 1912?. Checked 2026-12-23."
+            }
+          ]
+        },
+        {
+          "date": "1912",
+          "sources": [
+            {
+              "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+              "url": "http://cec.chebucto.org/CoPaLoca.html",
+              "description": "Marks 1912? as a candidate opening year. Checked 2026-12-23."
+            }
+          ]
+        }
+      ],
+      "title": "Opened at the Canadian National Exhibition",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1919",
+      "title": "Removed after the 1919 season",
+      "sources": [
+        {
+          "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+          "url": "http://cec.chebucto.org/CoPaLoca.html",
+          "description": "Operating end year 1919. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}
