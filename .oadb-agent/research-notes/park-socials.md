@@ -1105,13 +1105,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11327370; https://www.harmonyland.jp/; https://hijinavi.com/en/spots/detail/56
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### HeHa Ocean View — q134777052
-
-- Record: `src/content/parks/heha-ocean-view-q134777052.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134777052; https://hehaoceanview.co.id/; https://hehaoceanview.co.id/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### HeHa Sky View — q134776751
 
 - Record: `src/content/parks/heha-sky-view-q134776751.json`; outcome: `notInvestigated`.
