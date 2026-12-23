@@ -12,6 +12,7 @@ import threading
 import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from functools import partial
 
 from runs import now
 
@@ -409,6 +410,8 @@ class Session:
 @contextmanager
 def connect(provider, root, event, permission, fd=None, session_id=None, always_approve=False):
     rpc = None
+    if always_approve:
+        permission = partial(permission, always_approve=True)
     approve = always_approve and provider == "Grok Build"
     try:
         rpc = RPC(command(provider, always_approve=approve), root, fd)

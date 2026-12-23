@@ -223,19 +223,24 @@ for line in sys.stdin:
                 }
             )
             if (control / "permission").exists():
+                expected = (control / "permission").read_text() or "once"
+                options = [{"optionId": "deny", "kind": "reject_once"}]
+                if expected == "once":
+                    options.insert(0, {"optionId": "once", "name": "Allow once", "kind": "allow_once"})
+                elif expected == "always":
+                    options.append({"options": [{"optionId": "yes", "kind": "allow_always"}]})
+                    expected = "yes"
                 emit(
                     {
                         "id": 998,
                         "method": "session/request_permission",
                         "params": {
                             "toolCall": {"title": "Read fixture", "toolCallId": "fixture-1"},
-                            "options": [
-                                {"optionId": "once", "name": "Allow once", "kind": "allow_once"}
-                            ],
+                            "options": options,
                         },
                     }
                 )
-                assert json.loads(sys.stdin.readline())["result"]["outcome"]["optionId"] == "once"
+                assert json.loads(sys.stdin.readline())["result"]["outcome"]["optionId"] == expected
             if (control / "merge").exists() and key == "alpha":
                 result_doc["merges"] = [{"retired": "parks/beta", "retained": "parks/alpha"}]
                 subprocess.run(
