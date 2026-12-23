@@ -2809,13 +2809,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q136031305; https://www.kabaralam.com/wisata-alam/59315980248/the-great-asia-africa-destinasi-wisata-tematik-dan-edukasi-museum-ai-satu-satunya-di-bandung
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Kopeng Treetop Adventure Park — q136206477
-
-- Record: `src/content/parks/q136206477-q136206477.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136206477; https://kopengtreetop.com/; https://kopengtreetop.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Cyrk Olimpia w Poznaniu — q16538026
 
 - Record: `src/content/parks/q16538026-q16538026.json`; outcome: `notInvestigated`.
