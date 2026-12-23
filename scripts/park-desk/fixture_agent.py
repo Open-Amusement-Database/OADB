@@ -223,6 +223,12 @@ for line in sys.stdin:
                     },
                 }
             )
+            if (control / "usage").exists():
+                for kind in ("tool_call", "tool_call_update"):
+                    emit({"method": "session/update", "params": {"update": {
+                        "sessionUpdate": kind, "toolCallId": "fixture-2", "kind": "execute",
+                        "title": "Research", "rawInput": {"command": "pnpm research:fetch https://private.test"},
+                    }}})
             if (control / "permission").exists():
                 expected = (control / "permission").read_text() or "once"
                 options = [{"optionId": "deny", "kind": "reject_once"}]

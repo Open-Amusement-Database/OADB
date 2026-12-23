@@ -36,6 +36,17 @@ from runs import (
 )
 
 
+def tool_counts(run):
+    if run:
+        try:
+            counts = json.loads((run.folder / "tool-usage.json").read_text())
+            if isinstance(counts, dict) and all(type(n) is int for n in counts.values()):
+                return counts
+        except (OSError, ValueError):
+            pass
+    return {}
+
+
 def status_note(run, park_id=None, root=None):
     """The worker's current question and when it was written, or empty strings."""
     root = root or run.tree
@@ -352,6 +363,14 @@ class Desk:
                 text = " ".join(str(value).split())[:240]
                 if text:
                     self.question = {"text": text, "at": now()}
+            elif kind == "usage" and self.run and self.busy == "Researching":
+                counts = tool_counts(self.run)
+                for label in value:
+                    counts[label] = counts.get(label, 0) + 1
+                try:
+                    save(self.run.folder / "tool-usage.json", counts)
+                except OSError:
+                    pass  # Optional metrics must not interrupt a park.
             elif kind == "tool":
                 title = value["title"] if isinstance(value, dict) else value
                 if title not in self.tools:
@@ -439,6 +458,7 @@ class Desk:
                 "permission": permission_view(self.pending),
                 "connection": self.connection,
                 "tools": self.tools,
+                "toolCounts": tool_counts(run),
                 "exported": self.exported,
                 "commands": self.commands,
                 "provider": self.probed,

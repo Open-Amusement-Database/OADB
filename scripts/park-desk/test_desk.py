@@ -422,6 +422,18 @@ class Acceptance(unittest.TestCase):
         self.assertEqual("pending edit", path.read_text())
         self.assertFalse((self.ctl / "assignments").exists())
 
+    def test_local_usage_counts_across_workers(self):
+        (self.ctl / "usage").touch()
+        self.readings([100])
+        self.action("start", provider="Codex", cutoff=None, workers=2, model="m2")
+        self.assertEqual({"research:fetch": 3}, self.wait()["toolCounts"])
+        counts = self.root / RUNS / self.run_id / "tool-usage.json"
+        self.assertEqual({"research:fetch": 3}, read(counts))
+        self.assertFalse(git(self.root, "ls-files", counts))
+        self.action("export")
+        with zipfile.ZipFile(self.root / self.wait()["exported"]) as archive:
+            self.assertFalse(any("tool-usage" in name for name in archive.namelist()))
+
     def test_queue_git_visibility(self):
         folder = RUNS / self.run_id
         for rel in ("research-notes/new.md", "research-notes/cache.json"):

@@ -334,6 +334,13 @@ function render(s) {
       s.commands.length ? "Commands: " + s.commands.join(", ") : "",
       apiAvailable ? "Agent capabilities: " + JSON.stringify(conn.capabilities, null, 2) : "",
       conn.researchTools,
+      Object.keys(s.toolCounts || {}).length
+        ? "Observed calls in this queue\n" +
+          Object.entries(s.toolCounts)
+            .sort((a, b) => b[1] - a[1])
+            .map(([label, count]) => label + " · " + count)
+            .join("\n")
+        : "",
       curTools(s),
     ]
       .filter(Boolean)
