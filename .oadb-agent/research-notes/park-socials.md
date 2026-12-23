@@ -483,13 +483,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3360850; https://rcdb.com/4686.htm
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Cultus Lake Adventure Park — q120648540
-
-- Record: `src/content/parks/cultus-lake-adventure-park-q120648540.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q120648540; https://www.cultus.com/cultus-lake-adventure-park/; https://www.cultus.com/cultus-lake-adventure-park/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Curry's Fun Park — q4863939
 
 - Record: `src/content/parks/currys-fun-park-q4863939.json`; outcome: `blocked`.

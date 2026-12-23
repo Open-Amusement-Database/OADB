@@ -1,22 +1,184 @@
 {
   "id": "wild-west-world-kansas-wagons-ho",
-  "slug": "wild-west-world-kansas-wagons-ho",
+  "slug": "wagon-wheel",
   "draft": false,
-  "name": "Wagons Ho",
-  "parkId": "q3568134",
-  "status": "removed",
+  "parkId": "q120648540",
+  "name": "Wagon Wheel",
+  "status": "operating",
   "attractionType": "ride",
-  "rideModel": "unknown",
+  "environment": "outdoor",
+  "description": "55-foot SBF-VISA Group chuck-wagon-themed Ferris wheel with 14 covered-wagon gondolas seating up to four riders each. Originally opened as Wagons Ho at Wild West World in Park City, Kansas in May 2007 and relocated to Cultus Lake Adventure Park for its July 2014 opening; the wagons still display Wild West World emblems and an SBF s.r.l. builder plate.",
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "sawatzkys-imagination-corporation",
+      "role": "theming",
+      "notes": "Designed and fabricated ride entrance signage and thematic accents for Cultus Lake Adventure Park."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-ferris-wheel"
+  },
+  "capacity": {
+    "simultaneousRiders": 56,
+    "ridersPerCycle": 56,
+    "trainsOrVehicles": 14,
+    "seatsPerVehicle": 4
+  },
   "sources": [
     {
-      "name": "Theme Park Review — June 7, 2007 visit",
+      "name": "Theme Park Review: June 7, 2007 visit",
       "url": "https://themeparkreview.com/forum/topic/17270-wild-west-world-ptr/",
-      "description": "Period photo captions and reports of the ride lineup, train, theatre and delayed openings."
+      "description": "Period photo captions and reports of the ride lineup at Wild West World, including Wagons Ho."
     },
     {
-      "name": "Theme Park Review — March 2008 removal reports",
+      "name": "Theme Park Review: March 2008 removal reports",
       "url": "https://themeparkreview.com/forum/topic/17962-wild-west-world-is-now-closed/page/6/",
-      "description": "Witness accounts identify rides remaining on site and those removed. Proposed destinations are less certain."
+      "description": "Witness accounts documenting rides remaining on site and those removed during Wild West World liquidation."
+    },
+    {
+      "name": "Park World Online: Wild West World closes (July 9, 2007)",
+      "url": "https://parkworld-online.com/wild-west-world-closes/",
+      "description": "Confirms Wild West World opened May 5, 2007 and closed on July 9, 2007 upon filing for bankruptcy. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Wagon Wheel (archived 2026)",
+      "url": "https://web.archive.org/web/2026/https://www.cultus.com/ridesandattractions/wagon-wheel/",
+      "description": "Official ride page describing the 14 chuck-wagon gondolas seating up to four riders each. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Heights and policies (archived September 3, 2026)",
+      "url": "https://web.archive.org/web/2026/https://www.cultus.com/adventure-park-heights/",
+      "description": "Specifies age and group rules rather than a height number: no single riders, at least one rider aged 16+ per group, and all children accompanied. Checked 2026-12-23."
+    },
+    {
+      "name": "Coasting with Culture: British Columbia Coaster Run (2015)",
+      "url": "https://www.coastingwithculture.com/short-adventures/british-columbia-coaster-run",
+      "description": "Firsthand 2015 trip report noting Wild West World logos still visible on the wagon gondolas at Cultus Lake Adventure Park. Checked 2026-12-23."
+    },
+    {
+      "name": "Coasterpedia: Wagon Wheel (Cultus Lake Adventure Park)",
+      "url": "https://coasterpedia.net/wiki/Wagon_Wheel_(Cultus_Lake_Adventure_Park)",
+      "description": "Hosts September 6, 2026 photographs by Cometman46 visually inspected in this audit: gondola #7 carries an SBF s.r.l. (Via IV Novembre, 20, Casale di Scodosia, Padova, Italy) manufacturer plate, and the side panels carry embossed Wild West World emblems. Checked 2026-12-23."
+    },
+    {
+      "name": "Imagination Corporation: Cultus Lake Adventure Park portfolio",
+      "url": "https://www.imaginationcorporation.com/index-cultus-lake-advanture-park",
+      "description": "Reports the wheel stands 55 feet tall and documents thematic signage fabrication for Cultus Lake Adventure Park. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "2007-05-05",
+      "title": "Opened at Wild West World as Wagons Ho",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3568134"
+        },
+        {
+          "path": "name",
+          "newValue": "Wagons Ho"
+        },
+        {
+          "path": "slug",
+          "newValue": "wild-west-world-kansas-wagons-ho"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Park World Online: Wild West World closes (July 9, 2007)",
+          "url": "https://parkworld-online.com/wild-west-world-closes/",
+          "description": "Confirms May 5, 2007 grand opening of Wild West World. Checked 2026-12-23."
+        },
+        {
+          "name": "Theme Park Review: June 7, 2007 visit",
+          "url": "https://themeparkreview.com/forum/topic/17270-wild-west-world-ptr/",
+          "description": "Confirms Wagons Ho operating at Wild West World. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2007-07-09",
+      "title": "Closed with Wild West World",
+      "description": "Stopped operating when Wild West World shut down and declared bankruptcy.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Park World Online: Wild West World closes (July 9, 2007)",
+          "url": "https://parkworld-online.com/wild-west-world-closes/",
+          "description": "Confirms July 9, 2007 closure of Wild West World. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2008-03",
+      "title": "Removed during Wild West World liquidation",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Theme Park Review: March 2008 removal reports",
+          "url": "https://themeparkreview.com/forum/topic/17962-wild-west-world-is-now-closed/page/6/",
+          "description": "Reports removal of rides from the former Wild West World site. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2014-07",
+      "title": "Relocated and reopened at Cultus Lake Adventure Park as Wagon Wheel",
+      "description": "Reinstalled as an inaugural attraction at Cultus Lake Adventure Park, retaining the Wild West World emblems on its covered-wagon gondolas.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3568134",
+          "newValue": "q120648540"
+        },
+        {
+          "path": "name",
+          "oldValue": "Wagons Ho",
+          "newValue": "Wagon Wheel"
+        },
+        {
+          "path": "slug",
+          "oldValue": "wild-west-world-kansas-wagons-ho",
+          "newValue": "wagon-wheel"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Wagon Wheel (Cultus Lake Adventure Park)",
+          "url": "https://coasterpedia.net/wiki/Wagon_Wheel_(Cultus_Lake_Adventure_Park)",
+          "description": "2026 photographs confirm embossed Wild West World emblems and SBF s.r.l. plate on gondola #7. Checked 2026-12-23."
+        },
+        {
+          "name": "Coasting with Culture: British Columbia Coaster Run (2015)",
+          "url": "https://www.coastingwithculture.com/short-adventures/british-columbia-coaster-run",
+          "description": "2015 firsthand report documenting Wild West World branding on the Cultus Lake wagons. Checked 2026-12-23."
+        }
+      ]
     }
   ]
 }
