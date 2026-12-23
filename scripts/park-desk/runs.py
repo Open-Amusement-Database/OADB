@@ -367,10 +367,16 @@ class Run:
         ).splitlines()
         if str(ledger) not in changed or str(marker) not in changed:
             raise ValueError(f"Commit the ledger and result together for {key}.")
+        resolved, receipt = self.verify_disposition(key, payload, parent, commit)
+        receipt.update(commit=commit, ledger=str(ledger), result=str(marker))
+        return resolved, receipt
+
+    def verify_disposition(self, key, payload, parent, commit):
+        """Check the staged tree before commit and the committed tree on recovery."""
         merges = payload["merges"]
         if not isinstance(merges, list):
             raise TypeError("Expected a list of confirmed merges.")
-        receipt = {"commit": commit, "ledger": str(ledger), "result": str(marker), "merges": merges}
+        receipt = {"merges": merges}
         if "backlog" in payload:
             backlog = payload["backlog"]
             if backlog not in ("historical", "waterparks") or merges:
