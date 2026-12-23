@@ -384,6 +384,7 @@ class Acceptance(unittest.TestCase):
         self.assertFalse((self.root / "uncommitted").exists())
         self.assertEqual("still researching", partial.read_text())
         self.assertIn("already includes", self.merge_main())
+        partial.unlink()  # Finish the temporary work before the next clean assignment.
         (self.ctl / "permission").unlink()
         self.action("permission", choice="once")
         self.assertEqual(3, self.wait()["count"])
@@ -412,6 +413,14 @@ class Acceptance(unittest.TestCase):
         self.assertFalse((self.root / ".git/MERGE_HEAD").exists())
         self.start(cutoff=None)
         self.assertEqual(3, self.wait()["count"])
+
+    def test_preexisting_edits_stay_out_of_new_assignments(self):
+        path = self.tree / "src/content/parks/alpha.json"
+        path.write_text("pending edit")
+        self.start()
+        self.assertIn("Review existing changes", self.wait(error=True)["error"])
+        self.assertEqual("pending edit", path.read_text())
+        self.assertFalse((self.ctl / "assignments").exists())
 
     def test_queue_git_visibility(self):
         folder = RUNS / self.run_id
@@ -768,7 +777,9 @@ class Acceptance(unittest.TestCase):
         self.assertTrue(first["activity"]["at"])
         prompt = (self.ctl / "last-prompt").read_text()
         self.assertIn("status.txt", prompt)
-        self.assertIn("before the ride roster is known", prompt)
+        self.assertIn("pnpm research:progress sync", prompt)
+        self.assertIn("pnpm research:finish", prompt)
+        self.assertNotIn("git add", prompt)
         status = self.tree / RUNS / self.run_id / "status.txt"
         status.write_text("Checking whether Alpha is still operating, reading the homepage.\nignored second line\n")
         self.assertEqual(

@@ -170,9 +170,10 @@ for line in sys.stdin:
         else:
             row = json.loads(re.search(r"Assigned starting row: (.*)", message)[1])
             key = row["id"]
-            marker = root / re.search(r"write (\S+/results/\S+\.json) as JSON", message)[1]
-            ledger = root / re.search(r"Write (\S+/ledgers/\S+\.md) as a", message)[1]
-            result_doc = json.loads(re.search(r'^\{"parkId".*\}$', message, re.MULTILINE)[0])
+            ledger = root / re.search(r"Ledger: (\S+/ledgers/\S+\.md)", message)[1]
+            marker = ledger.parent.parent / "results" / (key + ".json")
+            base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            result_doc = {"parkId": key, "complete": True, "base": base, "merges": []}
             disposition = control / (key + ".backlog")
             if disposition.exists():
                 result_doc["backlog"] = disposition.read_text()
@@ -261,7 +262,7 @@ for line in sys.stdin:
                 f"# {key}\n\nFixture inventory and operating status reviewed; no content changes required.\n"
             )
             marker.write_text(json.dumps(result_doc))
-            subprocess.run(["git", "add", "-f", marker, ledger], cwd=root, check=True)
+            subprocess.run(["git", "add", "--", marker, ledger], cwd=root, check=True)
             subprocess.run(["git", "commit", "-qm", f"Review {key}"], cwd=root, check=True)
             if (control / "crash").exists():
                 (control / "committed").touch()

@@ -94,8 +94,13 @@ def quota_settings(state, data):
     return limits
 
 
-def worker_prompt(run, row, base, resume=False, parallel=False):
-    marker, ledger = run.paths(row["id"])
+def require_clean_assignment(root):
+    if git(root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError(f"Review existing changes in {root} before starting a new park.")
+
+
+def worker_prompt(run, row, resume=False, parallel=False):
+    _, ledger = run.paths(row["id"])
     status = run.folder.relative_to(run.root)
     status = status / "status" / f"{row['id']}.txt" if parallel else status / "status.txt"
     notes = run.tree / ".oadb-agent/research-notes"
@@ -118,15 +123,11 @@ As soon as the assignment starts, and again whenever the question changes, overw
 First check the park's identity, operating status and how the operator presents the whole venue. Apply this queue priority before the original instruction's full audit:
 - If reliable evidence confirms the park permanently stopped operating, defer it to "historical". Seasonal closures, temporary shutdowns and renamed parks that continue operating do not qualify.
 - Otherwise, if the operator primarily presents the whole park as a water park, defer it to "waterparks", even if it has some dry rides. A water area inside a broader amusement park alone does not qualify. Continue normal research when evidence is inconclusive.
-- For a deferral, set the assigned park record to draft: true, including if previously published. Record the reason, source URL and remaining research in its ledger. Stop before the ride inventory or publication audit. Follow the shared checks and commit steps below, adding "backlog" with the selected value to the result and leaving "merges" empty.
-For a park continuing to a full audit:
-Immediately create or update a "## Research checklist" section in {ledger}, before the ride roster is known. Under "### Park research" list identity, operating status, and the deferral decision first, then add other park-research checks as they become concrete. Once the initial roster is known, add "### Rides" with each named current or former attraction. Group other concrete assignments under headings such as "### Relocations". Include applicable final checks. Use one plain-text Markdown task per line: "- [ ] Item" for queued, "- [~] Item" for in progress, "- [x] Item" for reviewed with an outcome documented in the ledger, or "- [!] Item — reason" for blocked work. Mark the active item in progress when you start it. Update the ledger on disk as you start and finish each item or small batch, and add newly discovered work. On resume reconcile the existing checklist with the evidence and partial edits. Keep the checklist in the final ledger.
-Verify operating status, current and former attractions, transfers and other in-scope facts. Open eligible sources, apply verified edits, publish eligible records, and document evidence, draft holds and unresolved leads. Follow the skill's publication and merge rules. Research a transfer dependency without adding it to the starting queue. Audit only this park, including a confirmed duplicate of it.
-Write {ledger} as a human-readable ledger covering reviewed IDs, inventory, applied or unchanged findings, URLs, publication decisions, holds, leads, merge evidence, and check results. Reconcile the research backlog and include outstanding evidence in the ledger for handoff.
-For either outcome, after applicable checks pass (pnpm check after content changes), write {marker} as JSON:
-{{"parkId":"{row["id"]}","complete":true,"base":"{base}","merges":[]}}
-Each confirmed merge entry has "retired" and "retained" in collection/id form. Include a second starting park in the same merge only if its entire scope is resolved. Include every merge supported by this audit.
-Stage only the assignment's changes. Force-add the exact ledger and result paths in the ignored run folder, plus relevant changed research backlog files. Run git diff --cached --check. Commit locally once, with parent {base}. A no-content-change audit still commits the ledger and result. Leave the commit unpushed. End the turn after this park. The GUI owns the queue, receipts and state.json."""
+Ledger: {ledger}
+Use the existing checklist. Run pnpm research:progress active TASK and pnpm research:progress reviewed TASK... for individual IDs or batches. Mark reviewed only after checking evidence. Start with identity, status and disposition. On resume preserve partial findings and reconcile progress. Add discovered tasks to the checklist and document blockers with reasons.
+For a deferral, set the assigned park to draft, record the reason, source URL and remaining work under ## Findings, then run pnpm research:finish --defer historical or --defer waterparks. Stop before the inventory.
+For a full audit, run pnpm research:progress sync to add existing rides, transfers and remaining checks. Reconcile against current and historical sources, including transfers. Sync again after adding records. Use immutable attraction IDs to record progress. Apply the skill's publication and merge rules. Reconcile the backlog. Under ## Findings record the publication decision, evidence for unchanged conclusions, holds, exclusions, image review, merge evidence and any outstanding leads. Refer to record sources and notes instead of repeating tables. Use pnpm research:progress blocked TASK --reason "..." for a documented nonblocking gap.
+Finish a complete audit with pnpm research:finish. For each confirmed merge append --merge collection/retired-id collection/retained-id. Include another starting park only if fully resolved. The command runs applicable checks, summarizes changes, writes the result and commits this assignment locally. Leave Git staging, committing and queue state to the tools. Resolve failures and retry. If essential work is blocked, report it and leave the park unfinished. End after this park."""
     if resume:
         prompt = (
             "This session is resumed after an interruption. Continue from the conversation and the files already on disk. "
@@ -895,6 +896,8 @@ class Desk:
                 raise ValueError(
                     "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
                 )
+            if not claim:
+                require_clean_assignment(run.tree)
             resume_id = None
             if claim and claim.get("provider") == provider and claim.get("sessionId"):
                 resume_id = claim["sessionId"]
@@ -936,7 +939,7 @@ class Desk:
                         except OSError:
                             pass
                     start_ledger(run.tree, run, row)
-                    reply = agent.prompt(worker_prompt(run, row, base, resume=agent.resumed))
+                    reply = agent.prompt(worker_prompt(run, row, resume=agent.resumed))
             except Exception:
                 self.recover(run)
                 if row["id"] in run.done:
@@ -1059,6 +1062,7 @@ class Desk:
             row = remaining[0]
             base = git(run.tree, "rev-parse", "HEAD")
             path, branch = self.add_worktree(run, row["id"], base)
+            require_clean_assignment(path)
             claim = {
                 "id": row["id"],
                 "base": base,
@@ -1115,7 +1119,7 @@ class Desk:
                     pass
             start_ledger(worktree, run, row)
             reply = agent.prompt(
-                worker_prompt(run, row, claim["base"], resume=agent.resumed, parallel=True)
+                worker_prompt(run, row, resume=agent.resumed, parallel=True)
             )
         with self.git_lock:
             if self.claim_ready(run, claim):

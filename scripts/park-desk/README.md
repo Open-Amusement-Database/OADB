@@ -17,7 +17,29 @@ Open [Park Desk](http://127.0.0.1:4317). The server uses Python 3.9+ and Git on 
 
 **Saved runs** shows how many queue entries have a recorded receipt, including deferred parks. Opening a run reconciles the checkpoint with Git. **Remove** hides a finished run from this checkout’s list and keeps all research files. To restore it, delete only the `.hidden` marker in `.oadb-agent/park-runs/<run-id>/`.
 
-While a park is in flight, **Park research checklist** shows the worker’s current roster, other identified work, and the number of listed items reviewed. Above that list, the desk shows the question the worker is trying to answer, and how long ago that question was stated. The worker overwrites `status.txt` in the run folder with that one sentence whenever the question changes. A stated thought or the in-progress checklist item fills the same line when the file is older or missing. Commands and file paths stay in Research tools & capabilities. The status file stays out of the commit. The worker writes the park-research items before it knows the ride roster. The open page polls every second and checks immediately when you return to the tab. The sync time shows when the browser last received the checklist. Items change when the worker saves its ledger. The total grows or shrinks as the worker reconciles the scope. A blocked item can carry its reason. The worker updates the checklist in the park’s Markdown ledger, so reopening an interrupted assignment restores the same list. Older ledgers remain valid. Queue completion still requires the verified commit and receipt.
+While a park is in flight, **Park research checklist** shows the worker’s current roster, other identified work, and the number of listed items reviewed. Above that list, the desk shows the question the worker is trying to answer, and how long ago that question was stated. The worker overwrites `status.txt` in the run folder with that one sentence whenever the question changes. A stated thought or the in-progress checklist item fills the same line when the file is older or missing. Commands and file paths stay in Research tools & capabilities. The status file stays out of the commit. Park Desk seeds identity, status and disposition before the worker begins. The open page polls every second and checks immediately when you return to the tab. The sync time shows when the browser last received the checklist. Items change when the worker saves its ledger. The total grows or shrinks as the worker reconciles the scope. A blocked item can carry its reason. The worker updates the checklist in the park’s Markdown ledger, so reopening an interrupted assignment restores the same list. Older ledgers remain valid. Queue completion still requires the verified commit and receipt.
+
+### Progress and completion
+
+Run commands in the assigned worktree. The branch and the local copy of the queue checkpoint select one park. New assignments require clean worktrees. A resumed assignment keeps its edits. Keep the Markdown checklist and record research decisions under `## Findings`. When resuming an old partial ledger, retain its evidence and add the current checklist identifiers and Findings heading.
+
+```sh
+pnpm research:progress active identity
+pnpm research:progress reviewed identity status disposition
+pnpm research:progress sync
+pnpm research:progress reviewed park roster
+pnpm research:progress blocked example-ride --reason "The manufacturer's archive is offline"
+pnpm research:progress reviewed images publication backlog
+pnpm research:finish
+```
+
+Sync after the deferral decision and again when the roster changes. It adds current, former and relocated attraction IDs without marking them reviewed. Use `queued` to reopen an item. Explain a blocked detail in the ledger. Leave the assignment unfinished when an essential check is blocked. Record unchanged findings, exclusions, publication decisions and image review explicitly. Use record sources for applied facts and the shared Markdown notes for remaining leads.
+
+Use `pnpm research:finish --defer historical` or `--defer waterparks` after the first three checks for a deferral. Record the source URL and remaining work and keep the park draft. For a confirmed merge, repeat `--merge parks/retired-id parks/retained-id` for each pair, using the actual collection and immutable IDs.
+
+The finish command accepts changes under content collections, uploaded images, Markdown research notes and the unmatched-ride backlog, plus this assignment's ledger and result. It checks the assignment base and merge or deferral evidence, runs `pnpm check` for content or asset changes, appends a compact summary and verifies the staged diff. It makes one local commit. The coordinator verifies the commit before advancing. Fix any reported failure and retry in the same worktree. If the branch already advanced, reopen the run for reconciliation.
+
+Shared notes, ledgers and results travel through Git. State, status, manifests, caches, imported copies and worktree links remain local. Existing queue branches retain their original code until updated. At a paused park boundary with no claims, merge the updated main branch into the queue worktree before using commands added since that queue was created.
 
 ### Run multiple queues
 
@@ -35,7 +57,7 @@ Each saved queue has a branch `codex/park-desk/<run-id>` checked out at `.oadb-a
 2. Click **Merge into main** during research, while paused or after completion. The desk captures the current queue commit, checks for conflicts with `git merge-tree --write-tree` and merges that commit into local `main`. It never pushes. The desk reports the commit it included. Only one merge into `main` can run at a time. Uncommitted work and parallel results still waiting for integration stay out of this merge.
 3. Repeat whenever you want newer results. Conflicts appear in the run header and research continues. To resolve a conflict yourself, merge the displayed branch into `main` manually. Pause research before changing the queue worktree itself.
 
-Older runs get a worktree on first resume. For an interrupted single worker, the desk checks that its base is still in the checkout’s history and that there are no pending changes under `src` or `.oadb-agent`. It copies the partial ledger and result into the new worktree, preserves the originals with a `.before-queue` suffix and starts a fresh provider session in the new directory. Older parallel workers keep their existing worktrees.
+Older runs get a worktree on first resume. For an interrupted single worker, the desk checks that its base is still in the checkout’s history and that there are no pending changes under `src` or `.oadb-agent` beyond this assignment’s untracked ledger and result. It copies the partial ledger and result into the new worktree, preserves the originals with a `.before-queue` suffix and starts a fresh provider session in the new directory. Older parallel workers keep their existing worktrees.
 
 ### Deferred parks
 
