@@ -1,0 +1,4 @@
+# LEGOLAND Discovery Centre Berlin — outstanding leads
+
+- Drachenbahn and Merlins Zauberschüler manufacturer/model remain unverified: https://coasterpedia.net/wiki/Legoland_Discovery_Centre_Berlin and https://www.freizeitpark-welt.de/freizeitparks/legoland_b/legoland_b_start.php?attractionid=r997 supply Mack and Zamperla Magic Bike leads. Find eligible installation-specific manufacturer or other corroborating evidence before recording relationships.
+- LEGO Discovery Center Germany GmbH: https://www.legolanddiscoverycentre.com/berlin/rechtliches/impressum/ gives HRB 197006 while current https://www.legolanddiscoverycentre.com/berlin/rechtliches/agb/ lists HRB 190076. Verify the proper registry number before storing an identifier; current visitor-contract role does not depend on the conflicting numbers.

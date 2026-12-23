@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { importCommonsImage } from "../src/studio/commons";
 import { imagesSchema } from "../src/content/schemas";
-import { importCommonsRecord } from "./import-commons-image";
+import { importCommonsBatch, importCommonsRecord } from "./import-commons-image";
 
 vi.mock("../src/studio/commons", () => ({ importCommonsImage: vi.fn() }));
 
@@ -56,6 +56,21 @@ describe("Commons repository imports", () => {
     );
     expect(await readdir(path.join(root, "src/content/images"))).toEqual([]);
     await expect(readdir(path.join(root, "public"))).rejects.toMatchObject({ code: "ENOENT" });
+  });
+
+  it("keeps batch failures separate and reuses a record created earlier in the batch", async () => {
+    vi.mocked(importCommonsImage).mockRejectedValueOnce(new Error("unsupported license"));
+    const results = await importCommonsBatch(
+      ["File:Other.jpg", "File:Example.jpg", "File:Example.jpg"], true, root,
+    );
+    expect(results).toMatchObject([
+      { error: "unsupported license" },
+      { action: "created" },
+      { action: "reuse" },
+    ]);
+    expect(results[1].id).toBe(results[2].id);
+    expect(results[1].path).toBe(results[2].path);
+    expect(await readdir(path.join(root, "public/uploads"))).toHaveLength(1);
   });
 
   it("creates the original and record once, then reuses the same image", async () => {

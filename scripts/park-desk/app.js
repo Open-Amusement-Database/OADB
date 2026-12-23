@@ -21,7 +21,7 @@ function params() {
     provider: value("provider"),
     model: value("model"),
     mode: el("modeField").hidden ? null : value("mode"),
-    alwaysApprove: value("provider") === "Grok Build" && el("alwaysApprove").checked,
+    alwaysApprove: el("alwaysApprove").checked,
     workers: Number.isInteger(el("workers").valueAsNumber) ? el("workers").valueAsNumber : 1,
     cutoff: value("cutoff") === "" ? null : el("cutoff").valueAsNumber,
     antigravityCutoffs: Object.fromEntries(
@@ -51,7 +51,7 @@ async function action(name, extra = {}) {
     const r = await fetch("/api/action", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: name, ...params(), ...extra }),
+      body: JSON.stringify({ action: name, selectedId: state?.id, ...params(), ...extra }),
     });
     if (!r.ok) {
       // The open page can be showing an older request than the one still waiting.
@@ -59,6 +59,12 @@ async function action(name, extra = {}) {
       const error = Error((await r.json()).error);
       await refresh();
       throw error;
+    }
+    if (name === "new") {
+      previewInputs = null;
+      el("source").value = "prompt";
+      for (const id of ["prompt", "queuePath", "receiptPaths", "revision"]) el(id).value = "";
+      runKey = null;
     }
     await refresh();
   } catch (e) {
@@ -289,7 +295,7 @@ function render(s) {
     el("root").value = s.root;
     requestedModel = s.state.model || "";
     requestedMode = s.state.mode || "";
-    el("alwaysApprove").checked = Boolean(s.state.alwaysApprove);
+    el("alwaysApprove").checked = s.state.alwaysApprove === true;
     el("workers").value = s.state.workers || 1;
     if (s.state.provider) el("provider").value = s.state.provider;
     cutoffSource = null;
@@ -314,7 +320,7 @@ function render(s) {
   }
   const apiAvailable = Boolean(conn.agent);
   show("modeField", current !== "Grok Build" && (!apiAvailable || (conn.modes || []).length > 0));
-  show("alwaysApproveField", grok);
+  show("grokApproval", grok);
   text(
     "connected",
     apiAvailable
@@ -328,6 +334,13 @@ function render(s) {
       s.commands.length ? "Commands: " + s.commands.join(", ") : "",
       apiAvailable ? "Agent capabilities: " + JSON.stringify(conn.capabilities, null, 2) : "",
       conn.researchTools,
+      Object.keys(s.toolCounts || {}).length
+        ? "Observed calls in this queue\n" +
+          Object.entries(s.toolCounts)
+            .sort((a, b) => b[1] - a[1])
+            .map(([label, count]) => label + " · " + count)
+            .join("\n")
+        : "",
       curTools(s),
     ]
       .filter(Boolean)
@@ -340,14 +353,42 @@ function render(s) {
   show("save", !s.id && s.preview && previewInputs === JSON.stringify(inputs()));
   text("scope", s.prompt);
   text("revisionView", "Starting revision " + (s.startRevision || "").slice(0, 12));
-  const listKey = JSON.stringify([s.root, s.runs, s.id, s.busy]);
+  const working = s.busy === "Researching";
+  const locked = Boolean(s.busy || s.merging);
+  const navigationLocked = Boolean(s.merging || (s.busy && !working));
+  const listKey = JSON.stringify([s.root, s.runs, s.id, locked, navigationLocked]);
   if (savedKey !== listKey) {
     savedKey = listKey;
     el("saved").replaceChildren();
-    for (const id of s.runs) {
-      const b = button(id, () => action("open", { id }), "saved-run");
-      b.disabled = Boolean(s.busy) || s.id === id;
-      el("saved").append(b);
+    for (const { id, count, total, prompt, provider, running, status } of s.runs) {
+      const row = document.createElement("div");
+      row.className = "saved-run";
+      const open = button("", () => action("open", { id }));
+      const title = document.createElement("span");
+      title.textContent = prompt || id;
+      open.title = prompt ? prompt + " · " + id : id;
+      open.append(title);
+      if (prompt) open.append(Object.assign(document.createElement("small"), { textContent: id }));
+      open.disabled = navigationLocked || s.id === id;
+      if (s.id === id) open.setAttribute("aria-current", "true");
+      const detail = document.createElement("small");
+      detail.className = "run-status";
+      detail.textContent = [provider, status].filter(Boolean).join(" · ");
+      if (running) detail.classList.add("running");
+      if (status === "Permission needed" || status === "Needs attention") detail.classList.add("attention");
+      const progress = document.createElement("small");
+      progress.textContent = total ? count + " / " + total + " done" : "Progress unavailable";
+      row.append(open);
+      if (detail.textContent) row.append(detail);
+      row.append(progress);
+      if (!running && total && count === total) {
+        const remove = button("Remove", () => action("remove", { id }), "link");
+        remove.disabled = locked;
+        remove.title = "Remove from Park Desk and keep all files";
+        remove.setAttribute("aria-label", "Remove " + id + " from Park Desk");
+        row.append(remove);
+      }
+      el("saved").append(row);
     }
     if (!s.runs.length)
       el("saved").append(
@@ -466,11 +507,22 @@ function render(s) {
             (usage ? "Leave a cutoff blank to turn it off." : "Check connection to read usage.")
           : "This integration has no verified machine-readable quota window.",
   );
-  const working = s.busy === "Researching";
+  show("merge", s.queueBranch);
+  el("merge").disabled = navigationLocked;
+  text("merge", s.merging ? "Merging…" : "Merge into main");
+  show("queueBranch", s.queueBranch || (s.id && s.count < s.total));
+  text(
+    "queueBranch",
+    s.queueBranch
+      ? s.queueBranch + " · Merge includes committed changes only." + (working ? " Research continues." : "")
+      : "This queue will get its own worktree when you resume research.",
+  );
+  show("mergeMessage", s.mergeMessage);
+  text("mergeMessage", s.mergeMessage || "");
+  el("new").disabled = navigationLocked;
+  const workspaceLocked = locked || s.runs.some((run) => run.running);
+  el("root").disabled = el("switch").disabled = workspaceLocked;
   for (const id of [
-    "root",
-    "switch",
-    "new",
     "source",
     "prompt",
     "queuePath",
@@ -484,7 +536,7 @@ function render(s) {
     "export",
     "workers",
   ])
-    el(id).disabled = Boolean(s.busy);
+    el(id).disabled = locked;
   el("start").disabled ||= s.count === s.total;
   el("model").disabled = Boolean(s.busy) || !conn.models?.length;
   el("mode").disabled = Boolean(s.busy) || !conn.modes?.length;
@@ -506,7 +558,7 @@ function render(s) {
       : "Start research",
   );
   show("start", !working);
-  show("waive", failedQuota && !s.busy);
+  show("waive", failedQuota && !locked);
   show("pause", working);
   el("pause").disabled = s.pausing;
   const several = (s.state.workers || 1) > 1;
@@ -594,6 +646,7 @@ el("start").onclick = () => {
     action("start");
 };
 el("export").onclick = () => action("export");
+el("merge").onclick = () => action("merge", { id: state.id });
 el("pause").onclick = () => action("pause");
 el("waive").onclick = () => {
   if (value("provider") === "Antigravity") {

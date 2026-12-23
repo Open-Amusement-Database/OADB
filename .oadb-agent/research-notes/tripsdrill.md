@@ -1,0 +1,5 @@
+# Tripsdrill
+
+- **Adjacent Wildparadies:** Official 2026 brochure https://tripsdrill.de/fileadmin/Dateien/PDFS/2026_Tripsdrill-Flyer.pdf distinguishes this year-round wildlife park from the seasonal Erlebnispark and Natur-Resort. It is not represented as a separate park; evaluate and add only when a separate wildlife-park addition is authorized.
+- **Attendance and area scope:** Operator https://tripsdrill.de/de/unternehmen/daten-fakten gives 77 ha including Wildparadies and 925,000 annual guests; https://www.presseportal.de/pm/21667/6386629 dates the latter to 2026, but the share for the amusement park alone is unclear. Obtain separately scoped figures before populating park-only fields.
+- **Ride model details:** Current 2026 ride inventory https://tripsdrill.de/fileadmin/Erlebnispark/Parkplan_Erlebnispark/2026_Website_Parkplan_mit_Legende.jpg is reconciled. Most rides lack supported manufacturer, model, specifications, or detailed dated history; pursue manufacturer installation records before applying.

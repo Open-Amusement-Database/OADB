@@ -1,0 +1,5 @@
+# Coaster support material
+
+- Premier Sky Rocket II. The catalog photographs of Tigris and Electric Eel show braced steel frames. Premier documents the steelwork on Electric Eel. Check the other two linked installations, Phobia Phear Coaster and Superman: Ultimate Flight, or a standard-layout structural drawing before setting the model default. [Premier construction account](https://premier-rides.com/electric-eel-steel-construction-finished-seaworld-san-diego/)
+- Zierer Force. Check the Force 190 standard design first, then compare the other variants before extending a support-material default to the family. The parent currently supplies track material. [Force 190](https://www.zierer.com/en/products/coasters/force-coaster/force-190) · [Force Coaster family](https://www.zierer.com/en/products/coasters/force-coaster)
+- B&M Floorless, Hyper and Dive Coasters. The catalog has respectively six, four and three additional published rides that would inherit a newly documented support-material default. Check family construction evidence and custom or converted installations. [B&M model catalog](https://www.bolliger-mabillard.com/coasters)

@@ -1,0 +1,5 @@
+# Sochi Park — remaining research
+
+- **Квантовый скачок:** `sochi-kvantovyy-skachok` is SBNO, based on the park director's 2026 statement https://www.kommersant.ru/doc/8633979 and subsequent 2026 visitor guide https://mirturbilet.ru/journal/sochi-park/. Confirm any return to service with the operator before changing status.
+- **Nearby separately accessible attractions:** the official October 2026 map https://www.sochipark.ru/upload/iblock/15e/e1o3k7zonf5qgmnxw20o3pnztns8crfl.pdf shows Колесо времени, Медведия, Богатырские гонки and the Bogatyr hotel in the wider estate; https://krasnayapolyanaresort.ru/sochi_park_15.01.25_07.03.25.pdf specifies that the wheel and go-karts are outside the park fence. Research an enclosing resort destination and sibling attractions rather than implying they lie inside the gated park.
+- **History and ride models:** the October map covers the current gated-park roster. Research former attractions and specific manufacturer/model identifications against official manufacturer and contemporary sources; the present audit did not establish a complete historic roster.

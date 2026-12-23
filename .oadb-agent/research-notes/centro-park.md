@@ -1,0 +1,5 @@
+# CentrO.Park / Abenteuer Park Oberhausen
+
+- **Historical ownership and immediate operator:** Merlin group operated during 2011–2015 and ended its lease in 2018 (https://www.parkerlebnis.de/centro-park-oberhausen-2018-zukunft-freizeitpark_63750.html); exact local legal operator and direct/ultimate landowner through each period are not established. Seek the dated lease or company records before adding more specific relationships.
+- **Shanghai Express continuity:** Both 2011 park map https://www.freizeitpark-welt.de/freizeitparks/centro_park/fotos/parkmap/2011.jpg and 2015 map https://www.freizeitpark-welt.de/freizeitparks/abenteuerpark_oberhausen/fotos/parkmaps/2015.jpg show this named train. Whether the 2014 train replacement was a new track/ride installation or rolling stock change is unclear; seek installation-specific documentation before splitting or adding detailed history.
+- **Historical ride classification:** The bounded audit establishes map-listed rides but most lack verified manufacturer, model and removal/relocation dates. Seek historical manufacturer or operator sources before filling those fields.

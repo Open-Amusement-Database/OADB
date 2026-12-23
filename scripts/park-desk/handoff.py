@@ -45,9 +45,9 @@ def resume_report(run, head):
 
 
 def interrupted_claim(run, claim, head):
-    root = run.root
+    root = run.tree
     rel = claim.get("worktree")
-    tree = root / rel if rel else root
+    tree = run.root / rel if rel else root
     if not rel and (claim.get("base") != head or git(root, "status", "--porcelain")):
         return True
     branch = claim.get("branch")
@@ -63,7 +63,7 @@ def interrupted_claim(run, claim, head):
 
 def export(run):
     root = run.root
-    head = git(root, "rev-parse", "HEAD")
+    head = git(run.tree, "rev-parse", "HEAD")
     for claim in claims_of(run.state):
         if interrupted_claim(run, claim, head):
             raise ValueError(
@@ -74,7 +74,7 @@ def export(run):
     # reference, include the entire HEAD history, including an unpushed start.
     for ref in ("refs/remotes/origin/HEAD", "refs/remotes/origin/main"):
         try:
-            base = git(root, "merge-base", head, ref)
+            base = git(run.tree, "merge-base", head, ref)
             break
         except ValueError:
             pass
@@ -91,19 +91,19 @@ def export(run):
             # Completed native ledgers and results travel in Git. Preserve existing
             # Markdown backlogs that reference queued IDs or names, including ignored notes.
             terms = [s.casefold() for r in run.rows for s in (r["id"], r["name"])]
-            for path in (root / ".oadb-agent/research-notes").glob("*.md"):
+            for path in (run.tree / ".oadb-agent/research-notes").glob("*.md"):
                 if path.is_symlink():
                     continue
                 body = relative(root, path.relative_to(root)).read_text().casefold()
                 if any(t in body or t in path.stem.casefold() for t in terms):
-                    files.append(path)
+                    z.write(path, str(path.relative_to(run.tree)), compress_type=zipfile.ZIP_DEFLATED)
             for path in files:
                 z.write(path, str(path.relative_to(root)), compress_type=zipfile.ZIP_DEFLATED)
             if base != head:
                 args = ["bundle", "create", staging / "research.bundle", "HEAD"]
                 if base:
                     args.append("^" + base)
-                git(root, *args)
+                git(run.tree, *args)
                 z.write(staging / "research.bundle", "research.bundle")
             z.writestr(
                 "HANDOFF.txt",

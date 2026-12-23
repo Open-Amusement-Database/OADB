@@ -1,0 +1,4 @@
+# LEGOLAND Deutschland — outstanding research
+
+- The 30-ride roster is reconciled and represented, but full individual ride manufacturer/model, historical details and Commons image searches remain incomplete except Flying NINJAGO, MAXIMUS and Triotech participation on LEGO NINJAGO The Ride. See .oadb-agent/research-runs/de-2026-11-25/legoland.md for all names and outcomes. Research installation-specific eligible sources before classification; do not infer catalog specs.
+- Park direct real-estate ownership, ultimate owner and attendance: operator is established by visitor contract https://www.legoland.de/rechtliches/internetbuchungsbedingungen-agb/; public Merlin acquisition of the LEGOLAND parks business https://www.merlinentertainments.biz/media/1235/merlin-annual-review-2008.pdf does not establish direct ownership of real property. Find installation-specific records if available.

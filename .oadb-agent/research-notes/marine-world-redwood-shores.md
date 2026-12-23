@@ -1,0 +1,4 @@
+# Marine World/Africa USA, Redwood Shores
+
+- Obtain a technical or interior photograph of the Glass Hydrolator. Determine whether guests rode a lift, experienced a simulation, or passed through a themed aquarium entrance before publishing its classification. [Operator map, item 11](https://www.themeparkbrochures.net/wp-content/uploads/1960/08/Marine-World-Map-1960s.jpg)
+- Seek the 1985 equipment manifest and the Vallejo opening inventory before linking a Redwood Shores visitor boat, slide or playground as a whole physical installation at the successor site. The historical record documents animals moving by road and barge. [Municipal history](https://medium.com/redwood-city-voice/marine-world-a-splashy-part-of-redwood-citys-past-1e947d0bec10) · [Harrison Price relocation study](https://stars.library.ucf.edu/buzzprice/92/)

@@ -108,16 +108,17 @@ def save(path, data):
 
 
 @contextmanager
-def exclusive(root):
-    base = relative(root, RUNS)
+def exclusive(root, run_id=None):
+    # Workers inherit their queue's lock. Only operations on the workspace share a lock.
+    base = relative(root, RUNS if run_id is None else RUNS / stable(run_id))
     base.mkdir(parents=True, exist_ok=True)
     with (base / ".worker.lock").open("a") as f:
         try:
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise ValueError(
-                "Another Park Desk process owns this checkout. Pause it before continuing."
-            )
+            if run_id is None:
+                raise ValueError("Another workspace operation is in progress. Try again when it finishes.")
+            raise ValueError("Another Park Desk process owns this queue. Pause it before continuing.")
         yield f.fileno()
 
 
@@ -278,6 +279,9 @@ class Run:
     def __init__(self, root, run_id):
         self.root = root
         self.folder = relative(root, RUNS / stable(run_id))
+        # Portable metadata stays in the checkout. Research and its Git history live in the queue.
+        self.queue_path = relative(root, Path(".oadb-agent/queues") / run_id)
+        self.tree = self.queue_path if (self.queue_path / ".git").is_file() else root
         self.spec = read(self.folder / "run.json")
         if self.spec["version"] != 1 or self.spec["id"] != run_id:
             raise ValueError("Unsupported run format or mismatched run directory.")
@@ -286,6 +290,13 @@ class Run:
         self.state_file = self.folder / "state.json"
         self.state = read(self.state_file) if self.state_file.exists() else {}
         self.done = {}
+
+    @property
+    def branch(self):
+        return "codex/park-desk/" + self.spec["id"]
+
+    def saved_count(self):
+        return len(self.ids.intersection(self.state.get("receipts", {})))
 
     def write(self):
         save(self.state_file, self.state)
@@ -299,7 +310,7 @@ class Run:
         _, ledger = self.paths(key)
         groups = {}
         try:
-            path = (root or self.root) / ledger
+            path = (root or self.tree) / ledger
             if not path.is_file():
                 return groups
             section = False
@@ -330,41 +341,47 @@ class Run:
 
     def verify_result(self, key, commit, *, checkpointed=False):
         marker, ledger = self.paths(key)
-        payload = json.loads(git(self.root, "show", f"{commit}:{marker}"))
+        payload = json.loads(git(self.tree, "show", f"{commit}:{marker}"))
         if payload["parkId"] != key or payload.get("complete") is not True:
             raise ValueError(f"Incomplete committed result for {key}")
         base = sha(payload["base"])
-        parent = git(self.root, "rev-parse", f"{commit}^")
+        parent = git(self.tree, "rev-parse", f"{commit}^")
         # A verified checkpoint binds the entire result commit. Replaying it can
         # change its parent while the immutable marker keeps the assignment base.
         if base != parent and not checkpointed:
             raise ValueError(
                 f"The result for {key} must be in one commit directly after its assignment base."
             )
-        ledger_text = git(self.root, "show", f"{commit}:{ledger}")
+        ledger_text = git(self.tree, "show", f"{commit}:{ledger}")
         if not ledger_text:
             raise ValueError(f"Missing committed ledger for {key}")
         for path in (marker, ledger):
-            blob = git(self.root, "rev-parse", f"{commit}:{path}")
+            blob = git(self.tree, "rev-parse", f"{commit}:{path}")
             if (
-                git(self.root, "rev-parse", "--verify", f"HEAD:{path}") != blob
-                or git(self.root, "hash-object", "--", path) != blob
+                git(self.tree, "rev-parse", "--verify", f"HEAD:{path}") != blob
+                or git(self.tree, "hash-object", "--", path) != blob
             ):
                 raise ValueError(f"Restore the committed {path} before continuing.")
         changed = git(
-            self.root, "diff-tree", "-r", "--name-only", "--no-commit-id", commit
+            self.tree, "diff-tree", "-r", "--name-only", "--no-commit-id", commit
         ).splitlines()
         if str(ledger) not in changed or str(marker) not in changed:
             raise ValueError(f"Commit the ledger and result together for {key}.")
+        resolved, receipt = self.verify_disposition(key, payload, parent, commit)
+        receipt.update(commit=commit, ledger=str(ledger), result=str(marker))
+        return resolved, receipt
+
+    def verify_disposition(self, key, payload, parent, commit):
+        """Check the staged tree before commit and the committed tree on recovery."""
         merges = payload["merges"]
         if not isinstance(merges, list):
             raise TypeError("Expected a list of confirmed merges.")
-        receipt = {"commit": commit, "ledger": str(ledger), "result": str(marker), "merges": merges}
+        receipt = {"merges": merges}
         if "backlog" in payload:
             backlog = payload["backlog"]
             if backlog not in ("historical", "waterparks") or merges:
                 raise ValueError(f"Invalid backlog disposition for {key}.")
-            park = next(committed_records(self.root, commit, "parks", key), {})
+            park = next(committed_records(self.tree, commit, "parks", key), {})
             if park.get("draft") is not True:
                 raise ValueError(f"Deferred park {key} must be a draft in its result commit.")
             receipt["backlog"] = backlog
@@ -383,7 +400,7 @@ class Run:
                 (retained, commit, True),
             ):
                 collection, entity = ref.split("/")
-                present = any(committed_records(self.root, rev, collection, entity))
+                present = any(committed_records(self.tree, rev, collection, entity))
                 if present != expected:
                     raise ValueError(f"Merge disposition does not match the commit: {ref}")
             if retired.startswith("parks/") and retained.startswith("parks/"):
@@ -393,7 +410,7 @@ class Run:
         return resolved, receipt
 
     def reconcile(self):
-        resolver = CommitResolver(self.root)
+        resolver = CommitResolver(self.tree)
         reachable = resolver.reachable
         recorded = self.state.get("receipts", {})
         claims = claims_of(self.state)
@@ -415,7 +432,7 @@ class Run:
             done[key] = receipt
         results = self.folder.relative_to(self.root) / "results"
         log = git(
-            self.root,
+            self.tree,
             "log",
             "--full-history",
             "--reverse",
@@ -458,7 +475,7 @@ class Run:
         for claim in claims:
             if claim["id"] in done:
                 commit = done[claim["id"]]["commit"]
-                if commit != claim.get("replayCommit") and git(self.root, "rev-parse", commit + "^") != claim["base"]:
+                if commit != claim.get("replayCommit") and git(self.tree, "rev-parse", commit + "^") != claim["base"]:
                     raise ValueError("Recovered receipt does not match the in-flight assignment.")
                 finished_claim = True
                 continue
