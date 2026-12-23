@@ -5,6 +5,83 @@
   "parkId": "q940673",
   "name": "Vortex",
   "status": "operating",
-  "description": "suspended roller coaster at Canada's Wonderland",
-  "draft": true
+  "description": "Arrow Dynamics suspended steel roller coaster opened in 1991, ascending Wonder Mountain before diving over the lake at up to 80 km/h.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "canadas-wonderland-frontier-canada",
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-suspended-coaster"
+  },
+  "wikipedia": "https://en.wikipedia.org/wiki/Vortex_(Canada%27s_Wonderland)",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "maxSpeedKmh": 80,
+      "inversionsCount": 0
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 107
+  },
+  "sources": [
+    {
+      "name": "Canada's Wonderland: Vortex",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/vortex",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors: Vortex",
+      "url": "https://www.openstreetmap.org/way/189871430",
+      "description": "OpenStreetMap way coordinates for Vortex. ODbL data."
+    },
+    {
+      "name": "Canada's Wonderland: Attractions Timeline",
+      "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+      "description": "Official historical ride and area timeline. Checked 2026-12-23."
+    },
+    {
+      "name": "Wikipedia: List of Canada's Wonderland attractions",
+      "url": "https://en.wikipedia.org/wiki/List_of_Canada%27s_Wonderland_attractions",
+      "description": "Identifies area assignments, manufacturers, and ride models for discovery and cross-checking. Checked 2026-12-23."
+    }
+  ],
+  "location": {
+    "lat": 43.8419275,
+    "lng": -79.543464
+  },
+  "history": [
+    {
+      "date": "1991",
+      "title": "Opened at Canada's Wonderland",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Attractions Timeline",
+          "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+          "description": "Official historical ride and area timeline. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "a6eaa2d2-e126-4c9d-8163-fde52fdf73cf"
+  ],
+  "primaryImageId": "a6eaa2d2-e126-4c9d-8163-fde52fdf73cf"
 }

@@ -1,0 +1,84 @@
+{
+  "id": "canadas-wonderland-drop-tower",
+  "slug": "drop-tower",
+  "draft": false,
+  "parkId": "q940673",
+  "enclosingParkRegionId": "q6806809",
+  "name": "Drop Tower",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Intamin 230-foot rotating gyro drop tower reaching 100 km/h straight down. Opened in 1997 as Drop Zone and renamed Drop Tower in 2008.",
+  "sources": [
+    {
+      "name": "Canada's Wonderland: Drop Tower",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/drop-tower",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors: Drop Tower",
+      "url": "https://www.openstreetmap.org/way/899759199",
+      "description": "OpenStreetMap way coordinates for Drop Tower. ODbL data."
+    },
+    {
+      "name": "Wikipedia: List of Canada's Wonderland attractions",
+      "url": "https://en.wikipedia.org/wiki/List_of_Canada%27s_Wonderland_attractions",
+      "description": "Identifies area assignments, manufacturers, and ride models for discovery and cross-checking. Checked 2026-12-23."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Drop_Tower_(Six_Flags)",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-gyro-drop"
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "location": {
+    "lat": 43.8444056,
+    "lng": -79.542812
+  },
+  "history": [
+    {
+      "date": "1997",
+      "title": "Opened as Drop Zone",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Drop Zone"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Attractions Timeline",
+          "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+          "description": "Official historical ride and area timeline. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Renamed Drop Tower",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Drop Zone",
+          "newValue": "Drop Tower"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: List of former and renamed Canada's Wonderland attractions",
+          "url": "https://en.wikipedia.org/wiki/List_of_former_and_renamed_Canada%27s_Wonderland_attractions",
+          "description": "Documents former rides, operating years, and name histories for cross-checking. Checked 2026-12-23."
+        }
+      ]
+    }
+  ]
+}

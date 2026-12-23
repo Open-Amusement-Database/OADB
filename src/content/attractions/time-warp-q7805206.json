@@ -4,7 +4,150 @@
   "wikidataId": "Q7805206",
   "parkId": "q940673",
   "name": "Time Warp",
-  "status": "operating",
-  "description": "roller coaster",
-  "draft": true
+  "status": "removed",
+  "description": "Former Zamperla Volare flying roller coaster opened in 2004 as Tomb Raider: The Ride and renamed Time Warp in 2008. Permanently closed after November 2, 2024 and demolished in March 2025.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "canadas-wonderland-grande-world-exposition-of-1890",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "ingenieurbuero-stengel",
+      "role": "designer"
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-volare"
+  },
+  "wikipedia": "https://en.wikipedia.org/wiki/Time_Warp_(roller_coaster)",
+  "capacity": {
+    "trainsOrVehicles": 7,
+    "seatsPerVehicle": 4
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "lengthM": 391,
+    "metrics": {
+      "heightM": 15.3,
+      "maxSpeedKmh": 41.4,
+      "inversionsCount": 2
+    }
+  },
+  "location": {
+    "lat": 43.8408,
+    "lng": -79.5396
+  },
+  "sources": [
+    {
+      "name": "Canada's Wonderland: Attractions Timeline",
+      "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+      "description": "Official historical ride and area timeline. Checked 2026-12-23."
+    },
+    {
+      "name": "Toronto Sun: Canada's Wonderland permanently closes Time Warp roller coaster",
+      "url": "https://torontosun.com/news/local-news/canadas-wonderland-permanently-closes-time-warp-roller-coaster",
+      "description": "Confirms permanent closure announced March 13, 2025. Checked 2026-12-23."
+    },
+    {
+      "name": "Wikipedia: Time Warp (roller coaster)",
+      "url": "https://en.wikipedia.org/wiki/Time_Warp_(roller_coaster)",
+      "description": "Documents May 2, 2004 opening, Zamperla Volare specs, final day November 2, 2024, and March 2025 demolition. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "2004-05-02",
+      "title": "Opened as Tomb Raider: The Ride",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Tomb Raider: The Ride"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Attractions Timeline",
+          "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+          "description": "Official historical ride and area timeline. Checked 2026-12-23."
+        },
+        {
+          "name": "Wikipedia: Time Warp (roller coaster)",
+          "url": "https://en.wikipedia.org/wiki/Time_Warp_(roller_coaster)"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Renamed Time Warp",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Tomb Raider: The Ride",
+          "newValue": "Time Warp"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: List of former and renamed Canada's Wonderland attractions",
+          "url": "https://en.wikipedia.org/wiki/List_of_former_and_renamed_Canada%27s_Wonderland_attractions",
+          "description": "Documents former rides, operating years, and name histories for cross-checking. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2024-11-02",
+      "title": "Final operating day",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Toronto Sun: Time Warp closure",
+          "url": "https://torontosun.com/news/local-news/canadas-wonderland-permanently-closes-time-warp-roller-coaster"
+        }
+      ]
+    },
+    {
+      "date": "2025-03",
+      "title": "Demolished and removed ahead of the 2025 season",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Time Warp (roller coaster)",
+          "url": "https://en.wikipedia.org/wiki/Time_Warp_(roller_coaster)"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "fd602f38-b8b0-462c-99d1-7ad344b55b51"
+  ],
+  "primaryImageId": "fd602f38-b8b0-462c-99d1-7ad344b55b51"
 }

@@ -13,6 +13,11 @@
       "orgId": "the-gravity-group",
       "role": "designer",
       "notes": "Worked with the park to redesign the track profile for the refurbishment announced in 2026."
+    },
+    {
+      "orgId": "curtis-d-summers",
+      "role": "designer",
+      "notes": "Designed the 1981 wooden figure-eight layout."
     }
   ],
   "trajectory": {
@@ -22,7 +27,12 @@
     "propulsion": [
       "gravity"
     ],
-    "trackMaterial": "wood"
+    "trackMaterial": "wood",
+    "metrics": {
+      "heightM": 25,
+      "maxSpeedKmh": 90,
+      "inversionsCount": 0
+    }
   },
   "sources": [
     {
@@ -34,6 +44,16 @@
       "name": "Over Here Toronto — Canada’s Wonderland Tears Down Most of Wilde Beast and Teases Big Changes",
       "url": "https://www.overheretoronto.com/canadas-wonderland-wilde-beast-changes-2027/",
       "description": "The name history lists Wild Beast from 1997 through 2018 and the return to Wilde Beast in 2019."
+    },
+    {
+      "name": "Canada's Wonderland: Wilde Beast",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/wilde-beast",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors: Wilde Beast",
+      "url": "https://www.openstreetmap.org/way/189869955",
+      "description": "OpenStreetMap way coordinates for Wilde Beast. ODbL data."
     }
   ],
   "history": [
@@ -98,5 +118,14 @@
         }
       ]
     }
-  ]
+  ],
+  "enclosingParkRegionId": "q6806809",
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "location": {
+    "lat": 43.844122,
+    "lng": -79.5431357
+  }
 }

@@ -5,6 +5,86 @@
   "parkId": "q940673",
   "name": "Riptide",
   "status": "operating",
-  "description": "thrill ride at Canada's Wonderland",
-  "draft": true
+  "description": "Mondial Splash Over twin-gondola inverting thrill ride opened in 2000 as Cliffhanger and renamed Riptide in 2008.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "q6806809",
+  "manufacturerIds": [
+    "mondial-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "mondial-splash-over"
+  },
+  "wikipedia": "https://en.wikipedia.org/wiki/Riptide_(Canada%27s_Wonderland)",
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "sources": [
+    {
+      "name": "Canada's Wonderland: Riptide",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/riptide",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors: Riptide",
+      "url": "https://www.openstreetmap.org/way/902586549",
+      "description": "OpenStreetMap way coordinates for Riptide. ODbL data."
+    },
+    {
+      "name": "Canada's Wonderland: Attractions Timeline",
+      "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+      "description": "Official historical ride and area timeline. Checked 2026-12-23."
+    },
+    {
+      "name": "Wikipedia: List of former and renamed Canada's Wonderland attractions",
+      "url": "https://en.wikipedia.org/wiki/List_of_former_and_renamed_Canada%27s_Wonderland_attractions",
+      "description": "Documents former rides, operating years, and name histories for cross-checking. Checked 2026-12-23."
+    }
+  ],
+  "location": {
+    "lat": 43.8441705,
+    "lng": -79.540575
+  },
+  "history": [
+    {
+      "date": "2000",
+      "title": "Opened as Cliffhanger",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Cliffhanger"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Attractions Timeline",
+          "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+          "description": "Official historical ride and area timeline. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Renamed Riptide",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Cliffhanger",
+          "newValue": "Riptide"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: List of former and renamed Canada's Wonderland attractions",
+          "url": "https://en.wikipedia.org/wiki/List_of_former_and_renamed_Canada%27s_Wonderland_attractions",
+          "description": "Documents former rides, operating years, and name histories for cross-checking. Checked 2026-12-23."
+        }
+      ]
+    }
+  ]
 }

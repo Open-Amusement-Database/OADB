@@ -1,10 +1,170 @@
 {
   "id": "q2880135",
-  "slug": "flight-deck",
+  "slug": "the-daredeviler",
   "wikidataId": "Q2880135",
   "parkId": "q940673",
-  "name": "Flight Deck",
+  "name": "The DareDeviler",
   "status": "operating",
-  "description": "Roller coaster in Ontario, Canada",
-  "draft": true
+  "description": "Vekoma 689m Standard Suspended Looping Coaster opened in 1995 as Top Gun, renamed Flight Deck in 2008, and rethemed as The DareDeviler in July 2026 with newer vest-restraint trains and targeted track refinements.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "canadas-wonderland-grande-world-exposition-of-1890",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "rideModel": {
+    "rideModelId": "vekoma-slc-689m-standard"
+  },
+  "wikipedia": "https://en.wikipedia.org/wiki/DareDeviler",
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 20,
+    "ridersPerCycle": 40,
+    "ridersPerHour": 1040,
+    "ridersPerHourMethod": "unknown"
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "vekoma"
+    ],
+    "count": 2,
+    "carsPerTrain": 10,
+    "seatsPerVehicle": 2,
+    "restraintType": "vest",
+    "notes": "Upgraded in 2026 to second-generation Vekoma SLC vest-restraint trains."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "lengthM": 689,
+    "metrics": {
+      "heightM": 33.3,
+      "maxSpeedKmh": 80,
+      "inversionsCount": 5
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 132,
+    "max": 198
+  },
+  "sources": [
+    {
+      "name": "Canada's Wonderland: The DareDeviler",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/the-daredeviler",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors: The Daredeviler",
+      "url": "https://www.openstreetmap.org/way/662522690",
+      "description": "OpenStreetMap way coordinates for The Daredeviler. ODbL data."
+    },
+    {
+      "name": "Canada's Wonderland: 2026 Season Preview",
+      "url": "https://www.sixflags.com/blog/canadaswonderland-new2026",
+      "description": "Official 2026 season announcements including The DareDeviler, Minebuster retracking, classic ride upgrades, and live shows. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: Attractions Timeline",
+      "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+      "description": "Official historical ride and area timeline. Checked 2026-12-23."
+    },
+    {
+      "name": "Wikipedia: DareDeviler",
+      "url": "https://en.wikipedia.org/wiki/DareDeviler",
+      "description": "Documents Top Gun/Flight Deck/DareDeviler history, 689m SLC specs, and 2026 train upgrade. Checked 2026-12-23."
+    }
+  ],
+  "location": {
+    "lat": 43.8412301,
+    "lng": -79.5390441
+  },
+  "history": [
+    {
+      "date": "1995",
+      "title": "Opened as Top Gun on the former Zumba Flume site",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Top Gun"
+        },
+        {
+          "path": "slug",
+          "newValue": "top-gun"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Attractions Timeline",
+          "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+          "description": "Official historical ride and area timeline. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Renamed Flight Deck after Cedar Fair acquisition",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Top Gun",
+          "newValue": "Flight Deck"
+        },
+        {
+          "path": "slug",
+          "oldValue": "top-gun",
+          "newValue": "flight-deck"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: List of former and renamed Canada's Wonderland attractions",
+          "url": "https://en.wikipedia.org/wiki/List_of_former_and_renamed_Canada%27s_Wonderland_attractions",
+          "description": "Documents former rides, operating years, and name histories for cross-checking. Checked 2026-12-23."
+        }
+      ],
+      "imageIds": [
+        "6b23e555-85e9-42aa-9307-b5319cfad5aa"
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Reopened as The DareDeviler with vest-restraint trains and track refinements",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Flight Deck",
+          "newValue": "The DareDeviler"
+        },
+        {
+          "path": "slug",
+          "oldValue": "flight-deck",
+          "newValue": "the-daredeviler"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: 2026 Season Preview",
+          "url": "https://www.sixflags.com/blog/canadaswonderland-new2026",
+          "description": "Official 2026 season announcements including The DareDeviler, Minebuster retracking, classic ride upgrades, and live shows. Checked 2026-12-23."
+        },
+        {
+          "name": "Canada's Wonderland: The DareDeviler",
+          "url": "https://www.sixflags.com/canadaswonderland/attractions/the-daredeviler",
+          "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+        }
+      ]
+    }
+  ]
 }
