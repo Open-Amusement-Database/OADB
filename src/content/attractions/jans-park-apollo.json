@@ -5,9 +5,11 @@
   "draft": false,
   "parkId": "jatinangor-nasional-park",
   "attractionType": "ride",
-  "status": "planned",
-  "description": "Drop tower announced for the Christmas and New Year season.",
-  "rideModel": "unknown",
+  "status": "operating",
+  "description": "A 35-metre drop tower with a rotating gondola.",
+  "rideModel": {
+    "rideModelId": "beston-drop-tower-35m"
+  },
   "sources": [
     {
       "name": "Radar Sumedang — December ride programme",
@@ -18,6 +20,58 @@
       "name": "IniSumedang — operations manager interview",
       "url": "https://inisumedang.com/sambut-libur-nataru-2026-jans-park-hadirkan-lima-wahana-baru-targetkan-2-000-pengunjung-per-hari/",
       "description": "Names Apollo as a drop tower prepared for the holiday programme. Other ride naming differs between reports."
+    },
+    {
+      "name": "Fajar Nusantara — fourth anniversary",
+      "url": "https://fajarnusantara.com/spektakuler-ade-astrid-meriahkan-anniversary-ke-4-janspark-ribuan-pengunjung-membludak/",
+      "description": "Reports that the park introduced Apollo at the 19 December 2026 anniversary event."
+    },
+    {
+      "name": "detikJabar — December visitor guide",
+      "url": "https://www.detik.com/jabar/wisata/d-8806045/sumedang-bisa-jadi-opsi-liburan-ini-5-destinasinya",
+      "description": "Lists the Apollo drop tower among the rides available to visitors in the December 2026 holiday period."
+    },
+    {
+      "name": "Jans Park — holiday price list, 21 December 2026 to 8 January 2027",
+      "url": "https://www.jatinangornasionalpark.com/wp-content/uploads/2026/12/ba9c0ad1-d49b-4ca2-9cef-b308f63cb43e.jpg",
+      "description": "Apollo is the only drop tower identified in the holiday programme."
+    },
+    {
+      "name": "Beston Rides — Jatinangor National Park installation",
+      "url": "https://ru.linkedin.com/posts/amusementrides_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F-%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE-%D0%BF%D0%B0%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F-bestonrides-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B0-activity-7536252155255726081-nNKW",
+      "description": "The manufacturer identifies the park and describes a 35 m tower with 360° rotation, a 6 m/s ascent and an 8 m/s descent (28.8 km/h). The 35 m figure is the overall tower height."
+    },
+    {
+      "name": "Beston Rides — installation and commissioning",
+      "url": "https://www.linkedin.com/company/beston_rides",
+      "description": "The December project posts identify the tower as an in-house Beston design installed and commissioned at Jatinangor National Park."
+    },
+    {
+      "name": "Beston Rides — Drop Tower",
+      "url": "https://bestonamusementrides.com/drop-tower/",
+      "description": "Beston lists 6 m/s as the maximum descent speed for its standard 35 m FXT16A. The installation report gives 8 m/s for Jatinangor and takes precedence here. The exact model code remains unconfirmed."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2026-12-19",
+      "title": "Presented at the fourth anniversary",
+      "sources": [
+        {
+          "name": "IniSumedang — anniversary report",
+          "url": "https://inisumedang.com/ade-astrid-guncang-anniversary-janspark-ke-4-ribuan-pengunjung-serbu-taman-wisata/",
+          "description": "Names Apollo among the five attractions presented for the anniversary. The date of the first passenger ride is unspecified."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "beston-rides"
+  ],
+  "trajectory": {
+    "metrics": {
+      "heightM": 35,
+      "maxSpeedKmh": 28.8
+    }
+  }
 }
