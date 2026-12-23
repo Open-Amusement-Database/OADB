@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from handoff import export
+from progress import start_ledger
 from providers import HINT, antigravity_usage, codex_quota, connect, grok_quota
 from runs import (
     CONTINUATION,
@@ -934,6 +935,7 @@ class Desk:
                             (run.tree / run.folder.relative_to(run.root) / "status.txt").unlink()
                         except OSError:
                             pass
+                    start_ledger(run.tree, run, row)
                     reply = agent.prompt(worker_prompt(run, row, base, resume=agent.resumed))
             except Exception:
                 self.recover(run)
@@ -1111,6 +1113,7 @@ class Desk:
                     ).unlink()
                 except OSError:
                     pass
+            start_ledger(worktree, run, row)
             reply = agent.prompt(
                 worker_prompt(run, row, claim["base"], resume=agent.resumed, parallel=True)
             )

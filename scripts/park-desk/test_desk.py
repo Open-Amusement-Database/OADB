@@ -761,7 +761,7 @@ class Acceptance(unittest.TestCase):
         (self.ctl / "permission").touch()
         self.start("Antigravity")
         first = self.wait(lambda s: s["permission"])
-        self.assertEqual({}, first["checklist"])
+        self.assertEqual(3, len(first["checklist"]["Park research"]))
         self.assertEqual("Whether Alpha is still operating.", first["activity"]["status"])
         self.assertNotIn("Read fixture", first["activity"]["status"])
         self.assertNotIn("tool", first["activity"])
@@ -776,7 +776,7 @@ class Acceptance(unittest.TestCase):
             self.state()["activity"]["status"],
         )
         ledger = self.tree / RUNS / self.run_id / "ledgers/alpha.md"
-        ledger.parent.mkdir(parents=True)
+        ledger.parent.mkdir(parents=True, exist_ok=True)
         ledger.write_text(
             "# Alpha\n## Research checklist\n### Rides\n"
             "- [x] Carousel\n- [~] Train\n### Other work\n- [!] Find the buyer — archive closed\n"
