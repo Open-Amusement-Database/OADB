@@ -143,7 +143,7 @@ class Acceptance(unittest.TestCase):
         git(self.root, "config", "user.email", "desk@localhost")
         (self.root / SKILL).parent.mkdir(parents=True)
         (self.root / SKILL).write_text("Inspect the synthetic fixture inventory.\n")
-        (self.root / ".gitignore").write_text(".oadb-agent/\n")
+        shutil.copyfile(HERE.parents[1] / ".gitignore", self.root / ".gitignore")
         for i, region in (("alpha", "Georgia"), ("beta", "Tennessee"), ("gamma", "Tennessee")):
             save(
                 self.root / f"src/content/parks/{i}.json",
@@ -412,6 +412,23 @@ class Acceptance(unittest.TestCase):
         self.assertFalse((self.root / ".git/MERGE_HEAD").exists())
         self.start(cutoff=None)
         self.assertEqual(3, self.wait()["count"])
+
+    def test_queue_git_visibility(self):
+        folder = RUNS / self.run_id
+        for rel in ("research-notes/new.md", "research-notes/cache.json"):
+            path = self.tree / ".oadb-agent" / rel
+            path.parent.mkdir(exist_ok=True)
+            path.touch()
+        for rel in ("ledgers/alpha.md", "results/alpha.json", "ledgers/alpha.md.before-queue",
+                    "status/alpha.txt", "status.txt", "imported/alpha.md", ".worker.lock"):
+            path = self.tree / folder / rel
+            path.parent.mkdir(exist_ok=True)
+            path.touch()
+        (self.tree / "node_modules").symlink_to(self.root / "node_modules")
+        self.assertEqual(set(git(self.tree, "ls-files", "-o", "--exclude-standard").splitlines()), {
+            ".oadb-agent/research-notes/new.md", str(folder / "ledgers/alpha.md"),
+            str(folder / "results/alpha.json"),
+        })
 
     def test_legacy_partial_assignment_moves_to_queue_after_main_advances(self):
         from runs import create

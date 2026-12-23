@@ -774,10 +774,13 @@ class Desk:
         check_git_operation(self.root)
         path = run.queue_path
         direct = [c for c in claims_of(run.state) if not c.get("worktree") and not c.get("branch")]
+        # Legacy partial ledgers are now visible to Git. Only those untracked
+        # files may move with the claim. Keep the staged/tracked edit guard.
+        partials = {"?? " + str(rel) for c in direct for rel in run.paths(c["id"])}
         for claim in direct:
-            if not is_ancestor(self.root, claim["base"]) or git(
-                self.root, "status", "--porcelain", "--", "src", ".oadb-agent"
-            ):
+            if not is_ancestor(self.root, claim["base"]) or set(git(
+                self.root, "status", "--porcelain", "-uall", "--", "src", ".oadb-agent"
+            ).splitlines()) - partials:
                 raise ValueError("Review partial research edits in the original checkout before moving this assignment.")
         git(self.root, "worktree", "add", "-b", run.branch, str(path), base)
         run.tree = path
@@ -1159,10 +1162,8 @@ class Desk:
         link = path / "node_modules"
         if modules.is_dir() and not link.exists():
             link.symlink_to(modules, target_is_directory=True)
-        notes = (self.root if path == run.tree else run.tree) / ".oadb-agent" / "research-notes"
-        notes_link = path / ".oadb-agent" / "research-notes"
-        if notes.is_dir() and not notes_link.exists():
-            shutil.copytree(notes, notes_link)
+        # Shared notes come from this branch. Copying a sibling checkout's
+        # notes here can resurrect resolved leads or leak unrelated edits.
         self.publish_run_files(run, path)
 
     def publish_run_files(self, run, path):
