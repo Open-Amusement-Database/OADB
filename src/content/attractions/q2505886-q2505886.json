@@ -1,9 +1,97 @@
 {
   "id": "q2505886",
   "slug": "dragon-wagon",
+  "draft": false,
   "wikidataId": "Q2505886",
   "parkId": "q441647",
   "name": "Dragon Wagon",
   "status": "operating",
-  "draft": true
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "Indoor Wisdom Rides Dragon Wagon powered children's roller coaster with an eight-car dragon train on an oval track.",
+  "manufacturerIds": [
+    "wisdom-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "wisdom-dragon-wagon"
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 107,
+    "max": 142
+  },
+  "vehicles": {
+    "carsPerTrain": 8,
+    "seatsPerVehicle": 2
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel"
+  },
+  "imageIds": [
+    "71526511-7c9b-45d7-a3ec-ee25df2cdbcd"
+  ],
+  "primaryImageId": "71526511-7c9b-45d7-a3ec-ee25df2cdbcd",
+  "sources": [
+    {
+      "name": "West Edmonton Mall: Galaxyland Powered by Hasbro",
+      "url": "https://www.wem.ca/things-to-do/attractions/galaxyland-powered-by-hasbro/",
+      "description": "Official park directory checked 2026-12-23. Lists active beginner, intermediate, advanced rides, other attractions, rules, and West Edmonton Mall Property Inc. as operator."
+    },
+    {
+      "name": "West Edmonton Mall: Galaxyland Park Map (Updated Nov 2026 PDF)",
+      "url": "https://data.wem.ca/media/vnsfz1fl/wem-maps-dec-2026-gld.pdf",
+      "description": "Official two-page park map and rider height/points chart inspected visually (labelled Updated Nov 2026). Includes numbered attractions, concessions 30 to 34, and HAVOC #22 (absent from live Dec 2026 page)."
+    },
+    {
+      "name": "West Edmonton Mall: Galaxyland Ride List (archived Feb 11, 2005)",
+      "url": "https://web.archive.org/web/20050211030701/http://westedmontonmall.com:80/play/galaxyland.asp",
+      "description": "Official 2005 ride roster, height rules, concessions, and West Edmonton Mall Property Inc. liability notice."
+    },
+    {
+      "name": "West Edmonton Mall: Galaxyland Ride Information PDF (archived Sep 10, 2016)",
+      "url": "https://web.archive.org/web/20160910100907id_/http://www.wem.ca/media/43315/gld-ride-information.pdf",
+      "description": "Official one-page ride description, ticket count, and height restriction sheet."
+    },
+    {
+      "name": "Best Edmonton Mall: Dragon Wagon",
+      "url": "https://bestedmontonmall.wordpress.com/2021/01/08/dragon-wagon/",
+      "description": "Identifies Wisdom Rides Dragon Wagon with 8 cars seating 2 riders per car."
+    },
+    {
+      "name": "Wikidata: Q2505886",
+      "url": "https://www.wikidata.org/wiki/Q2505886",
+      "description": "Wikidata item for Dragon Wagon at Galaxyland."
+    }
+  ],
+  "history": [
+    {
+      "date": "2005-02",
+      "title": "Confirmed operating at Galaxyland",
+      "description": "Listed on the official archived Galaxyland ride directory; exact earlier opening year unconfirmed.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Dragon Wagon"
+        }
+      ],
+      "sources": [
+        {
+          "name": "West Edmonton Mall: Galaxyland Ride List (archived Feb 11, 2005)",
+          "url": "https://web.archive.org/web/20050211030701/http://westedmontonmall.com:80/play/galaxyland.asp",
+          "description": "Official 2005 ride roster, height rules, concessions, and West Edmonton Mall Property Inc. liability notice."
+        }
+      ]
+    }
+  ]
 }
