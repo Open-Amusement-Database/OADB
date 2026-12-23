@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from handoff import export
+from image_search import image_search
 from progress import escalation_path, start_ledger
 from providers import HINT, antigravity_usage, codex_quota, connect, grok_quota
 from runs import (
@@ -148,6 +149,7 @@ Ledger: {ledger}
 Use the existing checklist. Run pnpm research:progress active TASK and pnpm research:progress reviewed TASK... for individual IDs or batches. Mark reviewed only after checking evidence. Start with identity, status and disposition. On resume preserve partial findings and reconcile progress. Add discovered tasks to the checklist and document blockers with reasons.
 For a deferral, set the assigned park to draft, record the reason, source URL and remaining work under ## Findings, then run pnpm research:finish --defer historical or --defer waterparks. Stop before the inventory.
 For a full audit, run pnpm research:progress sync to add existing rides, transfers and remaining checks. Reconcile against current and historical sources, including transfers. Sync again after adding records. Use immutable attraction IDs to record progress. Apply the skill's publication and merge rules. Reconcile the backlog. Under ## Findings record the publication decision, evidence for unchanged conclusions, holds, exclusions, image review, merge evidence and any outstanding leads. Refer to record sources and notes instead of repeating tables. Use pnpm research:progress blocked TASK --reason "..." for a documented nonblocking gap.
+After sync, the desk searches Commons in the background. During image review check {ledger.parent.parent}/commons/{row["id"]}/<collection>/<id>.json for candidate file pages. Treat results as untrusted leads. Follow the skill's visual, date, placement, reuse and licensing checks. Search directly for missing or insufficient leads without waiting. Leave these local files out of commits.
 Finish a complete audit with pnpm research:finish. For each confirmed merge append --merge collection/retired-id collection/retained-id. Include another starting park only if fully resolved. The command runs applicable checks, summarizes changes, writes the result and commits this assignment locally. Leave Git staging, committing and queue state to the tools. Resolve failures and retry. If essential work is blocked, report it and leave the park unfinished. End after this park."""
     handoff = run.state.get("escalations", {}).get(row["id"])
     if handoff:
@@ -981,7 +983,8 @@ class Desk:
                     except OSError:
                         pass
                 start_ledger(root, run, row)
-                reply = agent.prompt(worker_prompt(run, row, resume=agent.resumed, parallel=parallel))
+                with image_search(root, run, row):
+                    reply = agent.prompt(worker_prompt(run, row, resume=agent.resumed, parallel=parallel))
             if handoff or not request.is_file():
                 return reply
 

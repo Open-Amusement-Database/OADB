@@ -134,19 +134,27 @@ def commons(query, limit):
     return {"source": result["source"], "candidates": candidates, "more": "continue" in result["data"]}
 
 
+RELATED = ("parkRegions", "restaurants", "shops", "events", "shows")
+
+
+def linked_records(root, key, folder):
+    for path in sorted((root / "src/content" / folder).glob("*.json")):
+        raw = path.read_bytes()
+        if key.encode() not in raw:
+            continue
+        r = json.loads(raw)
+        if key in r.get("parkIds", []) or (r.get("id") if folder == "parks" else r.get("parkId")) == key:
+            yield r
+
+
 def local_inventory(root, key):
     stable(key)
     rows = []
     for group, r in inventory(root, key):
         rows.append({"group": group, **{k: r.get(k) for k in ("id", "name", "parkId", "status", "draft")}})
-    for folder in ("parks", "parkRegions", "restaurants", "shops", "events", "shows"):
-        for path in sorted((root / "src/content" / folder).glob("*.json")):
-            raw = path.read_bytes()
-            if key.encode() not in raw:
-                continue
-            r = json.loads(raw)
-            if key in r.get("parkIds", []) or (r.get("id") if folder == "parks" else r.get("parkId")) == key:
-                rows.append({"group": folder, **{k: r.get(k) for k in ("id", "name", "draft")}})
+    for folder in ("parks", *RELATED):
+        for r in linked_records(root, key, folder):
+            rows.append({"group": folder, **{k: r.get(k) for k in ("id", "name", "draft")}})
     return rows
 
 

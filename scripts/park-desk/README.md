@@ -19,6 +19,14 @@ Open [Park Desk](http://127.0.0.1:4317). The server uses Python 3.9+ and Git on 
 
 While a park is in flight, **Park research checklist** shows the worker’s current roster, other identified work, and the number of listed items reviewed. Above that list, the desk shows the question the worker is trying to answer, and how long ago that question was stated. The worker overwrites `status.txt` in the run folder with that one sentence whenever the question changes. A stated thought or the in-progress checklist item fills the same line when the file is older or missing. Commands and file paths stay in Research tools & capabilities. The status file stays out of the commit. Park Desk seeds identity, status and disposition before the worker begins. The open page polls every second and checks immediately when you return to the tab. The sync time shows when the browser last received the checklist. Items change when the worker saves its ledger. The total grows or shrinks as the worker reconciles the scope. A blocked item can carry its reason. The worker updates the checklist in the park’s Markdown ledger, so reopening an interrupted assignment restores the same list. Older ledgers remain valid. Queue completion still requires the verified commit and receipt.
 
+### Background image searches
+
+The first full-audit checklist sync starts a read-only image search alongside the park worker. Deferred parks skip it. The desk checks the park and looks for missing images on attractions, shows, events, park regions, shops, restaurants and embedded water parks. It checks for newly created files throughout the assignment. A name mentioned only in notes still needs a manual search.
+
+The desk first looks for Commons files linked from the subject’s Wikidata item. If the subject has no item or no usable file claim, it searches Commons by name with the park name for context. All queues in this desk share one request slot. Up to five leads per subject are saved in the assigned worktree under `.oadb-agent/park-runs/<run-id>/commons/<park-id>/<collection>/<id>.json`. These local files stay out of Git and handoffs. Successful queries can be reused on resume.
+
+Searches stop at a rate limit, after three consecutive errors, or when the assignment ends. They never hold up completion. The park worker checks missing leads directly and remains responsible for visual review, dates, placement, licensing, reuse and any authorized import. No additional AI session is opened.
+
 ### Hand difficult parks to a second Codex model
 
 Select **Codex**, click **Check connection**, then choose a specific **Model** and a different **Escalation model**. For example, start with 6.2 Sol and select 6.3 Astra for escalation. Leave escalation **Off** to use a single model. The selection applies to each worker in this queue.
