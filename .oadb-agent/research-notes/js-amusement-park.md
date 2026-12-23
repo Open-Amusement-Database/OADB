@@ -1,0 +1,4 @@
+# J’s Amusement Park
+
+- Verify the proposed transfer of the wooden Devil’s Coach from Belmont Park, San Diego. Seek the Skaggs acquisition ledger, an identifiable period photograph from both sites, a removal permit in San Diego or an opening report in Guerneville. Current specialist accounts share the same database origin. Distinguish the later Herschell steel Mad Mouse. [Reported transfer](https://coasterpedia.net/wiki/Devil%27s_Coach) · [ACE photographs of the other ride](https://acenorcal.org/2009/07/02/80/)
+- The exact opening of the named park and individual installations before 1977 is unclear. Check the county’s original use permit and the local papers for the 1960s grand opening and early brochures. [County history](https://sonoma-county.legistar.com/LegislationDetail.aspx?From=RSS&GUID=F7CAE1DE-321E-473D-B66E-C2F1EDF9FD33&ID=4772473)

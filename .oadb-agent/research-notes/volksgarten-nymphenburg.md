@@ -1,0 +1,4 @@
+# Volksgarten Nymphenburg
+
+- **Legal operator and ownership:** Accounts name Hugo Oertel as instigator/director and Heinrich Theodor Höch as financier (https://trambahn.org/dampftrambahn/), but neither establishes a legal park operator or ownership chain. Consult period trade-register or park-management records before adding organization relationships.
+- **Individual attraction identities and dates:** A contemporary roster (https://stadtgeschichte-muenchen.de/geschichte/werbung/index.php?wahl=1890) and retrospective (https://stadtgeschichte-muenchen.de/strassen/quellen/dokumente/volksgartenstrasse.pdf) identify attractions but not installation/removal dates, manufacturer, model, or the number of boat swings. Consult the detailed historical monograph or archival park records to resolve these facts.

@@ -1,0 +1,4 @@
+# Alpincenter Bottrop — outstanding leads
+
+- Sommerrodelbahn's current reconstruction and eventual reopening remain undated. https://www.alpincenter.com/bottrop/index.php/de/outdoor/sommerrodelbahn says it is closed for rerouting with no reopening date; recheck operator announcement before changing sbno. Only create a separate successor if evidence establishes it is a distinct installation.
+- Direct estate ownership and ultimate legal parent remain unverified: the operator's current terms https://alpincenter.com/bottrop/agb-alpincenter-bottrop identify alpincenter.com GmbH & Co. KG, and https://alpincenter.com/bottrop states Van der Valk Group took over the centre in 2004, but neither establishes current legal ownership of the property or direct corporate parent. Seek current registry or land-record evidence.

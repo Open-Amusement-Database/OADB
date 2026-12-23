@@ -1,0 +1,5 @@
+# Disney California Adventure follow-up
+
+- Revisit the Monsters, Inc. passenger operation when Disney publishes a dated final run. The earlier 2026 proposal was postponed to 2027. The official page continued to list operating hours in November 2026. [Operator page](https://disneyland.disney.go.com/attractions/disney-california-adventure/monsters-inc/) · [Closure revision](https://www.laughingplace.com/disney-parks/monsters-inc-closure-delayed-dca/)
+- Confirm permanent public titles and actual openings for the Coco and Avatar projects. Check the two Avengers rides when Disney reports operating dates. [Project updates](https://disneyexperiences.com/disneyland/whats-next/)
+- Obtain a dated site plan that states the current acreage of the California Adventure gate, and supplier records separating vehicle, control and ride-system contracts for the Anaheim Toy Story Midway Mania! and Little Mermaid installations. The park polygon and individual ride features identify their locations. [OSM park](https://www.openstreetmap.org/relation/15626312) · [Anaheim specific plan](https://www.anaheim.net/1017/Disneyland-Resort-Specific-Plan)

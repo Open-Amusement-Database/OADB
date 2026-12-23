@@ -1,0 +1,6 @@
+# Skara Sommarland
+
+- Junior Indycart appeared in the [2025 accessibility guide](https://assets.ctfassets.net/vyz35actmxi5/2sVjJqLxpeM1ejrt4c2DwP/f367c396c90d9119961e5335bcca00c3/SSL_tillga%C3%8C_nglighetsfolder_2025.pdf). A specialist reports scrapping, while the undated [English guide](https://www.sommarland.se/en/gocart) still lists it. A dated dismantling report or labelled post-2025 site image would settle its fate.
+- The [current directory](https://www.sommarland.se/attraktioner) omits Splashing Hill. The [operator’s safety FAQ](https://faq.sommarland.se/article/2429-badsakerhet-vilka-regler-och-riktlinjer-galler-for-vattenparken) uses it as a landmark. Seek a dated photograph or park statement to establish whether the slide remains in place. Check Imola 2000 against the next seasonal directory for a reopening.
+- The [reported transfer](https://coasterpedia.net/wiki/Skymaster_%28Lunapark_Felner%29) of Varmkorven to Axels Nöjesfält and then Lunapark Felner needs independent confirmation identifying the same machine before linking installations.
+- The [BadringsBumpers transfer account](https://www.eap-magazin.de/Article/Opening-of-%E2%80%9CK-street%E2%80%9D-and-Two-New-Rides-at-Groena-Lund.html) establishes the 2026 return to Gröna Lund. A dated operating schedule or transfer notice is needed to identify its final active season in Skara.

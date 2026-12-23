@@ -1,0 +1,4 @@
+# Mattel City, Glendale
+
+- Recheck the [Glendale operator directory](https://mattelcity.com/attractions) and [November 2026 expansion announcement](https://mattelcity.com/media-center/vai-resort-expands-mattel-city-with-two-themed-hotels-new-attractions-and-experiences) for the name and installation of the Polly Pocket attraction. Check whether Barbie Dream Flight, Barbie Beach House, the minigolf, Dockside Play Park, go-karts and the earlier laser tag concept survive the redesign. Keep Kansas plans distinct.
+- The project credits Falcon’s Attractions, Intamin, S&S and Vekoma collectively. Apply installation-specific credits and final delivered specifications when contracts, engineering documents or manufacturer announcements identify each ride. [Project design announcement](https://corporate.mattel.com/news/vai-resort-expands-mattel-city-with-two-themed-hotels-new-attractions-and-experiences).
