@@ -5,7 +5,9 @@
   "parkId": "q1414854",
   "name": "Vliegende Cinema",
   "status": "underConstruction",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "mack-airific"
+  },
   "sources": [
     {
       "name": "Plopsa — Vliegende Cinema",
@@ -36,6 +38,21 @@
       "name": "Plopsa — Making of Vliegende Cinema, episode 4",
       "url": "https://www.youtube.com/watch?v=Qr-5enk2G04",
       "description": "Park production about the making of the attraction film, linked in the report on its character animation."
+    },
+    {
+      "name": "Looopings — aboard Vliegende Cinema",
+      "url": "https://www.looopings.nl/weblog/35317/Dit-is-de-nieuwe-vliegsimulator-van-Plopsaland-wat-is-er-anders-dan-in-Europa-Park.html",
+      "description": "First guest flights on 19 December 2026. Identifies Mack Rides, the 45-person flight, the rotating loading system and scenes made for Plopsaland."
+    },
+    {
+      "name": "Plopsaland Belgium — avant-première",
+      "url": "https://www.plopsa.com/nl/plopsaland-belgium/attracties/vliegende-cinema/avant-premiere",
+      "description": "Official terms for access to the preview screenings."
+    },
+    {
+      "name": "Pretparkinfo — Vliegende Cinema model",
+      "url": "https://pretparkinfo.be/plopsaland/vliegende-cinema-plopsaland/",
+      "description": "Identifies the system as Mack Airific. Its pre-opening seat estimate differs from the later firsthand preview report."
     }
   ],
   "history": [
@@ -89,9 +106,38 @@
           "description": "Photographs show the entrance after the construction fences came down and the report gives preview access arrangements."
         }
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "First passholder and resort guest previews",
+      "description": "Passholders and overnight guests took the first preview flights. Plopsa scheduled general admission for 13 March 2027.",
+      "sources": [
+        {
+          "name": "Looopings — aboard Vliegende Cinema",
+          "url": "https://www.looopings.nl/weblog/35317/Dit-is-de-nieuwe-vliegsimulator-van-Plopsaland-wat-is-er-anders-dan-in-Europa-Park.html",
+          "description": "First guest flights on 19 December 2026. Identifies Mack Rides, the 45-person flight, the rotating loading system and scenes made for Plopsaland."
+        },
+        {
+          "name": "Plopsaland Belgium — avant-première",
+          "url": "https://www.plopsa.com/nl/plopsaland-belgium/attracties/vliegende-cinema/avant-premiere",
+          "description": "Official terms for access to the preview screenings."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Queue and preshows documented during previews",
+      "description": "Guests pass a period cinema box office, animated travel posters and a projection room stocked with film cans referencing Studio 100 productions. Maya and Willy appear in projections before two filmed preshows hosted by Gert Verhulst assign seats and introduce the safety instructions.",
+      "sources": [
+        {
+          "name": "Looopings — Vliegende Cinema queue walkthrough",
+          "url": "https://www.looopings.nl/weblog/35296/Plopsaland-heeft-veel-werk-gestoken-in-wachtrij-van-nieuwe-vliegsimulator-volop-verwijzingen-naar-Studio-100.html",
+          "description": "Filmed walkthrough published during the restricted previews."
+        }
+      ]
     }
   ],
-  "description": "An indoor flying theatre being built as part of Plopsaland Plaza, using moving seats and a wraparound screen to simulate flight. The public opening is scheduled for 13 March 2027, with previews for resort guests advertised from 19 December 2026.",
+  "description": "Maya and Willy guide guests over Europe in Dutch and French. The film pairs Voletarium footage with views of Dutch windmills, Coo and Antwerp. Up to 45 people fly while the next group boards on the other side of a rotating mast.",
   "environment": "indoor",
   "attractionType": "ride",
   "companiesInvolved": [
@@ -100,5 +146,8 @@
       "role": "other",
       "notes": "Animated Maya and Willy for the ride film."
     }
+  ],
+  "manufacturerIds": [
+    "mack-rides"
   ]
 }
