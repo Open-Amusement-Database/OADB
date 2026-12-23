@@ -1,0 +1,95 @@
+{
+  "id": "cne-exhibition-flyer",
+  "slug": "cne-exhibition-flyer",
+  "draft": false,
+  "parkId": "canadian-national-exhibition",
+  "name": "Exhibition Flyer",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Earlier wooden roller coaster on the CNE midway preceding the 1953 Flyer. Coaster Enthusiasts of Canada lists Krug's Flyer (1920 to 1931?, attributed to Baker/Krug/Miller) as possibly becoming the modified Exhibition Flyer (1932 to 1937, attributed to Krug?/Miller). TorontoJourney416 cites the Toronto Daily Star of May 20, 1940 reporting the earlier Flyer was left in ruins by a severe storm.",
+  "rideModel": "unknown",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "trackMaterial": "wood",
+    "supportMaterial": "wood"
+  },
+  "sources": [
+    {
+      "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+      "url": "http://cec.chebucto.org/CoPaLoca.html",
+      "description": "Lists Krug's Flyer (Wood, Baker/Krug/Miller, 1920 to 1931?) with note 'Became The Exhibition Flyer?' and Exhibition Flyer (Wood, Krug?/Miller, 1932 to 1937) with note 'Modified Krug's Flyer?'. Checked 2026-12-23."
+    },
+    {
+      "name": "TorontoJourney416: Flyer Roller Coaster",
+      "url": "https://www.torontojourney416.com/cne-flyer-roller-coaster/",
+      "description": "Cites The Toronto Daily Star (May 20, 1940, p. 5) stating the CNE's previous Flyer roller coaster was left in ruins after a near-cyclone swept through Toronto in 1940. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "1920",
+      "title": "Opened as Krug's Flyer",
+      "description": "Whether Krug's Flyer was modified into the 1932 Exhibition Flyer or replaced remains uncertain per Coaster Enthusiasts of Canada.",
+      "sources": [
+        {
+          "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+          "url": "http://cec.chebucto.org/CoPaLoca.html",
+          "description": "Start year 1920 as Krug's Flyer. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Krug's Flyer"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1932",
+      "title": "Modified or renamed Exhibition Flyer",
+      "sources": [
+        {
+          "name": "Coaster Enthusiasts of Canada: Canadian Roller Coasters of the Past by Location",
+          "url": "http://cec.chebucto.org/CoPaLoca.html",
+          "description": "Records Exhibition Flyer operating from 1932 to 1937 as a possibly modified Krug's Flyer. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Krug's Flyer",
+          "newValue": "Exhibition Flyer"
+        }
+      ]
+    },
+    {
+      "date": "1940-05",
+      "title": "Destroyed in a severe storm",
+      "description": "Left in ruins by a severe storm in May 1940 (Coaster Enthusiasts of Canada lists 1937 as the last certain Exhibition Flyer operating year).",
+      "sources": [
+        {
+          "name": "TorontoJourney416: Flyer Roller Coaster",
+          "url": "https://www.torontojourney416.com/cne-flyer-roller-coaster/",
+          "description": "Cites The Toronto Daily Star (May 20, 1940, p. 5) on the 1940 storm destruction. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

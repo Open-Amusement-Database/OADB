@@ -4,7 +4,130 @@
   "wikidataId": "Q7100103",
   "parkId": "q940673",
   "name": "Orbiter",
-  "status": "operating",
-  "description": "HUSS Skylab ride at Canada's Wonderland",
-  "draft": true
+  "status": "removed",
+  "description": "Former HUSS Skylab (Giant Enterprise) flat ride with 15 two-seat carriages that opened in 1981 as Sol Loco, was renamed Orbiter in 2002, closed after the 2018 season, and was dismantled in February 2019.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "canadas-wonderland-action-zone",
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "rideModel": {
+    "rideModelId": "huss-skylab"
+  },
+  "wikipedia": "https://en.wikipedia.org/wiki/Orbiter_(Canada%27s_Wonderland)",
+  "capacity": {
+    "trainsOrVehicles": 15,
+    "seatsPerVehicle": 2,
+    "ridersPerCycle": 30,
+    "cycleTimeSeconds": 113,
+    "ridersPerHour": 1200,
+    "ridersPerHourMethod": "unknown"
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "location": {
+    "lat": 43.839944,
+    "lng": -79.5415
+  },
+  "sources": [
+    {
+      "name": "Canada's Wonderland: Attractions Timeline",
+      "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+      "description": "Official historical ride and area timeline. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: Past Thrills",
+      "url": "https://www.sixflags.com/blog/2020/august-2020/10-fun-rides-and-attractions-that-used-to-exist-at-canadas-wonderland",
+      "description": "Official retrospective of ten removed attractions at Canada's Wonderland. Checked 2026-12-23."
+    },
+    {
+      "name": "Wikipedia: Orbiter (Canada's Wonderland)",
+      "url": "https://en.wikipedia.org/wiki/Orbiter_(Canada%27s_Wonderland)",
+      "description": "Documents Sol Loco to Orbiter history, 15-gondola Skylab specs, 2006 partial dismantling, and February 4, 2019 removal. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "1981-05-23",
+      "title": "Opened as Sol Loco",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Sol Loco"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Attractions Timeline",
+          "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+          "description": "Official historical ride and area timeline. Checked 2026-12-23."
+        },
+        {
+          "name": "Canada's Wonderland: Past Thrills",
+          "url": "https://www.sixflags.com/blog/2020/august-2020/10-fun-rides-and-attractions-that-used-to-exist-at-canadas-wonderland",
+          "description": "Official retrospective of ten removed attractions at Canada's Wonderland. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Renamed Orbiter",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Sol Loco",
+          "newValue": "Orbiter"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: List of former and renamed Canada's Wonderland attractions",
+          "url": "https://en.wikipedia.org/wiki/List_of_former_and_renamed_Canada%27s_Wonderland_attractions",
+          "description": "Documents former rides, operating years, and name histories for cross-checking. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Closed after the 2018 season",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Past Thrills",
+          "url": "https://www.sixflags.com/blog/2020/august-2020/10-fun-rides-and-attractions-that-used-to-exist-at-canadas-wonderland",
+          "description": "Official retrospective of ten removed attractions at Canada's Wonderland. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2019-02-04",
+      "title": "Dismantled and removed from the park",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Orbiter (Canada's Wonderland)",
+          "url": "https://en.wikipedia.org/wiki/Orbiter_(Canada%27s_Wonderland)"
+        }
+      ]
+    }
+  ]
 }

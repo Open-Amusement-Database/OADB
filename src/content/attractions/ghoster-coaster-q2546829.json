@@ -5,8 +5,8 @@
   "parkId": "q940673",
   "name": "Ghoster Coaster",
   "status": "operating",
-  "description": "roller coaster",
-  "draft": true,
+  "description": "Original 1981 junior wooden roller coaster in Planet Snoopy (originally Happyland of Hanna-Barbera).",
+  "draft": false,
   "location": {
     "lat": 43.8436919,
     "lng": -79.5459926
@@ -16,6 +16,69 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/902187222",
       "description": "Center of the mapped way for Ghoster Coaster. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Canada's Wonderland: Ghoster Coaster",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/ghoster-coaster",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: Attractions Timeline",
+      "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+      "description": "Official historical ride and area timeline. Checked 2026-12-23."
+    },
+    {
+      "name": "Wikipedia: List of Canada's Wonderland attractions",
+      "url": "https://en.wikipedia.org/wiki/List_of_Canada%27s_Wonderland_attractions",
+      "description": "Identifies area assignments, manufacturers, and ride models for discovery and cross-checking. Checked 2026-12-23."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "canadas-wonderland-planet-snoopy",
+  "manufacturerIds": [
+    "philadelphia-toboggan-company"
+  ],
+  "rideModel": "unknown",
+  "wikipedia": "https://en.wikipedia.org/wiki/Ghoster_Coaster_(Canada%27s_Wonderland)",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "wood",
+    "supportMaterial": "wood",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 117
+  },
+  "history": [
+    {
+      "date": "1981-05-23",
+      "title": "Opened with Canada's Wonderland",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Attractions Timeline",
+          "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+          "description": "Official historical ride and area timeline. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "e170217f-51b4-4f83-8046-05a05ca9faa8"
+  ],
+  "primaryImageId": "e170217f-51b4-4f83-8046-05a05ca9faa8"
 }

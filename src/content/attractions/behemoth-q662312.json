@@ -5,8 +5,8 @@
   "parkId": "q940673",
   "name": "Behemoth",
   "status": "operating",
-  "description": "roller coaster at Canada's Wonderland",
-  "draft": true,
+  "description": "Bolliger & Mabillard hyper coaster opened in 2008 in Action Zone, reaching 70.1 m (230 ft) high, 125 km/h, and over 1,616 m (5,300 ft) of track.",
+  "draft": false,
   "location": {
     "lat": 43.8384691,
     "lng": -79.5410594
@@ -16,6 +16,80 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/1361553502",
       "description": "Center of the mapped way for Behemoth. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Canada's Wonderland: Behemoth",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/behemoth",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: History",
+      "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+      "description": "Official park history article. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: One Billionth Rider",
+      "url": "https://www.sixflags.com/blog/canadas-wonderland-celebrates-one-billionth-rider",
+      "description": "Notes Behemoth delivered 1.35 million rides in 2025. Checked 2026-12-23."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "canadas-wonderland-action-zone",
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-hyper-coaster"
+  },
+  "wikipedia": "https://en.wikipedia.org/wiki/Behemoth_(roller_coaster)",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "lengthM": 1616,
+    "metrics": {
+      "heightM": 70.1,
+      "maxSpeedKmh": 125,
+      "steepestDropDeg": 75,
+      "inversionsCount": 0
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 137,
+    "max": 203
+  },
+  "history": [
+    {
+      "date": "2008-05-04",
+      "title": "Behemoth opened in Action Zone",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Official park history article. Checked 2026-12-23."
+        },
+        {
+          "name": "Wikipedia: Behemoth (roller coaster)",
+          "url": "https://en.wikipedia.org/wiki/Behemoth_(roller_coaster)"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "2e2e71dd-20a9-41bc-96e3-7796418742b5"
+  ],
+  "primaryImageId": "2e2e71dd-20a9-41bc-96e3-7796418742b5"
 }

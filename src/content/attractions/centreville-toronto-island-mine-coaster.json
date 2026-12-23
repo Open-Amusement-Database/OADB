@@ -1,0 +1,88 @@
+{
+  "id": "centreville-toronto-island-mine-coaster",
+  "slug": "toronto-island-mine-coaster",
+  "draft": false,
+  "parkId": "q5062718",
+  "name": "Toronto Island Mine Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Steel family roller coaster from E&F Miler Industries following the 16 ft Outside Spiral CCW layout. Replaced Toronto Island Monster in August 2014.",
+  "location": {
+    "lat": 43.620206,
+    "lng": -79.372317
+  },
+  "manufacturerIds": [
+    "e-and-f-miler-industries"
+  ],
+  "rideModel": {
+    "rideModelId": "ef-miler-family-coaster-16ft-outside-spiral-ccw"
+  },
+  "heightRestrictionCm": {
+    "min": 91
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 6,
+    "seatsPerVehicle": 2
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "ridersPerCycle": 12
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Centreville Amusement Park: Rides & Attractions",
+      "url": "https://centreisland.ca/rides-attractions/",
+      "description": "Confirms active roster status, 3 ft (91 cm) minimum height, and maximum 1 adult per car. Checked 2026-12-23."
+    },
+    {
+      "name": "Coasterpedia: Toronto Island Mine Coaster",
+      "url": "https://coasterpedia.net/wiki/Toronto_Island_Mine_Coaster",
+      "description": "Documents E&F Miler Industries Family Coaster 16ft Outside Spiral CCW model, 2014 opening, single 6-car train seating 2 across (12 riders), and chain lift propulsion. Checked 2026-12-23."
+    },
+    {
+      "name": "Coasterpedia: Centreville Amusement Park",
+      "url": "https://coasterpedia.net/wiki/Centreville_Amusement_Park",
+      "description": "Dates opening to August 2014. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors: Toronto Island Mine Coaster (way 828032614)",
+      "url": "https://www.openstreetmap.org/way/828032614",
+      "description": "Mapped attraction location at 43.620206, -79.372317. OpenStreetMap data licensed ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2014-08",
+      "title": "Opened replacing Toronto Island Monster",
+      "description": "Opened in August 2014 on the site of the former Toronto Island Monster powered coaster.",
+      "sources": [
+        {
+          "name": "Coasterpedia: Centreville Amusement Park",
+          "url": "https://coasterpedia.net/wiki/Centreville_Amusement_Park",
+          "description": "Dates opening to August 2014. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

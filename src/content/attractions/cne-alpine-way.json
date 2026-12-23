@@ -1,0 +1,94 @@
+{
+  "id": "cne-alpine-way",
+  "slug": "cne-alpine-way",
+  "draft": false,
+  "parkId": "canadian-national-exhibition",
+  "name": "Alpine Way",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Permanent double-line aerial cable car ride operated by Conklin Shows across Exhibition Place from 1966 to 1994. Manufactured as a Skyride system by Breco Ropeways Ltd. and built by the Bridge & Tank Company of Canada, running diagonally across the grounds before demolition to clear the site for the National Trade Centre (now Enercare Centre).",
+  "manufacturerIds": [
+    "breco-ropeways"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "bridge-and-tank-company-of-canada",
+      "role": "builder",
+      "notes": "Credited by CNE Heritage with building the Alpine Way structure."
+    },
+    {
+      "orgId": "conklin-shows",
+      "role": "operator",
+      "notes": "Operated the Alpine Way throughout its CNE run."
+    }
+  ],
+  "rideModel": "unknown",
+  "trajectory": {
+    "guidance": [
+      "cable"
+    ],
+    "propulsion": [
+      "cableTow"
+    ],
+    "lengthM": 701,
+    "metrics": {
+      "heightM": 31
+    }
+  },
+  "sources": [
+    {
+      "name": "CNE Heritage: CNE Alpine Way at Sunset, ca. late 1960s",
+      "url": "https://cneheritage.com/cne-media/cne-alpine-way-at-sunset-ca-late-1960s/",
+      "description": "Confirms 1966 opening, half-mile double aerial lines, Bridge & Tank Company of Canada build, Conklin Shows operation, and 1994 demolition for the National Trade Centre (now Enercare Centre). Checked 2026-12-23."
+    },
+    {
+      "name": "blogTO: Remembering the Alpine Way (August 5, 2012)",
+      "url": "https://www.blogto.com/city/2012/08/sunday_supplement_remembering_the_alpine_way_the_lowdown_on_ranked_ballots_and_conquering_lake_ontario/",
+      "description": "Cites the Toronto Star reporting Breco Ropeways Ltd. manufacture, 31 m maximum height, 701 m diagonal route from Princes' Gate toward Dufferin Gate, $710,000 build cost, and $40,000 demolition in 1994. Checked 2026-12-23."
+    },
+    {
+      "name": "The Gondola Project: Skyride, Toronto's newest Chairlift at the CNE (August 23, 2012)",
+      "url": "https://www.gondolaproject.com/2012/08/23/skyride-torontos-newest-chairlift-cne-the-ex/",
+      "description": "Reports 700 m length, 100 ft height, 28 years in service, and 1994 dismantling. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "1966",
+      "title": "Opened at the Canadian National Exhibition",
+      "sources": [
+        {
+          "name": "CNE Heritage: CNE Alpine Way at Sunset, ca. late 1960s",
+          "url": "https://cneheritage.com/cne-media/cne-alpine-way-at-sunset-ca-late-1960s/",
+          "description": "Dates opening of the Alpine Way to 1966. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "title": "Dismantled to make way for the National Trade Centre",
+      "description": "Removed after 28 seasons for construction of the National Trade Centre (now Enercare Centre). A proposed relocation running to Ontario Place was not built.",
+      "sources": [
+        {
+          "name": "CNE Heritage: CNE Alpine Way at Sunset, ca. late 1960s",
+          "url": "https://cneheritage.com/cne-media/cne-alpine-way-at-sunset-ca-late-1960s/",
+          "description": "Confirms 1994 demolition and unrealized relocation proposal. Checked 2026-12-23."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

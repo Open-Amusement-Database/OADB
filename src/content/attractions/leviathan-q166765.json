@@ -5,8 +5,8 @@
   "parkId": "q940673",
   "name": "Leviathan",
   "status": "operating",
-  "description": "roller coaster",
-  "draft": true,
+  "description": "Bolliger & Mabillard giga coaster opened in 2012 in Medieval Faire. Canada's tallest and fastest roller coaster at 93.3 m (306 ft), 148 km/h, and 1,672 m (5,486 ft) long.",
+  "draft": false,
   "location": {
     "lat": 43.8451604,
     "lng": -79.5418795
@@ -16,6 +16,77 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/286082449",
       "description": "Center of the mapped way for Leviathan. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Canada's Wonderland: Leviathan",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/leviathan",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: General Facts",
+      "url": "https://www.sixflags.com/blog/media-center/general-facts-about-canadas-wonderland",
+      "description": "Official park overview and statistics. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: History",
+      "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+      "description": "Official park history article. Lists Leviathan as 306 ft with a metric conversion typo of 97.7 m (General Facts gives the accurate 93.3 m). Checked 2026-12-23."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "q6806809",
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-giga-coaster"
+  },
+  "wikipedia": "https://en.wikipedia.org/wiki/Leviathan_(roller_coaster)",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "lengthM": 1672,
+    "metrics": {
+      "maxSpeedKmh": 148,
+      "steepestDropDeg": 80,
+      "inversionsCount": 0,
+      "heightM": 93.3
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 137,
+    "max": 203
+  },
+  "history": [
+    {
+      "date": "2012-05-06",
+      "title": "Leviathan opened in Medieval Faire",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Official park history article. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "8c01b86a-b833-4cb8-ae3d-10ecf96b62a0",
+    "6e16cec7-f184-4858-81b6-b4dd57e23a63"
+  ],
+  "primaryImageId": "8c01b86a-b833-4cb8-ae3d-10ecf96b62a0"
 }
