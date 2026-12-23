@@ -1105,13 +1105,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11327370; https://www.harmonyland.jp/; https://hijinavi.com/en/spots/detail/56
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### HeHa Sky View — q134776751
-
-- Record: `src/content/parks/heha-sky-view-q134776751.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134776751; https://visitingjogja.jogjaprov.go.id/28956/heha-sky-view/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Hello Kitty Park — q18651701
 
 - Record: `src/content/parks/hello-kitty-park-q18651701.json`; outcome: `blocked`.
