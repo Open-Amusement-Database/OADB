@@ -86,7 +86,8 @@ def finish(root, backlog=None, merges=()):
     if any((root / p).is_symlink() or relative(root, p) != root / p for p in (ledger, marker)):
         raise ValueError("Expected regular assignment files in this worktree.")
     path = relative(root, ledger)
-    text = path.read_text().split("\n" + SUMMARY + "\n", 1)[0].rstrip() + "\n"
+    original = path.read_text()
+    text = original.split("\n" + SUMMARY + "\n", 1)[0].rstrip() + "\n"
     if backlog and merges:
         raise ValueError("A deferral cannot include merges.")
     payload = {"parkId": key, "complete": True, "base": claim["base"],
@@ -101,14 +102,16 @@ def finish(root, backlog=None, merges=()):
     run.verify_disposition(key, payload, claim["base"], tree)
     if any(p.startswith(("src/", "public/")) for p in paths):
         subprocess.run(["pnpm", "check"], cwd=root, check=True)
-    if assignment(root)[1] != claim or git(root, "write-tree") != tree or changes(root, (marker, ledger)) != paths:
+    if (assignment(root)[1] != claim or git(root, "write-tree") != tree
+            or path.read_text() != original or changes(root, (marker, ledger)) != paths):
         raise ValueError("Assignment or index changed during checks. Review and retry.")
     if paths:
         git(root, "diff", "--quiet", "--", *paths)
     write_text(path, text + "\n" + summary(root, records, paths, payload))
     save(relative(root, marker), payload)
     git(root, "add", "--", ledger, marker)
-    git(root, "diff", "--cached", "--check")
+    # Git sends whitespace diagnostics to stdout. Leave them visible for repair.
+    subprocess.run(["git", "diff", "--cached", "--check"], cwd=root, check=True)
     git(root, "commit", "-m", f"Review {key} for Park Desk")
     commit = git(root, "rev-parse", "HEAD")
     run.verify_result(key, commit)

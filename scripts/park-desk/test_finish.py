@@ -102,6 +102,14 @@ class Finish(unittest.TestCase):
         finish(self.root, merges=pair)
         self.assertEqual("parks/beta", read(self.marker)["merges"][0]["retired"])
 
+    def test_keeps_ledger_edits_made_during_validation(self):
+        save(self.park, {"id": "alpha", "draft": True})
+        self.pnpm.write_text(f"#!/bin/sh\necho late-change >> '{self.ledger}'\n")
+        with self.assertRaisesRegex(ValueError, "changed during checks"):
+            finish(self.root, "historical")
+        self.assertIn("late-change", self.ledger.read_text())
+        self.assertFalse(self.marker.exists())
+
     def test_deferral_and_failed_validation(self):
         with self.assertRaisesRegex(ValueError, "draft"):
             finish(self.root, "historical")
