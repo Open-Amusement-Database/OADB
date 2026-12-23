@@ -65,6 +65,15 @@ describe("Wikimedia Commons imports", () => {
     );
   });
 
+  it("queries a raw Commons title without treating it as a file URL", async () => {
+    const fetcher = mockFetch();
+    await importCommonsImage("File:Entrée_100% & Falls.jpg", fetcher, fastOptions);
+    const url = new URL(String(vi.mocked(fetcher).mock.calls[0][0]));
+    expect(url.searchParams.get("titles")).toBe("File:Entrée 100% & Falls.jpg");
+    for (const invalid of ["File:", "file:///tmp/x", "File:a.jpg|File:b.jpg"])
+      expect(() => commonsFileTitle(invalid)).toThrow(CommonsImportError);
+  });
+
   it("recognizes the supported Creative Commons license URLs", () => {
     expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by/4.0/")).toBe(true);
     expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by-sa/3.0")).toBe(true);

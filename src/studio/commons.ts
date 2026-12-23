@@ -169,6 +169,13 @@ function metadataValue(metadata: Record<string, ExtendedMetadataValue>, key: str
 }
 
 export function commonsFileTitle(input: string) {
+  // A raw title is already decoded. Only decode escapes on actual page URLs.
+  if (/^File:/i.test(input)) {
+    const name = input.slice(5).replaceAll("_", " ").trim();
+    if (!name || /^[\/]/.test(name) || /[|#\r\n]/.test(name))
+      throw new CommonsImportError("Enter one Commons File: title.");
+    return `File:${name}`;
+  }
   let url: URL;
   try {
     url = new URL(input);
