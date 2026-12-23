@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -32,6 +32,8 @@ export async function importCommonsRecord(input: string, apply = false, root = p
     );
     let bytes: Buffer;
     try {
+      // Skip multi-megabyte reads for originals that cannot possibly match.
+      if (!samePage && (await stat(asset)).size !== imported.file.size) continue;
       bytes = await readFile(asset);
     } catch (error) {
       if (samePage)
@@ -97,6 +99,22 @@ export async function importCommonsRecord(input: string, apply = false, root = p
   };
 }
 
+export async function importCommonsBatch(inputs: string[], apply = false, root = process.cwd()) {
+  const results = [];
+  for (const input of inputs) {
+    try {
+      const result = await importCommonsRecord(input, apply, root);
+      results.push({
+        input, action: result.action, id: result.id, source: result.source,
+        path: result.path ?? result.record?.path,
+      });
+    } catch (error) {
+      results.push({ input, error: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  return results;
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     args: process.argv.slice(2).filter((arg) => arg !== "--"),
@@ -108,12 +126,18 @@ async function main() {
   });
   if (values.help) {
     console.log(
-      "Usage: pnpm image:commons -- '<File: title or Commons file-page URL>' [--apply]\nDefault: download and verify in memory; no repository writes.\n--apply: reuse an existing image or create its record and original asset. Subject links are not changed.",
+      "Usage: pnpm image:commons -- '<File: title or Commons file-page URL>' [...] [--apply]\nDefault: download and verify in memory; no repository writes.\n--apply: reuse an existing image or create its record and original asset. Subject links are not changed. Multiple inputs return a JSON array and exit nonzero on any failure.",
     );
     return;
   }
-  if (positionals.length !== 1)
-    throw new Error("Provide exactly one Commons File: title or file-page URL. See --help.");
+  if (!positionals.length)
+    throw new Error("Provide a Commons File: title or file-page URL. See --help.");
+  if (positionals.length > 1) {
+    const results = await importCommonsBatch(positionals, values.apply);
+    console.log(JSON.stringify(results, null, 2));
+    if (results.some((r) => "error" in r)) process.exitCode = 1;
+    return;
+  }
   console.log(JSON.stringify(await importCommonsRecord(positionals[0], values.apply), null, 2));
 }
 

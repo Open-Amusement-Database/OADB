@@ -12,7 +12,7 @@ from runs import git, relative, save
 
 SUMMARY = "## Assignment summary"
 ALLOWED = re.compile(
-    r"src/content/[A-Za-z]+/[\w.-]+\.json|public/uploads/[\w.-]+\.(?:jpg|jpeg|webp|png|avif)"
+    r"src/content/[A-Za-z]+/[\w.-]+\.json|public/uploads/[\w.-]+\.(?:jpg|jpeg|webp|png|avif|gif)"
     r"|\.oadb-agent/(?:research-notes|reports/unmatched-rides)/[\w.-]+\.md",
     re.I,
 )

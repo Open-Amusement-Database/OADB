@@ -74,6 +74,13 @@ describe("Wikimedia Commons imports", () => {
       expect(() => commonsFileTitle(invalid)).toThrow(CommonsImportError);
   });
 
+  it("retries a transient network failure before importing", async () => {
+    const fetcher = mockFetch();
+    vi.mocked(fetcher).mockRejectedValueOnce(new TypeError("fetch failed"));
+    await importCommonsImage("File:Example.jpg", fetcher, { ...fastOptions, maxRetries: 1 });
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+
   it("recognizes the supported Creative Commons license URLs", () => {
     expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by/4.0/")).toBe(true);
     expect(isSupportedCommonsLicense("https://creativecommons.org/licenses/by-sa/3.0")).toBe(true);
