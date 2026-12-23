@@ -1472,13 +1472,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8077160; https://web.archive.org/web/20001007230158/http://www.aland.net/alandsparken/tivoli.htm; https://www.huvipuisto.bellingham.fi/paivitykset.html
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Lawu Green Forest — q136460286
-
-- Record: `src/content/parks/lawu-green-forest-q136460286.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136460286; https://sisparnas.kemenpar.go.id/p/23192
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Legoland Belgium — q114237559
 
 - Record: `src/content/parks/legoland-belgium-q114237559.json`; outcome: `notInvestigated`.
