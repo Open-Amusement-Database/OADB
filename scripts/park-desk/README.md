@@ -39,6 +39,8 @@ Use `pnpm research:finish --defer historical` or `--defer waterparks` after the 
 
 The finish command accepts changes under content collections, uploaded images, Markdown research notes and the unmatched-ride backlog, plus this assignment's ledger and result. It checks the assignment base and merge or deferral evidence, runs `pnpm check` for content or asset changes, appends a compact summary and verifies the staged diff. It makes one local commit. The coordinator verifies the commit before advancing. Fix any reported failure and retry in the same worktree. If the branch already advanced, reopen the run for reconciliation.
 
+Run `pnpm --silent research:report <receipt-commit>` for the detailed Markdown inventory, transfers, record and publication changes, image credits, changed notes and added source URLs. It reads Git objects at the receipt and its parent, so later edits do not affect the results. The output describes the data at that commit. The ledger records what the worker reviewed.
+
 Shared notes, ledgers and results travel through Git. State, status, manifests, caches, imported copies and worktree links remain local. Existing queue branches retain their original code until updated. At a paused park boundary with no claims, merge the updated main branch into the queue worktree before using commands added since that queue was created.
 
 ### Run multiple queues

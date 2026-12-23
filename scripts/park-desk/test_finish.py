@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from finish import finish
+from report import report
 from progress import FULL, INITIAL, assignment, inventory, refresh, start_ledger, update
 from runs import create, git, read, save
 
@@ -86,6 +87,11 @@ class Finish(unittest.TestCase):
         self.assertEqual("", git(self.root, "status", "--porcelain"))
         self.assertEqual("Open lead", git(self.root, "show", "HEAD:.oadb-agent/research-notes/alpha.md"))
         self.assertFalse(git(self.root, "ls-files", self.run.state_file))
+
+        (self.root / "src/content/attractions/ride.json").unlink()
+        details = report(self.root, "HEAD")
+        self.assertIn("Ride (`ride`)", details)
+        self.assertIn("research-notes/alpha.md", details)
 
     def test_invalid_merge_then_repair(self):
         self.complete()

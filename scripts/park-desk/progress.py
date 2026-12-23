@@ -69,11 +69,18 @@ def inventory(root, key):
         if key.encode() not in data:
             continue
         record = json.loads(data)
-        if record.get("parkId") == key:
-            yield "Rides", record
-        elif any(c.get("path") == "parkId" and key in (c.get("oldValue"), c.get("newValue"))
-                 for event in record.get("history", []) for c in event.get("changes", [])):
-            yield "Relocations", record
+        group = attraction_group(record, key)
+        if group:
+            yield group, record
+
+
+def attraction_group(record, key):
+    if record.get("parkId") == key:
+        return "Rides"
+    if any(c.get("path") == "parkId" and key in (c.get("oldValue"), c.get("newValue"))
+           for event in record.get("history", []) for c in event.get("changes", [])):
+        return "Relocations"
+    return None
 
 
 def refresh(text, records):
