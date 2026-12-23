@@ -1,5 +1,7 @@
 # Park news follow-up
 
+- **Amanah Borneo Park and Soleil no Oka, park publication.** The [Banjarbaru operator](https://amanahborneopark.co.id/) and [Yokosuka park guide](https://soleil-park.jp/) establish the parks and their rides. Match each site to its mapped footprint and first-level administrative boundary, then complete the park research checklist before publishing the park pages.
+
 - **Sagamiko Mori Mori, park publication.** The [park guide](https://www.sagamiko-resort.jp/) and [operator’s countdown announcement](https://prtimes.jp/main/html/rd/p/000002145.000001110.html) establish the site in Sagamihara and its operating attractions. Match the park boundary and coordinates, then complete the park research checklist before publishing the park.
 
 - **SEVEN Al Hamra, Riyadh.** A [project team member](https://www.linkedin.com/posts/ahmed-wagih-a2557129_seven-alhamra-projectmilestone-ugcPost-7541034382950551552-XaWD/) describes reaching the soft-opening stage. Check the [operator’s Al Hamra guide](https://seven.sa/en/riyadh/seven-alhamra?id=5d9c8f4e-9bb4-436a-8786-db953191b905) for public admission, the names of individual operating venues and which rides opened to guests before assigning dates or treating the whole complex as a park.
