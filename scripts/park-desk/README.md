@@ -19,6 +19,16 @@ Open [Park Desk](http://127.0.0.1:4317). The server uses Python 3.9+ and Git on 
 
 While a park is in flight, **Park research checklist** shows the worker’s current roster, other identified work, and the number of listed items reviewed. Above that list, the desk shows the question the worker is trying to answer, and how long ago that question was stated. The worker overwrites `status.txt` in the run folder with that one sentence whenever the question changes. A stated thought or the in-progress checklist item fills the same line when the file is older or missing. Commands and file paths stay in Research tools & capabilities. The status file stays out of the commit. Park Desk seeds identity, status and disposition before the worker begins. The open page polls every second and checks immediately when you return to the tab. The sync time shows when the browser last received the checklist. Items change when the worker saves its ledger. The total grows or shrinks as the worker reconciles the scope. A blocked item can carry its reason. The worker updates the checklist in the park’s Markdown ledger, so reopening an interrupted assignment restores the same list. Older ledgers remain valid. Queue completion still requires the verified commit and receipt.
 
+### Hand difficult parks to a second Codex model
+
+Select **Codex**, click **Check connection**, then choose a specific **Model** and a different **Escalation model**. For example, start with 6.2 Sol and select 6.3 Astra for escalation. Leave escalation **Off** to use a single model. The selection applies to each worker in this queue.
+
+The worker can request one handoff per park when evidence is hard to reconcile, such as a disputed transfer or overlapping resort inventories. Roster size alone is insufficient. The worker saves its evidence and remaining decision in the ledger, runs `pnpm research:escalate --reason "…"` and ends its turn without committing. On older branches missing that command, the desk supplies its own Python command.
+
+Park Desk records the request, checks the Codex quota and opens a fresh session in the same worktree. The new session receives the reason and continues from the checklist, ledger and partial edits. Only the usual verified result advances the queue. Other workers continue independently and the next park starts with the main model.
+
+Expand **Escalation requests** in **Queue progress** for the park, reason, requested models and time. A request can appear before quota permits the handoff. On resume, an escalated park uses the selected escalation model, or the main model if you turn escalation off. Its original request stays in the history.
+
 ### Progress and completion
 
 Run commands in the assigned worktree. The branch and the local copy of the queue checkpoint select one park. New assignments require clean worktrees. A resumed assignment keeps its edits. Keep the Markdown checklist and record research decisions under `## Findings`. When resuming an old partial ledger, retain its evidence and add the current checklist identifiers and Findings heading.

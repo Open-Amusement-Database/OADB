@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from desk import check_git_operation
-from progress import INITIAL, TASK, assignment, inventory, refresh, write_text
+from progress import INITIAL, TASK, assignment, escalation_path, inventory, refresh, write_text
 from runs import git, relative, save
 
 SUMMARY = "## Assignment summary"
@@ -82,6 +82,8 @@ def finish(root, backlog=None, merges=()):
     check_git_operation(root)
     run, claim = assignment(root)
     key = claim["id"]
+    if escalation_path(root, run, key).exists() and key not in run.state.get("escalations", {}):
+        raise ValueError("Escalation requested. End this turn and leave the assignment uncommitted.")
     marker, ledger = run.paths(key)
     if any((root / p).is_symlink() or relative(root, p) != root / p for p in (ledger, marker)):
         raise ValueError("Expected regular assignment files in this worktree.")

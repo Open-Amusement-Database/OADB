@@ -3,6 +3,7 @@
 import json
 import queue
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -12,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from handoff import export
-from progress import start_ledger
+from progress import escalation_path, start_ledger
 from providers import HINT, antigravity_usage, codex_quota, connect, grok_quota
 from runs import (
     CONTINUATION,
@@ -110,6 +111,15 @@ def require_clean_assignment(root):
         raise ValueError(f"Review existing changes in {root} before starting a new park.")
 
 
+def escalation_model(data):
+    target = data.get("escalationModel")
+    if not target:
+        return None
+    if data.get("provider") != "Codex" or not data.get("model") or target == data["model"]:
+        raise ValueError("Choose two different Codex models or turn off escalation.")
+    return target
+
+
 def worker_prompt(run, row, resume=False, parallel=False):
     _, ledger = run.paths(row["id"])
     status = run.folder.relative_to(run.root)
@@ -139,6 +149,20 @@ Use the existing checklist. Run pnpm research:progress active TASK and pnpm rese
 For a deferral, set the assigned park to draft, record the reason, source URL and remaining work under ## Findings, then run pnpm research:finish --defer historical or --defer waterparks. Stop before the inventory.
 For a full audit, run pnpm research:progress sync to add existing rides, transfers and remaining checks. Reconcile against current and historical sources, including transfers. Sync again after adding records. Use immutable attraction IDs to record progress. Apply the skill's publication and merge rules. Reconcile the backlog. Under ## Findings record the publication decision, evidence for unchanged conclusions, holds, exclusions, image review, merge evidence and any outstanding leads. Refer to record sources and notes instead of repeating tables. Use pnpm research:progress blocked TASK --reason "..." for a documented nonblocking gap.
 Finish a complete audit with pnpm research:finish. For each confirmed merge append --merge collection/retired-id collection/retained-id. Include another starting park only if fully resolved. The command runs applicable checks, summarizes changes, writes the result and commits this assignment locally. Leave Git staging, committing and queue state to the tools. Resolve failures and retry. If essential work is blocked, report it and leave the park unfinished. End after this park."""
+    handoff = run.state.get("escalations", {}).get(row["id"])
+    if handoff:
+        prompt += f"""
+This park was escalated. The previous worker reported {json.dumps(handoff['reason'], ensure_ascii=False)}.
+Read its findings and inspect the partial diff. Continue the checklist from that evidence, resolve the reported issue as far as the sources allow and finish this park. No further escalation is available."""
+    elif run.state.get("escalationModel"):
+        command = "pnpm research:escalate"
+        # Older queue branches may predate the package script.
+        package = run.tree / "package.json"
+        if not package.exists() or '"research:escalate"' not in package.read_text():
+            command = "python3 -B " + shlex.quote(str(Path(__file__).with_name("progress.py").resolve())) + " escalate"
+        prompt += f"""
+After checking sources, escalate once if a consequential decision still requires reconciling conflicting identities, possible merges or transfers, ambiguous resort boundaries, a complex historical roster or contradictory evidence. Continue routine work yourself, including large well-documented inventories, missing details and inaccessible sources.
+To hand off, save the checklist and record evidence URLs, partial changes and the open decision under ## Findings. Run {command} --reason "brief unresolved decision" and end your turn immediately on success. Leave all edits in place without running research:finish."""
     if resume:
         prompt = (
             "This session is resumed after an interruption. Continue from the conversation and the files already on disk. "
@@ -619,6 +643,7 @@ class Desk:
                 if not p or p["head"] != git(self.root, "rev-parse", "HEAD"):
                     raise ValueError("The preview is stale. Preview the current checkout again.")
                 settings = dict(self.preview_quota)
+                settings["escalationModel"] = escalation_model(d)
                 quota_settings(settings, d)
                 with exclusive(self.root):
                     run = create(
@@ -845,6 +870,7 @@ class Desk:
         self.stop_new.clear()
         run.state.update(
             provider=provider, model=d.get("model"), mode=mode, blocker=None, workers=workers,
+            escalationModel=escalation_model(d),
             alwaysApprove=d.get("alwaysApprove") is True,
         )
         run.write()
@@ -866,20 +892,20 @@ class Desk:
                     raise ValueError(
                         "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
                     )
-                self.work_linear(run, d, fd, provider, mode, once=True)
+                self.work_linear(run, d, fd, once=True)
             if self.pause.is_set() or not run.remaining():
                 return
             if workers == 1 and not self.worktree_claims(run):
-                self.work_linear(run, d, fd, provider, mode)
+                self.work_linear(run, d, fd)
                 return
-            self.work_parallel(run, d, fd, provider, mode, claims_only=workers == 1)
+            self.work_parallel(run, d, fd, claims_only=workers == 1)
             if (
                 workers == 1
                 and not self.pause.is_set()
                 and run.remaining()
                 and not self.worktree_claims(run)
             ):
-                self.work_linear(run, d, fd, provider, mode)
+                self.work_linear(run, d, fd)
         except Exception as e:
             # ACP errors can contain provider-local paths or conversation fragments.
             # Only a coordinator-owned status belongs in the portable run.
@@ -902,7 +928,64 @@ class Desk:
         finally:
             self.resolve_queue.join()
 
-    def work_linear(self, run, d, fd, provider, mode, once=False):
+    def run_worker(self, run, row, claim, d, fd):
+        key = row["id"]
+        root = self.assignment_root(run, claim)
+        parallel = bool(claim.get("worktree"))
+        provider = run.state["provider"]
+        target = run.state.get("escalationModel")
+        request = escalation_path(root, run, key)
+        handoff = run.state.get("escalations", {}).get(key)
+        while True:
+            # Also pick up a request left just before a coordinator interruption.
+            if not handoff and request.is_file():
+                if not target:
+                    raise ValueError(f"Enable Codex escalation to continue the pending request for {key}.")
+                reason = request.read_text().strip()
+                if not 1 <= len(reason) <= 500 or git(root, "rev-parse", "HEAD") != claim["base"]:
+                    raise ValueError(f"Check the escalation request and assignment base for {key}.")
+                handoff = {"from": run.state["model"], "to": target, "reason": reason, "at": now()}
+                claim = dict(claim)
+                claim.pop("sessionId", None)
+                with self.git_lock:
+                    run.state["escalations"] = {**run.state.get("escalations", {}), key: handoff}
+                    self.write_claim(run, claim)
+                    self.quota(run, d)
+
+            model = target if handoff and target else run.state["model"]
+            resume_id = claim.get("sessionId") if claim.get("provider") == provider else None
+            if resume_id and git(root, "rev-parse", "HEAD") != claim["base"]:
+                resume_id = None
+            with connect(
+                provider, root, self.event, self.permission, fd, resume_id,
+                always_approve=run.state["alwaysApprove"],
+            ) as agent:
+                if target and target not in {option["id"] for option in agent.info["models"]}:
+                    raise ValueError("Escalation model unavailable. Reconnect to refresh choices.")
+                agent.select("model", model)
+                agent.select("mode", run.state["mode"])
+                if self.pause.is_set() and not handoff:
+                    return None
+                with self.git_lock:
+                    claim = dict(claim, provider=provider, sessionId=agent.sid)
+                    self.write_claim(run, claim)
+                    self.publish_run_files(run, root)
+                if not agent.resumed:
+                    if not parallel:
+                        with self.condition:
+                            self.tool = self.question = None
+                    status = root / run.folder.relative_to(run.root)
+                    status = status / "status" / f"{key}.txt" if parallel else status / "status.txt"
+                    try:
+                        status.unlink()
+                    except OSError:
+                        pass
+                start_ledger(root, run, row)
+                reply = agent.prompt(worker_prompt(run, row, resume=agent.resumed, parallel=parallel))
+            if handoff or not request.is_file():
+                return reply
+
+    def work_linear(self, run, d, fd, once=False):
         while run.remaining() and not self.pause.is_set():
             row = run.remaining()[0]
             base = git(run.tree, "rev-parse", "HEAD")
@@ -918,48 +1001,11 @@ class Desk:
                 )
             if not claim:
                 require_clean_assignment(run.tree)
-            resume_id = None
-            if claim and claim.get("provider") == provider and claim.get("sessionId"):
-                resume_id = claim["sessionId"]
+                claim = {"id": row["id"], "base": base, "at": now()}
             try:
-                with connect(
-                    provider,
-                    run.tree,
-                    self.event,
-                    self.permission,
-                    fd,
-                    resume_id,
-                    always_approve=run.state["alwaysApprove"],
-                ) as agent:
-                    agent.select("model", d.get("model"))
-                    agent.select("mode", mode)
-                    if self.pause.is_set():
-                        break
-                    kept = [c for c in claims_of(run.state) if c["id"] != row["id"]]
-                    store_claims(
-                        run.state,
-                        [
-                            {
-                                "id": row["id"],
-                                "base": base,
-                                "provider": provider,
-                                "at": now(),
-                                "sessionId": agent.sid,
-                            },
-                            *kept,
-                        ],
-                    )
-                    run.write()
-                    self.publish_run_files(run, run.tree)
-                    if not agent.resumed:
-                        with self.condition:
-                            self.tool = self.question = None
-                        try:
-                            (run.tree / run.folder.relative_to(run.root) / "status.txt").unlink()
-                        except OSError:
-                            pass
-                    start_ledger(run.tree, run, row)
-                    reply = agent.prompt(worker_prompt(run, row, resume=agent.resumed))
+                reply = self.run_worker(run, row, claim, d, fd)
+                if reply is None:
+                    return
             except Exception:
                 self.recover(run)
                 if row["id"] in run.done:
@@ -983,11 +1029,11 @@ class Desk:
             if claim["id"] not in run.done and (claim.get("worktree") or claim.get("branch"))
         ]
 
-    def work_parallel(self, run, d, fd, provider, mode, claims_only=False):
+    def work_parallel(self, run, d, fd, claims_only=False):
         threads = [
             threading.Thread(
                 target=self.worker_slot,
-                args=(run, d, fd, provider, mode, claims_only),
+                args=(run, d, fd, claims_only),
                 name=f"park-worker-{index}",
                 daemon=True,
             )
@@ -1011,17 +1057,17 @@ class Desk:
             run.state["blocker"] = held[0]["hold"]
             run.write()
 
-    def worker_slot(self, run, d, fd, provider, mode, claims_only=False):
+    def worker_slot(self, run, d, fd, claims_only=False):
         while not self.pause.is_set() and not self.stop_new.is_set():
             try:
-                claim = self.take_claim(run, d, provider, claims_only=claims_only)
+                claim = self.take_claim(run, run.state["provider"], claims_only=claims_only)
             except Exception as error:
                 self.fail(error)
                 return
             if claim is None:
                 return
             try:
-                self.research_claim(run, d, fd, provider, mode, claim)
+                self.research_claim(run, d, fd, claim)
             except Exception as error:
                 self.fail(error)
                 return
@@ -1043,7 +1089,7 @@ class Desk:
             if not self.slot_errors:
                 self.slot_errors.append(error)
 
-    def take_claim(self, run, d, provider, claims_only=False):
+    def take_claim(self, run, provider, claims_only=False):
         with self.git_lock:
             if self.pause.is_set() or self.stop_new.is_set():
                 return None
@@ -1096,51 +1142,15 @@ class Desk:
             self.live.add(row["id"])
             return claim
 
-    def research_claim(self, run, d, fd, provider, mode, claim):
+    def research_claim(self, run, d, fd, claim):
         row = next(item for item in run.rows if item["id"] == claim["id"])
-        worktree = self.root / claim["worktree"]
         with self.git_lock:
             if self.claim_ready(run, claim):
                 self.integrate_claim(run, claim)
                 return
-            tip = git(worktree, "rev-parse", "HEAD")
-        resume_id = None
-        if tip == claim["base"] and claim.get("provider") == provider and claim.get("sessionId"):
-            resume_id = claim["sessionId"]
-        with connect(
-            provider,
-            worktree,
-            self.event,
-            self.permission,
-            fd,
-            resume_id,
-            always_approve=run.state["alwaysApprove"],
-        ) as agent:
-            agent.select("model", d.get("model"))
-            agent.select("mode", mode)
-            if self.pause.is_set():
-                return
-            with self.git_lock:
-                current = dict(claim)
-                current["sessionId"] = agent.sid
-                current["provider"] = provider
-                self.write_claim(run, current)
-                claim = current
-                self.publish_run_files(run, worktree)
-            if not agent.resumed:
-                try:
-                    (
-                        worktree
-                        / run.folder.relative_to(run.root)
-                        / "status"
-                        / f"{claim['id']}.txt"
-                    ).unlink()
-                except OSError:
-                    pass
-            start_ledger(worktree, run, row)
-            reply = agent.prompt(
-                worker_prompt(run, row, resume=agent.resumed, parallel=True)
-            )
+        reply = self.run_worker(run, row, claim, d, fd)
+        if reply is None:
+            return
         with self.git_lock:
             if self.claim_ready(run, claim):
                 if not self.integrate_claim(run, claim):

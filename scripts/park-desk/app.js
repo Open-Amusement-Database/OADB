@@ -10,6 +10,7 @@ const value = (id) => el(id).value;
 let state, runKey, queueKey, checklistKey, optionsKey, savedKey, permissionKey, previewInputs;
 let usageKey, cutoffSource;
 let requestedModel = "",
+  requestedEscalation = "",
   requestedMode = "",
   pendingAction = false,
   permissionInFlight = false;
@@ -20,6 +21,7 @@ function params() {
   return {
     provider: value("provider"),
     model: value("model"),
+    escalationModel: value("provider") === "Codex" ? value("escalationModel") : "",
     mode: el("modeField").hidden ? null : value("mode"),
     alwaysApprove: el("alwaysApprove").checked,
     workers: Number.isInteger(el("workers").valueAsNumber) ? el("workers").valueAsNumber : 1,
@@ -125,10 +127,10 @@ function renderPermission(s) {
     permissionButton("Cancel", pending.id, null),
   );
 }
-function setOptions(id, options, wanted) {
+function setOptions(id, options, wanted, placeholder = "Provider default") {
   const select = el(id);
   select.replaceChildren(
-    new Option("Provider default", ""),
+    new Option(placeholder, ""),
     ...options.map((o) => new Option(o.name, o.id)),
   );
   if (wanted && !options.length) select.add(new Option(wanted, wanted));
@@ -223,7 +225,7 @@ function renderChecklist(s) {
   show("checklistBar", items.length > 0);
   el("checklistBar").max = items.length || 1;
   el("checklistBar").value = reviewed;
-  const key = JSON.stringify(blocks.map(({ at, ...block }) => block));
+  const key = JSON.stringify(blocks.map(({ id, name, groups, status }) => [id, name, groups, status]));
   if (checklistKey === key) {
     for (const block of blocks) {
       const note = el("checklistItems").querySelector(`[data-park="${block.id}"] p`);
@@ -294,6 +296,7 @@ function render(s) {
     runKey = key;
     el("root").value = s.root;
     requestedModel = s.state.model || "";
+    requestedEscalation = s.state.escalationModel || "";
     requestedMode = s.state.mode || "";
     el("alwaysApprove").checked = s.state.alwaysApprove === true;
     el("workers").value = s.state.workers || 1;
@@ -312,13 +315,26 @@ function render(s) {
     el("cutoff").value = (grok ? s.state.grokCutoff : s.state.codexWeeklyCutoff) ?? "";
   }
   const conn = current === s.provider ? s.connection : {};
-  const optKey = JSON.stringify([current, conn]);
+  const optKey = JSON.stringify([current, conn, requestedModel]);
   if (optionsKey !== optKey) {
     optionsKey = optKey;
     setOptions("model", conn.models || [], requestedModel);
+    setOptions(
+      "escalationModel",
+      (conn.models || []).filter((option) => option.id !== value("model")),
+      value("model") ? requestedEscalation : "",
+      "Off",
+    );
     setOptions("mode", conn.modes || [], requestedMode);
   }
   const apiAvailable = Boolean(conn.agent);
+  show("escalationField", codex);
+  text(
+    "escalationHelp",
+    value("model")
+      ? "Workers can hand a difficult park to this model once. The next park starts with the main model."
+      : "Choose a main model to enable handoffs for difficult parks.",
+  );
   show("modeField", current !== "Grok Build" && (!apiAvailable || (conn.modes || []).length > 0));
   show("grokApproval", grok);
   text(
@@ -413,10 +429,17 @@ function render(s) {
       " remaining",
   );
   const activeIds = s.actives?.length ? s.actives : s.active ? [s.active] : [];
+  const escalations = s.state.escalations || {};
   text("activeLabel", activeIds.length > 1 ? "Active parks" : "Active park");
   text(
     "active",
-    activeIds.map((id) => s.rows.find((row) => row.id === id)?.name || id).join(", ") || "—",
+    activeIds
+      .map((id) => {
+        const name = s.rows.find((row) => row.id === id)?.name || id;
+        const model = escalations[id] && s.state.escalationModel;
+        return model ? name + " · " + model : name;
+      })
+      .join(", ") || "—",
   );
   text("next", s.next ? s.next.name + " · " + s.next.id : "—");
   text(
@@ -431,6 +454,7 @@ function render(s) {
     s.rows,
     s.completed,
     backlogs,
+    escalations,
     s.active,
     activeIds,
   ]);
@@ -438,6 +462,21 @@ function render(s) {
     queueKey = qKey;
     el("rows").replaceChildren();
     const done = new Set(s.completed);
+    const requests = Object.entries(escalations).reverse();
+    show("escalations", requests.length > 0);
+    text("escalationCount", requests.length);
+    el("escalationHistory").replaceChildren(
+      ...requests.map(([id, request]) => {
+        const item = document.createElement("li");
+        const name = s.rows.find((row) => row.id === id)?.name || id;
+        const detail = document.createElement("small");
+        detail.textContent =
+          request.from + " → " + request.to + " · " + new Date(request.at).toLocaleString();
+        item.textContent = name + " — " + request.reason;
+        item.append(detail);
+        return item;
+      }),
+    );
     for (const category of ["historical", "waterparks"]) {
       const parks = s.rows.filter((r) => backlogs[r.id] === category);
       text(category + "Count", parks.length);
@@ -539,6 +578,7 @@ function render(s) {
     el(id).disabled = locked;
   el("start").disabled ||= s.count === s.total;
   el("model").disabled = Boolean(s.busy) || !conn.models?.length;
+  el("escalationModel").disabled = Boolean(s.busy) || !value("model") || !conn.models?.length;
   el("mode").disabled = Boolean(s.busy) || !conn.modes?.length;
   el("alwaysApprove").disabled = Boolean(s.busy);
   el("cutoff").disabled = Boolean(s.busy) || !(codex || grok);
@@ -657,12 +697,17 @@ el("waive").onclick = () => {
 el("connect").onclick = () => action("connect");
 el("model").onchange = () => {
   requestedModel = value("model");
+  if (!requestedModel || requestedModel === requestedEscalation) requestedEscalation = "";
+  render(state);
+};
+el("escalationModel").onchange = () => {
+  requestedEscalation = value("escalationModel");
 };
 el("mode").onchange = () => {
   requestedMode = value("mode");
 };
 el("provider").onchange = () => {
-  requestedModel = requestedMode = "";
+  requestedModel = requestedEscalation = requestedMode = "";
   render(state);
   action("connect");
 };

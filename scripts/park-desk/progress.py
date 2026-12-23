@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from runs import Run, claims_of, git, relative
+from runs import Run, claims_of, git, relative, stable
 
 INITIAL = {
     "identity": "Resolve park identity and duplicates",
@@ -49,6 +49,22 @@ def write_text(path, text):
     with tempfile.NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", delete=False) as f:
         f.write(text)
     os.replace(f.name, path)
+
+
+def escalation_path(root, run, key):
+    return root / run.folder.relative_to(run.root) / f"escalate-{stable(key)}.txt"
+
+
+def request_escalation(run, key, reason):
+    if run.state.get("provider") != "Codex" or not run.state.get("escalationModel"):
+        raise ValueError("Escalation is off for this queue.")
+    path = escalation_path(run.root, run, key)
+    if key in run.state.get("escalations", {}) or path.exists():
+        raise ValueError("This park already has an escalation request.")
+    reason = " ".join((reason or "").split())
+    if not 1 <= len(reason) <= 500:
+        raise ValueError("Give a reason of 1–500 characters with --reason.")
+    write_text(path, reason + "\n")
 
 
 def tasks(items):
@@ -132,12 +148,18 @@ def update(text, action, keys, reason=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["sync", *STATES])
+    parser.add_argument("action", choices=["sync", "escalate", *STATES])
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--reason")
     args = parser.parse_args()
     root = Path.cwd()
     run, claim = assignment(root)
+    if args.action == "escalate":
+        if args.ids:
+            parser.error("escalate takes no task IDs")
+        request_escalation(run, claim["id"], args.reason)
+        print("Escalation requested. End this turn now and leave the assignment uncommitted.")
+        return
     path = relative(root, run.paths(claim["id"])[1])
     text = path.read_text()
     if args.action == "sync":

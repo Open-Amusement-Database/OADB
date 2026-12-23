@@ -165,6 +165,7 @@ class Acceptance(unittest.TestCase):
             os.environ,
             PATH=str(self.ctl) + os.pathsep + os.environ["PATH"],
             OADB_DESK_TEST_CONTROL=str(self.ctl),
+            OADB_DESK_TEST_PROGRESS=str(HERE / "progress.py"),
         )
         self.readings([50, 49])
         self.proc = None
@@ -817,6 +818,50 @@ class Acceptance(unittest.TestCase):
         self.action("permission", choice="once")
         finished = self.wait()
         self.assertEqual((1, {}), (finished["count"], finished["checklist"]))
+
+    def test_escalation_continues_one_park_and_resets_after_quota_pause(self):
+        (self.ctl / "alpha.escalate").touch()
+        settings = dict(provider="Codex", cutoff=50, model="m1", escalationModel="m2")
+        self.action("start", **settings)
+        paused = self.wait(error=True)
+        self.assertIn("49%", paused["error"])
+        self.assertEqual(0, paused["count"])
+        self.assertNotIn("sessionId", paused["state"]["claim"])
+        self.assertEqual("m2", paused["state"]["escalationModel"])
+        self.assertEqual("alpha m1", (self.ctl / "models").read_text().strip())
+        self.stop()
+        self.open_server()
+        self.action("open", id=self.run_id)
+        request = self.wait()["state"]["escalations"]["alpha"]
+        self.assertEqual(("m1", "m2"), (request["from"], request["to"]))
+        self.assertIn("transfer", request["reason"])
+        self.readings([80])
+        self.action("start", **settings)
+        done = self.wait()
+        self.assertEqual(3, done["count"])
+        self.assertEqual({"alpha": request}, done["state"]["escalations"])
+        self.assertFalse((self.ctl / "loaded").exists())
+        self.assertEqual(["alpha m1", "alpha m2", "beta m1", "gamma m1"],
+                         (self.ctl / "models").read_text().splitlines())
+
+    def test_escalation_isolated_between_workers(self):
+        (self.ctl / "alpha.escalate").touch()
+        (self.ctl / "overlap").touch()
+        self.action("start", provider="Codex", model="m1", escalationModel="m2", workers=2)
+        done = self.wait()
+        self.assertEqual(3, done["count"])
+        self.assertEqual(["alpha"], list(done["state"]["escalations"]))
+        self.assertCountEqual(["alpha m1", "alpha m2", "beta m1", "gamma m1"],
+                              (self.ctl / "models").read_text().splitlines())
+        self.assertFalse((self.ctl / "loaded").exists())
+        self.assertEqual("Partial evidence", git(self.tree, "show", "HEAD:.oadb-agent/research-notes/alpha.md"))
+
+    def test_escalation_uses_distinct_advertised_codex_models(self):
+        for provider, model, target in (("Codex", "", "m2"), ("Codex", "m1", "m1"),
+                                        ("Antigravity", "m1", "m2"), ("Codex", "m1", "missing")):
+            self.action("start", provider=provider, model=model, escalationModel=target)
+            self.assertIn("model", self.wait(error=True)["error"])
+        self.assertFalse((self.ctl / "assignments").exists())
 
     def test_resume_loads_saved_session(self):
         path = self.root / RUNS / self.run_id / "state.json"

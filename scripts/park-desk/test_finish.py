@@ -6,7 +6,7 @@ from pathlib import Path
 
 from finish import finish
 from report import report
-from progress import FULL, INITIAL, assignment, inventory, refresh, start_ledger, update
+from progress import FULL, INITIAL, assignment, inventory, refresh, request_escalation, start_ledger, update
 from runs import create, git, read, save
 
 
@@ -46,6 +46,24 @@ class Finish(unittest.TestCase):
     def complete(self):
         text = refresh(self.ledger.read_text(), inventory(self.root, "alpha"))
         self.ledger.write_text(update(text, "reviewed", list(FULL)))
+
+    def test_one_escalation_before_finish(self):
+        self.complete()
+        with self.assertRaisesRegex(ValueError, "off"):
+            request_escalation(self.run, "alpha", "Transfer")
+        self.run.state.update(provider="Codex", model="m1", escalationModel="m2")
+        self.run.write()
+        with self.assertRaisesRegex(ValueError, "reason"):
+            request_escalation(self.run, "alpha", "   ")
+        request_escalation(self.run, "alpha", "Transfer")
+        with self.assertRaisesRegex(ValueError, "Escalation requested"):
+            finish(self.root)
+        self.run.state["escalations"] = {"alpha": {"reason": "Transfer"}}
+        self.run.write()
+        with self.assertRaisesRegex(ValueError, "already"):
+            request_escalation(self.run, "alpha", "Again")
+        finish(self.root)
+        self.assertEqual("", git(self.root, "status", "--porcelain"))
 
     def test_no_change_and_wrong_branch(self):
         self.complete()

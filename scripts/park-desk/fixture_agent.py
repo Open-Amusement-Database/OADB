@@ -84,6 +84,7 @@ for line in sys.stdin:
             continue
     elif method in ("session/new", "session/load"):
         root = Path(m["params"]["cwd"])
+        model = "m1"
         if cli == "grok":
             (control / "grok-session-meta").write_text(
                 json.dumps(
@@ -129,6 +130,7 @@ for line in sys.stdin:
     elif method == "session/set_config_option":
         assert m["params"]["sessionId"] == session_id
         assert m["params"]["value"] == "m2"
+        model = m["params"]["value"]
         result = {}
     elif method == "session/prompt":
         assert m["params"]["sessionId"] == session_id
@@ -186,6 +188,28 @@ for line in sys.stdin:
             with (control / "assignments").open("a") as log:
                 print(cli, key, file=log)
             (control / "last-prompt").write_text(message)
+            with (control / "models").open("a") as log:
+                print(key, model, file=log)
+            if (control / (key + ".escalate")).exists():
+                note = root / ".oadb-agent/research-notes" / (key + ".md")
+                reason = "Two sources disagree about a transfer"
+                if model == "m1":
+                    assert "To hand off" in message
+                    note.parent.mkdir(parents=True, exist_ok=True)
+                    note.write_text("Partial evidence")
+                    with ledger.open("a") as f:
+                        f.write("Transfer evidence gathered.\n")
+                    subprocess.run(
+                        [sys.executable, "-B", os.environ["OADB_DESK_TEST_PROGRESS"],
+                         "escalate", "--reason", reason],
+                        cwd=root, stdout=subprocess.DEVNULL, check=True,
+                    )
+                    emit({"id": m["id"], "result": {"stopReason": "end_turn"}})
+                    continue
+                assert reason in message and "To hand off" not in message
+                assert "Transfer evidence gathered" in ledger.read_text()
+                assert note.read_text() == "Partial evidence"
+                subprocess.run(["git", "add", "--", note], cwd=root, check=True)
             if (control / "overlap").exists():
                 deadline = time.time() + 5
                 while time.time() < deadline:

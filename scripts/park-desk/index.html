@@ -97,6 +97,10 @@
             <progress id="checklistBar" aria-labelledby="checklistTitle" hidden></progress>
             <div id="checklistItems"></div>
           </div>
+          <details id="escalations" hidden>
+            <summary>Escalation requests (<span id="escalationCount">0</span>)</summary>
+            <ol id="escalationHistory"></ol>
+          </details>
           <div id="backlogs" hidden>
             <h3>Research backlogs</h3>
             <details>
@@ -143,6 +147,13 @@
           ><select id="model">
             <option value="">Provider default</option>
           </select>
+          <div id="escalationField" hidden>
+            <label for="escalationModel">Escalation model</label>
+            <select id="escalationModel" aria-describedby="escalationHelp">
+              <option value="">Off</option>
+            </select>
+            <small id="escalationHelp"></small>
+          </div>
           <div id="modeField">
             <label for="mode">Permission mode</label
             ><select id="mode">
