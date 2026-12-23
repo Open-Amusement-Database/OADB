@@ -5,14 +5,24 @@
   "name": "Dago Dreampark",
   "status": "operating",
   "address": {
-    "locality": "Bandung",
+    "streetAddress": "Jl. Dago Giri Km 2.2, Mekarwangi, Pagerwangi",
+    "locality": "Lembang",
+    "postalCode": "40135",
     "countryCode": "ID"
   },
-  "administrativeRegionLevel1": {
-    "name": "West Java",
-    "wikidataId": "Q3724"
-  },
-  "draft": true,
+  "draft": false,
+  "openQuestions": [
+    {
+      "question": "What was advertised as Dream Coaster at Dago Dreampark?",
+      "description": "A dated photo showing the sign, vehicles and course, or a park map showing it alongside the luge rides, would help identify the attraction.",
+      "leads": [
+        {
+          "name": "Radar Bogor — August 2026 park report",
+          "url": "https://radarbogor.jawapos.com/amp/wisata/2608090043/dago-dreampark-lembang-30-wahana-seru-tiket-terusan-mulai-rp99-ribu"
+        }
+      ]
+    }
+  ],
   "socials": {
     "other": [
       {
@@ -29,9 +39,108 @@
   },
   "sources": [
     {
-      "name": "Dago Dreampark — official social accounts",
+      "name": "Dago Dreampark — official website",
       "url": "https://www.dagodreampark.com/",
-      "description": "Official website links the other, facebook, instagram, threads, tiktok, youtube, x accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Supports the current name, social accounts and postal address in Lembang, West Bandung. Presents the park as pine-forest family recreation with adventure activities, rides and photo spots. Checked 23 December 2026."
+    },
+    {
+      "name": "Dago Dreampark — official ticketing",
+      "url": "https://ticket.dagodreampark.com/",
+      "description": "Advertises regular dated admission and weekday, weekend and holiday hours in Western Indonesian Time (WIB). Checked 23 December 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Dago Dreampark",
+      "url": "https://www.openstreetmap.org/way/964477331",
+      "description": "The pin is the geocoder's representative point, verified inside version 1 of the named park polygon. The English reverse lookup identifies West Java (ID-JB, level 4) and West Bandung. The postal code follows the park's published address. OpenStreetMap data under ODbL 1.0."
+    },
+    {
+      "name": "Wikidata — Dago Dreampark",
+      "url": "https://www.wikidata.org/wiki/Q136031624",
+      "description": "The name, Jalan Dago Giri address, location and official website match the Lembang venue."
+    }
+  ],
+  "website": "https://www.dagodreampark.com/",
+  "timezone": "Asia/Jakarta",
+  "geo": {
+    "lat": -6.8476037,
+    "lng": 107.6254233
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "West Java"
+    }
+  ],
+  "history": [
+    {
+      "date": "2016-07",
+      "title": "Park opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Imas Masitoh — September 2016 visit",
+          "url": "https://imasmh.wordpress.com/2016/09/27/fun-in-the-nature-dago-bandung/",
+          "description": "Dates public opening to early July 2016 and describes visiting the park that September."
+        },
+        {
+          "name": "Universitas Pendidikan Indonesia — visitor study",
+          "url": "https://repository.upi.edu/36439/4/S_MPP_1304297_Chapter1.pdf#page=5",
+          "description": "Gives January 2017, which postdates the published September 2016 visit and cannot be the first public opening."
+        },
+        {
+          "name": "Liputan6 — December 2017 park visit and staff interview",
+          "url": "https://www.liputan6.com/amp/3186264/lagi-hits-liburan-akhir-tahun-di-dago-dreampark-yuk",
+          "description": "Reports that the park had opened by mid-2016 and gives its early extent as 11.6 hectares."
+        },
+        {
+          "name": "Wanita Bercerita — April 2018 park profile",
+          "url": "https://www.wanitabercerita.com/liburan-anti-bosan-ke-dago-dreampark/",
+          "description": "Dates the inauguration to July 2016, consistent with the earlier mid-2016 report."
+        }
+      ]
+    }
+  ],
+  "annualAttendance": [
+    {
+      "year": 2020,
+      "visitors": 69756,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "STIEPAR — operator-supplied visitor counts",
+          "url": "https://repository.stiepar.ac.id/file/mahasiswa/588052865.pdf",
+          "description": "Table 1.2 attributes these annual totals to Dago Dreampark management."
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "visitors": 109344,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "STIEPAR — operator-supplied visitor counts",
+          "url": "https://repository.stiepar.ac.id/file/mahasiswa/588052865.pdf",
+          "description": "Table 1.2 attributes these annual totals to Dago Dreampark management."
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "visitors": 151254,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "STIEPAR — operator-supplied visitor counts",
+          "url": "https://repository.stiepar.ac.id/file/mahasiswa/588052865.pdf",
+          "description": "Table 1.2 attributes these annual totals to Dago Dreampark management."
+        }
+      ]
     }
   ]
 }
