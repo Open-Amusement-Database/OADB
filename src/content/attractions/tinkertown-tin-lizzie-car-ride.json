@@ -1,0 +1,43 @@
+{
+  "id": "tinkertown-tin-lizzie-car-ride",
+  "slug": "tinkertown-tin-lizzie-car-ride",
+  "draft": false,
+  "parkId": "tinkertown-family-fun-park",
+  "name": "Tin Lizzie Car Ride",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Guided antique car ride manufactured by Gould Manufacturing of Winnipeg, Manitoba, where guests steer cars along a tracked circuit at Tinkertown Family Fun Park.",
+  "manufacturerIds": [
+    "gould-manufacturing"
+  ],
+  "rideModel": {
+    "rideModelId": "gould-antique-auto-ride"
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 122
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Tinkertown: Rides",
+      "url": "https://www.tinkertownfunpark.com/rides",
+      "description": "Checked 2026-12-24: explicitly credits 'manufactured by Gould's MFG. of Winnipeg, Manitoba' and specifies adult accompaniment under 48 inches (121.92 cm, rounded to 122 cm). Official photograph (tincar_large.jpg) confirms a center guide rail along the concrete circuit."
+    },
+    {
+      "name": "Tinkertown (archived April 24, 2001): Rides",
+      "url": "https://web.archive.org/web/20010424145659/http://www.tinkertown.mb.ca:80/rides.html",
+      "description": "Confirms the Gould Manufacturing Tin Lizzie Car Ride operated at Tinkertown by at least 2000/2001."
+    },
+    {
+      "name": "Gould Manufacturing: Antique Auto Ride",
+      "url": "https://www.gouldmanufacturing.com/antiqueautoride.html",
+      "description": "Manufacturer family page for the guided antique auto ride (referenced via existing OADB ride model gould-antique-auto-ride)."
+    }
+  ],
+  "history": []
+}
