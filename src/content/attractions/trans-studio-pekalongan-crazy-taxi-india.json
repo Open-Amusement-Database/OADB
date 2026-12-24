@@ -13,17 +13,42 @@
     {
       "name": "Coasterpedia — Crazy Taxi India",
       "url": "https://coasterpedia.net/wiki/Crazy_Taxi_India",
-      "description": "Identifies former Pleasure Island Mini Mine Train, reopened at Pekalongan in May 2019."
+      "description": "Traces Mini Mine Train from May 27, 1993 to October 29, 2016 and its reopening on May 24, 2019 as Crazy Taxi India. Lists the indoor Vekoma 207 m model, steel track, tire lift, 8.5 m height, no inversions and one eight-car train seating 16. The listing reports operation but gives no recent inspection date."
     },
     {
-      "name": "Radar Pekalongan — Trans Studio Mini",
-      "url": "https://radarpekalongan.disway.id/bisnis/read/85751/choo-choo-train-berkeliling-seru-menaiki-wahana-kereta-api-mini-di-mall",
-      "description": "October 2024 on-site report identifies Trans Studio Mini at Transmart Pekalongan."
+      "name": "detikFinance — Opening-day coverage",
+      "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-4563892/buka-gerai-di-pekalongan-transmart-langsung-diserbu-warga",
+      "description": "Reports visitors at the indoor amusement park on the mall's May 24, 2019 opening day and names the roller coaster, Sky Rider, Mini Train and Go Kart."
+    },
+    {
+      "name": "Mukhamad Furqon — Pekalongan coaster footage",
+      "url": "https://www.youtube.com/watch?v=VY_ewoeRLzM",
+      "description": "The cover of this December 2021 visitor video shows a yellow and red train on red track inside the India-themed hall."
+    },
+    {
+      "name": "Heartline Coaster — 50 years of coasters, 1993",
+      "url": "https://heartlinecoaster.com/2021/03/50-years-of-coasters-1993/",
+      "description": "Identifies Mini Mine Train as the 207 m Vekoma Junior model and follows that same ride to an indoor installation in Central Java."
+    },
+    {
+      "name": "Richard Bannister — Pleasure Island visit",
+      "url": "https://www.bannister.org/coasters/trips/2004/0601.htm",
+      "description": "A June 2004 rider identifies Mini Mine Train as a standard Vekoma junior coaster over water at Cleethorpes."
+    },
+    {
+      "name": "Vekoma — Family Coaster 207",
+      "url": "https://www.vekoma.com/beat-it-interactive-boat-ride/family-coaster-207",
+      "description": "Manufacturer reference for the standardized 207 m design."
+    },
+    {
+      "name": "Theme Park Guide — Mini Mine Train",
+      "url": "https://www.themeparkguide.co.uk/archive/Mini-Mine-Train",
+      "description": "Identifies the Vekoma at Cleethorpes from 1993 to 2016. Its 45 km/h figure concerns the former installation. Coasterpedia gives 34.9 km/h for Pekalongan. Neither states how speed was measured."
     }
   ],
   "history": [
     {
-      "date": "1993",
+      "date": "1993-05-27",
       "title": "Opened at Pleasure Island",
       "changes": [
         {
@@ -33,11 +58,57 @@
         {
           "path": "name",
           "newValue": "Mini Mine Train"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "junior-coaster-207m"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Crazy Taxi India",
+          "url": "https://coasterpedia.net/wiki/Crazy_Taxi_India",
+          "description": "Dates the opening of Mini Mine Train to May 27, 1993, citing the Grimsby Daily Telegraph of the following day."
+        },
+        {
+          "name": "RideRater — Pleasure Island theme park closes down",
+          "url": "https://riderater.co.uk/6308/pleasure-island-theme-park-closes-down/",
+          "description": "Dates the opening of Pleasure Island to May 27, 1993."
+        },
+        {
+          "name": "Heartline Coaster — 50 years of coasters, 1993",
+          "url": "https://heartlinecoaster.com/2021/03/50-years-of-coasters-1993/",
+          "description": "Identifies Mini Mine Train as the 207 m Vekoma Junior model and follows that same ride to an indoor installation in Central Java."
         }
       ]
     },
     {
-      "date": "2019",
+      "date": "2016-10-29",
+      "title": "Closed at Pleasure Island",
+      "description": "Mini Mine Train's last season ended with the Cleethorpes park's permanent closure.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Crazy Taxi India",
+          "url": "https://coasterpedia.net/wiki/Crazy_Taxi_India",
+          "description": "Reports that Mini Mine Train operated until the final day of Pleasure Island, October 29, 2016."
+        },
+        {
+          "name": "RideRater — Pleasure Island theme park closes down",
+          "url": "https://riderater.co.uk/6308/pleasure-island-theme-park-closes-down/",
+          "description": "Reports on October 29, 2016 that rides operated that evening on the park's final day."
+        }
+      ]
+    },
+    {
+      "date": "2019-05-24",
       "title": "Reopened in Indonesia",
       "changes": [
         {
@@ -49,8 +120,67 @@
           "path": "name",
           "oldValue": "Mini Mine Train",
           "newValue": "Crazy Taxi India"
+        },
+        {
+          "path": "environment",
+          "oldValue": "outdoor",
+          "newValue": "indoor"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Crazy Taxi India",
+          "url": "https://coasterpedia.net/wiki/Crazy_Taxi_India",
+          "description": "Dates the reopening as Crazy Taxi India to May 24, 2019, the day the local opening report lists a coaster at the new park."
+        },
+        {
+          "name": "detikFinance — Opening-day coverage",
+          "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-4563892/buka-gerai-di-pekalongan-transmart-langsung-diserbu-warga",
+          "description": "Reports visitors at the indoor amusement park on the mall's May 24, 2019 opening day and names the roller coaster, Sky Rider, Mini Train and Go Kart."
+        },
+        {
+          "name": "Heartline Coaster — 50 years of coasters, 1993",
+          "url": "https://heartlinecoaster.com/2021/03/50-years-of-coasters-1993/",
+          "description": "Identifies Mini Mine Train as the 207 m Vekoma Junior model and follows that same ride to an indoor installation in Central Java."
+        },
+        {
+          "name": "Richard Bannister — Pleasure Island visit",
+          "url": "https://www.bannister.org/coasters/trips/2004/0601.htm",
+          "description": "A June 2004 rider identifies Mini Mine Train as a standard Vekoma junior coaster over water at Cleethorpes."
         }
       ]
+    }
+  ],
+  "environment": "indoor",
+  "rideModel": {
+    "rideModelId": "junior-coaster-207m"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 207,
+    "metrics": {
+      "heightM": 8.5,
+      "inversionsCount": 0
+    }
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 8,
+    "seatsPerVehicle": 16,
+    "notes": "Eight cars with one row of two seats each."
+  },
+  "description": "This Vekoma family coaster ran over water at Pleasure Island in Cleethorpes before moving indoors at Transmart Pekalongan.",
+  "openQuestions": [
+    {
+      "question": "Is the yellow train on red track still running at Transmart Pekalongan?",
+      "description": "A recent dated photo showing the train and station sign would help confirm the current name and whether the same coaster is still in service."
     }
   ]
 }
