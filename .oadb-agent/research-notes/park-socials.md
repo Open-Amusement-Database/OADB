@@ -2053,13 +2053,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3347870; https://www.asproparks.com/; https://www.planitpark.com/park/oakwood-theme-park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Obelix Sea View — q136699753
-
-- Record: `src/content/parks/obelix-sea-view-q136699753.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136699753; https://obelixseaview.com/; https://obelixseaview.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Obelix Village — q134776097
 
 - Record: `src/content/parks/obelix-village-q134776097.json`; outcome: `notFound`.
