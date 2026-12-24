@@ -1,27 +1,509 @@
 {
   "id": "q93268745",
   "slug": "storybook-gardens",
+  "draft": false,
   "wikidataId": "Q93268745",
   "name": "Storybook Gardens",
+  "destinationId": "springbank-park",
+  "featuredAttractionIds": [
+    "storybook-gardens-springbank-express",
+    "storybook-gardens-carousel",
+    "storybook-gardens-on-the-riverbank-splash-pad",
+    "storybook-gardens-skate-trail",
+    "storybook-gardens-petes-friend-ship",
+    "storybook-gardens-valley-village-playhouses"
+  ],
   "status": "operating",
   "address": {
+    "streetAddress": "1958 Storybook Lane",
+    "postalCode": "N6K 4Y6",
     "locality": "London",
-    "countryCode": "CA"
+    "region": "Ontario",
+    "countryCode": "CA",
+    "full": "1958 Storybook Lane, London, Ontario N6K 4Y6, Canada"
   },
-  "administrativeRegionLevel1": {
-    "name": "Ontario",
-    "wikidataId": "Q1904"
+  "geo": {
+    "lat": 42.95733,
+    "lng": -81.31526
   },
-  "draft": true,
+  "timezone": "America/Toronto",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Canada"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Ontario"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Southwestern Ontario"
+    },
+    {
+      "adminLevel": 6,
+      "name": "London"
+    }
+  ],
+  "website": "https://london.ca/storybookgardens",
   "socials": {
     "facebook": "https://www.facebook.com/storybooklondon",
     "instagram": "https://www.instagram.com/storybookgardens"
   },
+  "ownership": [
+    {
+      "organizationId": "city-of-london-ontario",
+      "effectiveFrom": "1958-06-25",
+      "notes": "Municipally owned children's amusement park inside Springbank Park in London, Ontario.",
+      "sources": [
+        {
+          "name": "City of London: Developing Storybook Gardens 10-year Master Plan (archived Get Involved page)",
+          "url": "https://london.lillianskinner.ca/GetInvolved%2FDeveloping%20Storybook%20Gardens%2010-year%20Master%20Plan%2FMain.pdf",
+          "description": "Confirms Storybook Gardens is owned and operated by the City of London. Checked 2026-12-24."
+        },
+        {
+          "name": "Eldon House: Storybook Gardens",
+          "url": "https://eldonhouse.ca/touring-around-london/storybook-gardens/",
+          "description": "Documents municipal opening on June 25, 1958 inside Springbank Park. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "london-public-utilities-commission",
+      "effectiveFrom": "1958-06-25",
+      "effectiveTo": "1993-01-01",
+      "notes": "Proposed by PUC commissioners Earl Nichols and Elmo Curtis and operated under the London Public Utilities Commission until parks and recreation functions transferred to the City of London on January 1, 1993.",
+      "sources": [
+        {
+          "name": "Museum London: Sports and Leisure",
+          "url": "https://londonhistoryonline.museumlondon.ca/en/sports-leisure/",
+          "description": "Identifies PUC commissioners Earl Nichols and Elmo Curtis as the proponents of Storybook Gardens in 1958. Checked 2026-12-24."
+        },
+        {
+          "name": "Legislative Assembly of Ontario: Standing Committee on Finance and Economic Affairs (October 29, 1992)",
+          "url": "https://www.ola.org/en/legislative-business/committees/finance-and-economic-affairs/parliament-35/transcript/committee-transcript-1992-oct-29",
+          "description": "Bill 75 (London-Middlesex Act, 1992) transcript confirming disbanding of the London PUC effective January 1, 1993. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "city-of-london-ontario",
+      "effectiveFrom": "1993-01-01",
+      "notes": "Operated directly by the City of London following transfer of parks and recreation functions from the disbanded London Public Utilities Commission on January 1, 1993.",
+      "sources": [
+        {
+          "name": "Legislative Assembly of Ontario: Standing Committee on Finance and Economic Affairs (October 29, 1992)",
+          "url": "https://www.ola.org/en/legislative-business/committees/finance-and-economic-affairs/parliament-35/transcript/committee-transcript-1992-oct-29",
+          "description": "Confirms January 1, 1993 transfer of parks and recreation functions to the City of London. Checked 2026-12-24."
+        },
+        {
+          "name": "City of London Play Your Way: Storybook Gardens Skate Trail Admission",
+          "url": "https://cityoflondon.perfectmind.com/24415/Activities/BookMe4LandingPages/CoursesLandingPage?widgetId=15f6af07-39c5-473e-b053-96653f77a406&redirectedFromEmbededMode=True&courseId=f12fbb06-54e0-41e3-837a-8ab00734275c",
+          "description": "Live municipal registration portal listing active December 2026 and January 2027 sessions. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "fd45a535-177a-4605-9fa0-ecd184722c1c"
+  ],
+  "primaryImageId": "fd45a535-177a-4605-9fa0-ecd184722c1c",
   "sources": [
     {
-      "name": "Storybook Gardens — official social accounts",
+      "name": "Storybook Gardens: official social accounts",
       "url": "https://london.ca/storybookgardens",
-      "description": "Official website links the facebook, instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Official website links the facebook, instagram accounts recorded in socials. Checked 2026-11-18; direct fetch returned HTTP 403 on 2026-12-24."
+    },
+    {
+      "name": "City of London Play Your Way: Storybook Gardens Skate Trail Admission",
+      "url": "https://cityoflondon.perfectmind.com/24415/Activities/BookMe4LandingPages/CoursesLandingPage?widgetId=15f6af07-39c5-473e-b053-96653f77a406&redirectedFromEmbededMode=True&courseId=f12fbb06-54e0-41e3-837a-8ab00734275c",
+      "description": "Live official booking portal confirming active winter 2026-2027 operation (250 m outdoor skating trail, sessions on Dec 26-27, 2026 and Jan 2-3, 2027, 175-guest session cap, BeaverTails concession on weekends). Checked 2026-12-24."
+    },
+    {
+      "name": "City of London: Developing Storybook Gardens 10-year Master Plan (archived Get Involved page)",
+      "url": "https://london.lillianskinner.ca/GetInvolved%2FDeveloping%20Storybook%20Gardens%2010-year%20Master%20Plan%2FMain.pdf",
+      "description": "Archived June 8, 2026 PDF capture of the August 2024 consultation page. Confirms City of London ownership/operation, 1958 opening, five summer amusement rides, splash pad, sand/water play, outdoor performances, and 250 m winter skate trail. Checked 2026-12-24."
+    },
+    {
+      "name": "Destination Ontario: Storybook Gardens",
+      "url": "https://www.destinationontario.com/en-ca/attractions/storybook-gardens",
+      "description": "Updated 2026-12-02, checked 2026-12-24. Confirms 1958 opening, address 1958 Storybook Lane, Springbank Park setting, Valley Village Playhouses, Pete's Friend-Ship, Village Square Stage, Riverbank Splash Pad, Ferris wheel, Spring Egg Hunt, 250 m skate trail, and BeaverTails."
+    },
+    {
+      "name": "Attractions Ontario: Storybook Gardens",
+      "url": "https://attractionsontario.ca/attraction-listings/storybook-gardens/",
+      "description": "Confirms address 1958 Storybook Lane, London, ON N6K 4Y6, phone 519-661-5770, and official URL https://london.ca/storybookgardens. Checked 2026-12-24."
+    },
+    {
+      "name": "Eldon House: Storybook Gardens",
+      "url": "https://eldonhouse.ca/touring-around-london/storybook-gardens/",
+      "description": "Documents June 25, 1958 opening, Slippery the sea lion escape (dates differ slightly from Museum London: June 18 vs June 16), June 6, 1998 Springbank Express debut, 2003 refurbishment adding skating facilities, and 2012 animal retirement. Checked 2026-12-24."
+    },
+    {
+      "name": "Museum London: Sports and Leisure",
+      "url": "https://londonhistoryonline.museumlondon.ca/en/sports-leisure/",
+      "description": "Confirms PUC commissioners Earl Nichols and Elmo Curtis proposed Storybook Gardens, 1958 opening, June 16 escape of Cyril/Slippery, and July 6, 1958 return parade. Checked 2026-12-24."
+    },
+    {
+      "name": "Legislative Assembly of Ontario: Standing Committee on Finance and Economic Affairs (October 29, 1992)",
+      "url": "https://www.ola.org/en/legislative-business/committees/finance-and-economic-affairs/parliament-35/transcript/committee-transcript-1992-oct-29",
+      "description": "Bill 75 (London-Middlesex Act, 1992) transcript confirming disbanding of the London PUC effective January 1, 1993 and transfer of parks and recreation to the City of London. Checked 2026-12-24."
+    },
+    {
+      "name": "Closed Canadian Parks (CEC): Springbank Park",
+      "url": "http://cec.chebucto.org/ClosPark/Sp-Bank.html",
+      "description": "Historical overview distinguishing the 1914-1942 Victor Amusement Company Springbank Amusement Park from the 1958 Storybook Gardens, plus Springbank Flyer/Express and Storybook Queen notes. Checked 2026-12-24."
+    },
+    {
+      "name": "Optimist Club of Byron: Club History",
+      "url": "https://byronoptimist.ca/history",
+      "description": "Documents 1984 Optimist Youth Stage, 1987 playground financing/construction, and 2003 Skating Trail contribution at Storybook Gardens. Checked 2026-12-24."
+    },
+    {
+      "name": "The Interrobang: Marineland investigation makes a splash (September 10, 2012)",
+      "url": "https://www.theinterrobang.ca/article?aID=8578",
+      "description": "Published 2012-09-10, checked 2026-12-24. Documents the 2008 zoo downscaling business plan, 2008-2011 transfers, and summer 2012 transfer of the four remaining harbour seals toward St. Louis Zoo."
+    },
+    {
+      "name": "CKNX News Today: Fire At Storybook Gardens (February 3, 2015)",
+      "url": "https://cknxnewstoday.ca/london/news/2015/02/03/fire-at-storybook-gardens",
+      "description": "Published 2015-02-03, checked 2026-12-24. Confirms the 1958 livestock barn burned down around 9 a.m. on February 3, 2015 with all animals evacuated safely."
+    },
+    {
+      "name": "CK News Today: No Animals Returning To Storybook Gardens (March 19, 2015)",
+      "url": "https://cknewstoday.ca/london/News/2015/03/19/no-animals-returning-to-storybook-gardens",
+      "description": "Published 2015-03-19, checked 2026-12-24. Confirms the City decided not to rebuild the 1958 barn or return displaced animals, reallocating over $160,000 in insurance proceeds to park attractions."
+    },
+    {
+      "name": "CTV News London: Massive barn fire at Storybook Gardens (February 3, 2015)",
+      "url": "https://www.ctvnews.ca/london/article/massive-barn-fire-at-storybook-gardens/",
+      "description": "Corroborates the February 3, 2015 livestock barn fire. Checked 2026-12-24."
+    },
+    {
+      "name": "CTV News London: Stay-at-home order service updates (January 13, 2021)",
+      "url": "https://www.ctvnews.ca/london/article/the-city-of-london-updates-services-during-provincial-stay-at-home-order/",
+      "description": "Published 2021-01-13, checked 2026-12-24. Headlines/context documenting January 2021 COVID-19 stay-at-home restrictions."
+    },
+    {
+      "name": "CTV News London: Outdoor rinks now open (February 18, 2021)",
+      "url": "https://www.ctvnews.ca/london/article/city-of-london-outdoor-rinks-now-open-more-rec-facilities-reopening-soon/",
+      "description": "Published 2021-02-18, checked 2026-12-24. Confirms February 18, 2021 reopening of City of London outdoor skating facilities."
+    },
+    {
+      "name": "Global News: Storybook Gardens tag archive",
+      "url": "https://globalnews.ca/tag/storybook-gardens/",
+      "description": "Documents July 6, 2021 Retro Rollers summer roller-skating partnership on the 250 m Humpty Dumpty trail and December 2020/2021 winter skate trail preparations. Checked 2026-12-24."
+    },
+    {
+      "name": "LongWeekends Magazine: Storybook Gardens (Spring/Summer 2024)",
+      "url": "https://long-weekends.com/articles/springsummer-2024/storybook-gardens/",
+      "description": "Published Spring/Summer 2024, checked 2026-12-24. Lists carousel, Ferris wheel, swings, mechanical elephants, Springbank Express Train, Riverbank Splash Pad, Adventure Island, Hands in the Sand, Old Woman Who Lived in a Shoe, and Monstro the Whale."
+    },
+    {
+      "name": "Silver Travel Advisor: Storybook Gardens (September 2017)",
+      "url": "https://silvertraveladvisor.com/reviews/storybook-gardens/",
+      "description": "Firsthand September 2017 visit confirming Ferris wheel, swings, flying elephants, carousel, train, Pirate's Island, Pedal Car Racetrack, Old Woman's Shoe, and village playhouses. Checked 2026-12-24."
+    },
+    {
+      "name": "Ontario Family Travels: Storybook Gardens",
+      "url": "https://ontariofamilytravels.ca/storybook-garden/",
+      "description": "Visitor guide confirming Jumping Pillow, Pedal Car Track, Valley Village, splash pad, sand pit, and five mechanical rides (noting some open/closed seasonally). Checked 2026-12-24."
+    },
+    {
+      "name": "Camper's Corner RV Campground: Storybook Gardens Review",
+      "url": "https://www.camperscornerlondon.com/ThingsToDo/Storybook-Gardens-Review.html",
+      "description": "Regional review noting recurring maintenance inactivity for the Ferris wheel and elephant ride. Checked 2026-12-24."
+    },
+    {
+      "name": "BeaverTails: Storybook Gardens",
+      "url": "https://beavertails.com/stores/storybook-gardens",
+      "description": "Official store page confirming the on-site BeaverTails express outlet at 1958 Storybook Lane, London, ON N6K 4Y6. Checked 2026-12-24."
+    },
+    {
+      "name": "Pumpkins After Dark: London, ON",
+      "url": "https://pumpkinsafterdark.com/london-on/",
+      "description": "Official event page confirming October 2-31, 2026 Halloween event at Storybook Gardens. Checked 2026-12-24."
+    },
+    {
+      "name": "Londonly: Pumpkins After Dark Returns to Storybook Gardens This October (2026)",
+      "url": "https://londonly.ca/things-to-do/seasonal/pumpkins-after-dark-returns-to-storybook-gardens-this-october-whats-new-for-2026/",
+      "description": "Corroborates October 2-31, 2026 Pumpkins After Dark run at 1958 Storybook Lane. Checked 2026-12-24."
+    },
+    {
+      "name": "Wikidata: Storybook Gardens (Q93268745)",
+      "url": "https://www.wikidata.org/wiki/Q93268745",
+      "description": "CC0. Confirms amusement park Q194195, Canada Q16, London Q92561, Springbank Park Q3499906, coordinate 42.95733, -81.31526, and OSM way 166667307. Checked 2026-12-24."
+    },
+    {
+      "name": "Wikipedia: Springbank Park (Storybook Gardens section)",
+      "url": "https://en.wikipedia.org/wiki/Springbank_Park",
+      "description": "Secondary overview noting 1958 opening, Slippery the sea lion, Storybook Queen riverboat, 2003 refurbishment, and 2012 seal transport deaths. Checked 2026-12-24."
+    },
+    {
+      "name": "OpenStreetMap contributors: Storybook Gardens (way 166667307)",
+      "url": "https://www.openstreetmap.org/way/166667307",
+      "description": "Canonical park polygon (tourism=theme_park, area approx. 6.48 ha / 16.00 acres; areaHectares omitted because no official parcel area is published and Expedia lists 20 acres / 8 ha). Coordinate 42.95733, -81.31526 verified inside polygon. OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Canada boundary (relation 1428125)",
+      "url": "https://www.openstreetmap.org/relation/1428125",
+      "description": "Administrative boundary level 2 (Canada). OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Ontario boundary (relation 68841)",
+      "url": "https://www.openstreetmap.org/relation/68841",
+      "description": "Administrative boundary level 4 (Ontario, CA-ON). OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Southwestern Ontario boundary (relation 9330436)",
+      "url": "https://www.openstreetmap.org/relation/9330436",
+      "description": "Administrative boundary level 5 (Southwestern Ontario). OpenStreetMap data licensed ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: London boundary (relation 7485368)",
+      "url": "https://www.openstreetmap.org/relation/7485368",
+      "description": "Administrative boundary level 6 (London / City of London). OpenStreetMap data licensed ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1958-06-25",
+      "title": "Storybook Gardens opens to the public",
+      "description": "Proposed by London Public Utilities Commission commissioners Earl Nichols and Elmo Curtis, Storybook Gardens opened inside Springbank Park with nursery-rhyme themes, farm and zoo animals, and a sea lion pool. California sea lion Cyril (later nicknamed Slippery) escaped into the Thames River in June 1958 (sources cite June 16 or June 18), swam to Lake Erie near Sandusky, Ohio, and returned to a London parade on July 6, 1958.",
+      "sources": [
+        {
+          "name": "Eldon House: Storybook Gardens",
+          "url": "https://eldonhouse.ca/touring-around-london/storybook-gardens/",
+          "description": "Dates opening to June 25, 1958 and cites June 18 escape date. Checked 2026-12-24."
+        },
+        {
+          "name": "Museum London: Sports and Leisure",
+          "url": "https://londonhistoryonline.museumlondon.ca/en/sports-leisure/",
+          "description": "Credits PUC commissioners Earl Nichols and Elmo Curtis; cites June 16 escape and July 6, 1958 return. Checked 2026-12-24."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Storybook Gardens"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "ownership",
+          "newValue": [
+            {
+              "organizationId": "city-of-london-ontario",
+              "effectiveFrom": "1958-06-25"
+            }
+          ]
+        },
+        {
+          "path": "operation",
+          "newValue": [
+            {
+              "organizationId": "london-public-utilities-commission",
+              "effectiveFrom": "1958-06-25",
+              "effectiveTo": "1993-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1964",
+      "title": "HMCS Bonaventure model installed in park pond",
+      "description": "A refurbished large-scale Royal Canadian Navy model of the aircraft carrier HMCS Bonaventure (CVL 22) was placed in a pond at Storybook Gardens.",
+      "sources": [
+        {
+          "name": "Wikimedia Commons: File:HMCS Bonaventure model Story Book Gardens.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:HMCS_Bonaventure_model_Story_Book_Gardens.jpg",
+          "description": "1964 Royal Canadian Navy archival photograph and caption placing the model in Storybook Gardens. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "1984",
+      "title": "Optimist Youth Stage built",
+      "description": "The Optimist Club of Byron constructed the Optimist Youth Stage at Storybook Gardens with assistance from Bill Willcock.",
+      "sources": [
+        {
+          "name": "Optimist Club of Byron: Club History",
+          "url": "https://byronoptimist.ca/history",
+          "description": "Dates the Optimist Youth Stage construction to 1984. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "1987",
+      "title": "Playground area constructed with Byron Optimist support",
+      "sources": [
+        {
+          "name": "Optimist Club of Byron: Club History",
+          "url": "https://byronoptimist.ca/history",
+          "description": "Documents 1987 financing and construction of the playground area. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "1993-01-01",
+      "title": "Management transferred from London PUC to City of London",
+      "description": "Under Bill 75 (London-Middlesex Act, 1992), the London Public Utilities Commission was disbanded effective January 1, 1993 and parks and recreation functions transferred directly to the City of London.",
+      "sources": [
+        {
+          "name": "Legislative Assembly of Ontario: Standing Committee on Finance and Economic Affairs (October 29, 1992)",
+          "url": "https://www.ola.org/en/legislative-business/committees/finance-and-economic-affairs/parliament-35/transcript/committee-transcript-1992-oct-29",
+          "description": "Confirms January 1, 1993 implementation date transferring parks and recreation to the City of London. Checked 2026-12-24."
+        }
+      ],
+      "changes": [
+        {
+          "path": "operation",
+          "oldValue": [
+            {
+              "organizationId": "london-public-utilities-commission",
+              "effectiveFrom": "1958-06-25",
+              "effectiveTo": "1993-01-01"
+            }
+          ],
+          "newValue": [
+            {
+              "organizationId": "city-of-london-ontario",
+              "effectiveFrom": "1993-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1998-06-06",
+      "title": "Springbank Express replaced the Springbank Flyer",
+      "description": "A new miniature train, station, and 350 m track layout donated by Sifton Properties for its 75th anniversary opened just outside the Storybook Gardens gates.",
+      "sources": [
+        {
+          "name": "Eldon House: Storybook Gardens",
+          "url": "https://eldonhouse.ca/touring-around-london/storybook-gardens/",
+          "description": "Dates the replacement to June 6, 1998. Checked 2026-12-24."
+        },
+        {
+          "name": "Closed Canadian Parks (CEC): Springbank Park",
+          "url": "http://cec.chebucto.org/ClosPark/Sp-Bank.html",
+          "description": "Documents the Sifton Properties 75th-anniversary donation and 350 m track layout. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "title": "Major refurbishment and winter skating trail project launched",
+      "description": "Storybook Gardens underwent a major refurbishment adding winter skating facilities to transition toward year-round operation, with funding support from the Optimist Club of Byron. Some municipal sources date the completed skate trail and splash pad era to 2006.",
+      "sources": [
+        {
+          "name": "Eldon House: Storybook Gardens",
+          "url": "https://eldonhouse.ca/touring-around-london/storybook-gardens/",
+          "description": "Documents the 2003 refurbishment adding skating facilities. Checked 2026-12-24."
+        },
+        {
+          "name": "Optimist Club of Byron: Club History",
+          "url": "https://byronoptimist.ca/history",
+          "description": "Records 2003 contribution toward the Skating Trail. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Zoo downscaling business plan adopted",
+      "description": "A 2008 business plan began phasing out Storybook Gardens' zoo operation. Between 2008 and 2011 over half of the zoo animals were transferred to other facilities.",
+      "sources": [
+        {
+          "name": "The Interrobang: Marineland investigation makes a splash (September 10, 2012)",
+          "url": "https://www.theinterrobang.ca/article?aID=8578",
+          "description": "Documents the 2008 business plan and 2008-2011 animal transfers. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2012-06",
+      "title": "Harbour seal exhibit ended during transfer to St. Louis Zoo",
+      "description": "The park's last four harbour seals (Nunavut, Atlantis, Cri Cri, and Peanut) were shipped toward Saint Louis Zoo in June 2012. Nunavut and Atlantis died on June 8 during transport and Cri Cri died on June 13 while receiving care; Peanut survived.",
+      "sources": [
+        {
+          "name": "The Interrobang: Marineland investigation makes a splash (September 10, 2012)",
+          "url": "https://www.theinterrobang.ca/article?aID=8578",
+          "description": "Documents the summer 2012 transfer of the four remaining harbour seals. Checked 2026-12-24."
+        },
+        {
+          "name": "Wikipedia: Springbank Park (Storybook Gardens section)",
+          "url": "https://en.wikipedia.org/wiki/Springbank_Park",
+          "description": "Cites 2013 London Free Press retrospective giving June 8 and June 13, 2012 transport death dates. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2015-02-03",
+      "title": "Original 1958 livestock barn destroyed by fire",
+      "description": "Fire destroyed the park's last live-animal building around 9 a.m. on February 3, 2015. Staff safely evacuated the donkeys, sheep, goats, rabbits, chickens, and rooster.",
+      "sources": [
+        {
+          "name": "CKNX News Today: Fire At Storybook Gardens (February 3, 2015)",
+          "url": "https://cknxnewstoday.ca/london/news/2015/02/03/fire-at-storybook-gardens",
+          "description": "Reports the February 3, 2015 barn fire and evacuation of all animals. Checked 2026-12-24."
+        },
+        {
+          "name": "CTV News London: Massive barn fire at Storybook Gardens (February 3, 2015)",
+          "url": "https://www.ctvnews.ca/london/article/massive-barn-fire-at-storybook-gardens/",
+          "description": "Corroborates the February 3, 2015 barn fire. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2015-03-19",
+      "title": "City confirmed live animals would not return",
+      "description": "City officials announced displaced farm animals would be permanently rehomed and over $160,000 in insurance proceeds directed toward interactive attractions instead of rebuilding the barn.",
+      "sources": [
+        {
+          "name": "CK News Today: No Animals Returning To Storybook Gardens (March 19, 2015)",
+          "url": "https://cknewstoday.ca/london/News/2015/03/19/no-animals-returning-to-storybook-gardens",
+          "description": "Quotes Parks and Recreation manager Bill Coxhead confirming live animals would not return. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2021-01-14",
+      "title": "Temporary winter COVID-19 closure and 2021 reopening",
+      "description": "Outdoor skating facilities closed under Ontario's January 2021 stay-at-home order and reopened on February 18, 2021. In July 2021, Storybook Gardens partnered with Retro Rollers to open the 250 m trail for summer roller skating.",
+      "sources": [
+        {
+          "name": "CTV News London: Stay-at-home order service updates (January 13, 2021)",
+          "url": "https://www.ctvnews.ca/london/article/the-city-of-london-updates-services-during-provincial-stay-at-home-order/",
+          "description": "Documents January 2021 provincial stay-at-home order service updates. Checked 2026-12-24."
+        },
+        {
+          "name": "CTV News London: Outdoor rinks now open (February 18, 2021)",
+          "url": "https://www.ctvnews.ca/london/article/city-of-london-outdoor-rinks-now-open-more-rec-facilities-reopening-soon/",
+          "description": "Confirms February 18, 2021 reopening of City of London outdoor skating facilities. Checked 2026-12-24."
+        },
+        {
+          "name": "Global News: Storybook Gardens tag archive",
+          "url": "https://globalnews.ca/tag/storybook-gardens/",
+          "description": "Notes the July 6, 2021 Retro Rollers partnership on the 250 m Humpty Dumpty trail. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2024-08",
+      "title": "10-year Master Plan public engagement launched",
+      "description": "The City of London opened Phase 1 public consultation (running through September 30, 2024) to shape a new 10-year Storybook Gardens Master Plan.",
+      "sources": [
+        {
+          "name": "City of London: Developing Storybook Gardens 10-year Master Plan (archived Get Involved page)",
+          "url": "https://london.lillianskinner.ca/GetInvolved%2FDeveloping%20Storybook%20Gardens%2010-year%20Master%20Plan%2FMain.pdf",
+          "description": "Documents August-December 2024 community engagement window and feedback deadline of September 30, 2024. Checked 2026-12-24."
+        }
+      ]
     }
   ]
 }
