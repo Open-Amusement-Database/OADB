@@ -1,0 +1,134 @@
+{
+  "id": "mega-parc-electro",
+  "slug": "mega-parc-electro",
+  "draft": false,
+  "parkId": "q3332761",
+  "name": "Électro",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "Indoor Mack Rides powered family roller coaster circling Level 2 of Méga Parc. Originally opened in May 1988 as Capitale Express, it was one of four rides restored for the January 2019 Steampunk reopening with new trains and theming. Scheduled for annual maintenance January 11 to 31, 2027.",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "mack-powered-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 102,
+    "minUnaccompanied": 130,
+    "max": 198
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "maxSpeedKmh": 50,
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Méga Parc: Électro (EN)",
+      "url": "https://www.mega-parc.com/en/attractions/electro/",
+      "description": "Official ride page listing rider height/weight limits (40 to 51 in accompanied, 51 in unaccompanied, 78 in max, 330 lb max per car) and January 11 to 31, 2027 annual maintenance notice. Checked 2026-12-24."
+    },
+    {
+      "name": "Méga Parc: Official Park Map (EN PDF, Feb 2024)",
+      "url": "https://megaparcapiprd.wpenginepowered.com/wp-content/uploads/2024/02/carte-EN.pdf",
+      "description": "Places Électro on Level 2. Checked 2026-12-24."
+    },
+    {
+      "name": "Park World Online: Introducing Méga Parc (Jan 18, 2019)",
+      "url": "https://parkworld-online.com/introducing-mega-parc/",
+      "description": "Identifies Électro as a restored Mack Rides roller coaster. Checked 2026-12-24."
+    },
+    {
+      "name": "Coaster101: Revamped Méga Parc at Quebec City Mall Reopens (Jan 18, 2019)",
+      "url": "https://www.coaster101.com/2019/01/18/revamped-mega-parc-at-quebec-city-mall-reopens/",
+      "description": "Confirms former name Capitale Express, 1988 opening, Mack Rides builder, Steampunk trains, and top speed of roughly 31 mph (50 km/h). Checked 2026-12-24."
+    },
+    {
+      "name": "Blooloop: Quebec's Steampunk Mega Parc (Mar 15, 2019)",
+      "url": "https://blooloop.com/theme-park/in-depth/steampunk-mega-parc/",
+      "description": "Describes Électro as a refurbished Mack coaster circling the park perimeter (citing 1987 manufacture/order date vs 1988 park opening). Checked 2026-12-24."
+    },
+    {
+      "name": "Radio-Canada: Le nouveau Méga Parc inauguré aux Galeries de la Capitale (Jan 17, 2019)",
+      "url": "https://ici.radio-canada.ca/nouvelle/1147486/nouveau-mega-parc-inauguration-galeries-de-la-capitale-quebec",
+      "description": "Confirms restoration and renaming of the four retained classics with Les Ateliers du Carnaval. Checked 2026-12-24."
+    }
+  ],
+  "history": [
+    {
+      "date": "1988-05",
+      "title": "Opened as Capitale Express",
+      "description": "Opened with the original Méga Parc as Capitale Express.",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Capitale Express"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coaster101: Revamped Méga Parc at Quebec City Mall Reopens (Jan 18, 2019)",
+          "url": "https://www.coaster101.com/2019/01/18/revamped-mega-parc-at-quebec-city-mall-reopens/",
+          "description": "Confirms Capitale Express opened in 1988 with the original park."
+        }
+      ]
+    },
+    {
+      "date": "2017-09-04",
+      "title": "Closed for park reconstruction",
+      "description": "Closed temporarily during the 16-month Steampunk reconstruction; its rails remained inside the mall during refurbishment.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Radio-Canada: Dernière journée d'activités au Méga Parc (Sep 4, 2017)",
+          "url": "https://ici.radio-canada.ca/nouvelle/1053878/derniere-journee-dactivites-au-mega-parc-des-galeries-de-la-capitale",
+          "description": "Reports final day before renovation and retention of the coaster."
+        }
+      ]
+    },
+    {
+      "date": "2019-01-18",
+      "title": "Reopened as Électro",
+      "description": "Reopened with refurbished track, Steampunk theming, and new trains.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Capitale Express",
+          "newValue": "Électro"
+        },
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tac Tic Marketing / Méga Parc: Le Méga Parc ouvrira ses portes le 18 janvier 2019 (Dec 12, 2018)",
+          "url": "https://www.tacticmarketing.ca/le-mega-parc-ouvrira-ses-portes-le-18-janvier-2019-les-prochaines-etapes-dici-louverture/",
+          "description": "Confirms reopening on January 18, 2019 under the name Électro."
+        }
+      ]
+    }
+  ]
+}

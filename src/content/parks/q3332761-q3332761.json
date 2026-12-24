@@ -1,28 +1,425 @@
 {
   "id": "q3332761",
   "slug": "mega-parc",
+  "draft": false,
   "wikidataId": "Q3332761",
   "name": "Méga Parc",
   "status": "operating",
+  "featuredAttractionIds": [
+    "mega-parc-zenith",
+    "mega-parc-electro",
+    "mega-parc-pendule",
+    "mega-parc-piston",
+    "mega-parc-carrousel"
+  ],
   "address": {
+    "streetAddress": "5401 Boulevard des Galeries",
     "locality": "Quebec City",
-    "countryCode": "CA"
+    "region": "Quebec",
+    "postalCode": "G2K 1N4",
+    "countryCode": "CA",
+    "full": "5401 Boulevard des Galeries, Quebec City, QC G2K 1N4, Canada"
   },
-  "administrativeRegionLevel1": {
-    "name": "Quebec",
-    "wikidataId": "Q176"
+  "geo": {
+    "lat": 46.8296776,
+    "lng": -71.2996959
   },
-  "draft": true,
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Quebec"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Capitale-Nationale"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Urban agglomeration of Québec"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Quebec"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Les Rivières"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Neufchâtel-Est–Lebourgneuf"
+    }
+  ],
+  "timezone": "America/Toronto",
+  "website": "https://www.mega-parc.com/",
+  "wikipedia": "https://fr.wikipedia.org/wiki/M%C3%A9ga_Parc",
+  "areaHectares": 0.8,
   "socials": {
     "facebook": "https://www.facebook.com/nouveaumegaparc",
     "instagram": "https://www.instagram.com/mega_parc",
     "tiktok": "https://www.tiktok.com/@mega_parc"
   },
+  "ownership": [
+    {
+      "organizationId": "les-developpements-iberville",
+      "stakePercent": 50,
+      "effectiveFrom": "1988-05",
+      "effectiveTo": "2005-12-01",
+      "notes": "Marcel Adams's Les Développements Iberville Limitée developed Les Galeries de la Capitale with a 50% stake alongside Eaton Properties (25%) and Markborough Properties (25%) at the 1981 mall opening, and built Méga Parc in May 1988.",
+      "sources": [
+        {
+          "name": "Le Soleil: Les Galeries de la Capitale, le centre commercial qu'on croyait voué à l'échec (May 3, 2014)",
+          "url": "https://www.lesoleil.com/affaires/les-galeries-de-la-capitale-le-centre-commercial-quon-croyait-voue-a-lechec-780ca4cb6369a986326cac908a3a481c",
+          "description": "Reports the initial 50/25/25 ownership structure and the $14M May 1988 opening of Méga Parc. Checked 2026-12-24."
+        },
+        {
+          "name": "Wikipedia (fr): Galeries de la Capitale",
+          "url": "https://fr.wikipedia.org/wiki/Galeries_de_la_Capitale",
+          "description": "Secondary summary confirming the December 1, 2005 sale date. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "cpp-investments",
+      "stakePercent": 80,
+      "effectiveFrom": "2005-12-01",
+      "effectiveTo": "2013-06",
+      "notes": "Initial 80% stake acquired December 1, 2005 for C$358M alongside Osmington (10%) and Westerkirk (10%), managed by Redcliff. Le Soleil (May 3, 2014) notes CPP Investments later became 100% owner prior to the June 2013 joint venture with Oxford Properties.",
+      "sources": [
+        {
+          "name": "Le Soleil: Les Galeries de la Capitale, le centre commercial qu'on croyait voué à l'échec (May 3, 2014)",
+          "url": "https://www.lesoleil.com/affaires/les-galeries-de-la-capitale-le-centre-commercial-quon-croyait-voue-a-lechec-780ca4cb6369a986326cac908a3a481c",
+          "description": "Documents the December 2005 80/10/10 sale and subsequent 100% CPP ownership before June 2013. Checked 2026-12-24."
+        },
+        {
+          "name": "Wikipedia (fr): Galeries de la Capitale",
+          "url": "https://fr.wikipedia.org/wiki/Galeries_de_la_Capitale",
+          "description": "Cites December 1, 2005 sale price of C$358M and Redcliff management mandate. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "cpp-investments",
+      "stakePercent": 50,
+      "effectiveFrom": "2013-06",
+      "effectiveTo": "2024-10-01",
+      "notes": "Held a 50% joint venture interest in Les Galeries de la Capitale alongside Oxford Properties Group until the October 1, 2024 sale to Primaris REIT.",
+      "sources": [
+        {
+          "name": "CPP Investments: June 10, 2013 Joint Venture Release (PDF)",
+          "url": "https://cdn2.cppinvestments.com/wp-content/uploads/migrated/documents/headline_custom_pdf/CPPIB_Press_Release_June_102013.pdf",
+          "description": "Confirms expansion of the 50/50 retail joint venture with Oxford Properties covering Les Galeries de la Capitale."
+        },
+        {
+          "name": "Canadian Lawyer: Primaris REIT acquires Les Galeries de la Capitale for $325 million",
+          "url": "https://www.canadianlawyermag.com/cl-plus/deals/1873",
+          "description": "Names Oxford Properties Group and CPP Investments as vendors to Primaris REIT. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "oxford-properties-group",
+      "stakePercent": 50,
+      "effectiveFrom": "2013-06",
+      "effectiveTo": "2024-10-01",
+      "notes": "Real estate arm of OMERS; held a 50% joint venture interest alongside CPP Investments until selling to Primaris REIT on October 1, 2024.",
+      "sources": [
+        {
+          "name": "Marketwired / Yahoo Finance: Oxford Properties and CPPIB Expand Canadian Retail Joint Venture (Jun 10, 2013)",
+          "url": "https://finance.yahoo.com/news/oxford-properties-cppib-expand-canadian-150000829.html",
+          "description": "Announces Oxford Properties' 50% stake and management role starting June 2013. Checked 2026-12-24."
+        },
+        {
+          "name": "RENX: Primaris to acquire Les Galeries de la Capitale mall for $325M (Sep 25, 2024)",
+          "url": "https://renx.ca/primaris-to-acquire-les-galeries-de-la-capitale-mall-for-325m",
+          "description": "Reports the sale from Oxford Properties scheduled to close October 1, 2024. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "primaris-reit",
+      "stakePercent": 100,
+      "effectiveFrom": "2024-10-01",
+      "notes": "Wholly owns Les Galeries de la Capitale, explicitly including Méga Parc in its reported property NOI, following the C$325M acquisition closed October 1, 2024.",
+      "sources": [
+        {
+          "name": "Primaris REIT: Q3 Quarterly Report 2026 (PDF)",
+          "url": "https://s205.q4cdn.com/303814843/files/content_files/PrimarisREIT_Q32026_QrtReport-FINAL.pdf",
+          "description": "Pages 23, 29, 33 to 34, and 110 confirm October 1, 2024 acquisition and 100% ownership of Les Galeries de la Capitale, noting Cash NOI includes Méga Parc (separate from the 25% co-owned Complexes de la Capitale out-parcels). Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "oxford-properties-group",
+      "effectiveFrom": "2013-06",
+      "effectiveTo": "2024-10-01",
+      "notes": "Managed Les Galeries de la Capitale and Méga Parc operations from June 2013 through the October 1, 2024 sale, including the 2017 to 2019 Steampunk redevelopment.",
+      "sources": [
+        {
+          "name": "Marketwired / Yahoo Finance: Oxford Properties and CPPIB Expand Canadian Retail Joint Venture (Jun 10, 2013)",
+          "url": "https://finance.yahoo.com/news/oxford-properties-cppib-expand-canadian-150000829.html",
+          "description": "Confirms Oxford took on management responsibilities in June 2013. Checked 2026-12-24."
+        },
+        {
+          "name": "Blooloop: Quebec's Steampunk Mega Parc (Mar 15, 2019)",
+          "url": "https://blooloop.com/theme-park/in-depth/steampunk-mega-parc/",
+          "description": "Interviews Oxford Properties' assistant director of Méga Parc regarding operations and the 2019 reopening. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "primaris-reit",
+      "effectiveFrom": "2024-10-01",
+      "notes": "Operates Méga Parc directly through its internal vertically integrated management platform following the October 1, 2024 acquisition. Live Méga Parc contact details list a @primarisreit.com sales representative.",
+      "sources": [
+        {
+          "name": "Primaris REIT: Q3 Quarterly Report 2026 (PDF)",
+          "url": "https://s205.q4cdn.com/303814843/files/content_files/PrimarisREIT_Q32026_QrtReport-FINAL.pdf",
+          "description": "Page 3 describes Primaris's fully internal, vertically integrated national management platform; page 29 notes Les Galeries de la Capitale includes Méga Parc. Checked 2026-12-24."
+        },
+        {
+          "name": "Agence Théo: Un nouveau directeur général prend les commandes du Méga Parc (Sep 15, 2025)",
+          "url": "https://agencetheo.com/communiques/un-nouveau-directeur-general-prend-les-commandes-du-mega-parc",
+          "description": "Primaris REIT announcement appointing Kim Villeneuve as general manager of Méga Parc effective June 2, 2025. Checked 2026-12-24."
+        },
+        {
+          "name": "Méga Parc: Science Packages (Technoscience)",
+          "url": "https://www.mega-parc.com/en/pratical-informations/inventorium-forfaits-science/",
+          "description": "Live official page lists sales contact jleclerc@primarisreit.com. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "256b40d1-1c18-487a-8f41-9f1f2c6e611d"
+  ],
+  "primaryImageId": "256b40d1-1c18-487a-8f41-9f1f2c6e611d",
   "sources": [
     {
-      "name": "Méga Parc — official social accounts",
+      "name": "Méga Parc: official website (FR)",
       "url": "https://www.mega-parc.com/",
-      "description": "Official website links the facebook, instagram, tiktok accounts recorded in socials.  Checked 2026-11-18."
+      "description": "Confirms active year-round indoor operation, 5401 boulevard des Galeries address (Entrance F), holiday hours, 2027 annual passes, and official Facebook, Instagram, and TikTok links. Checked 2026-12-24."
+    },
+    {
+      "name": "Méga Parc: About (EN)",
+      "url": "https://www.mega-parc.com/en/about/",
+      "description": "States Méga Parc covers 86,000 square feet (approx. 0.80 ha) inside Les Galeries de la Capitale shopping centre. Atlas Mini-Golf added 4,200+ sq ft in November 2026 near Entrance G. Checked 2026-12-24."
+    },
+    {
+      "name": "Méga Parc: Plan your visit (EN)",
+      "url": "https://www.mega-parc.com/en/pratical-informations/",
+      "description": "Lists 15 wristband attractions (excluding Patinarium, Salle des machines, and Atlas Mini-Golf), year-round schedule, and 2027 annual pass dates. Checked 2026-12-24."
+    },
+    {
+      "name": "Méga Parc: Park policies (EN)",
+      "url": "https://www.mega-parc.com/en/pratical-informations/policy-regulations/",
+      "description": "Live visitor release naming Les Galeries de la Capitale, its owners, and managers. Checked 2026-12-24."
+    },
+    {
+      "name": "Méga Parc: Official Park Map (EN PDF, Feb 2024)",
+      "url": "https://megaparcapiprd.wpenginepowered.com/wp-content/uploads/2024/02/carte-EN.pdf",
+      "description": "Visually inspected three-level park map (Levels 0, 1, and 2) depicting 16 listed attractions including Salle des machines and Patinarium, with no Mini-Mousse and no named park regions. Checked 2026-12-24."
+    },
+    {
+      "name": "OpenStreetMap contributors: Méga Parc des Galeries de la Capitale (node/523284454)",
+      "url": "https://www.openstreetmap.org/node/523284454",
+      "description": "Node version 3 (2026-04-20, indoor=yes, tourism=theme_park) supplying verified coordinates 46.8296776, -71.2996959 and English administrative hierarchy (admin_level 4, 5, 6, 8, 9, 10) inside host mall building way/27503152 (Les Galeries de la Capitale, version 18, 2026-11-06). OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Wikidata: Q3332761",
+      "url": "https://www.wikidata.org/wiki/Q3332761",
+      "description": "Confirms Méga Parc identity and official website. Note Wikidata P625 coordinate (47.4578, -71.3298) is erroneous (north of Quebec City) and was not used."
+    },
+    {
+      "name": "Wikipedia (fr): Méga Parc",
+      "url": "https://fr.wikipedia.org/wiki/M%C3%A9ga_Parc",
+      "description": "Revision 240691492 (2026-10-25). Secondary summary of May 1988 opening, September 2017 closure, and January 18, 2019 reopening."
+    },
+    {
+      "name": "Radio-Canada: Dernière journée d'activités au Méga Parc (Sep 4, 2017)",
+      "url": "https://ici.radio-canada.ca/nouvelle/1053878/derniere-journee-dactivites-au-mega-parc-des-galeries-de-la-capitale",
+      "description": "Reports final operating day before the C$52M reconstruction, temporary Méga Parc Éphémère, and an approximate pre-2017 attendance of 450,000 visitors per year. Checked 2026-12-24."
+    },
+    {
+      "name": "Tac Tic Marketing / Méga Parc: Le Méga Parc ouvrira ses portes le 18 janvier 2019 (Dec 12, 2018)",
+      "url": "https://www.tacticmarketing.ca/le-mega-parc-ouvrira-ses-portes-le-18-janvier-2019-les-prochaines-etapes-dici-louverture/",
+      "description": "Official reopening release detailing January 16 to 17, 2019 soft openings, January 18, 2019 public opening, 18 attractions (14 new and 4 restored), and Méga Parc Éphémère running through December 31, 2018."
+    },
+    {
+      "name": "Radio-Canada: Le nouveau Méga Parc inauguré aux Galeries de la Capitale (Jan 17, 2019)",
+      "url": "https://ici.radio-canada.ca/nouvelle/1147486/nouveau-mega-parc-inauguration-galeries-de-la-capitale-quebec",
+      "description": "Covers the media inauguration, C$52M investment, Steampunk theme, and January 18, 2019 reopening. Checked 2026-12-24."
+    },
+    {
+      "name": "Park World Online: Introducing Méga Parc (Jan 18, 2019)",
+      "url": "https://parkworld-online.com/introducing-mega-parc/",
+      "description": "Trade coverage naming manufacturers for all 18 reopening attractions. Checked 2026-12-24."
+    },
+    {
+      "name": "LemayMichaud: Méga Parc",
+      "url": "https://www.lemaymichaud.com/projets/mega-parc",
+      "description": "Architecture firm project page detailing the 2017 to 2019 renovation across four levels, pyrite excavation, and Carnaval de Québec collaboration. Checked 2026-12-24."
+    },
+    {
+      "name": "Agence Théo / Méga Parc: Une nouvelle attraction ouvre demain au Méga Parc (Nov 5, 2026)",
+      "url": "https://agencetheo.com/communiques/une-nouvelle-attraction-ouvre-demain-au-mega-parc",
+      "description": "Official press release confirming the November 6, 2026 opening of Atlas Mini-Golf (18 holes, 4,200+ sq ft, near C$1M investment) and its souvenir shop. Checked 2026-12-24."
+    },
+    {
+      "name": "Le Carrefour de Québec: Un mini-golf de 18 trous s'installe au Méga Parc dès l'automne (Jun 9, 2026)",
+      "url": "https://www.carrefourdequebec.com/2026/06/un-mini-golf-de-18-trous-sinstalle-au-mega-parc-des-lautomne/",
+      "description": "Reports the June 2026 announcement of Atlas Mini-Golf and Primaris REIT ownership. Checked 2026-12-24."
+    }
+  ],
+  "history": [
+    {
+      "date": "1988-05",
+      "title": "Opened inside Les Galeries de la Capitale",
+      "description": "Les Galeries de la Capitale opened Méga Parc as a C$14M indoor amusement park featuring a regulation-size skating rink and family rides.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Le Soleil: Les Galeries de la Capitale, le centre commercial qu'on croyait voué à l'échec (May 3, 2014)",
+          "url": "https://www.lesoleil.com/affaires/les-galeries-de-la-capitale-le-centre-commercial-quon-croyait-voue-a-lechec-780ca4cb6369a986326cac908a3a481c",
+          "description": "Confirms May 1988 opening and C$14M investment. Checked 2026-12-24."
+        },
+        {
+          "name": "Wikipedia (fr): Méga Parc",
+          "url": "https://fr.wikipedia.org/wiki/M%C3%A9ga_Parc",
+          "description": "Lists May 1988 opening citing archived galeriesdelacapitale.com page."
+        }
+      ]
+    },
+    {
+      "date": "2005-12-01",
+      "title": "Sold to CPP Investments, Osmington, and Westerkirk",
+      "description": "Les Galeries de la Capitale (including Méga Parc) was sold for C$358M to CPP Investments (80%), Osmington (10%), and Westerkirk (10%), with Redcliff appointed to manage the centre.",
+      "sources": [
+        {
+          "name": "Le Soleil: Les Galeries de la Capitale, le centre commercial qu'on croyait voué à l'échec (May 3, 2014)",
+          "url": "https://www.lesoleil.com/affaires/les-galeries-de-la-capitale-le-centre-commercial-quon-croyait-voue-a-lechec-780ca4cb6369a986326cac908a3a481c",
+          "description": "Reports December 2005 80/10/10 sale structure. Checked 2026-12-24."
+        },
+        {
+          "name": "Wikipedia (fr): Galeries de la Capitale",
+          "url": "https://fr.wikipedia.org/wiki/Galeries_de_la_Capitale",
+          "description": "Gives exact sale date December 1, 2005, price C$358M, and Redcliff management mandate."
+        }
+      ]
+    },
+    {
+      "date": "2013-06",
+      "title": "Oxford Properties enters 50/50 joint venture and assumes management",
+      "description": "Oxford Properties Group acquired a 50% stake in Les Galeries de la Capitale alongside CPP Investments (50%) and took over mall and park management.",
+      "sources": [
+        {
+          "name": "Marketwired / Yahoo Finance: Oxford Properties and CPPIB Expand Canadian Retail Joint Venture (Jun 10, 2013)",
+          "url": "https://finance.yahoo.com/news/oxford-properties-cppib-expand-canadian-150000829.html",
+          "description": "Announces the 50/50 joint venture and Oxford management role. Checked 2026-12-24."
+        },
+        {
+          "name": "Le Soleil: Les Galeries de la Capitale, le centre commercial qu'on croyait voué à l'échec (May 3, 2014)",
+          "url": "https://www.lesoleil.com/affaires/les-galeries-de-la-capitale-le-centre-commercial-quon-croyait-voue-a-lechec-780ca4cb6369a986326cac908a3a481c",
+          "description": "Dates Oxford Properties' ownership and management start to June 3, 2013."
+        }
+      ]
+    },
+    {
+      "date": "2017-09-04",
+      "imageIds": [
+        "5e8ceb16-08d4-4f66-895d-978abab305d2"
+      ],
+      "title": "Original Méga Parc closed for Steampunk reconstruction",
+      "description": "Final operating day of the 1988 configuration ahead of a C$52M, 16-month Steampunk reconstruction. A temporary pop-up, Méga Parc Éphémère, operated inside the mall through December 31, 2018.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Radio-Canada: Dernière journée d'activités au Méga Parc (Sep 4, 2017)",
+          "url": "https://ici.radio-canada.ca/nouvelle/1053878/derniere-journee-dactivites-au-mega-parc-des-galeries-de-la-capitale",
+          "description": "Contemporaneous report covering the final operating day and start of reconstruction on September 5, 2017. Checked 2026-12-24."
+        },
+        {
+          "name": "Tac Tic Marketing / Méga Parc: Le Méga Parc ouvrira ses portes le 18 janvier 2019 (Dec 12, 2018)",
+          "url": "https://www.tacticmarketing.ca/le-mega-parc-ouvrira-ses-portes-le-18-janvier-2019-les-prochaines-etapes-dici-louverture/",
+          "description": "Confirms Méga Parc Éphémère ran through December 31, 2018."
+        }
+      ]
+    },
+    {
+      "date": "2019-01-18",
+      "title": "Reopened after C$52M Steampunk redevelopment",
+      "description": "Grand reopening at 10:00 a.m. following ticketed soft openings on January 16 and 17, 2019 and media preview on January 17, unveiling 18 attractions (14 new and 4 restored classics: Électro, Carrousel, Condor, and Force G).",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tac Tic Marketing / Méga Parc: Le Méga Parc ouvrira ses portes le 18 janvier 2019 (Dec 12, 2018)",
+          "url": "https://www.tacticmarketing.ca/le-mega-parc-ouvrira-ses-portes-le-18-janvier-2019-les-prochaines-etapes-dici-louverture/",
+          "description": "Official release confirming soft openings and January 18, 2019 public opening."
+        },
+        {
+          "name": "Radio-Canada: Le nouveau Méga Parc inauguré aux Galeries de la Capitale (Jan 17, 2019)",
+          "url": "https://ici.radio-canada.ca/nouvelle/1147486/nouveau-mega-parc-inauguration-galeries-de-la-capitale-quebec",
+          "description": "Confirms January 17 media preview and January 18 reopening. Checked 2026-12-24."
+        },
+        {
+          "name": "Park World Online: Introducing Méga Parc (Jan 18, 2019)",
+          "url": "https://parkworld-online.com/introducing-mega-parc/",
+          "description": "Opening-day trade coverage detailing the 18 attractions and C$52M budget. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2024-10-01",
+      "title": "Acquired by Primaris REIT",
+      "description": "Primaris REIT completed its C$325M acquisition of Les Galeries de la Capitale, including Méga Parc, from Oxford Properties Group and CPP Investments, assuming direct internal management.",
+      "sources": [
+        {
+          "name": "Primaris REIT: Q3 Quarterly Report 2026 (PDF)",
+          "url": "https://s205.q4cdn.com/303814843/files/content_files/PrimarisREIT_Q32026_QrtReport-FINAL.pdf",
+          "description": "Page 23 confirms the October 1, 2024 acquisition date; page 29 notes Cash NOI includes Méga Parc. Checked 2026-12-24."
+        },
+        {
+          "name": "RENX: Primaris to acquire Les Galeries de la Capitale mall for $325M (Sep 25, 2024)",
+          "url": "https://renx.ca/primaris-to-acquire-les-galeries-de-la-capitale-mall-for-325m",
+          "description": "Reports C$325M transaction price and scheduled October 1 closing. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Opened Atlas Mini-Golf",
+      "description": "Inaugurated Atlas Mini-Golf, an 18-hole, 4,200+ sq ft themed indoor mini-golf attraction (near C$1M investment) with a souvenir shop on Level 1 near Entrance G.",
+      "sources": [
+        {
+          "name": "Agence Théo / Méga Parc: Une nouvelle attraction ouvre demain au Méga Parc (Nov 5, 2026)",
+          "url": "https://agencetheo.com/communiques/une-nouvelle-attraction-ouvre-demain-au-mega-parc",
+          "description": "November 5, 2026 press release announcing opening the following day (November 6, 2026). Checked 2026-12-24."
+        },
+        {
+          "name": "Voilà Québec: Un nouveau mini-golf de 18 trous ouvre au Méga Parc (Nov 5, 2026)",
+          "url": "https://voilaquebec.com/mini-golf-de-18-trous-au-mega-parc/",
+          "description": "Corroborates November 6, 2026 opening and local Quebec collaborators. Checked 2026-12-24."
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,74 @@
+{
+  "id": "mega-parc-zenith",
+  "slug": "mega-parc-zenith",
+  "draft": false,
+  "parkId": "q3332761",
+  "name": "Zénith",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "North America's first spokeless (hubless) Ferris wheel, located on Level 0 of Méga Parc. Built by Larson International, the 76 ft (24 m) diameter wheel rises roughly 80 ft to its top with dual-sided gondolas seating up to 4 guests each (96 simultaneous riders total, 680 lb / 308.4 kg max per gondola) and is wheelchair accessible.",
+  "manufacturerIds": [
+    "larson-international"
+  ],
+  "rideModel": {
+    "rideModelId": "larson-hubless-ferris-wheel"
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 122
+  },
+  "capacity": {
+    "simultaneousRiders": 96,
+    "seatsPerVehicle": 4,
+    "ridersPerHour": 750,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Larson International lists 750 riders per hour theoretical capacity for the Hubless Ferris Wheel. Blooloop reports 96 simultaneous riders across both sides at Méga Parc."
+  },
+  "sources": [
+    {
+      "name": "Méga Parc: Zénith (EN)",
+      "url": "https://www.mega-parc.com/en/attractions/zenith/",
+      "description": "Official page confirming 48 in (121.9 cm) unaccompanied height, max 4 riders or 680 lb (308.4 kg) per gondola, and wheelchair accessibility. Checked 2026-12-24."
+    },
+    {
+      "name": "Méga Parc: Official Park Map (EN PDF, Feb 2024)",
+      "url": "https://megaparcapiprd.wpenginepowered.com/wp-content/uploads/2024/02/carte-EN.pdf",
+      "description": "Places Zénith on Level 0 with Télégraphe running through its center. Checked 2026-12-24."
+    },
+    {
+      "name": "Larson International: Hubless Ferris Wheel",
+      "url": "https://larsonintl.com/ride/the-hubless-wheel/",
+      "description": "Manufacturer catalog page claiming 750 THRC, 73 ft by 16 ft footprint, and dual-sided gondola design. Checked 2026-12-24."
+    },
+    {
+      "name": "Park World Online: Introducing Méga Parc (Jan 18, 2019)",
+      "url": "https://parkworld-online.com/introducing-mega-parc/",
+      "description": "Identifies Zénith as a 76 ft (24 m) diameter Hubless Wheel from Larson International. Checked 2026-12-24."
+    },
+    {
+      "name": "Blooloop: Quebec's Steampunk Mega Parc (Mar 15, 2019)",
+      "url": "https://blooloop.com/theme-park/in-depth/steampunk-mega-parc/",
+      "description": "Reports 80 ft height from ground to top, 16 in ceiling clearance, 96-rider capacity, and option to operate one or both sides. Checked 2026-12-24."
+    }
+  ],
+  "history": [
+    {
+      "date": "2019-01-18",
+      "title": "Opened",
+      "description": "Opened with the redesigned Méga Parc as the first spokeless Ferris wheel in North America.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Park World Online: Introducing Méga Parc (Jan 18, 2019)",
+          "url": "https://parkworld-online.com/introducing-mega-parc/",
+          "description": "Opening-day report confirming January 18, 2019 debut."
+        }
+      ]
+    }
+  ]
+}

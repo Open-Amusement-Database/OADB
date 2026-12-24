@@ -1,0 +1,68 @@
+{
+  "id": "mega-parc-patinoire",
+  "slug": "mega-parc-patinoire",
+  "draft": false,
+  "parkId": "q3332761",
+  "name": "Patinoire",
+  "status": "removed",
+  "attractionType": "activity",
+  "environment": "indoor",
+  "description": "Original 17,000 sq ft regulation-size central indoor ice-skating rink at Méga Parc, opened in May 1988. Closed September 4, 2017 and replaced during the 2017 to 2019 reconstruction by the perimeter Patinarium ice trail.",
+  "rideModel": "notApplicable",
+  "sources": [
+    {
+      "name": "Le Soleil: Les Galeries de la Capitale, le centre commercial qu'on croyait voué à l'échec (May 3, 2014)",
+      "url": "https://www.lesoleil.com/affaires/les-galeries-de-la-capitale-le-centre-commercial-quon-croyait-voue-a-lechec-780ca4cb6369a986326cac908a3a481c",
+      "description": "Quotes general manager Yves Bois confirming a regulation-size skating rink was built for the May 1988 Méga Parc opening. Checked 2026-12-24."
+    },
+    {
+      "name": "Info-Culture: Le Méga Parc des Galeries de la Capitale a maintenant un nouveau manège: Forge G (Jun 21, 2012)",
+      "url": "https://info-culture.biz/2012/06/21/le-mega-parc-des-galeries-de-la-capitale-a-maintenant-un-nouveau-manege-forge-g/",
+      "description": "Reports the skating rink measured 17,000 square feet. Checked 2026-12-24."
+    },
+    {
+      "name": "Radio-Canada: Dernière journée d'activités au Méga Parc (Sep 4, 2017)",
+      "url": "https://ici.radio-canada.ca/nouvelle/1053878/derniere-journee-dactivites-au-mega-parc-des-galeries-de-la-capitale",
+      "description": "Confirms the central ice rink would be removed and replaced by the perimeter indoor skating trail starting September 5, 2017. Checked 2026-12-24."
+    }
+  ],
+  "history": [
+    {
+      "date": "1988-05",
+      "title": "Opened with the original Méga Parc",
+      "description": "Opened as a central regulation-size indoor skating rink.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Le Soleil: Les Galeries de la Capitale, le centre commercial qu'on croyait voué à l'échec (May 3, 2014)",
+          "url": "https://www.lesoleil.com/affaires/les-galeries-de-la-capitale-le-centre-commercial-quon-croyait-voue-a-lechec-780ca4cb6369a986326cac908a3a481c",
+          "description": "Confirms rink debuted with the May 1988 opening of Méga Parc."
+        }
+      ]
+    },
+    {
+      "date": "2017-09-04",
+      "title": "Closed ahead of reconstruction",
+      "description": "Closed after the final operating day and replaced by the Patinarium ice-skating trail.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Radio-Canada: Dernière journée d'activités au Méga Parc (Sep 4, 2017)",
+          "url": "https://ici.radio-canada.ca/nouvelle/1053878/derniere-journee-dactivites-au-mega-parc-des-galeries-de-la-capitale",
+          "description": "Confirms removal of the central rink for the 2017 to 2019 redevelopment."
+        }
+      ]
+    }
+  ]
+}
