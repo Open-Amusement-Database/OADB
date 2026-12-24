@@ -4,13 +4,12 @@ Checked 23 December 2026. This targeted search found 28 candidates in 15 countri
 
 The comparison included all 2,182 park records worldwide, including 559 drafts, and the 958 [archived exclusions](../reports/park-scope-audit-2026-11-17/README.md). Names, locations, histories and related records helped distinguish neighbouring or renamed sites. The scope includes fixed ride parks and substantial ride areas in mixed venues. Seasonal openings alone do not rule out a permanent site.
 
-## 24 candidates with published visitor information
+## Candidates with published visitor information
 
-Each linked source supports the venue or its rides. The 28 draft records need verification of operating status, site continuity and identity. The initial status is provisional, especially where a closure was announced. The [country files](../reports/unmatched-rides/) hold individual ride leads. No full attraction inventories were attempted.
+Each linked source supports the venue or its rides. The remaining draft records need verification of operating status, site continuity and identity. The initial status is provisional, especially where a closure was announced. The [country files](../reports/unmatched-rides/) hold individual ride leads. The initial search did not cover full attraction inventories.
 
 | Country | Draft ID | Park and source | Evidence and follow-up |
 | --- | --- | --- | --- |
-| Bulgaria | `detski-kat-varna` | [Detski Kat (Детски кът), Varna](https://detskikat.com/%D0%92%D0%9B%D0%90%D0%9A-%D0%94%D0%A0%D0%90%D0%9A%D0%9E%D0%9D-varna-26) | The [city](https://visit.varna.bg/en/detski_kat.html) places the amusement park in the Sea Garden. The operator describes the Dragon train alongside a wider ride offering. |
 | Bulgaria | `detski-kat-burgas` | [Detski Kat (Детски кът), Burgas](https://detskikat.com/%D0%A1%D0%95%D0%9C%D0%95%D0%99%D0%9D%D0%98-%D0%90%D0%A2%D0%A0%D0%90%D0%9A%D0%A6%D0%98%D0%9E%D0%9D%D0%98-bourgas-2-%D0%BA%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F) | The [Burgas site](https://detskikat.com/детски-кът-bourgas-бургас) has its own listing for bumper cars, a Tagada and a duck convoy. |
 | Bulgaria | `luna-park-sunny-beach` | [Luna Park Sunny Beach, Slanchev Bryag](https://visitnessebar.bg/visit-place/40) | Nessebar tourism documents a coaster, family rides and thrill rides. The existing [pirate ship](../../src/content/attractions/adventure-island-pirat-galleon.json) and [octopus](../../src/content/attractions/halmstad-blackfisken.json) mention possible transfers. Verify them separately. |
 | France | `parc-attractions-chamonix` | [Parc d’attractions de Chamonix, Chamonix-Mont-Blanc](https://www.chamonix.com/activites-automne/parc-d-attractions-de-chamonix) | The tourist office lists a carousel, looping rides and a boat jump alongside the [alpine coaster](https://chamonixparc.com/index.php/fr/ete/luge-de-chamonix.html). |
