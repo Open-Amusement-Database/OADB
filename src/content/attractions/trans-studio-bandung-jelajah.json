@@ -1,0 +1,121 @@
+{
+  "id": "trans-studio-bandung-jelajah",
+  "slug": "trans-studio-bandung-jelajah",
+  "draft": false,
+  "name": "Jelajah",
+  "parkId": "q4210050",
+  "enclosingParkRegionId": "trans-studio-bandung-lost-city",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "A jungle-themed Super Flume with two lifts, inflatable boats and a final waterfall splashdown.",
+  "sources": [
+    {
+      "name": "Trans Studio Bandung — Jelajah",
+      "url": "https://www.transentertainment.com/transstudio/bandung/arena/BD-23/jelajah",
+      "description": "Operator calls the waterfall descent 13 m and lists the 120 cm minimum."
+    },
+    {
+      "name": "Trans Studio Bandung — operator guide map",
+      "url": "https://drive.google.com/file/d/1PhK2fzw2YuuO3maqBmG9RCBuxie5L8zZ/preview",
+      "description": "Undated map linked by the operations board, checked 24 December 2026. Identifies Jelajah and locates its entrance in Lost City."
+    },
+    {
+      "name": "Interlink — Wahana Jelajah project",
+      "url": "https://www.interlink-lg.com/case-studies/wahana-jelajah/",
+      "description": "Manufacturer identifies a two-lift Super Flume in Bandung with conveyor lifts, two-abreast inflatable boats and a 9 m final drop. Its 2010 project year precedes the public park opening."
+    },
+    {
+      "name": "Trans Studio Bandung — 2025 holiday programme",
+      "url": "https://www.transentertainment.com/transstudio/bandung/informasi-lainnya/BD-368/end-year-show-happy-holiday-pertunjukan-hangat-untuk-merayakan-akhir-tahun-di-trans-studio-bandung",
+      "description": "Operator’s seasonal article markets Jelajah with a 15 m waterfall descent."
+    },
+    {
+      "name": "Trans Studio Bandung — live operations board",
+      "url": "https://teurl.id/map/tsb?embed=1&lang=en",
+      "description": "Checked 24 December 2026. The operator’s board lists current attractions, their daily availability and the live show schedule."
+    },
+    {
+      "name": "ANTARA — June 2011 attraction roster",
+      "url": "https://www.antaranews.com/berita/263617/ini-20-wahana-di-trans-studio-bandung",
+      "description": "Identifies the attraction in the launch roster."
+    }
+  ],
+  "history": [
+    {
+      "date": "2011-06",
+      "title": "Opened at Trans Studio Bandung",
+      "sources": [
+        {
+          "name": "ANTARA — June 2011 attraction roster",
+          "url": "https://www.antaranews.com/berita/263617/ini-20-wahana-di-trans-studio-bandung",
+          "description": "Identifies the attraction in the launch roster."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "interlink-super-flume"
+  },
+  "manufacturerIds": [
+    "interlink-lg"
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "waterCurrent",
+      "conveyor",
+      "gravity"
+    ],
+    "metricCandidates": {
+      "dropM": [
+        {
+          "value": 9,
+          "sources": [
+            {
+              "name": "Interlink — Wahana Jelajah project",
+              "url": "https://www.interlink-lg.com/case-studies/wahana-jelajah/",
+              "description": "Manufacturer identifies a two-lift Super Flume in Bandung with conveyor lifts, two-abreast inflatable boats and a 9 m final drop. Its 2010 project year precedes the public park opening."
+            }
+          ]
+        },
+        {
+          "value": 13,
+          "sources": [
+            {
+              "name": "Trans Studio Bandung — Jelajah",
+              "url": "https://www.transentertainment.com/transstudio/bandung/arena/BD-23/jelajah",
+              "description": "Describes a 13 m waterfall descent and the 120 cm minimum."
+            },
+            {
+              "name": "ANTARA — June 2011 attraction roster",
+              "url": "https://www.antaranews.com/berita/263617/ini-20-wahana-di-trans-studio-bandung",
+              "description": "Identifies the attraction in the launch roster."
+            }
+          ]
+        },
+        {
+          "value": 15,
+          "sources": [
+            {
+              "name": "Trans Studio Bandung — 2025 holiday programme",
+              "url": "https://www.transentertainment.com/transstudio/bandung/informasi-lainnya/BD-368/end-year-show-happy-holiday-pertunjukan-hangat-untuk-merayakan-akhir-tahun-di-trans-studio-bandung",
+              "description": "Operator’s seasonal article markets Jelajah with a 15 m waterfall descent."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 120
+  }
+}

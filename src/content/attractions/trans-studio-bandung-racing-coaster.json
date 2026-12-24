@@ -1,0 +1,133 @@
+{
+  "id": "trans-studio-bandung-racing-coaster",
+  "slug": "trans-studio-bandung-racing-coaster",
+  "draft": false,
+  "name": "Racing Coaster",
+  "parkId": "q4210050",
+  "enclosingParkRegionId": "trans-studio-bandung-studio-central",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "mixed",
+  "description": "Premier Rides steel shuttle coaster with an inverted top hat and a vertical spike. The ride launches out of the station and returns backwards.",
+  "sources": [
+    {
+      "name": "Trans Studio Bandung — Racing Coaster",
+      "url": "https://www.transentertainment.com/transstudio/bandung/arena/BD-6/racing-coaster",
+      "description": "Current name, launch and backward return, minimum height and operator figures."
+    },
+    {
+      "name": "Trans Studio Bandung — operator guide map",
+      "url": "https://drive.google.com/file/d/1PhK2fzw2YuuO3maqBmG9RCBuxie5L8zZ/preview",
+      "description": "Undated map linked by the operations board, checked 24 December 2026. Identifies Racing Coaster and locates its entrance in Studio Central."
+    },
+    {
+      "name": "Premier Rides — Tower Launch Coaster, Yamaha Racing Coaster",
+      "url": "https://premier-rides.com/products/",
+      "description": "Installation entry gives 275 m of track, 40 m tower height, 25 m top hat and one 12-seat train. The current technical catalog is preferred for the tower measurement."
+    },
+    {
+      "name": "Amusement Today — August 2011, p. 5",
+      "url": "https://amusementtoday.com/backissues/at_august_2011_web.pdf#page=5",
+      "description": "Launch-era account identifies Premier, LIM propulsion, the inverted top hat and the vertical spike. Quotes launch-era figures of 164 feet overall and over 62 mph, the latter a lower bound."
+    },
+    {
+      "name": "Trans Studio Bandung — live operations board",
+      "url": "https://teurl.id/map/tsb?embed=1&lang=en",
+      "description": "Checked 24 December 2026. The operator’s board lists current attractions, their daily availability and the live show schedule."
+    },
+    {
+      "name": "ANTARA — Yamaha Racing Coaster in the opening roster",
+      "url": "https://www.antaranews.com/berita/263617/ini-20-wahana-di-trans-studio-bandung",
+      "description": "Names Yamaha Racing Coaster among the rides at the time of the June 2011 public opening."
+    }
+  ],
+  "history": [
+    {
+      "date": "2011-06-18",
+      "title": "Opened as Yamaha Racing Coaster",
+      "sources": [
+        {
+          "name": "ANTARA — Yamaha Racing Coaster in the opening roster",
+          "url": "https://www.antaranews.com/berita/263617/ini-20-wahana-di-trans-studio-bandung",
+          "description": "Names Yamaha Racing Coaster among the rides at the time of the June 2011 public opening."
+        },
+        {
+          "name": "Amusement Today — August 2011, p. 5",
+          "url": "https://amusementtoday.com/backissues/at_august_2011_web.pdf#page=5",
+          "description": "Confirms operation at the park’s public opening."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "description": "The park now lists it as Racing Coaster. The date the sponsor name was dropped is unverified."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "premier-custom-launch-coaster"
+  },
+  "manufacturerIds": [
+    "premier-rides"
+  ],
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 2,
+    "seatsPerVehicle": 12,
+    "notes": "Twelve seats per train, six per car, according to Premier Rides."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "limLaunch",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "lengthM": 275,
+    "metrics": {
+      "inversionsCount": 1,
+      "maxSpeedKmh": 120
+    },
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 40,
+          "sources": [
+            {
+              "name": "Premier Rides — Tower Launch Coaster, Yamaha Racing Coaster",
+              "url": "https://premier-rides.com/products/",
+              "description": "Installation entry gives 275 m of track, 40 m tower height, 25 m top hat and one 12-seat train. The current technical catalog is preferred for the tower measurement."
+            }
+          ]
+        },
+        {
+          "value": 50,
+          "sources": [
+            {
+              "name": "Trans Studio Bandung — Racing Coaster",
+              "url": "https://www.transentertainment.com/transstudio/bandung/arena/BD-6/racing-coaster",
+              "description": "The operating park describes a 50 m height, 120 km/h in 3.5 seconds and a 135 cm minimum."
+            },
+            {
+              "name": "Amusement Today — August 2011, p. 5",
+              "url": "https://amusementtoday.com/backissues/at_august_2011_web.pdf#page=5",
+              "description": "Launch-era account identifies Premier, LIM propulsion, the inverted top hat and the vertical spike. Quotes launch-era figures of 164 feet overall and over 62 mph, the latter a lower bound."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 135
+  },
+  "imageIds": [
+    "08504f5b-e3ec-44ab-ab3b-196d23b95911"
+  ],
+  "primaryImageId": "08504f5b-e3ec-44ab-ab3b-196d23b95911"
+}
