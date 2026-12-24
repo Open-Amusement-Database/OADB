@@ -5,24 +5,430 @@
   "name": "La Ronde",
   "status": "operating",
   "address": {
-    "locality": "Ville-Marie",
+    "streetAddress": "22 Chemin Macdonald",
+    "locality": "Montreal",
+    "region": "Quebec",
+    "postalCode": "H3C 6A3",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "Quebec",
-    "wikidataId": "Q176"
+  "geo": {
+    "lat": 45.523895,
+    "lng": -73.5352255
   },
-  "draft": true,
+  "timezone": "America/Toronto",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Canada"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Quebec"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Montreal (administrative region)"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Urban agglomeration of Montreal"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Montreal"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Ville-Marie"
+    }
+  ],
+  "website": "https://laronde.com/",
+  "wikipedia": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+  "featuredAttractionIds": [
+    "la-ronde-le-monstre",
+    "la-ronde-goliath",
+    "q3554352",
+    "astroworld-edn-r",
+    "q3220536"
+  ],
+  "imageIds": [
+    "25269faf-5b0a-403f-b557-c3b094e9a3f3",
+    "1e3341b7-755d-489b-890d-e0effafcdb13",
+    "8b251b0e-41c9-4a7c-aaba-c1c2b7ee1cfb",
+    "fbeac3f1-13d5-4596-8df0-833034939451"
+  ],
+  "primaryImageId": "25269faf-5b0a-403f-b557-c3b094e9a3f3",
+  "areaHectares": 59.08,
   "socials": {
     "facebook": "https://www.facebook.com/laronde.sixflags",
     "instagram": "https://www.instagram.com/larondesixflags",
+    "x": "https://twitter.com/larondesixflags",
     "tiktok": "https://www.tiktok.com/@larondemtl"
   },
+  "ownership": [
+    {
+      "organizationId": "city-of-montreal",
+      "effectiveFrom": "1967-04-28",
+      "effectiveTo": "2001-05-04",
+      "notes": "Municipal ownership of La Ronde park assets and land after Expo 67. The City of Montreal retains underlying ownership of the land beneath La Ronde under a long-term emphyteutic lease running through 2065.",
+      "sources": [
+        {
+          "name": "Wikipedia: La Ronde (amusement park)",
+          "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+          "description": "Documents Expo 67 origin, 34 years of municipal operation, and May 4, 2001 sale of park assets to Six Flags with long-term land lease."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+          "description": "Property schedule identifies City of Montreal as lessor of the 146-acre site through 2065."
+        }
+      ]
+    },
+    {
+      "organizationId": "city-of-montreal",
+      "effectiveFrom": "2001-05-04",
+      "notes": "Underlying landowner. The City of Montreal owns the land on Île Sainte-Hélène and leases the 146-acre park site under an emphyteutic lease expiring in 2065.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+          "description": "Property schedule lists 146 acres leased from City of Montreal through 2065."
+        },
+        {
+          "name": "Le Devoir: La Ronde sold to EPR Properties (March 5, 2026)",
+          "url": "https://www.ledevoir.com/economie/961272/ronde-vendue-nouveau-proprietaire",
+          "description": "Confirms the City of Montreal remains owner of the land following the 2026 sale to EPR Properties. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "six-flags-corporation-historical",
+      "effectiveFrom": "2001-05-04",
+      "effectiveTo": "2024-07-01",
+      "notes": "Owner of La Ronde's park assets and leasehold improvements from the May 4, 2001 acquisition from the City of Montreal until the July 1, 2024 Cedar Fair and Six Flags merger. Local Quebec subsidiaries included Parc Six Flags Montreal Inc. and Parc Six Flags Montreal, S.E.C.",
+      "sources": [
+        {
+          "name": "Wikipedia: La Ronde (amusement park)",
+          "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+          "description": "Dates the Six Flags asset acquisition and long-term land lease completion to May 4, 2001."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: 2024 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900125000052/fun-20241231.htm",
+          "description": "Confirms completion of the Cedar Fair and Six Flags merger on July 1, 2024."
+        }
+      ]
+    },
+    {
+      "organizationId": "six-flags-entertainment-corporation",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": "2026-05-15",
+      "notes": "Owner of the La Ronde park business and leasehold improvements after the July 1, 2024 Cedar Fair and Six Flags merger until the May 15, 2026 sale closing to EPR Properties.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: 2024 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900125000052/fun-20241231.htm",
+          "description": "Confirms completion of the Cedar Fair and Six Flags merger on July 1, 2024."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: Q2 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000096/fun-20260628.htm",
+          "description": "Confirms the sale of Six Flags La Ronde closed on May 15, 2026. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "epr-parks-montreal-lp",
+      "effectiveFrom": "2026-05-15",
+      "notes": "Quebec real estate subsidiary of EPR Properties holding the La Ronde park property interest following the May 15, 2026 closing, leased to La Ronde Operations, Inc. under a long-term triple-net lease. Underlying land remains owned by the City of Montreal.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: Q2 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000096/fun-20260628.htm",
+          "description": "States the sale of Six Flags La Ronde closed on May 15, 2026, with Six Flags remaining a secondary guarantor on the underlying land lease. Checked 2026-12-24."
+        },
+        {
+          "name": "EPR Properties: July 17, 2026 credit agreement, Schedule 6.1(b)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000033/exhibit101-7172026.htm",
+          "description": "Lists EPR Parks Montréal, L.P. and EPR Parks Montréal GP, Inc. (Quebec, Canada) as EPR Properties subsidiaries post-closing. Checked 2026-12-24."
+        },
+        {
+          "name": "EPR Properties: Q3 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000051/epr-20260930.htm",
+          "description": "Confirms ongoing EPR ownership and triple-net lease of the Canadian property to La Ronde Operations, Inc. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "organizationId": "epr-properties",
+      "effectiveFrom": "2026-05-15",
+      "notes": "Ultimate parent owner of the La Ronde park property interest through Quebec subsidiary EPR Parks Montréal, L.P. following the May 15, 2026 closing.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: Q2 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000096/fun-20260628.htm",
+          "description": "Confirms sale of Six Flags La Ronde to EPR Properties closed on May 15, 2026. Checked 2026-12-24."
+        },
+        {
+          "name": "EPR Properties: Q3 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000051/epr-20260930.htm",
+          "description": "Confirms EPR Properties holds the Canadian property leased to La Ronde Operations, Inc. under a long-term triple-net lease. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "city-of-montreal",
+      "effectiveFrom": "1967-04-28",
+      "effectiveTo": "2001-05-04",
+      "notes": "Operated by the City of Montreal from after Expo 67 until the 2001 sale to Six Flags.",
+      "sources": [
+        {
+          "name": "Wikipedia: La Ronde (amusement park)",
+          "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+          "description": "Reports municipal operation of La Ronde for 34 years following Expo 67 until May 4, 2001."
+        }
+      ]
+    },
+    {
+      "organizationId": "six-flags-corporation-historical",
+      "effectiveFrom": "2001-05-04",
+      "effectiveTo": "2024-07-01",
+      "notes": "Legacy Six Flags operated La Ronde from the May 4, 2001 acquisition until the July 1, 2024 Cedar Fair and Six Flags merger, using local Quebec subsidiaries Parc Six Flags Montreal Inc. and Parc Six Flags Montreal, S.E.C.",
+      "sources": [
+        {
+          "name": "Wikipedia: La Ronde (amusement park)",
+          "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+          "description": "Dates Six Flags assumption of park operations to May 4, 2001."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: 2024 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900125000052/fun-20241231.htm",
+          "description": "Confirms completion of the Cedar Fair and Six Flags merger on July 1, 2024."
+        }
+      ]
+    },
+    {
+      "organizationId": "six-flags-entertainment-corporation",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": "2026-05-15",
+      "notes": "Operated through Quebec subsidiaries Parc Six Flags Montreal Inc. and Parc Six Flags Montreal, S.E.C. prior to the May 15, 2026 closing.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+          "description": "Operating portfolio schedule listing La Ronde as a Six Flags park through the 2025 season."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: Q2 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000096/fun-20260628.htm",
+          "description": "Reports the Canadian property sale closed May 15, 2026."
+        }
+      ]
+    },
+    {
+      "organizationId": "la-ronde-operations-inc",
+      "effectiveFrom": "2026-05-15",
+      "notes": "La Ronde Operations, Inc. (contracting in Quebec as La Ronde Opération, Inc.), owned by Kieran Burke, operates La Ronde under a long-term triple-net lease from EPR Properties. Montreal Gazette (May 16, 2026) and the park FAQ reference May 14, 2026 for operational transition ahead of opening day May 16, while Six Flags' Q2 2026 Form 10-Q records transaction closing on May 15, 2026.",
+      "sources": [
+        {
+          "name": "La Ronde: 2027 Silver Passport Terms and Conditions (English)",
+          "url": "https://laronde.com/en/terms-and-conditions/",
+          "description": "Live visitor contract names La Ronde Opération, Inc. as the contracting operator for La Ronde. Checked 2026-12-24."
+        },
+        {
+          "name": "EPR Properties: Q3 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045450/000104545026000051/epr-20260930.htm",
+          "description": "Confirms La Ronde Operations, Inc. operates the Canadian property under a long-term triple-net lease. Checked 2026-12-24."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: Q2 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000096/fun-20260628.htm",
+          "description": "Dates the closing of the Canadian property transaction to May 15, 2026. Checked 2026-12-24."
+        },
+        {
+          "name": "Montreal Gazette: La Ronde opens for 2026 season under new management (May 16, 2026)",
+          "url": "https://montrealgazette.com/news/la-ronde-opens-for-2026-season-under-new-management/",
+          "description": "Reports Kieran Burke's La Ronde Operations assumed management on May 14, 2026 ahead of the May 16 season opening. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "draft": false,
   "sources": [
     {
-      "name": "La Ronde — official social accounts",
+      "name": "La Ronde: official website",
       "url": "https://laronde.com/",
-      "description": "Official website links the facebook, instagram, tiktok accounts recorded in socials. Checked 2026-11-18."
+      "description": "Live official French and English portal confirming active seasonal operation, 22 chemin MacDonald address, and linked social accounts. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2027 Season Passports",
+      "url": "https://laronde.com/en/passports/",
+      "description": "Actively markets 2027 Silver, Gold, and Prestige season passes valid at La Ronde (with Gold and Prestige cross-access to Calypso, Valcartier, and Wet'n'Wild Toronto). Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: Directions and Map",
+      "url": "https://laronde.com/en/directions-and-map/",
+      "description": "Official address 22 Chem. Macdonald, Montréal, QC H3C 6A3, Canada and STM shuttle access. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Site Map (PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/2026_CarteSite_48x36_LOWRES.pdf",
+      "description": "Official 2026 visitor map visually inspected; numbers 37 operating rides (#1 to #37), dining outlets (#38 to #71), and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Guest Accessibility Guide (EN PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/Guide-EN.pdf",
+      "description": "54-page official 2026 accessibility guide confirming ride rosters, height limits, restraints, entertainment venues, Fright Fest, and Boo Fest. Checked 2026-12-24."
+    },
+    {
+      "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+      "description": "Reports 146 leased acres (59.08 ha) from the City of Montreal with lease expiration in 2065. Note Expo 67 sources report an original 54 ha entertainment complex."
+    },
+    {
+      "name": "OpenStreetMap contributors: La Ronde (way/25899247)",
+      "url": "https://www.openstreetmap.org/way/25899247",
+      "description": "Representative point 45.523895, -73.5352255 verified inside the closed La Ronde theme_park polygon. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Canada (relation/1428125)",
+      "url": "https://www.openstreetmap.org/relation/1428125",
+      "description": "Administrative boundary level 2 (Canada). ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Quebec (relation/61549)",
+      "url": "https://www.openstreetmap.org/relation/61549",
+      "description": "Administrative boundary level 4 (Quebec). ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Montreal administrative region (relation/1571328)",
+      "url": "https://www.openstreetmap.org/relation/1571328",
+      "description": "Administrative boundary level 5 (Montreal (administrative region)). ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Urban agglomeration of Montreal (relation/8508277)",
+      "url": "https://www.openstreetmap.org/relation/8508277",
+      "description": "Administrative boundary level 6 (Urban agglomeration of Montreal). ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Montreal (relation/1634158)",
+      "url": "https://www.openstreetmap.org/relation/1634158",
+      "description": "Administrative boundary level 8 (Montreal). ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Ville-Marie (relation/1572820)",
+      "url": "https://www.openstreetmap.org/relation/1572820",
+      "description": "Administrative boundary level 10 (Ville-Marie). ODbL."
+    },
+    {
+      "name": "Wikidata: La Ronde (Q1132664)",
+      "url": "https://www.wikidata.org/wiki/Q1132664",
+      "description": "Confirms Q1132664 identity, English and French sitelinks, RCDB ID 4567, and Commons category. Checked 2026-12-24."
+    }
+  ],
+  "history": [
+    {
+      "date": "1967-04-28",
+      "imageIds": [
+        "118adbf6-6df4-463f-b9e8-df633007de55"
+      ],
+      "title": "Opens as the Expo 67 entertainment complex",
+      "description": "La Ronde debuted on a man-made northern extension of Île Sainte-Hélène as the amusement park for Expo 67 (April 28 to October 29, 1967). Following the world's fair, the City of Montreal operated the park for 34 years.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Radio-Canada Archives: 50 ans d'étourdissement à La Ronde de l'Expo (May 19, 2017)",
+          "url": "https://ici.radio-canada.ca/nouvelle/1034544/ronde-ouverture-ile-sainte-helene-1967",
+          "description": "Confirms La Ronde debuted for Expo 67 and highlights original 1967 rides. Checked 2026-12-24."
+        },
+        {
+          "name": "Wikipedia: La Ronde (amusement park)",
+          "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+          "description": "Reports Expo 67 dates (April 28 to October 29, 1967) and subsequent municipal operation."
+        }
+      ]
+    },
+    {
+      "date": "2001-05-04",
+      "title": "City of Montreal sells park assets to Six Flags with long-term lease",
+      "description": "Six Flags acquired La Ronde's park assets and entered into a long-term emphyteutic land lease with the City of Montreal running through 2065.",
+      "sources": [
+        {
+          "name": "Wikipedia: La Ronde (amusement park)",
+          "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+          "description": "Dates the Six Flags asset acquisition and lease completion to May 4, 2001."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+          "description": "Confirms the 2065 land lease expiration with the City of Montreal."
+        }
+      ]
+    },
+    {
+      "date": "2020-08-03",
+      "title": "Delayed and shortened 2020 season during COVID-19 pandemic",
+      "description": "After a pandemic delay, La Ronde opened for a shortened two-month 54th season from August 3 to October 3, 2020 with limited rides.",
+      "sources": [
+        {
+          "name": "Wikipedia: La Ronde (amusement park)",
+          "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+          "description": "Summarizes the August 3 to October 3, 2020 operating window."
+        }
+      ]
+    },
+    {
+      "date": "2024-07-01",
+      "title": "Six Flags and Cedar Fair merger closes",
+      "description": "La Ronde became part of the combined Six Flags Entertainment Corporation portfolio alongside Canada's Wonderland.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: 2024 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900125000052/fun-20241231.htm",
+          "description": "Confirms the merger closing date of July 1, 2024."
+        }
+      ]
+    },
+    {
+      "date": "2026-03-05",
+      "title": "Agreement announced to sell La Ronde to EPR Properties",
+      "description": "Six Flags announced an agreement to sell seven regional parks, including La Ronde, to EPR Properties, with La Ronde to be operated by La Ronde Operations, Inc. owned by Kieran Burke.",
+      "sources": [
+        {
+          "name": "CTV News Montreal: Montreal's La Ronde amusement park bought by EPR from Six Flags (March 5, 2026)",
+          "url": "https://www.ctvnews.ca/montreal/article/la-ronde-sold-from-six-flags-to-epr/",
+          "description": "Reports the March 5, 2026 sale announcement. Checked 2026-12-24."
+        },
+        {
+          "name": "Le Devoir: La Ronde sold to EPR Properties (March 5, 2026)",
+          "url": "https://www.ledevoir.com/economie/961272/ronde-vendue-nouveau-proprietaire",
+          "description": "Reports EPR Properties acquisition and La Ronde Operations management plan while Montreal keeps the land. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "title": "Sale to EPR Properties closes and La Ronde Operations assumes operation",
+      "description": "Six Flags closed the sale of La Ronde to EPR Properties (held via Quebec subsidiary EPR Parks Montréal, L.P.) with operations leased to La Ronde Operations, Inc. (La Ronde Opération, Inc.). The 2026 public season opened May 16, 2026.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: Q2 2026 Form 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000096/fun-20260628.htm",
+          "description": "Confirms May 15, 2026 closing date of the Canadian property sale. Checked 2026-12-24."
+        },
+        {
+          "name": "Montreal Gazette: La Ronde opens for 2026 season under new management (May 16, 2026)",
+          "url": "https://montrealgazette.com/news/la-ronde-opens-for-2026-season-under-new-management/",
+          "description": "Confirms May 16, 2026 season opening under La Ronde Operations. Checked 2026-12-24."
+        }
+      ]
     }
   ]
 }

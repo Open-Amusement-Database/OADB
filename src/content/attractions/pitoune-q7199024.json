@@ -3,8 +3,106 @@
   "slug": "pitoune",
   "wikidataId": "Q7199024",
   "parkId": "q1132664",
-  "name": "Pitoune",
-  "status": "operating",
-  "description": "log flume ride at La Ronde, Montreal",
-  "draft": true
+  "name": "La Pitoune",
+  "status": "removed",
+  "description": "Iconic Expo 67 Arrow Development log flume at La Ronde. Operated from 1967 through the 2016 season, permanently closed in May 2017, and later dismantled.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "wikipedia": "https://en.wikipedia.org/wiki/La_Pitoune",
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-development-log-flume"
+  },
+  "sources": [
+    {
+      "name": "Radio-Canada Archives: 50 ans d'étourdissement à La Ronde de l'Expo (May 19, 2017)",
+      "url": "https://ici.radio-canada.ca/nouvelle/1034544/ronde-ouverture-ile-sainte-helene-1967",
+      "description": "Archive report confirming original 1967 Expo 67 attractions including La Pitoune, Le Galopant, Les Joyeux Moussaillons, Le Vieux 99, and Le Gyrotron. Checked 2026-12-24."
+    },
+    {
+      "name": "Radio-Canada Archives: Faire un tour à La Ronde, d'hier à aujourd'hui (August 3, 2020)",
+      "url": "https://ici.radio-canada.ca/nouvelle/1724014/la-ronde-parc-attractions-maneges-montreal-archives",
+      "description": "Archive retrospective covering La Pitoune, Les Bagnoles, Tchou Tchou, Le Téléphérique, Le Monstre, Aqua-Parc, Cobra, Volcanozor, Nintendo Megadome, and Goliath. Checked 2026-12-24."
+    },
+    {
+      "name": "Wikipedia: La Pitoune",
+      "url": "https://en.wikipedia.org/wiki/La_Pitoune",
+      "description": "Documents 1967 Expo 67 opening, Arrow Development log flume manufacturer, 2016 final operating season, May 2017 permanent closure announcement, and removal. Checked 2026-12-24."
+    },
+    {
+      "name": "Wikipedia: La Ronde (amusement park)",
+      "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+      "description": "Secondary inventory documenting historical installations, opening years, manufacturers, and former rides. Checked 2026-12-24."
+    },
+    {
+      "name": "La Presse: Le Minirail d'Expo 67 à la casse (November 15, 2022)",
+      "url": "https://www.lapresse.ca/actualites/grand-montreal/2022-11-15/la-ronde/le-minirail-d-expo-67-a-la-casse.php",
+      "description": "References the earlier 2017 closure and removal of La Pitoune."
+    }
+  ],
+  "history": [
+    {
+      "date": "1967",
+      "title": "Opened for Expo 67",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Radio-Canada Archives: 50 ans d'étourdissement à La Ronde de l'Expo (May 19, 2017)",
+          "url": "https://ici.radio-canada.ca/nouvelle/1034544/ronde-ouverture-ile-sainte-helene-1967",
+          "description": "Archive report confirming original 1967 Expo 67 attractions including La Pitoune, Le Galopant, Les Joyeux Moussaillons, Le Vieux 99, and Le Gyrotron. Checked 2026-12-24."
+        },
+        {
+          "name": "Radio-Canada Archives: Faire un tour à La Ronde, d'hier à aujourd'hui (August 3, 2020)",
+          "url": "https://ici.radio-canada.ca/nouvelle/1724014/la-ronde-parc-attractions-maneges-montreal-archives",
+          "description": "Archive retrospective covering La Pitoune, Les Bagnoles, Tchou Tchou, Le Téléphérique, Le Monstre, Aqua-Parc, Cobra, Volcanozor, Nintendo Megadome, and Goliath. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Final operating season",
+      "sources": [
+        {
+          "name": "Wikipedia: La Pitoune",
+          "url": "https://en.wikipedia.org/wiki/La_Pitoune"
+        }
+      ]
+    },
+    {
+      "date": "2017-05",
+      "title": "Permanent closure announced",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Radio-Canada Archives: Faire un tour à La Ronde, d'hier à aujourd'hui (August 3, 2020)",
+          "url": "https://ici.radio-canada.ca/nouvelle/1724014/la-ronde-parc-attractions-maneges-montreal-archives",
+          "description": "Archive retrospective covering La Pitoune, Les Bagnoles, Tchou Tchou, Le Téléphérique, Le Monstre, Aqua-Parc, Cobra, Volcanozor, Nintendo Megadome, and Goliath. Checked 2026-12-24."
+        },
+        {
+          "name": "Wikipedia: La Ronde (amusement park)",
+          "url": "https://en.wikipedia.org/wiki/La_Ronde_(amusement_park)",
+          "description": "Secondary inventory documenting historical installations, opening years, manufacturers, and former rides. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "055bd588-8ee8-4efc-a9ae-d057ff0771c8",
+    "6dc01c0c-d64b-43cf-b1d5-5a9446bf9ae7"
+  ],
+  "primaryImageId": "055bd588-8ee8-4efc-a9ae-d057ff0771c8"
 }

@@ -483,13 +483,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3360850; https://rcdb.com/4686.htm
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Cultus Lake Adventure Park — q120648540
-
-- Record: `src/content/parks/cultus-lake-adventure-park-q120648540.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q120648540; https://www.cultus.com/cultus-lake-adventure-park/; https://www.cultus.com/cultus-lake-adventure-park/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Curry's Fun Park — q4863939
 
 - Record: `src/content/parks/currys-fun-park-q4863939.json`; outcome: `blocked`.
@@ -3938,7 +3931,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/lake-compounce-q3216454.json` — https://www.wikidata.org/wiki/Q3216454: x = LakeCompounce. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/legoland-billund-q1063513.json` — https://www.wikidata.org/wiki/Q1063513: x = LEGOLANDBillund; tiktok = legoland_billund. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/legoland-deutschland-q3178547.json` — https://www.wikidata.org/wiki/Q3178547: linkedin = legolanddeutschlandresort. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/legoland-discovery-centre-toronto-q60749334.json` — https://www.wikidata.org/wiki/Q60749334: threads = ldcnorthamerica. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/legoland-korea-resort-q93494499.json` — https://www.wikidata.org/wiki/Q93494499: facebook = legolandkorearesort; linkedin = legoland-korea-resort. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/lihpao-land-q11175218.json` — https://www.wikidata.org/wiki/Q11175218: instagram = lihpao.outletmall. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/linnanmki-q1635596.json` — https://www.wikidata.org/wiki/Q1635596: x = Linnanmakifi. Next: verify against the official website or the profile’s own matching park identity.
