@@ -1,0 +1,145 @@
+{
+  "id": "karls-loxstedt-treggerbahn",
+  "slug": "karls-loxstedt-treggerbahn",
+  "draft": false,
+  "name": "Treggerbahn",
+  "parkId": "karls-erlebnis-dorf-loxstedt",
+  "sources": [
+    {
+      "name": "Karls — 2025 village map",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/4e3a54d8-3ad2-11f0-8d1b-52544d1a2c37/dorfplan_loxstedt_2025.pdf",
+      "description": "Entry 31 shows the regular Treggerbahn."
+    },
+    {
+      "name": "Karls — current winter village map",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/88628010-e722-11f1-b469-52544d1a2c37/lox_dorfkarte_dinlang_8seitig_zickzack_3.pdf",
+      "description": "Entry 30 labels the same route Winter-Treggerbahn and advertises illuminated animals."
+    },
+    {
+      "name": "Karls",
+      "url": "https://karls.de/erlebnisse/treggerbahn/",
+      "description": "Describes winter scenery on the regular circuit."
+    },
+    {
+      "name": "Freizeitpark-Welt — Loxstedt",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/karls_erlebnisdorf_loxstedt/attraktionen/traktorbahn-r3004",
+      "description": "Credits Metall-Technik Kirschner as the supplier of the Loxstedt installation, opened with the park."
+    },
+    {
+      "name": "Karls",
+      "url": "https://blog.karls.de/karls-erlebnis-dorf-nummer-7-ist-in-loxstedt-eroeffnet/",
+      "description": "Confirms tractor rides at the opening."
+    }
+  ],
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A guided ride in tractor-shaped vehicles around the outdoor park.",
+  "rideModel": "unknown",
+  "history": [
+    {
+      "date": "2025-05-15",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "metall-technik-kirschner",
+      "role": "supplier"
+    }
+  ],
+  "overlays": [
+    {
+      "name": "Winter-Treggerbahn",
+      "description": "The tractor circuit gets illuminated animals, decorated trees and winter lights.",
+      "sources": [
+        {
+          "name": "Karls — current winter village map",
+          "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/88628010-e722-11f1-b469-52544d1a2c37/lox_dorfkarte_dinlang_8seitig_zickzack_3.pdf",
+          "description": "Entry 30 identifies the winter overlay."
+        },
+        {
+          "name": "Karls",
+          "url": "https://karls.de/erlebnisse/treggerbahn/",
+          "description": "Describes the decorations on the regular route."
+        }
+      ],
+      "runs": [
+        {
+          "eventId": "karls-loxstedt-karls-schoenste-weihnachtszeit",
+          "eventRunId": "loxstedt-2026",
+          "startDate": "2026-11-02",
+          "endDate": "2027-01-02",
+          "label": "Karls schönste Weihnachtszeit",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Karls",
+              "url": "https://karls.de/erlebniskalender/karls-schoenste-weihnachtszeit/",
+              "description": "Gives the 2026–27 dates for all eight parks and describes the Christmas programme."
+            },
+            {
+              "name": "Karls — skating programme",
+              "url": "https://karls.de/erlebnisse/eislaufbahn/",
+              "description": "Confirms Loxstedt’s skating participation."
+            }
+          ]
+        },
+        {
+          "eventId": "karls-loxstedt-erdbeer-winter",
+          "eventRunId": "loxstedt-2027",
+          "startDate": "2027-01-03",
+          "endDate": "2027-02-28",
+          "label": "Erdbeer-Winter",
+          "status": "announced",
+          "sources": [
+            {
+              "name": "Karls",
+              "url": "https://karls.de/erlebniskalender/erdbeer-winter/",
+              "description": "Announces 3 January through 28 February 2027 and specifies the Saturday Loxstedt ice disco schedule."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Grusel-Feuer-Treggerbahn",
+      "description": "A Halloween overlay of the tractor circuit.",
+      "sources": [
+        {
+          "name": "Freizeitparkinfos",
+          "url": "https://www.freizeitparkinfos.de/niedersachsen/karls-erlebnis-dorf-loxstedt",
+          "description": "Names the overlay in the 31 October 2026 family Halloween programme."
+        }
+      ],
+      "runs": [
+        {
+          "eventId": "karls-loxstedt-familien-grusel-abend",
+          "eventRunId": "loxstedt-2026",
+          "startDate": "2026-10-31",
+          "endDate": "2026-10-31",
+          "label": "Familien-Grusel-Abend",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Freizeitparkinfos",
+              "url": "https://www.freizeitparkinfos.de/niedersachsen/karls-erlebnis-dorf-loxstedt",
+              "description": "Documents the date and programme of the Loxstedt family event, which differs from the chain’s ticketed Grusel-Nächte."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
