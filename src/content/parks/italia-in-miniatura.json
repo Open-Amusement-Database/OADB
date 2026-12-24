@@ -1,12 +1,14 @@
 {
   "id": "italia-in-miniatura",
   "slug": "italia-in-miniatura",
-  "draft": true,
+  "draft": false,
   "name": "Italia in Miniatura",
   "status": "operating",
   "address": {
     "locality": "Rimini",
-    "countryCode": "IT"
+    "countryCode": "IT",
+    "streetAddress": "Via Popilia 239",
+    "postalCode": "47922"
   },
   "sources": [
     {
@@ -16,8 +18,257 @@
     },
     {
       "name": "Italia.it",
-      "url": "https://www.italia.it/it/emilia-romagna/rimini/cosa-fare/italia-in-miniatura-di-rimini",
+      "url": "https://www.italia.it/it/emilia-romagna/rimini/italia-in-miniatura-di-rimini",
       "description": "Identifies Italia in Miniatura in Rimini."
+    },
+    {
+      "name": "Italia in Miniatura — directions",
+      "url": "https://www.italiainminiatura.com/info/come-arrivare",
+      "description": "Identifies the visitor address at Via Popilia 239, 47922 Rimini."
+    },
+    {
+      "name": "Italia in Miniatura — opening calendar",
+      "url": "https://www.italiainminiatura.com/info/orari-e-calendario",
+      "description": "Lists regular opening during 2026, holiday operations through January 2027 and links the 2027 calendar. Admission centres on the Italy and Europe miniature exhibits."
+    },
+    {
+      "name": "Italia in Miniatura — 2026 visitor map",
+      "url": "https://www.italiainminiatura.com/data/image/2026/ITA_mappa_2026_web.jpg",
+      "description": "Shows the miniature areas, rides, restaurants, shops and visitor services."
+    },
+    {
+      "name": "OpenStreetMap contributors — Italia in Miniatura",
+      "url": "https://www.openstreetmap.org/way/424278187",
+      "description": "Theme park boundary version 10 matches the name, address and Q1106485. The representative point is inside the closed way. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — administrative hierarchy",
+      "url": "https://www.openstreetmap.org/relation/42611",
+      "description": "A single English-language reverse lookup within the park returned the Emilia-Romagna region at level 4, Rimini province at level 6 and Rimini municipality at level 8. OpenStreetMap data © contributors, ODbL."
+    },
+    {
+      "name": "Wikidata — Italia in Miniatura",
+      "url": "https://www.wikidata.org/wiki/Q1106485",
+      "description": "Identifies the miniature park in Rimini and matches the OSM way."
+    },
+    {
+      "name": "Costa Edutainment — 2025 sustainability report",
+      "url": "https://storage.googleapis.com/qrfyprod/2aa18e48-bf2a-4285-aff6-4a93bc5b7d9e.pdf#page=36",
+      "description": "The park profile reports approximately 290,000 visits in 2025 and 85,000 m² of visitor space."
+    },
+    {
+      "name": "Italia in Miniatura — official website",
+      "url": "https://www.italiainminiatura.com/",
+      "description": "The park’s web footer links its Facebook, Instagram, YouTube and TikTok accounts."
     }
-  ]
+  ],
+  "wikidataId": "Q1106485",
+  "website": "https://www.italiainminiatura.com/en",
+  "geo": {
+    "lat": 44.09136,
+    "lng": 12.51622
+  },
+  "timezone": "Europe/Rome",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Emilia-Romagna"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Rimini"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Rimini"
+    }
+  ],
+  "areaHectares": 8.5,
+  "annualAttendance": [
+    {
+      "year": 2025,
+      "visitors": 290000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Costa Edutainment — 2025 sustainability report",
+          "url": "https://storage.googleapis.com/qrfyprod/2aa18e48-bf2a-4285-aff6-4a93bc5b7d9e.pdf#page=36",
+          "description": "The park profile reports approximately 290,000 visits in 2025 and 85,000 m² of visitor space."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "costa-edutainment",
+      "effectiveFrom": "2014-03",
+      "sources": [
+        {
+          "name": "Costa Edutainment — park management",
+          "url": "https://www.italiainminiatura.com/chi-siamo/costa-parchi-edutainment",
+          "description": "Lists the park among the facilities managed by Costa Edutainment and dates entry into the group to March 2014."
+        },
+        {
+          "name": "Costa Edutainment — October 2026 corporate update",
+          "url": "https://www.acquariodicattolica.it/news/costa-edutainment-tre-nuovi-ingressi-al-vertice-del-gruppo",
+          "description": "Confirms that the Nextalia fund has entered the group and names Italia in Miniatura as a park still managed by Costa Edutainment."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "costa-edutainment",
+      "effectiveFrom": "2023-05",
+      "notes": "Direct ownership of the park real estate is documented from the May 2023 absorption of Costa 14 S.r.l.",
+      "sources": [
+        {
+          "name": "Costa Edutainment — 2023 integrated report",
+          "url": "https://www.c-way.it/media/2925/cedu-report-2023-ita-web-low.pdf#page=44",
+          "description": "Records Costa Edutainment’s May 2023 absorption of its wholly owned Costa 14 S.r.l., then the owner of the park real estate."
+        }
+      ]
+    },
+    {
+      "organizationId": "nextalia-sgr",
+      "effectiveFrom": "2026-05",
+      "notes": "Indirect control through the acquisition vehicle on behalf of the Nextalia Private Equity fund. Costa Edutainment retains the park property.",
+      "sources": [
+        {
+          "name": "Nextalia and Costa Edutainment — 27 May 2026 announcement",
+          "url": "https://nextalia.com/wp-content/uploads/2026/05/Nextalia-and-Ponte-Ter-announce-a-partnership-to-consolidate-the-leadership-of-Costa-Edutainment.pdf#page=1",
+          "description": "Announces the acquisition through a vehicle indirectly controlled by Nextalia on behalf of its private equity fund, with Ponte Ter retaining 30% in the new shareholding structure."
+        },
+        {
+          "name": "Nextalia — current portfolio",
+          "url": "https://nextalia.com/en/portfolio/costa-edutainment/",
+          "description": "The investor lists Costa Edutainment in its portfolio with a May 2026 investment date. The footer identifies Nextalia SGR S.p.A. and its Italian VAT number."
+        },
+        {
+          "name": "Costa Edutainment — October 2026 corporate update",
+          "url": "https://www.acquariodicattolica.it/news/costa-edutainment-tre-nuovi-ingressi-al-vertice-del-gruppo",
+          "description": "Confirms that the Nextalia fund has entered the group and names Italia in Miniatura as a park still managed by Costa Edutainment."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1970-07-04",
+      "title": "Park opens",
+      "sources": [
+        {
+          "name": "Italia in Miniatura — park history",
+          "url": "https://www.italiainminiatura.com/chi-siamo/la-storia",
+          "description": "The operator dates the opening of Ivo Rambaldi’s park with 50 miniatures to 4 July 1970. The initial site covered 20,000 m²."
+        }
+      ],
+      "description": "Ivo Rambaldi opened the park with 50 miniatures on two hectares."
+    },
+    {
+      "date": "2007",
+      "title": "S.E.P.A.R. manages the park",
+      "sources": [
+        {
+          "name": "Italia in Miniatura — 2007 press kit",
+          "url": "https://www.parksmania.it/approfondimenti/italia-in-miniatura-informazioni-per-la-stampa-2007/",
+          "description": "Names S.E.P.A.R. S.p.A. as the brand holder and park manager, separately from the maintenance and model-making companies."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Dining and shopping in the 2008 season",
+      "sources": [
+        {
+          "name": "Parksmania — 2008 park guide",
+          "url": "https://www.parksmania.it/en/2008/03/21/italia-in-miniatura-the-park-in-brief/",
+          "description": "The guide lists the Italia and Monterosa pizzerias, Dolcebrivido, Buitoni and Maxibon, as well as the Passione Rossa and Cannonacqua shops and the Pinocchio photo counter among the visitor services."
+        }
+      ],
+      "description": "Visitors could buy racing merchandise at Passione Rossa and ride photos at Pinocchio. The food stands included Dolcebrivido, Buitoni and Maxibon."
+    },
+    {
+      "date": "2014-03",
+      "title": "Costa Edutainment takes over park operations",
+      "sources": [
+        {
+          "name": "Costa Edutainment — park management",
+          "url": "https://www.italiainminiatura.com/chi-siamo/costa-parchi-edutainment",
+          "description": "Lists the park among the facilities managed by Costa Edutainment and dates entry into the group to March 2014."
+        },
+        {
+          "name": "Travelnostop — business lease",
+          "url": "https://travelnostop.com/news/cronaca/anche-italia-in-miniatura-entra-in-costa-edutainment_113547",
+          "description": "Reports the 13 March 2014 lease between Separ and Costa Edutainment and a purchase option after two years."
+        }
+      ],
+      "description": "Costa Edutainment took over the business under a lease with a purchase option."
+    },
+    {
+      "date": "2017-10-29",
+      "title": "View of the miniature landscape",
+      "imageIds": [
+        "99a82653-8ad5-4b3d-af4c-8adeda9838f8"
+      ],
+      "sources": [
+        {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Italia_in_miniatura_(panoramic).jpg",
+          "description": "Historical view of this installation."
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Park reopens after restoration",
+      "sources": [
+        {
+          "name": "Italia in Miniatura — reopening after restoration",
+          "url": "https://www.italiainminiatura.com/news/la-nuova-italia-in-miniatura",
+          "description": "Reports the 2020 reopening after a park-wide restoration, including the miniatures and visitor attractions."
+        }
+      ]
+    },
+    {
+      "date": "2023-05",
+      "title": "Costa Edutainment absorbs the park property company",
+      "sources": [
+        {
+          "name": "Costa Edutainment — 2023 integrated report",
+          "url": "https://www.c-way.it/media/2925/cedu-report-2023-ita-web-low.pdf#page=44",
+          "description": "Records Costa Edutainment’s May 2023 absorption of its wholly owned Costa 14 S.r.l., then the owner of the park real estate."
+        }
+      ]
+    },
+    {
+      "date": "2026-05",
+      "title": "Nextalia gains indirect control of the operator",
+      "description": "The investment changes control of Costa Edutainment. The park continues to be managed by Costa Edutainment S.p.A.",
+      "sources": [
+        {
+          "name": "Nextalia and Costa Edutainment — 27 May 2026 announcement",
+          "url": "https://nextalia.com/wp-content/uploads/2026/05/Nextalia-and-Ponte-Ter-announce-a-partnership-to-consolidate-the-leadership-of-Costa-Edutainment.pdf#page=1",
+          "description": "Announces the acquisition through a vehicle indirectly controlled by Nextalia on behalf of its private equity fund, with Ponte Ter retaining 30% in the new shareholding structure."
+        },
+        {
+          "name": "Nextalia — current portfolio",
+          "url": "https://nextalia.com/en/portfolio/costa-edutainment/",
+          "description": "The investor lists Costa Edutainment in its portfolio with a May 2026 investment date. The footer identifies Nextalia SGR S.p.A. and its Italian VAT number."
+        },
+        {
+          "name": "Costa Edutainment — October 2026 corporate update",
+          "url": "https://www.acquariodicattolica.it/news/costa-edutainment-tre-nuovi-ingressi-al-vertice-del-gruppo",
+          "description": "Confirms that the Nextalia fund has entered the group and names Italia in Miniatura as a park still managed by Costa Edutainment."
+        }
+      ]
+    }
+  ],
+  "socials": {
+    "facebook": "https://www.facebook.com/ItaliaInMiniaturaRimini",
+    "instagram": "https://www.instagram.com/italiainminiatura/",
+    "youtube": "https://www.youtube.com/user/ItaliainMiniatura",
+    "tiktok": "https://www.tiktok.com/@italiainminiatura"
+  },
+  "wikipedia": "https://it.wikipedia.org/wiki/Italia_in_miniatura"
 }
