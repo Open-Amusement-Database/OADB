@@ -5,17 +5,124 @@
   "parkId": "q1132664",
   "name": "Boomerang",
   "status": "operating",
-  "description": "roller coaster in La Ronde, Canada",
-  "draft": true,
+  "description": "Vekoma Boomerang shuttle roller coaster at La Ronde operating since 1984. Upgraded for 2025 with a new train, harnesses, boarding platform, and lighting.",
+  "draft": false,
   "location": {
     "lat": 45.5229684,
     "lng": -73.5325357
   },
   "sources": [
     {
+      "name": "La Ronde: Boomerang (official page)",
+      "url": "https://laronde.com/en/attraction/boomerang/",
+      "description": "Official page lists 75 km/h round-trip shuttle coaster; checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Site Map (PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/2026_CarteSite_48x36_LOWRES.pdf",
+      "description": "Official 2026 visitor map visually inspected; numbers rides #1 to #37, dining outlets #38 to #71, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Guest Accessibility Guide (EN PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/Guide-EN.pdf",
+      "description": "Official 54-page 2026 accessibility guide documenting height requirements, restraint systems, ride descriptions, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "Coasterpedia: Le Boomerang",
+      "url": "https://coasterpedia.net/wiki/Boomerang_(La_Ronde)",
+      "description": "Documents 1984 opening, Vekoma Boomerang model, 35.5 m height, 285 m track, 75.6 km/h, 5.2 g, 7-car 28-rider train, and Martin & Vleminckx onsite construction."
+    },
+    {
+      "name": "La Ronde: A new season filled with adventures (April 16, 2025)",
+      "url": "https://laronde.com/en/a-new-season-filled-with-adventures/",
+      "description": "Announces 2025 refurbishment of Boomerang with a new train, harnesses, improved boarding platform, and upgraded lighting. Checked 2026-12-24."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/3152544890",
-      "description": "OpenStreetMap node coordinates for Le Boomerang. Matched by reviewed local spelling or name variant. OpenStreetMap data is available under the ODbL."
+      "description": "OpenStreetMap node coordinates for Le Boomerang. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "martin-vleminckx",
+      "role": "builder",
+      "notes": "Onsite installation per Coasterpedia."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "boomerang-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 122,
+    "max": 203
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "ridersPerCycle": 28
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 7,
+    "seatsPerVehicle": 4,
+    "restraintType": "overTheShoulder"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "cableTow",
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 285,
+    "metrics": {
+      "heightM": 35.5,
+      "maxSpeedKmh": 75.6,
+      "maxGForce": 5.2,
+      "inversionsCount": 3
+    }
+  },
+  "history": [
+    {
+      "date": "1984",
+      "title": "Opened at La Ronde",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Le Boomerang",
+          "url": "https://coasterpedia.net/wiki/Boomerang_(La_Ronde)",
+          "description": "Secondary ride specifications, manufacturer, and opening history. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2025-05-17",
+      "title": "2025 refurbishment debuted",
+      "description": "Reopened for the 2025 season with a new train, more comfortable harnesses, improved boarding platform, and upgraded lighting.",
+      "sources": [
+        {
+          "name": "La Ronde: A new season filled with adventures (April 16, 2025)",
+          "url": "https://laronde.com/en/a-new-season-filled-with-adventures/"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "b341f454-8a05-45c5-bd47-68b1b641d3e8",
+    "c9487700-7b75-4ecd-9394-c8f6f83d2950"
+  ],
+  "primaryImageId": "b341f454-8a05-45c5-bd47-68b1b641d3e8"
 }

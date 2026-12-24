@@ -1,0 +1,105 @@
+{
+  "id": "la-ronde-la-marche-du-mille-pattes",
+  "slug": "la-marche-du-mille-pattes",
+  "draft": false,
+  "parkId": "q1132664",
+  "name": "La Marche du Mille-pattes",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Arrow Development steel kiddie roller coaster operating since La Ronde's Expo 67 debut in 1967 (originally named Petites Montagnes Russes until 2004). The only remaining roller coaster from the park's opening year.",
+  "manufacturerIds": [
+    "arrow-development"
+  ],
+  "rideModel": "unknown",
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 107
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "ridersPerCycle": 20
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 5,
+    "seatsPerVehicle": 4,
+    "restraintType": "lapBar"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "La Ronde: La Marche du Mille-pattes (official page)",
+      "url": "https://laronde.com/en/attraction/la-marche-du-mille-pattes/",
+      "description": "Official 2026 page (42 in alone, 36 in accompanied). Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Site Map (PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/2026_CarteSite_48x36_LOWRES.pdf",
+      "description": "Official 2026 visitor map visually inspected; numbers rides #1 to #37, dining outlets #38 to #71, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Guest Accessibility Guide (EN PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/Guide-EN.pdf",
+      "description": "Official 54-page 2026 accessibility guide documenting height requirements, restraint systems, ride descriptions, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "Coasterpedia: Marche du Mille-pattes",
+      "url": "https://coasterpedia.net/wiki/Marche_du_Mille-pattes",
+      "description": "Documents 1967 opening as Petites Montagnes Russes, 2005 rename, Arrow Development manufacturer, and 5-car 20-rider train."
+    }
+  ],
+  "history": [
+    {
+      "date": "1967",
+      "title": "Opened as Petites Montagnes Russes",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Petites Montagnes Russes"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Marche du Mille-pattes",
+          "url": "https://coasterpedia.net/wiki/Marche_du_Mille-pattes",
+          "description": "Secondary ride specifications, manufacturer, and opening history. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Renamed La Marche du Mille-pattes",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Petites Montagnes Russes",
+          "newValue": "La Marche du Mille-pattes"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Marche du Mille-pattes",
+          "url": "https://coasterpedia.net/wiki/Marche_du_Mille-pattes",
+          "description": "Secondary ride specifications, manufacturer, and opening history. Checked 2026-12-24."
+        }
+      ]
+    }
+  ]
+}

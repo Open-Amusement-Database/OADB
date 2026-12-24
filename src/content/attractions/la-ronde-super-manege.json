@@ -1,0 +1,101 @@
+{
+  "id": "la-ronde-super-manege",
+  "slug": "super-manege",
+  "draft": false,
+  "parkId": "q1132664",
+  "name": "Super Manège",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Vekoma Corkscrew with Bayerncurve steel looping roller coaster, La Ronde's first inverting coaster. Operated from 1981 until closing on August 25, 2019 and was subsequently demolished.",
+  "wikipedia": "https://en.wikipedia.org/wiki/Super_Man%C3%A8ge",
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "rideModel": {
+    "rideModelId": "vekoma-corkscrew-with-bayerncurve"
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "ridersPerCycle": 24
+  },
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 6,
+    "seatsPerVehicle": 4,
+    "restraintType": "overTheShoulder"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 731,
+    "metrics": {
+      "heightM": 22.9,
+      "dropM": 20.7,
+      "maxSpeedKmh": 64.4,
+      "inversionsCount": 2
+    }
+  },
+  "sources": [
+    {
+      "name": "La Presse: C'est la fin du Super Manège à La Ronde (August 26, 2019)",
+      "url": "https://www.lapresse.ca/voyage/quebec-et-canada/2019-08-26/c-est-la-fin-du-super-manege-a-la-ronde",
+      "description": "Confirms August 25, 2019 permanent closure after nearly 40 years of operation. Checked 2026-12-24."
+    },
+    {
+      "name": "Coasterpedia: Super Manège",
+      "url": "https://coasterpedia.net/wiki/Super_Man%C3%A8ge",
+      "description": "Documents 1981 opening, Vekoma Corkscrew with Bayerncurve, 22.9 m height, 731 m length, 64.4 km/h, 2 inversions, Arrow trains, and August 25, 2019 closure."
+    },
+    {
+      "name": "Wikipedia: Super Manège",
+      "url": "https://en.wikipedia.org/wiki/Super_Man%C3%A8ge"
+    }
+  ],
+  "history": [
+    {
+      "date": "1981",
+      "title": "Opened at La Ronde",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Super Manège",
+          "url": "https://coasterpedia.net/wiki/Super_Man%C3%A8ge",
+          "description": "Secondary ride specifications, manufacturer, and opening history. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2019-08-25",
+      "title": "Closed permanently",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "La Presse: C'est la fin du Super Manège à La Ronde (August 26, 2019)",
+          "url": "https://www.lapresse.ca/voyage/quebec-et-canada/2019-08-26/c-est-la-fin-du-super-manege-a-la-ronde"
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "9e5bc78f-ce49-414e-9dba-89e038559744"
+  ],
+  "primaryImageId": "9e5bc78f-ce49-414e-9dba-89e038559744"
+}
