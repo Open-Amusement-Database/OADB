@@ -3589,13 +3589,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7833687; https://transstudiomks.wixsite.com/transstudio; http://transstudioworld.net; https://id.linkedin.com/company/trans-studio-makassar
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Trans Studios Samarinda — q16901922
-
-- Record: `src/content/parks/trans-studios-samarinda-q16901922.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16901922; https://thetaiwantimes.com/en/amusement-parks/trans-studios-samarinda
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Trans Wonderland — q25056751
 
 - Record: `src/content/parks/trans-wonderland-q25056751.json`; outcome: `notFound` (deferred to historical on 19 December 2026).
