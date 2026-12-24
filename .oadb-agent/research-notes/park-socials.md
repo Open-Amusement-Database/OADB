@@ -1105,20 +1105,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11327370; https://www.harmonyland.jp/; https://hijinavi.com/en/spots/detail/56
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### HeHa Ocean View — q134777052
-
-- Record: `src/content/parks/heha-ocean-view-q134777052.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134777052; https://hehaoceanview.co.id/; https://hehaoceanview.co.id/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### HeHa Sky View — q134776751
-
-- Record: `src/content/parks/heha-sky-view-q134776751.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134776751; https://visitingjogja.jogjaprov.go.id/28956/heha-sky-view/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Hello Kitty Park — q18651701
 
 - Record: `src/content/parks/hello-kitty-park-q18651701.json`; outcome: `blocked`.
@@ -1485,13 +1471,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8077160; https://web.archive.org/web/20001007230158/http://www.aland.net/alandsparken/tivoli.htm; https://www.huvipuisto.bellingham.fi/paivitykset.html
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Lawu Green Forest — q136460286
-
-- Record: `src/content/parks/lawu-green-forest-q136460286.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136460286; https://sisparnas.kemenpar.go.id/p/23192
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Legoland Belgium — q114237559
 
@@ -1891,13 +1870,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6875079; http://www.nankai.co.jp/misaki/; https://fukushima.travel/destination/misaki-park/175
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Mojosemi Forest Park — q136460432
-
-- Record: `src/content/parks/mojosemi-forest-park-q136460432.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136460432; https://sisparnas.kemenpar.go.id/p/23927
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Monsterpark Rattelsdorf — q1945336
 
 - Record: `src/content/parks/monsterpark-rattelsdorf-q1945336.json`; outcome: `notInvestigated`.
@@ -2079,20 +2051,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/oakwood-theme-park-q3347870.json`; outcome: `notFound`.
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3347870; https://www.asproparks.com/; https://www.planitpark.com/park/oakwood-theme-park
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Obelix Sea View — q136699753
-
-- Record: `src/content/parks/obelix-sea-view-q136699753.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136699753; https://obelixseaview.com/; https://obelixseaview.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Obelix Village — q134776097
-
-- Record: `src/content/parks/obelix-village-q134776097.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134776097; https://obelixvillage.com/; https://obelixvillage.com/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
 ### Ocean Beach — q7075938
@@ -2816,20 +2774,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q126284650; https://comune.avezzano.aq.it/archiviositoistituzionale/inaugurato-stamattina-il-nuovo-parco-della-fauna-della-riserva-naturale-del-monte-salviano-da-un-sogno-dei-ragazzi-di-avezzano-alla-realta/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### The Great Asia Afrika — q136031305
-
-- Record: `src/content/parks/q136031305-q136031305.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136031305; https://www.kabaralam.com/wisata-alam/59315980248/the-great-asia-africa-destinasi-wisata-tematik-dan-edukasi-museum-ai-satu-satunya-di-bandung
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Kopeng Treetop Adventure Park — q136206477
-
-- Record: `src/content/parks/q136206477-q136206477.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136206477; https://kopengtreetop.com/; https://kopengtreetop.com/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Cyrk Olimpia w Poznaniu — q16538026
 
 - Record: `src/content/parks/q16538026-q16538026.json`; outcome: `notInvestigated`.
@@ -3266,26 +3210,12 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11628910; https://www.seibu-leisure.co.jp/; https://www.wikidata.org/wiki/Q11628910
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Selecta Recreation Park — q136099105
-
-- Record: `src/content/parks/selecta-recreation-park-q136099105.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136099105; https://wanderlog.com/place/details/134293
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Selva Mágica — q6124403
 
 - Record: `src/content/parks/selva-mgica-q6124403.json`; outcome: `blocked`.
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6124403; http://www.selvamagica.com.mx/; https://thedolphinco.com/wp-content/uploads/OE_FICHAS-TECNICAS_ESP_Selva-Magica.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Sengkaling Recreation Park — q136217686
-
-- Record: `src/content/parks/sengkaling-recreation-park-q136217686.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136217686; https://www.wisatasengkaling.com/; https://etheses.uin-malang.ac.id/76676/7/19320204.pdf
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
 ### Shahre Gheseh Theme Park — q85976248
 
@@ -3505,13 +3435,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1689602; http://www.tamatech.jp/index.html; https://en.wikipedia.org/wiki/Tama_Tech
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Taman Festival Bali, Padang Galak — q116763593
-
-- Record: `src/content/parks/taman-festival-bali-padang-galak-q116763593.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q116763593; https://snaphooria.id/event/custom-war-2025
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Tatilya — q6037020
 
 - Record: `src/content/parks/tatilya-q6037020.json`; outcome: `notInvestigated`.
@@ -3665,13 +3588,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7833687; https://transstudiomks.wixsite.com/transstudio; http://transstudioworld.net; https://id.linkedin.com/company/trans-studio-makassar
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Trans Studios Samarinda — q16901922
-
-- Record: `src/content/parks/trans-studios-samarinda-q16901922.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16901922; https://thetaiwantimes.com/en/amusement-parks/trans-studios-samarinda
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Trans Wonderland — q25056751
 
@@ -3854,13 +3770,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8021034; http://www.williamsgrovepark.com; https://www.williamsgrovepark.com/; https://aroundus.com/p/164951370-williams-grove-amusement-park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Wisata Bahari Lamongan — q12524642
-
-- Record: `src/content/parks/wisata-bahari-lamongan-q12524642.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12524642; https://sisparnas.kemenpar.go.id/p/33259
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Wobbies World — q8028953
 
