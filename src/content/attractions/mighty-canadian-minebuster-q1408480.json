@@ -5,8 +5,8 @@
   "parkId": "q940673",
   "name": "Mighty Canadian Minebuster",
   "status": "operating",
-  "description": "roller coaster",
-  "draft": true,
+  "description": "Original 1981 out-and-back wooden roller coaster with an enclosed helix finale in Frontier Canada, built in-house from a Curtis D. Summers design and extensively retracked by The Gravity Group in 2025 and 2026.",
+  "draft": false,
   "location": {
     "lat": 43.8388354,
     "lng": -79.5439119
@@ -16,6 +16,158 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/237947333",
       "description": "Center of the mapped way for Mighty Canadian Minebuster. Matched by name and park location of the mapped coaster track. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Canada's Wonderland: Mighty Canadian Minebuster",
+      "url": "https://www.sixflags.com/canadaswonderland/attractions/mighty-canadian-minebuster",
+      "description": "Official 2026 operator attraction page confirming current availability, description, and height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: Attractions Timeline",
+      "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+      "description": "Official historical ride and area timeline. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: 2026 Season Preview",
+      "url": "https://www.sixflags.com/blog/canadaswonderland-new2026",
+      "description": "Official 2026 season announcements including The DareDeviler, Minebuster retracking, classic ride upgrades, and live shows. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: A New Era for Wilde Beast",
+      "url": "https://www.sixflags.com/blog/a-new-era-for-wilde-beast-inside-canadas-wonderlands-2027-roller-coaster-project",
+      "description": "Notes Minebuster's recent refurbishment used The Gravity Group's vertically oriented wooden track. Checked 2026-12-23."
+    },
+    {
+      "name": "Coaster101: Mightier Canadian Minebuster",
+      "url": "https://www.coaster101.com/2025/01/22/mightier-canadian-minebuster-canadas-wonderland/",
+      "description": "Reports Phase 1 of The Gravity Group retracking ahead of the 2025 season. Checked 2026-12-23."
+    },
+    {
+      "name": "Wikipedia: Mighty Canadian Minebuster",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Canadian_Minebuster",
+      "description": "Documents 1981 Curtis D. Summers design, PTC trains, specs, and 2025 to 2026 Gravity Group refurbishment stages. Checked 2026-12-23."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "enclosingParkRegionId": "canadas-wonderland-frontier-canada",
+  "companiesInvolved": [
+    {
+      "orgId": "curtis-d-summers",
+      "role": "designer",
+      "notes": "Designed the 1981 wooden coaster layout inspired by Coney Island's Shooting Star."
+    },
+    {
+      "orgId": "philadelphia-toboggan-company",
+      "role": "supplier",
+      "notes": "Supplied the two 30-passenger wooden coaster trains."
+    },
+    {
+      "orgId": "the-gravity-group",
+      "role": "builder",
+      "notes": "Engineered and prefabricated vertically stacked laminated wooden track for the 2025 to 2026 refurbishment."
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Mighty_Canadian_Minebuster",
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 30,
+    "ridersPerCycle": 60
+  },
+  "vehicles": {
+    "manufacturerIds": [
+      "philadelphia-toboggan-company"
+    ],
+    "count": 2,
+    "carsPerTrain": 5,
+    "seatsPerVehicle": 6
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "wood",
+    "supportMaterial": "wood",
+    "lengthM": 1166.8,
+    "metrics": {
+      "heightM": 27.4,
+      "dropM": 26.5,
+      "maxSpeedKmh": 89.9,
+      "inversionsCount": 0
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "history": [
+    {
+      "date": "1981-05-23",
+      "title": "Opened with Canada's Wonderland",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: Attractions Timeline",
+          "url": "https://www.sixflags.com/blog/media-center/canadas-wonderland-attractions-timeline",
+          "description": "Official historical ride and area timeline. Checked 2026-12-23."
+        },
+        {
+          "name": "Wikipedia: Mighty Canadian Minebuster",
+          "url": "https://en.wikipedia.org/wiki/Mighty_Canadian_Minebuster",
+          "description": "Documents 1981 Curtis D. Summers design, PTC trains, specs, and 2025 to 2026 Gravity Group refurbishment stages. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Phase 1 track refurbishment by The Gravity Group",
+      "description": "Replaced approximately 1,000 feet of wooden track with The Gravity Group's vertically stacked laminated pre-cut track system during the 2024 to 2025 off-season.",
+      "sources": [
+        {
+          "name": "Coaster101: Mightier Canadian Minebuster",
+          "url": "https://www.coaster101.com/2025/01/22/mightier-canadian-minebuster-canadas-wonderland/",
+          "description": "Reports Phase 1 of The Gravity Group retracking ahead of the 2025 season. Checked 2026-12-23."
+        },
+        {
+          "name": "Wikipedia: Mighty Canadian Minebuster",
+          "url": "https://en.wikipedia.org/wiki/Mighty_Canadian_Minebuster",
+          "description": "Documents 1981 Curtis D. Summers design, PTC trains, specs, and 2025 to 2026 Gravity Group refurbishment stages. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Phase 2 track refurbishment by The Gravity Group",
+      "description": "Continued the retracking program with 980 feet of pressure-treated, vertically stacked laminated lumber track provided by The Gravity Group; the coaster remained closed at the start of the 2026 season while work concluded.",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: 2026 Season Preview",
+          "url": "https://www.sixflags.com/blog/canadaswonderland-new2026",
+          "description": "Official 2026 season announcements including The DareDeviler, Minebuster retracking, classic ride upgrades, and live shows. Checked 2026-12-23."
+        },
+        {
+          "name": "Canada's Wonderland: A New Era for Wilde Beast",
+          "url": "https://www.sixflags.com/blog/a-new-era-for-wilde-beast-inside-canadas-wonderlands-2027-roller-coaster-project",
+          "description": "Notes Minebuster's recent refurbishment used The Gravity Group's vertically oriented wooden track. Checked 2026-12-23."
+        },
+        {
+          "name": "Wikipedia: Mighty Canadian Minebuster",
+          "url": "https://en.wikipedia.org/wiki/Mighty_Canadian_Minebuster",
+          "description": "Documents 1981 Curtis D. Summers design, PTC trains, specs, and 2025 to 2026 Gravity Group refurbishment stages. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "b033a49a-24e7-458a-9dad-23f715fc7d2b"
+  ],
+  "primaryImageId": "b033a49a-24e7-458a-9dad-23f715fc7d2b"
 }

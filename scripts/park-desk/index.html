@@ -61,10 +61,13 @@
           <code id="revisionView"></code>
           <div class="actions">
             <button id="start" class="primary">Start research</button
+            ><button id="merge" hidden>Merge into main</button
             ><button id="export">Export handoff</button
             ><button id="pause" hidden>Pause after this park</button
             ><button id="waive" hidden>Continue without cutoff</button>
           </div>
+          <small id="queueBranch" hidden></small>
+          <small id="mergeMessage" role="status" hidden></small>
         </section>
         <div id="message" role="status" hidden></div>
         <section id="permission" hidden>
@@ -94,6 +97,10 @@
             <progress id="checklistBar" aria-labelledby="checklistTitle" hidden></progress>
             <div id="checklistItems"></div>
           </div>
+          <details id="escalations" hidden>
+            <summary>Escalation requests (<span id="escalationCount">0</span>)</summary>
+            <ol id="escalationHistory"></ol>
+          </details>
           <div id="backlogs" hidden>
             <h3>Research backlogs</h3>
             <details>
@@ -140,17 +147,26 @@
           ><select id="model">
             <option value="">Provider default</option>
           </select>
+          <div id="escalationField" hidden>
+            <label for="escalationModel">Escalation model</label>
+            <select id="escalationModel" aria-describedby="escalationHelp">
+              <option value="">Off</option>
+            </select>
+            <small id="escalationHelp"></small>
+          </div>
           <div id="modeField">
             <label for="mode">Permission mode</label
             ><select id="mode">
               <option value="">Provider default</option>
             </select>
           </div>
-          <div id="alwaysApproveField" hidden>
+          <div id="alwaysApproveField">
             <label class="check" for="alwaysApprove"
-              ><input id="alwaysApprove" type="checkbox" />Always approve</label
+              ><input id="alwaysApprove" type="checkbox" />Always allow</label
             >
-            <small>Launch Grok with --always-approve. Deny rules still apply.</small>
+            <small>Automatically approve tool requests during planning and research, even with the tab closed.
+              <span id="grokApproval" hidden>Also launches Grok with --always-approve.</span>
+            </small>
           </div>
           <label for="workers">Workers</label>
           <input id="workers" type="number" min="1" max="8" step="1" value="1" />

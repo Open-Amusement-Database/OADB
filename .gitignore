@@ -6,7 +6,8 @@ test-results/
 .astro/
 
 # dependencies
-node_modules/
+node_modules
+__pycache__/
 
 # logs
 npm-debug.log*
@@ -24,6 +25,21 @@ pnpm-debug.log*
 !/.oadb-agent/README.md
 !/.oadb-agent/research/
 !/.oadb-agent/reports/
+!/.oadb-agent/research-notes/
+/.oadb-agent/research-notes/*
+!/.oadb-agent/research-notes/*.md
+
+# Only the assignment ledger and result travel with a queue commit.
+!/.oadb-agent/park-runs/
+/.oadb-agent/park-runs/*
+!/.oadb-agent/park-runs/*/
+/.oadb-agent/park-runs/*/*
+!/.oadb-agent/park-runs/*/ledgers/
+!/.oadb-agent/park-runs/*/results/
+/.oadb-agent/park-runs/*/ledgers/*
+/.oadb-agent/park-runs/*/results/*
+!/.oadb-agent/park-runs/*/ledgers/*.md
+!/.oadb-agent/park-runs/*/results/*.json
 
 # macOS-specific files
 .DS_Store

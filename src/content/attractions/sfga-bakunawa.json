@@ -17,6 +17,16 @@
       "name": "Six Flags — Shoreline Pier opening",
       "url": "https://www.sixflags.com/blog/big-changes-coming-to-the-boardwalk-as-six-flags-great-adventure-opens-its-spring-season",
       "description": "Says Project Purple, the 2027 coaster, is under construction above the Boardwalk."
+    },
+    {
+      "name": "Six Flags Great Adventure — Bakunawa",
+      "url": "https://www.sixflags.com/greatadventure/new-in-2027",
+      "description": "Operator identifies Mack Rides and specifies the three launches, height, speed, ride length, floorless seating and two trains."
+    },
+    {
+      "name": "Roller Coaster DataBase — Bakunawa",
+      "url": "https://rcdb.com/22245.htm",
+      "description": "Identifies the custom Mack Rides Xtreme Spinning Coaster model."
     }
   ],
   "history": [
@@ -43,7 +53,42 @@
           "newValue": "Bakunawa"
         }
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "First low-speed test launch documented",
+      "description": "Operator footage showed a train leaving the station and rolling back after a partial ascent. The full circuit and inverted launch were still ahead.",
+      "sources": [
+        {
+          "name": "CoasterGen — first low-speed launch",
+          "url": "https://www.coastergen.com/theme-park-news?story=bakunawa-first-test-launch",
+          "description": "Dates Six Flags’ footage to 2 December and describes the test sequence."
+        },
+        {
+          "name": "Themepark Freaks — Bakunawa testing",
+          "url": "https://themeparkfreaks.eu/2026/12/testritten-begonnen-op-indrukwekkende-nieuwe-achtbaan-bakunawa-in-six-flags-great-adventure/",
+          "description": "Follow-up distinguishes the first launch test from a complete ride."
+        }
+      ]
     }
   ],
-  "description": "Spinning launch coaster announced for 2027. The park homepage calls it the world's fastest and tallest spinning launch coaster. The Shoreline Pier opening article says construction is underway beside the Boardwalk. A manufacturer was not named on those pages."
+  "description": "Three-launch floorless spinning coaster under construction. The second launch is designed to accelerate riders while inverted. Six Flags plans to open it in 2027.",
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "xtreme-spinning-coaster"
+  },
+  "trajectory": {
+    "trackMaterial": "steel",
+    "lengthM": 964.1,
+    "metrics": {
+      "heightM": 116.4,
+      "maxSpeedKmh": 160.9
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 20
+  }
 }

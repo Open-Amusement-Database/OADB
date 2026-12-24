@@ -7,7 +7,7 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from desk import Desk
+from desk import Workspace
 
 ASSETS = {"index.html": "text/html", "app.js": "text/javascript", "desk.css": "text/css"}
 
@@ -65,7 +65,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(root, port):
-    desk = Desk(root)
+    desk = Workspace(root)
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as http:
         http.desk = desk
         http.authority = "127.0.0.1:" + str(http.server_port)
@@ -78,13 +78,11 @@ def serve(root, port):
         try:
             http.serve_forever()
         except KeyboardInterrupt:
-            desk.pause.set()
-            if desk.thread and desk.thread.is_alive():
-                # Keep serving any permission requests while finishing the current park.
-                print("Pausing after the current operation…", flush=True)
-                http.timeout = 0.5
-                while desk.thread.is_alive():
-                    http.handle_request()
+            threads = desk.shutdown()
+            # Keep serving permissions and queue navigation until all parks finish.
+            http.timeout = 0.5
+            while any(thread.is_alive() for thread in threads):
+                http.handle_request()
 
 
 if __name__ == "__main__":

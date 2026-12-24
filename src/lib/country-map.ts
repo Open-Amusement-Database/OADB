@@ -52,7 +52,7 @@ export type CountryOutline = {
 };
 
 // Count eastward ray crossings across the outer ring and any holes.
-function containsPoint(polygon: number[][][], [lng, lat]: number[]) {
+export function containsPoint(polygon: number[][][], [lng, lat]: number[]) {
   let inside = false;
   for (const ring of polygon) {
     for (let i = 1; i < ring.length; i++) {

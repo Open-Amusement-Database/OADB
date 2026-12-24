@@ -1,0 +1,4 @@
+# Heide Park
+
+- **Bobbahn installation specifications:** Official https://www.heide-park.de/entdecken/attraktionen-shows-entertainment/attraktionsuebersicht/bobbahn/ states over 900 m and 50 km/h in prose but 826 m and 58 km/h in its facts table. Consult manufacturer documents or independently measured installation-specific evidence before selecting length/speed.
+- **Ride models and historical roster:** Current directory https://www.heide-park.de/entdecken/attraktionen-shows-entertainment/attraktionsuebersicht/ and 2026 map https://www.heide-park.de/media/aqkf2hgr/hpr-parkplan_2026.jpg have been reconciled; most rides lack verified manufacturer/model and opening history. Consult installation-specific manufacturer references and the park's historical archive for classifications and historical attractions beyond the newly documented Oldtimer-Rundkurs.

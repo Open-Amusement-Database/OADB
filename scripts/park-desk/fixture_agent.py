@@ -84,6 +84,7 @@ for line in sys.stdin:
             continue
     elif method in ("session/new", "session/load"):
         root = Path(m["params"]["cwd"])
+        model = "m1"
         if cli == "grok":
             (control / "grok-session-meta").write_text(
                 json.dumps(
@@ -129,6 +130,7 @@ for line in sys.stdin:
     elif method == "session/set_config_option":
         assert m["params"]["sessionId"] == session_id
         assert m["params"]["value"] == "m2"
+        model = m["params"]["value"]
         result = {}
     elif method == "session/prompt":
         assert m["params"]["sessionId"] == session_id
@@ -170,9 +172,10 @@ for line in sys.stdin:
         else:
             row = json.loads(re.search(r"Assigned starting row: (.*)", message)[1])
             key = row["id"]
-            marker = root / re.search(r"write (\S+/results/\S+\.json) as JSON", message)[1]
-            ledger = root / re.search(r"Write (\S+/ledgers/\S+\.md) as a", message)[1]
-            result_doc = json.loads(re.search(r'^\{"parkId".*\}$', message, re.MULTILINE)[0])
+            ledger = root / re.search(r"Ledger: (\S+/ledgers/\S+\.md)", message)[1]
+            marker = ledger.parent.parent / "results" / (key + ".json")
+            base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            result_doc = {"parkId": key, "complete": True, "base": base, "merges": []}
             disposition = control / (key + ".backlog")
             if disposition.exists():
                 result_doc["backlog"] = disposition.read_text()
@@ -185,6 +188,28 @@ for line in sys.stdin:
             with (control / "assignments").open("a") as log:
                 print(cli, key, file=log)
             (control / "last-prompt").write_text(message)
+            with (control / "models").open("a") as log:
+                print(key, model, file=log)
+            if (control / (key + ".escalate")).exists():
+                note = root / ".oadb-agent/research-notes" / (key + ".md")
+                reason = "Two sources disagree about a transfer"
+                if model == "m1":
+                    assert "To hand off" in message
+                    note.parent.mkdir(parents=True, exist_ok=True)
+                    note.write_text("Partial evidence")
+                    with ledger.open("a") as f:
+                        f.write("Transfer evidence gathered.\n")
+                    subprocess.run(
+                        [sys.executable, "-B", os.environ["OADB_DESK_TEST_PROGRESS"],
+                         "escalate", "--reason", reason],
+                        cwd=root, stdout=subprocess.DEVNULL, check=True,
+                    )
+                    emit({"id": m["id"], "result": {"stopReason": "end_turn"}})
+                    continue
+                assert reason in message and "To hand off" not in message
+                assert "Transfer evidence gathered" in ledger.read_text()
+                assert note.read_text() == "Partial evidence"
+                subprocess.run(["git", "add", "--", note], cwd=root, check=True)
             if (control / "overlap").exists():
                 deadline = time.time() + 5
                 while time.time() < deadline:
@@ -222,20 +247,31 @@ for line in sys.stdin:
                     },
                 }
             )
+            if (control / "usage").exists():
+                for kind in ("tool_call", "tool_call_update"):
+                    emit({"method": "session/update", "params": {"update": {
+                        "sessionUpdate": kind, "toolCallId": "fixture-2", "kind": "execute",
+                        "title": "Research", "rawInput": {"command": "pnpm research:fetch https://private.test"},
+                    }}})
             if (control / "permission").exists():
+                expected = (control / "permission").read_text() or "once"
+                options = [{"optionId": "deny", "kind": "reject_once"}]
+                if expected == "once":
+                    options.insert(0, {"optionId": "once", "name": "Allow once", "kind": "allow_once"})
+                elif expected == "always":
+                    options.append({"options": [{"optionId": "yes", "kind": "allow_always"}]})
+                    expected = "yes"
                 emit(
                     {
                         "id": 998,
                         "method": "session/request_permission",
                         "params": {
                             "toolCall": {"title": "Read fixture", "toolCallId": "fixture-1"},
-                            "options": [
-                                {"optionId": "once", "name": "Allow once", "kind": "allow_once"}
-                            ],
+                            "options": options,
                         },
                     }
                 )
-                assert json.loads(sys.stdin.readline())["result"]["outcome"]["optionId"] == "once"
+                assert json.loads(sys.stdin.readline())["result"]["outcome"]["optionId"] == expected
             if (control / "merge").exists() and key == "alpha":
                 result_doc["merges"] = [{"retired": "parks/beta", "retained": "parks/alpha"}]
                 subprocess.run(
@@ -256,7 +292,7 @@ for line in sys.stdin:
                 f"# {key}\n\nFixture inventory and operating status reviewed; no content changes required.\n"
             )
             marker.write_text(json.dumps(result_doc))
-            subprocess.run(["git", "add", "-f", marker, ledger], cwd=root, check=True)
+            subprocess.run(["git", "add", "--", marker, ledger], cwd=root, check=True)
             subprocess.run(["git", "commit", "-qm", f"Review {key}"], cwd=root, check=True)
             if (control / "crash").exists():
                 (control / "committed").touch()

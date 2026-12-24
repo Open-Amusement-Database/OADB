@@ -12,6 +12,7 @@ import threading
 import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from functools import partial
 
 from runs import now
 
@@ -163,6 +164,30 @@ def latest_question(text):
     return ""
 
 
+def tool_categories(update):
+    """Match fixed labels only. Raw tool inputs never enter the usage file."""
+    raw = update.get("rawInput")
+    text = str(update.get("title", ""))
+    if isinstance(raw, dict):
+        text += " " + " ".join(str(raw.get(k, "")) for k in (
+            "command", "CommandLine", "cmd", "path", "Path", "file", "file_path"
+        ))
+    elif isinstance(raw, str):
+        text += " " + raw
+    labels = set(re.findall(
+        r"\b(?:research:(?:fetch|wiki|commons|inventory|osm|progress|finish|report)|image:commons)\b", text
+    ))
+    if re.search(r"\bpython3?\s+-(?:c\b|\s|<)|\bnode\s+(?:-e\b|<<)", text):
+        labels.add("Inline scripts")
+    if update.get("kind") == "edit" and re.search(r"\.(?:py|[cm]?js|ts|sh)\b", text):
+        labels.add("Script edits")
+    if "grounding-api-redirect/" in text:
+        labels.add("Search redirects")
+    if "urlopen(" in text or re.search(r"\bcurl\s", text):
+        labels.add("Direct HTTP requests")
+    return labels
+
+
 def tool_detail(update):
     """Short URL, query, or path from a tool call, kept for the capabilities list."""
     raw = update.get("rawInput")
@@ -246,6 +271,7 @@ class Session:
         self.narration = []
         self.published_question = ""
         self.reported_tools = False
+        self.observed = set()
         init = rpc.ask(
             "initialize",
             {
@@ -370,7 +396,16 @@ class Session:
                     if entry.get("status") == "in_progress" and entry.get("content"):
                         self.event("question", " ".join(str(entry["content"]).split())[:240])
                         break
-            elif kind in ("tool_call", "tool_call_update") and update.get("title"):
+            elif kind in ("tool_call", "tool_call_update"):
+                # Loaded session history arrives before sid is assigned.
+                call = update.get("toolCallId")
+                if call and hasattr(self, "sid"):
+                    labels = {label for label in tool_categories(update) if (call, label) not in self.observed}
+                    if labels:
+                        self.observed.update((call, label) for label in labels)
+                        self.event("usage", labels)
+                if not update.get("title"):
+                    return
                 self.note_narration("", flush=True)
                 self.event(
                     "tool",
@@ -409,6 +444,8 @@ class Session:
 @contextmanager
 def connect(provider, root, event, permission, fd=None, session_id=None, always_approve=False):
     rpc = None
+    if always_approve:
+        permission = partial(permission, always_approve=True)
     approve = always_approve and provider == "Grok Build"
     try:
         rpc = RPC(command(provider, always_approve=approve), root, fd)

@@ -14,12 +14,12 @@ const fallbackThumbWidths = [2560, 1280, 960];
 /** Minimum gap between Commons API/upload requests in this process. */
 const defaultMinIntervalMs = 1_000;
 const defaultMaxRetries = 5;
-const retryableStatuses = new Set([429, 503]);
+const retryableStatuses = new Set([429, 502, 503, 504]);
 
 export interface CommonsFetchOptions {
   /** Floor between Commons requests (default 1000). Set 0 in tests. */
   minIntervalMs?: number;
-  /** Attempts after the first try for 429/503 (default 5). */
+  /** Retries for temporary HTTP and network failures (default 5). */
   maxRetries?: number;
   sleep?: (ms: number) => Promise<void>;
 }
@@ -61,7 +61,15 @@ async function fetchCommons(
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       const waitMs = Math.max(0, nextCommonsRequestAt - Date.now());
       if (waitMs > 0) await sleep(waitMs);
-      const response = await fetcher(input, { ...init, headers });
+      let response: Response;
+      try {
+        response = await fetcher(input, { ...init, headers });
+      } catch (error) {
+        if (!(error instanceof TypeError) || attempt === maxRetries || init?.signal?.aborted)
+          throw error;
+        await sleep(Math.max(minIntervalMs, 1_000 * 2 ** attempt));
+        continue;
+      }
       nextCommonsRequestAt = Date.now() + minIntervalMs;
       lastResponse = response;
       if (!retryableStatuses.has(response.status)) return response;
@@ -169,6 +177,13 @@ function metadataValue(metadata: Record<string, ExtendedMetadataValue>, key: str
 }
 
 export function commonsFileTitle(input: string) {
+  // A raw title is already decoded. Only decode escapes on actual page URLs.
+  if (/^File:/i.test(input)) {
+    const name = input.slice(5).replaceAll("_", " ").trim();
+    if (!name || /^[\/]/.test(name) || /[|#\r\n]/.test(name))
+      throw new CommonsImportError("Enter one Commons File: title.");
+    return `File:${name}`;
+  }
   let url: URL;
   try {
     url = new URL(input);

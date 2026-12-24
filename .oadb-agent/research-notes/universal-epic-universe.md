@@ -1,0 +1,1 @@
+Retain draft epic-universe-dark-universe-indoor-coaster until the operator names the ride. Check the opening announcement for an operating date and ride-system details. [Official construction release](https://media.universalparksusa.com/press-releases/universal-orlando-resort-to-bring-all-new-indoor-thrill-coaster-to-universal-epic-universe/)

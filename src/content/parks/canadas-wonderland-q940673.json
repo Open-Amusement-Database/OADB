@@ -4,33 +4,39 @@
   "wikidataId": "Q940673",
   "name": "Canada's Wonderland",
   "status": "operating",
+  "draft": false,
   "address": {
+    "streetAddress": "1 Canada's Wonderland Drive",
+    "postalCode": "L6A 1S6",
     "locality": "Vaughan",
+    "region": "Ontario",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "Ontario",
-    "wikidataId": "Q1904"
+  "geo": {
+    "lat": 43.8420285,
+    "lng": -79.5429872
   },
-  "draft": true,
-  "waterparks": [
+  "timezone": "America/Toronto",
+  "administrativeHierarchy": [
     {
-      "id": "q3493654",
-      "wikidataId": "Q3493654",
-      "draft": true,
-      "name": "Splash Works",
-      "status": "operating",
-      "description": "Water park included with admission to Canada's Wonderland.",
-      "website": "https://www.sixflags.com/canadaswonderland/splash-works",
-      "sources": [
-        {
-          "name": "Canada's Wonderland — Splash Works",
-          "url": "https://www.sixflags.com/canadaswonderland/splash-works",
-          "description": "Official page identifies Splash Works as Canada's Wonderland's water park, included with park tickets and passes. Checked 2026-11-16."
-        }
-      ]
+      "adminLevel": 2,
+      "name": "Canada"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Ontario"
+    },
+    {
+      "adminLevel": 6,
+      "name": "York Region"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Vaughan"
     }
   ],
+  "website": "https://www.sixflags.com/canadaswonderland",
+  "wikipedia": "https://en.wikipedia.org/wiki/Canada%27s_Wonderland",
   "socials": {
     "facebook": "https://www.facebook.com/CanadasWonderland",
     "instagram": "https://www.instagram.com/canadaswonderland",
@@ -38,6 +44,381 @@
     "x": "https://x.com/sixflags",
     "tiktok": "https://www.tiktok.com/@sixflags"
   },
+  "areaHectares": 119.38,
+  "annualAttendance": [
+    {
+      "year": 2024,
+      "visitors": 3264000,
+      "method": "estimated",
+      "sources": [
+        {
+          "name": "Themed Entertainment Association: 2025 Global Experience Index",
+          "url": "https://www.storylandstudios.com/wp-content/uploads/2026/10/TEA-Global-Experience-Index%E2%84%A2-2025.pdf",
+          "description": "Printed page 31 (PDF page 17) reports 3,264,000 estimated visitors in 2024 (North America rank 17). Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "visitors": 3232000,
+      "method": "estimated",
+      "sources": [
+        {
+          "name": "Themed Entertainment Association: 2025 Global Experience Index",
+          "url": "https://www.storylandstudios.com/wp-content/uploads/2026/10/TEA-Global-Experience-Index%E2%84%A2-2025.pdf",
+          "description": "Printed page 31 (PDF page 17) reports 3,232,000 estimated visitors in 2025 (-1.0%, North America rank 17). Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "taft-broadcasting-company",
+      "effectiveFrom": "1979",
+      "effectiveTo": "1984",
+      "notes": "Co-developer and joint-venture owner alongside The Great-West Life Assurance Company.",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Names Taft Broadcasting Company and The Great-West Life Assurance Company as the park's developers. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "organizationId": "great-west-life-assurance-company",
+      "effectiveFrom": "1979",
+      "effectiveTo": "1993",
+      "notes": "Co-developer and joint-venture owner until Paramount Communications acquired full ownership in 1993.",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Names The Great-West Life Assurance Company alongside Taft Broadcasting Company prior to Paramount's 1993 acquisition. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "organizationId": "kings-entertainment-company",
+      "effectiveFrom": "1984",
+      "effectiveTo": "1992",
+      "notes": "Management buyout successor to Taft Broadcasting's theme park division.",
+      "sources": [
+        {
+          "name": "Wikipedia: Canada's Wonderland",
+          "url": "https://en.wikipedia.org/wiki/Canada%27s_Wonderland",
+          "description": "Documents Kings Entertainment Company ownership era following Taft Broadcasting. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "organizationId": "paramount-parks",
+      "effectiveFrom": "1993",
+      "effectiveTo": "2006-06-30",
+      "notes": "Paramount Communications / Paramount Parks acquired full ownership in 1993 and operated the park as Paramount Canada's Wonderland.",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Confirms 1993 Paramount acquisition and June 30, 2006 sale to Cedar Fair. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "organizationId": "cedar-fair",
+      "effectiveFrom": "2006-06-30",
+      "effectiveTo": "2024-07-01",
+      "notes": "Parent company prior to the July 1, 2024 merger with Six Flags.",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Confirms Cedar Fair completed the acquisition on June 30, 2006. Checked 2026-12-23."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+          "description": "Confirms Cedar Fair acquisition year (2006) and July 1, 2024 merger date. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "organizationId": "six-flags-entertainment-corporation",
+      "effectiveFrom": "2024-07-01",
+      "notes": "Ultimate parent company following the Cedar Fair and Six Flags merger.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+          "description": "Lists Canada's Wonderland in the combined Six Flags portfolio (295 owned and developed acres). Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "canadas-wonderland-company",
+      "notes": "Immediate Canadian operating subsidiary (Nova Scotia entity) named in the 2025 Form 10-K, Exhibit 21, and May 5, 2025 Competition Tribunal proceedings.",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+          "description": "Identifies Canada's Wonderland Company as co-issuer ('Cedar Canada') and respondent in Commissioner of Competition v. Canada's Wonderland Company. Checked 2026-12-23."
+        },
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Exhibit 21 Subsidiary List",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/sixflags-q4x2025xex21subsi.htm",
+          "description": "Lists Canada's Wonderland Company organized in Canada (Nova Scotia). Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "waterparks": [
+    {
+      "id": "q3493654",
+      "wikidataId": "Q3493654",
+      "draft": false,
+      "name": "Splash Works",
+      "status": "operating",
+      "description": "20-acre outdoor water park included with admission to Canada's Wonderland, home to Canada's largest outdoor wave pool (White Water Bay), Moosehorn Falls, Muskoka Plunge, Lazy River, and water slides.",
+      "website": "https://www.sixflags.com/canadaswonderland/splash-works",
+      "imageIds": [
+        "b5ac9897-0504-47dd-a812-699a6f75d2c3"
+      ],
+      "primaryImageId": "b5ac9897-0504-47dd-a812-699a6f75d2c3",
+      "history": [
+        {
+          "date": "1992",
+          "title": "Splash Works opened",
+          "description": "Opened with Body Blast, Whirlwinds, Pipeline, Drop Zone (later Wipe Out), Lazy River, and Scooby Splash Island."
+        },
+        {
+          "date": "1996",
+          "title": "Major southern expansion",
+          "description": "Added White Water Bay wave pool, Pump House, and Black Hole enclosed slides."
+        },
+        {
+          "date": "1999",
+          "title": "Added Super Soaker and The Plunge"
+        },
+        {
+          "date": "2002",
+          "title": "Added Barracuda Blaster and Riptide Racer"
+        },
+        {
+          "date": "2015",
+          "title": "Added Typhoon and Splash Station"
+        },
+        {
+          "date": "2017",
+          "title": "Muskoka Plunge opened, replacing Body Blast"
+        },
+        {
+          "date": "2018",
+          "title": "Splash Island renovated and reopened as Lakeside Lagoon"
+        },
+        {
+          "date": "2021",
+          "title": "Mountain Bay Cliffs opened"
+        },
+        {
+          "date": "2024",
+          "title": "Moosehorn Falls opened"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland — Splash Works",
+          "url": "https://www.sixflags.com/canadaswonderland/splash-works",
+          "description": "Official page identifies Splash Works as Canada's Wonderland's water park, included with park tickets and passes. Checked 2026-11-16."
+        },
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Confirms 1992 opening, 20-acre footprint, and major expansions. Checked 2026-12-23."
+        },
+        {
+          "name": "Canada's Wonderland: 2024 Season Highlights",
+          "url": "https://www.sixflags.com/blog/media-center/2024/highlights-of-the-2024-season-at-canadas-wonderland-include-new-giant-boomerang-water-slide-and-expanded-event-dates",
+          "description": "Confirms Moosehorn Falls debuted in 2024. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "featuredAttractionIds": [
+    "canadas-wonderland-alpenfury",
+    "q166765",
+    "q662312",
+    "canadas-wonderland-yukon-striker",
+    "q2534596",
+    "q14875488"
+  ],
+  "imageIds": [
+    "8be26a3b-59e8-4bf8-8525-d55188809e9b",
+    "7589b548-613d-49e1-b5eb-1574477885e5",
+    "6e16cec7-f184-4858-81b6-b4dd57e23a63",
+    "0c04240e-2b08-4c8f-9905-1dca4bbd5fdd"
+  ],
+  "primaryImageId": "8be26a3b-59e8-4bf8-8525-d55188809e9b",
+  "history": [
+    {
+      "date": "1979-04",
+      "title": "Park construction began",
+      "description": "Taft Broadcasting Company and The Great-West Life Assurance Company began construction on the Maple (Vaughan) site.",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Confirms construction commenced in April 1979. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1981-05-23",
+      "title": "Canada's Wonderland opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+          "description": "Confirms official opening on May 23, 1981 by Ontario Premier William Davis with guest Wayne Gretzky. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "1983",
+      "title": "Kingswood Music Theatre opened",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland"
+        }
+      ]
+    },
+    {
+      "date": "1984",
+      "title": "Kings Entertainment Company succeeded Taft Broadcasting",
+      "sources": [
+        {
+          "name": "Wikipedia: Canada's Wonderland",
+          "url": "https://en.wikipedia.org/wiki/Canada%27s_Wonderland"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Splash Works water park opened",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland"
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Acquired by Paramount and renamed Paramount Canada's Wonderland",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Canada's Wonderland",
+          "newValue": "Paramount Canada's Wonderland"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland"
+        }
+      ]
+    },
+    {
+      "date": "2006-06-30",
+      "title": "Cedar Fair completed acquisition of the park",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland"
+        }
+      ]
+    },
+    {
+      "date": "2007-01",
+      "title": "Reverted to original name Canada's Wonderland",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Paramount Canada's Wonderland",
+          "newValue": "Canada's Wonderland"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Frontier Canada and WinterFest debuted",
+      "description": "Yukon Striker anchored the new Frontier Canada themed area, and WinterFest launched in November 2019.",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland"
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Closed for the 2020 season due to COVID-19",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: History",
+          "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland"
+        }
+      ]
+    },
+    {
+      "date": "2024-07-01",
+      "title": "Cedar Fair and Six Flags completed their merger",
+      "sources": [
+        {
+          "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-12",
+      "title": "Alpenfest and AlpenFury opened",
+      "description": "Designated Alpenfest around Wonder Mountain alongside the debut of Premier Rides dual-launch coaster AlpenFury.",
+      "sources": [
+        {
+          "name": "Wikipedia: AlpenFury",
+          "url": "https://en.wikipedia.org/wiki/AlpenFury"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "title": "Celebrated one billionth rider",
+      "description": "Reached one billion total rides at Thunder Run on July 30, 2026.",
+      "sources": [
+        {
+          "name": "Canada's Wonderland: One Billionth Rider",
+          "url": "https://www.sixflags.com/blog/canadas-wonderland-celebrates-one-billionth-rider",
+          "description": "Confirms July 30 milestone at Thunder Run. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Canada's Wonderland — official social accounts",
@@ -48,6 +429,51 @@
       "name": "Canada's Wonderland — additional official social links",
       "url": "https://www.sixflags.com/canadaswonderland",
       "description": "Official website links or structured page metadata identify the x, tiktok accounts recorded in socials.  These are shared Six Flags group accounts promoted in this park’s website metadata. Checked 2026-11-18."
+    },
+    {
+      "name": "Canada's Wonderland: Directions",
+      "url": "https://www.sixflags.com/canadaswonderland/directions",
+      "description": "Confirms official postal address 1 Canada's Wonderland Drive, Vaughan, ON L6A 1S6, Canada. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors: Canada's Wonderland",
+      "url": "https://www.openstreetmap.org/way/902913316",
+      "description": "Named theme park polygon (244 nodes, 67.99 ha core footprint) matching Q940673; coordinates 43.8420285, -79.5429872 verified strictly inside the polygon. Single Nominatim lookup plus Overpass API query for ordered administrative hierarchy: level 2 Canada (relation 1428125), level 4 Ontario (relation 68841), level 6 York Region (relation 324214), level 8 Vaughan (relation 324212). ODbL data."
+    },
+    {
+      "name": "Six Flags Entertainment Corporation: 2025 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/fun-20251231.htm",
+      "description": "Reports 295 total/developed owned acres (119.38 ha); park General Facts cites approximately 300 acres, historical sources cite 330 acres, and the OSM gated polygon covers 67.99 ha. Also confirms July 1, 2024 merger and Canada's Wonderland Company subsidiary. Checked 2026-12-23."
+    },
+    {
+      "name": "Six Flags Entertainment Corporation: 2025 Exhibit 21 Subsidiary List",
+      "url": "https://www.sec.gov/Archives/edgar/data/1999001/000199900126000048/sixflags-q4x2025xex21subsi.htm",
+      "description": "Lists Canada's Wonderland Company (Canada, Nova Scotia). Checked 2026-12-23."
+    },
+    {
+      "name": "Themed Entertainment Association: 2025 Global Experience Index",
+      "url": "https://www.storylandstudios.com/wp-content/uploads/2026/10/TEA-Global-Experience-Index%E2%84%A2-2025.pdf",
+      "description": "Printed page 31 (PDF page 17) reports estimated attendance of 3,264,000 (2024) and 3,232,000 (2025), North America rank 17. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: History",
+      "url": "https://www.sixflags.com/blog/media-center/history-of-canadas-wonderland",
+      "description": "Official park chronology from 1979 through 2021. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: General Facts",
+      "url": "https://www.sixflags.com/blog/media-center/general-facts-about-canadas-wonderland",
+      "description": "Official park facts and statistics. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: 2026 Season Preview",
+      "url": "https://www.sixflags.com/blog/canadaswonderland-new2026",
+      "description": "Confirms active 2026 operating season beginning May 3, 2026. Checked 2026-12-23."
+    },
+    {
+      "name": "Canada's Wonderland: WinterFest",
+      "url": "https://www.sixflags.com/canadaswonderland/events/winterfest",
+      "description": "Confirms active 2026-27 WinterFest season running November 21, 2026 through January 3, 2027. Checked 2026-12-23."
     }
   ]
 }

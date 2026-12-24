@@ -1,0 +1,3 @@
+# Planned closure follow-up — checked 2026-11-17
+
+- **Loup-Garou — exact-date refinement announcement.** The existing 1 June 2026 history item is retained, with a January 2027 plan supported by the [initial operator release](https://walibibelgium.prezly.com/walibi-belgium-onthult-zijn-toekomstige-topattractie). The [current operator home page](https://www.walibi.be/fr) explicitly gives 3 January 2027 as the final operating day, stored as the current `plannedClosureDate`. The date that this exact day was first announced remains unknown; the verification date was not invented as an announcement event. If a dated operator notice establishing the refinement is found, add a history change from `2027-01` to `2027-01-03` at that date.

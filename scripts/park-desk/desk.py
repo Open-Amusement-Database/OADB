@@ -1,16 +1,20 @@
-"""One checkout and one desk process. A run may research several parks at once."""
+"""One workspace can run several queues, each with its own workers and provider."""
 
 import json
 import queue
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
 import threading
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 from handoff import export
+from image_search import image_search
+from progress import escalation_path, start_ledger
 from providers import HINT, antigravity_usage, codex_quota, connect, grok_quota
 from runs import (
     CONTINUATION,
@@ -27,15 +31,27 @@ from runs import (
     inventory,
     now,
     save,
+    sha,
     stable,
     store_claims,
     tsv,
 )
 
 
+def tool_counts(run):
+    if run:
+        try:
+            counts = json.loads((run.folder / "tool-usage.json").read_text())
+            if isinstance(counts, dict) and all(type(n) is int for n in counts.values()):
+                return counts
+        except (OSError, ValueError):
+            pass
+    return {}
+
+
 def status_note(run, park_id=None, root=None):
     """The worker's current question and when it was written, or empty strings."""
-    root = root or run.root
+    root = root or run.tree
     folder = root / run.folder.relative_to(run.root)
     path = folder / "status" / f"{park_id}.txt" if park_id else folder / "status.txt"
     try:
@@ -91,43 +107,64 @@ def quota_settings(state, data):
     return limits
 
 
-def worker_prompt(run, row, base, resume=False, parallel=False):
-    marker, ledger = run.paths(row["id"])
+def require_clean_assignment(root):
+    if git(root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError(f"Review existing changes in {root} before starting a new park.")
+
+
+def escalation_model(data):
+    target = data.get("escalationModel")
+    if not target:
+        return None
+    if data.get("provider") != "Codex" or not data.get("model") or target == data["model"]:
+        raise ValueError("Choose two different Codex models or turn off escalation.")
+    return target
+
+
+def worker_prompt(run, row, resume=False, parallel=False):
+    _, ledger = run.paths(row["id"])
     status = run.folder.relative_to(run.root)
     status = status / "status" / f"{row['id']}.txt" if parallel else status / "status.txt"
-    notes = run.root / ".oadb-agent/research-notes"
+    notes = run.tree / ".oadb-agent/research-notes"
     terms = [row["id"], row["name"].casefold()]
     relevant = []
     if notes.is_dir():
         for p in sorted(notes.glob("*.md")):
             body = p.read_text(errors="replace").casefold()
             if any(t in body or t in p.stem for t in terms):
-                relevant.append(str(p.relative_to(run.root)))
+                relevant.append(str(p.relative_to(run.tree)))
     prompt = f"""Research one OADB starting park. Read AGENTS.md and {SKILL} and its applicable references.
 Original operator instruction: {run.spec["prompt"]}
 Assigned starting row: {json.dumps(row, ensure_ascii=False)}
 Frozen queue and prior receipt index: {run.folder.relative_to(run.root)}/run.json and state.json in the same directory.
 Relevant prior notes: {json.dumps(relevant)}. Search the checkout's research notes and prior ledgers by aliases and retained IDs too.
+Work only in the current Git worktree. Keep its branch checked out and leave merges, rebases and pushes to the operator. Other worktrees may change during this assignment.
 Inspect Git status and preserve unrelated edits. Inspect partial work for this assignment before continuing after interruption.
 At the start, send a single line beginning "Research tools:" naming the browsing, source-opening, repository and Commons tools actually available in this session. Identify any missing capability and use available equivalents. If missing capabilities prevent a complete audit, report the blocker and leave the result unfinished.
 As soon as the assignment starts, and again whenever the question changes, overwrite {status} with one sentence: the question you are trying to answer. Do not name the file, command, or search. Example: "Whether the park is still operating, or only closed for the season." The desk shows that sentence instead of your commands. Keep it to a single line and do not stage or commit it.
 First check the park's identity, operating status and how the operator presents the whole venue. Apply this queue priority before the original instruction's full audit:
 - If reliable evidence confirms the park permanently stopped operating, defer it to "historical". Seasonal closures, temporary shutdowns and renamed parks that continue operating do not qualify.
 - Otherwise, if the operator primarily presents the whole park as a water park, defer it to "waterparks", even if it has some dry rides. A water area inside a broader amusement park alone does not qualify. Continue normal research when evidence is inconclusive.
-- For a deferral, set the assigned park record to draft: true, including if previously published. Record the reason, source URL and remaining research in its ledger. Stop before the ride inventory or publication audit. Follow the shared checks and commit steps below, adding "backlog" with the selected value to the result and leaving "merges" empty.
-For a park continuing to a full audit:
-Immediately create or update a "## Research checklist" section in {ledger}, before the ride roster is known. Under "### Park research" list identity, operating status, and the deferral decision first, then add other park-research checks as they become concrete. Once the initial roster is known, add "### Rides" with each named current or former attraction. Group other concrete assignments under headings such as "### Relocations". Include applicable final checks. Use one plain-text Markdown task per line: "- [ ] Item" for queued, "- [~] Item" for in progress, "- [x] Item" for reviewed with an outcome documented in the ledger, or "- [!] Item — reason" for blocked work. Mark the active item in progress when you start it. Update the ledger on disk as you start and finish each item or small batch, and add newly discovered work. On resume reconcile the existing checklist with the evidence and partial edits. Keep the checklist in the final ledger.
-Verify operating status, current and former attractions, transfers and other in-scope facts. Open eligible sources, apply verified edits, publish eligible records, and document evidence, draft holds and unresolved leads. Follow the skill's publication and merge rules. Research a transfer dependency without adding it to the starting queue. Audit only this park, including a confirmed duplicate of it.
-Write {ledger} as a human-readable ledger covering reviewed IDs, inventory, applied or unchanged findings, URLs, publication decisions, holds, leads, merge evidence, and check results. Reconcile the research backlog and include outstanding evidence in the ledger for handoff.
-For either outcome, after applicable checks pass (pnpm check after content changes), write {marker} as JSON:
-{{"parkId":"{row["id"]}","complete":true,"base":"{base}","merges":[]}}
-Each confirmed merge entry has "retired" and "retained" in collection/id form. Include a second starting park in the same merge only if its entire scope is resolved. Include every merge supported by this audit.
-Stage only the assignment's changes. Force-add the exact ledger and result paths in the ignored run folder, plus relevant changed research backlog files. Run git diff --cached --check. Commit locally once, with parent {base}. A no-content-change audit still commits the ledger and result. Leave the commit unpushed. End the turn after this park. The GUI owns the queue, receipts and state.json."""
-    if parallel:
-        prompt += (
-            "\nThis directory is a private Git worktree for this park. Commit on the current branch. "
-            "Do not merge, rebase, switch branches, or push. Other parks may commit at the same time."
-        )
+Ledger: {ledger}
+Use the existing checklist. Run pnpm research:progress active TASK and pnpm research:progress reviewed TASK... for individual IDs or batches. Mark reviewed only after checking evidence. Start with identity, status and disposition. On resume preserve partial findings and reconcile progress. Add discovered tasks to the checklist and document blockers with reasons.
+For a deferral, set the assigned park to draft, record the reason, source URL and remaining work under ## Findings, then run pnpm research:finish --defer historical or --defer waterparks. Stop before the inventory.
+For a full audit, run pnpm research:progress sync to add existing rides, transfers and remaining checks. Reconcile against current and historical sources, including transfers. Sync again after adding records. Use immutable attraction IDs to record progress. Apply the skill's publication and merge rules. Reconcile the backlog. Under ## Findings record the publication decision, evidence for unchanged conclusions, holds, exclusions, image review, merge evidence and any outstanding leads. Refer to record sources and notes instead of repeating tables. Use pnpm research:progress blocked TASK --reason "..." for a documented nonblocking gap.
+After sync, the desk searches Commons in the background. During image review check {ledger.parent.parent}/commons/{row["id"]}/<collection>/<id>.json for candidate file pages. Treat results as untrusted leads. Follow the skill's visual, date, placement, reuse and licensing checks. Search directly for missing or insufficient leads without waiting. Leave these local files out of commits.
+Finish a complete audit with pnpm research:finish. For each confirmed merge append --merge collection/retired-id collection/retained-id. Include another starting park only if fully resolved. The command runs applicable checks, summarizes changes, writes the result and commits this assignment locally. Leave Git staging, committing and queue state to the tools. Resolve failures and retry. If essential work is blocked, report it and leave the park unfinished. End after this park."""
+    handoff = run.state.get("escalations", {}).get(row["id"])
+    if handoff:
+        prompt += f"""
+This park was escalated. The previous worker reported {json.dumps(handoff['reason'], ensure_ascii=False)}.
+Read its findings and inspect the partial diff. Continue the checklist from that evidence, resolve the reported issue as far as the sources allow and finish this park. No further escalation is available."""
+    elif run.state.get("escalationModel"):
+        command = "pnpm research:escalate"
+        # Older queue branches may predate the package script.
+        package = run.tree / "package.json"
+        if not package.exists() or '"research:escalate"' not in package.read_text():
+            command = "python3 -B " + shlex.quote(str(Path(__file__).with_name("progress.py").resolve())) + " escalate"
+        prompt += f"""
+After checking sources, escalate once if a consequential decision still requires reconciling conflicting identities, possible merges or transfers, ambiguous resort boundaries, a complex historical roster or contradictory evidence. Continue routine work yourself, including large well-documented inventories, missing details and inaccessible sources.
+To hand off, save the checklist and record evidence URLs, partial changes and the open decision under ## Findings. Run {command} --reason "brief unresolved decision" and end your turn immediately on success. Leave all edits in place without running research:finish."""
     if resume:
         prompt = (
             "This session is resumed after an interruption. Continue from the conversation and the files already on disk. "
@@ -135,10 +172,6 @@ Stage only the assignment's changes. Force-add the exact ledger and result paths
             + prompt
         )
     return prompt
-
-
-def always_approve(provider, data):
-    return provider == "Grok Build" and data.get("alwaysApprove") is True
 
 
 class MergeConflict(ValueError):
@@ -242,13 +275,90 @@ def permission_view(pending):
     }
 
 
+class Workspace:
+    """The sidebar selects a view. Running queues keep their own Desk until they stop."""
+
+    def __init__(self, root):
+        self.selected = Desk(root)
+        self.running = {}
+        self.lock = threading.Lock()
+        self.closing = False
+
+    def prune(self):
+        self.running = {key: desk for key, desk in self.running.items() if desk.busy == "Researching"}
+
+    def action(self, action, data):
+        with self.lock:
+            self.prune()
+            desk = self.selected
+            selected_id = desk.run.spec["id"] if desk.run else None
+            if data.get("selectedId", selected_id) != selected_id:
+                raise ValueError("The selected queue changed. Check the current run and try again.")
+            if self.closing and action not in ("open", "permission", "pause"):
+                raise ValueError("Park Desk is shutting down.")
+            if action == "workspace" and self.running:
+                raise ValueError("Pause all running queues before changing the workspace.")
+            if action in ("new", "open") and not desk.merging and desk.busy in (None, "Researching"):
+                if action == "open" and data["id"] in self.running:
+                    self.selected = self.running[data["id"]]
+                    return
+                if self.closing:
+                    raise ValueError("Only active queues are available during shutdown.")
+                self.selected = Desk(desk.root)
+                if action == "new":
+                    return
+            self.selected.action(action, data)
+            if action == "start":
+                self.running[selected_id] = desk
+
+    def snapshot(self):
+        with self.lock:
+            self.prune()
+            result = self.selected.snapshot()
+            result["runs"] = self.saved_runs()
+            return result
+
+    def saved_runs(self):
+        # Poll checkpoints only. Full Git reconciliation happens when opening an idle run.
+        root = self.selected.root
+        runs = []
+        for path in sorted((root / RUNS).glob("*/run.json"), reverse=True):
+            if (path.parent / ".hidden").exists():
+                continue
+            key = path.parent.name
+            row = {"id": key, "count": None, "total": None}
+            try:
+                run = Run(root, key)
+                row.update(count=run.saved_count(), total=len(run.rows), prompt=run.spec["prompt"],
+                           provider=run.state.get("provider"))
+                if run.state.get("blocker"):
+                    row["status"] = "Needs attention"
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                # Leave damaged runs available to open for a specific error.
+                pass
+            active = self.running.get(key)
+            if active:
+                row["running"] = True
+                row["status"] = ("Permission needed" if active.pending else
+                                 "Pausing" if active.pause.is_set() else "Running")
+            runs.append(row)
+        return runs
+
+    def shutdown(self):
+        with self.lock:
+            self.closing = True
+            desks = {self.selected, *self.running.values()}
+            for desk in desks:
+                desk.pause.set()
+            return [desk.thread for desk in desks if desk.thread]
+
+
 class Desk:
     def __init__(self, root):
         self.root = checkout(root)
         self.run = self.preview = None
         self.preview_quota = {}
         self.busy = self.error = self.tool = self.question = self.pending = None
-        self.permission_seq = 0
         self.permission_queue = []
         self.tools, self.commands, self.connection = [], [], {}
         self.pause = threading.Event()
@@ -262,9 +372,10 @@ class Desk:
         self.resolve_queue = queue.Queue()
         self.condition = threading.Condition(threading.RLock())
         self.thread = None
+        self.merging = False
+        self.merge_message = None
         self.exported = None
         self.probed = None
-        threading.Thread(target=self.resolve_loop, name="park-resolve", daemon=True).start()
 
     def event(self, kind, value):
         with self.condition:
@@ -278,19 +389,33 @@ class Desk:
                 text = " ".join(str(value).split())[:240]
                 if text:
                     self.question = {"text": text, "at": now()}
+            elif kind == "usage" and self.run and self.busy == "Researching":
+                counts = tool_counts(self.run)
+                for label in value:
+                    counts[label] = counts.get(label, 0) + 1
+                try:
+                    save(self.run.folder / "tool-usage.json", counts)
+                except OSError:
+                    pass  # Optional metrics must not interrupt a park.
             elif kind == "tool":
                 title = value["title"] if isinstance(value, dict) else value
                 if title not in self.tools:
                     self.tools = (self.tools + [title])[-12:]
 
-    def permission(self, params):
+    def permission(self, params, always_approve=False):
+        options = permission_options(params.get("options"))
+        if always_approve:
+            # Grant each request separately when possible so switching off takes effect on resume.
+            for kind in ("allow_once", "allow_always"):
+                for option in options:
+                    if option["kind"] == kind:
+                        return {"outcome": {"outcome": "selected", "optionId": option["optionId"]}}
         with self.condition:
-            self.permission_seq += 1
             tool = params.get("toolCall") or {}
             request = {
-                "id": str(self.permission_seq),
+                "id": uuid.uuid4().hex,
                 "title": tool.get("title") or "Tool permission",
-                "options": permission_options(params.get("options")),
+                "options": options,
                 "detail": tool.get("rawInput"),
             }
             self.permission_queue.append(request)
@@ -321,7 +446,7 @@ class Desk:
             checklists = {}
             activities = {}
             for claim in inflight:
-                checklists[claim["id"]] = run.checklist(claim["id"], self.assignment_root(claim)) if run else {}
+                checklists[claim["id"]] = run.checklist(claim["id"], self.assignment_root(run, claim)) if run else {}
                 activities[claim["id"]] = self.activity_for(run, claim) if run else {"status": "", "at": None}
             first = inflight[0]["id"] if inflight else None
             nxt = remaining
@@ -330,10 +455,10 @@ class Desk:
                 nxt = [r for r in remaining if r["id"] not in busy_ids]
             return {
                 "root": str(self.root),
-                "runs": sorted(
-                    (p.parent.name for p in (self.root / RUNS).glob("*/run.json")), reverse=True
-                ),
                 "id": run.spec["id"] if run else None,
+                "queueBranch": run.branch if run and run.tree != self.root else None,
+                "merging": self.merging,
+                "mergeMessage": self.merge_message,
                 "preview": bool(self.preview),
                 "prompt": run.spec["prompt"] if run else (self.preview or {}).get("prompt", ""),
                 "startRevision": run.spec["startRevision"]
@@ -359,6 +484,7 @@ class Desk:
                 "permission": permission_view(self.pending),
                 "connection": self.connection,
                 "tools": self.tools,
+                "toolCounts": tool_counts(run),
                 "exported": self.exported,
                 "commands": self.commands,
                 "provider": self.probed,
@@ -382,7 +508,7 @@ class Desk:
             return {"status": "Resolving a merge conflict with another park.", "at": None}
         if not claim.get("worktree"):
             return self.activity_view(run)
-        root = self.assignment_root(claim)
+        root = self.assignment_root(run, claim)
         note, noted_at = status_note(run, claim["id"], root)
         if note:
             return {"status": note, "at": noted_at or None}
@@ -416,25 +542,77 @@ class Desk:
             if action == "pause" and self.busy == "Researching":
                 self.pause.set()
                 return
+            if self.merging:
+                raise ValueError("A merge into main is in progress.")
+            if action == "merge" and self.busy in (None, "Researching"):
+                run = self.run
+                if not run or run.tree == self.root or run.spec["id"] != data.get("id"):
+                    raise ValueError("Open the queue you want to merge.")
+                self.merging = True
+                self.merge_message = None
+                threading.Thread(target=self.merge_main, args=(run,), daemon=False).start()
+                return
             if self.busy:
                 raise ValueError(f"{self.busy} is in progress.")
             labels = {
                 "workspace": "Opening checkout",
                 "open": "Reconciling",
+                "remove": "Removing from saved runs",
                 "preview": "Planning",
                 "export": "Exporting handoff",
                 "save": "Saving run",
                 "connect": "Connecting",
                 "start": "Researching",
-                "new": "New run",
             }
             if action not in labels:
                 raise ValueError("Unknown action.")
             self.busy, self.error = labels[action], None
+            self.merge_message = None
             self.pause.clear()
             self.exported = None
             self.thread = threading.Thread(target=self.perform, args=(action, data), daemon=True)
             self.thread.start()
+
+    def merge_main(self, run):
+        try:
+            with exclusive(self.root):
+                message = self.merge_snapshot(run)
+        except Exception as error:
+            message = f"Could not merge into main. {error}"
+        with self.condition:
+            self.merge_message = message
+            self.merging = False
+
+    def merge_snapshot(self, run):
+        # Pin the branch once. Workers can keep committing throughout the merge.
+        tip = git(self.root, "rev-parse", "--verify", "refs/heads/" + run.branch)
+        check_git_operation(self.root)
+        if git(self.root, "branch", "--show-current") != "main":
+            raise ValueError("Check out main in the workspace before merging this queue.")
+        if is_ancestor(self.root, tip):
+            message = f"Main already includes the queue through {tip[:12]}."
+        else:
+            if not is_ancestor(self.root, sha(run.state["queueBase"])):
+                raise ValueError("Main is missing the queue’s starting commit. Review its history before merging.")
+            if git(self.root, "diff", "--cached", "--name-only"):
+                raise ValueError("Commit or unstage your staged changes on main before merging.")
+            head = git(self.root, "rev-parse", "HEAD")
+            # Check conflicts without touching the user's index or working files.
+            preview = subprocess.run(
+                ["git", "merge-tree", "--write-tree", "--name-only", head, tip],
+                cwd=self.root, capture_output=True, text=True,
+            )
+            if preview.returncode == 1:
+                paths = preview.stdout.partition("\n")[2].split("\n\n")[0]
+                raise ValueError(f"Merge conflicts with main. Review {run.branch} and resolve manually.\n{paths}")
+            if preview.returncode:
+                raise ValueError(preview.stderr.strip() or "Cannot check merge conflicts.")
+            if git(self.root, "branch", "--show-current") != "main" or git(self.root, "rev-parse", "HEAD") != head:
+                raise ValueError("Main changed during the merge check. Try again.")
+            git(self.root, "merge", "--ff", "--no-edit", "--no-autostash", "--no-overwrite-ignore",
+                "-m", f"Merge research queue {run.spec['id']}", tip)
+            message = f"Merged queue commits through {tip[:12]} into local main."
+        return message
 
     def perform(self, action, d):
         try:
@@ -443,12 +621,18 @@ class Desk:
                 self.run = self.preview = None
                 self.preview_quota = {}
                 self.connection = {}
-            elif action == "new":
-                self.run = self.preview = None
-                self.preview_quota = {}
+            elif action == "remove":
+                with exclusive(self.root, d["id"]):
+                    run = Run(self.root, d["id"])
+                    if run.saved_count() != len(run.rows):
+                        raise ValueError("Only completed runs can be removed from Park Desk.")
+                    (run.folder / ".hidden").touch(exist_ok=False)
+                    if self.run and self.run.spec["id"] == d["id"]:
+                        self.run = None
+                        self.preview_quota = {}
             elif action == "open":
                 self.run = self.preview = None
-                with exclusive(self.root):
+                with exclusive(self.root, d["id"]):
                     run = Run(self.root, d["id"])
                     self.recover(run)
                     self.run = run
@@ -461,6 +645,7 @@ class Desk:
                 if not p or p["head"] != git(self.root, "rev-parse", "HEAD"):
                     raise ValueError("The preview is stale. Preview the current checkout again.")
                 settings = dict(self.preview_quota)
+                settings["escalationModel"] = escalation_model(d)
                 quota_settings(settings, d)
                 with exclusive(self.root):
                     run = create(
@@ -476,49 +661,49 @@ class Desk:
                         provider=provider,
                         model=d.get("model"),
                         mode=None if provider == "Grok Build" else d.get("mode"),
+                        alwaysApprove=d.get("alwaysApprove") is True,
                     )
-                    if provider == "Grok Build":
-                        run.state["alwaysApprove"] = always_approve(provider, d)
-                    else:
-                        run.state.pop("alwaysApprove", None)
                     run.state.update(settings)
+                    self.create_queue(run, p["head"])
                     self.recover(run)
                     self.run, self.preview = run, None
             elif action == "connect":
                 self.reset_connection(d["provider"])
                 with connect(
                     d["provider"],
-                    self.root,
+                    self.run.tree if self.run else self.root,
                     self.event,
                     self.permission,
-                    always_approve=always_approve(d["provider"], d),
+                    always_approve=d.get("alwaysApprove") is True,
                 ):
                     pass
-                if self.run and d["provider"] in ("Codex", "Antigravity", "Grok Build"):
-                    with exclusive(self.root):
-                        self.run = Run(self.root, self.run.spec["id"])
-                        self.recover(self.run)
-                        if d["provider"] == "Grok Build":
-                            self.run.state["alwaysApprove"] = always_approve(d["provider"], d)
-                            self.run.write()
-                        self.quota(self.run, d)
+                if self.run:
+                    with exclusive(self.root, self.run.spec["id"]):
+                        run = Run(self.root, self.run.spec["id"])
+                        run.state["alwaysApprove"] = d.get("alwaysApprove") is True
+                        self.recover(run)
+                        self.run = run
+                        self.quota(run, d)
                 elif d["provider"] in ("Antigravity", "Grok Build"):
                     self.quota(None, d)
             elif action == "export":
                 if not self.run:
                     raise ValueError("Open a saved run before exporting.")
-                with exclusive(self.root):
+                with exclusive(self.root, self.run.spec["id"]):
                     self.run = Run(self.root, self.run.spec["id"])
                     self.recover(self.run)
                     self.exported = export(self.run)
             elif action == "start":
                 if not self.run:
                     raise ValueError("Save or open a run first.")
-                with exclusive(self.root) as fd:
+                with exclusive(self.root, self.run.spec["id"]) as fd:
                     self.lock_fd = fd
                     try:
                         run = Run(self.root, self.run.spec["id"])
                         self.recover(run)
+                        if run.tree == self.root:
+                            self.create_queue(run, git(self.root, "rev-parse", "HEAD"))
+                            self.recover(run)
                         self.run = run
                         self.work(run, d, fd)
                     finally:
@@ -553,7 +738,7 @@ class Desk:
                 prompt,
                 self.event,
                 self.permission,
-                always_approve=always_approve(d["provider"], d),
+                always_approve=d.get("alwaysApprove") is True,
             )
         elif mode in ("national", "tsv"):
             if mode == "national":
@@ -596,18 +781,19 @@ class Desk:
             "quotaError" if codex else "grokQuotaError" if grok else "antigravityQuotaError"
         )
         blocker = None
+        cwd = run.tree if run else self.root
         try:
             if codex:
-                state["weekly"] = codex_quota(self.root)
+                state["weekly"] = codex_quota(cwd)
                 windows = {"Weekly": state["weekly"]}
             elif grok:
-                state["grokUsage"] = grok_quota(self.root)
+                state["grokUsage"] = grok_quota(cwd)
                 period = state["grokUsage"]["period"]
                 windows = {period: state["grokUsage"]}
                 cutoff = state.get("grokCutoff")
                 limits = {} if cutoff is None else {period: cutoff}
             else:
-                state["antigravityUsage"] = antigravity_usage(self.root)
+                state["antigravityUsage"] = antigravity_usage(cwd)
                 windows = state["antigravityUsage"]["windows"]
             for window, cutoff in limits.items():
                 remaining = windows[window]["remaining"]
@@ -633,8 +819,46 @@ class Desk:
         if blocker:
             raise ValueError(blocker)
 
-    def recover(self, run):
+    def create_queue(self, run, base):
         check_git_operation(self.root)
+        path = run.queue_path
+        direct = [c for c in claims_of(run.state) if not c.get("worktree") and not c.get("branch")]
+        # Legacy partial ledgers are now visible to Git. Only those untracked
+        # files may move with the claim. Keep the staged/tracked edit guard.
+        partials = {"?? " + str(rel) for c in direct for rel in run.paths(c["id"])}
+        for claim in direct:
+            if not is_ancestor(self.root, claim["base"]) or set(git(
+                self.root, "status", "--porcelain", "-uall", "--", "src", ".oadb-agent"
+            ).splitlines()) - partials:
+                raise ValueError("Review partial research edits in the original checkout before moving this assignment.")
+        git(self.root, "worktree", "add", "-b", run.branch, str(path), base)
+        run.tree = path
+        run.state.setdefault("queueBase", base)
+        for claim in direct:
+            # Older single-worker queues left partial ledgers in the original checkout.
+            # Preserve a backup outside the paths Git will populate on merge.
+            for rel in run.paths(claim["id"]):
+                source = self.root / rel
+                if source.is_file():
+                    (path / rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(source, path / rel)
+                    source.rename(source.with_suffix(source.suffix + ".before-queue"))
+            claim["base"] = base
+            claim.pop("sessionId", None)
+        store_claims(run.state, claims_of(run.state))
+        run.write()
+        self.prepare_worktree(run, path)
+
+    def check_queue(self, run):
+        check_git_operation(run.tree)
+        if run.tree != self.root:
+            if git(run.tree, "branch", "--show-current") != run.branch:
+                raise ValueError(f"Restore the queue branch {run.branch} in {run.tree} before continuing.")
+        elif git(self.root, "branch", "--list", run.branch):
+            raise ValueError(f"Restore the missing queue worktree for {run.branch} before continuing.")
+
+    def recover(self, run):
+        self.check_queue(run)
         run.reconcile()
 
     def work(self, run, d, fd):
@@ -647,12 +871,10 @@ class Desk:
         self.slot_errors = []
         self.stop_new.clear()
         run.state.update(
-            provider=provider, model=d.get("model"), mode=mode, blocker=None, workers=workers
+            provider=provider, model=d.get("model"), mode=mode, blocker=None, workers=workers,
+            escalationModel=escalation_model(d),
+            alwaysApprove=d.get("alwaysApprove") is True,
         )
-        if provider == "Grok Build":
-            run.state["alwaysApprove"] = always_approve(provider, d)
-        else:
-            run.state.pop("alwaysApprove", None)
         run.write()
         try:
             self.quota(run, d)
@@ -672,20 +894,20 @@ class Desk:
                     raise ValueError(
                         "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
                     )
-                self.work_linear(run, d, fd, provider, mode, once=True)
+                self.work_linear(run, d, fd, once=True)
             if self.pause.is_set() or not run.remaining():
                 return
             if workers == 1 and not self.worktree_claims(run):
-                self.work_linear(run, d, fd, provider, mode)
+                self.work_linear(run, d, fd)
                 return
-            self.work_parallel(run, d, fd, provider, mode, claims_only=workers == 1)
+            self.work_parallel(run, d, fd, claims_only=workers == 1)
             if (
                 workers == 1
                 and not self.pause.is_set()
                 and run.remaining()
                 and not self.worktree_claims(run)
             ):
-                self.work_linear(run, d, fd, provider, mode)
+                self.work_linear(run, d, fd)
         except Exception as e:
             # ACP errors can contain provider-local paths or conversation fragments.
             # Only a coordinator-owned status belongs in the portable run.
@@ -708,10 +930,68 @@ class Desk:
         finally:
             self.resolve_queue.join()
 
-    def work_linear(self, run, d, fd, provider, mode, once=False):
+    def run_worker(self, run, row, claim, d, fd):
+        key = row["id"]
+        root = self.assignment_root(run, claim)
+        parallel = bool(claim.get("worktree"))
+        provider = run.state["provider"]
+        target = run.state.get("escalationModel")
+        request = escalation_path(root, run, key)
+        handoff = run.state.get("escalations", {}).get(key)
+        while True:
+            # Also pick up a request left just before a coordinator interruption.
+            if not handoff and request.is_file():
+                if not target:
+                    raise ValueError(f"Enable Codex escalation to continue the pending request for {key}.")
+                reason = request.read_text().strip()
+                if not 1 <= len(reason) <= 500 or git(root, "rev-parse", "HEAD") != claim["base"]:
+                    raise ValueError(f"Check the escalation request and assignment base for {key}.")
+                handoff = {"from": run.state["model"], "to": target, "reason": reason, "at": now()}
+                claim = dict(claim)
+                claim.pop("sessionId", None)
+                with self.git_lock:
+                    run.state["escalations"] = {**run.state.get("escalations", {}), key: handoff}
+                    self.write_claim(run, claim)
+                    self.quota(run, d)
+
+            model = target if handoff and target else run.state["model"]
+            resume_id = claim.get("sessionId") if claim.get("provider") == provider else None
+            if resume_id and git(root, "rev-parse", "HEAD") != claim["base"]:
+                resume_id = None
+            with connect(
+                provider, root, self.event, self.permission, fd, resume_id,
+                always_approve=run.state["alwaysApprove"],
+            ) as agent:
+                if target and target not in {option["id"] for option in agent.info["models"]}:
+                    raise ValueError("Escalation model unavailable. Reconnect to refresh choices.")
+                agent.select("model", model)
+                agent.select("mode", run.state["mode"])
+                if self.pause.is_set() and not handoff:
+                    return None
+                with self.git_lock:
+                    claim = dict(claim, provider=provider, sessionId=agent.sid)
+                    self.write_claim(run, claim)
+                    self.publish_run_files(run, root)
+                if not agent.resumed:
+                    if not parallel:
+                        with self.condition:
+                            self.tool = self.question = None
+                    status = root / run.folder.relative_to(run.root)
+                    status = status / "status" / f"{key}.txt" if parallel else status / "status.txt"
+                    try:
+                        status.unlink()
+                    except OSError:
+                        pass
+                start_ledger(root, run, row)
+                with image_search(root, run, row):
+                    reply = agent.prompt(worker_prompt(run, row, resume=agent.resumed, parallel=parallel))
+            if handoff or not request.is_file():
+                return reply
+
+    def work_linear(self, run, d, fd, once=False):
         while run.remaining() and not self.pause.is_set():
             row = run.remaining()[0]
-            base = git(self.root, "rev-parse", "HEAD")
+            base = git(run.tree, "rev-parse", "HEAD")
             claims = claims_of(run.state)
             claim = next((c for c in claims if c["id"] == row["id"]), None)
             if claim and claim.get("worktree") or (claim is None and claims):
@@ -722,46 +1002,13 @@ class Desk:
                 raise ValueError(
                     "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
                 )
-            resume_id = None
-            if claim and claim.get("provider") == provider and claim.get("sessionId"):
-                resume_id = claim["sessionId"]
+            if not claim:
+                require_clean_assignment(run.tree)
+                claim = {"id": row["id"], "base": base, "at": now()}
             try:
-                with connect(
-                    provider,
-                    self.root,
-                    self.event,
-                    self.permission,
-                    fd,
-                    resume_id,
-                    always_approve=always_approve(provider, d),
-                ) as agent:
-                    agent.select("model", d.get("model"))
-                    agent.select("mode", mode)
-                    if self.pause.is_set():
-                        break
-                    kept = [c for c in claims_of(run.state) if c["id"] != row["id"]]
-                    store_claims(
-                        run.state,
-                        [
-                            {
-                                "id": row["id"],
-                                "base": base,
-                                "provider": provider,
-                                "at": now(),
-                                "sessionId": agent.sid,
-                            },
-                            *kept,
-                        ],
-                    )
-                    run.write()
-                    if not agent.resumed:
-                        with self.condition:
-                            self.tool = self.question = None
-                        try:
-                            (run.folder / "status.txt").unlink()
-                        except OSError:
-                            pass
-                    reply = agent.prompt(worker_prompt(run, row, base, resume=agent.resumed))
+                reply = self.run_worker(run, row, claim, d, fd)
+                if reply is None:
+                    return
             except Exception:
                 self.recover(run)
                 if row["id"] in run.done:
@@ -785,21 +1032,27 @@ class Desk:
             if claim["id"] not in run.done and (claim.get("worktree") or claim.get("branch"))
         ]
 
-    def work_parallel(self, run, d, fd, provider, mode, claims_only=False):
+    def work_parallel(self, run, d, fd, claims_only=False):
         threads = [
             threading.Thread(
                 target=self.worker_slot,
-                args=(run, d, fd, provider, mode, claims_only),
+                args=(run, d, fd, claims_only),
                 name=f"park-worker-{index}",
                 daemon=True,
             )
             for index in range(run.state["workers"])
         ]
-        for thread in threads:
-            thread.start()
-        for thread in threads:
-            thread.join()
-        self.resolve_queue.join()
+        resolver = threading.Thread(target=self.resolve_loop, name="park-resolve", daemon=True)
+        resolver.start()
+        try:
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+            self.resolve_queue.join()
+        finally:
+            self.resolve_queue.put(None)
+            resolver.join()
         if self.slot_errors:
             raise self.slot_errors[0]
         held = [c for c in claims_of(run.state) if c.get("hold")]
@@ -807,17 +1060,17 @@ class Desk:
             run.state["blocker"] = held[0]["hold"]
             run.write()
 
-    def worker_slot(self, run, d, fd, provider, mode, claims_only=False):
+    def worker_slot(self, run, d, fd, claims_only=False):
         while not self.pause.is_set() and not self.stop_new.is_set():
             try:
-                claim = self.take_claim(run, d, provider, claims_only=claims_only)
+                claim = self.take_claim(run, run.state["provider"], claims_only=claims_only)
             except Exception as error:
                 self.fail(error)
                 return
             if claim is None:
                 return
             try:
-                self.research_claim(run, d, fd, provider, mode, claim)
+                self.research_claim(run, d, fd, claim)
             except Exception as error:
                 self.fail(error)
                 return
@@ -839,11 +1092,11 @@ class Desk:
             if not self.slot_errors:
                 self.slot_errors.append(error)
 
-    def take_claim(self, run, d, provider, claims_only=False):
+    def take_claim(self, run, provider, claims_only=False):
         with self.git_lock:
             if self.pause.is_set() or self.stop_new.is_set():
                 return None
-            check_git_operation(self.root)
+            self.check_queue(run)
             # Start already verified the queue. Each merge reconciles it again.
             self.integrate_finished(run)
             for claim in claims_of(run.state):
@@ -876,8 +1129,9 @@ class Desk:
             if not remaining:
                 return None
             row = remaining[0]
-            base = git(self.root, "rev-parse", "HEAD")
+            base = git(run.tree, "rev-parse", "HEAD")
             path, branch = self.add_worktree(run, row["id"], base)
+            require_clean_assignment(path)
             claim = {
                 "id": row["id"],
                 "base": base,
@@ -891,50 +1145,15 @@ class Desk:
             self.live.add(row["id"])
             return claim
 
-    def research_claim(self, run, d, fd, provider, mode, claim):
+    def research_claim(self, run, d, fd, claim):
         row = next(item for item in run.rows if item["id"] == claim["id"])
-        worktree = self.root / claim["worktree"]
         with self.git_lock:
             if self.claim_ready(run, claim):
                 self.integrate_claim(run, claim)
                 return
-            tip = git(worktree, "rev-parse", "HEAD")
-        resume_id = None
-        if tip == claim["base"] and claim.get("provider") == provider and claim.get("sessionId"):
-            resume_id = claim["sessionId"]
-        with connect(
-            provider,
-            worktree,
-            self.event,
-            self.permission,
-            fd,
-            resume_id,
-            always_approve=always_approve(provider, d),
-        ) as agent:
-            agent.select("model", d.get("model"))
-            agent.select("mode", mode)
-            if self.pause.is_set():
-                return
-            with self.git_lock:
-                current = dict(claim)
-                current["sessionId"] = agent.sid
-                current["provider"] = provider
-                self.write_claim(run, current)
-                claim = current
-                self.publish_run_files(run, worktree)
-            if not agent.resumed:
-                try:
-                    (
-                        worktree
-                        / run.folder.relative_to(run.root)
-                        / "status"
-                        / f"{claim['id']}.txt"
-                    ).unlink()
-                except OSError:
-                    pass
-            reply = agent.prompt(
-                worker_prompt(run, row, claim["base"], resume=agent.resumed, parallel=True)
-            )
+        reply = self.run_worker(run, row, claim, d, fd)
+        if reply is None:
+            return
         with self.git_lock:
             if self.claim_ready(run, claim):
                 if not self.integrate_claim(run, claim):
@@ -983,11 +1202,8 @@ class Desk:
         link = path / "node_modules"
         if modules.is_dir() and not link.exists():
             link.symlink_to(modules, target_is_directory=True)
-        notes = self.root / ".oadb-agent" / "research-notes"
-        notes_link = path / ".oadb-agent" / "research-notes"
-        if notes.is_dir() and not notes_link.exists():
-            notes_link.parent.mkdir(parents=True, exist_ok=True)
-            notes_link.symlink_to(notes, target_is_directory=True)
+        # Shared notes come from this branch. Copying a sibling checkout's
+        # notes here can resurrect resolved leads or leak unrelated edits.
         self.publish_run_files(run, path)
 
     def publish_run_files(self, run, path):
@@ -998,11 +1214,11 @@ class Desk:
             if source.is_file():
                 shutil.copyfile(source, dest / name)
 
-    def assignment_root(self, claim):
+    def assignment_root(self, run, claim):
         rel = claim.get("worktree") if claim else None
         if rel and ((self.root / rel) / ".git").exists():
             return self.root / rel
-        return self.root
+        return run.tree
 
     def claim_ready(self, run, claim):
         branch = claim.get("branch")
@@ -1030,7 +1246,7 @@ class Desk:
     def integrate_claim(self, run, claim):
         """Merge a finished claim. A content conflict is queued and returns False."""
         try:
-            self.merge_claim(claim)
+            self.merge_claim(run, claim)
         except MergeConflict:
             self.queue_resolution(run, claim)
             return False
@@ -1053,14 +1269,14 @@ class Desk:
                     updated["hold"] = str(error)
                     self.write_claim(run, updated)
 
-    def merge_claim(self, claim):
+    def merge_claim(self, run, claim):
         branch = claim["branch"]
         tip = git(self.root, "rev-parse", "--verify", branch)
-        check_git_operation(self.root)
-        if not is_ancestor(self.root, claim["base"]):
+        self.check_queue(run)
+        if not is_ancestor(run.tree, claim["base"]):
             # Merging this branch would bring the whole pre-rebase history back.
             raise MergeConflict("Replay the worker commit on the updated checkout.")
-        self.merge_tip(tip, claim["id"])
+        self.merge_tip(run, tip, claim["id"])
 
     def queue_resolution(self, run, claim):
         with self.git_lock:
@@ -1086,6 +1302,9 @@ class Desk:
     def resolve_loop(self):
         while True:
             job = self.resolve_queue.get()
+            if job is None:
+                self.resolve_queue.task_done()
+                return
             try:
                 self.resolve_job(job)
             except Exception as error:
@@ -1104,7 +1323,7 @@ class Desk:
                 if not claim or not self.claim_ready(run, claim):
                     return
                 try:
-                    self.merge_claim(claim)
+                    self.merge_claim(run, claim)
                 except MergeConflict:
                     pass
                 else:
@@ -1147,7 +1366,7 @@ class Desk:
     def reset_resolve_worktree(self, run, path):
         self.remove_resolve_worktree(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        git(self.root, "worktree", "add", "--detach", str(path), "HEAD")
+        git(run.tree, "worktree", "add", "--detach", str(path), "HEAD")
         self.prepare_worktree(run, path)
 
     def remove_resolve_worktree(self, path):
@@ -1200,10 +1419,10 @@ class Desk:
             raise ValueError(
                 f"Could not resolve {job['id']} because conflict markers remain. Branch {job['branch']} is unchanged."
             )
-        check_git_operation(self.root)
-        if not is_ancestor(self.root, git(path, "rev-parse", "HEAD")):
-            raise ValueError("The checkout changed during resolution. Resume to retry on the new base.")
         run = self.open_run(job["run_id"])
+        self.check_queue(run)
+        if not is_ancestor(run.tree, git(path, "rev-parse", "HEAD")):
+            raise ValueError("The checkout changed during resolution. Resume to retry on the new base.")
         claim = next((c for c in claims_of(run.state) if c["id"] == job["id"]), None)
         if replay:
             if not claim or not self.claim_ready(run, claim):
@@ -1217,7 +1436,7 @@ class Desk:
         elif self.merge_in_progress(path):
             git(path, "commit", "-m", f"Merge park {job['id']}")
         tip = git(path, "rev-parse", "HEAD")
-        self.merge_tip(tip, job["id"])
+        self.merge_tip(run, tip, job["id"])
         run.reconcile()
         if claim and claim["id"] in run.done:
             self.retire_worktree(claim)
@@ -1228,13 +1447,13 @@ class Desk:
             )
         self.remove_resolve_worktree(path)
 
-    def merge_tip(self, tip, park_id):
+    def merge_tip(self, run, tip, park_id):
         try:
-            git(self.root, "merge", "--ff", "-m", f"Merge park {park_id}", tip)
+            git(run.tree, "merge", "--ff", "-m", f"Merge park {park_id}", tip)
         except ValueError as error:
-            if not self.merge_in_progress(self.root):
+            if not self.merge_in_progress(run.tree):
                 raise
-            git(self.root, "merge", "--abort")
+            git(run.tree, "merge", "--abort")
             raise MergeConflict(f"Merge conflict while integrating park {park_id}.") from error
 
     def fail_resolution(self, job, error):
