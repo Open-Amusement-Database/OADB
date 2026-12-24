@@ -2774,13 +2774,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q126284650; https://comune.avezzano.aq.it/archiviositoistituzionale/inaugurato-stamattina-il-nuovo-parco-della-fauna-della-riserva-naturale-del-monte-salviano-da-un-sogno-dei-ragazzi-di-avezzano-alla-realta/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### The Great Asia Afrika — q136031305
-
-- Record: `src/content/parks/q136031305-q136031305.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136031305; https://www.kabaralam.com/wisata-alam/59315980248/the-great-asia-africa-destinasi-wisata-tematik-dan-edukasi-museum-ai-satu-satunya-di-bandung
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Cyrk Olimpia w Poznaniu — q16538026
 
 - Record: `src/content/parks/q16538026-q16538026.json`; outcome: `notInvestigated`.
