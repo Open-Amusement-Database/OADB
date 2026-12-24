@@ -1,0 +1,5 @@
+# Parque Bondinho Pão de Açúcar
+
+- [Iter’s accounts](https://diariodoacionista.com.br/wp-content/uploads/2026/04/Edicao-D.A.-2283-23.04.2026.pdf#page=8) identify the operator and its controlling companies. Look for deeds or a concession schedule establishing the ownership and footprint of the visitor sites. The [38,000 m² maintained by the park](https://www.bondinho.com.br/en/sustentabilidade) refers to access trails.
+- Check for an appeal decision or a revised project after the [August 2026 suspension](https://www.mpf.mp.br/o-mpf/unidades/prr2/noticias/trf2-mantem-suspensas-as-obras-da-tirolesa-no-pao-de-acucar-e-preserva-efeitos-de-sentenca-obtida-pelo-mpf) before advancing the planned zip line.
+- The [visitor guide](https://blog.bondinho.com.br/tudo-que-voce-precisa-saber-antes-de-ir-ao-parque-bondinho-parte-i/) counts 14 viewpoints. The [live route map](https://www.bondinho.com.br/pt/o-parque) names 12. Check a current Iphan circuit map for other named stops. Verify current availability of the [behind-the-scenes tour](https://blog.bondinho.com.br/conheca-os-bastidores-do-parque-bondinho-pao-de-acucar/) separately from Visita Guiada before listing it.
