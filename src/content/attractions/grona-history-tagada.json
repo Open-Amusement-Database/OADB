@@ -2,21 +2,31 @@
   "id": "grona-history-tagada",
   "slug": "grona-history-tagada",
   "draft": false,
-  "parkId": "q961917",
+  "parkId": "bundoran-adventure-park",
   "name": "Tagada",
   "status": "removed",
   "attractionType": "ride",
-  "description": "Operated at Gröna Lund in 1982 and at Särkänniemi 1983–1988 under Skogh ownership. The ride reportedly later travelled in Britain.",
+  "description": "A travelling Soriani & Moser Tagada. Skogh hired it out to Gröna Lund and Särkänniemi before it entered the British fair circuit.",
   "sources": [
     {
       "name": "Gröna Lund history — Tagada",
       "url": "https://historia.gronalund.com/attraktioner/tagada/",
-      "description": "Park archive documents this historical attraction and its period at Gröna Lund; later physical disposition is not established."
+      "description": "The park archive places the Tagada hired from Åke Skogh in Stockholm in 1982."
     },
     {
       "name": "Huvipuisto.net — Särkänniemi historical rides",
       "url": "https://www.huvipuisto.net/sarkanniemi.html",
       "description": "1983–1988. Rented from Skogh; previously at Gröna Lund and reportedly subsequently travelled in Britain."
+    },
+    {
+      "name": "Coasterpedia contributors — Tagada (Michael Hickey)",
+      "url": "https://coasterpedia.net/wiki/Tagada_(Michael_Hickey)",
+      "description": "Identifies the 40-seat Skogh unit at Särkänniemi in 1983–88, subsequently with the Hickey family and in Bundoran in 2009. The Stockholm operator calls its 1982 hire Tagada, reserving Hoppsan for the later ride. CC BY-SA."
+    },
+    {
+      "name": "Gröna Lund — Hoppsan",
+      "url": "https://historia.gronalund.com/attraktioner/hoppsan/",
+      "description": "The 1983–84 ride overlapped the Finnish hire of the 1982 machine. They are kept separate."
     }
   ],
   "history": [
@@ -27,7 +37,7 @@
         {
           "name": "Gröna Lund history — Tagada",
           "url": "https://historia.gronalund.com/attraktioner/tagada/",
-          "description": "Park archive documents this historical attraction and its period at Gröna Lund; later physical disposition is not established."
+          "description": "The park archive places the Tagada hired from Åke Skogh in Stockholm in 1982."
         }
       ]
     },
@@ -45,6 +55,26 @@
     {
       "date": "1988",
       "title": "Final season at Särkänniemi"
+    },
+    {
+      "date": "2009",
+      "title": "On loan in Bundoran with Michael Hickey",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q961917",
+          "newValue": "bundoran-adventure-park"
+        }
+      ]
     }
-  ]
+  ],
+  "capacity": {
+    "ridersPerCycle": 40
+  },
+  "manufacturerIds": [
+    "soriani-moser"
+  ],
+  "rideModel": {
+    "rideModelId": "soriani-moser-tagada"
+  }
 }
