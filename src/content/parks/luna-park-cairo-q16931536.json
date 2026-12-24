@@ -1,7 +1,7 @@
 {
   "id": "q16931536",
   "slug": "luna-park-cairo",
-  "draft": true,
+  "draft": false,
   "wikidataId": "Q16931536",
   "name": "Luna Park, Cairo",
   "localName": "لونا بارك",
@@ -10,11 +10,12 @@
     "locality": "Heliopolis",
     "region": "Cairo",
     "countryCode": "EG",
-    "full": "Heliopolis, Cairo, Egypt"
+    "full": "Roxy Square, Heliopolis, Cairo, Egypt"
   },
   "geo": {
-    "lat": 30.092718,
-    "lng": 31.315358
+    "lat": 30.09352,
+    "lng": 31.31608,
+    "approximate": true
   },
   "administrativeHierarchy": [
     {
@@ -24,23 +25,60 @@
   ],
   "timezone": "Africa/Cairo",
   "wikipedia": "https://en.wikipedia.org/wiki/Luna_Park,_Cairo",
-  "imageIds": ["e4d97443-b67f-438a-9002-3ca198a5478c"],
+  "imageIds": [
+    "e4d97443-b67f-438a-9002-3ca198a5478c"
+  ],
   "primaryImageId": "e4d97443-b67f-438a-9002-3ca198a5478c",
   "sources": [
     {
       "name": "Wikipedia — Luna Park, Cairo",
       "url": "https://en.wikipedia.org/wiki/Luna_Park,_Cairo",
-      "description": "Trolley park in Heliopolis. Opened 16 June 1911 with mechanical rides, a midway and a skating rink. On 19 January 1915 the grounds became an auxiliary hospital. The hospital closed 10 July 1916. Roxy Square now occupies the site. Demolition is only described as believed to have been between 1929 and 1933. No operator is named."
+      "description": "Reports the 1911 opening, switchback ride, skating rink, midway and restaurants. Demolition estimates vary across accounts."
     },
     {
       "name": "OpenStreetMap contributors — reverse lookup of the Wikidata coordinate",
       "url": "https://www.openstreetmap.org/node/6574653135",
-      "description": "ODbL. Checked 6 December 2026. No Luna Park feature remains. The pin is the Wikidata coordinate. A reverse lookup returns a house on Al Khalifa Al Ma'moun Street and the English governorate label Cairo (admin_level 4). The neighborhood label on that lookup is Al-Zaitoun, while the historical accounts place the park at today’s Roxy Square in Heliopolis. Egyptian governorates are admin_level 4."
+      "description": "OpenStreetMap contributors, ODbL. The earlier location check confirms Cairo Governorate (admin_level 4)."
     },
     {
       "name": "Wikimedia Commons — File:Luna Park, Cairo 1915 (2143721048).jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Luna_Park,_Cairo_1915_(2143721048).jpg",
       "description": "Checked 6 December 2026. A CC BY 2.0 photograph of the spiral tower and pavilion in 1915 was imported."
+    },
+    {
+      "name": "Mahattet Masr · Luna Park",
+      "url": "https://www.mahttmsr.com/42770",
+      "description": "Gives the opening date, the name Wadi al-Qamar and the later cinema and petrol station on the site. Dates demolition to the early 1950s."
+    },
+    {
+      "name": "Pierre Louis Grech · The Heliopolis Luna Park in World War I",
+      "url": "https://www.egyptstudycircle.org.uk/QCs/QC225.pdf#page=8",
+      "description": "Identifies the water flume and theatre in a period postcard. Reports a postwar reopening into the early 1930s and conversion of the theatre into the Roxy winter cinema."
+    },
+    {
+      "name": "Australian War Memorial · C05290",
+      "url": "https://www.awm.gov.au/collection/C359667",
+      "description": "Dates the acquisition of the entertainment grounds for the hospital expansion to April 1915."
+    },
+    {
+      "name": "Australian War Nurses · Mary Stafford",
+      "url": "https://australianwarnurses.org/mary-stafford/",
+      "description": "Names the individual amusement buildings used for wards and dressings in the upper section and describes the skating rink."
+    },
+    {
+      "name": "Fondation Boghossian · Héliopolis, la ville du soleil",
+      "url": "https://haulet.be/wp-content/uploads/2021/03/Fondation-Boghossian_Catalogue_Heliopolis.pdf",
+      "description": "Identifies Alexandre Marcel as architect, describes the palais des folies and water ride, and attributes construction and operation to the promoters of the Paris Luna Park."
+    },
+    {
+      "name": "GeoNames · Sīnamā Rūksī",
+      "url": "https://sws.geonames.org/7911465/about.rdf",
+      "description": "CC BY 4.0. Building feature 7911465 locates Roxy Cinema. Its point approximates the former park theatre on the historical site."
+    },
+    {
+      "name": "Journal of Engineering and Applied Science · Heliopolis historical district",
+      "url": "https://link.springer.com/article/10.1186/s44147-021-00022-y",
+      "description": "Places Roxy Square, Roxy Cinema and a petrol station at the former amusement park during late-1940s redevelopment."
     }
   ],
   "history": [
@@ -57,24 +95,25 @@
         {
           "name": "Wikipedia — Luna Park, Cairo",
           "url": "https://en.wikipedia.org/wiki/Luna_Park,_Cairo"
+        },
+        {
+          "name": "Mahattet Masr · Luna Park",
+          "url": "https://www.mahttmsr.com/42770",
+          "description": "Gives the opening date, the name Wadi al-Qamar and the later cinema and petrol station on the site. Dates demolition to the early 1950s."
         }
       ]
     },
     {
-      "date": "1915-01-19",
-      "title": "Converted into a hospital",
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "defunct"
-        }
-      ],
+      "date": "1915-04",
+      "title": "Hospital takes over the amusement grounds",
       "sources": [
         {
-          "name": "Wikipedia — Luna Park, Cairo",
-          "url": "https://en.wikipedia.org/wiki/Luna_Park,_Cairo"
+          "name": "Australian War Memorial · C05290",
+          "url": "https://www.awm.gov.au/collection/C359667",
+          "description": "Dates the acquisition of the entertainment grounds for the hospital expansion to April 1915."
         }
-      ]
+      ],
+      "description": "Visitors reached this Heliopolis amusement park by electric tram. In 1915 its skating rink and amusement buildings became hospital wards. Accounts differ on postwar operation. The park theatre later housed Roxy Cinema."
     }
   ]
 }
