@@ -1,0 +1,110 @@
+{
+  "id": "santas-village-bracebridge-rudolphs-sleigh-ride-roller-coaster",
+  "slug": "rudolphs-sleigh-ride-roller-coaster",
+  "draft": false,
+  "parkId": "q122976312",
+  "name": "Rudolph's Sleigh Ride Roller Coaster",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Former Zamperla powered family steel roller coaster, operating by 1985 and decommissioned in July 2024. Also referred to as Rudolph's Roller Coaster in the FAQ and Santa's Sleigh Roller Coaster on the May 2024 official map. RCDB reports a Custom layout; linked to the Zamperla Powered Coaster family pending primary confirmation of the exact variant.",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-powered-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 122
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "RCDB: Rudolph's Sleigh Ride Roller Coaster (611)",
+      "url": "https://rcdb.com/611.htm",
+      "description": "Checked 2026-12-24: reports operating by 1985, removed July 2024, Zamperla manufacturer, and Powered Coaster / Custom layout."
+    },
+    {
+      "name": "Coaster101: Interview with Bob Montgomery (July 29, 2025)",
+      "url": "https://www.coaster101.com/2025/07/29/interview-with-bob-montgomery-yeti-trek-and-the-future-of-santas-village-ontario/",
+      "description": "Published 2025-07-29: confirms July 2024 retirement and notes GM estimated age of 36 to 38 years."
+    },
+    {
+      "name": "Coaster101: Santa's Village Ontario overview (December 30, 2025)",
+      "url": "https://www.coaster101.com/2025/12/30/santas-village-ontario/",
+      "description": "Published 2025-12-30: corroborates 2024 removal ahead of Yeti Trek."
+    },
+    {
+      "name": "Santa's Village: FAQ",
+      "url": "https://www.santasvillage.ca/visit-the-park/faq/",
+      "description": "Legacy entry Rudolph's Roller Coaster lists 36 in (91 cm) accompanied and 48 in (122 cm) alone."
+    },
+    {
+      "name": "Santa's Village: Official Park Map (May 2024)",
+      "url": "https://www.santasvillage.ca/wp-content/uploads/2024/05/SANTAS-VILLAGE-MAP-2024.jpg",
+      "description": "Depicts ride labeled Santa's Sleigh Roller Coaster."
+    },
+    {
+      "name": "Santa's Village: Official Park Map (May 2025)",
+      "url": "https://www.santasvillage.ca/wp-content/uploads/2025/05/SANTAS-VILLAGE-MAP-V2.jpg",
+      "description": "Absent following July 2024 removal."
+    }
+  ],
+  "history": [
+    {
+      "date": "1985",
+      "title": "Operating by 1985",
+      "description": "RCDB dates opening to 1985 or earlier, broadly consistent with GM Bob Montgomery's July 2025 remark that the ride was 36 to 38 years old.",
+      "sources": [
+        {
+          "name": "RCDB: Rudolph's Sleigh Ride Roller Coaster (611)",
+          "url": "https://rcdb.com/611.htm",
+          "description": "Dates opening to <=1985."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2024-07",
+      "title": "Decommissioned and retired",
+      "description": "Retired ahead of central plaza redevelopment for Yeti Trek.",
+      "sources": [
+        {
+          "name": "RCDB: Rudolph's Sleigh Ride Roller Coaster (611)",
+          "url": "https://rcdb.com/611.htm",
+          "description": "Dates removal to July 2024."
+        },
+        {
+          "name": "Coaster101: Interview with Bob Montgomery (July 29, 2025)",
+          "url": "https://www.coaster101.com/2025/07/29/interview-with-bob-montgomery-yeti-trek-and-the-future-of-santas-village-ontario/",
+          "description": "Confirms July 2024 retirement."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ]
+}

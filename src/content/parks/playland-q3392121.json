@@ -3,39 +3,477 @@
   "slug": "playland-vancouver",
   "wikidataId": "Q3392121",
   "name": "Playland",
+  "featuredAttractionIds": [
+    "playland-vancouver-wooden-roller-coaster",
+    "thundervolt-playland-vancouver",
+    "playland-vancouver-atmosfear",
+    "playland-vancouver-the-beast"
+  ],
   "status": "operating",
   "address": {
+    "streetAddress": "2901 E Hastings St",
+    "postalCode": "V5K 5J1",
     "locality": "Vancouver",
+    "region": "British Columbia",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "British Columbia",
-    "wikidataId": "Q1973"
+  "geo": {
+    "lat": 49.2827,
+    "lng": -123.0366
   },
-  "draft": true,
+  "timezone": "America/Vancouver",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Canada"
+    },
+    {
+      "adminLevel": 4,
+      "name": "British Columbia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Metro Vancouver Regional District"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Vancouver"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Hastings-Sunrise"
+    }
+  ],
+  "website": "https://www.pne.ca/playland/",
+  "wikipedia": "https://en.wikipedia.org/wiki/Playland_(Vancouver)",
+  "draft": false,
   "socials": {
     "facebook": "https://www.facebook.com/PNE.Playland",
     "instagram": "https://www.instagram.com/pne_playland",
     "linkedin": "https://www.linkedin.com/company/pne",
     "x": "https://x.com/pne_playland",
-    "other": [
-      {
-        "label": "Pinterest",
-        "value": "https://pinterest.com/pneplayland"
-      }
-    ],
     "youtube": "https://www.youtube.com/user/pneclips"
   },
-  "sources": [
+  "ownership": [
     {
-      "name": "Playland — official social accounts",
-      "url": "https://pne.ca/playland2026-2/",
-      "description": "Official website links the facebook, instagram, linkedin accounts recorded in socials. LinkedIn is the shared Pacific National Exhibition operator account. Checked 2026-11-18."
+      "organizationId": "pacific-national-exhibition",
+      "effectiveFrom": "1993",
+      "notes": "Playland is a division of the Pacific National Exhibition (a statutory non-profit owned by the City of Vancouver since January 1, 2004). Official PNE history gives July 1993 while Wikipedia cites January 1993. The underlying Hastings Park lands are held in trust by the City of Vancouver.",
+      "sources": [
+        {
+          "name": "PNE: History & Legacy",
+          "url": "https://pne.ca/about-us/history-legacy/",
+          "description": "States Playland became a division of the PNE in July 1993. Checked 2026-12-24."
+        },
+        {
+          "name": "PNE: Governance",
+          "url": "https://pne.ca/about-us/governance/",
+          "description": "Confirms the PNE is a statutory non-profit owned by the City of Vancouver. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "pacific-national-exhibition",
+      "effectiveFrom": "1993",
+      "notes": "Operated directly as a division of the Pacific National Exhibition at Hastings Park.",
+      "sources": [
+        {
+          "name": "PNE: History & Legacy",
+          "url": "https://pne.ca/about-us/history-legacy/",
+          "description": "Confirms Playland became a division of the PNE in July 1993. Checked 2026-12-24."
+        },
+        {
+          "name": "PNE: Governance",
+          "url": "https://pne.ca/about-us/governance/",
+          "description": "Confirms PNE operates Hastings Park on behalf of the City of Vancouver. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "areaHectares": 6.07,
+  "annualAttendance": [
+    {
+      "year": 2017,
+      "visitors": 395179,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "PNE: 2023 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2024/10/PNE-2023-Annual-Report-WEB.pdf",
+          "description": "Combined Playland regular season (311,709, p. 26 Figure 5) and Fright Nights (83,470, p. 28 Figure 7), excluding PNE Fair. Checked 2026-12-24."
+        }
+      ]
     },
     {
-      "name": "Playland — additional official social links",
-      "url": "https://pne.ca/playland2026-2/",
-      "description": "Official website links or structured page metadata identify the x, other, youtube accounts recorded in socials. YouTube belongs to the shared PNE operator. Checked 2026-11-18."
+      "year": 2018,
+      "visitors": 382309,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "PNE: 2024 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2026/04/AR24-Update-040926.pdf",
+          "description": "Combined Playland regular season (288,855, p. 27 Figure 5) and Fright Nights (93,454, p. 28 Figure 7), excluding PNE Fair. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "visitors": 368268,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "PNE: 2024 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2026/04/AR24-Update-040926.pdf",
+          "description": "Combined Playland regular season (286,026, p. 27 Figure 5) and Fright Nights (82,242, p. 28 Figure 7), excluding PNE Fair. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "visitors": 40381,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "PNE: 2024 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2026/04/AR24-Update-040926.pdf",
+          "description": "Combined reduced pandemic season (25,006, p. 27 Figure 5) and Slayland (15,375, p. 28 Figure 7). Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "visitors": 159359,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "PNE: 2024 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2026/04/AR24-Update-040926.pdf",
+          "description": "Combined regular season (134,094, p. 27 Figure 5) and Hallowed Eves (25,265, p. 28 Figure 7); matches 2021 Annual Report total. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "visitors": 242678,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "PNE: 2024 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2026/04/AR24-Update-040926.pdf",
+          "description": "Combined regular season (174,091, p. 27 Figure 5) and Fright Nights (68,587, p. 28 Figure 7), excluding PNE Fair. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "visitors": 297626,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "PNE: 2024 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2026/04/AR24-Update-040926.pdf",
+          "description": "Adjusted figures after system error correction: combined regular season (215,414, p. 27 Figure 5) and Fright Nights (82,212, p. 28 Figure 7). Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "visitors": 302864,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "PNE: 2024 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2026/04/AR24-Update-040926.pdf",
+          "description": "Combined regular season (241,175, p. 27 Figure 5) and Fright Nights (61,689, p. 28 Figure 7; note prose on p. 28 states over 58,000). Checked 2026-12-24."
+        }
+      ]
     }
-  ]
+  ],
+  "sources": [
+    {
+      "name": "PNE: Rides (Playland)",
+      "url": "https://pne.ca/rides/",
+      "description": "Live official ride directory confirming active seasonal status (closed for the 2026 season, reopening May 2027) and current ride roster. Checked 2026-12-24."
+    },
+    {
+      "name": "PNE: Playland Know Before You Go",
+      "url": "https://pne.ca/playland2026-kbyg/",
+      "description": "Destination of official https://www.pne.ca/playland/ redirect; confirms entrance at E Hastings and Windermere St and links official Facebook, Instagram, and LinkedIn accounts. Checked 2026-12-24."
+    },
+    {
+      "name": "PNE: 2026 Playland season announcement (April 8, 2026)",
+      "url": "https://pne.ca/files/uploads/2026/04/Playland_Announcement_2026.pdf",
+      "description": "Confirms May 16, 2026 opening day and links official Instagram (@pne_playland) and Twitter/X (@PNE_Playland) handles. Checked 2026-12-24."
+    },
+    {
+      "name": "Fright Nights at Playland: Official Website",
+      "url": "https://frightnights.ca/",
+      "description": "Links shared PNE YouTube channel (pneclips) alongside Facebook and Instagram. Checked 2026-12-24."
+    },
+    {
+      "name": "PNE: Contact Us",
+      "url": "https://pne.ca/contact/",
+      "description": "Confirms postal address 2901 E Hastings St, Vancouver, BC V5K 5J1, Canada. Checked 2026-12-24."
+    },
+    {
+      "name": "PNE: History & Legacy",
+      "url": "https://pne.ca/about-us/history-legacy/",
+      "description": "Confirms 15-acre (6.07 ha) Playland footprint, 1910 exhibition origins, Happy Land naming in 1926, 1958 relocation as Playland, and July 1993 PNE division status. Checked 2026-12-24."
+    },
+    {
+      "name": "PNE: Governance",
+      "url": "https://pne.ca/about-us/governance/",
+      "description": "Confirms PNE statutory non-profit status and City of Vancouver ownership. Checked 2026-12-24."
+    },
+    {
+      "name": "Province of British Columbia news release (October 23, 2003)",
+      "url": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2003CSE0057-000940.htm",
+      "description": "Confirms January 1, 2004 transfer of ownership and management of the PNE from the Province of British Columbia to the City of Vancouver. Checked 2026-12-24."
+    },
+    {
+      "name": "OpenStreetMap contributors: Playland (relation 21366080)",
+      "url": "https://www.openstreetmap.org/relation/21366080",
+      "description": "Canonical multipolygon park boundary (tourism=theme_park, wikidata=Q3392121) containing verified representative point 49.2827, -123.0366. Note Wikidata P10689 cites unclosed fence way/41769219, which forms part of this relation. OpenStreetMap data is licensed under the ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Canada boundary (relation 1428125)",
+      "url": "https://www.openstreetmap.org/relation/1428125",
+      "description": "Administrative level 2 boundary (Canada). OpenStreetMap data is licensed under the ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: British Columbia boundary (relation 390867)",
+      "url": "https://www.openstreetmap.org/relation/390867",
+      "description": "Administrative level 4 boundary (British Columbia, ISO 3166-2 CA-BC). OpenStreetMap data is licensed under the ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Metro Vancouver Regional District (relation 2218280)",
+      "url": "https://www.openstreetmap.org/relation/2218280",
+      "description": "Administrative level 6 boundary (Metro Vancouver Regional District). OpenStreetMap data is licensed under the ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Vancouver boundary (relation 1852574)",
+      "url": "https://www.openstreetmap.org/relation/1852574",
+      "description": "Administrative level 8 boundary (Vancouver). OpenStreetMap data is licensed under the ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Hastings-Sunrise boundary (relation 11670830)",
+      "url": "https://www.openstreetmap.org/relation/11670830",
+      "description": "Administrative level 9 boundary (Hastings-Sunrise). OpenStreetMap data is licensed under the ODbL."
+    },
+    {
+      "name": "Wikidata: Q3392121 (Playland)",
+      "url": "https://www.wikidata.org/wiki/Q3392121",
+      "description": "Confirms identity, alias Playland (Vancouver), official website, and street address. Checked 2026-12-24."
+    },
+    {
+      "name": "Wikipedia: Playland (Vancouver)",
+      "url": "https://en.wikipedia.org/wiki/Playland_(Vancouver)",
+      "description": "Overview of Happyland predecessor (1929 to 1957), 1958 relocation, and 1993 PNE division date discrepancy. Checked 2026-12-24."
+    }
+  ],
+  "history": [
+    {
+      "date": "1910",
+      "title": "Exhibition amusement rides began at Hastings Park",
+      "description": "Permanent and seasonal amusement rides debuted alongside the first annual Industrial Exhibition at Hastings Park, later known as the Pacific National Exhibition.",
+      "sources": [
+        {
+          "name": "PNE: History & Legacy",
+          "url": "https://pne.ca/about-us/history-legacy/",
+          "description": "Traces Playland's origins on the exhibition site to 1910. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1926",
+          "sources": [
+            {
+              "name": "PNE: History & Legacy",
+              "url": "https://pne.ca/about-us/history-legacy/",
+              "description": "States the park was named Happy Land in 1926. Checked 2026-12-24."
+            }
+          ]
+        },
+        {
+          "date": "1929",
+          "sources": [
+            {
+              "name": "PNE: 2018 Annual Report",
+              "url": "https://www.pne.ca/files/uploads/2020/01/AR18-D05-Web-compressed.pdf",
+              "description": "States Playland Amusement Park opened in 1929 (matching first full regular season of Happyland). Checked 2026-12-24."
+            },
+            {
+              "name": "Wikipedia: Playland (Vancouver)",
+              "url": "https://en.wikipedia.org/wiki/Playland_(Vancouver)",
+              "description": "Distinguishes early rides opening by 1926 from Happyland's first full regular season in 1929. Checked 2026-12-24."
+            }
+          ]
+        }
+      ],
+      "title": "Happyland established at Hastings Park",
+      "description": "First permanent rides on the opposite end of Hastings Park opened by 1926, with the first full regular season of Happyland dated to 1929.",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Happyland"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1942",
+      "title": "Closed for Second World War military use",
+      "description": "Hastings Park fairgrounds and Happyland suspended public operations during the Second World War (1942 to 1946) when the site was requisitioned by the Canadian military and used as a detention centre for interned Japanese Canadians.",
+      "sources": [
+        {
+          "name": "Wikipedia: Pacific National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Pacific_National_Exhibition",
+          "description": "Confirms suspension of the exhibition and wartime military/internment use of Hastings Park from 1942 to 1946. Checked 2026-12-24."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "1947",
+      "title": "Reopened after the Second World War",
+      "sources": [
+        {
+          "name": "Wikipedia: Pacific National Exhibition",
+          "url": "https://en.wikipedia.org/wiki/Pacific_National_Exhibition",
+          "description": "Confirms post-war reopening in 1947. Checked 2026-12-24."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1957",
+      "title": "Original Happyland site closed",
+      "description": "Amusement park operations ended at the original Happyland site (later cleared for Pacific Coliseum) prior to relocation across Hastings Park.",
+      "sources": [
+        {
+          "name": "Wikipedia: Playland (Vancouver)",
+          "url": "https://en.wikipedia.org/wiki/Playland_(Vancouver)",
+          "description": "Documents 1957 closure of Happyland and subsequent demolition. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "1958",
+      "title": "Relocated and reopened as Playland",
+      "description": "Moved to the current 15-acre site at the east end of Hastings Park and opened with the Carl Phare and Walker LeRoy Wooden Roller Coaster.",
+      "sources": [
+        {
+          "name": "PNE: History & Legacy",
+          "url": "https://pne.ca/about-us/history-legacy/",
+          "description": "Confirms 1958 move to the current site and reopening as Playland. Checked 2026-12-24."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Happyland",
+          "newValue": "Playland"
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1993-01",
+          "sources": [
+            {
+              "name": "Wikipedia: Playland (Vancouver)",
+              "url": "https://en.wikipedia.org/wiki/Playland_(Vancouver)",
+              "description": "Reports January 1993 (citing The Canadian Encyclopedia, which returned HTTP 403). Checked 2026-12-24."
+            }
+          ]
+        },
+        {
+          "date": "1993-07",
+          "sources": [
+            {
+              "name": "PNE: History & Legacy",
+              "url": "https://pne.ca/about-us/history-legacy/",
+              "description": "Official PNE history states Playland became a division of the PNE in July 1993. Checked 2026-12-24."
+            }
+          ]
+        }
+      ],
+      "title": "Became a division of the Pacific National Exhibition",
+      "description": "Previously operated by private parent companies, Playland became a formal division of the PNE."
+    },
+    {
+      "date": "2001",
+      "title": "Fright Nights Halloween event debuted",
+      "sources": [
+        {
+          "name": "PNE: 2018 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2020/01/AR18-D05-Web-compressed.pdf",
+          "description": "Identifies 2018 as the 17th year of Fright Nights. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2004-01-01",
+      "title": "Parent PNE transferred to City of Vancouver ownership",
+      "sources": [
+        {
+          "name": "Province of British Columbia news release (October 23, 2003)",
+          "url": "https://archive.news.gov.bc.ca/releases/archive/2001-2005/2003CSE0057-000940.htm",
+          "description": "Documents transfer of the PNE from the Province of British Columbia to the City of Vancouver effective January 1, 2004. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2024-07-06",
+      "title": "ThunderVolt launched roller coaster opened",
+      "sources": [
+        {
+          "name": "PNE: 2024 Annual Report",
+          "url": "https://www.pne.ca/files/uploads/2026/04/AR24-Update-040926.pdf",
+          "description": "Confirms ThunderVolt entered operations in July 2024. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-16",
+      "title": "2026 season opened",
+      "description": "Opened May 16, 2026 with Playland UNLOCKED 2.0 opening weekend and closed seasonally after October 31, 2026 Fright Nights, with reopening scheduled for May 2027.",
+      "sources": [
+        {
+          "name": "PNE: 2026 Playland season announcement (April 8, 2026)",
+          "url": "https://pne.ca/files/uploads/2026/04/Playland_Announcement_2026.pdf",
+          "description": "Confirms May 16, 2026 opening day. Checked 2026-12-24."
+        },
+        {
+          "name": "PNE: Rides (Playland)",
+          "url": "https://pne.ca/rides/",
+          "description": "Confirms reopening in May 2027. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "94427b22-d036-4375-a001-c76bce4895e7"
+  ],
+  "primaryImageId": "94427b22-d036-4375-a001-c76bce4895e7"
 }

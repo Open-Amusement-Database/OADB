@@ -6,12 +6,71 @@
   "parkId": "sandspit-cavendish-beach",
   "status": "operating",
   "attractionType": "ride",
+  "environment": "outdoor",
+  "location": {
+    "lat": 46.4863585,
+    "lng": -63.4066625
+  },
   "rideModel": {
     "rideModelId": "schwarzkopf-wildcat-54m"
   },
   "manufacturerIds": [
     "schwarzkopf-gmbh"
   ],
+  "companiesInvolved": [
+    {
+      "orgId": "ingenieurbuero-stengel",
+      "role": "designer",
+      "notes": "Credited as designer on RCDB."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "ridersPerHour": 900,
+    "ridersPerHourMethod": "claimed",
+    "notes": "RCDB lists 900 riders per hour catalog capacity; Jay Ducharme (2026) notes the coaster was designed for up to 10 cars and Sandspit typically operates 1 to 3 cars."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 460,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    },
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 13.5,
+          "sources": [
+            {
+              "name": "Roller Coaster DataBase: Cyclone, Sandspit",
+              "url": "https://rcdb.com/440.htm",
+              "description": "Preferred as-built Wildcat 54 m specification: 44.3 ft (13.5 m) height, 1,509.2 ft (460.0 m) length, 0 inversions. Checked 2026-12-24."
+            }
+          ]
+        },
+        {
+          "value": 11.4,
+          "sources": [
+            {
+              "name": "Maritime Fun Group: National Roller Coaster Day Returns to Cavendish (15 August 2018)",
+              "url": "https://www.maritimefun.com/blog/national-roller-coaster-day-returns-to-cavendish/",
+              "description": "Promotional press release stating 37.5 ft (11.4 m) height alongside a 40 ft drop and 1,509 ft length; secondary to standard 54 m technical specification due to internal drop/height inconsistency on flat ground. Checked 2026-12-24."
+            }
+          ]
+        }
+      ]
+    }
+  },
   "history": [
     {
       "date": "1984",
@@ -103,6 +162,31 @@
       "name": "Coasterpedia — Rocky Point Park",
       "url": "https://coasterpedia.net/wiki/Rocky_Point_Park",
       "description": "Identifies eleven coasters and several transferred rides. The listed closing year covers regular operation only."
+    },
+    {
+      "name": "Maritime Fun Group: National Roller Coaster Day Returns to Cavendish (15 August 2018)",
+      "url": "https://www.maritimefun.com/blog/national-roller-coaster-day-returns-to-cavendish/",
+      "description": "Official release confirming Schwarzkopf 54 m design, 1,509 ft length, 48 in minimum height, and stating 37.5 ft height with a 40 ft drop. Checked 2026-12-24."
+    },
+    {
+      "name": "Maritime Fun Group: Sandspit Carnival Favourites Height Chart (September 2023)",
+      "url": "https://www.maritimefun.com/wp-content/uploads/2023/09/Carnival-Favourites-1200-x-1500-px-Sand.png",
+      "description": "Confirms Cyclone Roller Coaster requires 48 in minimum height. Checked 2026-12-24."
+    },
+    {
+      "name": "Maritime Fun Group: Sandspit Park Map (May 2026 edition)",
+      "url": "https://www.maritimefun.com/wp-content/uploads/2026/05/Sandspit-Map-1-scaled.jpg",
+      "description": "Current illustrated park map showing Cyclone Rollercoaster. Checked 2026-12-24."
+    },
+    {
+      "name": "Jay Ducharme: Sandspit Cavendish Beach, August 6, 2026",
+      "url": "https://www.karenandjay.com/trips/sandspit/sandspit.html",
+      "description": "On-site 2026 report noting the coaster was designed to run 10 cars and Sandspit typically runs 1 to 3 cars depending on crowds. Checked 2026-12-24."
+    },
+    {
+      "name": "OpenStreetMap contributors: The Cyclone (way 1419190332)",
+      "url": "https://www.openstreetmap.org/way/1419190332",
+      "description": "Representative point from OpenStreetMap roller_coaster feature inside Sandspit Amusement Park. OpenStreetMap data is licensed under the ODbL."
     }
   ]
 }
