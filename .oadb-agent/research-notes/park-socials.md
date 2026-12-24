@@ -3442,13 +3442,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1689602; http://www.tamatech.jp/index.html; https://en.wikipedia.org/wiki/Tama_Tech
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Taman Festival Bali, Padang Galak — q116763593
-
-- Record: `src/content/parks/taman-festival-bali-padang-galak-q116763593.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q116763593; https://snaphooria.id/event/custom-war-2025
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Tatilya — q6037020
 
 - Record: `src/content/parks/tatilya-q6037020.json`; outcome: `notInvestigated`.
