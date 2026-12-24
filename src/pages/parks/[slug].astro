@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import { imageAttribution } from "../../lib/image-attribution";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FacilityPhoto from "../../components/FacilityPhoto.astro";
@@ -42,12 +43,13 @@ export async function getStaticPaths() {
 
 const { park, parkAttractions, eventsForPark } = Astro.props;
 
-const [organizations, images, licenses, shows, destinations] = await Promise.all([
+const [organizations, images, licenses, shows, destinations, regions] = await Promise.all([
   getPublishedCollection("organizations"),
   getPublishedCollection("images"),
   getPublishedCollection("licenses"),
   getPublishedCollection("shows"),
   getPublishedCollection("destinations"),
+  getPublishedCollection("parkRegions"),
 ]);
 const destination = destinations.find(({ data }) => data.id === park.data.destinationId);
 const waterparks = waterparksForPark(park.data, destination?.data);
@@ -63,6 +65,12 @@ const sharedSiteVenues = destination?.data.kind === "shared-site"
   : [];
 
 const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
+const parkRegions = regions.filter(({ data }) => data.parkId === park.data.id)
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, "en"));
+const regionGroups = [
+  { title: "Regions", entries: parkRegions.filter(({ data }) => data.status !== "former") },
+  { title: "Former regions", entries: parkRegions.filter(({ data }) => data.status === "former") },
+];
 
 const orgById = new Map(organizations.map((org) => [org.data.id, org]));
 const organizationNames = new Map(organizations.map((org) => [org.data.id, org.data.name]));
@@ -228,8 +236,9 @@ const historyItems = [
     </section>
   )}
 
-  <div id="park-tabs" class="flex gap-2 overflow-x-auto border-b border-slate-700 pt-6" aria-label="Park sections">
+  <div id="park-tabs" class="flex flex-wrap gap-x-2 border-b border-slate-700 pt-6" aria-label="Park sections">
     <a id="attractions-tab" href="#attractions-panel" aria-controls="attractions-panel" class="park-tab">Attractions</a>
+    {parkRegions.length > 0 && <a id="regions-tab" href="#regions-panel" aria-controls="regions-panel" class="park-tab">Regions</a>}
     <a id="shows-tab" href="#shows-panel" aria-controls="shows-panel" class="park-tab">Shows &amp; Entertainment</a>
     <a id="events-tab" href="#events-panel" aria-controls="events-panel" class="park-tab">Events</a>
   </div>
@@ -304,6 +313,34 @@ const historyItems = [
       </ul>
     </section>}
   </div>
+
+  {parkRegions.length > 0 && (
+    <div id="regions-panel">
+      {regionGroups.filter(({ entries }) => entries.length).map(({ title, entries }) => (
+        <section class="content-section" aria-label={title}>
+          <h2 class="mb-4 text-xl font-semibold">{title}</h2>
+          <ul class="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+            {entries.map(({ data }) => {
+              const parent = parkRegions.find((region) => region.data.id === data.enclosingParkRegionId);
+              const image = imageById.get(data.primaryImageId ?? data.imageIds?.[0] ?? "");
+              const photo = image && photoDisplay(image.data);
+              return <li class="border-t border-slate-700/60">
+                <a class="flex min-h-16 items-center justify-between gap-3 py-2" href={`/parks/${park.data.slug}/regions/${data.slug}`}>
+                  <span>
+                    <span class="font-semibold">{data.name}</span>
+                    {parent && <span class="meta-text block">In {parent.data.name}</span>}
+                    {data.seasonal && <span class="meta-text block">Seasonal</span>}
+                  </span>
+                  {photo && <Image src={photo.url} width={128} height={96} fit={photo.fit} alt=""
+                    class:list={["h-12 w-16 shrink-0 rounded", photo.fit === "contain" ? "object-contain" : "object-cover"]} />}
+                </a>
+              </li>;
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )}
 
   <section id="shows-panel" aria-labelledby="shows-heading" class="content-section">
     <h2 id="shows-heading" class="mb-4 text-xl font-semibold">Shows &amp; Entertainment</h2>

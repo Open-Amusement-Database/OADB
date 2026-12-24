@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry, type CollectionKey } from "astro:content";
 
+import { imageAttribution } from "./image-attribution";
 import { isNoDerivatives } from "./photo-license";
 import { attractionInstallations } from "./attraction-installations";
 
@@ -85,6 +86,35 @@ export function photoDisplay(image: Pick<ImageEntry["data"], "path" | "licenseId
     url: imagePathToPublicUrl(image.path),
     fit: isNoDerivatives(image.licenseId) ? "contain" : "cover",
   };
+}
+
+export async function getSubjectPhotos(subject: { primaryImageId?: string; imageIds?: string[] }) {
+  if (!subject.primaryImageId && !subject.imageIds?.length) return [];
+  const [images, licenses] = await Promise.all([
+    getPublishedCollection("images"),
+    getPublishedCollection("licenses"),
+  ]);
+  const imageById = byId(images);
+  const licenseById = byId(licenses);
+  const selected = [...new Set([subject.primaryImageId, ...(subject.imageIds ?? [])])]
+    .flatMap((id) => {
+      const image = id ? imageById.get(id)?.data : undefined;
+      return image ? [image] : [];
+    });
+  const contributors = selected.some((image) => image.contributorId) ? await getCollection("contributors") : [];
+  const contributorById = new Map(contributors.map((entry) => [entry.data.id, entry.data]));
+  return selected.map((image) => {
+    const license = licenseById.get(image.licenseId)?.data;
+    return {
+      ...photoDisplay(image),
+      caption: image.description,
+      attribution: {
+        ...imageAttribution(image, contributorById),
+        licenseName: license?.name ?? image.licenseId,
+        licenseUrl: license?.canonicalUrl,
+      },
+    };
+  });
 }
 
 export function byId<T extends { data: { id: string } }>(entries: T[]) {
