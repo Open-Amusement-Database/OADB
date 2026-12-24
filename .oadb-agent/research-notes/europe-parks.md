@@ -17,7 +17,6 @@ Each linked source supports the venue or its rides. The remaining draft records 
 | Romania | `parcul-de-agrement-tei` | [Parcul de Agrement Tei, Bucharest](https://parcaventuratei.ro/) | The Sector 2 site lists a coaster, carousel and two wheels in Parcul Tei. |
 | Serbia | `beogradski-luna-park-zemun` | [Beogradski Luna Park, Zemun, Belgrade](https://beogradskilunapark.rs/luna-parkovi-beograd/) | The operator distinguishes the fixed Zemunski Kej site from its travelling operations and shows a carousel, dodgems and Twister. |
 | Serbia | `luna-park-kalemegdan` | [Luna park na Kalemegdanu, Belgrade](https://www.011info.com/upoznaj-beograd/luna-park-na-kalemegdanu) | [Belgrade tourism](https://www.tob.rs/sr/sta-videti/zeleni-beograd/park-kalemegdan) places this site by the zoo. A local history describes its wheel, dodgems and carousel. Separate from Zemun. |
-| Spain | `monte-igueldo` | [Parque de Atracciones Monte Igueldo, Donostia-San Sebastián](https://www.monteigueldo.es/atracciones) | The park advertises 20 attractions including Montaña Suiza and Río Misterioso. Also search under Igeldo. |
 | Spain | `pola-park` | [Pola Park, Santa Pola](https://polapark.com/atracciones/) | The operator lists a coaster, drop ride, Ferris wheel, pirate ship and bumper cars. |
 
 ## Four historical or closure cases
