@@ -1,0 +1,79 @@
+{
+  "id": "karls-oberhausen-erdbeer-raupenbahn",
+  "slug": "karls-oberhausen-erdbeer-raupenbahn",
+  "draft": false,
+  "parkId": "karls-erlebnis-dorf-oberhausen",
+  "name": "Erdbeer-Raupenbahn",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A family coaster with a caterpillar train and a giant strawberry along the circuit.",
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-family-coaster-mx48"
+  },
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 120
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 140,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 3.8,
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "ridersPerCycle": 24
+  },
+  "sources": [
+    {
+      "name": "Karls — Oberhausen winter village map",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/703422aa-e722-11f1-91f1-52544d1a2c37/obh_dorfkarten_dinlang_8seitig_zickzack.pdf",
+      "description": "Map entry 9 identifies and locates this experience."
+    },
+    {
+      "name": "IAAPA — Funworld",
+      "url": "https://iaapa.org/news-funworld/karls",
+      "description": "Identifies the Oberhausen coaster as an SBF-Visa caterpillar coaster."
+    },
+    {
+      "name": "Freizeitpark-Welt — Oberhausen field report",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/karls_erlebnisdorf_oberhausen/attraktionen/erdbeer-raupenbahn-c776",
+      "description": "Identifies the stationary MX48 at Oberhausen, opening date, 24 seats, about 140 m of track and 3.8 m ride height."
+    },
+    {
+      "name": "SBF-VISA Group — Family Coaster",
+      "url": "https://www.sbfvisagroup.com/rides/family-rides/family-coasters/family-coaster/",
+      "description": "Lists stationary MX48 and shorter trailer-mounted MX48/TM. Stationary layout is a chain-lift figure eight with six four-seat cars and a nominal length of 138 m."
+    },
+    {
+      "name": "Karls — Oberhausen winter ride guide",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/ee7dc3fc-e1bc-11f1-b6fc-52544d1a2c37/2027_winter_tk_jk_flyer_obh.pdf#page=1",
+      "description": "Guided winter ride access from 90 cm and age two with an adult; the height for riding alone is 120 cm."
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-07-22",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
