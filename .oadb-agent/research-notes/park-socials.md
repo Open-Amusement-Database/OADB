@@ -1870,13 +1870,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6875079; http://www.nankai.co.jp/misaki/; https://fukushima.travel/destination/misaki-park/175
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Mojosemi Forest Park — q136460432
-
-- Record: `src/content/parks/mojosemi-forest-park-q136460432.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136460432; https://sisparnas.kemenpar.go.id/p/23927
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Monsterpark Rattelsdorf — q1945336
 
 - Record: `src/content/parks/monsterpark-rattelsdorf-q1945336.json`; outcome: `notInvestigated`.
