@@ -3217,13 +3217,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11628910; https://www.seibu-leisure.co.jp/; https://www.wikidata.org/wiki/Q11628910
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Selecta Recreation Park — q136099105
-
-- Record: `src/content/parks/selecta-recreation-park-q136099105.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136099105; https://wanderlog.com/place/details/134293
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Selva Mágica — q6124403
 
 - Record: `src/content/parks/selva-mgica-q6124403.json`; outcome: `blocked`.
