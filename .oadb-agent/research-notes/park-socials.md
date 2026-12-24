@@ -3224,13 +3224,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6124403; http://www.selvamagica.com.mx/; https://thedolphinco.com/wp-content/uploads/OE_FICHAS-TECNICAS_ESP_Selva-Magica.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Sengkaling Recreation Park — q136217686
-
-- Record: `src/content/parks/sengkaling-recreation-park-q136217686.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136217686; https://www.wisatasengkaling.com/; https://etheses.uin-malang.ac.id/76676/7/19320204.pdf
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Shahre Gheseh Theme Park — q85976248
 
 - Record: `src/content/parks/shahre-gheseh-theme-park-q85976248.json`; outcome: `notInvestigated`.
