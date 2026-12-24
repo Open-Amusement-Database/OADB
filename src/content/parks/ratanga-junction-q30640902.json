@@ -1,7 +1,7 @@
 {
   "id": "q30640902",
   "slug": "ratanga-junction",
-  "draft": true,
+  "draft": false,
   "wikidataId": "Q30640902",
   "name": "Ratanga Junction",
   "status": "defunct",
@@ -12,8 +12,9 @@
     "full": "Century City, Cape Town, Western Cape, South Africa"
   },
   "geo": {
-    "lat": -33.898545,
-    "lng": 18.506205
+    "lat": -33.896861,
+    "lng": 18.506611,
+    "approximate": true
   },
   "administrativeHierarchy": [
     {
@@ -31,7 +32,6 @@
     {
       "organizationId": "monex-limited",
       "effectiveFrom": "1998-12",
-      "effectiveTo": "2004",
       "sources": [
         {
           "name": "Business Report — Monex leaps 69% despite uphill start at Ratanga",
@@ -43,13 +43,14 @@
           "url": "https://tourismupdate.com/article/cape-conversion",
           "description": "26 April 2000. Still identifies Monex Limited as the park’s owner."
         }
-      ]
+      ],
+      "notes": "Monex ran the initial operation. The date at which its role ended is uncertain."
     },
     {
       "organizationId": "rabie-property-group",
-      "effectiveFrom": "2004",
+      "effectiveFrom": "2005",
       "effectiveTo": "2018-05-01",
-      "notes": "Rabie says it acquired the park with Century City in 2004 and managed it until closure. A 2017 news report dates the purchase to 2005, and the general manager told TimesLIVE that his own company bought the park in 2005. That company is unnamed, so Rabie’s 2004 account is the dated relationship recorded here.",
+      "notes": "Rabie’s 2016 account dates the purchase of the ride park to 2005. Its later history gives 2004 for the wider Century City acquisition.",
       "sources": [
         {
           "name": "Rabie Property Group — Ratanga to be redeveloped",
@@ -60,6 +61,16 @@
           "name": "TimesLIVE — Cobra to strike for the last time",
           "url": "https://www.timeslive.co.za/news/south-africa/2018-05-01-cobra-to-strike-for-the-last-time-as-ratanga-junction-closes-its-doors/",
           "description": "1 May 2018. General manager Bill Taylor said his company purchased the park in 2005. The company is not named."
+        },
+        {
+          "name": "Nedbank · 2005 ownership prospectus",
+          "url": "https://group.nedbank.co.za/content/dam/group/pdf/28_transformation-bbbee/2005-ownership-plan-prospectus-nedbank-eyethu.pdf#page=163",
+          "description": "Records a 27 June 2005 agreement to sell the Cape Theme Parks shares, subject to approval, and cancel the separate Ratanga land agreement."
+        },
+        {
+          "name": "Rabie · It is business as usual",
+          "url": "https://www.rabie.co.za/it-is-business-as-usual-at-ratanga-junction/",
+          "description": "Rabie dates its purchase of the park to 2005 and distinguishes the seasonal rides and year-round Bridgeways functions."
         }
       ]
     }
@@ -68,29 +79,40 @@
     {
       "organizationId": "monex-limited",
       "effectiveFrom": "1998-12",
-      "effectiveTo": "2004",
       "sources": [
         {
           "name": "Southern African Tourism Update — Cape conversion",
           "url": "https://tourismupdate.com/article/cape-conversion",
           "description": "26 April 2000. Calls Monex Limited the park’s owner."
+        },
+        {
+          "name": "Business Report · Monex shareholders",
+          "url": "https://iol.co.za/business-report/companies/2001-09-20-monexs-wragge-resigns-as-investors-voice-wrath/",
+          "description": "In September 2001 BoE gained control of Monex, the park owner."
         }
-      ]
+      ],
+      "notes": "Initial group ownership. BoE gained control of Monex in September 2001."
     },
     {
-      "organizationId": "rabie-property-group",
-      "effectiveFrom": "2004",
-      "effectiveTo": "2018-05-01",
+      "organizationId": "cape-theme-parks",
+      "notes": "Direct owner at the documented 2005 share sale. No dated divestment identified.",
       "sources": [
         {
-          "name": "Rabie Property Group — Ratanga to be redeveloped",
-          "url": "https://www.rabie.co.za/ratanga-to-be-redeveloped-into-vibrant-mixed-use-precinct/",
-          "description": "29 August 2017. Rabie says Ratanga was part of the Century City package it acquired in 2004."
+          "name": "Nedbank · 2005 ownership prospectus",
+          "url": "https://group.nedbank.co.za/content/dam/group/pdf/28_transformation-bbbee/2005-ownership-plan-prospectus-nedbank-eyethu.pdf#page=163",
+          "description": "Records a 27 June 2005 agreement to sell the Cape Theme Parks shares, subject to approval, and cancel the separate Ratanga land agreement."
+        },
+        {
+          "name": "Financial Mail · Theme park rides again",
+          "url": "https://eprop.co.za/commercial-property-news/item/5551-Theme-park-rides-again",
+          "description": "Identifies Cape Theme Parks as the direct park owner and Century City Property Developments as the buyer of its shares from Nedbank. Rabie was the majority shareholder in the buyer."
         }
       ]
     }
   ],
-  "imageIds": ["dbe6faac-3e65-4cd5-9344-4a1b1a669512"],
+  "imageIds": [
+    "dbe6faac-3e65-4cd5-9344-4a1b1a669512"
+  ],
   "primaryImageId": "dbe6faac-3e65-4cd5-9344-4a1b1a669512",
   "sources": [
     {
@@ -116,22 +138,67 @@
     {
       "name": "Wikipedia — Ratanga Junction",
       "url": "https://en.wikipedia.org/wiki/Ratanga_Junction",
-      "description": "Gives the park coordinates used for the pin, 33°53′55″S 18°30′22″E, and summarises the December 1998 opening and 1 May 2018 closure."
+      "description": "Secondary overview of the opening, closure and early retirement of Diamond Devil Run and Crocodile Gorge."
     },
     {
       "name": "OpenStreetMap contributors — reverse lookup of the published park coordinate",
       "url": "https://www.openstreetmap.org/way/429783129",
-      "description": "ODbL. Checked 6 December 2026. Nominatim no longer returns a Ratanga Junction theme-park feature. A reverse lookup of the Wikipedia coordinate lands on Sable Road and supplies the English labels Western Cape (admin_level 4) and City of Cape Town (admin_level 6). The pin is the published park coordinate, not that road. South African provinces are admin_level 4."
+      "description": "OpenStreetMap contributors, ODbL. The earlier location check records Western Cape and City of Cape Town. The former coordinate reverse-matched Sable Road."
     },
     {
       "name": "Wikimedia Commons — File:The Cobra at Ratanga Junction.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:The_Cobra_at_Ratanga_Junction.jpg",
       "description": "Checked 6 December 2026. An existing CC BY 2.0 photograph of the Cobra at the park was reused."
+    },
+    {
+      "name": "Business Report · Monex results",
+      "url": "https://iol.co.za/business-report/companies/1999-09-06-more-theme-parks-will-be-built-when-monex-perfects-the-formula/",
+      "description": "Reports public trading from 15 December 1998 and more than 700,000 guests through July 1999."
+    },
+    {
+      "name": "Mail & Guardian · opening week visit",
+      "url": "https://mg.co.za/news/south-africa/1998-12-18-once-bitten-never-shy/",
+      "description": "Describes the 20-hectare mining-town setting, Nu Metro MegaVu cinema, Ratanga Island nightlife and rides."
+    },
+    {
+      "name": "Century City · City Edits 45, pp. 63–64",
+      "url": "https://centurycity.co.za/wp-content/uploads/2025/02/City-Edits-Issue-45-SPORTS-ISSUE-MARCH-2024.pdf#page=33",
+      "description": "Ratanga Park occupies part of the former theme park. The published photograph shows its waterfront frame labelled 33°53′48.7″S 18°30′23.8″E. The pin represents this location on the successor grounds."
+    },
+    {
+      "name": "Business Report · Monex shareholders",
+      "url": "https://iol.co.za/business-report/companies/2001-09-20-monexs-wragge-resigns-as-investors-voice-wrath/",
+      "description": "In September 2001 BoE gained control of Monex, the park owner."
+    },
+    {
+      "name": "Nedbank · 2005 ownership prospectus",
+      "url": "https://group.nedbank.co.za/content/dam/group/pdf/28_transformation-bbbee/2005-ownership-plan-prospectus-nedbank-eyethu.pdf#page=163",
+      "description": "Records a 27 June 2005 agreement to sell the Cape Theme Parks shares, subject to approval, and cancel the separate Ratanga land agreement."
+    },
+    {
+      "name": "Financial Mail · Theme park rides again",
+      "url": "https://eprop.co.za/commercial-property-news/item/5551-Theme-park-rides-again",
+      "description": "Identifies Cape Theme Parks as the direct park owner and Century City Property Developments as the buyer of its shares from Nedbank. Rabie was the majority shareholder in the buyer."
+    },
+    {
+      "name": "Rabie · It is business as usual",
+      "url": "https://www.rabie.co.za/it-is-business-as-usual-at-ratanga-junction/",
+      "description": "Rabie dates its purchase of the park to 2005 and distinguishes the seasonal rides and year-round Bridgeways functions."
+    },
+    {
+      "name": "Ratanga Junction · visitor map",
+      "url": "https://web.archive.org/web/20170819150615id_/http://www.ratanga.co.za/wp-content/uploads/2015/08/Park-Map.jpg",
+      "description": "Map legend locates the rides, areas, venues and concessions."
+    },
+    {
+      "name": "Hyprop · 28 June 2019 investor presentation",
+      "url": "https://www.hyprop.co.za/pdf/investor/presentations/2019/hyprop-pre-close-presentation-2019.pdf#page=7",
+      "description": "The mall owner reported that Ratanga Junior had withdrawn from the Canal Walk project."
     }
   ],
   "history": [
     {
-      "date": "1998-12",
+      "date": "1998-12-15",
       "title": "Opened",
       "changes": [
         {
@@ -143,6 +210,38 @@
         {
           "name": "Business Report — Monex leaps 69% despite uphill start at Ratanga",
           "url": "https://iol.co.za/business-report/companies/1999-06-30-monex-leaps-69-despite--uphill-start-at-ratanga/"
+        },
+        {
+          "name": "Business Report · Monex results",
+          "url": "https://iol.co.za/business-report/companies/1999-09-06-more-theme-parks-will-be-built-when-monex-perfects-the-formula/",
+          "description": "Reports public trading from 15 December 1998 and more than 700,000 guests through July 1999."
+        },
+        {
+          "name": "Mail & Guardian · opening week visit",
+          "url": "https://mg.co.za/news/south-africa/1998-12-18-once-bitten-never-shy/",
+          "description": "Describes the 20-hectare mining-town setting, Nu Metro MegaVu cinema, Ratanga Island nightlife and rides."
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Cape Theme Parks changes hands",
+      "sources": [
+        {
+          "name": "Financial Mail · Theme park rides again",
+          "url": "https://eprop.co.za/commercial-property-news/item/5551-Theme-park-rides-again",
+          "description": "Identifies Cape Theme Parks as the direct park owner and Century City Property Developments as the buyer of its shares from Nedbank. Rabie was the majority shareholder in the buyer."
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Diamond Devil Run and Crocodile Gorge retire for the Century City Square development",
+      "sources": [
+        {
+          "name": "Wikipedia — Ratanga Junction",
+          "url": "https://en.wikipedia.org/wiki/Ratanga_Junction",
+          "description": "Secondary overview of the opening, closure and early retirement of Diamond Devil Run and Crocodile Gorge."
         }
       ]
     },
@@ -166,5 +265,6 @@
         }
       ]
     }
-  ]
+  ],
+  "areaHectares": 20
 }
