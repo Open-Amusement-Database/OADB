@@ -2,18 +2,75 @@
   "id": "q16682855",
   "slug": "vleermuis",
   "wikidataId": "Q16682855",
-  "parkId": "q1414854",
-  "name": "Vleermuis",
-  "status": "removed",
-  "rideModel": "unknown",
+  "parkId": "q124094163",
+  "name": "Bat Glider",
+  "status": "operating",
+  "rideModel": {
+    "rideModelId": "caripro-batflyer"
+  },
   "sources": [
     {
       "name": "Looopings — Plopsaland removes De Vleermuis",
       "url": "https://www.looopings.nl/weblog/9300/Plopsaland-haalt-achtbaan-weg.html",
       "description": "Report quoting Plopsa that 7 January 2018 was the attraction's final operating day."
+    },
+    {
+      "name": "Looopings — Vleermuis moved to Indonesia",
+      "url": "https://www.looopings.nl/weblog/11176/Achtbaan-uit-Plopsaland-verhuisd-naar-Indonesie.html",
+      "description": "Identifies the original 2000 Caripro twin suspended coaster at Plopsaland De Panne and documents its installation at Trans Studio Bali in 2018."
+    },
+    {
+      "name": "Trans Studio Bali — Bat Glider",
+      "url": "https://www.transstudiobali.com/en/rides-attractions/65/bat-glider",
+      "description": "The official Bali attraction page confirms the current identity."
+    },
+    {
+      "name": "Trans Studio Bali — current operational guide map",
+      "url": "https://drive.google.com/file/d/16UurJPFfaeHw2Bx58IEeNCSA-eoEvtP5/preview",
+      "description": "Places Bat Glider in Culture Zone."
+    },
+    {
+      "name": "Trans Studio Bali — ride requirements",
+      "url": "https://www.transstudiobali.com/en/news/337/everything-you-need-to-know-before-visiting-trans-studio-theme-park-bali",
+      "description": "Lists Bat Glider with a minimum height of 100 cm."
+    },
+    {
+      "name": "Trans Studio Bali — daily ride and show schedule",
+      "url": "https://teurl.id/map/tsbl?embed=1&lang=en",
+      "description": "Includes Bat Glider in the current ride schedule."
+    },
+    {
+      "name": "detikTravel — visitor route with park PR",
+      "url": "https://travel.detik.com/destination/d-7091978/ingin-berlibur-di-trans-studio-bali-simak-rute-wahananya-yuk",
+      "description": "Records Bat Glider in the Culture Zone during a December 2023 visit."
     }
   ],
   "history": [
+    {
+      "date": "2000",
+      "title": "Opened at Plopsaland De Panne",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1414854"
+        },
+        {
+          "path": "name",
+          "newValue": "Vleermuis"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Vleermuis moved to Indonesia",
+          "url": "https://www.looopings.nl/weblog/11176/Achtbaan-uit-Plopsaland-verhuisd-naar-Indonesie.html",
+          "description": "Identifies the original 2000 Caripro twin suspended coaster at Plopsaland De Panne and documents its installation at Trans Studio Bali in 2018."
+        }
+      ]
+    },
     {
       "date": "2018-01-07",
       "description": "Final operating day before removal and sale.",
@@ -21,11 +78,76 @@
       "changes": [
         {
           "path": "status",
-          "newValue": "defunct"
+          "newValue": "sbno"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Plopsaland removes De Vleermuis",
+          "url": "https://www.looopings.nl/weblog/9300/Plopsaland-haalt-achtbaan-weg.html",
+          "description": "Quotes the park spokesperson on the 7 January final operating day and dismantling for export."
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Relocated to Bali",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q124094163",
+          "oldValue": "q1414854"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Vleermuis moved to Indonesia",
+          "url": "https://www.looopings.nl/weblog/11176/Achtbaan-uit-Plopsaland-verhuisd-naar-Indonesie.html",
+          "description": "Identifies the original 2000 Caripro twin suspended coaster at Plopsaland De Panne and documents its installation at Trans Studio Bali in 2018."
+        }
+      ]
+    },
+    {
+      "date": "2023-12",
+      "title": "Documented in operation as Bat Glider",
+      "description": "The coaster was already installed in Bali in 2018. The exact guest opening date is unverified.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Vleermuis",
+          "newValue": "Bat Glider"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "detikTravel — visitor route with park PR",
+          "url": "https://travel.detik.com/destination/d-7091978/ingin-berlibur-di-trans-studio-bali-simak-rute-wahananya-yuk",
+          "description": "Records Bat Glider in the Culture Zone during a December 2023 visit."
         }
       ]
     }
   ],
   "draft": false,
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "Twin suspended Caripro coaster with bat-shaped cars. It formerly operated as Vleermuis at Plopsaland De Panne in Belgium.",
+  "manufacturerIds": [
+    "caripro"
+  ],
+  "courses": [
+    {
+      "name": "Left"
+    },
+    {
+      "name": "Right"
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 100
+  },
+  "enclosingParkRegionId": "trans-studio-bali-culture-zone"
 }
