@@ -1,0 +1,125 @@
+{
+  "id": "reykjavik-mjolnir",
+  "slug": "reykjavik-mjolnir",
+  "draft": false,
+  "name": "Mjölnir",
+  "parkId": "reykjavik-family-park-and-zoo",
+  "enclosingParkRegionId": "reykjavik-fjolskyldugardurinn",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "The pendulum known as Sleggjan, transferred from Smáralind to the Family Park.",
+  "sources": [
+    {
+      "name": "City of Reykjavík",
+      "url": "https://reykjavik.is/fjolskyldu-og-husdyragardurinn/leiktaekin",
+      "description": "Identifies the former Smáralind swing as Mjölnir, placed in the Family Park in summer 2019, and gives current height limits."
+    },
+    {
+      "name": "Aha",
+      "url": "https://www.aha.is/en/smarativoli",
+      "description": "The former venue calls the swing ride Sleggjan."
+    },
+    {
+      "name": "Park World",
+      "url": "https://www.neilmead.co.uk/pdfs/parkworldfeb12.pdf#page=28",
+      "description": "Names the 13 m indoor installation at Smáralind as the SBF/Visa Midi Dance Party 360. Includes a photo and a statement by the supplier."
+    },
+    {
+      "name": "DV",
+      "url": "https://www.dv.is/frettir/2018/12/27/tivoliid-smaralind-lokar-smarabio-verdur-med-barnagaeslu",
+      "description": "On December 27, 2018 the operators announced the forthcoming departure of Sleggjan and closure of SmáraTívolí in early 2019."
+    },
+    {
+      "name": "DV",
+      "url": "https://www.dv.is/wp-content/uploads/2019/05/31.05.19-minni.pdf#page=43",
+      "description": "A park educator explicitly links the 2019 Mjölnir to Sleggjan at Smáralind."
+    }
+  ],
+  "history": [
+    {
+      "date": "2011-11",
+      "title": "Sleggjan opens at Smáralind",
+      "sources": [
+        {
+          "name": "Park World",
+          "url": "https://www.neilmead.co.uk/pdfs/parkworldfeb12.pdf#page=28",
+          "description": "Names the 13 m indoor installation at Smáralind as the SBF/Visa Midi Dance Party 360. Includes a photo and a statement by the supplier."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "metrics": {
+              "heightM": 13
+            }
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "sbf-visa-group"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "sbf-visa-midi-dance-party-360"
+          }
+        },
+        {
+          "path": "environment",
+          "newValue": "indoor"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Moves to Reykjavík Family Park and Zoo",
+      "sources": [
+        {
+          "name": "City of Reykjavík",
+          "url": "https://reykjavik.is/fjolskyldu-og-husdyragardurinn/leiktaekin",
+          "description": "Identifies the former Smáralind swing as Mjölnir, placed in the Family Park in summer 2019, and gives current height limits."
+        },
+        {
+          "name": "DV",
+          "url": "https://www.dv.is/wp-content/uploads/2019/05/31.05.19-minni.pdf#page=43",
+          "description": "A park educator explicitly links the 2019 Mjölnir to Sleggjan at Smáralind."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "smarativoli",
+          "newValue": "reykjavik-family-park-and-zoo"
+        },
+        {
+          "path": "name",
+          "oldValue": "Sleggjan",
+          "newValue": "Mjölnir"
+        },
+        {
+          "path": "environment",
+          "oldValue": "indoor",
+          "newValue": "outdoor"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 125,
+    "max": 190
+  },
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-midi-dance-party-360"
+  }
+}
