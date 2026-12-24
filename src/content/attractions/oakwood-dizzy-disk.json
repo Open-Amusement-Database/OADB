@@ -2,15 +2,56 @@
   "id": "oakwood-dizzy-disk",
   "slug": "oakwood-dizzy-disk",
   "draft": false,
-  "parkId": "q3347870",
-  "name": "Dizzy Disk",
+  "parkId": "tramore-amusement-leisure-park",
+  "name": "Disk'O",
   "sources": [
     {
       "name": "Oakwood Theme Park — historical inventory",
       "url": "https://en.wikipedia.org/wiki/Oakwood_Theme_Park",
       "description": "Historical ride roster, park chronology, previous ride names and movements following closure."
+    },
+    {
+      "name": "Coasterpedia contributors — Dizzy Disk (Oakwood Theme Park)",
+      "url": "https://coasterpedia.net/wiki/Dizzy_Disk_(Oakwood_Theme_Park)",
+      "description": "Traces the 24-seat Amusement Technical ride from Oakwood in 2019–24 to Tramore in 2026 with a dated August video reference. Reports 480 riders per hour. CC BY-SA."
+    },
+    {
+      "name": "Pembrokeshire Herald — Oakwood’s new ride",
+      "url": "https://pembrokeshire-herald.com/52087/oakwood-offers-pembrokeshire-schools-chance-to-try-new-ride/",
+      "description": "Reports the introduction of Dizzy Disk at Oakwood."
     }
   ],
   "attractionType": "ride",
-  "status": "defunct"
+  "status": "operating",
+  "capacity": {
+    "ridersPerCycle": 24,
+    "ridersPerHour": 480
+  },
+  "description": "A rotating disc ride built by Amusement Technical. It previously operated at Oakwood in Wales.",
+  "history": [
+    {
+      "date": "2019",
+      "title": "Opened at Oakwood as Dizzy Disk"
+    },
+    {
+      "date": "2024",
+      "title": "Last season in Wales"
+    },
+    {
+      "date": "2026",
+      "title": "Opened in Tramore",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3347870",
+          "newValue": "tramore-amusement-leisure-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Dizzy Disk",
+          "newValue": "Disk'O"
+        }
+      ]
+    }
+  ]
 }
