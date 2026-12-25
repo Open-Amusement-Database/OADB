@@ -14,8 +14,95 @@
       "name": "Fairs and Parks NI — 2025 Portrush rides",
       "url": "https://www.youtube.com/watch?v=AsT4lTwIzCM",
       "description": "Site-specific on-ride footage of the park in 2025."
+    },
+    {
+      "name": "Roller Coaster DataBase — Crazy Caterpillar",
+      "url": "https://rcdb.com/20129.htm",
+      "description": "Links the 2021 Galway installation to the Portrush Güven Brucomela. The six-car summer train alternated with the Santa Express train on tour."
+    },
+    {
+      "name": "Coasterpedia — Crazy Caterpillar",
+      "url": "https://coasterpedia.net/wiki/Crazy_Caterpillar_(Curry%27s_Fun_Park_Portrush)",
+      "description": "Gives the Portrush opening date, Güven manufacture and six-car, 24-rider chain-lift coaster configuration."
+    },
+    {
+      "name": "Güven Lunapark — Brucomela",
+      "url": "https://www.guvenlunapark.com/products/brucomela.html",
+      "description": "The six-car, 24-seat configuration matches the installation. The page gives dimensions for a park model."
+    },
+    {
+      "name": "Coasterpedia — Curry’s Fun Park Salthill",
+      "url": "https://coasterpedia.net/wiki/Curry%27s_Fun_Park_Salthill",
+      "description": "Reports the Salthill run from 2019 through 2021 before the move to Portrush."
     }
   ],
   "attractionType": "ride",
-  "status": "operating"
+  "status": "operating",
+  "history": [
+    {
+      "date": "2019",
+      "title": "Reported first season at Salthill",
+      "sources": [
+        {
+          "name": "Coasterpedia — Curry’s Fun Park Salthill",
+          "url": "https://coasterpedia.net/wiki/Curry%27s_Fun_Park_Salthill",
+          "description": "Reports the Salthill run from 2019 through 2021 before the move to Portrush."
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Last reported season at this site",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase — Crazy Caterpillar",
+          "url": "https://rcdb.com/20129.htm",
+          "description": "Links the 2021 Galway installation to the Portrush Güven Brucomela. The six-car summer train alternated with the Santa Express train on tour."
+        }
+      ]
+    },
+    {
+      "date": "2022-04-09",
+      "title": "Opened at Curry’s Fun Park Portrush",
+      "sources": [
+        {
+          "name": "Coasterpedia — Crazy Caterpillar",
+          "url": "https://coasterpedia.net/wiki/Crazy_Caterpillar_(Curry%27s_Fun_Park_Portrush)",
+          "description": "Traces the same unit from Salthill to Portrush and reports its 2022 opening there."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "currys-funpark-salthill",
+          "newValue": "q4863939"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "guven-lunapark"
+  ],
+  "rideModel": {
+    "rideModelId": "guven-brucomela"
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 6
+  },
+  "capacity": {
+    "simultaneousRiders": 24
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  }
 }
