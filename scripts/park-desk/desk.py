@@ -15,7 +15,7 @@ from pathlib import Path
 from handoff import export
 from image_search import image_search
 from progress import escalation_path, start_ledger
-from providers import HINT, antigravity_usage, codex_quota, connect, grok_quota
+from providers import AuthenticationRequired, HINT, antigravity_usage, codex_quota, connect, grok_quota
 from runs import (
     CONTINUATION,
     RUNS,
@@ -105,6 +105,41 @@ def quota_settings(state, data):
     else:
         state["codexWeeklyCutoff"] = cutoff
     return limits
+
+
+QUOTA_REACHED = re.compile(r"\bquota (?:reached|exceeded|exhausted)\b", re.I)
+
+
+def five_hour_reset(windows, cutoffs, warning, model):
+    """Only wait for a confirmed five-hour limit in the affected model group."""
+    warning = warning.lower()
+    model = (model or "").lower()
+    if "weekly" in warning:
+        return None
+    if "third-party quota" in warning:
+        group = "Claude and GPT models"
+    elif "individual quota" in warning or model.startswith("gemini"):
+        group = "Gemini Models"
+    elif model.startswith(("claude", "gpt")):
+        group = "Claude and GPT models"
+    else:
+        return None
+    key = group + " · Five-hour"
+    window = windows.get(key, {})
+    if cutoffs.get(key) or window.get("remaining") != 0 or not window.get("resetsAt"):
+        return None
+    if windows.get(group + " · Weekly", {}).get("remaining") == 0:
+        return None
+    deadline = datetime.fromisoformat(window["resetsAt"].replace("Z", "+00:00"))
+    if 0 < (deadline - datetime.now(timezone.utc)).total_seconds() <= 5 * 3600:
+        return group, deadline
+    return None
+
+
+def unfinished_park(reply):
+    # Keep provider prose with the failed worker, out of the portable checkpoint.
+    detail = reply[-600:] or "The provider returned without a committed receipt."
+    return ValueError(f"Park unfinished. Inspect the ledger, partial edits and available research tools. {detail}")
 
 
 def require_clean_assignment(root):
@@ -340,7 +375,8 @@ class Workspace:
             if active:
                 row["running"] = True
                 row["status"] = ("Permission needed" if active.pending else
-                                 "Pausing" if active.pause.is_set() else "Running")
+                                 "Pausing" if active.pause.is_set() else
+                                 "Waiting for quota" if active.resume_at else "Running")
             runs.append(row)
         return runs
 
@@ -362,12 +398,13 @@ class Desk:
         self.permission_queue = []
         self.tools, self.commands, self.connection = [], [], {}
         self.pause = threading.Event()
+        self.resume_at = None
         self.stop_new = threading.Event()
         self.git_lock = threading.RLock()
         self.live = set()
         self.skipped = set()
         self.resolving = set()
-        self.slot_errors = []
+        self.slot_error = None
         self.lock_fd = None
         self.resolve_queue = queue.Queue()
         self.condition = threading.Condition(threading.RLock())
@@ -442,7 +479,7 @@ class Desk:
             remaining = [r for r in queue if r["id"] not in done]
             state = dict(run.state if run else self.preview_quota)
             inflight = [c for c in claims_of(state) if c["id"] not in done]
-            actives = [c["id"] for c in inflight] if self.busy == "Researching" else []
+            actives = [c["id"] for c in inflight] if self.busy == "Researching" and not self.resume_at else []
             checklists = {}
             activities = {}
             for claim in inflight:
@@ -481,6 +518,7 @@ class Desk:
                 "busy": self.busy,
                 "error": self.error,
                 "pausing": self.pause.is_set(),
+                "resumeAt": self.resume_at,
                 "permission": permission_view(self.pending),
                 "connection": self.connection,
                 "tools": self.tools,
@@ -818,6 +856,7 @@ class Desk:
             run.write()
         if blocker:
             raise ValueError(blocker)
+        return {} if error_key in state else windows
 
     def create_queue(self, run, base):
         check_git_operation(self.root)
@@ -859,6 +898,10 @@ class Desk:
 
     def recover(self, run):
         self.check_queue(run)
+        # Older checkpoints appended setup advice to every interrupted assignment.
+        blocker = run.state.get("blocker") or ""
+        if blocker.startswith("Unfinished park "):
+            run.state["blocker"] = blocker.removesuffix(" " + HINT["Antigravity"])
         run.reconcile()
 
     def work(self, run, d, fd):
@@ -866,10 +909,6 @@ class Desk:
         self.reset_connection(provider)
         mode = None if provider == "Grok Build" else d.get("mode")
         workers = worker_count(d, run.state)
-        self.skipped = set()
-        self.live = set()
-        self.slot_errors = []
-        self.stop_new.clear()
         run.state.update(
             provider=provider, model=d.get("model"), mode=mode, blocker=None, workers=workers,
             escalationModel=escalation_model(d),
@@ -878,57 +917,109 @@ class Desk:
         run.write()
         try:
             self.quota(run, d)
-            main = next(
-                (
-                    c
-                    for c in claims_of(run.state)
-                    if c["id"] not in run.done and not c.get("worktree") and not c.get("branch")
-                ),
-                None,
-            )
-            # A checkout claim has files in the main tree. Finish it before other
-            # workers merge, including when this run uses a different worker count.
-            if main and (workers > 1 or self.worktree_claims(run)):
-                first = run.remaining()[0]["id"] if run.remaining() else None
-                if main["id"] != first:
-                    raise ValueError(
-                        "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
-                    )
-                self.work_linear(run, d, fd, once=True)
-            if self.pause.is_set() or not run.remaining():
-                return
-            if workers == 1 and not self.worktree_claims(run):
-                self.work_linear(run, d, fd)
-                return
-            self.work_parallel(run, d, fd, claims_only=workers == 1)
-            if (
-                workers == 1
-                and not self.pause.is_set()
-                and run.remaining()
-                and not self.worktree_claims(run)
-            ):
-                self.work_linear(run, d, fd)
+            while not self.pause.is_set() and run.remaining():
+                try:
+                    self.dispatch(run, d, fd)
+                    return
+                except ValueError as error:
+                    # agy may end a turn normally with a quota warning and no receipt.
+                    if (
+                        provider != "Antigravity"
+                        or run.state.get("blocker")
+                        or not QUOTA_REACHED.search(str(error))
+                    ):
+                        raise
+                    self.wait_for_antigravity(run, d, str(error))
         except Exception as e:
             # ACP errors can contain provider-local paths or conversation fragments.
             # Only a coordinator-owned status belongs in the portable run.
             # Claims stay in the checkpoint, including their worktree and session.
             # The next run resumes them at whatever worker count is selected.
             unfinished = [c["id"] for c in claims_of(run.state) if c["id"] not in run.done]
-            if unfinished and "quota" not in str(e).lower():
-                run.state["blocker"] = (
-                    f"Unfinished park {', '.join(unfinished)}. Resume continues these assignments. "
-                    + HINT[provider]
-                )
+            if run.state.get("blocker"):
+                # The quota check has already saved its own explanation.
+                raise
+            if isinstance(e, AuthenticationRequired):
+                blocker = str(e)
+            elif unfinished:
+                blocker = f"Unfinished park {', '.join(unfinished)}. Resume continues these assignments."
             else:
-                run.state["blocker"] = (
-                    str(e) if "quota" in str(e).lower() else "Review the checkout and retry."
-                )
+                blocker = "Review the checkout and retry."
+            run.state["blocker"] = blocker
             run.write()
-            if self.error:
-                raise ValueError(f"{e} {self.error}") from e
             raise
         finally:
             self.resolve_queue.join()
+
+    def wait_for_antigravity(self, run, d, warning):
+        # All workers have stopped. Keep the queue lock, but no ACP processes.
+        windows = self.quota(run, d)
+        message = "Antigravity quota reached. Resume after the reset or choose a model with available quota."
+        run.state["blocker"] = message
+        run.write()
+        model = d.get("model") or self.connection.get("model")
+        reset = five_hour_reset(windows, run.state["antigravityCutoffs"], warning, model)
+        if not reset:
+            raise ValueError(message)
+        group, deadline = reset
+        self.resume_at = windows[group + " · Five-hour"]["resetsAt"]
+        try:
+            # Recheck wall time after sleep, including when a laptop wakes up.
+            while (seconds := (deadline - datetime.now(timezone.utc)).total_seconds()) > 0:
+                if self.pause.wait(min(seconds, 60)):
+                    return
+            if self.pause.is_set():
+                return
+            self.recover(run)
+            refreshed = self.quota(run, d)
+            if (
+                not refreshed.get(group + " · Five-hour", {}).get("remaining")
+                or refreshed.get(group + " · Weekly", {}).get("remaining") == 0
+            ):
+                run.state["blocker"] = (
+                    "Could not confirm available Antigravity quota after the reset. Check usage and resume."
+                )
+                run.write()
+                raise ValueError(run.state["blocker"])
+        finally:
+            self.resume_at = None
+
+    def dispatch(self, run, d, fd):
+        workers = run.state["workers"]
+        self.skipped = set()
+        self.live = set()
+        self.slot_error = None
+        self.stop_new.clear()
+        main = next(
+            (
+                c
+                for c in claims_of(run.state)
+                if c["id"] not in run.done and not c.get("worktree") and not c.get("branch")
+            ),
+            None,
+        )
+        # A checkout claim has files in the main tree. Finish it before other
+        # workers merge, including when this run uses a different worker count.
+        if main and (workers > 1 or self.worktree_claims(run)):
+            first = run.remaining()[0]["id"] if run.remaining() else None
+            if main["id"] != first:
+                raise ValueError(
+                    "Interrupted assignment differs from HEAD. Inspect the partial commit and recover its ledger and result before resuming."
+                )
+            self.work_linear(run, d, fd, once=True)
+        if self.pause.is_set() or not run.remaining():
+            return
+        if workers == 1 and not self.worktree_claims(run):
+            self.work_linear(run, d, fd)
+            return
+        self.work_parallel(run, d, fd, claims_only=workers == 1)
+        if (
+            workers == 1
+            and not self.pause.is_set()
+            and run.remaining()
+            and not self.worktree_claims(run)
+        ):
+            self.work_linear(run, d, fd)
 
     def run_worker(self, run, row, claim, d, fd):
         key = row["id"]
@@ -1016,11 +1107,7 @@ class Desk:
                 raise
             self.recover(run)
             if row["id"] not in run.done:
-                # Provider prose can include private tool output. Keep it in the UI only.
-                self.error = reply[-600:] or "The provider returned without a committed receipt."
-                raise ValueError(
-                    "Park unfinished. Inspect the ledger, partial edits and available research tools."
-                )
+                raise unfinished_park(reply)
             self.quota(run, d)
             if once:
                 return
@@ -1053,12 +1140,12 @@ class Desk:
         finally:
             self.resolve_queue.put(None)
             resolver.join()
-        if self.slot_errors:
-            raise self.slot_errors[0]
         held = [c for c in claims_of(run.state) if c.get("hold")]
         if held:
             run.state["blocker"] = held[0]["hold"]
             run.write()
+        if self.slot_error:
+            raise self.slot_error
 
     def worker_slot(self, run, d, fd, claims_only=False):
         while not self.pause.is_set() and not self.stop_new.is_set():
@@ -1089,8 +1176,9 @@ class Desk:
     def fail(self, error):
         with self.git_lock:
             self.stop_new.set()
-            if not self.slot_errors:
-                self.slot_errors.append(error)
+            # A quota retry must not also restart a worker that failed for another reason.
+            if not self.slot_error or QUOTA_REACHED.search(str(self.slot_error)):
+                self.slot_error = error
 
     def take_claim(self, run, provider, claims_only=False):
         with self.git_lock:
@@ -1161,10 +1249,7 @@ class Desk:
             else:
                 run.reconcile()
         if claim["id"] not in run.done:
-            self.error = reply[-600:] or "The provider returned without a committed receipt."
-            raise ValueError(
-                "Park unfinished. Inspect the ledger, partial edits and available research tools."
-            )
+            raise unfinished_park(reply)
 
     def write_claim(self, run, claim):
         claims = [item for item in claims_of(run.state) if item["id"] != claim["id"]]

@@ -83,6 +83,9 @@ for line in sys.stdin:
             emit({"id": m["id"], "error": {"code": -1, "message": "Billing temporarily unavailable"}})
             continue
     elif method in ("session/new", "session/load"):
+        if (control / "auth-required").exists():
+            emit({"id": m["id"], "error": {"code": -32000, "message": "Authentication required"}})
+            continue
         root = Path(m["params"]["cwd"])
         model = "m1"
         if cli == "grok":
@@ -219,6 +222,13 @@ for line in sys.stdin:
                     time.sleep(0.02)
             if (control / "fail").exists():
                 sys.exit(0)
+            if (control / "quota-reached").exists():
+                emit({"method": "session/update", "params": {"update": {
+                    "sessionUpdate": "agent_message_chunk",
+                    "content": {"type": "text", "text": "Private output\n⚠ Individual quota reached. Resets in 3h0m53s."},
+                }}})
+                emit({"id": m["id"], "result": {"stopReason": "end_turn"}})
+                continue
             emit(
                 {
                     "method": "session/update",
