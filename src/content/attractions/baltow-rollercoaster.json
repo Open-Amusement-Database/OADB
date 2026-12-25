@@ -1,0 +1,108 @@
+{
+  "id": "baltow-rollercoaster",
+  "slug": "baltow-rollercoaster",
+  "draft": false,
+  "name": "Rollercoaster",
+  "parkId": "baltowski-kompleks-turystyczny",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A hillside alpine coaster with individually braked sleds. The manufacturer's 2009 installation used its then-current Tatrapoma branding.",
+  "manufacturerIds": [
+    "tatralift"
+  ],
+  "rideModel": {
+    "rideModelId": "tatralift-tatrabob"
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 140
+  },
+  "vehicles": {
+    "seatsPerVehicle": 2
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity",
+      "conveyor"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 40
+    },
+    "metricCandidates": {
+      "lengthM": [
+        {
+          "value": 527,
+          "sources": [
+            {
+              "name": "Tatralift",
+              "url": "https://tatralift.com/pl/referencie/jura-park-baltow-polska/",
+              "description": "Preferred as-built component sum: 401 m of descent, 110 m of lift and 16 m of separately listed conveyor."
+            }
+          ]
+        },
+        {
+          "value": 517,
+          "sources": [
+            {
+              "name": "JuraPark Polska",
+              "url": "https://www.youtube.com/watch?v=dsQ2-nkpmKs",
+              "description": "The complex's 2014 description gives 135 m of lift and 382 m of descent, totalling 517 m for the passenger route, and a maximum speed of about 40 km/h."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "date": "2009",
+      "title": "Rollercoaster opened",
+      "sources": [
+        {
+          "name": "Tatralift",
+          "url": "https://tatralift.com/pl/referencie/jura-park-baltow-polska/",
+          "description": "The installation-specific data give 401 m of descent, a 110 m lift and a separately itemised 16 m conveyor, plus 43 m of elevation difference, 40 km/h and 15 sleds at installation."
+        },
+        {
+          "name": "JuraPark Bałtów",
+          "url": "https://juraparkbaltow.pl/2019/08/21/15-lat-juraparku/",
+          "description": "The anniversary timeline dates the development of the amusement area and other facilities."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "JuraPark Bałtów",
+      "url": "https://juraparkbaltow.pl/atrakcje/park-rozrywki/",
+      "description": "Operator information confirms the alpine coaster and the rules for riding alone or with an adult."
+    },
+    {
+      "name": "JuraPark Polska",
+      "url": "https://www.youtube.com/watch?v=dsQ2-nkpmKs",
+      "description": "The complex's 2014 description gives 135 m of lift and 382 m of descent, totalling 517 m for the passenger route, and a maximum speed of about 40 km/h."
+    },
+    {
+      "name": "Tatralift",
+      "url": "https://tatralift.com/pl/referencie/jura-park-baltow-polska/",
+      "description": "The installation-specific data give 401 m of descent, a 110 m lift and a separately itemised 16 m conveyor, plus 43 m of elevation difference, 40 km/h and 15 sleds at installation."
+    },
+    {
+      "name": "Tatralift",
+      "url": "https://tatralift.com/en/about-us/",
+      "description": "The manufacturer adopted the Tatralift brand in 2010, previously operating under Tatrapoma."
+    },
+    {
+      "name": "Interplay / Parkmag",
+      "url": "https://parkmag.pl/baltow-niezwykle-miejsce-niezwykli-ludzie/",
+      "description": "April 2010 trade report identifies Tatrapoma equipment and gives about 470 m of track without identifying which parts were measured."
+    }
+  ],
+  "imageIds": [
+    "5c893b6c-eba0-4052-810a-657babb4a9ac"
+  ],
+  "primaryImageId": "5c893b6c-eba0-4052-810a-657babb4a9ac"
+}
