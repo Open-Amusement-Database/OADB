@@ -6,7 +6,10 @@
   "status": "defunct",
   "address": {
     "locality": "Courdimanche",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "streetAddress": "Avenue des Navigateurs, lieu-dit Mirapolis",
+    "postalCode": "95800",
+    "full": "Avenue des Navigateurs, lieu-dit Mirapolis, 95800 Courdimanche, France"
   },
   "geo": {
     "lat": 49.0397,
@@ -18,13 +21,23 @@
       "date": "1987-05-21",
       "title": "Opened to the public",
       "description": "Theme park opened at Courdimanche as a Club Med–led French response to Euro Disney.",
-      "changes": [{ "path": "status", "newValue": "operating" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1991-10-20",
       "title": "Closed",
       "description": "Definitive closure; site later demolished and attractions dispersed.",
-      "changes": [{ "path": "status", "newValue": "defunct" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "sources": [
@@ -42,6 +55,16 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/relation/120837",
       "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "DRIEAT Île-de-France — Mirapolis project form",
+      "url": "https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/f01124p0056.pdf",
+      "description": "Government project form identifies the former Mirapolis site at Avenue des Navigateurs, lieu-dit Mirapolis, 95800 Courdimanche and supplies its coordinates."
+    },
+    {
+      "name": "INA — Mirapolis history",
+      "url": "https://www.ina.fr/ina-eclaire-actu/mirapolis-parc-d-attractions-pantagruel-france-cergy-pontoise",
+      "description": "National audiovisual archive identifies Mirapolis as located in Courdimanche and documents its 20 October 1991 final closure."
     }
   ],
   "administrativeHierarchy": [
@@ -65,5 +88,6 @@
       "adminLevel": 8,
       "name": "Courdimanche"
     }
-  ]
+  ],
+  "timezone": "Europe/Paris"
 }

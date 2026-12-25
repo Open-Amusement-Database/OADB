@@ -33,6 +33,16 @@
       "name": "Wikidata — Q3363781",
       "url": "https://www.wikidata.org/wiki/Q3363781",
       "description": "CC0 coordinates (P625) applied to park geo; checked 2026-11-23."
+    },
+    {
+      "name": "Parc Bagatelle — 70th anniversary",
+      "url": "https://www.parcbagatelle.com/news-detail/70-ans-mais-pas-pres-de-grandir",
+      "description": "Official confirmation of 1955 founding."
+    },
+    {
+      "name": "Parc Bagatelle — Contact",
+      "url": "https://www.parcbagatelle.com/contact",
+      "description": "Official visitor contact page confirms the RD 940, 62155 Merlimont address used for the administrative hierarchy."
     }
   ],
   "administrativeHierarchy": [
@@ -66,5 +76,43 @@
   "geo": {
     "lat": 50.43,
     "lng": 1.6028
-  }
+  },
+  "timezone": "Europe/Paris",
+  "operation": [
+    {
+      "organizationId": "bagatelle",
+      "sources": [
+        {
+          "name": "Parc Bagatelle — Conditions générales de vente",
+          "url": "https://www.parcbagatelle.com/cgv",
+          "description": "Official terms identify BAGATELLE SAS as operator of Parc de Bagatelle."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "bagatelle",
+      "sources": [
+        {
+          "name": "Parc Bagatelle — Conditions générales de vente",
+          "url": "https://www.parcbagatelle.com/cgv",
+          "description": "Official terms identify BAGATELLE SAS as owner of Parc de Bagatelle."
+        }
+      ]
+    }
+  ],
+  "areaHectares": 24,
+  "history": [
+    {
+      "date": "1955",
+      "title": "Opened to the public",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }

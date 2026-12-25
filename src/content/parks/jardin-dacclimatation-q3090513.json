@@ -33,6 +33,11 @@
       "name": "Wikidata — Q3090513",
       "url": "https://www.wikidata.org/wiki/Q3090513",
       "description": "CC0 coordinates (P625) applied to park geo; checked 2026-11-23."
+    },
+    {
+      "name": "Jardin d’Acclimatation — History",
+      "url": "https://www.jardindacclimatation.fr/160-ans-histoire",
+      "description": "Official history supporting the October 6, 1860 opening and 19-hectare area."
     }
   ],
   "administrativeHierarchy": [
@@ -58,5 +63,32 @@
   "geo": {
     "lat": 48.8775,
     "lng": 2.26305556
-  }
+  },
+  "timezone": "Europe/Paris",
+  "operation": [
+    {
+      "organizationId": "jardin-d-acclimatation",
+      "sources": [
+        {
+          "name": "Ville de Paris — Rapport d'activité des délégataires et des concessions 2023",
+          "url": "https://cdn.paris.fr/paris/2025/02/17/rapport-d-activite-des-delegataires-et-des-concessions_2023-BAHD.pdf",
+          "description": "Official City of Paris report identifies SA Jardin d'Acclimatation as the park's public-service concessionaire."
+        }
+      ]
+    }
+  ],
+  "areaHectares": 19,
+  "history": [
+    {
+      "date": "1860-10-06",
+      "title": "Opened to the public",
+      "description": "Inaugurated by Emperor Napoleon III and Empress Eugénie.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }

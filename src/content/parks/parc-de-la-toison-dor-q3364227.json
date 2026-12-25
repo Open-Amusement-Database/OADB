@@ -6,7 +6,10 @@
   "status": "defunct",
   "address": {
     "locality": "Dijon",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "streetAddress": "Rue de Colchide",
+    "postalCode": "21000",
+    "full": "Rue de Colchide, 21000 Dijon, France"
   },
   "geo": {
     "lat": 47.3556,
@@ -17,13 +20,23 @@
     {
       "date": "1990-04",
       "title": "Opened to the public",
-      "changes": [{ "path": "status", "newValue": "operating" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1993",
       "title": "Closed",
       "description": "Nigloland acquired and dismantled the ride inventory; municipality kept the grounds as a public park.",
-      "changes": [{ "path": "status", "newValue": "defunct" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "sources": [
@@ -41,6 +54,16 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/257756737",
       "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Dijon patrimoine — Parc de la Toison d’Or",
+      "url": "https://patrimoine.dijon.fr/agenda/insolite-du-beach-volley-au-parc-de-la-toison-dor/",
+      "description": "Municipal history confirming the 1990 amusement-park inauguration and 1993 conversion to an urban park."
+    },
+    {
+      "name": "Bourgogne-Franche-Comté Tourism — Parc de la Toison d’Or",
+      "url": "https://www.bourgogne-tourisme.com/sit/parc-de-la-toison-dor",
+      "description": "Regional tourism listing for the former attraction-park site's address and current public-park status."
     }
   ],
   "administrativeHierarchy": [
@@ -64,5 +87,6 @@
       "adminLevel": 8,
       "name": "Dijon"
     }
-  ]
+  ],
+  "timezone": "Europe/Paris"
 }

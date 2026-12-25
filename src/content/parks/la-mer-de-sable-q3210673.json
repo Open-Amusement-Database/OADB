@@ -38,6 +38,11 @@
       "name": "Wikidata — Q3210673",
       "url": "https://www.wikidata.org/wiki/Q3210673",
       "description": "CC0 coordinates (P625) applied to park geo; checked 2026-11-23."
+    },
+    {
+      "name": "La Mer de Sable — Legal notice",
+      "url": "https://www.merdesable.fr/mentions-legales",
+      "description": "Official operator legal notice confirming the park's Looping group relationship."
     }
   ],
   "history": [
@@ -48,6 +53,18 @@
         {
           "path": "status",
           "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Change of ownership",
+      "description": "La Mer de Sable joined the Looping group.",
+      "sources": [
+        {
+          "name": "La Mer de Sable — 2023 press kit",
+          "url": "https://www.merdesable.fr/fileadmin/user_upload/la_mer_de_sable/Espace_Presse/LA_MER_DE_SABLE_-DOSSIER_DE_PRESSE_SAISON_2023.pdf",
+          "description": "Official park press kit documents its 2015 integration into Looping."
         }
       ]
     }
@@ -82,5 +99,43 @@
   "geo": {
     "lat": 49.145388888889,
     "lng": 2.67635
-  }
+  },
+  "timezone": "Europe/Paris",
+  "operation": [
+    {
+      "organizationId": "les-centres-attractifs-jean-richard",
+      "sources": [
+        {
+          "name": "La Mer de Sable — Conditions générales de vente",
+          "url": "https://www.merdesable.fr/cgv",
+          "description": "Official sales terms state that Les Centres Attractifs Jean Richard SAS sells and operates La Mer de Sable."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "les-centres-attractifs-jean-richard",
+      "notes": "Direct legal owner; the group-level Looping ownership entry is retained separately.",
+      "sources": [
+        {
+          "name": "La Mer de Sable — Conditions générales de vente",
+          "url": "https://www.merdesable.fr/cgv",
+          "description": "Official sales terms state that La Mer de Sable is held by Les Centres Attractifs Jean Richard SAS."
+        }
+      ]
+    },
+    {
+      "organizationId": "looping-experiences",
+      "effectiveFrom": "2015",
+      "notes": "Group-level owner; the precise French asset-owning entity was not established.",
+      "sources": [
+        {
+          "name": "La Mer de Sable — 2023 press kit",
+          "url": "https://www.merdesable.fr/fileadmin/user_upload/la_mer_de_sable/Espace_Presse/LA_MER_DE_SABLE_-DOSSIER_DE_PRESSE_SAISON_2023.pdf",
+          "description": "Official park press kit documents its 2015 integration into Looping."
+        }
+      ]
+    }
+  ]
 }

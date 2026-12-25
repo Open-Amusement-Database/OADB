@@ -33,6 +33,16 @@
       "name": "Wikidata — Q123125629",
       "url": "https://www.wikidata.org/wiki/Q123125629",
       "description": "CC0 coordinates (P625) applied to park geo; checked 2026-11-23."
+    },
+    {
+      "name": "AnimaParc Occitanie — History",
+      "url": "https://www.animaparc.com/lhistoire-danimaparc/",
+      "description": "Official history supporting the 2005 opening, seasonal operation, and 2025 attendance."
+    },
+    {
+      "name": "AnimaParc Occitanie — 15th-anniversary press release",
+      "url": "https://www.animaparc.com/wp-content/uploads/2020/02/cp-15-ans-animaparc-occitanie.pdf",
+      "description": "Official February 2020 press release reports a record 150,000 visitors in 2019."
     }
   ],
   "administrativeHierarchy": [
@@ -65,5 +75,61 @@
   "geo": {
     "lat": 43.78753,
     "lng": 1.13207
-  }
+  },
+  "timezone": "Europe/Paris",
+  "operation": [
+    {
+      "organizationId": "animaparc",
+      "sources": [
+        {
+          "name": "AnimaParc — Legal notices",
+          "url": "https://www.animaparc.com/mentions-legales/",
+          "description": "Official legal notice identifies AnimaParc SAS at the park's Le Burgaud address."
+        }
+      ]
+    }
+  ],
+  "annualAttendance": [
+    {
+      "year": 2025,
+      "visitors": 140000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "AnimaParc Occitanie — History",
+          "url": "https://www.animaparc.com/lhistoire-danimaparc/",
+          "description": "Official 2025 attendance figure."
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "visitors": 150000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "AnimaParc Occitanie — 15th-anniversary press release",
+          "url": "https://www.animaparc.com/wp-content/uploads/2020/02/cp-15-ans-animaparc-occitanie.pdf",
+          "description": "Official reported 2019 attendance figure."
+        }
+      ]
+    }
+  ],
+  "primaryImageId": "5eeb47dd-ed4e-4e43-9fce-b48007ad4967",
+  "imageIds": [
+    "5eeb47dd-ed4e-4e43-9fce-b48007ad4967"
+  ],
+  "history": [
+    {
+      "date": "2005-03-27",
+      "title": "Opened to the public",
+      "description": "Opened to the public at Le Burgaud as AnimaParc.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }

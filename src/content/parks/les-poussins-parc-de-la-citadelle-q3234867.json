@@ -6,7 +6,10 @@
   "status": "defunct",
   "address": {
     "locality": "Lille",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "streetAddress": "1 avenue Mathias Delobel, Citadelle de Lille",
+    "postalCode": "59000",
+    "full": "1 avenue Mathias Delobel, Citadelle de Lille, 59000 Lille, France"
   },
   "geo": {
     "lat": 50.6392,
@@ -17,13 +20,23 @@
     {
       "date": "1986",
       "title": "Opened to the public",
-      "changes": [{ "path": "status", "newValue": "operating" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "2017-11-05",
       "title": "Closed",
       "description": "Replaced on the Citadelle site by Cita-Parc from 2018.",
-      "changes": [{ "path": "status", "newValue": "defunct" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "sources": [
@@ -41,6 +54,21 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/relation/58404",
       "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Lille archives — Les Poussins 25th anniversary",
+      "url": "https://archives.lille.fr/media/ed79925e-5d3b-46ae-b8c9-6eb0890c13f1.pdf",
+      "description": "Municipal archive confirming the 1986 establishment and Citadelle address."
+    },
+    {
+      "name": "France 3 Hauts-de-France — Parc des Poussins closure",
+      "url": "https://www.youtube.com/watch?v=RcQwj1fnWB8",
+      "description": "France 3's 5 November 2017 report confirms the closure of Lille's Parc des Poussins."
+    },
+    {
+      "name": "Lille Tourism — Parc des Poussins",
+      "url": "https://www.lilletourism.com/sortir/bonnes-adresses/divertissement/parc-des-poussins-lille-fr-4431409/",
+      "description": "Official tourism listing records the former park's Citadelle address."
     }
   ],
   "administrativeHierarchy": [
@@ -64,5 +92,6 @@
       "adminLevel": 8,
       "name": "Lille"
     }
-  ]
+  ],
+  "timezone": "Europe/Paris"
 }

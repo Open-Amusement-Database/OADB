@@ -6,7 +6,10 @@
   "status": "defunct",
   "address": {
     "locality": "Marseille",
-    "countryCode": "FR"
+    "countryCode": "FR",
+    "streetAddress": "1 Boulevard Michelet",
+    "postalCode": "13008",
+    "full": "1 Boulevard Michelet, 13008 Marseille, France"
   },
   "geo": {
     "lat": 43.2722,
@@ -17,13 +20,23 @@
     {
       "date": "1910-07-01",
       "title": "Opened to the public",
-      "changes": [{ "path": "status", "newValue": "operating" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     },
     {
       "date": "1914",
       "title": "Closed",
       "description": "Fire and First World War ended operations; site later used as a military staging camp.",
-      "changes": [{ "path": "status", "newValue": "defunct" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ],
   "sources": [
@@ -41,6 +54,11 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/relation/76469",
       "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
+    },
+    {
+      "name": "Tourisme Marseille — American Park",
+      "url": "https://tourisme-marseille.com/fiche/american-park-chateau-des-soupirs-rond-point-du-prado-marseille/",
+      "description": "Local history source identifies the 1 boulevard Michelet site, the 15 June 1910 opening, and 1914 closure during the First World War."
     }
   ],
   "administrativeHierarchy": [
@@ -64,5 +82,6 @@
       "adminLevel": 8,
       "name": "Marseille"
     }
-  ]
+  ],
+  "timezone": "Europe/Paris"
 }

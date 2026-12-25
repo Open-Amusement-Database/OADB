@@ -38,6 +38,16 @@
       "name": "Wikidata — Q950545",
       "url": "https://www.wikidata.org/wiki/Q950545",
       "description": "CC0 coordinates (P625) applied to park geo; checked 2026-11-23."
+    },
+    {
+      "name": "Fraispertuis-City — Questions fréquentes",
+      "url": "https://www.fraispertuis-city.fr/preparer-ma-journee/questions-frequentes/",
+      "description": "Official confirmation that the park operates seasonally from April to September."
+    },
+    {
+      "name": "Fraispertuis-City — 2025 press kit",
+      "url": "https://www.fraispertuis-city.fr/wp-content/uploads/2025/03/FPCity_Dossier_Presse-2025.pdf",
+      "description": "Official history and reported 2024 attendance."
     }
   ],
   "imageIds": [
@@ -77,5 +87,45 @@
   "geo": {
     "lat": 48.323993,
     "lng": 6.728562
-  }
+  },
+  "timezone": "Europe/Paris",
+  "operation": [
+    {
+      "organizationId": "fraispertuis-city",
+      "sources": [
+        {
+          "name": "Annuaire des Entreprises — Fraispertuis City",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/421796350",
+          "description": "Government business record identifies the active amusement-park company at Jeanménil."
+        }
+      ]
+    }
+  ],
+  "annualAttendance": [
+    {
+      "year": 2024,
+      "visitors": 281000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Fraispertuis-City — 2025 press kit",
+          "url": "https://www.fraispertuis-city.fr/wp-content/uploads/2025/03/FPCity_Dossier_Presse-2025.pdf",
+          "description": "Reported 281,000 visitors in 2024."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1966",
+      "title": "Opened to the public",
+      "description": "Fraispertuis-City began with the Fleurent family's Auberge de la Roche des Fées and fishing pond; attractions were added in subsequent years.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }

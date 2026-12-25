@@ -33,6 +33,11 @@
       "name": "Antibes Land — official social accounts",
       "url": "https://www.antibesland.fr/",
       "description": "Official website links the facebook, instagram accounts recorded in socials. Checked 2026-11-18."
+    },
+    {
+      "name": "Cour de cassation — Antibes Land decision",
+      "url": "https://www.courdecassation.fr/decision/export/5fca873fa537657847250981/1",
+      "description": "Court decision identifying Antibes Land as operating its amusement park since 1981."
     }
   ],
   "administrativeHierarchy": [
@@ -60,5 +65,35 @@
   "socials": {
     "facebook": "https://www.facebook.com/antibesland",
     "instagram": "https://www.instagram.com/antibesland"
-  }
+  },
+  "timezone": "Europe/Paris",
+  "operation": [
+    {
+      "organizationId": "antibes-land",
+      "sources": [
+        {
+          "name": "Recherche d'entreprises API — Antibes Land",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=382853331",
+          "description": "Official government API identifies SARL Antibes Land as the active amusement-park operator."
+        }
+      ]
+    }
+  ],
+  "primaryImageId": "b3c85cfc-e86a-40bf-9b74-128c4dbad861",
+  "imageIds": [
+    "b3c85cfc-e86a-40bf-9b74-128c4dbad861"
+  ],
+  "history": [
+    {
+      "date": "1981",
+      "title": "Opened to the public",
+      "description": "The park began operating in 1981.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
