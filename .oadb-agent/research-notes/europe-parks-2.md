@@ -5,8 +5,8 @@ Checked 24 December 2026. The batch began with 18 draft IDs across nine countrie
 | Country | Draft ID | Park and source | Open research |
 | --- | --- | --- | --- |
 | Austria | `maerchenwald-steiermark` | [Märchenwald Steiermark](https://maerchenwald.at/freizeitpark/), St. Georgen ob Judenburg | Check the ride roster across the Märchenwald and Freizeitpark sections. |
-| Switzerland | `freizeitpark-atzmaennig` | [Freizeitpark Atzmännig](https://www.atzmaennig.ch/de/sommer/sommerangebote/freizeitpark/?search_highlighter=spielplatz), Goldingen | Trace the summer ride area separately from the ski and ropes facilities. |
 | Switzerland | `schongiland` | [Schongiland](https://schongiland.ch/attraktionen/), Schongau | Distinguish the passenger rides from play equipment. |
+| Switzerland | `freizeitpark-atzmaennig` | [Freizeitpark Atzmännig](https://www.atzmaennig.ch/de/sommer/sommerangebote/freizeitpark/?search_highlighter=spielplatz), Goldingen | Trace the summer ride area separately from the ski and ropes facilities. |
 | Spain | `pps-park-platja-d-aro` | [PP’s Park](https://www.ppspark.com/es/), Platja d’Aro | Check [Ciclón](../../src/content/attractions/montjuic-ciclon.json) and [Mississippi](../../src/content/attractions/montjuic-barco-mississippi.json) for Montjuïc transfers before adding rides. |
 | France | `amigoland` | [Amigoland](https://letsgrau.com/que-faire/toutes-les-activites/experience-en-camargue/parc-dattractions-amigoland/), Le Grau-du-Roi | Check seasonal continuity and the [Jumbo Jet transfer lead](../reports/unmatched-rides/united-states.md) for [sfga-jumbo-jet](../../src/content/attractions/sfga-jumbo-jet.json). |
 | France | `luna-park-argeles-sur-mer` | [Luna Park Argelès-sur-Mer](https://www.ville-argelessurmer.fr/port/professionnels-du-port/loisirs-et-activites/luna-park), Argelès-sur-Mer | Check the site’s seasonal continuity and distinguish recurring and visiting rides. |
