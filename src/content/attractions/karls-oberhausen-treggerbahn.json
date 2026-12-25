@@ -1,0 +1,77 @@
+{
+  "id": "karls-oberhausen-treggerbahn",
+  "slug": "karls-oberhausen-treggerbahn",
+  "draft": false,
+  "parkId": "karls-erlebnis-dorf-oberhausen",
+  "name": "Treggerbahn",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A guided tractor circuit that departs from the Tregger-Grill building.",
+  "manufacturerIds": [
+    "metall-technik-kirschner"
+  ],
+  "rideModel": "unknown",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Karls — Oberhausen winter village map",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/703422aa-e722-11f1-91f1-52544d1a2c37/obh_dorfkarten_dinlang_8seitig_zickzack.pdf",
+      "description": "Map entry 19 identifies and locates this experience."
+    },
+    {
+      "name": "Karls — Oberhausen winter ride guide",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/ee7dc3fc-e1bc-11f1-b6fc-52544d1a2c37/2027_winter_tk_jk_flyer_obh.pdf#page=1",
+      "description": "Lists the tractor ride and the accompaniment rule."
+    },
+    {
+      "name": "Amusement Today — August 2026",
+      "url": "https://amusementtoday.com/issues/2026/202608/index.html",
+      "description": "Credits Metall-Technik-Kirschner as supplier and describes a new station conveyor for this installation."
+    },
+    {
+      "name": "onride.de — Oberhausen ride video",
+      "url": "https://www.youtube.com/watch?v=sAlc-uYQy_s",
+      "description": "Installation footage identifies Metall-Technik-Kirschner as the maker."
+    },
+    {
+      "name": "Freizeitpark-Welt — Oberhausen field report",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/karls_erlebnisdorf_oberhausen/attraktionen/treggerbahn-r2901",
+      "description": "Places the ride at Oberhausen on opening day. Credits ABC Rides without identifying a role or supporting the attribution; the installation-specific trade account and on-site video support Kirschner."
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-07-22",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "name": "Winter-Treggerbahn",
+      "description": "Winter decorations and illuminated animals along the regular tractor route.",
+      "sources": [
+        {
+          "name": "Karls — winter programme",
+          "url": "https://karls.de/erlebniskalender/karls-schoenste-weihnachtszeit/",
+          "description": "Describes the seasonal overlay of the tractor ride and lists the Oberhausen winter programme."
+        },
+        {
+          "name": "Karls — Oberhausen winter map",
+          "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/703422aa-e722-11f1-91f1-52544d1a2c37/obh_dorfkarten_dinlang_8seitig_zickzack.pdf",
+          "description": "Shows the regular Treggerbahn circuit in winter."
+        }
+      ]
+    }
+  ]
+}

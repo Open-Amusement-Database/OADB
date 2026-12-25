@@ -1,20 +1,110 @@
 {
   "id": "west-midlands-safari-former-tanganyika-tea-party",
   "slug": "west-midlands-safari-former-tanganyika-tea-party",
-  "name": "Tanganyika Tea Party",
-  "parkId": "q7985928",
-  "status": "removed",
-  "attractionType": "ride",
+  "name": "Въртележка Чайник",
+  "parkId": "detski-kat-varna",
   "draft": false,
-  "description": "SDC Trabant present by 1995, later relocated to Kids Corner Varna.",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Cup-shaped seats circle a large teapot on a tilting platform.",
   "sources": [
     {
-      "name": "Coasterpedia — West Midland Safari Park historical roster",
-      "url": "https://coasterpedia.net/wiki/West_Midland_Safari_Park",
-      "description": "Former ride dates and reported subsequent disposition, CC BY-SA contributors."
+      "name": "Detski Kat Varna — Въртележка чайник",
+      "url": "https://detskikat.com/%D0%92%D0%AA%D0%A0%D0%A2%D0%95%D0%9B%D0%95%D0%96%D0%9A%D0%90-%D0%A7%D0%90%D0%99%D0%9D%D0%98%D0%9A-varna-47",
+      "description": "The park lists a 3-minute session. The operator requires a safety belt."
+    },
+    {
+      "name": "Detski Kat Varna — August 2020 ride offer",
+      "url": "https://grabo.bg/zabavleniia-za-detza-0vk4rkv",
+      "description": "The park includes this attraction in its list of rides available with the summer pass."
+    },
+    {
+      "name": "Eastern European Trip — 3 July 2015",
+      "url": "https://easterneuropecoastertrip.blogspot.com/p/playground-varna.html",
+      "description": "Shows the large teapot and single ring of multicoloured cup gondolas next to the bumper cars, matching the operator gallery."
+    },
+    {
+      "name": "Coasterpedia contributors — Kettle Carousel (CC BY-SA)",
+      "url": "https://coasterpedia.net/wiki/Kettle_Carousel",
+      "description": "Identifies the SDC Trabant with 36 places at Varna as the former Boston Tea Party and Tanganyika Tea Party. Dates the Varna installation to 2013 or earlier. The transfer history is reported, without a published serial number."
     }
   ],
+  "environment": "outdoor",
+  "capacity": {
+    "cycleTimeSeconds": 180,
+    "ridersPerCycle": 36
+  },
+  "manufacturerIds": [
+    "sdc"
+  ],
+  "rideModel": {
+    "rideModelId": "sdc-trabant"
+  },
+  "vehicles": {
+    "restraintType": "seatbelt"
+  },
   "history": [
+    {
+      "date": "1987-06",
+      "title": "Opened as Boston Tea Party at The American Adventure",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Boston Tea Party"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — The American Adventure (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/The_American_Adventure_Theme_Park",
+          "description": "Lists Boston Tea Party in 1987–88 and reports the move to West Midland Safari Park."
+        },
+        {
+          "name": "Coasterpedia contributors — Kettle Carousel (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Kettle_Carousel",
+          "description": "Identifies the SDC Trabant with 36 places at Varna as the former Boston Tea Party and Tanganyika Tea Party. Dates the Varna installation to 2013 or earlier. The transfer history is reported, without a published serial number."
+        }
+      ]
+    },
+    {
+      "date": "1988",
+      "title": "Last season at The American Adventure",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — The American Adventure (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/The_American_Adventure_Theme_Park",
+          "description": "Lists Boston Tea Party in 1987–88 and reports the move to West Midland Safari Park."
+        }
+      ]
+    },
+    {
+      "date": "1995",
+      "title": "At West Midland Safari Park by this year",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2842839",
+          "newValue": "q7985928"
+        },
+        {
+          "path": "name",
+          "oldValue": "Boston Tea Party",
+          "newValue": "Tanganyika Tea Party"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — West Midland Safari Park historical roster",
+          "url": "https://coasterpedia.net/wiki/West_Midland_Safari_Park",
+          "description": "Former ride dates and reported subsequent disposition, CC BY-SA contributors."
+        },
+        {
+          "name": "Coasterpedia contributors — Kettle Carousel (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Kettle_Carousel",
+          "description": "Identifies the SDC Trabant with 36 places at Varna as the former Boston Tea Party and Tanganyika Tea Party. Dates the Varna installation to 2013 or earlier. The transfer history is reported, without a published serial number."
+        }
+      ]
+    },
     {
       "date": "2008",
       "title": "Closed at West Midland Safari Park",
@@ -23,6 +113,34 @@
           "name": "Coasterpedia — West Midland Safari Park historical roster",
           "url": "https://coasterpedia.net/wiki/West_Midland_Safari_Park",
           "description": "Former ride dates and reported subsequent disposition, CC BY-SA contributors."
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Reported in Varna by this year",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q7985928",
+          "newValue": "detski-kat-varna"
+        },
+        {
+          "path": "name",
+          "oldValue": "Tanganyika Tea Party",
+          "newValue": "Въртележка Чайник"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Kettle Carousel (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Kettle_Carousel",
+          "description": "Identifies the SDC Trabant with 36 places at Varna as the former Boston Tea Party and Tanganyika Tea Party. Dates the Varna installation to 2013 or earlier. The transfer history is reported, without a published serial number."
+        },
+        {
+          "name": "Eastern European Trip — 3 July 2015",
+          "url": "https://easterneuropecoastertrip.blogspot.com/p/playground-varna.html",
+          "description": "Shows the large teapot and single ring of multicoloured cup gondolas next to the bumper cars, matching the operator gallery."
         }
       ]
     }

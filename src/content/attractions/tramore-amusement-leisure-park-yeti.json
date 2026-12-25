@@ -1,0 +1,87 @@
+{
+  "id": "tramore-amusement-leisure-park-yeti",
+  "slug": "tramore-amusement-leisure-park-yeti",
+  "draft": false,
+  "parkId": "tramore-amusement-leisure-park",
+  "name": "Yeti",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "A Safeco Grasshopper that toured as Let’s Dance before its 2019 refit.",
+  "sources": [
+    {
+      "name": "Coasterpedia contributors — Yeti (Edward Deakin)",
+      "url": "https://coasterpedia.net/wiki/Yeti_(Edward_Deakin)",
+      "description": "Lists Clacton, two visits to Barry Island, the 2019 retheme, Weston-super-Mare, the 2022 Tramore loan and later touring. Gives 36 riders. CC BY-SA."
+    },
+    {
+      "name": "Bon Voyage — Tramore Amusement Park",
+      "url": "https://www.youtube.com/watch?v=XfYcAObuzKQ",
+      "description": "The visitor list published on 16 July 2022 lists Yeti. The title mentions 2023."
+    }
+  ],
+  "history": [
+    {
+      "date": "2002",
+      "title": "On loan at Clacton Pier"
+    },
+    {
+      "date": "2010",
+      "title": "First loan to Barry Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "clacton-pier",
+          "newValue": "q15196871"
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "End of the first Barry Island loan"
+    },
+    {
+      "date": "2015",
+      "title": "Returned to Barry Island"
+    },
+    {
+      "date": "2017",
+      "title": "Last season at Barry Island"
+    },
+    {
+      "date": "2019",
+      "title": "Rethemed and loaned to Funland at The Tropicana",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q15196871",
+          "newValue": "funland-tropicana-weston"
+        },
+        {
+          "path": "name",
+          "oldValue": "Let's Dance",
+          "newValue": "Yeti"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "On loan at Tramore for the season",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "funland-tropicana-weston",
+          "newValue": "tramore-amusement-leisure-park"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "safeco"
+  ],
+  "rideModel": {
+    "rideModelId": "safeco-grasshopper"
+  },
+  "capacity": {
+    "ridersPerCycle": 36
+  }
+}

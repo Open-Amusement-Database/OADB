@@ -2,16 +2,15 @@
   "id": "southport-lokis-log-flume",
   "slug": "southport-lokis-log-flume",
   "draft": false,
-  "parkId": "q3338999",
-  "name": "Loki’s Log Flume",
+  "parkId": "bundoran-adventure-park",
+  "name": "Pirate Cove",
   "status": "operating",
   "attractionType": "ride",
-  "enclosingParkRegionId": "southport-viking-landing",
   "sources": [
     {
       "name": "Southport Guide — family attractions",
       "url": "https://www.southportguide.co.uk/things-to-do",
-      "description": "Current local visitor guide identifies Loki’s Log Flume among park rides."
+      "description": "Names the ride during its Southport installation."
     },
     {
       "name": "Adventure Coast — Loki’s Log Flume POV",
@@ -21,20 +20,54 @@
     {
       "name": "Adventure Coast — 2026 ride prices",
       "url": "https://www.adventurecoastsouthport.co.uk/your-visit/prices-and-offers/",
-      "description": "Operator 2026 prices corroborate rides; generic labels may differ from themed names."
+      "description": "A generic log flume price does not identify which unit remained in 2026."
     },
     {
       "name": "RideRater — Jungle River relocation",
       "url": "https://riderater.co.uk/1559/2012s-new-additions-at-a-glance/",
-      "description": "Jungle River from Bridlington to New Pleasureland as Piranha River in 2012."
+      "description": "Reports the planned 2012 transfer and proposed Piranha River name. The later operator video identifies the ride as Loki’s Log Flume."
     },
     {
       "name": "Coasterpedia — Bayside Fun Park",
       "url": "https://coasterpedia.net/wiki/Bayside_Fun_Park",
       "description": "Individual historical installations and dated ride names; CC BY-SA contributors. Current entries require corroboration because roster changes."
+    },
+    {
+      "name": "Coasterpedia contributors — Pirates Cove (Bundoran Adventure Park)",
+      "url": "https://coasterpedia.net/wiki/Pirates_Cove_(Bundoran_Adventure_Park)",
+      "description": "Traces the Codona and Graham two-drop Reverchon flume through Salthill in 1999, Tir Prince, Bridlington and Southport. Reports the Wilmot brothers’ winter purchase, refurbishment and June 2026 reopening as Pirates Cove, citing World’s Fair and a July operator post. The park chart uses singular Pirate Cove. CC BY-SA."
+    },
+    {
+      "name": "Bundoran Adventure Park — August 2026 height chart",
+      "url": "https://bundoranadventurepark.com/wp-content/uploads/2026/08/Height-Chart-871x1024.webp",
+      "description": "Explicitly names Pirate Cove (Log Flume) and sets minimum heights of 110 cm accompanied and 130 cm solo."
+    },
+    {
+      "name": "Adventure Coast Southport — Pirate Cove",
+      "url": "https://www.adventurecoastsouthport.co.uk/explore-the-park/pirate-cove/",
+      "description": "Blackbeard’s Falls is the separate log flume still advertised in Southport."
+    },
+    {
+      "name": "Adventure Coast Southport — Viking Landing",
+      "url": "https://www.adventurecoastsouthport.co.uk/explore-the-park/viking-landing/",
+      "description": "The directory now lists five attractions without Loki’s Log Flume."
     }
   ],
   "history": [
+    {
+      "date": "1999",
+      "title": "Jungle River toured with Raymond Codona and Steve Graham, including a loan to Leisureland in Salthill",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Jungle River"
+        }
+      ]
+    },
+    {
+      "date": "2001-07",
+      "title": "Installed at Tir Prince Fun Park"
+    },
     {
       "date": "2003",
       "title": "Opened at Bayside as Jungle River",
@@ -44,16 +77,34 @@
           "url": "https://coasterpedia.net/wiki/Bayside_Fun_Park",
           "description": "Individual historical installations and dated ride names; CC BY-SA contributors. Current entries require corroboration because roster changes."
         }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q136952105",
+          "newValue": "bayside-fun-park-bridlington"
+        },
+        {
+          "path": "name",
+          "newValue": "Jungle River"
+        }
+      ]
+    },
+    {
+      "date": "2011-12-12",
+      "title": "Jungle River photographed at Bridlington",
+      "imageIds": [
+        "9e789ca8-a59d-47af-a1db-a8027376e9c8"
       ]
     },
     {
       "date": "2012",
-      "title": "Moved to Southport as Piranha River",
+      "title": "Moved to Southport with Piranha River announced as its new name",
       "sources": [
         {
           "name": "RideRater — Jungle River relocation",
           "url": "https://riderater.co.uk/1559/2012s-new-additions-at-a-glance/",
-          "description": "Jungle River from Bridlington to New Pleasureland as Piranha River in 2012."
+          "description": "Reports the planned 2012 transfer and proposed Piranha River name. The later operator video identifies the ride as Loki’s Log Flume."
         },
         {
           "name": "Coasterpedia — Bayside Fun Park",
@@ -66,13 +117,72 @@
           "path": "parkId",
           "oldValue": "bayside-fun-park-bridlington",
           "newValue": "q3338999"
-        },
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Documented as Loki’s Log Flume at Southport",
+      "changes": [
         {
           "path": "name",
           "oldValue": "Jungle River",
-          "newValue": "Piranha River"
+          "newValue": "Loki’s Log Flume"
+        }
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Last season in Southport"
+    },
+    {
+      "date": "2026-06",
+      "title": "Reopened as Pirate Cove after refurbishment",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3338999",
+          "newValue": "bundoran-adventure-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Loki’s Log Flume",
+          "newValue": "Pirate Cove"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "southport-viking-landing",
+          "newValue": null
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Pirates Cove (Bundoran Adventure Park)",
+          "url": "https://coasterpedia.net/wiki/Pirates_Cove_(Bundoran_Adventure_Park)",
+          "description": "Traces the Codona and Graham two-drop Reverchon flume through Salthill in 1999, Tir Prince, Bridlington and Southport. Reports the Wilmot brothers’ winter purchase, refurbishment and June 2026 reopening as Pirates Cove, citing World’s Fair and a July operator post. The park chart uses singular Pirate Cove. CC BY-SA."
+        },
+        {
+          "name": "Bundoran Adventure Park — August 2026 height chart",
+          "url": "https://bundoranadventurepark.com/wp-content/uploads/2026/08/Height-Chart-871x1024.webp",
+          "description": "Explicitly names Pirate Cove (Log Flume) and sets minimum heights of 110 cm accompanied and 130 cm solo."
         }
       ]
     }
-  ]
+  ],
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 130
+  },
+  "description": "A two-drop log flume previously known as Jungle River in Bridlington and Loki’s Log Flume in Southport.",
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ]
+  },
+  "manufacturerIds": [
+    "reverchon-industries"
+  ],
+  "rideModel": {
+    "rideModelId": "reverchon-log-flume"
+  }
 }

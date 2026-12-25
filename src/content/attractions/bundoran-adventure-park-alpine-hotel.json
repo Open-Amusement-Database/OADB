@@ -1,0 +1,48 @@
+{
+  "id": "bundoran-adventure-park-alpine-hotel",
+  "slug": "bundoran-adventure-park-alpine-hotel",
+  "draft": false,
+  "parkId": "bundoran-adventure-park",
+  "name": "Alpine Hotel",
+  "status": "operating",
+  "attractionType": "activity",
+  "description": "A travelling fun house operated by Lewis Wilmot.",
+  "sources": [
+    {
+      "name": "Bundoran Adventure Park — August 2026 height chart",
+      "url": "https://bundoranadventurepark.com/wp-content/uploads/2026/08/Height-Chart-871x1024.webp",
+      "description": "Names the Alpine Hotel and requires accompaniment below one metre."
+    },
+    {
+      "name": "Coasterpedia contributors — Alpine Hotel (Lewis Wilmot)",
+      "url": "https://coasterpedia.net/wiki/Alpine_Hotel_(Lewis_Wilmot)",
+      "description": "Traces Lewis Wilmot’s Gosetto fun house from Kiddieland in 2021–23 to Bundoran in 2024. CC BY-SA."
+    }
+  ],
+  "history": [
+    {
+      "date": "2021",
+      "title": "Opened at Kiddieland Portrush"
+    },
+    {
+      "date": "2024",
+      "title": "Moved to Bundoran",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "kiddieland-portrush",
+          "newValue": "bundoran-adventure-park"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "gosetto"
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 100
+  },
+  "rideModel": {
+    "rideModelId": "gosetto-fun-house"
+  }
+}

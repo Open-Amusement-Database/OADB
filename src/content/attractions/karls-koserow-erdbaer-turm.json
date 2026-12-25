@@ -1,0 +1,85 @@
+{
+  "id": "karls-koserow-erdbaer-turm",
+  "slug": "karls-koserow-erdbaer-turm",
+  "draft": false,
+  "name": "Erdbär-Turm",
+  "sources": [
+    {
+      "name": "Karls — Koserow winter village map",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/b76af7da-e721-11f1-983d-52544d1a2c37/kos_dorfkarte_dinlang_8seitig_zickzack_3.pdf",
+      "description": "Erlebnisse, entry 18."
+    },
+    {
+      "name": "Karls — 2026 Koserow summer ticket guide",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/ac5d36d2-1edb-11f1-9c2a-52544d1a2c37/2026_kos_sommer_tk_jk_flyer_web.pdf",
+      "description": "Gives 105 cm accompanied minimum and 120 cm solo threshold, with separate age limits."
+    },
+    {
+      "name": "Karls",
+      "url": "https://karls.de/erlebnisse/erdbaer-turm/",
+      "description": "Describes the 10 m interactive tower and rope operation."
+    },
+    {
+      "name": "Ostsee-Zeitung — 12 April 2019",
+      "url": "https://www.ostsee-zeitung.de/lokales/vorpommern-greifswald/usedom/erdbaer-turm-ist-neue-attraktion-in-karls-erlebnisdorf-25BWDHGGXNMOMTDMPMNSWSS53A.html",
+      "description": "Reports Saturday 13 April opening and documents the rider-controlled ascent and descent of the 10 m tower beside the tractor circuit."
+    },
+    {
+      "name": "Sunkid — Karls installations",
+      "url": "https://www.sunkidworld.com/projekte/detail/family-rides-karls-erlebnisdoerfer/",
+      "description": "Manufacturer confirms Sunkid-Heege delivered the Erdbär tower in Koserow."
+    },
+    {
+      "name": "Sunkid — Tower",
+      "url": "https://www.sunkidworld.com/en/products/application-detail/tower/",
+      "description": "Explains the rotating Tower family and the rider-controlled seat ascent."
+    }
+  ],
+  "parkId": "karls-erlebnis-dorf-koserow",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Riders use ropes to raise their seats on a rotating tower, then control their descent.",
+  "rideModel": {
+    "rideModelId": "sunkid-heege-tower"
+  },
+  "manufacturerIds": [
+    "sunkid-heege"
+  ],
+  "heightRestrictionCm": {
+    "min": 105,
+    "minUnaccompanied": 120
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "heightM": 10
+    }
+  },
+  "history": [
+    {
+      "date": "2019-04-13",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ostsee-Zeitung — 12 April 2019",
+          "url": "https://www.ostsee-zeitung.de/lokales/vorpommern-greifswald/usedom/erdbaer-turm-ist-neue-attraktion-in-karls-erlebnisdorf-25BWDHGGXNMOMTDMPMNSWSS53A.html",
+          "description": "Reports Saturday 13 April opening and documents the rider-controlled ascent and descent of the 10 m tower beside the tractor circuit."
+        },
+        {
+          "name": "VDFU — Annual Report 2021, p. 95",
+          "url": "https://vdfu.org/fileadmin/user_upload/website_files/Medien/Documents/VDFU_Annual_2021.pdf#page=96",
+          "description": "Koserow profile confirms Karls Tourismus GmbH as operator, reports 900,000 visitors in 2019 and dates the tower and coaster to spring 2019 and spring 2020 respectively."
+        }
+      ]
+    }
+  ]
+}

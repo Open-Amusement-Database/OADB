@@ -2,28 +2,140 @@
   "id": "fiabilandia-magic-mountain",
   "slug": "fiabilandia-magic-mountain",
   "name": "Magic Mountain",
-  "parkId": "q3071082",
-  "status": "removed",
+  "parkId": "new-jesolandia",
+  "status": "operating",
   "attractionType": "ride",
   "draft": false,
-  "description": "Traveling powered coaster present in summer 2010 and 2011; later fate unverified.",
+  "description": "Traveling powered coaster with an outdoor section and a passage through a rocky mountain façade. It spent two summers at Fiabilandia before moving to Jesolo.",
   "sources": [
     {
       "name": "Fiabilandia former coaster list",
       "url": "https://fr.wikipedia.org/wiki/Fiabilandia",
-      "description": "Identifies named former coaster and former operation; later fate unknown."
+      "description": "Lists Magic Mountain among former Fiabilandia coasters."
     },
     {
       "name": "Fiabilandia enthusiast visit",
       "url": "https://www.bannister.org/coasters/trips/2011/0710.htm",
       "description": "2011 first-hand visit describes Magic Mountain as a traveling SDC powered coaster in use for two summers."
+    },
+    {
+      "name": "New Jesolandia — 2026 promotions",
+      "url": "https://www.newjesolandia.com/e107_files/downloads/promozioni-2026-IT.pdf#page=1",
+      "description": "The park lists Magic Mountain as attraction 3."
+    },
+    {
+      "name": "Magic Mountain technical board — 15 July 2026",
+      "url": "https://www.themeparkarchive.com/Archive/ExtraLarge/96048.jpg",
+      "description": "The Jesolo sign reports a 280 m course, approximately 50 km/h, 36 riders and a 42 × 22 m footprint. Its Mack Rides credit conflicts with the earlier ride reports. The board does not show a serial number."
+    },
+    {
+      "name": "FUNFAIR WORLDWIDE — Magic Mountain in Jesolo, 2026",
+      "url": "https://www.youtube.com/watch?v=64Io4eNQbCI",
+      "description": "Identifies the Carpentieri powered coaster. The blue train and green tunnel curtain match the July photographs."
+    },
+    {
+      "name": "Coasterfriends — Magic Mountain",
+      "url": "https://coasterfriends.de/joomla/parkcheckpoint/achterbahn/New_Jesolandia/Magic_Mountain",
+      "description": "Links the traveling coaster at Fiabilandia and New Jesolandia to Carpentieri / C.F.P., the name also seen on the Jesolo technical board."
+    },
+    {
+      "name": "Kirmesforum — May and June 2025 visit",
+      "url": "https://www.kirmesforum.de/threads/jesolo-new-jesolandia-i.75792/",
+      "description": "A rider already noted the conflicting Mack and Italian attributions in 2025 and photographed the same board, painted platform and green-curtained tunnel."
+    },
+    {
+      "name": "New Jesolandia — park gallery",
+      "url": "https://www.newjesolandia.com/e107_plugins/easygallery/gallery/Attrazioni_per_tutta_la_famiglia/Magic_Mountain.jpg",
+      "description": "The earlier Jesolo view shows the yellow train, paired lightning bolts, lamp poles, painted skirt and green track on orange supports. The painted skirt and lamps match the 2011 Rimini photograph."
     }
   ],
   "history": [
     {
+      "title": "Reported construction year",
+      "description": "The builder and manufacturing year remain disputed.",
+      "dateCandidates": [
+        {
+          "date": "1990",
+          "sources": [
+            {
+              "name": "Jesolo technical board",
+              "url": "https://www.themeparkarchive.com/Archive/ExtraLarge/96048.jpg",
+              "description": "The board credits Mack Rides of Germany and gives 1990 for construction."
+            }
+          ]
+        },
+        {
+          "date": "1981",
+          "sources": [
+            {
+              "name": "Freizeitpark App — Magic Mountain",
+              "url": "https://www.freizeitparkapp.de/en/parks/italien/new-jesolandia/magic-mountain/",
+              "description": "The ride history attributes construction to S.D.C. and describes a Tokaido built in 1981."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2010",
       "title": "Seasonal installation began",
-      "description": "Eyewitness in 2011 reports this traveling coaster was present for the prior two summers."
+      "description": "Eyewitness in 2011 reports this traveling coaster was present for the prior two summers.",
+      "sources": [
+        {
+          "name": "Fiabilandia enthusiast visit",
+          "url": "https://www.bannister.org/coasters/trips/2011/0710.htm",
+          "description": "2011 first-hand visit describes Magic Mountain as a traveling SDC powered coaster in use for two summers."
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Magic Mountain moves to New Jesolandia",
+      "description": "The touring coaster is reported in Jesolo from 2014, after its 2010 and 2011 summer appearances in Rimini.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3071082",
+          "newValue": "new-jesolandia"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Freizeitpark App — installation history and photograph",
+          "url": "https://www.freizeitparkapp.de/en/parks/italien/new-jesolandia/magic-mountain/",
+          "description": "Explicitly connects the Fiabilandia loan to the Jesolo installation from 2014. The photo shows the lightning sign, cave façade, green track and painted platform panels seen in Rimini."
+        },
+        {
+          "name": "Richard Bannister — Fiabilandia, 10 July 2011",
+          "url": "https://www.bannister.org/coasters/trips/2011/0710fiab.jpg",
+          "description": "Shows the earlier train, track, sign and scenery on the traveling platform."
+        },
+        {
+          "name": "Ride Review — Jesolo on-ride",
+          "url": "https://www.youtube.com/watch?v=uIkKQwq8nHo",
+          "description": "Reports 2014 in Jesolo and identifies the ride as an S.D.C. Tokaido. The image shows the yellow train entering the rockwork."
+        }
+      ]
+    }
+  ],
+  "environment": "mixed",
+  "capacity": {
+    "simultaneousRiders": 36,
+    "notes": "Capacity advertised on the Jesolo technical board in July 2026."
+  },
+  "trajectory": {
+    "lengthM": 280,
+    "metrics": {
+      "maxSpeedKmh": 50
+    },
+    "guidance": [
+      "track"
+    ]
+  },
+  "openQuestions": [
+    {
+      "question": "Who built Magic Mountain, and when?",
+      "description": "A photo of the original maker’s plate or a dated inspection document with the serial number would help resolve the conflicting builder and year on the ride sign and in earlier accounts."
     }
   ]
 }

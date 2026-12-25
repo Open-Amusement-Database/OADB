@@ -1,0 +1,132 @@
+{
+  "id": "karls-koserow-erdbeer-raupenbahn",
+  "slug": "karls-koserow-erdbeer-raupenbahn",
+  "draft": false,
+  "name": "Erdbeer-Raupenbahn",
+  "sources": [
+    {
+      "name": "Karls — Koserow winter village map",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/b76af7da-e721-11f1-983d-52544d1a2c37/kos_dorfkarte_dinlang_8seitig_zickzack_3.pdf",
+      "description": "Erlebnisse, entry 8."
+    },
+    {
+      "name": "Karls — 2026 Koserow summer ticket guide",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/ac5d36d2-1edb-11f1-9c2a-52544d1a2c37/2026_kos_sommer_tk_jk_flyer_web.pdf",
+      "description": "Lists minimum height 90 cm and accompaniment below 120 cm."
+    },
+    {
+      "name": "Karls",
+      "url": "https://karls.de/erlebnisse/erdbeer-raupenbahn/",
+      "description": "Describes the family coaster, the strawberry feature and a circuit of roughly 140 metres."
+    },
+    {
+      "name": "VDFU — Annual Report 2021, p. 95",
+      "url": "https://vdfu.org/fileadmin/user_upload/website_files/Medien/Documents/VDFU_Annual_2021.pdf#page=96",
+      "description": "Koserow profile confirms Karls Tourismus GmbH as operator, reports 900,000 visitors in 2019 and dates the tower and coaster to spring 2019 and spring 2020 respectively."
+    },
+    {
+      "name": "Richard Bannister — 24 September 2020 visit",
+      "url": "https://www.bannister.org/coasters/trips/2020/0924.htm",
+      "description": "Identifies the separate Koserow SBF Big Apple, its strawberry structure and the local tractor ride’s distinct layout."
+    },
+    {
+      "name": "SBF-VISA Group — Family Coaster",
+      "url": "https://www.sbfvisagroup.com/rides/family-rides/family-coasters/family-coaster/",
+      "description": "Stationary MX48 layout and nominal 138 m circuit match the filmed Koserow installation and Karls’ rounded length."
+    },
+    {
+      "name": "Ride Review — Koserow on-ride footage",
+      "url": "https://www.youtube.com/watch?v=bun169ZE9CU",
+      "description": "Shows the fixed layout, chain lift and strawberry structure and identifies SBF Visa and MX48."
+    },
+    {
+      "name": "Parkerlebnis — 2019 announcement",
+      "url": "https://www.parkerlebnis.de/karls-erlebnis-dorf-neue-achterbahnen-zirkow-und-koserow-2020_105257.html",
+      "description": "Reports that new coasters of the same layout were ordered separately for Zirkow and Koserow."
+    }
+  ],
+  "parkId": "karls-erlebnis-dorf-koserow",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A family roller coaster with a caterpillar train that runs through a giant strawberry.",
+  "rideModel": {
+    "rideModelId": "sbf-visa-family-coaster-mx48"
+  },
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 120
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 138,
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "history": [
+    {
+      "date": "2020-05-30",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "VDFU — Annual Report 2021, p. 95",
+          "url": "https://vdfu.org/fileadmin/user_upload/website_files/Medien/Documents/VDFU_Annual_2021.pdf#page=96",
+          "description": "Koserow profile confirms Karls Tourismus GmbH as operator, reports 900,000 visitors in 2019 and dates the tower and coaster to spring 2019 and spring 2020 respectively."
+        },
+        {
+          "name": "Coasterfriends — Koserow installation",
+          "url": "https://coasterfriends.de/joomla/parkcheckpoint/achterbahn/Karls_Erlebnis-dorf_Koserow/Erdbeer_Raupenbahn_2020",
+          "description": "Reports the 30 May 2020 opening and identifies the park and installation."
+        }
+      ],
+      "description": "VDFU confirms spring 2020. Coasterfriends reports 30 May."
+    }
+  ],
+  "overlays": [
+    {
+      "name": "Raupenbahn im Nebel",
+      "description": "The coaster ran through fog for the 2026 Halloween evening.",
+      "sources": [
+        {
+          "name": "Tourismusverband Mecklenburg-Vorpommern — Koserow Halloween programme",
+          "url": "https://www.auf-nach-mv.de/veranstaltungssuche/e-karls-grusel-abend-in-koserow",
+          "description": "Lists the family evening on 31 October 2026 with a decorated tractor circuit, fog on the coaster and the transformed Irrgarten."
+        }
+      ],
+      "runs": [
+        {
+          "eventId": "karls-koserow-familien-grusel-abend",
+          "eventRunId": "koserow-2026",
+          "label": "Koserow 2026",
+          "startDate": "2026-10-31",
+          "endDate": "2026-10-31",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Tourismusverband Mecklenburg-Vorpommern — Koserow Halloween programme",
+              "url": "https://www.auf-nach-mv.de/veranstaltungssuche/e-karls-grusel-abend-in-koserow",
+              "description": "Lists the family evening on 31 October 2026 with a decorated tractor circuit, fog on the coaster and the transformed Irrgarten."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

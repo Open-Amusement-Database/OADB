@@ -1,0 +1,119 @@
+{
+  "id": "bundoran-adventure-park-crazy-mouse",
+  "slug": "bundoran-adventure-park-crazy-mouse",
+  "draft": false,
+  "parkId": "bundoran-adventure-park",
+  "name": "Crazy Mouse",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A spinning roller coaster with tight turns and drops.",
+  "sources": [
+    {
+      "name": "Bundoran Adventure Park",
+      "url": "https://bundoranadventurepark.com/rides-attractions/",
+      "description": "Lists the attraction and its published height restrictions."
+    },
+    {
+      "name": "TheCoasterRides — Funderworld Dublin, October 2024",
+      "url": "https://www.youtube.com/watch?v=rKqhkPJtw1g",
+      "description": "Shows the Wilmot family's Reverchon compact spinning coaster on an off-season visit and identifies Bundoran as its usual summer site."
+    },
+    {
+      "name": "Coasterpedia contributors — Crazy Mouse (Wilmot)",
+      "url": "https://coasterpedia.net/wiki/Crazy_Mouse_(Wilmot)",
+      "description": "Traces Harry McFadden’s compact Reverchon coaster through the 2014 Wilmot sale to its summer base at Bundoran. Dates the two Tramore loans, Bundoran visits and Porthcawl stay. Describes four seats abreast, a chain lift and no inversions. CC BY-SA."
+    },
+    {
+      "name": "Richard Bannister — 2 August 2013",
+      "url": "https://www.bannister.org/coasters/trips/2013/0802.htm",
+      "description": "Eyewitness identifies Harry McFadden’s Crazy Mouse in Tramore."
+    },
+    {
+      "name": "Bundoran Adventure Park — August 2026 height chart",
+      "url": "https://bundoranadventurepark.com/wp-content/uploads/2026/08/Height-Chart-871x1024.webp",
+      "description": "Names Crazy Mouse and confirms the 110 and 130 cm limits."
+    },
+    {
+      "name": "Richard Bannister — Bundoran Adventure Park",
+      "url": "https://www.bannister.org/coasters/parks/bundoran_adventure_park.htm",
+      "description": "Dates the steel Wacky Worm to 2003 without naming a builder. Identifies Crazy Mouse as relocated coaster 1376 in 2022."
+    },
+    {
+      "name": "Richard Bannister — track record",
+      "url": "https://www.bannister.org/coasters/order.htm",
+      "description": "Entry 1376 identifies Harry McFadden’s travelling Crazy Mouse."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 130
+  },
+  "rideModel": {
+    "rideModelId": "reverchon-compact-spinning-coaster"
+  },
+  "manufacturerIds": [
+    "reverchon-industries"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    },
+    "propulsion": [
+      "chainLift"
+    ]
+  },
+  "history": [
+    {
+      "date": "2009",
+      "title": "On loan to Tramore with Harry McFadden"
+    },
+    {
+      "date": "2013",
+      "title": "Returned to Tramore"
+    },
+    {
+      "date": "2014-06-14",
+      "title": "At Bundoran after the sale to the Wilmots",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "tramore-amusement-leisure-park",
+          "newValue": "bundoran-adventure-park"
+        }
+      ]
+    },
+    {
+      "date": "2016-03-05",
+      "title": "On loan at Coney Beach Pleasure Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "bundoran-adventure-park",
+          "newValue": "q5159577"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Last reported Porthcawl season"
+    },
+    {
+      "date": "2022-08-06",
+      "title": "Returned to Bundoran",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5159577",
+          "newValue": "bundoran-adventure-park"
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "seatsPerVehicle": 4
+  }
+}

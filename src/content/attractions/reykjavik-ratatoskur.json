@@ -1,0 +1,83 @@
+{
+  "id": "reykjavik-ratatoskur",
+  "slug": "reykjavik-ratatoskur",
+  "draft": false,
+  "name": "Ratatoskur",
+  "parkId": "reykjavik-family-park-and-zoo",
+  "enclosingParkRegionId": "reykjavik-fjolskyldugardurinn",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A drop tower in the Family Park. Its name comes from the squirrel that travels up and down Yggdrasil in Norse mythology.",
+  "sources": [
+    {
+      "name": "City of Reykjavík",
+      "url": "https://reykjavik.is/fjolskyldu-og-husdyragardurinn/leiktaekin",
+      "description": "Names the tower, dates it to late summer 2018 and gives accompanied and unaccompanied height limits."
+    },
+    {
+      "name": "City of Reykjavík",
+      "url": "https://fundur.reykjavik.is/sites/default/files/agenda-items/urbaetur_og_endurnyjun_i_fjolskyldugardinu_jan_2019.pdf#page=6",
+      "description": "The 2018 project report records the ride in use on July 27, 2018 and identifies the replaced unit as an export trade-in. The cost table names Moser."
+    },
+    {
+      "name": "Reykjavík Family Park and Zoo",
+      "url": "https://mu.is/attractions/fallturn/",
+      "description": "The former park site identifies the predecessor and reports 21.6 m overall height, about 16.5 m drop and about 2.5 g. The renewal budget uses a nominal 20 m."
+    },
+    {
+      "name": "City of Reykjavík",
+      "url": "https://reykjavik.is/frettir/2018/25-ara-afmaeli-fjolskyldu-og-husdyragardsins",
+      "description": "The August 3 notice distinguishes the planned August 4 ceremony from earlier use. It confirms 12 riders, rotation, 16.5 m of travel and 2.5 g."
+    },
+    {
+      "name": "City of Reykjavík",
+      "url": "https://reykjavik.is/sites/default/files/skrifstofur_radhuss/innkaupadeild/Samanburdarskrar/2018/14121_fallturn_fyrir_fjolskyldu-_og_husdyragardinn.pdf",
+      "description": "Tender 14121 lists the Moser bid of €425,000, matching the reported cost after trade-in."
+    },
+    {
+      "name": "Moser’s Rides",
+      "url": "https://moserrides.com/spring-ride-12-rotation/",
+      "description": "The circular rotating 12-seat gondola matches the city photograph, capacity and motion description."
+    }
+  ],
+  "history": [
+    {
+      "date": "2018-07-27",
+      "title": "New drop tower in use",
+      "sources": [
+        {
+          "name": "City of Reykjavík",
+          "url": "https://fundur.reykjavik.is/sites/default/files/agenda-items/urbaetur_og_endurnyjun_i_fjolskyldugardinu_jan_2019.pdf#page=6",
+          "description": "The 2018 project report records the ride in use on July 27, 2018 and identifies the replaced unit as an export trade-in. The cost table names Moser."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 97,
+    "minUnaccompanied": 105
+  },
+  "manufacturerIds": [
+    "moser-rides"
+  ],
+  "trajectory": {
+    "metrics": {
+      "heightM": 21.6,
+      "dropM": 16.5,
+      "maxGForce": 2.5
+    }
+  },
+  "capacity": {
+    "simultaneousRiders": 12
+  },
+  "rideModel": {
+    "rideModelId": "moser-spring-ride-12-rotation"
+  }
+}

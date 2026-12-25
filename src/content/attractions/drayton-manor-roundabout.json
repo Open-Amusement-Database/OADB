@@ -1,17 +1,37 @@
 {
   "id": "drayton-manor-roundabout",
   "slug": "drayton-manor-roundabout",
-  "name": "Roundabout",
-  "parkId": "q3039179",
-  "status": "removed",
+  "name": "Master Blaster",
+  "parkId": "bundoran-adventure-park",
+  "status": "operating",
   "attractionType": "ride",
   "draft": false,
-  "description": "R.J. Lakin Waltzer subsequently travelled in UK.",
+  "description": "A Waltzer with spinning cars on an undulating platform. R.J. Lakin built it as an Ark for R. & E. Ingham in 1931. It was converted into a Waltzer in 1945.",
   "sources": [
     {
       "name": "Coasterpedia — Drayton Manor history",
       "url": "https://coasterpedia.net/wiki/Drayton_Manor_Resort",
       "description": "Former installation, operating dates and reported subsequent fate; CC BY-SA contributors."
+    },
+    {
+      "name": "Bundoran Adventure Park",
+      "url": "https://bundoranadventurepark.com/rides-attractions/",
+      "description": "Lists the attraction and its published height restrictions."
+    },
+    {
+      "name": "Coasterpedia contributors — Master Blaster (Bundoran Adventure Park)",
+      "url": "https://coasterpedia.net/wiki/Master_Blaster_(Bundoran_Adventure_Park)",
+      "description": "Traces the 1931 R.J. Lakin Speedway converted to a Waltzer in 1945, from Drayton Manor in 1965–79 through the Wilmot family to Bundoran, Portrush and back. CC BY-SA."
+    },
+    {
+      "name": "Bundoran Adventure Park — August 2026 height chart",
+      "url": "https://bundoranadventurepark.com/wp-content/uploads/2026/08/Height-Chart-871x1024.webp",
+      "description": "The admission chart sets the Waltzer accompaniment threshold at 110 cm. The directory supplies the 100 cm minimum but gives 120 cm for riding alone."
+    },
+    {
+      "name": "Fairground Heritage Trust — Robert Lakin & Company",
+      "url": "https://www.fairground-heritage.org.uk/learning/robert-lakin-company/",
+      "description": "Identifies the London manufacturer and its Ark and Waltzer production. Specifically traces the Inghams’ 1931 Ark to its conversion and later operation with Thomas Wilmot Jnr."
     }
   ],
   "history": [
@@ -36,6 +56,58 @@
           "description": "Former installation, operating dates and reported subsequent fate; CC BY-SA contributors."
         }
       ]
+    },
+    {
+      "date": "1980",
+      "title": "Acquired by Thomas Wilmot Snr"
+    },
+    {
+      "date": "2000",
+      "title": "Began operating at Bundoran",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3039179",
+          "newValue": "bundoran-adventure-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Roundabout",
+          "newValue": "Master Blaster"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "At Kiddieland Portrush",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "bundoran-adventure-park",
+          "newValue": "kiddieland-portrush"
+        }
+      ]
+    },
+    {
+      "date": "2023-06",
+      "title": "Returned to Bundoran",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "kiddieland-portrush",
+          "newValue": "bundoran-adventure-park"
+        }
+      ]
     }
-  ]
+  ],
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "r-j-lakin"
+  ],
+  "rideModel": {
+    "rideModelId": "r-j-lakin-waltzer"
+  }
 }

@@ -1,8 +1,8 @@
 {
   "id": "kongeparken-grizzly",
   "slug": "kongeparken-grizzly",
-  "parkId": "q4588838",
-  "name": "Grizzly",
+  "parkId": "q3338999",
+  "name": "Roller Coaster",
   "draft": false,
   "status": "removed",
   "attractionType": "ride",
@@ -15,21 +15,158 @@
     {
       "name": "Themeparkfreaks — Southport 2022",
       "url": "https://themeparkfreaks.eu/2022/11/southport-pleasureland-sluit-achtbaan-roller-coaster/",
-      "description": "Identifies the relocated coaster as Grizzly at Kongeparken in 2004 and reports Southport closure in 2022."
+      "description": "Identifies Speed Loop as the former Portrush and Kongeparken ZL42, later in Poland and Southport. Dates the Norwegian stop to 2004 and the first Portrush season to 1991, against 1997 and 1989 respectively in the unit chronology."
+    },
+    {
+      "name": "Coasterpedia contributors — Roller Coaster (Southport Pleasureland)",
+      "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Southport_Pleasureland)",
+      "description": "Reports the ZL42 at Barry’s until 1996, Kongeparken in 1997–98, Bundoran in 2003, Tramore in 2007, Mielno from 2010 and Southport from 2017. Gives 11 m height, 364.8 m length, one inversion and 12 riders per three-car train. CC BY-SA."
     }
   ],
   "history": [
     {
-      "date": "2004",
-      "title": "Operated at Kongeparken"
+      "title": "First season at Barry’s Amusements in Portrush",
+      "dateCandidates": [
+        {
+          "date": "1989",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Roller Coaster (Southport Pleasureland)",
+              "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Southport_Pleasureland)",
+              "description": "Reports the ZL42 at Barry’s until 1996, Kongeparken in 1997–98, Bundoran in 2003, Tramore in 2007, Mielno from 2010 and Southport from 2017. Gives 11 m height, 364.8 m length, one inversion and 12 riders per three-car train. CC BY-SA."
+            }
+          ]
+        },
+        {
+          "date": "1991",
+          "sources": [
+            {
+              "name": "Themeparkfreaks — Southport 2022",
+              "url": "https://themeparkfreaks.eu/2022/11/southport-pleasureland-sluit-achtbaan-roller-coaster/",
+              "description": "Identifies Speed Loop as the former Portrush and Kongeparken ZL42, later in Poland and Southport. Dates the Norwegian stop to 2004 and the first Portrush season to 1991, against 1997 and 1989 respectively in the unit chronology."
+            }
+          ]
+        }
+      ]
     },
     {
-      "date": "2017",
-      "title": "Operating at Southport Pleasureland under another name"
+      "date": "1996",
+      "title": "Last season at Barry’s"
+    },
+    {
+      "title": "Operated as Grizzly at Kongeparken",
+      "dateCandidates": [
+        {
+          "date": "1997",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Roller Coaster (Southport Pleasureland)",
+              "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Southport_Pleasureland)",
+              "description": "Reports the ZL42 at Barry’s until 1996, Kongeparken in 1997–98, Bundoran in 2003, Tramore in 2007, Mielno from 2010 and Southport from 2017. Gives 11 m height, 364.8 m length, one inversion and 12 riders per three-car train. CC BY-SA."
+            }
+          ]
+        },
+        {
+          "date": "2004",
+          "sources": [
+            {
+              "name": "Themeparkfreaks — Southport 2022",
+              "url": "https://themeparkfreaks.eu/2022/11/southport-pleasureland-sluit-achtbaan-roller-coaster/",
+              "description": "Identifies Speed Loop as the former Portrush and Kongeparken ZL42, later in Poland and Southport. Dates the Norwegian stop to 2004 and the first Portrush season to 1991, against 1997 and 1989 respectively in the unit chronology."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q4863939",
+          "newValue": "q4588838"
+        },
+        {
+          "path": "name",
+          "oldValue": "Looping Dipper",
+          "newValue": "Grizzly"
+        }
+      ],
+      "description": "The itinerary follows the unit history, which places the Norwegian stay before the Irish tour. Another account places Grizzly in Norway in 2004."
+    },
+    {
+      "date": "2003",
+      "title": "On loan in Bundoran with William Bird",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q4588838",
+          "newValue": "bundoran-adventure-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Grizzly",
+          "newValue": "Speed Loop"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Appeared at Tramore",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "bundoran-adventure-park",
+          "newValue": "tramore-amusement-leisure-park"
+        }
+      ]
+    },
+    {
+      "date": "2017-08-10",
+      "title": "Opened at Southport Pleasureland after touring in Europe",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "tramore-amusement-leisure-park",
+          "newValue": "q3338999"
+        },
+        {
+          "path": "name",
+          "oldValue": "Speed Loop",
+          "newValue": "Roller Coaster"
+        }
+      ]
     },
     {
       "date": "2022",
       "title": "Southport operation ended"
     }
+  ],
+  "vehicles": {
+    "carsPerTrain": 3,
+    "seatsPerVehicle": 4,
+    "restraintType": "overTheShoulder"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 1,
+      "heightM": 11
+    },
+    "lengthM": 364.8,
+    "propulsion": [
+      "chainLift"
+    ]
+  },
+  "description": "A portable Pinfari looping coaster that also travelled as Speed Loop. It operated in Mielno, Poland, before its final installation at Southport.",
+  "manufacturerIds": [
+    "pinfari"
+  ],
+  "rideModel": {
+    "rideModelId": "pinfari-zl42"
+  },
+  "primaryImageId": "df8dc016-9c32-4e9d-90d6-0fda1ff8017b",
+  "imageIds": [
+    "df8dc016-9c32-4e9d-90d6-0fda1ff8017b"
   ]
 }

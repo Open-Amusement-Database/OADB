@@ -1,0 +1,3 @@
+# Jesolandia, Lido di Jesolo
+
+The [June 2005 fair photographs](https://klassik.onride.de/viewtopic.php?p=161121) and [closure report](https://www.parksmania.it/en/2006/05/23/x-site-in-lido-di-jesolo/) establish the predecessor of New Jesolandia. The [local history](https://www.claudiovianello.it/2020/blog/index.php?id=q8ffyti3) recalls Piazza Drago and a later location between the ATVO station and Santa Maria Ausiliatrice. It does not date the final fair there. Check the Comune's summer 2005 licence or a dated aerial showing the signed entrance, wheel and yellow coaster before mapping or publishing the historical park.

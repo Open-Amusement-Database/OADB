@@ -9,8 +9,221 @@
       "name": "Dreamland — rides",
       "url": "https://www.dreamland.co.uk/explore/rides/",
       "description": "Current ride roster. Lineup varies through the season."
+    },
+    {
+      "name": "Dreamland — 2026 wristband terms",
+      "url": "https://www.dreamland.co.uk/terms-and-conditions/",
+      "description": "Tiny Tots wristband condition 6 explicitly identifies Caterpillar Coaster as the former Bee Coaster."
+    },
+    {
+      "name": "Dreamland — Caterpillar",
+      "url": "https://www.dreamland.co.uk/ride/caterpillar/",
+      "description": "Current ride heading and 90 cm minimum. The accompaniment text gives inconsistent upper limits of 1.1 and 1.2 m."
+    },
+    {
+      "name": "Richard Bannister — Dreamland, 7 October 2017",
+      "url": "https://www.bannister.org/coasters/trips/2017/1007.htm",
+      "description": "Identifies the Bulgarian import, the temporary 2016 Happy Caterpiller and the return of the original refurbished coaster as Beehive Coaster."
+    },
+    {
+      "name": "Coasterpedia contributors — Busy Bee Coaster (CC BY-SA)",
+      "url": "https://coasterpedia.net/wiki/Busy_Bee_Coaster",
+      "description": "Traces the D.P.V. steel Brucomela to Family Coaster at Luna Park Sunny Beach in 2012–13 and to Margate in 2015 and again from 2017. Reports a chain lift, no inversions and one six-car train seating 24."
+    },
+    {
+      "name": "RCDB — Family Coaster",
+      "url": "https://rcdb.com/6595.htm",
+      "description": "Links this Sunny Beach installation to both Dreamland names and identifies D.P.V. Rides."
+    },
+    {
+      "name": "Daniel Pinfari — company history",
+      "url": "https://www.pinfarirc.com/en/production-attraction-entertainment-parks.html",
+      "description": "Describes production of the Brucomela by D.P.V. Rides."
+    },
+    {
+      "name": "Attraction Source — Dreamland visit, August 2023",
+      "url": "https://www.attractionsource.com/2023/08/02/riding-the-uks-oldest-rollercoaster-at-dreamland-margate/",
+      "description": "First-person account identifies Busy Bee Coaster with its bee train and Wacky Worm layout."
     }
   ],
   "attractionType": "ride",
-  "status": "operating"
+  "status": "operating",
+  "manufacturerIds": [
+    "dpv-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "dpv-rides-brucomela"
+  },
+  "heightRestrictionCm": {
+    "min": 90
+  },
+  "trajectory": {
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 6,
+    "seatsPerVehicle": 24
+  },
+  "history": [
+    {
+      "date": "2012",
+      "title": "Documented at Luna Park Sunny Beach by this year",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "luna-park-sunny-beach"
+        },
+        {
+          "path": "name",
+          "newValue": "Family Coaster"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Busy Bee Coaster (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Busy_Bee_Coaster",
+          "description": "Traces the D.P.V. steel Brucomela to Family Coaster at Luna Park Sunny Beach in 2012–13 and to Margate in 2015 and again from 2017. Reports a chain lift, no inversions and one six-car train seating 24."
+        },
+        {
+          "name": "RCDB — Family Coaster",
+          "url": "https://rcdb.com/6595.htm",
+          "description": "Links this Sunny Beach installation to both Dreamland names and identifies D.P.V. Rides."
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Installed at Dreamland Margate",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "luna-park-sunny-beach",
+          "newValue": "q3039291"
+        },
+        {
+          "path": "name",
+          "oldValue": "Family Coaster",
+          "newValue": "Counter Culture Caterpillar"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Dreamland — reopening release, 19 June 2015",
+          "url": "https://mediacentre.kallaway.com/dreamland/press-releases/dreamland-margate-reopened-its-doors",
+          "description": "Lists Counter Culture Caterpillar Coaster separately from Kiss Me Quick Caterpillar."
+        },
+        {
+          "name": "Richard Bannister — Dreamland, 7 October 2017",
+          "url": "https://www.bannister.org/coasters/trips/2017/1007.htm",
+          "description": "Identifies the Bulgarian import, the temporary 2016 Happy Caterpiller and the return of the original refurbished coaster as Beehive Coaster."
+        },
+        {
+          "name": "RCDB — Family Coaster",
+          "url": "https://rcdb.com/6595.htm",
+          "description": "Links this Sunny Beach installation to both Dreamland names and identifies D.P.V. Rides."
+        },
+        {
+          "name": "Coasterpedia contributors — Busy Bee Coaster (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Busy_Bee_Coaster",
+          "description": "Traces the D.P.V. steel Brucomela to Family Coaster at Luna Park Sunny Beach in 2012–13 and to Margate in 2015 and again from 2017. Reports a chain lift, no inversions and one six-car train seating 24."
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Happy Caterpiller took its place for one season",
+      "sources": [
+        {
+          "name": "Richard Bannister — Dreamland, 7 October 2017",
+          "url": "https://www.bannister.org/coasters/trips/2017/1007.htm",
+          "description": "Identifies the Bulgarian import, the temporary 2016 Happy Caterpiller and the return of the original refurbished coaster as Beehive Coaster."
+        },
+        {
+          "name": "Coasterpedia contributors — Busy Bee Coaster (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Busy_Bee_Coaster",
+          "description": "Traces the D.P.V. steel Brucomela to Family Coaster at Luna Park Sunny Beach in 2012–13 and to Margate in 2015 and again from 2017. Reports a chain lift, no inversions and one six-car train seating 24."
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Returned after refurbishment as Beehive Coaster",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Counter Culture Caterpillar",
+          "newValue": "Beehive Coaster"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Richard Bannister — Dreamland, 7 October 2017",
+          "url": "https://www.bannister.org/coasters/trips/2017/1007.htm",
+          "description": "Identifies the Bulgarian import, the temporary 2016 Happy Caterpiller and the return of the original refurbished coaster as Beehive Coaster."
+        },
+        {
+          "name": "Coasterpedia contributors — Busy Bee Coaster (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Busy_Bee_Coaster",
+          "description": "Traces the D.P.V. steel Brucomela to Family Coaster at Luna Park Sunny Beach in 2012–13 and to Margate in 2015 and again from 2017. Reports a chain lift, no inversions and one six-car train seating 24."
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Listed as Busy Bee Coaster by this year",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Beehive Coaster",
+          "newValue": "Busy Bee Coaster"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Dreamland — 2022 Margate Seagull Project map",
+          "url": "https://www.dreamland.co.uk/content/uploads/2022/06/The-Margate-Seagull-Project-A4-Downloadable-Map-01.06.pdf",
+          "description": "Identifies Busy Bee at Dreamland by 2022."
+        },
+        {
+          "name": "Attraction Source — Dreamland visit, August 2023",
+          "url": "https://www.attractionsource.com/2023/08/02/riding-the-uks-oldest-rollercoaster-at-dreamland-margate/",
+          "description": "First-person account identifies Busy Bee Coaster with its bee train and Wacky Worm layout."
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Listed as Caterpillar by this season",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Busy Bee Coaster",
+          "newValue": "Caterpillar"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Dreamland — 2026 wristband terms",
+          "url": "https://www.dreamland.co.uk/terms-and-conditions/",
+          "description": "Tiny Tots wristband condition 6 explicitly identifies Caterpillar Coaster as the former Bee Coaster."
+        },
+        {
+          "name": "Dreamland — Caterpillar",
+          "url": "https://www.dreamland.co.uk/ride/caterpillar/",
+          "description": "Current ride heading and 90 cm minimum. The accompaniment text gives inconsistent upper limits of 1.1 and 1.2 m."
+        }
+      ]
+    }
+  ]
 }

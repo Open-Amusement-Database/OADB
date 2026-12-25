@@ -2,19 +2,39 @@
   "id": "adventure-island-pirat-galleon",
   "slug": "adventure-island-pirat-galleon",
   "draft": false,
-  "parkId": "q23926547",
-  "name": "Galleon",
-  "status": "removed",
+  "parkId": "luna-park-sunny-beach",
+  "name": "Pirate Ship",
+  "status": "operating",
   "attractionType": "ride",
   "manufacturerIds": [
     "zamperla"
   ],
-  "description": "Former Adventure Island pirate ship later at Funland and Ocean Beach; reported to have operated at Luna Park Sunny Beach since 2023. Current Bulgarian park is not linked.",
+  "description": "A full-size swinging pirate ship previously installed at Adventure Island, Funland Hayling Island and Ocean Beach Pleasure Park.",
   "sources": [
     {
       "name": "Coasterpedia — Pirate Ship",
       "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Luna_Park_Sunny_Beach)",
       "description": "Ride history identifies Fort Regent, Adventure Island 1990s–2003, Funland 2004–2008, Ocean Beach 2009–2022 and Sunny Beach from 2023; CC BY-SA contributors."
+    },
+    {
+      "name": "Stevie Gould — Sunny Beach Pirate Ship, 2023",
+      "url": "https://coasterpedia.net/wiki/File:Pirate_Ship_(Luna_Park_Sunny_Beach)_2023_01.jpg",
+      "description": "Site photo shows the same blue-window stern, red porthole hull, zigzag bracing and red ribbed lighting panels as the South Shields installation, with repainted supports."
+    },
+    {
+      "name": "Lachlan — Ocean Beach Pirate Ship, 2020",
+      "url": "https://coasterpedia.net/wiki/File:Pirate_Ship_(Ocean_Beach_Pleasure_Park)_2020_02.jpg",
+      "description": "South Shields photo of the older Zamperla ship shows the same blue-window stern and red light-panel endcaps later seen in Bulgaria."
+    },
+    {
+      "name": "Bdaily — Ocean Beach investment, July 2023",
+      "url": "https://bdaily.co.uk/articles/2023/07/20/north-east-amusement-park-opens-for-summer-following-seven-figure-investment",
+      "description": "The operator describes the new 2023 Pirate Ship at South Shields, a separate installation from the departing Zamperla."
+    },
+    {
+      "name": "Rene Miksche — Pirate Ship on-ride video",
+      "url": "https://www.youtube.com/watch?v=5TKEGfpk-Wg",
+      "description": "On-ride recording published in April 2024 identifies the full-size Pirate Ship at Luna Park Sunny Beach."
     }
   ],
   "history": [
@@ -72,6 +92,81 @@
           "description": "Ride history identifies Fort Regent, Adventure Island 1990s–2003, Funland 2004–2008, Ocean Beach 2009–2022 and Sunny Beach from 2023; CC BY-SA contributors."
         }
       ]
+    },
+    {
+      "date": "2009-06",
+      "title": "Opened at Ocean Beach Pleasure Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q23926547",
+          "newValue": "q102087279"
+        },
+        {
+          "path": "name",
+          "oldValue": "Galleon",
+          "newValue": "Pirate Ship"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Pirate Ship",
+          "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Luna_Park_Sunny_Beach)",
+          "description": "Ride history identifies Fort Regent, Adventure Island 1990s–2003, Funland 2004–2008, Ocean Beach 2009–2022 and Sunny Beach from 2023; CC BY-SA contributors."
+        },
+        {
+          "name": "Lachlan — Ocean Beach Pirate Ship, 2020",
+          "url": "https://coasterpedia.net/wiki/File:Pirate_Ship_(Ocean_Beach_Pleasure_Park)_2020_02.jpg",
+          "description": "South Shields photo of the older Zamperla ship shows the same blue-window stern and red light-panel endcaps later seen in Bulgaria."
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Final reported Ocean Beach season",
+      "sources": [
+        {
+          "name": "Coasterpedia — Pirate Ship",
+          "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Luna_Park_Sunny_Beach)",
+          "description": "Ride history identifies Fort Regent, Adventure Island 1990s–2003, Funland 2004–2008, Ocean Beach 2009–2022 and Sunny Beach from 2023; CC BY-SA contributors."
+        },
+        {
+          "name": "Bdaily — Ocean Beach investment, July 2023",
+          "url": "https://bdaily.co.uk/articles/2023/07/20/north-east-amusement-park-opens-for-summer-following-seven-figure-investment",
+          "description": "The operator describes the new 2023 Pirate Ship at South Shields, a separate installation from the departing Zamperla."
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Installed at Luna Park Sunny Beach",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q102087279",
+          "newValue": "luna-park-sunny-beach"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — Pirate Ship",
+          "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Luna_Park_Sunny_Beach)",
+          "description": "Ride history identifies Fort Regent, Adventure Island 1990s–2003, Funland 2004–2008, Ocean Beach 2009–2022 and Sunny Beach from 2023; CC BY-SA contributors."
+        },
+        {
+          "name": "Stevie Gould — Sunny Beach Pirate Ship, 2023",
+          "url": "https://coasterpedia.net/wiki/File:Pirate_Ship_(Luna_Park_Sunny_Beach)_2023_01.jpg",
+          "description": "Site photo shows the same blue-window stern, red porthole hull, zigzag bracing and red ribbed lighting panels as the South Shields installation, with repainted supports."
+        },
+        {
+          "name": "Lachlan — Ocean Beach Pirate Ship, 2020",
+          "url": "https://coasterpedia.net/wiki/File:Pirate_Ship_(Ocean_Beach_Pleasure_Park)_2020_02.jpg",
+          "description": "South Shields photo of the older Zamperla ship shows the same blue-window stern and red light-panel endcaps later seen in Bulgaria."
+        }
+      ]
     }
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-galleon"
+  }
 }

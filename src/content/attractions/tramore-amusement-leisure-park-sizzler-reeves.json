@@ -1,0 +1,63 @@
+{
+  "id": "tramore-amusement-leisure-park-sizzler-reeves",
+  "slug": "tramore-amusement-leisure-park-sizzler-reeves",
+  "draft": false,
+  "parkId": "tramore-amusement-leisure-park",
+  "name": "Sizzler",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "Gerald Reeves’ 36-seat PWS ride visited for one season.",
+  "sources": [
+    {
+      "name": "Coasterpedia contributors — Sizzler (Gerald Reeves)",
+      "url": "https://coasterpedia.net/wiki/Sizzler_(Gerald_Reeves)",
+      "description": "Identifies the 36-seat Sizzler at Golden Sands in 2012–19, Primrose Valley in 2021 and Tramore in 2022. CC BY-SA."
+    },
+    {
+      "name": "Bon Voyage — Tramore Amusement Park",
+      "url": "https://www.youtube.com/watch?v=XfYcAObuzKQ",
+      "description": "The visitor list published on 16 July 2022 lists Sizzler. The title mentions 2023."
+    }
+  ],
+  "history": [
+    {
+      "date": "2012-05",
+      "title": "Opened at Golden Sands"
+    },
+    {
+      "date": "2019",
+      "title": "Left Mablethorpe"
+    },
+    {
+      "date": "2021",
+      "title": "On loan at Primrose Valley",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "golden-sands-mablethorpe",
+          "newValue": "primrose-valley-funfair"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "On loan to Tramore",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "primrose-valley-funfair",
+          "newValue": "tramore-amusement-leisure-park"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "pws-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "pws-rides-sizzler"
+  },
+  "capacity": {
+    "ridersPerCycle": 36
+  }
+}

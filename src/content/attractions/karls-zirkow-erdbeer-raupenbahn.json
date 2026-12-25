@@ -1,0 +1,101 @@
+{
+  "id": "karls-zirkow-erdbeer-raupenbahn",
+  "slug": "karls-zirkow-erdbeer-raupenbahn",
+  "draft": false,
+  "name": "Erdbeer-Raupenbahn",
+  "sources": [
+    {
+      "name": "Karls — 2026–27 Zirkow village map",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/ff2d63d2-e721-11f1-9b86-52544d1a2c37/zir_dorfkarte_dinlang_8seitig_zickzack_2.pdf",
+      "description": "Zirkow winter map, Erlebnisse entry 14."
+    },
+    {
+      "name": "Karls",
+      "url": "https://karls.de/erlebnisse/erdbeer-raupenbahn/?path=tickets%2Fzirkow",
+      "description": "Describes roughly 140 m of track, the strawberry feature and the 90 cm accompanied minimum."
+    },
+    {
+      "name": "VDFU — Annual Report 2021, p. 95",
+      "url": "https://vdfu.org/fileadmin/user_upload/website_files/Medien/Documents/VDFU_Annual_2021.pdf#page=97",
+      "description": "Confirms the 2012 opening, the April 2017 refresh, operating company Karls Tourismus GmbH, the spring 2020 coaster opening and 2019 attendance."
+    },
+    {
+      "name": "Karls — Zirkow day-ticket flyer",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/4a114abe-b58a-11f0-9850-52544d1a2c37/flyer_tageskarte_zirkow_2025.pdf",
+      "description": "Zirkow’s 2025 leaflet lists Traktorbahn, Erdbeer-Raupenbahn, Rallye Kuhrios and Pfannkuchen-Schleuder and gives their admission rules."
+    },
+    {
+      "name": "Ride Review — Zirkow installation",
+      "url": "https://www.youtube.com/watch?v=_2-z7UsRTX8",
+      "description": "On-ride view identifies SBF Visa and shows the stationary figure-eight family layout, chain lift and strawberry tunnel."
+    },
+    {
+      "name": "SBF-VISA Group — Family Coaster",
+      "url": "https://www.sbfvisagroup.com/rides/family-rides/family-coasters/family-coaster/",
+      "description": "Stationary MX48 layout and nominal 138 m circuit match the Zirkow footage and operator’s rounded figure. The shorter trailer-mounted MX48/TM is a separate configuration."
+    }
+  ],
+  "parkId": "karls-erlebnis-dorf-zirkow",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A family steel coaster with a caterpillar train that passes through a giant strawberry.",
+  "rideModel": {
+    "rideModelId": "sbf-visa-family-coaster-mx48"
+  },
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 120
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 138,
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "history": [
+    {
+      "title": "Opened",
+      "description": "VDFU confirms a spring 2020 opening. The published day differs by one day.",
+      "dateCandidates": [
+        {
+          "date": "2020-05-28",
+          "sources": [
+            {
+              "name": "Coasterfriends — Zirkow installation",
+              "url": "https://coasterfriends.de/joomla/parkcheckpoint/achterbahn/Karls_Erlebnis-dorf_Zirkow/Erdbeer_Raupenbahn_2020",
+              "description": "Reports opening on 28 May 2020."
+            }
+          ]
+        },
+        {
+          "date": "2020-05-29",
+          "sources": [
+            {
+              "name": "2020 in amusement parks — chronology",
+              "url": "https://en.wikipedia.org/wiki/2020_in_amusement_parks",
+              "description": "Lists 29 May 2020 for Zirkow and separately lists Koserow."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

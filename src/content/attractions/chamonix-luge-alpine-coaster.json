@@ -1,0 +1,127 @@
+{
+  "id": "chamonix-luge-alpine-coaster",
+  "slug": "chamonix-luge-alpine-coaster",
+  "draft": false,
+  "name": "Luge Alpine Coaster de Chamonix",
+  "parkId": "parc-attractions-chamonix",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A rail-guided mountain coaster with two-seat sleds. Riders board at the bottom, are towed uphill and descend through banked bends and a 540-degree spiral.",
+  "sources": [
+    {
+      "name": "Les Planards — Alpine Coaster",
+      "url": "https://www.planards.fr/hiver/luge-sur-rails/",
+      "description": "Confirms 2011 opening, year-round marketing, 1,300 m of track, closed circuit with uphill tow from the loading station, two riders per sled, seat belts and 135 cm for solo riding."
+    },
+    {
+      "name": "Wiegand — Chamonix reference installation",
+      "url": "https://www.wiegandslide.com/en/products/alpine-coaster/references.html?wgrls=321",
+      "description": "Identifies the 2011 Alpine Coaster and Wiegand cable tow; lists 795 m as length without specifying the measurement boundary."
+    },
+    {
+      "name": "Les Planards — Alpine Coaster refurbishment",
+      "url": "https://www.planards.fr/blog/luge-alpine-coaster-chamonix-nouveaute/",
+      "description": "Operator reports a comprehensive overhaul and new onboard technology in 2023. This article uses 1,300 m in a description of the descent."
+    },
+    {
+      "name": "Chambre régionale des comptes — Chamonix-Mont-Blanc",
+      "url": "https://www.ccomptes.fr/sites/default/files/2024-02/ARA202386.pdf#page=68",
+      "description": "Reports that the company’s former summer toboggan at Les Planards was replaced by the year-round rail-guided ride in 2011."
+    },
+    {
+      "name": "OpenStreetMap — Luge Alpine Coaster station and track",
+      "url": "https://www.openstreetmap.org/way/183147908",
+      "description": "Station footprint and surrounding track mapped by OpenStreetMap contributors (ODbL). A horizontal sum of mapped track ways gives roughly 797 m on the descent/station side plus 353 m of marked lift. This supports a difference in measurement scope but is not an as-built survey."
+    }
+  ],
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
+  "rideModel": {
+    "rideModelId": "wiegand-alpine-coaster"
+  },
+  "location": {
+    "lat": 45.9250891,
+    "lng": 6.880306
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 135
+  },
+  "capacity": {
+    "seatsPerVehicle": 2
+  },
+  "vehicles": {
+    "restraintType": "seatbelt"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "cableTow",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metricCandidates": {
+      "lengthM": [
+        {
+          "value": 1300,
+          "sources": [
+            {
+              "name": "Les Planards — Alpine Coaster",
+              "url": "https://www.planards.fr/hiver/luge-sur-rails/",
+              "description": "Confirms 2011 opening, year-round marketing, 1,300 m of track, closed circuit with uphill tow from the loading station, two riders per sled, seat belts and 135 cm for solo riding. The official visitor page gives the larger length and describes a complete circuit, so it is preferred as the public figure pending explicit engineering confirmation."
+            },
+            {
+              "name": "Les Planards — Alpine Coaster refurbishment",
+              "url": "https://www.planards.fr/blog/luge-alpine-coaster-chamonix-nouveaute/",
+              "description": "Operator reports a comprehensive overhaul and new onboard technology in 2023. This article uses 1,300 m in a description of the descent."
+            }
+          ]
+        },
+        {
+          "value": 795,
+          "sources": [
+            {
+              "name": "Wiegand — Chamonix reference installation",
+              "url": "https://www.wiegandslide.com/en/products/alpine-coaster/references.html?wgrls=321",
+              "description": "Identifies the 2011 Alpine Coaster and Wiegand cable tow; lists 795 m as length without specifying the measurement boundary. The number closely matches the mapped horizontal descent, but the manufacturer does not say whether its figure includes any other section."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "date": "2011",
+      "title": "Alpine Coaster opens",
+      "description": "The rail-guided coaster opens in place of the old summer luge.",
+      "sources": [
+        {
+          "name": "Les Planards — Alpine Coaster",
+          "url": "https://www.planards.fr/hiver/luge-sur-rails/",
+          "description": "Confirms 2011 opening, year-round marketing, 1,300 m of track, closed circuit with uphill tow from the loading station, two riders per sled, seat belts and 135 cm for solo riding."
+        },
+        {
+          "name": "Chambre régionale des comptes — Chamonix-Mont-Blanc",
+          "url": "https://www.ccomptes.fr/sites/default/files/2024-02/ARA202386.pdf#page=68",
+          "description": "Reports that the company’s former summer toboggan at Les Planards was replaced by the year-round rail-guided ride in 2011."
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Coaster overhauled",
+      "description": "The operator announced a complete overhaul and updated onboard technology.",
+      "sources": [
+        {
+          "name": "Les Planards — Alpine Coaster refurbishment",
+          "url": "https://www.planards.fr/blog/luge-alpine-coaster-chamonix-nouveaute/",
+          "description": "Operator reports a comprehensive overhaul and new onboard technology in 2023. This article uses 1,300 m in a description of the descent."
+        }
+      ]
+    }
+  ]
+}
