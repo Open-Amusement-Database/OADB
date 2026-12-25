@@ -20,7 +20,6 @@ Checked 24 December 2026. The batch began with 18 draft IDs across nine countrie
 | Romania | `miramagica-herastrau` | [Miramagica Herăstrău](https://www.miramagicaherastrau.ro/distractii.html), Bucharest | Check former names and the amusement area’s history in Herăstrău Park. |
 | Romania | `oraselul-copiilor-bucharest` | [Orășelul Copiilor](https://webcamromania.ro/agrement/bucuresti-sector-4/oraselul-copiilor/), Bucharest | Check current ride operators and boundaries against the adjoining Tineretului park. |
 | Sweden | `daftoland` | [Daftöland](https://www.dafto.se/daftoland/attraktioner), Strömstad | Check opening years and any transfers, separating park facilities from the resort. |
-| Sweden | `kneippbyn-sommarland` | [Kneippbyn Sommarland](https://kneippbyn.se/utbud/kalkracet/), Visby | Check its predecessors and the shared ticket relationship with Vattenland. |
 
 ## Park Desk preview
 
@@ -31,6 +30,8 @@ For each assigned park, perform a full OADB park and attraction audit. Use its r
 ```
 
 ## Follow-up evidence
+
+- **Kneippbyn Summerland** (`kneippbyn-sommarland`). The [owner’s account](https://kneippbyn.se/utbud/en-djarv-satsning-blev-gotlands-storsta-besoksmal/) distinguishes buying the resort in 1976 from developing Sommarland. Find a period admission notice for the first gated season and a programme identifying [Tublandet in the 1980 expansion](https://kneippbyn.se/om-kneippbyn/) and any replacement. The [operator registration](https://www.allabolag.se/foretag/kneippbyn-resort-ab/visby/hotell/2JZFR51I63GSG) establishes the group relationship. Check a current deed or asset schedule for direct ownership of the park itself.
 
 - **Luna Park Strabilia** (`luna-park-strabilia`). [Lignano Holiday](https://www.lignanoholiday.com/en/theme-parks/) gives 1946 and [Lignano.it](https://lignano.it/it/web/divertirsi-nei-parco-giochi-di-lignano/dettaglioattrazioni_528.html) gives the 1950s. Check period permits for the first fair and first use of Viale Europa separately. Seek a current municipal concession and committee appointment identifying the legal operator and site owner. The [operator footer](https://www.lunaparkstrabilia.it/attrazioni.aspx) supplies VAT number IT 02491660300 only. A dated pitch plan would also distinguish the [unnamed food outlets](https://www.lunaparkstrabilia.it/en/food.aspx) from the named 2022 stalls recorded in the park history.
 
