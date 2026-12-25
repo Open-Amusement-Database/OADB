@@ -1,11 +1,10 @@
 # European park drafts for review, batch 2
 
-Checked 24 December 2026. These 18 draft IDs cover nine countries that already had park records before the first European batch. They are separate from the [first queue](europe-parks.md). Operating status is provisional. For seasonal sites, confirm a continuing park operation and distinguish temporary events and visiting rides before publication.
+Checked 24 December 2026. The batch began with 18 draft IDs across nine countries that already had park records before the first European batch. They are separate from the [first queue](europe-parks.md). Operating status is provisional. For seasonal sites, confirm a continuing park operation and distinguish temporary events and visiting rides before publication.
 
 | Country | Draft ID | Park and source | Open research |
 | --- | --- | --- | --- |
 | Austria | `maerchenwald-steiermark` | [Märchenwald Steiermark](https://maerchenwald.at/freizeitpark/), St. Georgen ob Judenburg | Check the ride roster across the Märchenwald and Freizeitpark sections. |
-| Switzerland | `schongiland` | [Schongiland](https://schongiland.ch/attraktionen/), Schongau | Distinguish the passenger rides from play equipment. |
 | Switzerland | `freizeitpark-atzmaennig` | [Freizeitpark Atzmännig](https://www.atzmaennig.ch/de/sommer/sommerangebote/freizeitpark/?search_highlighter=spielplatz), Goldingen | Trace the summer ride area separately from the ski and ropes facilities. |
 | Spain | `pps-park-platja-d-aro` | [PP’s Park](https://www.ppspark.com/es/), Platja d’Aro | Check [Ciclón](../../src/content/attractions/montjuic-ciclon.json) and [Mississippi](../../src/content/attractions/montjuic-barco-mississippi.json) for Montjuïc transfers before adding rides. |
 | France | `amigoland` | [Amigoland](https://letsgrau.com/que-faire/toutes-les-activites/experience-en-camargue/parc-dattractions-amigoland/), Le Grau-du-Roi | Check seasonal continuity and the [Jumbo Jet transfer lead](../reports/unmatched-rides/united-states.md) for [sfga-jumbo-jet](../../src/content/attractions/sfga-jumbo-jet.json). |
