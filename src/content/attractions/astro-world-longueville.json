@@ -1,0 +1,100 @@
+{
+  "id": "astro-world-longueville",
+  "slug": "astro-world-longueville",
+  "draft": false,
+  "parkId": "magic-world-hyeres",
+  "name": "Astro World",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A travelling Pegasus 16 with four groups of seats that turn at the end of a lifting arm.",
+  "manufacturerIds": [
+    "technical-park"
+  ],
+  "rideModel": {
+    "rideModelId": "technical-park-pegasus-16"
+  },
+  "capacity": {
+    "simultaneousRiders": 16
+  },
+  "vehicles": {
+    "count": 4,
+    "seatsPerVehicle": 4
+  },
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Onride — Astro World, Longueville",
+      "url": "https://onride.de/viewtopic.php?t=87520",
+      "description": "Traces the 2020 Technical Park ride under Thinel at Palavas in July 2021 and Longueville at Magic World in August 2026."
+    },
+    {
+      "name": "Turbo Kermis — July 2025 photo report",
+      "url": "https://www.turbo-kermis.fr/blog/argeles-sur-mer-66-lunapark-2025-2046.html",
+      "description": "The Argelès visitor records Astro World as a new arrival and photographs its four seating banks and distinctive illuminated signs."
+    },
+    {
+      "name": "Culture Infos — 10 August 2026",
+      "url": "https://cultinfos.com/buzz/1648061-rencontrez-bryan-forain-de-pere-fils-proprietaire-de-la-nouvelle-attraction-a-sensations-de-magic-world-a-hyeres",
+      "description": "Reports Bryan Longueville operating AstroWorld at Magic World. The article’s 25 m figure does not specify a measurement point. The manufacturer gives a maximum vehicle elevation of 17 m."
+    },
+    {
+      "name": "Turbo Kermis — Astro World",
+      "url": "https://www.turbo-kermis.fr/base/caracteristiques-astro-world-technical-park-1981.html",
+      "description": "Identifies the 16-seat Pegasus built in 2020, operated by Thinel through 2025 and subsequently by Longueville. Reports 17 m."
+    },
+    {
+      "name": "Technical Park — Pegasus 16",
+      "url": "https://www.technicalpark.com/amusement-rides/pegasus-16/",
+      "description": "Describes the Pegasus 16 configuration with four groups of four seats on a rotating head and distinguishes the Pegasus 30 in its range."
+    }
+  ],
+  "history": [
+    {
+      "date": "2021-07",
+      "title": "Astro World documented at Luna Park Palavas-les-Flots",
+      "sources": [
+        {
+          "name": "Onride — Astro World, Longueville",
+          "url": "https://onride.de/viewtopic.php?t=87520",
+          "description": "Traces the 2020 Technical Park ride under Thinel at Palavas in July 2021 and Longueville at Magic World in August 2026."
+        }
+      ]
+    },
+    {
+      "date": "2025-07",
+      "title": "Astro World appears at Argelès",
+      "sources": [
+        {
+          "name": "Turbo Kermis — July 2025 photo report",
+          "url": "https://www.turbo-kermis.fr/blog/argeles-sur-mer-66-lunapark-2025-2046.html",
+          "description": "The Argelès visitor records Astro World as a new arrival and photographs its four seating banks and distinctive illuminated signs."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "luna-park-palavas-les-flots",
+          "newValue": "luna-park-argeles-sur-mer"
+        }
+      ]
+    },
+    {
+      "date": "2026-08",
+      "title": "Bryan Longueville presents Astro World at Magic World",
+      "sources": [
+        {
+          "name": "Culture Infos — 10 August 2026",
+          "url": "https://cultinfos.com/buzz/1648061-rencontrez-bryan-forain-de-pere-fils-proprietaire-de-la-nouvelle-attraction-a-sensations-de-magic-world-a-hyeres",
+          "description": "Reports Bryan Longueville operating AstroWorld at Magic World. The article’s 25 m figure does not specify a measurement point. The manufacturer gives a maximum vehicle elevation of 17 m."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "luna-park-argeles-sur-mer",
+          "newValue": "magic-world-hyeres"
+        }
+      ]
+    }
+  ]
+}
