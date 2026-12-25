@@ -1,0 +1,4 @@
+# Märchenwald Steiermark
+
+- **Labyrinth and older games.** [The visitor programme](https://events.at/venue/maerchenwald-freizeitpark-st-georgen) lists a maze, and [Buschenschank](https://www.buschenschank.at/ausflugsziele/St.-Georgen-ob-Judenburg/Freizeitpark-M%C3%A4rchenwald-Steiermark) also describes a treasure-map game. Find a dated guide showing their locations and whether a dedicated maze existed independently of the laser game. The [current map](https://maerchenwald.at/wp-content/uploads/2026/03/Karte-MW-25-1.jpg) does not identify either by name.
+- **Piratenfest.** Check the full text of the [possible 2015 edition](https://www.mamilade.at/termin/kunterbunt/marchenwald-steiermark-piraten-und-wikingerfest) or another dated programme. The listing was inaccessible beyond indexed text. Confirm the date and relationship to the 2017 festival before adding a run.

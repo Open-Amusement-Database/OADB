@@ -17,3 +17,4 @@
 | [Viking](https://coasterpedia.net/wiki/Viking_(Monty_Hammond)) | Ayr Amusement Park | Identify the 1992–94 site before Blackpool South Pier. Check the Codona operation separately from Butlin’s. |
 | [Tip Top](https://coasterpedia.net/wiki/Extreme_(Leonard_Chadwick)) | Pickmere Lake, Knutsford | Resolve the 1995 site between Belle Vue and Tramore. |
 | [Rock ’n’ Roll](https://coasterpedia.net/wiki/Rock_%27n%27_Roll_(Jason_Duffy)) | Golden Mile Centre, Blackpool | Identify the 1983–86 site before linking the Herschell Looper later at Coney Beach and Tramore. |
+| [Ice Mountain and Shark Bite](https://coasterpedia.net/wiki/Magic_Mouse_(Ryan_Crow)) | Hyde Park Winter Wonderland and BeachEast, London | Check event scope before linking `currys-funpark-salthill-magic-mouse` from Christmas 2014 and at BeachEast in 2015–16. [Multiple units used the Ice Mountain name](https://www.bannister.org/coasters/trips/2019/0623.htm). |

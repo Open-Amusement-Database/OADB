@@ -10,8 +10,128 @@
     {
       "name": "Mablethorpe Funfair Apple Coaster",
       "url": "https://www.mablethorpefunfair.co.uk/attraction/apple-coaster/",
-      "description": "Operator attraction page; directory checked November 2026."
+      "description": "The operator names the Apple Coaster and marks it new for 2019."
+    },
+    {
+      "name": "Coasterpedia — Glenn Smith’s Roller Coaster",
+      "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Glenn_Smith)",
+      "description": "The photographed six-car Sartori Crazy Worm visited Courtown in 2004, Salthill in 2017–18 and Dunes Leisure from 2019."
+    },
+    {
+      "name": "Roller Coaster DataBase — Roller Coaster",
+      "url": "https://rcdb.com/17209.htm",
+      "description": "Identifies Glen Smith’s Mablethorpe coaster as the 24-seat Sartori Crazy Worm with chain lift."
+    },
+    {
+      "name": "Roller Coaster DataBase — Dunes Leisure",
+      "url": "https://rcdb.com/5268.htm",
+      "description": "Matches Central Amusement Park on Main Promenade and distinguishes its family coaster from Miner Mike."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2004",
+      "title": "Season at Courtown",
+      "sources": [
+        {
+          "name": "Coasterpedia — Courtown Harbour Amusement Park",
+          "url": "https://coasterpedia.net/wiki/Courtown_Harbour_Amusement_Park",
+          "description": "Identifies the Curry family fair in Courtown, County Wexford, and the 2004 visiting Sartori coaster."
+        },
+        {
+          "name": "Coasterpedia — Glenn Smith’s Roller Coaster",
+          "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Glenn_Smith)",
+          "description": "The photographed six-car Sartori Crazy Worm visited Courtown in 2004, Salthill in 2017–18 and Dunes Leisure from 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Roller Coaster"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Arrived at Leisureland",
+      "sources": [
+        {
+          "name": "Coasterpedia — Glenn Smith’s Roller Coaster",
+          "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Glenn_Smith)",
+          "description": "The photographed six-car Sartori Crazy Worm visited Courtown in 2004, Salthill in 2017–18 and Dunes Leisure from 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "courtown-harbour-amusement-park",
+          "newValue": "currys-funpark-salthill"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Last reported season at this site",
+      "sources": [
+        {
+          "name": "Coasterpedia — Glenn Smith’s Roller Coaster",
+          "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Glenn_Smith)",
+          "description": "The photographed six-car Sartori Crazy Worm visited Courtown in 2004, Salthill in 2017–18 and Dunes Leisure from 2019."
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Opened at Mablethorpe",
+      "sources": [
+        {
+          "name": "Coasterpedia — Glenn Smith’s Roller Coaster",
+          "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Glenn_Smith)",
+          "description": "The photographed six-car Sartori Crazy Worm visited Courtown in 2004, Salthill in 2017–18 and Dunes Leisure from 2019."
+        },
+        {
+          "name": "Mablethorpe Funfair Apple Coaster",
+          "url": "https://www.mablethorpefunfair.co.uk/attraction/apple-coaster/",
+          "description": "The operator names the Apple Coaster and marks it new for 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "currys-funpark-salthill",
+          "newValue": "mablethorpe-funfair"
+        },
+        {
+          "path": "name",
+          "oldValue": "Roller Coaster",
+          "newValue": "Apple Coaster"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "sartori-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "sartori-crazy-worm"
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 6
+  },
+  "capacity": {
+    "simultaneousRiders": 24
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  }
 }

@@ -1,10 +1,12 @@
 {
   "id": "discovery-park-leba",
   "slug": "discovery-park-leba",
-  "draft": true,
+  "draft": false,
   "name": "Discovery Park Łeba",
   "status": "operating",
   "address": {
+    "streetAddress": "ul. Leśna 3",
+    "postalCode": "84-360",
     "locality": "Łeba",
     "countryCode": "PL"
   },
@@ -12,12 +14,106 @@
     {
       "name": "Discovery Park Łeba",
       "url": "https://www.discoverypark.pl/wszystkie-atrakcje/",
-      "description": "The operator describes three zones in Łeba and lists bumper cars, a carousel and a free-fall tower."
+      "description": "Lists outdoor rides, Łebskie Klocki and Las Łebas under the Discovery Park brand."
     },
     {
       "name": "Discovery Park Łeba",
       "url": "https://www.discoverypark.pl/pierwsza-wizyta/",
-      "description": "The park spans both sides of Leśna at number 3 by the beach entrance."
+      "description": "Describes daily summer operations and the two-sided site at the beach entrance, with the exhibition and arcade in separate buildings."
+    },
+    {
+      "name": "Discovery Park Łeba",
+      "url": "https://www.discoverypark.pl/kontakt/",
+      "description": "Visitor address and the seasonal operating schedule."
+    },
+    {
+      "name": "LĘBORK24.info, 26 June 2026",
+      "url": "https://www.lebork24.info/2026/06/26/wakacje-zaczynaja-sie-w-discovery-park-idealne-miejsce-po-zakonczeniu-roku-szkolnego/",
+      "description": "Reports summer 2026 operating at the same address with Discovery Coaster and the two indoor attractions."
+    },
+    {
+      "name": "Themeparkfreaks — July 2026 visit",
+      "url": "https://themeparkfreaks.eu/2026/08/fotoalbum-discovery-park-leba-juli-2026/",
+      "description": "The visiting authors rode both coasters and describe the park as spread across multiple small sites."
+    },
+    {
+      "name": "OpenStreetMap contributors — park footprint",
+      "url": "https://www.openstreetmap.org/way/1078019743",
+      "description": "Representative point within the named theme park polygon at Leśna. The operator documents rides on both sides of the street. OpenStreetMap data is available under ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — administrative hierarchy",
+      "url": "https://nominatim.openstreetmap.org/reverse?format=geocodejson&lat=54.76630&lon=17.55828&addressdetails=1&accept-language=en&zoom=16",
+      "description": "The English reverse lookup around the park pin returns Pomeranian Voivodeship, Lębork County and Łeba. OpenStreetMap data is available under ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 54.7663,
+    "lng": 17.55828
+  },
+  "timezone": "Europe/Warsaw",
+  "website": "https://www.discoverypark.pl/",
+  "socials": {
+    "facebook": "https://www.facebook.com/discoveryparkleba/"
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Pomeranian Voivodeship"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Lębork County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Łeba"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "discovery-park-leba-sp-z-oo",
+      "sources": [
+        {
+          "name": "Polish National Court Register (KRS 0000966193)",
+          "url": "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000966193?rejestr=P&format=json",
+          "description": "The extract current on 2 December 2026 records incorporation on 13 April 2022 and amusement park operation as the principal activity, with the park website and ul. Leśna 3 address."
+        },
+        {
+          "name": "Discovery Park ticket shop terms",
+          "url": "https://sklep.discoverypark.pl/regulamin/",
+          "description": "The token shop linked from the park site names Discovery Park sp. z o.o. as seller and service provider. Its NIP 8411732329 matches the registered company. Checked 25 December 2026."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2015",
+      "title": "First Łebskie Klocki exhibition",
+      "sources": [
+        {
+          "name": "Noclegi.net.pl — Łebskie Klocki",
+          "url": "https://noclegi.net.pl/leba/atrakcje/discovery-park-lebskie-klocki",
+          "description": "Dates the first Łebskie Klocki exhibition to summer 2015. The date describes the exhibit."
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Rides and activities documented at the beach site",
+      "sources": [
+        {
+          "name": "Trendy Mama — August 2019 visit",
+          "url": "https://trendymamasite.wordpress.com/2019/08/06/podroze-z-tm-discovery-park-leba/",
+          "description": "Firsthand account and photos of the driving school, the canoe ride, Bumper Cars, the pirate-themed train and Łebskie Klocki."
+        },
+        {
+          "name": "Łeba summer visitor footage, 31 July 2019",
+          "url": "https://www.youtube.com/watch?v=V59stVhOuh4",
+          "description": "Places Discovery Park on Leśna and distinguishes it from the funfairs on Wybrzeże."
+        }
+      ]
     }
   ]
 }

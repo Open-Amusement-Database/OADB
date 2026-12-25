@@ -2,41 +2,66 @@
   "id": "sfga-jumbo-jet",
   "slug": "sfga-jumbo-jet",
   "draft": false,
-  "parkId": "q1064760",
+  "parkId": "amigoland",
   "name": "Jumbo Jet",
-  "status": "removed",
+  "status": "operating",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Schwarzkopf Jumbo Jet installed in the 1975 Fun Fair. Wikipedia says it was tested a few times and never opened to the public. Coasterpedia lists a 1975 installation relocated to the Canadian National Exhibition. No Canadian National Exhibition record of this unit was found, so the move was not linked. It is not the Walibi Belgium Jumbo Jet.",
+  "description": "Schwarzkopf Jumbo Jet with an electric spiral lift. After a short installation at Great Adventure in 1975 and operation on the Canadian National Exhibition midway with Conklin Shows, the ride opened at Amigoland in 1989.",
   "manufacturerIds": [
     "schwarzkopf-gmbh"
   ],
   "sources": [
     {
-      "name": "English Wikipedia — Six Flags Great Adventure",
-      "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
-      "description": "1975 narrative and former table: Schwarzkopf Jumbo Jet, built and tested, removed the same year without a public opening."
+      "name": "Great Adventure History — Jumbo Jet",
+      "url": "https://www.greatadventurehistory.com/JumboJet.htm",
+      "description": "Period photographs and park material place the coaster in the 1975 Fun Fair. Great Adventure leased the ride and removed it in 1975 without a public opening."
     },
     {
-      "name": "Coasterpedia — Six Flags Great Adventure",
-      "url": "https://coasterpedia.net/wiki/Six_Flags_Great_Adventure",
-      "description": "Past roller coasters: Schwarzkopf sit-down, 1975–1975, relocated to the Canadian National Exhibition."
+      "name": "Themeparkfreaks — the two Jumbo Jets",
+      "url": "https://themeparkfreaks.eu/2021/03/oude-jumbo-jet-van-walibi-belgium-duikt-opnieuw-op/",
+      "description": "Traces the 1975 Great Adventure installation through Conklin Shows at the 1982 Canadian National Exhibition. Identifies Conklin’s added upper stair and handrail on the ride at Amigoland, where it opened in 1989. Walibi’s unit was still operating in Belgium."
+    },
+    {
+      "name": "Toronto Metropolitan University — I Was Here, episode 6",
+      "url": "https://continuing.torontomu.ca/ru/iwashere/_/pdf/I_Was_Here_Episode_6.pdf#page=6",
+      "description": "A former Conklin staff member recalls the steel Jumbo Jet at the south end of the CNE midway. The recollection corroborates the installation but does not establish its manufacturing origin or exact dates."
+    },
+    {
+      "name": "Coasterrider — Jumbo Jet at Amigoland",
+      "url": "https://coasterrider.fr/video/jumbo-jet-amigoland",
+      "description": "Firsthand ride report credits Schwarzkopf’s Jet Star 3 model, the 1989 Amigoland opening and William Bouvier’s operation after Conklin Shows. Reports 17 m height and 870 m length."
+    },
+    {
+      "name": "Rollercoaster David — Jumbo Jet at Amigoland",
+      "url": "https://www.youtube.com/watch?v=L1sGVLkJtxA",
+      "description": "On-ride recording published in July 2026 corroborates continued operation in France."
+    },
+    {
+      "name": "Coasterrider — Amigoland, 28 July 2020",
+      "url": "https://coasterrider.fr/luna-park/amigoland/28-juillet-2020",
+      "description": "The account identifies Bouvier as the buyer from Conklin Shows, gives 1989 as the arrival year and records the change from pink to blue."
     }
   ],
   "history": [
     {
       "date": "1975",
-      "title": "Installed, tested, and removed without a public opening",
+      "title": "Installed, tested and removed without a public opening",
       "sources": [
         {
           "name": "English Wikipedia — Six Flags Great Adventure",
           "url": "https://en.wikipedia.org/wiki/Six_Flags_Great_Adventure",
-          "description": "Former table dates the installation and removal to 1975 and says it never opened to the public."
+          "description": "Records testing, removal and the absence of a public opening in 1975."
         },
         {
           "name": "Coasterpedia — Six Flags Great Adventure",
           "url": "https://coasterpedia.net/wiki/Six_Flags_Great_Adventure",
           "description": "Past roller coasters date the installation to 1975 and send it to the Canadian National Exhibition."
+        },
+        {
+          "name": "Great Adventure History — Jumbo Jet",
+          "url": "https://www.greatadventurehistory.com/JumboJet.htm",
+          "description": "Period photographs and park material place the coaster in the 1975 Fun Fair. Great Adventure leased the ride and removed it in 1975 without a public opening."
         }
       ],
       "changes": [
@@ -47,8 +72,125 @@
         {
           "path": "status",
           "newValue": "removed"
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "schwarzkopf-gmbh"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "schwarzkopf-jumbo-jet"
+          }
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "title": "Operating at the Canadian National Exhibition",
+      "description": "Conklin Shows operated the ride at the Toronto midway by this season. The first and last Canadian seasons are unverified.",
+      "sources": [
+        {
+          "name": "Themeparkfreaks — the two Jumbo Jets",
+          "url": "https://themeparkfreaks.eu/2021/03/oude-jumbo-jet-van-walibi-belgium-duikt-opnieuw-op/",
+          "description": "Traces the 1975 Great Adventure installation through Conklin Shows at the 1982 Canadian National Exhibition. Identifies Conklin’s added upper stair and handrail on the ride at Amigoland, where it opened in 1989. Walibi’s unit was still operating in Belgium."
+        },
+        {
+          "name": "Toronto Metropolitan University — I Was Here, episode 6",
+          "url": "https://continuing.torontomu.ca/ru/iwashere/_/pdf/I_Was_Here_Episode_6.pdf#page=6",
+          "description": "A former Conklin staff member recalls the steel Jumbo Jet at the south end of the CNE midway. The recollection corroborates the installation but does not establish its manufacturing origin or exact dates."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1064760",
+          "newValue": "canadian-national-exhibition"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "schwarzkopf-gmbh"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "schwarzkopf-jumbo-jet"
+          }
+        }
+      ]
+    },
+    {
+      "date": "1989",
+      "title": "Opens at Amigoland",
+      "description": "Showman William Bouvier acquired the coaster from Conklin Shows and placed it at the French summer park.",
+      "sources": [
+        {
+          "name": "Themeparkfreaks — the two Jumbo Jets",
+          "url": "https://themeparkfreaks.eu/2021/03/oude-jumbo-jet-van-walibi-belgium-duikt-opnieuw-op/",
+          "description": "Traces the 1975 Great Adventure installation through Conklin Shows at the 1982 Canadian National Exhibition. Identifies Conklin’s added upper stair and handrail on the ride at Amigoland, where it opened in 1989. Walibi’s unit was still operating in Belgium."
+        },
+        {
+          "name": "Coasterrider — Jumbo Jet at Amigoland",
+          "url": "https://coasterrider.fr/video/jumbo-jet-amigoland",
+          "description": "Firsthand ride report credits Schwarzkopf’s Jet Star 3 model, the 1989 Amigoland opening and William Bouvier’s operation after Conklin Shows. Reports 17 m height and 870 m length."
+        },
+        {
+          "name": "Coasterrider — Amigoland, 28 July 2020",
+          "url": "https://coasterrider.fr/luna-park/amigoland/28-juillet-2020",
+          "description": "The account identifies Bouvier as the buyer from Conklin Shows, gives 1989 as the arrival year and records the change from pink to blue."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "canadian-national-exhibition",
+          "newValue": "amigoland"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Refurbished coaster trains return to service",
+      "sources": [
+        {
+          "name": "Themeparkfreaks — spring 2021 work at Amigoland",
+          "url": "https://themeparkfreaks.eu/2021/05/amigoland-pakt-uit-met-nieuwe-attracties-en-renoveert-jumbo-jet/",
+          "description": "A dated report with photographs from the park grounds. Shows Jumbo Jet’s disassembled trains and work on the flume and reports the planned Big Apple replacement."
+        },
+        {
+          "name": "Coasterrider — Amigoland, 22 July 2021",
+          "url": "https://coasterrider.fr/photo/luna-park/amigoland/22-juillet-2021",
+          "description": "Documents the refurbished trains in the summer line-up."
         }
       ]
     }
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "schwarzkopf-jumbo-jet"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 0
+    }
+  }
 }

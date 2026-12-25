@@ -1,23 +1,106 @@
 {
   "id": "freizeitpark-atzmaennig",
   "slug": "freizeitpark-atzmaennig",
-  "draft": true,
-  "name": "Freizeitpark Atzmännig",
+  "draft": false,
+  "name": "Atzmännig Leisure Park",
+  "localName": "Freizeitpark Atzmännig",
   "status": "operating",
+  "destinationId": "atzmaennig",
   "address": {
+    "streetAddress": "Atzmännigstrasse",
+    "postalCode": "8638",
     "locality": "Goldingen",
     "countryCode": "CH"
   },
-  "sources": [
+  "geo": {
+    "lat": 47.285232,
+    "lng": 8.996536
+  },
+  "administrativeHierarchy": [
     {
-      "name": "Sportbahnen Atzmännig",
-      "url": "https://www.atzmaennig.ch/de/sommer/sommerangebote/freizeitpark/?search_highlighter=spielplatz",
-      "description": "The operator lists Nautic-Jet, Seilbähnchen, a motorised car circuit and a swinging ride in the summer park."
+      "adminLevel": 4,
+      "name": "St. Gallen"
     },
     {
-      "name": "Sportbahnen Atzmännig",
-      "url": "https://www.atzmaennig.ch/de/kontakt/lage-anfahrt/",
-      "description": "The operator gives directions to Atzmännig via Goldingen."
+      "adminLevel": 6,
+      "name": "Wahlkreis See-Gaster"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Eschenbach (SG)"
+    }
+  ],
+  "timezone": "Europe/Zurich",
+  "website": "https://www.atzmaennig.ch/aktivitaeten/freizeitpark/",
+  "operation": [
+    {
+      "organizationId": "sportbahnen-atzmaennig",
+      "sources": [
+        {
+          "name": "Sportbahnen Atzmännig AG — company history",
+          "url": "https://www.atzmaennig.ch/atzmaennig/",
+          "description": "The company describes its founding as Skilift Atzmännig AG, its year-round operation and its expansion into a summer leisure park from 1977."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Sportbahnen Atzmännig AG — Freizeitpark",
+      "url": "https://www.atzmaennig.ch/aktivitaeten/freizeitpark/",
+      "description": "Current German name and attraction inventory. The current visitor site and winter 2026/27 notice confirm the venue continues to operate."
+    },
+    {
+      "name": "Sportbahnen Atzmännig AG — English leisure park page",
+      "url": "https://www.seilpark-atzmaennig.ch/en/summer/summer-specials/leisure-park/",
+      "description": "The operator uses Atzmännig Leisure Park in English."
+    },
+    {
+      "name": "Sportbahnen Atzmännig AG — company history",
+      "url": "https://www.atzmaennig.ch/atzmaennig/",
+      "description": "The company describes its founding as Skilift Atzmännig AG, its year-round operation and its expansion into a summer leisure park from 1977."
+    },
+    {
+      "name": "Sportbahnen Atzmännig AG — visitor panorama",
+      "url": "https://www.atzmaennig.ch/wp-content/uploads/2026/06/Atz_Panoramakarte_Neu_04-2560w.jpg",
+      "description": "Shows the valley amusement area and toboggan descent alongside the resort's separately marketed ropes course, mountain trail, food and lodging."
+    },
+    {
+      "name": "Sportbahnen Atzmännig AG — directions and contact",
+      "url": "https://www.atzmaennig.ch/lage-anfahrt/",
+      "description": "The operator gives Goldingen, Atzmännigstrasse for navigation and 8638 Goldingen for its postal address."
+    },
+    {
+      "name": "OpenStreetMap contributors — central playground",
+      "url": "https://www.openstreetmap.org/way/231502490",
+      "description": "The map point sits inside the central playground shown as number 11 on the operator panorama. OSM reverse geocoding provided the administrative hierarchy. Map and hierarchy data are licensed under ODbL."
+    },
+    {
+      "name": "Historical Dictionary of Switzerland — Goldingen",
+      "url": "https://hls-dhs-dss.ch/de/articles/001368/2017-05-18/",
+      "description": "Dates a Freizeitpark to 1990 without specifying an opening event. The operator's anniversary history documents the 1977 summer launch and several valley amusements already installed by the 25th anniversary. The exact date when the collection was first presented as a park remains unclear."
+    }
+  ],
+  "history": [
+    {
+      "date": "1977-05-25",
+      "title": "Summer tobogganing launched",
+      "sources": [
+        {
+          "name": "Sportbahnen Atzmännig AG — anniversary history in the 2011 annual report",
+          "url": "https://seilpark-atzmaennig.ch/media/atzmaennig_jb_2011.pdf#page=38",
+          "description": "Dates the inauguration of the original 700 m slide run to 25 May 1977, with a reported elevation difference of 130 m. The current operator gives 126 m for today's descent."
+        }
+      ],
+      "description": "The toboggan opening established the summer operation. Other rides and play facilities were added over the following decade."
+    },
+    {
+      "date": "2009-05-23",
+      "title": "Valley amusement area",
+      "description": "The photograph shows the lower park by the slide tower and boat pond.",
+      "imageIds": [
+        "96bbee73-9ffd-40f7-975b-f4809d79bf5a"
+      ]
     }
   ]
 }

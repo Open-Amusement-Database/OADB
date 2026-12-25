@@ -1,0 +1,74 @@
+{
+  "id": "atzmaennig-swingolino",
+  "slug": "atzmaennig-swingolino",
+  "draft": false,
+  "name": "Swingolino",
+  "parkId": "freizeitpark-atzmaennig",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A two-seat powered Smart Swing that opened in 2012 and was dismantled in 2022.",
+  "sources": [
+    {
+      "name": "Airtimers — Smart Swing ride report",
+      "url": "https://migrate.airtimers.com/neuheiten-check-smart-swing/0015761/",
+      "description": "The September 2012 on-site review names the Atzmännig installation Swingolino and identifies it as an ABC Rides Smart Swing with two seats. It describes a separate installation at Sinsheim."
+    },
+    {
+      "name": "Sportbahnen Atzmännig AG — 2012 annual report",
+      "url": "https://www.atzmaennig.ch/media/8310307_atzmaennig_broschur_jahresbericht.pdf#page=22",
+      "description": "Confirms the ride was built for the 2012 summer season."
+    },
+    {
+      "name": "Sportbahnen Atzmännig AG — 2022 annual report",
+      "url": "https://www.atzmaennig.ch/media/atzmaennig_geschaeftsbericht_2022_gzd_1_.pdf#page=10",
+      "description": "Confirms the inoperable installation was dismantled in 2022."
+    }
+  ],
+  "history": [
+    {
+      "date": "2012",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Sportbahnen Atzmännig AG — 2012 annual report",
+          "url": "https://www.atzmaennig.ch/media/8310307_atzmaennig_broschur_jahresbericht.pdf#page=22",
+          "description": "Confirms the ride was installed for the summer season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Dismantled",
+      "sources": [
+        {
+          "name": "Sportbahnen Atzmännig AG — 2022 annual report",
+          "url": "https://www.atzmaennig.ch/media/atzmaennig_geschaeftsbericht_2022_gzd_1_.pdf#page=10",
+          "description": "The company reports dismantling the inoperable installation."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "abc-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "abc-rides-smart-swing"
+  },
+  "capacity": {
+    "ridersPerCycle": 2
+  }
+}

@@ -2,16 +2,13 @@
   "id": "meli-park-djinn",
   "slug": "meli-park-djinn",
   "draft": false,
-  "parkId": "q3305037",
-  "name": "Djinn — Vliegend Tapijt",
+  "parkId": "q15242976",
+  "name": "1001 Nights",
   "status": "removed",
   "environment": "outdoor",
-  "description": "A removed flying-carpet fairground ride, added to Meli Park in 1984.",
-  "rideModel": "unknown",
-  "imageIds": [
-    "fef373b2-933a-4659-b2d3-c4d56469d546"
-  ],
-  "primaryImageId": "fef373b2-933a-4659-b2d3-c4d56469d546",
+  "rideModel": {
+    "rideModelId": "weber-1001-nacht"
+  },
   "sources": [
     {
       "name": "PlopsaFansite — Meli Park history",
@@ -27,6 +24,11 @@
       "name": "Wikimedia Commons — MeliparkDjin",
       "url": "https://commons.wikimedia.org/wiki/File:MeliparkDjin.jpg",
       "description": "1995 photograph directly depicting the Djinn installation at Meli Park."
+    },
+    {
+      "name": "Coasterpedia — 1001 Nights at Loudoun Castle",
+      "url": "https://coasterpedia.net/wiki/1001_Nights_(Loudoun_Castle)",
+      "description": "Identifies Raymond Codona’s 32-seat Weber ride as Meli Park’s Djinn, then 1001 Nacht at Leisureland in 2000 and 1001 Nights at Loudoun Castle in 2001."
     }
   ],
   "history": [
@@ -39,8 +41,114 @@
           "path": "status",
           "newValue": "operating"
         }
+      ],
+      "sources": [
+        {
+          "name": "PlopsaFansite — Meli Park history",
+          "url": "https://plopsafansite.be/DePanne/MeliPark/Geschiedenis.htm",
+          "description": "Specialist historical overview identifies Djinn/Vliegend Tapijt as a Meli Park attraction opened in 1984."
+        }
+      ]
+    },
+    {
+      "date": "1995-08",
+      "title": "Djinn at Meli Park",
+      "sources": [
+        {
+          "name": "Wikimedia Commons — MeliparkDjin",
+          "url": "https://commons.wikimedia.org/wiki/File:MeliparkDjin.jpg",
+          "description": "1995 photograph directly depicting the Djinn installation at Meli Park."
+        }
+      ],
+      "imageIds": [
+        "fef373b2-933a-4659-b2d3-c4d56469d546"
+      ]
+    },
+    {
+      "date": "1999",
+      "title": "Last reported season at this site",
+      "sources": [
+        {
+          "name": "Coasterpedia — 1001 Nights at Loudoun Castle",
+          "url": "https://coasterpedia.net/wiki/1001_Nights_(Loudoun_Castle)",
+          "description": "Identifies Raymond Codona’s 32-seat Weber ride as Meli Park’s Djinn, then 1001 Nacht at Leisureland in 2000 and 1001 Nights at Loudoun Castle in 2001."
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Season at Leisureland",
+      "sources": [
+        {
+          "name": "Coasterpedia — 1001 Nights at Loudoun Castle",
+          "url": "https://coasterpedia.net/wiki/1001_Nights_(Loudoun_Castle)",
+          "description": "Identifies Raymond Codona’s 32-seat Weber ride as Meli Park’s Djinn, then 1001 Nacht at Leisureland in 2000 and 1001 Nights at Loudoun Castle in 2001."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3305037",
+          "newValue": "currys-funpark-salthill"
+        },
+        {
+          "path": "name",
+          "oldValue": "Djinn — Vliegend Tapijt",
+          "newValue": "1001 Nacht"
+        },
+        {
+          "path": "description",
+          "oldValue": "A removed flying-carpet fairground ride, added to Meli Park in 1984."
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Season at Loudoun Castle",
+      "sources": [
+        {
+          "name": "Coasterpedia — 1001 Nights at Loudoun Castle",
+          "url": "https://coasterpedia.net/wiki/1001_Nights_(Loudoun_Castle)",
+          "description": "Identifies Raymond Codona’s 32-seat Weber ride as Meli Park’s Djinn, then 1001 Nacht at Leisureland in 2000 and 1001 Nights at Loudoun Castle in 2001."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "currys-funpark-salthill",
+          "newValue": "q15242976"
+        },
+        {
+          "path": "name",
+          "oldValue": "1001 Nacht",
+          "newValue": "1001 Nights"
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Left Loudoun Castle",
+      "sources": [
+        {
+          "name": "Coasterpedia — 1001 Nights at Loudoun Castle",
+          "url": "https://coasterpedia.net/wiki/1001_Nights_(Loudoun_Castle)",
+          "description": "Identifies Raymond Codona’s 32-seat Weber ride as Meli Park’s Djinn, then 1001 Nacht at Leisureland in 2000 and 1001 Nights at Loudoun Castle in 2001."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
       ]
     }
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "weber-fahrgeschaefte"
+  ],
+  "capacity": {
+    "simultaneousRiders": 32
+  }
 }
