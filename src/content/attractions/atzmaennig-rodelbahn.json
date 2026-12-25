@@ -1,0 +1,81 @@
+{
+  "id": "atzmaennig-rodelbahn",
+  "slug": "atzmaennig-rodelbahn",
+  "draft": false,
+  "name": "Rodelbahn",
+  "parkId": "freizeitpark-atzmaennig",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A gravity-powered summer toboggan run in a steel trough. The chairlift takes riders to the middle station, where single and double sleds are available.",
+  "sources": [
+    {
+      "name": "Sportbahnen Atzmännig AG — Rodelbahn",
+      "url": "https://www.atzmaennig.ch/aktivitaeten/rodelbahn/",
+      "description": "Current operator description gives a 700 m descent, an elevation difference of 126 m, tunnels, bridges, single and double sleds and access via the chairlift middle station."
+    },
+    {
+      "name": "Wiegand — Atzmännig references",
+      "url": "https://www.wiegandslide.com/produkte/sommerrodelbahnen/referenzen.html",
+      "description": "Wiegand lists 700 m in 1977 and an extension to 750 m in 1984. The current operator gives 700 m for the descent, and the sources do not explain the difference."
+    },
+    {
+      "name": "OpenStreetMap contributors — Sommerrodelbahn Atzmännig",
+      "url": "https://www.openstreetmap.org/way/231502479",
+      "description": "Names the mapped descent. ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1977-05-25",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Sportbahnen Atzmännig AG — anniversary history in the 2011 annual report",
+          "url": "https://seilpark-atzmaennig.ch/media/atzmaennig_jb_2011.pdf#page=38",
+          "description": "Dates the inauguration of the original 700 m slide run to 25 May 1977, with a reported elevation difference of 130 m. The current operator gives 126 m for today's descent."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1984",
+      "title": "Existing descent extended",
+      "sources": [
+        {
+          "name": "Wiegand — Atzmännig references",
+          "url": "https://www.wiegandslide.com/produkte/sommerrodelbahnen/referenzen.html",
+          "description": "The reference lists the same installation at 700 m in 1977 and an extension to 750 m in 1984. The present operator advertises 700 m. The sources do not account for the difference after the extension."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
+  "rideModel": {
+    "rideModelId": "wiegand-summer-toboggan-run"
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "dropM": 126
+    },
+    "lengthM": 700
+  },
+  "imageIds": [
+    "af896f9a-6638-452d-97e5-4baa222c2c72"
+  ],
+  "primaryImageId": "af896f9a-6638-452d-97e5-4baa222c2c72"
+}
