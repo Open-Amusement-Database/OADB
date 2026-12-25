@@ -9,7 +9,6 @@ Checked 24 December 2026. The batch began with 18 draft IDs across nine countrie
 | Spain | `pps-park-platja-d-aro` | [PP’s Park](https://www.ppspark.com/es/), Platja d’Aro | Check [Ciclón](../../src/content/attractions/montjuic-ciclon.json) and [Mississippi](../../src/content/attractions/montjuic-barco-mississippi.json) for Montjuïc transfers before adding rides. |
 | France | `amigoland` | [Amigoland](https://letsgrau.com/que-faire/toutes-les-activites/experience-en-camargue/parc-dattractions-amigoland/), Le Grau-du-Roi | Check seasonal continuity and the [Jumbo Jet transfer lead](../reports/unmatched-rides/united-states.md) for [sfga-jumbo-jet](../../src/content/attractions/sfga-jumbo-jet.json). |
 | France | `luna-park-argeles-sur-mer` | [Luna Park Argelès-sur-Mer](https://www.ville-argelessurmer.fr/port/professionnels-du-port/loisirs-et-activites/luna-park), Argelès-sur-Mer | Check the site’s seasonal continuity and distinguish recurring and visiting rides. |
-| Ireland | `currys-funpark-salthill` | [Curry’s Funpark Salthill](https://www.galwaytourism.ie/things-to-do/leisure-centres/leisureland/), Galway | Check fixed park status and movement of rides between Salthill and Portrush. |
 | Italy | `luna-park-strabilia` | [Luna Park Strabilia](https://www.lunaparkstrabilia.it/attrazioni.aspx), Lignano Sabbiadoro | Verify recurring installations and the dates of any visiting rides. |
 | Italy | `luna-park-di-caorle` | [Luna Park di Caorle](https://www.caorle.eu/organizza-la-vacanza/vacanze-in-famiglia/luna-park/), Caorle | Check the recurring site and individual ride names. Separate the [Pra’ delle Torri resort park](https://www.pradelletorri.it/caorle/luna-park-parco-divertimenti/). |
 | Poland | `baltowski-kompleks-turystyczny` | [Bałtowski Kompleks Turystyczny](https://juraparkbaltow.pl/atrakcje/park-rozrywki/), Bałtów | Verify the relationship between the amusement area and JuraPark Bałtów within the complex. |
@@ -29,6 +28,10 @@ European park drafts, batch 2. Queue exactly these 18 park IDs in the order give
 
 For each assigned park, perform a full OADB park and attraction audit. Use its row in .oadb-agent/research-notes/europe-parks-2.md and the country’s unmatched rides. Verify status, scope and site continuity, especially for seasonal parks. Reconcile current and former rides, relocations and amenities. Apply sourced changes, review Commons images and assess publication. Follow Park Desk deferrals.
 ```
+
+## Open ownership question
+
+- **Curry’s Funpark Salthill** (`currys-funpark-salthill`). The [2022 award](https://irl.eu-supply.com/ctm/Supplier/PublicPurchase/193658/1/1) names Currys Funpark, 9615350K. The [operator terms](https://www.currysfunpark.com/terms-of-use) use a trading name. Obtain the current signed concession or a registration linking that identifier to a legal undertaking before assigning the amusement business to [NI624062](https://find-and-update.company-information.service.gov.uk/company/NI624062) or another company. Check direct and ultimate ownership independently of the council’s ownership of the wider site.
 
 ## Outside the full research queue
 
