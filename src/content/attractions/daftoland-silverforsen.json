@@ -1,0 +1,62 @@
+{
+  "id": "daftoland-silverforsen",
+  "slug": "daftoland-silverforsen",
+  "draft": false,
+  "name": "Silverforsen",
+  "parkId": "daftoland",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Two-lift log flume with open log-shaped boats.",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 120
+  },
+  "manufacturerIds": [
+    "interlink-lg"
+  ],
+  "rideModel": {
+    "rideModelId": "interlink-log-flume"
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "lengthM": 215
+  },
+  "capacity": {
+    "ridersPerHour": 500,
+    "ridersPerHourMethod": "claimed"
+  },
+  "history": [
+    {
+      "date": "2011",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Interlink — Silverforsen installation",
+          "url": "https://www.interlink-lg.com/case-studies/silverforsen/",
+          "description": "Identifies its 2011 Log Flume. Interlink gives approximately 215 m of course, 4 m and 7 m lifts, a 9 m station and a claimed hourly capacity of about 500."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Daftöland — current attraction directory",
+      "url": "https://www.dafto.se/daftoland/attraktioner",
+      "description": "Confirms the operating log flume and rider height limits."
+    },
+    {
+      "name": "Interlink — Silverforsen installation",
+      "url": "https://www.interlink-lg.com/case-studies/silverforsen/",
+      "description": "Identifies its 2011 Log Flume. Interlink gives approximately 215 m of course, 4 m and 7 m lifts, a 9 m station and a claimed hourly capacity of about 500."
+    }
+  ]
+}
