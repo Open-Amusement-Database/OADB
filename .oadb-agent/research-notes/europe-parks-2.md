@@ -16,7 +16,6 @@ Checked 24 December 2026. The batch began with 18 draft IDs across nine countrie
 | Poland | `farma-iluzji` | [Farma Iluzji](https://farmailuzji.pl/atrakcje/), Mościska | Confirm ride types and any equipment replacements. |
 | Poland | `park-swiat-marzen-inwald` | [Park Świat Marzeń Inwałd](https://parkswiatmarzen.pl/atrakcje/duzy-lunapark/), Inwałd | Reconcile the miniature park and Lunapark under one park and check the neighbouring attractions’ boundaries. |
 | Poland | `pomerania-fun-park` | [Pomerania Fun Park](https://parkpomerania.pl/karuzela/), Pyszka | Verify the two dodgem circuits and distinguish the dry park from the pools. |
-| Romania | `miramagica-herastrau` | [Miramagica Herăstrău](https://www.miramagicaherastrau.ro/distractii.html), Bucharest | Check former names and the amusement area’s history in Herăstrău Park. |
 | Romania | `oraselul-copiilor-bucharest` | [Orășelul Copiilor](https://webcamromania.ro/agrement/bucuresti-sector-4/oraselul-copiilor/), Bucharest | Check current ride operators and boundaries against the adjoining Tineretului park. |
 | Sweden | `daftoland` | [Daftöland](https://www.dafto.se/daftoland/attraktioner), Strömstad | Check opening years and any transfers, separating park facilities from the resort. |
 | Sweden | `kneippbyn-sommarland` | [Kneippbyn Sommarland](https://kneippbyn.se/utbud/kalkracet/), Visby | Check its predecessors and the shared ticket relationship with Vattenland. |
