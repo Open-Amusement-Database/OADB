@@ -1,9 +1,9 @@
 {
   "id": "butlins-ayr-historic-funfair-looping-star",
   "slug": "butlins-ayr-historic-funfair-looping-star",
-  "name": "Looping Star",
-  "parkId": "butlins-ayr-historic-funfair",
-  "status": "removed",
+  "name": "Loop Max Adrenaline",
+  "parkId": "luna-park-sunny-beach",
+  "status": "operating",
   "attractionType": "ride",
   "draft": false,
   "sources": [
@@ -13,9 +13,370 @@
       "description": "Records Looping Star and removal of the fair and chairlift at conversion from Butlins Ayr."
     },
     {
-      "name": "RCDB — Looping Star",
+      "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+      "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+      "description": "Traces the Pinfari through Ayr, Margate, Camelot, Southport and Varna. Gives a 2012–13 opening window at Sunny Beach, a 365 m circuit, 11 m height, chain lift, one inversion and 12 seats. Three four-seat cars have shoulder restraints."
+    },
+    {
+      "name": "Ross Explores — My first rollercoaster!",
+      "url": "https://rossexplores.com/other-attractions/my-first-rollercoaster/",
+      "description": "An Ayr rider recalls Looping Star and its removal in 1998, and identifies the later Margate, Camelot, Varna and Sunny Beach installations."
+    },
+    {
+      "name": "Richard Bannister — 4 June 2017",
+      "url": "https://www.bannister.org/coasters/trips/2017/0604.htm",
+      "description": "Identifies the Sunny Beach ZL42 with the former Margate, Camelot, Southport and Varna coaster and describes its repainted train and boarding platform."
+    },
+    {
+      "name": "Richard Bannister — ZL42 ride log",
+      "url": "https://www.bannister.org/coasters/parks/sp_zl42s.htm",
+      "description": "Links Southport’s 2008 Storm and Sunny Beach’s Loop Max Adrenaline under ride 1314. Lists 2012 for Sunny Beach, separate from the later Southport machine."
+    },
+    {
+      "name": "Ride Review — Sunny Beach on-ride video",
+      "url": "https://www.youtube.com/watch?v=lLtxlGzBmcM",
+      "description": "Identifies the ride at Luna Park Sunny Beach in a video published on 17 February 2025."
+    },
+    {
+      "name": "Single Rider Reak — Loop Max Adrenaline, 24 March 2026",
+      "url": "https://www.youtube.com/watch?v=mNu54J_PwXY",
+      "description": "Identifies the looping coaster at Luna Park Sunny Beach in a 2026 feature."
+    },
+    {
+      "name": "RCDB — Looping Star at Ayr",
       "url": "https://rcdb.com/1384.htm",
-      "description": "Traces the coaster through Ayr, Dreamland, Camelot and Bulgaria; present venue status not independently checked."
+      "description": "The relocation list omits Southport. The 2008 and 2017 rider accounts and the ZL42 log document that installation."
+    }
+  ],
+  "manufacturerIds": [
+    "pinfari"
+  ],
+  "rideModel": {
+    "rideModelId": "pinfari-zl42"
+  },
+  "environment": "outdoor",
+  "vehicles": {
+    "carsPerTrain": 3,
+    "seatsPerVehicle": 12,
+    "restraintType": "overTheShoulder"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 365,
+    "metrics": {
+      "heightM": 11,
+      "inversionsCount": 1
+    }
+  },
+  "history": [
+    {
+      "date": "1987",
+      "title": "Looping Star opened at Butlin’s Ayr",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Looping Star"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Dates the original Ayr installation to 1987."
+        },
+        {
+          "name": "Butlins Memories — timeline",
+          "url": "https://www.butlins-memories.com/other/timeline.htm",
+          "description": "Records Looping Star and removal of the fair and chairlift at conversion from Butlins Ayr."
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Last season at Ayr",
+      "sources": [
+        {
+          "name": "Ross Explores — My first rollercoaster!",
+          "url": "https://rossexplores.com/other-attractions/my-first-rollercoaster/",
+          "description": "An Ayr rider recalls Looping Star and its removal in 1998, and identifies the later Margate, Camelot, Varna and Sunny Beach installations."
+        }
+      ]
+    },
+    {
+      "date": "1999",
+      "title": "Looping Star opened at Dreamland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "butlins-ayr-historic-funfair",
+          "newValue": "q3039291"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Reports the 1999 opening at Dreamland after the sale from Ayr."
+        },
+        {
+          "name": "Ross Explores — My first rollercoaster!",
+          "url": "https://rossexplores.com/other-attractions/my-first-rollercoaster/",
+          "description": "An Ayr rider recalls Looping Star and its removal in 1998, and identifies the later Margate, Camelot, Varna and Sunny Beach installations."
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Last season at Margate",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Reports two seasons at Dreamland before replacement."
+        },
+        {
+          "name": "Joyland Books — 2001 news archive",
+          "url": "https://www.joylandbooks.com/news2001_1.htm",
+          "description": "Identifies The Gauntlet as the coaster from Dreamland. The replacement Looping Star at Margate came from Camelot and was a different ride."
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "Reopened as The Gauntlet at Camelot",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3039291",
+          "newValue": "q2934740"
+        },
+        {
+          "path": "name",
+          "oldValue": "Looping Star",
+          "newValue": "The Gauntlet"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Joyland Books — 2001 news archive",
+          "url": "https://www.joylandbooks.com/news2001_1.htm",
+          "description": "Identifies The Gauntlet as the coaster from Dreamland. The replacement Looping Star at Margate came from Camelot and was a different ride."
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Last season at Camelot before new trains and repainting",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Dates the end at Camelot to 2006 and reports new trains and repainting before Southport."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Operated as Storm at Southport",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2934740",
+          "newValue": "q3338999"
+        },
+        {
+          "path": "name",
+          "oldValue": "The Gauntlet",
+          "newValue": "Storm"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Richard Bannister — 21 September 2008",
+          "url": "https://www.bannister.org/coasters/trips/2008/0921.htm",
+          "description": "Records riding Storm at Southport as number 1314, confirming it operated there despite its omission from some relocation lists."
+        },
+        {
+          "name": "Richard Bannister — ZL42 ride log",
+          "url": "https://www.bannister.org/coasters/parks/sp_zl42s.htm",
+          "description": "Links Southport’s 2008 Storm and Sunny Beach’s Loop Max Adrenaline under ride 1314. Lists 2012 for Sunny Beach, separate from the later Southport machine."
+        },
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Identifies Storm on the former Traumatizer site, with red track and blue supports."
+        }
+      ],
+      "imageIds": [
+        "5f34ae90-41ab-4800-92e8-4353badc537e"
+      ]
+    },
+    {
+      "date": "2008-10",
+      "title": "Southport engagement ended",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Reports dismantling after the October 2008 close."
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Opened in Varna’s Sea Garden",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3338999",
+          "newValue": "detski-kat-varna"
+        },
+        {
+          "path": "name",
+          "oldValue": "Storm",
+          "newValue": "Roller Coaster"
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "simultaneousRiders": 12,
+            "notes": "The reported ride time was about one minute."
+          }
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 120
+          }
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "metrics": {
+              "inversionsCount": 1,
+              "maxGForce": 3
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Bulgarian National Television — 10 August 2009",
+          "url": "https://bntnews.bg/bg/a/12998-svryhskorostno_vlakche_v_morskata_gradina_na_varna",
+          "description": "Describes the new looping coaster at the Sea Garden children’s park, 12 passengers, 1.20 m minimum, about one minute and 3 g. Its 400 m report is less precise than the 365 m specification. No track alteration is documented."
+        },
+        {
+          "name": "Richard Bannister — 4 June 2017",
+          "url": "https://www.bannister.org/coasters/trips/2017/0604.htm",
+          "description": "Identifies the Sunny Beach ZL42 with the former Margate, Camelot, Southport and Varna coaster and describes its repainted train and boarding platform."
+        },
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Uses the generic name Roller Coaster for this installation in Varna."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "2011",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+              "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+              "description": "Gives the last Varna season as 2011 or 2012 and the opening at Sunny Beach as 2012 or 2013."
+            }
+          ]
+        },
+        {
+          "date": "2012",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+              "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+              "description": "Gives the last Varna season as 2011 or 2012 and the opening at Sunny Beach as 2012 or 2013."
+            }
+          ]
+        }
+      ],
+      "title": "Last season in Varna",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Reports the last Varna season as 2011 or 2012 and the next opening in 2012 or 2013."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "2012",
+          "sources": [
+            {
+              "name": "Richard Bannister — ZL42 ride log",
+              "url": "https://www.bannister.org/coasters/parks/sp_zl42s.htm",
+              "description": "Links Southport’s 2008 Storm and Sunny Beach’s Loop Max Adrenaline under ride 1314. Lists 2012 for Sunny Beach, separate from the later Southport machine."
+            },
+            {
+              "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+              "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+              "description": "Gives the last Varna season as 2011 or 2012 and the opening at Sunny Beach as 2012 or 2013."
+            }
+          ]
+        },
+        {
+          "date": "2013",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+              "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+              "description": "Gives the last Varna season as 2011 or 2012 and the opening at Sunny Beach as 2012 or 2013."
+            }
+          ]
+        }
+      ],
+      "title": "Reopened at Luna Park Sunny Beach",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "detski-kat-varna",
+          "newValue": "luna-park-sunny-beach"
+        },
+        {
+          "path": "name",
+          "oldValue": "Roller Coaster",
+          "newValue": "Loop Max Adrenaline"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Richard Bannister — 4 June 2017",
+          "url": "https://www.bannister.org/coasters/trips/2017/0604.htm",
+          "description": "Identifies the Sunny Beach ZL42 with the former Margate, Camelot, Southport and Varna coaster and describes its repainted train and boarding platform."
+        },
+        {
+          "name": "Richard Bannister — ZL42 ride log",
+          "url": "https://www.bannister.org/coasters/parks/sp_zl42s.htm",
+          "description": "Links Southport’s 2008 Storm and Sunny Beach’s Loop Max Adrenaline under ride 1314. Lists 2012 for Sunny Beach, separate from the later Southport machine."
+        },
+        {
+          "name": "Coasterpedia contributors — Loop Max Adrenaline (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Storm_(New_Pleasureland_Southport)",
+          "description": "Reports the last Varna season as 2011 or 2012 and the next opening in 2012 or 2013."
+        }
+      ]
     }
   ]
 }

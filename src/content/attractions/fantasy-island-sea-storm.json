@@ -11,7 +11,52 @@
       "name": "Fantasy Island — rides and attractions",
       "url": "https://www.fantasyislandresort.co.uk/rides-attractions/",
       "description": "2026 operator directory names the ride or visitor attraction."
+    },
+    {
+      "name": "Coasterpedia contributors — Sea Storm (Fantasy Island)",
+      "url": "https://coasterpedia.net/wiki/Sea_Storm_(Fantasy_Island)",
+      "description": "Links Baron Hart’s 2014 Tramore loan to Fantasy Island in 2017. Its 2026 closure field conflicts with both its narrative and the operator’s directory. CC BY-SA."
+    },
+    {
+      "name": "Coasterpedia contributors — Tramore Amusement Park",
+      "url": "https://coasterpedia.net/wiki/Tramore_Amusement_Park",
+      "description": "Gives the 2014 name Happy Sailor. CC BY-SA."
+    },
+    {
+      "name": "Fantasy Island — Sea Storm",
+      "url": "https://www.fantasyislandresort.co.uk/rides-and-attractions/sea-storm/",
+      "description": "The operator continues to advertise the ride with a 1.2 m minimum height."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2014",
+      "title": "On loan at Tramore as Happy Sailor"
+    },
+    {
+      "date": "2017",
+      "title": "Opened at Fantasy Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "tramore-amusement-leisure-park",
+          "newValue": "q5434306"
+        },
+        {
+          "path": "name",
+          "oldValue": "Happy Sailor",
+          "newValue": "Sea Storm"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "mack-sea-storm-ride"
+  }
 }

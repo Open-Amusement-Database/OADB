@@ -1,0 +1,82 @@
+{
+  "id": "la-ronde-condor",
+  "slug": "condor",
+  "draft": false,
+  "parkId": "q1132664",
+  "name": "Condor",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "HUSS Condor spinning tower ride opened at La Ronde in 1990 (27 m ascent per operator). Kept separate from sfmm-astroworld-condor pending serial confirmation.",
+  "location": {
+    "lat": 45.5241891,
+    "lng": -73.5345606
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "rideModel": {
+    "rideModelId": "huss-condor"
+  },
+  "heightRestrictionCm": {
+    "min": 99,
+    "minUnaccompanied": 140
+  },
+  "capacity": {
+    "ridersPerCycle": 56
+  },
+  "vehicles": {
+    "restraintType": "seatbelt"
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 27
+    }
+  },
+  "sources": [
+    {
+      "name": "La Ronde: Condor (official page)",
+      "url": "https://laronde.com/en/attraction/condor/",
+      "description": "Official 2026 page lists 27 m ascent on the central mast (55 in alone, 39 in accompanied). Note Coasterpedia erroneously prints 105 m (likely 105 ft). Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Site Map (PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/2026_CarteSite_48x36_LOWRES.pdf",
+      "description": "Official 2026 visitor map visually inspected; numbers rides #1 to #37, dining outlets #38 to #71, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Guest Accessibility Guide (EN PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/Guide-EN.pdf",
+      "description": "Official 54-page 2026 accessibility guide documenting height requirements, restraint systems, ride descriptions, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "Coasterpedia: Condor (La Ronde)",
+      "url": "https://coasterpedia.net/wiki/Condor_(La_Ronde)",
+      "description": "Documents 1990 opening, HUSS Condor model, and 56 riders per cycle."
+    },
+    {
+      "name": "OpenStreetMap contributors: Condor (node/427850307)",
+      "url": "https://www.openstreetmap.org/node/427850307",
+      "description": "Coordinate 45.5241891, -73.5345606 inside La Ronde way/25899247. OpenStreetMap data is available under the ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1990",
+      "title": "Opened at La Ronde",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Condor (La Ronde)",
+          "url": "https://coasterpedia.net/wiki/Condor_(La_Ronde)",
+          "description": "Secondary ride specifications, manufacturer, and opening history. Checked 2026-12-24."
+        }
+      ]
+    }
+  ]
+}

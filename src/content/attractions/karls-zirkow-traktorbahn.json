@@ -1,0 +1,123 @@
+{
+  "id": "karls-zirkow-traktorbahn",
+  "slug": "karls-zirkow-traktorbahn",
+  "draft": false,
+  "name": "Traktorbahn",
+  "sources": [
+    {
+      "name": "Karls — 2026–27 Zirkow village map",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/ff2d63d2-e721-11f1-9b86-52544d1a2c37/zir_dorfkarte_dinlang_8seitig_zickzack_2.pdf",
+      "description": "Zirkow winter map, Erlebnisse entry 24."
+    },
+    {
+      "name": "Tourismusverband Mecklenburg-Vorpommern — 4 May 2012",
+      "url": "https://www.lifepr.de/pressemitteilung/tourismusverband-mecklenburg-vorpommern-ev/karls-erlebnis-dorf-erffnet-im-mai-auf-rgen/boxid/311431",
+      "description": "Announced the 12 May 2012 opening, a 35,000 m² Erlebnis-Dorf with a market, dining, and a kart track, cable ride and tractor ride."
+    },
+    {
+      "name": "FamilienkulTour — Zirkow",
+      "url": "https://www.familienkultour.de/sport-und-spiel/mecklenburg-v/karls-erlebnishof-ruegen-in-zirkow/",
+      "description": "Confirms the tractor experience was operating after the park opened."
+    },
+    {
+      "name": "Karls",
+      "url": "https://karls.de/zirkow/ausflugsziel-ruegen/",
+      "description": "Describes the year-round Zirkow park, indoor and outdoor attractions, food, market and seasonal maize maze."
+    },
+    {
+      "name": "Karls — Zirkow day-ticket flyer",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/4a114abe-b58a-11f0-9850-52544d1a2c37/flyer_tageskarte_zirkow_2025.pdf",
+      "description": "Zirkow’s 2025 leaflet lists Traktorbahn, Erdbeer-Raupenbahn, Rallye Kuhrios and Pfannkuchen-Schleuder and gives their admission rules."
+    },
+    {
+      "name": "Karls",
+      "url": "https://karls.de/erlebnisse/treggerbahn/",
+      "description": "Describes the winter decorations on the regular tractor circuit. Its February 2025 rebuild account refers to Rövershagen."
+    },
+    {
+      "name": "Karls",
+      "url": "https://karls.de/erlebnisse/erlebnis-pfad/",
+      "description": "Places Zirkow’s walking obstacle trail around this tractor course."
+    },
+    {
+      "name": "Tourismusverband Mecklenburg-Vorpommern — Grusel-Oktober",
+      "url": "https://www.auf-nach-mv.de/veranstaltungssuche/e-grusel-oktober-bei-karls-in-zirkow",
+      "description": "Lists the 31 October 2026 Zirkow family evening with the Grusel-Feuer-Treggerbahn, ice disco, performers and candy demonstration."
+    },
+    {
+      "name": "Karls — 27 May 2021 reopening announcement",
+      "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/7b6490f2-bfa9-11eb-88cf-000000000000/pm_17_21_karls_fahrgeschaeftemv_final.pdf#page=1",
+      "description": "Includes Zirkow in the reopening of outdoor rides on 28 May 2021. It is not the first opening of the tractor ride or coaster."
+    }
+  ],
+  "parkId": "karls-erlebnis-dorf-zirkow",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "mixed",
+  "description": "A tractor ride through the park with illuminated animal figures along the course in winter.",
+  "rideModel": "unknown",
+  "history": [
+    {
+      "date": "2012",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "description": "A tractor ride was part of the opening estate. The original equipment’s continuity has not been established."
+    }
+  ],
+  "overlays": [
+    {
+      "name": "Winter-Treggerbahn",
+      "description": "The regular circuit lit with winter lights and animal figures.",
+      "sources": [
+        {
+          "name": "Karls — 2026–27 Zirkow village map",
+          "url": "https://s3.eu-central-1.amazonaws.com/redaktion.karls/downloads/ff2d63d2-e721-11f1-9b86-52544d1a2c37/zir_dorfkarte_dinlang_8seitig_zickzack_2.pdf",
+          "description": "Zirkow winter map, Erlebnisse entry 24."
+        },
+        {
+          "name": "Karls",
+          "url": "https://karls.de/erlebniskalender/karls-schoenste-weihnachtszeit/",
+          "description": "Describes the Christmas programme with skating, illuminated tractor rides and Stockbrot."
+        },
+        {
+          "name": "Karls",
+          "url": "https://karls.de/erlebniskalender/erdbeer-winter/",
+          "description": "Announces the 2027 programme with skating, family events and seasonal food."
+        }
+      ]
+    },
+    {
+      "name": "Grusel-Feuer-Treggerbahn",
+      "description": "Halloween presentation of the tractor circuit.",
+      "sources": [
+        {
+          "name": "Tourismusverband Mecklenburg-Vorpommern — Grusel-Oktober",
+          "url": "https://www.auf-nach-mv.de/veranstaltungssuche/e-grusel-oktober-bei-karls-in-zirkow",
+          "description": "Lists the 31 October 2026 Zirkow family evening with the Grusel-Feuer-Treggerbahn, ice disco, performers and candy demonstration."
+        }
+      ],
+      "runs": [
+        {
+          "eventId": "karls-zirkow-familien-grusel-abend",
+          "eventRunId": "zirkow-2026",
+          "label": "Familien-Grusel-Abend 2026",
+          "startDate": "2026-10-31",
+          "endDate": "2026-10-31",
+          "status": "confirmed",
+          "sources": [
+            {
+              "name": "Tourismusverband Mecklenburg-Vorpommern — Grusel-Oktober",
+              "url": "https://www.auf-nach-mv.de/veranstaltungssuche/e-grusel-oktober-bei-karls-in-zirkow",
+              "description": "Lists the 31 October 2026 Zirkow family evening with the Grusel-Feuer-Treggerbahn, ice disco, performers and candy demonstration."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

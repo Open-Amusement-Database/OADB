@@ -210,7 +210,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       {parkRegion && (
         <p class="mt-2">
           Park area:{" "}
-          <a href={`/parks/${park.data.slug}/rides?region=${encodeURIComponent(parkRegion.data.id)}`}>
+          <a href={`/parks/${park.data.slug}/regions/${parkRegion.data.slug}`}>
             {parkRegion.data.name}
           </a>
           {parkRegion.data.status === "former" && <span class="meta-text"> · Former area</span>}

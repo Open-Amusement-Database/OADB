@@ -11,6 +11,7 @@ import unittest
 import urllib.error
 import urllib.request
 import zipfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from providers import advertised_modes, permission_mode_options, seven_day
@@ -29,6 +30,26 @@ def launch(root, env):
     )
     url = proc.stdout.readline().strip().split()[-1]
     return proc, url
+
+
+class AntigravityQuota(unittest.TestCase):
+    def test_only_wait_for_the_affected_group_and_a_real_reset(self):
+        from desk import five_hour_reset
+
+        group = "Claude and GPT models"
+        key = group + " · Five-hour"
+        reset = datetime.now(timezone.utc) + timedelta(hours=2)
+        windows = {key: {"remaining": 0, "resetsAt": reset.isoformat()}}
+        warning = "Third-party quota reached."
+        self.assertEqual((group, reset), five_hour_reset(windows, {}, warning, None))
+        self.assertIsNone(five_hour_reset(windows, {}, "Individual quota reached.", None))
+        self.assertIsNone(five_hour_reset(windows, {key: 10}, warning, None))
+        self.assertIsNone(five_hour_reset(windows, {}, "Weekly quota reached.", "claude"))
+        windows[group + " · Weekly"] = {"remaining": 0}
+        self.assertIsNone(five_hour_reset(windows, {}, warning, None))
+        windows[group + " · Weekly"]["remaining"] = 80
+        windows[key]["resetsAt"] = None
+        self.assertIsNone(five_hour_reset(windows, {}, warning, None))
 
 
 class GrokQuota(unittest.TestCase):
@@ -898,6 +919,96 @@ class Acceptance(unittest.TestCase):
             seven_day(
                 {"rateLimits": {"secondary": {"windowDurationMins": 10080, "usedPercent": 101}}}
             )
+
+    def exhaust_five_hour_quota(self, seconds, after_reset=100, **settings):
+        reset = (datetime.now(timezone.utc) + timedelta(seconds=seconds)).isoformat()
+        report = (
+            f"Gemini Models\tFive Hour Limit Remaining\t0%\t{reset}\n"
+            "Gemini Models\tWeekly Limit Remaining\t50%\t\n"
+            "Claude and GPT models\tWeekly Limit Remaining\t100%\t\n"
+            "Claude and GPT models\tFive Hour Limit Remaining\t100%\t"
+        )
+        reports = [report.replace("\t0%", "\t5%"), report, report.replace("\t0%", f"\t{after_reset}%")]
+        (self.ctl / "antigravity-usage").write_text(json.dumps(reports))
+        (self.ctl / "quota-reached").touch()
+        self.action("start", provider="Antigravity", **settings)
+        return reset
+
+    def test_antigravity_wait_resumes_saved_session(self):
+        reset = self.exhaust_five_hour_quota(4)
+        waiting = self.wait(lambda s: s["resumeAt"])
+        self.assertEqual(reset, waiting["resumeAt"])
+        self.assertEqual("Waiting for quota", waiting["runs"][0]["status"])
+        self.assertEqual([], waiting["actives"])
+        self.assertEqual(["alpha"], waiting["inflight"])
+        (self.ctl / "quota-reached").unlink()
+        done = self.wait()
+        self.assertGreaterEqual(datetime.now(timezone.utc), datetime.fromisoformat(reset))
+        self.assertIsNone(done["resumeAt"])
+        self.assertFalse(done["state"].get("blocker"))
+        self.assertEqual(3, done["count"])
+        self.assertEqual("fresh-fixture", (self.ctl / "loaded").read_text())
+        self.assertEqual(["agy alpha", "agy alpha", "agy beta", "agy gamma"],
+                         (self.ctl / "assignments").read_text().splitlines())
+
+    def test_antigravity_no_retry_without_fresh_quota(self):
+        self.exhaust_five_hour_quota(4, after_reset=0, antigravityCutoffs={"Gemini Models · Five-hour": 0})
+        failed = self.wait(error=True)
+        self.assertIn("Could not confirm", failed["error"])
+        self.assertFalse((self.ctl / "loaded").exists())
+
+    def test_antigravity_parallel_workers_wait_together(self):
+        (self.ctl / "overlap").touch()
+        self.exhaust_five_hour_quota(6, workers=2)
+        waiting = self.wait(lambda s: s["resumeAt"])
+        self.assertEqual({"alpha", "beta"}, set(waiting["inflight"]))
+        (self.ctl / "quota-reached").unlink()
+        self.assertEqual(3, self.wait()["count"])
+        self.assertCountEqual(
+            ["agy alpha", "agy beta", "agy alpha", "agy beta", "agy gamma"],
+            (self.ctl / "assignments").read_text().splitlines(),
+        )
+
+    def test_antigravity_positive_cutoff_pauses_instead_of_waiting(self):
+        self.exhaust_five_hour_quota(3600, antigravityCutoffs={"Gemini Models · Five-hour": 1})
+        failed = self.wait(error=True)
+        self.assertIn("below the 1% cutoff", failed["error"])
+        self.assertIsNone(failed["resumeAt"])
+
+    def test_antigravity_cancel_wait_survives_reopen(self):
+        reset = self.exhaust_five_hour_quota(3600)
+        self.wait(lambda s: s["resumeAt"])
+        self.action("pause")
+        paused = self.wait()
+        self.assertIsNone(paused["resumeAt"])
+        self.assertEqual(["alpha"], paused["inflight"])
+        self.action("open", id=self.run_id)
+        state = self.wait()["state"]
+        self.assertIn("Antigravity quota reached", state["blocker"])
+        self.assertNotIn("login", state["blocker"])
+        self.assertNotIn("Private output", json.dumps(state))
+        windows = state["antigravityUsage"]["windows"]
+        self.assertEqual({"remaining": 0, "resetsAt": reset}, windows["Gemini Models · Five-hour"])
+        self.assertIsNone(windows["Claude and GPT models · Five-hour"]["resetsAt"])
+        self.assertFalse((self.ctl / "loaded").exists())
+
+    def test_antigravity_stale_reset_stays_paused(self):
+        self.exhaust_five_hour_quota(-60)
+        failed = self.wait(error=True)
+        self.assertIn("Antigravity quota reached", failed["error"])
+        self.assertEqual(["alpha"], failed["inflight"])
+
+    def test_antigravity_login_hint_requires_auth_error(self):
+        (self.ctl / "fail").touch()
+        self.start("Antigravity")
+        failed = self.wait(error=True)
+        self.assertNotIn("agy acp --login", failed["error"])
+        self.assertNotIn("login", failed["state"]["blocker"])
+        (self.ctl / "auth-required").touch()
+        self.start("Antigravity")
+        failed = self.wait(error=True)
+        self.assertIn("agy acp --login", failed["error"])
+        self.assertIn("agy acp --login", failed["state"]["blocker"])
 
     def test_antigravity_window_cutoffs(self):
         week = "Gemini Models\tWeekly Limit Remaining\t1%\t1970-01-01T00:00:00Z"

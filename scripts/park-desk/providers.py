@@ -62,6 +62,10 @@ def command(provider, always_approve=False):
     raise ValueError("Select a supported provider.")
 
 
+class AuthenticationRequired(ValueError):
+    """ACP requires a sign-in before the client can use the session."""
+
+
 class RPC:
     def __init__(self, args, root, fd=None):
         self.messages = queue.Queue()
@@ -108,6 +112,8 @@ class RPC:
                 )
             if msg.get("id") == request_id and "method" not in msg:
                 if "error" in msg:
+                    if msg["error"].get("code") == -32000:
+                        raise AuthenticationRequired("Authentication required.")
                     raise ValueError(f"{method}: {msg['error'].get('message', 'provider error')}")
                 return msg.get("result", {})
             if "method" in msg:
@@ -305,6 +311,8 @@ class Session:
                     self.message,
                     timeout=180,
                 )
+            except AuthenticationRequired:
+                raise
             except ValueError:
                 pass
         self.resumed = session is not None
@@ -458,8 +466,12 @@ def connect(provider, root, event, permission, fd=None, session_id=None, always_
             authenticate=provider == "Grok Build",
             always_approve=approve,
         )
+    except AuthenticationRequired as e:
+        hint = "Run agy acp --login, then retry." if provider == "Antigravity" else HINT[provider]
+        raise AuthenticationRequired(f"{provider}: {e} {hint}") from e
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
-        raise ValueError(f"{provider}: {e} {HINT[provider]}") from e
+        hint = f" {HINT[provider]}" if rpc is None or provider != "Antigravity" else ""
+        raise ValueError(f"{provider}: {e}{hint}") from e
     finally:
         if rpc:
             rpc.close()
@@ -568,7 +580,7 @@ def antigravity_usage(root):
         capture_output=True, text=True, timeout=30, check=True,
     )
     windows = {}
-    for line in report.stdout.strip().splitlines():
+    for line in report.stdout.splitlines():
         group, window, percent, reset = (field.strip() for field in line.split("\t"))
         if not group or window not in ("Weekly Limit Remaining", "Five Hour Limit Remaining"):
             raise ValueError("Unrecognized Antigravity quota window.")
@@ -578,10 +590,14 @@ def antigravity_usage(root):
         remaining = float(percent[:-1])
         if not 0 <= remaining <= 100:
             raise ValueError("Antigravity quota outside 0–100%.")
-        when = datetime.fromisoformat(reset.replace("Z", "+00:00"))
-        if when.tzinfo is None:
-            raise ValueError("Invalid Antigravity reset time.")
-        windows[key] = {"remaining": remaining, "resetsAt": reset if when.timestamp() > 0 else None}
+        # Unused windows can have an empty final column or an epoch timestamp.
+        if reset:
+            when = datetime.fromisoformat(reset.replace("Z", "+00:00"))
+            if when.tzinfo is None:
+                raise ValueError("Invalid Antigravity reset time.")
+            if when.timestamp() <= 0:
+                reset = None
+        windows[key] = {"remaining": remaining, "resetsAt": reset or None}
     if not windows:
         raise ValueError("Empty Antigravity usage report.")
     return {"at": now(), "windows": windows}

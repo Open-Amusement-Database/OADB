@@ -1,17 +1,17 @@
 {
   "id": "funland-hayling-klondike-gold-mine",
   "slug": "funland-hayling-klondike-gold-mine",
-  "name": "Klondike Gold Mine",
-  "parkId": "q23926547",
+  "name": "Speed Loop",
+  "parkId": "tramore-amusement-leisure-park",
   "status": "removed",
   "attractionType": "ride",
   "draft": false,
-  "description": "Formerly Python Looping Coaster and Klondike Gold Mine at Drayton; subsequently travelled with Euroshow and Deggeller Attractions.",
+  "description": "The looping coaster previously ran as Python and Klondike Gold Mine. After Tramore it went to Deggeller Attractions in the United States.",
   "sources": [
     {
-      "name": "Coasterpedia — Klondike",
+      "name": "Coasterpedia contributors — Klondike",
       "url": "https://coasterpedia.net/wiki/Klondike",
-      "description": "Identifies Drayton 1984–2004, Hayling 2005–2015 and subsequent travelling Euroshow and Deggeller operation; CC BY-SA contributors."
+      "description": "Traces the Drayton and Hayling coaster to Euroshow and Tramore as Speed Loop in 2016–17 before Deggeller acquired it in August 2018. Identifies a steel chain-lift ZL42 with one loop, 1,197.5 ft of track, 36.1 ft height and 12 riders per train. CC BY-SA."
     }
   ],
   "history": [
@@ -56,6 +56,20 @@
       ]
     },
     {
+      "date": "2013-05-18",
+      "title": "Klondike Gold Mine at Funland Hayling Island",
+      "imageIds": [
+        "df04469f-1c4c-49a2-b089-0784089745e3"
+      ],
+      "sources": [
+        {
+          "name": "Wikimedia Commons — Stefan Scheer",
+          "url": "https://commons.wikimedia.org/wiki/File:Klondike_Gold_Mine.jpg",
+          "description": "Photograph at Funland on 18 May 2013, before the move to Tramore."
+        }
+      ]
+    },
+    {
       "date": "2015",
       "title": "Left Funland for travelling operation",
       "sources": [
@@ -65,9 +79,54 @@
           "description": "Identifies Drayton 1984–2004, Hayling 2005–2015 and subsequent travelling Euroshow and Deggeller operation; CC BY-SA contributors."
         }
       ]
+    },
+    {
+      "date": "2016",
+      "title": "Operated at Tramore as Speed Loop",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q23926547",
+          "newValue": "tramore-amusement-leisure-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Klondike Gold Mine",
+          "newValue": "Speed Loop"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Last Tramore season"
+    },
+    {
+      "date": "2018-08",
+      "title": "Acquired by Deggeller Attractions for touring in the United States"
     }
   ],
   "manufacturerIds": [
     "pinfari"
-  ]
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift"
+    ],
+    "metrics": {
+      "inversionsCount": 1,
+      "heightM": 11
+    },
+    "lengthM": 365
+  },
+  "vehicles": {
+    "restraintType": "overTheShoulder",
+    "notes": "Twelve riders per train."
+  },
+  "rideModel": {
+    "rideModelId": "pinfari-zl42"
+  }
 }

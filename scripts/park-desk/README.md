@@ -108,6 +108,12 @@ Grok Build uses the same cutoff field for its included pool. **Check connection*
 
 Antigravity reports remaining percentages for Gemini and for Claude/GPT. **Check connection** shows each window and its reset time when supplied. Each enabled cutoff applies to the run, so set cutoffs for the model groups you want to protect. Park Desk reads usage at connection and dispatch boundaries. A missing configured window or unreadable report pauses dispatch when a cutoff is enabled.
 
+Leave a model group's five-hour cutoff blank or set it to zero to allow automatic resume. When Antigravity stops a worker and usage confirms that group's five-hour quota is exhausted, Park Desk shows the reset time and keeps the assignments. At the reset it checks usage and all configured cutoffs again before resuming. A positive five-hour cutoff, exhausted weekly quota or missing reset time leaves the queue paused for manual review.
+
+Keep the server running during the wait. You can close the browser or work on another queue. Choose **Cancel auto-resume** to stay paused or switch models. Stopping the server also cancels the timer. **Resume research** continues the saved assignments.
+
+Signing in again leaves the quota unchanged. Each new `agy acp` process [reuses your cached sign-in](https://antigravity.google/docs/cli/acp/). If Antigravity requests authentication, check `agy login --status` and sign in with `agy acp --login` if needed.
+
 ### Historical imports
 
 **Historical US runs · November 2026** imports the national starting order, receipts and dispositions from both local research-run folders. The suggested instruction describes continuation of the audit. You can replace it with the original operator wording. The importer verifies each ledger and reachable commit, deduplicates the 17 overlapping Florida rows by stable ID, and cross-checks the remaining order against `national-remaining.tsv`. The recorded start is `ad1e7238` and the equivalent reachable start is `d088323e`.

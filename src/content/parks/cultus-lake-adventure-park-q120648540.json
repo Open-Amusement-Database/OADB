@@ -3,14 +3,323 @@
   "slug": "cultus-lake-adventure-park",
   "wikidataId": "Q120648540",
   "name": "Cultus Lake Adventure Park",
+  "destinationId": "destination-cultus",
+  "featuredAttractionIds": [
+    "cultus-lake-adventure-park-runaway-mine-train",
+    "cultus-lake-adventure-park-cloud-buster",
+    "cultus-lake-adventure-park-round-up-360",
+    "cultus-lake-adventure-park-blastin-barrels",
+    "wild-west-world-kansas-wagons-ho"
+  ],
   "status": "operating",
   "address": {
+    "streetAddress": "3993 Sunnyside Blvd",
+    "postalCode": "V2R 5B5",
     "locality": "Cultus Lake",
+    "region": "British Columbia",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "British Columbia",
-    "wikidataId": "Q1973"
+  "geo": {
+    "lat": 49.0746868,
+    "lng": -121.9777939
   },
-  "draft": true
+  "timezone": "America/Vancouver",
+  "website": "https://www.cultus.com/cultus-lake-adventure-park/",
+  "socials": {
+    "facebook": "https://www.facebook.com/CultusAdventure",
+    "instagram": "https://www.instagram.com/cultuslakeadventurepark/",
+    "youtube": "https://www.youtube.com/@Cultusadventure"
+  },
+  "ownership": [
+    {
+      "organizationId": "sawatzkys-imagination-corporation",
+      "effectiveFrom": "2000",
+      "effectiveTo": "2012",
+      "notes": "Built and operated the original Giggle Ridge Adventure Golf course on the site before selling it in 2012.",
+      "sources": [
+        {
+          "name": "Imagination Corporation: Cultus Lake Adventure Park portfolio",
+          "url": "https://www.imaginationcorporation.com/index-cultus-lake-advanture-park",
+          "description": "Documents that Sawatzky's Imagination Corporation built and operated Giggle Ridge Adventure Golf starting in 2000 and sold it to the Steunenberg family in 2012. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "organizationId": "cultus-lake-waterpark-ltd",
+      "effectiveFrom": "2012",
+      "notes": "Acquired Giggle Ridge Adventure Golf in 2012 and expanded the site into Cultus Lake Adventure Park (dba Cultus Lake Adventure Park), privately owned by Chris and Liz Steunenberg.",
+      "sources": [
+        {
+          "name": "Cultus Lake Adventure Park: Heights and policies (archived September 3, 2026)",
+          "url": "https://web.archive.org/web/2026/https://www.cultus.com/adventure-park-heights/",
+          "description": "Official page updated May 28, 2026 confirming Cultus Lake Waterpark Ltd, dba Cultus Lake Adventure Park, at 3993 Sunnyside Blvd, Cultus Lake, BC is a privately owned business. Checked 2026-12-23."
+        },
+        {
+          "name": "Chilliwack Progress: New theme park opening soon at Cultus Lake (May 29, 2014)",
+          "url": "https://theprogress.com/2014/05/29/new-theme-park-opening-soon-at-cultus-lake/",
+          "description": "Identifies owners Chris and Liz Steunenberg expanding Giggle Ridge into Cultus Lake Adventure Park. Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "cultus-lake-waterpark-ltd",
+      "effectiveFrom": "2014-07",
+      "notes": "Operates the park as Cultus Lake Waterpark Ltd. dba Cultus Lake Adventure Park.",
+      "sources": [
+        {
+          "name": "Cultus Lake Adventure Park: Release of Liability and Waiver Terms (Doc.AP04230014)",
+          "url": "https://web.archive.org/web/20260903033050/https://www.cultus.com/wp-content/uploads/2023/04/Release-of-Liability-and-Waiver-Terms-Adventure-Park.pdf",
+          "description": "Official visitor waiver dated April 15, 2023 and linked from the September 3, 2026 homepage, naming Cultus Lake Waterpark Ltd. dba Cultus Lake Adventure Park. Note: the PDF prints 3393 Sunnyside Blvd, a typo for the verified address 3993 Sunnyside Blvd. Checked 2026-12-23."
+        },
+        {
+          "name": "BC OrgBook: Cultus Lake Waterpark Ltd. (BC0281508)",
+          "url": "https://www.orgbook.gov.bc.ca/entity/BC0281508",
+          "description": "Active BC company registration BC0281508 (CRA BN 129187308). Checked 2026-12-23."
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "British Columbia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Fraser Valley Regional District"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Area H (Cultus Lake/Columbia Valley)"
+    }
+  ],
+  "draft": false,
+  "sources": [
+    {
+      "name": "OpenStreetMap: Cultus Lake Adventure Park (way 506560877)",
+      "url": "https://www.openstreetmap.org/way/506560877",
+      "description": "Canonical polygon for the representative interior point (49.0746868, -121.9777939) and administrative hierarchy (British Columbia, Fraser Valley Regional District, Area H). Derived from OpenStreetMap contributors data (ODbL). Checked 2026-12-23."
+    },
+    {
+      "name": "Wikidata: Cultus Lake Adventure Park (Q120648540)",
+      "url": "https://www.wikidata.org/wiki/Q120648540",
+      "description": "Identity record confirming QID Q120648540, street address, and separation from Cultus Lake Waterpark (Q120720158). Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Park: Directory entry for Cultus Lake Adventure Park",
+      "url": "https://www.cultuslake.bc.ca/directory/cultus-lake-adventure-park/",
+      "description": "Municipal directory confirming official website URL and street address 3993 Sunnyside Blvd, Cultus Lake, BC V2R 5B5. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Homepage (archived September 3, 2026)",
+      "url": "https://web.archive.org/web/20260903033035/https://www.cultus.com/cultus-lake-adventure-park/",
+      "description": "Most recent accessible archive capture of the official homepage confirming active seasonal operation, 2026 ride menu, and linked waiver PDF (live cultus.com returns HTTP 403 to non-browser clients). Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Contact page (archived August 7, 2026)",
+      "url": "https://web.archive.org/web/20260807104948/https://www.cultus.com/adventure-park-contact-us/",
+      "description": "Confirms street address 3993 Sunnyside Blvd, Cultus Lake, BC V2R 5B5. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Release of Liability and Waiver Terms (Doc.AP04230014)",
+      "url": "https://web.archive.org/web/20260903033050/https://www.cultus.com/wp-content/uploads/2023/04/Release-of-Liability-and-Waiver-Terms-Adventure-Park.pdf",
+      "description": "Official visitor waiver naming Cultus Lake Waterpark Ltd. dba Cultus Lake Adventure Park (prints 3393 Sunnyside Blvd, conflicting with 3993 Sunnyside Blvd on contact, heights, municipal, and Wikidata pages). Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Heights and policies (archived September 3, 2026)",
+      "url": "https://web.archive.org/web/2026/https://www.cultus.com/adventure-park-heights/",
+      "description": "Updated May 28, 2026; confirms legal DBA statement and 3993 Sunnyside Blvd address alongside ride height requirements. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Archived homepage (July 9, 2014)",
+      "url": "https://web.archive.org/web/20140709/http://www.cultusadventure.com/",
+      "description": "Inaugural season official site linking Facebook page https://www.facebook.com/CultusAdventure and listing the opening attraction roster including Pedal Power By The Hour. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: About (archived 2014)",
+      "url": "https://web.archive.org/web/2014/http://www.cultusadventure.com/about",
+      "description": "Official 2014 history confirming Giggle Ridge Adventure Golf opened in 2000 (contradicting secondary RCDB/Coasterpedia claims of 2003) and Cultus Lake Adventure Park opened in July 2014. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Archived homepage (December 19, 2017)",
+      "url": "https://web.archive.org/web/20171219202947/https://www.cultusadventure.com/",
+      "description": "Links official Facebook (CultusAdventure), Instagram (cultuslakeadventurepark), and YouTube channel (@Cultusadventure verified via video T562ZKEnkmw). Its Twitter link pointed to sister account @cultuswaterpark, so x is omitted. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Official YouTube channel",
+      "url": "https://www.youtube.com/@Cultusadventure",
+      "description": "Verified via YouTube oEmbed on embedded video T562ZKEnkmw from the 2017 official site (author_name Cultus Lake Adventure Park). Checked 2026-12-23."
+    },
+    {
+      "name": "Imagination Corporation: Cultus Lake Adventure Park portfolio",
+      "url": "https://www.imaginationcorporation.com/index-cultus-lake-advanture-park",
+      "description": "Confirms 2000 opening of Giggle Ridge (approx. 0.5 acre), 2012 sale, and describes the expanded park footprint as just under an acre and a half (no surveyed areaHectares published). Checked 2026-12-23."
+    },
+    {
+      "name": "Chilliwack Progress: New theme park opening soon at Cultus Lake (May 29, 2014)",
+      "url": "https://theprogress.com/2014/05/29/new-theme-park-opening-soon-at-cultus-lake/",
+      "description": "Documents October 2013 groundbreaking, Steunenberg ownership, and the 2014 opening ride lineup. Checked 2026-12-23."
+    },
+    {
+      "name": "Chilliwack Progress: New ride, new attraction and plenty of fun (August 7, 2017)",
+      "url": "https://theprogress.com/sponsored-content/new-ride-new-attraction-and-plenty-of-fun-at-cultus-lake-adventure-park/",
+      "description": "Sponsored feature confirming the 2017 additions of Ribbit and the 300-foot elevated boardwalk at Wilderness Trail. Checked 2026-12-23."
+    },
+    {
+      "name": "Daily Hive: Cultus Lake Adventure Park 2018 expansion (May 31, 2018)",
+      "url": "https://dailyhive.com/vancouver/cultus-lake-adventure-park-2018",
+      "description": "Documents the June 20, 2015 phase-two expansion and the June 15, 2018 opening of Cloud Buster. Checked 2026-12-23."
+    },
+    {
+      "name": "Healthy Family Living: New family rides at Cultus Lake Adventure Park (June 1, 2018)",
+      "url": "https://healthyfamilyliving.com/new-family-rides-at-cultus-lake-adventure-park/",
+      "description": "Confirms Honey Pots debuting in June 2018 alongside Cloud Buster. Checked 2026-12-23."
+    },
+    {
+      "name": "Mission City Record: Cultus Lake parks set to open (June 29, 2020)",
+      "url": "https://missioncityrecord.com/2020/06/29/cultus-lake-adventure-park-and-cultus-lake-waterpark-set-to-open/",
+      "description": "Documents the July 1, 2020 delayed pandemic reopening and shift from free open-gate entry to ticketed admission. Checked 2026-12-23."
+    },
+    {
+      "name": "604Now: Cultus Lake Waterpark and Adventure Park (August 2019)",
+      "url": "https://604now.com/cultus-lake-waterpark-adventure-park/",
+      "description": "Regional coverage confirming pre-2020 free admission policy, Arcade Corral, and food outlets. Checked 2026-12-23."
+    },
+    {
+      "name": "604Now: Cultus Lake Adventure Park and Waterpark 2020 reopening",
+      "url": "https://604now.com/cultus-lake-adventure-park-waterpark-2020/",
+      "description": "Corroborates July 1, 2020 Adventure Park reopening and gated admission transition. Checked 2026-12-23."
+    },
+    {
+      "name": "Light Magazine: Summer fun at Cultus Lake Water and Adventure Parks",
+      "url": "https://lightmagazine.ca/summer-fun-at-cultus-lake-water-and-adventure-parks/",
+      "description": "Recent overview confirming the dry adventure park operates seasonally across from Cultus Lake Waterpark. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "2000",
+      "title": "Giggle Ridge Adventure Golf opened",
+      "description": "Dan Sawatsky's Imagination Corporation built and opened Giggle Ridge Adventure Golf on a half-acre parcel at Cultus Lake. Note: RCDB and Coasterpedia erroneously list 2003, while Imagination Corporation, the 2014 official About page, and Chilliwack Progress confirm 2000.",
+      "sources": [
+        {
+          "name": "Cultus Lake Adventure Park: About (archived 2014)",
+          "url": "https://web.archive.org/web/2014/http://www.cultusadventure.com/about",
+          "description": "Official 2014 park history stating Giggle Ridge opened in 2000. Checked 2026-12-23."
+        },
+        {
+          "name": "Imagination Corporation: Cultus Lake Adventure Park portfolio",
+          "url": "https://www.imaginationcorporation.com/index-cultus-lake-advanture-park",
+          "description": "Confirms 13 seasons from 2000 to 2012. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2012",
+      "title": "Site acquired by Cultus Lake Waterpark Ltd.",
+      "description": "Owners Chris and Liz Steunenberg of Cultus Lake Waterpark Ltd. purchased Giggle Ridge Adventure Golf from Sawatzky's Imagination Corporation.",
+      "sources": [
+        {
+          "name": "Chilliwack Progress: New theme park opening soon at Cultus Lake (May 29, 2014)",
+          "url": "https://theprogress.com/2014/05/29/new-theme-park-opening-soon-at-cultus-lake/",
+          "description": "Reports the acquisition by Cultus Lake Waterpark owners. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2013-10",
+      "title": "Groundbreaking on Adventure Park expansion",
+      "description": "Construction began to expand the miniature golf property into a family amusement park.",
+      "sources": [
+        {
+          "name": "Chilliwack Progress: New theme park opening soon at Cultus Lake (May 29, 2014)",
+          "url": "https://theprogress.com/2014/05/29/new-theme-park-opening-soon-at-cultus-lake/",
+          "description": "Dates groundbreaking to October 2013. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2014-07",
+      "title": "Cultus Lake Adventure Park opened",
+      "description": "Opened with eight rides alongside Giggle Ridge Adventure Golf, Cultus Gold 'n' Gems, Wilderness Trail, and Pedal Power By The Hour under a free open-gate admission model.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Cultus Lake Adventure Park: About (archived 2014)",
+          "url": "https://web.archive.org/web/2014/http://www.cultusadventure.com/about",
+          "description": "Confirms July 2014 opening of Cultus Lake Adventure Park. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2015-06-20",
+      "title": "Phase-two expansion opened",
+      "description": "Added three major rides: Runaway Mine Train, Blastin' Barrels, and Round-up 360.",
+      "sources": [
+        {
+          "name": "Daily Hive: Cultus Lake Adventure Park 2018 expansion (May 31, 2018)",
+          "url": "https://dailyhive.com/vancouver/cultus-lake-adventure-park-2018",
+          "description": "References the 2015 expansion lineup. Checked 2026-12-23."
+        },
+        {
+          "name": "Coasterpedia: Cultus Lake Adventure Park",
+          "url": "https://coasterpedia.net/wiki/Cultus_Lake_Adventure_Park",
+          "description": "Cites the park's June 20, 2015 Facebook announcement for the phase-two opening. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Added Ribbit and Wilderness Trail boardwalk",
+      "description": "Opened the Ribbit bouncing frog ride and a 300-foot elevated boardwalk expansion on Wilderness Trail.",
+      "sources": [
+        {
+          "name": "Chilliwack Progress: New ride, new attraction and plenty of fun (August 7, 2017)",
+          "url": "https://theprogress.com/sponsored-content/new-ride-new-attraction-and-plenty-of-fun-at-cultus-lake-adventure-park/",
+          "description": "Documents the 2017 additions of Ribbit and the boardwalk. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2018-06-15",
+      "title": "Opened Cloud Buster and Honey Pots",
+      "description": "Debuted the 150-foot Cloud Buster drop tower on June 15, 2018 alongside the Honey Pots family spinning ride in June 2018.",
+      "sources": [
+        {
+          "name": "Daily Hive: Cultus Lake Adventure Park 2018 expansion (May 31, 2018)",
+          "url": "https://dailyhive.com/vancouver/cultus-lake-adventure-park-2018",
+          "description": "Reports Cloud Buster opening June 15, 2018. Checked 2026-12-23."
+        },
+        {
+          "name": "Healthy Family Living: New family rides at Cultus Lake Adventure Park (June 1, 2018)",
+          "url": "https://healthyfamilyliving.com/new-family-rides-at-cultus-lake-adventure-park/",
+          "description": "Reports Honey Pots debuting in June 2018. Checked 2026-12-23."
+        }
+      ]
+    },
+    {
+      "date": "2020-07-01",
+      "title": "Delayed COVID-19 reopening and transition to gated admission",
+      "description": "Reopened on July 1, 2020 after pandemic delays and permanently shifted from free open-gate admission to closed-gate paid admission tickets.",
+      "sources": [
+        {
+          "name": "Mission City Record: Cultus Lake parks set to open (June 29, 2020)",
+          "url": "https://missioncityrecord.com/2020/06/29/cultus-lake-adventure-park-and-cultus-lake-waterpark-set-to-open/",
+          "description": "Reports July 1, 2020 reopening and gated admission change. Checked 2026-12-23."
+        },
+        {
+          "name": "604Now: Cultus Lake Adventure Park and Waterpark 2020 reopening",
+          "url": "https://604now.com/cultus-lake-adventure-park-waterpark-2020/",
+          "description": "Corroborates the July 1, 2020 reopening date and ticketing transition. Checked 2026-12-23."
+        }
+      ]
+    }
+  ]
 }

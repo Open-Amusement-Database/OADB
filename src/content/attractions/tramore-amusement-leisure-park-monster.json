@@ -1,0 +1,99 @@
+{
+  "id": "tramore-amusement-leisure-park-monster",
+  "slug": "tramore-amusement-leisure-park-monster",
+  "draft": false,
+  "parkId": "park-rozrywki-krynica-morska",
+  "name": "Monster",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A Schwarzkopf Monster II with twenty two-seat gondolas. It travelled in Germany before operating in Ireland and Poland.",
+  "sources": [
+    {
+      "name": "Polypweb — Monster, Lunapark Krynica",
+      "url": "https://www.polypweb.eu/viewtopic.php?t=403",
+      "description": "Identifies the 1972 Type 2 machine of Uhse and Puhl, its 40 seats and its moves via Tramore in 1998–2003 and Legendia in 2003–06 to Krynica Morska."
+    },
+    {
+      "name": "Coasterpedia contributors — Monster (Lunapark Borowiak)",
+      "url": "https://coasterpedia.net/wiki/Monster_(Lunapark_Borowiak)",
+      "description": "Also gives 2003 for the end of the Irish installation rather than the park table’s 2002. Identifies Krynica Morska by 2010. CC BY-SA."
+    },
+    {
+      "name": "Park Rozrywki Krynica Morska",
+      "url": "https://krynica-morska-park-rozrywki.pl/",
+      "description": "The Gdańska park lists Monster alongside Krynica Expres."
+    }
+  ],
+  "history": [
+    {
+      "date": "1998",
+      "title": "Arrived at Tramore"
+    },
+    {
+      "title": "Left Tramore",
+      "dateCandidates": [
+        {
+          "date": "2003",
+          "sources": [
+            {
+              "name": "Polypweb — Monster, Lunapark Krynica",
+              "url": "https://www.polypweb.eu/viewtopic.php?t=403",
+              "description": "Identifies the 1972 Type 2 machine of Uhse and Puhl, its 40 seats and its moves via Tramore in 1998–2003 and Legendia in 2003–06 to Krynica Morska."
+            },
+            {
+              "name": "Coasterpedia contributors — Monster (Lunapark Borowiak)",
+              "url": "https://coasterpedia.net/wiki/Monster_(Lunapark_Borowiak)",
+              "description": "Also gives 2003 for the end of the Irish installation rather than the park table’s 2002. Identifies Krynica Morska by 2010. CC BY-SA."
+            }
+          ]
+        },
+        {
+          "date": "2002",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Tramore Amusement Park",
+              "url": "https://coasterpedia.net/wiki/Tramore_Amusement_Park",
+              "description": "Gives 2002. Both the individual machine history and Polypweb instead give 2003. CC BY-SA."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "title": "Moved to the Silesian amusement park in Chorzów",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "tramore-amusement-leisure-park",
+          "newValue": "q7514811"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "Last season in Chorzów"
+    },
+    {
+      "date": "2010",
+      "title": "In Krynica Morska by this year",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q7514811",
+          "newValue": "park-rozrywki-krynica-morska"
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "count": 20,
+    "seatsPerVehicle": 2
+  },
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ],
+  "capacity": {
+    "ridersPerCycle": 40
+  }
+}

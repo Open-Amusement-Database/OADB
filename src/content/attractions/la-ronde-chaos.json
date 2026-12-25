@@ -1,0 +1,154 @@
+{
+  "id": "la-ronde-chaos",
+  "slug": "chaos",
+  "draft": false,
+  "parkId": "q1132664",
+  "name": "Chaos",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Larson International 22 m Giant Loop relocated from Six Flags Great Adventure (where it operated as El Diablo from May 14, 2015 through fall 2018) to La Ronde, debuting in May 2019.",
+  "location": {
+    "lat": 45.5232528,
+    "lng": -73.5322207
+  },
+  "manufacturerIds": [
+    "larson-international"
+  ],
+  "rideModel": {
+    "rideModelId": "larson-super-loop-22m"
+  },
+  "heightRestrictionCm": {
+    "min": 122
+  },
+  "capacity": {
+    "ridersPerCycle": 24,
+    "ridersPerHour": 450
+  },
+  "vehicles": {
+    "restraintType": "overTheShoulder"
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 22
+    }
+  },
+  "sources": [
+    {
+      "name": "La Ronde: Chaos (official page)",
+      "url": "https://laronde.com/en/attraction/chaos/",
+      "description": "Describes the seven-story vertical loop ring ride. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Site Map (PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/2026_CarteSite_48x36_LOWRES.pdf",
+      "description": "Official 2026 visitor map visually inspected; numbers rides #1 to #37, dining outlets #38 to #71, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Guest Accessibility Guide (EN PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/Guide-EN.pdf",
+      "description": "Official 54-page 2026 accessibility guide documenting height requirements, restraint systems, ride descriptions, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "Larson International: 22M Giant Loop (72 ft)",
+      "url": "https://larsonintl.com/ride/the-22m-giant-loop/",
+      "description": "Official product page confirming 24-passenger train, 450 THRC, and 48 in minimum height. Checked 2026-12-24."
+    },
+    {
+      "name": "Coasterpedia: Chaos (La Ronde)",
+      "url": "https://coasterpedia.net/wiki/Chaos_(La_Ronde)",
+      "description": "Documents relocation of El Diablo (Six Flags Great Adventure, 2015 to 2018) to La Ronde as Chaos in May 2019."
+    },
+    {
+      "name": "Great Adventure History: El Diablo",
+      "url": "https://greatadventurehistory.com/ElDiablo.htm",
+      "description": "Corroborates May 14, 2015 Great Adventure opening, fall 2018 dismantling, and transport of segments to La Ronde to open as Chaos in 2019. Checked 2026-12-24."
+    },
+    {
+      "name": "OpenStreetMap contributors: Chaos (node/9836698484)",
+      "url": "https://www.openstreetmap.org/node/9836698484",
+      "description": "Coordinate 45.5232528, -73.5322207 inside La Ronde way/25899247. OpenStreetMap data is available under the ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-05-14",
+      "title": "Opened as El Diablo at Six Flags Great Adventure",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q1064760"
+        },
+        {
+          "path": "name",
+          "newValue": "El Diablo"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Great Adventure History: El Diablo",
+          "url": "https://greatadventurehistory.com/ElDiablo.htm"
+        },
+        {
+          "name": "Coasterpedia: Chaos (La Ronde)",
+          "url": "https://coasterpedia.net/wiki/Chaos_(La_Ronde)",
+          "description": "Secondary ride specifications, manufacturer, and opening history. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Closed and dismantled at Six Flags Great Adventure",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Great Adventure History: El Diablo",
+          "url": "https://greatadventurehistory.com/ElDiablo.htm"
+        }
+      ]
+    },
+    {
+      "date": "2019-05",
+      "title": "Reopened as Chaos at La Ronde",
+      "description": "Repainted black and opened on the former Le Moulin de la Sorcière site between Manitou and Boomerang. Secondary sources disagree slightly between May 11 and May 18, 2019 for public opening.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1064760",
+          "newValue": "q1132664"
+        },
+        {
+          "path": "name",
+          "oldValue": "El Diablo",
+          "newValue": "Chaos"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Chaos (La Ronde)",
+          "url": "https://coasterpedia.net/wiki/Chaos_(La_Ronde)",
+          "description": "Secondary ride specifications, manufacturer, and opening history. Checked 2026-12-24."
+        },
+        {
+          "name": "Great Adventure History: El Diablo",
+          "url": "https://greatadventurehistory.com/ElDiablo.htm"
+        }
+      ]
+    }
+  ]
+}

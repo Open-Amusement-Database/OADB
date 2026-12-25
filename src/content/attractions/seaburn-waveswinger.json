@@ -1,8 +1,8 @@
 {
   "id": "seaburn-waveswinger",
   "slug": "seaburn-waveswinger",
-  "name": "Waveswinger",
-  "parkId": "seaburn-fun-park",
+  "name": "Wave Swinger",
+  "parkId": "web-adventure-park",
   "status": "removed",
   "attractionType": "ride",
   "draft": false,
@@ -11,9 +11,28 @@
       "name": "Coasterpedia — Seaburn Fun Park",
       "url": "https://coasterpedia.net/wiki/Seaburn_Fun_Park",
       "description": "Installation-specific former rides, dates and fates; CC BY-SA contributors."
+    },
+    {
+      "name": "Coasterpedia contributors — Waveswinger (John Bagnall)",
+      "url": "https://coasterpedia.net/wiki/Waveswinger_(John_Bagnall)",
+      "description": "Traces the Mardi Gras ride from Loudoun Castle in 2000–02 to Seaburn in 2004–07, John Bagnall’s 2019 Bundoran loan and Web Adventure Park in July 2021–June 2022. CC BY-SA."
     }
   ],
   "history": [
+    {
+      "date": "2000",
+      "title": "Opened at Loudoun Castle",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Waveswinger"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Last season at Loudoun Castle"
+    },
     {
       "date": "2004",
       "title": "Opened or appeared at Seaburn",
@@ -22,6 +41,13 @@
           "name": "Coasterpedia — Seaburn Fun Park",
           "url": "https://coasterpedia.net/wiki/Seaburn_Fun_Park",
           "description": "Installation-specific former rides, dates and fates; CC BY-SA contributors."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q15242976",
+          "newValue": "seaburn-fun-park"
         }
       ]
     },
@@ -35,7 +61,44 @@
           "description": "Installation-specific former rides, dates and fates; CC BY-SA contributors."
         }
       ]
+    },
+    {
+      "date": "2019",
+      "title": "On loan at Bundoran",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "seaburn-fun-park",
+          "newValue": "bundoran-adventure-park"
+        }
+      ]
+    },
+    {
+      "date": "2021-07-24",
+      "title": "At Web Adventure Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "bundoran-adventure-park",
+          "newValue": "web-adventure-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Waveswinger",
+          "newValue": "Wave Swinger"
+        }
+      ]
+    },
+    {
+      "date": "2022-06",
+      "title": "Left Web Adventure Park"
     }
   ],
-  "description": "Later travelled in the UK."
+  "description": "A Mardi Gras swing ride that returned to the travelling circuit after its York stay.",
+  "manufacturerIds": [
+    "mardi-gras"
+  ],
+  "rideModel": {
+    "rideModelId": "mardi-gras-waveswinger"
+  }
 }

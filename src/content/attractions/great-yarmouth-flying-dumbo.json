@@ -17,11 +17,42 @@
       "name": "Great Yarmouth Pleasure Beach — 2022 park map",
       "url": "https://pleasure-beach.co.uk/wp-content/uploads/2022/04/Great-Yarmouth-Pleasure-Beach-Map.pdf",
       "description": "Dated 2022 map is historical comparison, not proof of current operation."
+    },
+    {
+      "name": "Coasterpedia contributors — Flying Dumbo (Great Yarmouth Pleasure Beach)",
+      "url": "https://coasterpedia.net/wiki/Flying_Dumbo_(Great_Yarmouth_Pleasure_Beach)",
+      "description": "Identifies the Kolmax-Plus ride at Bundoran in 2015–16 before its move to Great Yarmouth. The operator confirms 12 cars and 24 riders. CC BY-SA."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Opened at Bundoran"
+    },
+    {
+      "date": "2017",
+      "title": "Opened at Great Yarmouth Pleasure Beach",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "bundoran-adventure-park",
+          "newValue": "q3115993"
+        }
+      ]
+    }
+  ],
   "heightRestrictionCm": {
     "min": 90,
     "minUnaccompanied": 120
+  },
+  "capacity": {
+    "ridersPerCycle": 24,
+    "trainsOrVehicles": 12
+  },
+  "manufacturerIds": [
+    "kolmax-plus"
+  ],
+  "rideModel": {
+    "rideModelId": "kolmax-plus-dumbo"
   }
 }

@@ -1,0 +1,99 @@
+{
+  "id": "tramore-amusement-leisure-park-concorde",
+  "slug": "tramore-amusement-leisure-park-concorde",
+  "draft": false,
+  "parkId": "mannings-amusements-felixstowe",
+  "name": "Dominator",
+  "status": "removed",
+  "attractionType": "ride",
+  "description": "A Eurofoire Matterhorn known as Concorde in Scarborough, New Brighton and Tramore.",
+  "sources": [
+    {
+      "name": "Coasterpedia contributors — Dominator (Nicholas Wilson)",
+      "url": "https://coasterpedia.net/wiki/Dominator_(Nicholas_Wilson)",
+      "description": "The individual history dates Concorde to Scarborough in 1983 and New Brighton through 1985. Its 1986 arrival at Tramore fits that sequence. Identifies the later Felixstowe loan and storage from 2020. CC BY-SA."
+    },
+    {
+      "name": "Coasterpedia contributors — Tramore Amusement Park",
+      "url": "https://coasterpedia.net/wiki/Tramore_Amusement_Park",
+      "description": "Reports 1985–92 for Concorde. The 1985 start overlaps the last reported New Brighton season. CC BY-SA."
+    }
+  ],
+  "history": [
+    {
+      "date": "1983",
+      "title": "Opened at Luna Park in Scarborough"
+    },
+    {
+      "date": "1985",
+      "title": "At New Brighton Palace by this year",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "luna-park-scarborough",
+          "newValue": "new-palace-and-adventureland"
+        }
+      ]
+    },
+    {
+      "title": "Concorde arrived at Tramore",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "new-palace-and-adventureland",
+          "newValue": "tramore-amusement-leisure-park"
+        }
+      ],
+      "dateCandidates": [
+        {
+          "date": "1986",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Dominator (Nicholas Wilson)",
+              "url": "https://coasterpedia.net/wiki/Dominator_(Nicholas_Wilson)",
+              "description": "The individual history dates Concorde to Scarborough in 1983 and New Brighton through 1985. Its 1986 arrival at Tramore fits that sequence. Identifies the later Felixstowe loan and storage from 2020. CC BY-SA."
+            }
+          ]
+        },
+        {
+          "date": "1985",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Tramore Amusement Park",
+              "url": "https://coasterpedia.net/wiki/Tramore_Amusement_Park",
+              "description": "Reports 1985–92 for Concorde. The 1985 start overlaps the last reported New Brighton season. CC BY-SA."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Last reported season in Tramore"
+    },
+    {
+      "date": "2017",
+      "title": "On loan at Manning’s in Felixstowe",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "tramore-amusement-leisure-park",
+          "newValue": "mannings-amusements-felixstowe"
+        },
+        {
+          "path": "name",
+          "oldValue": "Concorde",
+          "newValue": "Dominator"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "End of the Felixstowe loan"
+    },
+    {
+      "date": "2020",
+      "title": "Placed in storage"
+    }
+  ]
+}

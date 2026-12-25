@@ -9,8 +9,36 @@
       "name": "Ocean Beach — rides and attractions",
       "url": "https://oceanbeach.co.uk/rides-and-attractions/",
       "description": "Operator names the family, thrill and children’s rides, games and arcades."
+    },
+    {
+      "name": "Coasterpedia contributors — Jungle Madness (Ocean Beach Pleasure Park)",
+      "url": "https://coasterpedia.net/wiki/Jungle_Madness_(Ocean_Beach_Pleasure_Park)",
+      "description": "Traces Duncan Smith’s Barbisan fun house through Salthill in 2000 and Bundoran in 2002 to South Shields in 2006. CC BY-SA."
     }
   ],
-  "attractionType": "ride",
-  "status": "operating"
+  "attractionType": "activity",
+  "status": "operating",
+  "history": [
+    {
+      "date": "2002",
+      "title": "On loan at Bundoran"
+    },
+    {
+      "date": "2006",
+      "title": "Installed at Ocean Beach Pleasure Park",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "bundoran-adventure-park",
+          "newValue": "q102087279"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "barbisan"
+  ],
+  "rideModel": {
+    "rideModelId": "barbisan-fun-house"
+  }
 }

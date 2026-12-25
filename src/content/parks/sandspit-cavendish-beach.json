@@ -1,25 +1,290 @@
 {
   "id": "sandspit-cavendish-beach",
   "slug": "sandspit-cavendish-beach",
-  "draft": true,
+  "draft": false,
   "status": "operating",
-  "name": "Sandspit Cavendish Beach",
+  "name": "Sandspit Amusement Park",
+  "featuredAttractionIds": [
+    "warwick-rocky-point-cyclone",
+    "sandspit-ferris-wheel",
+    "sandspit-cliffhanger",
+    "sandspit-sandstorm-360"
+  ],
   "address": {
+    "streetAddress": "8986 Cavendish Road",
+    "postalCode": "C0A 1N0",
     "locality": "Cavendish",
     "region": "Prince Edward Island",
-    "countryCode": "CA",
-    "streetAddress": "8986 Cavendish Road"
+    "countryCode": "CA"
   },
-  "sources": [
+  "geo": {
+    "lat": 46.4860079,
+    "lng": -63.4056655
+  },
+  "timezone": "America/Halifax",
+  "administrativeHierarchy": [
     {
-      "name": "Sandspit — attractions and visitor information",
-      "url": "https://www.maritimefun.com/sandspit/",
-      "description": "Current Cavendish host, street address, Ferris wheel, Kiddie Cars and Sandspit Railway."
+      "adminLevel": 2,
+      "name": "Canada"
     },
     {
-      "name": "Jay Ducharme — Sandspit Cavendish Beach, August 6, 2026",
+      "adminLevel": 4,
+      "name": "Prince Edward Island"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Queens County"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Resort Municipality of Stanley Bridge, Hope River, Bayview, Cavendish and North Rustico"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Cavendish"
+    }
+  ],
+  "website": "https://www.maritimefun.com/sandspit/",
+  "socials": {
+    "facebook": "https://www.facebook.com/SandspitAmusementPark",
+    "instagram": "https://www.instagram.com/maritimefunpei/",
+    "x": "https://twitter.com/maritimefunpei",
+    "youtube": "https://www.youtube.com/channel/UCMYXKlVFAzq5H9nTAvYWZdA"
+  },
+  "areaHectares": 4.05,
+  "ownership": [
+    {
+      "organizationId": "maritime-fun-group-pei",
+      "effectiveFrom": "2023-02-01",
+      "notes": "Continuity from predecessor Sandspit Entertainment Ltd. (same CRA Business Number 801890815), amalgamated February 1, 2023 into Maritime Fun Group (PEI) Ltd., privately owned by the Jelley, Dunville, and Hickey families.",
+      "sources": [
+        {
+          "name": "Prince Edward Island Royal Gazette, Vol. CXLIX No. 6 (February 11, 2023)",
+          "url": "https://www.princeedwardisland.ca/sites/default/files/publications/royal_gazette/rg_issue_6-february_11_2023_online.pdf",
+          "description": "Page 187 Notice of Company Amalgamations confirming Sandspit Entertainment Ltd., Seaside Pizza Company Inc., and Action Attractions Ltd. amalgamated into Maritime Fun Group (PEI) Ltd. on February 1, 2023. Checked 2026-12-24."
+        },
+        {
+          "name": "Government of Canada Open Government: ACOA Grant 276-2023-2024-Q3-00179",
+          "url": "https://search.open.canada.ca/grants/record/acoa-apeca%2C276-2023-2024-Q3-00179%2Ccurrent",
+          "description": "Identifies Maritime Fun Group (PEI) Ltd. (operating as Sandspit Amusement Park) under CRA Business Number 801890815. Checked 2026-12-24."
+        },
+        {
+          "name": "Confederation M&A: Yogi Bear's Jellystone Park Success Story (April 26, 2024)",
+          "url": "https://www.confederationgroup.ca/success-story/yogi-bears-jellystone-park/",
+          "description": "Confirms Maritime Fun Group (PEI) Ltd., including Sandspit Amusement Park, is owned by the Jelley, Dunville, and Hickey families with Matthew Jelley as President. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "maritime-fun-group-pei",
+      "effectiveFrom": "2023-02-01",
+      "notes": "Operated by Maritime Fun Group (PEI) Ltd. following the February 1, 2023 amalgamation of Sandspit Entertainment Ltd. (same CRA Business Number 801890815).",
+      "sources": [
+        {
+          "name": "Maritime Fun Group: Privacy Policy",
+          "url": "https://www.maritimefun.com/privacy-policy/",
+          "description": "Confirms Maritime Fun Group - PEI Ltd. operates under the trade name Maritime Fun Group. Checked 2026-12-24."
+        },
+        {
+          "name": "Government of Canada Open Government: ACOA Grant 276-2021-2022-Q4-00655",
+          "url": "https://search.open.canada.ca/grants/record/acoa-apeca%2C276-2021-2022-Q4-00655%2Ccurrent",
+          "description": "Identifies predecessor legal operator Sandspit Entertainment Ltd. (operating as Sandspit Amusement Park) under CRA Business Number 801890815. Checked 2026-12-24."
+        },
+        {
+          "name": "Government of Canada Open Government: ACOA Grant 276-2023-2024-Q3-00179",
+          "url": "https://search.open.canada.ca/grants/record/acoa-apeca%2C276-2023-2024-Q3-00179%2Ccurrent",
+          "description": "Identifies Maritime Fun Group (PEI) Ltd. (operating as Sandspit Amusement Park) under CRA Business Number 801890815. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "1984",
+      "title": "Opened in Cavendish by Larry and Beverley Dunville",
+      "description": "Opened in a former excavation pit in Cavendish with dune buggies and a bumper boat pond.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Maritime Fun Group: About Us",
+          "url": "https://www.maritimefun.com/about-us/",
+          "description": "Documents 1984 opening by Larry and Beverley Dunville with dune buggies and a bumper boat pond. Checked 2026-12-24."
+        },
+        {
+          "name": "Atlantic Business Magazine: Fun is the name (literally), 38 years for Maritime Fun Group (September 16, 2022)",
+          "url": "https://atlanticbusinessmagazine.ca/web-exclusives/fun-is-the-name-literally-38-years-for-maritime-fun-group/",
+          "description": "Confirms 1984 opening in an old excavation pit in Cavendish with dune buggies and bumper boat pond. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Second-season expansion",
+      "description": "Replaced dune buggies with go-karts and added miniature golf, a carousel, a soft play area, and midway games.",
+      "sources": [
+        {
+          "name": "Atlantic Business Magazine: Fun is the name (literally), 38 years for Maritime Fun Group (September 16, 2022)",
+          "url": "https://atlanticbusinessmagazine.ca/web-exclusives/fun-is-the-name-literally-38-years-for-maritime-fun-group/",
+          "description": "Documents 1985 additions replacing dune buggies with go-karts and adding golf, carousel, soft play area, and old-fashioned games. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "1988",
+      "title": "Four rides purchased from Mountain Park",
+      "description": "Larry and Beverley Dunville purchased the Ferris Wheel, Scrambler, Kiddie Cars, and miniature railroad (Sandspit Railway) from the closed Mountain Park in Holyoke, Massachusetts.",
+      "sources": [
+        {
+          "name": "Jay Ducharme: Sandspit Cavendish Beach, August 6, 2026",
+          "url": "https://www.karenandjay.com/trips/sandspit/sandspit.html",
+          "description": "Former Mountain Park watchman documents the 1988 purchase and dismantling of four rides for Sandspit. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "1996",
+      "title": "Cyclone roller coaster opened from Rocky Point Park",
+      "description": "Acquired the Schwarzkopf Wildcat 54 m Cyclone at the 1996 Rocky Point Park auction in Warwick, Rhode Island, and opened it at Sandspit.",
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase: Cyclone, Sandspit",
+          "url": "https://rcdb.com/440.htm",
+          "description": "Documents purchase at the 1996 Rocky Point Park auction and 1996 opening at Sandspit. Checked 2026-12-24."
+        },
+        {
+          "name": "Canadian Coaster Enthusiasts: Present Canadian Coasters by Location",
+          "url": "https://www.chebucto.ns.ca/Recreation/CEC/CoPrLoca.html",
+          "description": "Lists Cyclone as opened at Sandspit in 1996 from Rhode Island. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2023-02-01",
+      "title": "Operating company amalgamated into Maritime Fun Group (PEI) Ltd.",
+      "description": "Sandspit Entertainment Ltd. amalgamated with Seaside Pizza Company Inc. and Action Attractions Ltd. to form Maritime Fun Group (PEI) Ltd.",
+      "sources": [
+        {
+          "name": "Prince Edward Island Royal Gazette, Vol. CXLIX No. 6 (February 11, 2023)",
+          "url": "https://www.princeedwardisland.ca/sites/default/files/publications/royal_gazette/rg_issue_6-february_11_2023_online.pdf",
+          "description": "Page 187 Notice of Company Amalgamations dated February 1, 2023. Checked 2026-12-24."
+        },
+        {
+          "name": "Government of Canada Open Government: ACOA Grant 276-2023-2024-Q3-00179",
+          "url": "https://search.open.canada.ca/grants/record/acoa-apeca%2C276-2023-2024-Q3-00179%2Ccurrent",
+          "description": "Confirms Maritime Fun Group (PEI) Ltd. operating as Sandspit Amusement Park with CRA Business Number 801890815. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "40th anniversary season and Blaster Boats debut",
+      "description": "Celebrated 40 years of operation with weekly Coaster Concerts (July 11 to August 15, 2024) and retired the original gas-powered bumper boats in favor of electric J&J Blaster Boats.",
+      "sources": [
+        {
+          "name": "Maritime Fun Group: About Us",
+          "url": "https://www.maritimefun.com/about-us/",
+          "description": "Notes Sandspit celebrated 40 years in 2024. Checked 2026-12-24."
+        },
+        {
+          "name": "CBC News (YouTube): How Sandspit Amusement Park became a P.E.I. institution (May 29, 2024)",
+          "url": "https://www.youtube.com/watch?v=1yWMuOO1pJk",
+          "description": "Marks Sandspit's 40th anniversary and features founder Larry Dunville and owner Matthew Jelley on new 2024 offerings. Checked 2026-12-24."
+        },
+        {
+          "name": "Cavendish Beach PEI: Coaster Concerts",
+          "url": "https://cavendishbeachpei.com/event/coaster-concerts/",
+          "description": "Lists free Thursday evening concert series July 11 to August 15, 2024 celebrating Sandspit's 40th birthday. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Sandspit: attractions and visitor information",
+      "url": "https://www.maritimefun.com/sandspit/",
+      "description": "Live official page confirming operator's primary name Sandspit Amusement Park, 8986 Cavendish Road address, 2027 pricing and June to September 2027 operating calendar, attractions, and official social links. Checked 2026-12-24."
+    },
+    {
+      "name": "Jay Ducharme: Sandspit Cavendish Beach, August 6, 2026",
       "url": "https://www.karenandjay.com/trips/sandspit/sandspit.html",
-      "description": "The former watchman identifies four rides the Dunvilles purchased in 1988, revisits them with Larry Dunville and describes changes to the equipment."
+      "description": "Former Mountain Park watchman documents the four rides the Dunvilles purchased in 1988, revisits them with Larry Dunville, and confirms active 2026 operation including new electric Blaster Boats. Checked 2026-12-24."
+    },
+    {
+      "name": "OpenStreetMap contributors: Sandspit Amusement Park (way 164391071)",
+      "url": "https://www.openstreetmap.org/way/164391071",
+      "description": "Canonical OSM theme_park polygon (version 6, 3.76 ha / 9.28 acres excluding outer parking) verifying coordinate 46.4860079, -63.4056655 inside the park footprint. Note Nominatim lists postal code C0A 1E0 while Open Canada, Maritime Fun Group, and TIAC use C0A 1N0. OpenStreetMap data is licensed under the ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors: Cavendish area hierarchy (way 164390552)",
+      "url": "https://www.openstreetmap.org/way/164390552",
+      "description": "Reverse-lookup source for administrativeHierarchy (admin levels 4, 5, 6, 8). OpenStreetMap data is licensed under the ODbL."
+    },
+    {
+      "name": "Maritime Fun Group: About Us",
+      "url": "https://www.maritimefun.com/about-us/",
+      "description": "Official corporate history covering 1984 opening, 40th anniversary in 2024, and Maritime Fun Group portfolio. Checked 2026-12-24."
+    },
+    {
+      "name": "Maritime Fun Group: Privacy Policy",
+      "url": "https://www.maritimefun.com/privacy-policy/",
+      "description": "Identifies Maritime Fun Group - PEI Ltd. (Doing Business As Maritime Fun Group). Checked 2026-12-24."
+    },
+    {
+      "name": "Maritime Fun Group: Accessibility",
+      "url": "https://www.maritimefun.com/accessibility/",
+      "description": "Publishes Sandspit weight limits (Blaster Boats 450 lbs, Ferris Wheel 400 lbs per bucket, Cliffhanger 250 lbs) and ride medical restrictions. Checked 2026-12-24."
+    },
+    {
+      "name": "Welcome PEI: Sandspit Amusement Park listing",
+      "url": "https://welcomepei.com/listing/sandspit-amusement-park/",
+      "description": "States 10 acres (4.05 ha), over 15 rides, 40 years celebration, Cyclone, and Sandstorm 360 Pendulum Ride. Checked 2026-12-24."
+    },
+    {
+      "name": "Tourism PEI: Sandspit Amusement Park",
+      "url": "https://www.tourismpei.com/attractions/sandspit-amusement-park",
+      "description": "Official provincial tourism listing noting classic carnival rides, June 12 to September 1 operating season, Cliffhanger, Cyclone, Ferris Wheel, and Sandstorm 360. Checked 2026-12-24."
+    },
+    {
+      "name": "Atlantic Business Magazine: Fun is the name (literally), 38 years for Maritime Fun Group (September 16, 2022)",
+      "url": "https://atlanticbusinessmagazine.ca/web-exclusives/fun-is-the-name-literally-38-years-for-maritime-fun-group/",
+      "description": "Detailed history of Sandspit's 1984 excavation-pit start, 1985 expansion, 1986 Sandspit Parlee Beach expansion, and formation of Maritime Fun Group. Checked 2026-12-24."
+    },
+    {
+      "name": "Confederation M&A: Yogi Bear's Jellystone Park Success Story (April 26, 2024)",
+      "url": "https://www.confederationgroup.ca/success-story/yogi-bears-jellystone-park/",
+      "description": "Confirms Maritime Fun Group (PEI) Ltd. ownership by the Jelley, Dunville, and Hickey families and Matthew Jelley as President. Checked 2026-12-24."
+    },
+    {
+      "name": "Prince Edward Island Royal Gazette, Vol. CXLIX No. 6 (February 11, 2023)",
+      "url": "https://www.princeedwardisland.ca/sites/default/files/publications/royal_gazette/rg_issue_6-february_11_2023_online.pdf",
+      "description": "Page 187 amalgamation notice forming Maritime Fun Group (PEI) Ltd. effective February 1, 2023. Checked 2026-12-24."
+    },
+    {
+      "name": "Government of Canada Open Government: ACOA Grant 276-2021-2022-Q4-00655",
+      "url": "https://search.open.canada.ca/grants/record/acoa-apeca%2C276-2021-2022-Q4-00655%2Ccurrent",
+      "description": "Federal Tourism Relief Fund grant to Sandspit Entertainment Ltd. (CRA BN 801890815, C0A 1N0) operating as Sandspit Amusement Park. Checked 2026-12-24."
+    },
+    {
+      "name": "Government of Canada Open Government: ACOA Grant 276-2023-2024-Q3-00179",
+      "url": "https://search.open.canada.ca/grants/record/acoa-apeca%2C276-2023-2024-Q3-00179%2Ccurrent",
+      "description": "Federal ACOA grant to Maritime Fun Group (PEI) Ltd. (CRA BN 801890815, C0A 1N0) operating as Sandspit Amusement Park. Checked 2026-12-24."
+    },
+    {
+      "name": "Roller Coaster DataBase: Sandspit Cavendish Beach",
+      "url": "https://rcdb.com/4689.htm",
+      "description": "Documents operating coasters Cyclone (1996) and Mini Cyclone Roller Coaster (2009) and operator Maritime Fun Group. Checked 2026-12-24."
+    },
+    {
+      "name": "Maritime Fun Group: Sandspit Park Map (May 2026 edition)",
+      "url": "https://www.maritimefun.com/wp-content/uploads/2026/05/Sandspit-Map-1-scaled.jpg",
+      "description": "Current official illustrated park map showing all active rides, Mini Golf, Pit Stop Karting, and Sandspit Cavendish Beach logo. Checked 2026-12-24."
     }
   ]
 }

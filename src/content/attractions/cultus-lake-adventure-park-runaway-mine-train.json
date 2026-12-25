@@ -1,0 +1,104 @@
+{
+  "id": "cultus-lake-adventure-park-runaway-mine-train",
+  "slug": "runaway-mine-train",
+  "draft": false,
+  "parkId": "q120648540",
+  "name": "Runaway Mine Train",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Custom-terrain installation of Zamperla's Junior Coaster 277 weaving above the park with an elevated station, reaching 14.4 m (47.3 ft) and 40 km/h (25 mph) over 277 m (909 ft) of steel track.",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-junior-coaster-277"
+  },
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 107
+  },
+  "capacity": {
+    "ridersPerHour": 640,
+    "ridersPerHourMethod": "claimed"
+  },
+  "vehicles": {
+    "count": 1,
+    "seatsPerVehicle": 2,
+    "restraintType": "tBar",
+    "notes": "Single mine-train style train; Zamperla's Junior Coaster 277 catalog lists 10 cars while RCDB records 9 cars (18 riders)."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "lengthM": 277,
+    "trackMaterial": "steel",
+    "supportMaterial": "steel",
+    "metrics": {
+      "heightM": 14.4,
+      "maxSpeedKmh": 40,
+      "inversionsCount": 0
+    }
+  },
+  "sources": [
+    {
+      "name": "Zamperla: Junior Coaster 277 at Cultus Lake",
+      "url": "https://www.zamperla.com/news/junior-coaster-277-cultus-lake",
+      "description": "Primary manufacturer case study confirming 2015 installation, 277 m (909 ft) track length, 14.4 m (47.3 ft) height, 40 km/h (25 mph) max speed, 640 pph theoretical capacity, and 90 cm / 105 cm catalog height rules. Checked 2026-12-23."
+    },
+    {
+      "name": "Zamperla: Junior Coaster product page",
+      "url": "https://www.zamperla.com/product/junior-coaster",
+      "description": "Confirms Junior Coaster 277 m standardized specifications including T-bar restraints and 10 two-seat cars per train. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Runaway Mine Train (archived 2026)",
+      "url": "https://web.archive.org/web/2026/https://www.cultus.com/ridesandattractions/runaway-mine-train/",
+      "description": "Official ride page; uses rounded marketing phrasing of 1,000 feet for track length. Checked 2026-12-23."
+    },
+    {
+      "name": "Cultus Lake Adventure Park: Heights and policies (archived September 3, 2026)",
+      "url": "https://web.archive.org/web/2026/https://www.cultus.com/adventure-park-heights/",
+      "description": "Park chart sets 36 in (91 cm) minimum and 42 in (107 cm) unaccompanied. Checked 2026-12-23."
+    },
+    {
+      "name": "RCDB: Runaway Mine Train (12848)",
+      "url": "https://rcdb.com/12848.htm",
+      "description": "Secondary listing recording 9 cars of 2 riders; lists 227 m and 11.6 m, an apparent transposition/mismatch against Zamperla's primary 277 m and 14.4 m measurements. Checked 2026-12-23."
+    },
+    {
+      "name": "Coasterpedia: Runaway Mine Train (Cultus Lake Adventure Park)",
+      "url": "https://coasterpedia.net/wiki/Runaway_Mine_Train_(Cultus_Lake_Adventure_Park)",
+      "description": "Cites the June 20, 2015 opening date and repeats the secondary 227 m / 11.6 m figures. Checked 2026-12-23."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-06-20",
+      "title": "Opened as part of phase-two expansion",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Zamperla: Junior Coaster 277 at Cultus Lake",
+          "url": "https://www.zamperla.com/news/junior-coaster-277-cultus-lake",
+          "description": "Confirms 2015 opening year. Checked 2026-12-23."
+        },
+        {
+          "name": "Coasterpedia: Runaway Mine Train (Cultus Lake Adventure Park)",
+          "url": "https://coasterpedia.net/wiki/Runaway_Mine_Train_(Cultus_Lake_Adventure_Park)",
+          "description": "Cites June 20, 2015 opening announcement. Checked 2026-12-23."
+        }
+      ]
+    }
+  ]
+}

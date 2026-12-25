@@ -1,0 +1,149 @@
+{
+  "id": "bundoran-adventure-park-the-hulk",
+  "slug": "bundoran-adventure-park-the-hulk",
+  "draft": false,
+  "parkId": "bundoran-adventure-park",
+  "name": "The Hulk",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A thrill ride with a row of seats that rises and circles in a vertical plane.",
+  "sources": [
+    {
+      "name": "Bundoran Adventure Park",
+      "url": "https://bundoranadventurepark.com/rides-attractions/",
+      "description": "Lists the attraction and its published height restrictions."
+    },
+    {
+      "name": "Coasterpedia contributors — Hulk (Thomas Wilmot)",
+      "url": "https://coasterpedia.net/wiki/Hulk_(Thomas_Wilmot)",
+      "description": "Identifies the 16-seat Sluijs-Smalcor Miami, built as Crazy Spin in 1993 and renamed Gladiator in 1994. The detailed chronology places Gladiator in Portrush in 2000 and Bundoran from 2001, unlike the park table’s 2000 date. Records the retheme by 2010, new seats in 2021 and spring visits to Portrush. CC BY-SA."
+    },
+    {
+      "name": "Bundoran Adventure Park — August 2026 height chart",
+      "url": "https://bundoranadventurepark.com/wp-content/uploads/2026/08/Height-Chart-871x1024.webp",
+      "description": "Confirms the 120 cm minimum."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "capacity": {
+    "ridersPerCycle": 16
+  },
+  "vehicles": {
+    "restraintType": "overTheShoulder"
+  },
+  "history": [
+    {
+      "date": "2000",
+      "title": "Gladiator at Kiddieland Portrush",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Gladiator"
+        }
+      ]
+    },
+    {
+      "title": "Began operating at Bundoran",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "kiddieland-portrush",
+          "newValue": "bundoran-adventure-park"
+        }
+      ],
+      "dateCandidates": [
+        {
+          "date": "2001",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Hulk (Thomas Wilmot)",
+              "url": "https://coasterpedia.net/wiki/Hulk_(Thomas_Wilmot)",
+              "description": "Identifies the 16-seat Sluijs-Smalcor Miami, built as Crazy Spin in 1993 and renamed Gladiator in 1994. The detailed chronology places Gladiator in Portrush in 2000 and Bundoran from 2001, unlike the park table’s 2000 date. Records the retheme by 2010, new seats in 2021 and spring visits to Portrush. CC BY-SA."
+            }
+          ]
+        },
+        {
+          "date": "2000",
+          "sources": [
+            {
+              "name": "Coasterpedia contributors — Bundoran Adventure Park",
+              "url": "https://coasterpedia.net/wiki/Bundoran_Adventure_Park",
+              "description": "The overview dates Hulk to 2000, when the detailed history places Gladiator in Portrush. CC BY-SA."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Rethemed as The Hulk by this year",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Gladiator",
+          "newValue": "The Hulk"
+        }
+      ]
+    },
+    {
+      "date": "2019-04",
+      "title": "Spring loan to Portrush",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "bundoran-adventure-park",
+          "newValue": "kiddieland-portrush"
+        },
+        {
+          "path": "name",
+          "newValue": "The Hulk"
+        }
+      ]
+    },
+    {
+      "date": "2019-06",
+      "title": "Returned to Bundoran",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "kiddieland-portrush",
+          "newValue": "bundoran-adventure-park"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Replacement seats fitted with over-the-shoulder restraints"
+    },
+    {
+      "date": "2023-04",
+      "title": "Spring loan to Portrush",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "bundoran-adventure-park",
+          "newValue": "kiddieland-portrush"
+        }
+      ]
+    },
+    {
+      "date": "2023-06",
+      "title": "Returned to Bundoran",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "kiddieland-portrush",
+          "newValue": "bundoran-adventure-park"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "sluijs-smalcor"
+  ],
+  "rideModel": {
+    "rideModelId": "sluijs-smalcor-miami"
+  }
+}

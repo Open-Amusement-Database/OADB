@@ -3,19 +3,153 @@
   "slug": "le-vampire",
   "wikidataId": "Q3554352",
   "parkId": "q1132664",
-  "name": "Le Vampire",
+  "name": "Vampire",
   "status": "operating",
-  "description": "inverted roller coaster at La Ronde amusement park in Montreal",
-  "draft": true,
+  "description": "Bolliger & Mabillard inverted roller coaster (mirror-image Batman layout) operating at La Ronde since May 18, 2002.",
+  "draft": false,
   "location": {
     "lat": 45.5227179,
     "lng": -73.5385008
   },
   "sources": [
     {
+      "name": "La Ronde: Vampire (official page)",
+      "url": "https://laronde.com/en/attraction/vampire/",
+      "description": "Official 2026 listing using the name Vampire; checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Site Map (PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/2026_CarteSite_48x36_LOWRES.pdf",
+      "description": "Official 2026 visitor map visually inspected; numbers rides #1 to #37, dining outlets #38 to #71, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "La Ronde: 2026 Guest Accessibility Guide (EN PDF)",
+      "url": "https://laronde.com/wp-content/uploads/2026/09/Guide-EN.pdf",
+      "description": "Official 54-page 2026 accessibility guide documenting height requirements, restraint systems, ride descriptions, and entertainment venues. Checked 2026-12-24."
+    },
+    {
+      "name": "Coasterpedia: Le Vampire",
+      "url": "https://coasterpedia.net/wiki/Vampire_(La_Ronde)",
+      "description": "Documents May 18, 2002 opening, mirror Batman layout, 32 m height, 823 m length, 80.5 km/h, 5 inversions (vertical loop, zero-G roll, vertical loop, two corkscrews), 2 trains x 28 riders, 1,400 pph, and 4 g. Note the 2026 Guest Accessibility Guide p. 51 erroneously states six inversions."
+    },
+    {
+      "name": "Ultimate Rollercoaster: La Ronde announces 2002 improvements (February 19, 2002)",
+      "url": "https://www.ultimaterollercoaster.com/news/archives/2002/stories/021902_01.shtml",
+      "description": "Contemporary announcement of La Ronde's 2002 inverted coaster investment."
+    },
+    {
+      "name": "Wikipedia: Vampire (La Ronde)",
+      "url": "https://en.wikipedia.org/wiki/Vampire_(La_Ronde)",
+      "description": "Corroborates 2002 debut and mirrored Batman layout."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/4361646665",
       "description": "OpenStreetMap node coordinates for Vampire. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
     }
-  ]
+  ],
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "wikipedia": "https://en.wikipedia.org/wiki/Vampire_(La_Ronde)",
+  "manufacturerIds": [
+    "bolliger-mabillard"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "martin-vleminckx",
+      "role": "builder",
+      "notes": "Onsite construction per Coasterpedia."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "bolliger-mabillard-inverted-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "ridersPerCycle": 28,
+    "ridersPerHour": 1400
+  },
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 7,
+    "seatsPerVehicle": 4,
+    "restraintType": "overTheShoulder"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 823,
+    "metrics": {
+      "heightM": 32,
+      "maxSpeedKmh": 80.5,
+      "inversionsCount": 5,
+      "maxGForce": 4
+    }
+  },
+  "history": [
+    {
+      "date": "2002-05-18",
+      "title": "Opened as Le Vampire",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Le Vampire"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia: Le Vampire",
+          "url": "https://coasterpedia.net/wiki/Vampire_(La_Ronde)",
+          "description": "Secondary ride specifications, manufacturer, and opening history. Checked 2026-12-24."
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Listed officially as Vampire",
+      "description": "The 2026 official website, park map (#37), and Guest Accessibility Guide list the attraction as Vampire.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Le Vampire",
+          "newValue": "Vampire"
+        }
+      ],
+      "sources": [
+        {
+          "name": "La Ronde: Vampire (official page)",
+          "url": "https://laronde.com/en/attraction/vampire/",
+          "description": "Live official ride directory page checked 2026-12-24."
+        },
+        {
+          "name": "La Ronde: 2026 Site Map (PDF)",
+          "url": "https://laronde.com/wp-content/uploads/2026/09/2026_CarteSite_48x36_LOWRES.pdf",
+          "description": "Official 2026 visitor map visually inspected; numbers rides #1 to #37, dining outlets #38 to #71, and entertainment venues. Checked 2026-12-24."
+        },
+        {
+          "name": "La Ronde: 2026 Guest Accessibility Guide (EN PDF)",
+          "url": "https://laronde.com/wp-content/uploads/2026/09/Guide-EN.pdf",
+          "description": "Official 54-page 2026 accessibility guide documenting height requirements, restraint systems, ride descriptions, and entertainment venues. Checked 2026-12-24."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "43b9a877-8e4e-4288-bc35-95cee6d831a3",
+    "26c46e36-0f9d-4672-b2a4-e6364b855991"
+  ],
+  "primaryImageId": "43b9a877-8e4e-4288-bc35-95cee6d831a3"
 }

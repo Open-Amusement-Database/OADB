@@ -1,0 +1,91 @@
+{
+  "id": "reykjavik-nidhoggur",
+  "slug": "reykjavik-nidhoggur",
+  "draft": false,
+  "name": "Níðhöggur",
+  "parkId": "reykjavik-family-park-and-zoo",
+  "enclosingParkRegionId": "reykjavik-fjolskyldugardurinn",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A 15-metre drop tower with two back-to-back rows of five seats. The park traded it in for Ratatoskur.",
+  "sources": [
+    {
+      "name": "City of Reykjavík",
+      "url": "https://fundur.reykjavik.is/sites/default/files/agenda-items/urbaetur_og_endurnyjun_i_fjolskyldugardinu_jan_2019.pdf#page=6",
+      "description": "The old Níðhöggur tower and its larger replacement came from the same manufacturer, identified as Moser in the cost table. The old tower was traded in and sold abroad."
+    },
+    {
+      "name": "City of Reykjavík",
+      "url": "https://reykjavik.is/sites/default/files/skjol_borgarstjornarfundur/sea_fjolskyld_og_husdyrag.pdf#page=4",
+      "description": "The signed lease records a 15 m Moser tower delivered on May 20, 2006. The purchase proposal on page 2 identifies the unit as SJ-0018 and records use at the park from 2006."
+    },
+    {
+      "name": "City of Reykjavík",
+      "url": "https://reykjavik.is/frettir/2018/25-ara-afmaeli-fjolskyldu-og-husdyragardsins",
+      "description": "The outgoing tower stood 15 m tall, carried ten riders and had 12 m of seat travel."
+    },
+    {
+      "name": "Amusement Park... Stuff",
+      "url": "https://amusementparkstuff.blogspot.com/2014/08/hin-fallega-eyja-sem-er-island.html",
+      "description": "The 2014 visit report identifies a Moser Spring. The photograph shows a row of five seats with another row facing away."
+    },
+    {
+      "name": "Moser’s Rides",
+      "url": "https://moserrides.com/spring-ride-55/",
+      "description": "The Spring Ride 5+5 seating arrangement matches the period photograph and the city’s ten-seat count."
+    }
+  ],
+  "history": [
+    {
+      "date": "2006",
+      "title": "Second tower enters service",
+      "sources": [
+        {
+          "name": "City of Reykjavík",
+          "url": "https://reykjavik.is/sites/default/files/skjol_borgarstjornarfundur/sea_fjolskyld_og_husdyrag.pdf#page=4",
+          "description": "The signed lease records a 15 m Moser tower delivered on May 20, 2006. The purchase proposal on page 2 identifies the unit as SJ-0018 and records use at the park from 2006."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Removed and sold abroad",
+      "sources": [
+        {
+          "name": "City of Reykjavík",
+          "url": "https://fundur.reykjavik.is/sites/default/files/agenda-items/urbaetur_og_endurnyjun_i_fjolskyldugardinu_jan_2019.pdf#page=6",
+          "description": "The old Níðhöggur tower and its larger replacement came from the same manufacturer, identified as Moser in the cost table. The old tower was traded in and sold abroad."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "moser-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "moser-spring-ride-5-plus-5"
+  },
+  "capacity": {
+    "simultaneousRiders": 10
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 15,
+      "dropM": 12
+    }
+  }
+}

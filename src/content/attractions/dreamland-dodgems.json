@@ -9,8 +9,37 @@
       "name": "Dreamland — rides",
       "url": "https://www.dreamland.co.uk/explore/rides/",
       "description": "Current ride roster. Lineup varies through the season."
+    },
+    {
+      "name": "Coasterpedia contributors — Wacky Races (Peter Shayler)",
+      "url": "https://coasterpedia.net/wiki/Wacky_Races_(Peter_Shayler)",
+      "description": "Identifies the Supercar track at Tramore from 1973 to 1980. After touring as Wacky Races it went to Margate with Richard Cadell in 2022. Two riders per car. CC BY-SA."
     }
   ],
   "attractionType": "ride",
-  "status": "operating"
+  "status": "operating",
+  "vehicles": {
+    "seatsPerVehicle": 2
+  },
+  "history": [
+    {
+      "date": "1973",
+      "title": "Opened at Tramore"
+    },
+    {
+      "date": "1980",
+      "title": "Left Tramore for the travelling circuit"
+    },
+    {
+      "date": "2022",
+      "title": "On loan from Richard Cadell at Dreamland",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "tramore-amusement-leisure-park",
+          "newValue": "q3039291"
+        }
+      ]
+    }
+  ]
 }

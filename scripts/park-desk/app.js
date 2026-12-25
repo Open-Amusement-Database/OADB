@@ -444,7 +444,9 @@ function render(s) {
   text("next", s.next ? s.next.name + " · " + s.next.id : "—");
   text(
     "status",
-    s.busy || (s.id ? (s.count === s.total ? "Queue finished" : "Paused") : "Preview"),
+    s.resumeAt
+      ? "Waiting for quota"
+      : s.busy || (s.id ? (s.count === s.total ? "Queue finished" : "Paused") : "Preview"),
   );
   renderChecklist(s);
   show("backlogs", Boolean(s.id && s.backlogs));
@@ -543,7 +545,9 @@ function render(s) {
         ? s.state.grokQuotaError || "Leave blank to turn off the cutoff."
         : agy
           ? quotaState.antigravityQuotaError ||
-            (usage ? "Leave a cutoff blank to turn it off." : "Check connection to read usage.")
+            (usage
+              ? "A blank or zero five-hour cutoff lets Park Desk resume automatically when that quota resets."
+              : "Check connection to read usage.")
           : "This integration has no verified machine-readable quota window.",
   );
   show("merge", s.queueBranch);
@@ -608,9 +612,11 @@ function render(s) {
       ? several
         ? "Pausing after current parks…"
         : "Pausing after this park…"
-      : several
-        ? "Pause after current parks"
-        : "Pause after this park",
+      : s.resumeAt
+        ? "Cancel auto-resume"
+        : several
+          ? "Pause after current parks"
+          : "Pause after this park",
   );
   const msg =
     s.error ||
@@ -618,7 +624,10 @@ function render(s) {
     (s.busy
       ? s.pausing
         ? "Finishing the current operation before pausing."
-        : s.busy + "…"
+        : s.resumeAt
+          ? "Antigravity reached its five-hour limit. Park Desk will recheck quota and resume at " +
+            new Date(s.resumeAt).toLocaleString() + " if quota is available."
+          : s.busy + "…"
       : s.state.blocker ||
         (s.inflight?.length && !s.busy
           ? "Interrupted assignment · " + s.inflight.join(", ")

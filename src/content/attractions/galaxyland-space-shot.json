@@ -1,0 +1,123 @@
+{
+  "id": "galaxyland-space-shot",
+  "slug": "galaxyland-space-shot",
+  "draft": false,
+  "parkId": "q441647",
+  "name": "Space Shot",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "Indoor S&S Worldwide pneumatic launch tower ride (120 ft / 36.6 m) built in 2002 in the upper shaft formerly occupied by Drop of Doom. Enthusiast reports note it operates with a downward thrust similar to a Double Shot configuration.",
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "rideModel": {
+    "rideModelId": "s-and-s-tower-ride"
+  },
+  "heightRestrictionCm": {
+    "min": 132
+  },
+  "capacity": {
+    "simultaneousRiders": 12
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "pneumaticLaunch",
+      "gravity"
+    ],
+    "metrics": {
+      "heightM": 36.6
+    },
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 55,
+          "sources": [
+            {
+              "name": "West Edmonton Mall: Galaxyland Powered by Hasbro",
+              "url": "https://www.wem.ca/things-to-do/attractions/galaxyland-powered-by-hasbro/",
+              "description": "Official park directory checked 2026-12-23. Lists active beginner, intermediate, advanced rides, other attractions, rules, and West Edmonton Mall Property Inc. as operator."
+            }
+          ]
+        },
+        {
+          "value": 64,
+          "sources": [
+            {
+              "name": "West Edmonton Mall: Events and Space Shot announcement (archived Aug 8, 2002)",
+              "url": "https://web.archive.org/web/20020808062753/http://www.westedmontonmall.com/events/events.asp",
+              "description": "Announces opening of Space Shot (12-person, nearly 120 ft, 64 kph, +3 G) inside Galaxyland."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "imageIds": [
+    "7bcc7ca2-05d8-4e53-a9ab-f41137b9adfb"
+  ],
+  "primaryImageId": "7bcc7ca2-05d8-4e53-a9ab-f41137b9adfb",
+  "sources": [
+    {
+      "name": "West Edmonton Mall: Galaxyland Powered by Hasbro",
+      "url": "https://www.wem.ca/things-to-do/attractions/galaxyland-powered-by-hasbro/",
+      "description": "Official park directory checked 2026-12-23. Lists active beginner, intermediate, advanced rides, other attractions, rules, and West Edmonton Mall Property Inc. as operator."
+    },
+    {
+      "name": "West Edmonton Mall: Galaxyland Park Map (Updated Nov 2026 PDF)",
+      "url": "https://data.wem.ca/media/vnsfz1fl/wem-maps-dec-2026-gld.pdf",
+      "description": "Official two-page park map and rider height/points chart inspected visually (labelled Updated Nov 2026). Includes numbered attractions, concessions 30 to 34, and HAVOC #22 (absent from live Dec 2026 page)."
+    },
+    {
+      "name": "West Edmonton Mall: Events and Space Shot announcement (archived Aug 8, 2002)",
+      "url": "https://web.archive.org/web/20020808062753/http://www.westedmontonmall.com/events/events.asp",
+      "description": "Announces opening of Space Shot (12-person, nearly 120 ft, 64 kph, +3 G) inside Galaxyland."
+    },
+    {
+      "name": "West Edmonton Mall: Galaxyland Ride List (archived Feb 11, 2005)",
+      "url": "https://web.archive.org/web/20050211030701/http://westedmontonmall.com:80/play/galaxyland.asp",
+      "description": "Official 2005 ride roster, height rules, concessions, and West Edmonton Mall Property Inc. liability notice."
+    },
+    {
+      "name": "West Edmonton Mall: Galaxyland Ride Information PDF (archived Sep 10, 2016)",
+      "url": "https://web.archive.org/web/20160910100907id_/http://www.wem.ca/media/43315/gld-ride-information.pdf",
+      "description": "Official one-page ride description, ticket count, and height restriction sheet."
+    },
+    {
+      "name": "Best Edmonton Mall: The Space Shot",
+      "url": "https://bestedmontonmall.wordpress.com/2021/01/07/the-space-shot/",
+      "description": "Identifies S&S-Sansei tower ride replacing Drop of Doom and notes possible Double Shot operation."
+    }
+  ],
+  "history": [
+    {
+      "date": "2002",
+      "title": "Opened replacing Drop of Doom tower",
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Space Shot"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "West Edmonton Mall: Events and Space Shot announcement (archived Aug 8, 2002)",
+          "url": "https://web.archive.org/web/20020808062753/http://www.westedmontonmall.com/events/events.asp",
+          "description": "Announces opening of Space Shot (12-person, nearly 120 ft, 64 kph, +3 G) inside Galaxyland."
+        },
+        {
+          "name": "Best Edmonton Mall: The Space Shot",
+          "url": "https://bestedmontonmall.wordpress.com/2021/01/07/the-space-shot/",
+          "description": "Opened in 2002."
+        }
+      ]
+    }
+  ]
+}

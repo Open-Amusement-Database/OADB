@@ -37,7 +37,7 @@ for (const [entries, kind] of [[attractions, "Attraction"], [regions, "Area"]] a
     const runs = data.eventAppearances?.filter((run) => run.eventId === event.data.id) ?? [];
     if (park && (runs.length || data.eventIds?.includes(event.data.id))) participants.push({
       name: data.name, kind, parkName: park.name,
-      href: kind === "Attraction" ? `/parks/${park.slug}/${data.slug}` : undefined,
+      href: kind === "Attraction" ? `/parks/${park.slug}/${data.slug}` : `/parks/${park.slug}/regions/${data.slug}`,
       description: data.description, runs,
     });
   }

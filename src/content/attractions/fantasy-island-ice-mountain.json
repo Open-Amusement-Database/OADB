@@ -2,8 +2,8 @@
   "id": "fantasy-island-ice-mountain",
   "slug": "fantasy-island-ice-mountain",
   "draft": false,
-  "parkId": "q5434306",
-  "name": "Ice Mountain",
+  "parkId": "tramore-amusement-leisure-park",
+  "name": "Spinning Coaster",
   "status": "removed",
   "attractionType": "ride",
   "manufacturerIds": [
@@ -24,6 +24,16 @@
       "name": "Coasterpedia — Spinning Coaster",
       "url": "https://coasterpedia.net/wiki/Ice_Mountain",
       "description": "Dated placement sequence and later travelling ownership; 2016 relocation preceded 2017 Dreamland operation."
+    },
+    {
+      "name": "Coasterpedia contributors — Spinning Coaster (Ryan Crow)",
+      "url": "https://coasterpedia.net/wiki/Spinning_Coaster_(Ryan_Crow)",
+      "description": "Identifies the former Fantasy Mouse and Dreamland Magic Mouse as the unit acquired by Crow in 2021, loaned to Tramore in 2022–24 and then travelling. Gives 420 m, 13 m, 46.8 km/h, chain lift, no inversions, 4 per car, 900 riders per hour and a 90-second ride. CC BY-SA."
+    },
+    {
+      "name": "Bon Voyage — Tramore Amusement Park",
+      "url": "https://www.youtube.com/watch?v=XfYcAObuzKQ",
+      "description": "The visitor list published on 16 July 2022 distinguishes Spinning Coaster from a second roller coaster. The title mentions 2023."
     }
   ],
   "history": [
@@ -72,6 +82,55 @@
           "newValue": "Ice Mountain"
         }
       ]
+    },
+    {
+      "date": "2021",
+      "title": "Acquired by Ryan Crow"
+    },
+    {
+      "date": "2022",
+      "title": "Operated at Tramore as Spinning Coaster",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5434306",
+          "newValue": "tramore-amusement-leisure-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Ice Mountain",
+          "newValue": "Spinning Coaster"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Final Tramore season before Wild Mouse"
     }
-  ]
+  ],
+  "description": "The former Fantasy Mouse and Ice Mountain ran at Tramore before returning to the travelling circuit.",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift"
+    ],
+    "metrics": {
+      "inversionsCount": 0,
+      "heightM": 13,
+      "maxSpeedKmh": 46.8
+    },
+    "lengthM": 420
+  },
+  "vehicles": {
+    "seatsPerVehicle": 4
+  },
+  "capacity": {
+    "ridersPerHour": 900
+  },
+  "rideModel": {
+    "rideModelId": "reverchon-spinning-coaster"
+  }
 }
