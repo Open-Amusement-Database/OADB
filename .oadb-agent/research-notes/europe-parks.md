@@ -20,7 +20,6 @@ Each linked source supports the venue or its rides. The remaining draft records 
 | Serbia | `luna-park-kalemegdan` | [Luna park na Kalemegdanu, Belgrade](https://www.011info.com/upoznaj-beograd/luna-park-na-kalemegdanu) | [Belgrade tourism](https://www.tob.rs/sr/sta-videti/zeleni-beograd/park-kalemegdan) places this site by the zoo. A local history describes its wheel, dodgems and carousel. Separate from Zemun. |
 | Serbia | `luna-park-kalemegdan` | [Luna Park Adria, Belgrade](https://www.adria.rs/) | Publication awaits `RS: 4` in `firstLevelAdminLevelByCountry` and a grouping test. [Central Serbia](https://www.openstreetmap.org/relation/1658166) encloses the park above the [Belgrade district](https://www.openstreetmap.org/relation/1677007). Recheck the draft after that change. To establish current ownership and Nomad’s role, compare a current site agreement and Serbian register extract to [Adria’s account](https://www.adria.rs/) and [Politika’s 2013 description](https://www.politika.rs/sr/clanak/251781/ponovo-radi-kalemegdanska-panorama) of the opposite corporate relationship. |
 | Spain | `monte-igueldo` | [Parque de Atracciones Monte Igueldo, Donostia-San Sebastián](https://www.monteigueldo.es/atracciones) | The park advertises 20 attractions including Montaña Suiza and Río Misterioso. Also search under Igeldo. |
-| Spain | `pola-park` | [Pola Park, Santa Pola](https://polapark.com/atracciones/) | The operator lists a coaster, drop ride, Ferris wheel, pirate ship and bumper cars. |
 
 ## Four historical or closure cases
 
