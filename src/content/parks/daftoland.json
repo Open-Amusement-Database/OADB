@@ -1,23 +1,181 @@
 {
   "id": "daftoland",
   "slug": "daftoland",
-  "draft": true,
+  "draft": false,
   "name": "Daftöland",
+  "wikidataId": "Q141543748",
   "status": "operating",
+  "destinationId": "dafto-resort",
   "address": {
+    "streetAddress": "Dafter 1",
+    "postalCode": "452 97",
     "locality": "Strömstad",
     "countryCode": "SE"
   },
-  "sources": [
+  "geo": {
+    "lat": 58.9061652,
+    "lng": 11.2051111
+  },
+  "administrativeHierarchy": [
     {
-      "name": "Daftöland",
-      "url": "https://www.dafto.se/daftoland/attraktioner",
-      "description": "The operator lists the Skutan roller coaster, Storm, Silverforsen and other rides at its pirate-themed park."
+      "adminLevel": 2,
+      "name": "Sweden"
     },
     {
-      "name": "Daftöland",
+      "adminLevel": 4,
+      "name": "Västra Götaland County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Strömstads kommun"
+    }
+  ],
+  "timezone": "Europe/Stockholm",
+  "website": "https://www.dafto.se/en/daftoland",
+  "operation": [
+    {
+      "organizationId": "dafto-resort-ab",
+      "sources": [
+        {
+          "name": "Daftö Resort — 2017 park investment announcement",
+          "url": "https://www.mynewsdesk.com/se/dafto/pressreleases/miljonsatsning-har-tagit-besoekarna-med-storm-succe-foer-daftoelands-nya-attraktion-2012741",
+          "description": "Identifies Daftö Resort as the park operator. It confirms Storm opened around the end of May 2017, introduces Kuling and reports 113,000 park visitors for 2016."
+        },
+        {
+          "name": "Daftö Resort — current booking terms",
+          "url": "https://www.dafto.se/om-dafto/bokningsvillkor",
+          "description": "Current terms cover stays and date-specific tickets and give the visitor address Dafter 1, 452 97 Strömstad."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "dafto-resort-ab",
+      "sources": [
+        {
+          "name": "Strömstad Municipality — Daftö Resort detailed plan, final 2026 edition",
+          "url": "https://www.stromstad.se/download/18.46ac7b081a01f35564f23d34/1787728040378/3.%20Planbeskrivning.pdf",
+          "description": "The amusement park occupies the southeastern part of the campsite. The plan identifies Daftö Resort AB as the landowner and permits a future expansion onto former camping pitches."
+        },
+        {
+          "name": "Swecamp — 2015 season report",
+          "url": "https://www.mynewsdesk.com/se/swecamp/pressreleases/noejesparken-daftoeland-i-stroemstad-slaar-besoeksrekord-1232273",
+          "description": "Identifies Daftöland as part of Daftö Resort AB. The company is family-owned."
+        }
+      ]
+    }
+  ],
+  "annualAttendance": [
+    {
+      "year": 2016,
+      "visitors": 113000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Daftö Resort — 2017 season report",
+          "url": "https://www.mynewsdesk.com/se/dafto/pressreleases/miljonsatsning-har-tagit-besoekarna-med-storm-succe-foer-daftoelands-nya-attraktion-2012741",
+          "description": "The park manager gives the previous season’s attendance as 113,000. The 2017 increase mentioned in the release was a target."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Daftöland — current attraction directory",
+      "url": "https://www.dafto.se/daftoland/attraktioner",
+      "description": "Official Swedish ride directory for the separately ticketed pirate-themed park."
+    },
+    {
+      "name": "Daftöland — theme park in Strömstad",
       "url": "https://www.dafto.se/daftoland/temapark-i-stromstad",
-      "description": "The operator identifies its theme park in Strömstad."
+      "description": "Identifies the amusement park and distinguishes resort activities such as the Daftö train and island trips."
+    },
+    {
+      "name": "Daftöland — 2027 opening hours",
+      "url": "https://www.dafto.se/en/daftoland/opening-hours",
+      "description": "The park returns on 6 May 2027, with spring dates, a regular summer season and Spöktober dates in autumn."
+    },
+    {
+      "name": "Daftöland — 2026 visitor map",
+      "url": "https://www.dafto.se/daftoland/parkkarta",
+      "description": "Shows the attractions and visitor amenities inside the amusement park in the 2026 season."
+    },
+    {
+      "name": "Daftö Resort — resort map",
+      "url": "https://www.dafto.se/karta-over-dafto-resort",
+      "description": "Places Daftöland in the east and the reception, swimming pools, shop and adventure golf in the central resort."
+    },
+    {
+      "name": "Daftö Resort — current booking terms",
+      "url": "https://www.dafto.se/om-dafto/bokningsvillkor",
+      "description": "Current terms cover stays and date-specific tickets and give the visitor address Dafter 1, 452 97 Strömstad."
+    },
+    {
+      "name": "Strömstad Municipality — Daftö Resort detailed plan, final 2026 edition",
+      "url": "https://www.stromstad.se/download/18.46ac7b081a01f35564f23d34/1787728040378/3.%20Planbeskrivning.pdf",
+      "description": "The amusement park occupies the southeastern part of the campsite. The plan identifies Daftö Resort AB as the landowner and permits a future expansion onto former camping pitches."
+    },
+    {
+      "name": "Swecamp — 2015 season report",
+      "url": "https://www.mynewsdesk.com/se/swecamp/pressreleases/noejesparken-daftoeland-i-stroemstad-slaar-besoeksrekord-1232273",
+      "description": "Reports that the on-site playground was rebuilt as a pirate-themed amusement park in 2011. The 2015 summer season drew more than 100,000 visitors."
+    },
+    {
+      "name": "OpenStreetMap contributors — Daftöland theme park",
+      "url": "https://www.openstreetmap.org/relation/10617439",
+      "description": "Representative point inside the mapped theme-park footprint. English-language OpenStreetMap lookup supplies Sweden (admin_level 2), Västra Götaland County (4) and Strömstads kommun (7), under ODbL."
+    },
+    {
+      "name": "Wikidata — Daftöland Q141543748",
+      "url": "https://www.wikidata.org/wiki/Q141543748",
+      "description": "Item identifies the amusement park in Strömstad."
+    }
+  ],
+  "history": [
+    {
+      "date": "2011",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Swecamp — 2015 season report",
+          "url": "https://www.mynewsdesk.com/se/swecamp/pressreleases/noejesparken-daftoeland-i-stroemstad-slaar-besoeksrekord-1232273",
+          "description": "Reports that the on-site playground was rebuilt as a pirate-themed amusement park in 2011. The 2015 summer season drew more than 100,000 visitors."
+        },
+        {
+          "name": "Daftö Resort — 2026 season opening announcement",
+          "url": "https://www.mynewsdesk.com/se/dafto/pressreleases/premiaer-foer-ny-familjeattraktion-paa-daftoeland-mareld-invigs-14-maj-3445632",
+          "description": "Dates the park’s start to 2011."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Rides paused during pandemic restrictions",
+      "sources": [
+        {
+          "name": "Daftö Resort — 2021 reopening announcement",
+          "url": "https://www.mynewsdesk.com/se/dafto/pressreleases/daftoeland-faar-oeppna-i-sommar-3099431",
+          "description": "Confirms that restrictions prevented the rides from opening in 2020 and announces the return of rides on 19 June 2021."
+        }
+      ]
+    },
+    {
+      "date": "2021-06-19",
+      "title": "Park reopened after pandemic restrictions",
+      "sources": [
+        {
+          "name": "Daftö Resort — 2021 reopening day",
+          "url": "https://www.mynewsdesk.com/se/dafto/pressreleases/glaedjetjut-skratt-och-hissnande-skrik-naer-piraterna-oeppnade-portarna-till-daftoeland-idag-3110661",
+          "description": "The operator confirms that the park admitted visitors again on 19 June 2021."
+        }
+      ]
     }
   ]
 }

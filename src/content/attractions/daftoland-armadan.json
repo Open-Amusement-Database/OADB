@@ -1,0 +1,129 @@
+{
+  "id": "daftoland-armadan",
+  "slug": "daftoland-armadan",
+  "draft": false,
+  "name": "Armadan",
+  "parkId": "daftoland",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Sixteen ship-shaped gondolas circle an undulating platform. This Mack Peter Pan ride previously operated as Koggenfahrt at Heide Park.",
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "capacity": {
+    "trainsOrVehicles": 16
+  },
+  "history": [
+    {
+      "date": "1982",
+      "title": "Opened at Heide Park as Koggenfahrt",
+      "sources": [
+        {
+          "name": "Freizeitpark-Welt — Heide Park Koggenfahrt",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/heide_park/attraktionen/koggenfahrt-r254",
+          "description": "Corroborates the 1982 installation at Heide Park, MACK Peter Pan identity and end-of-season 2017 closure."
+        },
+        {
+          "name": "Heide Park World — Koggenfahrt at Daftöland",
+          "url": "https://www.heide-park-world.de/mediathek/alle/off-onride-armadan-im-daftoeland-2022-ehemalige-koggenfahrt-im-heide-park",
+          "description": "Matches the same Mack Peter Pan ride at both sites and confirms refurbishment and resumed operation as Armadan in 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q702179"
+        },
+        {
+          "path": "name",
+          "newValue": "Koggenfahrt"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Last season at Heide Park",
+      "sources": [
+        {
+          "name": "Freizeitpark-Welt — Heide Park Koggenfahrt",
+          "url": "https://www.freizeitpark-welt.de/freizeitparks/heide_park/attraktionen/koggenfahrt-r254",
+          "description": "Corroborates the 1982 installation at Heide Park, MACK Peter Pan identity and end-of-season 2017 closure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Reopened at Daftöland as Armadan",
+      "sources": [
+        {
+          "name": "Heide Park World — Koggenfahrt at Daftöland",
+          "url": "https://www.heide-park-world.de/mediathek/alle/off-onride-armadan-im-daftoeland-2022-ehemalige-koggenfahrt-im-heide-park",
+          "description": "Matches the same Mack Peter Pan ride at both sites and confirms refurbishment and resumed operation as Armadan in 2019."
+        },
+        {
+          "name": "Daftö Resort — 2019 season report",
+          "url": "https://www.mynewsdesk.com/se/dafto/pressreleases/rekordsommar-foer-daftoe-resort-2923348",
+          "description": "Confirms Armadan was new and operating in summer 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q702179",
+          "newValue": "daftoland"
+        },
+        {
+          "path": "name",
+          "oldValue": "Koggenfahrt",
+          "newValue": "Armadan"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Daftöland — current attraction directory",
+      "url": "https://www.dafto.se/daftoland/attraktioner",
+      "description": "Confirms the present name, 16 ships and current height rules."
+    },
+    {
+      "name": "Heide Park World — Koggenfahrt at Daftöland",
+      "url": "https://www.heide-park-world.de/mediathek/alle/off-onride-armadan-im-daftoeland-2022-ehemalige-koggenfahrt-im-heide-park",
+      "description": "Matches the same Mack Peter Pan ride at both sites and confirms refurbishment and resumed operation as Armadan in 2019."
+    },
+    {
+      "name": "Freizeitpark-Welt — Heide Park Koggenfahrt",
+      "url": "https://www.freizeitpark-welt.de/freizeitparks/heide_park/attraktionen/koggenfahrt-r254",
+      "description": "Corroborates the 1982 installation at Heide Park, MACK Peter Pan identity and end-of-season 2017 closure."
+    },
+    {
+      "name": "Daftö Resort — 2019 season report",
+      "url": "https://www.mynewsdesk.com/se/dafto/pressreleases/rekordsommar-foer-daftoe-resort-2923348",
+      "description": "Confirms Armadan was new and operating in summer 2019."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "mack-sea-storm-ride"
+  }
+}
