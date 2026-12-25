@@ -4,7 +4,6 @@ Checked 24 December 2026. These 18 draft IDs cover nine countries that already h
 
 | Country | Draft ID | Park and source | Open research |
 | --- | --- | --- | --- |
-| Austria | `maerchenwald-steiermark` | [Märchenwald Steiermark](https://maerchenwald.at/freizeitpark/), St. Georgen ob Judenburg | Check the ride roster across the Märchenwald and Freizeitpark sections. |
 | Switzerland | `schongiland` | [Schongiland](https://schongiland.ch/attraktionen/), Schongau | Distinguish the passenger rides from play equipment. |
 | Switzerland | `freizeitpark-atzmaennig` | [Freizeitpark Atzmännig](https://www.atzmaennig.ch/de/sommer/sommerangebote/freizeitpark/?search_highlighter=spielplatz), Goldingen | Trace the summer ride area separately from the ski and ropes facilities. |
 | Spain | `pps-park-platja-d-aro` | [PP’s Park](https://www.ppspark.com/es/), Platja d’Aro | Check [Ciclón](../../src/content/attractions/montjuic-ciclon.json) and [Mississippi](../../src/content/attractions/montjuic-barco-mississippi.json) for Montjuïc transfers before adding rides. |

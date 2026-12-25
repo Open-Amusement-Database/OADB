@@ -1,23 +1,185 @@
 {
   "id": "maerchenwald-steiermark",
   "slug": "maerchenwald-steiermark",
-  "draft": true,
+  "draft": false,
   "name": "Märchenwald Steiermark",
   "status": "operating",
   "address": {
+    "streetAddress": "Pichlhofen 60",
+    "postalCode": "8756",
     "locality": "St. Georgen ob Judenburg",
     "countryCode": "AT"
   },
-  "sources": [
+  "geo": {
+    "lat": 47.21139,
+    "lng": 14.51522
+  },
+  "administrativeHierarchy": [
     {
-      "name": "Märchenwald Steiermark",
-      "url": "https://maerchenwald.at/freizeitpark/",
-      "description": "The operator advertises 14 rides including a small roller coaster alongside the fairy-tale area."
+      "adminLevel": 2,
+      "name": "Austria"
     },
     {
-      "name": "Märchenwald Steiermark",
+      "adminLevel": 4,
+      "name": "Styria"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Bezirk Murtal"
+    },
+    {
+      "adminLevel": 8,
+      "name": "St. Georgen ob Judenburg"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Katastralgemeinde Pichlhofen"
+    }
+  ],
+  "timezone": "Europe/Vienna",
+  "website": "https://maerchenwald.at/",
+  "destinationId": "maerchenwald-steiermark-sonnenhof",
+  "operation": [
+    {
+      "organizationId": "mario-wrabl",
+      "sources": [
+        {
+          "name": "Kleine Zeitung — generation change at Märchenwald",
+          "url": "https://www.kleinezeitung.at/artikel/20684375/neue-attraktionen-und-ein-generationenwechsel-im-maerchenwald",
+          "description": "Reports that the Murtal park opened in 1993 and that the founders handed the business over to their son Mario Wrabl."
+        },
+        {
+          "name": "Austrian Federal Economic Chamber — Mario Wrabl",
+          "url": "https://firmen.wko.at/mario-wrabl/steiermark/?firmaid=ece9135f-e461-445b-8368-ad435ed32d61",
+          "description": "Mario Wrabl holds the Gasthof and retail trade authorizations at Pichlhofen 60 from 1 December 2025. The Gasthof and retail authorizations do not date the park management handover."
+        }
+      ]
+    }
+  ],
+  "socials": {
+    "facebook": "https://www.facebook.com/maerchenwald.steiermark/",
+    "instagram": "https://www.instagram.com/maerchenwaldsteiermark_/"
+  },
+  "annualAttendance": [
+    {
+      "year": 2018,
+      "visitors": 35000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Joanneum Research — Tourismus Steiermark 2050",
+          "url": "https://www.joanneum.at/wp-content/uploads/2024/04/022020_Tourismus-Steiermark-2050-Ist-und-Trendanalyse-des-Tourismus-in-der-Steiermark-Zwischenbericht-nach-M12.pdf#page=12",
+          "description": "Pages 10–11 report about 35,000 visitors for the Murtal Märchenwald in the comparison of 2018 attractions."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Märchenwald Steiermark — contact and opening hours",
       "url": "https://maerchenwald.at/kontakt/",
-      "description": "The operator lists Pichlhofen 60 in St. Georgen ob Judenburg."
+      "description": "Lists Pichlhofen 60, 8756 St. Georgen ob Judenburg. Shows the ordinary winter break and scheduled reopening on 20 March 2027."
+    },
+    {
+      "name": "OpenStreetMap contributors — Märchenwald Steiermark",
+      "url": "https://www.openstreetmap.org/way/448838150",
+      "description": "Named theme park boundary. The representative park pin is inside the polygon. OSM coordinates and administrative hierarchy are ODbL data."
+    },
+    {
+      "name": "Märchenwald Steiermark — park overview",
+      "url": "https://maerchenwald.at/",
+      "description": "The family amusement park combines the fairy-tale woods and the Freizeitpark at Pichlhofen 60."
+    },
+    {
+      "name": "Märchenwald Steiermark — admission",
+      "url": "https://maerchenwald.at/preise/",
+      "description": "The woods and Freizeitpark share admission. Blacklight Minigolf can be booked separately."
+    },
+    {
+      "name": "Märchenwald Steiermark — Freizeitpark",
+      "url": "https://maerchenwald.at/freizeitpark/",
+      "description": "Lists outdoor family attractions and links the park's Facebook and Instagram profiles."
+    },
+    {
+      "name": "Märchenwald Steiermark — family history",
+      "url": "https://maerchenwald.at/ueber-uns/",
+      "description": "Names the founding Wrabl family and describes more than 7,000 m² of outdoor activity space. This is a lower bound, with no surveyed whole-site area stated."
+    },
+    {
+      "name": "Murtal Extra — local coverage in May 2005",
+      "url": "https://www.yumpu.com/de/document/view/8428038/datei-downloaden-murtal-extra",
+      "description": "The May 2005 issue already covers Märchenwald Steiermark in St. Georgen ob Judenburg and gives the same park contact details."
+    },
+    {
+      "name": "OpenStreetMap contributors — administrative lookup",
+      "url": "https://www.openstreetmap.org/way/313546460",
+      "description": "The point within the park boundary reverses to a local path. Its containing ODbL boundaries supply Styria, Bezirk Murtal, St. Georgen ob Judenburg and Katastralgemeinde Pichlhofen. Austria is the country."
+    },
+    {
+      "name": "BTV — 2019 season programme",
+      "url": "https://www.youtube.com/watch?v=Q-v1hwCgAsU",
+      "description": "In the April 2019 notice, the Wrabl family identifies itself as the owner of the park and promotes its Funpark, shop and Gasthof. The notice does not specify a legal entity."
+    }
+  ],
+  "history": [
+    {
+      "title": "Public opening",
+      "description": "A reported opening year and two anniversary notices imply different years.",
+      "dateCandidates": [
+        {
+          "date": "1993",
+          "sources": [
+            {
+              "name": "Kleine Zeitung — generation change at Märchenwald",
+              "url": "https://www.kleinezeitung.at/artikel/20684375/neue-attraktionen-und-ein-generationenwechsel-im-maerchenwald",
+              "description": "Reports that the Murtal park opened in 1993 and that the founders handed the business over to their son Mario Wrabl."
+            }
+          ]
+        },
+        {
+          "date": "1994",
+          "sources": [
+            {
+              "name": "Kleine Zeitung — 25th anniversary",
+              "url": "https://www.kleinezeitung.at/artikel/16190295/St-Georgen-ob-Judenburg_Maerchenwald-feiert-25JahrJubilaeum",
+              "description": "The article dated 31 July 2019 places the opening 25 years earlier. This is an inferred year."
+            }
+          ]
+        },
+        {
+          "date": "1997",
+          "sources": [
+            {
+              "name": "Märchenwald Steiermark — Freizeitpark",
+              "url": "https://maerchenwald.at/freizeitpark/",
+              "description": "A notice on the live page promotes the park's 30th anniversary for 2027, implying 1997 if counted from opening. It does not identify the original opening date."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-03-25",
+      "title": "Second-generation family management reported",
+      "sources": [
+        {
+          "name": "Kleine Zeitung — generation change at Märchenwald",
+          "url": "https://www.kleinezeitung.at/artikel/20684375/neue-attraktionen-und-ein-generationenwechsel-im-maerchenwald",
+          "description": "Reports that the Murtal park opened in 1993 and that the founders handed the business over to their son Mario Wrabl."
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    {
+      "question": "Did you ride a large pirate swing at Märchenwald Steiermark before 2025?",
+      "description": "A 2021 advertisement mentions a 12-metre swing. A dated photo or park map showing the ride in place would help identify it and establish when it operated.",
+      "leads": [
+        {
+          "name": "2021 park advertisement, page 19",
+          "url": "https://www.meinesteirische.at/wp-content/uploads/6_MM_2021_www.pdf#page=19"
+        }
+      ]
     }
   ]
 }
