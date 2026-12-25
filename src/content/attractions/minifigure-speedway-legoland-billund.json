@@ -29,20 +29,65 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/13753498345",
       "description": "OpenStreetMap node coordinates for Minifigure Speedway. Matched by name and park location. OpenStreetMap data is available under the ODbL."
-    },
-    {
-      "name": "Maben Parks — LEGOLAND Billund recent closures",
-      "url": "https://www.mabenparks.com/parks/legoland-billund",
-      "description": "Observed queue feed reports this attraction returned after a shutdown beginning 4 October 2026; official park directory still labels it closed for operational downtime, so current operation is uncertain."
     }
   ],
   "history": [
     {
-      "date": "2026",
+      "date": "2026-03-28",
       "title": "Opened",
       "changes": [
         {
           "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "LEGOLAND Billund — first official race",
+          "url": "https://via.ritzau.dk/pressemeddelelse/14839832/danmarks-forste-duellerende-rutsjebane-abner-i-legolandr-store-praemier-pa-hojkant-i-det-forste-officielle-raes-pa-abningsdagen?lang=da&publisherId=12878818",
+          "description": "The operator scheduled the inaugural race for the public season opening on 28 March."
+        },
+        {
+          "name": "Looopings — Minifigure Speedway returns to service",
+          "url": "https://www.looopings.nl/weblog/35359/Domper-voor-Legoland-nieuwe-achtbaan-was-in-openingsjaar-langer-kapot-dan-in-gebruik.html",
+          "description": "Reports the March opening, August closure and December reopening. Park management confirmed that all components of the affected wheel type were replaced before independent inspection."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "title": "Closed after a wheel component failed",
+      "description": "A train stopped on the track and riders were evacuated. The ride remained closed while the park replaced the wheel components.",
+      "sources": [
+        {
+          "name": "Looopings — Minifigure Speedway returns to service",
+          "url": "https://www.looopings.nl/weblog/35359/Domper-voor-Legoland-nieuwe-achtbaan-was-in-openingsjaar-langer-kapot-dan-in-gebruik.html",
+          "description": "Reports the March opening, August closure and December reopening. Park management confirmed that all components of the affected wheel type were replaced before independent inspection."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Reopened to guests",
+      "description": "The coaster resumed carrying passengers after replacement of the wheel components and an independent inspection.",
+      "sources": [
+        {
+          "name": "Looopings — Minifigure Speedway returns to service",
+          "url": "https://www.looopings.nl/weblog/35359/Domper-voor-Legoland-nieuwe-achtbaan-was-in-openingsjaar-langer-kapot-dan-in-gebruik.html",
+          "description": "Reports the March opening, August closure and December reopening. Park management confirmed that all components of the affected wheel type were replaced before independent inspection."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
           "newValue": "operating"
         }
       ]
