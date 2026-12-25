@@ -1,23 +1,144 @@
 {
   "id": "pomerania-fun-park",
   "slug": "pomerania-fun-park",
-  "draft": true,
+  "draft": false,
   "name": "Pomerania Fun Park",
   "status": "operating",
   "address": {
+    "streetAddress": "Pyszka 4",
     "locality": "Pyszka",
-    "countryCode": "PL"
+    "postalCode": "78-112",
+    "countryCode": "PL",
+    "full": "Pyszka 4, 78-112 Dygowo, Poland"
   },
   "sources": [
     {
-      "name": "Pomerania Fun Park",
-      "url": "https://parkpomerania.pl/karuzela/",
-      "description": "The operator lists the Dragon coaster, a pirate ship, flying elephants, swans and two dodgem tracks."
+      "name": "Pomerania Fun Park — official website",
+      "url": "https://parkpomerania.pl/",
+      "description": "Identifies a year-round family amusement park with a play hall and summer outdoor attractions at the original Pyszka site."
     },
     {
-      "name": "Pomerania Fun Park",
-      "url": "https://parkpomerania.pl/",
-      "description": "The park lists its address as Pyszka 4, 78-112 Dygowo, near Kołobrzeg."
+      "name": "Pomerania Fun Park — hours and visitor address",
+      "url": "https://parkpomerania.pl/kontakt-i-dojazd/",
+      "description": "Publishes December 2026 and January 2027 dates and the visitor address Pyszka 4, 78-112 Dygowo. The older legal pages use 78-113."
+    },
+    {
+      "name": "Pomerania Fun Park — ride directory",
+      "url": "https://parkpomerania.pl/karuzela/",
+      "description": "Lists the current mechanical rides and two dodgem circuits."
+    },
+    {
+      "name": "OpenStreetMap contributors — park boundary",
+      "url": "https://www.openstreetmap.org/way/537923365",
+      "description": "Representative point inside the named theme-park polygon, checked against version 13. The visitor address follows park directions. Coordinates and boundaries are ODbL data."
+    },
+    {
+      "name": "OpenStreetMap contributors — administrative hierarchy",
+      "url": "https://nominatim.openstreetmap.org/reverse?format=geocodejson&lat=54.119869&lon=15.758758&zoom=18&addressdetails=1&accept-language=en",
+      "description": "English-language reverse lookup within the named park returns the voivodeship, county and gmina as levels 4, 6 and 7. ODbL data."
+    },
+    {
+      "name": "Pomerania Fun Park — 2026 visitor map",
+      "url": "https://parkpomerania.pl/wp-content/uploads/2026/08/Mapa-2026.png",
+      "description": "Current layout of the amusement rides, play hall, Trollborg village, dining, souvenir shop, animal enclosures and water area."
+    }
+  ],
+  "geo": {
+    "lat": 54.119869,
+    "lng": 15.758758
+  },
+  "timezone": "Europe/Warsaw",
+  "website": "https://parkpomerania.pl/",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "West Pomeranian Voivodeship"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Colberg County"
+    },
+    {
+      "adminLevel": 7,
+      "name": "gmina Dygowo"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "markhen-plus",
+      "sources": [
+        {
+          "name": "Pomerania Fun Park — ticket agency agreement",
+          "url": "https://parkpomerania.pl/umowa-agencyjna/",
+          "description": "The agreement identifies Markhen+ PUB Marek Różewski, NIP 7771296025, as the firm operating the park and supplying admission via Droplabs. The undated terms remained published on the park website on 25 December 2026."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "markhen-plus",
+      "sources": [
+        {
+          "name": "Pomerania Fun Park — competition rules",
+          "url": "https://parkpomerania.pl/regulamin-konkursow-fb/",
+          "description": "The park's published terms identify Markhen+ Przedsiębiorstwo Usługowo-Budowlane Marek Różewski as the park owner, with the same NIP as the ticket agency agreement. The undated terms remained published on the park website on 25 December 2026."
+        }
+      ]
+    }
+  ],
+  "waterparks": [
+    {
+      "id": "pomerania-fun-park-wodny-swiat",
+      "name": "Wodny Świat",
+      "status": "operating",
+      "website": "https://parkpomerania.pl/wodnyswiat/",
+      "description": "Outdoor pools and slides, a beach area and a pedal-boat dock within Pomerania Fun Park. The pools operate in the summer holiday peak.",
+      "sources": [
+        {
+          "name": "Pomerania Fun Park — water area",
+          "url": "https://parkpomerania.pl/wodnyswiat/",
+          "description": "Describes the outdoor pools, slides, beach and pedal boats within the amusement park. Pools open during the summer holiday peak."
+        },
+        {
+          "name": "Pomerania Fun Park — 2026 visitor map",
+          "url": "https://parkpomerania.pl/wp-content/uploads/2026/08/Mapa-2026.png",
+          "description": "Shows the beach, water play and pedal-boat dock as components of the amusement park."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2017-06-01",
+      "title": "Opened to the public",
+      "sources": [
+        {
+          "name": "Parkmag — opening report",
+          "url": "https://parkmag.pl/pomerania-przyjela-pierwszych-gosci/",
+          "description": "Reports the first public guests on 1 June 2017 at the original Pyszka site and describes the opening ride lineup."
+        },
+        {
+          "name": "Portal Gmina Dygowo — opening ceremony",
+          "url": "https://www.gminadygowo.pl/index.php/organizacje/pomerania-park/1848-park-rozrywki-pomerania-przyjal-pierwszych-gosci",
+          "description": "Local account dated 1 June 2017 reports the ribbon cutting, first visitors and operating hours."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "socials": {
+    "facebook": "https://www.facebook.com/pomeraniafunpark/"
+  },
+  "openQuestions": [
+    {
+      "question": "Was there also a train inside Hala Zabaw in 2017?",
+      "description": "Opening-day footage shows a pink and blue train outside by the playground. A dated photo or plan showing tracks inside the play hall would help establish whether there were two trains."
     }
   ]
 }
