@@ -6,27 +6,102 @@
   "localName": "广州航天奇观",
   "status": "defunct",
   "address": {
-    "locality": "Huangcun Subdistrict",
-    "countryCode": "CN"
+    "locality": "Guangzhou",
+    "countryCode": "CN",
+    "streetAddress": "Daguan Road, Huangcun, Tianhe District",
+    "region": "Guangdong"
   },
   "administrativeRegionLevel1": {
     "name": "Guangdong",
     "wikidataId": "Q15175"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
-      "name": "Tianhe District Government, local history of Daguan Road",
-      "url": "https://www.thnet.gov.cn/zjth/thgk/lswh/",
-      "description": "Identifies 广州航天奇观 as a space science park in Dongpu and distinguishes it from the nearby 广州世界大观."
+      "name": "Tianhe District, history of Daguan Road",
+      "url": "https://www.thnet.gov.cn/zjth/thgk/lswh/content/post_3751539.html",
+      "description": "Identifies the 21.3-hectare space park and its location relative to Grand World."
     },
     {
       "name": "Tianhe District Government, Xiaoxintang redevelopment plan, 21 March 2024",
       "url": "https://www.thnet.gov.cn/zjth/tzth/tzdt/content/post_9551773.html",
       "description": "Confirms that 航天奇观 and 世界大观 had both closed and stood idle for years. The plan identifies the two former theme park sites separately."
+    },
+    {
+      "name": "Guangzhou Bendibao, visitor guide, August 2006",
+      "url": "https://gz.bendibao.com/tour/2006814/ly2466.shtml",
+      "description": "Operating-period directory of the science halls, exhibitions, amusement rides and live demonstrations on Daguan Road."
+    },
+    {
+      "name": "New Express, visit on 19 September 2011",
+      "url": "https://news.sina.com.cn/c/2011-09-20/014423185565.shtml",
+      "description": "Reports an October 1997 start, the final operating name 航天欢乐世界, admissions on 19 September 2011 and the agreement to return the land."
+    },
+    {
+      "name": "Guandian, January 2016 land transaction",
+      "url": "https://www.guandian.cn/m/show/170255",
+      "description": "Identifies the Guangdong Broadcasting parcel on the east side of Daguan Road as part of the former park."
+    },
+    {
+      "name": "OpenStreetMap contributors, television station parcel",
+      "url": "https://www.openstreetmap.org/way/442976779",
+      "description": "Approximate former-site marker inside the broadcaster’s redevelopment parcel. Coordinates are a representative interior point of this mapped polygon. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — China",
+      "url": "https://www.openstreetmap.org/relation/270056",
+      "description": "Administrative boundary at level 2. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Guangdong",
+      "url": "https://www.openstreetmap.org/relation/911844",
+      "description": "Administrative boundary at level 4. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Guangzhou City",
+      "url": "https://www.openstreetmap.org/relation/3287346",
+      "description": "Administrative boundary at level 5. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Tianhe District",
+      "url": "https://www.openstreetmap.org/relation/3987435",
+      "description": "Administrative boundary at level 6. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Huangcun Subdistrict",
+      "url": "https://www.openstreetmap.org/relation/9524336",
+      "description": "Administrative boundary at level 8. © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
+    {
+      "date": "1997-10",
+      "title": "First visitors admitted",
+      "sources": [
+        {
+          "name": "New Express, visit on 19 September 2011",
+          "url": "https://news.sina.com.cn/c/2011-09-20/014423185565.shtml",
+          "description": "Reports an October 1997 start, the final operating name 航天欢乐世界, admissions on 19 September 2011 and the agreement to return the land."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1997-11-08",
+      "title": "Formal opening of the space science park",
+      "sources": [
+        {
+          "name": "New Express, 5 September 2009",
+          "url": "https://news.sina.cn/sa/2009-09-05/detail-ikknscsk5147261.d.html",
+          "description": "Dates the formal opening to 8 November 1997 and describes the Dongpu residents who financed the park."
+        }
+      ]
+    },
     {
       "date": "2011",
       "title": "Guangzhou Space Wonders closed",
@@ -44,6 +119,35 @@
           "newValue": "defunct"
         }
       ]
+    }
+  ],
+  "areaHectares": 21.3,
+  "geo": {
+    "lat": 23.150666,
+    "lng": 113.40588,
+    "approximate": true
+  },
+  "timezone": "Asia/Shanghai",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "China"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Guangdong"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Guangzhou City"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Tianhe District"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Huangcun Subdistrict"
     }
   ]
 }

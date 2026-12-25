@@ -6,19 +6,52 @@
   "localName": "明園遊樂場",
   "status": "defunct",
   "address": {
-    "locality": "Yau Tsim Mong District",
-    "countryCode": "CN"
+    "countryCode": "CN",
+    "locality": "Mong Kok",
+    "region": "Hong Kong",
+    "streetAddress": "Nathan Road at Dundas Street"
   },
-  "administrativeRegionLevel1": {
-    "name": "Hong Kong",
-    "wikidataId": "Q8646"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "University of Hong Kong Libraries, 新春行樂, p. 5",
       "url": "https://lib.hku.hk/files/general/research/guides/newyear2007posters.pdf#page=5",
       "description": "Lists 明園遊樂場 in Mong Kok separately from 名園 and 月園遊樂場 in North Point."
+    },
+    {
+      "name": "Wah Kiu Yat Po, 7 July 1950, front-page opening advertisement",
+      "url": "https://archive.org/details/NPWK19500707/page/n0/mode/1up",
+      "description": "The park advertised nine mechanical amusements, games, a refreshment room and live acts for opening night. The illustrated gateway bears the English name Ming Yuen Amusement Park."
+    },
+    {
+      "name": "百年香港華人娛樂, p. 137",
+      "url": "https://online.flipbuilder.com/pfzs/xded/files/basic-html/page137.html",
+      "description": "Dates the opening of 明園遊樂場 on part of the former Oriental Tobacco Factory site at Nathan Road and Dundas Street in Mong Kok."
+    },
+    {
+      "name": "OpenStreetMap contributors — Sino Centre",
+      "url": "https://www.openstreetmap.org/way/316843331",
+      "description": "Interior point of the successor building on part of the former Oriental Tobacco Factory site, as located in the published site history. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — China",
+      "url": "https://www.openstreetmap.org/relation/270056",
+      "description": "Administrative boundary at level 2. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Hong Kong",
+      "url": "https://www.openstreetmap.org/relation/20044132",
+      "description": "Administrative boundary at level 4. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Kowloon",
+      "url": "https://www.openstreetmap.org/relation/10268797",
+      "description": "Administrative boundary at level 5. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Yau Tsim Mong District",
+      "url": "https://www.openstreetmap.org/relation/2670978",
+      "description": "Administrative boundary at level 6. © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
@@ -30,9 +63,25 @@
           "name": "百年香港華人娛樂, p. 137",
           "url": "https://online.flipbuilder.com/pfzs/xded/files/basic-html/page137.html",
           "description": "Dates the opening of 明園遊樂場 on part of the former Oriental Tobacco Factory site at Nathan Road and Dundas Street in Mong Kok."
+        },
+        {
+          "name": "Wah Kiu Yat Po, 7 July 1950, front-page opening advertisement",
+          "url": "https://archive.org/details/NPWK19500707/page/n0/mode/1up",
+          "description": "The park advertised nine mechanical amusements, games, a refreshment room and live acts for opening night. The illustrated gateway bears the English name Ming Yuen Amusement Park."
+        },
+        {
+          "name": "Kung Sheung Daily News, 7 July 1950, p. 6",
+          "url": "https://archive.org/details/NPKS19500707/page/n5/mode/1up",
+          "description": "Opening-day report establishes the former tobacco factory site, 8 p.m. opening and common organization with North Point Luna Park. A photograph shows the small-car ride."
         }
       ],
-      "changes": [{ "path": "status", "newValue": "operating" }]
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "description": "The Mong Kok park advertised an 8 p.m. opening. Admission included one mechanical ride. The advertisement described the North Point Luna Park as its sister."
     },
     {
       "dateCandidates": [
@@ -64,7 +113,37 @@
       ],
       "title": "Ming Yuen Amusement Park closed permanently",
       "description": "Accounts disagree on the year of closure. The site was subsequently redeveloped.",
-      "changes": [{ "path": "status", "oldValue": "operating", "newValue": "defunct" }]
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": 22.3161053,
+    "lng": 114.1702888,
+    "approximate": true
+  },
+  "timezone": "Asia/Hong_Kong",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "China"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Hong Kong"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Kowloon"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Yau Tsim Mong District"
     }
   ]
 }

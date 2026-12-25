@@ -17,13 +17,126 @@
       "name": "Amusement Today — 2021 Park Preview",
       "url": "https://amusementtoday.com/issues/2021/previews/",
       "description": "Trade preview lists Silver Mountain at Mer de Sable as Vekoma junior coaster relocated from Ratanga Junction; checked 2026-11-23."
+    },
+    {
+      "name": "Coasterrider · Silver Mountain preview",
+      "url": "https://coasterrider.fr/parc/la-mer-de-sable/1er-juin-2021",
+      "description": "The project lead explained that the Cape Town track was retained and the systems adapted. The scheduled public opening was 12 June 2021."
+    },
+    {
+      "name": "Freizeitpark-Welt · 2021 openings",
+      "url": "https://www.freizeitpark-welt.de/neuheiten2021",
+      "description": "Identifies the imported Ratanga ride as the Vekoma Junior Coaster 335."
+    },
+    {
+      "name": "Airtime News · Silver Mountain",
+      "url": "https://airtimenews.org/2021/06/12/silver-mountain-12-juin-2021/",
+      "description": "Reports that the formerly South African coaster opened on 12 June 2021."
     }
   ],
   "manufacturerIds": [
     "vekoma"
   ],
   "rideModel": {
-    "rideModelId": "junior-coaster"
+    "rideModelId": "junior-coaster-335m"
   },
-  "description": "Sous les roches brûlantes du Silver Mountain, Black Jack creuse sans relâche. Ses machines grondent, ses plans s’accélèrent il veut extraire chaque once de richesse, quitte à réveiller les colères enfouies. Montez à bord… et découvrez les galeries tremblantes d’une mine que le désert n’a jamais voulu livrer."
+  "description": "Sous les roches brûlantes du Silver Mountain, Black Jack creuse sans relâche. Ses machines grondent, ses plans s’accélèrent il veut extraire chaque once de richesse, quitte à réveiller les colères enfouies. Montez à bord… et découvrez les galeries tremblantes d’une mine que le désert n’a jamais voulu livrer.",
+  "history": [
+    {
+      "date": "1998-12",
+      "title": "Opened at Ratanga Junction",
+      "sources": [
+        {
+          "name": "Mail & Guardian · opening week visit",
+          "url": "https://mg.co.za/news/south-africa/1998-12-18-once-bitten-never-shy/",
+          "description": "Describes the 20-hectare mining-town setting, Nu Metro MegaVu cinema, Ratanga Island nightlife and rides."
+        },
+        {
+          "name": "Coasterrider · Silver Mountain preview",
+          "url": "https://coasterrider.fr/parc/la-mer-de-sable/1er-juin-2021",
+          "description": "The project lead explained that the Cape Town track was retained and the systems adapted. The scheduled public opening was 12 June 2021."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Bushwacker"
+        },
+        {
+          "path": "parkId",
+          "newValue": "q30640902"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "slug",
+          "newValue": "bushwacker"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "junior-coaster-335m"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2018-05-01",
+      "title": "Cape Town installation closed",
+      "sources": [
+        {
+          "name": "Airtime News · Silver Mountain",
+          "url": "https://airtimenews.org/2021/06/12/silver-mountain-12-juin-2021/",
+          "description": "Reports that the formerly South African coaster opened on 12 June 2021."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2021-06-12",
+      "title": "Opened as Silver Mountain",
+      "sources": [
+        {
+          "name": "Airtime News · Silver Mountain",
+          "url": "https://airtimenews.org/2021/06/12/silver-mountain-12-juin-2021/",
+          "description": "Reports that the formerly South African coaster opened on 12 June 2021."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3210673",
+          "oldValue": "q30640902"
+        },
+        {
+          "path": "name",
+          "newValue": "Silver Mountain",
+          "oldValue": "Bushwacker"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        },
+        {
+          "path": "slug",
+          "oldValue": "bushwacker",
+          "newValue": "silver-mountain-la-mer-de-sable"
+        }
+      ]
+    }
+  ]
 }

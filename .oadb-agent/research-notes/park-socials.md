@@ -3080,10 +3080,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65163945; https://www.dzisnaslasku.pl/en/attractions/railway-park-in-the-krakow-czestochowa-upland
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Ratanga Junction — q30640902
-
-- Historical only. The park permanently closed on 1 May 2018, and `http://www.ratanga.co.za/` now redirects to `https://www.ratanga.co.za/` with a TLS hostname mismatch (checked 19 December 2026). The [archived 1 May 2018 official homepage](https://web.archive.org/web/20180501215019id_/http://www.ratanga.co.za/) linked `https://www.facebook.com/ratangajunction`, `https://twitter.com/ratangajunction`, `https://instagram.com/ratangajunction`, and `https://www.youtube.com/channel/UCSVdQieoJoJa31OTlzqtHEg`. Verify those archived accounts and ownership during the historical pass.
-
 ### Real Madrid World — q33262691
 
 - Record: `src/content/parks/real-madrid-world-q33262691.json`; outcome: `blocked`.
