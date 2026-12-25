@@ -9,8 +9,10 @@ Checked 24 December 2026. The batch began with 18 draft IDs across nine countrie
 | Switzerland | `freizeitpark-atzmaennig` | [Freizeitpark Atzmännig](https://www.atzmaennig.ch/de/sommer/sommerangebote/freizeitpark/?search_highlighter=spielplatz), Goldingen | Trace the summer ride area separately from the ski and ropes facilities. |
 | Spain | `pps-park-platja-d-aro` | [PP’s Park](https://www.ppspark.com/es/), Platja d’Aro | Outstanding ride leads are in the [Spain unmatched-ride backlog](../reports/unmatched-rides/spain.md). Check [Ciclón](../../src/content/attractions/montjuic-ciclon.json) and [Mississippi](../../src/content/attractions/montjuic-barco-mississippi.json) for Montjuïc transfers before adding rides. |
 | France | `amigoland` | [Amigoland](https://letsgrau.com/que-faire/toutes-les-activites/experience-en-camargue/parc-dattractions-amigoland/), Le Grau-du-Roi | Check seasonal continuity and the [Jumbo Jet transfer lead](../reports/unmatched-rides/united-states.md) for [sfga-jumbo-jet](../../src/content/attractions/sfga-jumbo-jet.json). |
+| France | `luna-park-argeles-sur-mer` | [Luna Park Argelès-sur-Mer](https://www.ville-argelessurmer.fr/port/professionnels-du-port/loisirs-et-activites/luna-park), Argelès-sur-Mer | Check the site’s seasonal continuity and distinguish recurring and visiting rides. |
 | Ireland | `currys-funpark-salthill` | [Curry’s Funpark Salthill](https://www.galwaytourism.ie/things-to-do/leisure-centres/leisureland/), Galway | Check fixed park status and movement of rides between Salthill and Portrush. |
 | Italy | `luna-park-strabilia` | [Luna Park Strabilia](https://www.lunaparkstrabilia.it/attrazioni.aspx), Lignano Sabbiadoro | Verify recurring installations and the dates of any visiting rides. |
+| Italy | `luna-park-di-caorle` | [Luna Park di Caorle](https://www.caorle.eu/organizza-la-vacanza/vacanze-in-famiglia/luna-park/), Caorle | Check the recurring site and individual ride names. Separate the [Pra’ delle Torri resort park](https://www.pradelletorri.it/caorle/luna-park-parco-divertimenti/). |
 | Poland | `baltowski-kompleks-turystyczny` | [Bałtowski Kompleks Turystyczny](https://juraparkbaltow.pl/atrakcje/park-rozrywki/), Bałtów | Verify the relationship between the amusement area and JuraPark Bałtów within the complex. |
 | Poland | `discovery-park-leba` | [Discovery Park Łeba](https://www.discoverypark.pl/wszystkie-atrakcje/), Łeba | Distinguish this beach entrance site from [Power Park Łeba](https://www.discoverypark.pl/power-park-leba/) in the exclusions archive. |
 | Poland | `farma-iluzji` | [Farma Iluzji](https://farmailuzji.pl/atrakcje/), Mościska | Confirm ride types and any equipment replacements. |
@@ -28,6 +30,10 @@ European park drafts, batch 2. Queue exactly these 18 park IDs in the order give
 
 For each assigned park, perform a full OADB park and attraction audit. Use its row in .oadb-agent/research-notes/europe-parks-2.md and the country’s unmatched rides. Verify status, scope and site continuity, especially for seasonal parks. Reconcile current and former rides, relocations and amenities. Apply sourced changes, review Commons images and assess publication. Follow Park Desk deferrals.
 ```
+
+## Follow-up evidence
+
+- **Luna Park Strabilia** (`luna-park-strabilia`). [Lignano Holiday](https://www.lignanoholiday.com/en/theme-parks/) gives 1946 and [Lignano.it](https://lignano.it/it/web/divertirsi-nei-parco-giochi-di-lignano/dettaglioattrazioni_528.html) gives the 1950s. Check period permits for the first fair and first use of Viale Europa separately. Seek a current municipal concession and committee appointment identifying the legal operator and site owner. The [operator footer](https://www.lunaparkstrabilia.it/attrazioni.aspx) supplies VAT number IT 02491660300 only. A dated pitch plan would also distinguish the [unnamed food outlets](https://www.lunaparkstrabilia.it/en/food.aspx) from the named 2022 stalls recorded in the park history.
 
 ## Outside the full research queue
 
