@@ -14,7 +14,6 @@ Checked 24 December 2026. The batch began with 18 draft IDs across nine countrie
 | Italy | `luna-park-strabilia` | [Luna Park Strabilia](https://www.lunaparkstrabilia.it/attrazioni.aspx), Lignano Sabbiadoro | Verify recurring installations and the dates of any visiting rides. |
 | Poland | `baltowski-kompleks-turystyczny` | [Bałtowski Kompleks Turystyczny](https://juraparkbaltow.pl/atrakcje/park-rozrywki/), Bałtów | Verify the relationship between the amusement area and JuraPark Bałtów within the complex. |
 | Poland | `discovery-park-leba` | [Discovery Park Łeba](https://www.discoverypark.pl/wszystkie-atrakcje/), Łeba | Distinguish this beach entrance site from [Power Park Łeba](https://www.discoverypark.pl/power-park-leba/) in the exclusions archive. |
-| Poland | `farma-iluzji` | [Farma Iluzji](https://farmailuzji.pl/atrakcje/), Mościska | Confirm ride types and any equipment replacements. |
 | Poland | `park-swiat-marzen-inwald` | [Park Świat Marzeń Inwałd](https://parkswiatmarzen.pl/atrakcje/duzy-lunapark/), Inwałd | Reconcile the miniature park and Lunapark under one park and check the neighbouring attractions’ boundaries. |
 | Poland | `pomerania-fun-park` | [Pomerania Fun Park](https://parkpomerania.pl/karuzela/), Pyszka | Verify the two dodgem circuits and distinguish the dry park from the pools. |
 | Romania | `miramagica-herastrau` | [Miramagica Herăstrău](https://www.miramagicaherastrau.ro/distractii.html), Bucharest | Check former names and the amusement area’s history in Herăstrău Park. |
