@@ -662,13 +662,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q124372804; https://www.eluniversalhidalgo.com.mx/entretenimiento/bosque-de-las-truchas-aventura-y-naturaleza-en-huasca-de-ocampo/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### El Caballo Blanco, Wooroloo — q109255552
-
-- Record: `src/content/parks/el-caballo-blanco-wooroloo-q109255552.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q109255552; https://inherit.dplh.wa.gov.au/public/inventory/details/d02d1bd8-deb7-4852-a810-8e97fbcf349b
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Eldora Park — q5354080
 
 - Record: `src/content/parks/eldora-park-q5354080.json`; outcome: `notInvestigated`.

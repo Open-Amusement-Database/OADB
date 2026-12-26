@@ -55,3 +55,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [El Caballo Blanco](../../src/content/parks/el-caballo-blanco-q5350849.json)
 
 **Publish.** The council identifies the redeveloped property. The local chronology distinguishes the Sydney opening from the earlier WA project. Later accounts do not pin down final admission. The 120-acre auction parcel included accommodation. No Commons title match for the Sydney park.
+
+### [El Caballo Blanco, Wooroloo](../../src/content/parks/el-caballo-blanco-wooroloo-q109255552.json)
+
+**Publish.** The Shire separates the resort from the neighbouring village. The estimate of 250,000 visitors a year describes a peak period without a specific year. The final show date remains unclear. No Commons title match for the Wooroloo venue.
