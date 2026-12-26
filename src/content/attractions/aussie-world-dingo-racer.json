@@ -1,0 +1,95 @@
+{
+  "id": "aussie-world-dingo-racer",
+  "slug": "dingo-racer",
+  "name": "Dingo Racer",
+  "draft": false,
+  "parkId": "q4822827",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A steel roller coaster with rotating cars and a post-apocalyptic dingo-themed queue.",
+  "sources": [
+    {
+      "name": "Aussie World — Dingo Racer",
+      "url": "https://www.aussieworld.com.au/rides/dingo-racer",
+      "description": "The park publishes 420 m of track, 12 m height and 60 km/h maximum speed."
+    },
+    {
+      "name": "Attractions Management — Dingo Racer opening, p. 87",
+      "url": "https://www.attractionsmanagement.com/pdf/AM_issue2_v27.pdf#page=87",
+      "description": "Identifies Reverchon Rides as builder and reports seven spinning cars. Its accompanying graphic gives up to 72 km/h without a measurement method."
+    },
+    {
+      "name": "Parkz — 23 June 2022 preview",
+      "url": "https://www1.parkz.com.au/article/2022/06/23/728-Strap_in_for_the_Sunshine_Coasts_first_rollercoaster_launch.html",
+      "description": "Reports invited guests rode during a preview before the formal public opening."
+    },
+    {
+      "name": "Queensland Government — official opening of Dingo Racer",
+      "url": "https://statements.qld.gov.au/statements/95540",
+      "description": "Records the official opening on 30 June 2022 and the preceding year’s SX360 opening."
+    }
+  ],
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "reverchon-spinning-coaster"
+  },
+  "manufacturerIds": [
+    "reverchon-industries"
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "history": [
+    {
+      "date": "2022-06-30",
+      "title": "Dingo Racer officially opens",
+      "sources": [
+        {
+          "name": "Queensland Government — official opening of Dingo Racer",
+          "url": "https://statements.qld.gov.au/statements/95540",
+          "description": "Records the official opening on 30 June 2022 and the preceding year’s SX360 opening."
+        },
+        {
+          "name": "Parkz — 23 June 2022 preview",
+          "url": "https://www1.parkz.com.au/article/2022/06/23/728-Strap_in_for_the_Sunshine_Coasts_first_rollercoaster_launch.html",
+          "description": "Reports invited guests rode during a preview before the formal public opening."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 420,
+    "metrics": {
+      "heightM": 12,
+      "maxGForce": 3
+    },
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 60,
+          "sources": [
+            {
+              "name": "Aussie World — Dingo Racer",
+              "url": "https://www.aussieworld.com.au/rides/dingo-racer",
+              "description": "The park publishes 420 m of track, 12 m height and 60 km/h maximum speed."
+            }
+          ]
+        },
+        {
+          "value": 72,
+          "sources": [
+            {
+              "name": "Attractions Management — Dingo Racer opening, p. 87",
+              "url": "https://www.attractionsmanagement.com/pdf/AM_issue2_v27.pdf#page=87",
+              "description": "Identifies Reverchon Rides as builder and reports seven spinning cars. Its accompanying graphic gives up to 72 km/h without a measurement method."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
