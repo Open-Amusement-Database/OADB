@@ -43,3 +43,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Barcode - Melbourne Central](../../src/content/parks/barcode-melbourne-central-q122223955.json)
 
 **Draft.** Barcode is documented as an arcade bar. Check a dated EDG equipment list or level 3 tenancy plan for a substantive passenger ride operated by this branch before publishing it as a park. EDG’s launch coverage and later tenant history support the branch identity and closure, but leave the last trading date open. No Commons title match for this branch.
+
+### [Dazzeland](../../src/content/parks/dazzleland-q5243699.json)
+
+**Publish.** The centre and ABC identify the indoor park and distinguish the announcement from the closure. The centre’s owners and opening crowd cannot be assigned directly to the park. The Commons match depicts coupon tickets. No park view was verified.

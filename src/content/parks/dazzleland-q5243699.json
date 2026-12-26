@@ -5,20 +5,99 @@
   "name": "Dazzeland",
   "status": "defunct",
   "address": {
+    "streetAddress": "14–38 Rundle Mall",
     "locality": "Adelaide",
+    "region": "South Australia",
+    "postalCode": "5000",
     "countryCode": "AU"
   },
   "sources": [
     {
       "name": "Myer Centre Adelaide — Our Story",
       "url": "https://myercentreadelaide.com.au/our-story/",
-      "description": "The centre identifies Dazzeland as the amusement park that occupied its upper two floors in Adelaide's Rundle Mall."
+      "description": "The centre identifies Dazzeland as the amusement park that occupied its upper two floors in Adelaide's Rundle Mall. The centre gives its address as 14–38 Rundle Mall, Adelaide SA 5000."
     },
     {
       "name": "ABC News — Curious Adelaide: Dazzeland",
       "url": "https://www.abc.net.au/news/2017-10-20/curious-adelaide-what-happened-to-dazzeland/9038188",
       "description": "Reports the centre manager's 1997 closure announcement and the completed closure and auction of attractions in 1998."
+    },
+    {
+      "name": "OpenStreetMap contributors — Myer Centre",
+      "url": "https://www.openstreetmap.org/way/27619258",
+      "description": "The point is inside the Myer Centre retail building that housed the amusement park. The centre also gives this postal address. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
     }
   ],
-  "draft": true
+  "draft": false,
+  "history": [
+    {
+      "date": "1991",
+      "title": "Dazzeland opens above Rundle Mall",
+      "sources": [
+        {
+          "name": "Myer Centre Adelaide — Our Story",
+          "url": "https://myercentreadelaide.com.au/our-story/"
+        },
+        {
+          "name": "ABC News — Curious Adelaide: Dazzeland",
+          "url": "https://www.abc.net.au/news/2017-10-20/curious-adelaide-what-happened-to-dazzeland/9038188"
+        }
+      ],
+      "description": "The amusement park occupied the two upper levels of the new Myer Centre.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1997",
+      "title": "Centre management announces plans to close Dazzeland",
+      "sources": [
+        {
+          "name": "ABC News — Curious Adelaide: Dazzeland",
+          "url": "https://www.abc.net.au/news/2017-10-20/curious-adelaide-what-happened-to-dazzeland/9038188"
+        }
+      ],
+      "description": "By this point the amusement park occupied only the top floor."
+    },
+    {
+      "date": "1998",
+      "title": "Dazzeland closes and its attractions go to auction",
+      "sources": [
+        {
+          "name": "ABC News — Curious Adelaide: Dazzeland",
+          "url": "https://www.abc.net.au/news/2017-10-20/curious-adelaide-what-happened-to-dazzeland/9038188"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "South Australia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Adelaide City Council"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Adelaide"
+    }
+  ],
+  "geo": {
+    "lat": -34.9222814,
+    "lng": 138.6006745
+  },
+  "timezone": "Australia/Adelaide",
+  "wikipedia": "https://en.wikipedia.org/wiki/Dazzeland"
 }
