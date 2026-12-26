@@ -1393,13 +1393,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7135338; http://www.londonparamount.info; https://nsip-documents.planninginspectorate.gov.uk/published-documents/BC080001-000365-4.1%20Statement%20of%20Reasons.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Lotte World — q494668
-
-- Record: `src/content/parks/lotte-world-q494668.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q494668; https://www.lotteworld.com/; https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111276
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Loudoun Castle (theme park) — q15242976
 
 - Record: `src/content/parks/loudoun-castle-theme-park-q15242976.json`; outcome: `notInvestigated`.
@@ -3685,7 +3678,7 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/lihpao-land-q11175218.json` — https://www.wikidata.org/wiki/Q11175218: instagram = lihpao.outletmall. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/linnanmki-q1635596.json` — https://www.wikidata.org/wiki/Q1635596: x = Linnanmakifi. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/liseberg-q1413270.json` — https://www.wikidata.org/wiki/Q1413270: x = liseberg. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/lotte-world-q494668.json` — https://www.wikidata.org/wiki/Q494668: instagram = happylotteworld, happylotteworld; facebook = happylotteworld, happylotteworld; youtube = UCIyvPOqOdQvnSLPzf-re3vw, UCIyvPOqOdQvnSLPzf-re3vw. Next: verify against the official website or the profile’s own matching park identity.
+- `src/content/parks/lotte-world-q494668.json` — [Wikidata](https://www.wikidata.org/wiki/Q494668) also lists Facebook happylotteworld. The [official channel](https://www.youtube.com/channel/UCIyvPOqOdQvnSLPzf-re3vw) confirms the other profiles but omits Facebook. Check a current site footer or the Facebook profile for a link back to the park.
 - `src/content/parks/luna-park-q11281524.json` — https://www.wikidata.org/wiki/Q11281524: facebook = lunapark.maebashi. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/maboroshi-hakurankai-q60988574.json` — https://www.wikidata.org/wiki/Q60988574: x = maboroshimusume; facebook = mabohaku. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/mandoria-q76410136.json` — https://www.wikidata.org/wiki/Q76410136: tiktok = mandoriapl. Next: verify against the official website or the profile’s own matching park identity.
