@@ -202,10 +202,10 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Beast Land — q136842116
 
-- Record: `src/content/parks/beast-land-q136842116.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136842116; https://outlines.sa/hub/news/detail/16
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/beast-land-q136842116.json`.
+- Gap: What’s On Saudi Arabia embeds a launch post credited to `@mrbeast.land`. The profile and embedded post were inaccessible on December 26, 2026.
+- Evidence: https://whatsonsaudiarabia.com/2025/11/beast-land-by-riyadh-season-2025/ and https://www.instagram.com/reel/DQuXirSjB09/
+- Next: During the historical review, check an archived profile or a contemporaneous organizer link that verifies the venue’s account.
 
 ### Böhmerwaldpark — q112144119
 
