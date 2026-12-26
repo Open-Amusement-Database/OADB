@@ -745,13 +745,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10891944; http://www.fww.com.tw/html/infor/e1.htm; https://aroundus.com/p/9686686-formosa-fun-coast
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Formosan Aboriginal Culture Village — q4798544
-
-- Record: `src/content/parks/formosan-aboriginal-culture-village-q4798544.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4798544; https://nine.com.tw/?lang=EN; https://www.nine.com.tw/webe/html/information/index.aspx; https://nine.com.tw/?lang=EN
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Fränkisches Wunderland — q1417123
 
 - Record: `src/content/parks/frnkisches-wunderland-q1417123.json`; outcome: `notInvestigated`.
@@ -3606,7 +3599,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/everland-q494673.json` — https://www.wikidata.org/wiki/Q494673: instagram = witheverland, witheverland; facebook = witheverland, witheverland; youtube = UCmzN1qaCzjKtezHbzJXGvxg, UCmzN1qaCzjKtezHbzJXGvxg. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/filmpark-babelsberg-q1415173.json` — https://www.wikidata.org/wiki/Q1415173: x = Filmpark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/formosa-fun-coast-q10891944.json` — https://www.wikidata.org/wiki/Q10891944: facebook = formosafuncost. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/formosan-aboriginal-culture-village-q4798544.json` — https://www.wikidata.org/wiki/Q4798544: instagram = facv_nine; facebook = facv.nine; youtube = UCIqiRNGxCt_-k8pFxOmdx1g. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/freizeitpark-plohn-q1426470.json` — https://www.wikidata.org/wiki/Q1426470: tiktok = freizeitparkplohn. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/fuji-subaru-land-q49492343.json` — https://www.wikidata.org/wiki/Q49492343: facebook = FSL48. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/fujisan-juk-no-mori-q49492347.json` — https://www.wikidata.org/wiki/Q49492347: youtube = UCPqVnfUhMevE_2PRMix7xvA. Next: verify against the official website or the profile’s own matching park identity.
