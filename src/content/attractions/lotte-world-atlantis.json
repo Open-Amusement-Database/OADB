@@ -1,0 +1,121 @@
+{
+  "id": "lotte-world-atlantis",
+  "slug": "atlantis",
+  "draft": false,
+  "parkId": "q494668",
+  "name": "Atlantis",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "mixed",
+  "description": "An eight-seat boat launches along a coaster track through a temple and out over Magic Island.",
+  "sources": [
+    {
+      "name": "Lotte World Adventure • 2025 English guide",
+      "url": "https://adventure.lotteworld.com/cmm/download.do?subPath=2025_Guidemap_eng.pdf#page=2",
+      "description": "Lists the attraction in Magic Island."
+    },
+    {
+      "name": "NamuWiki • 롯데월드 어드벤처/시설",
+      "url": "https://www.namu.moe/w/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%20%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98/%EC%8B%9C%EC%84%A4",
+      "description": "아트란티스 appears in the operating facilities section."
+    },
+    {
+      "name": "NamuWiki • 아트란티스",
+      "url": "https://www.namu.moe/w/%EC%95%84%ED%8A%B8%EB%9E%80%ED%8B%B0%EC%8A%A4",
+      "description": "The ride profile reports the installation history and technical details for 아트란티스."
+    },
+    {
+      "name": "Intamin • Atlantis Adventure",
+      "url": "https://www.intamin.com/project/atlantis-adventure/",
+      "description": "Aqua Trax project counters give maxima of 670 m, 95 km/h, 18 m and 1,050 riders per hour. The Korean profile reports 650 m and 22 m without measurement details. Its quoted 72 km/h refers to launch. Actual operating peak is unverified."
+    },
+    {
+      "name": "Lotte World • ESG report, pp. 6–7",
+      "url": "https://adventure.lotteworld.com/cmm/download.do?subPath=Lotteworld_ESG_Report_2021.pdf#page=7",
+      "description": "The timeline and venue profiles distinguish the Seoul park and Magic Island from Gimhae’s water park and the Busan park."
+    },
+    {
+      "name": "Lotte World • 2019 safety inspection, pp. 23–24",
+      "url": "https://adventure.lotteworld.com/cmm/download.do?subPath=2019_safety+inspection.pdf#page=23",
+      "description": "The Seoul inspection names Intamin as manufacturer, dates installation to 2003-10 and records eight eight-seat vehicles."
+    }
+  ],
+  "history": [
+    {
+      "date": "2003-10-26",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "NamuWiki • 아트란티스",
+          "url": "https://www.namu.moe/w/%EC%95%84%ED%8A%B8%EB%9E%80%ED%8B%B0%EC%8A%A4",
+          "description": "The ride profile reports the installation history and technical details for 아트란티스."
+        }
+      ]
+    },
+    {
+      "date": "2013-11",
+      "title": "Closed for renovation until March 2014",
+      "sources": [
+        {
+          "name": "NamuWiki • 아트란티스",
+          "url": "https://www.namu.moe/w/%EC%95%84%ED%8A%B8%EB%9E%80%ED%8B%B0%EC%8A%A4",
+          "description": "The ride profile reports the installation history and technical details for 아트란티스."
+        }
+      ]
+    }
+  ],
+  "enclosingParkRegionId": "lotte-world-magic-island",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-aqua-trax-coaster"
+  },
+  "capacity": {
+    "seatsPerVehicle": 8,
+    "cycleTimeSeconds": 135,
+    "ridersPerHour": 1050,
+    "ridersPerHourMethod": "claimed"
+  },
+  "heightRestrictionCm": {
+    "min": 135,
+    "max": 190
+  },
+  "trajectory": {
+    "lengthM": 670,
+    "metrics": {
+      "maxSpeedKmh": 95,
+      "heightM": 18
+    },
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "lsmLaunch",
+      "lsmLift",
+      "gravity"
+    ]
+  },
+  "imageIds": [
+    "151ceeb9-3a85-4896-a58f-71d88647376d"
+  ],
+  "primaryImageId": "151ceeb9-3a85-4896-a58f-71d88647376d",
+  "operation": [
+    {
+      "organizationId": "hotel-lotte",
+      "notes": "Documented in Seoul in 2019 and March 2024.",
+      "sources": [
+        {
+          "name": "안전보건진흥원 • March 2024 inspection",
+          "url": "https://adventure.lotteworld.com/common/file/2024_safety%20inspection.pdf#page=5",
+          "description": "The March 2024 inspection lists 아트란티스 (no. 37) under Hotel Lotte’s Lotte World business."
+        },
+        {
+          "name": "Lotte World • 2019 safety inspection",
+          "url": "https://adventure.lotteworld.com/cmm/download.do?subPath=2019_safety+inspection.pdf#page=23",
+          "description": "Hotel Lotte is the registered business on page 1. The individual sheet names the Seoul installation and its responsible staff."
+        }
+      ]
+    }
+  ]
+}

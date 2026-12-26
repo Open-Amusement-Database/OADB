@@ -3,7 +3,8 @@
   "slug": "chiaksan-dreamland",
   "wikidataId": "Q16099177",
   "name": "Chiaksan Dreamland",
-  "status": "operating",
+  "localName": "치악산 드림랜드",
+  "status": "defunct",
   "address": {
     "locality": "Wonju",
     "countryCode": "KR"
@@ -12,5 +13,44 @@
     "name": "Gangwon Province",
     "wikidataId": "Q41071"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Wonju City Council — ninth council white paper, first half",
+      "url": "https://council.wonju.go.kr/UPDIR/gt_ebook/gt_ebook_1740732570.pdf#page=440",
+      "description": "The mayor identifies 치악산 드림랜드 in Hakgok-ri, Socho-myeon, Wonju, and dates its opening to 1996 and closure to 2015."
+    },
+    {
+      "name": "Gangwon CBS — Wonju Dreamland closes, 28 October 2015",
+      "url": "https://www.nocutnews.co.kr/news/4495321",
+      "description": "The same-day report confirms that operations ended on 28 October 2015 when the right to use the provincial land rent-free expired. It also confirms the 1996 opening in Hakgok-ri."
+    },
+    {
+      "name": "Gangwon Ilbo — the former Dreamland site, 30 June 2024",
+      "url": "https://www.kwnews.co.kr/article/202406300127095",
+      "description": "Describes the amusement park near the Guryongsa entrance to Chiaksan National Park and confirms that the facilities were dismantled after the 2015 closure."
+    }
+  ],
+  "history": [
+    {
+      "date": "1996",
+      "title": "Park opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2015-10-28",
+      "title": "Park operations ended",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }

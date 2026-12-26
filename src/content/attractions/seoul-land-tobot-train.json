@@ -1,0 +1,132 @@
+{
+  "id": "seoul-land-tobot-train",
+  "slug": "seoul-land-tobot-train",
+  "draft": false,
+  "name": "Tobot Train",
+  "parkId": "q483663",
+  "enclosingParkRegionId": "seoul-land-character-town",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A five-car powered coaster makes two laps past a giant robot.",
+  "sources": [
+    {
+      "name": "Seoul Land • 또봇트레인",
+      "url": "https://seoulland.co.kr/attractions?idx=19",
+      "description": "또봇트레인 in Character Town. Five four-seat cars make two laps of a 119 m circuit."
+    },
+    {
+      "name": "Seoul Land • Attractions",
+      "url": "https://seoulland.co.kr/eng/attractions",
+      "description": "The current English directory lists Tobot Train."
+    },
+    {
+      "name": "Richard Bannister • Seoul Land",
+      "url": "https://www.bannister.org/coasters/parks/seoul_land.htm",
+      "description": "Lists a powered Zamperla steel coaster from 1990."
+    },
+    {
+      "name": "Onride • Banzaaai! Seoul Land",
+      "url": "https://klassik.onride.de/viewtopic.php?t=93607",
+      "description": "Connects the Rudolph 2 Loop Coaster and Tobot Train names on the same powered ride."
+    },
+    {
+      "name": "Korean attraction history • 또봇트레인",
+      "url": "https://www.namu.moe/w/또봇트레인",
+      "description": "Identifies Zamperla, the 21 September 1990 opening as 사슴썰매, two laps and the July 2015 retheme. Reports about 50 seconds."
+    },
+    {
+      "name": "Seoul Land • 2013 English attraction guide",
+      "url": "https://web.archive.org/web/20130530035834id_/http://eng.seoulland.co.kr/eng/joy/playing.asp",
+      "description": "The English guide called ride 24 Rudolph 2 Loop Coaster."
+    },
+    {
+      "name": "Seoul Land • 2019 English attraction guide",
+      "url": "https://web.archive.org/web/20190405005226id_/http://eng.seoulland.co.kr/eng/joy/playing.asp",
+      "description": "The same entry, number 24, appears as Tobot Train."
+    }
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 80,
+    "minUnaccompanied": 120
+  },
+  "capacity": {
+    "ridersPerCycle": 20,
+    "notes": "Two laps. Duration reported by the Korean ride history.",
+    "cycleTimeSeconds": 50
+  },
+  "operation": [
+    {
+      "organizationId": "seoul-land-co",
+      "notes": "Registered business for this installation at the March 2026 inspection.",
+      "sources": [
+        {
+          "name": "Seoul Land • Korea Testing Certification • 2026 inspection",
+          "url": "https://seoulland.co.kr/inc/download.php?fileNm=유기시설%20점검서류(서울랜드).pdf#page=2",
+          "description": "20 March 2026. Entry 19 lists 또봇트레인 in the inspection for ㈜서울랜드, business 138-81-04654 on page 1. Linked under 유기시설 점검 서류 on the school group documents page."
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "carsPerTrain": 5,
+    "seatsPerVehicle": 4
+  },
+  "trajectory": {
+    "lengthM": 119,
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackMaterial": "steel"
+  },
+  "history": [
+    {
+      "date": "1990-09-21",
+      "title": "Reindeer coaster opens",
+      "sources": [
+        {
+          "name": "Seoul Land • 연혁",
+          "url": "https://seoulland.co.kr/history",
+          "description": "The September 1990 additions include 사슴썰매."
+        },
+        {
+          "name": "Korean attraction history • 또봇트레인",
+          "url": "https://www.namu.moe/w/또봇트레인",
+          "description": "Identifies Zamperla, the 21 September 1990 opening as 사슴썰매, two laps and the July 2015 retheme. Reports about 50 seconds."
+        }
+      ]
+    },
+    {
+      "date": "2015-07",
+      "title": "Attraction reopens as Tobot Train",
+      "sources": [
+        {
+          "name": "Seoul Land • 연혁",
+          "url": "https://seoulland.co.kr/history",
+          "description": "The park dates the renewal as 또봇트레인 to 2015-07."
+        },
+        {
+          "name": "Korean attraction history • 또봇트레인",
+          "url": "https://www.namu.moe/w/또봇트레인",
+          "description": "Identifies Zamperla, the 21 September 1990 opening as 사슴썰매, two laps and the July 2015 retheme. Reports about 50 seconds."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Rudolph 2 Loop Coaster",
+          "newValue": "Tobot Train"
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-powered-coaster"
+  }
+}
