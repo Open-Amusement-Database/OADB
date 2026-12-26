@@ -3731,13 +3731,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11073173; https://www.findcompany.com.tw/trademark/00082217_084009728
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### World Expo Park — q8035693
-
-- Record: `src/content/parks/world-expo-park-q8035693.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8035693; https://english.shanghai.gov.cn/en-Parks/20231229/78434aa35b184c8c91bc0419313ebdd6.html
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### World of Turkmenbashi Tales — q1658620
 
 - Record: `src/content/parks/world-of-turkmenbashi-tales-q1658620.json`; outcome: `notInvestigated`.
