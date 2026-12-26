@@ -3353,13 +3353,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q114196506; https://serviciodeguardacostas.mil.sv/?p=1615
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Sydney's Wonderland — q18640540
-
-- Record: `src/content/parks/sydneys-wonderland-q18640540.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q18640540; http://www.sydneyswonderland.com.au/; https://abr.business.gov.au/ABN/View?abn=51158135490
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Taesongsan Funfair — q7674901
 
 - Record: `src/content/parks/taesongsan-funfair-q7674901.json`; outcome: `notInvestigated`.
