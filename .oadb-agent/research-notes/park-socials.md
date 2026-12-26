@@ -291,13 +291,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q18379094; https://www.uuack.com/parks/park/brocklands-adventure-park
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Bucheon Fantastic Studio — q11246213
-
-- Record: `src/content/parks/bucheon-fantastic-studio-q11246213.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q11246213; https://journal.kci.go.kr/JTS/archive/articleView?artiId=ART001498189
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Bushkill Park — q15206076
 
 - Record: `src/content/parks/bushkill-park-q15206076.json`; outcome: `notFound`.
