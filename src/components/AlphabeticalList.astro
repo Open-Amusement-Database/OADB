@@ -1,0 +1,31 @@
+---
+import type { DirectoryEntry } from "../lib/directory";
+
+type Props = { groups: { letter: string; items: DirectoryEntry[] }[] };
+const { groups } = Astro.props;
+---
+
+<nav id="alphabet" aria-label="Jump to a letter" class="mt-5 flex scroll-mt-4 flex-wrap gap-1">
+  {groups.map(({ letter }) => (
+    <a
+      href={`#letter-${letter}`}
+      class="min-w-9 rounded-md bg-slate-900/70 px-2 py-2 text-center text-sm font-medium hover:bg-slate-950"
+    >{letter}</a>
+  ))}
+</nav>
+{groups.map(({ letter, items }) => (
+  <section class="mt-7" aria-labelledby={`letter-${letter}`}>
+    <div class="flex items-center justify-between border-b border-slate-600 pb-2">
+      <h2 id={`letter-${letter}`} class="scroll-mt-4 text-xl font-semibold">{letter}</h2>
+      <a class="text-sm" href="#alphabet">Back to A–Z ↑</a>
+    </div>
+    <ul class="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(({ name, href, context }) => (
+        <li class="min-w-0 wrap-anywhere">
+          <a class="font-medium" href={href}>{name}</a>
+          {context && <p class="meta-text">{context}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+))}

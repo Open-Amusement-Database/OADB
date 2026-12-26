@@ -1,0 +1,18 @@
+---
+type Props = {
+  label: string;
+  links: { href: string; label: string }[];
+  active: string;
+};
+const { label, links, active } = Astro.props;
+---
+
+<nav aria-label={label} class="mt-5 flex flex-wrap gap-2 text-sm font-medium">
+  {links.map(({ href, label }) => (
+    <a
+      href={href}
+      aria-current={active === href ? "page" : undefined}
+      class="rounded-lg border border-slate-600 px-3 py-2 hover:bg-slate-800 aria-[current=page]:border-sky-300 aria-[current=page]:bg-sky-300 aria-[current=page]:text-slate-950"
+    >{label}</a>
+  ))}
+</nav>
