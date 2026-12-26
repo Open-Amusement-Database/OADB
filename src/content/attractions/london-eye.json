@@ -1,0 +1,101 @@
+{
+  "id": "london-eye",
+  "slug": "london-eye",
+  "draft": false,
+  "name": "London Eye",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "standaloneAddress": {
+    "countryCode": "GB",
+    "locality": "London",
+    "region": "England"
+  },
+  "location": {
+    "lat": 51.5033416,
+    "lng": -0.1196765
+  },
+  "description": "Designed as the Millennium Wheel, the London Eye became a permanent fixture on the South Bank of the Thames. Its 32 capsules represent the London boroughs and take half an hour to make one rotation.",
+  "operation": [
+    {
+      "organizationId": "london-eye-management-services",
+      "sources": [
+        {
+          "name": "London Eye — Terms and conditions",
+          "url": "https://www.londoneye.com/security-privacy/terms-conditions/",
+          "description": "Names London Eye Management Services Limited as operator acting on behalf of Merlin Entertainments Limited."
+        }
+      ],
+      "notes": "Acts on behalf of Merlin Entertainments Limited."
+    }
+  ],
+  "capacity": {
+    "cycleTimeSeconds": 1800
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 135
+    }
+  },
+  "vehicles": {
+    "count": 32,
+    "seatsPerVehicle": 25
+  },
+  "primaryImageId": "1fd78c1f-6bf9-45bd-ab30-2a5b298ae63f",
+  "imageIds": [
+    "1fd78c1f-6bf9-45bd-ab30-2a5b298ae63f"
+  ],
+  "sources": [
+    {
+      "name": "London Eye — History and facts",
+      "url": "https://www.londoneye.com/about-us/history/",
+      "description": "Distinguishes the 1999 ceremony from public opening in March 2000. Gives the Millennium Wheel name, 135 m height, 32 capsules of up to 25 passengers each and a 30-minute rotation."
+    },
+    {
+      "name": "London Eye — Terms and conditions",
+      "url": "https://www.londoneye.com/security-privacy/terms-conditions/",
+      "description": "Names London Eye Management Services Limited as operator acting on behalf of Merlin Entertainments Limited."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/204068874",
+      "description": "Coordinates of the mapped attraction. OpenStreetMap data under the ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1999",
+      "title": "Millennium Wheel inauguration ceremony",
+      "sources": [
+        {
+          "name": "London Eye — History and facts",
+          "url": "https://www.londoneye.com/about-us/history/",
+          "description": "Distinguishes the 1999 ceremony from public opening in March 2000. Gives the Millennium Wheel name, 135 m height, 32 capsules of up to 25 passengers each and a 30-minute rotation."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Millennium Wheel"
+        }
+      ]
+    },
+    {
+      "date": "2000-03",
+      "title": "The London Eye welcomes its first passengers",
+      "sources": [
+        {
+          "name": "London Eye — History and facts",
+          "url": "https://www.londoneye.com/about-us/history/",
+          "description": "Distinguishes the 1999 ceremony from public opening in March 2000. Gives the Millennium Wheel name, 135 m height, 32 capsules of up to 25 passengers each and a 30-minute rotation."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

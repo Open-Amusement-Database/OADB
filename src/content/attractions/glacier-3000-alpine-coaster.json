@@ -1,0 +1,104 @@
+{
+  "id": "glacier-3000-alpine-coaster",
+  "slug": "glacier-3000-alpine-coaster",
+  "draft": false,
+  "name": "Alpine Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "standaloneAddress": {
+    "countryCode": "CH",
+    "locality": "Ormont-Dessus",
+    "region": "Vaud"
+  },
+  "location": {
+    "lat": 46.3267258,
+    "lng": 7.2049928
+  },
+  "description": "Glacier 3000’s summer coaster starts near the summit station at Scex Rouge. Riders use a handbrake on a course that includes a 520-degree turn and sections six metres above the ground.",
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
+  "rideModel": {
+    "rideModelId": "wiegand-alpine-coaster"
+  },
+  "operation": [
+    {
+      "organizationId": "gstaad-3000",
+      "sources": [
+        {
+          "name": "Wiegand — Alpine Coaster references, Les Diablerets",
+          "url": "https://www.wiegandslide.com/produkte/alpine-coaster/referenzen.html",
+          "description": "The manufacturer names Gstaad 3000 AG as operator, gives 2006 as the construction year and specifies 935 m. The 2007 trade report independently confirms this length. The operator’s kilometre is a rounded visitor description."
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 140
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 935,
+    "propulsion": [
+      "gravity"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 40
+    }
+  },
+  "sources": [
+    {
+      "name": "Glacier 3000 — Alpine Coaster",
+      "url": "https://www.glacier3000.ch/en/activites/alpine-coaster",
+      "description": "Summer operation above Les Diablerets, 520-degree turn, rider-operated brake, up to 40 km/h and 140 cm to ride alone."
+    },
+    {
+      "name": "Wiegand — Alpine Coaster references, Les Diablerets",
+      "url": "https://www.wiegandslide.com/produkte/alpine-coaster/referenzen.html",
+      "description": "The manufacturer names Gstaad 3000 AG as operator, gives 2006 as the construction year and specifies 935 m. The 2007 trade report independently confirms this length. The operator’s kilometre is a rounded visitor description."
+    },
+    {
+      "name": "EuroAmusement Professional — Les Diablerets, 27 December 2007",
+      "url": "https://www.eap-magazin.de/Article/Les-Diablerets%3A-highest-toboggan-run-in-the-world.html",
+      "description": "Reports summer 2007 opening, Wiegand, 935 m of track and 54 cars at opening. The construction year precedes public operation."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/11414254390",
+      "description": "The summit ride is in Ormont-Dessus, Vaud, near Scex Rouge. The pin marks the coaster above Les Diablerets, away from the cable car base. OpenStreetMap data under the ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2006",
+      "title": "Wiegand builds the coaster above Les Diablerets",
+      "sources": [
+        {
+          "name": "Wiegand — Alpine Coaster references, Les Diablerets",
+          "url": "https://www.wiegandslide.com/produkte/alpine-coaster/referenzen.html",
+          "description": "The manufacturer names Gstaad 3000 AG as operator, gives 2006 as the construction year and specifies 935 m. The 2007 trade report independently confirms this length. The operator’s kilometre is a rounded visitor description."
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Glacier 3000 opens the Alpine Coaster in summer",
+      "sources": [
+        {
+          "name": "EuroAmusement Professional — Les Diablerets, 27 December 2007",
+          "url": "https://www.eap-magazin.de/Article/Les-Diablerets%3A-highest-toboggan-run-in-the-world.html",
+          "description": "Reports summer 2007 opening, Wiegand, 935 m of track and 54 cars at opening. The construction year precedes public operation."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

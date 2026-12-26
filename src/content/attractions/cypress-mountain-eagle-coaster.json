@@ -1,0 +1,85 @@
+{
+  "id": "cypress-mountain-eagle-coaster",
+  "slug": "cypress-mountain-eagle-coaster",
+  "draft": false,
+  "name": "Eagle Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "standaloneAddress": {
+    "countryCode": "CA",
+    "locality": "West Vancouver",
+    "region": "British Columbia"
+  },
+  "location": {
+    "lat": 49.3915794,
+    "lng": -123.2134953
+  },
+  "description": "The Eagle Express chairlift takes riders up Black Mountain at Cypress Mountain. Riders control the sled with a handbrake on the descent through the forest.",
+  "manufacturerIds": [
+    "sunkid"
+  ],
+  "rideModel": {
+    "rideModelId": "sunkid-mountain-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 96,
+    "minUnaccompanied": 124
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 1719,
+    "propulsion": [
+      "gravity"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 40
+    }
+  },
+  "vehicles": {
+    "count": 70
+  },
+  "sources": [
+    {
+      "name": "Cypress Mountain — Eagle Coaster",
+      "url": "https://www.cypressmountain.com/summer-activities/eagle-coaster",
+      "description": "Describes the Eagle Express lift and hand-braked descent on Black Mountain, 40 km/h limit and 96 cm passenger minimum. Solo riders must be at least 4 ft 1 in tall."
+    },
+    {
+      "name": "Sunkid — Eagle Coaster",
+      "url": "https://www.sunkidworld.com/en/projects/detail/eagle-coaster/",
+      "description": "Manufacturer project sheet for the 2021 Mountain Coaster in West Vancouver. Gives a 1,719 m descent, 279 m elevation difference, 70 sleds and 40 km/h maximum. The resort rounds the length to 1,700 m."
+    },
+    {
+      "name": "Global News — Eagle Coaster, 10 July 2021",
+      "url": "https://globalnews.ca/video/8018992/eagle-coaster-takes-off-at-cypress-mountain",
+      "description": "Reports the first weekend of operations at Cypress Mountain."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1300585988",
+      "description": "The uphill end of the mapped coaster track marks the start near Eagle Express. OpenStreetMap data under the ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "2021-07",
+      "title": "Eagle Coaster opens at Cypress Mountain",
+      "sources": [
+        {
+          "name": "Global News — Eagle Coaster, 10 July 2021",
+          "url": "https://globalnews.ca/video/8018992/eagle-coaster-takes-off-at-cypress-mountain",
+          "description": "Reports the first weekend of operations at Cypress Mountain."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
