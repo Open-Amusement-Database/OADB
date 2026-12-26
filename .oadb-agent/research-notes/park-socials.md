@@ -4,13 +4,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ## Park accounts still unresolved
 
-### 20th Century Fox World — q28855221
-
-- Record: `src/content/parks/20th-century-fox-world-q28855221.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q28855221; https://dubaisage.com/view.php?name=20th-century-fox-world-cbjvt5ocxa
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### 80 Binde Devri Âlem Park — q126871635
 
 - Record: `src/content/parks/80-binde-devri-lem-park-q126871635.json`; outcome: `notInvestigated`.
