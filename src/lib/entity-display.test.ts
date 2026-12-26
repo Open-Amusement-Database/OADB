@@ -68,6 +68,7 @@ describe("getParkSubdivision", () => {
     ["HU", 6, "Heves"],
     ["ID", 4, "South Sulawesi"],
     ["IE", 6, "County Waterford"],
+    ["MK", 7, "Municipality of Karposh"],
     ["LV", 5, "Riga"],
     ["PT", 4, "Madeira"],
     ["PT", 6, "Lisbon"],

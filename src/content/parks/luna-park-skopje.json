@@ -1,11 +1,13 @@
 {
   "id": "luna-park-skopje",
   "slug": "luna-park-skopje",
-  "draft": true,
+  "draft": false,
   "name": "Luna Park",
   "status": "defunct",
   "address": {
+    "streetAddress": "City Park",
     "locality": "Skopje",
+    "region": "Municipality of Karposh",
     "countryCode": "MK"
   },
   "sources": [
@@ -13,6 +15,74 @@
       "name": "Parkovi i zelenilo, Skopje",
       "url": "https://parkovi.com.mk/luna-dooel-skopje/",
       "description": "The municipal operator records the move within City Park in 1973 and the closure of the old amusement park in April 2017."
+    },
+    {
+      "name": "OpenStreetMap contributors — Luna Park",
+      "url": "https://www.openstreetmap.org/way/37995827",
+      "description": "The pin is inside the mapped Luna Park parcel in City Park, the site used from 1973. The city-level boundary contains the municipality of Karposh. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "City of Skopje — Luna Park concession study",
+      "url": "https://skopje.gov.mk/media/1319/studija-luna-park-nova-makedonski.pdf#page=5",
+      "description": "Describes the municipal amusement park operated by Luna DOOEL in City Park."
+    }
+  ],
+  "geo": {
+    "lat": 42.0077312,
+    "lng": 21.4218831
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 6,
+      "name": "City of Skopje"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Municipality of Karposh"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Skopje"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Centar"
+    }
+  ],
+  "timezone": "Europe/Skopje",
+  "localName": "Луна парк Скопје",
+  "history": [
+    {
+      "date": "1973",
+      "title": "The amusement park moved within City Park",
+      "description": "A small group of amusements near Ezerce in the 1950s preceded the full amusement park on this site.",
+      "sources": [
+        {
+          "name": "Parkovi i zelenilo, Skopje",
+          "url": "https://parkovi.com.mk/luna-dooel-skopje/"
+        },
+        {
+          "name": "City of Skopje — Luna Park concession study",
+          "url": "https://skopje.gov.mk/media/1319/studija-luna-park-nova-makedonski.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "date": "2017-04",
+      "title": "The old amusement park closed",
+      "description": "Work began on a replacement at the same site.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parkovi i zelenilo, Skopje",
+          "url": "https://parkovi.com.mk/luna-dooel-skopje/"
+        }
+      ]
     }
   ]
 }
