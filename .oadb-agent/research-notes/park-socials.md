@@ -1091,13 +1091,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1702769; https://jalavihar.in/; https://lbb.in/hyderabad/best-water-parks-hyderabad/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Jeju Dinosaur Land — q12616434
-
-- Record: `src/content/parks/jeju-dinosaur-land-q12616434.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12616434; https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=90748
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Ōji Fancy Land — q11572977
 
 - Record: `src/content/parks/ji-fancy-land-q11572977.json`; outcome: `notInvestigated`.
