@@ -566,13 +566,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641726; https://www.nic-nagoya.or.jp/en/living-in-nagoya/living-information/living_information/2022/05251101.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dreamland (Seoul) — q65247202
-
-- Record: `src/content/parks/dreamland-seoul-q65247202.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q65247202; https://seoulwindow.com/en/guides/beondong-dream-forest-local-eats/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### New Life Ranch – Frontier Cove (Dry Gulch, U.S.A.) — q28368855
 
 - The [Adair campus page](https://www.newliferanch.com/retreats/frontier-cove) and [contact page](https://www.newliferanch.com/about/contact) link shared New Life Ranch profiles. These are stored on `organizations/new-life-ranch`. No dedicated Frontier Cove account was verified on 2026-12-14.

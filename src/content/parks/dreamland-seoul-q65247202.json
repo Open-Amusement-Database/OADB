@@ -3,7 +3,8 @@
   "slug": "dreamland-seoul",
   "wikidataId": "Q65247202",
   "name": "Dreamland (Seoul)",
-  "status": "operating",
+  "localName": "드림랜드",
+  "status": "defunct",
   "address": {
     "locality": "Beon-dong",
     "countryCode": "KR"
@@ -12,5 +13,44 @@
     "name": "Seoul",
     "wikidataId": "Q8684"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Seoul Metropolitan Government — Dream Forest groundbreaking, 20 October 2008",
+      "url": "https://mediahub.seoul.go.kr/archives/173614",
+      "description": "Identifies 드림랜드 in Beon-dong, Gangbuk-gu, Seoul. Site clearance began in September 2008 for a new ecological park."
+    },
+    {
+      "name": "Park Ji-yeong — Dream Forest in autumn, Seoul citizen reporter, October 2026",
+      "url": "https://mediahub.seoul.go.kr/archives/2019737",
+      "description": "Dates the operation of the Dreamland theme park to 1987–2008 and the opening of the new green park on its site to 2009."
+    },
+    {
+      "name": "Seoul Metropolitan Government — Parks in Seoul",
+      "url": "https://english.seoul.go.kr/service/amusement/parks/",
+      "description": "The Dream Forest entry confirms that the city park occupies the former site of Dream Land in Gangbuk-gu."
+    }
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "title": "Dreamland opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Dreamland closed permanently",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
