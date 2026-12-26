@@ -2,12 +2,6 @@
 
 Updated 2026-11-16. Migrated facilities and covered evidence are stored in content; this file tracks only remaining decisions.
 
-## Surf Beach duplicate and scope
-
-- Records: `parks/surf-beach-q127932139.json` and `attractions/surf-beach-q127932139.json`, linked to Sunway Lagoon (`q3503999`).
-- Gap: imports describe a water park, but the [official Sunway Lagoon page](https://sunwaylagoon.com/attraction/water-park/) identifies Surf Beach as a surf pool within its water park. A whole Sunway Lagoon Water Park facility would be a different identity.
-- Next: decide whether to consolidate this pool into a newly created whole-water-park facility or retain it as a component attraction, then retire its duplicate park record with its identity accounted for. Both current records remain unchanged in this linked-water-park migration.
-
 ## Legacy complex records
 
 - Records: Bruparck (`q994229`) and Walt Disney World Resort (`q206859`) are currently parks even though they represent broader complexes.
