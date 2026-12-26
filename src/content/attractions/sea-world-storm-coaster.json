@@ -1,0 +1,120 @@
+{
+  "id": "sea-world-storm-coaster",
+  "slug": "sea-world-storm-coaster",
+  "draft": false,
+  "name": "Storm Coaster",
+  "sources": [
+    {
+      "name": "Sea World — Storm Coaster",
+      "url": "https://seaworld.com.au/attractions/storm-coaster",
+      "description": "Sea World advertises a plunge from 20 metres and a top speed of 70 km/h."
+    },
+    {
+      "name": "Sea World — maintenance schedule",
+      "url": "https://seaworld.com.au/park-info/maintenance-schedule",
+      "description": "The 26 December 2026 operating roster lists this experience. Temporary delays and maintenance are shown separately."
+    },
+    {
+      "name": "Wikipedia — Storm Coaster",
+      "url": "https://en.wikipedia.org/wiki/Storm_Coaster",
+      "description": "Identifies the Mack Water Coaster, track length, 28 m height, demolition of the former ride system and December 2013 opening."
+    },
+    {
+      "name": "Wikipedia — Sea World (Australia)",
+      "url": "https://en.wikipedia.org/wiki/Sea_World_(Australia)",
+      "description": "Gold Coast park chronology, including former attractions and changes to the site."
+    },
+    {
+      "name": "Richard Bannister — Sea World coaster visits",
+      "url": "https://www.bannister.org/coasters/parks/sea_world.htm"
+    },
+    {
+      "name": "Sea World — Attractions Sensory Guide, 2022",
+      "url": "https://assets.ctfassets.net/4398fxjf8451/70TheY8Yt5GDnKrzOXVu3Y/b303e9711d944f7e989c1586286c8219/SW_Attractions_Sensory_Guide_Current.pdf",
+      "description": "Operator guide linked from the accessibility page. Page 1 gives ride times and sensory characteristics. Its roster predates later removals."
+    },
+    {
+      "name": "University of Southern Queensland — Gurrin, section 4.2.2",
+      "url": "https://sear.unisq.edu.au/52948/2/Gurrin_K_TonyAhfock_Redacted.pdf#page=57",
+      "description": "This engineering study describes a 470 m course, eight seats in four rows and a chain lift to 28 m. The specific lift description supports the reported 28 m figure, though the datum for the operator’s 30 m is unknown."
+    }
+  ],
+  "parkId": "q505518",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A boat climbs onto coaster track and plunges back into the water inside a storm-damaged port.",
+  "history": [
+    {
+      "date": "2013-12-02",
+      "title": "Soft opening",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2013-12-06",
+      "title": "Official opening"
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "mack-water-coaster"
+  },
+  "manufacturerIds": [
+    "mack-rides"
+  ],
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 130,
+    "max": 200
+  },
+  "trajectory": {
+    "lengthM": 470,
+    "metrics": {
+      "maxSpeedKmh": 70
+    },
+    "trackMaterial": "steel",
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 28,
+          "sources": [
+            {
+              "name": "University of Southern Queensland — Gurrin, section 4.2.2",
+              "url": "https://sear.unisq.edu.au/52948/2/Gurrin_K_TonyAhfock_Redacted.pdf#page=57",
+              "description": "This engineering study describes a 470 m course, eight seats in four rows and a chain lift to 28 m. The specific lift description supports the reported 28 m figure, though the datum for the operator’s 30 m is unknown."
+            },
+            {
+              "name": "Wikipedia — Storm Coaster",
+              "url": "https://en.wikipedia.org/wiki/Storm_Coaster",
+              "description": "The 28 m figure refers explicitly to the overall height of this installation. The basis of the operator’s 30 m high point is unclear."
+            }
+          ]
+        },
+        {
+          "value": 30,
+          "sources": [
+            {
+              "name": "Sea World — Attractions Sensory Guide, 2022",
+              "url": "https://assets.ctfassets.net/4398fxjf8451/70TheY8Yt5GDnKrzOXVu3Y/b303e9711d944f7e989c1586286c8219/SW_Attractions_Sensory_Guide_Current.pdf",
+              "description": "The operator gives 30 m in the High column. This is a general rider guide rather than an engineering measurement. The advertised 20 m plunge is separate."
+            }
+          ]
+        }
+      ]
+    },
+    "propulsion": [
+      "chainLift"
+    ]
+  },
+  "capacity": {
+    "cycleTimeSeconds": 210
+  },
+  "vehicles": {
+    "restraintType": "lapBar",
+    "seatsPerVehicle": 8
+  }
+}
