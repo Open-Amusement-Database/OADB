@@ -5,14 +5,11 @@
   "name": "Atlantis Marine Park",
   "status": "defunct",
   "address": {
-    "locality": "Western Australia",
+    "locality": "Two Rocks",
+    "region": "Western Australia",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "Western Australia",
-    "wikidataId": "Q3206"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "State Library of Western Australia — Lost Atlantis",
@@ -23,6 +20,90 @@
       "name": "Western Australian Register of Heritage Places — Sun City Precinct, Two Rocks",
       "url": "https://inherit.dplh.wa.gov.au/Admin/api/file/dbeac95e-5012-42dd-8f2b-28e249aad41a#page=4",
       "description": "Documents that the former marine park had ceased operating and that most of its infrastructure had been removed by the 2022 assessment."
+    },
+    {
+      "name": "Yanchep Sun City — company history",
+      "url": "https://yanchep.net.au/",
+      "description": "Yanchep Sun City Pty Ltd describes building the marine park as a visitor attraction within its development. The company identifies Tokyu as its parent."
+    },
+    {
+      "name": "City of Wanneroo Museum — Atlantis Marine Park",
+      "url": "https://collectionswa.net.au/items/8fb01c94-f67c-4517-a3ba-48885471fda5",
+      "description": "The municipal collection dates the closure to August 1990 and describes the oceanarium and marine shows."
+    },
+    {
+      "name": "OpenStreetMap contributors — King Neptune Statue",
+      "url": "https://www.openstreetmap.org/node/7015914322",
+      "description": "The point marks the surviving King Neptune sculpture, which the state heritage assessment identifies as a remnant of the park. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1981-12-26",
+      "title": "Atlantis Marine Park opens on Boxing Day",
+      "sources": [
+        {
+          "name": "State Library of Western Australia — Lost Atlantis",
+          "url": "https://slwa.wa.gov.au/stories/lost-atlantis"
+        },
+        {
+          "name": "Yanchep Sun City — company history",
+          "url": "https://yanchep.net.au/"
+        }
+      ],
+      "description": "The marine park formed part of the wider Sun City development at Two Rocks.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1990-08",
+      "title": "Atlantis Marine Park closes",
+      "sources": [
+        {
+          "name": "State Library of Western Australia — Lost Atlantis",
+          "url": "https://slwa.wa.gov.au/stories/lost-atlantis"
+        },
+        {
+          "name": "City of Wanneroo Museum — Atlantis Marine Park",
+          "url": "https://collectionswa.net.au/items/8fb01c94-f67c-4517-a3ba-48885471fda5"
+        }
+      ],
+      "description": "The park faced financial difficulties and the cost of new accommodation for its dolphins.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Western Australia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Wanneroo"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Two Rocks"
+    }
+  ],
+  "geo": {
+    "lat": -31.4964548,
+    "lng": 115.586356
+  },
+  "timezone": "Australia/Perth",
+  "wikipedia": "https://en.wikipedia.org/wiki/Atlantis_Marine_Park",
+  "imageIds": [
+    "e2dc603c-b578-4e0f-beb0-4857d2bf800e"
+  ],
+  "primaryImageId": "e2dc603c-b578-4e0f-beb0-4857d2bf800e"
 }

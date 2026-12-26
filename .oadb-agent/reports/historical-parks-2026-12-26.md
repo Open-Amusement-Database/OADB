@@ -33,3 +33,9 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Sanrio Hello Kitty Town](../../src/content/parks/sanrio-hello-kitty-town-q105100510.json)
 
 **Publish.** The park occupied its own floor. The group identified this park in its portfolio, but the operating subsidiary, individual floor area and actual annual admissions could not be separated from the complex. No Commons image claim or match in a follow-up title search.
+
+## Australia
+
+### [Atlantis Marine Park](../../src/content/parks/atlantis-marine-park-q4816717.json)
+
+**Publish.** The surviving sculpture anchors the site. The developer’s role is documented. Annual visitor totals and the precise entity managing admissions remain uncertain. [Dolphin presentation from the Julia Leat collection, circa 1985](https://commons.wikimedia.org/wiki/File:Atlantis_dolphins_1980s.png) imported to `public/uploads/e2dc603c-b578-4e0f-beb0-4857d2bf800e.png`.
