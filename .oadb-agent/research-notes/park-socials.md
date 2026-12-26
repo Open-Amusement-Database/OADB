@@ -863,13 +863,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1144922; https://www.gardaland.it/en/; http://www.gardaland.it/en/home.php; https://www.convenzionifitel.it/convenzioni/esercente/1044/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Garden Izlera St. Petersburg — q122789675
-
-- Record: `src/content/parks/garden-izlera-st-petersburg-q122789675.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q122789675; https://commons.wikimedia.org/wiki/Category%3AGardens_in_Saint_Petersburg
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Gay World Amusement Park — q29025039
 
 - Record: `src/content/parks/gay-world-amusement-park-q29025039.json`; outcome: `notInvestigated`.
