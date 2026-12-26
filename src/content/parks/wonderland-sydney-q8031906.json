@@ -3,14 +3,46 @@
   "slug": "wonderland-sydney",
   "wikidataId": "Q8031906",
   "name": "Wonderland Sydney",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "New South Wales",
+    "locality": "Eastern Creek",
     "countryCode": "AU"
   },
   "administrativeRegionLevel1": {
     "name": "New South Wales",
     "wikidataId": "Q3224"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Blacktown City Council — Lot 11 Precinct Plan (2005)",
+      "url": "https://www.blacktown.nsw.gov.au/files/assets/public/v/1/building-and-planning/dcps-amp-lap/lot-11-precinct-plan-former-wonderland-site-prepared-under-sepp-59.pdf#page=16",
+      "description": "Identifies Australia's Wonderland as the former name of Wonderland Sydney and describes the themed amusement park, including its later water park and wildlife park additions."
+    },
+    {
+      "name": "Sunway City Berhad — 2004 Annual Report",
+      "url": "https://cdn1.i3investor.com/my/files/st88k/6289_SUNCITY/annual/2004-12-31/6289_SUNCITY_AnnualReport_2004-12-31_SUNCITY-AnnualReport2004%20%28884KB%29_-37696586.pdf#page=130",
+      "description": "The operator's parent group identifies the theme park site on Wallgrove Road at Eastern Creek and confirms that operations ended in April 2004 and the property sale closed on 22 December 2004."
+    }
+  ],
+  "history": [
+    {
+      "date": "2004-04-26",
+      "title": "Wonderland Sydney closes permanently",
+      "sources": [
+        {
+          "name": "Blacktown City Council — Lot 11 Precinct Plan (2005)",
+          "url": "https://www.blacktown.nsw.gov.au/files/assets/public/v/1/building-and-planning/dcps-amp-lap/lot-11-precinct-plan-former-wonderland-site-prepared-under-sepp-59.pdf#page=80",
+          "description": "Dates the closure to 26 April 2004 and documents the later sale of decommissioned equipment."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
