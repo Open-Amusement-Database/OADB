@@ -1,12 +1,14 @@
 {
   "id": "detski-kat-burgas",
   "slug": "detski-kat-burgas",
-  "draft": true,
+  "draft": false,
   "name": "Detski Kat Burgas",
   "localName": "Детски кът Бургас",
   "status": "defunct",
   "address": {
+    "streetAddress": "Sea Garden",
     "locality": "Burgas",
+    "region": "Burgas",
     "countryCode": "BG"
   },
   "sources": [
@@ -24,6 +26,11 @@
       "name": "Detski Kat Burgas — August 2020 offer on Grabo",
       "url": "https://grabo.bg/jetoni-za-10lv-0nz59d",
       "description": "The Sea Garden park sold tokens under the name Детски кът Бургас. Its offer identifies Ultimi Detski Kat EOOD as the provider."
+    },
+    {
+      "name": "OpenStreetMap contributors — Detski Kat Burgas",
+      "url": "https://www.openstreetmap.org/way/1482014112",
+      "description": "The estimate uses the mapped amusement site near the Pantheon in the Sea Garden. The modern outline may differ from the 2011–2021 lease. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
@@ -35,6 +42,12 @@
           "name": "Municipality of Burgas — 2 September 2011",
           "url": "https://www.burgas.bg/bg/posts/view/9019",
           "description": "The city reported the official opening the previous day. Ultimi built the park beside the Wall of Fairy Tales on the site of an earlier amusement park and leased the land for ten years."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
         }
       ]
     },
@@ -65,6 +78,46 @@
           "description": "Dobrich Park recruited ride attendants for Детски парк Бургас beside the Pantheon in the Sea Garden. The change of business and name after the closure supports treating the later park as a separate installation."
         }
       ]
+    }
+  ],
+  "geo": {
+    "lat": 42.5001061,
+    "lng": 27.4811229,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Burgas"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Burgas"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Burgas"
+    }
+  ],
+  "timezone": "Europe/Sofia",
+  "operation": [
+    {
+      "organizationId": "ultimi",
+      "effectiveFrom": "2011-09-01",
+      "effectiveTo": "2021-09",
+      "sources": [
+        {
+          "name": "Municipality of Burgas — 2 September 2011",
+          "url": "https://www.burgas.bg/bg/posts/view/9019",
+          "description": "The city reported the official opening the previous day. Ultimi built the park beside the Wall of Fairy Tales on the site of an earlier amusement park and leased the land for ten years."
+        },
+        {
+          "name": "Flagman — 21 September 2021",
+          "url": "https://www.flagman.bg/article/250007",
+          "description": "Reports the closure, plans to dismantle the rides by the end of September and Ultimi’s decision to sit out the new tender."
+        }
+      ],
+      "notes": "Ultimi held the ten-year concession. Later amusements at this location had a different operator."
     }
   ]
 }
