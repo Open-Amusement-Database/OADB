@@ -3150,13 +3150,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7600665; https://starcity.com.ph/; https://starcity.com.ph/rides.php/; https://www.smtickets.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Starlight Garden Space — q137534503
-
-- Record: `src/content/parks/starlight-garden-space-q137534503.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q137534503; https://winterfriend.com/Overview/?bmode=view&idx=17036706&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Storybook Land — q7620441
 
 - Record: `src/content/parks/storybook-land-q7620441.json`; outcome: `notFound`.
