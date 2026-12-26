@@ -87,3 +87,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Magic Mountain, Nobby Beach](../../src/content/parks/magic-mountain-nobby-beach-q6730781.json)
 
 **Publish.** Local history and the developer place the amusement park on the bluff. The area describes the original site. First-year chairlift trips are not annual park admissions. No Commons match for the Nobby Beach operation.
+
+### [Manly Fun Pier](../../src/content/parks/manly-fun-pier-q6750613.json)
+
+**Publish.** The cargo pier and adjacent aquarium have distinct openings. The lease application identifies the promoter without establishing operation through 1989. No Commons title match for Manly Fun Pier.

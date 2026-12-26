@@ -5,22 +5,67 @@
   "name": "Manly Fun Pier",
   "status": "defunct",
   "address": {
+    "streetAddress": "Manly Wharf",
     "locality": "Manly",
+    "region": "New South Wales",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "New South Wales",
-    "wikidataId": "Q3224"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Statement of Heritage Impact — Manly Wharf",
       "url": "https://eservices.northernbeaches.nsw.gov.au/ePlanning/live/Common/Output/Document.aspx?id=%21%215HxwrzVIINIfK3PojoGO9qHZ8YSb9VqDZrfOkg%253d%253dRkBPv51bc7E%253d&t=app#page=23",
       "description": "The August 2024 report identifies the eastern cargo wharf in Manly as the amusement pier and describes the retail arcade built in its place during the wharf redevelopment."
+    },
+    {
+      "name": "Manly Observer — history of Manly Wharf",
+      "url": "https://manlyobserver.com.au/the-history-of-manly-wharf/",
+      "description": "Gives 19 December 1930 for the public opening of Manly Amusement Pier. The 1931 promotion and the earlier aquarium opening refer to different events."
+    },
+    {
+      "name": "Northside Living — Wharf wonders",
+      "url": "https://northsidelivingnews.com.au/wharf-wonders/",
+      "description": "Names the Port Jackson and Manly Steamship Company as the 1929 lease applicant and dates the pier’s closure to 1989."
+    },
+    {
+      "name": "OpenStreetMap contributors — Manly Ferry Terminal",
+      "url": "https://www.openstreetmap.org/way/7981564",
+      "description": "The estimate marks the eastern side of the present ferry terminal, where the amusement pier occupied the old cargo wharf. The modern wharf overlaps several mapped harbour boundaries. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
+    {
+      "date": "1929",
+      "title": "Port Jackson and Manly Steamship Company applies for a lease",
+      "sources": [
+        {
+          "name": "Northside Living — Wharf wonders",
+          "url": "https://northsidelivingnews.com.au/wharf-wonders/"
+        }
+      ],
+      "description": "The Port Jackson and Manly Steamship Company proposed building amusements on the redundant wharf east of the passenger terminal."
+    },
+    {
+      "date": "1930-12-19",
+      "title": "Manly Amusement Pier opens to the public",
+      "sources": [
+        {
+          "name": "Manly Observer — history of Manly Wharf",
+          "url": "https://manlyobserver.com.au/the-history-of-manly-wharf/"
+        },
+        {
+          "name": "Northside Living — Wharf wonders",
+          "url": "https://northsidelivingnews.com.au/wharf-wonders/"
+        }
+      ],
+      "description": "The neighbouring aquarium had opened in May.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "1989",
       "title": "Manly Fun Pier closes permanently",
@@ -44,5 +89,22 @@
         }
       ]
     }
-  ]
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "New South Wales"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Manly"
+    }
+  ],
+  "geo": {
+    "lat": -33.8,
+    "lng": 151.28516,
+    "approximate": true
+  },
+  "timezone": "Australia/Sydney",
+  "wikipedia": "https://en.wikipedia.org/wiki/Manly_Fun_Pier"
 }
