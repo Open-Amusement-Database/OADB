@@ -2108,13 +2108,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q9060830; https://www.playcenter.com.br/; https://playcenter.com.br/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### PlayDXB — q131425063
-
-- Record: `src/content/parks/playdxb-q131425063.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q131425063; https://www.vrparkdubai.com/; https://www.thedubaimall.com/en/entertain-detail/play-dxb
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Pleasure Island Family Theme Park — q3392187
 
 - Record: `src/content/parks/pleasure-island-family-theme-park-q3392187.json`; outcome: `notFound`.
