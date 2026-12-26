@@ -3327,10 +3327,7 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 
 ### Tongdo Fantasia — q31179814
 
-- Record: `src/content/parks/tongdo-fantasia-q31179814.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q31179814; https://www.yangsan.go.kr/en/contents.do?mid=0402080000
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The [operator directory](https://web.archive.org/web/20191129073102/http://www.fantasia.co.kr/r02pguide/pguide01.htm) verifies 통도환타지아 in Yangsan. Its [closure notice](https://web.archive.org/web/20230512222254/http://www.fantasia.co.kr/r04ccenter/ccenter01.htm?i_menu=&bid=1&mode=view&uid=1522&no=1) has no reopening date. No linked public account was verified. If Dongil Resort resumes visitor operations, check for a park account linked by the operator.
 
 ### Torokko Okoku Bifuka — q11322179
 
