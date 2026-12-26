@@ -1,0 +1,28 @@
+---
+import type { EventAppearance } from "../content/schemas";
+import { getEventPages } from "../lib/data";
+import { eventDateRange } from "../lib/events";
+import SourceList from "./SourceList.astro";
+
+type Props = { runs: EventAppearance[] };
+const { runs } = Astro.props;
+const pages = await getEventPages();
+---
+
+<ul class="mt-2 divide-y divide-slate-700">
+  {runs.map((run) => {
+    const page = pages.find(({ event }) => event.data.id === run.eventId);
+    const href = page && run.eventRunId ? `${page.href}#edition-${run.eventRunId}` : page?.href;
+    return <li class="py-3">
+      {href ? <a href={href}>{run.label}</a> : run.label}
+      {run.status === "announced" && <span class="meta-text"> · Announced</span>}
+      {(run.startDate || run.endDate) && <p class="meta-text">{eventDateRange(run)}</p>}
+      {run.scheduleNote && <p class="meta-text">{run.scheduleNote}</p>}
+      {run.scheduleUrl && <a class="text-sm" href={run.scheduleUrl}>Official schedule</a>}
+      <details class="text-sm">
+        <summary class="cursor-pointer">Appearance sources</summary>
+        <SourceList sources={run.sources} />
+      </details>
+    </li>;
+  })}
+</ul>

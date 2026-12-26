@@ -1,3 +1,4 @@
+import { attractionInstallations, ridePage } from "../lib/attraction-installations";
 import type { APIRoute } from "astro";
 import type { HistoryEvent } from "../content/schemas";
 import { historicalNames } from "../lib/history-display";
@@ -41,14 +42,18 @@ export const GET: APIRoute = async () => {
     add(data, `/parks/${data.slug}`, "Park", getParkLocationLabel(data));
   }
   for (const { data } of attractions) {
-    const park = parkById.get(data.parkId ?? "");
-    if (park)
-      add(
-        data,
-        `/parks/${park.slug}/${data.slug}`,
-        "Attraction",
-        `${park.name} · ${getParkLocationLabel(park)}`,
-      );
+    const page = ridePage(data);
+    const hosts: string[] = [];
+    for (const installation of attractionInstallations(data)) {
+      const park = parkById.get(installation.parkId);
+      if (!park) continue;
+      hosts.push(park.name);
+      add(installation, `/parks/${park.slug}/${installation.slug}`, "Attraction", `${park.name} · ${getParkLocationLabel(park)}`);
+    }
+    if (page) {
+      add({ ...data, name: page.name, localName: data.name }, page.href,
+        page.travelling ? "Travelling ride" : "Relocated ride", hosts.join(" · "));
+    }
   }
   for (const { data } of shows) {
     const park = parkById.get(data.parkId);

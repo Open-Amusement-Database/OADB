@@ -1,3 +1,4 @@
+import { ridePage } from "./attraction-installations";
 import { attractionListType } from "./attractions";
 import { type PhotoDisplay, byId, getPublishedCollection, photoDisplay } from "./data";
 
@@ -25,7 +26,8 @@ export async function getRidesByManufacturer() {
   for (const { data } of attractions) {
     if (attractionListType(data) !== "ride") continue;
     const park = parkById.get(data.parkId ?? "");
-    if (!park) continue;
+    const page = ridePage(data);
+    if (!park && !page) continue;
 
     const manufacturers = new Set(data.manufacturerIds);
     if (typeof data.rideModel === "object") {
@@ -39,9 +41,9 @@ export async function getRidesByManufacturer() {
     const imageId = data.primaryImageId ?? data.imageIds?.[0];
     const image = imageId && imageById.get(imageId);
     const ride = {
-      name: data.name,
-      href: `/parks/${park.data.slug}/${data.slug}`,
-      subtitle: park.data.name,
+      name: page?.name ?? data.name,
+      href: page?.href ?? `/parks/${park!.data.slug}/${data.slug}`,
+      subtitle: page?.travelling ? "Travelling ride" : park?.data.name ?? "Relocated ride",
       photo: image ? photoDisplay(image.data) : undefined,
     };
     for (const id of manufacturers) {

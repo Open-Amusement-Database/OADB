@@ -39,7 +39,7 @@ function nextParkId(event: HistoryEvent) {
 
 /** Park a closure moved to, when a later event records the relocation. */
 export function relocationDestinationId(
-  history: readonly HistoryEvent[],
+  history: Readonly<Attraction["history"]>,
   event: HistoryEvent,
   parkId: string,
 ) {
@@ -48,6 +48,7 @@ export function relocationDestinationId(
   const start = ordered.indexOf(event);
   if (start < 0) return;
   for (const later of ordered.slice(start + 1)) {
+    if (later.outsidePark) return;
     const destination = nextParkId(later);
     if (destination && destination !== parkId) return destination;
     // Reopened at the same park, so this closure was not the move.

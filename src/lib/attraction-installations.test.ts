@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Attraction } from "../content/schemas";
-import { attractionInstallations, relocationGroups } from "./attraction-installations";
+import { attractionInstallations, relocationGroups, ridePage } from "./attraction-installations";
 
 const ride: Attraction = {
   id: "coaster",
@@ -149,4 +149,15 @@ it("keeps off-site history out of inventories and groups repeat appearances by p
   expect(latest.eventAppearances).toEqual([festival]);
   expect(former.history).toEqual([]);
   expect(attractionInstallations({ ...ride, history: [away] })[0].history).toEqual([]);
+});
+
+it("gives travelling and relocated rides one stable page without duplicating fixed attractions", () => {
+  const travelling = { name: "Fairground Comet", description: "On tour", sources: [{ name: "Operator" }] };
+  const page = { href: "/rides/coaster", name: travelling.name, travelling: true };
+  expect(ridePage(ride)).toBeUndefined();
+  expect(ridePage({ ...ride, travelling, parkId: undefined })).toEqual(page);
+  expect(ridePage({ ...ride, travelling, slug: "park-name" })).toEqual(page);
+  const history = [{ date: "2010", changes: [{ path: "parkId", oldValue: "west", newValue: "east" }] }];
+  expect(ridePage({ ...ride, history })).toEqual({ href: page.href, name: ride.name, travelling: false });
+  expect(ridePage({ ...ride, history, attractionType: "exhibit" })).toBeUndefined();
 });

@@ -387,6 +387,7 @@ describe("schema form coverage", () => {
     expect([...new Set(fields.map((field) => field.tab))]).toEqual([
       "Main details",
       "Access & capacity",
+      "Travelling & ownership",
       "Events",
       "Locations",
       "Stations",
@@ -394,6 +395,8 @@ describe("schema form coverage", () => {
       "History",
       "Images",
     ]);
+    for (const name of ["travelling.description", "ownership", "operation"])
+      expect(fields.find((field) => field.name === name)?.tab, name).toBe("Travelling & ownership");
     expect(fields.find((field) => field.name === "heightRestrictionCm.minUnaccompanied")?.tab).toBe(
       "Access & capacity",
     );

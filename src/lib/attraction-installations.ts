@@ -83,18 +83,31 @@ function applyRecordedFields(
 
 export type Installation = Attraction & { parkId: string };
 
-/** Project a single physical ride into the inventory of each park where it was installed. */
-export function attractionInstallations(ride: Attraction): Installation[] {
-  if (!ride.parkId) return [];
-  const latest = { ...ride, parkId: ride.parkId };
-  const relocated = ride.history.some((event) => {
+function hasOtherPark(ride: Attraction) {
+  return ride.history.some((event) => {
     const move = parkChange(event);
     return (
       move &&
       [move.oldValue, move.newValue].some((id) => typeof id === "string" && id !== ride.parkId)
     );
   });
-  if (!relocated) return [{ ...latest, history: ride.history.filter((event) => !event.outsidePark) }];
+}
+
+/** An independent page follows the physical ride through name changes and return visits. */
+export function ridePage(ride: Attraction) {
+  if (!ride.travelling && ((ride.attractionType && ride.attractionType !== "ride") || !hasOtherPark(ride))) return;
+  return {
+    href: `/rides/${ride.id}`,
+    name: ride.travelling?.name ?? ride.name,
+    travelling: !!ride.travelling,
+  };
+}
+
+/** Project a single physical ride into the inventory of each park where it was installed. */
+export function attractionInstallations(ride: Attraction): Installation[] {
+  if (!ride.parkId) return [];
+  const latest = { ...ride, parkId: ride.parkId };
+  if (!hasOtherPark(ride)) return [{ ...latest, history: ride.history.filter((event) => !event.outsidePark) }];
 
   const events = chronologicalEvents(ride);
   const firstMove = events.map(parkChange).find((move) => move !== undefined)!;

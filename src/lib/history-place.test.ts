@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Attraction, HistoryEvent } from "../content/schemas";
 import coasterRecord from "../content/attractions/intamin-10-inversion-vgp-universal-kingdom.json";
-import { eventPlaces, placeForEvent, relocationLead } from "./history-place";
+import { eventPlaces, placeForEvent, relocationLead, relocationDestinationId } from "./history-place";
 
 const coaster = coasterRecord as Attraction;
 const chimelong = { name: "Chimelong Paradise", slug: "chimelong-paradise", draft: true };
@@ -95,4 +95,14 @@ describe("relocation lead", () => {
     expect(relocationLead("Relocated to VGP Universal Kingdom", "VGP Universal Kingdom")).toBeUndefined();
     expect(relocationLead(undefined, "VGP Universal Kingdom")).toBe("Closed to be relocated to");
   });
+});
+
+it("does not describe a later park appearance after touring as a direct relocation", () => {
+  const closure = closureOf(coaster);
+  const history = [
+    closure,
+    { date: "2026", title: "Back on tour", outsidePark: true },
+    { date: "2027", changes: [{ path: "parkId", newValue: "other" }] },
+  ];
+  expect(relocationDestinationId(history, closure, "original")).toBeUndefined();
 });

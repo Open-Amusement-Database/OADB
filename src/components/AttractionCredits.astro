@@ -1,0 +1,72 @@
+---
+import { rideModelPath } from "../lib/data";
+import SourceList from "./SourceList.astro";
+import { formatHistoryDate } from "../lib/history-display";
+import type { Attraction, Organization, RideModel } from "../content/schemas";
+type Props = {
+  ride: Attraction;
+  organizations: Map<string, { data: Organization }>;
+  models: Map<string, { data: RideModel }>;
+};
+const { ride, organizations: organizationById, models: rideModelById } = Astro.props;
+const knownRideModel = typeof ride.rideModel === "object" ? rideModelById.get(ride.rideModel.rideModelId) : undefined;
+const modelManufacturer = knownRideModel && organizationById.get(knownRideModel.data.manufacturerId);
+const manufacturers = [...new Set(ride.manufacturerIds)]
+  .filter((id) => id !== modelManufacturer?.data.id)
+  .map((id) => organizationById.get(id))
+  .filter((organization): organization is { data: Organization } => Boolean(organization));
+const suppliers = (ride.companiesInvolved ?? []).flatMap((credit) => {
+  if (credit.role !== "supplier") return [];
+  const organization = organizationById.get(credit.orgId);
+  return organization ? [{ organization, notes: credit.notes }] : [];
+});
+const roles = [
+  { title: "Owner", entries: ride.ownership },
+  { title: "Operator", entries: ride.operation },
+];
+---
+
+{roles.map(({ title, entries }) => entries?.map((role) => {
+  const org = organizationById.get(role.organizationId)?.data;
+  if (!org) return null;
+  const { effectiveFrom, effectiveTo, notes, sources } = role;
+  return <div class="mt-2">
+    {title}: <a href={`/organizations/${org.slug}`}>{org.name}</a>
+    {"stakePercent" in role && role.stakePercent !== undefined && ` · ${role.stakePercent}%`}
+    {effectiveFrom && ` · from ${formatHistoryDate(effectiveFrom)}`}
+    {effectiveTo && ` to ${formatHistoryDate(effectiveTo)}`}
+    {notes && <p class="meta-text">{notes}</p>}
+    {!!sources?.length && <details class="text-sm">
+      <summary class="cursor-pointer">{title} sources</summary>
+      <SourceList sources={sources} />
+    </details>}
+  </div>;
+}))}
+{(!ride.attractionType || ride.attractionType === "ride" || knownRideModel) && <p class="mt-2">
+  Ride model:{" "}
+  {knownRideModel && modelManufacturer ? (
+    <a href={rideModelPath(modelManufacturer.data.slug, knownRideModel.data.slug)}>{knownRideModel.data.name}</a>
+  ) : (
+    <span class="text-slate-300">{knownRideModel?.data.name ?? "not recorded"}</span>
+  )}
+</p>}
+{modelManufacturer && <p class="mt-2">
+  Ride model manufacturer: <a href={`/organizations/${modelManufacturer.data.slug}`}>{modelManufacturer.data.name}</a>
+</p>}
+{(!modelManufacturer || manufacturers.length > 0) && <p class="mt-2">
+  Manufacturer{manufacturers.length === 1 ? "" : "s"}:{" "}
+  {manufacturers.length > 0 ? (
+    manufacturers.map((manufacturer, index) => (
+      <span>
+        {index > 0 && ", "}
+        <a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a>
+      </span>
+    ))
+  ) : (
+    <span class="text-slate-300">not recorded</span>
+  )}
+</p>}
+{suppliers.map(({ organization, notes }) => <p class="mt-2">
+  Supplier: <a href={`/organizations/${organization.data.slug}`}>{organization.data.name}</a>
+  {notes && <span class="meta-text"> · {notes}</span>}
+</p>)}

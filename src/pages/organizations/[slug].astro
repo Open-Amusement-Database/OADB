@@ -1,4 +1,5 @@
 ---
+import { ridePage } from "../../lib/attraction-installations";
 import ManufacturerRideGrid from "../../components/ManufacturerRideGrid.astro";
 import RideModelTree, { type ModelBranch } from "../../components/RideModelTree.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -9,14 +10,17 @@ import { byId, getPublishedCollection, rideModelPath } from "../../lib/data";
 import { getRidesByManufacturer, manufacturerRidePreviewLimit } from "../../lib/manufacturer-rides";
 
 export async function getStaticPaths() {
-  const [organizations, models, parks, destinations, ridesByManufacturer] = await Promise.all([
+  const [organizations, models, parks, destinations, ridesByManufacturer, attractions] = await Promise.all([
     getPublishedCollection("organizations"),
     getPublishedCollection("rideModels"),
     getPublishedCollection("parks"),
     getPublishedCollection("destinations"),
     getRidesByManufacturer(),
+    getPublishedCollection("attractions"),
   ]);
   const organizationById = byId(organizations);
+  const parkById = byId(parks);
+  const credited = attractions.filter(({ data }) => data.operation?.length || data.ownership?.length);
   const organizationsWithOwners = organizations.filter(({ data }) => data.ownership?.length);
   const modelById = byId(models);
   const today = new Date().toISOString().slice(0, 10);
@@ -62,6 +66,17 @@ export async function getStaticPaths() {
       entries: destinations.filter(({ data }) => data[role]?.some(hasCurrentRole))
         .map(({ data }) => ({ name: data.name, href: data.kind === "resort" ? `/resorts/${data.slug}` : undefined })),
     }));
+    const attractionSections = (["ownership", "operation"] as const).map((role) => ({
+      id: `attraction-${role}`,
+      title: role === "ownership" ? "Attractions owned, past and present" : "Attractions operated, past and present",
+      entries: credited.flatMap(({ data }) => {
+        if (!data[role]?.some((entry) => entry.organizationId === organization.id)) return [];
+        const page = ridePage(data);
+        if (page) return [{ name: page.name, href: page.href }];
+        const park = parkById.get(data.parkId ?? "")?.data;
+        return park ? [{ name: `${data.name} · ${park.name}`, href: `/parks/${park.slug}/${data.slug}` }] : [];
+      }),
+    }));
     const sections = [
       {
         id: "organization-ownership",
@@ -70,6 +85,7 @@ export async function getStaticPaths() {
           .map(({ data }) => ({ name: data.name, href: `/organizations/${data.slug}#owners` })),
       },
       ...parkSections,
+      ...attractionSections,
       ...destinationSections,
     ].filter(({ entries }) => entries.length > 0);
     for (const { entries } of sections) {

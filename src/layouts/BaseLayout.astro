@@ -74,10 +74,11 @@ const page = Astro.url.pathname.replace(/\/$/, "");
             class="h-10 w-auto sm:h-12"
           />
         </a>
-        <nav aria-label="Primary" class="flex w-full flex-wrap items-center justify-between gap-4 max-[850px]:order-last sm:flex-nowrap min-[850px]:ml-auto min-[850px]:w-auto">
-          <ul class="flex items-center justify-between gap-2 text-sm font-medium max-sm:w-full sm:gap-4">
+        <nav aria-label="Primary" class="flex w-full flex-wrap items-center justify-between gap-4 max-[920px]:order-last sm:flex-nowrap min-[920px]:ml-auto min-[920px]:w-auto">
+          <ul class="flex items-center justify-between gap-2 text-sm font-medium max-[360px]:flex-wrap max-sm:w-full sm:gap-4">
             <li><a href="/">Home</a></li>
             <li><a href="/parks">Parks</a></li>
+            <li><a href="/rides">Rides</a></li>
             <li><a href="/query">Query</a></li>
             <li><a href="/contribute">Contribute</a></li>
             <li><a href="/about">About</a></li>
@@ -109,6 +110,7 @@ const page = Astro.url.pathname.replace(/\/$/, "");
         <nav aria-label="Footer" class="flex flex-wrap items-center gap-4">
           <a href="/about">About</a>
           <a href="/parks">Parks</a>
+          <a href="/rides">Rides</a>
           <a href="/query">Query</a>
           <a href="https://github.com/Open-Amusement-Database/OADB" class="inline-flex items-center gap-1.5">
             <FontAwesomeIcon icon={faGithub} /> View OADB on GitHub

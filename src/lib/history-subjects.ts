@@ -1,3 +1,4 @@
+import { ridePage } from "./attraction-installations";
 import { getCollection } from "astro:content";
 import { fallbackImages, getEventPages, getPublishedCollection, photoDisplay, rideModelPath } from "./data";
 import { unitText } from "./units";
@@ -58,7 +59,8 @@ export async function getHistorySubjects() {
 
   for (const { collection, data } of records) {
     const park = "parkId" in data && typeof data.parkId === "string" ? parks.get(data.parkId) : undefined;
-    if ("parkId" in data && data.parkId && !park) continue;
+    const page = collection === "attractions" ? ridePage(data as Attraction) : undefined;
+    if ("parkId" in data && data.parkId && !park && !page) continue;
     let href: string | undefined;
     // Astro can expose a deprecated slug getter even on images, which have no slug.
     if (collection !== "images" && "slug" in data) {
@@ -74,7 +76,7 @@ export async function getHistorySubjects() {
     const name = "name" in data && typeof data.name === "object"
       ? data.name.en ?? Object.values(data.name)[0]
       : entryTitle(collections[collection], data);
-    const subject = addSubject(data, park ? `${name} · ${park.name}` : name, href, park ? subjectImageId(park) : undefined);
+    const subject = addSubject(data, page?.name ?? (park ? `${name} · ${park.name}` : name), page?.href ?? href, park && !page ? subjectImageId(park) : undefined);
     if (subject && (collection === "parks" || collection === "attractions")) {
       subject.fallbackSrc = fallbackImages[collection];
     }

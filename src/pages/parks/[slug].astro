@@ -161,6 +161,17 @@ const featuredAttractions = featuredAttractionsForPark(parkAttractions, park.dat
       photo: attractionImage ? photoDisplay(attractionImage.data) : undefined,
     };
   });
+const attractionRoles = (["ownership", "operation"] as const).flatMap((role) => {
+  const groups = Map.groupBy(parkAttractions.flatMap(({ data }) =>
+    (data[role] ?? []).map(({ organizationId }) => ({ organizationId, data }))),
+    (entry) => entry.organizationId);
+  return [...groups].flatMap(([id, entries]) => {
+    const org = orgById.get(id)?.data;
+    if (!org) return [];
+    const rides = [...new Set(entries.map(({ data }) => data))].sort(sortAttractionsByName);
+    return [{ org, rides, title: role === "ownership" ? "Owner" : "Operator" }];
+  }).sort((a, b) => a.org.name.localeCompare(b.org.name));
+});
 const formerAttractions = parkAttractions
   .filter(({ data }) => data.status === "removed" || data.status === "defunct")
   .sort((left, right) => sortAttractionsByName(left.data, right.data));
@@ -270,6 +281,18 @@ const historyItems = [
           ) : (
             <p class="meta-text mt-3">No attractions recorded yet.</p>
           )}
+          {attractionRoles.length > 0 && <details class="mt-6">
+            <summary class="cursor-pointer">Individual attraction owners and operators</summary>
+            <p class="meta-text mt-2">These credits include past roles and time on the fair circuit. See each attraction for dates and sources.</p>
+            <ul class="mt-3 space-y-3">
+              {attractionRoles.map(({ org, title, rides }) => <li>
+                {title} · <a href={`/organizations/${org.slug}`}>{org.name}</a>
+                <p class="text-sm">{rides.map((ride, index) => <span>
+                  {index > 0 && " · "}<a href={`/parks/${park.data.slug}/${ride.slug}`}>{ride.name}</a>
+                </span>)}</p>
+              </li>)}
+            </ul>
+          </details>}
           {formerAttractions.length > 0 && (
             <details class="mt-4">
               <summary class="cursor-pointer">Removed or defunct attractions ({formerAttractions.length})</summary>
