@@ -11,7 +11,7 @@ import SourceList from "../../components/SourceList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { attractionInstallations, ridePage } from "../../lib/attraction-installations";
 import { byId, fallbackImages, getPublishedCollection, getSubjectPhotos } from "../../lib/data";
-import { getOperationLabel } from "../../lib/entity-display";
+import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
 
 export async function getStaticPaths() {
   const attractions = await getPublishedCollection("attractions");
@@ -44,13 +44,14 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
   <EntityHero
     fallbackSrc={fallbackImages.attractions}
     title={page.name}
-    location={page.travelling ? "Travelling ride" : "Relocated ride"}
-    operationLabel={count ? `${count} park installation${count === 1 ? "" : "s"}` : "No park installations recorded"}
+    location={ride.standaloneAddress ? getParkLocationLabel({ address: ride.standaloneAddress }) : page.kind}
+    operationLabel={ride.standaloneAddress ? getOperationLabel(ride.history, ride.status, ride.seasonal)
+      : count ? `${count} park installation${count === 1 ? "" : "s"}` : "No park installations recorded"}
     photo={photos[0]}
     attribution={photos[0]?.attribution}
   />
   <NewsLink collection="attractions" id={ride.id} />
-  <p class="mt-4 text-sm"><a href="/rides">Browse travelling and relocated rides</a></p>
+  <p class="mt-4 text-sm"><a href="/rides">Browse rides</a></p>
   <div class:list={[photos.length > 1 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
     <section class="content-section" aria-labelledby="details-heading">
       <h2 id="details-heading" class="text-xl font-semibold">Ride details</h2>

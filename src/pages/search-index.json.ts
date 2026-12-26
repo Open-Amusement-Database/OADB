@@ -52,7 +52,8 @@ export const GET: APIRoute = async () => {
     }
     if (page) {
       add({ ...data, name: page.name, localName: data.name }, page.href,
-        page.travelling ? "Travelling ride" : "Relocated ride", hosts.join(" · "));
+        data.standaloneAddress ? "Attraction" : page.kind,
+        data.standaloneAddress ? getParkLocationLabel({ address: data.standaloneAddress }) : hosts.join(" · "));
     }
   }
   for (const { data } of shows) {

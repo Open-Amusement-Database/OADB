@@ -49,7 +49,7 @@ ORDER BY height_m DESC
 LIMIT 20`,
   candidates: `SELECT a.name, a.park, m.metric, m.value, m.preference
 FROM metric_candidates AS m
-JOIN attractions AS a ON a.id = m.attraction_id AND a.park_id = m.park_id
+JOIN attractions AS a ON a.id = m.attraction_id AND a.park_id IS m.park_id
 ORDER BY a.name, a.park, m.metric, m.preference`,
   join: `SELECT p.name, p.country, COUNT(*) AS operating_rides
 FROM parks AS p

@@ -2,7 +2,6 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { getPublishedCollection } from "./data";
 import { buildApiImages, primaryApiImage, type ApiImage } from "./api-images";
 
-type Data = { id: string; parkId?: string };
 type ImageRefs = { primaryImageId?: string; imageIds?: string[] };
 type Collection = "parks" | "attractions" | "shows" | "organizations" | "rideModels";
 
@@ -19,7 +18,7 @@ export function publicRecord(data: object, images: ApiImage[] = []) {
 export function recordRoutes(collection: Collection) {
   const getStaticPaths: GetStaticPaths = async () => {
     const entries = await getPublishedCollection(collection);
-    // Attractions and shows only exist publicly through a published park.
+    // A standalone ride has its own public page without a parent park.
     const parkIds =
       collection === "attractions" || collection === "shows"
         ? new Set((await getPublishedCollection("parks")).map(({ data }) => data.id))
@@ -41,7 +40,8 @@ export function recordRoutes(collection: Collection) {
       return primary ? [primary, ...rest.filter(({ id }) => id !== primary.id)] : [];
     };
     return entries
-      .filter(({ data }) => !parkIds || parkIds.has((data as Data).parkId ?? ""))
+      .filter(({ data }) => !parkIds || ("standaloneAddress" in data && data.standaloneAddress) ||
+        ("parkId" in data && data.parkId && parkIds.has(data.parkId)))
       .map(({ data }) => ({
         params: { id: data.id },
         props: { data, images: imagesFor(data as ImageRefs) },

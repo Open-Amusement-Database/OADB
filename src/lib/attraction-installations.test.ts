@@ -151,13 +151,22 @@ it("keeps off-site history out of inventories and groups repeat appearances by p
   expect(attractionInstallations({ ...ride, history: [away] })[0].history).toEqual([]);
 });
 
+it("gives a standalone ride its own page without a park installation", () => {
+  const standalone: Attraction = {
+    ...ride, parkId: undefined, enclosingParkRegionId: undefined, attractionType: "ride",
+    standaloneAddress: { locality: "Niagara Falls", countryCode: "CA" },
+  };
+  expect(ridePage(standalone)).toEqual({ href: "/rides/coaster", name: ride.name, kind: "Standalone ride" });
+  expect(attractionInstallations(standalone)).toEqual([]);
+});
+
 it("gives travelling and relocated rides one stable page without duplicating fixed attractions", () => {
   const travelling = { name: "Fairground Comet", description: "On tour", sources: [{ name: "Operator" }] };
-  const page = { href: "/rides/coaster", name: travelling.name, travelling: true };
+  const page = { href: "/rides/coaster", name: travelling.name, kind: "Travelling ride" };
   expect(ridePage(ride)).toBeUndefined();
   expect(ridePage({ ...ride, travelling, parkId: undefined })).toEqual(page);
   expect(ridePage({ ...ride, travelling, slug: "park-name" })).toEqual(page);
   const history = [{ date: "2010", changes: [{ path: "parkId", oldValue: "west", newValue: "east" }] }];
-  expect(ridePage({ ...ride, history })).toEqual({ href: page.href, name: ride.name, travelling: false });
+  expect(ridePage({ ...ride, history })).toEqual({ href: page.href, name: ride.name, kind: "Relocated ride" });
   expect(ridePage({ ...ride, history, attractionType: "exhibit" })).toBeUndefined();
 });

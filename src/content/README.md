@@ -93,6 +93,9 @@ News appears in recent updates and on the subject’s news page. It leaves histo
 - `travelling` documents a physical ride's touring history and sources. Its optional `name`
   is the touring name. A portable design alone does not establish touring. Use `operation`
   and `ownership` for separately documented organizations and dates.
+- For a fixed ride outside a qualifying park, set `attractionType: "ride"` and supply
+  `standaloneAddress` using the park address format. Omit `parkId` and `travelling`.
+  Use `location` for the ride's coordinates when known. A move alone does not establish touring.
 - For a travelling ride with park visits, `parkId`, `name`, `slug` and `status` describe the latest
   park installation. A travelling ride with no park history has `attractionType: "ride"` and
   omits `parkId`. Mark off-site history events with `outsidePark: true` to keep them out of

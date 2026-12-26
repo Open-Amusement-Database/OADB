@@ -983,6 +983,7 @@ const zBaseAttraction = z
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     parkId: zEntityId.optional(),
+    standaloneAddress: zAddress.optional(),
     travelling: z.strictObject({
       name: z.string().trim().min(1).max(240).optional(),
       description: z.string().trim().min(1).max(5000),
@@ -1033,8 +1034,11 @@ const zBaseAttraction = z
   .strict();
 
 const zAttraction = zBaseAttraction
-  .refine((ride) => ride.parkId || (ride.travelling && ride.attractionType === "ride"), {
-    path: ["parkId"], message: "Only a documented travelling ride can omit its park",
+  .refine((ride) => ride.parkId || (ride.attractionType === "ride" && (ride.travelling || ride.standaloneAddress)), {
+    path: ["parkId"], message: "A ride without a park needs a standalone address or documented touring history",
+  })
+  .refine((ride) => !ride.standaloneAddress || !(ride.parkId || ride.travelling), {
+    path: ["standaloneAddress"], message: "Only standalone rides use their own address",
   })
   .refine((ride) => !ride.travelling || !ride.attractionType || ride.attractionType === "ride", {
     path: ["travelling"], message: "Only rides can have a travelling history",

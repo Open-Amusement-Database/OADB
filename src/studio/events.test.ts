@@ -254,13 +254,27 @@ describe("event programmes", () => {
   });
 });
 
-describe("travelling attractions", () => {
+describe("rides outside parks", () => {
   const ride = {
     ...show, status: "operating", attractionType: "ride",
     travelling: { description: "Toured Germany", sources: run.sources },
   };
 
-  it("only lets documented travelling rides omit their park", () => {
+  it("accepts a standalone address only for a fixed ride outside parks", () => {
+    const standalone = {
+      ...show, parkId: undefined, status: "operating", attractionType: "ride",
+      standaloneAddress: { locality: "Niagara Falls", countryCode: "CA" },
+    };
+    expect(validateRepository([record("attractions", standalone)])).toEqual([]);
+    for (const change of [
+      { parkId: "park" }, { attractionType: "exhibit" }, { attractionType: undefined },
+      { travelling: ride.travelling }, { standaloneAddress: { countryCode: "CA" } },
+      { enclosingParkRegionId: "area" }, { eventIds: ["winter"] },
+      { history: [{ date: "2020", changes: [{ path: "parkId", oldValue: "park" }] }] },
+    ]) expect(attractionsSchema.safeParse({ ...standalone, ...change }).success).toBe(false);
+  });
+
+  it("requires evidence for touring rides without a park", () => {
     const touring = { ...ride, parkId: undefined };
     expect(attractionsSchema.safeParse(touring).success).toBe(true);
     for (const change of [{ travelling: undefined }, { attractionType: "theater" },

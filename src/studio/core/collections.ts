@@ -256,7 +256,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "wikipedia", "overlays", "travelling"],
+    searchFields: ["name", "slug", "id", "wikipedia", "overlays", "travelling", "standaloneAddress"],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "convertedFromAttractionId", collection: "attractions" },
@@ -315,7 +315,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
         { name: "Events", fields: ["overlays", "eventIds", "eventAppearances"] },
         {
           name: "Locations",
-          fields: ["__locationsMap", "location", "entranceLocation", "exitLocation"],
+          fields: ["__locationsMap", "standaloneAddress", "location", "entranceLocation", "exitLocation"],
         },
         { name: "Stations", fields: ["stations"] },
         { name: "Open questions", fields: ["openQuestions"] },

@@ -1,7 +1,7 @@
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { mkdirSync, renameSync, rmSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import type { HistoryEvent, TrajectoryMetric } from "../content/schemas";
+import type { Attraction, HistoryEvent, Park, TrajectoryMetric } from "../content/schemas";
 import { getParkAttractionPaths, getPublishedCollection, byId } from "./data";
 import { getCountryName } from "./countries";
 import { getOperationYears, getParkSubdivision } from "./entity-display";
@@ -66,9 +66,10 @@ function years(history: HistoryEvent[]) {
 
 // Called by the static query page. The function only receives this public projection.
 export async function buildQueryDatabase() {
-  const [paths, organizations, rideModels, destinations, images, licenses, contributors] =
+  const [paths, attractions, organizations, rideModels, destinations, images, licenses, contributors] =
     await Promise.all([
       getParkAttractionPaths(),
+      getPublishedCollection("attractions"),
       getPublishedCollection("organizations"),
       getPublishedCollection("rideModels"),
       getPublishedCollection("destinations"),
@@ -115,6 +116,71 @@ export async function buildQueryDatabase() {
         if (image) imageRow.run(kind, entry.id, JSON.stringify(image));
       };
       const candidateRow = db.prepare("INSERT INTO metric_candidates VALUES (?, ?, ?, ?, ?)");
+      function place(address: Park["address"], geo?: Attraction["location"], region = address.region) {
+        const country = getCountryName(address.countryCode);
+        countries.add(country);
+        return {
+          country_code: address.countryCode, country, region, city: address.locality,
+          latitude: geo?.lat, longitude: geo?.lng,
+        };
+      }
+      function addAttraction(
+        ride: Attraction, location: ReturnType<typeof place>, url: string,
+        park?: Park, convertedFromId?: string,
+      ) {
+        const model =
+          typeof ride.rideModel === "object"
+            ? models.get(ride.rideModel.rideModelId)?.data
+            : undefined;
+        const manufacturers = new Set(ride.manufacturerIds);
+        if (model) manufacturers.add(model.manufacturerId);
+        for (const credit of ride.companiesInvolved ?? []) {
+          if (credit.role === "manufacturer") manufacturers.add(credit.orgId);
+        }
+        for (const [key, candidates] of Object.entries(ride.trajectory?.metricCandidates ?? {})) {
+          candidates.forEach(({ value }, i) =>
+            candidateRow.run(
+              ride.id,
+              park?.id ?? null,
+              metricColumns[key as TrajectoryMetric],
+              value,
+              i + 1,
+            ),
+          );
+        }
+        addImage("attraction", ride);
+        attractionRow({
+          ...location,
+          id: ride.id,
+          park_id: park?.id,
+          park: park?.name,
+          name: ride.name,
+          url,
+          type: attractionListType(ride),
+          status: ride.status,
+          ...years(ride.history),
+          seasonal: Number(!!ride.seasonal),
+          has_photo: hasPhoto(ride),
+          environment: ride.environment,
+          manufacturer:
+            [...manufacturers]
+              .map((id) => names.get(id))
+              .filter(Boolean)
+              .join(", ") || null,
+          model: model?.name,
+          ride_model_id: model?.id,
+          converted_from_id: convertedFromId,
+          track_material: rideMaterials(model, models, ride.trajectory).trackMaterial,
+          speed_kmh: preferredMetric(ride.trajectory, "maxSpeedKmh"),
+          height_m: preferredMetric(ride.trajectory, "heightM"),
+          drop_m: preferredMetric(ride.trajectory, "dropM"),
+          length_m: preferredMetric(ride.trajectory, "lengthM"),
+          inversions: preferredMetric(ride.trajectory, "inversionsCount"),
+          min_height_cm: ride.heightRestrictionCm?.min,
+          riders_per_hour: ride.capacity?.ridersPerHour,
+        });
+        installations++;
+      }
       for (const {
         props: {
           park: { data: park },
@@ -122,13 +188,7 @@ export async function buildQueryDatabase() {
         },
       } of paths) {
         const url = "/parks/" + park.slug;
-        const location = {
-          country_code: park.address.countryCode,
-          country: getCountryName(park.address.countryCode),
-          region: getParkSubdivision(park),
-          city: park.address.locality,
-        };
-        countries.add(location.country);
+        const location = place(park.address, park.geo, getParkSubdivision(park));
         addImage("park", park);
         parkRow({
           ...location,
@@ -140,71 +200,20 @@ export async function buildQueryDatabase() {
           seasonal: Number(!!park.seasonal),
           has_photo: hasPhoto(park),
           has_water_park: Number(hasWaterpark(park, resorts.get(park.destinationId ?? "")?.data)),
-          latitude: park.geo?.lat,
-          longitude: park.geo?.lng,
           area_ha: park.areaHectares,
           attraction_count: parkAttractions.length,
           ride_count: parkAttractions.filter(({ data }) => attractionListType(data) === "ride")
             .length,
         });
         for (const { data: ride } of parkAttractions) {
-          const model =
-            typeof ride.rideModel === "object"
-              ? models.get(ride.rideModel.rideModelId)?.data
-              : undefined;
-          const manufacturers = new Set(ride.manufacturerIds);
-          if (model) manufacturers.add(model.manufacturerId);
-          for (const credit of ride.companiesInvolved ?? []) {
-            if (credit.role === "manufacturer") manufacturers.add(credit.orgId);
-          }
-          for (const [key, candidates] of Object.entries(ride.trajectory?.metricCandidates ?? {})) {
-            candidates.forEach(({ value }, i) =>
-              candidateRow.run(
-                ride.id,
-                park.id,
-                metricColumns[key as TrajectoryMetric],
-                value,
-                i + 1,
-              ),
-            );
-          }
-          addImage("attraction", ride);
-          attractionRow({
-            ...location,
-            id: ride.id,
-            park_id: park.id,
-            park: park.name,
-            name: ride.name,
-            url: url + "/" + ride.slug,
-            type: attractionListType(ride),
-            status: ride.status,
-            ...years(ride.history),
-            seasonal: Number(!!ride.seasonal),
-            has_photo: hasPhoto(ride),
-            environment: ride.environment,
-            manufacturer:
-              [...manufacturers]
-                .map((id) => names.get(id))
-                .filter(Boolean)
-                .join(", ") || null,
-            model: model?.name,
-            ride_model_id: model?.id,
-            converted_from_id:
-              ride.convertedFromAttractionId &&
-              parkAttractions.some(({ data }) => data.id === ride.convertedFromAttractionId)
-                ? ride.convertedFromAttractionId
-                : null,
-            track_material: rideMaterials(model, models, ride.trajectory).trackMaterial,
-            speed_kmh: preferredMetric(ride.trajectory, "maxSpeedKmh"),
-            height_m: preferredMetric(ride.trajectory, "heightM"),
-            drop_m: preferredMetric(ride.trajectory, "dropM"),
-            length_m: preferredMetric(ride.trajectory, "lengthM"),
-            inversions: preferredMetric(ride.trajectory, "inversionsCount"),
-            min_height_cm: ride.heightRestrictionCm?.min,
-            riders_per_hour: ride.capacity?.ridersPerHour,
-          });
-          installations++;
+          const original = ride.convertedFromAttractionId;
+          addAttraction(ride, location, url + "/" + ride.slug, park,
+            original && parkAttractions.some(({ data }) => data.id === original) ? original : undefined);
         }
+      }
+      for (const { data: ride } of attractions) {
+        if (!ride.standaloneAddress) continue;
+        addAttraction(ride, place(ride.standaloneAddress, ride.location), "/rides/" + ride.id);
       }
       db.exec(
         "CREATE UNIQUE INDEX park_id ON parks(id); CREATE INDEX by_park ON attractions(park_id); CREATE INDEX park_url ON parks(url); CREATE INDEX attraction_url ON attractions(url); COMMIT",

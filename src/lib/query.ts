@@ -26,6 +26,8 @@ export const fields = {
   attractions: {
     name: "Attraction",
     park: "Park",
+    latitude: "Latitude",
+    longitude: "Longitude",
     ...shared,
     type: "Type",
     manufacturer: "Manufacturer",

@@ -122,6 +122,8 @@ function fieldTooltip(path: string) {
       return "Pick attractions in display order. Leave empty to automatically show up to six, prioritizing operating attractions and primary photos.";
     case "convertedFromAttractionId":
       return "Choose the immediate predecessor whose structure was reused for a substantially redesigned attraction. Record renames, moves and routine retracking in History.";
+    case "standaloneAddress":
+      return "For a fixed ride outside an amusement park, enter its own address and leave Park and Travelling empty.";
     case "travelling":
       return "Describe documented touring, including former names and regions. Leave empty for rides known only from park installations.";
     case "history.*.outsidePark":

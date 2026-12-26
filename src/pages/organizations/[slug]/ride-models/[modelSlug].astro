@@ -54,7 +54,7 @@ const { current: currentInstallations, sections: installationSections } =
 
 function installationSubtitle(attraction: (typeof installations)[number]) {
   const park = parkById.get(attraction.data.parkId ?? "");
-  return park?.data.name ?? attraction.data.parkId ?? "Travelling ride";
+  return park?.data.name ?? attraction.data.parkId ?? (attraction.data.standaloneAddress ? "Standalone ride" : "Travelling ride");
 }
 
 function installationHref(attraction: (typeof installations)[number]) {

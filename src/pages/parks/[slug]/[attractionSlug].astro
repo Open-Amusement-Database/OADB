@@ -74,7 +74,7 @@ export async function getStaticPaths() {
         park,
         page,
         timeline: page ? data.history : attraction.data.history,
-        relocations: page?.travelling || installations.length < 2 ? [] : relocationGroups(attraction.data, data.parkId)
+        relocations: page?.kind === "Travelling ride" || installations.length < 2 ? [] : relocationGroups(attraction.data, data.parkId)
           .map(({ label, parkIds }) => ({
             label,
             locations: installations.filter((other) => parkIds.has(other.data.parkId)).map((other) => ({
@@ -137,7 +137,7 @@ const overlays = attraction.data.overlays ?? [];
 const overlayEvents = overlays.length ? await getEventPages() : [];
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const visits = attraction.data.eventAppearances?.length ?? 0;
-const operationLabel = page?.travelling && visits
+const operationLabel = page?.kind === "Travelling ride" && visits
   ? `${visits} recorded event appearance${visits === 1 ? "" : "s"}`
   : getOperationLabel(attraction.data.history, attraction.data.status, attraction.data.seasonal);
 const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
@@ -162,7 +162,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       </p>
       {Astro.props.hasNews && <NewsLink collection="attractions" id={attraction.data.id} />}
       {page && <p class="mt-2">
-        {page.travelling ? "Installation of travelling ride" : "Installation of ride"}: <a href={page.href}>{page.name}</a>
+        {page.kind === "Travelling ride" ? "Installation of travelling ride" : "Installation of ride"}: <a href={page.href}>{page.name}</a>
       </p>}
       {relocations.map(({ label, locations }) => <p class="mt-2">
         {label}: {locations.map((other, index) => <span>
