@@ -898,13 +898,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q97279927; https://web.archive.org/web/20200702065658/http://www.gopalfunpark.com.np/; https://aroundus.com/p/165706053-gopal-fun-park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Gorky Park — q126877
-
-- Record: `src/content/parks/gorky-park-q126877.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q126877; https://www.park-gorkogo.com/; https://parkgorkogo.ru/; https://nowmoscow.ru/en/tourism/sights/gorky-park
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Gran Scala — q779398
 
 - Record: `src/content/parks/gran-scala-q779398.json`; outcome: `notFound`.
