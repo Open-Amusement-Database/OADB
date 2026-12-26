@@ -655,13 +655,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3059351; https://www.etnaland.eu/en/PD/91/Company-info.html; http://www.etnaland.eu/; https://www.schoolandcollegelistings.com/IT/Catania/79440463750/Etnaland
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Everland — q494673
-
-- Record: `src/content/parks/everland-q494673.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q494673; https://www.everland.com/; https://www.everland.com/everland/home/main; https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=111173
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### EVP World — q18712212
 
 - Record: `src/content/parks/evp-world-q18712212.json`; outcome: `blocked`.
@@ -3676,7 +3669,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/eifelpark-q1302893.json` — https://www.wikidata.org/wiki/Q1302893: x = eifelpark_web. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/enakyo-wonderland-q11492439.json` — https://www.wikidata.org/wiki/Q11492439: x = enakyowonder. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/erlebnispark-tripsdrill-q520675.json` — https://www.wikidata.org/wiki/Q520675: x = ep_tripsdrill; linkedin = erlebnispark-tripsdrill. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/everland-q494673.json` — https://www.wikidata.org/wiki/Q494673: instagram = witheverland, witheverland; facebook = witheverland, witheverland; youtube = UCmzN1qaCzjKtezHbzJXGvxg, UCmzN1qaCzjKtezHbzJXGvxg. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/filmpark-babelsberg-q1415173.json` — https://www.wikidata.org/wiki/Q1415173: x = Filmpark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/formosa-fun-coast-q10891944.json` — https://www.wikidata.org/wiki/Q10891944: facebook = formosafuncost. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/formosan-aboriginal-culture-village-q4798544.json` — https://www.wikidata.org/wiki/Q4798544: instagram = facv_nine; facebook = facv.nine; youtube = UCIqiRNGxCt_-k8pFxOmdx1g. Next: verify against the official website or the profile’s own matching park identity.
