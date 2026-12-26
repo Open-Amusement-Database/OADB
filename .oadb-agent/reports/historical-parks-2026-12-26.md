@@ -59,3 +59,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [El Caballo Blanco, Wooroloo](../../src/content/parks/el-caballo-blanco-wooroloo-q109255552.json)
 
 **Publish.** The Shire separates the resort from the neighbouring village. The estimate of 250,000 visitors a year describes a peak period without a specific year. The final show date remains unclear. No Commons title match for the Wooroloo venue.
+
+### [Fairyland Pleasure Grounds](../../src/content/parks/fairyland-lane-cove-river-q65047541.json)
+
+**Publish.** Ryde documents the family enterprise and transition to public land. The sale date does not establish a final trading day. [Candidate](https://commons.wikimedia.org/wiki/File:Fairyland_Lane_Cove_River.jpg) — The 1908 view lacks license metadata required by the importer.
