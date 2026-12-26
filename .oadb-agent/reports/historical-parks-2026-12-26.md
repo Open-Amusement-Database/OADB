@@ -83,3 +83,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Magic Mountain, Glenelg](../../src/content/parks/magic-mountain-glenelg-q14935735.json)
 
 **Publish.** The council distinguishes the earlier park from The Beachouse. Public ownership of the reserve does not identify a historical concession holder. [Candidate](https://commons.wikimedia.org/wiki/File:MagicMountain.jpg) — The importer does not support the photograph’s CC BY-SA 2.5 licence.
+
+### [Magic Mountain, Nobby Beach](../../src/content/parks/magic-mountain-nobby-beach-q6730781.json)
+
+**Publish.** Local history and the developer place the amusement park on the bluff. The area describes the original site. First-year chairlift trips are not annual park admissions. No Commons match for the Nobby Beach operation.
