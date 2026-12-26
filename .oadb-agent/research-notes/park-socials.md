@@ -475,13 +475,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2663388; https://www.west-vlaanderen.be/dadipark
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Daejeon O-World — q12591704
-
-- Record: `src/content/parks/daejeon-o-world-q12591704.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12591704; https://www.daejeon.go.kr/toe/tourLanguageView.do?dCode=C1103&menuSeq=&pageIndex=1&tourSeq=1151
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Daikeien — q17995979
 
 - Record: `src/content/parks/daikeien-q17995979.json`; outcome: `blocked`.
