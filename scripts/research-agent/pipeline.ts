@@ -313,6 +313,8 @@ export function getRelevantEntityIndex(
         return false;
       }
       const record = row as JsonRecord;
+      if (record.collection === "newsItems" && record.subject && typeof record.subject === "object")
+        return Object.values(record.subject).some((id) => relationshipIds.has(id));
       if (
         [record.id, record.parkId, record.destinationId, record.parentOrganizationId].some(
           (value) => typeof value === "string" && relationshipIds.has(value),

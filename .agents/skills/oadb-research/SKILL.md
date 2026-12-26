@@ -1,6 +1,6 @@
 ---
 name: oadb-research
-description: Research and update OADB parks and rides, including travelling rides, ownership, operators, ride models and eligible Commons images. Use for targeted corrections, entity enrichment, and inventory audits in an OADB checkout.
+description: Research and update OADB parks and rides, including travelling rides, ownership, operators, ride models and eligible Commons images. Use for park news, targeted corrections, entity enrichment, and inventory audits in an OADB checkout.
 ---
 
 # OADB Research
@@ -64,6 +64,16 @@ Check relevant primary sources, alternate/local names, and a targeted independen
 - `blocked`: access or a dependency prevented verification; identify what is needed.
 - `conflicting`: credible evidence disagrees; retain alternatives and distinguish a preferred reported value from a settled fact.
 - `notInvestigated`: in-scope work remains; the assignment is incomplete. Out-of-scope fields need no rows.
+
+## Separate history from news
+
+For each dated finding, check the subject’s current record, history and existing [news items](../../../src/content/newsItems/README.md) by immutable subject ID and source URL. Group reports of the same development.
+
+- **History** records significant milestones such as openings, closures, transfers, rebrands, major rebuilds and confirmed changes in operation or ownership. Date a material announcement separately from implementation. Keep evidence of a past installation or operating period in history even when a photograph is the only evidence.
+- **News** covers verified observations, construction previews, routine service notices and promotions worth sharing that establish no significant milestone. Create a separate `newsItems` record using the linked format, or update the matching report. Link the most specific supported subject. Include the observation or report date, a factual description and at least one named HTTP(S) source. Use an optional image only after the usual rights checks.
+- **Unresolved leads** belong in research notes when the underlying observation or its connection to the subject is still uncertain.
+
+For example, photographs of alternate Stardust Racers seats backstage support a news item. Keep the operating configuration unchanged. If new restraints later enter service, record that distinct change in history on its supported date. A news item already appears in recent updates, so avoid repeating it in history.
 
 ## Resolve conflicting claims
 

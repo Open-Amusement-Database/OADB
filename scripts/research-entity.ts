@@ -958,7 +958,7 @@ async function prepareSuggestedEntities(
       ...existingData,
       ...data,
       id: existingData.id,
-      slug: existingData.slug,
+      ...(suggestion.collection !== "newsItems" && { slug: existingData.slug }),
       draft: typeof existingData.draft === "boolean" ? existingData.draft : data.draft,
     };
     mergedData.sources = Array.isArray(existingData.sources) ? existingData.sources : [];
@@ -984,13 +984,13 @@ async function prepareSuggestedEntities(
     suggestions.map(async (suggestion) => {
       const data = JSON.parse(suggestion.entityJson) as Record<string, unknown>;
       const id = typeof data.id === "string" ? data.id : "";
-      let slug = typeof data.slug === "string" ? data.slug : "";
+      const slug = typeof data.slug === "string" ? data.slug : "";
 
       const slugLikePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-      if (!slugLikePattern.test(id) || !slugLikePattern.test(slug)) {
+      if (!slugLikePattern.test(id) || (suggestion.collection !== "newsItems" && !slugLikePattern.test(slug))) {
         throw new Error(
-          `Suggested ${suggestion.collection} entity must have valid kebab-case id and slug values.`,
+          `Suggested ${suggestion.collection} entity must have a kebab-case id and, where required, a kebab-case slug.`,
         );
       }
 
@@ -1013,7 +1013,7 @@ async function prepareSuggestedEntities(
         "src",
         "content",
         suggestion.collection,
-        `${suggestion.collection === "attractions" ? id : slug}.json`,
+        `${suggestion.collection === "attractions" || suggestion.collection === "newsItems" ? id : slug}.json`,
       );
 
       try {

@@ -28,6 +28,7 @@ export interface ResearchResult {
       | "parks"
       | "rideModels"
       | "attractions"
+      | "newsItems"
       | "taxonomy";
     entityJson: string;
     reason: string;
@@ -103,6 +104,7 @@ export const RESEARCH_RESULT_SCHEMA = {
               "parks",
               "rideModels",
               "attractions",
+              "newsItems",
               "taxonomy",
             ],
           },
@@ -235,8 +237,14 @@ Research and evidence rules:
      .map(([domain, reason]) => `${domain} (${reason})`)
      .join(", ")}.
 5. This is one entity inquiry, not bulk collection or scraping. Do not propose unrelated changes.
-6. The top-level entity represents current state. Put announcements, construction, openings,
-   closures, ownership changes, renames, retracks, and train changes in history.
+6. Keep current state on the entity. Reserve history for significant milestones such as openings,
+   closures, ownership transfers, renames, retracks and confirmed train changes. Distinguish a
+   material announcement from implementation. For a verified observation, construction preview,
+   routine service notice or promotion, suggest a separate newsItems record. Photos of alternate
+   seats backstage support news. A later change to trains in service belongs in history.
+   Check the index for the same report before proposing news. Use one immutable ID in subject,
+   the supported report or observation date, a factual description and a named HTTP(S) source.
+   Keep the same report out of history and leave current fields unchanged.
 7. Do not invent facts or fill fields from assumptions. Report uncertainty under limitations.
 8. Date fields accept YYYY, YYYY-MM, or YYYY-MM-DD. Always prefer the most precise date supported
    by evidence; use reduced precision rather than omitting a well-supported event.
@@ -273,7 +281,7 @@ Suggested-entity rules:
   schema. Encode that object in entityJson.
 - entityJson must contain ordinary parseable JSON with double-quoted keys and values. Omit an entity
   rather than returning partial, truncated, placeholder, or otherwise malformed JSON.
-- New entities must have a stable unique id and slug and must set draft to true.
+- New entities need a stable unique id and draft set to true. Include a slug except for newsItems.
 - Attraction identity is scoped by parkId. Same display name at different parks are different
   entities and may reuse the same slug; public URLs are scoped under the park slug.
 - Prefer relatedEntityChanges when the repository index already contains the entity. If a suggested
