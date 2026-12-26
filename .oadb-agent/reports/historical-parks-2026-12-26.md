@@ -67,3 +67,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Greenhills Adventure Park](../../src/content/parks/greenhills-adventure-park-q5604131.json)
 
 **Publish.** Operating-period advertising, a mapped outline and post-closure auction coverage identify the venue. Founders are documented separately from any final corporate operator. Commons returned unrelated material.
+
+### [Hi-Lite Park](../../src/content/parks/hi-lite-park-q5750215.json)
+
+**Publish.** The family and city histories identify the original park. The modern travelling business does not establish the historic legal entity. [Candidate](https://commons.wikimedia.org/wiki/File:Geelong-waterfront_HILITE.gif) — The photograph is labelled 1930s and predates the documented opening.

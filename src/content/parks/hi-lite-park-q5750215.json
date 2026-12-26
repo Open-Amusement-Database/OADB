@@ -5,14 +5,12 @@
   "name": "Hi-Lite Park",
   "status": "defunct",
   "address": {
+    "streetAddress": "Bellarine Street and Ritchie Boulevard",
     "locality": "Geelong",
+    "region": "Victoria",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "Victoria",
-    "wikidataId": "Q36687"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "City of Greater Geelong · About Corayo: A Thematic History of Greater Geelong",
@@ -23,6 +21,96 @@
       "name": "City of Greater Geelong · Central Geelong Waterfront Masterplan Review",
       "url": "https://hdp-au-prod-app-ggc-yoursay-files.s3.ap-southeast-2.amazonaws.com/8216/8143/6468/D22-515366__CGW_Masterplan_Review_Final_Sept_2011.pdf#page=33",
       "description": "Uses the spelling Hi-Lite Park and identifies the remaining foreshore lawn as a remnant of the larger amusement park that operated until the mid-1980s."
+    },
+    {
+      "name": "Teleta Group — Hi-Lite Amusements",
+      "url": "https://teletagroup.com.au/entities/hi-lite-amusements",
+      "description": "The family business traces its name to the Verfurth family’s amusement park on the Geelong waterfront."
+    },
+    {
+      "name": "OpenStreetMap contributors — Eastern Beach",
+      "url": "https://www.openstreetmap.org/way/183838169",
+      "description": "The estimate marks the western end of Eastern Beach near the former amusement lawn. The later seasonal wheel is a separate attraction. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Wikidata — Q5750215",
+      "url": "https://www.wikidata.org/wiki/Q5750215",
+      "description": "The point marks the approximate former park location on the Geelong waterfront."
+    },
+    {
+      "name": "Wikipedia — Hi-Lite Park",
+      "url": "https://en.wikipedia.org/wiki/Hi-Lite_Park",
+      "description": "Places the old tram terminus at the corner of Bellarine Street and Ritchie Boulevard by Eastern Beach."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1956",
+      "title": "The waterfront amusement park opens",
+      "sources": [
+        {
+          "name": "City of Greater Geelong · About Corayo: A Thematic History of Greater Geelong",
+          "url": "https://www.geelongcity.vic.gov.au/sites/default/files/2024-12/8d97c1c5405a0b1-thematic9sep20218lr.pdf#page=77"
+        },
+        {
+          "name": "City of Greater Geelong · Central Geelong Waterfront Masterplan Review",
+          "url": "https://hdp-au-prod-app-ggc-yoursay-files.s3.ap-southeast-2.amazonaws.com/8216/8143/6468/D22-515366__CGW_Masterplan_Review_Final_Sept_2011.pdf#page=33"
+        },
+        {
+          "name": "Teleta Group — Hi-Lite Amusements",
+          "url": "https://teletagroup.com.au/entities/hi-lite-amusements"
+        }
+      ],
+      "description": "The Verfurth family’s park occupied part of a former tram terminus at the western end of Eastern Beach.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Hi-Lite Park closes",
+      "sources": [
+        {
+          "name": "City of Greater Geelong · About Corayo: A Thematic History of Greater Geelong",
+          "url": "https://www.geelongcity.vic.gov.au/sites/default/files/2024-12/8d97c1c5405a0b1-thematic9sep20218lr.pdf#page=77"
+        },
+        {
+          "name": "City of Greater Geelong · Central Geelong Waterfront Masterplan Review",
+          "url": "https://hdp-au-prod-app-ggc-yoursay-files.s3.ap-southeast-2.amazonaws.com/8216/8143/6468/D22-515366__CGW_Masterplan_Review_Final_Sept_2011.pdf#page=33"
+        }
+      ],
+      "description": "The amusement site was cleared and part of the foreshore remained as lawn.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Victoria"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Greater Geelong"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Geelong"
+    }
+  ],
+  "geo": {
+    "lat": -38.146,
+    "lng": 144.367,
+    "approximate": true
+  },
+  "timezone": "Australia/Melbourne",
+  "wikipedia": "https://en.wikipedia.org/wiki/Hi-Lite_Park"
 }
