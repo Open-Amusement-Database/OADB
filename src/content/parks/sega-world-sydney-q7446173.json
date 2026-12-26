@@ -5,14 +5,12 @@
   "name": "Sega World Sydney",
   "status": "defunct",
   "address": {
-    "locality": "New South Wales",
+    "streetAddress": "Darling Walk, Darling Harbour",
+    "locality": "Sydney",
+    "region": "New South Wales",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "New South Wales",
-    "wikidataId": "Q3224"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Sydney Harbour Foreshore Authority — Darling Walk preliminary assessment (2006)",
@@ -23,15 +21,65 @@
       "name": "Darling Walk public domain works project application (2009)",
       "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP08_0093%2120190805T060019.800+GMT#page=17",
       "description": "Documents the demolition of the former Sega World building and the redevelopment of its site."
+    },
+    {
+      "name": "Let’s Look Again — Sega World Sydney",
+      "url": "https://letslookagain.com/2023/06/segaworldsydney/",
+      "description": "Describes the Sega and Jacfun joint venture, Kevin Bermeister’s management, 10,000 m² of indoor space, March 1997 opening and 400,000 visitors in 2000."
+    },
+    {
+      "name": "SEC — 2001 proxy statement, Kevin Bermeister profile",
+      "url": "https://www.sec.gov/Archives/edgar/data/1022844/000101143801500125/def14a.txt",
+      "description": "Names Jacfun Pty. Ltd. as the company holding the Darling Harbour property. This concerns the premises, separate from the operating venture."
+    },
+    {
+      "name": "The Bulletin — Big dipper, 12 December 2001",
+      "url": "https://www.gusworld.com.au/writing/dipper.htm",
+      "description": "Reports an April 1997 launch and November 2000 closure. The account describes the March 2001 auction."
+    },
+    {
+      "name": "OpenStreetMap contributors — ARA Darling Quarter Theatre",
+      "url": "https://www.openstreetmap.org/node/2524208129",
+      "description": "The estimate marks the former indoor venue in the redeveloped Darling Quarter precinct, near the present theatre. The original Sega World building was demolished. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Wikidata — Q7446173",
+      "url": "https://www.wikidata.org/wiki/Q7446173",
+      "description": "The historical location estimate uses the park’s coordinate claim alongside the mapped site evidence."
     }
   ],
   "history": [
+    {
+      "date": "1997",
+      "title": "Sega World opens at Darling Harbour",
+      "sources": [
+        {
+          "name": "Let’s Look Again — Sega World Sydney",
+          "url": "https://letslookagain.com/2023/06/segaworldsydney/"
+        },
+        {
+          "name": "The Bulletin — Big dipper, 12 December 2001",
+          "url": "https://www.gusworld.com.au/writing/dipper.htm"
+        }
+      ],
+      "description": "The indoor park was a joint venture between Sega and Jacfun. One account places opening in March and another describes an April launch."
+    },
+    {
+      "date": "1999",
+      "title": "Sega exits the joint venture",
+      "sources": [
+        {
+          "name": "Let’s Look Again — Sega World Sydney",
+          "url": "https://letslookagain.com/2023/06/segaworldsydney/"
+        }
+      ]
+    },
     {
       "date": "2000-11",
       "title": "Sega World Sydney closes permanently",
       "sources": [
         {
-          "name": "Angus Kidman — Big Dipper, The Bulletin (12 December 2001)",
+          "name": "The Bulletin — Big dipper, 12 December 2001",
           "url": "https://www.gusworld.com.au/writing/dipper.htm",
           "description": "Reports the November 2000 closure and the auction of the park's contents the following March."
         }
@@ -41,6 +89,56 @@
           "path": "status",
           "oldValue": "operating",
           "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "2001-03",
+      "title": "Sega World’s contents go to auction",
+      "sources": [
+        {
+          "name": "The Bulletin — Big dipper, 12 December 2001",
+          "url": "https://www.gusworld.com.au/writing/dipper.htm"
+        },
+        {
+          "name": "Let’s Look Again — Sega World Sydney",
+          "url": "https://letslookagain.com/2023/06/segaworldsydney/"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "New South Wales"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Sydney"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Sydney"
+    }
+  ],
+  "geo": {
+    "lat": -33.8746,
+    "lng": 151.202,
+    "approximate": true
+  },
+  "timezone": "Australia/Sydney",
+  "wikipedia": "https://en.wikipedia.org/wiki/Sega_World_Sydney",
+  "areaHectares": 1,
+  "annualAttendance": [
+    {
+      "year": 2000,
+      "visitors": 400000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Let’s Look Again — Sega World Sydney",
+          "url": "https://letslookagain.com/2023/06/segaworldsydney/",
+          "description": "Describes the Sega and Jacfun joint venture, Kevin Bermeister’s management, 10,000 m² of indoor space, March 1997 opening and 400,000 visitors in 2000."
         }
       ]
     }

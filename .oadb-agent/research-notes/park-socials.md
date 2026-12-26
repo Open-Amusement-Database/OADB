@@ -3076,13 +3076,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q123512152; https://www.scandiafun.com/; https://www.scandiafun.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Sega World Sydney — q7446173
-
-- Record: `src/content/parks/sega-world-sydney-q7446173.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7446173; https://helenmarquez17.wixsite.com/segaworldsydney
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Seibu-en — q11628910
 
 - Record: `src/content/parks/seibu-en-q11628910.json`; outcome: `notFound`.

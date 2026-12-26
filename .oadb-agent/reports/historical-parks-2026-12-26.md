@@ -95,3 +95,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [O'Neill's Adventureland](../../src/content/parks/oneills-adventureland-q7071904.json)
 
 **Publish.** Contemporary reporting supports the address and permanent closure. Touring operations and later temporary events do not establish another season of the original park. The Commons search returned no match for the Edmondson Park venue.
+
+### [Sega World Sydney](../../src/content/parks/sega-world-sydney-q7446173.json)
+
+**Publish.** Planning evidence distinguishes the indoor park from Darling Walk. The March and April reports support year precision. The property holder and joint venture are distinct. [Candidate](https://commons.wikimedia.org/wiki/File:SWScomplex.jpg) — The 2006 exterior lacks license metadata required by the importer.
