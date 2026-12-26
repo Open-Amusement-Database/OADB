@@ -1,39 +1,129 @@
 {
   "id": "q23044897",
   "slug": "yongma-land",
+  "draft": false,
   "wikidataId": "Q23044897",
   "name": "Yongma Land",
   "localName": "용마랜드",
   "status": "defunct",
   "address": {
-    "locality": "Jungnang District",
+    "streetAddress": "118 Mangu-ro 70-gil, Jungnang-gu",
+    "locality": "Seoul",
+    "region": "Seoul",
     "countryCode": "KR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Seoul",
-    "wikidataId": "Q8684"
+  "geo": {
+    "lat": 37.594723,
+    "lng": 127.1055765
   },
-  "draft": true,
+  "timezone": "Asia/Seoul",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Seoul"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Jungnang-gu"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Mangubon-dong"
+    }
+  ],
+  "primaryImageId": "1106823c-b5d1-4d18-9292-fa60dbe17280",
+  "imageIds": [
+    "088e43aa-c9b6-477d-a82f-4a2ea0c48443",
+    "1106823c-b5d1-4d18-9292-fa60dbe17280"
+  ],
   "sources": [
     {
       "name": "Korea Tourism Organization — Yongma Land (용마랜드)",
       "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=193704",
-      "description": "Identifies the former amusement park in Jungnang-gu, Seoul, under both names. It closed in 2011 and the grounds now host photography and filming."
+      "description": "Names the park in English and Korean and gives 118 Mangu-ro 70-gil, Jungnang-gu, Seoul. The tourism authority dates the private amusement park to 1983–2011 and describes its subsequent use for photography and filming."
     },
     {
       "name": "땅집고 — Interview with Yongma Land’s operator, 19 December 2026",
       "url": "https://realty.chosun.com/site/data/html_dir/2026/12/18/2026121801402.html",
-      "description": "Operator 현준수 says the amusement business ended when its permit was revoked in 2011. The site began operating as 용마랜드촬영소 in January 2022. Visitors pay for access to the grounds and the rides remain idle."
+      "description": "The operator interview confirms a 1983 opening. 현준수 took over management in 1995. The rides gradually stopped running, the permit was revoked in 2011 and the site opened as 용마랜드촬영소 in January 2022."
+    },
+    {
+      "name": "OpenStreetMap contributors — Yongma Land",
+      "url": "https://www.openstreetmap.org/node/5965945385",
+      "description": "The named attraction point at the surviving rides in Mangu-dong marks the former amusement park. The adjacent street matches the tourism authority’s address. The administrative hierarchy comes from an OpenStreetMap reverse lookup at this point (ODbL)."
+    },
+    {
+      "name": "Jungnang District Council — 220th session, second plenary",
+      "url": "https://council.jungnang.go.kr/viewer/minutes.do?uid=1425",
+      "description": "The discussion of the proposed theme park identifies the existing Yongma Land at San 69-1, Mangu-dong, and describes the long decline in operations."
     }
   ],
   "history": [
     {
+      "date": "1983",
+      "title": "Yongma Land opened",
+      "description": "The private amusement park at the foot of Yongmasan had a carousel, swinging ship, bumper cars and a swimming pool.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Korea Tourism Organization — Yongma Land (용마랜드)",
+          "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=193704"
+        },
+        {
+          "name": "땅집고 — Interview with Yongma Land’s operator, 19 December 2026",
+          "url": "https://realty.chosun.com/site/data/html_dir/2026/12/18/2026121801402.html"
+        }
+      ]
+    },
+    {
+      "date": "1995",
+      "title": "Management changed",
+      "description": "Hyun Jun-su (현준수) took over management of the amusement park.",
+      "sources": [
+        {
+          "name": "땅집고 — Interview with Yongma Land’s operator, 19 December 2026",
+          "url": "https://realty.chosun.com/site/data/html_dir/2026/12/18/2026121801402.html"
+        }
+      ]
+    },
+    {
       "date": "2011",
       "title": "Yongma Land closed as an amusement park",
+      "description": "The rides had gradually stopped running. The amusement business ended when its permit was revoked.",
       "changes": [
         {
           "path": "status",
           "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Korea Tourism Organization — Yongma Land (용마랜드)",
+          "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=193704"
+        },
+        {
+          "name": "땅집고 — Interview with Yongma Land’s operator, 19 December 2026",
+          "url": "https://realty.chosun.com/site/data/html_dir/2026/12/18/2026121801402.html"
+        }
+      ]
+    },
+    {
+      "date": "2022-01",
+      "title": "The grounds opened as a film studio",
+      "description": "Yongma Land Studio (용마랜드촬영소) offered the grounds for photography and filming. The former rides remained stationary.",
+      "sources": [
+        {
+          "name": "땅집고 — Interview with Yongma Land’s operator, 19 December 2026",
+          "url": "https://realty.chosun.com/site/data/html_dir/2026/12/18/2026121801402.html"
+        },
+        {
+          "name": "Korea Tourism Organization — Yongma Land (용마랜드)",
+          "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=193704"
         }
       ]
     }
