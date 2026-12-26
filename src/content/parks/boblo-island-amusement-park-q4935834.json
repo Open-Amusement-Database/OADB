@@ -5,14 +5,12 @@
   "name": "Boblo Island Amusement Park",
   "status": "defunct",
   "address": {
-    "locality": "Ontario",
+    "streetAddress": "Bois Blanc Island",
+    "locality": "Amherstburg",
+    "region": "Ontario",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "Ontario",
-    "wikidataId": "Q1904"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Wikidata · Q4935834 (Boblo Island Amusement Park)",
@@ -58,6 +56,117 @@
       "name": "Coaster Enthusiasts of Canada · Closed Canadian Parks: Boblo Island Park (1870s - 1898 - 1993)",
       "url": "http://cec.chebucto.org/ClosPark/Boblo.html",
       "description": "Archival Canadian enthusiast monograph documenting the June 1898 opening-date evidence (June 11 special excursion, June 18 regular service, June 20 dedication), mechanical ride and coaster history, bankruptcy and February 1993 auction, permanent closure on 30 September 1993, 1994 ride liquidation, and sale to John Oram for residential lot development. Checked 20 December 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Boblo Island Amusement Park",
+      "url": "https://www.openstreetmap.org/way/206041358",
+      "description": "The Wikidata point identifies the former amusement park area on Bois Blanc Island in the Detroit River. Housing now occupies much of the site. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 42.0939,
+    "lng": -83.1175,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Ontario"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Southwestern Ontario"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Essex County"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Amherstburg"
+    }
+  ],
+  "timezone": "America/Toronto",
+  "history": [
+    {
+      "date": "1898",
+      "title": "Bob-Lo Park opened on Bois Blanc Island",
+      "description": "The Detroit, Belle Isle and Windsor Ferry Company brought excursion passengers to the Canadian island.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Detroit Historical Society, Encyclopedia of Detroit · Bob-Lo Island",
+          "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/bob-lo-island"
+        },
+        {
+          "name": "Park House Museum · Memories of Bob-Lo Island",
+          "url": "https://www.parkhousemuseum.com/explore-and-learn/virtual-exhibitions/memories-of-bob-lo-island/"
+        }
+      ]
+    },
+    {
+      "date": "1913",
+      "title": "Dance pavilion opened",
+      "description": "The dance hall became one of the island’s largest gathering places.",
+      "sources": [
+        {
+          "name": "Detroit Historical Society, Encyclopedia of Detroit · Bob-Lo Island",
+          "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/bob-lo-island"
+        },
+        {
+          "name": "Town of Amherstburg · Municipal Properties of Interest (POI)",
+          "url": "https://www.amherstburg.ca/heritage/heritage-designations/municipal-properties-of-interest-poi/"
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Excursion boat service ended",
+      "description": "The end of the excursion boat runs preceded the last amusement season by two years.",
+      "sources": [
+        {
+          "name": "Detroit Historical Society, Encyclopedia of Detroit · Bob-Lo Island",
+          "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/bob-lo-island"
+        },
+        {
+          "name": "Park House Museum · Memories of Bob-Lo Island",
+          "url": "https://www.parkhousemuseum.com/explore-and-learn/virtual-exhibitions/memories-of-bob-lo-island/"
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Final season on the island",
+      "description": "The rides were sold and the island was developed for housing. Several buildings from the park survived.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Detroit Historical Society, Encyclopedia of Detroit · Bob-Lo Island",
+          "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/bob-lo-island"
+        },
+        {
+          "name": "Park House Museum · Memories of Bob-Lo Island",
+          "url": "https://www.parkhousemuseum.com/explore-and-learn/virtual-exhibitions/memories-of-bob-lo-island/"
+        },
+        {
+          "name": "Town of Amherstburg · Municipal Properties of Interest (POI)",
+          "url": "https://www.amherstburg.ca/heritage/heritage-designations/municipal-properties-of-interest-poi/"
+        },
+        {
+          "name": "AMICO Group of Companies · Bois Blanc Island",
+          "url": "https://amico.build/project/bois-blanc-island/"
+        }
+      ]
     }
   ]
 }
