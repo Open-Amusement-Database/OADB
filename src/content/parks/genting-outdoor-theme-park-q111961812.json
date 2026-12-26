@@ -5,19 +5,41 @@
   "name": "Genting Outdoor Theme Park",
   "status": "defunct",
   "address": {
-    "locality": "Bentong",
+    "streetAddress": "Resorts World Genting",
+    "locality": "Genting Highlands",
+    "region": "Pahang",
+    "postalCode": "69000",
     "countryCode": "MY"
   },
-  "administrativeRegionLevel1": {
-    "name": "Pahang",
-    "wikidataId": "Q191346"
-  },
-  "draft": true,
+  "draft": false,
   "history": [
+    {
+      "date": "1994",
+      "title": "Outdoor theme park opens at Resorts World Genting",
+      "sources": [
+        {
+          "name": "Genting Berhad — group milestones",
+          "url": "https://www.genting.com/genting-milestones/"
+        }
+      ],
+      "description": "The resort had opened its indoor theme park two years earlier.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "2013-09-01",
       "title": "Genting Outdoor Theme Park permanently closed",
-      "changes": [{ "path": "status", "oldValue": "operating", "newValue": "defunct" }],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
       "sources": [
         {
           "name": "Genting Berhad 2013 annual report",
@@ -30,6 +52,79 @@
           "description": "The December 2013 release confirms that the outdoor park had ceased operating and that the new development would replace it."
         }
       ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Genting Berhad — group milestones",
+      "url": "https://www.genting.com/genting-milestones/",
+      "description": "Distinguishes the 1994 outdoor park opening from the 1992 indoor park opening."
+    },
+    {
+      "name": "Genting Malaysia Berhad — corporate profile",
+      "url": "https://www.gentingmalaysia.com/corporate_profile/",
+      "description": "Genting Malaysia acquired the resort operations in 1989. Resorts World Genting is its integrated resort."
+    },
+    {
+      "name": "Genting Berhad — 2013 annual report",
+      "url": "https://www.genting.com/wp-content/uploads/2017/07/2013.pdf#page=31",
+      "description": "Reports closure of the outdoor park on 1 September for construction of a replacement. The resort continued to operate."
+    },
+    {
+      "name": "OpenStreetMap contributors — Genting Theme Park (Outdoors)",
+      "url": "https://www.openstreetmap.org/way/175769614/history/3",
+      "description": "The point lies inside the outdoor theme park in January 2013 (way 175769614, version 3). The mapped operator was Resorts World Genting. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Genting Highlands",
+      "url": "https://www.openstreetmap.org/relation/16458683",
+      "description": "The successor occupies the same resort site and supplies the present postal locality and postcode. ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Pahang"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Bentong"
+    }
+  ],
+  "geo": {
+    "lat": 3.42261,
+    "lng": 101.795667
+  },
+  "timezone": "Asia/Kuala_Lumpur",
+  "imageIds": [
+    "369b2c31-d96f-438e-8233-3d4c28d7d891"
+  ],
+  "primaryImageId": "369b2c31-d96f-438e-8233-3d4c28d7d891",
+  "destinationId": "resorts-world-genting",
+  "operation": [
+    {
+      "organizationId": "genting-malaysia-berhad",
+      "effectiveTo": "2013-09-01",
+      "notes": "The outdoor park formed part of Genting Malaysia’s Resorts World Genting operations.",
+      "sources": [
+        {
+          "name": "Genting Berhad — group milestones",
+          "url": "https://www.genting.com/genting-milestones/"
+        },
+        {
+          "name": "Genting Malaysia Berhad — corporate profile",
+          "url": "https://www.gentingmalaysia.com/corporate_profile/"
+        },
+        {
+          "name": "Genting Berhad — 2013 annual report",
+          "url": "https://www.genting.com/wp-content/uploads/2017/07/2013.pdf#page=31"
+        },
+        {
+          "name": "OpenStreetMap contributors — Genting Theme Park (Outdoors)",
+          "url": "https://www.openstreetmap.org/way/175769614/history/3"
+        }
+      ],
+      "effectiveFrom": "1994"
     }
   ]
 }

@@ -21,3 +21,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Danga Bay Theme Park](../../src/content/parks/danga-bay-theme-park-q95975840.json)
 
 **Publish.** The airline guide and operating-period map identify the fixed fairground. Later visitor evidence and redevelopment reporting support permanent closure. The last trading day and concession holder remain uncertain. [September 2009 fairground stalls](https://commons.wikimedia.org/wiki/File:Danga_bay_-fun_fair_-_panoramio.jpg) imported to `public/uploads/43f61fb7-5af0-4308-8f4d-c85e0747bc03.jpg`.
+
+### [Genting Outdoor Theme Park](../../src/content/parks/genting-outdoor-theme-park-q111961812.json)
+
+**Publish.** Genting dates the indoor and outdoor openings separately. The former outdoor site is distinct from SkyWorlds. Resort-wide assets and visitation cannot be assigned solely to this park. [Outdoor park in December 2006](https://commons.wikimedia.org/wiki/File:Genting_Highlands_Previous_Outdoor_Theme_Park.jpg) imported to `public/uploads/369b2c31-d96f-438e-8233-3d4c28d7d891.jpg`.
