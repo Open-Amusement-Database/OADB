@@ -559,13 +559,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5286984; https://www.cornwall-online.co.uk/attractions/dobwalls/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dongchon Amusement Park — q108417160
-
-- Record: `src/content/parks/dongchon-amusement-park-q108417160.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108417160; https://en.visitdaegu.or.kr/company?page=7
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Dotoku Kannon Yama — q11641726
 
 - Record: `src/content/parks/dotoku-kannon-yama-q11641726.json`; outcome: `notInvestigated`.
