@@ -517,13 +517,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://lex.dk/Damhuskroen
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Danga Bay Theme Park — q95975840
-
-- Record: `src/content/parks/danga-bay-theme-park-q95975840.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q95975840; https://www.bizmalay.com/en/danga-bay-theme-park-017-703-9988
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Daytona Beach Boardwalk — q16973337
 
 - Record: `src/content/parks/daytona-beach-boardwalk-q16973337.json`; outcome: `notFound`.

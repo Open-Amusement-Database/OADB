@@ -17,3 +17,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Angry Birds Activity Park Johor Bahru](../../src/content/parks/angry-birds-activity-park-q95705767.json)
 
 **Publish.** The annual report, operating-rights record and ticket offer identify the Johor venue. Floor areas differ. The agreement does not establish a separate equity split. [2017 entrance and ticket counter](https://commons.wikimedia.org/wiki/File:Angry_Birds_Activity_Park.jpg) imported to `public/uploads/e071571e-b4e0-4d05-a27a-578a76017138.jpg`.
+
+### [Danga Bay Theme Park](../../src/content/parks/danga-bay-theme-park-q95975840.json)
+
+**Publish.** The airline guide and operating-period map identify the fixed fairground. Later visitor evidence and redevelopment reporting support permanent closure. The last trading day and concession holder remain uncertain. [September 2009 fairground stalls](https://commons.wikimedia.org/wiki/File:Danga_bay_-fun_fair_-_panoramio.jpg) imported to `public/uploads/43f61fb7-5af0-4308-8f4d-c85e0747bc03.jpg`.
