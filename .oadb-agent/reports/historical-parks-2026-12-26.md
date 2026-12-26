@@ -51,3 +51,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Dreamland](../../src/content/parks/dreamland-q5306652.json)
 
 **Publish.** The operator distinguishes the predecessor. Salambo is identified, but accounts differ on the company’s legal style. The extent of the leased reserve is distinct from the visitor area. Commons results were unrelated to this St Kilda park.
+
+### [El Caballo Blanco](../../src/content/parks/el-caballo-blanco-q5350849.json)
+
+**Publish.** The council identifies the redeveloped property. The local chronology distinguishes the Sydney opening from the earlier WA project. Later accounts do not pin down final admission. The 120-acre auction parcel included accommodation. No Commons title match for the Sydney park.
