@@ -6,13 +6,10 @@
   "status": "defunct",
   "address": {
     "locality": "Crystal Beach",
+    "region": "Ontario",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "Ontario",
-    "wikidataId": "Q1904"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Wikidata: Q92327193 (Crystal Beach Park)",
@@ -63,6 +60,105 @@
       "name": "PortCities Project: Crystal Beach Park's Waterfront Legacy (Sharon Foster, 2024)",
       "url": "https://porthistory.ca/sharon-foster/",
       "description": "Great Lakes waterfront history essay corroborating Crystal Beach Park's century-long operation as a lakeside amusement park, 1989 closure, and conversion into the Crystal Beach Tennis and Yacht Club. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors — Crystal Beach Park",
+      "url": "https://www.openstreetmap.org/node/808032201",
+      "description": "The Wikidata point represents the Lake Erie park site in Fort Erie, now occupied by the Crystal Beach Tennis and Yacht Club. The public waterfront park lies farther east. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 42.863034,
+    "lng": -79.060287,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Ontario"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Niagara Region"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Fort Erie"
+    }
+  ],
+  "timezone": "America/Toronto",
+  "history": [
+    {
+      "title": "Origins of the resort",
+      "description": "Fort Erie Museums dates the summer resort to 1890. An older plaque and the Wikidata record give 1888. Neither date pinpoints the arrival of mechanical rides.",
+      "dateCandidates": [
+        {
+          "date": "1890",
+          "sources": [
+            {
+              "name": "Fort Erie Radio: Crystal Beach plaque warrants 'further review,' museum says (4 November 2026)",
+              "url": "https://forterieradio.ca/crystal-beach-plaque-warrants-further-review-museum-says/"
+            }
+          ]
+        },
+        {
+          "date": "1888",
+          "sources": [
+            {
+              "name": "Wikidata: Q92327193 (Crystal Beach Park)",
+              "url": "https://www.wikidata.org/wiki/Q92327193"
+            },
+            {
+              "name": "Fort Erie Radio: Crystal Beach plaque warrants 'further review,' museum says (4 November 2026)",
+              "url": "https://forterieradio.ca/crystal-beach-plaque-warrants-further-review-museum-says/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1989-09-04",
+      "title": "Final day at Crystal Beach",
+      "description": "The amusement park closed at the end of the summer season.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Wikidata: Q92327193 (Crystal Beach Park)",
+          "url": "https://www.wikidata.org/wiki/Q92327193"
+        },
+        {
+          "name": "Crystal Beach Tennis & Yacht Club: Our Story",
+          "url": "https://www.cbtyc.com/about-our-story.php"
+        },
+        {
+          "name": "Coaster Enthusiasts of Canada: Closed Canadian Parks (Crystal Beach Park, 1888 to 1989)",
+          "url": "http://cec.chebucto.org/ClosPark/Crystal.html"
+        }
+      ]
+    },
+    {
+      "date": "1989-10-17",
+      "title": "Rides went to auction",
+      "description": "The grounds were subsequently redeveloped for the Crystal Beach Tennis and Yacht Club.",
+      "sources": [
+        {
+          "name": "Crystal Beach Tennis & Yacht Club: Our Story",
+          "url": "https://www.cbtyc.com/about-our-story.php"
+        },
+        {
+          "name": "Coaster Enthusiasts of Canada: Closed Canadian Parks (Crystal Beach Park, 1888 to 1989)",
+          "url": "http://cec.chebucto.org/ClosPark/Crystal.html"
+        },
+        {
+          "name": "Amusement Park Historical Society of Niagara: Crystal Beach Amusement Park",
+          "url": "https://aphan.ca/crystalbeach.php"
+        }
+      ]
     }
   ]
 }
