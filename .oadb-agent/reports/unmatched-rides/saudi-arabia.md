@@ -2,8 +2,6 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
-| [Skywatch](https://www.intamin.com/project/skywatch/) | Six Flags Qiddiya City | [Intamin Flying Island](../../../src/content/rideModels/intamin-flying-island.json) |
-| [Other mapped attractions](https://www.openstreetmap.org/way/1554323845) | Six Flags Qiddiya City | Compare the 28 named attraction points inside the park (excluding six themed areas) from OpenStreetMap contributors, ODbL with the [operator’s 28 rides and attractions](https://qiddiya.com/projects/qiddiya-city/). Falcons Flight and Spitfire already have records. Check the remaining names including Sirocco Tower, Gyrospin and Iron Rattler against the park directory. The Iron Rattler at Fiesta Texas is a separate installation. |
 | [Aquaticar – Legends of the Glowing Guardians](https://blooloop.com/sub-sea-systems-awards-aquaticar/) | Aquarabia Qiddiya City | The operating Sub Sea Systems underwater ride is described on the nested waterpark. A separate ride record needs support for that parent or a separate waterpark record. |
 | [Shenron Rollercoaster](https://qiddiya.com/projects/qiddiya-city/dragon-ball/) | Dragon Ball Theme Park, Qiddiya City | Announced for the [future park](https://qiddiya.com/projects/qiddiya-city/). Check progress and the park’s own identity before recording the installation. |
 | [Surfrider](https://www.intamin.com/project/surfrider-2/) | Atallah Happy Land Park | [Intamin Surf Rider](../../../src/content/rideModels/intamin-half-pipe-coaster.json) |
