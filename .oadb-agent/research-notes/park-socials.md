@@ -896,13 +896,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q17216562; http://haikarat.com/; https://kanmon.gr.jp/kanmon2020/en/detail/51.html
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Hallyuwood — q623745
-
-- Record: `src/content/parks/hallyuwood-q623745.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q623745; https://www.joongang.co.kr/article/444628
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Halmstad Adventure Park — q10516500
 
 - Record: `src/content/parks/halmstad-adventure-park-q10516500.json`; outcome: `blocked`.
