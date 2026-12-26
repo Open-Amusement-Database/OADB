@@ -53,13 +53,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q107174775; https://cdn.asp.events/CLIENT_DMG_Even_3A648F5C_9502_5004_99E8F7AED794D022/sites/Saudi-Entertainment/media/libraries/brochures/3902-Al-Hokair-Group.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Al Montazah Amusement and Water Park — q123524426
-
-- Record: `src/content/parks/al-montazah-amusement-and-water-park-q123524426.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q123524426; https://www.airarabia.com/sites/airarabia/files/Al%20Nawras.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Alhambra — q12301022
 
 - Record: `src/content/parks/alhambra-copenhagen-q12301022.json`; outcome: `notInvestigated`.
