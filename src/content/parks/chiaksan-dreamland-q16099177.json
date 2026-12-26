@@ -1,19 +1,38 @@
 {
   "id": "q16099177",
   "slug": "chiaksan-dreamland",
+  "draft": false,
   "wikidataId": "Q16099177",
   "name": "Chiaksan Dreamland",
   "localName": "치악산 드림랜드",
   "status": "defunct",
   "address": {
+    "streetAddress": "223-3 Hakgok-ri, Socho-myeon",
     "locality": "Wonju",
+    "region": "Gangwon State",
     "countryCode": "KR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Gangwon Province",
-    "wikidataId": "Q41071"
+  "geo": {
+    "lat": 37.430986,
+    "lng": 128.060777,
+    "approximate": true
   },
-  "draft": true,
+  "timezone": "Asia/Seoul",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Gangwon State"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Wonju-si"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Socho-myeon"
+    }
+  ],
+  "areaHectares": 27,
   "sources": [
     {
       "name": "Wonju City Council — ninth council white paper, first half",
@@ -29,26 +48,81 @@
       "name": "Gangwon Ilbo — the former Dreamland site, 30 June 2024",
       "url": "https://www.kwnews.co.kr/article/202406300127095",
       "description": "Describes the amusement park near the Guryongsa entrance to Chiaksan National Park and confirms that the facilities were dismantled after the 2015 closure."
+    },
+    {
+      "name": "OpenStreetMap contributors — Chiaksan Dreamland Youth Hostel",
+      "url": "https://www.openstreetmap.org/node/368882880",
+      "description": "The hostel bears the park name. A local report places a youth facility within the former grounds. The point estimates the site near the hostel and the Chiaksan Dreamland bus stops. The administrative hierarchy comes from an OpenStreetMap reverse lookup at this point (ODbL)."
+    },
+    {
+      "name": "Wikidata — Chiaksan Dreamland",
+      "url": "https://www.wikidata.org/wiki/Q16099177",
+      "description": "Identifies the Wonju park under its English directory name."
+    },
+    {
+      "name": "Wonju City — Dreamland park and ride staff vacancy, 27 March 2013",
+      "url": "https://www.wonju.go.kr/www/selectBbsNttView.do?bbsNo=161&integrDeptCode=&key=313&nttNo=307210&pageIndex=429&searchCnd=all&searchCtgry=&searchKrwd=",
+      "description": "The employer gives the workplace and application address as lot 223-3, Hakgok-ri, Socho-myeon, Wonju."
+    },
+    {
+      "name": "Wonju City Council — reuse of Chiaksan Dreamland, 28 June 2017",
+      "url": "https://council.wonju.go.kr/content/minutes/freeSpeech.html?f_code=&fidx=420&opt=&page=55&pg=vv&sword=",
+      "description": "The council describes a privately run amusement park and zoo on about 270,000 m² of provincial land. It reports more than 300,000 visitors a year in its early years without specifying an individual year."
+    },
+    {
+      "name": "Wonju Today — filming at the former Dreamland, 16 March 2026",
+      "url": "https://www.wonjutoday.co.kr/news/articleView.html?idxno=209549",
+      "description": "Identifies the former sledding slope and youth centre within the site. It dates closure to 2014. The city council and contemporary reporting support October 2015 for the formal end of operations. The date of the last public ride remains uncertain."
     }
   ],
   "history": [
     {
       "date": "1996",
-      "title": "Park opened",
+      "title": "Chiaksan Dreamland opened",
+      "description": "The park combined a zoo with 23 types of amusement facilities near the Guryongsa entrance to Chiaksan National Park. A private operator ran the park on provincial land.",
       "changes": [
         {
           "path": "status",
           "newValue": "operating"
         }
+      ],
+      "sources": [
+        {
+          "name": "Wonju City Council — ninth council white paper, first half",
+          "url": "https://council.wonju.go.kr/UPDIR/gt_ebook/gt_ebook_1740732570.pdf#page=440"
+        },
+        {
+          "name": "Gangwon Ilbo — the former Dreamland site, 30 June 2024",
+          "url": "https://www.kwnews.co.kr/article/202406300127095"
+        },
+        {
+          "name": "Wonju City Council — reuse of Chiaksan Dreamland, 28 June 2017",
+          "url": "https://council.wonju.go.kr/content/minutes/freeSpeech.html?f_code=&fidx=420&opt=&page=55&pg=vv&sword="
+        }
       ]
     },
     {
       "date": "2015-10-28",
-      "title": "Park operations ended",
+      "title": "The operating agreement ended",
+      "description": "The right to use the provincial land expired. The province took back the site and the amusement facilities were subsequently dismantled.",
       "changes": [
         {
           "path": "status",
           "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Gangwon CBS — Wonju Dreamland closes, 28 October 2015",
+          "url": "https://www.nocutnews.co.kr/news/4495321"
+        },
+        {
+          "name": "Gangwon Ilbo — the former Dreamland site, 30 June 2024",
+          "url": "https://www.kwnews.co.kr/article/202406300127095"
+        },
+        {
+          "name": "Wonju City Council — reuse of Chiaksan Dreamland, 28 June 2017",
+          "url": "https://council.wonju.go.kr/content/minutes/freeSpeech.html?f_code=&fidx=420&opt=&page=55&pg=vv&sword="
         }
       ]
     }
