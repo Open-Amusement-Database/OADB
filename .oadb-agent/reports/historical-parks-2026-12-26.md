@@ -91,3 +91,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Manly Fun Pier](../../src/content/parks/manly-fun-pier-q6750613.json)
 
 **Publish.** The cargo pier and adjacent aquarium have distinct openings. The lease application identifies the promoter without establishing operation through 1989. No Commons title match for Manly Fun Pier.
+
+### [O'Neill's Adventureland](../../src/content/parks/oneills-adventureland-q7071904.json)
+
+**Publish.** Contemporary reporting supports the address and permanent closure. Touring operations and later temporary events do not establish another season of the original park. The Commons search returned no match for the Edmondson Park venue.
