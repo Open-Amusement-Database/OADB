@@ -39,3 +39,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Atlantis Marine Park](../../src/content/parks/atlantis-marine-park-q4816717.json)
 
 **Publish.** The surviving sculpture anchors the site. The developer’s role is documented. Annual visitor totals and the precise entity managing admissions remain uncertain. [Dolphin presentation from the Julia Leat collection, circa 1985](https://commons.wikimedia.org/wiki/File:Atlantis_dolphins_1980s.png) imported to `public/uploads/e2dc603c-b578-4e0f-beb0-4857d2bf800e.png`.
+
+### [Barcode - Melbourne Central](../../src/content/parks/barcode-melbourne-central-q122223955.json)
+
+**Draft.** Barcode is documented as an arcade bar. Check a dated EDG equipment list or level 3 tenancy plan for a substantive passenger ride operated by this branch before publishing it as a park. EDG’s launch coverage and later tenant history support the branch identity and closure, but leave the last trading date open. No Commons title match for this branch.
