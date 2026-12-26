@@ -159,13 +159,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q4837568; https://suffieldct.myrec.com/info/facilities/details.aspx?FacilityID=14834
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Bada Forest Paradise — q55604672
-
-- Record: `src/content/parks/bada-forest-paradise-q55604672.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q55604672; https://eng.taiwan.net.tw/m1.aspx?id=r4&print=1&sno=0002122
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Baghdad Tourist Island — q12205434
 
 - Record: `src/content/parks/baghdad-tourist-island-q12205434.json`; outcome: `notInvestigated`.
@@ -3591,7 +3584,7 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/angry-birds-activity-park-q95705767.json` — https://www.wikidata.org/wiki/Q95705767: facebook = AngryBirdsActivityParkJB. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/awaji-world-park-onokoro-q11559800.json` — https://www.wikidata.org/wiki/Q11559800: instagram = awaji.worldpark.onokoro. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/aztln-parque-urbano-q125261430.json` — https://www.wikidata.org/wiki/Q125261430: x = Aztlanparque; instagram = aztlan.parqueurbano; facebook = Aztlan.ParqueUrbano; tiktok = aztlan.parqueurbano; threads = aztlan.parqueurbano. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/bada-forest-paradise-q55604672.json` — https://www.wikidata.org/wiki/Q55604672: instagram = badaforest; facebook = bada.com.tw. Next: verify against the official website or the profile’s own matching park identity.
+- `src/content/parks/bada-forest-paradise-q55604672.json` — [Wikidata](https://www.wikidata.org/wiki/Q55604672) suggests [Instagram @badaforest](https://www.instagram.com/badaforest/). The profile returned an error page on 26 December 2026. A current park link or a profile showing the Chaozhou address would confirm it.
 - `src/content/parks/barcode-melbourne-central-q122223955.json` — https://www.wikidata.org/wiki/Q122223955: instagram = barcodemelbourne; facebook = barcodemelbourne. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/bayern-park-q744161.json` — https://www.wikidata.org/wiki/Q744161: youtube = UCHHmdTPBPAYAvUyVVn5s0rQ; tiktok = bayernparkreisbach. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/bellewaerde-q1832013.json` — https://www.wikidata.org/wiki/Q1832013: x = Bellewaerde. Next: verify against the official website or the profile’s own matching park identity.
