@@ -2073,10 +2073,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### O'Neill's Adventureland — q7071904
 
-- Record: `src/content/parks/oneills-adventureland-q7071904.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7071904; https://lastadventure.wixsite.com/home/oneills-adventureland
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The historical audit can check archived operator material for park-specific pages or accounts. The [Last Adventure site](https://lastadventure.wixsite.com/home/oneills-adventureland) belongs to the curatorial project, and the [Christmas Fun Fair site](https://www.christmasfunfair.com/) documents a pop-up at the former park.
 
 ### Speelpark Oud Valkeveen — q729566
 
