@@ -1759,13 +1759,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 - The [April 2025 ride directory](https://web.archive.org/web/20250428015550id_/https://www.mostalandparc.com/attractions/) links [Facebook](https://web.facebook.com/MOSTA-LAND-PARC-Dattraction-259029181242083/) and [Instagram](https://www.instagram.com/mostaland_parc_attraction/). Profiles were inaccessible on 16 December 2026. Verify current control and distinguish the ride section from the whole zoo and park using cross-links to [the booking site](https://mostaland.dz/en) before adding either.
 
-### Motiongate — q23823579
-
-- Record: `src/content/parks/motiongate-q23823579.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q23823579; http://www.motiongatedubai.com/; https://feeds.dfm.ae/documents/2016/Aug/24/7feea151-9de4-43fb-b32b-324380cdfecc/DUBAIPARKS_PR_E_24_08_2016_0200pm.pdf
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Motopia — q11344857
 
 - Record: `src/content/parks/motopia-q11344857.json`; outcome: `notFound`.
