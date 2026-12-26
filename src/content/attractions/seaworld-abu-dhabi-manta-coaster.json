@@ -1,0 +1,116 @@
+{
+  "id": "seaworld-abu-dhabi-manta-coaster",
+  "slug": "seaworld-abu-dhabi-manta-coaster",
+  "draft": false,
+  "name": "Manta Coaster",
+  "parkId": "q28004709",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "The train passes Ray Reef and launches out of the building. Two more launches propel it through a course themed to waves, reefs and a shipwreck.",
+  "environment": "mixed",
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-lsm-launch-coaster"
+  },
+  "heightRestrictionCm": {
+    "min": 130,
+    "max": 195
+  },
+  "capacity": {
+    "cycleTimeSeconds": 111,
+    "notes": "Intamin gives the ride duration. Each train seats 20."
+  },
+  "vehicles": {
+    "seatsPerVehicle": 20,
+    "restraintType": "lapBar",
+    "notes": "Seats per train. The lap bars lower from overhead."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "lsmLaunch"
+    ],
+    "lengthM": 1200,
+    "metrics": {
+      "maxSpeedKmh": 80
+    },
+    "metricCandidates": {
+      "inversionsCount": [
+        {
+          "value": 3,
+          "sources": [
+            {
+              "name": "Intamin • Manta Coaster",
+              "url": "https://www.intamin.com/project/manta/",
+              "description": "LSM Launch Coaster with three launches, 20-seat trains and overhead lap bars. The page counters give 111 seconds, 1,200 m and 80 km/h. The text qualifies length and speed as approximate and counts three inversions, listing the zero-gravity flip separately."
+            }
+          ]
+        },
+        {
+          "value": 4,
+          "sources": [
+            {
+              "name": "Attractions Magazine • Manta ride report",
+              "url": "https://attractionsmagazine.com/guide-seaworld-abu-dhabi/",
+              "description": "The opening visitor counted four upside-down inversions. Intamin’s technical account is preferred. The report also quotes 3,445 ft without identifying a measurement or source, so the length follows Intamin."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "enclosingParkRegionId": "seaworld-abu-dhabi-tropical-ocean",
+  "history": [
+    {
+      "date": "2023-05-23",
+      "title": "Public opening",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "SeaWorld • Tropical Ocean",
+      "url": "https://www.seaworldabudhabi.com/en/realms/tropical-ocean",
+      "description": "The park describes the realm and its visitor attractions. Checked 26 December 2026."
+    },
+    {
+      "name": "SeaWorld • Visitor map",
+      "url": "https://static.myconnect.ae/-/media/yasconnect/project/swad/downloads/seaworld-map-en.pdf",
+      "description": "The numbered, colour-coded key identifies the attraction locations. The map linked from the park overview on 26 December 2026 has June 2023 PDF metadata."
+    },
+    {
+      "name": "Attractions Magazine • Opening visit",
+      "url": "https://attractionsmagazine.com/guide-seaworld-abu-dhabi/",
+      "description": "The team visited for the May 2023 opening and describes the attractions in each realm. Manta extends outdoors from the indoor park. The opening visitor counted four upside-down inversions. Intamin’s technical account is preferred. The report also quotes 3,445 ft without identifying a measurement or source, so the length follows Intamin."
+    },
+    {
+      "name": "SeaWorld • Interactive experiences and rides",
+      "url": "https://www.seaworldabudhabi.com/en/explore/interactive-experiences-and-rides",
+      "description": "The featured Manta Coaster entry gives the Ray Reef tunnel, 17 airtime moments, zero-gravity flip and 1.30–1.95 m height range."
+    },
+    {
+      "name": "Intamin • Manta Coaster",
+      "url": "https://www.intamin.com/project/manta/",
+      "description": "LSM Launch Coaster with three launches, 20-seat trains and overhead lap bars. The page counters give 111 seconds, 1,200 m and 80 km/h. The text qualifies length and speed as approximate and counts three inversions, listing the zero-gravity flip separately."
+    },
+    {
+      "name": "Abu Dhabi Media Office • Opening celebration",
+      "url": "https://www.mediaoffice.abudhabi/en/tourism/seaworld-yas-island-abu-dhabi-celebrates-its-official-opening/",
+      "description": "Distinguishes the invited celebration on 22 May 2023 from public admission on 23 May. Identifies the developers and the One Ocean installation."
+    },
+    {
+      "name": "SeaWorld • Tropical Ocean",
+      "url": "https://www.seaworldabudhabi.com/en/news/tropical-ocean-reveal",
+      "description": "The operator describes 17 airtime moments, a zero-gravity flip-out and a twisting double-down dive."
+    }
+  ]
+}
