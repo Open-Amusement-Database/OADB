@@ -79,3 +79,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Magic Kingdom](../../src/content/parks/magic-kingdom-q6730737.json)
 
 **Publish.** The mapped site and a documented visit establish closure. The early 1990s and circa 2002 estimates conflict. The reported acreage is approximate and no legal operator was established. [Abandoned grounds in April 2014](https://commons.wikimedia.org/wiki/File:Abandoned_amusement_park_Magic_Kingdom,_Sydney_(175372331).jpg) imported to `public/uploads/1dd61866-7404-4dc1-9e10-5feb8f4c33a5.jpg`.
+
+### [Magic Mountain, Glenelg](../../src/content/parks/magic-mountain-glenelg-q14935735.json)
+
+**Publish.** The council distinguishes the earlier park from The Beachouse. Public ownership of the reserve does not identify a historical concession holder. [Candidate](https://commons.wikimedia.org/wiki/File:MagicMountain.jpg) — The importer does not support the photograph’s CC BY-SA 2.5 licence.

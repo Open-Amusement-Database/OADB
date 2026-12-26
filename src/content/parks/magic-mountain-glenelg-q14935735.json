@@ -5,14 +5,12 @@
   "name": "Magic Mountain, Glenelg",
   "status": "defunct",
   "address": {
+    "streetAddress": "Glenelg Foreshore",
     "locality": "Glenelg",
+    "region": "South Australia",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "South Australia",
-    "wikidataId": "Q35715"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "City of Holdfast Bay — Regional Open Space Community Land Management Plan, p. 29",
@@ -23,9 +21,48 @@
       "name": "Heritage South Australia — Semaphore Carousel heritage assessment, p. 22",
       "url": "https://cdn.environment.sa.gov.au/environment/docs/26552_ASSESS_Semaphore-Carousel_2023.pdf#page=22",
       "description": "Confirms that Magic Mountain was demolished in 2004 and that its restored carousel was installed at the replacement venue, The Beachouse, in 2006."
+    },
+    {
+      "name": "City of Holdfast Bay — heritage walk, stop 19",
+      "url": "https://www.walkingsa.org.au/wp-content/uploads/2016/09/CHB_walking-brochure_Web.pdf",
+      "description": "Identifies the 1982 development southwest of the rotunda, the waterslides and the historic carousel. Earlier Luna Park stood across the rotunda."
+    },
+    {
+      "name": "ABC News — Magic Mountain closes for final time",
+      "url": "https://www.abc.net.au/news/2004-07-18/magic-mountain-closes-for-final-time/2011042",
+      "description": "Dates construction to 1982 and describes plans for a replacement centre on the car park."
+    },
+    {
+      "name": "OpenStreetMap contributors — The Beachouse",
+      "url": "https://www.openstreetmap.org/way/1239552129",
+      "description": "The estimate marks the amusement area southwest of the rotunda near The Beachouse. The successor was planned for the former car park and the city identifies the old park site with Brian Nadilo Reserve. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Glenelg Heritage Policies Review — Colley Reserve",
+      "url": "https://data.environment.sa.gov.au/Content/heritage-surveys/2-Glenelg-Heritage-Policies-Review-1997.pdf#page=170",
+      "description": "Confirms the 1982 construction of Magic Mountain incorporating the earlier carousel."
     }
   ],
   "history": [
+    {
+      "date": "1982",
+      "title": "Magic Mountain is built on the Glenelg foreshore",
+      "sources": [
+        {
+          "name": "City of Holdfast Bay — heritage walk, stop 19",
+          "url": "https://www.walkingsa.org.au/wp-content/uploads/2016/09/CHB_walking-brochure_Web.pdf"
+        },
+        {
+          "name": "ABC News — Magic Mountain closes for final time",
+          "url": "https://www.abc.net.au/news/2004-07-18/magic-mountain-closes-for-final-time/2011042"
+        },
+        {
+          "name": "Glenelg Heritage Policies Review — Colley Reserve",
+          "url": "https://data.environment.sa.gov.au/Content/heritage-surveys/2-Glenelg-Heritage-Policies-Review-1997.pdf#page=170"
+        }
+      ],
+      "description": "The dune-shaped structure housed waterslides and the amusement park included the Baxter family’s carousel."
+    },
     {
       "date": "2004-07-18",
       "title": "Closed permanently",
@@ -43,6 +80,38 @@
           "description": "Reports the final day of trading on 18 July 2004, the planned demolition and a new entertainment centre planned for the car park."
         }
       ]
+    },
+    {
+      "date": "2005",
+      "title": "The former park site takes the name Brian Nadilo Reserve",
+      "sources": [
+        {
+          "name": "City of Holdfast Bay — Regional Open Space Community Land Management Plan, p. 29",
+          "url": "https://www.holdfast.sa.gov.au/assets/general-downloads/Council/Strategy-and-plans/Community-Land-Management-Plans-and-Registers-Part2.pdf#page=30"
+        }
+      ],
+      "description": "Council designated the land for public recreation as part of the foreshore redevelopment."
     }
-  ]
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "South Australia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Holdfast Bay"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Glenelg"
+    }
+  ],
+  "geo": {
+    "lat": -34.9792027,
+    "lng": 138.5113834,
+    "approximate": true
+  },
+  "timezone": "Australia/Adelaide",
+  "wikipedia": "https://en.wikipedia.org/wiki/Magic_Mountain,_Glenelg"
 }

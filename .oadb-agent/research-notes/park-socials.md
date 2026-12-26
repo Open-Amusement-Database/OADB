@@ -1547,13 +1547,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10323036; https://dmp5lmf6xm59p.cloudfront.net/90591/SM2iKl2aw7n3Jeh7yWFGIjq1MIh3Z4-metaTU4gRUQgOTMxNiAtIDI4MDQyMDI0LnBkZg%3D%3D-.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Magic Mountain, Glenelg — q14935735
-
-- Record: `src/content/parks/magic-mountain-glenelg-q14935735.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q14935735; https://cdn.environment.sa.gov.au/shared/docs/SA-Thematic-History-1960-99-Volume-1-Final-updated-9-May-2025-for-web.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Magic Springs and Crystal Falls — q2372906
 
 - Record: `src/content/parks/magic-springs-and-crystal-falls-q2372906.json`; outcome: `blocked`.
