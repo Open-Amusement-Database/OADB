@@ -33,6 +33,21 @@
     {
       "name": "Dreamworld park map and attraction guide, January 2020",
       "url": "https://cdn.experienceoz.com.au/assets/catalogueType/2/miscPDF/102699.pdf"
+    },
+    {
+      "name": "Gumbuya World — official park map",
+      "url": "https://www.gumbuya.com.au/parkmap",
+      "description": "The linked operator map identifies the four areas and places the attractions in their respective areas. No printed edition visible. Checked 2026-12-26."
+    },
+    {
+      "name": "Gumbuya World — Ride & Height Guide",
+      "url": "https://www.gumbuya.com.au/ride-and-height-guide-info",
+      "description": "Current Project Zero limit is 140–200 cm. It applies to the Gumbuya World installation."
+    },
+    {
+      "name": "EuroAmusement Professional — Australia: New Roller Coasters Enjoy Great Popularity at Gumbuya World",
+      "url": "https://www.eap-magazin.de/Article/Australia%3A-New-Roller-Coasters-Enjoy-Great-Popularity-at-Gumbuya-World.html",
+      "description": "Confirms Maurer SkyLoop XT 150 transfer and 23 December 2022 public opening. Reports 105 km/h, 150 m of installed track, and a 46.2 m maximum height at Gumbuya World."
     }
   ],
   "parkId": "q5618090",
@@ -48,6 +63,31 @@
   "trajectory": {
     "metrics": {
       "maxSpeedKmh": 105
+    },
+    "lengthM": 150,
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 46.2,
+          "sources": [
+            {
+              "name": "EuroAmusement Professional — Australia: New Roller Coasters Enjoy Great Popularity at Gumbuya World",
+              "url": "https://www.eap-magazin.de/Article/Australia%3A-New-Roller-Coasters-Enjoy-Great-Popularity-at-Gumbuya-World.html",
+              "description": "Preferred reported maximum height for this installation. The trade account labels this as maximum height, while the operator describes an approximate ascent."
+            }
+          ]
+        },
+        {
+          "value": 50,
+          "sources": [
+            {
+              "name": "Gumbuya World — Project Zero",
+              "url": "https://www.gumbuya.com.au/attraction/project-zero",
+              "description": "Advertises a 50 m ascent and 105 km/h. The wording gives no survey datum for the height."
+            }
+          ]
+        }
+      ]
     }
   },
   "history": [
@@ -165,8 +205,24 @@
         {
           "name": "Project Zero — Victoria's Tallest Coaster | Gumbuya World",
           "url": "https://www.gumbuya.com.au/attraction/project-zero"
+        },
+        {
+          "name": "EuroAmusement Professional — Australia: New Roller Coasters Enjoy Great Popularity at Gumbuya World",
+          "url": "https://www.eap-magazin.de/Article/Australia%3A-New-Roller-Coasters-Enjoy-Great-Popularity-at-Gumbuya-World.html",
+          "description": "Confirms Maurer SkyLoop XT 150 transfer and 23 December 2022 public opening. Reports 105 km/h, 150 m of installed track, and a 46.2 m maximum height at Gumbuya World."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
         }
       ]
     }
-  ]
+  ],
+  "enclosingParkRegionId": "gumbuya-world-oz-adventure",
+  "heightRestrictionCm": {
+    "min": 140,
+    "max": 200
+  }
 }
