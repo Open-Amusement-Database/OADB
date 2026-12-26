@@ -3371,13 +3371,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q27963797; https://search.sunbiz.org/Inquiry/CorporationSearch/GetDocument?aggregateId=forl-m12000001562-6ec7317d-1201-46a1-b06e-41213c1ddde9&formatType=PDF&transactionId=m12000001562-a5716a38-b3f1-4bd7-bcfc-09ad359ebac6
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Universal Studios South Korea — q486057
-
-- Record: `src/content/parks/universal-studios-south-korea-q486057.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q486057; https://newikis.com/en/Universal_Studios_South_Korea
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Universal United Kingdom — q128996431
 
 - Record: `src/content/parks/universal-united-kingdom-q128996431.json`; outcome: `notFound`.
