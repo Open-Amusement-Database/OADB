@@ -5,6 +5,85 @@
   "parkId": "q30590075",
   "name": "Ani Mayhem",
   "status": "operating",
-  "description": "amusement ride at Warner Bros. World Abu Dhabi",
-  "draft": true
+  "description": "Riders scan targets from an ACME delivery vehicle to score points across six Looney Tunes scenes.",
+  "draft": false,
+  "attractionType": "ride",
+  "enclosingParkRegionId": "wbw-abu-dhabi-cartoon-junction",
+  "companiesInvolved": [
+    {
+      "orgId": "alterface",
+      "role": "supplier",
+      "notes": "Interactive barcode scanning system."
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "programmed"
+    ]
+  },
+  "environment": "indoor",
+  "manufacturerIds": [
+    "etf-ride-systems"
+  ],
+  "rideModel": {
+    "rideModelId": "etf-multi-mover-trackless"
+  },
+  "heightRestrictionCm": {
+    "min": 80,
+    "minUnaccompanied": 120
+  },
+  "sources": [
+    {
+      "name": "Warner Bros. World • Ani Mayhem",
+      "url": "https://www.wbworldabudhabi.com/en/rides/ani-mayhem",
+      "description": "The park describes the experience in Cartoon Junction. Checked 26 December 2026."
+    },
+    {
+      "name": "Warner Bros. World • Visitor map",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/wbw/pdf/wbw-map-new.pdf",
+      "description": "Listed in Cartoon Junction. The legend marks the heights for accompanied riders. Checked 26 December 2026."
+    },
+    {
+      "name": "Electrosonic • Project credits",
+      "url": "https://www.electrosonic.com/projects/ani-mayhem-at-warner-bros-abu-dhabi",
+      "description": "The integrator identifies ETF as ride manufacturer, Alterface as interactive supplier and six scenes using trackless vehicles."
+    },
+    {
+      "name": "Onride • Yas Island visit",
+      "url": "https://klassik.onride.de/viewtopic.php?t=91563",
+      "description": "Identifies the ETF Multi Mover with an Alterface barcode scanner."
+    },
+    {
+      "name": "What’s On • August 2018 guide",
+      "url": "https://whatson.ae/2018/08/warner-bros-world-abu-dhabi/",
+      "description": "The opening-season guide places this attraction in the park."
+    },
+    {
+      "name": "Warner Bros. World • Family rides",
+      "url": "https://www.wbworldabudhabi.com/en/rides/rides-for-fear-height-speed",
+      "description": "The family guide supports the accompanied height on the current map."
+    },
+    {
+      "name": "Warner Bros. World • Accessibility guide",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/wbw/pdf/wbw-accessibility-guide.pdf",
+      "description": "Page 22 gives 90 and 130 cm. The current map and family guide agree on 80 and 120 cm."
+    },
+    {
+      "name": "Wikidata • Q131414342",
+      "url": "https://www.wikidata.org/wiki/Q131414342",
+      "description": "The item names this attraction and identifies it as part of Q30590075."
+    }
+  ],
+  "history": [
+    {
+      "date": "2018",
+      "title": "Opening season",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }

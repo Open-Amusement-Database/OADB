@@ -1,0 +1,139 @@
+{
+  "id": "playdxb-plummet",
+  "slug": "plummet",
+  "name": "Plummet",
+  "draft": false,
+  "parkId": "q131425063",
+  "status": "defunct",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "An inverting pendulum spun riders as it swung. The VR Park experience paired the ride with a simulated skydive.",
+  "sources": [
+    {
+      "name": "Nintendo World Report — Andrew Brown’s visit, May 2015",
+      "url": "https://www.nintendoworldreport.com/feature/40306/geeks-in-the-middle-east-republic-parking"
+    },
+    {
+      "name": "Sega Republic — ride height chart",
+      "url": "https://s3-eu-west-1.amazonaws.com/cdn.cobone.com/deals/uae/icerinksega/sega.pdf",
+      "description": "Height requirements for the Sega Republic installation, linked from the Power Pass offer."
+    },
+    {
+      "name": "Cobone — Sega Republic Power Pass",
+      "url": "https://www.cobone.com/en/deals/activities-dubai/opt1-sega-republic-ice-rink-power-pass/49594",
+      "description": "The offer lists the 15 included attractions and describes both floors."
+    },
+    {
+      "name": "Road to VR — opening visit, part two",
+      "url": "https://roadtovr.com/vr-park-dubai-vr-theme-park-opening/2/",
+      "description": "Reports the reuse of Sega Republic rides and describes the motion platform and the spacecraft cockpit."
+    },
+    {
+      "name": "Traveller Czech — June 2018 ride walkthrough",
+      "url": "https://travellerczech.wordpress.com/2018/06/06/dubai-challenge-reality-in-vr-park-dubai-review/"
+    },
+    {
+      "name": "What’s On Dubai — opening day at VR Park",
+      "url": "https://whatson.ae/2018/03/virtual-reality-theme-park-opens-dubai-mall/"
+    },
+    {
+      "name": "Coasterpedia contributors — Play DXB Dubai Mall, revision 389236",
+      "url": "https://coasterpedia.net/wiki/Play_DXB_Dubai_Mall",
+      "description": "Reports Plummet as a former pendulum ride dating from the Sega years and closing in 2019. The 2015 description of Xyclone, the documented reuse of rides and the 2018 ride account support the match. No precise closure date is known."
+    },
+    {
+      "name": "Headout — Play DXB guide, 31 January 2024",
+      "url": "https://www.headout.com/blog/play-dxb-dubai/",
+      "description": "The 2024 guide still mentions Plummet alongside other launch attractions. The specific closure report carries more weight than the general ticket description."
+    },
+    {
+      "name": "Rayna Tours — Play DXB visitor offer",
+      "url": "https://www.raynatours.com/dubai/dubai-theme-parks/play-dxb-dubai-e-9206",
+      "description": "The pass description still mentions several opening attractions. Emaar advertises a shorter selection and does not guarantee individual games."
+    },
+    {
+      "name": "Theme Park Review — March 2019 update from VR Park",
+      "url": "https://themeparkreview.com/forum/topic/23067-tprs-ever-evolving-park-index/page/40/",
+      "description": "The visitor’s March 2019 update includes a photograph of Plummet and separately mentions a possible new ride."
+    }
+  ],
+  "history": [
+    {
+      "date": "2015-05",
+      "title": "Xyclone documented at Sega Republic",
+      "sources": [
+        {
+          "name": "Nintendo World Report — Andrew Brown’s visit, May 2015",
+          "url": "https://www.nintendoworldreport.com/feature/40306/geeks-in-the-middle-east-republic-parking"
+        },
+        {
+          "name": "Sega Republic — ride height chart",
+          "url": "https://s3-eu-west-1.amazonaws.com/cdn.cobone.com/deals/uae/icerinksega/sega.pdf",
+          "description": "Height requirements for the Sega Republic installation, linked from the Power Pass offer."
+        },
+        {
+          "name": "Cobone — Sega Republic Power Pass",
+          "url": "https://www.cobone.com/en/deals/activities-dubai/opt1-sega-republic-ice-rink-power-pass/49594",
+          "description": "The offer lists the 15 included attractions and describes both floors."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Xyclone"
+        },
+        {
+          "path": "slug",
+          "newValue": "xyclone"
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 140,
+            "max": 190
+          }
+        }
+      ]
+    },
+    {
+      "date": "2018-03-01",
+      "title": "Plummet debuts with VR Park",
+      "sources": [
+        {
+          "name": "What’s On Dubai — opening day at VR Park",
+          "url": "https://whatson.ae/2018/03/virtual-reality-theme-park-opens-dubai-mall/"
+        },
+        {
+          "name": "Traveller Czech — June 2018 ride walkthrough",
+          "url": "https://travellerczech.wordpress.com/2018/06/06/dubai-challenge-reality-in-vr-park-dubai-review/"
+        },
+        {
+          "name": "Road to VR — opening visit, part two",
+          "url": "https://roadtovr.com/vr-park-dubai-vr-theme-park-opening/2/",
+          "description": "Reports the reuse of Sega Republic rides and describes the motion platform and the spacecraft cockpit."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Plummet",
+          "oldValue": "Xyclone"
+        },
+        {
+          "path": "slug",
+          "newValue": "plummet",
+          "oldValue": "xyclone"
+        },
+        {
+          "path": "heightRestrictionCm",
+          "oldValue": {
+            "min": 140,
+            "max": 190
+          }
+        }
+      ],
+      "description": "The rotating pendulum appears to be the earlier Xyclone with a skydiving film."
+    }
+  ],
+  "rideModel": "unknown"
+}
