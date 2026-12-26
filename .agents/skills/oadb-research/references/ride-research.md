@@ -10,9 +10,24 @@ Treat the attraction's public name as a theme label until evidence shows it is a
 4. Reverse-search from the physical fingerprint when name-first searches stall: motion and axis, platform geometry, vehicle or gondola count, seating orientation, capacity, dimensions, track/layout geometry and elements, opening era, serial/installation history, and distinctive visual components.
 5. Compare candidates against manufacturer product families and discontinued products, not only current catalogs. Search likely competing manufacturers when a generic ride type has multiple suppliers.
 
-Match claims to the park and operating period they describe.
+Match claims to the physical unit, location and operating period they describe.
 
 For rebuilds, apply the [attraction identity and circuit length rules](../../../../src/content/README.md#attractions-and-ride-models) before assigning specifications or splitting records.
+
+## Trace travelling rides
+
+1. During full enrichment, check for touring before, between and after park installations, including temporary hires. For targeted work, follow leads relevant to the requested facts. Search former touring names, showmen, family businesses and registration or serial numbers in local languages. Check operator histories, dated fair and park programmes, hire catalogues and specialist fairground publications.
+2. Establish that this unit actually travelled. A portable model, hire offer or temporary installation alone leaves touring unconfirmed. Verify physical identity across appearances using the [relocation evidence rules](#trace-relocations). A returning event can hire a different unit each season.
+3. For confirmed touring, record the supported periods, general areas and names in `travelling.description`, with `travelling.sources` and a documented touring name in `travelling.name` when known. Retain the history after the ride settles in a park. Temporary fairs stay outside the park directory. Record significant fair appearances and off-site photos on dated `history` events with `outsidePark: true`, keeping park transfers on their destination events.
+4. With no documented park installation, use `attractionType: "ride"` and omit `parkId`. With park history, keep the latest park, local name, slug and installation status even after touring resumes. A removal describes departure from that park. Establish scrapping or retirement independently.
+5. Keep one attraction ID across hires, returns and permanent moves. Follow [park changes](#trace-relocations) when the host changes. A booking establishes only the documented visit. For park events, record each supported edition in `eventAppearances`, link its `eventId` and known `eventRunId`, and set the appearance’s `parkId` for a former host. Distinguish announced and confirmed appearances. Use the ride’s documented operating dates and leave unknown dates unset. Record visits without a park event in dated history.
+6. Verify that each park page links to the same ride, shows only its own appearances and excludes off-site history. Check the ride page for the full timeline and links back to each published installation.
+
+## Identify ride owners and operators
+
+For full enrichment and role research, investigate each role separately for the relevant period, including permanent concessions and seasonal hires. Check the operator’s own roster, contracts, acquisition reports and registration records. A park listing establishes presence. A company’s roster can include partners. Look for explicit evidence of who ran the ride and who owned it.
+
+Use the attraction’s `operation` and `ownership` entries with the relevant `organizationId`, role-specific sources and supported `effectiveFrom` and `effectiveTo` dates. Use `notes` to distinguish park and touring roles. Reuse verified organizations. If a source names only a family or individual, preserve that attribution in sourced prose until the organization is established. Leave unsupported roles unset, even when the park’s own operator or owner is known.
 
 ## Trace relocations
 
@@ -42,4 +57,4 @@ Track length alone corroborates but does not prove a standardized layout. Cross-
 
 For an audit, keep a working coverage table containing every attraction in the requested population, including records with no existing `rideModel` or manufacturer clue; include drafts when requested and otherwise state the published-only boundary. Record current mapping, candidates considered, fingerprint, evidence quality, classification, proposed mapping, and residual uncertainty. The audit is complete only when every row is classified; report conflicting and unresolved rows rather than silently omitting them. Reconcile remaining work into the backlog using `SKILL.md`.
 
-For full attraction enrichment also cover public identity and park/district, current status, opening/closure/relocation and modification history, manufacturer roles, supported technical specifications and units, official links, and Commons images. Model-only assignments cover classification and dependencies. Distinguish installation specifications from catalog maxima or other variants. Use the evidence outcomes in `SKILL.md` for missing or inaccessible information.
+For full attraction enrichment cover public identity, any park or district, [touring and temporary visits](#trace-travelling-rides), [owners and operators](#identify-ride-owners-and-operators), current status, opening/closure/relocation and modification history, manufacturer roles, supported technical specifications and units, official links, and Commons images. Model-only assignments cover classification and dependencies. Distinguish installation specifications from catalog maxima or other variants. Use the evidence outcomes in `SKILL.md` for missing or inaccessible information.

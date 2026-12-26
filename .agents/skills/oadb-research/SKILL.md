@@ -1,6 +1,6 @@
 ---
 name: oadb-research
-description: Research and update OADB park and ride data with sourced facts, related entities, ride-model classifications, and eligible Commons images. Use for targeted corrections, entity enrichment, and inventory audits in an OADB checkout.
+description: Research and update OADB parks and rides, including travelling rides, ownership, operators, ride models and eligible Commons images. Use for targeted corrections, entity enrichment, and inventory audits in an OADB checkout.
 ---
 
 # OADB Research
@@ -14,13 +14,13 @@ Research with Codex's browsing and repository tools. The API pipeline in `script
    - **Targeted correction:** requested facts and necessary dependencies. Unrelated completeness lanes and image searches are out of scope.
    - **Entity enrichment:** the applicable park or ride checklist, including a Commons search.
    - **Inventory audit:** reconcile the requested population against sources before enriching the requested fields. Use the [park inventory workflow](references/park-research.md#reconcile-the-attraction-inventory) when asked to find missing attractions or cover all attractions of a kind in one or more parks.
-3. Resolve targets by ID, file stem, slug, Wikidata ID, or name. For each attraction you add or update, check existing names, park IDs and dated history for a prior installation or duplicate, including drafts. Follow the [relocation procedure](references/ride-research.md#trace-relocations) when a record or source points to a move. Ask only if ambiguity remains after inspecting related records. Add missing entities only when the assignment includes additions.
+3. Resolve targets by ID, file stem, slug, Wikidata ID, or name. For each attraction you add or update, check park and touring names, operators, park IDs and dated history for a prior installation or duplicate. Include drafts and rides without a park. Follow the [relocation procedure](references/ride-research.md#trace-relocations) when a record or source points to a move. Ask only if ambiguity remains after inspecting related records. Add missing entities only when the assignment includes additions.
 4. Read target records, relevant live schemas in `src/content/schemas.ts`, registry relationships in `src/studio/core/collections.ts`, and related records. The repository defines the data shape; existing factual values still need evidence when under review.
 
 Read only applicable references:
 
-- Park names and local spellings, park regions and enclosing areas, destinations, operators, ownership, locations, histories, and park-estate inventories: [park research](references/park-research.md).
-- Attractions, manufacturers, ride families, variants, and model audits: [ride research](references/ride-research.md). Read both for park inventories that classify rides.
+- Park names and local spellings, park regions and enclosing areas, destinations, park operators and owners, locations, histories, and park-estate inventories: [park research](references/park-research.md).
+- For attractions, travelling rides, seasonal hires, individual ride owners and operators, manufacturers and model audits, follow [ride research](references/ride-research.md). Read both references for park inventories that cover these topics.
 - Following park news: [news sources](../../../.oadb-agent/research/news-sources.md).
 - Checking earlier audits, manufacturer catalogs, excluded venues, or research handoffs: [shared research and reports](../../../.oadb-agent/README.md).
 - Selecting or importing images: [Commons images](references/commons-images.md).
@@ -92,9 +92,9 @@ Apply when identity is clear, eligible evidence supports the value, the live mod
 
 During authorized edits, merge records when the evidence establishes that they represent the same entity. Keep the established ID, reconcile sourced facts, history, images and relationships, and redirect all incoming references before removing the duplicate. Verify that every updated reference resolves. Report each merge in the final response with the retired and retained IDs and the evidence for the match. When identity remains uncertain, keep both records and document what would distinguish them.
 
-- Preserve immutable IDs and use stable IDs and slugs for new records. Apply the [park publishability criteria](references/park-research.md#assess-publishability) to parks. During authorized edits, set `draft: false` for every new or existing ride whose identity and installation at the park are supported, unless the user asks to keep it in draft. Missing specifications, dates, or images can be researched after publication. Keep unresolved ride identities and placeholder records in draft. For other entities, preserve existing publication decisions and publish complete new records unless directed otherwise.
+- Preserve immutable IDs and use stable IDs and slugs for new records. Apply the [park publishability criteria](references/park-research.md#assess-publishability) to parks. During authorized edits, set `draft: false` for each identified ride with a supported park installation or [documented touring history](references/ride-research.md#trace-travelling-rides), unless the user asks to keep it in draft. Missing specifications, dates, or images can be researched after publication. Keep unresolved ride identities and placeholder records in draft. For other entities, preserve existing publication decisions and publish complete new records unless directed otherwise.
 - Reuse related entities. Store schema-defined immutable ID relationships on the child/subject; derive reverse links and respect taxonomy `kind` filters.
-- Keep current state at top level and supported transitions in chronological `history`, with only supported date precision. Preserve useful existing information unless evidence supersedes it.
+- Keep current state at top level, using the latest installation for rides with park history. Record supported transitions in chronological `history` with only supported date precision. Preserve useful existing information unless evidence supersedes it.
 - Attach sources to supported facts and documented uncertainty. Keep evidence that cannot yet be represented in the research backlog.
 - Re-read affected records before editing. Reconcile concurrent changes rather than replaying stale whole-file replacements.
 - Ordinary edits use the diff and record-level sources as the review artifact. Present exact before/after values and dependencies for unresolved decisions; full JSON is needed only when it makes a new record or modeling change reviewable.
