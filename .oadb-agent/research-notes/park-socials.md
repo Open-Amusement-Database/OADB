@@ -3248,10 +3248,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11580007; https://www.energyland.jp/; https://www.energyland.jp/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Sindbad City — q105248997
-
-- Historical only (deferred 19 December 2026). No verified official account found for the defunct El Nozha, Cairo park. Exclude Sadat City's Sindbad City AquaPark, Hurghada's Sindbad Club / Aqua Park, and Mahattet El Raml's Sindbad in Alexandria. Do not link the separate 2024 New Sindbad accounts (`https://www.instagram.com/newsindbad/`, `https://www.facebook.com/people/New-Sindbad/61555693681809/`) without primary evidence tying that operator to the defunct park. Seek archived pre-2016 publicity under سندباد سيتي, مدينة سندباد, or ملاهي السندباد matching Joseph Tito Street beside Cairo International Airport.
-
 ### Six Flags Dubailand — q1289155
 
 - Record: `src/content/parks/six-flags-dubailand-q1289155.json`; outcome: `notInvestigated`.
