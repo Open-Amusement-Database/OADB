@@ -188,10 +188,10 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Beast Land — q136842116
 
-- Record: `src/content/parks/beast-land-q136842116.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136842116; https://outlines.sa/hub/news/detail/16
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/beast-land-q136842116.json`.
+- Gap: What’s On Saudi Arabia embeds a launch post credited to `@mrbeast.land`. The profile and embedded post were inaccessible on December 26, 2026.
+- Evidence: https://whatsonsaudiarabia.com/2025/11/beast-land-by-riyadh-season-2025/ and https://www.instagram.com/reel/DQuXirSjB09/
+- Next: During the historical review, check an archived profile or a contemporaneous organizer link that verifies the venue’s account.
 
 ### Böhmerwaldpark — q112144119
 
@@ -2892,13 +2892,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q97312067; https://www.tohokukanko.jp/sozaishu/detail_1004062.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Qiddiya — q54872003
-
-- Record: `src/content/parks/qiddiya-q54872003.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q54872003; https://www.qiddiya.com; https://qiddiyacity.sa/; https://alriyadh.gov.sa/en/projects/qiddiya
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Queens Land — q7270781
 
 - Record: `src/content/parks/queens-land-q7270781.json`; outcome: `notFound`.
@@ -3704,7 +3697,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/q3364234-q3364234.json` — https://www.wikidata.org/wiki/Q3364234: instagram = parquedelapapa. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q61988391-q61988391.json` — https://www.wikidata.org/wiki/Q61988391: instagram = sunshine_myoko. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q68593755-q68593755.json` — https://www.wikidata.org/wiki/Q68593755: instagram = swissvillage.azumino; facebook = azumino.swiss. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/qiddiya-q54872003.json` — https://www.wikidata.org/wiki/Q54872003: x = qiddiya; instagram = qiddiya; youtube = UCR2Sl7vEis8j4ft9n1TuHRg; linkedin = qiddiya-investment-company. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/roadside-station-koube-fruit-flower-park-oosawa-q11589937.json` — https://www.wikidata.org/wiki/Q11589937: threads = fruitflowerpark.kobe. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/ryukyu-mura-q25112734.json` — https://www.wikidata.org/wiki/Q25112734: x = kijimuna_ryukyu; instagram = okinawa.ryukyumura; facebook = ryukyumura.okinawa; youtube = UCGYFXCbw-rZipQ264nQW9Yg; threads = okinawa.ryukyumura. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/santa-cruz-beach-boardwalk-q3472599.json` — https://www.wikidata.org/wiki/Q3472599: x = beachboardwalk; facebook = SantaCruzBeachBoardwalk; youtube = UCCr1-Fkb15BEC-eDYe7_0kw. Next: verify against the official website or the profile’s own matching park identity.
