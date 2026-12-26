@@ -196,10 +196,9 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Barcode - Melbourne Central — q122223955
 
-- Record: `src/content/parks/barcode-melbourne-central-q122223955.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q122223955; https://www.melbournecentral.com.au/getContentAsset/c31a214a-705d-4922-a86b-c3eefbd4599d/93479c80-15d9-49ec-a442-167558b21428/Super-Mario-Competition-2026-Terms-and-Conditions.pdf?language=en
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/barcode-melbourne-central-q122223955.json`.
+- Gap: The `barcodemelbourne` handle in the Wikidata discovery notes lacks a primary link to the former level-3 games bar. The 2026 Melbourne Central competition terms refer to cinema voucher barcodes.
+- Next: Check archived EDG or Melbourne Central venue pages from Barcode’s operating years for a direct account link before recording the handle.
 
 ### Baruto-no-niwa — q11657519
 
