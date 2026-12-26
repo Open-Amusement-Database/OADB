@@ -5,14 +5,12 @@
   "name": "Luna Park Glenelg",
   "status": "defunct",
   "address": {
+    "streetAddress": "Colley Reserve",
     "locality": "Glenelg",
+    "region": "South Australia",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "South Australia",
-    "wikidataId": "Q35715"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Glenelg Foreshore Heritage Strategy, p. 16",
@@ -23,6 +21,103 @@
       "name": "State Library of New South Wales — Luna Park archive",
       "url": "https://archival.sl.nsw.gov.au/Details/archive/110355428",
       "description": "Records the Glenelg equipment auction in April 1935, dismantling and shipment in June, and the opening of the Sydney park in October."
+    },
+    {
+      "name": "State Library of South Australia — Manning, Glenelg",
+      "url": "https://manning.collections.slsa.sa.gov.au/pn/g/glenelg3.htm",
+      "description": "Documents the council lease to Luna Park (Glenelg) Limited, the official opening on 8 October 1930 and the management of the amusement park."
+    },
+    {
+      "name": "City of Holdfast Bay — heritage walk, stop 17",
+      "url": "https://www.walkingsa.org.au/wp-content/uploads/2016/09/CHB_walking-brochure_Web.pdf#page=19",
+      "description": "Places Luna Park on the later Oaks Plaza Pier and Platinum Apartments site northwest of the rotunda."
+    },
+    {
+      "name": "OpenStreetMap contributors — Oaks Plaza Pier",
+      "url": "https://www.openstreetmap.org/way/250692736",
+      "description": "The estimate falls within the present Oaks Plaza Pier site northwest of the rotunda, where the council heritage walk places Luna Park. The later Magic Mountain site was southwest of the rotunda. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1929",
+      "title": "Glenelg council leases reclaimed land for an amusement park",
+      "sources": [
+        {
+          "name": "State Library of South Australia — Manning, Glenelg",
+          "url": "https://manning.collections.slsa.sa.gov.au/pn/g/glenelg3.htm"
+        }
+      ]
+    },
+    {
+      "date": "1930-10-08",
+      "title": "Luna Park opens at Glenelg",
+      "sources": [
+        {
+          "name": "State Library of South Australia — Manning, Glenelg",
+          "url": "https://manning.collections.slsa.sa.gov.au/pn/g/glenelg3.htm"
+        },
+        {
+          "name": "Glenelg Foreshore Heritage Strategy, p. 16",
+          "url": "https://data.environment.sa.gov.au/Content/heritage-surveys/2-Glenelg-Foreshore-Strategy-1988.pdf#page=21"
+        }
+      ],
+      "description": "Admission was free and visitors paid separately for rides. D. Atkins was the local manager.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1935-04",
+      "title": "The park equipment goes to auction",
+      "sources": [
+        {
+          "name": "State Library of New South Wales — Luna Park archive",
+          "url": "https://archival.sl.nsw.gov.au/Details/archive/110355428"
+        }
+      ],
+      "description": "The park was dismantled by June and equipment was shipped to Sydney. The Milsons Point park opened that October."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "South Australia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Holdfast Bay"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Glenelg"
+    }
+  ],
+  "geo": {
+    "lat": -34.977659,
+    "lng": 138.5108143,
+    "approximate": true
+  },
+  "timezone": "Australia/Adelaide",
+  "wikipedia": "https://en.wikipedia.org/wiki/Luna_Park_Glenelg",
+  "operation": [
+    {
+      "organizationId": "luna-park-glenelg-limited",
+      "effectiveTo": "1935",
+      "notes": "The council granted the company the foreshore lease in 1929. The park had been dismantled by June 1935.",
+      "sources": [
+        {
+          "name": "State Library of South Australia — Manning, Glenelg",
+          "url": "https://manning.collections.slsa.sa.gov.au/pn/g/glenelg3.htm"
+        },
+        {
+          "name": "State Library of New South Wales — Luna Park archive",
+          "url": "https://archival.sl.nsw.gov.au/Details/archive/110355428"
+        }
+      ]
     }
   ]
 }

@@ -71,3 +71,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Hi-Lite Park](../../src/content/parks/hi-lite-park-q5750215.json)
 
 **Publish.** The family and city histories identify the original park. The modern travelling business does not establish the historic legal entity. [Candidate](https://commons.wikimedia.org/wiki/File:Geelong-waterfront_HILITE.gif) — The photograph is labelled 1930s and predates the documented opening.
+
+### [Luna Park Glenelg](../../src/content/parks/luna-park-glenelg-q19875325.json)
+
+**Publish.** The foreshore history and auction records establish separate Glenelg and Sydney parks. Shipment gives an upper bound for closure. The last opening day remains unknown. [Candidate](https://commons.wikimedia.org/wiki/File:Luna_Park_Glenelg.jpeg) — The period photograph lacks license metadata required by the importer.
