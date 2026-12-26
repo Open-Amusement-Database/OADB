@@ -2700,13 +2700,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q27016919; https://www.green-v.jp/; https://www.green-v.jp/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### 大邱広域市子ども会館 — q27953184
-
-- Record: `src/content/parks/q27953184-q27953184.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q27953184; https://www.daegu.go.kr/woman/index.do?menu_id=00000595; https://koreagenda.com/ja/events/event-2026-87336e
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### American Park — q28005433
 
 - Record: `src/content/parks/q28005433-q28005433.json`; outcome: `notInvestigated`.
