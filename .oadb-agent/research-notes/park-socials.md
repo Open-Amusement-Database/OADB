@@ -2665,13 +2665,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q16540080; https://travel.opolskie.pl/wp-content/uploads/2024/07/tylko_u_nas_pl.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Гайд-парк — q16635490
-
-- Record: `src/content/parks/q16635490-q16635490.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16635490; https://hydepark-tsn.ru/kontakty
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Парк Будівельників — q16711008
 
 - Record: `src/content/parks/q16711008-q16711008.json`; outcome: `notInvestigated`.
