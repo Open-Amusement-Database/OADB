@@ -119,3 +119,9 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [World Expo Park](../../src/content/parks/world-expo-park-q8035693.json)
 
 **Publish.** Queensland Museum and anniversary coverage confirm a second season. Accounts of the final month and management arrangements vary. Exposition attendance cannot be used for the amusement park. The search returned Expo artworks and no verified park view.
+
+## New Zealand
+
+### [Footrot Flats Fun Park](../../src/content/parks/footrot-flats-fun-park-q116449325.json)
+
+**Publish.** The council, period sign and interviews identify the same venue. The final trading name is Something Different Fun Park. The familiar Footrot Flats name remains in the history and slug. The shutdown and later council venture are distinct. [Candidate](https://commons.wikimedia.org/wiki/File:Harbourview_-_Orangihina_Park_20240830_132929.jpg) — The 2024 image shows the much later reserve only.
