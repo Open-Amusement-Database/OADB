@@ -5,22 +5,51 @@
   "name": "Wonderland City",
   "status": "defunct",
   "address": {
+    "streetAddress": "Tamarama Beach",
     "locality": "Tamarama",
+    "region": "New South Wales",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "New South Wales",
-    "wikidataId": "Q3224"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Waverley Library — Wonderland City (2008)",
       "url": "https://www.waverley.nsw.gov.au/__data/assets/pdf_file/0009/159354/Wonderland_City.pdf#page=1",
       "description": "Identifies William Anderson's outdoor amusement park at Tamarama and documents its opening on 1 December 1906 and its promotion as comparable to Coney Island and White City."
+    },
+    {
+      "name": "Australian Variety Theatre Archive — Wonderland City",
+      "url": "https://ozvta.com/industry-misc-1/2/",
+      "description": "Describes William Anderson’s 20-acre amusement park on the former Bondi Aquarium grounds, its theatre and the 1906–1911 operating period."
+    },
+    {
+      "name": "OpenStreetMap contributors — Tamarama Park",
+      "url": "https://www.openstreetmap.org/way/173257844",
+      "description": "The estimate is on the seaward side of Tamarama Park, immediately behind the beach. The historic amusement grounds extended up the gully. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
+    {
+      "date": "1906-12-01",
+      "title": "William Anderson opens Wonderland City at Tamarama",
+      "sources": [
+        {
+          "name": "Waverley Library — Wonderland City (2008)",
+          "url": "https://www.waverley.nsw.gov.au/__data/assets/pdf_file/0009/159354/Wonderland_City.pdf#page=1"
+        },
+        {
+          "name": "Australian Variety Theatre Archive — Wonderland City",
+          "url": "https://ozvta.com/industry-misc-1/2/"
+        }
+      ],
+      "description": "The 20-acre grounds on the former Bondi Aquarium site combined rides with shows at the King’s Theatre.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "1911",
       "title": "Wonderland City closes permanently",
@@ -39,5 +68,27 @@
         }
       ]
     }
-  ]
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "New South Wales"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Waverley Council"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Tamarama"
+    }
+  ],
+  "geo": {
+    "lat": -33.8996522,
+    "lng": 151.2700291,
+    "approximate": true
+  },
+  "timezone": "Australia/Sydney",
+  "wikipedia": "https://en.wikipedia.org/wiki/Wonderland_City",
+  "areaHectares": 8.09
 }

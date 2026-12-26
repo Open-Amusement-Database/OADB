@@ -107,3 +107,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Wobbies World](../../src/content/parks/wobbies-world-q8028953.json)
 
 **Publish.** The current police station confirms the address. The council’s opening year is attributed. The competing closure accounts establish permanent closure without a settled year. [Candidate](https://commons.wikimedia.org/wiki/File:Wobbies-world-helicopter.jpg) — The helicopter photograph shows a different location after removal.
+
+### [Wonderland City](../../src/content/parks/wonderland-city-q8031897.json)
+
+**Publish.** Municipal and theatre histories agree on identity and operating period. The area converts the reported 20 acres. Contemporary visitor totals remain uncertain. [Candidate](https://commons.wikimedia.org/wiki/File:SLNSW_74463_Balloon_Ascent_Wonderland_Tamarama_Beach.jpg) — The library photograph lacks license metadata required by the importer.
