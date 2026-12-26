@@ -3108,13 +3108,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q12336411; https://slaegtsbibliotek.dk/2024/946599.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Songwol-dong Fairy Tale Village — q61100239
-
-- Record: `src/content/parks/songwol-dong-fairy-tale-village-q61100239.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q61100239; https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=69452
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Space World — q168754
 
 - Record: `src/content/parks/space-world-q168754.json`; outcome: `blocked`.
