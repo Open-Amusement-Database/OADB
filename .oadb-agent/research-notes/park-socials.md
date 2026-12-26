@@ -590,13 +590,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - The [Adair campus page](https://www.newliferanch.com/retreats/frontier-cove) and [contact page](https://www.newliferanch.com/about/contact) link shared New Life Ranch profiles. These are stored on `organizations/new-life-ranch`. No dedicated Frontier Cove account was verified on 2026-12-14.
 - Add a park account only if the operator links or identifies a separate profile for the Adair campus.
 
-### Dubai Parks and Resorts — q27890232
-
-- Record: `src/content/parks/dubai-parks-and-resorts-q27890232.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q27890232; https://www.dubaiparksandresorts.com/; https://www.dubaiparksandresorts.com/en; https://www.dubaiparksandresorts.com/en
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Dubailand — q787902
 
 - Record: `src/content/parks/dubailand-q787902.json`; outcome: `blocked`.
