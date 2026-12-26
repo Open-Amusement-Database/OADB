@@ -924,13 +924,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - No current account verified for the proposed New Caney theme park (`notFound`, 2026-12-14). The [district website](https://www.chron.com/neighborhood/humble/news/article/Grand-Texas-Sports-and-Entertainment-District-9516629.php) no longer loaded and [Chron](https://www.chron.com/news/houston-texas/article/big-rivers-waterpark-homes-crossing-22305680.php/) reported a possible Facebook page replacement.
 - Recheck when the developer issues a new project update linking a theme park account. [Big Rivers](https://media.bigriverswaterpark.com/prod/uploads/2021/09/Local-Destination-Adds-New-Attractions.pdf) has separate attractions and channels.
 
-### Greenhills Adventure Park — q5604131
-
-- Record: `src/content/parks/greenhills-adventure-park-q5604131.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5604131; http://www.greenhills.com.au/; https://aroundus.com/p/4630689-greenhills-adventure-park
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Guangzhou Space Wonders — q32170412
 
 - Record: `src/content/parks/guangzhou-space-wonders-q32170412.json`; outcome: `notInvestigated`.

@@ -63,3 +63,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Fairyland Pleasure Grounds](../../src/content/parks/fairyland-lane-cove-river-q65047541.json)
 
 **Publish.** Ryde documents the family enterprise and transition to public land. The sale date does not establish a final trading day. [Candidate](https://commons.wikimedia.org/wiki/File:Fairyland_Lane_Cove_River.jpg) — The 1908 view lacks license metadata required by the importer.
+
+### [Greenhills Adventure Park](../../src/content/parks/greenhills-adventure-park-q5604131.json)
+
+**Publish.** Operating-period advertising, a mapped outline and post-closure auction coverage identify the venue. Founders are documented separately from any final corporate operator. Commons returned unrelated material.
