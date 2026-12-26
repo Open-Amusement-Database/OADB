@@ -6,10 +6,12 @@
   "localName": "Parc Sohmer",
   "status": "defunct",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Rue Notre-Dame Est",
+    "locality": "Montreal",
+    "region": "Quebec",
     "countryCode": "CA"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Wikidata: Q3363911 (Sohmer Park)",
@@ -55,6 +57,109 @@
       "name": "Le Devoir (Jeanne Corriveau, 14 October 2026): Première pelletée de terre pour la première tour du Quartier Molson",
       "url": "https://www.ledevoir.com/actualites/1016870/construction-premiere-tour-est-lancee-futur-quartier-molson",
       "description": "News report documenting the October 14, 2026 groundbreaking for the first 27-story residential tower (Chapitre, 383 units, summer 2028 delivery) on the former Molson brewery site in Centre-Sud, Montreal, and noting that Parc Sohmer is being recreated as a neighbourhood park at the heart of the future residential district. Checked 2026-12-24."
+    },
+    {
+      "name": "OpenStreetMap contributors — Sohmer Park",
+      "url": "https://www.openstreetmap.org/way/1291410214",
+      "description": "The Wikidata point represents the St. Lawrence waterfront between Rue Panet and Rue Plessis, later occupied by the Molson brewery. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 45.517479,
+    "lng": -73.547567,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Quebec"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Montreal (administrative region)"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Urban agglomeration of Montreal"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Montreal"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Ville-Marie"
+    }
+  ],
+  "timezone": "America/Toronto",
+  "history": [
+    {
+      "date": "1889-06-01",
+      "title": "Parc Sohmer opened",
+      "description": "Ernest Lavigne and Louis-Joseph Lajoie established a riverside pleasure garden featuring concerts by Lavigne’s orchestra.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Dictionary of Canadian Biography (vol. 13, 1994): Ernest Lavigne",
+          "url": "https://www.biographi.ca/en/bio/lavigne_ernest_13E.html"
+        },
+        {
+          "name": "Commission de toponymie du Québec: Avenue Ernest-Lavigne",
+          "url": "https://toponymie.gouv.qc.ca/ct/ToposWeb/Fiche.aspx?no_seq=213613"
+        },
+        {
+          "name": "ICI Radio-Canada OHdio (Aujourd'hui l'histoire, 10 November 2017): Le parc Sohmer, haut lieu de loisirs des Montréalais de la Belle Époque",
+          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/aujourd-hui-l-histoire/segments/entrevue/46257/parc-sohmer-montreal-belle-epoque-mireille-barriere"
+        }
+      ]
+    },
+    {
+      "date": "1890-04",
+      "title": "The founders bought the grounds",
+      "description": "Lavigne and Lajoie had rented the site for the first season.",
+      "sources": [
+        {
+          "name": "Dictionary of Canadian Biography (vol. 13, 1994): Ernest Lavigne",
+          "url": "https://www.biographi.ca/en/bio/lavigne_ernest_13E.html"
+        }
+      ]
+    },
+    {
+      "date": "1891-05-13",
+      "title": "The concert pavilion opened",
+      "description": "The covered venue extended the concert season.",
+      "sources": [
+        {
+          "name": "Dictionary of Canadian Biography (vol. 13, 1994): Ernest Lavigne",
+          "url": "https://www.biographi.ca/en/bio/lavigne_ernest_13E.html"
+        }
+      ]
+    },
+    {
+      "date": "1919-03-24",
+      "title": "Fire destroyed the pavilion",
+      "description": "The park did not reopen after the fire.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Dictionary of Canadian Biography (vol. 13, 1994): Ernest Lavigne",
+          "url": "https://www.biographi.ca/en/bio/lavigne_ernest_13E.html"
+        },
+        {
+          "name": "ICI Radio-Canada OHdio (Aujourd'hui l'histoire, 10 November 2017): Le parc Sohmer, haut lieu de loisirs des Montréalais de la Belle Époque",
+          "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/aujourd-hui-l-histoire/segments/entrevue/46257/parc-sohmer-montreal-belle-epoque-mireille-barriere"
+        }
+      ]
     }
   ]
 }
