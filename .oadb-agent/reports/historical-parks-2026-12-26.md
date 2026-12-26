@@ -25,3 +25,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Genting Outdoor Theme Park](../../src/content/parks/genting-outdoor-theme-park-q111961812.json)
 
 **Publish.** Genting dates the indoor and outdoor openings separately. The former outdoor site is distinct from SkyWorlds. Resort-wide assets and visitation cannot be assigned solely to this park. [Outdoor park in December 2006](https://commons.wikimedia.org/wiki/File:Genting_Highlands_Previous_Outdoor_Theme_Park.jpg) imported to `public/uploads/369b2c31-d96f-438e-8233-3d4c28d7d891.jpg`.
+
+### [Movie Animation Park Studios](../../src/content/parks/maps-perak-q27963795.json)
+
+**Publish.** The annual report identifies both roles. The Edge distinguishes the reported 21 ha from the smaller land deal. Opening-week visits do not give annual attendance. Commons returned unrelated material for the long name and no MAPS Perak match.

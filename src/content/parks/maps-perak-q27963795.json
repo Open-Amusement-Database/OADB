@@ -2,18 +2,55 @@
   "id": "q27963795",
   "slug": "maps-perak",
   "wikidataId": "Q27963795",
-  "name": "MAPS Perak",
+  "name": "Movie Animation Park Studios",
   "status": "defunct",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Persiaran Meru Raya 3, Bandar Meru Raya",
+    "locality": "Ipoh",
+    "region": "Perak",
+    "postalCode": "30020",
     "countryCode": "MY"
   },
-  "draft": true,
+  "draft": false,
   "history": [
+    {
+      "date": "2017-06-26",
+      "title": "MAPS opens to the public",
+      "sources": [
+        {
+          "name": "Ipoh Echo — MAPS Successful First Week",
+          "url": "https://www.ipohecho.com.my/2017/08/01/maps-successful-first-week/"
+        }
+      ],
+      "description": "The animation park drew more than 40,000 visitors in its first week.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2019-03-01",
+      "title": "MAPS introduces free admission",
+      "sources": [
+        {
+          "name": "Perak Corporation Berhad — 2018 annual report, subsequent events",
+          "url": "https://www.perakcorp.com.my/wp-content/uploads/2023/03/2018.pdf#page=202"
+        }
+      ],
+      "description": "Visitors could enter the park freely and pay for attractions separately."
+    },
     {
       "date": "2020-01-28",
       "title": "Park ceased operations",
-      "changes": [{ "path": "status", "oldValue": "operating", "newValue": "defunct" }],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
       "sources": [
         {
           "name": "Bernama via Malaysiakini, 28 January 2020",
@@ -27,5 +64,87 @@
         }
       ]
     }
-  ]
+  ],
+  "sources": [
+    {
+      "name": "Perak Corporation Berhad — 2018 annual report, subsequent events",
+      "url": "https://www.perakcorp.com.my/wp-content/uploads/2023/03/2018.pdf#page=202",
+      "description": "Identifies Animation Theme Park Sdn Bhd as the park’s owner and operator in Bandar Meru Raya, Ipoh. Records its change to free entry on 1 March 2019."
+    },
+    {
+      "name": "Ipoh Echo — MAPS Successful First Week",
+      "url": "https://www.ipohecho.com.my/2017/08/01/maps-successful-first-week/",
+      "description": "Reports the 26 June 2017 opening and over 40,000 guests in the first week. Dreamzone was still in rehearsal."
+    },
+    {
+      "name": "The Edge Malaysia — disposal of former MAPS land",
+      "url": "https://theedgemalaysia.com/node/781070",
+      "description": "Describes Perak Corp’s indirect 51% stake through PCB Development, receivership in late 2019 and permanent closure in January 2020. The original park covered a reported 21 hectares. The later land agreement covers only part of the site."
+    },
+    {
+      "name": "Wikipedia — MAPS Perak",
+      "url": "https://en.wikipedia.org/wiki/MAPS_Perak",
+      "description": "Gives the former visitor address on Persiaran Meru Raya 3 and the abbreviated park name."
+    },
+    {
+      "name": "OpenStreetMap contributors — Movie Animation Park Studio (MAPS) (Closed)",
+      "url": "https://www.openstreetmap.org/way/505743971",
+      "description": "The point lies inside the fenced former Movie Animation Park Studios site, identified by name and Wikidata ID. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Perak"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Kinta"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Majlis Bandaraya Ipoh"
+    }
+  ],
+  "geo": {
+    "lat": 4.6630712,
+    "lng": 101.083253
+  },
+  "timezone": "Asia/Kuala_Lumpur",
+  "wikipedia": "https://en.wikipedia.org/wiki/MAPS_Perak",
+  "ownership": [
+    {
+      "organizationId": "animation-theme-park-sdn-bhd",
+      "effectiveTo": "2020-01-28",
+      "notes": "The company owned and operated MAPS. This period covers the park through closure, without implying a land transfer on that date.",
+      "sources": [
+        {
+          "name": "Perak Corporation Berhad — 2018 annual report, subsequent events",
+          "url": "https://www.perakcorp.com.my/wp-content/uploads/2023/03/2018.pdf#page=202"
+        },
+        {
+          "name": "The Edge Malaysia — disposal of former MAPS land",
+          "url": "https://theedgemalaysia.com/node/781070"
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "animation-theme-park-sdn-bhd",
+      "effectiveTo": "2020-01-28",
+      "notes": "The company owned and operated MAPS. This period covers the park through closure, without implying a land transfer on that date.",
+      "sources": [
+        {
+          "name": "Perak Corporation Berhad — 2018 annual report, subsequent events",
+          "url": "https://www.perakcorp.com.my/wp-content/uploads/2023/03/2018.pdf#page=202"
+        },
+        {
+          "name": "The Edge Malaysia — disposal of former MAPS land",
+          "url": "https://theedgemalaysia.com/node/781070"
+        }
+      ]
+    }
+  ],
+  "areaHectares": 21
 }
