@@ -99,3 +99,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Sega World Sydney](../../src/content/parks/sega-world-sydney-q7446173.json)
 
 **Publish.** Planning evidence distinguishes the indoor park from Darling Walk. The March and April reports support year precision. The property holder and joint venture are distinct. [Candidate](https://commons.wikimedia.org/wiki/File:SWScomplex.jpg) — The 2006 exterior lacks license metadata required by the importer.
+
+### [White City, Perth](../../src/content/parks/white-city-perth-q7994548.json)
+
+**Publish.** The state library distinguishes the permanent site and successive charity organisers. No single exclusive operator or reliable annual count emerged. Commons results did not identify this fairground.

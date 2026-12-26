@@ -5,14 +5,12 @@
   "name": "White City, Perth",
   "status": "defunct",
   "address": {
-    "locality": "City of Perth",
+    "streetAddress": "William Street at the Esplanade",
+    "locality": "Perth",
+    "region": "Western Australia",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "Western Australia",
-    "wikidataId": "Q3206"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Heritage Council of Western Australia — Esplanade Reserve assessment",
@@ -23,6 +21,85 @@
       "name": "ABC Radio Perth — White City retrospective",
       "url": "https://www.abc.net.au/news/2016-02-16/remembering-the-dangerous-charms-of-perths-white-city/7173630",
       "description": "Heritage Perth identifies the former fairground at the foot of William Street, on the site now occupied by Elizabeth Quay's bus and rail stations."
+    },
+    {
+      "name": "State Library of Western Australia — White City",
+      "url": "https://webarchive.slwa.wa.gov.au/swan_river/living_with_the_land/white_city.html",
+      "description": "Traces the wartime fairground, also called Cooee City or Ugly Land, to its 1922 location. Charities took turns running events, including the Ugly Men’s Association."
+    },
+    {
+      "name": "OpenStreetMap contributors — Elizabeth Quay",
+      "url": "https://www.openstreetmap.org/relation/14678702",
+      "description": "The estimate marks the Elizabeth Quay interchange near the foot of William Street. It represents the permanent White City site from 1922. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Wikidata — Q7994548",
+      "url": "https://www.wikidata.org/wiki/Q7994548",
+      "description": "The historical location estimate uses the park’s coordinate claim alongside the mapped site evidence."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1922",
+      "title": "White City moves to the foot of William Street",
+      "sources": [
+        {
+          "name": "ABC Radio Perth — White City retrospective",
+          "url": "https://www.abc.net.au/news/2016-02-16/remembering-the-dangerous-charms-of-perths-white-city/7173630"
+        },
+        {
+          "name": "State Library of Western Australia — White City",
+          "url": "https://webarchive.slwa.wa.gov.au/swan_river/living_with_the_land/white_city.html"
+        }
+      ],
+      "description": "The charity amusements had previously operated in the gardens behind the Supreme Court. The move gave them a more permanent base."
+    },
+    {
+      "date": "1929",
+      "title": "White City closes",
+      "sources": [
+        {
+          "name": "Heritage Council of Western Australia — Esplanade Reserve assessment",
+          "url": "https://inherit.dplh.wa.gov.au/Admin/api/file/fac209a1-5bd4-74d2-a24f-81943b4b3ebe#page=9"
+        },
+        {
+          "name": "ABC Radio Perth — White City retrospective",
+          "url": "https://www.abc.net.au/news/2016-02-16/remembering-the-dangerous-charms-of-perths-white-city/7173630"
+        },
+        {
+          "name": "State Library of Western Australia — White City",
+          "url": "https://webarchive.slwa.wa.gov.au/swan_river/living_with_the_land/white_city.html"
+        }
+      ],
+      "description": "The amusement ground closed after a campaign by opponents of its activities.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Western Australia"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Perth"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Perth"
+    }
+  ],
+  "geo": {
+    "lat": -31.95662,
+    "lng": 115.85493,
+    "approximate": true
+  },
+  "timezone": "Australia/Perth",
+  "wikipedia": "https://en.wikipedia.org/wiki/White_City,_Perth"
 }
