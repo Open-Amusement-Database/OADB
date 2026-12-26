@@ -835,13 +835,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3100026; https://www.wildwaterfun.com/; https://org.nears.me/geauga-lake/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Geumo Land — q5554860
-
-- Record: `src/content/parks/geumo-land-q5554860.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5554860; https://web.archive.org/web/20010417071509/http://www.gumoland.co.kr/; https://www.gumi.go.kr/en/contents.do?mid=0501000000
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Globe Tower — q63762656
 
 - Record: `src/content/parks/globe-tower-q63762656.json`; outcome: `notInvestigated`.
