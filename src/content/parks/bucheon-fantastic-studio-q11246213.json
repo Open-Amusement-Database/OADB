@@ -1,19 +1,38 @@
 {
   "id": "q11246213",
   "slug": "bucheon-fantastic-studio",
+  "draft": false,
   "wikidataId": "Q11246213",
   "name": "Bucheon Fantastic Studio",
   "localName": "부천 판타스틱스튜디오",
   "status": "defunct",
   "address": {
+    "streetAddress": "Sang-dong, Wonmi-gu",
     "locality": "Bucheon",
+    "region": "Gyeonggi",
     "countryCode": "KR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Gyeonggi Province",
-    "wikidataId": "Q20937"
+  "geo": {
+    "lat": 37.50874,
+    "lng": 126.74436,
+    "approximate": true
   },
-  "draft": true,
+  "timezone": "Asia/Seoul",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Gyeonggi"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Bucheon-si"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Wonmi-gu"
+    }
+  ],
+  "areaHectares": 2.6946,
   "sources": [
     {
       "name": "Journal of Tourism Sciences — Bucheon Fantastic Studio visitor study",
@@ -23,29 +42,109 @@
     {
       "name": "Bucheon City Council — disposal of Fantastic Studio, agenda item 3",
       "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC1176287365475191&collection=minutes",
-      "description": "The city's cultural content department reported that the city decided to close the studio on 1 August 2011 and stopped admitting visitors on 5 August. It identified Bucheon Cultural Foundation as the contracted operator."
+      "description": "Item 3 places the studio in Sang-dong and records 128 buildings on 26,946 m². It dates construction to 2001, management by Bucheon Cultural Foundation to 9 September 2004 and the end of admission to 5 August 2011."
     },
     {
       "name": "Bucheon City Hall — farewell to 부천 판타스틱스튜디오, 5 March 2012",
       "url": "https://www.newswire.co.kr/newsRead.php?no=607390",
-      "description": "The city describes the film and television set, confirms the final public event on 1 March and reports that demolition had begun."
+      "description": "The city links the studio to the SBS drama 야인시대 and reports roughly 1.8 million visits over ten years. It describes the 1 March farewell, demolition and plans for a campground and citizens’ cultural garden."
+    },
+    {
+      "name": "OpenStreetMap contributors — Bucheon Citizens’ Cultural Garden",
+      "url": "https://www.openstreetmap.org/way/901190953",
+      "description": "The city identified this garden and the neighbouring campground as successor uses. The point inside the garden estimates the location of the former studio in Sang-dong. The administrative hierarchy comes from an OpenStreetMap reverse lookup at this point (ODbL)."
+    },
+    {
+      "name": "Bucheon City Council — 105th session, second plenary, 14 July 2003",
+      "url": "https://council.bucheon.go.kr/cast/viewer/record.do?key=51d83d96934f13b9f4e30f89ad5e604a5d2bd4fa168262a857abbbd341042455acca80f662f6720e",
+      "description": "The city gives separate dates for opening the 야인시대 outdoor set and introducing admission charges."
+    },
+    {
+      "name": "Bucheon City Council — 99th session, second plenary, 9 September 2002",
+      "url": "https://council.bucheon.go.kr/record/recordView.do?key=25b42d390bb8c91b39655ddabf45a2b54b4436f91cf27a72e3c26df2c9a24acc0407ea05b8d24fa1",
+      "description": "The city describes the set at Sang-dong, its daily visiting hours and plans for a wider film theme park."
+    },
+    {
+      "name": "Bucheon City Hall — final public opening of Fantastic Studio",
+      "url": "https://www.newswire.co.kr/newsRead.php?no=604937",
+      "description": "The city dates the opening to 2002 and lists some of the more than 40 film and television productions shot on the set."
     }
   ],
   "history": [
     {
+      "date": "2002-03-05",
+      "title": "The outdoor set opened to visitors",
+      "description": "Visitors could walk through the set used to film the SBS television drama 야인시대. Filming continued alongside public visits.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Bucheon City Council — 105th session, second plenary, 14 July 2003",
+          "url": "https://council.bucheon.go.kr/cast/viewer/record.do?key=51d83d96934f13b9f4e30f89ad5e604a5d2bd4fa168262a857abbbd341042455acca80f662f6720e"
+        },
+        {
+          "name": "Bucheon City Council — 99th session, second plenary, 9 September 2002",
+          "url": "https://council.bucheon.go.kr/record/recordView.do?key=25b42d390bb8c91b39655ddabf45a2b54b4436f91cf27a72e3c26df2c9a24acc0407ea05b8d24fa1"
+        },
+        {
+          "name": "Bucheon City Hall — final public opening of Fantastic Studio",
+          "url": "https://www.newswire.co.kr/newsRead.php?no=604937"
+        }
+      ]
+    },
+    {
+      "date": "2002-12-07",
+      "title": "Paid admission began",
+      "description": "The city introduced an entrance fee nine months after the set opened.",
+      "sources": [
+        {
+          "name": "Bucheon City Council — 105th session, second plenary, 14 July 2003",
+          "url": "https://council.bucheon.go.kr/cast/viewer/record.do?key=51d83d96934f13b9f4e30f89ad5e604a5d2bd4fa168262a857abbbd341042455acca80f662f6720e"
+        }
+      ]
+    },
+    {
+      "date": "2004-09-09",
+      "title": "Bucheon Cultural Foundation took over operations",
+      "description": "The foundation managed the studio under contract with the city.",
+      "sources": [
+        {
+          "name": "Bucheon City Council — disposal of Fantastic Studio, agenda item 3",
+          "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC1176287365475191&collection=minutes"
+        }
+      ]
+    },
+    {
       "date": "2011-08-05",
       "title": "Regular admission ended",
+      "description": "Bucheon decided on 1 August to close the ageing set and stopped admitting visitors four days later.",
       "changes": [
         {
           "path": "status",
           "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Bucheon City Council — disposal of Fantastic Studio, agenda item 3",
+          "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC1176287365475191&collection=minutes"
         }
       ]
     },
     {
       "date": "2012-03-01",
       "title": "Farewell event",
-      "description": "The city opened the set to the public for one last visit before demolition."
+      "description": "The city opened the set for one last visit before demolition. Exhibitions showed scenes from productions filmed there.",
+      "sources": [
+        {
+          "name": "Bucheon City Hall — farewell to 부천 판타스틱스튜디오, 5 March 2012",
+          "url": "https://www.newswire.co.kr/newsRead.php?no=607390"
+        }
+      ]
     }
   ]
 }
