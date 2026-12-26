@@ -75,3 +75,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Luna Park Glenelg](../../src/content/parks/luna-park-glenelg-q19875325.json)
 
 **Publish.** The foreshore history and auction records establish separate Glenelg and Sydney parks. Shipment gives an upper bound for closure. The last opening day remains unknown. [Candidate](https://commons.wikimedia.org/wiki/File:Luna_Park_Glenelg.jpeg) — The period photograph lacks license metadata required by the importer.
+
+### [Magic Kingdom](../../src/content/parks/magic-kingdom-q6730737.json)
+
+**Publish.** The mapped site and a documented visit establish closure. The early 1990s and circa 2002 estimates conflict. The reported acreage is approximate and no legal operator was established. [Abandoned grounds in April 2014](https://commons.wikimedia.org/wiki/File:Abandoned_amusement_park_Magic_Kingdom,_Sydney_(175372331).jpg) imported to `public/uploads/1dd61866-7404-4dc1-9e10-5feb8f4c33a5.jpg`.
