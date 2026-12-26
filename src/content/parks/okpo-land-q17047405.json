@@ -1,15 +1,33 @@
 {
   "id": "q17047405",
   "slug": "okpo-land",
+  "draft": false,
   "wikidataId": "Q17047405",
   "name": "Okpo Land",
   "localName": "옥포랜드",
   "status": "defunct",
   "address": {
+    "streetAddress": "Okpo-dong",
     "locality": "Geoje",
+    "region": "South Gyeongsang",
     "countryCode": "KR"
   },
-  "draft": true,
+  "geo": {
+    "lat": 34.89364,
+    "lng": 128.70042,
+    "approximate": true
+  },
+  "timezone": "Asia/Seoul",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "South Gyeongsang"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Geoje-si"
+    }
+  ],
   "sources": [
     {
       "name": "OhmyNews — 거제, 변변한 ‘놀거리 시설’이 없다 (2001)",
@@ -20,16 +38,98 @@
       "name": "The Korea Times — Tripping over legends in Geoje's abandoned amusement park (5 November 2019)",
       "url": "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20191105/cityscapes-tripping-over-legends-in-geojes-abandoned-amusement-park",
       "description": "Locates Okpo Land above Okpo-dong in Geoje, South Korea. The author visited the abandoned park three times from 2007 to 2011 and reports that the entire park was demolished later in 2011."
+    },
+    {
+      "name": "OpenStreetMap contributors — Okpo-dong hillside",
+      "url": "https://www.openstreetmap.org/way/1283088495",
+      "description": "The approximate point falls inside this mapped redevelopment parcel near Okpo’s waterfront. It follows the location recorded for Okpo Land and the published description of the ridge. The current boundary may differ from the park’s. The administrative hierarchy comes from an OpenStreetMap reverse lookup at this point (ODbL)."
+    },
+    {
+      "name": "Geoje News — 옥포랜드 폐허상태로 방치, 10 April 2000, p. 15",
+      "url": "https://www.geojenews.co.kr/news/articleView.html?idxno=85864",
+      "description": "The contemporary account reports opening in May 1997, closure in May 1999 following financial difficulties and municipal processing of the closure on 17 February 2000. It estimates the original grounds at about 40,000 pyeong."
+    },
+    {
+      "name": "Seoul Shinmun — hotel proposal for Geoje, 13 December 2011",
+      "url": "https://en.seoul.co.kr/news/publicnews/local_govern/news_local/2011/12/13/20111213014025",
+      "description": "Locates the former site in Okpo-dong near the shipyard. The 85,959 m² figure describes the proposed hotel site, whose boundaries may differ from the amusement park’s."
+    },
+    {
+      "name": "Wikidata — Okpo Land",
+      "url": "https://www.wikidata.org/wiki/Q17047405",
+      "description": "The recorded point on the ridge in Okpo-dong provides a location clue for the demolished park."
     }
   ],
   "history": [
     {
-      "date": "1999",
-      "title": "Okpo Land closed permanently",
+      "date": "1997-05",
+      "title": "Okpo Land opened",
+      "description": "The hillside park overlooked Okpo-dong. Its attractions included a roller coaster, a swinging ship and an elevated cycle ride with duck-shaped cars.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Geoje News — 옥포랜드 폐허상태로 방치, 10 April 2000, p. 15",
+          "url": "https://www.geojenews.co.kr/news/articleView.html?idxno=85864"
+        },
+        {
+          "name": "The Korea Times — Tripping over legends in Geoje's abandoned amusement park (5 November 2019)",
+          "url": "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20191105/cityscapes-tripping-over-legends-in-geojes-abandoned-amusement-park"
+        }
+      ]
+    },
+    {
+      "date": "1999-05",
+      "title": "Okpo Land closed",
+      "description": "Geoje News attributed the closure to financial difficulties. The rides remained on the grounds for years.",
       "changes": [
         {
           "path": "status",
           "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Geoje News — 옥포랜드 폐허상태로 방치, 10 April 2000, p. 15",
+          "url": "https://www.geojenews.co.kr/news/articleView.html?idxno=85864"
+        },
+        {
+          "name": "OhmyNews — 거제, 변변한 ‘놀거리 시설’이 없다 (2001)",
+          "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0000042155"
+        },
+        {
+          "name": "The Korea Times — Tripping over legends in Geoje's abandoned amusement park (5 November 2019)",
+          "url": "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20191105/cityscapes-tripping-over-legends-in-geojes-abandoned-amusement-park"
+        }
+      ]
+    },
+    {
+      "date": "2000-02-17",
+      "title": "Geoje recorded the business closure",
+      "description": "The city formally processed the closure and restricted access to the grounds.",
+      "sources": [
+        {
+          "name": "Geoje News — 옥포랜드 폐허상태로 방치, 10 April 2000, p. 15",
+          "url": "https://www.geojenews.co.kr/news/articleView.html?idxno=85864"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "The remaining park was demolished",
+      "description": "The rides were still standing in June. By December a hotel had been proposed for the former site.",
+      "sources": [
+        {
+          "name": "The Korea Times — Tripping over legends in Geoje's abandoned amusement park (5 November 2019)",
+          "url": "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20191105/cityscapes-tripping-over-legends-in-geojes-abandoned-amusement-park"
+        },
+        {
+          "name": "Seoul Shinmun — hotel proposal for Geoje, 13 December 2011",
+          "url": "https://en.seoul.co.kr/news/publicnews/local_govern/news_local/2011/12/13/20111213014025"
         }
       ]
     }
