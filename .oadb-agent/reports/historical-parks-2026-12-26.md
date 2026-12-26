@@ -29,3 +29,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Movie Animation Park Studios](../../src/content/parks/maps-perak-q27963795.json)
 
 **Publish.** The annual report identifies both roles. The Edge distinguishes the reported 21 ha from the smaller land deal. Opening-week visits do not give annual attendance. Commons returned unrelated material for the long name and no MAPS Perak match.
+
+### [Sanrio Hello Kitty Town](../../src/content/parks/sanrio-hello-kitty-town-q105100510.json)
+
+**Publish.** The park occupied its own floor. The group identified this park in its portfolio, but the operating subsidiary, individual floor area and actual annual admissions could not be separated from the complex. No Commons image claim or match in a follow-up title search.

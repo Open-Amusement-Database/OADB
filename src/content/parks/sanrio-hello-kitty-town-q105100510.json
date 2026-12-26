@@ -5,19 +5,56 @@
   "name": "Sanrio Hello Kitty Town",
   "status": "defunct",
   "address": {
-    "locality": "Puteri Harbour",
-    "countryCode": "MY"
+    "streetAddress": "Persiaran Puteri Selatan, Puteri Harbour",
+    "locality": "Iskandar Puteri",
+    "region": "Johor",
+    "countryCode": "MY",
+    "postalCode": "79000"
   },
-  "administrativeRegionLevel1": {
-    "name": "Johor",
-    "wikidataId": "Q183032"
-  },
-  "draft": true,
+  "draft": false,
   "history": [
+    {
+      "date": "2012-10",
+      "title": "Sanrio Hello Kitty Town opens at Puteri Harbour",
+      "sources": [
+        {
+          "name": "The Borneo Post — Puteri Harbour family theme park opens",
+          "url": "https://www.theborneopost.com/2012/10/31/puteri-harbour-family-theme-park-opens/"
+        },
+        {
+          "name": "Tourism Malaysia Taiwan — Sanrio Hello Kitty Town",
+          "url": "https://www.promotemalaysia.com.tw/info_detail.aspx?class_id=9&data_id=385"
+        }
+      ],
+      "description": "Visitors could explore Hello Kitty’s house and take part in workshops. Other floors housed separate attractions.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2014-10-31",
+      "title": "Hello Kitty’s 40th anniversary weekend",
+      "sources": [
+        {
+          "name": "Themed Attractions and Resorts — Hello Kitty anniversary, August 2014",
+          "url": "https://www.tourism.gov.my/pdf/uploads/newstrade/Hello%20Kitty%2040th%20Annivesary%20Celebration%20%20Announcement%20-%20Press%20Release.pdf"
+        }
+      ],
+      "description": "Themed Attractions and Resorts scheduled three days of celebrations at the park through 2 November."
+    },
     {
       "date": "2019-12-31",
       "title": "Park closed permanently",
-      "changes": [{ "path": "status", "oldValue": "operating", "newValue": "defunct" }],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
       "sources": [
         {
           "name": "Malay Mail, 2 October 2019",
@@ -36,5 +73,51 @@
         }
       ]
     }
-  ]
+  ],
+  "sources": [
+    {
+      "name": "Themed Attractions and Resorts — Hello Kitty anniversary, August 2014",
+      "url": "https://www.tourism.gov.my/pdf/uploads/newstrade/Hello%20Kitty%2040th%20Annivesary%20Celebration%20%20Announcement%20-%20Press%20Release.pdf",
+      "description": "Identifies the Nusajaya park and The Little Big Club separately in the portfolio of Themed Attractions and Resorts Sdn Bhd, then wholly owned by Khazanah Nasional Berhad."
+    },
+    {
+      "name": "Tourism Malaysia Taiwan — Sanrio Hello Kitty Town",
+      "url": "https://www.promotemalaysia.com.tw/info_detail.aspx?class_id=9&data_id=385",
+      "description": "Locates Hello Kitty Town on its own floor in Puteri Harbour Family Theme Park below Thomas Town. Identifies the spinning teacups and confirms the December 2019 closure."
+    },
+    {
+      "name": "The Borneo Post — Puteri Harbour family theme park opens",
+      "url": "https://www.theborneopost.com/2012/10/31/puteri-harbour-family-theme-park-opens/",
+      "description": "Reports the opening of the complex with Sanrio Hello Kitty Town in October 2012. The visitor target covered the whole complex."
+    },
+    {
+      "name": "OpenStreetMap contributors — Sanrio Hello Kitty Town",
+      "url": "https://www.openstreetmap.org/node/1911019465",
+      "description": "The mapped Sanrio attraction identifies the street and the historical locality Nusajaya. It was inside the Puteri Harbour family entertainment complex. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Penang Travel Tips — Sanrio Hello Kitty Town",
+      "url": "https://www.penang-traveltips.com/malaysia/johor/puteri-harbour/sanrio-hello-kitty-town.htm",
+      "description": "Gives the former visitor address in Nusajaya and identifies the present locality as Iskandar Puteri."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Johor"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Johor Bahru"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Iskandar Puteri"
+    }
+  ],
+  "geo": {
+    "lat": 1.4168378,
+    "lng": 103.6569427
+  },
+  "timezone": "Asia/Kuala_Lumpur"
 }

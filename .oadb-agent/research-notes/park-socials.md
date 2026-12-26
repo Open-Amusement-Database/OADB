@@ -3076,13 +3076,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q86733005; https://en.glamping-oshino.com/s-around/sakana-park/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Sanrio Hello Kitty Town — q105100510
-
-- Record: `src/content/parks/sanrio-hello-kitty-town-q105100510.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105100510; https://www.discoverjb.com/events/hello-kittyhellopost/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Santaworld — q10699808
 
 - Record: `src/content/parks/santaworld-q10699808.json`; outcome: `conflicting`.
