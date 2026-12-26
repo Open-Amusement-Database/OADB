@@ -3,7 +3,8 @@
   "slug": "yongma-land",
   "wikidataId": "Q23044897",
   "name": "Yongma Land",
-  "status": "operating",
+  "localName": "용마랜드",
+  "status": "defunct",
   "address": {
     "locality": "Jungnang District",
     "countryCode": "KR"
@@ -12,5 +13,29 @@
     "name": "Seoul",
     "wikidataId": "Q8684"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Korea Tourism Organization — Yongma Land (용마랜드)",
+      "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=193704",
+      "description": "Identifies the former amusement park in Jungnang-gu, Seoul, under both names. It closed in 2011 and the grounds now host photography and filming."
+    },
+    {
+      "name": "땅집고 — Interview with Yongma Land’s operator, 19 December 2026",
+      "url": "https://realty.chosun.com/site/data/html_dir/2026/12/18/2026121801402.html",
+      "description": "Operator 현준수 says the amusement business ended when its permit was revoked in 2011. The site began operating as 용마랜드촬영소 in January 2022. Visitors pay for access to the grounds and the rides remain idle."
+    }
+  ],
+  "history": [
+    {
+      "date": "2011",
+      "title": "Yongma Land closed as an amusement park",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
