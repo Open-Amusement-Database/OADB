@@ -1903,13 +1903,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11463105; https://data.shinkenchiku.online/en/projects/articles/SK_1975_07_194-0
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Okcheon Daecheong Beach Land — q61094458
-
-- Record: `src/content/parks/okcheon-daecheong-beach-land-q61094458.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q61094458; https://en.trippose.com/tour/daecheongho-lake
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Old Coney Amusement Park — q49534952
 
 - Record: `src/content/parks/old-coney-amusement-park-q49534952.json`; outcome: `notInvestigated`.
