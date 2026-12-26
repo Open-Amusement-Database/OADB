@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import EntityHero from "../../../components/EntityHero.astro";
 import EventProgramme from "../../../components/EventProgramme.astro";
+import NewsLink from "../../../components/NewsLink.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import SourceList from "../../../components/SourceList.astro";
 import { listAttractionInstallations, getEventPages, getPublishedCollection, photoDisplay } from "../../../lib/data";
@@ -73,6 +74,7 @@ const organizationNames = new Map(organizations.map(({ data }) => [data.id, data
       {parks.map(({ data: park }) => <li><a href={`/parks/${park.slug}#events-panel`}>{park.name} events</a></li>)}
     </ul>
     <p class="meta-text mt-3">{eventEditionSummary(event.data)}</p>
+    <NewsLink collection="events" id={event.data.id} />
     {event.data.description && <p class="mt-3">{event.data.description}</p>}
     {event.data.website && <p class="mt-3"><a href={event.data.website}>Official event website</a></p>}
   </section>

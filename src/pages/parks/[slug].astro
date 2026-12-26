@@ -6,6 +6,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import FacilityPhoto from "../../components/FacilityPhoto.astro";
 import EntityHero from "../../components/EntityHero.astro";
 import FontAwesomeIcon from "../../components/FontAwesomeIcon.astro";
+import NewsLink from "../../components/NewsLink.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import CanYouHelp from "../../components/CanYouHelp.astro";
 import ParkMap from "../../components/ParkMap.astro";
@@ -228,6 +229,7 @@ const historyItems = [
     </p>
   )}
 
+  <NewsLink collection="parks" id={park.data.id} />
   {parkLinks.length > 0 && (
     <section aria-label="Park links" class="content-section">
       <ul class="flex items-center gap-2 overflow-x-auto pb-1">

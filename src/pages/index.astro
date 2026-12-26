@@ -5,9 +5,9 @@ import HomeHero from "../components/HomeHero.astro";
 import HomeDiscoveries from "../components/HomeDiscoveries.astro";
 import RecentUpdates from "../components/RecentUpdates.astro";
 import { getAllData, imagePathToPublicUrl } from "../lib/data";
-import { getHistoryUpdates } from "../lib/history-subjects";
+import { getRecentUpdates } from "../lib/history-subjects";
 
-const { updates, hasMore } = await getHistoryUpdates(10);
+const { updates, hasMore } = await getRecentUpdates(10);
 const { images, licenses } = await getAllData();
 const constructionImage = images.find(({ data }) => data.id === "7a55c1b2-73c4-49e1-a9c8-0e60245b1be1")?.data;
 const constructionLicense = licenses.find(({ data }) => data.id === constructionImage?.licenseId)?.data;

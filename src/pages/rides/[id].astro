@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import AttractionCredits from "../../components/AttractionCredits.astro";
 import AttractionGallery from "../../components/AttractionGallery.astro";
 import EntityHero from "../../components/EntityHero.astro";
+import NewsLink from "../../components/NewsLink.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import RideAppearances from "../../components/RideAppearances.astro";
 import RideSpecifications from "../../components/RideSpecifications.astro";
@@ -48,6 +49,7 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
     photo={photos[0]}
     attribution={photos[0]?.attribution}
   />
+  <NewsLink collection="attractions" id={ride.id} />
   <p class="mt-4 text-sm"><a href="/rides">Browse travelling and relocated rides</a></p>
   <div class:list={[photos.length > 1 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
     <section class="content-section" aria-labelledby="details-heading">

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import RideCard from "../../../../components/RideCard.astro";
+import NewsLink from "../../../../components/NewsLink.astro";
 import HistoryTimeline from "../../../../components/HistoryTimeline.astro";
 import { rideMaterials, rideModelLineage, sortAttractionsByName, splitRidesByStatus } from "../../../../lib/attractions";
 import { byId, getPublishedCollection, photoDisplay, rideModelPath } from "../../../../lib/data";
@@ -80,6 +81,7 @@ function installationImageProps(attraction: (typeof installations)[number]) {
     <p class="meta-text">{installations.length} known {installations.length === 1 ? "installation" : "installations"}</p>
   </div>
 
+  <NewsLink collection="rideModels" id={rideModel.data.id} />
   {rideModel.data.description && <p class="mt-6 max-w-3xl text-slate-200">{rideModel.data.description}</p>}
 
   {(trackMaterial || supportMaterial) && <section class="content-section" aria-labelledby="materials-heading">
