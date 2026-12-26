@@ -5,14 +5,13 @@
   "name": "Crystal Palace Amusement Park",
   "status": "defunct",
   "address": {
-    "locality": "New Brunswick",
+    "streetAddress": "499 Paul Street",
+    "postalCode": "E1A 6S5",
+    "locality": "Dieppe",
+    "region": "New Brunswick",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "New Brunswick",
-    "wikidataId": "Q1965"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Wikidata: Q3360850 (Crystal Palace Amusement Park)",
@@ -68,6 +67,109 @@
       "name": "Ultimate Rollercoaster: Crystal Palace (Dieppe, New Brunswick)",
       "url": "https://www.ultimaterollercoaster.com/themeparks/crystalpalace_canada/",
       "description": "Enthusiast directory entry confirming Crystal Palace at 499 Paul Street, Dieppe, NB E1A 6S5 operated from 1990 as an indoor amusement park with mechanical rides (including Wave Swinger and Bullet roller coaster), laser tag, miniature golf, and arcade, shut down permanently on September 1, 2014, and was redeveloped into retail and cinema space. Checked 2026-12-23."
+    },
+    {
+      "name": "OpenStreetMap contributors — Crystal Palace Amusement Park",
+      "url": "https://www.openstreetmap.org/way/96674488",
+      "description": "The pin is inside the Bass Pro Shops building at the former Crystal Palace complex. MCW identifies this building as the conversion of the indoor park and adjoining facilities. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 46.0988,
+    "lng": -64.7631
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "New Brunswick"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Westmorland County"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Dieppe"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Moncton Parish"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Dieppe"
+    }
+  ],
+  "timezone": "America/Moncton",
+  "history": [
+    {
+      "date": "1990",
+      "title": "Crystal Palace opened in Dieppe",
+      "description": "The indoor amusement park formed part of a larger complex that also included a hotel and convention centre.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "MCW Group of Companies: Bass Pro Shops, Dieppe, NB project profile",
+          "url": "https://www.mcw.com/project/bass-pro-shops/"
+        },
+        {
+          "name": "Coaster Enthusiasts of Canada: Past Canadian Coasters by Location (Palais Crystal Palace)",
+          "url": "http://cec.chebucto.org/CoPaLoca.html"
+        },
+        {
+          "name": "Ultimate Rollercoaster: Crystal Palace (Dieppe, New Brunswick)",
+          "url": "https://www.ultimaterollercoaster.com/themeparks/crystalpalace_canada/"
+        }
+      ]
+    },
+    {
+      "date": "2014-07-31",
+      "title": "Retail conversion announced",
+      "description": "Cadillac Fairview announced plans for a Bass Pro Shops store. The conversion later reused the former amusement park building.",
+      "sources": [
+        {
+          "name": "The Cadillac Fairview Corporation Limited: Champlain Place to welcome New Brunswick's first Bass Pro Shops store (31 July 2014, archived)",
+          "url": "https://web.archive.org/web/20140809214840/http://cadillacfairview.com/notesdata/hr/CF_LP4W_LND_WebStation.nsf/page/Champlain+Place+to+welcome+New+Brunswick%E2%80%99s+first+Bass+Pro+Shops+store"
+        },
+        {
+          "name": "Bass Pro Shops: Greater Moncton (Dieppe, NB) store page",
+          "url": "https://stores.basspro.ca/nb/dieppe/1-promenade-bass-pro-dr"
+        },
+        {
+          "name": "MCW Group of Companies: Bass Pro Shops, Dieppe, NB project profile",
+          "url": "https://www.mcw.com/project/bass-pro-shops/"
+        }
+      ]
+    },
+    {
+      "date": "2014-09-01",
+      "title": "The amusement park closed",
+      "description": "Cadillac Fairview sold the rides to Maritime Fun Group. The hotel and convention centre stayed open until October.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "The Cadillac Fairview Corporation Limited: Champlain Place to welcome New Brunswick's first Bass Pro Shops store (31 July 2014, archived)",
+          "url": "https://web.archive.org/web/20140809214840/http://cadillacfairview.com/notesdata/hr/CF_LP4W_LND_WebStation.nsf/page/Champlain+Place+to+welcome+New+Brunswick%E2%80%99s+first+Bass+Pro+Shops+store"
+        },
+        {
+          "name": "Maritime Fun Group: Surf's Up! Shining Waters has an all new ride! (1 August 2018)",
+          "url": "https://www.maritimefun.com/cavendishbeachadventurezone/blog/surfs-up-shining-waters-has-an-all-new-ride/"
+        },
+        {
+          "name": "Global News: Moncton's Crystal Palace amusement park to close Sept. 1 (31 July 2014)",
+          "url": "https://globalnews.ca/news/1484928/monctons-crystal-palace-amusement-park-to-close-sept-1/"
+        }
+      ]
     }
   ]
 }
