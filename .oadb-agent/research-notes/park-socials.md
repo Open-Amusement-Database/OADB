@@ -3400,13 +3400,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11345751; https://commons.wikimedia.org/wiki/Category%3ATokorozawa_no_Yuri-en
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Universal Studios Dubailand — q1135517
-
-- Record: `src/content/parks/universal-studios-dubailand-q1135517.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q1135517; https://infosekolah.net/en/Universal_Studios_Dubailand
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Universal Studios Moscow — q27963797
 
 - Record: `src/content/parks/universal-studios-moscow-q27963797.json`; outcome: `notInvestigated`.
