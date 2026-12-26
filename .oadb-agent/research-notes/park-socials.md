@@ -3675,13 +3675,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q49579880; https://bratenahlhistorical.org/index.php/white-city/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### White City, Perth — q7994548
-
-- Record: `src/content/parks/white-city-perth-q7994548.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7994548; https://perth.wa.gov.au/-/media/Project/COP/COP/COP/Documents-and-Forms/Live-and-Work/Documents/Community-Services-and-Facilities/Equity-Diversity-and-Inclusion/Access-and-Inclusion-Advisory-Group/Advisory-Group-Member-Handbook.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### White City — q17064775
 
 - Record: `src/content/parks/white-city-q17064775.json`; outcome: `notInvestigated`.
