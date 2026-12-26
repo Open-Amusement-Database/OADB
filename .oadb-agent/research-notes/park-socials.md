@@ -606,13 +606,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2788953; https://www.helderester.nl/natuurkundekermis/sciencecentra/Ecodrome.php
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Ecoland — q12606754
-
-- Record: `src/content/parks/ecoland-q12606754.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12606754; http://www.ecolandjeju.co.kr/; https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500438&menuId=DOM_700000000010774
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Ehime Children's Castle — q11261002
 
 - Record: `src/content/parks/ehime-childrens-castle-q11261002.json`; outcome: `blocked`.
