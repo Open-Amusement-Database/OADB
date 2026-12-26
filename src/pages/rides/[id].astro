@@ -51,7 +51,11 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
     attribution={photos[0]?.attribution}
   />
   <NewsLink collection="attractions" id={ride.id} />
-  <p class="mt-4 text-sm"><a href="/rides">Browse rides</a></p>
+  <p class="mt-4 text-sm">
+    {ride.travelling ? <a href="/attractions/travelling">Browse travelling rides</a>
+      : ride.standaloneAddress ? <a href="/attractions/standalone">Browse permanent rides outside amusement parks</a>
+      : <a href="/attractions">Browse all attractions</a>}
+  </p>
   <div class:list={[photos.length > 1 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
     <section class="content-section" aria-labelledby="details-heading">
       <h2 id="details-heading" class="text-xl font-semibold">Ride details</h2>

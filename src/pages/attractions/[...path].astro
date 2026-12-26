@@ -1,0 +1,78 @@
+---
+import AlphabeticalList from "../../components/AlphabeticalList.astro";
+import DirectoryViews from "../../components/DirectoryViews.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { attractionInstallations, ridePage } from "../../lib/attraction-installations";
+import { byId, getPublishedCollection } from "../../lib/data";
+import { attractionViews, directoryPages } from "../../lib/directory";
+import { getParkLocationLabel } from "../../lib/entity-display";
+
+export async function getStaticPaths() {
+  const [attractions, parks, organizations] = await Promise.all([
+    getPublishedCollection("attractions"),
+    getPublishedCollection("parks"),
+    getPublishedCollection("organizations"),
+  ]);
+  const parkById = byId(parks);
+  const organizationById = byId(organizations);
+
+  // One entry per attraction. A ride with multiple homes links to its full history.
+  const entries = attractions.flatMap(({ data }) => {
+    const page = ridePage(data);
+    const installations = attractionInstallations(data).flatMap((visit) => {
+      const park = parkById.get(visit.parkId)?.data;
+      return park ? [{ park, visit }] : [];
+    });
+    if (!page) {
+      // A current host can be in draft while a former installation is public.
+      const latest = installations.find(({ park }) => park.id === data.parkId) ?? installations.at(-1);
+      if (!latest) return [];
+      const { park, visit } = latest;
+      return [{
+        name: visit.name, href: `/parks/${park.slug}/${visit.slug}`,
+        context: park.name, filter: "",
+      }];
+    }
+    const operators = (data.operation ?? []).map((role) => organizationById.get(role.organizationId)?.data.name);
+    const hosts = installations.map(({ park }) => park.name);
+    if (data.standaloneAddress) hosts.push(getParkLocationLabel({ address: data.standaloneAddress }));
+    const context = [...new Set([...operators, ...hosts].filter(Boolean))].join(" · ") || page.kind;
+    const filter = data.travelling ? "travelling" : data.standaloneAddress ? "standalone" : "";
+    return [{ name: page.name, href: page.href, context, filter }];
+  });
+
+  // Pre-render the same list with each filter in its URL, including for no-script visitors.
+  return attractionViews.flatMap((view) => {
+    const matches = view.filter ? entries.filter((entry) => entry.filter === view.filter) : entries;
+    return directoryPages(matches, view.href).map((page) => ({
+      params: { path: page.href.replace(/^\/attractions\/?/, "") || undefined },
+      props: { view, page },
+    }));
+  });
+}
+
+const { view, page } = Astro.props;
+const { number, previous, next, pageCount } = page;
+const count = page.total.toLocaleString("en");
+---
+
+<BaseLayout title={view.label + (pageCount > 1 ? ` · Page ${number}` : "")}>
+  <h1 class="text-3xl font-bold sm:text-4xl">Attractions</h1>
+  <DirectoryViews label="Filter attractions" links={attractionViews} active={view.href} />
+  <p class="meta-text mt-4">
+    {view.filter === "travelling"
+      ? `${count} rides with a travelling history, including those that later settled in a park.`
+      : view.filter === "standalone"
+        ? `${count} rides at fixed locations outside amusement parks, past and present.`
+        : `${count} attractions, past and present. Each attraction appears once, even if it moved between parks.`}
+  </p>
+  <AlphabeticalList groups={page.groups} alphabet={page.alphabet}>
+    {pageCount > 1 && (
+      <nav aria-label="Attractions pagination" class="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm font-medium">
+        <div>{previous && <a rel="prev" class="py-2" href={previous}>← Previous</a>}</div>
+        <span class="meta-text">Page {number} of {pageCount}</span>
+        <div class="text-right">{next && <a rel="next" class="py-2" href={next}>Next →</a>}</div>
+      </nav>
+    )}
+  </AlphabeticalList>
+</BaseLayout>

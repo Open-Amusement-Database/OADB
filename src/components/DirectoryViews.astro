@@ -12,7 +12,7 @@ const { label, links, active } = Astro.props;
     <a
       href={href}
       aria-current={active === href ? "page" : undefined}
-      class="rounded-lg border border-slate-600 px-3 py-2 hover:bg-slate-800 aria-[current=page]:border-sky-300 aria-[current=page]:bg-sky-300 aria-[current=page]:text-slate-950"
+      class="rounded-lg border border-slate-600 px-3 py-2 text-center hover:bg-slate-800 max-sm:grow aria-[current=page]:border-sky-300 aria-[current=page]:bg-sky-300 aria-[current=page]:text-slate-950"
     >{label}</a>
   ))}
 </nav>
