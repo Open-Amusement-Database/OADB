@@ -64,6 +64,7 @@ describe("getParkSubdivision", () => {
     ["EE", 6, "Harju County"],
     ["LU", 6, "Canton Esch-sur-Alzette"],
     ["MX", 4, "Jalisco"],
+    ["GR", 5, "Central Macedonia"],
     ["HU", 6, "Heves"],
     ["ID", 4, "South Sulawesi"],
     ["IE", 6, "County Waterford"],

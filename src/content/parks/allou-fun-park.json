@@ -1,18 +1,19 @@
 {
   "id": "allou-fun-park",
   "slug": "allou-fun-park",
-  "draft": true,
+  "draft": false,
   "name": "Allou! Fun Park",
   "status": "defunct",
   "address": {
     "locality": "Agios Ioannis Rentis",
+    "region": "Attica",
     "countryCode": "GR"
   },
   "sources": [
     {
       "name": "Athens24",
       "url": "https://www.athens24.com/guide/allou-fun-park.html",
-      "description": "Identifies the amusement park at Agios Ioannis Rentis and records its closure in 2025."
+      "description": "Dates the opening in Agios Ioannis Rentis to 2002 and confirms permanent closure in 2025."
     },
     {
       "name": "Municipality of Nikaia–Agios Ioannis Rentis — former Allou site redevelopment",
@@ -23,9 +24,31 @@
       "name": "Alter Ego Media — June 2026 interim financial statements, note 31",
       "url": "https://www.alteregomedia.org/wp-content/uploads/2026/09/Financial-Statements-30.06.26.Alter-Ego.Gr_.pdf#page=84",
       "description": "Records the 2 July 2026 lease of the former Allou Fun Park parcel to More.gr Venues."
+    },
+    {
+      "name": "OpenStreetMap contributors — Allou! Fun Park",
+      "url": "https://www.openstreetmap.org/way/107004720",
+      "description": "The point is inside the mapped main amusement park, south of the separate Kidom parcel. The regional boundary is Attica at OSM level 5. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
+    {
+      "date": "2002",
+      "title": "Allou! Fun Park opened",
+      "description": "The park in Agios Ioannis Rentis offered roller coasters and thrill rides.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Athens24",
+          "url": "https://www.athens24.com/guide/allou-fun-park.html"
+        }
+      ]
+    },
     {
       "date": "2025-03-01",
       "title": "Reopened after a temporary shutdown",
@@ -47,7 +70,55 @@
           "url": "https://www.news247.gr/ellada/allou-fun-park-gia-to-louketo-tha-kalipsoume-oles-tis-oikonomikes-mas-ipoxreoseis/",
           "description": "Management gives 10 June for Allou! Fun Park and 16 June for Kidom."
         }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "A new tenant leased the former park site",
+      "description": "More.gr Venues leased the site for redevelopment.",
+      "sources": [
+        {
+          "name": "Municipality of Nikaia–Agios Ioannis Rentis — former Allou site redevelopment",
+          "url": "https://nikaia-rentis.gov.gr/%CE%BF-%CE%B4%CE%AE%CE%BC%CE%BF%CF%82-%CE%BD%CE%AF%CE%BA%CE%B1%CE%B9%CE%B1%CF%82-%CE%B1%CE%B3%CE%AF%CE%BF%CF%85-%CE%B9%CF%89%CE%AC%CE%BD%CE%BD%CE%B7-%CF%81%CE%AD%CE%BD%CF%84%CE%B7-%CE%B4/"
+        },
+        {
+          "name": "Alter Ego Media — June 2026 interim financial statements, note 31",
+          "url": "https://www.alteregomedia.org/wp-content/uploads/2026/09/Financial-Statements-30.06.26.Alter-Ego.Gr_.pdf#page=84"
+        }
       ]
     }
-  ]
+  ],
+  "geo": {
+    "lat": 37.9731013,
+    "lng": 23.6727282
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Attica"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Attica"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Regional Unit of Piraeus"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Municipality of Nikaia-Agios Ioannis Rentis"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Municipal Unit of Agios Ioannis Rentis"
+    }
+  ],
+  "timezone": "Europe/Athens"
 }
