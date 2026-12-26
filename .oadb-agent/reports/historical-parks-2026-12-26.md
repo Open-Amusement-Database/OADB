@@ -103,3 +103,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [White City, Perth](../../src/content/parks/white-city-perth-q7994548.json)
 
 **Publish.** The state library distinguishes the permanent site and successive charity organisers. No single exclusive operator or reliable annual count emerged. Commons results did not identify this fairground.
+
+### [Wobbies World](../../src/content/parks/wobbies-world-q8028953.json)
+
+**Publish.** The current police station confirms the address. The council’s opening year is attributed. The competing closure accounts establish permanent closure without a settled year. [Candidate](https://commons.wikimedia.org/wiki/File:Wobbies-world-helicopter.jpg) — The helicopter photograph shows a different location after removal.

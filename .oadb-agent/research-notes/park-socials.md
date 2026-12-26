@@ -3612,13 +3612,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8021034; http://www.williamsgrovepark.com; https://www.williamsgrovepark.com/; https://aroundus.com/p/164951370-williams-grove-amusement-park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Wobbies World — q8028953
-
-- Record: `src/content/parks/wobbies-world-q8028953.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8028953; https://www.onlymelbourne.com.au/wobbies-world
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Wonderla — q137272596
 
 - Record: `src/content/parks/wonderla-q137272596.json`; outcome: `notInvestigated`.
