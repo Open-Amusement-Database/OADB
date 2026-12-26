@@ -384,13 +384,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - The [park website](https://www.chimelong.com/zh/zh-park-science/) confirms 长隆飞船乐园 in Hengqin. It promotes the shared 长隆旅游 WeChat channel. The [group directory](https://www.chimelong.com/group/contact/) lists the hotel separately.
 - A dedicated park account remains unverified. Check for a direct profile link from the park or a verified account naming this venue before adding a social handle.
 
-### Chinese Culture and Movie Center — q5100431
-
-- Record: `src/content/parks/chinese-culture-and-movie-center-q5100431.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5100431; https://en.wikipedia.org/wiki/Chinese_Culture_and_Movie_Center
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Città Satellite — q3678591
 
 - Record: `src/content/parks/citt-satellite-q3678591.json`; outcome: `notInvestigated`.
