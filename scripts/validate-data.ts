@@ -102,8 +102,8 @@ async function run() {
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
   const issues = [
-    // The registry resolves ownership organization IDs on organizations, parks and destinations,
-    // including historical stakes. Repository validation also checks event edition IDs and overlays.
+    // Shared validation resolves dated owners and operators, including those of travelling rides.
+    // It checks each attraction appearance against its own installation and event edition.
     // Shared checks also cover event membership (including dated appearances), show/run locations
     // and park-region containment, featured installations and attraction conversion chains.
     ...validateRepository(entries, repositoryPaths),

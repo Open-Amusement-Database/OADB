@@ -982,14 +982,21 @@ const zBaseAttraction = z
     slug: zEntitySlug,
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
-    parkId: zEntityId,
+    parkId: zEntityId.optional(),
+    travelling: z.strictObject({
+      name: z.string().trim().min(1).max(240).optional(),
+      description: z.string().trim().min(1).max(5000),
+      sources: z.array(zSourceRef).min(1).max(20),
+    }).optional(),
+    ownership: z.array(zOwnership).max(20).optional(),
+    operation: z.array(zOperation).max(20).optional(),
     convertedFromAttractionId: zEntityId.optional(),
     enclosingParkRegionId: zEntityId.optional(),
     location: zGeo.optional(),
     entranceLocation: zGeo.optional(),
     exitLocation: zGeo.optional(),
     eventIds: zEventIds.optional(),
-    eventAppearances: z.array(zEventAppearance).max(200).optional(),
+    eventAppearances: z.array(zEventAppearance.safeExtend({ parkId: zEntityId.optional() })).max(200).optional(),
     name: z.string().min(1),
     status: zAttractionStatus,
     seasonal: z.boolean().optional(),
@@ -1019,14 +1026,31 @@ const zBaseAttraction = z
     ...zImageReferences,
     tags: zTagList,
     sources: zSources,
-    history: zHistory,
+    history: z.array(zHistoryEvent.safeExtend({
+      outsidePark: z.boolean().optional(),
+    })).max(200).default([]),
   })
   .strict();
 
-const zAttraction = zBaseAttraction.refine(
-  (ride) => ride.convertedFromAttractionId !== ride.id,
-  { path: ["convertedFromAttractionId"], message: "An attraction cannot be converted from itself" },
-);
+const zAttraction = zBaseAttraction
+  .refine((ride) => ride.parkId || (ride.travelling && ride.attractionType === "ride"), {
+    path: ["parkId"], message: "Only a documented travelling ride can omit its park",
+  })
+  .refine((ride) => !ride.travelling || !ride.attractionType || ride.attractionType === "ride", {
+    path: ["travelling"], message: "Only rides can have a travelling history",
+  })
+  .refine((ride) => ride.parkId || !(ride.enclosingParkRegionId || ride.eventIds?.length ||
+    ride.eventAppearances?.length || ride.history.some((event) => event.changes?.some((c) => c.path === "parkId"))), {
+    path: ["parkId"], message: "Keep the latest park for rides with park installations",
+  })
+  .refine((ride) => !ride.history.some((event) =>
+    event.outsidePark && event.changes?.some((change) => change.path === "parkId")), {
+    path: ["history"], message: "A park transfer belongs to the destination installation",
+  })
+  .refine(
+    (ride) => ride.convertedFromAttractionId !== ride.id,
+    { path: ["convertedFromAttractionId"], message: "An attraction cannot be converted from itself" },
+  );
 
 export const organizationsSchema = withHistoryValidation(zOrganization);
 export const licensesSchema = withHistoryValidation(zLicense);

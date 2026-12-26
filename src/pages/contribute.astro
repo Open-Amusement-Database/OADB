@@ -15,7 +15,7 @@ const [parks, attractions] = await Promise.all([
 const parkById = new Map(parks.map(({ data }) => [data.id, data]));
 const questions = [...parks, ...attractions].flatMap(({ data: subject }) => {
   if (!subject.openQuestions) return [];
-  const park = "parkId" in subject ? parkById.get(subject.parkId) : subject;
+  const park = "address" in subject ? subject : parkById.get(subject.parkId ?? "");
   if (!park) return [];
   const path = "/parks/" + park.slug + ("parkId" in subject ? "/" + subject.slug : "");
   const context = "parkId" in subject ? park.name : getParkLocationLabel(park);

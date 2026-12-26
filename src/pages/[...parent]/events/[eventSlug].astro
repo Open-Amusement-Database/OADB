@@ -5,7 +5,7 @@ import EntityHero from "../../../components/EntityHero.astro";
 import EventProgramme from "../../../components/EventProgramme.astro";
 import HistoryTimeline from "../../../components/HistoryTimeline.astro";
 import SourceList from "../../../components/SourceList.astro";
-import { getEventPages, getPublishedCollection, photoDisplay } from "../../../lib/data";
+import { listAttractionInstallations, getEventPages, getPublishedCollection, photoDisplay } from "../../../lib/data";
 import { imageAttribution } from "../../../lib/image-attribution";
 import { editionParticipants, eventDateRange, eventEditionSummary, newestEventRuns, unassignedParticipants, type EventParticipant } from "../../../lib/events";
 
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 
 const { event, parks, resort } = Astro.props;
 const [shows, attractions, regions, images, licenses, organizations] = await Promise.all([
-  getPublishedCollection("shows"), getPublishedCollection("attractions"),
+  getPublishedCollection("shows"), listAttractionInstallations(),
   getPublishedCollection("parkRegions"), getPublishedCollection("images"),
   getPublishedCollection("licenses"), getPublishedCollection("organizations"),
 ]);

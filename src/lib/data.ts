@@ -163,7 +163,7 @@ export async function getParkBySlug(slug: string) {
   return parks.find((park) => park.data.slug === slug);
 }
 
-async function listAttractionInstallations() {
+export async function listAttractionInstallations() {
   const rides = await getPublishedCollection("attractions");
   return rides.flatMap((ride) =>
     attractionInstallations(ride.data).map((data) => ({ ...ride, data })),

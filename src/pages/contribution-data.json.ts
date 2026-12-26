@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
   const catalog: ContributionCatalog = {
     ...buildFieldSubjects({
       parks,
-      attractions: attractions.filter((a) => parkIds.has(a.data.parkId)),
+      attractions: attractions.filter((a) => a.data.parkId && parkIds.has(a.data.parkId)),
     }),
     organizations: organizations.map(({ id, data }) => ({
       id: data.id,

@@ -24,7 +24,7 @@ export async function getRidesByManufacturer() {
 
   for (const { data } of attractions) {
     if (attractionListType(data) !== "ride") continue;
-    const park = parkById.get(data.parkId);
+    const park = parkById.get(data.parkId ?? "");
     if (!park) continue;
 
     const manufacturers = new Set(data.manufacturerIds);

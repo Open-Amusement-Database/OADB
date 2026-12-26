@@ -41,7 +41,7 @@ for (const { data } of parks) {
 }
 // A ride photo can also illustrate its park. Prefer the ride's own page.
 for (const { data } of attractions) {
-  const park = parkById.get(data.parkId)?.data;
+  const park = parkById.get(data.parkId ?? "")?.data;
   if (!park) continue;
   const parkHref = `/parks/${park.slug}`;
   linkImages(data, `${parkHref}/${data.slug}`, { name: park.name, href: parkHref });

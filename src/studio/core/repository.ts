@@ -90,6 +90,25 @@ export function validateRepository(
   }
 
   for (const entry of entries) {
+    // A previous installation can participate in its own park's events.
+    const rideAppearances = entry.collection === "attractions" && Array.isArray(entry.data.eventAppearances)
+      ? entry.data.eventAppearances : [];
+    for (const [index, run] of rideAppearances.entries()) {
+      if (!run?.eventId) continue;
+      const parkId = run.parkId ?? entry.data.parkId;
+      const event = ids.get("events")!.get(run.eventId);
+      if (run.parkId && !attractionWasAtPark(entry.data, parkId)) {
+        issues.push({
+          path: entry.path, field: `eventAppearances.${index}.parkId`,
+          message: "The ride must have an installation at the appearance's park",
+        });
+      }
+      if (event && (!Array.isArray(event.data.parkIds) || !event.data.parkIds.includes(parkId)))
+        issues.push({
+          path: entry.path, field: "eventAppearances.*.eventId",
+          message: "The event must include this entity's park",
+        });
+    }
     for (const relation of collections[entry.collection].relationships) {
       for (const value of valuesAtPath(entry.data, relation.path.split("."))) {
         if (typeof value !== "string" || !value) continue;
@@ -102,6 +121,7 @@ export function validateRepository(
           });
         else if (
           relation.collection === "events" &&
+          !(entry.collection === "attractions" && relation.path === "eventAppearances.*.eventId") &&
           typeof entry.data.parkId === "string" &&
           (!Array.isArray(target.data.parkIds) || !target.data.parkIds.includes(entry.data.parkId))
         )

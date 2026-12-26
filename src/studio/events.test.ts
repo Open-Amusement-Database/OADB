@@ -253,3 +253,36 @@ describe("event programmes", () => {
     });
   });
 });
+
+describe("travelling attractions", () => {
+  const ride = {
+    ...show, status: "operating", attractionType: "ride",
+    travelling: { description: "Toured Germany", sources: run.sources },
+  };
+
+  it("only lets documented travelling rides omit their park", () => {
+    const touring = { ...ride, parkId: undefined };
+    expect(attractionsSchema.safeParse(touring).success).toBe(true);
+    for (const change of [{ travelling: undefined }, { attractionType: "theater" },
+      { travelling: { description: "On tour", sources: [] } }, { eventIds: ["winter"] }])
+      expect(attractionsSchema.safeParse({ ...touring, ...change }).success).toBe(false);
+    for (const role of ["ownership", "operation"]) {
+      expect(validateRepository([record("attractions", {
+        ...touring, [role]: [{ organizationId: "unknown" }],
+      })])).toContainEqual(expect.objectContaining({ field: role + ".*.organizationId" }));
+    }
+  });
+
+  it("requires both a park installation and an event at that park", () => {
+    const festival = record("events", { ...event.data, parkIds: ["other"] });
+    const data = { ...ride, eventAppearances: [{ ...run, eventId: "winter", parkId: "other" }] };
+    const history = [{ date: "2027", changes: [{ path: "parkId", oldValue: "other", newValue: "park" }] }];
+    const participant = record("attractions", { ...data, history });
+    expect(validateRepository([...parks, festival, participant])).toEqual([]);
+    expect(validateRepository([...parks, festival, record("attractions", data)])).toContainEqual(
+      expect.objectContaining({ field: "eventAppearances.0.parkId" }),
+    );
+    expect(validateRepository([...parks, record("events", { ...event.data, parkIds: ["park"] }), participant]))
+      .toContainEqual(expect.objectContaining({ field: "eventAppearances.*.eventId" }));
+  });
+});

@@ -13,7 +13,7 @@ export async function getDiscoveryPools() {
     imageEntries.flatMap(({ data }) => licenseById.has(data.licenseId) ? [[data.id, data] as const] : []),
   );
   const parkById = new Map(parks.map(({ data }) => [data.id, data]));
-  const hosted = attractions.map(({ data }) => data).filter((data) => parkById.has(data.parkId));
+  const hosted = attractions.map(({ data }) => data).filter((data): data is typeof data & { parkId: string } => !!data.parkId && parkById.has(data.parkId));
 
   return {
     pools: [

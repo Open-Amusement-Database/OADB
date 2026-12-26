@@ -41,7 +41,7 @@ export const GET: APIRoute = async () => {
     add(data, `/parks/${data.slug}`, "Park", getParkLocationLabel(data));
   }
   for (const { data } of attractions) {
-    const park = parkById.get(data.parkId);
+    const park = parkById.get(data.parkId ?? "");
     if (park)
       add(
         data,

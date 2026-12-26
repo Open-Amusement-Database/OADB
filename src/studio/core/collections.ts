@@ -243,12 +243,15 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   attractions: define("attractions", "Attractions", "Attraction", attractionsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id", "wikipedia", "overlays"],
+    searchFields: ["name", "slug", "id", "wikipedia", "overlays", "travelling"],
     relationships: [
       { path: "parkId", collection: "parks" },
       { path: "convertedFromAttractionId", collection: "attractions" },
       { path: "enclosingParkRegionId", collection: "parkRegions" },
       { path: "eventIds.*", collection: "events", multiple: true },
+      { path: "travelling.sources.*.imageId", collection: "images" },
+      { path: "operation.*.sources.*.imageId", collection: "images" },
+      { path: "eventAppearances.*.parkId", collection: "parks" },
       { path: "eventAppearances.*.eventId", collection: "events" },
       { path: "eventAppearances.*.sources.*.imageId", collection: "images" },
       { path: "overlays.*.imageIds.*", collection: "images", multiple: true },
@@ -295,6 +298,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
       tabs: [
         { name: "Main details" },
         { name: "Access & capacity", fields: ["heightRestrictionCm", "capacity", "vehicles"] },
+        { name: "Travelling & ownership", fields: ["travelling", "ownership", "operation"] },
         { name: "Events", fields: ["overlays", "eventIds", "eventAppearances"] },
         {
           name: "Locations",

@@ -86,6 +86,13 @@ transfers in chronological order in `history`. Match date precision to the evide
   courses and measurements in sources.
 - Keep one attraction ID when a physical ride moves. Record the former and new `parkId` in the
   transfer event, along with any name or slug change. A track that moves independently may have its own record.
+- `travelling` documents a physical ride's touring history and sources. Its optional `name`
+  is the touring name. A portable design alone does not establish touring. Use `operation`
+  and `ownership` for separately documented organizations and dates.
+- For a travelling ride with park visits, `parkId`, `name`, `slug` and `status` describe the latest
+  park installation. A travelling ride with no park history has `attractionType: "ride"` and
+  omits `parkId`. Mark off-site history events with `outsidePark: true` to keep them out of
+  park timelines. Use `eventAppearances[].parkId` for visits at a former installation.
 - Use top-level `imageIds` for the current installation. Attach earlier photos to dated events at
   the former park. The transfer event itself belongs to the destination park.
 - Link to the most specific documented ride model. Model families are parent records. Standard

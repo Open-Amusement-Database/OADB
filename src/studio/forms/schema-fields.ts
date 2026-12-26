@@ -122,6 +122,12 @@ function fieldTooltip(path: string) {
       return "Pick attractions in display order. Leave empty to automatically show up to six, prioritizing operating attractions and primary photos.";
     case "convertedFromAttractionId":
       return "Choose the immediate predecessor whose structure was reused for a substantially redesigned attraction. Record renames, moves and routine retracking in History.";
+    case "travelling":
+      return "Describe documented touring, including former names and regions. Leave empty for rides known only from park installations.";
+    case "history.*.outsidePark":
+      return "Show this event in the ride history only, outside any park installation.";
+    case "eventAppearances.*.parkId":
+      return "For a previous installation, select the park recorded in the ride history. Defaults to the latest park.";
     case "plannedClosureDate":
       return "Announced closure date (YYYY, YYYY-MM or YYYY-MM-DD). It may be the advertised final operating day; preserve the source’s wording in history. Clear it once the plan is resolved. This does not change operating status.";
     case "attractionType":

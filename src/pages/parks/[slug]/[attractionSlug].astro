@@ -40,7 +40,7 @@ export async function getStaticPaths() {
   const attractionById = byId(attractions);
   const conversions = attractions
     .filter(({ data }) => data.convertedFromAttractionId)
-    .map(({ data }) => attractionInstallations(data)[0]);
+    .flatMap(({ data }) => attractionInstallations(data).slice(0, 1));
   const successors = Map.groupBy(conversions, (ride) => ride.convertedFromAttractionId);
 
   // Show schedules depend on the date at the venue, so render those pages on every build.

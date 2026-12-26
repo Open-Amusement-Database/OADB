@@ -52,12 +52,13 @@ const { current: currentInstallations, sections: installationSections } =
   splitRidesByStatus(installations);
 
 function installationSubtitle(attraction: (typeof installations)[number]) {
-  const park = parkById.get(attraction.data.parkId);
-  return park?.data.name ?? attraction.data.parkId;
+  const park = parkById.get(attraction.data.parkId ?? "");
+  return park?.data.name ?? attraction.data.parkId ?? "Travelling ride";
 }
 
 function installationHref(attraction: (typeof installations)[number]) {
-  const park = parkById.get(attraction.data.parkId);
+  const park = parkById.get(attraction.data.parkId ?? "");
+  if (!attraction.data.parkId) return `/rides/${attraction.data.id}`;
   return park
     ? `/parks/${park.data.slug}/${attraction.data.slug}`
     : `/parks/${attraction.data.parkId}/${attraction.data.slug}`;

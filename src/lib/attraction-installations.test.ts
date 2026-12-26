@@ -134,3 +134,19 @@ describe("attraction installations", () => {
     expect(records.map((record) => record.parkId)).toEqual(["west", "south", "east"]);
   });
 });
+
+it("keeps off-site history out of inventories and groups repeat appearances by park", () => {
+  const travelling = { description: "On tour", sources: [{ name: "Operator" }] };
+  expect(attractionInstallations({ ...ride, travelling, parkId: undefined })).toEqual([]);
+  const festival = { label: "Autumn", eventId: "festival", status: "confirmed" as const, sources: travelling.sources };
+  const away = { date: "1998", title: "On tour", outsidePark: true };
+  const west = { ...festival, parkId: "west" };
+  const [former, latest] = attractionInstallations({
+    ...ride, travelling, eventAppearances: [west, { ...west, label: "Return" }, festival],
+    history: [away, { date: "2001", changes: [{ path: "parkId", oldValue: "west", newValue: "east" }] }],
+  });
+  expect(former.eventAppearances).toHaveLength(2);
+  expect(latest.eventAppearances).toEqual([festival]);
+  expect(former.history).toEqual([]);
+  expect(attractionInstallations({ ...ride, history: [away] })[0].history).toEqual([]);
+});
