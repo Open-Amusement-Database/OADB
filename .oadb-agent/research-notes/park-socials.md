@@ -468,13 +468,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65122159; https://www.dunblobbin.com/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Crystal Mountain — q117801718
-
-- Record: `src/content/parks/crystal-mountain-q117801718.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q117801718; https://crystalmountain.co.nz/; https://crystalmountain.co.nz/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Crystal Palace Amusement Park — q3360850
 
 - Record: `src/content/parks/crystal-palace-amusement-park-q3360850.json`; outcome: `notInvestigated`.
@@ -3795,7 +3788,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/childrens-fairyland-q5098081.json` — https://www.wikidata.org/wiki/Q5098081: x = fairylandca. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/coney-island-q5159586.json` — https://www.wikidata.org/wiki/Q5159586: x = coneyislandpark; instagram = coneyislandpark; facebook = coneyislandpark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/crealy-theme-park-resort-q5183338.json` — https://www.wikidata.org/wiki/Q5183338: linkedin = crealy-theme-park-and-resort, crealy-theme-park-and-resort. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/crystal-mountain-q117801718.json` — https://www.wikidata.org/wiki/Q117801718: instagram = crystalmountainnz. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/danga-bay-theme-park-q95975840.json` — https://www.wikidata.org/wiki/Q95975840: facebook = Danga-Bay-Theme-Park-918238311530141. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/dazaifu-amusement-park-q11271553.json` — https://www.wikidata.org/wiki/Q11271553: threads = dazaifuyuenchi. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/de-valkenier-q2242821.json` — https://www.wikidata.org/wiki/Q2242821: instagram = pretpark.de.valkenier; facebook = pretparkdevalkenier; youtube = UCCJKVaKwIzUcfaWDo-0oCaA. Next: verify against the official website or the profile’s own matching park identity.
