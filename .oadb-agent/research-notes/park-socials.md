@@ -3081,13 +3081,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11580007; https://www.energyland.jp/; https://www.energyland.jp/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Six Flags Dubailand — q1289155
-
-- Record: `src/content/parks/six-flags-dubailand-q1289155.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q1289155; https://www.cityguide-dubai.com/things-to-do/attractions/six-flags-dubai/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Six Gun Territory — q29641514
 
 - Record: `src/content/parks/six-gun-territory-q29641514.json`; outcome: `notInvestigated`.
