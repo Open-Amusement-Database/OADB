@@ -2094,13 +2094,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q56849085; https://www.plopsa.com/nl/plopsa-station-antwerp; https://www.plopsa.com/en/plopsa-station-antwerp
 - Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
 
-### Poképark — q283773
-
-- Record: `src/content/parks/pokpark-q283773.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q283773; http://www.pokepark.jp/; https://cdn.pidgi.net/images/b/b6/Pok%C3%A9mon_The_Park_News_Release_%28CN%29_-_Pok%C3%A9Park.pdf
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Puritas Springs Park — q49546890
 
 - Record: `src/content/parks/puritas-springs-park-q49546890.json`; outcome: `notInvestigated`.
