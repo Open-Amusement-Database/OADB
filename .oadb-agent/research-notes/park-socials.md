@@ -760,13 +760,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1384663; http://www.expoland.co.jp/; https://web.archive.org/web/20050212194528/http://www.expoland.co.jp/eng/index.html; https://aroundus.com/p/8291826-expoland
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Fairyland, Lane Cove River — q65047541
-
-- Record: `src/content/parks/fairyland-lane-cove-river-q65047541.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q65047541; https://static1.squarespace.com/static/5fe07cbbf67c863bcd199d1b/t/697d5312a608625070ff4eb5/1769820946842/Regenavitis%2BJan%2B2026-1_compressed.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Fame World — q31900192
 
 - Record: `src/content/parks/fame-world-q31900192.json`; outcome: `notInvestigated`.
