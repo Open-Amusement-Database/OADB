@@ -1,6 +1,6 @@
 # Russian parks, 26 December 2026
 
-This review covered the six drafts on main and searched for additional parks using the [Pax and Mir register](https://pax.ru/) and Russian-language park and municipal sources. It compared all 14 Russian parks with the previous scope exclusions, including 32 archived Russian records. The [24 park leads](../research-notes/russian-park-scope.md) are candidates for a further park review. The [ride leads](../reports/unmatched-rides/russia.md) need installation checks. Neither list is a census.
+This review covered the six drafts on main and searched for additional parks using the [Pax and Mir register](https://pax.ru/) and Russian-language park and municipal sources. It compared all 14 Russian parks with the previous scope exclusions, including 32 archived Russian records. The [follow-up review](russian-parks-followup-2026-12-26.md) covers the 24 park leads. The [ride leads](../reports/unmatched-rides/russia.md) need installation checks. Neither list is a census.
 
 ## Decisions
 
