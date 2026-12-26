@@ -6,9 +6,10 @@
   "status": "defunct",
   "address": {
     "locality": "South Brisbane",
+    "region": "Queensland",
     "countryCode": "AU"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "World Expo Park — 1988 visitor brochure",
@@ -19,9 +20,56 @@
       "name": "Arts Queensland — Queensland Cultural Centre Conservation Management Plan",
       "url": "https://www.arts.qld.gov.au/__data/assets/pdf_file/0016/2914/Queensland-Cultural-Centre-Conservation-Management-Plan-FINAL-June-2017-CMP-Conrad-Gargett.pdf#page=112",
       "description": "Locates the former park at the old South Brisbane Interstate Railway Station site and documents construction of the Brisbane Convention and Exhibition Centre there in 1993–95."
+    },
+    {
+      "name": "Queensland Museum — the South Brisbane Interstate Station",
+      "url": "https://blog.qm.qld.gov.au/2024/11/05/love-thy-neighbour-direct-services-to-sydney-the-uniform-gauge-railway-and-south-brisbane-interstate-station/",
+      "description": "Records World Expo Park on the former station site in 1988, closure in 1989 and the convention centre’s opening in 1995. The station site identifies the redevelopment area rather than a street number."
+    },
+    {
+      "name": "Celebrate 88 — Expo zones",
+      "url": "https://www.celebrate88.com/aboutzones.html",
+      "description": "Describes a week of anniversary events at the park in April 1989 after the main exposition ended."
+    },
+    {
+      "name": "OpenStreetMap contributors — Brisbane Convention and Exhibition Centre",
+      "url": "https://www.openstreetmap.org/way/145078167",
+      "description": "The point represents the convention centre site on the former interstate station grounds. The amusement park occupied this part of the Expo precinct. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
+    {
+      "date": "1988",
+      "title": "World Expo Park opens alongside Expo ’88",
+      "sources": [
+        {
+          "name": "World Expo Park — 1988 visitor brochure",
+          "url": "https://celebrate88.com/worldexpopark.pdf#page=1"
+        },
+        {
+          "name": "Queensland Museum — the South Brisbane Interstate Station",
+          "url": "https://blog.qm.qld.gov.au/2024/11/05/love-thy-neighbour-direct-services-to-sydney-the-uniform-gauge-railway-and-south-brisbane-interstate-station/"
+        }
+      ],
+      "description": "The amusement park stood on the former railway site at the northern end of the exposition.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1989-04",
+      "title": "The park hosts an Expo anniversary festival",
+      "sources": [
+        {
+          "name": "Celebrate 88 — Expo zones",
+          "url": "https://www.celebrate88.com/aboutzones.html"
+        }
+      ],
+      "description": "The return of street performers marked a year since the opening of the exposition."
+    },
     {
       "date": "1989",
       "title": "World Expo Park closes permanently",
@@ -44,6 +92,37 @@
           "newValue": "defunct"
         }
       ]
+    },
+    {
+      "date": "1995",
+      "title": "Brisbane Convention and Exhibition Centre opens on the site",
+      "sources": [
+        {
+          "name": "Queensland Museum — the South Brisbane Interstate Station",
+          "url": "https://blog.qm.qld.gov.au/2024/11/05/love-thy-neighbour-direct-services-to-sydney-the-uniform-gauge-railway-and-south-brisbane-interstate-station/"
+        }
+      ]
     }
-  ]
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Queensland"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Brisbane"
+    },
+    {
+      "adminLevel": 9,
+      "name": "South Brisbane"
+    }
+  ],
+  "geo": {
+    "lat": -27.4760305,
+    "lng": 153.0195073,
+    "approximate": true
+  },
+  "timezone": "Australia/Brisbane",
+  "wikipedia": "https://en.wikipedia.org/wiki/World_Expo_Park"
 }

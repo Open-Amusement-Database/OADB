@@ -115,3 +115,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Wonderland Sydney](../../src/content/parks/wonderland-sydney-q8031906.json)
 
 **Publish.** The parent group distinguishes the operator, trustee and land sale. The 58.87 ha title is a disposal parcel and does not establish a visitor area. [The Wonderland Sydney entrance in 2002](https://commons.wikimedia.org/wiki/File:Wonderland_Sydney_entrance_gate.jpg) imported to `public/uploads/9ed9a6a1-672e-42c3-bc4f-4880e36007af.jpg`.
+
+### [World Expo Park](../../src/content/parks/world-expo-park-q8035693.json)
+
+**Publish.** Queensland Museum and anniversary coverage confirm a second season. Accounts of the final month and management arrangements vary. Exposition attendance cannot be used for the amusement park. The search returned Expo artworks and no verified park view.
