@@ -361,13 +361,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11644816; https://www.chogen.co.jp/; https://www.japan47go.travel/en/detail/8b50cd5f-c2ef-45ed-9457-72bc66b2b955
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Chiaksan Dreamland — q16099177
-
-- Record: `src/content/parks/chiaksan-dreamland-q16099177.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16099177; https://rcdb.com/5860.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Children's Corner — q111938479
 
 - Record: `src/content/parks/childrens-corner-q111938479.json`; outcome: `notInvestigated`.
