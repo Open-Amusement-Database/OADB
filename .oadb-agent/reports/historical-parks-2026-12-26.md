@@ -1,0 +1,19 @@
+# Historical park publication review · 26 December 2026
+
+This review follows the historical deferrals from Park Desk runs `20261226-9ca395180d` and `20261226-d1a9f48d13`. The original receipts preserve each queue’s deferral decision. The linked records below carry the subsequent research, sources and publication decisions.
+
+The review covers park identity, status, names, site, address, dates, operation, ownership, official links, visitor numbers, area and images. Ride and amenity inventories are outside this review. The [unmatched ride files](unmatched-rides/README.md) retain equipment leads.
+
+## Evidence and limits
+
+- Each record links the evidence for its history, address and site. For closed venues, current admission links and current park operations do not apply. Historical operators, owners, parent companies and host sites are distinguished where sources permit. Unverified corporate roles, succession dates and social profiles are omitted.
+- Where the record gives no area or annual attendance, the reviewed evidence did not establish a reliable park-specific value. Resort figures, ticket targets and undated peak estimates do not establish annual park admissions. These gaps leave the identity and closure intact.
+- Coordinates and English administrative boundaries come from OpenStreetMap contributors under the ODbL, queried via Overpass. No public Nominatim batch was used. Historical outlines, documented host buildings and surviving features take priority over approximate points. Wikidata coordinates used for estimates are CC0. Each estimate has a follow-up under [research notes](../research-notes/). Time zones follow [IANA zone.tab](https://data.iana.org/time-zones/tzdb/zone.tab).
+- Commons searches used names, file claims and categories. When searches returned capacity errors, follow-up title searches or direct file lookups supplied the image check. A missing match means no eligible image was established in this review. Photo credits and licenses accompany each imported image.
+- The combined content passed `pnpm check`. Prior queue results and dispositions remain unchanged.
+
+## Malaysia
+
+### [Angry Birds Activity Park Johor Bahru](../../src/content/parks/angry-birds-activity-park-q95705767.json)
+
+**Publish.** The annual report, operating-rights record and ticket offer identify the Johor venue. Floor areas differ. The agreement does not establish a separate equity split. [2017 entrance and ticket counter](https://commons.wikimedia.org/wiki/File:Angry_Birds_Activity_Park.jpg) imported to `public/uploads/e071571e-b4e0-4d05-a27a-578a76017138.jpg`.
