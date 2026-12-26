@@ -1,19 +1,33 @@
 {
   "id": "q61094458",
   "slug": "okcheon-daecheong-beach-land",
+  "draft": false,
   "wikidataId": "Q61094458",
   "name": "Okcheon Daecheong Beach Land",
   "localName": "대청비치랜드",
   "status": "defunct",
   "address": {
+    "streetAddress": "San 7-1, Janggye-ri, Annae-myeon",
     "locality": "Okcheon County",
+    "region": "North Chungcheong",
     "countryCode": "KR"
   },
-  "administrativeRegionLevel1": {
-    "name": "North Chungcheong",
-    "wikidataId": "Q41066"
+  "geo": {
+    "lat": 36.37729,
+    "lng": 127.63673,
+    "approximate": true
   },
-  "draft": true,
+  "timezone": "Asia/Seoul",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "North Chungcheong"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Okcheon-gun"
+    }
+  ],
   "sources": [
     {
       "name": "Wikidata — Okcheon Daecheong Beach Land",
@@ -28,27 +42,79 @@
     {
       "name": "Okcheon County Council — 323rd session, second plenary meeting, 3 April 2025",
       "url": "https://council.oc.go.kr/viewer/minutes/15565.do",
-      "description": "In item 3-2 the deputy county head dates Daecheong Beach Land’s withdrawal from Janggye to 31 December 2010. The final day of public admission is unspecified. The county continued to develop the surrounding tourist area."
+      "description": "The council records a 1992 opening at Janggye in Annae-myeon, the withdrawal of Daecheong Beach Land on 31 December 2010 and the removal of the rides in 2011. The last day of public admission remains unclear."
+    },
+    {
+      "name": "OpenStreetMap contributors — Janggye Tourist Area",
+      "url": "https://www.openstreetmap.org/way/1187215473",
+      "description": "The mapped lakeside park at Janggye represents the host site. The precise area occupied by the rides is uncertain. The administrative hierarchy comes from an OpenStreetMap reverse lookup at this point (ODbL)."
+    },
+    {
+      "name": "Joongdo Ilbo — 자연속에서 모험을 즐기자, 6 January 2000",
+      "url": "https://m.joongdo.co.kr/view.php?key=20000106000000548",
+      "description": "This visitor guide locates the park at 산 7-1, Janggye-ri, Annae-myeon. It describes the 1992 opening, rides, shops, sledding facilities and local history exhibition. The reported area includes the wider recreation grounds."
+    },
+    {
+      "name": "Okcheon County Council — 124th session, second plenary, 17 November 2003",
+      "url": "https://council.oc.go.kr/viewer/minutes/14028.do",
+      "description": "The county’s culture and public information chief confirms that the county contracted management of the Janggye tourist site to Daecheong Beach Land."
     }
   ],
   "history": [
     {
       "date": "1992",
       "title": "Daecheong Beach Land opened at Janggye",
+      "description": "The lakeside recreation area combined rides and a sledding slope with shops and a local history exhibition.",
       "changes": [
         {
           "path": "status",
           "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Joongdo Ilbo — 자연속에서 모험을 즐기자, 6 January 2000",
+          "url": "https://m.joongdo.co.kr/view.php?key=20000106000000548"
+        },
+        {
+          "name": "Okcheon County Council — 323rd session, second plenary meeting, 3 April 2025",
+          "url": "https://council.oc.go.kr/viewer/minutes/15565.do"
         }
       ]
     },
     {
       "date": "2010",
       "title": "Daecheong Beach Land closed permanently",
+      "description": "The operator withdrew from Janggye on 31 December. The county continued to develop the surrounding tourist area.",
       "changes": [
         {
           "path": "status",
           "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "월간 옥이네 in OhmyNews — Janggye oral history, 4 May 2026",
+          "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003229631&isPc=true"
+        },
+        {
+          "name": "Okcheon County Council — 323rd session, second plenary meeting, 3 April 2025",
+          "url": "https://council.oc.go.kr/viewer/minutes/15565.do"
+        },
+        {
+          "name": "Okcheon County Council — 124th session, second plenary, 17 November 2003",
+          "url": "https://council.oc.go.kr/viewer/minutes/14028.do"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "The amusement facilities were removed",
+      "description": "The rides were dismantled after the operator left the site.",
+      "sources": [
+        {
+          "name": "Okcheon County Council — 323rd session, second plenary meeting, 3 April 2025",
+          "url": "https://council.oc.go.kr/viewer/minutes/15565.do"
         }
       ]
     }
