@@ -3,12 +3,12 @@
   "slug": "universal-studios-moscow",
   "wikidataId": "Q27963797",
   "name": "Universal Studios Moscow",
-  "status": "planned",
+  "status": "cancelled",
   "address": {
     "locality": "Moscow",
     "countryCode": "RU"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "The Moscow Times — 2012 project proposal",
@@ -23,7 +23,139 @@
     {
       "name": "Coasterpedia — Universal Studios Moscow",
       "url": "https://coasterpedia.net/wiki/Universal_Studios_Moscow",
-      "description": "Describes the proposed park as cancelled. Schema has no cancelled park status; planned is retained solely as the closest available draft state, not a claim of active development."
+      "description": "Lists the proposed park as cancelled. The date of formal cancellation is unknown."
+    },
+    {
+      "name": "Moscow 24 · City planning approval, 14 December 2012",
+      "url": "https://www.m24.ru/articles/14122012/10464",
+      "description": "The planning commission approved a proposal at 170 Varshavskoye Shosse. The complex would also have included hotels and a water park."
+    },
+    {
+      "name": "Vedomosti · Relocation proposal, 1 August 2017",
+      "url": "https://www.vedomosti.ru/realty/articles/2017/08/01/727569-pervii-universal-studios",
+      "description": "The developer discussed moving the project from Annino to land in New Moscow near Kommunarka."
+    },
+    {
+      "name": "Vedomosti · Sale of the original site, 14 September 2019",
+      "url": "https://www.vedomosti.ru/realty/articles/2019/09/14/811254-proekt",
+      "description": "The bank sold the company holding the original site. The proposed indoor park would have occupied 150,000 square metres within a larger development. The sale concerns the original site only."
+    },
+    {
+      "name": "Mash · Unbuilt theme park projects, 2024",
+      "url": "https://mash.ru/longread/197973/",
+      "description": "The retrospective follows the 2012 Galactica Park proposal through the 2017 move and describes the project as abandoned. It gives no formal cancellation date."
+    },
+    {
+      "name": "InzhenerAl · Rusinkom industrial complex",
+      "url": "https://ingeneral.ru/projects/kompleks-promyshlennykh-predpriyatiy-ao-rusinkom/",
+      "description": "The engineering firm places Rusinkom’s industrial complex at 170A Varshavskoye Shosse near Annino."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/55609389",
+      "description": "Approximate location of the original proposal only. The pin represents the Rusinkom complex at 170A Varshavskoye Shosse, not the footprint of an operating park or the later alternative in New Moscow. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 55.5812648,
+    "lng": 37.5939546,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Central Federal District"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Moscow"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Chertanovo Yuzhnoye District"
+    }
+  ],
+  "timezone": "Europe/Moscow",
+  "history": [
+    {
+      "date": "2012-04",
+      "title": "Plans for an indoor Universal Studios park in Moscow emerge",
+      "description": "The proposed park was part of the larger Galactica Park complex in southern Moscow.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "planned"
+        }
+      ],
+      "sources": [
+        {
+          "name": "The Moscow Times — 2012 project proposal",
+          "url": "https://www.themoscowtimes.com/2012/04/16/moscow-eyed-for-nbcuniversal-theme-park-a14134",
+          "description": "Reports a proposed Galactica Park, not an operating theme park."
+        },
+        {
+          "name": "Vedomosti · Sale of the original site, 14 September 2019",
+          "url": "https://www.vedomosti.ru/realty/articles/2019/09/14/811254-proekt",
+          "description": "The bank sold the company holding the original site. The proposed indoor park would have occupied 150,000 square metres within a larger development. The sale concerns the original site only."
+        }
+      ]
+    },
+    {
+      "date": "2012-12",
+      "title": "The planning commission approves the original site",
+      "description": "The map shows the approximate location of the original proposal at 170 Varshavskoye Shosse in Annino.",
+      "sources": [
+        {
+          "name": "Moscow 24 · City planning approval, 14 December 2012",
+          "url": "https://www.m24.ru/articles/14122012/10464",
+          "description": "The planning commission approved a proposal at 170 Varshavskoye Shosse. The complex would also have included hotels and a water park."
+        }
+      ]
+    },
+    {
+      "date": "2017-08",
+      "title": "The developer proposes moving the project to New Moscow",
+      "description": "The developer identified land near Kommunarka as an alternative to the original site.",
+      "sources": [
+        {
+          "name": "RBC — project moved",
+          "url": "https://realty.rbc.ru/news/59814ff09a79471702c0da5f",
+          "description": "Reports a later change of proposed site, so the original project site must not be treated as settled."
+        },
+        {
+          "name": "Vedomosti · Relocation proposal, 1 August 2017",
+          "url": "https://www.vedomosti.ru/realty/articles/2017/08/01/727569-pervii-universal-studios",
+          "description": "The developer discussed moving the project from Annino to land in New Moscow near Kommunarka."
+        }
+      ]
+    },
+    {
+      "date": "2019-09",
+      "title": "The company holding the original site is sold",
+      "sources": [
+        {
+          "name": "Vedomosti · Sale of the original site, 14 September 2019",
+          "url": "https://www.vedomosti.ru/realty/articles/2019/09/14/811254-proekt",
+          "description": "The bank sold the company holding the original site. The proposed indoor park would have occupied 150,000 square metres within a larger development. The sale concerns the original site only."
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "A retrospective describes the unbuilt project as abandoned",
+      "description": "The park never opened. The date refers to the published account, as no formal cancellation date has been established.",
+      "sources": [
+        {
+          "name": "Mash · Unbuilt theme park projects, 2024",
+          "url": "https://mash.ru/longread/197973/",
+          "description": "The retrospective follows the 2012 Galactica Park proposal through the 2017 move and describes the project as abandoned. It gives no formal cancellation date."
+        },
+        {
+          "name": "Coasterpedia — Universal Studios Moscow",
+          "url": "https://coasterpedia.net/wiki/Universal_Studios_Moscow",
+          "description": "Lists the proposed park as cancelled. The date of formal cancellation is unknown."
+        }
+      ]
     }
   ]
 }
