@@ -5,14 +5,11 @@
   "name": "Sunnyside Amusement Park",
   "status": "defunct",
   "address": {
-    "locality": "Ontario",
+    "locality": "Toronto",
+    "region": "Ontario",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "Ontario",
-    "wikidataId": "Q1904"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Wikidata: Q3503945 (Sunnyside Amusement Park)",
@@ -58,6 +55,98 @@
       "name": "National Carousel Association (NCA): Census of Classic Wood Carousels (Condensed)",
       "url": "https://www.carousels.org/USACensus/stdqueries/census-cCLA.html",
       "description": "Confirms the 1922 3-row Dentzel carousel operated at Sunnyside Park, Toronto from 1922 to 1954 before relocating to Disneyland in Anaheim, California in 1955 as King Arthur Carrousel (corroborated by Disney A to Z, https://d23.com/a-to-z/king-arthur-carrousel/, and already recorded on attractions/q6411254). Checked 2026-12-24."
+    },
+    {
+      "name": "OpenStreetMap contributors — Sunnyside Amusement Park",
+      "url": "https://www.openstreetmap.org/node/13890767009",
+      "description": "The Wikidata point represents the Lake Ontario amusement strip near the foot of Roncesvalles Avenue. Road construction changed the shoreline grounds. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 43.6379,
+    "lng": -79.4508,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Ontario"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Toronto"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Parkdale—High Park"
+    },
+    {
+      "adminLevel": 10,
+      "name": "South Parkdale"
+    }
+  ],
+  "timezone": "America/Toronto",
+  "history": [
+    {
+      "date": "1922",
+      "title": "Sunnyside opened on Toronto’s waterfront",
+      "description": "The Toronto Harbour Commissioners created the waterfront recreation area on reclaimed land.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "City of Toronto Archives: Turning on Toronto - Leisure After Sundown",
+          "url": "https://www.toronto.ca/explore-enjoy/history-art-culture/online-exhibits/web-exhibits/web-exhibits-local-government/turning-on-toronto-a-history-of-toronto-hydro/turning-on-toronto-leisure-after-sundown/"
+        },
+        {
+          "name": "Toronto Public Library Local History & Genealogy Blog (28 June 2016): Remembering Sunnyside Amusement Park and Bathing Pavilion on June 28",
+          "url": "https://blogs.tpl.ca/local-history-genealogy/2016/06/remembering-sunnyside-amusement-park-and-bathing-pavilion-june-28-snapshots-in-history/"
+        }
+      ]
+    },
+    {
+      "date": "1922-06-28",
+      "title": "The bathing pavilion opened",
+      "description": "Mayor Charles Maguire opened the pavilion designed by Alfred H. Chapman.",
+      "sources": [
+        {
+          "name": "Toronto Public Library Local History & Genealogy Blog (28 June 2016): Remembering Sunnyside Amusement Park and Bathing Pavilion on June 28",
+          "url": "https://blogs.tpl.ca/local-history-genealogy/2016/06/remembering-sunnyside-amusement-park-and-bathing-pavilion-june-28-snapshots-in-history/"
+        }
+      ]
+    },
+    {
+      "date": "1955",
+      "title": "Final summer at Sunnyside",
+      "description": "Demolition for the Gardiner Expressway began in December and continued into 1956. The bathing pavilion and Palais Royale survived.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "City of Toronto Archives: Turning on Toronto - Leisure After Sundown",
+          "url": "https://www.toronto.ca/explore-enjoy/history-art-culture/online-exhibits/web-exhibits/web-exhibits-local-government/turning-on-toronto-a-history-of-toronto-hydro/turning-on-toronto-leisure-after-sundown/"
+        },
+        {
+          "name": "Toronto Public Library Local History & Genealogy Blog (28 June 2016): Remembering Sunnyside Amusement Park and Bathing Pavilion on June 28",
+          "url": "https://blogs.tpl.ca/local-history-genealogy/2016/06/remembering-sunnyside-amusement-park-and-bathing-pavilion-june-28-snapshots-in-history/"
+        },
+        {
+          "name": "The Canadian Encyclopedia (James H. Marsh, archived 24 April 2024): Toronto Feature: Sunnyside Pavilion",
+          "url": "https://web.archive.org/web/20240424092533id_/https://www.thecanadianencyclopedia.ca/en/article/toronto-feature-sunnyside-pavilion"
+        },
+        {
+          "name": "Palais Royale Ballroom: Our History",
+          "url": "https://www.palaisroyale.ca/our-history/"
+        }
+      ]
     }
   ]
 }
