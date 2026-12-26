@@ -65,6 +65,7 @@ describe("getParkSubdivision", () => {
     ["LU", 6, "Canton Esch-sur-Alzette"],
     ["MX", 4, "Jalisco"],
     ["HU", 6, "Heves"],
+    ["ID", 4, "South Sulawesi"],
     ["IE", 6, "County Waterford"],
     ["LV", 5, "Riga"],
     ["PT", 4, "Madeira"],

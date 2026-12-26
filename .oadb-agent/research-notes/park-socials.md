@@ -3560,13 +3560,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q423559; https://page.line.me/mee7435s; https://kaigaifxbest.com/; https://page.line.me/mee7435s
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Trans Studio Makassar — q7833687
-
-- Record: `src/content/parks/trans-studio-makassar-q7833687.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7833687; https://transstudiomks.wixsite.com/transstudio; http://transstudioworld.net; https://id.linkedin.com/company/trans-studio-makassar
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Traumlandpark — q2450363
 
 - Record: `src/content/parks/traumlandpark-q2450363.json`; outcome: `notInvestigated`.
