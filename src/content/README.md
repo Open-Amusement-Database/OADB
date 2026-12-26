@@ -141,6 +141,11 @@ Parks require an `address` and `status`. They can include `geo`, `destinationId`
 `operation`. Order OpenStreetMap `admin_level` entries in `administrativeHierarchy` from the
 country down to the most local boundary.
 
+Park status `cancelled` describes a documented project abandoned before public opening, including
+one where construction began. A project still in development is `planned`. An operating park
+that permanently shut down is `defunct`. A lapse in announcements alone does not establish
+cancellation. Dated project milestones and their sources belong in `history`.
+
 Destinations are classified as `shared-site` or `resort`. They can include ownership, operation,
 accommodations (`hotel`, `holiday-village`, `campsite`) and waterparks with a name and website.
 

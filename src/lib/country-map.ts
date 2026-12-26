@@ -8,6 +8,7 @@ export type CountryMapPark = Pick<
 export type CountryMapFilters = {
   includeDefunct: boolean;
   includePlanned: boolean;
+  includeCancelled?: boolean;
 };
 
 export type CountryMapParkProperties = {
@@ -104,7 +105,8 @@ export function isCountryMapParkVisible(
 ): boolean {
   return (
     (park.status !== "defunct" || filters.includeDefunct) &&
-    (park.status !== "planned" || filters.includePlanned)
+    (park.status !== "planned" || filters.includePlanned) &&
+    (park.status !== "cancelled" || filters.includeCancelled === true)
   );
 }
 

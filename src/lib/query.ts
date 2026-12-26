@@ -82,6 +82,7 @@ export const labels: Record<string, string> = {
   operating: "Operating",
   closed: "Closed",
   planned: "Planned",
+  cancelled: "Cancelled",
   defunct: "Defunct",
   removed: "Removed",
   sbno: "Standing but not operating",

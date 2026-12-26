@@ -78,6 +78,13 @@ describe("water-park facilities", () => {
     expect(hasWaterpark({}, destination)).toBe(false);
     expect(hasWaterpark({ destinationId: "site" }, destination)).toBe(true);
     expect(hasWaterpark({ destinationId: "site" }, { ...destination, draft: true })).toBe(false);
+    const cancelled = parksSchema.parse({
+      ...park,
+      status: "cancelled",
+      waterparks: [{ name: "Unbuilt", status: "cancelled" }],
+    });
+    expect(cancelled.status).toBe("cancelled");
+    expect(hasWaterpark(cancelled)).toBe(false);
     const historical = { name: "Old", status: "defunct" as const };
     const candidate = {
       waterparks: [

@@ -400,7 +400,7 @@ const zAccommodation = z
   })
   .strict();
 
-const zParkStatus = z.enum(["operating", "closed", "defunct", "planned"]);
+const zParkStatus = z.enum(["operating", "closed", "defunct", "planned", "cancelled"]);
 
 const zWaterpark = z
   .object({

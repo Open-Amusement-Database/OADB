@@ -188,7 +188,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   parks: define("parks", "Parks", "Park", parksSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "localName", "slug", "id", "countryCode", "website", "wikipedia"],
+    searchFields: ["name", "localName", "slug", "id", "status", "countryCode", "website", "wikipedia"],
     relationships: [
       { path: "destinationId", collection: "destinations" },
       { path: "featuredAttractionIds.*", collection: "attractions", multiple: true },

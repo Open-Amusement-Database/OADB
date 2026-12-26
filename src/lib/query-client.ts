@@ -71,7 +71,7 @@ function choices(field: string) {
   switch (field) {
     case "status":
       return table === "parks"
-        ? ["operating", "defunct", "closed", "planned"]
+        ? ["operating", "defunct", "closed", "planned", "cancelled"]
         : ["operating", "removed", "defunct", "planned", "underConstruction", "sbno"];
     case "country":
       return countries;
