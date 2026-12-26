@@ -547,10 +547,8 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Disneyland Abu Dhabi — q134392411
 
-- Record: `src/content/parks/disneyland-abu-dhabi-q134392411.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134392411; https://visitabudhabi.ae/en/things-to-do/adventure/theme-parks/disneyland-abu-dhabi
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- No dedicated account found on 26 December 2026. [Experience Abu Dhabi](https://visitabudhabi.ae/en/things-to-do/adventure/theme-parks/disneyland-abu-dhabi) links to the [project page](https://www.yasisland.com/en/disney), whose social links all belong to Yas Island.
+- Check for a park-specific profile when Disney or Miral launches a visitor site or announces ticket sales.
 
 ### DisneyQuest — q2777866
 
