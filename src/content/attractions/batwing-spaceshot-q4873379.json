@@ -5,6 +5,70 @@
   "parkId": "q1417567",
   "name": "Batwing Spaceshot",
   "status": "operating",
-  "description": "thrill ride located at Warner Bros. Movie World on the Gold Coast, Australia",
-  "draft": true
+  "description": "An S&S Space Shot tower that launches 16 riders skyward with compressed air.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "rideModel": {
+    "rideModelId": "s-and-s-tower-ride-space-shot"
+  },
+  "heightRestrictionCm": {
+    "min": 123
+  },
+  "capacity": {
+    "seatsPerVehicle": 16
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 60
+    },
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 72,
+          "sources": [
+            {
+              "name": "Warner Bros. Movie World",
+              "url": "https://movieworld.com.au/attractions/batwing-spaceshot",
+              "description": "Pneumatic launch tower in operation, with 123 cm minimum, almost 60 m height, 72 km/h maximum and 3.5 g."
+            }
+          ]
+        },
+        {
+          "value": 75,
+          "sources": [
+            {
+              "name": "Movie World — Attractions Sensory Guide",
+              "url": "https://assets.ctfassets.net/4398fxjf8451/6kL4KNOBvU1gucT3BvqWCC/f510ba36992efde30c3ec1fb7be86161/wbmw2602193-Attraction-Sensory-Guide.pdf",
+              "description": "The 2026 sensory guide lists 75 km/h, compared with 72 km/h on the dedicated ride page."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "Warner Bros. Movie World",
+      "url": "https://movieworld.com.au/attractions/batwing-spaceshot",
+      "description": "Pneumatic launch tower in operation, with 123 cm minimum, almost 60 m height, 72 km/h maximum and 3.5 g."
+    },
+    {
+      "name": "Parkz — Batwing shoots towards completion",
+      "url": "https://www1.parkz.com.au/article/2006/12/18/100-Batwing_shoots_towards_completion.html",
+      "description": "Contemporary construction report identifies S&S, pneumatic vertical launch, 60 m tower and four seats on each face."
+    },
+    {
+      "name": "Movie World — Attractions Sensory Guide",
+      "url": "https://assets.ctfassets.net/4398fxjf8451/6kL4KNOBvU1gucT3BvqWCC/f510ba36992efde30c3ec1fb7be86161/wbmw2602193-Attraction-Sensory-Guide.pdf",
+      "description": "The 2026 sensory guide lists 75 km/h, compared with 72 km/h on the dedicated ride page."
+    }
+  ],
+  "imageIds": [
+    "203a8734-a371-49c9-bc99-be97cb26da0f"
+  ],
+  "primaryImageId": "203a8734-a371-49c9-bc99-be97cb26da0f"
 }

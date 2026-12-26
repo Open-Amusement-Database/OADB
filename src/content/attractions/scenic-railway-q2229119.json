@@ -3,10 +3,33 @@
   "slug": "scenic-railway",
   "wikidataId": "Q2229119",
   "parkId": "q2750308",
-  "name": "Scenic Railway",
+  "name": "The Great Scenic Railway",
   "status": "operating",
-  "description": "iconic ride at Luna Park, Melbourne, Victoria, Australia",
-  "draft": true,
+  "description": "A wooden roller coaster that follows the perimeter of Luna Park Melbourne, with a brakeman riding aboard each train.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "la-thompson-scenic-railway"
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "la-thompson-scenic-railway-company",
+      "role": "designer"
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 110
+  },
+  "trajectory": {
+    "lengthM": 967,
+    "trackMaterial": "wood",
+    "metrics": {
+      "heightM": 16,
+      "maxSpeedKmh": 60
+    }
+  },
   "location": {
     "lat": -37.8682625,
     "lng": 144.9762237
@@ -16,6 +39,83 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/9054967172",
       "description": "OpenStreetMap node coordinates for The Great Scenic Railway. Matched by Wikidata name variant and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Luna Park Melbourne — The Great Scenic Railway",
+      "url": "https://lunapark.com.au/rides-and-attractions/all-rides/the-great-scenic-railway/",
+      "description": "Confirms the current attraction name, wooden track, 967 m track length, 16 m height, 60 km/h speed and the 100 cm accompanied and 110 cm independent height thresholds."
+    },
+    {
+      "name": "National Trust of Australia (Victoria) — Luna Park Face and Scenic Railway",
+      "url": "https://vhdstaging.heritagecouncil.vic.gov.au/places/66627/download-report",
+      "description": "Identifies the L. A. Thompson Scenic Railway Company as the ride designer and describes its onboard brakeman."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1912-12-13",
+      "title": "Scenic Railway opens",
+      "sources": [
+        {
+          "name": "Luna Park Melbourne — Park history timeline",
+          "url": "https://lunapark.com.au/wp-content/uploads/2021/12/Luna-Park-History-Document-Download.pdf#page=2",
+          "description": "Records guests riding on the park's opening day."
+        }
+      ]
+    },
+    {
+      "date": "1913",
+      "title": "Railway overhauled after its first season",
+      "sources": [
+        {
+          "name": "Robert Lashmore — Luna Park Melbourne Ghost Train History",
+          "url": "https://www.tunneloflaffs.com/ghosttrain/gtindex.html",
+          "description": "Describes work during the winter of 1913."
+        }
+      ]
+    },
+    {
+      "date": "1981",
+      "title": "Temporarily closed after the Giggle Palace fire",
+      "sources": [
+        {
+          "name": "Luna Park Melbourne — Park history timeline",
+          "url": "https://lunapark.com.au/wp-content/uploads/2021/12/Luna-Park-History-Document-Download.pdf#page=3",
+          "description": "Documents the temporary closure of the Scenic Railway and Big Dipper following the 1981 fire."
+        }
+      ]
+    },
+    {
+      "date": "1982-03",
+      "title": "Scenic Railway reopens",
+      "sources": [
+        {
+          "name": "Luna Park Melbourne — Park history timeline",
+          "url": "https://lunapark.com.au/wp-content/uploads/2021/12/Luna-Park-History-Document-Download.pdf#page=3",
+          "description": "Dates the return to operation of the Scenic Railway and Big Dipper to March 1982."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Restoration completed",
+      "sources": [
+        {
+          "name": "Luna Park Melbourne — Historical timeline",
+          "url": "https://lunapark.com.au/wp-content/uploads/2021/12/Luna-Park-History-Document-Download.pdf#page=4",
+          "description": "Work began in 2007 following drought-related soil instability."
+        },
+        {
+          "name": "Richard Bannister — Coaster Trips",
+          "url": "https://www.bannister.org/coasters/trips/2008/0315.htm",
+          "description": "Reports the railway closed for refurbishment in March 2008."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "6e8557fc-08a2-43ff-b260-416513c18f38",
+    "a9ca924e-1169-42ae-8883-6ec2aa517a14"
+  ],
+  "primaryImageId": "6e8557fc-08a2-43ff-b260-416513c18f38"
 }

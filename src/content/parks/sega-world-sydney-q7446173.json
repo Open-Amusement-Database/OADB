@@ -3,7 +3,7 @@
   "slug": "sega-world-sydney",
   "wikidataId": "Q7446173",
   "name": "Sega World Sydney",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "New South Wales",
     "countryCode": "AU"
@@ -12,5 +12,37 @@
     "name": "New South Wales",
     "wikidataId": "Q3224"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Sydney Harbour Foreshore Authority — Darling Walk preliminary assessment (2006)",
+      "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP08_0093%2120190805T060105.381+GMT#page=5",
+      "description": "Identifies Sega World as the purpose-built indoor entertainment venue at Darling Walk and confirms it had ceased operating."
+    },
+    {
+      "name": "Darling Walk public domain works project application (2009)",
+      "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=MP08_0093%2120190805T060019.800+GMT#page=17",
+      "description": "Documents the demolition of the former Sega World building and the redevelopment of its site."
+    }
+  ],
+  "history": [
+    {
+      "date": "2000-11",
+      "title": "Sega World Sydney closes permanently",
+      "sources": [
+        {
+          "name": "Angus Kidman — Big Dipper, The Bulletin (12 December 2001)",
+          "url": "https://www.gusworld.com.au/writing/dipper.htm",
+          "description": "Reports the November 2000 closure and the auction of the park's contents the following March."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }

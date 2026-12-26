@@ -1,0 +1,149 @@
+{
+  "id": "sea-world-pirate-ship",
+  "slug": "funfields-blackbeards-fury",
+  "draft": false,
+  "name": "Blackbeard’s Fury",
+  "sources": [
+    {
+      "name": "Funfields — Blackbeard’s Fury",
+      "url": "https://www.funfields.com.au/attractions/blackbeards-fury-pirate-ship-ride/",
+      "description": "The pirate ship is in operation. The minimum accompanied and solo heights apply at Funfields."
+    },
+    {
+      "name": "Parkz — Blackbeard’s Fury",
+      "url": "https://parkz.com.au/attraction/blackbeards-fury/info",
+      "description": "Identifies the former Sea World ship and its HUSS manufacture. The 2009 date refers to Funfields."
+    },
+    {
+      "name": "Wikipedia — List of former Sea World attractions",
+      "url": "https://en.wikipedia.org/wiki/List_of_former_Sea_World_attractions",
+      "description": "Historical inventory for Sea World on the Gold Coast, including former names, uses and dates where known."
+    },
+    {
+      "name": "Wikipedia — Funfields",
+      "url": "https://en.wikipedia.org/wiki/Funfields",
+      "description": "Dates the purchase from Sea World to 2009. Its table gives 1984 as the earlier opening, while the Sea World chronology gives 1981."
+    },
+    {
+      "name": "Wikipedia — Sea World (Australia)",
+      "url": "https://en.wikipedia.org/wiki/Sea_World_(Australia)",
+      "description": "Gold Coast park chronology, including former attractions and changes to the site."
+    }
+  ],
+  "parkId": "q5509137",
+  "status": "operating",
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "huss-park-attractions"
+  ],
+  "rideModel": {
+    "rideModelId": "huss-pirate-ship"
+  },
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 135
+  },
+  "history": [
+    {
+      "title": "Pirate Ship opens at Sea World",
+      "dateCandidates": [
+        {
+          "date": "1981",
+          "sources": [
+            {
+              "name": "Wikipedia — Sea World (Australia)",
+              "url": "https://en.wikipedia.org/wiki/Sea_World_(Australia)",
+              "description": "Gold Coast park chronology, including former attractions and changes to the site."
+            }
+          ]
+        },
+        {
+          "date": "1984",
+          "sources": [
+            {
+              "name": "Wikipedia — Funfields",
+              "url": "https://en.wikipedia.org/wiki/Funfields",
+              "description": "Dates the purchase from Sea World to 2009. Its table gives 1984 as the earlier opening, while the Sea World chronology gives 1981."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-park-attractions"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-pirate-ship"
+          }
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Pirate Ship at Sea World",
+      "imageIds": [
+        "65463829-c530-4959-bc97-f662fba7d70b"
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Closed",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Funfields acquires the ship",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q505518",
+          "newValue": "q5509137"
+        },
+        {
+          "path": "name",
+          "oldValue": "Pirate Ship",
+          "newValue": "Blackbeard’s Fury"
+        },
+        {
+          "path": "slug",
+          "oldValue": "sea-world-pirate-ship",
+          "newValue": "funfields-blackbeards-fury"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Parkz — Blackbeard’s Fury",
+          "url": "https://parkz.com.au/attraction/blackbeards-fury/info",
+          "description": "Identifies the former Sea World ship and its HUSS manufacture. The 2009 date refers to Funfields."
+        },
+        {
+          "name": "Wikipedia — Funfields",
+          "url": "https://en.wikipedia.org/wiki/Funfields",
+          "description": "Dates the purchase from Sea World to 2009. Its table gives 1984 as the earlier opening, while the Sea World chronology gives 1981."
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Opens at Funfields",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

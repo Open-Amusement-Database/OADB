@@ -3,14 +3,41 @@
   "slug": "wonderland-city",
   "wikidataId": "Q8031897",
   "name": "Wonderland City",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "New South Wales",
+    "locality": "Tamarama",
     "countryCode": "AU"
   },
   "administrativeRegionLevel1": {
     "name": "New South Wales",
     "wikidataId": "Q3224"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Waverley Library — Wonderland City (2008)",
+      "url": "https://www.waverley.nsw.gov.au/__data/assets/pdf_file/0009/159354/Wonderland_City.pdf#page=1",
+      "description": "Identifies William Anderson's outdoor amusement park at Tamarama and documents its opening on 1 December 1906 and its promotion as comparable to Coney Island and White City."
+    }
+  ],
+  "history": [
+    {
+      "date": "1911",
+      "title": "Wonderland City closes permanently",
+      "sources": [
+        {
+          "name": "Waverley Council — Waverley Heritage Policy (2007)",
+          "url": "https://www.waverley.nsw.gov.au/__data/assets/pdf_file/0016/2509/WHPOlicy.pdf#page=70",
+          "description": "Dates the amusement park's closure to 1911 and documents the acquisition of land fronting the bay for public recreation in 1920 and its proclamation as Tamarama Park."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }

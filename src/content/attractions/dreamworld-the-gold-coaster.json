@@ -1,0 +1,199 @@
+{
+  "id": "dreamworld-the-gold-coaster",
+  "slug": "dreamworld-the-gold-coaster",
+  "draft": false,
+  "name": "The Gold Coaster",
+  "sources": [
+    {
+      "name": "The Gold Coaster: 70s-Style Looping Coaster | Dreamworld",
+      "url": "https://www.dreamworld.com.au/rides-and-attractions/the-gold-coaster/",
+      "description": "Current experience and visitor requirements at Dreamworld, checked 26 December 2026."
+    },
+    {
+      "name": "Dreamworld visitor map, accessed 26 December 2026",
+      "url": "https://dreamworld.cdn.prismic.io/dreamworld/bQNblv5CVj8r5Wk0_A4ParkMapDIGITAL.pdf"
+    },
+    {
+      "name": "The Gold Coaster - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Gold_Coaster",
+      "description": "Credits Arrow design and Melbourne fabrication by Able Leisure, and traces the modified supports, relocation and subsequent train replacement."
+    },
+    {
+      "name": "From Big Dipper to Cyclone to Hot Wheels SideWinder | Parkz - Theme Parks",
+      "url": "https://www.parkz.com.au/article/2015/12/26/374-From_Big_Dipper_to_Cyclone_to_Hot_Wheels_SideWinder.html"
+    },
+    {
+      "name": "Australian Zoo and Theme Park Atlas, Dreamworld map history",
+      "url": "https://auszooatlas.blogspot.com/2020/06/dreamworld-history.html"
+    }
+  ],
+  "parkId": "q1256280",
+  "attractionType": "ride",
+  "status": "operating",
+  "description": "This looping coaster first ran above the midway at Luna Park Sydney. A new Vekoma train arrived during its 2015 refurbishment.",
+  "enclosingParkRegionId": "dreamworld-ocean-parade",
+  "rideModel": {
+    "rideModelId": "arrow-multi-loop-coaster"
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "capacity": {
+    "simultaneousRiders": 24
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 40,
+      "inversionsCount": 2,
+      "maxGForce": 3
+    },
+    "lengthM": 900,
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 75,
+          "sources": [
+            {
+              "name": "The Gold Coaster: 70s-Style Looping Coaster | Dreamworld",
+              "url": "https://www.dreamworld.com.au/rides-and-attractions/the-gold-coaster/",
+              "description": "Current operator figures panel for this configuration."
+            }
+          ]
+        },
+        {
+          "value": 85,
+          "sources": [
+            {
+              "name": "The Gold Coaster: 70s-Style Looping Coaster | Dreamworld",
+              "url": "https://www.dreamworld.com.au/rides-and-attractions/the-gold-coaster/",
+              "description": "Introductory copy on the same page and the historical account."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "title": "Big Dipper opens at Luna Park Sydney",
+      "date": "1995-01-21",
+      "sources": [
+        {
+          "name": "The Gold Coaster - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Gold_Coaster"
+        },
+        {
+          "name": "From Big Dipper to Cyclone to Hot Wheels SideWinder | Parkz - Theme Parks",
+          "url": "https://www.parkz.com.au/article/2015/12/26/374-From_Big_Dipper_to_Cyclone_to_Hot_Wheels_SideWinder.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arrow-dynamics"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "arrow-multi-loop-coaster"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Final operation in Sydney",
+      "date": "2001-01-27",
+      "sources": [
+        {
+          "name": "The Gold Coaster - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Gold_Coaster"
+        }
+      ]
+    },
+    {
+      "title": "Purchased for relocation to Dreamworld",
+      "date": "2001-05",
+      "sources": [
+        {
+          "name": "The Gold Coaster - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Gold_Coaster"
+        },
+        {
+          "name": "Australian Zoo and Theme Park Atlas, Dreamworld map history",
+          "url": "https://auszooatlas.blogspot.com/2020/06/dreamworld-history.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q1165470",
+          "newValue": "q1256280"
+        },
+        {
+          "path": "name",
+          "oldValue": "Big Dipper",
+          "newValue": "Cyclone"
+        },
+        {
+          "path": "slug",
+          "oldValue": "luna-park-sydney-big-dipper",
+          "newValue": "dreamworld-the-gold-coaster"
+        }
+      ]
+    },
+    {
+      "title": "Cyclone opens at Dreamworld",
+      "date": "2001-12-26",
+      "sources": [
+        {
+          "name": "The Gold Coaster - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Gold_Coaster"
+        }
+      ]
+    },
+    {
+      "title": "Renamed Hot Wheels SideWinder",
+      "date": "2015-12-26",
+      "sources": [
+        {
+          "name": "From Big Dipper to Cyclone to Hot Wheels SideWinder | Parkz - Theme Parks",
+          "url": "https://www.parkz.com.au/article/2015/12/26/374-From_Big_Dipper_to_Cyclone_to_Hot_Wheels_SideWinder.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Cyclone",
+          "newValue": "Hot Wheels SideWinder"
+        }
+      ]
+    },
+    {
+      "title": "Renamed The Gold Coaster",
+      "date": "2020-12-20",
+      "sources": [
+        {
+          "name": "The Gold Coaster - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Gold_Coaster"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Hot Wheels SideWinder",
+          "newValue": "The Gold Coaster"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "max": 205,
+    "min": 120
+  },
+  "imageIds": [
+    "07122d58-53b7-4f6c-af98-fb4a804ae693"
+  ],
+  "primaryImageId": "07122d58-53b7-4f6c-af98-fb4a804ae693"
+}
