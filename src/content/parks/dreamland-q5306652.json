@@ -5,14 +5,12 @@
   "name": "Dreamland",
   "status": "defunct",
   "address": {
+    "streetAddress": "The Esplanade",
     "locality": "St Kilda",
+    "region": "Victoria",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "Victoria",
-    "wikidataId": "Q36687"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Luna Park Melbourne · About Luna Park",
@@ -28,6 +26,88 @@
       "name": "Australian Variety Theatre Archive · Dreamland",
       "url": "https://ozvta.com/industry-misc-1/2/",
       "description": "Places the amusement park on the Esplanade in St Kilda and reports closure around October or November 1907, followed by demolition of most facilities in 1909."
+    },
+    {
+      "name": "OpenStreetMap contributors — Luna Park",
+      "url": "https://www.openstreetmap.org/way/15477129",
+      "description": "The estimate is inside the later Luna Park grounds. The operator places Dreamland on this site, but its original perimeter is uncertain. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1906-11-02",
+      "title": "Dreamland opens on the Esplanade",
+      "sources": [
+        {
+          "name": "Victorian Heritage Database · Luna Park",
+          "url": "https://vhd-dr.heritage.vic.gov.au/places/1102/download-report"
+        },
+        {
+          "name": "Australian Variety Theatre Archive · Dreamland",
+          "url": "https://ozvta.com/industry-misc-1/2/"
+        }
+      ],
+      "description": "E. S. Salambo developed the park, which mixed mechanical amusements with film screenings and live vaudeville.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1907",
+      "title": "Dreamland closes after a year",
+      "sources": [
+        {
+          "name": "Luna Park Melbourne · About Luna Park",
+          "url": "https://lunapark.com.au/about-luna-park/"
+        },
+        {
+          "name": "Australian Variety Theatre Archive · Dreamland",
+          "url": "https://ozvta.com/industry-misc-1/2/"
+        }
+      ],
+      "description": "The Australian Variety Theatre Archive places the closure around October or November. Salambo still owned the park when he filed for bankruptcy in January 1908.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "1912-12-13",
+      "title": "Luna Park opens on the former Dreamland site",
+      "sources": [
+        {
+          "name": "Luna Park Melbourne · About Luna Park",
+          "url": "https://lunapark.com.au/about-luna-park/"
+        }
+      ],
+      "description": "The St Kilda site had stood vacant for several years."
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Victoria"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Port Phillip"
+    },
+    {
+      "adminLevel": 9,
+      "name": "St Kilda"
+    }
+  ],
+  "geo": {
+    "lat": -37.8680307,
+    "lng": 144.9767494,
+    "approximate": true
+  },
+  "timezone": "Australia/Melbourne",
+  "wikipedia": "https://en.wikipedia.org/wiki/Dreamland_(Melbourne_amusement_park)"
 }

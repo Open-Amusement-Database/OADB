@@ -47,3 +47,7 @@ The review covers park identity, status, names, site, address, dates, operation,
 ### [Dazzeland](../../src/content/parks/dazzleland-q5243699.json)
 
 **Publish.** The centre and ABC identify the indoor park and distinguish the announcement from the closure. The centre’s owners and opening crowd cannot be assigned directly to the park. The Commons match depicts coupon tickets. No park view was verified.
+
+### [Dreamland](../../src/content/parks/dreamland-q5306652.json)
+
+**Publish.** The operator distinguishes the predecessor. Salambo is identified, but accounts differ on the company’s legal style. The extent of the leased reserve is distinct from the visitor area. Commons results were unrelated to this St Kilda park.
