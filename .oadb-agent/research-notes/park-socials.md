@@ -1520,13 +1520,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7135338; http://www.londonparamount.info; https://nsip-documents.planninginspectorate.gov.uk/published-documents/BC080001-000365-4.1%20Statement%20of%20Reasons.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Lost World of Tambun — q21634292
-
-- Record: `src/content/parks/lost-world-of-tambun-q21634292.json`; outcome: `conflicting`.
-- Gap: Official contact page links Sunway Lagoon Studios profiles, which describe a different attraction; do not transfer these accounts to Tambun.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q21634292; http://sunwaylostworldoftambun.com/; https://sunwaylostworldoftambun.com/; https://sites.google.com/view/lwot/contact
-- Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
-
 ### Lotte World — q494668
 
 - Record: `src/content/parks/lotte-world-q494668.json`; outcome: `notFound`.
