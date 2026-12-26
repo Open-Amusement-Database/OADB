@@ -3,27 +3,74 @@
   "slug": "real-madrid-world-stars-flyer",
   "draft": false,
   "parkId": "q33262691",
+  "enclosingParkRegionId": "real-madrid-world-stars-universe",
   "name": "Stars Flyer",
   "status": "operating",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "A tower swing in Stars Universe. The ride first operated on the same site as Bollywood SkyFlyer.",
+  "description": "A tower swing with suspended seats that circle the mast as they rise. The ride first operated here as Bollywood SkyFlyer.",
+  "location": {
+    "lat": 24.9230387,
+    "lng": 55.0095986
+  },
+  "capacity": {
+    "ridersPerCycle": 24
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 140
+    }
+  },
   "manufacturerIds": [
     "funtime-industries"
   ],
   "rideModel": {
     "rideModelId": "funtime-starflyer"
   },
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 130
+  },
   "sources": [
     {
-      "name": "Dubai Parks and Resorts — Stars Flyer",
+      "name": "Real Madrid World — Stars Flyer",
       "url": "https://www.dubaiparksandresorts.com/en/realmadridworld/attraction/stars-flyer",
-      "description": "Lists Stars Flyer in the Stars Universe area of Real Madrid World."
+      "description": "Lists Stars Flyer in Stars Universe and describes the experience."
+    },
+    {
+      "name": "Real Madrid World — visitor map and height guide",
+      "url": "https://www.dubaiparksandresorts.com/sites/default/files/2024-11/RMW24_002_ParkMapDigital_0.pdf",
+      "description": "Number 12 in Stars Universe. The guide gives the minimum and solo heights in centimetres."
+    },
+    {
+      "name": "Onride — 2023 visit and comparison after conversion",
+      "url": "https://klassik.onride.de/viewtopic.php?t=90412",
+      "description": "Identifies the same Funtime StarFlyer before and after the retheme. An alternative 143 m estimate has no stated measurement basis."
+    },
+    {
+      "name": "Dubai Holding — opening day, 9 April 2024",
+      "url": "https://www.dubaiholding.com/en/media-hub/press-releases/real-madrid-worlds-official-opening-day-is-today",
+      "description": "Lists Stars Flyer at 460 feet, approximately 140 metres."
+    },
+    {
+      "name": "Real Madrid — November inauguration",
+      "url": "https://www.realmadrid.com/en-US/news/club/latest-news/inauguracion-oficial-en-dubai-de-real-madrid-world-el-primer-parque-tematico-de-un-club-de-futbol-en-el-mundo-13-11-2024",
+      "description": "The club reports a height of 140 metres."
+    },
+    {
+      "name": "OpenStreetMap contributors — Bollywood Parks Dubai",
+      "url": "https://www.openstreetmap.org/node/9432209169",
+      "description": "ODbL. Position of the retained tower swing."
+    },
+    {
+      "name": "Richard Bannister — 7 January 2026",
+      "url": "https://www.bannister.org/coasters/trips/2026/0107.htm",
+      "description": "Describes riding the swing and gives its height as 140 metres."
     },
     {
       "name": "Coasterpedia — Stars Flyer",
       "url": "https://coasterpedia.net/wiki/Stars_Flyer",
-      "description": "Identifies the Funtime Star Flyer at the former Bollywood Parks Dubai site, its 2021 opening as Bollywood SkyFlyer, closure in 2023 and return in 2024."
+      "description": "Identifies the Funtime Star Flyer, 24 riders, 140 m height, earlier name and return in 2024."
     },
     {
       "name": "Onride — Funtime Star Flyer installations",
@@ -33,13 +80,18 @@
   ],
   "history": [
     {
-      "date": "2021",
-      "title": "Opened at Bollywood Parks Dubai",
+      "date": "2021-01-21",
+      "title": "Operated as Bollywood SkyFlyer in Rustic Ravine",
       "sources": [
         {
-          "name": "Coasterpedia — Stars Flyer",
-          "url": "https://coasterpedia.net/wiki/Stars_Flyer",
-          "description": "Identifies the Funtime Star Flyer at the former Bollywood Parks Dubai site, its 2021 opening as Bollywood SkyFlyer, closure in 2023 and return in 2024."
+          "name": "Gulf News — opening day, 21 January 2021",
+          "url": "https://gulfnews.com/going-out/bollywood-parks-dubai-9-new-rides-you-have-to-try-1.1611232346496",
+          "description": "The reopening gallery shows the 460-foot swing."
+        },
+        {
+          "name": "Bollywood Park visitor guide — zones",
+          "url": "https://www.visitbollywoodpark.com/zones",
+          "description": "Places the original attraction in Rustic Ravine."
         }
       ],
       "changes": [
@@ -54,13 +106,27 @@
       ]
     },
     {
-      "date": "2023",
-      "title": "Closed with Bollywood Parks Dubai",
+      "date": "2021-02-02",
+      "title": "The tower swing in its original colours",
       "sources": [
         {
-          "name": "Coasterpedia — Stars Flyer",
-          "url": "https://coasterpedia.net/wiki/Stars_Flyer",
-          "description": "Identifies the Funtime Star Flyer at the former Bollywood Parks Dubai site, its 2021 opening as Bollywood SkyFlyer, closure in 2023 and return in 2024."
+          "name": "Khushboo Madhan — Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:UROS6264_(1).jpg",
+          "description": "Photograph of the installation at Bollywood Parks Dubai on this date."
+        }
+      ],
+      "imageIds": [
+        "bbc17478-bb6b-4144-9a48-f0cc52f07e05"
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Bollywood Parks closes",
+      "sources": [
+        {
+          "name": "The National — Bollywood Parks closes",
+          "url": "https://www.thenationalnews.com/lifestyle/things-to-do/2023/04/20/bollywood-parks-dubai-closes-permanently/",
+          "description": "The park announced its Ramadan shutdown on 22 March 2023 and confirmed permanent closure on 20 April. The last day of each individual attraction was not specified."
         }
       ],
       "changes": [
@@ -72,18 +138,18 @@
       ]
     },
     {
-      "date": "2024",
-      "title": "Reopened as Stars Flyer at Real Madrid World",
+      "date": "2024-04-09",
+      "title": "Reopened as Stars Flyer",
       "sources": [
         {
-          "name": "Coasterpedia — Stars Flyer",
-          "url": "https://coasterpedia.net/wiki/Stars_Flyer",
-          "description": "Identifies the Funtime Star Flyer at the former Bollywood Parks Dubai site, its 2021 opening as Bollywood SkyFlyer, closure in 2023 and return in 2024."
+          "name": "Onride — 2023 visit and comparison after conversion",
+          "url": "https://klassik.onride.de/viewtopic.php?t=90412",
+          "description": "Identifies the same Funtime StarFlyer before and after the retheme. An alternative 143 m estimate has no stated measurement basis."
         },
         {
-          "name": "Dubai Parks and Resorts — Stars Flyer",
-          "url": "https://www.dubaiparksandresorts.com/en/realmadridworld/attraction/stars-flyer",
-          "description": "Lists Stars Flyer in the Stars Universe area of Real Madrid World."
+          "name": "Dubai Holding — opening day, 9 April 2024",
+          "url": "https://www.dubaiholding.com/en/media-hub/press-releases/real-madrid-worlds-official-opening-day-is-today",
+          "description": "Lists Stars Flyer at 460 feet, approximately 140 metres."
         }
       ],
       "changes": [
@@ -96,6 +162,11 @@
           "path": "status",
           "oldValue": "defunct",
           "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "real-madrid-world-rustic-ravine",
+          "newValue": "real-madrid-world-stars-universe"
         }
       ]
     }

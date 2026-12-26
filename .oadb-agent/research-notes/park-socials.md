@@ -2934,13 +2934,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65163945; https://www.dzisnaslasku.pl/en/attractions/railway-park-in-the-krakow-czestochowa-upland
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Real Madrid World — q33262691
-
-- Record: `src/content/parks/real-madrid-world-q33262691.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q33262691; https://www.dubaiparksandresorts.com/en/realmadridworld; https://www.prnewswire.com/news-releases/dubai-parks-and-resorts-and-real-madrid-cf-announce-real-madrid-world-as-the-first-ever-football-theme-park-301990820.html; https://www.prnewswire.com/news-releases/dubai-parks-and-resorts-and-real-madrid-cf-announce-real-madrid-world-as-the-first-ever-football-theme-park-301990820.html
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Reino Aventura — q7310407
 
 - Record: `src/content/parks/reino-aventura-q7310407.json`; outcome: `notInvestigated`.
@@ -3754,7 +3747,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/q61988391-q61988391.json` — https://www.wikidata.org/wiki/Q61988391: instagram = sunshine_myoko. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q68593755-q68593755.json` — https://www.wikidata.org/wiki/Q68593755: instagram = swissvillage.azumino; facebook = azumino.swiss. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/qiddiya-q54872003.json` — https://www.wikidata.org/wiki/Q54872003: x = qiddiya; instagram = qiddiya; youtube = UCR2Sl7vEis8j4ft9n1TuHRg; linkedin = qiddiya-investment-company. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/real-madrid-world-q33262691.json` — https://www.wikidata.org/wiki/Q33262691: x = bollywoodparks; instagram = bollywoodparksdubai. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/roadside-station-koube-fruit-flower-park-oosawa-q11589937.json` — https://www.wikidata.org/wiki/Q11589937: threads = fruitflowerpark.kobe. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/ryukyu-mura-q25112734.json` — https://www.wikidata.org/wiki/Q25112734: x = kijimuna_ryukyu; instagram = okinawa.ryukyumura; facebook = ryukyumura.okinawa; youtube = UCGYFXCbw-rZipQ264nQW9Yg; threads = okinawa.ryukyumura. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/santa-cruz-beach-boardwalk-q3472599.json` — https://www.wikidata.org/wiki/Q3472599: x = beachboardwalk; facebook = SantaCruzBeachBoardwalk; youtube = UCCr1-Fkb15BEC-eDYe7_0kw. Next: verify against the official website or the profile’s own matching park identity.
