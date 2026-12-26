@@ -211,7 +211,7 @@ function relationOptions(state: StudioState, relation: RelationshipDefinition, d
     .filter((entry) => entry.collection === relation.collection)
     .filter(
       (entry) =>
-        relation.collection !== "parkRegions" ||
+        relation.collection !== "parkRegions" || relation.path === "subject.parkRegionId" ||
         (Boolean(data?.parkId) && entry.data.parkId === data?.parkId && entry.data.id !== data?.id),
     )
     .filter((entry) => !relation.taxonomyKind || entry.data.kind === relation.taxonomyKind)

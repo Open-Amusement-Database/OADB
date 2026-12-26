@@ -119,6 +119,12 @@ export function validateRepository(
             field: relation.path,
             message: `Unknown ${relation.collection} ID '${value}'`,
           });
+        else if (entry.collection === "newsItems" && relation.collection === "destinations" && target.data.kind !== "resort")
+          issues.push({
+            path: entry.path,
+            field: relation.path,
+            message: "Only resort destinations have a public page for news",
+          });
         else if (
           relation.collection === "events" &&
           !(entry.collection === "attractions" && relation.path === "eventAppearances.*.eventId") &&

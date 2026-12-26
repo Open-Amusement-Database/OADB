@@ -10,6 +10,7 @@ Follow that link by ID even if the park changes its name or URL.
 | Things to do | [Attractions](attractions/), [shows](shows/), [events](events/), [restaurants](restaurants/), [shops](shops/) |
 | Manufacturers, operators and products | [Organizations](organizations/), [ride models](rideModels/) |
 | Photos and credits | [Images](images/), [contributors](contributors/), [licenses](licenses/) |
+| Sourced reports about individual entities | [News items](newsItems/) |
 | Shared classifications | [Taxonomy](taxonomy/) |
 
 The [Zod schemas](schemas.ts) define the fields for each collection. The [Studio registry](../studio/core/collections.ts)
@@ -72,6 +73,9 @@ or an `imageId` for a physical source such as a ride plaque. Contributor profile
 Keep current values at the top level. Record openings, closures, renames, ownership changes and
 transfers in chronological order in `history`. Match date precision to the evidence using
 `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. See [history validation](history.ts) for the supported changes.
+
+Use [news items](newsItems/) for dated reports that fall short of a significant milestone.
+News appears in recent updates and on the subject’s news page. It leaves history and current values intact.
 
 ### Attractions and ride models
 

@@ -7,6 +7,8 @@ import {
   eventsSchema,
   imagesSchema,
   licensesSchema,
+  newsItemsSchema,
+  type NewsItem,
   organizationsSchema,
   parksSchema,
   parkRegionsSchema,
@@ -33,6 +35,7 @@ export const collectionNames = [
   "attractions",
   "shows",
   "events",
+  "newsItems",
   "taxonomy",
 ] as const;
 
@@ -77,10 +80,9 @@ const define = (
   folder: `src/content/${name}`,
   schema,
   ...options,
-  // Every collection except contributors supports history.
   relationships: [
     ...options.relationships,
-    ...(name === "contributors"
+    ...(name === "contributors" || name === "newsItems"
       ? []
       : [
           { path: "history.*.imageIds.*", collection: "images" as const, multiple: true },
@@ -92,6 +94,17 @@ const define = (
         ]),
   ],
 });
+
+export const newsSubjects = [
+  ["attractions", "attractionId"],
+  ["parks", "parkId"],
+  ["parkRegions", "parkRegionId"],
+  ["destinations", "destinationId"],
+  ["organizations", "organizationId"],
+  ["rideModels", "rideModelId"],
+  ["shows", "showId"],
+  ["events", "eventId"],
+] as const satisfies readonly [CollectionName, keyof NewsItem["subject"]][];
 
 export const collections: Record<CollectionName, CollectionDefinition> = {
   contributors: define("contributors", "Contributors", "Contributor", contributorsSchema, {
@@ -353,6 +366,16 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
         { name: "Images", fields: ["__newImages", "imageIds", "primaryImageId"] },
       ],
     },
+  }),
+  newsItems: define("newsItems", "News items", "News item", newsItemsSchema, {
+    filenameField: "id",
+    titleFields: ["title", "description", "id"],
+    searchFields: ["title", "description", "date", "id"],
+    relationships: [
+      ...newsSubjects.map(([collection, key]) => ({ path: `subject.${key}`, collection })),
+      { path: "imageId", collection: "images" },
+      { path: "sources.*.imageId", collection: "images" },
+    ],
   }),
   taxonomy: define("taxonomy", "Taxonomy", "Taxonomy entry", taxonomySchema, {
     filenameField: "slug",
