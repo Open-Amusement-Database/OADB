@@ -5,7 +5,7 @@
   "parkId": "q30590075",
   "name": "The Flintstones Bedrock River Adventure",
   "status": "operating",
-  "description": "amusement ride at Warner Bros. World Abu Dhabi",
+  "description": "Eight-seat boats follow the Flintstones through Bedrock before a final splashdown.",
   "draft": false,
   "rideModel": {
     "rideModelId": "intamin-flume-ride"
@@ -16,9 +16,75 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Intamin — Bedrock River Adventure",
+      "name": "Warner Bros. World • The Flintstones Bedrock River Adventure",
+      "url": "https://www.wbworldabudhabi.com/en/rides/the-flintstones-bedrock-river-adventure",
+      "description": "The park describes the experience in Bedrock. Checked 26 December 2026."
+    },
+    {
+      "name": "Warner Bros. World • Visitor map",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/wbw/pdf/wbw-map-new.pdf",
+      "description": "Listed in Bedrock. The legend marks the heights for accompanied riders. Checked 26 December 2026."
+    },
+    {
+      "name": "Intamin • Installation specifications",
       "url": "https://www.intamin.com/project/bedrock-river-adventure/",
-      "description": "Intamin lists Bedrock River Adventure as a Flume Ride installation."
+      "description": "The Flume Ride project counters give a maximum length of 334 m, eight people per boat and 1,200 people per hour."
+    },
+    {
+      "name": "Onride • Yas Island visit",
+      "url": "https://klassik.onride.de/viewtopic.php?t=91563",
+      "description": "The rider describes the 334 m circuit, turntable and single drop."
+    },
+    {
+      "name": "The National • 25 July 2018",
+      "url": "https://www.thenationalnews.com/lifestyle/family/the-ultimate-guide-to-warner-bros-world-abu-dhabi-1.753838",
+      "description": "Opening-day coverage pictures the boat ride."
+    },
+    {
+      "name": "Warner Bros. World • Family rides",
+      "url": "https://www.wbworldabudhabi.com/en/rides/rides-for-fear-height-speed",
+      "description": "The family guide supports the accompanied height on the current map."
+    },
+    {
+      "name": "Warner Bros. World • Accessibility guide",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/wbw/pdf/wbw-accessibility-guide.pdf",
+      "description": "Page 15 gives 105 cm accompanied and 130 cm solo. The ride page, family guide and current map agree on 100 cm accompanied."
+    },
+    {
+      "name": "Wikidata • Q131424973",
+      "url": "https://www.wikidata.org/wiki/Q131424973",
+      "description": "The item names this attraction and identifies it as part of Q30590075."
+    }
+  ],
+  "enclosingParkRegionId": "wbw-abu-dhabi-bedrock",
+  "capacity": {
+    "ridersPerHour": 1200,
+    "ridersPerHourMethod": "claimed"
+  },
+  "vehicles": {
+    "seatsPerVehicle": 8
+  },
+  "trajectory": {
+    "lengthM": 334,
+    "guidance": [
+      "trough"
+    ]
+  },
+  "environment": "indoor",
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 130
+  },
+  "history": [
+    {
+      "date": "2018",
+      "title": "Opening season",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
