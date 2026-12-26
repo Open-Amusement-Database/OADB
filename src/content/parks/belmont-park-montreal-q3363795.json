@@ -2,18 +2,16 @@
   "id": "q3363795",
   "slug": "belmont-park-montreal",
   "wikidataId": "Q3363795",
-  "name": "Belmont Park, Montreal",
+  "name": "Belmont Park",
   "localName": "Parc Belmont",
   "status": "defunct",
   "address": {
-    "locality": "Quebec",
+    "streetAddress": "Rue Lachapelle",
+    "locality": "Montreal",
+    "region": "Quebec",
     "countryCode": "CA"
   },
-  "administrativeRegionLevel1": {
-    "name": "Quebec",
-    "wikidataId": "Q176"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Wikidata · Q3363795 (Belmont Park, Montreal)",
@@ -49,6 +47,122 @@
       "name": "Spacing Montreal · Le parc Belmont et la mort du parc d'attractions ailleurs dans le monde (17 June 2008)",
       "url": "https://spacing.ca/montreal/2008/06/17/le-parc-belmont-et-la-mort-du-parc-dattractions-ailleurs-dans-le-monde/",
       "description": "Urbanism article by Cédric Sam corroborating the 60-year operating period (1923 to 1983), decline from 750,000 visitors in 1972 to 316,000 in the final summer, and permanent closure on 13 October 1983. Checked 20 December 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Belmont Park, Montreal",
+      "url": "https://www.openstreetmap.org/node/11973003586",
+      "description": "The Wikidata point represents the Cartierville waterfront site on the Rivière des Prairies. The municipal park occupies only part of the former grounds. Map data and English administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "geo": {
+    "lat": 45.5322,
+    "lng": -73.7247,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Quebec"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Montreal (administrative region)"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Urban agglomeration of Montreal"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Montreal"
+    },
+    {
+      "adminLevel": 10,
+      "name": "Ahuntsic-Cartierville"
+    }
+  ],
+  "timezone": "America/Toronto",
+  "history": [
+    {
+      "date": "1923",
+      "title": "Belmont Park opened in Cartierville",
+      "description": "The riverside amusement park welcomed more than 25 million visitors over its six decades.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ville de Montréal, Bureau d'Art Public · L'attente (Guillaume Lachapelle, 2009)",
+          "url": "https://artpublic.ville.montreal.qc.ca/en/oeuvre/lattente/"
+        },
+        {
+          "name": "Héritage Montréal · Les anciens parcs d'attractions de Montréal",
+          "url": "https://blog.heritagemontreal.org/anciens-parcs-d-attractions/"
+        }
+      ]
+    },
+    {
+      "date": "1983-10-13",
+      "title": "Belmont Park closed",
+      "description": "The Cyclone was dismantled and housing replaced much of the midway.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Journaldesvoisins.com · Le parc Belmont à Cartierville aurait eu 100 ans ce mois-ci! (27 June 2023)",
+          "url": "https://journaldesvoisins.com/le-parc-belmont-a-cartierville-aurait-eu-100-ans-ce-mois-ci/"
+        },
+        {
+          "name": "Coaster Enthusiasts of Canada · Closed Canadian Parks: Parc Belmont Park (1923 - 1983)",
+          "url": "http://cec.chebucto.org/ClosPark/Belmont.html"
+        },
+        {
+          "name": "Spacing Montreal · Le parc Belmont et la mort du parc d'attractions ailleurs dans le monde (17 June 2008)",
+          "url": "https://spacing.ca/montreal/2008/06/17/le-parc-belmont-et-la-mort-du-parc-dattractions-ailleurs-dans-le-monde/"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "A sculpture marked the former picnic grounds",
+      "description": "Guillaume Lachapelle’s L’attente commemorates the amusement park in the smaller waterfront park.",
+      "sources": [
+        {
+          "name": "Ville de Montréal, Bureau d'Art Public · L'attente (Guillaume Lachapelle, 2009)",
+          "url": "https://artpublic.ville.montreal.qc.ca/en/oeuvre/lattente/"
+        }
+      ]
+    }
+  ],
+  "annualAttendance": [
+    {
+      "year": 1972,
+      "visitors": 750000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Spacing Montreal · Le parc Belmont et la mort du parc d'attractions ailleurs dans le monde (17 June 2008)",
+          "url": "https://spacing.ca/montreal/2008/06/17/le-parc-belmont-et-la-mort-du-parc-dattractions-ailleurs-dans-le-monde/"
+        }
+      ]
+    },
+    {
+      "year": 1983,
+      "visitors": 316000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Spacing Montreal · Le parc Belmont et la mort du parc d'attractions ailleurs dans le monde (17 June 2008)",
+          "url": "https://spacing.ca/montreal/2008/06/17/le-parc-belmont-et-la-mort-du-parc-dattractions-ailleurs-dans-le-monde/"
+        }
+      ]
     }
   ]
 }
