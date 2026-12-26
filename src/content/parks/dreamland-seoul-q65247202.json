@@ -1,19 +1,38 @@
 {
   "id": "q65247202",
   "slug": "dreamland-seoul",
+  "draft": false,
   "wikidataId": "Q65247202",
   "name": "Dreamland (Seoul)",
   "localName": "드림랜드",
   "status": "defunct",
   "address": {
-    "locality": "Beon-dong",
+    "streetAddress": "Beon-dong, Gangbuk-gu",
+    "locality": "Seoul",
+    "region": "Seoul",
     "countryCode": "KR"
   },
-  "administrativeRegionLevel1": {
-    "name": "Seoul",
-    "wikidataId": "Q8684"
+  "geo": {
+    "lat": 37.62094,
+    "lng": 127.04116,
+    "approximate": true
   },
-  "draft": true,
+  "timezone": "Asia/Seoul",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Seoul"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Gangbuk-gu"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Beon 3(sam)-dong"
+    }
+  ],
+  "areaHectares": 34,
   "sources": [
     {
       "name": "Seoul Metropolitan Government — Dream Forest groundbreaking, 20 October 2008",
@@ -29,26 +48,103 @@
       "name": "Seoul Metropolitan Government — Parks in Seoul",
       "url": "https://english.seoul.go.kr/service/amusement/parks/",
       "description": "The Dream Forest entry confirms that the city park occupies the former site of Dream Land in Gangbuk-gu."
+    },
+    {
+      "name": "OpenStreetMap contributors — Dream Forest",
+      "url": "https://www.openstreetmap.org/way/485047329",
+      "description": "The point represents the central part of Dream Forest. Seoul combined the old park with adjacent land, so the exact location of the former rides within the larger park is approximate. The administrative hierarchy comes from an OpenStreetMap reverse lookup at this point (ODbL)."
+    },
+    {
+      "name": "Seoul Metropolitan Archives — Seoul Dreamland groundbreaking",
+      "url": "https://archives.seoul.go.kr/item/856",
+      "description": "The municipal photograph collection dates the groundbreaking to 15 November 1985."
+    },
+    {
+      "name": "MBC Newsdesk — completion of Dreamland, 24 April 1987",
+      "url": "https://news.imbc.com/replay/1987/nwdesk/article/1803393_29505.html",
+      "description": "The report names 27 April as the public opening day and describes 18 amusement facilities, including two coasters and pedal vehicles on an elevated rail."
+    },
+    {
+      "name": "Seoul Metropolitan Archives — Dreamland opening ceremony",
+      "url": "https://archives.seoul.go.kr/item/808",
+      "description": "The archive dates the record to 27 April 1987. Its caption describes the deputy mayor attending the ceremony on 26 April, the day before the advertised public opening."
+    },
+    {
+      "name": "SBS News — redevelopment of Dreamland, 17 October 2007",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1000324291&plink=OLDURL",
+      "description": "The report distinguishes the roughly 340,000 m² occupied by Dreamland from the larger redevelopment area. It describes a gradual shutdown of the rides."
     }
   ],
   "history": [
     {
-      "date": "1987",
-      "title": "Dreamland opened",
+      "date": "1985-11-15",
+      "title": "Groundbreaking in Seoul",
+      "description": "A ceremony marked the start of the Dreamland project in northeastern Seoul.",
+      "sources": [
+        {
+          "name": "Seoul Metropolitan Archives — Seoul Dreamland groundbreaking",
+          "url": "https://archives.seoul.go.kr/item/856"
+        }
+      ]
+    },
+    {
+      "date": "1987-04-27",
+      "title": "Dreamland opened to the public",
+      "description": "The park opened in Beon-dong with 18 amusement facilities. Visitors could ride the Atomic Coaster or pedal along an elevated track.",
       "changes": [
         {
           "path": "status",
           "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Seoul Metropolitan Archives — Dreamland opening ceremony",
+          "url": "https://archives.seoul.go.kr/item/808"
+        },
+        {
+          "name": "MBC Newsdesk — completion of Dreamland, 24 April 1987",
+          "url": "https://news.imbc.com/replay/1987/nwdesk/article/1803393_29505.html"
         }
       ]
     },
     {
       "date": "2008",
       "title": "Dreamland closed permanently",
+      "description": "The rides had gradually fallen out of use. Work to clear the site began in September.",
       "changes": [
         {
           "path": "status",
           "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Seoul Metropolitan Government — Dream Forest groundbreaking, 20 October 2008",
+          "url": "https://mediahub.seoul.go.kr/archives/173614"
+        },
+        {
+          "name": "Park Ji-yeong — Dream Forest in autumn, Seoul citizen reporter, October 2026",
+          "url": "https://mediahub.seoul.go.kr/archives/2019737"
+        },
+        {
+          "name": "SBS News — redevelopment of Dreamland, 17 October 2007",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1000324291&plink=OLDURL"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Dream Forest opened",
+      "description": "Seoul incorporated the former amusement park into a larger public green space.",
+      "sources": [
+        {
+          "name": "Park Ji-yeong — Dream Forest in autumn, Seoul citizen reporter, October 2026",
+          "url": "https://mediahub.seoul.go.kr/archives/2019737"
+        },
+        {
+          "name": "Seoul Metropolitan Government — Parks in Seoul",
+          "url": "https://english.seoul.go.kr/service/amusement/parks/"
         }
       ]
     }
