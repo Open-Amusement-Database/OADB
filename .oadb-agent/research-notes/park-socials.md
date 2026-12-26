@@ -2100,13 +2100,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7071904; https://lastadventure.wixsite.com/home/oneills-adventureland
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Ontario Place — q14875374
-
-- Record: `src/content/parks/ontario-place-q14875374.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q14875374; https://ontarioplace.com/en/; https://ontarioplace.com/en/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Speelpark Oud Valkeveen — q729566
 
 - Record: `src/content/parks/oud-valkeveen-q729566.json`; outcome: `conflicting`.
