@@ -1,20 +1,88 @@
 {
   "id": "adventure-island-barracuda",
-  "slug": "adventure-island-barracuda",
+  "slug": "erbil-family-fun-sky-rider",
   "draft": false,
-  "parkId": "q169442",
-  "name": "Barracuda",
-  "status": "removed",
+  "parkId": "erbil-family-fun",
+  "name": "Sky Rider",
+  "status": "operating",
   "attractionType": "ride",
-  "description": "Former inversion ride; later travelled according to the historical index.",
+  "description": "Two counter-rotating arms carry enclosed gondolas over the top of a central tower.",
   "sources": [
     {
       "name": "Adventure Island — historical ride inventory",
       "url": "https://coasterpedia.net/wiki/Adventure_Island_(UK)",
       "description": "Community ride inventory documents former names, operating periods and dispositions; CC BY-SA contributors."
+    },
+    {
+      "name": "Ocean Beach, Rhyl — park site and chronology",
+      "url": "https://en.wikipedia.org/wiki/Ocean_Beach,_Rhyl",
+      "description": "Names Tommy Boswell as owner of the A.R.M. inversion ride at Rhyl through 2004 and calls it Barracuda. The touring history lists the loan under Sky Rider."
+    },
+    {
+      "name": "Coasterpedia contributors — Sky Rider (Erbil Family Fun)",
+      "url": "https://coasterpedia.net/wiki/Sky_Rider_(Erbil_Family_Fun)",
+      "description": "Traces the 32-rider British A.R.M. Skymaster from Southend via S&S Leisure, Tommy Boswell and a 2004 loan to Rhyl to Erbil. Includes Stevie Gould’s photographs of Barracuda and of Sky Rider at Finsbury Park in 2010."
+    },
+    {
+      "name": "Family Fun — Sky Rider",
+      "url": "https://www.familyfun-land.com/Ar_FF_map.html#red_baron",
+      "description": "The Arabic detail headed سكاي ريدر sits under the Red Baron map link. The English directory spells the name Sky Redar."
+    },
+    {
+      "name": "Visitor video — Family Mall, Erbil, September 2021",
+      "url": "https://www.youtube.com/watch?v=aSB49OySBQU",
+      "description": "Shows the twin arms and blue central support at the Family Mall park. The date of the move is unknown."
+    },
+    {
+      "name": "Rebeen Extreme — Sky Rider at Family Fun Erbil, December 2026",
+      "url": "https://www.youtube.com/watch?v=36Cyhejh4tQ",
+      "description": "The moving gondola, blue tower, pink Sky Rider posts and diamond-pattern railings match the touring unit photographed at Finsbury Park."
+    },
+    {
+      "name": "Rebeen Extreme — Sky Rider beside Family Billiard, December 2026",
+      "url": "https://www.youtube.com/watch?v=U_d7K0KuLy0",
+      "description": "Daylight view of the two arms and caged gondolas operating beside the billiard hall in Erbil."
+    },
+    {
+      "name": "Family Fun — park guide",
+      "url": "https://www.familyfun-land.com/En_FF_mapAU.html#Sky_Redar",
+      "description": "English directory label for Sky Rider."
     }
   ],
   "history": [
+    {
+      "date": "1993",
+      "title": "Barracuda opens at Adventure Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q169442"
+        },
+        {
+          "path": "name",
+          "newValue": "Barracuda"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arm-uk"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "arm-uk-skymaster"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Sky Rider (Erbil Family Fun)",
+          "url": "https://coasterpedia.net/wiki/Sky_Rider_(Erbil_Family_Fun)",
+          "description": "Traces the 32-rider British A.R.M. Skymaster from Southend via S&S Leisure, Tommy Boswell and a 2004 loan to Rhyl to Erbil. Includes Stevie Gould’s photographs of Barracuda and of Sky Rider at Finsbury Park in 2010."
+        }
+      ]
+    },
     {
       "date": "2000",
       "title": "Final season at Adventure Island",
@@ -25,6 +93,125 @@
           "description": "Community ride inventory documents former names, operating periods and dispositions; CC BY-SA contributors."
         }
       ]
+    },
+    {
+      "date": "2004",
+      "title": "Loan to Ocean Beach in Rhyl",
+      "description": "Tommy Boswell brought the ride to Rhyl for the 2004 season. The park history lists it as Barracuda, its former name at Southend.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q169442",
+          "newValue": "q7075938"
+        },
+        {
+          "path": "slug",
+          "oldValue": "adventure-island-barracuda",
+          "newValue": "ocean-beach-rhyl-barracuda"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arm-uk"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "arm-uk-skymaster"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Sky Rider (Erbil Family Fun)",
+          "url": "https://coasterpedia.net/wiki/Sky_Rider_(Erbil_Family_Fun)",
+          "description": "Traces the 32-rider British A.R.M. Skymaster from Southend via S&S Leisure, Tommy Boswell and a 2004 loan to Rhyl to Erbil. Includes Stevie Gould’s photographs of Barracuda and of Sky Rider at Finsbury Park in 2010."
+        },
+        {
+          "name": "Ocean Beach, Rhyl — park site and chronology",
+          "url": "https://en.wikipedia.org/wiki/Ocean_Beach,_Rhyl",
+          "description": "Names Tommy Boswell as owner of the A.R.M. inversion ride at Rhyl through 2004 and calls it Barracuda. The touring history lists the loan under Sky Rider."
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "outsidePark": true,
+      "title": "Sky Rider at Finsbury Park, London",
+      "description": "Stevie Gould photographed the ride during Tommy Boswell’s ownership.",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Sky Rider (Erbil Family Fun)",
+          "url": "https://coasterpedia.net/wiki/Sky_Rider_(Erbil_Family_Fun)",
+          "description": "Traces the 32-rider British A.R.M. Skymaster from Southend via S&S Leisure, Tommy Boswell and a 2004 loan to Rhyl to Erbil. Includes Stevie Gould’s photographs of Barracuda and of Sky Rider at Finsbury Park in 2010."
+        }
+      ]
+    },
+    {
+      "date": "2021-09",
+      "title": "Sky Rider documented at Family Fun Erbil",
+      "description": "The ride appears in footage published in September 2021. Its arrival date in Iraq is unknown.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q7075938",
+          "newValue": "erbil-family-fun"
+        },
+        {
+          "path": "name",
+          "oldValue": "Barracuda",
+          "newValue": "Sky Rider"
+        },
+        {
+          "path": "slug",
+          "oldValue": "ocean-beach-rhyl-barracuda",
+          "newValue": "erbil-family-fun-sky-rider"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Sky Rider (Erbil Family Fun)",
+          "url": "https://coasterpedia.net/wiki/Sky_Rider_(Erbil_Family_Fun)",
+          "description": "Traces the 32-rider British A.R.M. Skymaster from Southend via S&S Leisure, Tommy Boswell and a 2004 loan to Rhyl to Erbil. Includes Stevie Gould’s photographs of Barracuda and of Sky Rider at Finsbury Park in 2010."
+        },
+        {
+          "name": "Visitor video — Family Mall, Erbil, September 2021",
+          "url": "https://www.youtube.com/watch?v=aSB49OySBQU",
+          "description": "Shows the twin arms and blue central support at the Family Mall park. The date of the move is unknown."
+        },
+        {
+          "name": "Family Fun — Sky Rider",
+          "url": "https://www.familyfun-land.com/Ar_FF_map.html#red_baron",
+          "description": "The Arabic detail headed سكاي ريدر sits under the Red Baron map link. The English directory spells the name Sky Redar."
+        }
+      ]
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "arm-uk"
+  ],
+  "rideModel": {
+    "rideModelId": "arm-uk-skymaster"
+  },
+  "capacity": {
+    "ridersPerCycle": 32
+  },
+  "environment": "outdoor",
+  "travelling": {
+    "name": "Sky Rider",
+    "description": "S&S Leisure toured the ride in Britain from October 2000 to 2003. Tommy Boswell took it on in 2004 and toured it until October 2013, including a loan to Ocean Beach in Rhyl in 2004.",
+    "sources": [
+      {
+        "name": "Coasterpedia contributors — Sky Rider (Erbil Family Fun)",
+        "url": "https://coasterpedia.net/wiki/Sky_Rider_(Erbil_Family_Fun)",
+        "description": "Traces the 32-rider British A.R.M. Skymaster from Southend via S&S Leisure, Tommy Boswell and a 2004 loan to Rhyl to Erbil. Includes Stevie Gould’s photographs of Barracuda and of Sky Rider at Finsbury Park in 2010."
+      },
+      {
+        "name": "Ocean Beach, Rhyl — park site and chronology",
+        "url": "https://en.wikipedia.org/wiki/Ocean_Beach,_Rhyl",
+        "description": "Names Tommy Boswell as owner of the A.R.M. inversion ride at Rhyl through 2004 and calls it Barracuda. The touring history lists the loan under Sky Rider."
+      }
+    ]
+  }
 }
