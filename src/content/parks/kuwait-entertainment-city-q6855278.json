@@ -3,10 +3,54 @@
   "slug": "kuwait-entertainment-city",
   "wikidataId": "Q6855278",
   "name": "Kuwait Entertainment City",
-  "status": "operating",
+  "status": "defunct",
   "address": {
     "locality": "Unknown",
     "countryCode": "KW"
   },
-  "draft": true
+  "draft": true,
+  "history": [
+    {
+      "date": "2016-06-06",
+      "title": "Closed to the public",
+      "description": "Touristic Enterprises Company closed the park for a planned redevelopment. The original park never reopened.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Kuwait National Assembly",
+          "url": "https://www.kna.kw/News/ArchiveDetail/5/22/31211",
+          "description": "A 2019 parliamentary question records the operator's announcement of the full closure on 6 June 2016 for redevelopment."
+        },
+        {
+          "name": "Al-Qabas, 3 February 2022, p. 2",
+          "url": "https://dqnxlhsgmg1ih.cloudfront.net/archive/1643830686614_LGRTb.pdf#page=2",
+          "description": "Reports that the park closed to visitors on 6 June 2016 and was subsequently demolished to make way for a new development."
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Original park demolished",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Roller Coaster DataBase",
+          "url": "https://rcdb.com/5128.htm",
+          "description": "Dates the demolition to 2020 and lists the original amusement park as defunct."
+        }
+      ]
+    }
+  ]
 }
