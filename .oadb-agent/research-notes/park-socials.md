@@ -2934,13 +2934,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q29641514; https://dos.fl.gov/historical/preservation/florida-main-street/ask-the-locals/six-gun-territory-ocala/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Sky Fun — q17048171
-
-- Record: `src/content/parks/sky-fun-q17048171.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q17048171; http://www.skyranch.ph/; https://mommylevy.com/2015/01/sky-fun-sky-ranch-tagaytay.html
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Smart Park — q60967671
 
 - Record: `src/content/parks/smart-park-q60967671.json`; outcome: `notInvestigated`.
