@@ -1,11 +1,13 @@
 {
   "id": "tivoli-friheden-orkanens-oeje",
-  "slug": "tivoli-friheden-orkanens-oeje",
+  "slug": "baghdad-island-loop-coaster",
   "draft": false,
-  "parkId": "q3529963",
-  "name": "Orkanens Øje",
-  "status": "removed",
-  "rideModel": "unknown",
+  "parkId": "q12205434",
+  "name": "Loop Coaster",
+  "status": "operating",
+  "rideModel": {
+    "rideModelId": "pinfari-zl42"
+  },
   "sources": [
     {
       "name": "Tivoli Friheden — Vindfald",
@@ -21,17 +23,112 @@
       "name": "Looopings — Orkanens Øje closure",
       "url": "https://www.looopings.nl/weblog/10988/Loopingachtbaan-wordt-na-ruim-32-jaar-afgebroken.html",
       "description": "Contemporaneous 21 October 2018 reporting identifies Pinfari and last operating day; source reports 1986 opening, while 2024 operator-sourced history reports 1987."
+    },
+    {
+      "name": "Baghdad Island · مدينة الالعاب",
+      "url": "https://baghdadisland.com/مدينة-الالعاب/",
+      "description": "Lists the larger looping coaster separately from Mini Loop Coaster."
+    },
+    {
+      "name": "Baghdad Island · ride photograph",
+      "url": "https://baghdadisland.com/wp-content/uploads/2025/06/p01-25.jpg",
+      "description": "Yellow track runs through a single vertical loop on blue supports beside the station."
+    },
+    {
+      "name": "Forlystelsesparker · Tivoli Friheden, July 2024",
+      "url": "https://forlystelsesparker.org/2024/07/10/loopet-er-tilbage-i-tivoli-friheden/",
+      "description": "The park retrospective places Orkanens Øje in service from 1987 to 2018."
+    },
+    {
+      "name": "Coasterpedia contributors · Roller Coaster (CC BY-SA)",
+      "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Baghdad_Island)",
+      "description": "Reports the move of the Pinfari ZL42 from Aarhus to Baghdad in 2019. The single loop and compact arrangement beside the station match the park photograph."
     }
   ],
   "history": [
     {
-      "date": "2018",
-      "description": "The final operating day was reported as 21 October; the source does not establish the exact year/day in a reusable primary record beyond its 2018 publication context.",
-      "title": "Closed",
+      "title": "Orkanens Øje opens in Aarhus",
+      "dateCandidates": [
+        {
+          "date": "1987",
+          "sources": [
+            {
+              "name": "Forlystelsesparker · Tivoli Friheden, July 2024",
+              "url": "https://forlystelsesparker.org/2024/07/10/loopet-er-tilbage-i-tivoli-friheden/",
+              "description": "The park retrospective places Orkanens Øje in service from 1987 to 2018."
+            }
+          ]
+        },
+        {
+          "date": "1986",
+          "sources": [
+            {
+              "name": "Looopings — Orkanens Øje closure",
+              "url": "https://www.looopings.nl/weblog/10988/Loopingachtbaan-wordt-na-ruim-32-jaar-afgebroken.html",
+              "description": "Contemporaneous 21 October 2018 reporting identifies Pinfari and last operating day; source reports 1986 opening, while 2024 operator-sourced history reports 1987."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2018-10-21",
+      "title": "Final public rides at Tivoli Friheden",
       "changes": [
         {
           "path": "status",
+          "oldValue": "operating",
           "newValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Looopings — Orkanens Øje closure",
+          "url": "https://www.looopings.nl/weblog/10988/Loopingachtbaan-wordt-na-ruim-32-jaar-afgebroken.html",
+          "description": "Contemporaneous 21 October 2018 reporting identifies Pinfari and last operating day; source reports 1986 opening, while 2024 operator-sourced history reports 1987."
+        },
+        {
+          "name": "HORESTA press clipping — Orkanens Øje",
+          "url": "https://www.checkout.horesta.dk/presseklip/2018/august/elsket-rutsjebane-pilles-ned-efter-31-aar/",
+          "description": "Contemporaneous Danish trade press clipping reports that the coaster's last operating day was 21 October after 31 years."
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Reported reopening at Baghdad Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3529963",
+          "newValue": "q12205434"
+        },
+        {
+          "path": "name",
+          "oldValue": "Orkanens Øje",
+          "newValue": "Loop Coaster"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "slug",
+          "oldValue": "tivoli-friheden-orkanens-oeje",
+          "newValue": "baghdad-island-loop-coaster"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors · Roller Coaster (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Roller_Coaster_(Baghdad_Island)",
+          "description": "Reports the move of the Pinfari ZL42 from Aarhus to Baghdad in 2019. The single loop and compact arrangement beside the station match the park photograph."
+        },
+        {
+          "name": "Baghdad Island · ride photograph",
+          "url": "https://baghdadisland.com/wp-content/uploads/2025/06/p01-25.jpg",
+          "description": "Yellow track runs through a single vertical loop on blue supports beside the station."
         }
       ]
     }
@@ -39,5 +136,16 @@
   "attractionType": "ride",
   "manufacturerIds": [
     "pinfari"
-  ]
+  ],
+  "description": "Yellow track runs through a single vertical loop on blue supports beside the station.",
+  "environment": "outdoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "inversionsCount": 1
+    }
+  },
+  "enclosingParkRegionId": "baghdad-island-amusement-park"
 }

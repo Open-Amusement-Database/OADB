@@ -159,13 +159,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q4837568; https://suffieldct.myrec.com/info/facilities/details.aspx?FacilityID=14834
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Baghdad Tourist Island — q12205434
-
-- Record: `src/content/parks/baghdad-tourist-island-q12205434.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12205434; https://iq.linkedin.com/company/baghdad-tourism-island-%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Barcode - Melbourne Central — q122223955
 
 - Record: `src/content/parks/barcode-melbourne-central-q122223955.json`.
