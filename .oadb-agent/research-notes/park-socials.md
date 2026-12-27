@@ -3162,13 +3162,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7674901; https://kkfonline.com/2020/06/15/taesongsan-funfair/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Taiwan Studio City — q10915745
-
-- Record: `src/content/parks/taiwan-studio-city-q10915745.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q10915745; https://www.artworld.tw/content/artist/index2.aspx?id=901
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Takamori Spring Tunnel Park — q21993283
 
 - Record: `src/content/parks/takamori-spring-tunnel-park-q21993283.json`; outcome: `notInvestigated`.
