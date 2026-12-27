@@ -1,29 +1,74 @@
 {
   "id": "cosmo-arena-rail-fly",
   "slug": "cosmo-arena-rail-fly",
-  "name": "Rail Fly",
+  "name": "Zip Line",
   "draft": false,
   "parkId": "cosmo-arena-astana",
   "attractionType": "ride",
   "status": "operating",
-  "description": "Suspended ride on more than 300 m of overhead track, from a 13 m platform to a 6.3 m endpoint.",
-  "rideModel": "unknown",
+  "description": "Riders hang beneath a curved green rail that sweeps around the Space Elevator tower. Funlandia calls the ride Rail Fly and reports a 13 m starting platform and a 6.3 m finish.",
+  "rideModel": {
+    "rideModelId": "funlandia-rail-fly"
+  },
   "sources": [
     {
-      "name": "Funlandia — Cosmo Arena",
+      "name": "Funlandia — Cosmo Arena installation",
       "url": "https://funlandia.com/case-study/cosmo-arena-turnkey-project/",
-      "description": "Documents the installed Rail Fly, its track length and platform heights."
+      "description": "The turnkey design and manufacturing case study identifies the installed Rail Fly, more than 300 m of overhead track, a 13 m starting platform and a 6.3 m endpoint."
     },
     {
       "name": "Ailand — Cosmo Arena",
       "url": "https://ailand.kz/ru/attractions/ailand-sports-ru/",
-      "description": "Visitor guide lists the rail fly among the indoor attractions."
+      "description": "The Adventure Play list uses both zipline and rail fly. It gives no station details to distinguish two installations."
     },
     {
-      "name": "Ailand — Cosmo Arena tickets",
-      "url": "https://ailand.kz/ru/",
-      "description": "The operator sells tickets during a technical opening ahead of the formal opening."
+      "name": "Funlandia — Rail Fly product",
+      "url": "https://funlandia.com/product/rail-fly/",
+      "description": "Describes its Rail Fly product family, using a rigid overhead track, and identifies the gravity-powered and motorized versions."
+    },
+    {
+      "name": "Theme Park News — Technical opening",
+      "url": "https://www.themeparknews.org/a-space-station-tower-anchors-cosmo-arenas-indoor-adventure-park/",
+      "description": "Reported on December 17 that the park was already admitting visitors during technical opening, and identified the overhead Rail Fly."
+    },
+    {
+      "name": "Ailand — Holiday activity guide",
+      "url": "https://ailand.kz/ru/attractions/%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B5-%D1%83%D1%82%D1%80%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8-%D0%B2-ailand/",
+      "description": "The operator calls the aerial attraction Zip Line in its visitor programme."
+    },
+    {
+      "name": "Qazaqstan TV — Ailand opening report",
+      "url": "https://qazaqstan.tv/news/236146",
+      "description": "The December 24 report identifies the tower attraction as Zip Line. At 00:31–00:34 a harnessed rider follows the green curved rail around the illuminated tower, matching Funlandia’s Rail Fly photographs."
+    },
+    {
+      "name": "Tengrinews — Opening report and photographs",
+      "url": "https://tengrinews.kz/article/vmesto-akvaparka-astane-otkryili-kryityiy-park-113-4898/",
+      "description": "Ailand Astana’s director reported a flight of over 360 m lasting over two minutes. Both this figure and Funlandia’s 300 m plus are lower bounds. The report calls it a cable, while the filmed route has rigid track."
     }
   ],
-  "environment": "indoor"
+  "environment": "indoor",
+  "enclosingParkRegionId": "cosmo-arena-adventure-play",
+  "manufacturerIds": [
+    "funlandia"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "history": [
+    {
+      "date": "2026-12",
+      "title": "Riders on the tower route",
+      "description": "The ride was in operation by the formal opening of Cosmo Arena on December 24.",
+      "sources": [
+        {
+          "name": "Qazaqstan TV — Ailand opening report",
+          "url": "https://qazaqstan.tv/news/236146",
+          "description": "The December 24 report identifies the tower attraction as Zip Line. At 00:31–00:34 a harnessed rider follows the green curved rail around the illuminated tower, matching Funlandia’s Rail Fly photographs."
+        }
+      ]
+    }
+  ]
 }
