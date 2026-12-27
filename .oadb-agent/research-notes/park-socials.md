@@ -2787,13 +2787,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q61988391; https://www.myokosunshine.co.jp/contents/land/index.php; https://www.myokosunshine.co.jp/contents/land/index.php
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### 童話世界 — q65061792
-
-- Record: `src/content/parks/q65061792-q65061792.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q65061792; https://tw.bignox.com/appcenter/com-lagernetwork-fairylandworld-pc.html
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### 八ヶ山遊園 — q65249005
 
 - Record: `src/content/parks/q65249005-q65249005.json`; outcome: `notInvestigated`.
