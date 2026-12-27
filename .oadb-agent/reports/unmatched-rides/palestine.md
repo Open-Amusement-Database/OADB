@@ -1,0 +1,6 @@
+# Palestine unmatched attraction leads
+
+| Lead | Park or location | Evidence and next step |
+| --- | --- | --- |
+| Racing track (מסלול מרוצים) | Magic Kass, Ma'ale Adumim (`q126687618`) | The [February 2024 family ticket announcement](https://www.familygo.co.il/%d7%9e%d7%94-%d7%97%d7%93%d7%a9/111706-autosave-v1) and [May 2025 programme](https://www.familygo.co.il/%D7%9E%D7%94-%D7%97%D7%93%D7%A9/%D7%9C%D7%92-%D7%91%D7%A2%D7%95%D7%9E%D7%A8-%D7%9C%D7%9C%D7%90-%D7%90%D7%A9-%D7%95%D7%A2%D7%A9%D7%9F-%D7%91%D7%A4%D7%90%D7%A8%D7%A7-%D7%94%D7%A9%D7%A2%D7%A9%D7%95%D7%A2%D7%99%D7%9D-magic-kass/) mention a racing track without identifying the equipment. The current [floor map](https://magic-kass.co.il/park-map/) shows an arcade and simulator room. Seek dated signage or an interior walk-through that identifies the racing activity and whether it was a separate attraction. |
+| Escape rooms (חדרי בריחה) | Magic Kass, Ma'ale Adumim (`q126687618`) | A [2020 preview](https://www.ynet.co.il/article/HyMq8SVwP) planned escape rooms, and a [September 2021 opening article](https://www.jewishtraveler.co.il/magic-kas-0921/) mentioned them generically. The current map shows named mirror and horror mazes. Seek an archival park list or photograph to establish a separate escape-room installation and its name. |
