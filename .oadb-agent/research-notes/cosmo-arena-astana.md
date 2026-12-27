@@ -1,0 +1,3 @@
+# Cosmo Arena, Astana
+
+Publication is on hold for Kazakhstan grouping. [Astana](https://www.openstreetmap.org/relation/3087155) contains [Ailand](https://www.openstreetmap.org/way/240921034) at OSM level 4, above [Nura district](https://www.openstreetmap.org/relation/20593940) at 6. The current park record returns Kazakhstan from `getParkSubdivision`. The first Kazakhstan publication needs `KZ: 4` in `firstLevelAdminLevelByCountry` and a test of the 2/4/6 hierarchy in `src/lib/entity-display.test.ts`. Park Desk excludes these code files. Once the grouping returns Astana, recheck and publish the park.
