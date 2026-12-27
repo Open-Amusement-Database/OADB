@@ -1,3 +1,3 @@
 # Leoland
 
-[Thin Siam](https://www.thinsiam.com/archives/23708) confirms redevelopment of the rooftop water park. Find contemporary mall maps or an operator notice confirming closure of the dry rides and the end of the [Leoland complex](https://siamgroupint.com/thailand/) before publishing. Treat the current water park separately.
+Compare a Central City Bangna floor guide or dated ride tickets with [the 2012 visit](https://malcolmsdownundertrip.blogspot.com/2012/01/leoland.html) and [Issariya’s 2013 takeover account](https://siamgroupint.com/thailand/) to establish the last operating season and indoor footprint. The 2015 reopening applies only to the rooftop water park.
