@@ -2843,13 +2843,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6124403; http://www.selvamagica.com.mx/; https://thedolphinco.com/wp-content/uploads/OE_FICHAS-TECNICAS_ESP_Selva-Magica.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Shahre Gheseh Theme Park — q85976248
-
-- Record: `src/content/parks/shahre-gheseh-theme-park-q85976248.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q85976248; https://www.themeparx.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Shanghai Disneyland Park — q865312
 
 - Record: `src/content/parks/shanghai-disneyland-park-q865312.json`; outcome: `blocked`.
