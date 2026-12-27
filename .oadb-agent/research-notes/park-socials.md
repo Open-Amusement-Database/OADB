@@ -3029,13 +3029,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11442328; https://samo.evroport.ru/search_tour?ADULT=2&CHECKIN_BEG=20261012&CHECKIN_END=20261012&CHILD=0&CURRENCY=1&DOLOAD=1&FREIGHT=1&HOTELS_ANY=1&LANG=eng&MEALS_ANY=1&NIGHTS_FROM=7&NIGHTS_TILL=7&ROOMS_ANY=1&STARS_ANY=1&STATEINC=32&TOURTYPE=198&TOWNFROMINC=2&TOWNS_ANY=1
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Tepe Shadi Park — q131150320
-
-- Record: `src/content/parks/tepe-shadi-park-q131150320.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q131150320; https://newikis.com/en/Kazerun
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Terra Encantada — q3518520
 
 - Record: `src/content/parks/terra-encantada-q3518520.json`; outcome: `blocked`.
