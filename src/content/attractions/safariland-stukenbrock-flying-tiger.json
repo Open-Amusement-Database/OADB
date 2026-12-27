@@ -34,6 +34,11 @@
       "name": "Blooloop — interview with James and Edward Mellors",
       "url": "https://blooloop.com/mellors-group/",
       "description": "Mellors describes operating South Sabahiya Park for Touristic Enterprises Company. Equipment arrived in Britain in October 2026 for potential use at Lightwater Valley and Fantasy Island."
+    },
+    {
+      "name": "ThemeParkNews — Flying Tiger track at Lightwater Valley",
+      "url": "https://www.themeparknews.org/flying-tiger-coaster-track-arrives-at-lightwater-valley/",
+      "description": "13 December 2026 report confirms dismantling in Kuwait and arrival of track at Ripon. Describes the chain lift, 350 m circuit, 19.5 m height, 60 km/h speed, two corkscrews and one 28-passenger train. Installation timing remained unconfirmed."
     }
   ],
   "history": [
@@ -96,13 +101,20 @@
       ]
     },
     {
-      "date": "2022",
-      "title": "Closure announced"
+      "date": "2022-04",
+      "title": "Closure announced",
+      "sources": [
+        {
+          "name": "Parkerlebnis — Flying Tiger closure",
+          "url": "https://www.parkerlebnis.de/safariland-stukenbrock-flying-tiger-geschlossen-abriss-2022_138803.html",
+          "description": "Park announced permanent closure in 2022; opened 1981 and built by Vekoma."
+        }
+      ]
     },
     {
       "date": "2023",
       "title": "Reopened in Kuwait as Vekoma Tsunami",
-      "description": "Mellors acquired the ride and had it refurbished before its installation at South Sabahiya Park.",
+      "description": "Mellors bought the former Flying Tiger. Overveld Coating refurbished the ride in the Netherlands before shipment to Kuwait.",
       "sources": [
         {
           "name": "Themepark Freaks — Flying Tiger relocation report",
@@ -136,7 +148,7 @@
     {
       "date": "2026",
       "title": "Removed from South Sabahiya Park",
-      "description": "Equipment was subsequently reported at Lightwater Valley. No confirmed opening date or British operating name has been published.",
+      "description": "The coaster was dismantled after its Kuwaiti run.",
       "sources": [
         {
           "name": "Themepark Freaks — Flying Tiger relocation report",
@@ -161,9 +173,70 @@
           "newValue": "removed"
         }
       ]
+    },
+    {
+      "date": "2026-12",
+      "title": "Track reported at Lightwater Valley",
+      "description": "Track reached Ripon. A 2027 opening was reported, but the installation schedule remained unconfirmed.",
+      "sources": [
+        {
+          "name": "ThemeParkNews — Flying Tiger track at Lightwater Valley",
+          "url": "https://www.themeparknews.org/flying-tiger-coaster-track-arrives-at-lightwater-valley/",
+          "description": "13 December 2026 report confirms dismantling in Kuwait and arrival of track at Ripon. Describes the chain lift, 350 m circuit, 19.5 m height, 60 km/h speed, two corkscrews and one 28-passenger train. Installation timing remained unconfirmed."
+        },
+        {
+          "name": "Themepark Freaks — Flying Tiger relocation report",
+          "url": "https://themeparkfreaks.eu/2026/12/voormalige-flying-tiger-uit-safariland-stukenbrock-verhuist-naar-lightwater-valley/",
+          "description": "Traces the Vekoma Whirlwind from Stukenbrock to South Sabahiya, where it operated as Vekoma Tsunami, and reports a proposed 2027 installation at Lightwater Valley."
+        },
+        {
+          "name": "Attractions Near Me — Lightwater Valley equipment sightings",
+          "url": "https://www.attractionsnearme.co.uk/news/new-uk-rides-and-attractions/",
+          "description": "Reports sightings of Tsunami Roller equipment at Ripon. The ride to be installed on the former Vintage Cars site had not been identified."
+        }
+      ],
+      "outsidePark": true
     }
   ],
   "rideModel": {
     "rideModelId": "vekoma-mk-1200-whirlwind"
-  }
+  },
+  "environment": "outdoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 350,
+    "metrics": {
+      "heightM": 19.5,
+      "maxSpeedKmh": 60,
+      "inversionsCount": 2
+    }
+  },
+  "capacity": {
+    "trainsOrVehicles": 1,
+    "simultaneousRiders": 28
+  },
+  "ownership": [
+    {
+      "organizationId": "mellors-group",
+      "notes": "Mellors purchased the coaster after its German run and commissioned refurbishment before shipment to Kuwait.",
+      "sources": [
+        {
+          "name": "Themepark Freaks — Flying Tiger relocation report",
+          "url": "https://themeparkfreaks.eu/2026/12/voormalige-flying-tiger-uit-safariland-stukenbrock-verhuist-naar-lightwater-valley/",
+          "description": "Traces the Vekoma Whirlwind from Stukenbrock to South Sabahiya, where it operated as Vekoma Tsunami, and reports a proposed 2027 installation at Lightwater Valley."
+        },
+        {
+          "name": "ThemeParkNews — Flying Tiger track at Lightwater Valley",
+          "url": "https://www.themeparknews.org/flying-tiger-coaster-track-arrives-at-lightwater-valley/",
+          "description": "13 December 2026 report confirms dismantling in Kuwait and arrival of track at Ripon. Describes the chain lift, 350 m circuit, 19.5 m height, 60 km/h speed, two corkscrews and one 28-passenger train. Installation timing remained unconfirmed."
+        }
+      ]
+    }
+  ]
 }
