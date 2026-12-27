@@ -1,7 +1,7 @@
 {
   "id": "sun-world-hon-thom-wavy-whirl",
   "slug": "sun-world-hon-thom-wavy-whirl",
-  "draft": true,
+  "draft": false,
   "name": "Wavy Whirl – Lốc Xoáy Nhiệt Đới",
   "parkId": "sun-world-hon-thom",
   "status": "operating",
@@ -22,7 +22,22 @@
     {
       "name": "Blooloop — ProSlide PowerRAPIDS at Aquatopia",
       "url": "https://blooloop.com/proslide-powerrapids-brass-ring/",
-      "description": "Identifies ProSlide as manufacturer and reports that the Aquatopia installation opened in June 2026."
+      "description": "Reports the ProSlide ride at Aquatopia and describes its transition between slides and rapid channels."
+    },
+    {
+      "name": "Sun World — Aquatopia slides in 2026",
+      "url": "https://sunworld.vn/vi/hon-thom/cam-nang-du-lich/trai-nghiem-truot-nuoc-toc-do-cao-tai-aquatopia-co-dang-thu-32187",
+      "description": "The 9 October 2026 guide confirms the name and experience at Aquatopia and distinguishes the new Wavy Whirl from Tropical Twister."
+    },
+    {
+      "name": "ProSlide — Aquatopia Water Park",
+      "url": "https://www.proslide.com/projects/aquatopia-water-park/",
+      "description": "The supplier identifies Sun Group as owner of Aquatopia, the December 2019 opening and its 2026 expansion with PowerRAPIDS including HIVE 35, KIDZ Coaster, KIDZ Zone and RideHOUSE 600."
+    },
+    {
+      "name": "Sun World — Wavy Whirl capacity",
+      "url": "https://sunworld.vn/vi/hon-thom/an-choi/kham-pha-wavy-whirl-loc-xoay-nhiet-doi-lan-truot-nuoc-the-he-moi-dau-tien-tren-the-gioi-tai-hon-thom-20645",
+      "description": "The operator describes the changing currents and quotes a maximum of 1,440 riders per hour with 10 to 20 seconds between dispatches."
     }
   ],
   "history": [
@@ -37,16 +52,33 @@
       ],
       "sources": [
         {
-          "name": "Blooloop — ProSlide PowerRAPIDS at Aquatopia",
-          "url": "https://blooloop.com/proslide-powerrapids-brass-ring/",
-          "description": "Identifies ProSlide as manufacturer and reports that the Aquatopia installation opened in June 2026."
-        },
-        {
           "name": "Sun World Hon Thom — Wavy Whirl",
           "url": "https://sunworld.vn/vi/hon-thom/tin-tuc-sunworld/sun-world-hon-thom-ra-mat-lan-truot-nuoc-chua-tung-co-tren-the-gioi-20639",
           "description": "24 June 2026 operator report names Wavy Whirl – Lốc Xoáy Nhiệt Đới and identifies the PowerRAPIDS ride family."
+        },
+        {
+          "name": "Sun World — Aquatopia slides in 2026",
+          "url": "https://sunworld.vn/vi/hon-thom/cam-nang-du-lich/trai-nghiem-truot-nuoc-toc-do-cao-tai-aquatopia-co-dang-thu-32187",
+          "description": "The 9 October 2026 guide confirms the name and experience at Aquatopia and distinguishes the new Wavy Whirl from Tropical Twister."
+        },
+        {
+          "name": "ProSlide — Aquatopia Water Park",
+          "url": "https://www.proslide.com/projects/aquatopia-water-park/",
+          "description": "The supplier identifies Sun Group as owner of Aquatopia, the December 2019 opening and its 2026 expansion with PowerRAPIDS including HIVE 35, KIDZ Coaster, KIDZ Zone and RideHOUSE 600."
         }
       ]
     }
-  ]
+  ],
+  "environment": "outdoor",
+  "enclosingParkRegionId": "sun-world-hon-thom-aquatopia",
+  "trajectory": {
+    "propulsion": [
+      "waterCurrent"
+    ]
+  },
+  "capacity": {
+    "ridersPerHour": 1440,
+    "ridersPerHourMethod": "claimed",
+    "notes": "The park gives a dispatch interval of 10 to 20 seconds."
+  }
 }
