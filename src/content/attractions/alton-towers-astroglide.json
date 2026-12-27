@@ -1,44 +1,58 @@
 {
   "id": "alton-towers-astroglide",
-  "slug": "alton-towers-astroglide",
-  "name": "Astraslide",
-  "parkId": "q3392187",
-  "status": "removed",
+  "slug": "baghdad-island-slider",
+  "name": "Slider",
+  "parkId": "q12205434",
+  "status": "operating",
   "draft": false,
   "attractionType": "activity",
   "sources": [
     {
       "name": "TowersTimes — Astroglide",
       "url": "https://www.towerstimes.co.uk/history/past-rides/astroglide/",
-      "description": "Historical account documents this former park attraction and its operating period; later disposition not established."
+      "description": "Identifies Bennett and traces Astroglide from Alton Towers through the sale and the entire 1993–2016 run at Pleasure Island."
     },
     {
-      "name": "Coasterpedia — Astraslide",
-      "url": "https://coasterpedia.net/wiki/Astraslide_%28Baghdad_Island%29",
-      "description": "Identifies former Alton Astroglide as Pleasure Island Astraslide 1993–2016, with reported later export to Baghdad; later service unconfirmed."
+      "name": "Coasterpedia contributors · Astraslide (CC BY-SA)",
+      "url": "https://coasterpedia.net/wiki/Astraslide_(Baghdad_Island)",
+      "description": "Traces the six-lane slide from Alton Towers to Cleethorpes and then Baghdad in 2017. The Cleethorpes photograph shows the same sequence of humps and right-hand staircase in different colours."
+    },
+    {
+      "name": "Behind Closed Doors — Pleasure Island 2016",
+      "url": "https://www.bcd-urbex.com/pleasure-island-theme-park-cleethorpes/",
+      "description": "Firsthand November 2016 park photographs identify named attraction and areas shortly after closure."
+    },
+    {
+      "name": "Pleasure Island history and roster",
+      "url": "https://en.wikipedia.org/wiki/Pleasure_Island_Family_Theme_Park",
+      "description": "Names attractions and thematic areas; some later dispositions are uncorroborated and are not assumed."
+    },
+    {
+      "name": "Baghdad Island · مدينة الالعاب",
+      "url": "https://baghdadisland.com/مدينة-الالعاب/",
+      "description": "The amusement directory calls the giant slide Slider."
+    },
+    {
+      "name": "Baghdad Island · ride photograph",
+      "url": "https://baghdadisland.com/wp-content/uploads/2025/06/p01-11.jpg",
+      "description": "Six coloured lanes run down a series of humps beside a staircase."
     }
   ],
   "history": [
     {
       "date": "1992",
-      "title": "Last Alton Towers season",
+      "title": "Last season as Astroglide at Alton Towers",
       "sources": [
         {
           "name": "TowersTimes — Astroglide",
           "url": "https://www.towerstimes.co.uk/history/past-rides/astroglide/",
-          "description": "Historical account documents this former park attraction and its operating period; later disposition not established."
-        }
-      ],
-      "changes": [
-        {
-          "path": "parkId",
-          "newValue": "q443909"
+          "description": "Identifies Bennett and traces Astroglide from Alton Towers through the sale and the entire 1993–2016 run at Pleasure Island."
         }
       ]
     },
     {
       "date": "1993",
-      "title": "Moved to Pleasure Island as Astraslide",
+      "title": "Astraslide opens at Pleasure Island",
       "changes": [
         {
           "path": "parkId",
@@ -47,27 +61,82 @@
         },
         {
           "path": "name",
+          "oldValue": "Astroglide",
           "newValue": "Astraslide"
+        },
+        {
+          "path": "slug",
+          "oldValue": "alton-towers-astroglide",
+          "newValue": "pleasure-island-astra-slide"
         }
       ],
       "sources": [
         {
-          "name": "Coasterpedia — Astraslide",
-          "url": "https://coasterpedia.net/wiki/Astraslide_%28Baghdad_Island%29",
-          "description": "Identifies former Alton Astroglide as Pleasure Island Astraslide 1993–2016, with reported later export to Baghdad; later service unconfirmed."
+          "name": "TowersTimes — Astroglide",
+          "url": "https://www.towerstimes.co.uk/history/past-rides/astroglide/",
+          "description": "Identifies Bennett and traces Astroglide from Alton Towers through the sale and the entire 1993–2016 run at Pleasure Island."
+        },
+        {
+          "name": "Coasterpedia contributors · Astraslide (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Astraslide_(Baghdad_Island)",
+          "description": "Traces the six-lane slide from Alton Towers to Cleethorpes and then Baghdad in 2017. The Cleethorpes photograph shows the same sequence of humps and right-hand staircase in different colours."
         }
       ]
     },
     {
       "date": "2016",
-      "title": "Last Pleasure Island season",
+      "title": "Final season at Cleethorpes",
       "sources": [
         {
-          "name": "Coasterpedia — Astraslide",
-          "url": "https://coasterpedia.net/wiki/Astraslide_%28Baghdad_Island%29",
-          "description": "Identifies former Alton Astroglide as Pleasure Island Astraslide 1993–2016, with reported later export to Baghdad; later service unconfirmed."
+          "name": "TowersTimes — Astroglide",
+          "url": "https://www.towerstimes.co.uk/history/past-rides/astroglide/",
+          "description": "Identifies Bennett and traces Astroglide from Alton Towers through the sale and the entire 1993–2016 run at Pleasure Island."
+        },
+        {
+          "name": "Behind Closed Doors — Pleasure Island 2016",
+          "url": "https://www.bcd-urbex.com/pleasure-island-theme-park-cleethorpes/",
+          "description": "Firsthand November 2016 park photographs identify named attraction and areas shortly after closure."
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Reported move to Baghdad Island",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3392187",
+          "newValue": "q12205434"
+        },
+        {
+          "path": "name",
+          "oldValue": "Astraslide",
+          "newValue": "Slider"
+        },
+        {
+          "path": "slug",
+          "oldValue": "pleasure-island-astra-slide",
+          "newValue": "baghdad-island-slider"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia contributors · Astraslide (CC BY-SA)",
+          "url": "https://coasterpedia.net/wiki/Astraslide_(Baghdad_Island)",
+          "description": "Traces the six-lane slide from Alton Towers to Cleethorpes and then Baghdad in 2017. The Cleethorpes photograph shows the same sequence of humps and right-hand staircase in different colours."
+        },
+        {
+          "name": "Baghdad Island · ride photograph",
+          "url": "https://baghdadisland.com/wp-content/uploads/2025/06/p01-11.jpg",
+          "description": "Six coloured lanes run down a series of humps beside a staircase."
         }
       ]
     }
-  ]
+  ],
+  "description": "Six coloured lanes run down a series of humps beside a staircase.",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "bennett-uk"
+  ],
+  "enclosingParkRegionId": "baghdad-island-amusement-park"
 }
