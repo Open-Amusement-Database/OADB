@@ -2,11 +2,123 @@
   "id": "q6936957",
   "slug": "munsu-funfair",
   "wikidataId": "Q6936957",
-  "name": "Munsu Funfair",
-  "status": "operating",
+  "name": "Munsu Fun Fair",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
+    "streetAddress": "Block 5, Munsu Street",
+    "locality": "Pyongyang",
     "countryCode": "KP"
   },
-  "draft": true
+  "draft": false,
+  "localName": "문수유희장",
+  "timezone": "Asia/Pyongyang",
+  "wikipedia": "https://en.wikipedia.org/wiki/Munsu_Funfair",
+  "sources": [
+    {
+      "name": "Ministry of Unification — 문수유희장",
+      "url": "https://nkinfo.unikorea.go.kr/nkp/search/search.do?query=%EB%AC%B8%EC%88%98%EC%9C%A0%ED%9D%AC%EC%9E%A5",
+      "description": "The North Korea Information Portal’s facility entry identifies the Korean name and places the park in block 5 on Munsu Street in Pyongyang’s Taedonggang District."
+    },
+    {
+      "name": "Ministry of Unification — 피서철 맞아 [문수유희장] 선전",
+      "url": "https://nkinfo.unikorea.go.kr/nkp/trend/view.do?menuId=MENU_494&trendMngNo=8420",
+      "description": "The 21 July 2003 report identifies 문수유희장 as a Pyongyang summer leisure destination."
+    },
+    {
+      "name": "Wikidata — Munsu Funfair",
+      "url": "https://www.wikidata.org/wiki/Q6936957",
+      "description": "Identifies the former park and its 2013 successor, Munsu Water Park. Its 1984 inception year differs from the 1994 dates given by both the period guide and the KCNA account."
+    },
+    {
+      "name": "IANA Time Zone Database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "Lists Asia/Pyongyang for KP."
+    },
+    {
+      "name": "OpenStreetMap contributors — Munsu Park in October 2009",
+      "url": "https://www.openstreetmap.org/way/42264991/history/1",
+      "description": "The point represents the former Munsu Park site before the water park redevelopment. The exact extent of the original rides is uncertain. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Pyongyang municipal boundary",
+      "url": "https://www.openstreetmap.org/relation/356443",
+      "description": "Pyongyang is the first-level administrative unit at level 4. The park lies in Taedonggang District at level 6. Boundary data © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1994-05",
+      "title": "Construction completed",
+      "description": "The complex on the east bank of the Taedong River combined a funfair with a swimming pool, a motion cinema and games.",
+      "sources": [
+        {
+          "name": "Korean Friendship Association — Parks/Pleasure Grounds",
+          "url": "https://web.archive.org/web/20130403071112/http://korea-dpr.com/parks.html",
+          "description": "The archived guide dates completion of Munsu Fun Fair on Munsu Street to May 1994. The 1984 date on the same page belongs to Kaeson Youth Park."
+        },
+        {
+          "name": "KCNA — Munsu Fun Fair crowded with visitors, reproduced by atiu88",
+          "url": "https://www.youtube.com/watch?v=-FFh_aNPln8",
+          "description": "The April 23 dispatch reproduced in the 2008 video description dates commissioning to June 1994. It describes over ten types of amusement facilities, a motion cinema and a separate wading pool."
+        }
+      ]
+    },
+    {
+      "date": "1994-06",
+      "title": "Funfair entered service",
+      "description": "The park offered spinning rides including an umbrella carousel and a two-storey carousel.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "KCNA — Munsu Fun Fair crowded with visitors, reproduced by atiu88",
+          "url": "https://www.youtube.com/watch?v=-FFh_aNPln8",
+          "description": "The April 23 dispatch reproduced in the 2008 video description dates commissioning to June 1994. It describes over ten types of amusement facilities, a motion cinema and a separate wading pool."
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Munsu Water Park replaced the funfair",
+      "description": "The new water park opened on the former funfair site in October. The last day of ride operation is unknown.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Journey of Devotion for the Good of the People",
+          "url": "https://kkfonline.com/wp-content/uploads/2025/05/Journey-Of-Devotion-For-The-Good-Of-The-People.pdf#page=110",
+          "description": "The account explicitly places the new water park on the site of Munsu Amusement Park and dates its inauguration to October 2013."
+        },
+        {
+          "name": "North Korea Leadership Watch — Munsu Water Park Opens",
+          "url": "https://nkleadershipwatch.wordpress.com/2013/10/16/munsu-water-park-opens/",
+          "description": "Construction of the new water park began in February 2013. Its inauguration on 15 October 2013 establishes that the former funfair had gone by then."
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "P'yŏngyang"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Taedonggang District"
+    }
+  ],
+  "geo": {
+    "lat": 39.0397162,
+    "lng": 125.7810766,
+    "approximate": true
+  }
 }
