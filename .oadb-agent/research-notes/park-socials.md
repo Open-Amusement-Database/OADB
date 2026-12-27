@@ -1405,13 +1405,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2372906; http://www.magicsprings.com; https://themeparkspot.com/park/magic-springs-and-crystal-falls/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Magikland — q91478643
-
-- Record: `src/content/parks/magikland-q91478643.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q91478643; https://www.magiklandpark.com/; https://www.magiklandpark.com/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Magikland — q9662840
 
 - Record: `src/content/parks/magikland-q9662840.json`; outcome: `notFound`.
