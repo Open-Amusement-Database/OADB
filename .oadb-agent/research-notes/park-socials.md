@@ -770,13 +770,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q63762656; https://www.globe.com.ph/sites/default/files/reports/secpse/2023/A.%20Annual/I.%20General%20Information%20Sheet/Globe-Telecom-Amended-GIS-2023-wbo-Redacted-MBT.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Gopal Fun Park — q97279927
-
-- Record: `src/content/parks/gopal-fun-park-q97279927.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q97279927; https://web.archive.org/web/20200702065658/http://www.gopalfunpark.com.np/; https://aroundus.com/p/165706053-gopal-fun-park
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Gran Scala — q779398
 
 - Record: `src/content/parks/gran-scala-q779398.json`; outcome: `notFound`.
