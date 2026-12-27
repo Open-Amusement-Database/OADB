@@ -7,14 +7,16 @@
   "status": "defunct",
   "address": {
     "locality": "Riyadh",
-    "countryCode": "SA"
+    "countryCode": "SA",
+    "streetAddress": "Eastern Ring Road, Al Hamra",
+    "region": "Riyadh Region"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
-      "name": "Al Hokair Group prospectus, outdoor parks",
+      "name": "Al Hokair Group · 2014 prospectus, outdoor park table",
       "url": "https://cma.gov.sa/en/Market/Prospectuses/Documents/Al%20Hokair%20Group_Prospectus_EN.pdf#page=114",
-      "description": "The operator lists Al Hokair Land as an outdoor amusement park in Riyadh, with separate areas for women and families."
+      "description": "At year-end 2013 the issuer reported 70 rides, 50,000 square metres, a 2002 opening and separate areas for women and families."
     },
     {
       "name": "Al Jazirah, Al Hokair Land launch coverage",
@@ -25,9 +27,80 @@
       "name": "Roller Coaster DataBase, Al Hokair Land Theme Park",
       "url": "https://rcdb.com/5157.htm",
       "description": "Lists the Riyadh park as defunct. For its location, use the contemporary Eastern Ring Road reporting."
+    },
+    {
+      "name": "Al Hokair Group · Al Hokair Land management agreement",
+      "url": "https://cma.gov.sa/en/Market/Prospectuses/Documents/Al%20Hokair%20Group_Prospectus_EN.pdf#page=252",
+      "description": "Section 11.3.1 dates the indefinite management contract to 1 January 2005. It names the landlord, the operating company and the fee. The holding company held 40% of the landlord."
+    },
+    {
+      "name": "Alawwad and Alzamil · Al Hamra recreation site study",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/4627-20569-1-pb.pdf#page=7",
+      "description": "The site diagram and road photographs place the park along Eastern Ring Road in Al Hamra."
+    },
+    {
+      "name": "Wikidata · Al Hokair Land",
+      "url": "https://www.wikidata.org/wiki/Q107174775",
+      "description": "CC0 coordinate at the historic park, matched to the contemporary layout and imagery."
+    },
+    {
+      "name": "Esri World Imagery · February 2014 Wayback edition",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/17/56224/82552",
+      "description": "The marker lies within the outdoor midway, southeast of the long roofed building on the Eastern Ring Road frontage."
+    },
+    {
+      "name": "OpenStreetMap contributors · Riyadh Region",
+      "url": "https://www.openstreetmap.org/relation/3678409",
+      "description": "Region boundary, admin_level 4. OpenStreetMap data under ODbL."
     }
   ],
   "history": [
+    {
+      "date": "2002",
+      "title": "Al Hokair Land opened",
+      "description": "The indoor and outdoor attractions shared the Al Hamra site. The operator recorded 2002 as the opening year and July press coverage describes a visit with the founder.",
+      "sources": [
+        {
+          "name": "Al Hokair Group · 2014 prospectus, outdoor park table",
+          "url": "https://cma.gov.sa/en/Market/Prospectuses/Documents/Al%20Hokair%20Group_Prospectus_EN.pdf#page=114",
+          "description": "At year-end 2013 the issuer reported 70 rides, 50,000 square metres, a 2002 opening and separate areas for women and families."
+        },
+        {
+          "name": "Al Jazirah, Al Hokair Land launch coverage",
+          "url": "https://www.al-jazirah.com/2002/20020710/pl1.htm",
+          "description": "10 July 2002. Gives the Arabic name and places the family amusement park on Riyadh’s Eastern Ring Road between exits 9 and 10."
+        },
+        {
+          "name": "Amusement Logic · interview with Jean Habre",
+          "url": "https://amusementlogic.com/general-news/jean-habre-leisure-entertainment-and-hospitality-executive/",
+          "description": "The project executive recalls creating the internationally themed park in Riyadh and confirms its 2002 opening."
+        }
+      ]
+    },
+    {
+      "date": "2005-01-01",
+      "title": "Management agreement began",
+      "description": "Al Riyadh Company appointed Abdulmohsen Al Hokair Group to operate the park for a fee of five per cent of revenue.",
+      "sources": [
+        {
+          "name": "Al Hokair Group · Al Hokair Land management agreement",
+          "url": "https://cma.gov.sa/en/Market/Prospectuses/Documents/Al%20Hokair%20Group_Prospectus_EN.pdf#page=252",
+          "description": "Section 11.3.1 dates the indefinite management contract to 1 January 2005. It names the landlord, the operating company and the fee. The holding company held 40% of the landlord."
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "Skating hall and circus at the Riyadh festival",
+      "description": "Park management reported more than 15,000 visitors across three free-entry days during the shopping and entertainment festival.",
+      "sources": [
+        {
+          "name": "Al Weeam · Riyadh Shopping and Entertainment Festival, 2011",
+          "url": "https://www.alweeam.com.sa/y2011/60304/الفريق-الهنغاري-يستعرض-مهاراته-في-الح/",
+          "description": "Park management documents the Hungarian circus, a new skating hall, private dining and more than 15,000 visitors during three free-entry days."
+        }
+      ]
+    },
     {
       "date": "2021",
       "title": "Al Hokair Land permanently closed",
@@ -49,6 +122,51 @@
           "path": "status",
           "oldValue": "operating",
           "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "areaHectares": 5,
+  "geo": {
+    "lat": 24.765167,
+    "lng": 46.73725
+  },
+  "timezone": "Asia/Riyadh",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Riyadh Region"
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Al_Hokair_Land",
+  "operation": [
+    {
+      "organizationId": "baan-holding-group",
+      "effectiveFrom": "2005-01-01",
+      "notes": "The open-ended management agreement was in force at the 2014 prospectus date. The park has since closed.",
+      "sources": [
+        {
+          "name": "Al Hokair Group · Al Hokair Land management agreement",
+          "url": "https://cma.gov.sa/en/Market/Prospectuses/Documents/Al%20Hokair%20Group_Prospectus_EN.pdf#page=252",
+          "description": "Section 11.3.1 dates the indefinite management contract to 1 January 2005. It names the landlord, the operating company and the fee. The holding company held 40% of the landlord."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "al-riyadh-tourism-entertainment-trading-projects",
+      "notes": "Park owner identified in the management agreement and 2014 prospectus.",
+      "sources": [
+        {
+          "name": "Al Hokair Group · Al Hokair Land management agreement",
+          "url": "https://cma.gov.sa/en/Market/Prospectuses/Documents/Al%20Hokair%20Group_Prospectus_EN.pdf#page=252",
+          "description": "Section 11.3.1 dates the indefinite management contract to 1 January 2005. It names the landlord, the operating company and the fee. The holding company held 40% of the landlord."
+        },
+        {
+          "name": "Al Hokair Group · 2014 prospectus, outdoor park table",
+          "url": "https://cma.gov.sa/en/Market/Prospectuses/Documents/Al%20Hokair%20Group_Prospectus_EN.pdf#page=114",
+          "description": "At year-end 2013 the issuer reported 70 rides, 50,000 square metres, a 2002 opening and separate areas for women and families."
         }
       ]
     }

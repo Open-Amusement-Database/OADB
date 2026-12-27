@@ -46,13 +46,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q76283534; https://www.city.uwajima.ehime.jp/soshiki/1/offical-sns.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Al Hokair Land — q107174775
-
-- Record: `src/content/parks/al-hokair-land-q107174775.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q107174775; https://cdn.asp.events/CLIENT_DMG_Even_3A648F5C_9502_5004_99E8F7AED794D022/sites/Saudi-Entertainment/media/libraries/brochures/3902-Al-Hokair-Group.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Alhambra — q12301022
 
 - Record: `src/content/parks/alhambra-copenhagen-q12301022.json`; outcome: `notInvestigated`.
