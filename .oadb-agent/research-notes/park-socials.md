@@ -1710,13 +1710,6 @@ No park-specific site or account verified for কাজীরবাগ ইকো
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1139847; https://tw.silk.to/am/dreamland/www.nara-dreamland.co.jp/index.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### National Amusement Park — q110014267
-
-- Record: `src/content/parks/national-amusement-park-q110014267.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q110014267; https://db.zangia.mn/company/nationalamusementpark/about
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Navruz Ethnographic Park — q135089274
 
 - Record: `src/content/parks/navruz-ethnographic-park-q135089274.json`; outcome: `notInvestigated`.
@@ -3439,7 +3432,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/nagasaki-holland-village-q11652324.json` — https://www.wikidata.org/wiki/Q11652324: instagram = orandamura, orandamura; facebook = porthoorn, porthoorn. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/nagoya-port-sea-train-land-q11415200.json` — https://www.wikidata.org/wiki/Q11415200: youtube = UCCR4ycGffai3sbMEXAADQhQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/namco-namja-town-q5364305.json` — https://www.wikidata.org/wiki/Q5364305: facebook = namjatown. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/national-amusement-park-q110014267.json` — https://www.wikidata.org/wiki/Q110014267: facebook = park.mongolia. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/nijigen-no-mori-q130563661.json` — https://www.wikidata.org/wiki/Q130563661: threads = nijigennomori. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/ninja-kingdom-ise-q11378931.json` — https://www.wikidata.org/wiki/Q11378931: x = IseNinjaKingdom; instagram = ise_jokamachi_; facebook = iseninjakingdom; youtube = UC89ytQ1PPhV723q8JLh9gTg. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/okinawa-fruits-land-q85866572.json` — https://www.wikidata.org/wiki/Q85866572: youtube = UC7CMFsyItbXgnzECaHltgpQ. Next: verify against the official website or the profile’s own matching park identity.
