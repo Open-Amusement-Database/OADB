@@ -1,0 +1,107 @@
+{
+  "id": "alpen-park-canela-treno",
+  "slug": "alpen-park-canela-treno",
+  "draft": false,
+  "name": "Trenó",
+  "parkId": "alpen-park-canela",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Riders control the speed of their sled on a 630 m descent through the trees. A tow line pulls the sled back uphill for the remaining 270 m.",
+  "rideModel": {
+    "rideModelId": "wiegand-alpine-coaster"
+  },
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
+  "heightRestrictionCm": {
+    "min": 80,
+    "minUnaccompanied": 130
+  },
+  "capacity": {
+    "cycleTimeSeconds": 300,
+    "notes": "Approximate ride time."
+  },
+  "vehicles": {
+    "seatsPerVehicle": 2
+  },
+  "trajectory": {
+    "lengthM": 900,
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity",
+      "cableLift"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "maxSpeedKmh": 40
+    }
+  },
+  "sources": [
+    {
+      "name": "Wiegand — Alpine Coaster installations, Canela-RS",
+      "url": "https://www.wiegandslide.com/en/products/alpine-coaster/references.html",
+      "description": "Wiegand lists the 2003 Canela Alpine Coaster for RCF Empreendimentos Ltda with a 630 m run and a towing lift."
+    },
+    {
+      "name": "GZH — Alpen Park 20th anniversary feature",
+      "url": "https://gauchazh.clicrbs.com.br/cultura-e-lazer/conteudo-de-marca/2023/08/alpen-park-completa-20-anos-de-aventura-na-serra-gaucha-cllf9pe4b005o0152ff4fy4rn.html",
+      "description": "The anniversary feature separates the 630 m descent from the 270 m ascent."
+    },
+    {
+      "name": "Alpen Park — Trenó tickets",
+      "url": "https://loja.alpenpark.com.br/treno",
+      "description": "The park gives 900 m for the full ride."
+    },
+    {
+      "name": "Alpen Park — visitor information",
+      "url": "https://www.alpenpark.com.br/",
+      "description": "The park lists the height limits for accompanied and solo riders."
+    },
+    {
+      "name": "Alpen Park — attraction guide",
+      "url": "https://www.alpenpark.com.br/atracoes/",
+      "description": "The rider controls the speed up to 40 km/h. The trip takes about five minutes."
+    },
+    {
+      "name": "Viagem e Turismo — visit to Alpen Park, December 2026",
+      "url": "https://viagemeturismo.abril.com.br/brasil/parque-em-canela-rs-e-famoso-por-treno-europeu-mas-tem-mais-a-oferecer/",
+      "description": "The visit confirms the two seats, braking controls and 900 m route."
+    }
+  ],
+  "history": [
+    {
+      "date": "2003-08-01",
+      "title": "Trenó opens with Alpen Park",
+      "sources": [
+        {
+          "name": "Alpen Park — interview with founder Renato Fensterseifer",
+          "url": "https://www.alpenpark.com.br/18-anos-de-alpen-park-conheca-a-historia-por-tras-da-aventura-e-diversao/"
+        },
+        {
+          "name": "Canela City Council — motion 39/2023",
+          "url": "https://sapl.canela.rs.leg.br/media/sapl/public/materialegislativa/2023/11454/mocao_39_-_alpen.pdf"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018-10-02",
+      "title": "Park reports a fleet of 37 sleds",
+      "description": "The park described removable covers for rainy or windy days and cameras along the course.",
+      "sources": [
+        {
+          "name": "Expansão — Alpen Park at 15",
+          "url": "https://acervo.expansao.co/alpen-park-completa-15-anos-de-historia/"
+        }
+      ]
+    }
+  ]
+}

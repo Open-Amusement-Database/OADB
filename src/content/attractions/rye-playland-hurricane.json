@@ -18,12 +18,13 @@
     },
     {
       "name": "PANROTAS — purchase from Playcenter",
-      "url": "https://www.panrotas.com.br/noticia-turismo/parquestematicos/2012/03/alpen-park-rs-compra-montanha-russa-do-playcenter_76107.html"
+      "url": "https://www.panrotas.com.br/noticia-turismo/parquestematicos/2012/03/alpen-park-rs-compra-montanha-russa-do-playcenter_76107.html",
+      "description": "The purchase report names S&MC as the 1995 builder and credits a German engineering office spelled “Stangel”. It gives 483 m before installation. The same outlet subsequently reported 438 m at Canela, corroborated by the park’s anniversary feature."
     },
     {
       "name": "PANROTAS — installation at Alpen Park",
       "url": "https://www.panrotas.com.br/noticia-turismo/parquestematicos/2012/04/alpen-park-rs-inaugura-montanha-russa_77779.html",
-      "description": "Transfer from São Paulo, 438 m long and 15 m high in Canela."
+      "description": "Transfer from São Paulo, 438 m long and 15 m high in Canela. The 2012 report estimates two minutes. The current guide gives about three."
     },
     {
       "name": "Alpen Park — history",
@@ -47,7 +48,42 @@
     {
       "name": "June 2000 Rye trip report",
       "url": "https://realtalkguidetoawesome.wordpress.com/2000/06/04/not-that-brief-tr-rye-and-westchester-county-fair/",
-      "description": "Identifies an SDC Windstorm, while the general park history attributes Hurricane to S&MC. Manufacturer unresolved."
+      "description": "The visitor calls the coaster an SDC Windstorm. The acquisition report explicitly credits S&MC, supported by a 2013 visit and coverage of the 2025 relaunch."
+    },
+    {
+      "name": "Richard Bannister — Alpen Park trip report, January 2013",
+      "url": "https://www.bannister.org/coasters/trips/2013/0119.htm",
+      "description": "The author rode the S&MC coaster in Canela in January 2013."
+    },
+    {
+      "name": "GZH — Alpen Park 20th anniversary feature",
+      "url": "https://gauchazh.clicrbs.com.br/cultura-e-lazer/conteudo-de-marca/2023/08/alpen-park-completa-20-anos-de-aventura-na-serra-gaucha-cllf9pe4b005o0152ff4fy4rn.html",
+      "description": "The park’s anniversary feature gives 438 m, 15 m height, 55 km/h average speed and a three-minute ride."
+    },
+    {
+      "name": "Alpen Park — attraction guide",
+      "url": "https://www.alpenpark.com.br/atracoes/",
+      "description": "Minimum height 1.30 m and approximate duration three minutes."
+    },
+    {
+      "name": "Portuguese Wikipedia — Windstorm",
+      "url": "https://pt.wikipedia.org/wiki/Windstorm",
+      "description": "Links the Hurricane and Windstorm installations to Alpen Blizzard and identifies Werner Stengel and S&MC."
+    },
+    {
+      "name": "Wikidata — Windstorm",
+      "url": "https://www.wikidata.org/wiki/Q10393876",
+      "description": "Wikidata retains the São Paulo name."
+    },
+    {
+      "name": "Jornal do Comércio — Fogo do Dragão launch, 13 April 2025",
+      "url": "https://www.jornaldocomercio.com/jornal-cidades/2025/04/1198694-parque-de-diversoes-em-canela-inaugura-montanha-russa-tematica.html",
+      "description": "Confirms the themed launch and S&MC attribution. The reported 2014 arrival conflicts with the 2012 installation coverage and 2013 trip report. The article reports ten riders at a time, while the 2012 purchase report describes two possible trains of 12. The current train configuration is unclear."
+    },
+    {
+      "name": "Alpen Park — suggested visitor itinerary",
+      "url": "https://www.alpenpark.com.br/programe-seu-dia-no-alpen-park/",
+      "description": "Describes reaching 55 km/h on Alpen Blizzard. The current ride page and the Hector launch notice identify 55 km/h as an average, so the top speed remains uncertain."
     }
   ],
   "history": [
@@ -220,6 +256,21 @@
           "oldValue": "alpen-blizzard"
         }
       ]
+    },
+    {
+      "date": "2025-04",
+      "title": "Alpen Park launches the Hector theme",
+      "description": "Hector Studios licensed the dragon character and developed a story for the rethemed coaster, which Alpen Park unveiled in April.",
+      "sources": [
+        {
+          "name": "Alpen Park — Alpen Magic Day programme",
+          "url": "https://www.alpenpark.com.br/alpen-park-em-canela-prepara-dia-especial-para-inaugurar-atracao-tematica-licenciada-pela-hector-studios/"
+        },
+        {
+          "name": "Jornal do Comércio — Fogo do Dragão launch, 13 April 2025",
+          "url": "https://www.jornaldocomercio.com/jornal-cidades/2025/04/1198694-parque-de-diversoes-em-canela-inaugura-montanha-russa-tematica.html"
+        }
+      ]
     }
   ],
   "trajectory": {
@@ -228,5 +279,26 @@
     "metrics": {
       "heightM": 15
     }
+  },
+  "wikidataId": "Q10393876",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Windstorm",
+  "environment": "outdoor",
+  "description": "This steel coaster ran as Hurricane in Rye and Windstorm in São Paulo before moving to Canela. Its current theme follows the dragon Hector.",
+  "manufacturerIds": [
+    "s-and-mc"
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "ingenieurbuero-stengel",
+      "role": "designer"
+    }
+  ],
+  "rideModel": "unknown",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "capacity": {
+    "cycleTimeSeconds": 180,
+    "notes": "Approximate ride time in Canela."
   }
 }
