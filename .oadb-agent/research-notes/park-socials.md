@@ -454,13 +454,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q17995979; http://www.daikeien.jp/; https://hamoni.jp/en/shop/a3jkBVq9TdgP2M2LIzyK
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Dam Sen Cultural Park — q2056423
-
-- Record: `src/content/parks/dam-sen-cultural-park-q2056423.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q2056423; https://damsenwaterpark.com.vn/wp-content/uploads/2026/03/20260325-DSN-BAO-CAO-THUONG-NIEN-2025-VN-EN.daky_.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Damhus Tivoli — damhus-tivoli
 
 - Record: `src/content/parks/damhus-tivoli.json`; outcome: `notInvestigated`.
