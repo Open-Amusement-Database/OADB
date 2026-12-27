@@ -1054,13 +1054,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6312921; http://jungleworld.com.pk/; https://aroundus.com/p/9162330-jungle-world-rawalpindi
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Kaeson Youth Park — q3887518
-
-- Record: `src/content/parks/kaeson-youth-park-q3887518.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q3887518; https://assets.korearisk.com/uploads/sites/5/2022/10/pyongyang-times-2022-1001.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Karls Erlebnis-Dorf Döbeln — q125125313
 
 - Record: `src/content/parks/karls-erlebnis-dorf-dbeln-q125125313.json`; outcome: `notFound`.
@@ -1454,13 +1447,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65249749; http://www.cliff.co.il; https://org.nears.me/manara-cliff/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Mangyongdae Funfair — q55729584
-
-- Record: `src/content/parks/mangyongdae-funfair-q55729584.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q55729584; https://gptkb.org/entity/E24317/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### MAPS Perak — q27963795
 
 - Record: `src/content/parks/maps-perak-q27963795.json`; outcome: `blocked`.
@@ -1666,13 +1652,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/mukjima-sumiyoshi-amusement-park-q120824272.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q120824272; https://japanguide.tokyo/plan/destination-notes/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Munsu Funfair — q6936957
-
-- Record: `src/content/parks/munsu-funfair-q6936957.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6936957; https://en.wikipedia.org/wiki/Munsu_Funfair
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Musipán El Reino Theme Park — q6063236
@@ -1994,13 +1973,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/puritas-springs-park-q49546890.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q49546890; https://aroundus.com/p/165009399-puritas-springs-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Pyongyang Folklore Park — q59344
-
-- Record: `src/content/parks/pyongyang-folklore-park-q59344.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q59344; https://kfausa.org/pyongyang-folklore-park/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Ma-Noa Park — q10322670
@@ -2481,13 +2453,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q16540080; https://travel.opolskie.pl/wp-content/uploads/2024/07/tylko_u_nas_pl.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Парк Будівельників — q16711008
-
-- Record: `src/content/parks/q16711008-q16711008.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16711008; https://rvrada.gov.ua/portalfiles/2/250/17757/%D0%95%D0%BA%D0%BE%D0%BF%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82_%D1%84%D1%96%D0%BD%D0%B0%D0%BB_22_23.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Lake Woods Himeharu no Sato — q17214706
 
 - Record: `src/content/parks/q17214706-q17214706.json`; outcome: `notFound`.
@@ -2794,13 +2759,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7371155; https://athenstownship.org/parks-recreation-commission/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Rungna People's Pleasure Ground — q7379859
-
-- Record: `src/content/parks/rungna-peoples-pleasure-ground-q7379859.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7379859; https://jalahoaks.jakarta.go.id/apps/dashboard/files/preview-pdf/monthly_report_document/Laporan-Bulan-September-2022.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Ryukyu Mura — q25112734
 
 - Record: `src/content/parks/ryukyu-mura-q25112734.json`; outcome: `blocked`.
@@ -2999,13 +2957,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Record: `src/content/parks/sunset-park-la-libertad-q114196506.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q114196506; https://serviciodeguardacostas.mil.sv/?p=1615
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Taesongsan Funfair — q7674901
-
-- Record: `src/content/parks/taesongsan-funfair-q7674901.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7674901; https://kkfonline.com/2020/06/15/taesongsan-funfair/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Takamori Spring Tunnel Park — q21993283
