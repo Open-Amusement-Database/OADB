@@ -1,0 +1,71 @@
+{
+  "id": "taipei-childrens-ocean-carousel",
+  "slug": "taipei-childrens-ocean-carousel",
+  "draft": false,
+  "parkId": "q21139624",
+  "name": "Ocean Carousel",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "海洋總動員. Carousel with seats and moving mounts shaped like marine animals.",
+  "sources": [
+    {
+      "name": "Taipei Children's Amusement Park — Large Rides",
+      "url": "https://english.tcap.taipei/cp.aspx?n=244A93049FE0079E",
+      "description": "Operator descriptions and boarding restrictions for the 13 numbered rides."
+    },
+    {
+      "name": "Taipei Children's Amusement Park — current Chinese ride directory",
+      "url": "https://www.tcap.taipei/cp.aspx?n=57F1A46B66881160",
+      "description": "Current numbered ride roster, Chinese names, setting and ride descriptions, checked 2026-12-27."
+    },
+    {
+      "name": "Taipei Metro — original manufacturers, table 1",
+      "url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=007bc1c1-03bb-4356-9905-785c52c93131#page=10",
+      "description": "Identifies the original manufacturer for ride 1 (海洋總動員)."
+    }
+  ],
+  "history": [
+    {
+      "date": "2014-12-16",
+      "title": "Opened with the park",
+      "sources": [
+        {
+          "name": "Taipei Rapid Transit Corporation — 2014 opening report",
+          "url": "https://www-ws.gov.taipei/001/Upload/public/Attachment/583115232012.pdf#page=33",
+          "description": "The park formally opened on 2014-12-16 with 13 named large rides and two free play areas."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "bertazzon-3b"
+  ],
+  "operation": [
+    {
+      "organizationId": "taipei-metro-recreation-enterprise",
+      "effectiveFrom": "2025-07-01",
+      "sources": [
+        {
+          "name": "Taipei Rapid Transit Corporation — municipal budget disclosures",
+          "url": "https://www-ws.gov.taipei/001/Upload/405/relfile/31114/9569708/a353d0be-d9f4-4507-9eb4-0940346cfb59.pdf#page=44",
+          "description": "Taipei City Government commissioned TRTC to manage the park. Operating rights transferred to Taipei Metro Recreation Enterprise Co., Ltd. on 2025-07-01."
+        },
+        {
+          "name": "Taipei Metro Recreation Enterprise — 2027 operating plan and budget",
+          "url": "https://www-ws.gov.taipei/001/Upload/871/relfile/65510/140869/472f3a17-c7df-4cf5-9f9c-b16345fd5247.pdf#page=7",
+          "description": "The company is responsible for daily operation, maintenance and management of the amusement park. TRTC holds 60% of the operating company and Taipei City Government holds 40%."
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 100
+  }
+}
