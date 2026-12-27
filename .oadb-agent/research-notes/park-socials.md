@@ -1496,13 +1496,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q97057787; https://bandainamco-am.co.jp/others/mazaria/; https://www.bandainamco.co.jp/files/WEB15-C-005E3808CMAZARIAE3808D20190529E2809711E699.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Mega Land, Tulkarm — q133800244
-
-- Record: `src/content/parks/mega-land-tulkarm-q133800244.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q133800244; https://palestinian-territory.worldplaces.me/view-place/21269723-mega-land-tulkarm.html
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Mega Web — q10854652
 
 - Record: `src/content/parks/mega-web-q10854652.json`; outcome: `blocked`.
@@ -3433,7 +3426,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/marina-hop-q11341148.json` — https://www.wikidata.org/wiki/Q11341148: instagram = marinahop_official; facebook = kokodakemoruMarinahoppu; youtube = UClCAID8dbD1ii0HuE5F4dNQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/marineland-of-canada-q1043956.json` — https://www.wikidata.org/wiki/Q1043956: x = marinelandcan; youtube = UCQ2cj4KraLELx0rmA2CDdTQ; tiktok = marinelandcan; instagram = marinelandofcanada; facebook = MarinelandofCanada. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/mazaria-q97057787.json` — https://www.wikidata.org/wiki/Q97057787: x = mazariasns; instagram = mazariasns. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/mega-land-tulkarm-q133800244.json` — https://www.wikidata.org/wiki/Q133800244: facebook = megalands. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/mega-web-q10854652.json` — https://www.wikidata.org/wiki/Q10854652: x = MEGAWEB_PR; instagram = megaweb_official; facebook = megawebJP; youtube = UCN-pX1M9uScmI5P_V_BWqRA. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/meruhenmura-q65243130.json` — https://www.wikidata.org/wiki/Q65243130: facebook = marchen.village. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/mobility-resort-motegi-q1420895.json` — https://www.wikidata.org/wiki/Q1420895: x = motegi_official; instagram = motegi_official; facebook = motegiofficial. Next: verify against the official website or the profile’s own matching park identity.
