@@ -1,0 +1,102 @@
+{
+  "id": "suzuka-kaohsiung-skm-park-trolley",
+  "slug": "skm-park-trolley",
+  "draft": false,
+  "parkId": "q136793307",
+  "name": "SKM Park Trolley",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "叮叮電車 — An open wooden streetcar runs from the outlet entrance through the shopping district to the amusement park.",
+  "sources": [
+    {
+      "name": "Suzuka Circuit Park — SKM Park Trolley",
+      "url": "https://www.suzukacircuitpark.com/rides/tarokoparktrolley",
+      "description": "The park identifies 叮叮電車 as SKM Park Trolley and gives the experience, boarding rules and ticket options."
+    },
+    {
+      "name": "Suzuka Circuit Park — numbered ride map",
+      "url": "https://www.suzukacircuitpark.com/rides",
+      "description": "The park lists the installation by its local name and shows its position on the visitor map."
+    },
+    {
+      "name": "Gomaco Trolley Company — Kaohsiung car ML666",
+      "url": "https://www.gomacotrolley.com/Resources/pages/batterypowered-taiwan.html",
+      "description": "Gomaco of Ida Grove, Iowa built this self-propelled seven-bench battery trolley with reconditioned Milan trucks and 56½-inch standard gauge. The 42 bench places are the design capacity."
+    },
+    {
+      "name": "National Land Management Agency — streetcar permit",
+      "url": "https://www.nlma.gov.tw/uploads/files/5f0fb5bd7b0ec6031ac6504b37d096c6.pdf#page=115",
+      "description": "The original 2016 streetcar remains on the 2025 register. The site inspection identifies it as 叮叮電車."
+    },
+    {
+      "name": "SKM Park — interactive map data, version 29",
+      "url": "https://island.skmpark.com/data/attractions.json",
+      "description": "On 19 November 2026 the ride carried the English name SKM Park Trolley. The date when Taroko Park Trolley changed names is unconfirmed."
+    }
+  ],
+  "history": [
+    {
+      "date": "2016-05-09",
+      "title": "Taroko Park Trolley entered service as car ML666",
+      "sources": [
+        {
+          "name": "Gomaco — Taiwan opening day",
+          "url": "https://www.gomacotrolley.com/Resources/pages/grandopening_taiwan.html",
+          "description": "Gomaco began building ML666 in late 2014, delivered it in autumn 2015 and dates its public debut to 9 May 2016."
+        },
+        {
+          "name": "WalkerLand — November 2016 visitor guide",
+          "url": "https://www.walkerland.com.tw/article/view/135351",
+          "description": "The 20 November guide lists Tic Tac Train with its four-person fare and task system, the separate Taroko Park Trolley and The Carousel."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "environment": "outdoor",
+  "primaryImageId": "c5e39336-6aff-4663-bb97-a5809bf1ce32",
+  "imageIds": [
+    "c5e39336-6aff-4663-bb97-a5809bf1ce32"
+  ],
+  "capacity": {
+    "simultaneousRiders": 39,
+    "notes": "The park admits 39 riders. Gomaco specifies 42 seated places as built."
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 90
+  },
+  "operation": [
+    {
+      "organizationId": "taroko-development",
+      "notes": "Operator of the regulated ride at the 2025 inspection.",
+      "sources": [
+        {
+          "name": "National Land Management Agency — 2025 Kaohsiung inspection",
+          "url": "https://www.nlma.gov.tw/uploads/files/5f0fb5bd7b0ec6031ac6504b37d096c6.pdf#page=112",
+          "description": "The site sheet names 大魯閣開發 as operator at 1-1 Zhong’an Road and lists six operating rides, including the streetcar, plus the discontinued 自由搖滾. The detailed schedule resolves the duplicated entry in the summary on page 22."
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "gomaco-trolley-company"
+    ],
+    "model": "Seven-bench battery trolley",
+    "notes": "Car ML666 has two fixed benches, five reversible benches and a wheelchair lift."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "trackGaugeMm": 1435
+  }
+}
