@@ -25,6 +25,7 @@ describe("getParkSubdivision", () => {
     ["IN", "India", "Maharashtra"],
     ["IQ", "Iraq", "Erbil Governorate"],
     ["IT", "Italy", "Calabria"],
+    ["KP", "North Korea", "P'yŏngyang"],
     ["NO", "Norway", "Akershus"],
     ["PL", "Poland", "Lubusz Voivodeship"],
     ["RU", "Russia", "Saint Petersburg"],
