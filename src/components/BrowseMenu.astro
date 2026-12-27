@@ -1,0 +1,48 @@
+---
+import { attractionViews, parkViews } from "../lib/directory";
+
+const sections = [
+  { title: "Parks", links: parkViews },
+  { title: "Attractions", links: attractionViews },
+];
+---
+
+<details id="browse-menu" class="group sm:relative">
+  <summary
+    class="flex cursor-pointer list-none items-center gap-1 rounded py-2 text-oadb-accent hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-sky-300 group-open:text-sky-300 [&::-webkit-details-marker]:hidden"
+  >
+    Browse
+    <svg aria-hidden="true" class="size-3 group-open:rotate-180" viewBox="0 0 12 12" fill="none">
+      <path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+    </svg>
+  </summary>
+  <div class="absolute left-0 z-60 mt-2 max-h-[70dvh] w-full divide-y divide-slate-700 overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 px-2 text-sm shadow-xl sm:-left-3 sm:w-[23rem]">
+    {sections.map(({ title, links }) => (
+      <div class="py-2">
+        <h2 class="px-3 py-1.5 font-semibold">{title}</h2>
+        <ul>
+          {links.map(({ label, href }) => (
+            <li><a class="block rounded-lg px-3 py-2.5 hover:bg-slate-800 focus-visible:bg-slate-800" href={href}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("#browse-menu");
+  if (menu) {
+    function dismissOutside(event: Event) {
+      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+    }
+    document.addEventListener("click", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  }
+</script>

@@ -5,7 +5,7 @@
   "parkId": "q673656",
   "name": "Formula Rossa",
   "status": "sbno",
-  "description": "Formula Rossa (فورمولا روسا) is an Intamin hydraulic-launch steel roller coaster in the Racing Zone at Ferrari World Abu Dhabi. Its Formula One-themed trains launch from the park building onto an outdoor circuit. The park describes acceleration to 240 km/h in 4.9 seconds, a height of 52 m and a ride lasting 92 seconds. Riders wear protective goggles. The ride is closed for maintenance as of November 2026.",
+  "description": "Formula Rossa (فورمولا روسا) launches Formula One-style trains from the park building onto an outdoor steel circuit. The park reports that Intamin’s hydraulic launch takes riders to 240 km/h in 4.9 seconds. Riders wear protective goggles for the 92-second trip.",
   "draft": false,
   "attractionType": "ride",
   "environment": "mixed",
@@ -34,10 +34,43 @@
     "lengthM": 2074,
     "trackMaterial": "steel",
     "metrics": {
-      "heightM": 52,
       "maxSpeedKmh": 240,
       "inversionsCount": 0,
       "maxGForce": 4.8
+    },
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 52,
+          "sources": [
+            {
+              "name": "Ferrari World • Formula Rossa",
+              "url": "https://www.ferrariworldabudhabi.com/en/rides/formula-rossa",
+              "description": "The English and Arabic ride pages both give 52 m. The 2010 on-site report identifies the 52 m hill, so this is preferred."
+            },
+            {
+              "name": "Park World • Owen Ralph, 5 December 2010",
+              "url": "https://parkworld-online.com/ferrari-world-abu-dhabi/",
+              "description": "Describes the train cresting a 52 m hill."
+            }
+          ]
+        },
+        {
+          "value": 45,
+          "sources": [
+            {
+              "name": "Intamin — Formula Rossa",
+              "url": "https://www.intamin.com/project/formula-rosso/",
+              "description": "The project counters give 2,074 m, 240 km/h and 625 riders per hour. The 45 m height differs from the park’s 52 m. Intamin’s earlier films explicitly identify the hydraulic Accelerator system despite the current LSM category."
+            },
+            {
+              "name": "Intamin • Three Ferrari World coasters",
+              "url": "https://www.intamin.com/2021/03/11/top-3-ferrari-world-abu-dhabi-attractions-are-from-intamin/",
+              "description": "The manufacturer’s 2021 overview reports 45 m and 4.5 seconds to 240 km/h. The park’s current visitor map and Arabic ride page agree on 4.9 seconds. The 2010 Park World account gives four seconds."
+            }
+          ]
+        }
+      ]
     }
   },
   "sources": [
@@ -49,7 +82,7 @@
     {
       "name": "Ferrari World Abu Dhabi — Ride information",
       "url": "https://www.ferrariworldabudhabi.com/en/park-overview/rides-information",
-      "description": "Checked 2026-11-15: Formula Rossa is closed for maintenance with no reopening date. The Arabic version independently displays the same park notice."
+      "description": "The park continued to list a maintenance closure without a reopening date on 26 December 2026."
     },
     {
       "name": "Ferrari World Abu Dhabi — Formula Rossa (Arabic)",
@@ -64,7 +97,7 @@
     {
       "name": "Intamin — Formula Rossa",
       "url": "https://www.intamin.com/project/formula-rosso/",
-      "description": "Manufacturer project page, checked 2026-11-15. Published project specifications give length 2,074 m, speed 240 km/h and capacity 625 passengers/hour. Its 45 m height conflicts with the park’s 52 m, which is used here. The LSM Launch Coaster navigation category is not evidence of a conversion: Intamin’s own ride videos identify hydraulic launch and Highspeed Accelerator."
+      "description": "The project counters give 2,074 m, 240 km/h and 625 riders per hour. The 45 m height differs from the park’s 52 m. Intamin’s earlier films explicitly identify the hydraulic Accelerator system despite the current LSM category."
     },
     {
       "name": "Intamin — Formula Rossa: Ferrari World, Abu Dhabi",
@@ -100,6 +133,16 @@
       "name": "Screamscape — Ferrari World news",
       "url": "https://screamscape.com/html/ferrari_world.htm",
       "description": "Report dated 2026-08-09 says Formula Rossa closed around 2026-05-12 for maintenance and had not reopened. Closure recorded at month precision because the report qualifies the day; current park notice corroborates continued closure."
+    },
+    {
+      "name": "Ferrari World • Visitor map",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/fwad/pdfs/park-map-en-2022.pdf",
+      "description": "Map entry 1 gives the location, attraction and posted restrictions where applicable. Live edition checked 26 December 2026."
+    },
+    {
+      "name": "Ferrari World • 15th anniversary timeline",
+      "url": "https://www.ferrariworldabudhabi.com/en/events/ferrari-world-15th-anniversary-guide",
+      "description": "The park dates its opening and the debut of both major original coasters to 4 November 2010. The timeline places Tyre Twist in 2012, Flying Aces in 2016, Turbo Track in 2017, the Family Zone rides in 2020, Mission Ferrari in 2023 and the arena in 2024."
     }
   ],
   "history": [
@@ -160,7 +203,7 @@
     },
     {
       "date": "2026-05",
-      "description": "Closed for maintenance around 12 May according to Screamscape. Ferrari World still lists the ride as closed for maintenance on 15 November 2026, without a reopening date.",
+      "description": "The ride closed around 12 May according to Screamscape. The park still listed it as closed for maintenance without a reopening date on 26 December 2026.",
       "title": "Temporarily closed",
       "changes": [
         {
@@ -172,5 +215,10 @@
   ],
   "rideModel": {
     "rideModelId": "intamin-accelerator-coaster"
-  }
+  },
+  "enclosingParkRegionId": "ferrari-world-racing-zone",
+  "primaryImageId": "6a5c3e1b-eae3-4f42-86b2-c244662feee6",
+  "imageIds": [
+    "6a5c3e1b-eae3-4f42-86b2-c244662feee6"
+  ]
 }

@@ -94,6 +94,7 @@ const statusLabels: Record<string, string> = {
   removed: "Removed",
   sbno: "Standing but not operating",
   planned: "Planned",
+  cancelled: "Cancelled",
   underConstruction: "Under construction",
 };
 
@@ -137,7 +138,8 @@ export function getOperationLabel(
       : seasonal
         ? "Seasonal operation"
         : statusLabels[status];
-  if (status === "planned" || status === "underConstruction") return statusLabels[status];
+  if (status === "planned" || status === "cancelled" || status === "underConstruction")
+    return statusLabels[status];
   if (openingYear && closureYear) return `Operated ${openingYear}–${closureYear}`;
   if (openingYear) return `Opened ${openingYear} · ${statusLabels[status] ?? status}`;
   if (closureYear) return `Closed ${closureYear}`;

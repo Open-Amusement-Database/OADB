@@ -1,0 +1,106 @@
+{
+  "id": "daejeon-o-world-wild-storm",
+  "slug": "daejeon-o-world-wild-storm",
+  "draft": false,
+  "name": "Wild Storm",
+  "parkId": "q12591704",
+  "enclosingParkRegionId": "daejeon-o-world-joy-land",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Four-person cars spin as they negotiate the tight turns of this steel mouse coaster.",
+  "sources": [
+    {
+      "name": "Daejeon O-World • 와일드스톰",
+      "url": "https://www.oworld.kr/newkfsweb/cop/bbs/selectBoardArticle2.do?nttId=199&bbsId=BBSMSTR_1445&pageUnit=10000&pageIndex=1&searchtitle=title&searchcont=&searchkey=&searchwriter=&searchWrd=&ntcStartDt=&ntcEndDt=&mn=KFS_34_03_01_01",
+      "description": "Joy Land listing, ride type, capacity, duration and boarding conditions."
+    },
+    {
+      "name": "Daejeon O-World • Amusement Park Guide for International Visitors",
+      "url": "https://www.oworld.kr/upload/bbs/common/20260920092614016.pdf",
+      "description": "English name and boarding rules in the September 2026 guide, pp. 1–14."
+    },
+    {
+      "name": "Daejeon City Corporation • O-World ride inventory",
+      "url": "https://www.data.go.kr/data/15102957/fileData.do?recommendDataYn=Y",
+      "description": "2 July 2024, row 2. Six vehicles seating four each. The park restricts riders to under 190 cm."
+    },
+    {
+      "name": "Maurer Rides • Wild Storm at O-World",
+      "url": "https://maurer-rides.de/en/projects",
+      "description": "The Korean Spinning Coaster entry gives a length of 300 m, height of 11 m, speed of 36 km/h and capacity of 650 people per hour. The manufacturer’s project figure is preferred over the operator’s rounded operating description."
+    },
+    {
+      "name": "Richard Bannister • June 2013 visit",
+      "url": "https://www.bannister.org/coasters/trips/2013/0622.htm#o-world",
+      "description": "Identifies a Maurer spinning mouse."
+    },
+    {
+      "name": "Richard Bannister • O-World coasters",
+      "url": "https://www.bannister.org/coasters/parks/o-world.htm",
+      "description": "Lists the steel coaster under 2003. The exact opening date is uncertain."
+    }
+  ],
+  "capacity": {
+    "cycleTimeSeconds": 100,
+    "trainsOrVehicles": 6,
+    "seatsPerVehicle": 4,
+    "ridersPerHour": 650,
+    "ridersPerHourMethod": "claimed"
+  },
+  "operation": [
+    {
+      "organizationId": "daejeon-city-corporation",
+      "sources": [
+        {
+          "name": "Daejeon City Corporation • departmental duties",
+          "url": "https://www.dcco.kr/web/orgDetp/orgDetp.do?mId=130",
+          "description": "The O-World facilities operations team manages and operates the amusement rides, African Safari vehicles and seasonal facilities. See items 1–5 under 시설운영팀."
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120,
+    "max": 189
+  },
+  "manufacturerIds": [
+    "maurer-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "maurer-spinning-coaster"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "heightM": 11
+    },
+    "lengthM": 300,
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 36,
+          "sources": [
+            {
+              "name": "Maurer Rides • Wild Storm at O-World",
+              "url": "https://maurer-rides.de/en/projects",
+              "description": "The Korean Spinning Coaster entry gives a length of 300 m, height of 11 m, speed of 36 km/h and capacity of 650 people per hour. The manufacturer’s project figure is preferred over the operator’s rounded operating description."
+            }
+          ]
+        },
+        {
+          "value": 40,
+          "sources": [
+            {
+              "name": "Daejeon City Corporation • O-World ride inventory",
+              "url": "https://www.data.go.kr/data/15102957/fileData.do?recommendDataYn=Y",
+              "description": "2 July 2024, row 2. The operator describes travel at 40 km/h around 11 m above the ground."
+            }
+          ]
+        }
+      ]
+    },
+    "trackMaterial": "steel"
+  }
+}

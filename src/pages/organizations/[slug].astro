@@ -3,6 +3,7 @@ import { ridePage } from "../../lib/attraction-installations";
 import ManufacturerRideGrid from "../../components/ManufacturerRideGrid.astro";
 import RideModelTree, { type ModelBranch } from "../../components/RideModelTree.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsLink from "../../components/NewsLink.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import SourceList from "../../components/SourceList.astro";
 import { rideModelLineage } from "../../lib/attractions";
@@ -114,6 +115,7 @@ const { organization, owners, parent, children, modelTree, sections, previewRide
   <h1 class="text-3xl font-bold sm:text-4xl">{organization.name}</h1>
   <p class="meta-text mt-2">{organization.orgType} · {organization.countryCode}</p>
 
+  <NewsLink collection="organizations" id={organization.id} />
   {(organization.website || organization.wikidataId) && (
     <section class="content-section" aria-labelledby="org-details-heading">
       <h2 id="org-details-heading" class="text-xl font-semibold">Details</h2>

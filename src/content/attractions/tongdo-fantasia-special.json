@@ -1,0 +1,127 @@
+{
+  "id": "tongdo-fantasia-special",
+  "slug": "tongdo-fantasia-special",
+  "draft": false,
+  "name": "Fantasia Special",
+  "parkId": "q31179814",
+  "status": "sbno",
+  "attractionType": "ride",
+  "description": "The steel coaster crossed the lake, twisting through three corkscrews before a pair of vertical loops near the footbridge.",
+  "trajectory": {
+    "trackMaterial": "steel",
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "lengthM": 820,
+    "metrics": {
+      "heightM": 33,
+      "maxSpeedKmh": 87,
+      "steepestDropDeg": 45,
+      "inversionsCount": 5
+    }
+  },
+  "vehicles": {
+    "carsPerTrain": 6,
+    "notes": "Two rows of two per car."
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-multi-loop-coaster",
+    "customConfiguration": true
+  },
+  "capacity": {
+    "simultaneousRiders": 24,
+    "cycleTimeSeconds": 131
+  },
+  "history": [
+    {
+      "date": "1993-05-01",
+      "title": "Opens at Tongdo Fantasia",
+      "sources": [
+        {
+          "name": "Coaster Trips • Tongdo Fantasia",
+          "url": "https://www.bannister.org/coasters/parks/tongdo_fantasia.htm",
+          "description": "Lists the two steel coasters as standing idle, both dating from 1993. Identifies Arrow Dynamics for Fantasia Special and credits Togo for the smaller coaster."
+        },
+        {
+          "name": "Korean coaster history • 환타지아스페셜",
+          "url": "https://www.namu.moe/w/%ED%99%98%ED%83%80%EC%A7%80%EC%95%84%EC%8A%A4%ED%8E%98%EC%85%9C",
+          "description": "Reports a 1 May 1993 opening, chain lift, 820 m of track, 33 m height, 87 km/h and a 45° drop. The measurements are secondary estimates. Its undated removal label conflicts with its own account of the idle coaster and the Coaster Trips listing. No dated dismantling evidence was found."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2020-03",
+      "title": "Operation suspended with the park",
+      "sources": [
+        {
+          "name": "News1 • site visit and resort interview, 6 September 2023",
+          "url": "https://www.fnnews.com/news/202309061837338770",
+          "description": "The resort confirms a March 2020 suspension and says ageing equipment makes a restart difficult. The reporter observed idle rides, water park and accommodation. Reports a 280,000 m² opening site and 1.4 million visitors in the first year."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Tongdo Fantasia • 환타지아스페셜",
+      "url": "https://web.archive.org/web/20191030194117/http://www.fantasia.co.kr/r02pguide/pguide01.htm?mode=detail&eno=4",
+      "description": "환타지아스페셜 • The steel coaster crossed the lake, twisting through three corkscrews before a pair of vertical loops near the footbridge. Maximum 24 riders. The original timetable gives 2 minutes 11 seconds and excludes riders at or below 130 cm."
+    },
+    {
+      "name": "Richard Bannister • 19 September 2007",
+      "url": "https://www.bannister.org/coasters/trips/2007/0919.htm",
+      "description": "The author rode both coasters, the tilting HUSS Flipper and Condor. He identifies the triple corkscrew as unique among Arrow installations."
+    },
+    {
+      "name": "News1 • site visit and resort interview, 6 September 2023",
+      "url": "https://www.fnnews.com/news/202309061837338770",
+      "description": "The resort confirms a March 2020 suspension and says ageing equipment makes a restart difficult. The reporter observed idle rides, water park and accommodation. Reports a 280,000 m² opening site and 1.4 million visitors in the first year."
+    },
+    {
+      "name": "Coasterpedia • Fantasia Special",
+      "url": "https://coasterpedia.net/wiki/Fantasia_Special",
+      "description": "Describes the custom Arrow layout with three corkscrews before the two vertical loops. Six four-seat cars per train match the operator’s 24 riders."
+    },
+    {
+      "name": "Coaster Trips • Tongdo Fantasia",
+      "url": "https://www.bannister.org/coasters/parks/tongdo_fantasia.htm",
+      "description": "Lists the two steel coasters as standing idle, both dating from 1993. Identifies Arrow Dynamics for Fantasia Special and credits Togo for the smaller coaster."
+    },
+    {
+      "name": "Korean coaster history • 환타지아스페셜",
+      "url": "https://www.namu.moe/w/%ED%99%98%ED%83%80%EC%A7%80%EC%95%84%EC%8A%A4%ED%8E%98%EC%85%9C",
+      "description": "Reports a 1 May 1993 opening, chain lift, 820 m of track, 33 m height, 87 km/h and a 45° drop. The measurements are secondary estimates. Its undated removal label conflicts with its own account of the idle coaster and the Coaster Trips listing. No dated dismantling evidence was found."
+    },
+    {
+      "name": "Yangsan Shinmun • 18 March 2026",
+      "url": "https://www.yangsanilbo.com/news/articleView.html?idxno=123532",
+      "description": "The park and condominium remained idle after the March 2020 suspension. The city was considering redevelopment and the first parking lot had reopened separately. No final decision on the park was reported."
+    },
+    {
+      "name": "Tongdo Fantasia • 6 April 2016 ride page",
+      "url": "https://web.archive.org/web/20160406050407/http://fantasia.co.kr/m01fantasia/fantasia01.htm",
+      "description": "Gives 48 people without specifying the train count and roughly two to three minutes. The later page gives 24, consistent with the train layout, and a more precise duration."
+    }
+  ],
+  "environment": "outdoor"
+}

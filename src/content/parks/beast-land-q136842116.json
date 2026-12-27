@@ -3,14 +3,78 @@
   "slug": "beast-land",
   "wikidataId": "Q136842116",
   "name": "Beast Land",
-  "status": "operating",
+  "localName": "بيست لاند",
+  "status": "defunct",
+  "seasonal": true,
   "address": {
-    "locality": "Riyadh Province",
+    "locality": "Riyadh",
     "countryCode": "SA"
   },
   "administrativeRegionLevel1": {
     "name": "Riyadh Province",
     "wikidataId": "Q1249255"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Riyadh Season, Beast Land visitor booklet",
+      "url": "https://booklet.riyadhseason.com/MrBeast_Booklet.pdf#page=1",
+      "description": "Gives the English and Arabic names and presents the whole venue as a themed amusement destination with rides and game challenges."
+    },
+    {
+      "name": "Webook, Beast Land at Riyadh Season 2025",
+      "url": "https://webook.com/blog/beast-land-mrbeast-riyadh-2025/",
+      "description": "The official ticketing partner places the temporary park in Riyadh near Boulevard City and Boulevard World and gives its scheduled run in November and December 2025."
+    },
+    {
+      "name": "Riyadh Season 2026–2027 official program",
+      "url": "https://r2.riyadhseason.com/RS%2026-27%20BOOKLET.pdf#page=5",
+      "description": "The next edition’s official zone map omits Beast Land while listing returning neighboring venues. Checked December 26, 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "2025-11-13",
+      "title": "Beast Land opens at Riyadh Season",
+      "sources": [
+        {
+          "name": "HBL, Beast Land on-site skill games",
+          "url": "https://www.hbleisure.com/news/hbl-skill-games-adds-new-fun-to-beast-land/",
+          "description": "An on-site concessionaire confirms the park had opened and dates its limited run from November 13 through December 27, 2025."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "2025-12-27",
+          "sources": [
+            {
+              "name": "Webook, Beast Land at Riyadh Season 2025",
+              "url": "https://webook.com/blog/beast-land-mrbeast-riyadh-2025/",
+              "description": "Gives December 27 as the last scheduled operating day of the temporary park."
+            }
+          ]
+        },
+        {
+          "date": "2025-12-28",
+          "sources": [
+            {
+              "name": "Annahar, Beast Land finale",
+              "url": "https://annahar-news.com/news/single/30150",
+              "description": "The December 28 report says the park concluded its activities that day and describes the final prize awards."
+            }
+          ]
+        }
+      ],
+      "title": "Beast Land’s one-off run ends",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,59 @@
+{
+  "id": "beachouse-speed-waterslide",
+  "slug": "speed-waterslide",
+  "name": "Speed Waterslide",
+  "parkId": "q7715977",
+  "draft": false,
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "An enclosed solo body slide.",
+  "manufacturerIds": [
+    "australian-waterslides-and-leisure"
+  ],
+  "rideModel": {
+    "rideModelId": "awl-body-ride"
+  },
+  "capacity": {
+    "ridersPerCycle": 1
+  },
+  "trajectory": {
+    "metricCandidates": {
+      "lengthM": [
+        {
+          "value": 100,
+          "sources": [
+            {
+              "name": "Australian Waterslides & Leisure — Glenelg project",
+              "url": "https://waterslide.net/waterslide-projects/australia-new-zealand/",
+              "description": "The installation-specific manufacturer reference lists both body slides at 100 m each. This is the preferred technical figure."
+            }
+          ]
+        },
+        {
+          "value": 130,
+          "sources": [
+            {
+              "name": "The Beachouse — Rides & Attractions",
+              "url": "https://thebeachouse.com.au/rides-attractions/",
+              "description": "The operator advertises a 130 m length specifically for the Speed Waterslide. The measurement basis is unspecified."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "The Beachouse — Rides & Attractions",
+      "url": "https://thebeachouse.com.au/rides-attractions/",
+      "description": "Identifies the Speed Waterslide as the faster of the three slides and as a solo body slide."
+    },
+    {
+      "name": "Australian Waterslides & Leisure — Glenelg project",
+      "url": "https://waterslide.net/waterslide-projects/australia-new-zealand/",
+      "description": "The project lists two AWL body rides. It states both are 100 metres long."
+    }
+  ],
+  "history": []
+}

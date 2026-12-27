@@ -2,14 +2,14 @@
 import type { GetStaticPaths, Page } from "astro";
 import RecentUpdates from "../../components/RecentUpdates.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getHistoryUpdates, type HistoryUpdate } from "../../lib/history-subjects";
+import { getRecentUpdates, type RecentUpdate } from "../../lib/history-subjects";
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const { updates } = await getHistoryUpdates();
+  const { updates } = await getRecentUpdates();
   return paginate(updates, { pageSize: 25 });
 }) satisfies GetStaticPaths;
 
-type Props = { page: Page<HistoryUpdate> };
+type Props = { page: Page<RecentUpdate> };
 const { page } = Astro.props;
 const { first, prev, next, last } = page.url;
 ---
@@ -18,7 +18,7 @@ const { first, prev, next, last } = page.url;
   <h1 class="text-3xl font-bold sm:text-4xl">Updates</h1>
   {page.total > 0 && (
     <p class="meta-text mt-2">
-      {page.start + 1}–{page.end + 1} of {page.total.toLocaleString("en")} events · Newest first
+      {page.start + 1}–{page.end + 1} of {page.total.toLocaleString("en")} updates · Newest first
     </p>
   )}
   <div class="glass-card mt-6">

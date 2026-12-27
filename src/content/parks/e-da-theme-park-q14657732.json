@@ -5,18 +5,165 @@
   "name": "E-DA Theme Park",
   "status": "operating",
   "address": {
-    "locality": "Unknown",
-    "countryCode": "TW"
+    "streetAddress": "No. 10, Section 1, Xuecheng Road",
+    "postalCode": "840",
+    "locality": "Dashu District",
+    "region": "Kaohsiung",
+    "countryCode": "TW",
+    "full": "840 高雄市大樹區學城路一段10號"
   },
   "draft": true,
   "socials": {
-    "instagram": "https://www.instagram.com/eda_themepark"
+    "instagram": "https://www.instagram.com/eda_themepark",
+    "facebook": "https://www.facebook.com/edathemeparkdae/"
   },
   "sources": [
     {
       "name": "E-DA Theme Park — additional official social links",
       "url": "https://www.edathemepark.com.tw/",
-      "description": "Official website links or structured page metadata identify the instagram accounts recorded in socials.  Checked 2026-11-18."
+      "description": "The official homepage links Instagram and embeds the edathemeparkdae Facebook page. Checked 26 December 2026."
+    },
+    {
+      "name": "E-DA Theme Park — visitor information",
+      "url": "https://www.edathemepark.com.tw/Info",
+      "description": "Gives the park name, current admission and year-round hours, the visitor address and separate hours for the mall Ferris wheel. Checked 26 December 2026."
+    },
+    {
+      "name": "Kaohsiung Travel — E-DA World",
+      "url": "https://khh.travel/zh-tw/attractions/detail/223/",
+      "description": "The municipal tourism page distinguishes the theme park, outlet mall and the two resort hotels. The Ferris wheel is on the outlet mall roof."
+    },
+    {
+      "name": "Wikidata — Q14657732",
+      "url": "https://www.wikidata.org/wiki/Q14657732",
+      "description": "Identifies the Greek-themed park in Dashu with the same operator website and Facebook page."
+    },
+    {
+      "name": "OpenStreetMap contributors — theme park boundary",
+      "url": "https://www.openstreetmap.org/way/221985412",
+      "description": "The representative point is inside the named theme park polygon (version 8), which carries the same Wikidata ID and official website. The visitor address follows the operator and municipal inspection. Coordinates © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Kaohsiung",
+      "url": "https://www.openstreetmap.org/relation/2127079",
+      "description": "The containing relations are Taiwan (449220), Kaohsiung (2127079), Dashu District (2116392), and Sanhe Village (3664378). English names and administrative hierarchy © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Emperor Securities and Carnival Group — E-DA World project profile",
+      "url": "https://pdf.dfcfw.com/pdf/H3_AP201511250011552931_1.pdf#page=16",
+      "description": "The amusement park is reported as approximately 65,000 square metres. This figure describes the park in the 2015 project profile."
+    },
+    {
+      "name": "E-DA Theme Park — visitor map",
+      "url": "https://www.edathemepark.com.tw/UploadFile/park/MAP.jpg",
+      "description": "The map names Acropolis, Santorini and Trojan Castle. It separately locates the Ferris wheel on the mall roof and indicates access with a same-day park hand stamp."
+    },
+    {
+      "name": "E United Group — 2024 group profile",
+      "url": "https://www.e-united.com.tw/static/edm.pdf#page=30",
+      "description": "The group presents the park as part of its real-estate and leisure portfolio. The profile establishes group affiliation."
     }
-  ]
+  ],
+  "localName": "義大遊樂世界",
+  "destinationId": "e-da-world",
+  "website": "https://www.edathemepark.com.tw/",
+  "timezone": "Asia/Taipei",
+  "geo": {
+    "lat": 22.73086,
+    "lng": 120.40907
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Taiwan"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Kaohsiung"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Dashu District"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Sanhe Village"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "e-da-development",
+      "sources": [
+        {
+          "name": "National Land Management Agency — 2025 Kaohsiung inspection",
+          "url": "https://www.nlma.gov.tw/uploads/files/5f0fb5bd7b0ec6031ac6504b37d096c6.pdf#page=128",
+          "description": "The inspection names E-DA Development Corp. as the operating company and records the amusement facility in business at No. 10, Section 1, Xuecheng Road."
+        },
+        {
+          "name": "E-DA Development Corp. — company profile",
+          "url": "https://www.edd.e-united.com.tw/",
+          "description": "The company gives its English and Chinese names, September 1993 establishment date, and its theme park and shopping mall operations."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "e-da-development",
+      "notes": "Title was documented in the January 2015 exchange announcement. The beginning date is unverified.",
+      "sources": [
+        {
+          "name": "Hong Kong Exchanges — Carnival Group terms sheet, 27 January 2015",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2015/0127/ltn20150127811.pdf#page=1",
+          "description": "Identifies E-DA Development Corp. as holder of the park and mall titles and operating rights at the time. The notice describes a proposed share purchase."
+        }
+      ]
+    }
+  ],
+  "areaHectares": 6.5,
+  "history": [
+    {
+      "date": "2010-06-19",
+      "title": "Public trial opening",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Travel industry coverage — E-DA World trial opening",
+          "url": "https://b2b.richmarcom.tw/newweb/news_into.aspx?Second_classification_id=18&Subject_id=8590",
+          "description": "Reports the 19 June public trial opening and describes the three park areas."
+        },
+        {
+          "name": "E-DA World — milestones",
+          "url": "https://www.edaworld.com.tw/about/milestone",
+          "description": "Distinguishes the June 2010 trial operation from the December joint inauguration."
+        }
+      ]
+    },
+    {
+      "date": "2010-12-18",
+      "title": "Joint inauguration of E-DA World",
+      "sources": [
+        {
+          "name": "DRdb — interview on the development of Brogent",
+          "url": "https://darkridedatabase.com/the-digital-world-of-brogent-technologies/",
+          "description": "Dates the resort inauguration to 18 December 2010. The resort chronology separately records earlier trial admission."
+        }
+      ]
+    }
+  ],
+  "featuredAttractionIds": [
+    "eda-dark-ride-coaster",
+    "eda-aegean-flume",
+    "eda-roof-spinning-coaster",
+    "eda-fly-over-taiwan"
+  ],
+  "imageIds": [
+    "e1dde865-4393-4991-898d-a97ab764917e"
+  ],
+  "primaryImageId": "e1dde865-4393-4991-898d-a97ab764917e"
 }

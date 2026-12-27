@@ -1,0 +1,84 @@
+{
+  "id": "magic-mountain-merimbula-toboggan-slide",
+  "slug": "magic-mountain-merimbula-toboggan-slide",
+  "name": "Toboggan Slide",
+  "draft": false,
+  "parkId": "q6730780",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A rider-controlled stainless-steel trough toboggan with a tow lift. The park schedule also calls it Alpine Slide.",
+  "manufacturerIds": [
+    "josef-wiegand"
+  ],
+  "rideModel": {
+    "rideModelId": "wiegand-summer-toboggan-run"
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "cableTow",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metricCandidates": {
+      "lengthM": [
+        {
+          "value": 600,
+          "sources": [
+            {
+              "name": "Wiegand — installation reference",
+              "url": "https://www.wiegandslide.com/en/products/summer-toboggan-run/references.html",
+              "description": "Installation-specific manufacturer figure, preferred for the original 1984 track."
+            }
+          ]
+        },
+        {
+          "value": 900,
+          "sources": [
+            {
+              "name": "Magic Mountain Merimbula — Toboggan Slide",
+              "url": "https://magicmountain.net.au/rides-attractions/toboggan-slide/",
+              "description": "The operator describes a 900 m stainless-steel toboggan. Its measurement limits and any later extension remain unverified."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "date": "1984",
+      "title": "Toboggan installation",
+      "sources": [
+        {
+          "name": "Wiegand — Australian toboggan installations",
+          "url": "https://www.wiegandslide.com/en/products/summer-toboggan-run/references.html",
+          "description": "The manufacturer identifies Tunshow Pty Ltd as operator of the 1984 Magic Mountain installation and specifies the towing-line lift."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Magic Mountain Merimbula — Toboggan Slide",
+      "url": "https://magicmountain.net.au/rides-attractions/toboggan-slide/",
+      "description": "A rider-controlled stainless-steel trough toboggan with a tow lift. The park schedule also calls it Alpine Slide."
+    },
+    {
+      "name": "Wiegand — Australian toboggan installations",
+      "url": "https://www.wiegandslide.com/en/products/summer-toboggan-run/references.html",
+      "description": "The manufacturer identifies Tunshow Pty Ltd as operator of the 1984 Magic Mountain installation and specifies the towing-line lift."
+    },
+    {
+      "name": "Magic Mountain Merimbula — visitor map",
+      "url": "https://magicmountain.net.au/wp-content/uploads/2024/05/FINAL-Map-of-Magic-Mountain-A4-2024-1-scaled.jpg",
+      "description": "Map identifies the trough ride as Alpine Slide."
+    }
+  ]
+}

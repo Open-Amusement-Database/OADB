@@ -102,6 +102,7 @@ async function run() {
     publicFiles.map((file) => path.relative(process.cwd(), file).split(path.sep).join("/")),
   );
   const issues = [
+    // The Studio registry resolves news subjects and images, including source images.
     // Shared validation resolves dated owners and operators, including those of travelling rides.
     // It checks each attraction appearance against its own installation and event edition.
     // Shared checks also cover event membership (including dated appearances), show/run locations

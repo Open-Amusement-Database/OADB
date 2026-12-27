@@ -8,6 +8,7 @@ import {
   eventsSchema,
   imagesSchema,
   licensesSchema,
+  newsItemsSchema,
   organizationsSchema,
   parksSchema,
   parkRegionsSchema,
@@ -29,6 +30,7 @@ function jsonEntries(collection: string) {
 
 export const collections = {
   contributors: defineCollection({ loader: jsonEntries("contributors"), schema: contributorsSchema }),
+  newsItems: defineCollection({ loader: jsonEntries("newsItems"), schema: newsItemsSchema }),
   organizations: defineCollection({ loader: jsonEntries("organizations"), schema: organizationsSchema }),
   licenses: defineCollection({ loader: jsonEntries("licenses"), schema: licensesSchema }),
   images: defineCollection({ loader: jsonEntries("images"), schema: imagesSchema }),

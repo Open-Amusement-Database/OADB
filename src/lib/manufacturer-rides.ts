@@ -43,7 +43,7 @@ export async function getRidesByManufacturer() {
     const ride = {
       name: page?.name ?? data.name,
       href: page?.href ?? `/parks/${park!.data.slug}/${data.slug}`,
-      subtitle: page?.travelling ? "Travelling ride" : park?.data.name ?? "Relocated ride",
+      subtitle: page?.kind === "Travelling ride" ? page.kind : park?.data.name ?? page!.kind,
       photo: image ? photoDisplay(image.data) : undefined,
     };
     for (const id of manufacturers) {

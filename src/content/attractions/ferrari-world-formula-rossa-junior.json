@@ -1,0 +1,143 @@
+{
+  "id": "ferrari-world-formula-rossa-junior",
+  "slug": "formula-rossa-junior",
+  "draft": false,
+  "name": "Formula Rossa Junior",
+  "parkId": "q673656",
+  "status": "operating",
+  "enclosingParkRegionId": "ferrari-world-family-zone",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "A children’s coaster winds around the other rides in the Family Zone.",
+  "history": [
+    {
+      "date": "2020-02-29",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 510,
+    "ridersPerHourMethod": "claimed"
+  },
+  "rideModel": {
+    "rideModelId": "zamperla-junior-coaster",
+    "customConfiguration": true
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "lengthM": 200,
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 11.8,
+          "sources": [
+            {
+              "name": "Zamperla • Junior Coaster 200",
+              "url": "https://www.zamperla.com/news/junior-coaster-200-ferrari-world",
+              "description": "The project specification table gives 200 m of track, 11.8 m track height, 40 km/h and 510 riders per hour. The 105 cm solo figure differs from the park’s 110 cm accompaniment boundary. Park guidance takes precedence."
+            }
+          ]
+        },
+        {
+          "value": 11.5,
+          "sources": [
+            {
+              "name": "Zamperla • Formula Rossa Junior",
+              "url": "https://www.zamperla.com/news/formula-rossa-junior-project-at-ferrari-world",
+              "description": "The engineer describes two vortexes and an S-curve designed around the other rides. The article gives 200 m and 11.5 m. The technical table is preferred for track height."
+            }
+          ]
+        }
+      ],
+      "maxSpeedKmh": [
+        {
+          "value": 45,
+          "sources": [
+            {
+              "name": "Ferrari World • Formula Rossa Junior",
+              "url": "https://www.ferrariworldabudhabi.com/en/rides/formula-rossa-junior",
+              "description": "The operator gives 45 km/h, also reported by Zamperla in 2024. Preferred for current running speed."
+            },
+            {
+              "name": "Zamperla • Family Zone",
+              "url": "https://www.zamperla.com/news/a-whole-new-ferrari-world-supplied-by-zamperla",
+              "description": "Names Formula Rossa Junior, Speedway Race, WindstarZ Flying Wings and the 15 m Sky Tower model. The retrospective’s 2021 context is later than the park’s documented February 2020 launch."
+            }
+          ]
+        },
+        {
+          "value": 40,
+          "sources": [
+            {
+              "name": "Zamperla • Junior Coaster 200",
+              "url": "https://www.zamperla.com/news/junior-coaster-200-ferrari-world",
+              "description": "The project specification table gives 200 m of track, 11.8 m track height, 40 km/h and 510 riders per hour. The 105 cm solo figure differs from the park’s 110 cm accompaniment boundary. Park guidance takes precedence."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "Ferrari World • Visitor map",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/fwad/pdfs/park-map-en-2022.pdf",
+      "description": "Map entry 10 gives the location, attraction and posted restrictions where applicable. Live edition checked 26 December 2026."
+    },
+    {
+      "name": "Ferrari World • Formula Rossa Junior",
+      "url": "https://www.ferrariworldabudhabi.com/en/rides/formula-rossa-junior",
+      "description": "The operator gives a 90 cm minimum and 45 km/h top speed."
+    },
+    {
+      "name": "Ferrari World Abu Dhabi • Family Zone opening",
+      "url": "https://www.multivu.com/players/uk/8698251-ferrari-world-abu-dhabi-family-zone-open/",
+      "description": "The park welcomed the first guests to the four new family rides on 29 February 2020."
+    },
+    {
+      "name": "Zamperla • Family Zone",
+      "url": "https://www.zamperla.com/news/a-whole-new-ferrari-world-supplied-by-zamperla",
+      "description": "Names Formula Rossa Junior, Speedway Race, WindstarZ Flying Wings and the 15 m Sky Tower model. The retrospective’s 2021 context is later than the park’s documented February 2020 launch."
+    },
+    {
+      "name": "Zamperla • Junior Coaster 200",
+      "url": "https://www.zamperla.com/news/junior-coaster-200-ferrari-world",
+      "description": "The project specification table gives 200 m of track, 11.8 m track height, 40 km/h and 510 riders per hour. The 105 cm solo figure differs from the park’s 110 cm accompaniment boundary. Park guidance takes precedence."
+    },
+    {
+      "name": "Zamperla • Formula Rossa Junior",
+      "url": "https://www.zamperla.com/news/formula-rossa-junior-project-at-ferrari-world",
+      "description": "The engineer describes two vortexes and an S-curve designed around the other rides. The article gives 200 m and 11.5 m. The technical table is preferred for track height."
+    },
+    {
+      "name": "onride • Dune 23, Ferrari World",
+      "url": "https://klassik.onride.de/viewtopic.php?t=91288",
+      "description": "Reports a friction wheel lift and six rows."
+    },
+    {
+      "name": "Attractions Magazine • October 2023",
+      "url": "https://attractionsmagazine.com/ultimate-guide-to-ferrari-world-abu-dhabi/",
+      "description": "Identifies the steel coaster and gives a 43-inch minimum for unaccompanied riders, consistent with the map."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ]
+}

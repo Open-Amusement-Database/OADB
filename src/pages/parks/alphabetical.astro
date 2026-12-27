@@ -1,0 +1,22 @@
+---
+import AlphabeticalList from "../../components/AlphabeticalList.astro";
+import DirectoryViews from "../../components/DirectoryViews.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedCollection } from "../../lib/data";
+import { alphabeticalGroups, parkViews } from "../../lib/directory";
+import { getParkDisplayName, getParkLocationLabel } from "../../lib/entity-display";
+
+const parks = await getPublishedCollection("parks");
+const groups = alphabeticalGroups(parks.map(({ data }) => ({
+  name: getParkDisplayName(data),
+  href: `/parks/${data.slug}`,
+  context: getParkLocationLabel(data),
+})));
+---
+
+<BaseLayout title="Parks A–Z">
+  <h1 class="text-3xl font-bold sm:text-4xl">Parks</h1>
+  <DirectoryViews label="Browse parks" links={parkViews} active="/parks/alphabetical" />
+  <p class="meta-text mt-4">{parks.length.toLocaleString("en")} parks in alphabetical order.</p>
+  <AlphabeticalList groups={groups} />
+</BaseLayout>

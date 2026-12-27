@@ -1,0 +1,132 @@
+{
+  "id": "las-vegas-big-apple-coaster",
+  "slug": "las-vegas-big-apple-coaster",
+  "draft": false,
+  "name": "The Big Apple Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "mixed",
+  "standaloneAddress": {
+    "countryCode": "US",
+    "locality": "Las Vegas",
+    "region": "Nevada",
+    "streetAddress": "3790 South Las Vegas Boulevard",
+    "postalCode": "89109"
+  },
+  "location": {
+    "lat": 36.1026579,
+    "lng": -115.1741329
+  },
+  "description": "Taxi-themed trains leave New York-New York Hotel & Casino and pass between replicas of Manhattan skyscrapers. The track turns riders upside down twice, first in a vertical loop and then in a twisting dive.",
+  "manufacturerIds": [
+    "togo"
+  ],
+  "vehicles": {
+    "manufacturerIds": [
+      "premier-rides"
+    ]
+  },
+  "heightRestrictionCm": {
+    "min": 137
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 1465,
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 61.87,
+      "maxSpeedKmh": 107.83,
+      "inversionsCount": 2
+    }
+  },
+  "primaryImageId": "9a6346e3-230b-4308-9be6-d363b0c00fde",
+  "imageIds": [
+    "9a6346e3-230b-4308-9be6-d363b0c00fde"
+  ],
+  "sources": [
+    {
+      "name": "New York-New York — The Big Apple Coaster",
+      "url": "https://newyorknewyork.mgmresorts.com/en/entertainment/the-big-apple-coaster-and-arcade.html",
+      "description": "Current ride listing, 67 mph and a 54-inch minimum without shoes. MGM calls 203 ft the drop. Coaster101 identifies 203 ft as the height and 144 ft as the first drop, consistent with the elevated track and Blooloop’s account of a 14-storey descent. The height is recorded separately."
+    },
+    {
+      "name": "Blooloop — New York-New York, 24 April 2017",
+      "url": "https://blooloop.com/theme-park/in-depth/new-york-new-york/",
+      "description": "Identifies TOGO, the January 1997 debut as Manhattan Express, the Roller Coaster and Big Apple names, the 1,465 m course, two inversions and station inside the casino."
+    },
+    {
+      "name": "Coaster101 — Las Vegas coaster guide, 2022",
+      "url": "https://www.coaster101.com/2022/03/20/the-coaster-enthusiasts-guide-to-las-vegas/",
+      "description": "Reports a 203 ft height, 144 ft first drop, two inversions and 67 mph. Documents the earlier names and the introduction of new Premier Rides trains in 2021."
+    },
+    {
+      "name": "Las Vegas Sun — Sin City Cyclones, 30 August 1997",
+      "url": "https://lasvegassun.com/news/1997/aug/30/sin-city-cyclones-vegas-visitors-thrown-for-a-loop/",
+      "description": "The period account names Manhattan Express and describes a 160 ft descent on the second hill. The reports refer to different parts of the layout. No single maximum drop is established."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/node/9536189989",
+      "description": "Coordinates of the mapped attraction. OpenStreetMap data under the ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1997-01",
+      "title": "Manhattan Express opens at New York-New York",
+      "sources": [
+        {
+          "name": "Blooloop — New York-New York, 24 April 2017",
+          "url": "https://blooloop.com/theme-park/in-depth/new-york-new-york/",
+          "description": "Identifies TOGO, the January 1997 debut as Manhattan Express, the Roller Coaster and Big Apple names, the 1,465 m course, two inversions and station inside the casino."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2017-04",
+      "title": "The Big Apple and The Roller Coaster names in use",
+      "sources": [
+        {
+          "name": "Blooloop — New York-New York, 24 April 2017",
+          "url": "https://blooloop.com/theme-park/in-depth/new-york-new-york/",
+          "description": "Identifies TOGO, the January 1997 debut as Manhattan Express, the Roller Coaster and Big Apple names, the 1,465 m course, two inversions and station inside the casino."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "The Big Apple Coaster",
+          "oldValue": "Manhattan Express"
+        }
+      ],
+      "description": "By April 2017 the ride was also known as The Roller Coaster. The exact dates of the name changes are unclear."
+    },
+    {
+      "date": "2021",
+      "title": "Premier Rides supplies new trains",
+      "sources": [
+        {
+          "name": "Coaster101 — Las Vegas coaster guide, 2022",
+          "url": "https://www.coaster101.com/2022/03/20/the-coaster-enthusiasts-guide-to-las-vegas/",
+          "description": "Reports a 203 ft height, 144 ft first drop, two inversions and 67 mph. Documents the earlier names and the introduction of new Premier Rides trains in 2021."
+        }
+      ],
+      "changes": [
+        {
+          "path": "vehicles.manufacturerIds",
+          "newValue": [
+            "premier-rides"
+          ]
+        }
+      ]
+    }
+  ]
+}

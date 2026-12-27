@@ -89,6 +89,13 @@ describe("country-map helpers", () => {
     expect(countryMapBounds([])).toBeUndefined();
   });
 
+  it("only maps cancelled projects when explicitly included", () => {
+    const filters = { includeDefunct: true, includePlanned: true };
+    const project = { status: "cancelled" } as const;
+    expect(isCountryMapParkVisible(project, filters)).toBe(false);
+    expect(isCountryMapParkVisible(project, { ...filters, includeCancelled: true })).toBe(true);
+  });
+
   it("filters parks according to defunct and planned toggles", () => {
     expect(
       sampleParks

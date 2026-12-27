@@ -1,0 +1,119 @@
+{
+  "id": "seoul-land-sky-x",
+  "slug": "seoul-land-sky-x",
+  "draft": false,
+  "name": "Sky X",
+  "parkId": "q483663",
+  "enclosingParkRegionId": "seoul-land-tomorrow-land",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Up to three people share a harness. A rider pulls the release at the top to swing out over the park.",
+  "sources": [
+    {
+      "name": "Seoul Land • 스카이엑스",
+      "url": "https://seoulland.co.kr/attractions?idx=31",
+      "description": "The current page gives a top speed of 85 km/h and one to three flyers."
+    },
+    {
+      "name": "Seoul Land • Attractions",
+      "url": "https://seoulland.co.kr/eng/attractions",
+      "description": "The current English directory lists Sky X."
+    },
+    {
+      "name": "Richard Bannister • 22 September 2007",
+      "url": "https://www.bannister.org/coasters/trips/2007/0922.htm#seoul_land",
+      "description": "Identifies the upcharge Sky-X as a sky coaster."
+    },
+    {
+      "name": "Skycoaster • installations",
+      "url": "https://en.wikipedia.org/wiki/Skycoaster",
+      "description": "The 50 m Gwacheon installation from 2000 matches the operator’s height and chronology. The brand changed hands before this installation."
+    },
+    {
+      "name": "Seoul Land • Korea Testing Certification • 2026 inspection",
+      "url": "https://seoulland.co.kr/inc/download.php?fileNm=유기시설%20점검서류(서울랜드).pdf#page=3",
+      "description": "20 March 2026. Entry 28 classifies 스카이X as a Skycoaster. Linked under 유기시설 점검 서류 on the school group documents page."
+    }
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "capacity": {
+    "ridersPerCycle": 3,
+    "notes": "For three flyers the combined limit is 400 kg."
+  },
+  "operation": [
+    {
+      "organizationId": "seoul-land-co",
+      "notes": "Registered business for this installation at the March 2026 inspection.",
+      "sources": [
+        {
+          "name": "Seoul Land • Korea Testing Certification • 2026 inspection",
+          "url": "https://seoulland.co.kr/inc/download.php?fileNm=유기시설%20점검서류(서울랜드).pdf#page=3",
+          "description": "20 March 2026. Entry 28 lists 스카이엑스 in the inspection for ㈜서울랜드, business 138-81-04654 on page 1. Linked under 유기시설 점검 서류 on the school group documents page."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "metrics": {
+      "maxSpeedKmh": 85
+    },
+    "guidance": [
+      "cable"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 50,
+          "sources": [
+            {
+              "name": "Seoul Land • Sky X • release height",
+              "url": "https://seoulland.co.kr/attractions?idx=31",
+              "description": "The current ride description explicitly places the release at 50 m. Preferred for current operation."
+            },
+            {
+              "name": "Skycoaster • installations",
+              "url": "https://en.wikipedia.org/wiki/Skycoaster",
+              "description": "The 50 m Gwacheon installation from 2000 matches the operator’s height and chronology. The brand changed hands before this installation."
+            }
+          ]
+        },
+        {
+          "value": 55,
+          "sources": [
+            {
+              "name": "Seoul Land • SKY-X",
+              "url": "https://web.archive.org/web/20060510161240im_/http://eng.seoulland.co.kr/eng/img/eng_fac04_img01.gif",
+              "description": "The archived English card describes flight at 55 m above the ground. It does not specify the measurement point or document a change to the structure."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "date": "2000-04",
+      "title": "Sky X is installed",
+      "sources": [
+        {
+          "name": "Seoul Land • 연혁",
+          "url": "https://seoulland.co.kr/history",
+          "description": "Records 스카이엑스 in 2000-04."
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "sky-fun-1-skycoaster"
+  },
+  "imageIds": [
+    "121a23e3-1b38-4151-86e0-b112dc0b15dc"
+  ],
+  "primaryImageId": "121a23e3-1b38-4151-86e0-b112dc0b15dc"
+}

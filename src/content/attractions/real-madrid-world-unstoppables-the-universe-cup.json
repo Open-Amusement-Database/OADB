@@ -1,0 +1,149 @@
+{
+  "id": "real-madrid-world-unstoppables-the-universe-cup",
+  "slug": "unstoppables-the-universe-cup",
+  "draft": false,
+  "parkId": "q33262691",
+  "enclosingParkRegionId": "real-madrid-world-stars-universe",
+  "name": "Unstoppables: The Universe Cup",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "Cars travel through scenes in which aliens try to keep the passengers from reaching a football match.",
+  "companiesInvolved": [
+    {
+      "orgId": "triotech",
+      "role": "supplier",
+      "notes": "Interactive dark ride system for the original Sholay attraction."
+    }
+  ],
+  "vehicles": {
+    "count": 8,
+    "seatsPerVehicle": 5
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "manufacturerIds": [
+    "etf-ride-systems"
+  ],
+  "rideModel": {
+    "rideModelId": "etf-multi-mover-track-bound"
+  },
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 120
+  },
+  "sources": [
+    {
+      "name": "Real Madrid World — visitor map and height guide",
+      "url": "https://www.dubaiparksandresorts.com/sites/default/files/2024-11/RMW24_002_ParkMapDigital_0.pdf",
+      "description": "Number 11 in Stars Universe. The guide gives the minimum and solo heights in centimetres."
+    },
+    {
+      "name": "Richard Bannister — 7 January 2026",
+      "url": "https://www.bannister.org/coasters/trips/2026/0107.htm",
+      "description": "The ride reuses the Sholay building and vehicles. The original shooting game is gone."
+    },
+    {
+      "name": "Dark Ride Database — Unstoppables",
+      "url": "https://darkridedatabase.com/rides/unstoppables-the-univerese-cup/",
+      "description": "Dates the conversion to 9 April 2024 and identifies eight five-seat ETF track-bound Multi Movers with a three-minute ride."
+    },
+    {
+      "name": "ETF Ride Systems — Multi Mover",
+      "url": "https://www.etfridesystems.com/product/multi-mover/",
+      "description": "ETF distinguishes track-bound and trackless versions of this ride system."
+    },
+    {
+      "name": "Triotech — Sholay",
+      "url": "https://www.trio-tech.com/projects/sholay/",
+      "description": "The original interactive shooting ride used eight carts and nine screens. Triotech gives a theoretical capacity of 623 riders per hour for that earlier experience."
+    },
+    {
+      "name": "Onride — 2023 visit and comparison after conversion",
+      "url": "https://klassik.onride.de/viewtopic.php?t=90412",
+      "description": "Identifies the physical rail guiding the ETF Multi Movers."
+    }
+  ],
+  "history": [
+    {
+      "date": "2016-11-17",
+      "title": "Opens in Rustic Ravine as Sholay: The Hunt for Gabbar Singh",
+      "sources": [
+        {
+          "name": "The National — November 2016 opening",
+          "url": "https://www.thenationalnews.com/business/travel-and-tourism/worlds-first-bollywood-theme-park-opens-in-dubai-1.206463",
+          "description": "Reports visitors riding Lagaan and a temporary interruption on Sholay at the opening."
+        },
+        {
+          "name": "Bollywood Park visitor guide — Rustic Ravine",
+          "url": "https://www.visitbollywoodpark.com/plan-your-visit",
+          "description": "Places both Lagaan and Sholay in the area."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Sholay: The Hunt for Gabbar Singh"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Bollywood Parks closes",
+      "sources": [
+        {
+          "name": "The National — Bollywood Parks closes",
+          "url": "https://www.thenationalnews.com/lifestyle/things-to-do/2023/04/20/bollywood-parks-dubai-closes-permanently/",
+          "description": "The park announced its Ramadan shutdown on 22 March 2023 and confirmed permanent closure on 20 April. The last day of each individual attraction was not specified."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "2024-04-09",
+      "title": "Reopened as Unstoppables: The Universe Cup",
+      "sources": [
+        {
+          "name": "Richard Bannister — 7 January 2026",
+          "url": "https://www.bannister.org/coasters/trips/2026/0107.htm",
+          "description": "The ride reuses the Sholay building and vehicles. The original shooting game is gone."
+        },
+        {
+          "name": "Dark Ride Database — Unstoppables",
+          "url": "https://darkridedatabase.com/rides/unstoppables-the-univerese-cup/",
+          "description": "Dates the conversion to 9 April 2024 and identifies eight five-seat ETF track-bound Multi Movers with a three-minute ride."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Sholay: The Hunt for Gabbar Singh",
+          "newValue": "Unstoppables: The Universe Cup"
+        },
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "real-madrid-world-rustic-ravine",
+          "newValue": "real-madrid-world-stars-universe"
+        }
+      ]
+    }
+  ]
+}

@@ -4,16 +4,22 @@ import { fallbackImages, getEventPages, getPublishedCollection, photoDisplay, ri
 import { unitText } from "./units";
 import { formatHistoryChange, historyEventTitle } from "./history-display";
 import { eventPlaces, placeForEvent } from "./history-place";
-import { recentHistoryUpdates, type HistorySubject } from "./recent-updates";
+import { newsPath, recentUpdates, visibleNews, type HistorySubject, type NewsPage } from "./recent-updates";
 import { collectionNames, collections, entryTitle } from "../studio/core/collections";
-import type { Attraction, HistoryEvent, Image as ImageRecord, License, Organization, Park } from "../content/schemas";
+import type { Attraction, NewsItem, HistoryEvent, Image as ImageRecord, License, Organization, Park } from "../content/schemas";
 
-export async function getHistorySubjects() {
-  // Contributors have no history. All other collections participate, including
-  // embedded water parks, stations, and show/event runs.
+export async function getCurrentNews() {
+  const entries = await getCollection("newsItems");
+  return visibleNews(entries.map(({ data }) => data), new Date().toISOString().slice(0, 10));
+}
+
+export async function getHistorySubjects(news: NewsItem[] = []) {
+  const bySubject = Map.groupBy(news, newsPath);
+  const newsPages: NewsPage[] = [];
+  // Include embedded water parks, stations, and show/event runs.
   const [records, parkEntries] = await Promise.all([
     Promise.all(
-      collectionNames.filter((name) => name !== "contributors").map(async (collection) =>
+      collectionNames.filter((name) => name !== "contributors" && name !== "newsItems").map(async (collection) =>
         (await getPublishedCollection(collection)).map(({ data }) => ({ collection, data })),
       ),
     ).then((groups) => groups.flat()),
@@ -65,6 +71,8 @@ export async function getHistorySubjects() {
     // Astro can expose a deprecated slug getter even on images, which have no slug.
     if (collection !== "images" && "slug" in data) {
       if (collection === "parks") href = `/parks/${data.slug}`;
+      else if (collection === "parkRegions" && park) href = `/parks/${park.slug}/regions/${data.slug}`;
+      else if (collection === "destinations" && "kind" in data && data.kind === "resort") href = `/resorts/${data.slug}`;
       else if (collection === "organizations") href = `/organizations/${data.slug}`;
       else if (collection === "events") href = eventLinks.get(data.id);
       else if (collection === "rideModels" && "manufacturerId" in data) {
@@ -77,6 +85,11 @@ export async function getHistorySubjects() {
       ? data.name.en ?? Object.values(data.name)[0]
       : entryTitle(collections[collection], data);
     const subject = addSubject(data, page?.name ?? (park ? `${name} · ${park.name}` : name), page?.href ?? href, park && !page ? subjectImageId(park) : undefined);
+    if (subject?.href && bySubject.size) {
+      const path = `/news/${collection}/${data.id}`;
+      const items = bySubject.get(path);
+      if (items) newsPages.push({ path, subject, items });
+    }
     if (subject && (collection === "parks" || collection === "attractions")) {
       subject.fallbackSrc = fallbackImages[collection];
     }
@@ -85,14 +98,31 @@ export async function getHistorySubjects() {
       if (places.length) subject.places = places;
     }
   }
-  return { subjects, names, images, licenses };
+  return { subjects, names, images, licenses, newsPages };
 }
 
 // Resolve names and photos once so each static page only needs its own rows.
-export async function getHistoryUpdates(limit?: number) {
-  const { subjects, names, images } = await getHistorySubjects();
-  const events = recentHistoryUpdates(subjects, new Date().toISOString().slice(0, 10));
-  const updates = events.slice(0, limit).map(({ subject, event }) => {
+export async function getRecentUpdates(limit?: number) {
+  const { subjects, names, images, newsPages } = await getHistorySubjects(await getCurrentNews());
+  const events = recentUpdates(subjects, new Date().toISOString().slice(0, 10), newsPages);
+  const updates = events.slice(0, limit).map((row) => {
+    const { subject } = row;
+    if ("item" in row) {
+      const { item } = row;
+      const image = images.get(item.imageId ?? "") ?? images.get(subject.imageId ?? "");
+      return {
+        name: subject.name,
+        href: subject.href,
+        photo: image ? photoDisplay(image) : undefined,
+        fallbackSrc: subject.fallbackSrc,
+        date: item.date,
+        title: item.title,
+        detail: item.description,
+        source: item.sources[0].url,
+        newsHref: `${row.path}#${item.id}`,
+      };
+    }
+    const { event } = row;
     const place = placeForEvent(subject, event);
     const image = place.atCurrentPark !== false && subject.imageId
       ? images.get(subject.imageId)
@@ -119,4 +149,4 @@ export async function getHistoryUpdates(limit?: number) {
   return { updates, hasMore: events.length > updates.length };
 }
 
-export type HistoryUpdate = Awaited<ReturnType<typeof getHistoryUpdates>>["updates"][number];
+export type RecentUpdate = Awaited<ReturnType<typeof getRecentUpdates>>["updates"][number];

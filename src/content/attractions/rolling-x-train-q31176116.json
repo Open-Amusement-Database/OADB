@@ -3,8 +3,173 @@
   "slug": "rolling-x-train",
   "wikidataId": "Q31176116",
   "parkId": "q494673",
-  "name": "Rolling X Train",
+  "name": "Rolling X-Train",
   "status": "operating",
-  "description": "Roller Coaster",
-  "draft": true
+  "description": "Two vertical loops lead into a pair of corkscrews on this steel coaster. Vekoma supplied replacement trains for the Arrow track.",
+  "draft": false,
+  "attractionType": "ride",
+  "vehicles": {
+    "manufacturerIds": [
+      "vekoma"
+    ]
+  },
+  "trajectory": {
+    "trackMaterial": "steel",
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 72,
+      "inversionsCount": 4
+    }
+  },
+  "enclosingParkRegionId": "everland-rocksville",
+  "operation": [
+    {
+      "organizationId": "samsung-c-and-t",
+      "sources": [
+        {
+          "name": "KTC • Everland statutory inspection",
+          "url": "https://grp.everland.com/everedu/file/download/Organic_facility_inspection.pdf",
+          "description": "13 March 2026. Samsung C&T’s Everland Resort inspection lists 10, 롤링X트레인 (loop coaster). The filing names 삼성물산(주) 에버랜드리조트 as the business."
+        }
+      ],
+      "notes": "Registered business for the facility at the March 2026 inspection."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "manufacturerIds": [
+    "arrow-dynamics"
+  ],
+  "rideModel": {
+    "rideModelId": "arrow-multi-loop-coaster"
+  },
+  "history": [
+    {
+      "date": "1988-04-16",
+      "title": "Opens to visitors",
+      "sources": [
+        {
+          "name": "Namu Wiki • 롤링 엑스 트레인",
+          "url": "https://www.namu.moe/w/%EB%A1%A4%EB%A7%81%20%EC%97%91%EC%8A%A4%20%ED%8A%B8%EB%A0%88%EC%9D%B8",
+          "description": "Reports the April 1988 debut, the 2004 Rocksville retheme with Vekoma trains, four inversions and a 2009 repaint. Its 65 km/h estimate lacks a measurement basis."
+        },
+        {
+          "name": "Samsung C&T • Everland Resort history",
+          "url": "https://rnc.samsungcnt.com/50history/pdfdownload/SamsungEverland_50year_reststory.pdf",
+          "description": "Identifies 환상특급, introduced in 1988, as today’s Rolling X-Train and describes the two loops."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "New trains and a new name in Rocksville",
+      "sources": [
+        {
+          "name": "Samsung C&T • Everland Resort history",
+          "url": "https://rnc.samsungcnt.com/50history/pdfdownload/SamsungEverland_50year_reststory.pdf",
+          "description": "Identifies 환상특급, introduced in 1988, as today’s Rolling X-Train and describes the two loops."
+        },
+        {
+          "name": "Namu Wiki • 롤링 엑스 트레인",
+          "url": "https://www.namu.moe/w/%EB%A1%A4%EB%A7%81%20%EC%97%91%EC%8A%A4%20%ED%8A%B8%EB%A0%88%EC%9D%B8",
+          "description": "Reports the April 1988 debut, the 2004 Rocksville retheme with Vekoma trains, four inversions and a 2009 repaint. Its 65 km/h estimate lacks a measurement basis."
+        },
+        {
+          "name": "Richard Bannister • 21 September 2007",
+          "url": "https://www.bannister.org/coasters/trips/2007/0921.htm#everland",
+          "description": "Ride account identifies the suspended Arrow, the Arrow looper with replacement Vekoma trains, the tyre lift on the Vekoma family coaster and the powered Dragon."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Rolling X-Train",
+          "oldValue": "환상특급"
+        }
+      ]
+    },
+    {
+      "date": "2009",
+      "title": "Red track repainted white",
+      "sources": [
+        {
+          "name": "Namu Wiki • 롤링 엑스 트레인",
+          "url": "https://www.namu.moe/w/%EB%A1%A4%EB%A7%81%20%EC%97%91%EC%8A%A4%20%ED%8A%B8%EB%A0%88%EC%9D%B8",
+          "description": "Reports the April 1988 debut, the 2004 Rocksville retheme with Vekoma trains, four inversions and a 2009 repaint. Its 65 km/h estimate lacks a measurement basis."
+        }
+      ],
+      "description": "The local account also describes reworking the transition between the loops and corkscrews."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Everland • English guide map",
+      "url": "https://grp.everland.com/files/en_everland.pdf#page=2",
+      "description": "Entry 57 identifies Rolling X-Train and its location."
+    },
+    {
+      "name": "KTC • Everland statutory inspection",
+      "url": "https://grp.everland.com/everedu/file/download/Organic_facility_inspection.pdf",
+      "description": "13 March 2026. Samsung C&T’s Everland Resort inspection lists 10, 롤링X트레인 (loop coaster)."
+    },
+    {
+      "name": "Everland • attraction safety guide",
+      "url": "https://grp.everland.com/everedu/file/download/attraction_safe_guide.pdf",
+      "description": "2026 edition. The entry and summary table give the height rules in centimetres."
+    },
+    {
+      "name": "Samsung C&T • Everland Resort history",
+      "url": "https://rnc.samsungcnt.com/50history/pdfdownload/SamsungEverland_50year_reststory.pdf",
+      "description": "Identifies 환상특급, introduced in 1988, as today’s Rolling X-Train and describes the two loops."
+    },
+    {
+      "name": "Namu Wiki • 롤링 엑스 트레인",
+      "url": "https://www.namu.moe/w/%EB%A1%A4%EB%A7%81%20%EC%97%91%EC%8A%A4%20%ED%8A%B8%EB%A0%88%EC%9D%B8",
+      "description": "Reports the April 1988 debut, the 2004 Rocksville retheme with Vekoma trains, four inversions and a 2009 repaint. Its 65 km/h estimate lacks a measurement basis."
+    },
+    {
+      "name": "Richard Bannister • Everland",
+      "url": "https://www.bannister.org/coasters/parks/everland.htm",
+      "description": "Site photographs and maker credits for the four coasters operating today and the former Eagle Fortress."
+    },
+    {
+      "name": "Richard Bannister • 21 September 2007",
+      "url": "https://www.bannister.org/coasters/trips/2007/0921.htm#everland",
+      "description": "Ride account identifies the suspended Arrow, the Arrow looper with replacement Vekoma trains, the tyre lift on the Vekoma family coaster and the powered Dragon."
+    },
+    {
+      "name": "Samsung C&T • Retro roller coaster festival",
+      "url": "https://news.samsungcnt.com/ko/%EC%A0%84%EC%B2%B4%EA%B8%B0%EC%82%AC/%EB%A6%AC%EC%A1%B0%ED%8A%B8%EB%B6%80%EB%AC%B8/2019-10-%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C-%EB%8F%84%EB%9D%BC%EC%98%A8-%EB%A1%9C%EB%9D%BC%EC%BD%94%EC%8A%A4%ED%83%80-%EC%8A%A4%ED%8E%98%EC%85%9C-%EC%B6%95%EC%A0%9C-%EA%B0%9C%EC%B5%9C/",
+      "description": "Names Double Rock Spin, Rolling X-Train and Let’s Twist together in Rocksville."
+    },
+    {
+      "name": "Everland • attraction safety guide",
+      "url": "https://grp.everland.com/everedu/file/download/attraction_safe_guide.pdf",
+      "description": "2026 edition. Reports 72 km/h and the loops and corkscrew section. Preferred to the unsourced speed in the local retrospective."
+    },
+    {
+      "name": "Wikidata • Rolling X Train",
+      "url": "https://www.wikidata.org/wiki/Q31176116",
+      "description": "CC0. The item uses the unhyphenated spelling."
+    },
+    {
+      "name": "ZetaWiki • Everland chronology",
+      "url": "https://zetawiki.com/wiki/에버랜드",
+      "description": "A timeline ends the entry in October 2026 without reporting an actual closure or removal. No retirement notice was found to supersede the inspection and guide."
+    }
+  ],
+  "imageIds": [
+    "ac38df3f-da13-4596-a773-3af49726f1bb"
+  ],
+  "primaryImageId": "ac38df3f-da13-4596-a773-3af49726f1bb"
 }

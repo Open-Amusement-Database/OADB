@@ -262,18 +262,12 @@ function nearby(params: URLSearchParams, ctx: ApiContext) {
   const lngRange = wraps ? "" : " AND p.longitude BETWEEN ? AND ?";
   const bounds = wraps ? box : [...box, origin.lng - lngDelta, origin.lng + lngDelta];
 
-  const rows =
-    type === "park"
-      ? ctx.db
-          .prepare(`SELECT p.* FROM parks p WHERE p.latitude BETWEEN ? AND ?${lngRange}`)
-          .all(...bounds)
-      : ctx.db
-          .prepare(
-            `SELECT a.*, p.latitude AS latitude, p.longitude AS longitude FROM attractions a
-             JOIN parks p ON p.id = a.park_id
-             WHERE p.latitude BETWEEN ? AND ?${lngRange}${type === "ride" ? " AND a.type = 'ride'" : ""}`,
-          )
-          .all(...bounds);
+  const table: Table = type === "park" ? "parks" : "attractions";
+  const rows = ctx.db
+    .prepare(
+      `SELECT p.* FROM ${table} p WHERE p.latitude BETWEEN ? AND ?${lngRange}${type === "ride" ? " AND p.type = 'ride'" : ""}`,
+    )
+    .all(...bounds);
 
   const matches = rows
     .flatMap((row) => {
@@ -286,7 +280,6 @@ function nearby(params: URLSearchParams, ctx: ApiContext) {
         a.distance - b.distance || String(a.row.name).localeCompare(String(b.row.name), "en"),
     );
 
-  const table: Table = type === "park" ? "parks" : "attractions";
   const pageMatches = matches.slice(offset, offset + limit);
   const pageRows = withImages(
     pageMatches.map(({ row }) => row),

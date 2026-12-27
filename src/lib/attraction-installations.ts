@@ -95,11 +95,12 @@ function hasOtherPark(ride: Attraction) {
 
 /** An independent page follows the physical ride through name changes and return visits. */
 export function ridePage(ride: Attraction) {
-  if (!ride.travelling && ((ride.attractionType && ride.attractionType !== "ride") || !hasOtherPark(ride))) return;
+  if (!ride.travelling && !ride.standaloneAddress &&
+      ((ride.attractionType && ride.attractionType !== "ride") || !hasOtherPark(ride))) return;
   return {
     href: `/rides/${ride.id}`,
     name: ride.travelling?.name ?? ride.name,
-    travelling: !!ride.travelling,
+    kind: ride.travelling ? "Travelling ride" : ride.standaloneAddress ? "Standalone ride" : "Relocated ride",
   };
 }
 

@@ -1,5 +1,6 @@
 ---
 import FacilityPhoto from "../../components/FacilityPhoto.astro";
+import NewsLink from "../../components/NewsLink.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
@@ -120,6 +121,7 @@ const location = resort.data.address
     <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-oadb-mint">Resort</p>
     <h1 class="text-3xl font-bold sm:text-4xl">{resort.data.name}</h1>
     {location && <p class="meta-text mt-2">{location}</p>}
+    <NewsLink collection="destinations" id={resort.data.id} />
     {resort.data.website && <p class="mt-3"><a href={resort.data.website}>Official resort website</a></p>}
     <p class="meta-text mt-4">Explore the parks, places to stay, and other facilities recorded at this resort.</p>
   </header>

@@ -26,6 +26,8 @@ export const fields = {
   attractions: {
     name: "Attraction",
     park: "Park",
+    latitude: "Latitude",
+    longitude: "Longitude",
     ...shared,
     type: "Type",
     manufacturer: "Manufacturer",
@@ -82,6 +84,7 @@ export const labels: Record<string, string> = {
   operating: "Operating",
   closed: "Closed",
   planned: "Planned",
+  cancelled: "Cancelled",
   defunct: "Defunct",
   removed: "Removed",
   sbno: "Standing but not operating",

@@ -17,6 +17,7 @@ export default defineConfig({
   integrations: [sitemap({ filter: (url) => !/^\/(?:admin|discoveries)(?:\/|$)/.test(new URL(url).pathname) })],
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
+    "/rides": "/attractions",
     "/parks/toverland/villa-phobia": "/parks/toverland/villa-fiasko",
     "/parks/six-flags-fiesta-texas/spinnaker": "/parks/six-flags-fiesta-texas/wagon-wheel",
     "/parks/indiana-beach/la-feria-cascabel": "/parks/la-feria-chapultepec-magico/la-feria-cascabel",

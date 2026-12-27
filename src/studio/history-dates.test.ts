@@ -152,7 +152,7 @@ describe("sourced candidate history dates", () => {
         .sort(),
     ).toEqual(issues.map((issue) => issue.field).sort());
     for (const definition of Object.values(collections).filter(
-      (definition) => definition.name !== "contributors",
+      (definition) => definition.name !== "contributors" && definition.name !== "newsItems",
     )) {
       expect(definition.relationships).toContainEqual({
         path: "history.*.dateCandidates.*.sources.*.imageId",

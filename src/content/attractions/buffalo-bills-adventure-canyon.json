@@ -1,0 +1,65 @@
+{
+  "id": "buffalo-bills-adventure-canyon",
+  "slug": "buffalo-bills-adventure-canyon",
+  "draft": false,
+  "name": "Adventure Canyon",
+  "status": "sbno",
+  "attractionType": "ride",
+  "environment": "mixed",
+  "parkId": "buffalo-bills-primm",
+  "description": "The log flume wound through the casino and made its main drop outdoors. Riders could shoot at bandit figures, while spectators could aim water cannons at passing logs.",
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Theme Park Magazine — Adventure Canyon",
+      "url": "https://themeparkmagazine.com/buffalo-bills-closing/",
+      "description": "Describes the 1994 opening, indoor and outdoor sections, later shooting targets and surviving disused flume. The flume and Desperado crossed paths."
+    },
+    {
+      "name": "Vegas Advantage — Buffalo Bill’s rides, 30 June 2025",
+      "url": "https://vegasadvantage.com/buffalo-bills-casino-in-primm-closing/",
+      "description": "Reports that Frog Hopper had disappeared after several idle years. The log flume and roller coaster remained intact after the rides closed in 2019."
+    }
+  ],
+  "history": [
+    {
+      "date": "1994",
+      "title": "Adventure Canyon opens at Buffalo Bill’s",
+      "sources": [
+        {
+          "name": "Theme Park Magazine — Adventure Canyon",
+          "url": "https://themeparkmagazine.com/buffalo-bills-closing/",
+          "description": "Describes the 1994 opening, indoor and outdoor sections, later shooting targets and surviving disused flume. The flume and Desperado crossed paths."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Adventure Canyon closes",
+      "sources": [
+        {
+          "name": "Vegas Advantage — Buffalo Bill’s rides, 30 June 2025",
+          "url": "https://vegasadvantage.com/buffalo-bills-casino-in-primm-closing/",
+          "description": "Reports that Frog Hopper had disappeared after several idle years. The log flume and roller coaster remained intact after the rides closed in 2019."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "sbno"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "seoul-land-double-loop-coaster",
+  "slug": "seoul-land-double-loop-coaster",
+  "draft": false,
+  "name": "Double Loop Coaster",
+  "parkId": "q483663",
+  "enclosingParkRegionId": "seoul-land-tomorrow-land",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "A steel coaster with two consecutive vertical loops and two passes through a tunnel.",
+  "sources": [
+    {
+      "name": "Seoul Land • 은하열차888",
+      "url": "https://seoulland.co.kr/attractions?idx=35",
+      "description": "은하열차888 in Tomorrow Land. Six four-seat cars, 32 m structure and 85 km/h maximum. The figures for track length differ within this listing."
+    },
+    {
+      "name": "Seoul Land • Attractions",
+      "url": "https://seoulland.co.kr/eng/attractions",
+      "description": "The current English directory lists Double Loop Coaster."
+    },
+    {
+      "name": "Richard Bannister • Seoul Land",
+      "url": "https://www.bannister.org/coasters/parks/seoul_land.htm",
+      "description": "Identifies Columbia Double Loop Coaster as the 1988 Senyo steel coaster."
+    },
+    {
+      "name": "Onride • Banzaaai! Seoul Land",
+      "url": "https://klassik.onride.de/viewtopic.php?t=93607",
+      "description": "Identifies Senyo and describes the loops, helix and final turn. Reports 888 m."
+    },
+    {
+      "name": "Korean attraction history • 은하열차 888",
+      "url": "https://www.namu.moe/w/은하열차%20888",
+      "description": "Credits Senyo and reports a chain lift, 11 May 1988 opening and 888 m. The model designation needs a builder drawing."
+    }
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 120
+  },
+  "capacity": {
+    "ridersPerCycle": 24,
+    "cycleTimeSeconds": 180
+  },
+  "operation": [
+    {
+      "organizationId": "seoul-land-co",
+      "notes": "Registered business for this installation at the March 2026 inspection.",
+      "sources": [
+        {
+          "name": "Seoul Land • Korea Testing Certification • 2026 inspection",
+          "url": "https://seoulland.co.kr/inc/download.php?fileNm=유기시설%20점검서류(서울랜드).pdf#page=2",
+          "description": "20 March 2026. Entry 1 lists 은하열차888 in the inspection for ㈜서울랜드, business 138-81-04654 on page 1. Linked under 유기시설 점검 서류 on the school group documents page."
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "carsPerTrain": 6,
+    "seatsPerVehicle": 4
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 32,
+      "maxSpeedKmh": 85,
+      "inversionsCount": 2
+    },
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "trackMaterial": "steel",
+    "metricCandidates": {
+      "lengthM": [
+        {
+          "value": 881,
+          "sources": [
+            {
+              "name": "Seoul Land • Double Loop Coaster • specifications",
+              "url": "https://seoulland.co.kr/attractions?idx=35",
+              "description": "The technical table says 881 m for rail length. Preferred because this field explicitly gives the track measurement."
+            }
+          ]
+        },
+        {
+          "value": 888,
+          "sources": [
+            {
+              "name": "Seoul Land • Double Loop Coaster • name",
+              "url": "https://seoulland.co.kr/attractions?idx=35",
+              "description": "The same page explains the name 은하열차888 by a length of 888 m. The park does not reconcile the figures."
+            },
+            {
+              "name": "Korean attraction history • 은하열차 888",
+              "url": "https://www.namu.moe/w/은하열차%20888",
+              "description": "Credits Senyo and reports a chain lift, 11 May 1988 opening and 888 m. The model designation needs a builder drawing."
+            },
+            {
+              "name": "Onride • Banzaaai! Seoul Land",
+              "url": "https://klassik.onride.de/viewtopic.php?t=93607",
+              "description": "The trip report gives 888 m for the full layout."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "date": "1988-05-11",
+      "title": "Double Loop Coaster opens with Seoul Land",
+      "sources": [
+        {
+          "name": "MBC Newsdesk • 이우호",
+          "url": "https://news.imbc.com/replay/1988/nwdesk/article/1809534_29513.html",
+          "description": "The broadcast on 10 May 1988 distinguishes that day’s opening ceremony from public admission the following day. It visits the UFO dome, Magic Carpet, galaxy train and flume."
+        },
+        {
+          "name": "Korean attraction history • 은하열차 888",
+          "url": "https://www.namu.moe/w/은하열차%20888",
+          "description": "Credits Senyo and reports a chain lift, 11 May 1988 opening and 888 m. The model designation needs a builder drawing."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "senyo-kogyo"
+  ],
+  "imageIds": [
+    "121a23e3-1b38-4151-86e0-b112dc0b15dc",
+    "086ae200-daae-4807-997d-11312d2f92dc"
+  ],
+  "primaryImageId": "121a23e3-1b38-4151-86e0-b112dc0b15dc"
+}

@@ -5,15 +5,16 @@ import { handleApi, type ApiDatabase } from "./public-api";
 const db = new DatabaseSync(":memory:");
 db.exec(`
   CREATE TABLE parks (id TEXT, name TEXT, country_code TEXT COLLATE NOCASE, region TEXT, city TEXT, status TEXT, seasonal INTEGER, latitude NUMERIC, longitude NUMERIC, url TEXT);
-  CREATE TABLE attractions (id TEXT, park_id TEXT, name TEXT, type TEXT, status TEXT, country_code TEXT, manufacturer TEXT, model TEXT, url TEXT);
+  CREATE TABLE attractions (id TEXT, park_id TEXT, name TEXT, type TEXT, status TEXT, country_code TEXT, manufacturer TEXT, model TEXT, url TEXT, latitude NUMERIC, longitude NUMERIC);
   CREATE TABLE primary_images (kind TEXT, entity_id TEXT, image TEXT);
   INSERT INTO primary_images VALUES ('park', 'p1', '{"id":"i1","url":"https://oadb.fyi/uploads/i1.jpg","license":{"id":"cc-by-4-0"}}');
   INSERT INTO parks VALUES ('p1', 'Efteling', 'NL', NULL, 'Kaatsheuvel', 'operating', 1, 51.649, 5.043, '/parks/efteling');
   INSERT INTO parks VALUES ('p2', 'Toverland', 'NL', NULL, 'Sevenum', 'operating', 1, 51.3987, 5.9958, '/parks/toverland');
   INSERT INTO parks VALUES ('p3', 'Phantasialand', 'DE', NULL, 'Brühl', 'operating', 0, 50.7989, 6.8792, '/parks/phantasialand');
   INSERT INTO parks VALUES ('p4', 'No Location', 'DE', NULL, NULL, 'operating', 0, NULL, NULL, '/parks/none');
-  INSERT INTO attractions VALUES ('a1', 'p1', 'Baron 1898', 'ride', 'operating', 'NL', 'Gerstlauer', NULL, '/parks/efteling/baron-1898');
-  INSERT INTO attractions VALUES ('a2', 'p1', 'Fairytale Forest', 'exhibit', 'operating', 'NL', NULL, NULL, '/parks/efteling/fairytale-forest');
+  INSERT INTO attractions VALUES ('a1', 'p1', 'Baron 1898', 'ride', 'operating', 'NL', 'Gerstlauer', NULL, '/parks/efteling/baron-1898', 51.649, 5.043);
+  INSERT INTO attractions VALUES ('a2', 'p1', 'Fairytale Forest', 'exhibit', 'operating', 'NL', NULL, NULL, '/parks/efteling/fairytale-forest', 51.649, 5.043);
+  INSERT INTO attractions VALUES ('a3', NULL, 'Rooftop', 'ride', 'operating', 'CA', NULL, NULL, '/rides/a3', 43.09, -79.07);
 `);
 const ctx = {
   db: db as unknown as ApiDatabase,
@@ -83,6 +84,16 @@ describe("public API", () => {
     expect((await get("/api/v1/nearby?lat=51.65&lng=5.04&type=attraction")).body.meta.total).toBe(
       2,
     );
+  });
+
+  it("finds a standalone ride at its own coordinates and links to the record", async () => {
+    const { body } = await get("/api/v1/nearby?lat=43.09&lng=-79.07&type=ride");
+    expect(body.data).toHaveLength(1);
+    expect(body.data[0]).toMatchObject({
+      name: "Rooftop", distanceKm: 0, url: "https://oadb.fyi/rides/a3",
+      record: "https://oadb.fyi/api/v1/attractions/a3.json",
+    });
+    expect(body.data[0]).not.toHaveProperty("parkId");
   });
 
   it("validates input", async () => {

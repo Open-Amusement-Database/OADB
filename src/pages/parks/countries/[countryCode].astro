@@ -29,6 +29,7 @@ const statusGroups = [
   { id: "closed", label: "Closed", statuses: ["closed"] },
   { id: "defunct", label: "Defunct", statuses: ["defunct"] },
   { id: "planned", label: "Planned", statuses: ["planned"] },
+  { id: "cancelled", label: "Cancelled", statuses: ["cancelled"] },
 ].map((group) => ({
   ...group,
   parks: parksInCountry.filter(({ data }) => group.statuses.includes(data.status)),

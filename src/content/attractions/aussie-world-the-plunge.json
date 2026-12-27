@@ -1,0 +1,93 @@
+{
+  "id": "aussie-world-the-plunge",
+  "slug": "the-plunge",
+  "name": "The Plunge",
+  "draft": false,
+  "parkId": "q4822827",
+  "status": "sbno",
+  "attractionType": "ride",
+  "description": "A two-lift log flume with two splashdowns. Scheduled maintenance is listed through January 2027.",
+  "sources": [
+    {
+      "name": "Aussie World — The Plunge",
+      "url": "https://www.aussieworld.com.au/rides/the-plunge",
+      "description": "Current feature cards report a 400 m track, a 12 m highest point and speeds to 37 km/h."
+    },
+    {
+      "name": "Amusement Today — March 2012, p. 9",
+      "url": "https://amusementtoday.com/backissues/at_march_2012_web.pdf#page=9",
+      "description": "Opening-era report identifies a Reverchon two-lift flume previously operated in France, five boats, drops of 7 and 11 m and an installation length of 225 m."
+    },
+    {
+      "name": "Aussie World — Live ride status",
+      "url": "https://www.aussieworld.com.au/ride-status",
+      "description": "Checked 2026-12-26. The Plunge is listed under planned maintenance from 1 June 2026 to 31 January 2027. Giant Slide also shows closed without a dated maintenance entry."
+    }
+  ],
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "reverchon-log-flume"
+  },
+  "manufacturerIds": [
+    "reverchon-industries"
+  ],
+  "heightRestrictionCm": {
+    "min": 100,
+    "minUnaccompanied": 120
+  },
+  "history": [
+    {
+      "date": "2011",
+      "title": "The Plunge opens at Aussie World",
+      "sources": [
+        {
+          "name": "Amusement Today — March 2012, p. 9",
+          "url": "https://amusementtoday.com/backissues/at_march_2012_web.pdf#page=9",
+          "description": "Opening-era report identifies a Reverchon two-lift flume previously operated in France, five boats, drops of 7 and 11 m and an installation length of 225 m."
+        }
+      ],
+      "description": "Previously operated in France, according to the opening report. The earlier installation has not been identified."
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "waterCurrent",
+      "gravity"
+    ],
+    "metrics": {
+      "dropM": 11,
+      "maxSpeedKmh": 37
+    },
+    "metricCandidates": {
+      "lengthM": [
+        {
+          "value": 225,
+          "sources": [
+            {
+              "name": "Amusement Today — March 2012, p. 9",
+              "url": "https://amusementtoday.com/backissues/at_march_2012_web.pdf#page=9",
+              "description": "Opening-era report identifies a Reverchon two-lift flume previously operated in France, five boats, drops of 7 and 11 m and an installation length of 225 m."
+            }
+          ]
+        },
+        {
+          "value": 400,
+          "sources": [
+            {
+              "name": "Aussie World — The Plunge",
+              "url": "https://www.aussieworld.com.au/rides/the-plunge",
+              "description": "Current feature cards report a 400 m track, a 12 m highest point and speeds to 37 km/h."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "imageIds": [
+    "30bcb15c-0ed6-4975-888d-4640d03fd3b0"
+  ],
+  "primaryImageId": "30bcb15c-0ed6-4975-888d-4640d03fd3b0"
+}

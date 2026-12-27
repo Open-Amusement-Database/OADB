@@ -4,13 +4,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ## Park accounts still unresolved
 
-### 20th Century Fox World — q28855221
-
-- Record: `src/content/parks/20th-century-fox-world-q28855221.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q28855221; https://dubaisage.com/view.php?name=20th-century-fox-world-cbjvt5ocxa
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### 80 Binde Devri Âlem Park — q126871635
 
 - Record: `src/content/parks/80-binde-devri-lem-park-q126871635.json`; outcome: `notInvestigated`.
@@ -60,13 +53,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q107174775; https://cdn.asp.events/CLIENT_DMG_Even_3A648F5C_9502_5004_99E8F7AED794D022/sites/Saudi-Entertainment/media/libraries/brochures/3902-Al-Hokair-Group.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Al Montazah Amusement and Water Park — q123524426
-
-- Record: `src/content/parks/al-montazah-amusement-and-water-park-q123524426.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q123524426; https://www.airarabia.com/sites/airarabia/files/Al%20Nawras.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Alhambra — q12301022
 
 - Record: `src/content/parks/alhambra-copenhagen-q12301022.json`; outcome: `notInvestigated`.
@@ -100,13 +86,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Record: `src/content/parks/amusement-park-at-prague-fairground-q6703646.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6703646; https://prague.eu/en/objevujte/majaland-prague/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Angry Birds Activity Park — q95705767
-
-- Record: `src/content/parks/angry-birds-activity-park-q95705767.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q95705767; https://tickikids.com/sg/angry-birds-activity-park-johor-bahru/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Angry Birds Land — q130437908
@@ -180,13 +159,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q4837568; https://suffieldct.myrec.com/info/facilities/details.aspx?FacilityID=14834
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Bada Forest Paradise — q55604672
-
-- Record: `src/content/parks/bada-forest-paradise-q55604672.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q55604672; https://eng.taiwan.net.tw/m1.aspx?id=r4&print=1&sno=0002122
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Baghdad Tourist Island — q12205434
 
 - Record: `src/content/parks/baghdad-tourist-island-q12205434.json`; outcome: `notInvestigated`.
@@ -196,10 +168,9 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Barcode - Melbourne Central — q122223955
 
-- Record: `src/content/parks/barcode-melbourne-central-q122223955.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q122223955; https://www.melbournecentral.com.au/getContentAsset/c31a214a-705d-4922-a86b-c3eefbd4599d/93479c80-15d9-49ec-a442-167558b21428/Super-Mario-Competition-2026-Terms-and-Conditions.pdf?language=en
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/barcode-melbourne-central-q122223955.json`.
+- Gap: The `barcodemelbourne` handle in the Wikidata discovery notes lacks a primary link to the former level-3 games bar. The 2026 Melbourne Central competition terms refer to cinema voucher barcodes.
+- Next: Check archived EDG or Melbourne Central venue pages from Barcode’s operating years for a direct account link before recording the handle.
 
 ### Baruto-no-niwa — q11657519
 
@@ -210,10 +181,10 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Beast Land — q136842116
 
-- Record: `src/content/parks/beast-land-q136842116.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q136842116; https://outlines.sa/hub/news/detail/16
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/beast-land-q136842116.json`.
+- Gap: What’s On Saudi Arabia embeds a launch post credited to `@mrbeast.land`. The profile and embedded post were inaccessible on December 26, 2026.
+- Evidence: https://whatsonsaudiarabia.com/2025/11/beast-land-by-riyadh-season-2025/ and https://www.instagram.com/reel/DQuXirSjB09/
+- Next: During the historical review, check an archived profile or a contemporaneous organizer link that verifies the venue’s account.
 
 ### Böhmerwaldpark — q112144119
 
@@ -299,13 +270,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q18379094; https://www.uuack.com/parks/park/brocklands-adventure-park
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Bucheon Fantastic Studio — q11246213
-
-- Record: `src/content/parks/bucheon-fantastic-studio-q11246213.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q11246213; https://journal.kci.go.kr/JTS/archive/articleView?artiId=ART001498189
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Bushkill Park — q15206076
 
 - Record: `src/content/parks/bushkill-park-q15206076.json`; outcome: `notFound`.
@@ -376,13 +340,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11644816; https://www.chogen.co.jp/; https://www.japan47go.travel/en/detail/8b50cd5f-c2ef-45ed-9457-72bc66b2b955
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Chiaksan Dreamland — q16099177
-
-- Record: `src/content/parks/chiaksan-dreamland-q16099177.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16099177; https://rcdb.com/5860.htm
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Children's Corner — q111938479
 
 - Record: `src/content/parks/childrens-corner-q111938479.json`; outcome: `notInvestigated`.
@@ -412,13 +369,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 - The [park website](https://www.chimelong.com/zh/zh-park-science/) confirms 长隆飞船乐园 in Hengqin. It promotes the shared 长隆旅游 WeChat channel. The [group directory](https://www.chimelong.com/group/contact/) lists the hotel separately.
 - A dedicated park account remains unverified. Check for a direct profile link from the park or a verified account naming this venue before adding a social handle.
-
-### Chinese Culture and Movie Center — q5100431
-
-- Record: `src/content/parks/chinese-culture-and-movie-center-q5100431.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5100431; https://en.wikipedia.org/wiki/Chinese_Culture_and_Movie_Center
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Città Satellite — q3678591
 
@@ -469,13 +419,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65122159; https://www.dunblobbin.com/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Crystal Mountain — q117801718
-
-- Record: `src/content/parks/crystal-mountain-q117801718.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q117801718; https://crystalmountain.co.nz/; https://crystalmountain.co.nz/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Crystal Palace Amusement Park — q3360850
 
 - Record: `src/content/parks/crystal-palace-amusement-park-q3360850.json`; outcome: `notInvestigated`.
@@ -504,13 +447,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2663388; https://www.west-vlaanderen.be/dadipark
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Daejeon O-World — q12591704
-
-- Record: `src/content/parks/daejeon-o-world-q12591704.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12591704; https://www.daejeon.go.kr/toe/tourLanguageView.do?dCode=C1103&menuSeq=&pageIndex=1&tourSeq=1151
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Daikeien — q17995979
 
 - Record: `src/content/parks/daikeien-q17995979.json`; outcome: `blocked`.
@@ -530,13 +466,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Record: `src/content/parks/damhus-tivoli.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://lex.dk/Damhuskroen
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Danga Bay Theme Park — q95975840
-
-- Record: `src/content/parks/danga-bay-theme-park-q95975840.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q95975840; https://www.bizmalay.com/en/danga-bay-theme-park-017-703-9988
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Daytona Beach Boardwalk — q16973337
@@ -583,10 +512,8 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 ### Disneyland Abu Dhabi — q134392411
 
-- Record: `src/content/parks/disneyland-abu-dhabi-q134392411.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q134392411; https://visitabudhabi.ae/en/things-to-do/adventure/theme-parks/disneyland-abu-dhabi
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- No dedicated account found on 26 December 2026. [Experience Abu Dhabi](https://visitabudhabi.ae/en/things-to-do/adventure/theme-parks/disneyland-abu-dhabi) links to the [project page](https://www.yasisland.com/en/disney), whose social links all belong to Yas Island.
+- Check for a park-specific profile when Disney or Miral launches a visitor site or announces ticket sales.
 
 ### DisneyQuest — q2777866
 
@@ -602,20 +529,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q5286984; https://www.cornwall-online.co.uk/attractions/dobwalls/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dongchon Amusement Park — q108417160
-
-- Record: `src/content/parks/dongchon-amusement-park-q108417160.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108417160; https://en.visitdaegu.or.kr/company?page=7
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Donhu Jurassic Garden — q61366790
-
-- Record: `src/content/parks/donhu-jurassic-garden-q61366790.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q61366790; https://www.waze.com/live-map/directions/my/johor-darul-tazim/muar/donhu-jurassic-garden?to=place.ChIJC0OWpNW50TERBSkE10h-oak
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Dotoku Kannon Yama — q11641726
 
 - Record: `src/content/parks/dotoku-kannon-yama-q11641726.json`; outcome: `notInvestigated`.
@@ -623,31 +536,10 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11641726; https://www.nic-nagoya.or.jp/en/living-in-nagoya/living-information/living_information/2022/05251101.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Dreamland (Seoul) — q65247202
-
-- Record: `src/content/parks/dreamland-seoul-q65247202.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q65247202; https://seoulwindow.com/en/guides/beondong-dream-forest-local-eats/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### New Life Ranch – Frontier Cove (Dry Gulch, U.S.A.) — q28368855
 
 - The [Adair campus page](https://www.newliferanch.com/retreats/frontier-cove) and [contact page](https://www.newliferanch.com/about/contact) link shared New Life Ranch profiles. These are stored on `organizations/new-life-ranch`. No dedicated Frontier Cove account was verified on 2026-12-14.
 - Add a park account only if the operator links or identifies a separate profile for the Adair campus.
-
-### Dubai Parks and Resorts — q27890232
-
-- Record: `src/content/parks/dubai-parks-and-resorts-q27890232.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q27890232; https://www.dubaiparksandresorts.com/; https://www.dubaiparksandresorts.com/en; https://www.dubaiparksandresorts.com/en
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Dubailand — q787902
-
-- Record: `src/content/parks/dubailand-q787902.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q787902; http://www.dubailand.ae/; https://arabay.online/%D8%AF%D9%84%D9%8A%D9%84/%D8%AF%D8%A8%D9%8A/dubailand-%D8%AF%D8%A8%D9%8A-%D9%84%D8%A7%D9%86%D8%AF/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### Dutch Wonderland — q3041729
 
@@ -670,13 +562,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q2788953; https://www.helderester.nl/natuurkundekermis/sciencecentra/Ecodrome.php
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Ecoland — q12606754
-
-- Record: `src/content/parks/ecoland-q12606754.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12606754; http://www.ecolandjeju.co.kr/; https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500438&menuId=DOM_700000000010774
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Ehime Children's Castle — q11261002
 
 - Record: `src/content/parks/ehime-childrens-castle-q11261002.json`; outcome: `blocked`.
@@ -689,20 +574,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Record: `src/content/parks/el-bosque-de-las-truchas-q124372804.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q124372804; https://www.eluniversalhidalgo.com.mx/entretenimiento/bosque-de-las-truchas-aventura-y-naturaleza-en-huasca-de-ocampo/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### El Caballo Blanco — q5350849
-
-- Record: `src/content/parks/el-caballo-blanco-q5350849.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5350849; https://www.camden.nsw.gov.au/assets/pdfs/Planning/Development-Contributions/Current-Voluntary-Planning-Agreements/El-Caballo-Blanco-Gledswood-and-East-Side-Site.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### El Caballo Blanco, Wooroloo — q109255552
-
-- Record: `src/content/parks/el-caballo-blanco-wooroloo-q109255552.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q109255552; https://inherit.dplh.wa.gov.au/public/inventory/details/d02d1bd8-deb7-4852-a810-8e97fbcf349b
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Eldora Park — q5354080
@@ -740,13 +611,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3059351; https://www.etnaland.eu/en/PD/91/Company-info.html; http://www.etnaland.eu/; https://www.schoolandcollegelistings.com/IT/Catania/79440463750/Etnaland
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Everland — q494673
-
-- Record: `src/content/parks/everland-q494673.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q494673; https://www.everland.com/; https://www.everland.com/everland/home/main; https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=111173
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### EVP World — q18712212
 
 - Record: `src/content/parks/evp-world-q18712212.json`; outcome: `blocked`.
@@ -760,13 +624,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1384663; http://www.expoland.co.jp/; https://web.archive.org/web/20050212194528/http://www.expoland.co.jp/eng/index.html; https://aroundus.com/p/8291826-expoland
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Fairyland, Lane Cove River — q65047541
-
-- Record: `src/content/parks/fairyland-lane-cove-river-q65047541.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q65047541; https://static1.squarespace.com/static/5fe07cbbf67c863bcd199d1b/t/697d5312a608625070ff4eb5/1769820946842/Regenavitis%2BJan%2B2026-1_compressed.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Fame World — q31900192
 
@@ -839,13 +696,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10891944; http://www.fww.com.tw/html/infor/e1.htm; https://aroundus.com/p/9686686-formosa-fun-coast
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Formosan Aboriginal Culture Village — q4798544
-
-- Record: `src/content/parks/formosan-aboriginal-culture-village-q4798544.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4798544; https://nine.com.tw/?lang=EN; https://www.nine.com.tw/webe/html/information/index.aspx; https://nine.com.tw/?lang=EN
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Fränkisches Wunderland — q1417123
 
 - Record: `src/content/parks/frnkisches-wunderland-q1417123.json`; outcome: `notInvestigated`.
@@ -913,13 +763,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1144922; https://www.gardaland.it/en/; http://www.gardaland.it/en/home.php; https://www.convenzionifitel.it/convenzioni/esercente/1044/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Garden Izlera St. Petersburg — q122789675
-
-- Record: `src/content/parks/garden-izlera-st-petersburg-q122789675.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q122789675; https://commons.wikimedia.org/wiki/Category%3AGardens_in_Saint_Petersburg
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Gay World Amusement Park — q29025039
 
 - Record: `src/content/parks/gay-world-amusement-park-q29025039.json`; outcome: `notInvestigated`.
@@ -932,20 +775,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/geauga-lake-q3100026.json`; outcome: `notFound`.
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3100026; https://www.wildwaterfun.com/; https://org.nears.me/geauga-lake/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Genting Outdoor Theme Park — q111961812
-
-- Record: `src/content/parks/genting-outdoor-theme-park-q111961812.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q111961812; https://www.gentingskyworlds.com/content/genting-skyworlds/web/en/about-us.html
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Geumo Land — q5554860
-
-- Record: `src/content/parks/geumo-land-q5554860.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5554860; https://web.archive.org/web/20010417071509/http://www.gumoland.co.kr/; https://www.gumi.go.kr/en/contents.do?mid=0501000000
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
 ### Globe Tower — q63762656
@@ -962,13 +791,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q97279927; https://web.archive.org/web/20200702065658/http://www.gopalfunpark.com.np/; https://aroundus.com/p/165706053-gopal-fun-park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Gorky Park — q126877
-
-- Record: `src/content/parks/gorky-park-q126877.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q126877; https://www.park-gorkogo.com/; https://parkgorkogo.ru/; https://nowmoscow.ru/en/tourism/sights/gorky-park
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Gran Scala — q779398
 
 - Record: `src/content/parks/gran-scala-q779398.json`; outcome: `notFound`.
@@ -980,13 +802,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 - No current account verified for the proposed New Caney theme park (`notFound`, 2026-12-14). The [district website](https://www.chron.com/neighborhood/humble/news/article/Grand-Texas-Sports-and-Entertainment-District-9516629.php) no longer loaded and [Chron](https://www.chron.com/news/houston-texas/article/big-rivers-waterpark-homes-crossing-22305680.php/) reported a possible Facebook page replacement.
 - Recheck when the developer issues a new project update linking a theme park account. [Big Rivers](https://media.bigriverswaterpark.com/prod/uploads/2021/09/Local-Destination-Adds-New-Attractions.pdf) has separate attractions and channels.
-
-### Greenhills Adventure Park — q5604131
-
-- Record: `src/content/parks/greenhills-adventure-park-q5604131.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q5604131; http://www.greenhills.com.au/; https://aroundus.com/p/4630689-greenhills-adventure-park
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### Guangzhou Space Wonders — q32170412
 
@@ -1015,13 +830,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q17216562; http://haikarat.com/; https://kanmon.gr.jp/kanmon2020/en/detail/51.html
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Hallyuwood — q623745
-
-- Record: `src/content/parks/hallyuwood-q623745.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q623745; https://www.joongang.co.kr/article/444628
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Halmstad Adventure Park — q10516500
 
@@ -1217,13 +1025,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q1702769; https://jalavihar.in/; https://lbb.in/hyderabad/best-water-parks-hyderabad/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### Jeju Dinosaur Land — q12616434
-
-- Record: `src/content/parks/jeju-dinosaur-land-q12616434.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12616434; https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=90748
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Ōji Fancy Land — q11572977
 
@@ -1527,20 +1328,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7135338; http://www.londonparamount.info; https://nsip-documents.planninginspectorate.gov.uk/published-documents/BC080001-000365-4.1%20Statement%20of%20Reasons.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Lost World of Tambun — q21634292
-
-- Record: `src/content/parks/lost-world-of-tambun-q21634292.json`; outcome: `conflicting`.
-- Gap: Official contact page links Sunway Lagoon Studios profiles, which describe a different attraction; do not transfer these accounts to Tambun.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q21634292; http://sunwaylostworldoftambun.com/; https://sunwaylostworldoftambun.com/; https://sites.google.com/view/lwot/contact
-- Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
-
-### Lotte World — q494668
-
-- Record: `src/content/parks/lotte-world-q494668.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q494668; https://www.lotteworld.com/; https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=111276
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Loudoun Castle (theme park) — q15242976
 
 - Record: `src/content/parks/loudoun-castle-theme-park-q15242976.json`; outcome: `notInvestigated`.
@@ -1567,13 +1354,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/luna-park-q11281524.json`; outcome: `blocked`.
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11281524; https://www.lunapark-maebashi.com/; https://www.visit-gunma.jp/en/spots/luna-park/; https://www.visit-gunma.jp/en/spots/luna-park/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Luna Park — q1165470
-
-- Record: `src/content/parks/luna-park-q1165470.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q1165470; https://www.lunaparksydney.com/; https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/luna-park-sydney
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### Luna Park, Tel Aviv — q4519503
@@ -1623,20 +1403,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/magic-city-q10323036.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q10323036; https://dmp5lmf6xm59p.cloudfront.net/90591/SM2iKl2aw7n3Jeh7yWFGIjq1MIh3Z4-metaTU4gRUQgOTMxNiAtIDI4MDQyMDI0LnBkZg%3D%3D-.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Magic Kingdom — q6730737
-
-- Record: `src/content/parks/magic-kingdom-q6730737.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6730737; https://disneyparks.disney.go.com/au/disneyworld/destinations/magic-kingdom/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Magic Mountain, Glenelg — q14935735
-
-- Record: `src/content/parks/magic-mountain-glenelg-q14935735.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q14935735; https://cdn.environment.sa.gov.au/shared/docs/SA-Thematic-History-1960-99-Volume-1-Final-updated-9-May-2025-for-web.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Magic Springs and Crystal Falls — q2372906
@@ -1881,13 +1647,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 - The [April 2025 ride directory](https://web.archive.org/web/20250428015550id_/https://www.mostalandparc.com/attractions/) links [Facebook](https://web.facebook.com/MOSTA-LAND-PARC-Dattraction-259029181242083/) and [Instagram](https://www.instagram.com/mostaland_parc_attraction/). Profiles were inaccessible on 16 December 2026. Verify current control and distinguish the ride section from the whole zoo and park using cross-links to [the booking site](https://mostaland.dz/en) before adding either.
 
-### Motiongate — q23823579
-
-- Record: `src/content/parks/motiongate-q23823579.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q23823579; http://www.motiongatedubai.com/; https://feeds.dfm.ae/documents/2016/Aug/24/7feea151-9de4-43fb-b32b-324380cdfecc/DUBAIPARKS_PR_E_24_08_2016_0200pm.pdf
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Motopia — q11344857
 
 - Record: `src/content/parks/motopia-q11344857.json`; outcome: `notFound`.
@@ -2072,13 +1831,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11463105; https://data.shinkenchiku.online/en/projects/articles/SK_1975_07_194-0
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Okcheon Daecheong Beach Land — q61094458
-
-- Record: `src/content/parks/okcheon-daecheong-beach-land-q61094458.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q61094458; https://en.trippose.com/tour/daecheongho-lake
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Old Coney Amusement Park — q49534952
 
 - Record: `src/content/parks/old-coney-amusement-park-q49534952.json`; outcome: `notInvestigated`.
@@ -2095,10 +1847,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### O'Neill's Adventureland — q7071904
 
-- Record: `src/content/parks/oneills-adventureland-q7071904.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7071904; https://lastadventure.wixsite.com/home/oneills-adventureland
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The historical audit can check archived operator material for park-specific pages or accounts. The [Last Adventure site](https://lastadventure.wixsite.com/home/oneills-adventureland) belongs to the curatorial project, and the [Christmas Fun Fair site](https://www.christmasfunfair.com/) documents a pop-up at the former park.
 
 ### Speelpark Oud Valkeveen — q729566
 
@@ -2239,13 +1988,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q9060830; https://www.playcenter.com.br/; https://playcenter.com.br/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### PlayDXB — q131425063
-
-- Record: `src/content/parks/playdxb-q131425063.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q131425063; https://www.vrparkdubai.com/; https://www.thedubaimall.com/en/entertain-detail/play-dxb
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### Pleasure Island Family Theme Park — q3392187
 
@@ -2774,13 +2516,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q16540080; https://travel.opolskie.pl/wp-content/uploads/2024/07/tylko_u_nas_pl.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Гайд-парк — q16635490
-
-- Record: `src/content/parks/q16635490-q16635490.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q16635490; https://hydepark-tsn.ru/kontakty
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Парк Будівельників — q16711008
 
 - Record: `src/content/parks/q16711008-q16711008.json`; outcome: `notInvestigated`.
@@ -2877,13 +2612,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Record: `src/content/parks/q27016919-q27016919.json`; outcome: `notFound`.
 - Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q27016919; https://www.green-v.jp/; https://www.green-v.jp/
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
-### 大邱広域市子ども会館 — q27953184
-
-- Record: `src/content/parks/q27953184-q27953184.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q27953184; https://www.daegu.go.kr/woman/index.do?menu_id=00000595; https://koreagenda.com/ja/events/event-2026-87336e
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
 ### American Park — q28005433
@@ -3052,13 +2780,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q97312067; https://www.tohokukanko.jp/sozaishu/detail_1004062.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Qiddiya — q54872003
-
-- Record: `src/content/parks/qiddiya-q54872003.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q54872003; https://www.qiddiya.com; https://qiddiyacity.sa/; https://alriyadh.gov.sa/en/projects/qiddiya
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Queens Land — q7270781
 
 - Record: `src/content/parks/queens-land-q7270781.json`; outcome: `notFound`.
@@ -3072,13 +2793,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q65163945; https://www.dzisnaslasku.pl/en/attractions/railway-park-in-the-krakow-czestochowa-upland
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Real Madrid World — q33262691
-
-- Record: `src/content/parks/real-madrid-world-q33262691.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q33262691; https://www.dubaiparksandresorts.com/en/realmadridworld; https://www.prnewswire.com/news-releases/dubai-parks-and-resorts-and-real-madrid-cf-announce-real-madrid-world-as-the-first-ever-football-theme-park-301990820.html; https://www.prnewswire.com/news-releases/dubai-parks-and-resorts-and-real-madrid-cf-announce-real-madrid-world-as-the-first-ever-football-theme-park-301990820.html
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### Reino Aventura — q7310407
 
@@ -3143,13 +2857,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q86733005; https://en.glamping-oshino.com/s-around/sakana-park/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Sanrio Hello Kitty Town — q105100510
-
-- Record: `src/content/parks/sanrio-hello-kitty-town-q105100510.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105100510; https://www.discoverjb.com/events/hello-kittyhellopost/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Santaworld — q10699808
 
 - Record: `src/content/parks/santaworld-q10699808.json`; outcome: `conflicting`.
@@ -3177,13 +2884,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q123512152; https://www.scandiafun.com/; https://www.scandiafun.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Sega World Sydney — q7446173
-
-- Record: `src/content/parks/sega-world-sydney-q7446173.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7446173; https://helenmarquez17.wixsite.com/segaworldsydney
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Seibu-en — q11628910
 
@@ -3241,13 +2941,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11580007; https://www.energyland.jp/; https://www.energyland.jp/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Six Flags Dubailand — q1289155
-
-- Record: `src/content/parks/six-flags-dubailand-q1289155.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q1289155; https://www.cityguide-dubai.com/things-to-do/attractions/six-flags-dubai/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Six Gun Territory — q29641514
 
 - Record: `src/content/parks/six-gun-territory-q29641514.json`; outcome: `notInvestigated`.
@@ -3301,13 +2994,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q12336411; https://slaegtsbibliotek.dk/2024/946599.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Songwol-dong Fairy Tale Village — q61100239
-
-- Record: `src/content/parks/songwol-dong-fairy-tale-village-q61100239.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q61100239; https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=69452
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Space World — q168754
 
 - Record: `src/content/parks/space-world-q168754.json`; outcome: `blocked`.
@@ -3350,13 +3036,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q7600665; https://starcity.com.ph/; https://starcity.com.ph/rides.php/; https://www.smtickets.com/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Starlight Garden Space — q137534503
-
-- Record: `src/content/parks/starlight-garden-space-q137534503.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q137534503; https://winterfriend.com/Overview/?bmode=view&idx=17036706&q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&t=board
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Storybook Land — q7620441
 
 - Record: `src/content/parks/storybook-land-q7620441.json`; outcome: `notFound`.
@@ -3377,13 +3056,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q114196506; https://serviciodeguardacostas.mil.sv/?p=1615
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Sydney's Wonderland — q18640540
-
-- Record: `src/content/parks/sydneys-wonderland-q18640540.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q18640540; http://www.sydneyswonderland.com.au/; https://abr.business.gov.au/ABN/View?abn=51158135490
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
 ### Taesongsan Funfair — q7674901
 
@@ -3541,10 +3213,7 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 
 ### Tongdo Fantasia — q31179814
 
-- Record: `src/content/parks/tongdo-fantasia-q31179814.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q31179814; https://www.yangsan.go.kr/en/contents.do?mid=0402080000
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- The [operator directory](https://web.archive.org/web/20191129073102/http://www.fantasia.co.kr/r02pguide/pguide01.htm) verifies 통도환타지아 in Yangsan. Its [closure notice](https://web.archive.org/web/20230512222254/http://www.fantasia.co.kr/r04ccenter/ccenter01.htm?i_menu=&bid=1&mode=view&uid=1522&no=1) has no reopening date. No linked public account was verified. If Dongil Resort resumes visitor operations, check for a park account linked by the operator.
 
 ### Torokko Okoku Bifuka — q11322179
 
@@ -3572,27 +3241,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Record: `src/content/parks/unesco-mura-park-q11345751.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11345751; https://commons.wikimedia.org/wiki/Category%3ATokorozawa_no_Yuri-en
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Universal Studios Dubailand — q1135517
-
-- Record: `src/content/parks/universal-studios-dubailand-q1135517.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q1135517; https://infosekolah.net/en/Universal_Studios_Dubailand
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Universal Studios Moscow — q27963797
-
-- Record: `src/content/parks/universal-studios-moscow-q27963797.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q27963797; https://search.sunbiz.org/Inquiry/CorporationSearch/GetDocument?aggregateId=forl-m12000001562-6ec7317d-1201-46a1-b06e-41213c1ddde9&formatType=PDF&transactionId=m12000001562-a5716a38-b3f1-4bd7-bcfc-09ad359ebac6
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Universal Studios South Korea — q486057
-
-- Record: `src/content/parks/universal-studios-south-korea-q486057.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q486057; https://newikis.com/en/Universal_Studios_South_Korea
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Universal United Kingdom — q128996431
@@ -3707,13 +3355,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q49579880; https://bratenahlhistorical.org/index.php/white-city/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### White City, Perth — q7994548
-
-- Record: `src/content/parks/white-city-perth-q7994548.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q7994548; https://perth.wa.gov.au/-/media/Project/COP/COP/COP/Documents-and-Forms/Live-and-Work/Documents/Community-Services-and-Facilities/Equity-Diversity-and-Inclusion/Access-and-Inclusion-Advisory-Group/Advisory-Group-Member-Handbook.pdf
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### White City — q17064775
 
 - Record: `src/content/parks/white-city-q17064775.json`; outcome: `notInvestigated`.
@@ -3735,13 +3376,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8021034; http://www.williamsgrovepark.com; https://www.williamsgrovepark.com/; https://aroundus.com/p/164951370-williams-grove-amusement-park
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Wobbies World — q8028953
-
-- Record: `src/content/parks/wobbies-world-q8028953.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8028953; https://www.onlymelbourne.com.au/wobbies-world
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Wonderla — q137272596
 
 - Record: `src/content/parks/wonderla-q137272596.json`; outcome: `notInvestigated`.
@@ -3756,13 +3390,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8031896; https://www.wonderlandpark.com/
 - Next: Resolve park/location/operating-period identity and obtain a current first-party profile link.
 
-### Wonderland Sydney — q8031906
-
-- Record: `src/content/parks/wonderland-sydney-q8031906.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8031906; https://abr.business.gov.au/ABN/View/93078003540
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Woodward's Gardens — q8033549
 
 - Record: `src/content/parks/woodwards-gardens-q8033549.json`; outcome: `notInvestigated`.
@@ -3775,13 +3402,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Record: `src/content/parks/woozland-q11073173.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11073173; https://www.findcompany.com.tw/trademark/00082217_084009728
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### World Expo Park — q8035693
-
-- Record: `src/content/parks/world-expo-park-q8035693.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q8035693; https://english.shanghai.gov.cn/en-Parks/20231229/78434aa35b184c8c91bc0419313ebdd6.html
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### World of Turkmenbashi Tales — q1658620
@@ -3812,13 +3432,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Evidence/discovery: https://www.wikidata.org/wiki/Q8054626; https://dreamland.yokohama/
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Yongma Land — q23044897
-
-- Record: `src/content/parks/yongma-land-q23044897.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q23044897; https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?menuSn=351&vcontsId=193704
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Zygofolis — q3576402
 
 - Record: `src/content/parks/zygofolis-q3576402.json`; outcome: `notInvestigated`.
@@ -3833,14 +3446,13 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/adventure-world-q2587322.json` — https://www.wikidata.org/wiki/Q2587322: threads = adventureworld_official. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/amami-park-q11444846.json` — https://www.wikidata.org/wiki/Q11444846: x = amamipark; instagram = amamipark; facebook = amamipark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/angry-birds-activity-park-q95705767.json` — https://www.wikidata.org/wiki/Q95705767: facebook = AngryBirdsActivityParkJB. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/aussie-world-q4822827.json` — https://www.wikidata.org/wiki/Q4822827: youtube = UC-j_OiMoOs2FQ7caMyuwNMw. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/awaji-world-park-onokoro-q11559800.json` — https://www.wikidata.org/wiki/Q11559800: instagram = awaji.worldpark.onokoro. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/aztln-parque-urbano-q125261430.json` — https://www.wikidata.org/wiki/Q125261430: x = Aztlanparque; instagram = aztlan.parqueurbano; facebook = Aztlan.ParqueUrbano; tiktok = aztlan.parqueurbano; threads = aztlan.parqueurbano. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/bada-forest-paradise-q55604672.json` — https://www.wikidata.org/wiki/Q55604672: instagram = badaforest; facebook = bada.com.tw. Next: verify against the official website or the profile’s own matching park identity.
+- `src/content/parks/bada-forest-paradise-q55604672.json` — [Wikidata](https://www.wikidata.org/wiki/Q55604672) suggests [Instagram @badaforest](https://www.instagram.com/badaforest/). The profile returned an error page on 26 December 2026. A current park link or a profile showing the Chaozhou address would confirm it.
 - `src/content/parks/barcode-melbourne-central-q122223955.json` — https://www.wikidata.org/wiki/Q122223955: instagram = barcodemelbourne; facebook = barcodemelbourne. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/bayern-park-q744161.json` — https://www.wikidata.org/wiki/Q744161: youtube = UCHHmdTPBPAYAvUyVVn5s0rQ; tiktok = bayernparkreisbach. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/bellewaerde-q1832013.json` — https://www.wikidata.org/wiki/Q1832013: x = Bellewaerde. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/berjaya-times-square-theme-park-q2998295.json` — https://www.wikidata.org/wiki/Q2998295: x = BTSThemeParkKL. Next: verify against the official website or the profile’s own matching park identity.
+- `src/content/parks/berjaya-times-square-theme-park-q2998295.json` — https://www.wikidata.org/wiki/Q2998295: x = BTSThemeParkKL. The [official link hub](https://linktr.ee/berjayatimessquarethemepark) did not list X and the [suggested profile](https://x.com/BTSThemeParkKL) could not be opened on 2026-12-26. Seek an operator link or an archived profile showing the park identity.
 - `src/content/parks/beto-carrero-world-q510648.json` — https://www.wikidata.org/wiki/Q510648: facebook = betocarreroworld. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/bobbejaanland-q888402.json` — https://www.wikidata.org/wiki/Q888402: x = bobbejaanland. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/bogatyrskaya-sloboda-q109348922.json` — https://www.wikidata.org/wiki/Q109348922: instagram = bogatyrskiy_turizm. Next: verify against the official website or the profile’s own matching park identity.
@@ -3849,33 +3461,26 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/childrens-fairyland-q5098081.json` — https://www.wikidata.org/wiki/Q5098081: x = fairylandca. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/coney-island-q5159586.json` — https://www.wikidata.org/wiki/Q5159586: x = coneyislandpark; instagram = coneyislandpark; facebook = coneyislandpark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/crealy-theme-park-resort-q5183338.json` — https://www.wikidata.org/wiki/Q5183338: linkedin = crealy-theme-park-and-resort, crealy-theme-park-and-resort. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/crystal-mountain-q117801718.json` — https://www.wikidata.org/wiki/Q117801718: instagram = crystalmountainnz. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/danga-bay-theme-park-q95975840.json` — https://www.wikidata.org/wiki/Q95975840: facebook = Danga-Bay-Theme-Park-918238311530141. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/dazaifu-amusement-park-q11271553.json` — https://www.wikidata.org/wiki/Q11271553: threads = dazaifuyuenchi. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/de-valkenier-q2242821.json` — https://www.wikidata.org/wiki/Q2242821: instagram = pretpark.de.valkenier; facebook = pretparkdevalkenier; youtube = UCCJKVaKwIzUcfaWDo-0oCaA. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/dennlys-park-q3023222.json` — https://www.wikidata.org/wiki/Q3023222: instagram = dennlysparc. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/diggerland-usa-q112620639.json` — https://www.wikidata.org/wiki/Q112620639: youtube = UCwkoRL78mK--5z714VLCwjw. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/discovery-cove-q1228570.json` — https://www.wikidata.org/wiki/Q1228570: x = DiscoveryCoveCP. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/donhu-jurassic-garden-q61366790.json` — https://www.wikidata.org/wiki/Q61366790: facebook = Donhujurassicgarden. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/dorney-park-wildwater-kingdom-q3037111.json` — https://www.wikidata.org/wiki/Q3037111: linkedin = dorney-park-&-wildwater-kingdom. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/dream-island-q25395425.json` — https://www.wikidata.org/wiki/Q25395425: instagram = dream_island_park; facebook = ostrovmechtipark. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/dreamworld-q1256280.json` — https://www.wikidata.org/wiki/Q1256280: x = dreamworld_au, Dreamworld_AU. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/dutch-wonderland-q3041729.json` — https://www.wikidata.org/wiki/Q3041729: x = funatdw; instagram = dutchwonderland; facebook = dutchwonderlandpa; tiktok = dutchwonderland. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/e-da-theme-park-q14657732.json` — https://www.wikidata.org/wiki/Q14657732: facebook = edathemeparkdae. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/edo-wonderland-nikko-edomura-q11504885.json` — https://www.wikidata.org/wiki/Q11504885: youtube = UCtvpeJo5SS2toHMIgsmxesQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/eifelpark-q1302893.json` — https://www.wikidata.org/wiki/Q1302893: x = eifelpark_web. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/enakyo-wonderland-q11492439.json` — https://www.wikidata.org/wiki/Q11492439: x = enakyowonder. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/erlebnispark-tripsdrill-q520675.json` — https://www.wikidata.org/wiki/Q520675: x = ep_tripsdrill; linkedin = erlebnispark-tripsdrill. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/everland-q494673.json` — https://www.wikidata.org/wiki/Q494673: instagram = witheverland, witheverland; facebook = witheverland, witheverland; youtube = UCmzN1qaCzjKtezHbzJXGvxg, UCmzN1qaCzjKtezHbzJXGvxg. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/filmpark-babelsberg-q1415173.json` — https://www.wikidata.org/wiki/Q1415173: x = Filmpark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/formosa-fun-coast-q10891944.json` — https://www.wikidata.org/wiki/Q10891944: facebook = formosafuncost. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/formosan-aboriginal-culture-village-q4798544.json` — https://www.wikidata.org/wiki/Q4798544: instagram = facv_nine; facebook = facv.nine; youtube = UCIqiRNGxCt_-k8pFxOmdx1g. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/freizeitpark-plohn-q1426470.json` — https://www.wikidata.org/wiki/Q1426470: tiktok = freizeitparkplohn. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/fuji-subaru-land-q49492343.json` — https://www.wikidata.org/wiki/Q49492343: facebook = FSL48. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/fujisan-juk-no-mori-q49492347.json` — https://www.wikidata.org/wiki/Q49492347: youtube = UCPqVnfUhMevE_2PRMix7xvA. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/funland-rehoboth-beach-delaware-q110551898.json` — https://www.wikidata.org/wiki/Q110551898: x = FunlandRehoboth. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/funny-world-q1474750.json` — https://www.wikidata.org/wiki/Q1474750: linkedin = funny-world; tiktok = funnyworldgermany; threads = funnyworldgermany. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/genting-skyworlds-theme-park-q17058506.json` — https://www.wikidata.org/wiki/Q17058506: youtube = UCJaod7JgDTzjsSBCzDmn9lQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/gorky-park-q126877.json` — https://www.wikidata.org/wiki/Q126877: instagram = parkgorkogo; facebook = park.gorkogo. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/grinpa-q11265813.json` — https://www.wikidata.org/wiki/Q11265813: facebook = grinpaofficial; youtube = UCJyaRQKvxJcmEo2Dzgac3ww. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/halmstad-adventure-park-q10516500.json` — https://www.wikidata.org/wiki/Q10516500: instagram = halmstadaventyrsland; facebook = HalmstadAventyrsland; youtube = UCKb6cANvrGcgeuRkUssK93g. Next: verify against the official website or the profile’s own matching park identity.
@@ -3902,11 +3507,10 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/lake-compounce-q3216454.json` — https://www.wikidata.org/wiki/Q3216454: x = LakeCompounce. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/legoland-billund-q1063513.json` — https://www.wikidata.org/wiki/Q1063513: x = LEGOLANDBillund; tiktok = legoland_billund. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/legoland-deutschland-q3178547.json` — https://www.wikidata.org/wiki/Q3178547: linkedin = legolanddeutschlandresort. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/legoland-korea-resort-q93494499.json` — https://www.wikidata.org/wiki/Q93494499: facebook = legolandkorearesort; linkedin = legoland-korea-resort. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/lihpao-land-q11175218.json` — https://www.wikidata.org/wiki/Q11175218: instagram = lihpao.outletmall. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/linnanmki-q1635596.json` — https://www.wikidata.org/wiki/Q1635596: x = Linnanmakifi. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/liseberg-q1413270.json` — https://www.wikidata.org/wiki/Q1413270: x = liseberg. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/lotte-world-q494668.json` — https://www.wikidata.org/wiki/Q494668: instagram = happylotteworld, happylotteworld; facebook = happylotteworld, happylotteworld; youtube = UCIyvPOqOdQvnSLPzf-re3vw, UCIyvPOqOdQvnSLPzf-re3vw. Next: verify against the official website or the profile’s own matching park identity.
+- `src/content/parks/lotte-world-q494668.json` — [Wikidata](https://www.wikidata.org/wiki/Q494668) also lists Facebook happylotteworld. The [official channel](https://www.youtube.com/channel/UCIyvPOqOdQvnSLPzf-re3vw) confirms the other profiles but omits Facebook. Check a current site footer or the Facebook profile for a link back to the park.
 - `src/content/parks/luna-park-q11281524.json` — https://www.wikidata.org/wiki/Q11281524: facebook = lunapark.maebashi. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/maboroshi-hakurankai-q60988574.json` — https://www.wikidata.org/wiki/Q60988574: x = maboroshimusume; facebook = mabohaku. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/mandoria-q76410136.json` — https://www.wikidata.org/wiki/Q76410136: tiktok = mandoriapl. Next: verify against the official website or the profile’s own matching park identity.
@@ -3946,8 +3550,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/q3364234-q3364234.json` — https://www.wikidata.org/wiki/Q3364234: instagram = parquedelapapa. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q61988391-q61988391.json` — https://www.wikidata.org/wiki/Q61988391: instagram = sunshine_myoko. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/q68593755-q68593755.json` — https://www.wikidata.org/wiki/Q68593755: instagram = swissvillage.azumino; facebook = azumino.swiss. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/qiddiya-q54872003.json` — https://www.wikidata.org/wiki/Q54872003: x = qiddiya; instagram = qiddiya; youtube = UCR2Sl7vEis8j4ft9n1TuHRg; linkedin = qiddiya-investment-company. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/real-madrid-world-q33262691.json` — https://www.wikidata.org/wiki/Q33262691: x = bollywoodparks; instagram = bollywoodparksdubai. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/roadside-station-koube-fruit-flower-park-oosawa-q11589937.json` — https://www.wikidata.org/wiki/Q11589937: threads = fruitflowerpark.kobe. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/ryukyu-mura-q25112734.json` — https://www.wikidata.org/wiki/Q25112734: x = kijimuna_ryukyu; instagram = okinawa.ryukyumura; facebook = ryukyumura.okinawa; youtube = UCGYFXCbw-rZipQ264nQW9Yg; threads = okinawa.ryukyumura. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/santa-cruz-beach-boardwalk-q3472599.json` — https://www.wikidata.org/wiki/Q3472599: x = beachboardwalk; facebook = SantaCruzBeachBoardwalk; youtube = UCCr1-Fkb15BEC-eDYe7_0kw. Next: verify against the official website or the profile’s own matching park identity.
@@ -3959,8 +3561,7 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/skyline-park-q1695355.json` — https://www.wikidata.org/wiki/Q1695355: tiktok = skylinepark. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/sochi-park-q17333518.json` — https://www.wikidata.org/wiki/Q17333518: instagram = sochipark; youtube = UC1bebiFvvXKhdkjTv0G9jLQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/sumaura-sanjo-amusement-park-q11664683.json` — https://www.wikidata.org/wiki/Q11664683: facebook = sumaurasanjyouyuen. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/sunway-lagoon-q3503999.json` — https://www.wikidata.org/wiki/Q3503999: x = SunwayLagoonMY; facebook = SunwayLagoonMalaysia. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/te-puna-creative-hub-q136648581.json` — https://www.wikidata.org/wiki/Q136648581: x = Whoa_Studios; youtube = UC_Gk4oAuFyY4N5aOX9oPS-A. Next: verify against the official website or the profile’s own matching park identity.
+- `src/content/parks/sunway-lagoon-q3503999.json` — [Wikidata](https://www.wikidata.org/wiki/Q3503999) suggests [SunwayLagoonMY](https://x.com/SunwayLagoonMY) on X. The [park](https://sunwaylagoon.com/) does not link X and the profile was unreadable on 26 December 2026. Verify a reciprocal link or matching operator contact before adding.
 - `src/content/parks/tedori-fish-land-q11496930.json` — https://www.wikidata.org/wiki/Q11496930: x = TedoriFL; instagram = tedorifishland; threads = tedorifishland. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/terra-encantada-q3518520.json` — https://www.wikidata.org/wiki/Q3518520: facebook = ParqueTerraEncantada. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/tivoli-gardens-q110289.json` — https://www.wikidata.org/wiki/Q110289: x = Tivoli; bluesky = tivolicph.bsky.social. Next: verify against the official website or the profile’s own matching park identity.

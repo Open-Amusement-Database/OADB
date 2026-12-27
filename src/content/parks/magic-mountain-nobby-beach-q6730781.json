@@ -3,14 +3,115 @@
   "slug": "magic-mountain-nobby-beach",
   "wikidataId": "Q6730781",
   "name": "Magic Mountain, Nobby Beach",
-  "status": "operating",
+  "status": "defunct",
   "address": {
-    "locality": "Queensland",
+    "streetAddress": "Nobby’s Bluff, Nobby Beach",
+    "locality": "Miami",
+    "region": "Queensland",
     "countryCode": "AU"
   },
-  "administrativeRegionLevel1": {
-    "name": "Queensland",
-    "wikidataId": "Q36074"
+  "draft": false,
+  "sources": [
+    {
+      "name": "Gold Coast City Libraries — Magic Mountain",
+      "url": "https://www.goldcoaststories.com.au/magic-mountain/",
+      "description": "Identifies the Magic Mountain amusement park on Nobby’s Bluff beside Miami State High School. The park closed for refurbishment in 1987, never reopened, and was partly demolished before the land was sold for redevelopment."
+    },
+    {
+      "name": "Queensland Places — Magic Mountain postcard",
+      "url": "https://queenslandplaces.com.au/node/11944",
+      "description": "Archives a Magic Mountain postcard featuring the park’s castle and identifies the venue as a family entertainment centre in Nobby Beach on the Gold Coast."
+    },
+    {
+      "name": "Walker Corporation — Magic Mountain Resort Apartments",
+      "url": "https://www.walkercorp.com.au/projects/magic-mountain-resort-apartments",
+      "description": "The developer identifies its Miami apartment development as occupying the former Magic Mountain theme park site."
+    },
+    {
+      "name": "OpenStreetMap contributors — Magic Mountain Resort",
+      "url": "https://www.openstreetmap.org/way/640198461",
+      "description": "The point marks the later Magic Mountain Resort on the bluff beside Miami State High School. The park extended beyond the apartment site. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+    }
+  ],
+  "history": [
+    {
+      "date": "1962",
+      "title": "The chairlift opens on Nobby’s Bluff",
+      "sources": [
+        {
+          "name": "Gold Coast City Libraries — Magic Mountain",
+          "url": "https://www.goldcoaststories.com.au/magic-mountain/"
+        }
+      ],
+      "description": "Page Newman developed a chairlift, lookout and cafeteria on the two-hectare site after council approval in 1961.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1976",
+      "title": "A castle gives the hilltop park a new landmark",
+      "sources": [
+        {
+          "name": "Gold Coast City Libraries — Magic Mountain",
+          "url": "https://www.goldcoaststories.com.au/magic-mountain/"
+        }
+      ],
+      "description": "The mock medieval castle became a feature of Magic Mountain, with orange turrets lit at night."
+    },
+    {
+      "date": "1983",
+      "title": "Redevelopment begins on Magic Mountain Adventure Park",
+      "sources": [
+        {
+          "name": "Gold Coast City Libraries — Magic Mountain",
+          "url": "https://www.goldcoaststories.com.au/magic-mountain/"
+        }
+      ],
+      "description": "The expansion included new rides, waterslides and a larger theatre."
+    },
+    {
+      "date": "1987",
+      "title": "Magic Mountain closes for refurbishment",
+      "sources": [
+        {
+          "name": "Gold Coast City Libraries — Magic Mountain",
+          "url": "https://www.goldcoaststories.com.au/magic-mountain/"
+        }
+      ],
+      "description": "The park never reopened. The castle and part of the site were demolished in 1992.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Queensland"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Gold Coast City"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Miami"
+    }
+  ],
+  "geo": {
+    "lat": -28.0613594,
+    "lng": 153.4396999,
+    "approximate": true
   },
-  "draft": true
+  "timezone": "Australia/Brisbane",
+  "wikipedia": "https://en.wikipedia.org/wiki/Magic_Mountain,_Nobby_Beach",
+  "areaHectares": 2
 }

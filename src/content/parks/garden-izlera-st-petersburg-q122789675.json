@@ -2,45 +2,157 @@
   "id": "q122789675",
   "slug": "garden-izlera-st-petersburg",
   "wikidataId": "Q122789675",
-  "name": "Garden Izlera St. Petersburg",
+  "name": "Izler’s Garden",
   "status": "defunct",
   "address": {
     "locality": "Saint Petersburg",
-    "countryCode": "RU"
+    "countryCode": "RU",
+    "full": "Novaya Derevnya, Saint Petersburg, Russia"
   },
-  "administrativeRegionLevel1": {
-    "name": "Saint Petersburg",
-    "wikidataId": "Q656"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Eclectica — history of Izler garden",
       "url": "https://eclectica.ru/info/articles/Sad_Islera/",
-      "description": "Describes historical site at Primorsky Prospekt and Akademika Krylova; reports destruction by fire in 1876 and successor sites in 1881."
+      "description": "Identifies Сад Излера in Novaya Derevnya near today’s Primorsky Prospekt and Akademika Krylova Street. The English name is a rendering of the Russian name. The account dates Izler’s lease to 1847, the fire to 1876 and successor venues to 1881."
     },
     {
       "name": "St Petersburg Theatre Journal — Izler",
       "url": "https://ptj.spb.ru/archive/32/historical-novel-32/prixozhu-naprazdnik-kcharodeyu/",
-      "description": "Also reports the garden burning in 1876."
+      "description": "The theatre history documents the garden’s entertainment programme, changes of management and the fire in summer 1876."
     },
     {
       "name": "Europa Orientalis — public pleasure gardens",
       "url": "https://www.europaorientalis.it/uploads/files/1996%20n.1/196%20n.%201.3.pdf",
       "description": "Historical study instead dates the fire to 1875; exact closing year is disputed."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/23155240",
+      "description": "Approximate former grounds near Primorsky Prospekt. The point uses the present block at 4 Akademika Krylova Street as a landmark, not a historical street address. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
     {
       "date": "1847",
-      "title": "Izler creates the pleasure garden",
+      "title": "Ivan Izler opens a pleasure garden at the mineral waters establishment",
+      "description": "Izler leased the venue and presented orchestral concerts, acrobats, staged tableaux and fireworks.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
       "sources": [
         {
           "name": "Eclectica — history of Izler garden",
           "url": "https://eclectica.ru/info/articles/Sad_Islera/",
-          "description": "Describes historical site at Primorsky Prospekt and Akademika Krylova; reports destruction by fire in 1876 and successor sites in 1881."
+          "description": "Identifies Сад Излера in Novaya Derevnya near today’s Primorsky Prospekt and Akademika Krylova Street. The English name is a rendering of the Russian name. The account dates Izler’s lease to 1847, the fire to 1876 and successor venues to 1881."
+        },
+        {
+          "name": "St Petersburg Theatre Journal — Izler",
+          "url": "https://ptj.spb.ru/archive/32/historical-novel-32/prixozhu-naprazdnik-kcharodeyu/",
+          "description": "The theatre history documents the garden’s entertainment programme, changes of management and the fire in summer 1876."
+        }
+      ]
+    },
+    {
+      "date": "1857",
+      "title": "Izler’s lease ends and other tenants take over",
+      "sources": [
+        {
+          "name": "St Petersburg Theatre Journal — Izler",
+          "url": "https://ptj.spb.ru/archive/32/historical-novel-32/prixozhu-naprazdnik-kcharodeyu/",
+          "description": "The theatre history documents the garden’s entertainment programme, changes of management and the fire in summer 1876."
+        }
+      ]
+    },
+    {
+      "date": "1861",
+      "title": "Izler returns to the garden",
+      "sources": [
+        {
+          "name": "St Petersburg Theatre Journal — Izler",
+          "url": "https://ptj.spb.ru/archive/32/historical-novel-32/prixozhu-naprazdnik-kcharodeyu/",
+          "description": "The theatre history documents the garden’s entertainment programme, changes of management and the fire in summer 1876."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1876",
+          "sources": [
+            {
+              "name": "Eclectica — history of Izler garden",
+              "url": "https://eclectica.ru/info/articles/Sad_Islera/",
+              "description": "Identifies Сад Излера in Novaya Derevnya near today’s Primorsky Prospekt and Akademika Krylova Street. The English name is a rendering of the Russian name. The account dates Izler’s lease to 1847, the fire to 1876 and successor venues to 1881."
+            },
+            {
+              "name": "St Petersburg Theatre Journal — Izler",
+              "url": "https://ptj.spb.ru/archive/32/historical-novel-32/prixozhu-naprazdnik-kcharodeyu/",
+              "description": "The theatre history documents the garden’s entertainment programme, changes of management and the fire in summer 1876."
+            }
+          ]
+        },
+        {
+          "date": "1875",
+          "sources": [
+            {
+              "name": "Europa Orientalis — public pleasure gardens",
+              "url": "https://www.europaorientalis.it/uploads/files/1996%20n.1/196%20n.%201.3.pdf",
+              "description": "Historical study instead dates the fire to 1875; exact closing year is disputed."
+            }
+          ]
+        }
+      ],
+      "title": "Fire destroys the pleasure garden",
+      "description": "Two local histories place the fire in 1876. A study of Saint Petersburg pleasure gardens dates it to 1875.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Eclectica — history of Izler garden",
+          "url": "https://eclectica.ru/info/articles/Sad_Islera/",
+          "description": "Identifies Сад Излера in Novaya Derevnya near today’s Primorsky Prospekt and Akademika Krylova Street. The English name is a rendering of the Russian name. The account dates Izler’s lease to 1847, the fire to 1876 and successor venues to 1881."
+        },
+        {
+          "name": "St Petersburg Theatre Journal — Izler",
+          "url": "https://ptj.spb.ru/archive/32/historical-novel-32/prixozhu-naprazdnik-kcharodeyu/",
+          "description": "The theatre history documents the garden’s entertainment programme, changes of management and the fire in summer 1876."
+        },
+        {
+          "name": "Europa Orientalis — public pleasure gardens",
+          "url": "https://www.europaorientalis.it/uploads/files/1996%20n.1/196%20n.%201.3.pdf",
+          "description": "Historical study instead dates the fire to 1875; exact closing year is disputed."
         }
       ]
     }
-  ]
+  ],
+  "localName": "Сад Излера",
+  "geo": {
+    "lat": 59.98587,
+    "lng": 30.30038,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Northwestern Federal District"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Saint Petersburg"
+    },
+    {
+      "adminLevel": 8,
+      "name": "округ Ланское"
+    }
+  ],
+  "timezone": "Europe/Moscow"
 }

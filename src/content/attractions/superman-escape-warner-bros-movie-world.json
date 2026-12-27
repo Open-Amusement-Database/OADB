@@ -17,7 +17,8 @@
     "rideModelId": "intamin-accelerator-coaster"
   },
   "heightRestrictionCm": {
-    "min": 140
+    "min": 140,
+    "max": 196
   },
   "capacity": {
     "trainsOrVehicles": 2,
@@ -99,6 +100,16 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/way/563863461",
       "description": "Center of the mapped way for Superman Escape. Matched by Wikidata ID. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "ThemeParkScore — SUPERMAN Escape operational log",
+      "url": "https://themeparkscore.com/attracties/22d93109-350a-42a5-96b9-2762fbcdf81a",
+      "description": "Records periods of service again on 12 and 13 December 2026 after the November maintenance. This is a check on resumption, not a formal reopening date."
+    },
+    {
+      "name": "Warner Bros. Movie World — Fast Track",
+      "url": "https://movieworld.com.au/extras/fast-track",
+      "description": "Lists Superman Escape in its December Fast Track offer, subject to daily availability."
     }
   ],
   "history": [
@@ -120,7 +131,7 @@
     },
     {
       "date": "2026-11-02",
-      "description": "Temporary maintenance closure. The official schedule checked on 15 November 2026 lists maintenance through 10 December 2026; a completed reopening has not yet been confirmed.",
+      "description": "The official maintenance schedule checked on 15 November 2026 listed a temporary closure from 2 November through 10 December.",
       "title": "Temporarily closed",
       "changes": [
         {
@@ -128,10 +139,37 @@
           "newValue": "sbno"
         }
       ]
+    },
+    {
+      "date": "2026-12",
+      "title": "Public operation resumes after temporary maintenance",
+      "sources": [
+        {
+          "name": "ThemeParkScore — SUPERMAN Escape operational log",
+          "url": "https://themeparkscore.com/attracties/22d93109-350a-42a5-96b9-2762fbcdf81a",
+          "description": "Records periods of service again on 12 and 13 December 2026 after the November maintenance. This is a check on resumption, not a formal reopening date."
+        },
+        {
+          "name": "Warner Bros. Movie World — Fast Track",
+          "url": "https://movieworld.com.au/extras/fast-track",
+          "description": "Lists Superman Escape in its December Fast Track offer, subject to daily availability."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "sbno",
+          "newValue": "operating"
+        }
+      ]
     }
   ],
   "location": {
     "lat": -27.9077466,
     "lng": 153.3117605
-  }
+  },
+  "imageIds": [
+    "553cf98f-c4f6-42eb-8b8a-4248bbe8f183"
+  ],
+  "primaryImageId": "553cf98f-c4f6-42eb-8b8a-4248bbe8f183"
 }

@@ -5,8 +5,20 @@
   "parkId": "q4686555",
   "name": "Abyss",
   "status": "operating",
-  "description": "roller coaster",
-  "draft": true,
+  "description": "A steel roller coaster with a dark indoor section followed by a vertical lift and a beyond-vertical drop outdoors.",
+  "draft": false,
+  "attractionType": "ride",
+  "environment": "mixed",
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "euro-fighter",
+    "customConfiguration": true
+  },
+  "heightRestrictionCm": {
+    "min": 125
+  },
   "location": {
     "lat": -32.095937,
     "lng": 115.816894
@@ -16,6 +28,68 @@
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/5757904353",
       "description": "OpenStreetMap node coordinates for Abyss. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+    },
+    {
+      "name": "Adventure World — Abyss",
+      "url": "https://adventureworld.net.au/park-info/rides-and-attractions/rides/abyss/",
+      "description": "The park lists a 100 ft lift, 630 m course, four inversions, 4.5 g peak, speed up to 85 km/h and 125 cm height minimum."
+    },
+    {
+      "name": "Amusement Today — November 2013, page 7",
+      "url": "https://amusementtoday.com/backissues/at_november_2013_web.pdf#page=7",
+      "description": "Names Gerstlauer as manufacturer and describes the installation as a custom Euro-Fighter with a dark ride section and a beyond-vertical drop."
+    },
+    {
+      "name": "Adventure World — Our History",
+      "url": "https://adventureworld.net.au/about-us/our-history/",
+      "description": "Dates the introduction of Abyss to 2013."
+    },
+    {
+      "name": "Adventure World — 2026–27 Sensory Guide, p. 1",
+      "url": "https://adventureworld.net.au/media/Sensory-Guide-Adventure-World-2026.27.pdf#page=1",
+      "description": "Identifies the restraint used on the ride."
+    },
+    {
+      "name": "The West Australian — Abyss ride opens",
+      "url": "https://thewest.com.au/news/wa/abyss-ride-opens-at-adventure-world-ng-ya-266381",
+      "description": "The 1 November 2013 report distinguishes the Halloween launch for the press and competition winners."
+    },
+    {
+      "name": "Australasian Leisure Management — Halloween launch",
+      "url": "https://www.ausleisure.com.au/news/spooky-start-for-perths-biggest-ever-thrill-ride",
+      "description": "Reports first guests on 31 October 2013 and the 100-foot peak."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2013-10-31",
+      "title": "First guests rode at the Halloween launch",
+      "sources": [
+        {
+          "name": "The West Australian — Abyss ride opens",
+          "url": "https://thewest.com.au/news/wa/abyss-ride-opens-at-adventure-world-ng-ya-266381"
+        },
+        {
+          "name": "Australasian Leisure Management — Halloween launch",
+          "url": "https://www.ausleisure.com.au/news/spooky-start-for-perths-biggest-ever-thrill-ride"
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "restraintType": "overTheShoulder"
+  },
+  "trajectory": {
+    "lengthM": 630,
+    "metrics": {
+      "heightM": 30.48,
+      "maxGForce": 4.5,
+      "maxSpeedKmh": 85,
+      "inversionsCount": 4
+    }
+  },
+  "imageIds": [
+    "f418e9f5-8fee-4f56-8c7b-31b486f18311"
+  ],
+  "primaryImageId": "f418e9f5-8fee-4f56-8c7b-31b486f18311"
 }

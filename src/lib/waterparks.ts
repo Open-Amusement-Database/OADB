@@ -13,6 +13,7 @@ export function waterparksForPark(park: Park, destination?: Destination) {
 
 export function hasWaterpark(park: Park, destination?: Destination) {
   return waterparksForPark(park, destination).some(
-    (waterpark) => waterpark.status !== "defunct" && waterpark.status !== "planned",
+    (waterpark) =>
+      waterpark.status !== "defunct" && waterpark.status !== "planned" && waterpark.status !== "cancelled",
   );
 }

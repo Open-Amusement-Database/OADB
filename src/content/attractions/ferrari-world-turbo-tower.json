@@ -1,0 +1,87 @@
+{
+  "id": "ferrari-world-turbo-tower",
+  "slug": "turbo-tower",
+  "draft": false,
+  "name": "Turbo Tower",
+  "parkId": "q673656",
+  "status": "operating",
+  "enclosingParkRegionId": "ferrari-world-family-zone",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "A family drop tower with a free fall and two bouncing drops.",
+  "history": [
+    {
+      "date": "2020-02-29",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 13.5,
+          "sources": [
+            {
+              "name": "Ferrari World • Turbo Tower",
+              "url": "https://www.ferrariworldabudhabi.com/en/rides/turbo-tower",
+              "description": "Both the ride page and visitor map give 13.5 m for this installation. Preferred over the manufacturer’s nominal 15 m model size."
+            }
+          ]
+        },
+        {
+          "value": 15,
+          "sources": [
+            {
+              "name": "Zamperla • Family Zone",
+              "url": "https://www.zamperla.com/news/a-whole-new-ferrari-world-supplied-by-zamperla",
+              "description": "Names Formula Rossa Junior, Speedway Race, WindstarZ Flying Wings and the 15 m Sky Tower model. The retrospective’s 2021 context is later than the park’s documented February 2020 launch."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "Ferrari World • Visitor map",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/fwad/pdfs/park-map-en-2022.pdf",
+      "description": "Map entry 11 gives the location, attraction and posted restrictions where applicable. Live edition checked 26 December 2026."
+    },
+    {
+      "name": "Ferrari World • Turbo Tower",
+      "url": "https://www.ferrariworldabudhabi.com/en/rides/turbo-tower",
+      "description": "The operator gives a 13.5 m tower, two bouncing drops and a 105 cm minimum."
+    },
+    {
+      "name": "Ferrari World Abu Dhabi • Family Zone opening",
+      "url": "https://www.multivu.com/players/uk/8698251-ferrari-world-abu-dhabi-family-zone-open/",
+      "description": "The park welcomed the first guests to the four new family rides on 29 February 2020."
+    },
+    {
+      "name": "Zamperla • Family Zone",
+      "url": "https://www.zamperla.com/news/a-whole-new-ferrari-world-supplied-by-zamperla",
+      "description": "Names Formula Rossa Junior, Speedway Race, WindstarZ Flying Wings and the 15 m Sky Tower model. The retrospective’s 2021 context is later than the park’s documented February 2020 launch."
+    },
+    {
+      "name": "Zamperla • Formula Rossa Junior",
+      "url": "https://www.zamperla.com/news/formula-rossa-junior-project-at-ferrari-world",
+      "description": "The engineer describes two vortexes and an S-curve designed around the other rides. The article gives 200 m and 11.5 m. The technical table is preferred for track height."
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 105,
+    "minUnaccompanied": 120
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-sky-tower-15"
+  }
+}

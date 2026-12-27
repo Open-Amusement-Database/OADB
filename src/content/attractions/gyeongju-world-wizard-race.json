@@ -1,0 +1,109 @@
+{
+  "id": "gyeongju-world-wizard-race",
+  "slug": "gyeongju-world-wizard-race",
+  "draft": false,
+  "parkId": "q12583900",
+  "name": "Wizard Race",
+  "attractionType": "ride",
+  "status": "operating",
+  "description": "A powered coaster with racing cars that replaced the dragon train in Wizard Garden.",
+  "sources": [
+    {
+      "name": "Gyeongju World • 위자드레이스",
+      "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DB0200/view/54",
+      "description": "위자드가든. The Korean guide describes the attraction, gives a capacity of 20 and sets the height rules. Checked 26 December 2026."
+    },
+    {
+      "name": "Gyeongju World • Attractions",
+      "url": "https://www.gjw.co.kr/Contents/eng_contents.php?cmsNo=ENGN100",
+      "description": "English attraction directory checked against the Korean guide and current map on 26 December 2026."
+    },
+    {
+      "name": "Zamperla • Powered Coaster at Gyeongju World",
+      "url": "https://www.zamperla.com/news/powered-coaster-at-gyeongju-world",
+      "description": "The builder confirms Dragon 2 Loop Coaster ran from 1991 until 2023 and a new Wizard Race followed in 2024. The new ride has a 120 m track, 31 × 19.5 m footprint, 4 m height, 29 km/h speed and theoretical throughput of 520 per hour with two laps. Use the park’s current 95/105 cm rule over the supplier’s 105/120 cm figures."
+    },
+    {
+      "name": "Zamperla • Powered Coaster",
+      "url": "https://www.zamperla.com/product/powered-coaster",
+      "description": "The 120 m version matches the project footprint and 29 km/h speed."
+    },
+    {
+      "name": "Gyeongju World • July 2026 ride register",
+      "url": "https://cam.gjw.co.kr/Board/boardFile.php?key=5430&mode=download#page=22",
+      "description": "Row 23 gives 2024-10 as the installation month, capacity and a length of 120 m. Prefer the park’s 600 per hour for this installation. The supplier gives a theoretical 520 for two laps."
+    }
+  ],
+  "capacity": {
+    "ridersPerHour": 600,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Prefer the park’s 600 per hour for this installation. The supplier gives a theoretical 520 for two laps.",
+    "ridersPerCycle": 20,
+    "cycleTimeSeconds": 180
+  },
+  "heightRestrictionCm": {
+    "min": 95,
+    "minUnaccompanied": 105
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 4,
+      "maxSpeedKmh": 29
+    },
+    "lengthM": 120,
+    "propulsion": [
+      "onboardMotor"
+    ]
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-powered-coaster-120"
+  },
+  "enclosingParkRegionId": "gyeongju-world-wizard-garden",
+  "history": [
+    {
+      "date": "2024-10-09",
+      "title": "Opens at Gyeongju World",
+      "sources": [
+        {
+          "name": "Korean attraction history • 경주월드",
+          "url": "https://www.namu.moe/w/경주월드",
+          "description": "Reports 9 October for Wizard Race on the site of 비룡열차."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "gyeongju-world-co",
+      "sources": [
+        {
+          "name": "Gyeongju World • July 2026 ride register",
+          "url": "https://cam.gjw.co.kr/Board/boardFile.php?key=5430&mode=download#page=17",
+          "description": "The July 2026 plan assigns all 25 inspected installations to the park operations team. Page 22 names each unit. The inspection identifies Gyeongju World Co., Ltd., Gyeongju branch, registration 505-85-15586."
+        },
+        {
+          "name": "Gyeongju World • July 2026 ride register",
+          "url": "https://cam.gjw.co.kr/Board/boardFile.php?key=5430&mode=download#page=22",
+          "description": "Row 23 gives 2024-10 as the installation month, capacity and a length of 120 m. Prefer the park’s 600 per hour for this installation. The supplier gives a theoretical 520 for two laps."
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "carsPerTrain": 5,
+    "notes": "Five four-seat cars make up the 20-place train."
+  }
+}

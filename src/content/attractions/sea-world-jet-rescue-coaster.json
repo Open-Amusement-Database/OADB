@@ -1,0 +1,113 @@
+{
+  "id": "sea-world-jet-rescue-coaster",
+  "slug": "sea-world-jet-rescue-coaster",
+  "draft": false,
+  "name": "Jet Rescue Coaster",
+  "sources": [
+    {
+      "name": "Intamin — Jet Rescue",
+      "url": "https://www.intamin.com/project/jet-rescue/",
+      "description": "Intamin lists this Family Launch Coaster at 515 m, 72 km/h, 800 riders per hour and 6 m high. The project counters supply the preferred track length and equipment speed."
+    },
+    {
+      "name": "Sea World — Jet Rescue Coaster",
+      "url": "https://seaworld.com.au/attractions/jet-rescue-coaster",
+      "description": "The operator describes the ride as reaching 70 km/h. This may reflect operating practice or rounding of the 72 km/h manufacturer figure."
+    },
+    {
+      "name": "Sea World — maintenance schedule",
+      "url": "https://seaworld.com.au/park-info/maintenance-schedule",
+      "description": "The 26 December 2026 operating roster lists this experience. Temporary delays and maintenance are shown separately."
+    },
+    {
+      "name": "Wikipedia — Jet Rescue",
+      "url": "https://en.wikipedia.org/wiki/Jet_Rescue",
+      "description": "The ride history describes the two tyre launches, 26 December 2008 opening and 560 m of track. It gives no measurement to explain the difference from Intamin’s 515 m."
+    },
+    {
+      "name": "Richard Bannister — Sea World coaster visits",
+      "url": "https://www.bannister.org/coasters/parks/sea_world.htm"
+    },
+    {
+      "name": "Sea World — Attractions Sensory Guide, 2022",
+      "url": "https://assets.ctfassets.net/4398fxjf8451/70TheY8Yt5GDnKrzOXVu3Y/b303e9711d944f7e989c1586286c8219/SW_Attractions_Sensory_Guide_Current.pdf",
+      "description": "Operator guide linked from the accessibility page. Page 1 gives ride times and sensory characteristics. Its roster predates later removals."
+    }
+  ],
+  "parkId": "q505518",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Two launches propel riders on jet ski seats through tight turns on a sea lion rescue mission.",
+  "history": [
+    {
+      "date": "2008-12-26",
+      "title": "Opened",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "intamin-family-launch-coaster"
+  },
+  "manufacturerIds": [
+    "intamin"
+  ],
+  "capacity": {
+    "ridersPerHour": 800,
+    "cycleTimeSeconds": 32
+  },
+  "heightRestrictionCm": {
+    "min": 125,
+    "minUnaccompanied": 135,
+    "max": 196
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 6
+    },
+    "trackMaterial": "steel",
+    "propulsion": [
+      "frictionWheelLaunch"
+    ],
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 72,
+          "sources": [
+            {
+              "name": "Intamin — Jet Rescue",
+              "url": "https://www.intamin.com/project/jet-rescue/",
+              "description": "Intamin lists this Family Launch Coaster at 515 m, 72 km/h, 800 riders per hour and 6 m high. The project counters supply the preferred track length and equipment speed."
+            }
+          ]
+        },
+        {
+          "value": 70,
+          "sources": [
+            {
+              "name": "Sea World — Jet Rescue Coaster",
+              "url": "https://seaworld.com.au/attractions/jet-rescue-coaster",
+              "description": "The operator describes the ride as reaching 70 km/h. This may reflect operating practice or rounding of the 72 km/h manufacturer figure."
+            }
+          ]
+        }
+      ]
+    },
+    "lengthM": 515
+  },
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 8,
+    "seatsPerVehicle": 16,
+    "restraintType": "lapBar"
+  },
+  "imageIds": [
+    "e5f1a7ee-4f79-4c6e-95a5-8fd3d7279845"
+  ],
+  "primaryImageId": "e5f1a7ee-4f79-4c6e-95a5-8fd3d7279845"
+}

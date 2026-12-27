@@ -5,6 +5,12 @@ import { getOperationLabel } from "./entity-display";
 import type { HistoryEvent } from "../content/schemas";
 
 describe("human-readable field changes", () => {
+  it("distinguishes a cancelled project from an operating park closing", () => {
+    const change = { path: "status", oldValue: "planned", newValue: "cancelled" };
+    expect(formatHistoryChange(change)).toBe("Project cancelled.");
+    expect(getOperationLabel([{ date: "2019", changes: [change] }], "cancelled")).toBe("Cancelled");
+  });
+
   it("renders closure announcements, rescheduling and clearing without claiming actual closure", () => {
     const announcement = {
       date: "2026-11-17",

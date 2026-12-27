@@ -1,0 +1,86 @@
+{
+  "id": "seaworld-abu-dhabi-eel-racer",
+  "slug": "seaworld-abu-dhabi-eel-racer",
+  "draft": false,
+  "name": "Eel Racer",
+  "parkId": "q28004709",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "The eel-shaped train winds around the play structures and other rides in MicroOcean.",
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "rideModel": {
+    "rideModelId": "zamperla-junior-coaster-227"
+  },
+  "heightRestrictionCm": {
+    "min": 90,
+    "minUnaccompanied": 120,
+    "max": 195
+  },
+  "capacity": {
+    "ridersPerHour": 490,
+    "ridersPerHourMethod": "claimed"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 227,
+    "metrics": {
+      "heightM": 11.4,
+      "maxSpeedKmh": 40
+    }
+  },
+  "enclosingParkRegionId": "seaworld-abu-dhabi-micro-ocean",
+  "history": [
+    {
+      "date": "2023-05-23",
+      "title": "Public opening",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "environment": "indoor",
+  "sources": [
+    {
+      "name": "SeaWorld • MicroOcean",
+      "url": "https://www.seaworldabudhabi.com/en/realms/micro-ocean",
+      "description": "The park describes the realm and its visitor attractions. Checked 26 December 2026."
+    },
+    {
+      "name": "SeaWorld • Visitor map",
+      "url": "https://static.myconnect.ae/-/media/yasconnect/project/swad/downloads/seaworld-map-en.pdf",
+      "description": "The numbered, colour-coded key identifies the attraction locations. The map linked from the park overview on 26 December 2026 has June 2023 PDF metadata."
+    },
+    {
+      "name": "Attractions Magazine • Opening visit",
+      "url": "https://attractionsmagazine.com/guide-seaworld-abu-dhabi/",
+      "description": "The team visited for the May 2023 opening and describes the attractions in each realm. Manta extends outdoors from the indoor park."
+    },
+    {
+      "name": "SeaWorld • Accessibility guide, p. 8",
+      "url": "https://static.myconnect.ae/-/media/yasconnect/project/swad/pdf/people-of-determination.pdf#page=8",
+      "description": "January 2025 PDF linked by the park on 26 December 2026. The park specifies 90 cm to ride, 120 cm to ride alone and a maximum of 195 cm. Its unaccompanied limit takes precedence over the supplier’s 105 cm."
+    },
+    {
+      "name": "Zamperla • MicroOcean installation",
+      "url": "https://www.zamperla.com/news/junior-coaster-227-seaworld-abu-dhabi",
+      "description": "The 2023 project lists a Junior Coaster 227, Rockin’ Tug and Jumping Tower in the family area. The park uses Eel Racer for the coaster called Eel Racing Coaster here. The project sheet gives 227 m of track, 11.4 m track height, 40 km/h and 490 riders per hour. The installation figures take precedence over general product data. Two laps on the opening visit still use one 227 m circuit."
+    },
+    {
+      "name": "Zamperla • Junior Coaster",
+      "url": "https://www.zamperla.com/product/junior-coaster",
+      "description": "The technical section and layout drawing include a 227 m variant. Its generic footprint, height and theoretical capacity differ from the Abu Dhabi project figures."
+    },
+    {
+      "name": "Abu Dhabi Media Office • Opening celebration",
+      "url": "https://www.mediaoffice.abudhabi/en/tourism/seaworld-yas-island-abu-dhabi-celebrates-its-official-opening/",
+      "description": "Distinguishes the invited celebration on 22 May 2023 from public admission on 23 May. Identifies the developers and the One Ocean installation."
+    }
+  ]
+}

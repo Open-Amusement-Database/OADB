@@ -1,0 +1,154 @@
+{
+  "id": "gyeongju-world-skoll-and-hati",
+  "slug": "gyeongju-world-skoll-and-hati",
+  "draft": false,
+  "parkId": "q12583900",
+  "name": "Sköll & Hati",
+  "attractionType": "ride",
+  "status": "operating",
+  "description": "A single-rail coaster named for the wolves pursuing the sun and moon in Norse mythology.",
+  "sources": [
+    {
+      "name": "Gyeongju World • 스콜&하티",
+      "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DB0200/view/56",
+      "description": "드라켄밸리. The Korean guide describes the attraction, gives a capacity of 10 and sets the height rules. Checked 26 December 2026."
+    },
+    {
+      "name": "Gyeongju World • Attractions",
+      "url": "https://www.gjw.co.kr/Contents/eng_contents.php?cmsNo=ENGN100",
+      "description": "English attraction directory checked against the Korean guide and current map on 26 December 2026."
+    },
+    {
+      "name": "Gyeongju World • Nifelheim",
+      "url": "https://www.gjw.co.kr/DrValley/contents.php?cmsNo=KC0300",
+      "description": "The underworld area in Draken Valley includes Draken, its Fenrir rock feature and Sköll & Hati."
+    },
+    {
+      "name": "Rocky Mountain Construction • Sköll & Hati",
+      "url": "https://rockymtnconstruction.com/roller-coaster/skoll-hati/",
+      "description": "Chain-lift single-rail Raptor. Technical length 1,950 ft (594.36 m), height 32 m, speed 84 km/h, 78° drop, three inversions and 4 g. Its 2025 forecast was superseded by the park’s actual opening."
+    },
+    {
+      "name": "Amusement Today • Gyeongju World turns 40",
+      "url": "https://amusementtoday.com/issues/2025/202511i/assets/downloads/AT-NOV-I-2025i.pdf#page=36",
+      "description": "November 2025. The park identifies the B&M coasters of 2007 and 2018, Submarine Splash in 2012, the Gerstlauer shuttle in 2021 and RMC single rail in 2024. The article credits Intamin with the wheel and Forrec with theming and queue design, and counts 16 moving cabins out of 24."
+    },
+    {
+      "name": "Gyeongju World • branch history on Incruit",
+      "url": "https://www.incruit.com/company/1688542655/",
+      "description": "Lists October 2024. The operator’s dedicated opening video is more specific."
+    },
+    {
+      "name": "Gyeongju World • July 2026 ride register",
+      "url": "https://cam.gjw.co.kr/Board/boardFile.php?key=5430&mode=download#page=22",
+      "description": "Row 24 gives 2024-11 as the installation month, capacity and a length of 595 m. The 595 m figure is close to the supplier’s nominal 1,950 ft. Three trains are listed, with two trainloads of simultaneous capacity."
+    }
+  ],
+  "capacity": {
+    "ridersPerCycle": 10,
+    "simultaneousRiders": 20,
+    "trainsOrVehicles": 3,
+    "seatsPerVehicle": 10,
+    "ridersPerHour": 600,
+    "ridersPerHourMethod": "claimed",
+    "cycleTimeSeconds": 180
+  },
+  "heightRestrictionCm": {
+    "min": 125
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 32,
+      "maxSpeedKmh": 84,
+      "inversionsCount": 3,
+      "steepestDropDeg": 78,
+      "maxGForce": 4
+    },
+    "propulsion": [
+      "chainLift",
+      "gravity"
+    ],
+    "metricCandidates": {
+      "lengthM": [
+        {
+          "value": 595,
+          "sources": [
+            {
+              "name": "Gyeongju World • July 2026 ride register",
+              "url": "https://cam.gjw.co.kr/Board/boardFile.php?key=5430&mode=download#page=22",
+              "description": "Row 24 gives 2024-11 as the installation month, capacity and a length of 595 m. The 595 m figure is close to the supplier’s nominal 1,950 ft. Three trains are listed, with two trainloads of simultaneous capacity. The operating inventory is preferred to the pre-opening specification."
+            }
+          ]
+        },
+        {
+          "value": 594.36,
+          "sources": [
+            {
+              "name": "Rocky Mountain Construction • Sköll & Hati",
+              "url": "https://rockymtnconstruction.com/roller-coaster/skoll-hati/",
+              "description": "Chain-lift single-rail Raptor. Technical length 1,950 ft (594.36 m), height 32 m, speed 84 km/h, 78° drop, three inversions and 4 g. Its 2025 forecast was superseded by the park’s actual opening."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "manufacturerIds": [
+    "rocky-mountain-construction"
+  ],
+  "rideModel": {
+    "rideModelId": "rmc-raptor-coaster"
+  },
+  "enclosingParkRegionId": "gyeongju-world-nifelheim",
+  "history": [
+    {
+      "date": "2024-11-30",
+      "title": "Opens at Gyeongju World",
+      "sources": [
+        {
+          "name": "Gyeongju World • 스콜&하티 official POV",
+          "url": "https://www.youtube.com/watch?v=WoW9Im1-KJw",
+          "description": "The park gives 30 November 2024 as the official opening. This specific release supersedes both the October entry in the recruitment history and the supplier forecast."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-07",
+      "title": "Restraint ratchet springs replaced",
+      "sources": [
+        {
+          "name": "Gyeongju World • July 2026 ride register",
+          "url": "https://cam.gjw.co.kr/Board/boardFile.php?key=5430&mode=download#page=8",
+          "description": "The branch’s July follow-up report documents this completed change with before and after photographs."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "gyeongju-world-co",
+      "sources": [
+        {
+          "name": "Gyeongju World • July 2026 ride register",
+          "url": "https://cam.gjw.co.kr/Board/boardFile.php?key=5430&mode=download#page=17",
+          "description": "The July 2026 plan assigns all 25 inspected installations to the park operations team. Page 22 names each unit. The inspection identifies Gyeongju World Co., Ltd., Gyeongju branch, registration 505-85-15586."
+        },
+        {
+          "name": "Gyeongju World • July 2026 ride register",
+          "url": "https://cam.gjw.co.kr/Board/boardFile.php?key=5430&mode=download#page=22",
+          "description": "Row 24 gives 2024-11 as the installation month, capacity and a length of 595 m. The 595 m figure is close to the supplier’s nominal 1,950 ft. Three trains are listed, with two trainloads of simultaneous capacity."
+        }
+      ]
+    }
+  ]
+}

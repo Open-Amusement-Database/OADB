@@ -5,7 +5,7 @@
   "parkId": "q131531215",
   "name": "Falcons Flight",
   "status": "operating",
-  "description": "steel roller coaster at Six Flags Qiddiya",
+  "description": "Steel roller coaster with three magnetic launches and a course that traverses the Tuwaiq escarpment.",
   "draft": false,
   "location": {
     "lat": 24.5874318,
@@ -13,14 +13,29 @@
   },
   "sources": [
     {
+      "name": "Six Flags Qiddiya City — attraction directory",
+      "url": "https://sixflagsqiddiyacity.com/en/explore/rides",
+      "description": "Lists Falcons Flight in City of Thrills."
+    },
+    {
+      "name": "Six Flags Qiddiya City — park map",
+      "url": "https://sixflagsqiddiyacity.com/en/explore/park-map",
+      "description": "Maps Falcons Flight in City of Thrills."
+    },
+    {
       "name": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/node/13319156294",
-      "description": "OpenStreetMap node coordinates for فالكون فلايت. Matched by name and park location. OpenStreetMap data is available under the ODbL."
+      "description": "Mapped Falcons Flight point inside the Six Flags Qiddiya City footprint. OpenStreetMap data under ODbL."
     },
     {
       "name": "Intamin — Falcons Flight",
       "url": "https://www.intamin.com/project/falcons-flight/",
-      "description": "Intamin lists Falcons Flight as a LSM Launch Coaster installation."
+      "description": "Documents the purpose-designed LSM coaster, 31 December 2025 public opening, 195 m elevation span, and 250 km/h top speed."
+    },
+    {
+      "name": "IAAPA Connect+ — Intamin’s three installations",
+      "url": "https://connectplus.iaapa.org/event/iaapa-summit-latin-america-caribbean-2026/product/UHJvZHVjdF8xNDM5ODMx",
+      "description": "Intamin’s installation profile gives 4,325 m. This is preferred over approximate construction-era figures and secondary reports lacking a track measurement."
     }
   ],
   "rideModel": {
@@ -29,5 +44,47 @@
   "manufacturerIds": [
     "intamin"
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "enclosingParkRegionId": "six-flags-qiddiya-city-of-thrills",
+  "history": [
+    {
+      "date": "2025-12-31",
+      "title": "Opened",
+      "sources": [
+        {
+          "name": "Intamin — Falcons Flight",
+          "url": "https://www.intamin.com/project/falcons-flight/",
+          "description": "Documents the purpose-designed LSM coaster, 31 December 2025 public opening, 195 m elevation span, and 250 km/h top speed."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "lsmLaunch"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 4325,
+    "metrics": {
+      "heightM": 195,
+      "maxSpeedKmh": 250
+    }
+  },
+  "heightRestrictionCm": {
+    "min": 130,
+    "max": 196
+  },
+  "imageIds": [
+    "ad248b61-d96c-4106-b27a-aeda47b91060"
+  ],
+  "primaryImageId": "ad248b61-d96c-4106-b27a-aeda47b91060"
 }

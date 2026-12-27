@@ -59,7 +59,7 @@ const endpoints: {
     path: "/nearby",
     title: "Nearby",
     summary:
-      "Find parks, or the attractions inside them, around a point. Results are sorted by distance. Attractions use the location of their park.",
+      "Find parks and attractions around a point, sorted by distance. Standalone rides use their own coordinates. Other attractions use their park’s location.",
     params: [
       { name: "lat", description: "Latitude in decimal degrees, -90 to 90.", required: true },
       { name: "lng", description: "Longitude in decimal degrees, -180 to 180.", required: true },

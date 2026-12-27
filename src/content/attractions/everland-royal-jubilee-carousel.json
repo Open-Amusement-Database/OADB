@@ -6,12 +6,32 @@
   "parkId": "q494673",
   "status": "operating",
   "attractionType": "ride",
-  "description": "Carousel at Everland, decorated with Chiikawa characters for Holiday Wish.",
+  "description": "A carousel of horses in European Adventure. For the 2026 winter festival, riders received special Chiikawa tickets while supplies lasted.",
   "sources": [
+    {
+      "name": "Everland • English guide map",
+      "url": "https://grp.everland.com/files/en_everland.pdf#page=2",
+      "description": "Entry 151 identifies Royal Jubilee Carousel and its location."
+    },
+    {
+      "name": "KTC • Everland statutory inspection",
+      "url": "https://grp.everland.com/everedu/file/download/Organic_facility_inspection.pdf",
+      "description": "13 March 2026. Samsung C&T’s Everland Resort inspection lists 19, 로얄쥬빌리 캐로셀."
+    },
+    {
+      "name": "Everland • attraction safety guide",
+      "url": "https://grp.everland.com/everedu/file/download/attraction_safe_guide.pdf",
+      "description": "2026 edition. The entry and summary table give the height rules in centimetres."
+    },
     {
       "name": "Samsung C&T — Christmas programmes at Everland",
       "url": "https://news.samsungcnt.com/ko/%ec%a0%84%ec%b2%b4%ea%b8%b0%ec%82%ac/%eb%a6%ac%ec%a1%b0%ed%8a%b8%eb%b6%80%eb%ac%b8/2026-12-%ec%97%90%eb%b2%84%eb%9e%9c%eb%93%9c%ec%97%90%ec%84%9c-%ec%84%a4%eb%a0%88%eb%8a%94-%ed%81%ac%eb%a6%ac%ec%8a%a4%eb%a7%88%ec%8a%a4-%eb%b3%b4%eb%82%b4%ec%9a%94/",
       "description": "The operator describes Christmas Wish, the parade and evening fireworks, and confirms that the separate Chiikawa collaboration opened on 19 December."
+    },
+    {
+      "name": "Namu Wiki • 로얄 쥬빌리 캐로셀",
+      "url": "https://www.namu.moe/w/%EB%A1%9C%EC%96%84%20%EC%A5%AC%EB%B9%8C%EB%A6%AC%20%EC%BA%90%EB%A1%9C%EC%85%80",
+      "description": "Reports an opening on 25 March 1988, 90 places and a two-minute ride. The park also had a carousel in 1976. No physical link is established."
     }
   ],
   "eventAppearances": [
@@ -26,6 +46,68 @@
           "name": "Samsung C&T — Christmas programmes at Everland",
           "url": "https://news.samsungcnt.com/ko/%ec%a0%84%ec%b2%b4%ea%b8%b0%ec%82%ac/%eb%a6%ac%ec%a1%b0%ed%8a%b8%eb%b6%80%eb%ac%b8/2026-12-%ec%97%90%eb%b2%84%eb%9e%9c%eb%93%9c%ec%97%90%ec%84%9c-%ec%84%a4%eb%a0%88%eb%8a%94-%ed%81%ac%eb%a6%ac%ec%8a%a4%eb%a7%88%ec%8a%a4-%eb%b3%b4%eb%82%b4%ec%9a%94/",
           "description": "The operator describes Christmas Wish, the parade and evening fireworks, and confirms that the separate Chiikawa collaboration opened on 19 December."
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "ridersPerCycle": 90
+  },
+  "enclosingParkRegionId": "everland-european-adventure",
+  "operation": [
+    {
+      "organizationId": "samsung-c-and-t",
+      "sources": [
+        {
+          "name": "KTC • Everland statutory inspection",
+          "url": "https://grp.everland.com/everedu/file/download/Organic_facility_inspection.pdf",
+          "description": "13 March 2026. Samsung C&T’s Everland Resort inspection lists 19, 로얄쥬빌리 캐로셀. The filing names 삼성물산(주) 에버랜드리조트 as the business."
+        }
+      ],
+      "notes": "Registered business for the facility at the March 2026 inspection."
+    }
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 100
+  },
+  "history": [
+    {
+      "date": "1988-03-25",
+      "title": "Opens to visitors",
+      "sources": [
+        {
+          "name": "Namu Wiki • 로얄 쥬빌리 캐로셀",
+          "url": "https://www.namu.moe/w/%EB%A1%9C%EC%96%84%20%EC%A5%AC%EB%B9%8C%EB%A6%AC%20%EC%BA%90%EB%A1%9C%EC%85%80",
+          "description": "Reports an opening on 25 March 1988, 90 places and a two-minute ride. The park also had a carousel in 1976. No physical link is established."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "The carousel adopts its present name",
+      "sources": [
+        {
+          "name": "Namu Wiki • 에버랜드/시설",
+          "url": "https://www.namu.moe/w/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C/%EC%8B%9C%EC%84%A4",
+          "description": "The European Adventure section dates the change of name to 2004 and the installation to 1988."
+        },
+        {
+          "name": "Namu Wiki • 로얄 쥬빌리 캐로셀",
+          "url": "https://www.namu.moe/w/%EB%A1%9C%EC%96%84%20%EC%A5%AC%EB%B9%8C%EB%A6%AC%20%EC%BA%90%EB%A1%9C%EC%85%80",
+          "description": "Names the carousel before and after the 2004 change."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Royal Jubilee Carousel",
+          "oldValue": "회전목마"
         }
       ]
     }

@@ -10,6 +10,7 @@ Follow that link by ID even if the park changes its name or URL.
 | Things to do | [Attractions](attractions/), [shows](shows/), [events](events/), [restaurants](restaurants/), [shops](shops/) |
 | Manufacturers, operators and products | [Organizations](organizations/), [ride models](rideModels/) |
 | Photos and credits | [Images](images/), [contributors](contributors/), [licenses](licenses/) |
+| Sourced reports about individual entities | [News items](newsItems/) |
 | Shared classifications | [Taxonomy](taxonomy/) |
 
 The [Zod schemas](schemas.ts) define the fields for each collection. The [Studio registry](../studio/core/collections.ts)
@@ -73,6 +74,9 @@ Keep current values at the top level. Record openings, closures, renames, owners
 transfers in chronological order in `history`. Match date precision to the evidence using
 `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. See [history validation](history.ts) for the supported changes.
 
+Use [news items](newsItems/) for dated reports that fall short of a significant milestone.
+News appears in recent updates and on the subject’s news page. It leaves history and current values intact.
+
 ### Attractions and ride models
 
 - Give a major reconstruction its own ID when it reuses substantial physical infrastructure
@@ -89,6 +93,9 @@ transfers in chronological order in `history`. Match date precision to the evide
 - `travelling` documents a physical ride's touring history and sources. Its optional `name`
   is the touring name. A portable design alone does not establish touring. Use `operation`
   and `ownership` for separately documented organizations and dates.
+- For a fixed ride outside a qualifying park, set `attractionType: "ride"` and supply
+  `standaloneAddress` using the park address format. Omit `parkId` and `travelling`.
+  Use `location` for the ride's coordinates when known. A move alone does not establish touring.
 - For a travelling ride with park visits, `parkId`, `name`, `slug` and `status` describe the latest
   park installation. A travelling ride with no park history has `attractionType: "ride"` and
   omits `parkId`. Mark off-site history events with `outsidePark: true` to keep them out of
@@ -140,6 +147,11 @@ temporary stage as an attraction only if the venue itself has a useful identity 
 Parks require an `address` and `status`. They can include `geo`, `destinationId`, `ownership` and
 `operation`. Order OpenStreetMap `admin_level` entries in `administrativeHierarchy` from the
 country down to the most local boundary.
+
+Park status `cancelled` describes a documented project abandoned before public opening, including
+one where construction began. A project still in development is `planned`. An operating park
+that permanently shut down is `defunct`. A lapse in announcements alone does not establish
+cancellation. Dated project milestones and their sources belong in `history`.
 
 Destinations are classified as `shared-site` or `resort`. They can include ownership, operation,
 accommodations (`hotel`, `holiday-village`, `campsite`) and waterparks with a name and website.

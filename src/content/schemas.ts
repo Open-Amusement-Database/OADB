@@ -400,7 +400,7 @@ const zAccommodation = z
   })
   .strict();
 
-const zParkStatus = z.enum(["operating", "closed", "defunct", "planned"]);
+const zParkStatus = z.enum(["operating", "closed", "defunct", "planned", "cancelled"]);
 
 const zWaterpark = z
   .object({
@@ -983,6 +983,7 @@ const zBaseAttraction = z
     draft: zDraftFlag,
     wikidataId: zWikidataId.optional(),
     parkId: zEntityId.optional(),
+    standaloneAddress: zAddress.optional(),
     travelling: z.strictObject({
       name: z.string().trim().min(1).max(240).optional(),
       description: z.string().trim().min(1).max(5000),
@@ -1033,8 +1034,11 @@ const zBaseAttraction = z
   .strict();
 
 const zAttraction = zBaseAttraction
-  .refine((ride) => ride.parkId || (ride.travelling && ride.attractionType === "ride"), {
-    path: ["parkId"], message: "Only a documented travelling ride can omit its park",
+  .refine((ride) => ride.parkId || (ride.attractionType === "ride" && (ride.travelling || ride.standaloneAddress)), {
+    path: ["parkId"], message: "A ride without a park needs a standalone address or documented touring history",
+  })
+  .refine((ride) => !ride.standaloneAddress || !(ride.parkId || ride.travelling), {
+    path: ["standaloneAddress"], message: "Only standalone rides use their own address",
   })
   .refine((ride) => !ride.travelling || !ride.attractionType || ride.attractionType === "ride", {
     path: ["travelling"], message: "Only rides can have a travelling history",
@@ -1051,6 +1055,29 @@ const zAttraction = zBaseAttraction
     (ride) => ride.convertedFromAttractionId !== ride.id,
     { path: ["convertedFromAttractionId"], message: "An attraction cannot be converted from itself" },
   );
+
+export const newsItemsSchema = z.strictObject({
+  id: zEntityId,
+  draft: zDraftFlag,
+  date: zHistoricalDate.refine((date) => date.length < 10 || z.iso.date().safeParse(date).success, "Invalid date"),
+  title: z.string().trim().min(1).max(240).optional(),
+  description: z.string().trim().min(1).max(5000),
+  subject: z.strictObject({
+    attractionId: zEntityId.optional(),
+    parkId: zEntityId.optional(),
+    parkRegionId: zEntityId.optional(),
+    destinationId: zEntityId.optional(),
+    organizationId: zEntityId.optional(),
+    rideModelId: zEntityId.optional(),
+    showId: zEntityId.optional(),
+    eventId: zEntityId.optional(),
+  }).refine((subject) => Object.values(subject).filter(Boolean).length === 1,
+    "Choose exactly one related entity"),
+  imageId: zEntityId.optional(),
+  sources: z.array(zSourceRef.extend({ url: z.url({ protocol: /^https?$/ }) })).min(1).max(20),
+});
+
+export type NewsItem = z.infer<typeof newsItemsSchema>;
 
 export const organizationsSchema = withHistoryValidation(zOrganization);
 export const licensesSchema = withHistoryValidation(zLicense);

@@ -3,6 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 export const COLLECTIONS = [
+  "newsItems",
   "organizations",
   "images",
   "destinations",
@@ -79,6 +80,9 @@ export async function getEntityIndex() {
     id: data.id,
     slug: data.slug,
     name: data.name,
+    ...(collection === "newsItems" && {
+      subject: data.subject, date: data.date, title: data.title ?? data.description,
+    }),
     wikidataId: data.wikidataId,
     trajectory: data.trajectory,
     kind: data.kind,

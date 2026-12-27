@@ -1,0 +1,82 @@
+{
+  "id": "wbw-abu-dhabi-batman-knight-flight",
+  "slug": "wbw-abu-dhabi-batman-knight-flight",
+  "parkId": "q30590075",
+  "draft": false,
+  "name": "Batman: Knight Flight",
+  "status": "operating",
+  "attractionType": "ride",
+  "enclosingParkRegionId": "wbw-abu-dhabi-gotham-city",
+  "description": "Four riders board a prototype vehicle at Wayne Tech. A robotic arm carries them through sets and projected scenes above Gotham City.",
+  "vehicles": {
+    "seatsPerVehicle": 4
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "environment": "indoor",
+  "manufacturerIds": [
+    "dynamic-attractions",
+    "kuka-robotics"
+  ],
+  "rideModel": {
+    "rideModelId": "kuka-robocoaster-g2"
+  },
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 130,
+    "max": 200
+  },
+  "sources": [
+    {
+      "name": "Warner Bros. World • Batman: Knight Flight",
+      "url": "https://www.wbworldabudhabi.com/en/rides/batman-knight-flight",
+      "description": "The park describes the experience in Gotham City. Checked 26 December 2026."
+    },
+    {
+      "name": "Warner Bros. World • Visitor map",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/wbw/pdf/wbw-map-new.pdf",
+      "description": "Listed in Gotham City. The legend marks the heights for accompanied riders. Checked 26 December 2026."
+    },
+    {
+      "name": "Electrosonic • Batman project",
+      "url": "https://www.electrosonic.com/projects/batman-knight-flight-at-warner-bros-abu-dhabi",
+      "description": "The integrator identifies Dynamic Attractions as developer of the ride vehicle."
+    },
+    {
+      "name": "Onride • Yas Island visit",
+      "url": "https://klassik.onride.de/viewtopic.php?t=91563",
+      "description": "Describes four seats on a KUKA RoboCoaster G2 arm, stationary loading rooms and the Dynamic Attractions track."
+    },
+    {
+      "name": "Richard Bannister • 2 February 2019",
+      "url": "https://www.bannister.org/coasters/trips/2019/0202.htm",
+      "description": "The visitor counted four separate boarding platforms."
+    },
+    {
+      "name": "The National • Batman takes off",
+      "url": "https://www.thenationalnews.com/lifestyle/family/batman-knight-flight-takes-off-at-warner-bros-world-abu-dhabi-1.793517",
+      "description": "The 19 November 2018 article confirms that the delayed attraction was open by then."
+    },
+    {
+      "name": "Warner Bros. World • Accessibility guide",
+      "url": "https://media.myconnect.ae/-/media/yasconnect/project/wbw/pdf/wbw-accessibility-guide.pdf",
+      "description": "Page 30 confirms the 120 to 130 cm accompanied range and 200 cm maximum."
+    }
+  ],
+  "history": [
+    {
+      "date": "2018",
+      "title": "Opening after the park launch",
+      "description": "The ride was available by 19 November.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}

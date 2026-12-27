@@ -1,0 +1,138 @@
+{
+  "id": "adventureland-sharjah-forest-train",
+  "slug": "adventureland-sharjah-forest-train",
+  "parkId": "q4033433",
+  "name": "Forest Train",
+  "draft": false,
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "indoor",
+  "description": "The slower of the two powered coasters leaves the park briefly to pass over Sahara Centre’s food court.",
+  "rideModel": {
+    "rideModelId": "zamperla-powered-coaster",
+    "customConfiguration": true
+  },
+  "sources": [
+    {
+      "name": "Adventureland — Forest Train",
+      "url": "https://www.adventurelanduae.com/explore-adventureland/rides/forest-train/",
+      "description": "Listed by the park on 26 December 2026. The 105 cm threshold falls to 95 cm with an adult. The train passes over the food court."
+    },
+    {
+      "name": "Zamperla — Sharjah renovation",
+      "url": "https://www.zamperla.com/news/air-race-thrills-visitors-at-adventureland",
+      "description": "On 2 April 2018 Zamperla reported that the kart track and older rides had been replaced in a renovation featuring Air Race 6.2. It also names the park’s other five Zamperla rides."
+    },
+    {
+      "name": "Richard Bannister — Adventureland Sharjah",
+      "url": "https://www.bannister.org/coasters/parks/adventureland_sharjah.htm",
+      "description": "Identifies the two 2002 steel powered coasters and the 2014 steel motorbike coaster as Zamperla installations."
+    },
+    {
+      "name": "Richard Bannister — 11 March 2016",
+      "url": "https://www.bannister.org/coasters/trips/2016/0311.htm",
+      "description": "A repeat visitor matches both original coasters to their new names, and describes the custom motorbike layout, tyre lift and two laps."
+    },
+    {
+      "name": "Richard Bannister — 10 October 2010",
+      "url": "https://www.bannister.org/coasters/trips/2010/1010.htm",
+      "description": "Records the original powered coasters as Adventure Train and Quantum Leap."
+    },
+    {
+      "name": "MENA Report via Al Bawaba — launch plans",
+      "url": "https://www.albawaba.com/business/sahara-center-prepares-launch-adventureland",
+      "description": "The launch report describes more than 200 metres of railway. It gives no exact circuit length."
+    },
+    {
+      "name": "Coasterpedia contributors — Forest Train",
+      "url": "https://coasterpedia.net/wiki/Forest_Train",
+      "description": "Identifies a custom Powered Coaster with a 24-rider train and reports the opening day and the 2013 rename. The park’s current 105 cm unaccompanied limit takes precedence over the 107 cm secondary figure."
+    }
+  ],
+  "history": [
+    {
+      "date": "2002-02-20",
+      "title": "Opens as Adventure Train",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Richard Bannister — Adventureland Sharjah",
+          "url": "https://www.bannister.org/coasters/parks/adventureland_sharjah.htm",
+          "description": "Identifies the two 2002 steel powered coasters and the 2014 steel motorbike coaster as Zamperla installations."
+        },
+        {
+          "name": "Richard Bannister — 10 October 2010",
+          "url": "https://www.bannister.org/coasters/trips/2010/1010.htm",
+          "description": "Records the original powered coasters as Adventure Train and Quantum Leap."
+        },
+        {
+          "name": "Coasterpedia contributors — Forest Train",
+          "url": "https://coasterpedia.net/wiki/Forest_Train",
+          "description": "Identifies a custom Powered Coaster with a 24-rider train and reports the opening day and the 2013 rename. The park’s current 105 cm unaccompanied limit takes precedence over the 107 cm secondary figure."
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Renamed Forest Train",
+      "description": "Coasterpedia dates the change to 2013. Visits in 2010 and 2016 confirm the names on either side of the change.",
+      "sources": [
+        {
+          "name": "Richard Bannister — 10 October 2010",
+          "url": "https://www.bannister.org/coasters/trips/2010/1010.htm",
+          "description": "Records the original powered coasters as Adventure Train and Quantum Leap."
+        },
+        {
+          "name": "Richard Bannister — 11 March 2016",
+          "url": "https://www.bannister.org/coasters/trips/2016/0311.htm",
+          "description": "A repeat visitor matches both original coasters to their new names, and describes the custom motorbike layout, tyre lift and two laps."
+        },
+        {
+          "name": "Coasterpedia contributors — Forest Train",
+          "url": "https://coasterpedia.net/wiki/Forest_Train",
+          "description": "Identifies a custom Powered Coaster with a 24-rider train and reports the opening day and the 2013 rename. The park’s current 105 cm unaccompanied limit takes precedence over the 107 cm secondary figure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Adventure Train",
+          "newValue": "Forest Train"
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 95,
+    "minUnaccompanied": 105
+  },
+  "manufacturerIds": [
+    "zamperla"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "simultaneousRiders": 24,
+    "notes": "Reported capacity of one train."
+  },
+  "vehicles": {
+    "count": 1,
+    "carsPerTrain": 6,
+    "seatsPerVehicle": 4
+  }
+}
