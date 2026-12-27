@@ -1,3 +1,3 @@
 # Cyber World
 
-The [developer](https://siamgroupint.com/thailand/) describes the park as active in an undated portfolio. The [mall site](https://www.openstreetmap.org/way/674708984) is now mapped as construction, so closed is provisional. Verify the park’s last admission, rides and redevelopment date through dated local reporting before publishing.
+Look for pre-redevelopment Forum Plaza floor guides or tickets to identify Cyber World’s upper-floor space, rides and final season. [Construction was documented by December 2019](https://www.openstreetmap.org/way/674708984/history/2). The [July 2018 department store closure](https://mgronline.com/local/detail/9610000064164) is a separate event.
