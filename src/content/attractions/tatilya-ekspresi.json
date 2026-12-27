@@ -23,12 +23,22 @@
     {
       "name": "Theme Park Review — Erbil Family Fun",
       "url": "https://themeparkreview.com/forum/topic/39650-theme-parks-in-iraq/",
-      "description": "Reports that Erbil Family Fun acquired the former custom Vekoma coaster from Tatilya."
+      "description": "The 2014 report identifies the former Tatilya ride as a custom Vekoma Roller Skater and distinguishes two smaller coasters in Erbil."
     },
     {
       "name": "Coasterpedia — Tatilya Express",
       "url": "https://coasterpedia.net/wiki/Tatilya_Express",
-      "description": "Reports Erbil operation ending in 2013 and later removal; Erbil name unknown. Its statement that Tatilya closed in 2004 conflicts with contemporaneous 2005 reporting and the 2006 closure evidence."
+      "description": "Reports a custom 565 m steel Family Coaster with a tyre lift, 16 riders per train and no inversions. Reports operation in Erbil through 2013 and subsequent removal. Its 2004 closure date for the Istanbul park conflicts with evidence of a 2006 closure."
+    },
+    {
+      "name": "Vekoma Junior Coaster — product history",
+      "url": "https://en.wikipedia.org/wiki/Vekoma_Junior_Coaster",
+      "description": "Identifies Roller Skater as the original name of the Junior Coaster family and distinguishes custom layouts."
+    },
+    {
+      "name": "Roller Coaster in Erbil Family Fun, May 2009",
+      "url": "https://www.youtube.com/watch?v=14VoE08kr94",
+      "description": "Shows the high, elongated outdoor coaster with a yellow train running in Erbil."
     }
   ],
   "history": [
@@ -39,6 +49,23 @@
         {
           "path": "parkId",
           "newValue": "q6037020"
+        },
+        {
+          "path": "environment",
+          "newValue": "indoor"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "junior-coaster",
+            "customConfiguration": true
+          }
         }
       ],
       "sources": [
@@ -46,17 +73,32 @@
           "name": "1996 Tatilya entertainment manager interview",
           "url": "https://www.yanginguvenlik.com.tr/edergi/5/27/29/",
           "description": "Contemporary interview lists the park’s named entertainment units."
+        },
+        {
+          "name": "Coasterpedia — Tatilya Express",
+          "url": "https://coasterpedia.net/wiki/Tatilya_Express",
+          "description": "Reports a custom 565 m steel Family Coaster with a tyre lift, 16 riders per train and no inversions. Reports operation in Erbil through 2013 and subsequent removal. Its 2004 closure date for the Istanbul park conflicts with evidence of a 2006 closure."
+        },
+        {
+          "name": "Theme Park Review — Erbil Family Fun",
+          "url": "https://themeparkreview.com/forum/topic/39650-theme-parks-in-iraq/",
+          "description": "The 2014 report identifies the former Tatilya ride as a custom Vekoma Roller Skater and distinguishes two smaller coasters in Erbil."
         }
       ]
     },
     {
       "date": "2007",
-      "title": "Transferred to Erbil Family Fun",
+      "title": "Equipment shipped to Erbil",
       "changes": [
         {
           "path": "parkId",
           "oldValue": "q6037020",
           "newValue": "erbil-family-fun"
+        },
+        {
+          "path": "environment",
+          "oldValue": "indoor",
+          "newValue": "outdoor"
         }
       ],
       "sources": [
@@ -68,9 +110,62 @@
         {
           "name": "Theme Park Review — Erbil Family Fun",
           "url": "https://themeparkreview.com/forum/topic/39650-theme-parks-in-iraq/",
-          "description": "Reports that Erbil Family Fun acquired the former custom Vekoma coaster from Tatilya."
+          "description": "The 2014 report identifies the former Tatilya ride as a custom Vekoma Roller Skater and distinguishes two smaller coasters in Erbil."
+        },
+        {
+          "name": "Roller Coaster in Erbil Family Fun, May 2009",
+          "url": "https://www.youtube.com/watch?v=14VoE08kr94",
+          "description": "Shows the high, elongated outdoor coaster with a yellow train running in Erbil."
         }
-      ]
+      ],
+      "description": "Equipment was shipped to Erbil in 2007. The opening date of the outdoor installation is unknown."
+    },
+    {
+      "date": "2008-10",
+      "title": "Coaster documented at Family Fun",
+      "sources": [
+        {
+          "name": "Sazan M. Mandalawi — Erbil, 8 October 2008",
+          "url": "https://mandalawi.blogspot.com/2008/10/bored.html",
+          "description": "The author describes Family Fun as a new amusement park with twelve rides already open, names Alabora and looks ahead to the later mall and cinema. A Darin photograph shows the yellow coaster."
+        }
+      ],
+      "description": "A Darin photograph published in October 2008 shows the long yellow track outdoors in Erbil."
+    },
+    {
+      "date": "2013",
+      "title": "Reported end of operation in Erbil",
+      "sources": [
+        {
+          "name": "Coasterpedia — Tatilya Express",
+          "url": "https://coasterpedia.net/wiki/Tatilya_Express",
+          "description": "Reports a custom 565 m steel Family Coaster with a tyre lift, 16 riders per train and no inversions. Reports operation in Erbil through 2013 and subsequent removal. Its 2004 closure date for the Istanbul park conflicts with evidence of a 2006 closure."
+        }
+      ],
+      "description": "Coasterpedia dates the last operation to 2013 and reports that removal followed to make room for a mall expansion."
     }
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "junior-coaster",
+    "customConfiguration": true
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 565,
+    "propulsion": [
+      "frictionWheelDrive",
+      "gravity"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "capacity": {
+    "ridersPerCycle": 16,
+    "notes": "Reported seating per train."
+  },
+  "environment": "outdoor"
 }
