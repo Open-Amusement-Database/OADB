@@ -1091,10 +1091,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Kazirbag Eco-Park — q105064633
 
-- Record: `src/content/parks/kazirbag-eco-park-q105064633.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105064633; https://telltrips.com/en/places/kazirbag-eco-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+No park-specific site or account verified for কাজীরবাগ ইকোপার্ক. The [Forest Department](https://bforest.gov.bd/) links the [Feni division](https://forest.feni.gov.bd/), which covers a wider area. Revisit if the division links a visitor page or identifies an account specifically for Kazirbag.
 
 ### Keiō Yūen — q11374640
 
