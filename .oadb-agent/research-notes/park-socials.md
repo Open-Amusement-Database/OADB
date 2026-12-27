@@ -991,13 +991,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q137294299; http://www.ikuno-ginzan.co.jp/; https://www.ikuno-ginzan.co.jp/; https://ikuno-kankou.jp/en/silver-area/ikuno-ginzan/
 - Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
 
-### Imbiah Lookout — q6003536
-
-- Record: `src/content/parks/imbiah-lookout-q6003536.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q6003536; https://www.madametussauds.com/singapore/; https://www.imagesofsingaporelive.com/; https://www.sentosa.gov.sg/what-we-do/fun-sentosa/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Innovative Film City — q131310664
 
 - Record: `src/content/parks/innovative-film-city-q131310664.json`; outcome: `notInvestigated`.
