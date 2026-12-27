@@ -1,5 +1,5 @@
 # Fun World
 
-Confirm the [historical listing](https://en-academic.com/dic.nsf/enwiki/8367993) through period floor plans, photos or advertisements identifying Fun World, its mechanical rides and when it closed. The [redevelopment account](https://mgronline.com/columnist/detail/9650000110044) dates the host mall only.
+Look for pre-2010 signage or ticket photographs to check the [Fun World spelling](https://www.youtube.com/watch?v=Q6f4q8E0cAI) against a [later reference to Future World](https://www.youtube.com/watch?v=djsTEVznRVA), locate the indoor space and date the last season.
 
-The later YoYo Land at Seacon Bangkae is separate. [MRTA](https://www.mrta.co.th/th/activity-2018/5328) documents it in January 2018 and [Atech](https://www.atechgroupinternational.com/playground) describes a children’s play centre. Verify a substantial mechanical ride area before adding that venue.
+The later YoYo Land at Seacon Bangkae is separate. [MRTA](https://www.mrta.co.th/th/activity-2018/5328) documents it in January 2018 and [Atech](https://www.atechgroupinternational.com/playground) describes a children’s play centre. Check [Suansanook Thai’s Flying Ship account](https://www.youtube.com/watch?v=IR1umXKTk50) against period maps for a substantial ride area.
