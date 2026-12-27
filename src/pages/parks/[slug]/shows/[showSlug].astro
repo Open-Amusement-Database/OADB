@@ -55,7 +55,7 @@ const format = show.data.showFormat === "live" ? "Live performance"
     <NewsLink collection="shows" id={show.data.id} />
     {show.data.description && <p class="mt-3">{show.data.description}</p>}
   </section>
-  {photos.length > 1 && <AttractionGallery photos={photos} subjectName={show.data.name} />}
+  {photos.length > 0 && <AttractionGallery photos={photos} subjectName={show.data.name} />}
   <section class="content-section" aria-labelledby="runs-heading">
     <h2 id="runs-heading" class="mb-4 text-xl font-semibold">Performance runs</h2>
     {show.data.runs?.length ? <ShowRuns runs={show.data.runs} /> : <p class="meta-text">No performance runs recorded yet.</p>}
