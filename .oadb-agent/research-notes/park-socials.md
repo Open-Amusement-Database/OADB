@@ -1717,13 +1717,6 @@ No park-specific site or account verified for কাজীরবাগ ইকো
 - Evidence/discovery: https://www.wikidata.org/wiki/Q110014267; https://db.zangia.mn/company/nationalamusementpark/about
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Navruz Ethnographic Park — q135089274
-
-- Record: `src/content/parks/navruz-ethnographic-park-q135089274.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q135089274; https://uzbekistan.travel/en/o/navruz-ethnographic-park/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### New World — q1752074
 
 - Record: `src/content/parks/new-world-q1752074.json`; outcome: `notInvestigated`.
