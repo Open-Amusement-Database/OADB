@@ -1440,13 +1440,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q110544507; https://majaland.pl/; https://majaland.pl/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Manara cliff — q65249749
-
-- Record: `src/content/parks/manara-cliff-q65249749.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q65249749; http://www.cliff.co.il; https://org.nears.me/manara-cliff/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Mangyongdae Funfair — q55729584
 
 - Record: `src/content/parks/mangyongdae-funfair-q55729584.json`; outcome: `notInvestigated`.
