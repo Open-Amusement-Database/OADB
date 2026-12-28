@@ -7,7 +7,7 @@
   "status": "operating",
   "attractionType": "ride",
   "environment": "mixed",
-  "description": "A Gerstlauer spinning coaster that transferred from Vallejo to Six Flags México, where the queue passes through a themed indoor funhouse.",
+  "description": "The former Vallejo spinning coaster now runs in Pueblo Francés at Six Flags México. Guests walk through a funhouse before boarding cars with two pairs of facing seats.",
   "trajectory": {
     "guidance": [
       "track"
@@ -26,8 +26,7 @@
     }
   },
   "capacity": {
-    "seatsPerVehicle": 4,
-    "trainsOrVehicles": 8
+    "seatsPerVehicle": 4
   },
   "rideModel": {
     "rideModelId": "gerstlauer-spinning-coaster-380-4"
@@ -36,13 +35,19 @@
     "gerstlauer-amusement-rides"
   ],
   "heightRestrictionCm": {
-    "min": 267,
-    "minUnaccompanied": 305
+    "min": 105,
+    "minUnaccompanied": 120
   },
   "sources": [
     {
       "name": "Six Flags México — The Joker",
-      "url": "https://www.sixflags.com/mexico/attractions/the-joker"
+      "url": "https://www.sixflags.com/mexico/attractions/the-joker",
+      "description": "Lists the ride in Pueblo Francés, the funhouse entrance and a minimum height of 105 cm accompanied or 120 cm alone."
+    },
+    {
+      "name": "Six Flags México — Guía de Seguridad y Accesibilidad, December 2026",
+      "url": "https://media.qrtiger.com/files/2026/12/guia-de-accesibilidad-2026-diciembre.pdf#page=42",
+      "description": "Page 42 gives 1.05 m with a responsible companion and 1.20 m alone for the four-seat spinning coaster. Page 43 lists Harley Quinn and The Joker separately."
     },
     {
       "name": "Roller Coaster DataBase — The Joker at Six Flags México",
@@ -58,28 +63,55 @@
       "description": "Operator visitor maps from Marine World through Discovery Kingdom are preserved by Theme Park Brochures."
     },
     {
-      "name": "Amusement Today — 2012 México transfer announcement",
-      "url": "https://www.amusementtoday.com/backissues/at_may_2012.pdf"
+      "name": "Amusement Today — 2012 Park Preview, p. 7",
+      "url": "https://www.amusementtoday.com/backissues/at_may_2012.pdf#page=7",
+      "description": "The May 2012 preview identifies the Gerstlauer coaster moving from Six Flags Discovery Kingdom to Six Flags Mexico."
+    },
+    {
+      "name": "Coasterpedia — Joker at Six Flags Mexico",
+      "url": "https://coasterpedia.net/wiki/Joker_(Six_Flags_Mexico)",
+      "description": "Connects the two installations and lists a Gerstlauer 380 with a chain lift, 411.8 m of track and 49.9 km/h. Dated photographs show the ride in March 2013."
+    },
+    {
+      "name": "News Plus Notes — The Joker Takes Over Six Flags Mexico in 2013",
+      "url": "https://newsplusnotes.blogspot.com/2012/09/the-joker-takes-over-six-flags-mexico.html",
+      "description": "Identifies the former Pandemonium and lists a height of 53 feet and length of 1,351 feet for Mexico."
+    },
+    {
+      "name": "Six Flags México — opening release via PACommunity, 6 March 2013",
+      "url": "https://www.pa-community.com/articulos/the-joker-ha-llegado-a-six-flags-mexico",
+      "description": "The launch release describes independently spinning four-person cars and over 400 metres of track. Its promotional speed of over 60 km/h exceeds published technical figures for this coaster."
+    },
+    {
+      "name": "News Plus Notes — Tweeting Park Construction Projects, 7 March 2013",
+      "url": "https://newsplusnotes.blogspot.com/2013/03/tweeting-park-construction-projects.html",
+      "description": "Credits Ride Entertainment with construction in Mexico, citing the contractor’s photo gallery."
+    },
+    {
+      "name": "ParquePlaza — 27 January 2013",
+      "url": "https://www.parqueplaza.net/2013/01/noticias-breves-de-la-semana-27012013.html",
+      "description": "Reports tunnel work and six cars on site, one on the course and five on the maintenance track."
     }
   ],
   "history": [
     {
-      "date": "2008-05",
+      "date": "2008-05-23",
       "title": "Opens as Tony Hawk’s Big Spin in Vallejo",
       "sources": [
         {
-          "name": "Roller Coaster DataBase — Pandemonium in Vallejo",
-          "url": "https://rcdb.com/4044.htm"
+          "name": "Six Flags Discovery Kingdom — Tony Hawk’s Big Spin launch fact sheet",
+          "url": "https://themeparkreview.com/forum/topic/22661-six-flags-discovery-kingdom-tony-hawks-big-spin-coaster/#comment-562664",
+          "description": "Reproduced by a media-day guest on Theme Park Review. The Vallejo sheet lists 23 May 2008, 42 inches with an adult and 47 inches alone, six cars, 1,292 feet of track, 53 feet of height, a 27-foot drop and 30 mph."
         },
         {
-          "name": "Six Flags Discovery Kingdom — archived operator visitor maps",
-          "url": "https://www.themeparkbrochures.net/old-six-flags-discovery-kingdom-maps/",
-          "description": "Operator visitor maps from Marine World through Discovery Kingdom are preserved by Theme Park Brochures."
+          "name": "Vallejo Times-Herald — Some assembly required, 18 May 2008",
+          "url": "https://solanocountybusinessnews.blogspot.com/2008/05/some-assembly-required.html",
+          "description": "The local construction report gives 23 May as opening day, consistent with the park’s launch fact sheet."
         },
         {
-          "name": "English Wikipedia — the Six Flags México Joker history",
-          "url": "https://en.wikipedia.org/wiki/The_Joker_%28Six_Flags_M%C3%A9xico%29",
-          "description": "Contested exact opening dates in May 2008; 23 May is commonly reported for the US launch, and another account gives 28 May."
+          "name": "Six Flags Discovery Kingdom — 2008 map via Theme Park Brochures",
+          "url": "https://www.themeparkbrochures.net/wp-content/uploads/2023/12/Six-Flags-Discovery-Kingdom-Map-2008.webp",
+          "description": "Shows Tony Hawk’s Big Spin next to Roar."
         }
       ],
       "changes": [
@@ -98,25 +130,69 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 107,
+            "minUnaccompanied": 119
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "gerstlauer-amusement-rides"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "trainsOrVehicles": 6,
+            "seatsPerVehicle": 4,
+            "cycleTimeSeconds": 98
+          }
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "trackMaterial": "steel",
+            "lengthM": 393.8,
+            "metrics": {
+              "heightM": 16.15,
+              "dropM": 8.23,
+              "maxSpeedKmh": 48.28,
+              "inversionsCount": 0
+            }
+          }
         }
-      ]
+      ],
+      "description": "At opening the red and black coaster carried four riders per car. The park required 42 inches with an adult or 47 inches alone."
     },
     {
       "date": "2011",
       "title": "Becomes Pandemonium",
       "sources": [
         {
-          "name": "Roller Coaster DataBase — Pandemonium in Vallejo",
-          "url": "https://rcdb.com/4044.htm"
+          "name": "CoasterBuzz — Vallejo name history",
+          "url": "https://coasterbuzz.com/RollerCoasters/tony-hawks-big-spin-4",
+          "description": "Lists Tony Hawk’s Big Spin through 2010 and Pandemonium in 2011. The undated specifications list eight cars, 1,351 feet and 31 mph. The opening configuration follows the park’s launch sheet."
         },
         {
-          "name": "Six Flags Discovery Kingdom — archived operator visitor maps",
-          "url": "https://www.themeparkbrochures.net/old-six-flags-discovery-kingdom-maps/",
-          "description": "Operator visitor maps from Marine World through Discovery Kingdom are preserved by Theme Park Brochures."
+          "name": "Coasterpedia — Joker at Six Flags Mexico",
+          "url": "https://coasterpedia.net/wiki/Joker_(Six_Flags_Mexico)",
+          "description": "Connects the two installations and lists a Gerstlauer 380 with a chain lift, 411.8 m of track and 49.9 km/h. Dated photographs show the ride in March 2013."
         },
         {
-          "name": "CoasterBuzz — Vallejo Pandemonium installation",
-          "url": "https://coasterbuzz.com/RollerCoasters/tony-hawks-big-spin-4"
+          "name": "Six Flags Discovery Kingdom — 2011 park map via Theme Park Brochures",
+          "url": "https://www.themeparkbrochures.net/wp-content/uploads/2023/12/Six-Flags-Discovery-Kingdom-Map-2011.webp",
+          "description": "The 2011 map still shows the spinning coaster beside Roar."
         }
       ],
       "changes": [
@@ -139,6 +215,16 @@
         {
           "name": "Roller Coaster DataBase — Pandemonium in Vallejo",
           "url": "https://rcdb.com/4044.htm"
+        },
+        {
+          "name": "English Wikipedia — The Joker at Six Flags México",
+          "url": "https://en.wikipedia.org/wiki/The_Joker_%28Six_Flags_M%C3%A9xico%29",
+          "description": "Reports the final Vallejo day, temporary storage in Plainview and the Mexican public opening. Its conflicting May 2008 dates are superseded by the park’s launch sheet."
+        },
+        {
+          "name": "Coasterpedia — Joker at Six Flags Mexico",
+          "url": "https://coasterpedia.net/wiki/Joker_(Six_Flags_Mexico)",
+          "description": "Connects the two installations and lists a Gerstlauer 380 with a chain lift, 411.8 m of track and 49.9 km/h. Dated photographs show the ride in March 2013."
         }
       ],
       "changes": [
@@ -150,16 +236,58 @@
       ]
     },
     {
-      "date": "2013",
-      "title": "Moves to Six Flags México",
+      "date": "2012-03",
+      "title": "Temporary storage in Plainview, Texas",
+      "description": "By March the dismantled coaster was in storage in Plainview, Texas, pending shipment to Mexico.",
       "sources": [
         {
-          "name": "Roller Coaster DataBase — Pandemonium in Vallejo",
-          "url": "https://rcdb.com/4044.htm"
+          "name": "English Wikipedia — The Joker at Six Flags México",
+          "url": "https://en.wikipedia.org/wiki/The_Joker_%28Six_Flags_M%C3%A9xico%29",
+          "description": "Describes the stop in Plainview and cites a local report dated 27 March 2012."
+        }
+      ],
+      "outsidePark": true
+    },
+    {
+      "date": "2012-09-06",
+      "title": "Six Flags México announces The Joker",
+      "sources": [
+        {
+          "name": "Six Flags México — The Joker announcement via ParquePlaza, 6 September 2012",
+          "url": "https://www.parqueplaza.net/2012/09/the-joker-llega-six-flags-mexico-en-2013.html",
+          "description": "The park announced a spring 2013 opening and four-person cars with facing seats."
         },
         {
-          "name": "Roller Coaster DataBase — The Joker at Six Flags México",
-          "url": "https://rcdb.com/10972.htm"
+          "name": "Amusement Today — 2012 Park Preview, p. 7",
+          "url": "https://www.amusementtoday.com/backissues/at_may_2012.pdf#page=7",
+          "description": "The May 2012 preview identifies the Gerstlauer coaster moving from Six Flags Discovery Kingdom to Six Flags Mexico."
+        },
+        {
+          "name": "News Plus Notes — The Joker Takes Over Six Flags Mexico in 2013",
+          "url": "https://newsplusnotes.blogspot.com/2012/09/the-joker-takes-over-six-flags-mexico.html",
+          "description": "Identifies the former Pandemonium and lists a height of 53 feet and length of 1,351 feet for Mexico."
+        }
+      ],
+      "outsidePark": true
+    },
+    {
+      "date": "2012-11",
+      "title": "First parts of The Joker reach Six Flags México",
+      "sources": [
+        {
+          "name": "ParquePlaza — 11 November 2012",
+          "url": "https://www.parqueplaza.net/2012/11/noticias-breves-de-la-semana-11042012.html",
+          "description": "Cites Montañarusa’s report that the first parts of The Joker had reached the Mexican park."
+        },
+        {
+          "name": "Amusement Today — 2012 Park Preview, p. 7",
+          "url": "https://www.amusementtoday.com/backissues/at_may_2012.pdf#page=7",
+          "description": "The May 2012 preview identifies the Gerstlauer coaster moving from Six Flags Discovery Kingdom to Six Flags Mexico."
+        },
+        {
+          "name": "News Plus Notes — The Joker Takes Over Six Flags Mexico in 2013",
+          "url": "https://newsplusnotes.blogspot.com/2012/09/the-joker-takes-over-six-flags-mexico.html",
+          "description": "Identifies the former Pandemonium and lists a height of 53 feet and length of 1,351 feet for Mexico."
         }
       ],
       "changes": [
@@ -167,27 +295,7 @@
           "path": "parkId",
           "newValue": "q2562111",
           "oldValue": "q2001885"
-        }
-      ]
-    },
-    {
-      "date": "2013",
-      "title": "Becomes The Joker",
-      "sources": [
-        {
-          "name": "Roller Coaster DataBase — Pandemonium in Vallejo",
-          "url": "https://rcdb.com/4044.htm"
         },
-        {
-          "name": "Roller Coaster DataBase — The Joker at Six Flags México",
-          "url": "https://rcdb.com/10972.htm"
-        },
-        {
-          "name": "Six Flags México — The Joker",
-          "url": "https://www.sixflags.com/mexico/attractions/the-joker"
-        }
-      ],
-      "changes": [
         {
           "path": "name",
           "newValue": "The Joker",
@@ -197,29 +305,89 @@
           "path": "slug",
           "newValue": "the-joker",
           "oldValue": "pandemonium"
+        },
+        {
+          "path": "status",
+          "newValue": "planned",
+          "oldValue": "removed"
+        }
+      ],
+      "description": "The first components of the former Pandemonium were on site by 11 November."
+    },
+    {
+      "date": "2013-01",
+      "title": "Track and cars in place in Mexico",
+      "sources": [
+        {
+          "name": "ParquePlaza — 20 January 2013",
+          "url": "https://www.parqueplaza.net/2013/01/noticias-breves-de-la-semana-20012013.html",
+          "description": "Links the Mexican park’s first construction update."
+        },
+        {
+          "name": "ParquePlaza — 27 January 2013",
+          "url": "https://www.parqueplaza.net/2013/01/noticias-breves-de-la-semana-27012013.html",
+          "description": "Reports tunnel work and six cars on site, one on the course and five on the maintenance track."
+        },
+        {
+          "name": "News Plus Notes — Tweeting Park Construction Projects, 7 March 2013",
+          "url": "https://newsplusnotes.blogspot.com/2013/03/tweeting-park-construction-projects.html",
+          "description": "Credits Ride Entertainment with construction in Mexico, citing the contractor’s photo gallery."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "underConstruction",
+          "oldValue": "planned"
+        }
+      ],
+      "description": "Ride Entertainment reassembled the coaster. By late January one car was on the course and five were on the maintenance track."
+    },
+    {
+      "date": "2013-03-06",
+      "title": "Six Flags México inaugurates The Joker",
+      "sources": [
+        {
+          "name": "Six Flags México — opening release via PACommunity, 6 March 2013",
+          "url": "https://www.pa-community.com/articulos/the-joker-ha-llegado-a-six-flags-mexico",
+          "description": "The launch release describes independently spinning four-person cars and over 400 metres of track. Its promotional speed of over 60 km/h exceeds published technical figures for this coaster."
+        },
+        {
+          "name": "ParquePlaza — 10 March 2013",
+          "url": "https://www.parqueplaza.net/2013/03/noticias-breves-de-la-semana-10032013.html",
+          "description": "Confirms that the inauguration took place on 6 March."
         }
       ]
     },
     {
-      "date": "2013",
-      "title": "Reopens at Six Flags México",
+      "date": "2013-03-07",
+      "title": "Opens to the public in Mexico City",
       "sources": [
         {
-          "name": "Roller Coaster DataBase — The Joker at Six Flags México",
-          "url": "https://rcdb.com/10972.htm"
+          "name": "ParquePlaza — 24 February 2013",
+          "url": "https://www.parqueplaza.net/2013/02/noticias-breves-de-la-semana-24022013.html",
+          "description": "Separates the 6 March inauguration from the revised 7 March public opening."
         },
         {
-          "name": "Six Flags México — The Joker",
-          "url": "https://www.sixflags.com/mexico/attractions/the-joker"
+          "name": "English Wikipedia — The Joker at Six Flags México",
+          "url": "https://en.wikipedia.org/wiki/The_Joker_%28Six_Flags_M%C3%A9xico%29",
+          "description": "Reports the final Vallejo day, temporary storage in Plainview and the Mexican public opening. Its conflicting May 2008 dates are superseded by the park’s launch sheet."
         }
       ],
       "changes": [
         {
           "path": "status",
           "newValue": "operating",
-          "oldValue": "removed"
+          "oldValue": "underConstruction"
         }
       ]
+    }
+  ],
+  "companiesInvolved": [
+    {
+      "orgId": "ride-entertainment",
+      "role": "builder",
+      "notes": "Reassembled the coaster at Six Flags México."
     }
   ]
 }
