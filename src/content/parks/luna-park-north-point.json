@@ -1,7 +1,7 @@
 {
   "id": "luna-park-north-point",
   "slug": "luna-park-north-point",
-  "name": "Luna Park",
+  "name": "Great World Amusement Park",
   "status": "defunct",
   "address": {
     "countryCode": "CN",
@@ -9,7 +9,7 @@
     "locality": "North Point",
     "streetAddress": "King’s Road"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Hong Kong Antiquities and Monuments Office — North Point history",
@@ -24,7 +24,7 @@
     {
       "name": "Gwulo — Luna Park, North Point",
       "url": "https://gwulo.com/luna-park",
-      "description": "The Hong Kong local history archive places the former park on King’s Road, North Point and connects it to the later Great World Amusement Park."
+      "description": "The archive places Luna Park on King’s Road. The editor’s November 2009 comments trace its 1954 date to Chinese Wikipedia."
     },
     {
       "name": "Gwulo — 1950 Luna Park Revisited",
@@ -34,9 +34,136 @@
     {
       "name": "Our China Story — North Point and other former amusement parks",
       "url": "https://www.ourchinastory.com/zh/5211",
-      "description": "The account locates the park by King’s Road and records the change to 大世界遊樂場. Its 1955 closing year differs from the 1954 end date in Gwulo."
+      "description": "The article describes the smaller park reopening as 大世界遊樂場. Its 1955 closing year conflicts with the contemporary July 1954 report of the park’s formal closure."
+    },
+    {
+      "name": "鄭寶鴻, 松柏之聲, 15 December 2022, p. 2",
+      "url": "https://charityservices.sjs.org.hk/uploads/Voice_544_Dec_2022.pdf#page=2",
+      "description": "Locates 月園遊樂場 between King’s Road, Hei Wo Street and Yuet Yuen Street, behind the Empire Theatre. A photograph dated approximately 1955 shows 大世界 lettering, which does not establish that the park was still trading."
+    },
+    {
+      "name": "OpenStreetMap contributors — Yuet Yuen Street",
+      "url": "https://www.openstreetmap.org/way/85392453",
+      "description": "Approximate location along Yuet Yuen Street, within the historic grounds behind the Empire Theatre. The park contracted during redevelopment. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Hong Kong",
+      "url": "https://www.openstreetmap.org/relation/20044132",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Hong Kong Island",
+      "url": "https://www.openstreetmap.org/relation/10264792",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Eastern District",
+      "url": "https://www.openstreetmap.org/relation/2558880",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
     }
   ],
-  "history": [],
-  "localName": "月園遊樂場"
+  "history": [
+    {
+      "date": "1949-12-22",
+      "title": "Luna Park opened in North Point",
+      "description": "The park advertised a roller coaster, a Ferris wheel, a carousel and a miniature railway. The Sky Room dance hall was due to open the following day.",
+      "sources": [
+        {
+          "name": "The China Mail, 22 December 1949, Luna Park advertisement",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Lunapark_22dec49ep9.gif",
+          "description": "Advertises the 3 p.m. opening on King’s Road, with the names Luna Park and 月園 and a list of rides."
+        },
+        {
+          "name": "華僑日報, 23 December 1949, second sheet, p. 2",
+          "url": "https://archive.org/details/NPWK19491223/page/n3/mode/1up",
+          "description": "The proprietor thanks guests who attended the previous day’s opening ceremony and announces the opening of the Sky Room dance hall on 23 December."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1952",
+      "title": "Luna Park became Great World Amusement Park",
+      "description": "After a court ordered Luna Park to close in the summer, the park changed hands and reopened as 大世界遊樂場. Accounts date the sale to November. The exact reopening date is uncertain.",
+      "sources": [
+        {
+          "name": "大公報, 31 July 1954, p. 4",
+          "url": "https://archive.org/details/NPTKP19540731/page/n3/mode/1up",
+          "description": "Identifies 月園 as the predecessor of 大世界遊樂場 and describes the court order, change in management and renaming."
+        },
+        {
+          "name": "鄭寶鴻, 松柏之聲, 15 December 2022, p. 2",
+          "url": "https://charityservices.sjs.org.hk/uploads/Voice_544_Dec_2022.pdf#page=2",
+          "description": "Dates the change from 月園遊樂場 to 大世界遊樂場 to 1952."
+        },
+        {
+          "name": "York Lo, Lee Sai-wah biography, Industrial History of Hong Kong, 27 April 2025",
+          "url": "https://industrialhistoryhk.org/merchant-prince-the-life-and-many-pursuits-of-real-estate-pioneer-lee-sai-wah-%E6%9D%8E%E4%B8%96%E8%8F%AF-1916-1975/",
+          "description": "Gives the English name Great World Amusement Park and dates Lee Sai-wah’s acquisition to November 1952."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Luna Park",
+          "newValue": "Great World Amusement Park"
+        },
+        {
+          "path": "localName",
+          "oldValue": "月園遊樂場",
+          "newValue": "大世界遊樂場"
+        }
+      ]
+    },
+    {
+      "date": "1954-07-27",
+      "title": "Great World Amusement Park closed permanently",
+      "description": "Housing had already replaced parts of the park along North Point Road and Java Road. The closure covered the remaining rides, theatres and shops. The demolition plans excluded the dance hall and restaurant outside the grounds.",
+      "sources": [
+        {
+          "name": "大公報, 31 July 1954, p. 4, 大世界遊樂場停業",
+          "url": "https://archive.org/details/NPTKP19540731/page/n3/mode/1up",
+          "description": "The report dates the formal closure announcement to 27 July and includes the remaining mechanical rides. It distinguishes houses already built from proposed redevelopment of the remaining grounds. It does not specify the last admission."
+        },
+        {
+          "name": "大公報, 10 October 2020, p. A7",
+          "url": "https://dw-media.tkww.hk/epaper/tkp/20201010/A7_Screen.pdf#page=1",
+          "description": "The retrospective also places the closure in July 1954, following the 1952 sale and renaming."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "localName": "大世界遊樂場",
+  "geo": {
+    "lat": 22.2910329,
+    "lng": 114.1961182,
+    "approximate": true
+  },
+  "timezone": "Asia/Hong_Kong",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Hong Kong"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Hong Kong Island"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Eastern District"
+    }
+  ]
 }
