@@ -3,7 +3,11 @@
   "slug": "ramona-park-ramona-railway",
   "draft": false,
   "name": "Burley Park Train",
-  "parkId": "burley-park-howard-city",
+  "standaloneAddress": {
+    "locality": "Howard City",
+    "region": "Michigan",
+    "countryCode": "US"
+  },
   "status": "operating",
   "attractionType": "ride",
   "description": "The 15-inch gauge railway uses Wagner & Sons steam locomotive No. 5002. The Lowell museum traces the locomotive and equipment from East Grand Rapids via Lowell to the Howard City flea market.",
@@ -95,7 +99,7 @@
         {
           "path": "parkId",
           "oldValue": "lowell-railway",
-          "newValue": "burley-park-howard-city"
+          "newValue": null
         },
         {
           "path": "name",

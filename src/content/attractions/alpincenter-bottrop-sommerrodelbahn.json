@@ -2,7 +2,12 @@
   "id": "alpincenter-bottrop-sommerrodelbahn",
   "slug": "alpincenter-bottrop-sommerrodelbahn",
   "draft": false,
-  "parkId": "q265505",
+  "standaloneAddress": {
+    "streetAddress": "Prosperstraße 299-301",
+    "postalCode": "46238",
+    "locality": "Bottrop",
+    "countryCode": "DE"
+  },
   "name": "Sommerrodelbahn",
   "status": "sbno",
   "attractionType": "ride",
@@ -12,7 +17,7 @@
   "rideModel": {
     "rideModelId": "wiegand-alpine-coaster"
   },
-  "description": "A rail-guided alpine coaster on the hillside, closed for planned reconstruction.",
+  "description": "The alpine coaster at Alpincenter Bottrop is closed while the hillside is redeveloped.",
   "sources": [
     {
       "name": "Alpincenter Bottrop — Sommerrodelbahn",
@@ -33,6 +38,11 @@
       "name": "WA — rebuilding delay",
       "url": "https://www.wa.de/nordrhein-westfalen/sommerrodelbahn-im-ruhrgebiet-ausser-betrieb-bleibt-auch-2025-geschlossen-ist-schon-jahrelang-93489620.html",
       "description": "2025 local report quotes centre management on continued closure and intended return; describes closure from 2021. Some indexes instead give 2020, so exact last-operating date is not recorded."
+    },
+    {
+      "name": "Alpincenter Bottrop — imprint",
+      "url": "https://www.alpincenter.com/bottrop/en/imprint",
+      "description": "Official address and company identification."
     }
   ],
   "history": [
@@ -54,6 +64,23 @@
         {
           "path": "status",
           "newValue": "sbno"
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "alpincenter-com",
+      "sources": [
+        {
+          "name": "Alpincenter Bottrop — visitor terms",
+          "url": "https://alpincenter.com/bottrop/agb-alpincenter-bottrop",
+          "description": "Names the immediate operating and contracting company."
+        },
+        {
+          "name": "Alpincenter Bottrop — Sommerrodelbahn",
+          "url": "https://www.alpincenter.com/bottrop/index.php/de/outdoor/sommerrodelbahn",
+          "description": "Operator reports ride closed during hillside works and plans a new layout and about 100 m longer descent; no reopening date. Its reported 1,000 m is total route including return lift, not only descent."
         }
       ]
     }
