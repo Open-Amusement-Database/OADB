@@ -10,6 +10,8 @@
     "region": "Illinois",
     "countryCode": "US"
   },
+  "timezone": "America/Chicago",
+  "areaHectares": 161.87,
   "sources": [
     {
       "name": "Chicago Public Library — Century of Progress Collection",
@@ -18,6 +20,62 @@
     {
       "name": "A Century of Progress, official 1933 guide, concession list",
       "url": "https://libsysdigi.library.illinois.edu/oca/Books2008-08/officialguideboo331cent/officialguideboo331cent.pdf#page=175"
+    },
+    {
+      "name": "Chicago History Museum — the 1933 and 1934 world’s fair",
+      "url": "https://www.chicagohistory.org/the-pioneering-mexican-dancers-of-the-1933-worlds-fair/",
+      "description": "Dates both seasons of A Century of Progress, describes the 400-acre lakefront site and reports more than 48 million visitors across both seasons."
+    },
+    {
+      "name": "A Century of Progress — official 1933 guide, The Midway",
+      "url": "https://libsysdigi.library.illinois.edu/oca/Books2008-08/officialguideboo331cent/officialguideboo331cent.pdf#page=123",
+      "description": "Places the midway south of the 23rd Street entrance and describes the roller coaster and Flying Turns as separate attractions."
+    }
+  ],
+  "history": [
+    {
+      "date": "1933-05-27",
+      "title": "A Century of Progress opens",
+      "description": "The first season of Chicago’s lakefront exposition ran through November 12, 1933.",
+      "sources": [
+        {
+          "name": "Chicago History Museum — the 1933 and 1934 world’s fair",
+          "url": "https://www.chicagohistory.org/the-pioneering-mexican-dancers-of-the-1933-worlds-fair/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1934-05-26",
+      "title": "Exposition reopens for a second season",
+      "sources": [
+        {
+          "name": "Chicago History Museum — the 1933 and 1934 world’s fair",
+          "url": "https://www.chicagohistory.org/the-pioneering-mexican-dancers-of-the-1933-worlds-fair/"
+        }
+      ]
+    },
+    {
+      "date": "1934-10-31",
+      "title": "Second and final season ends",
+      "sources": [
+        {
+          "name": "Chicago History Museum — the 1933 and 1934 world’s fair",
+          "url": "https://www.chicagohistory.org/the-pioneering-mexican-dancers-of-the-1933-worlds-fair/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }
