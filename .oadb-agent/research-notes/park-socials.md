@@ -110,13 +110,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 
 - `notFound` on 15 December 2026. The [2022 directory capture](https://web.archive.org/web/20220810111351id_/https://cumaps.net/en/NG/arts-and-crafts-childrens-club-p279983) uses “Arts and Crafts Childrens Club” and gives no operator link. [UUACK](https://www.uuack.com/ko/parks/park/arts-and-crafts-children-club) identifies no official account. Check for an account linked by a verified operator once the [Lagos venue](africa-parks.md) is identified.
 
-### Askari Amusement Park — q55604314
-
-- Record: `src/content/parks/askari-amusement-park-q55604314.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q55604314; https://aroundus.com/p/164662517-askari-amusement-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Autotron — q1880060
 
 - Record: `src/content/parks/autotron-q1880060.json`; outcome: `notInvestigated`.
@@ -228,12 +221,11 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q668596; https://www.wien.info/en/see-do/families/outdoor/bohemian-prater-341598
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Bokhdi Amusement Park — q108376965
+### Bokhdi Park — q108376965
 
-- Record: `src/content/parks/bokhdi-amusement-park-q108376965.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q108376965; https://www.insight.co.kr/news/354513
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+- Record: `src/content/parks/bokhdi-amusement-park-q108376965.json`; outcome: `notFound`.
+- The [municipal report](https://swn.af/shabarghan-municipality-has-collected-28-million-afghanis-in-one-year/) identifies بخدی پارک. The [earlier account lead](https://www.insight.co.kr/news/354513) cites a third party reporting the fire. No park account was verified under either local word order, Bokhdi or Bakhdi.
+- Look for a link from Sheberghan municipality or a concession holder identifying the specific grounds. Check the [site question](q108376965.md) before attributing a family park account.
 
 ### Bopomo Houyuan — q34903221
 
@@ -770,13 +762,6 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 - Evidence/discovery: https://www.wikidata.org/wiki/Q63762656; https://www.globe.com.ph/sites/default/files/reports/secpse/2023/A.%20Annual/I.%20General%20Information%20Sheet/Globe-Telecom-Amended-GIS-2023-wbo-Redacted-MBT.pdf
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Gopal Fun Park — q97279927
-
-- Record: `src/content/parks/gopal-fun-park-q97279927.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q97279927; https://web.archive.org/web/20200702065658/http://www.gopalfunpark.com.np/; https://aroundus.com/p/165706053-gopal-fun-park
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Gran Scala — q779398
 
 - Record: `src/content/parks/gran-scala-q779398.json`; outcome: `notFound`.
@@ -1077,10 +1062,7 @@ The restoration committee linked its [Facebook](https://www.facebook.com/Funland
 
 ### Kazirbag Eco-Park — q105064633
 
-- Record: `src/content/parks/kazirbag-eco-park-q105064633.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q105064633; https://telltrips.com/en/places/kazirbag-eco-park
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
+No park-specific site or account verified for কাজীরবাগ ইকোপার্ক. The [Forest Department](https://bforest.gov.bd/) links the [Feni division](https://forest.feni.gov.bd/), which covers a wider area. Revisit if the division links a visitor page or identifies an account specifically for Kazirbag.
 
 ### Keiō Yūen — q11374640
 
