@@ -5,9 +5,10 @@
   "draft": true,
   "status": "defunct",
   "address": {
-    "locality": "Detroit metropolitan area",
+    "locality": "Eastpointe",
     "region": "Michigan",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "Gratiot Avenue at Eight Mile Road"
   },
   "administrativeHierarchy": [
     {
@@ -20,6 +21,93 @@
       "name": "National Carousel Association, lost classic carousel census",
       "url": "https://www.carousels.org/LostCensus/stdqueries/census-cCLA.html",
       "description": "PTC 71: five installations, 1985 figure auction, replacements and the 1988 fire."
+    },
+    {
+      "name": "Michigan Supreme Court — Eastwood Amusement Co. v. Mayor, 325 Mich. 63 (1949)",
+      "url": "https://www.courts.michigan.gov/491d72/siteassets/publications/msc-bound-volumes/301-400/bv_mi325_final.pdf#page=97",
+      "description": "Identifies Eastwood Park Amusement Company as operating at Gratiot Avenue and Eight Mile Road from 1927 in Halfway, later East Detroit."
+    },
+    {
+      "name": "Heritage, June 1985 — Eastwood Gardens",
+      "url": "https://digitize.gp.lib.mi.us/history/magazines/heritage/1985-89/85/1985-06-07.pdf#page=42",
+      "description": "Dates the opening of Henry Wagner’s amusement park and dance complex to April 27, 1927, describes the coaster and dates demolition to 1952."
+    },
+    {
+      "name": "Fifth Estate — Eastwood Park 1943",
+      "url": "https://www.fifthestate.org/archive/105-may-14-27-1970/eastwood-park-1943/",
+      "description": "The retrospective describes many rides at the streetcar terminus but gives 1928 for construction and the start of operation. The state court and Heritage independently support 1927."
+    },
+    {
+      "name": "Detroit Transit History — Eastwood Park loop",
+      "url": "https://www.detroittransithistory.info/PhotoGalley/Photos1940sD.html",
+      "description": "Places the loop north of Eight Mile on Gratiot and identifies East Detroit as present-day Eastpointe."
+    },
+    {
+      "name": "The Billboard, January 12, 1952 — Eastwood Sells Rides, Quits Hope to Open",
+      "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1952/Billboard%201952-01-12.pdf#page=57",
+      "description": "A. C. Rosenzweig confirmed the liquidation of Eastwood Coaster Company, which operated the rides and pool. The park was already closed."
     }
-  ]
+  ],
+  "history": [
+    {
+      "title": "Eastwood Park opens in Halfway",
+      "sources": [
+        {
+          "name": "Heritage, June 1985 — Eastwood Gardens",
+          "url": "https://digitize.gp.lib.mi.us/history/magazines/heritage/1985-89/85/1985-06-07.pdf#page=42",
+          "description": "Dates the opening of Henry Wagner’s amusement park and dance complex to April 27, 1927, describes the coaster and dates demolition to 1952."
+        },
+        {
+          "name": "Michigan Supreme Court — Eastwood Amusement Co. v. Mayor, 325 Mich. 63 (1949)",
+          "url": "https://www.courts.michigan.gov/491d72/siteassets/publications/msc-bound-volumes/301-400/bv_mi325_final.pdf#page=97",
+          "description": "Identifies Eastwood Park Amusement Company as operating at Gratiot Avenue and Eight Mile Road from 1927 in Halfway, later East Detroit."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "dateCandidates": [
+        {
+          "date": "1927-04-27",
+          "sources": [
+            {
+              "name": "Heritage, June 1985 — Eastwood Gardens",
+              "url": "https://digitize.gp.lib.mi.us/history/magazines/heritage/1985-89/85/1985-06-07.pdf#page=42",
+              "description": "Dates the opening of Henry Wagner’s amusement park and dance complex to April 27, 1927, describes the coaster and dates demolition to 1952."
+            }
+          ]
+        },
+        {
+          "date": "1928",
+          "sources": [
+            {
+              "name": "Fifth Estate — Eastwood Park 1943",
+              "url": "https://www.fifthestate.org/archive/105-may-14-27-1970/eastwood-park-1943/",
+              "description": "The retrospective describes many rides at the streetcar terminus but gives 1928 for construction and the start of operation. The state court and Heritage independently support 1927."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1952",
+      "title": "Eastwood Coaster Company enters liquidation and the park is demolished",
+      "sources": [
+        {
+          "name": "The Billboard, January 12, 1952 — Eastwood Sells Rides, Quits Hope to Open",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1952/Billboard%201952-01-12.pdf#page=57",
+          "description": "A. C. Rosenzweig confirmed the liquidation of Eastwood Coaster Company, which operated the rides and pool. The park was already closed."
+        },
+        {
+          "name": "Heritage, June 1985 — Eastwood Gardens",
+          "url": "https://digitize.gp.lib.mi.us/history/magazines/heritage/1985-89/85/1985-06-07.pdf#page=42",
+          "description": "Dates the opening of Henry Wagner’s amusement park and dance complex to April 27, 1927, describes the coaster and dates demolition to 1952."
+        }
+      ]
+    }
+  ],
+  "timezone": "America/Detroit"
 }
