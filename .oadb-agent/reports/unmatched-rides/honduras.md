@@ -1,0 +1,6 @@
+# Honduras
+
+| Installation and source | Park or location to check | Model or follow-up |
+| --- | --- | --- |
+| [Disco and Rueda de Chicago](https://johnnybryansierra.blogspot.com/2013/08/la-nueva-tegus.html), [March 2014 event](https://www.elheraldo.hn/entretenimiento/padres-e-hijos-el-mejor-equipo-en-el-super-papa-2014-LKEH701291), [ride structures behind participants](https://www.elheraldo.hn/binrepository/1200x732/0c0/0d0/none/45933/FEHE/Vida_229389_0_EH701291_MG119862547.jpg) | City Park, City Mall Tegucigalpa opposite Toncontín (candidate `city-park-tegucigalpa`) | The 2013 campaign describes the illuminated wheel and 24-person Disco. A later group photograph shows the curved track and wheel gondolas. Resolve [park status](../../research-notes/city-park-tegucigalpa.md) and individual operating periods before assigning present ride statuses. |
+| [Tazas, Canguros, Tagadá, Carros Chocones, Gusanito, Barco, Delfines and Sillas Voladoras](https://johnnybryansierra.blogspot.com/2013/08/la-nueva-tegus.html) | City Park, City Mall Tegucigalpa | This dated list names the capital branch but uses future tense for the ten-ride roster. Seek operating photos or supplier records for the other eight. Do not assign a San Pedro Sula Gusanito or infer a coaster model from the name. |
