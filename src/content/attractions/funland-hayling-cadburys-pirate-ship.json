@@ -1,17 +1,17 @@
 {
   "id": "funland-hayling-cadburys-pirate-ship",
   "slug": "funland-hayling-cadburys-pirate-ship",
-  "name": "Cadbury’s Pirate Ship",
-  "parkId": "q23926547",
-  "status": "removed",
+  "name": "Pirate Ship",
+  "parkId": "pipers-funfair",
+  "status": "operating",
   "attractionType": "ride",
   "draft": false,
-  "description": "Previously Cadbury’s Junior Pirate Ship at Drayton; subsequently transferred to Piper’s Funfair in Ireland.",
+  "description": "This Junior Pirate Ship travelled from Drayton Manor to Hayling Island before moving to Crosshaven.",
   "sources": [
     {
       "name": "Coasterpedia — Pirate Ship",
       "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Piper%27s_Funfair)",
-      "description": "Documents Cadbury’s ship at Drayton 1996–2007 and Funland 2008 before transfer to Piper’s Funfair; CC BY-SA contributors."
+      "description": "Traces the 16-seat Modern Products Junior Pirate Ship from Drayton Manor in 1996–2007 to Funland in 2008 and Pipers Funfair from 2014. CC BY-SA contributors."
     }
   ],
   "history": [
@@ -22,7 +22,7 @@
         {
           "name": "Coasterpedia — Pirate Ship",
           "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Piper%27s_Funfair)",
-          "description": "Documents Cadbury’s ship at Drayton 1996–2007 and Funland 2008 before transfer to Piper’s Funfair; CC BY-SA contributors."
+          "description": "Traces the 16-seat Modern Products Junior Pirate Ship from Drayton Manor in 1996–2007 to Funland in 2008 and Pipers Funfair from 2014. CC BY-SA contributors."
         }
       ]
     },
@@ -33,7 +33,7 @@
         {
           "name": "Coasterpedia — Pirate Ship",
           "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Piper%27s_Funfair)",
-          "description": "Documents Cadbury’s ship at Drayton 1996–2007 and Funland 2008 before transfer to Piper’s Funfair; CC BY-SA contributors."
+          "description": "Traces the 16-seat Modern Products Junior Pirate Ship from Drayton Manor in 1996–2007 to Funland in 2008 and Pipers Funfair from 2014. CC BY-SA contributors."
         }
       ],
       "changes": [
@@ -41,19 +41,53 @@
           "path": "parkId",
           "oldValue": "q3039179",
           "newValue": "q23926547"
+        },
+        {
+          "path": "name",
+          "oldValue": "Cadbury’s Junior Pirate Ship",
+          "newValue": "Cadbury’s Pirate Ship"
         }
       ]
     },
     {
       "date": "2008",
-      "title": "Left Funland for subsequent operation elsewhere",
+      "title": "Left Funland",
       "sources": [
         {
           "name": "Coasterpedia — Pirate Ship",
           "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Piper%27s_Funfair)",
-          "description": "Documents Cadbury’s ship at Drayton 1996–2007 and Funland 2008 before transfer to Piper’s Funfair; CC BY-SA contributors."
+          "description": "Traces the 16-seat Modern Products Junior Pirate Ship from Drayton Manor in 1996–2007 to Funland in 2008 and Pipers Funfair from 2014. CC BY-SA contributors."
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Pirate Ship opened at The Merries",
+      "sources": [
+        {
+          "name": "Coasterpedia — Pirate Ship",
+          "url": "https://coasterpedia.net/wiki/Pirate_Ship_(Piper%27s_Funfair)",
+          "description": "Traces the 16-seat Modern Products Junior Pirate Ship from Drayton Manor in 1996–2007 to Funland in 2008 and Pipers Funfair from 2014. CC BY-SA contributors."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q23926547",
+          "newValue": "pipers-funfair"
+        },
+        {
+          "path": "name",
+          "oldValue": "Cadbury’s Pirate Ship",
+          "newValue": "Pirate Ship"
         }
       ]
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "modern-products"
+  ],
+  "capacity": {
+    "ridersPerCycle": 16
+  }
 }
