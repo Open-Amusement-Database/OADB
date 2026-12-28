@@ -1,59 +1,239 @@
 {
   "id": "furuvik-superloopen",
-  "slug": "furuvik-superloopen",
+  "slug": "shymkent-gorki",
   "draft": false,
-  "parkId": "q10500251",
-  "name": "Superloopen",
+  "parkId": "kenbaba-family-park-shymkent",
+  "name": "Shymkent Gorki",
+  "tags": [
+    "Шымкентские горки",
+    "Superloopen",
+    "Американские горки",
+    "Bergbana Loopen"
+  ],
   "status": "removed",
   "attractionType": "ride",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "pinfari"
+  ],
+  "rideModel": {
+    "rideModelId": "pinfari-zl50"
+  },
+  "vehicles": {
+    "carsPerTrain": 2,
+    "seatsPerVehicle": 4,
+    "notes": "Each car seated four riders in two rows of two."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "chainLift"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "inversionsCount": 1
+    }
+  },
+  "description": "A chain lift took the train to the top of the course. The steel track included a vertical loop and a helix.",
   "sources": [
     {
       "name": "Coasterpedia — Furuvik",
       "url": "https://coasterpedia.net/wiki/Furuvik",
-      "description": "Relocated to Adlerkurort, then Ken Baba Ethnic Theme Park in Kazakhstan; dismantled in 2021, further whereabouts unknown. Dates from specialist list; later disposition not inferred beyond stated evidence."
+      "description": "Lists Superloopen at Furuvik from 1991 to September 2000."
     },
     {
       "name": "Coasterpedia — Shymkent Gorki",
       "url": "https://coasterpedia.net/wiki/Shymkent_Gorki",
-      "description": "Relocated to Adlerkurort, then Ken Baba Ethnic Theme Park in Kazakhstan; dismantled in 2021, further whereabouts unknown."
+      "description": "Traces the Pinfari ZL50 from Furuvik through Adlerkurort to Ken Baba, where it operated from 2018 to 2021. Identifies its two-car trains, chain lift and single vertical loop."
+    },
+    {
+      "name": "YugPromAvtomatika — control system replacement, June 2012",
+      "url": "https://www.saa.su/2012-06-gorka/",
+      "description": "The Krasnodar Krai project identifies the coaster as FURUVIKSPARKEN, BERGBANA LOOPEN. Replacing the controller and operator panel restored the ride to service. The contractor gives Sweden as the origin but names no ride builder."
+    },
+    {
+      "name": "Aleksandr Sadovsky — Amerikanskiye Gorki, 9 July 2012",
+      "url": "https://www.youtube.com/watch?v=MHzMwTCyR8Q",
+      "description": "The video linked from the controls project identifies the Furuvik ride in Adler, Sochi."
+    },
+    {
+      "name": "Bolshoy Di — Шымкентские горки Кен Баба Family Park, May 2018",
+      "url": "https://www.youtube.com/watch?v=zFX6_Z4bTDo",
+      "description": "Identifies the looping coaster at Ken Baba in Shymkent by May 2018."
+    },
+    {
+      "name": "Coasterpedia — ZL50",
+      "url": "https://coasterpedia.net/wiki/ZL50",
+      "description": "Lists Shymkent Gorki, previously Superloopen, among Pinfari’s steel ZL50 installations."
+    },
+    {
+      "name": "Pinfari — Looping Zyklon ZL50 layout",
+      "url": "https://www.themeparkreview.com/forum/files/pinfari_37_278.jpg",
+      "description": "Pinfari’s drawing specifies 435 m of track, an 8.70 m loop diameter and four trains with two four-seat cars each. The catalogue rating is 1,400 riders per hour."
     }
   ],
   "history": [
     {
       "date": "1991",
-      "title": "Opened at Furuvik",
+      "title": "Superloopen opened at Furuvik",
       "sources": [
         {
           "name": "Coasterpedia — Furuvik",
           "url": "https://coasterpedia.net/wiki/Furuvik",
-          "description": "Relocated to Adlerkurort, then Ken Baba Ethnic Theme Park in Kazakhstan; dismantled in 2021, further whereabouts unknown. Dates from specialist list; later disposition not inferred beyond stated evidence."
+          "description": "Lists Superloopen at Furuvik from 1991 to September 2000."
+        },
+        {
+          "name": "Coasterpedia — Shymkent Gorki",
+          "url": "https://coasterpedia.net/wiki/Shymkent_Gorki",
+          "description": "Traces the Pinfari ZL50 from Furuvik through Adlerkurort to Ken Baba, where it operated from 2018 to 2021. Identifies its two-car trains, chain lift and single vertical loop."
+        }
+      ],
+      "changes": [
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "pinfari-zl50"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "pinfari"
+          ]
         }
       ]
     },
     {
-      "date": "2000",
-      "title": "Last reported Furuvik season",
+      "date": "2000-09",
+      "title": "Superloopen closed at Furuvik",
       "sources": [
         {
           "name": "Coasterpedia — Furuvik",
           "url": "https://coasterpedia.net/wiki/Furuvik",
-          "description": "Relocated to Adlerkurort, then Ken Baba Ethnic Theme Park in Kazakhstan; dismantled in 2021, further whereabouts unknown. Dates from specialist list; later disposition not inferred beyond stated evidence."
+          "description": "Lists Superloopen at Furuvik from 1991 to September 2000."
+        },
+        {
+          "name": "Coasterpedia — Shymkent Gorki",
+          "url": "https://coasterpedia.net/wiki/Shymkent_Gorki",
+          "description": "Traces the Pinfari ZL50 from Furuvik through Adlerkurort to Ken Baba, where it operated from 2018 to 2021. Identifies its two-car trains, chain lift and single vertical loop."
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "At Adlerkurort Metro Park by 2005",
+      "description": "Coasterpedia places the ride in Adler by 2005. The precise year of the move is unknown.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Shymkent Gorki",
+          "url": "https://coasterpedia.net/wiki/Shymkent_Gorki",
+          "description": "Traces the Pinfari ZL50 from Furuvik through Adlerkurort to Ken Baba, where it operated from 2018 to 2021. Identifies its two-car trains, chain lift and single vertical loop."
+        },
+        {
+          "name": "YugPromAvtomatika — control system replacement, June 2012",
+          "url": "https://www.saa.su/2012-06-gorka/",
+          "description": "The Krasnodar Krai project identifies the coaster as FURUVIKSPARKEN, BERGBANA LOOPEN. Replacing the controller and operator panel restored the ride to service."
+        },
+        {
+          "name": "Aleksandr Sadovsky — Amerikanskiye Gorki, 9 July 2012",
+          "url": "https://www.youtube.com/watch?v=MHzMwTCyR8Q",
+          "description": "The video linked from the controls project identifies the Furuvik ride in Adler, Sochi."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q10500251",
+          "newValue": "adlerkurort-metro-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Superloopen",
+          "newValue": "Amerikanskiye Gorki"
+        },
+        {
+          "path": "slug",
+          "oldValue": "furuvik-superloopen",
+          "newValue": "amerikanskiye-gorki"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "pinfari-zl50"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "pinfari"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2012-06",
+      "title": "New controls restored the ride to service in Adler",
+      "description": "The contractor replaced a Siemens S5 controller with an S7 and installed a new operator panel.",
+      "sources": [
+        {
+          "name": "YugPromAvtomatika — control system replacement, June 2012",
+          "url": "https://www.saa.su/2012-06-gorka/",
+          "description": "The Krasnodar Krai project identifies the coaster as FURUVIKSPARKEN, BERGBANA LOOPEN. Replacing the controller and operator panel restored the ride to service."
+        },
+        {
+          "name": "Aleksandr Sadovsky — Amerikanskiye Gorki, 9 July 2012",
+          "url": "https://www.youtube.com/watch?v=MHzMwTCyR8Q",
+          "description": "The video linked from the controls project identifies the Furuvik ride in Adler, Sochi."
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "The coaster moved to Ken Baba in Shymkent",
+      "description": "A local video published in May 2018 shows the looping coaster at Ken Baba.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Shymkent Gorki",
+          "url": "https://coasterpedia.net/wiki/Shymkent_Gorki",
+          "description": "Traces the Pinfari ZL50 from Furuvik through Adlerkurort to Ken Baba, where it operated from 2018 to 2021. Identifies its two-car trains, chain lift and single vertical loop."
+        },
+        {
+          "name": "Bolshoy Di — Шымкентские горки Кен Баба Family Park, May 2018",
+          "url": "https://www.youtube.com/watch?v=zFX6_Z4bTDo",
+          "description": "Identifies the looping coaster at Ken Baba in Shymkent by May 2018."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "adlerkurort-metro-park",
+          "newValue": "kenbaba-family-park-shymkent"
+        },
+        {
+          "path": "name",
+          "oldValue": "Amerikanskiye Gorki",
+          "newValue": "Shymkent Gorki"
+        },
+        {
+          "path": "slug",
+          "oldValue": "amerikanskiye-gorki",
+          "newValue": "shymkent-gorki"
         }
       ]
     },
     {
       "date": "2021",
       "title": "Dismantled after Kazakhstan operation",
+      "description": "Its subsequent whereabouts are unknown.",
       "sources": [
         {
           "name": "Coasterpedia — Shymkent Gorki",
           "url": "https://coasterpedia.net/wiki/Shymkent_Gorki",
-          "description": "Relocated to Adlerkurort, then Ken Baba Ethnic Theme Park in Kazakhstan; dismantled in 2021, further whereabouts unknown."
+          "description": "Traces the Pinfari ZL50 from Furuvik through Adlerkurort to Ken Baba, where it operated from 2018 to 2021. Identifies its two-car trains, chain lift and single vertical loop."
         }
       ]
     }
-  ],
-  "manufacturerIds": [
-    "pinfari"
   ]
 }
