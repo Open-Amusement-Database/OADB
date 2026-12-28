@@ -1,0 +1,5 @@
+# Parc Sam Run, Madagascar
+
+The [undated visitor page](<https://parc-samrun.weebly.com/infos-pratiques.html>) gives admission prices and Lot AZ 34 KI, Antandrokomby, Anosizato Andrefana. [PRODUIR, July 2023, photo 6, PDF p. 70](<https://www.produir-madagascar.mg/wp-content/uploads/2024/04/PGES-E-TRAVAUX-URBAINS-PHASE-II-ENTREPRISE-ORIENTAL.pdf#page=70>) labels Sam Run at the wooded river bend south of RN1, west of Pont Anosizato. The marked route and coordinates refer to the project office. The park gate remains unverified.
+
+[L’Express de Madagascar](<https://www.lexpress.mg/2024/11/mecanique-retrouvailles-des-passionnes.html>) reports a November 2024 off-road event. [Les Journalistes Doyens de Madagascar, 2 March 2026](<https://www.facebook.com/photo/?fbid=1737288037676576&set=pcb.1737289141009799>) reports a gathering in the gardens. Both establish use of the grounds. A dated ride ticket, visitor account or closure notice is still needed to establish the amusement park’s status. See the [Madagascar ride leads](../reports/unmatched-rides/madagascar.md).
