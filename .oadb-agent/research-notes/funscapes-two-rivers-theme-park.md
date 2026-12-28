@@ -1,0 +1,3 @@
+# Funscapes Two Rivers Theme Park
+
+- The [subscription note](https://centum.co.ke/wp-content/uploads/2024/02/Centum_Integrated_Report_and_Financial_Statement_FY2022.pdf#page=247) names Funscapes FZC. The [2026 subsidiary note](https://centum.co.ke/wp-content/uploads/2026/09/Centum-Integrated-Report-25-26vfinal-1.pdf#page=216) names Funscapes Limited. Verify the registration and country of the other half-owner against the share register, and the legal operating party behind [Funscapes Group](https://funscapesgroup.com/about-us/) against the visitor contract. The mall and park are distinct joint ventures.
