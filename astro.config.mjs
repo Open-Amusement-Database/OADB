@@ -52,6 +52,7 @@ export default defineConfig({
       "/parks/skara-sommarland/shows/skara-sune-kaos-pa-campingen",
     "/parks/mirapolis/pirat-mirapolis": "/parks/mirapolis/bateau-pirate-mirapolis",
     "/parks/mirapolis/gabarots-mirapolis": "/parks/mirapolis/caravelles-mirapolis",
+    "/rides/cedar-point-kiddy-kingdom-carousel": "/parks/cedar-point/cedar-point-kiddy-kingdom-carousel",
     "/parks/efteling/pandavision": "/parks/efteling/shows/pandavision",
     "/parks/efteling/vogelrok": "/parks/efteling/vogel-rok",
   },
