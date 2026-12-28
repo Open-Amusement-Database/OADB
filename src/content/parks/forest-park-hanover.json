@@ -7,7 +7,8 @@
   "address": {
     "locality": "Hanover",
     "region": "Pennsylvania",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "Baltimore Turnpike"
   },
   "sources": [
     {
@@ -19,6 +20,71 @@
       "name": "Wikipedia — Six Flags AstroWorld",
       "url": "https://en.wikipedia.org/wiki/Six_Flags_AstroWorld",
       "description": "Additional detail on opening attractions, expansions, name changes and transfers."
+    },
+    {
+      "name": "Hanover Area Historical Society, April 2023 — Forest Park",
+      "url": "https://hanoverpahistory.org/wp-content/uploads/2023/09/HAHS-April-2023-newsletter-.pdf#page=5",
+      "description": "Traces Eichelberger Park on the Baltimore Turnpike through its Forest Grove name, Karst ownership, coaster and Ferris wheel, the 1966 fire and later sale for redevelopment."
+    },
+    {
+      "name": "Rink History — Forest Park, Hanover",
+      "url": "https://rink-history.weebly.com/forest-park-roller-skating-rink-hanover-pa.html",
+      "description": "Identifies South Hanover Shopping Center as the later use of the site and reports demolition in 1971."
+    }
+  ],
+  "timezone": "America/New_York",
+  "history": [
+    {
+      "date": "1904",
+      "title": "Eichelberger Park opens on the Baltimore Turnpike",
+      "sources": [
+        {
+          "name": "Hanover Area Historical Society, April 2023 — Forest Park",
+          "url": "https://hanoverpahistory.org/wp-content/uploads/2023/09/HAHS-April-2023-newsletter-.pdf#page=5"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1930",
+      "title": "Karst buys the park from Metropolitan Edison",
+      "sources": [
+        {
+          "name": "Hanover Area Historical Society, April 2023 — Forest Park",
+          "url": "https://hanoverpahistory.org/wp-content/uploads/2023/09/HAHS-April-2023-newsletter-.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "date": "1966",
+      "title": "Fire damages buildings and attractions",
+      "sources": [
+        {
+          "name": "Hanover Area Historical Society, April 2023 — Forest Park",
+          "url": "https://hanoverpahistory.org/wp-content/uploads/2023/09/HAHS-April-2023-newsletter-.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "date": "1967",
+      "title": "Forest Park closes",
+      "sources": [
+        {
+          "name": "Hanover Area Historical Society — Where Is Forest Park’s Carousel?",
+          "url": "https://hanoverpahistory.org/wp-content/uploads/2023/09/2-April-2019.pdf#page=6"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }
