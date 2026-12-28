@@ -1,11 +1,10 @@
 {
   "id": "q96291323",
-  "slug": "la-grande-roue",
+  "slug": "beelen-eye",
   "draft": false,
   "wikidataId": "Q96291323",
-  "parkId": "q489313",
-  "name": "La Grande Roue",
-  "status": "removed",
+  "name": "Beelen Eye",
+  "status": "operating",
   "rideModel": "unknown",
   "environment": "outdoor",
   "sources": [
@@ -13,6 +12,26 @@
       "name": "Pretpark Nostalgie — Ferris wheel leaves Walibi Belgium",
       "url": "https://www.pretparknostalgie.nl/reuzenrad-uit-walibi-belgium-naar-attractiepark-rotterdam/",
       "description": "Removal report documenting the Ferris wheel’s 1979 opening and 2016 departure from Walibi Belgium."
+    },
+    {
+      "name": "Beelen Eye — views over Rotterdam",
+      "url": "https://beeleneye.nl/reuzenrad-rotterdam",
+      "description": "Gives Doklaan 40 and describes the view as 57 metres above the Maas. The site also uses 57 metres for height without specifying how much is due to the elevated deck."
+    },
+    {
+      "name": "Beelen Eye — tickets and access",
+      "url": "https://beeleneye.nl/bezoek",
+      "description": "The wheel sells its own tickets. Visitors use the Spelen bij Beelen entrance, and a play park ticket also includes a ride."
+    },
+    {
+      "name": "Looopings — the Walibi wheel returns to service, 25 July 2026",
+      "url": "https://www.looopings.nl/weblog/33553/Oud-reuzenrad-Walibi-Belgium-is-na-tien-jaar-weer-open--dit-keer-in-Rotterdam.html",
+      "description": "Traces the 1979 Vekoma wheel from Walibi Belgium to Rotterdam, where it first carried the public on 25 July 2026. The report gives a wheel height of 45 metres."
+    },
+    {
+      "name": "Spelen bij Beelen — current activities and site plan",
+      "url": "https://spelenbijbeelen.nl/wat-is-er-te-doen",
+      "description": "The play park occupies the deck above the parking garage at ZUIDYARD. The site plan marks the wheel and the shared entrance for the play park and climbing venue."
     }
   ],
   "history": [
@@ -24,6 +43,28 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Pretpark Nostalgie — Ferris wheel leaves Walibi Belgium",
+          "url": "https://www.pretparknostalgie.nl/reuzenrad-uit-walibi-belgium-naar-attractiepark-rotterdam/",
+          "description": "Removal report documenting the Ferris wheel’s 1979 opening and 2016 departure from Walibi Belgium."
+        },
+        {
+          "name": "Looopings — the Walibi wheel returns to service, 25 July 2026",
+          "url": "https://www.looopings.nl/weblog/33553/Oud-reuzenrad-Walibi-Belgium-is-na-tien-jaar-weer-open--dit-keer-in-Rotterdam.html",
+          "description": "Traces the 1979 Vekoma wheel from Walibi Belgium to Rotterdam, where it first carried the public on 25 July 2026. The report gives a wheel height of 45 metres."
         }
       ]
     },
@@ -36,8 +77,159 @@
           "path": "status",
           "newValue": "defunct"
         }
+      ],
+      "sources": [
+        {
+          "name": "Pretpark Nostalgie — Ferris wheel leaves Walibi Belgium",
+          "url": "https://www.pretparknostalgie.nl/reuzenrad-uit-walibi-belgium-naar-attractiepark-rotterdam/",
+          "description": "Removal report documenting the Ferris wheel’s 1979 opening and 2016 departure from Walibi Belgium."
+        }
+      ]
+    },
+    {
+      "date": "2020-02",
+      "title": "Wheel supports in place in Rotterdam",
+      "description": "Workers erected the wheel supports at Attractiepark Rotterdam, later called Rivoli. They began fitting the spokes in April 2021. Rivoli never opened the wheel to the public.",
+      "sources": [
+        {
+          "name": "Looopings — construction starts in Rotterdam, 25 February 2020",
+          "url": "https://www.looopings.nl/weblog/13805/Attractiepark-Rotterdam-start-eindelijk-met-bouw-reuzenrad.html",
+          "description": "The former Walibi Belgium wheel’s supports were in place by February 2020. The report identifies Vekoma as the manufacturer."
+        },
+        {
+          "name": "Looopings — wheel assembly, 30 April 2021",
+          "url": "https://www.looopings.nl/weblog/16625/Reuzenrad-uit-Walibi-Belgium-verrijst-in-Attractiepark-Rotterdam.html",
+          "description": "Identifies the former La Grande Roue from Walibi Belgium as the wheel being assembled in Rotterdam and documents the fitting of its spokes."
+        },
+        {
+          "name": "Rivoli Rotterdam — Reuzenrad",
+          "url": "https://www.rivoli.nl/attracties/reuzenrad/",
+          "description": "The construction gallery labels the Ferris wheel Reuzenrad."
+        },
+        {
+          "name": "Looopings — the Walibi wheel returns to service, 25 July 2026",
+          "url": "https://www.looopings.nl/weblog/33553/Oud-reuzenrad-Walibi-Belgium-is-na-tien-jaar-weer-open--dit-keer-in-Rotterdam.html",
+          "description": "Traces the 1979 Vekoma wheel from Walibi Belgium to Rotterdam, where it first carried the public on 25 July 2026. The report gives a wheel height of 45 metres."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q489313",
+          "newValue": "rivoli-rotterdam"
+        },
+        {
+          "path": "name",
+          "oldValue": "La Grande Roue",
+          "newValue": "Reuzenrad"
+        },
+        {
+          "path": "slug",
+          "oldValue": "la-grande-roue",
+          "newValue": "reuzenrad"
+        },
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "underConstruction"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "vekoma"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
+      "date": "2026-07",
+      "title": "The wheel becomes Beelen Eye",
+      "description": "The new developer kept the wheel in place and renamed it Beelen Eye while repainting it for the new recreation complex.",
+      "sources": [
+        {
+          "name": "Looopings — Beelen Eye, 14 July 2026",
+          "url": "https://www.looopings.nl/weblog/33429/Opening-van-Rotterdams-pretpark-Spelen-bij-Beelen-komt-dichterbij-reuzenrad-hernoemd-en-gekeurd.html",
+          "description": "Confirms that the former Walibi Belgium wheel stayed on site and received new paint and the Beelen Eye name."
+        },
+        {
+          "name": "Looopings — visit to Spelen bij Beelen, 16 July 2026",
+          "url": "https://www.looopings.nl/weblog/33435/Wim-Beelen-geeft-rondleiding-door-zijn-Rotterdamse-pretpark-Spelen-bij-Beelen-moet-volgende-week-opengaan.html",
+          "description": "The site visit found that the Ferris wheel remained while the other mechanical rides had gone. The new operator refurbished the wheel in place."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "rivoli-rotterdam",
+          "newValue": null
+        },
+        {
+          "path": "name",
+          "oldValue": "Reuzenrad",
+          "newValue": "Beelen Eye"
+        },
+        {
+          "path": "slug",
+          "oldValue": "reuzenrad",
+          "newValue": "beelen-eye"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-25",
+      "title": "First public rides in Rotterdam",
+      "description": "The wheel returned to public service almost ten years after its last season in Belgium.",
+      "sources": [
+        {
+          "name": "Spelen bij Beelen — Beelen Eye opens, 25 July 2026",
+          "url": "https://spelenbijbeelen.nl/nieuws/beelen-eye-geopend",
+          "description": "The operator records the start of public rides on 25 July, four days after the play park opened."
+        },
+        {
+          "name": "Looopings — the Walibi wheel returns to service, 25 July 2026",
+          "url": "https://www.looopings.nl/weblog/33553/Oud-reuzenrad-Walibi-Belgium-is-na-tien-jaar-weer-open--dit-keer-in-Rotterdam.html",
+          "description": "Traces the 1979 Vekoma wheel from Walibi Belgium to Rotterdam, where it first carried the public on 25 July 2026. The report gives a wheel height of 45 metres."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "operating"
+        }
       ]
     }
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "standaloneAddress": {
+    "locality": "Rotterdam",
+    "countryCode": "NL",
+    "streetAddress": "Doklaan 40",
+    "postalCode": "3081 AD"
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "operation": [
+    {
+      "organizationId": "beelen-eye-bv",
+      "sources": [
+        {
+          "name": "Beelen Eye — visitor terms, 9 December 2026",
+          "url": "https://beeleneye.nl/algemene-voorwaarden",
+          "description": "The wheel’s visitor terms cover ticketing, staff instructions, maintenance and suspension of rides. They identify Beelen Eye B.V., KvK 42161663."
+        },
+        {
+          "name": "Beelen Eye — tickets and access",
+          "url": "https://beeleneye.nl/bezoek",
+          "description": "The wheel sells its own tickets. Visitors use the Spelen bij Beelen entrance, and a play park ticket also includes a ride."
+        }
+      ]
+    }
+  ],
+  "description": "The former Walibi Belgium Ferris wheel overlooks the Maashaven from the elevated deck at ZUIDYARD in Rotterdam."
 }

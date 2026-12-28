@@ -2,11 +2,11 @@
   "id": "vidampark-top-spin",
   "slug": "vidampark-top-spin",
   "draft": false,
-  "parkId": "q723078",
+  "parkId": "rivoli-rotterdam",
   "name": "Top Spin",
   "status": "removed",
   "attractionType": "ride",
-  "description": "Former Vidám Park attraction; later physical disposition is not fully established.",
+  "description": "A HUSS Top Spin installed in Rotterdam after its years at Vidám Park. Rivoli never opened and the ride was demolished.",
   "sources": [
     {
       "name": "Nyugat.hu — 2012 visit",
@@ -17,7 +17,127 @@
       "name": "Dívány — historic rides",
       "url": "https://divany.hu/offline/2023/02/21/vidam-park/",
       "description": "History describes former rides and dismantling following closure."
+    },
+    {
+      "name": "Looopings — Top Spin assembly in Rotterdam, 17 October 2024",
+      "url": "https://www.looopings.nl/weblog/27004/Weer-een-attractie-gearriveerd-in-Rotterdam-nieuw-pretpark-installeert-top-spin.html",
+      "description": "Identifies the HUSS Top Spin from Vidám Park in Budapest, where it ran from 2004 to 2013, and reports an earlier installation at Bakken. Workers assembled it between the wheel and the roller coaster."
+    },
+    {
+      "name": "Looopings — dismantling at Rivoli, 3 June 2026",
+      "url": "https://www.looopings.nl/weblog/32924/Kapitaalvernietiging-attracties-Rotterdams-pretpark-belanden-bij-het-sloopafval.html",
+      "description": "Photographs show the Top Spin largely destroyed and the Disk’O gondola still intact on the ground during site clearance."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2004",
+      "title": "Top Spin at Vidám Park",
+      "description": "Looopings dates the start of operation in Budapest to 2004 and reports an earlier installation at Bakken in Denmark.",
+      "sources": [
+        {
+          "name": "Looopings — Top Spin assembly in Rotterdam, 17 October 2024",
+          "url": "https://www.looopings.nl/weblog/27004/Weer-een-attractie-gearriveerd-in-Rotterdam-nieuw-pretpark-installeert-top-spin.html",
+          "description": "Identifies the HUSS Top Spin from Vidám Park in Budapest, where it ran from 2004 to 2013, and reports an earlier installation at Bakken. Workers assembled it between the wheel and the roller coaster."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-maschinenfabrik"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-top-spin"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "title": "Last season in Budapest",
+      "description": "The Top Spin ended its run at Vidám Park.",
+      "sources": [
+        {
+          "name": "Looopings — Top Spin assembly in Rotterdam, 17 October 2024",
+          "url": "https://www.looopings.nl/weblog/27004/Weer-een-attractie-gearriveerd-in-Rotterdam-nieuw-pretpark-installeert-top-spin.html",
+          "description": "Identifies the HUSS Top Spin from Vidám Park in Budapest, where it ran from 2004 to 2013, and reports an earlier installation at Bakken. Workers assembled it between the wheel and the roller coaster."
+        },
+        {
+          "name": "Dívány — historic rides",
+          "url": "https://divany.hu/offline/2023/02/21/vidam-park/",
+          "description": "History describes former rides and dismantling following closure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "2024-10",
+      "title": "Assembly in Rotterdam",
+      "description": "Workers erected the former Vidám Park ride between the Ferris wheel and the coaster at Attractiepark Rotterdam, later called Rivoli.",
+      "sources": [
+        {
+          "name": "Looopings — Top Spin assembly in Rotterdam, 17 October 2024",
+          "url": "https://www.looopings.nl/weblog/27004/Weer-een-attractie-gearriveerd-in-Rotterdam-nieuw-pretpark-installeert-top-spin.html",
+          "description": "Identifies the HUSS Top Spin from Vidám Park in Budapest, where it ran from 2004 to 2013, and reports an earlier installation at Bakken. Workers assembled it between the wheel and the roller coaster."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q723078",
+          "newValue": "rivoli-rotterdam"
+        },
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "underConstruction"
+        }
+      ]
+    },
+    {
+      "date": "2026-06",
+      "title": "Top Spin demolished",
+      "description": "Demolition crews had torn apart most of the Top Spin by 3 June. It never carried public riders in Rotterdam.",
+      "sources": [
+        {
+          "name": "Looopings — dismantling at Rivoli, 3 June 2026",
+          "url": "https://www.looopings.nl/weblog/32924/Kapitaalvernietiging-attracties-Rotterdams-pretpark-belanden-bij-het-sloopafval.html",
+          "description": "Photographs show the Top Spin largely destroyed and the Disk’O gondola still intact on the ground during site clearance."
+        },
+        {
+          "name": "Looopings — the Walibi ship arrives in Appelscha",
+          "url": "https://www.looopings.nl/weblog/35058/Oud-schommelschip-Walibi-Holland-ontsnapt-aan-de-sloop-attractie-keert-na-ruim-elf-jaar-terug.html",
+          "description": "The 9 December 2026 report confirms demolition of the Top Spin and coaster while tracing the surviving ship."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "removed"
+        }
+      ]
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "huss-top-spin"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "environment": "outdoor"
 }
