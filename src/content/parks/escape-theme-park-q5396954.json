@@ -6,14 +6,35 @@
   "status": "defunct",
   "address": {
     "locality": "Pasir Ris",
-    "countryCode": "SG"
+    "countryCode": "SG",
+    "region": "East Region"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "National Library Singapore — Bridging Past and Present in Pasir Ris",
       "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-19-issue-2-jul-sep-2023-history-pasir-ris/",
       "description": "Identifies Escape Theme Park as the outdoor park at Downtown East in Pasir Ris and Wild Wild Wet as a separate water park. D’Resort welcomed guests on the former Escape site in July 2015."
+    },
+    {
+      "name": "Wikidata — Q5396954",
+      "url": "https://www.wikidata.org/wiki/Q5396954",
+      "description": "The estimated location is within Downtown East, Pasir Ris, near the D’Resort redevelopment."
+    },
+    {
+      "name": "OpenStreetMap contributors — East Region",
+      "url": "https://www.openstreetmap.org/node/5912497109",
+      "description": "Reverse lookup of the estimated location identifies East Region at administrative level 5 (ODbL). The current map feature does not establish historical boundaries."
+    },
+    {
+      "name": "NTUC Club — Downtown East redevelopment",
+      "url": "https://www.ntuc.org.sg/uportal/news/NTUC-Club-Starts-First-Phase-of-New-Downtown-East-Developments/",
+      "description": "NTUC Club announced the end of rides on 26 November 2011."
+    },
+    {
+      "name": "Wikipedia — Escape Theme Park",
+      "url": "https://en.wikipedia.org/wiki/Escape_Theme_Park",
+      "description": "Lists the family and thrill rides separately from retired installations and identifies NTUC Club as owner."
     }
   ],
   "history": [
@@ -64,6 +85,56 @@
           "name": "National Library Singapore — Bridging Past and Present in Pasir Ris",
           "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-19-issue-2-jul-sep-2023-history-pasir-ris/",
           "description": "Confirms the 2011 closure and subsequent redevelopment of the site."
+        }
+      ]
+    },
+    {
+      "date": "2015-07",
+      "title": "D’Resort opens on the former park site",
+      "sources": [
+        {
+          "name": "National Library Singapore — Bridging Past and Present in Pasir Ris",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-19-issue-2-jul-sep-2023-history-pasir-ris/",
+          "description": "Identifies Escape Theme Park as the outdoor park at Downtown East in Pasir Ris and Wild Wild Wet as a separate water park. D’Resort welcomed guests on the former Escape site in July 2015."
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": 1.37972,
+    "lng": 103.955,
+    "approximate": true
+  },
+  "timezone": "Asia/Singapore",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 5,
+      "name": "East Region"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "ntuc-club",
+      "effectiveTo": "2011-11-26",
+      "sources": [
+        {
+          "name": "NTUC Club — Downtown East redevelopment",
+          "url": "https://www.ntuc.org.sg/uportal/news/NTUC-Club-Starts-First-Phase-of-New-Downtown-East-Developments/",
+          "description": "NTUC Club announced the end of rides on 26 November 2011."
+        }
+      ]
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Escape_Theme_Park",
+  "ownership": [
+    {
+      "organizationId": "ntuc-club",
+      "effectiveTo": "2011-11-26",
+      "sources": [
+        {
+          "name": "Wikipedia — Escape Theme Park",
+          "url": "https://en.wikipedia.org/wiki/Escape_Theme_Park",
+          "description": "Lists the family and thrill rides separately from retired installations and identifies NTUC Club as owner."
         }
       ]
     }
