@@ -1,0 +1,5 @@
+# Koh Pich fairgrounds
+
+[Marylise Vigneau’s August 2015 account](https://asiajournalist.com/?m=201508) mentions an amusement park on the island. [The 2013 map](https://www.openstreetmap.org/way/249562301/history/2) places a fairground in the south. By [January 2016](https://www.openstreetmap.org/way/249562301/history) the mapped fairground had shifted north. [A 2017 visitor](https://cambodiacallingsite.wordpress.com/2017/02/19/lucy-in-the-sky-with-diamonds/) describes rides near the crossing from the casino. [Kids Fairground in 2017](https://www.openstreetmap.org/way/490461739/history/1) and [Kids Funpark in 2019](https://www.openstreetmap.org/way/490461739/history/2) occupy the same northern footprint.
+
+The former park record covers the northeastern fairground. Check leases or Khmer-language signs to establish who ran the earlier southern fairground and whether “Funny Land” was its public name. A [neighbouring parking lot retagged in 2023](https://www.openstreetmap.org/way/376149056/history) needs dated photographs before treating it as another park or a reopening. Historical maps © OpenStreetMap contributors, ODbL.
