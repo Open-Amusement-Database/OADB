@@ -6,11 +6,86 @@
   "parkId": "q5562315",
   "status": "defunct",
   "attractionType": "ride",
-  "description": "Moser serial ZA9SR1203USH34108, NJ 04895.",
+  "description": "This Moser tower operated indoors as Free Fall at The Funplex in East Hanover before moving to Gillian’s Wonderland Pier. New Jersey lists it as ride 04895, serial ZA9SR1203USH34108.",
   "rideModel": {
     "rideModelId": "moser-spring-ride-5-plus-5"
   },
   "history": [
+    {
+      "date": "2011",
+      "title": "Free Fall listed at The Funplex",
+      "sources": [
+        {
+          "name": "The Funplex East Hanover — attractions, September 2011",
+          "url": "https://web.archive.org/web/20110903002331id_/http://www.funplexeasthanover.com/nj/attractions",
+          "description": "The East Hanover roster includes Free Fall."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2012-03-29, p. 52",
+          "url": "https://cdn.lawlytics.com/law-media/uploads/2297/131254/original/permitted_rides_2012.pdf?1612553481=#page=52",
+          "description": "Stafford FEC Partners Inc., Funplex, owner 68104582, held permit 04895 for Moser Spring Ride 5+5, serial ZA9SR1203USH34108."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "funplex-east-hanover"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "newValue": "Free Fall"
+        },
+        {
+          "path": "slug",
+          "newValue": "free-fall"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "moser-spring-ride-5-plus-5"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "moser-rides"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": "Free Fall rider requirements",
+      "sources": [
+        {
+          "name": "The Funplex East Hanover — Free Fall, December 2015",
+          "url": "https://web.archive.org/web/20151208041236id_/http://funplexeasthanover.com/attractions/free-fall/",
+          "description": "The indoor tower offered several programs, including a 20-foot drop. The minimum heights were 38 inches with an adult and 42 inches alone, rounded here to the nearest centimetre."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides, 2015, p. 114",
+          "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=114",
+          "description": "Stafford FEC Partners still held NJ 04895 for Moser Spring Ride 5+5, serial ZA9SR1203USH34108."
+        }
+      ],
+      "changes": [
+        {
+          "path": "environment",
+          "newValue": "indoor"
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 97,
+            "minUnaccompanied": 107
+          }
+        }
+      ]
+    },
     {
       "date": "2017",
       "title": "Permitted under Stafford FEC Partners",
@@ -24,16 +99,6 @@
           "name": "New Jersey DCA — permitted rides, 2017, p. 87",
           "url": "https://web.archive.org/web/20170505023958id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=87",
           "description": "Stafford FEC Partners, Funplex, held NJ 04895, Spring Ride 5+5, serial ZA9SR1203USH34108. The other Funplex listing on page 90 identifies a different ride."
-        }
-      ],
-      "changes": [
-        {
-          "path": "parkId",
-          "newValue": "funplex-east-hanover"
-        },
-        {
-          "path": "status",
-          "newValue": "operating"
         }
       ]
     },
@@ -49,7 +114,7 @@
         {
           "name": "New Jersey DCA — permitted rides, 2020, p. 27",
           "url": "https://web.archive.org/web/20201016205332id_/https://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=27",
-          "description": "October 14. Lists Spring Ride, Gravitron, Moby Dick, Frisbee, Drop Tower and Quad Trampoline. No Scrambler or Compact Coaster in the Gilamco list."
+          "description": "The October 14 register lists the same NJ 04895 and serial ZA9SR1203USH34108 under Gilamco in Ocean City."
         }
       ],
       "changes": [
@@ -57,6 +122,16 @@
           "path": "parkId",
           "oldValue": "funplex-east-hanover",
           "newValue": "q5562315"
+        },
+        {
+          "path": "name",
+          "oldValue": "Free Fall",
+          "newValue": "Spring Ride 5+5"
+        },
+        {
+          "path": "slug",
+          "oldValue": "free-fall",
+          "newValue": "gillians-wonderland-spring-ride-5-5"
         }
       ]
     }
@@ -65,6 +140,26 @@
     "moser-rides"
   ],
   "sources": [
+    {
+      "name": "The Funplex East Hanover — attractions, September 2011",
+      "url": "https://web.archive.org/web/20110903002331id_/http://www.funplexeasthanover.com/nj/attractions",
+      "description": "The East Hanover roster includes Free Fall."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2012-03-29, p. 52",
+      "url": "https://cdn.lawlytics.com/law-media/uploads/2297/131254/original/permitted_rides_2012.pdf?1612553481=#page=52",
+      "description": "Stafford FEC Partners Inc., Funplex, owner 68104582, held permit 04895 for Moser Spring Ride 5+5, serial ZA9SR1203USH34108."
+    },
+    {
+      "name": "The Funplex East Hanover — Free Fall, December 2015",
+      "url": "https://web.archive.org/web/20151208041236id_/http://funplexeasthanover.com/attractions/free-fall/",
+      "description": "The indoor tower offered several programs, including a 20-foot drop. The minimum heights were 38 inches with an adult and 42 inches alone, rounded here to the nearest centimetre."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides, 2015, p. 114",
+      "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=114",
+      "description": "Stafford FEC Partners still held NJ 04895 for Moser Spring Ride 5+5, serial ZA9SR1203USH34108."
+    },
     {
       "name": "New Jersey DCA — permitted rides, 2017, p. 87",
       "url": "https://web.archive.org/web/20170505023958id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=87",
@@ -78,7 +173,7 @@
     {
       "name": "New Jersey DCA — permitted rides, 2020, p. 27",
       "url": "https://web.archive.org/web/20201016205332id_/https://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=27",
-      "description": "October 14. Lists Spring Ride, Gravitron, Moby Dick, Frisbee, Drop Tower and Quad Trampoline. No Scrambler or Compact Coaster in the Gilamco list."
+      "description": "The October 14 register lists the same NJ 04895 and serial ZA9SR1203USH34108 under Gilamco in Ocean City."
     }
   ]
 }
