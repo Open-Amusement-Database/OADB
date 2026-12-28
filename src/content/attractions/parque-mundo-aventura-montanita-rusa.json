@@ -6,16 +6,76 @@
   "parkId": "q6062402",
   "attractionType": "ride",
   "status": "operating",
-  "description": "Family steel roller coaster built by Interpark to its Tropical Track design.",
+  "description": "A children’s steel roller coaster. The park’s equipment inventory credits Inter Park and Antonio Zamperla.",
   "sources": [
     {
       "name": "RCDB — Montañita Rusa",
       "url": "https://rcdb.com/1421.htm",
       "description": "Identifies the operating installation at Mundo Aventura in Bogotá."
+    },
+    {
+      "name": "Mundo Aventura — Montañita Rusa",
+      "url": "https://mundoaventura.com.co/atracciones/montana-rusa/",
+      "description": "The park lists the ride in its admissions programme and sets a rider height range of 90–150 cm."
+    },
+    {
+      "name": "William Ojeda Sánchez, Corparques — CIMGA 2023, table 1",
+      "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=2",
+      "description": "Table 1 lists Montañita Rusa under Inter Park and Antonio Zamperla. The model column describes equipment vintage, separately from the opening year. The inventory gives a joint manufacturer credit for both coasters without identifying the division of work. The inventory does not specify the layout."
+    },
+    {
+      "name": "William Ojeda Sánchez, Corparques — CIMGA 2023, tables 2–4",
+      "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=5",
+      "description": "The Año Inicio Ope MA column places Montañita Rusa in operation at Mundo Aventura in 1998. The retirement column is a projection."
+    },
+    {
+      "name": "Mundo Aventura — Precios",
+      "url": "https://mundoaventura.com.co/planea-tu-visita/precios/",
+      "description": "The park’s current admission and individual ticket table identifies the installation by name."
+    },
+    {
+      "name": "Corparques — equipment assessment, conclusions",
+      "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=9",
+      "description": "The author recommended a replacement plan for Montañita Rusa and Tropicana. The current visitor guide still lists this ride."
     }
   ],
   "rideModel": "unknown",
   "manufacturerIds": [
-    "interpark-amusements"
+    "interpark-amusements",
+    "zamperla"
+  ],
+  "heightRestrictionCm": {
+    "min": 90,
+    "max": 150
+  },
+  "history": [
+    {
+      "date": "1998",
+      "title": "Montañita Rusa opens",
+      "sources": [
+        {
+          "name": "William Ojeda Sánchez, Corparques — CIMGA 2023, tables 2–4",
+          "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=5",
+          "description": "The Año Inicio Ope MA column places Montañita Rusa in operation at Mundo Aventura in 1998. The retirement column is a projection."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2021",
+      "title": "Equipment upgraded",
+      "sources": [
+        {
+          "name": "William Ojeda Sánchez, Corparques — CIMGA 2023, tables 2–4",
+          "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=5",
+          "description": "The Año Repot column identifies an upgrade to Montañita Rusa in 2021."
+        }
+      ]
+    }
   ]
 }

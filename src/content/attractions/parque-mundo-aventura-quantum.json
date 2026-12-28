@@ -6,13 +6,126 @@
   "parkId": "q6062402",
   "attractionType": "ride",
   "status": "operating",
-  "description": "Enclosed steel roller coaster.",
+  "description": "An enclosed steel roller coaster. The park introduced a virtual reality space mission in 2018 using the existing ride.",
   "sources": [
     {
       "name": "RCDB — Quantum",
       "url": "https://rcdb.com/1422.htm",
       "description": "Identifies the operating installation at Mundo Aventura in Bogotá."
+    },
+    {
+      "name": "Mundo Aventura — Quantum",
+      "url": "https://mundoaventura.com.co/atracciones/quantum/",
+      "description": "The park lists the ride in its admissions programme and sets a rider height range of 120–195 cm."
+    },
+    {
+      "name": "William Ojeda Sánchez, Corparques — CIMGA 2023, table 1",
+      "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=2",
+      "description": "Table 1 lists Quantum under Inter Park and Antonio Zamperla. The model column describes equipment vintage, separately from the opening year. The inventory gives a joint manufacturer credit for both coasters without identifying the division of work."
+    },
+    {
+      "name": "William Ojeda Sánchez, Corparques — CIMGA 2023, tables 2–4",
+      "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=5",
+      "description": "The Año Inicio Ope MA column places Quantum in operation at Mundo Aventura in 1998. The retirement column is a projection."
+    },
+    {
+      "name": "Mundo Aventura — Precios",
+      "url": "https://mundoaventura.com.co/planea-tu-visita/precios/",
+      "description": "The park’s current admission and individual ticket table identifies the installation by name."
+    },
+    {
+      "name": "Cámara de Comercio de Bogotá — La Rebeca, no. 101, December 1997–January 1998",
+      "url": "https://bibliotecadigital.ccb.org.co/server/api/core/bitstreams/20a21969-fb95-4f70-bcd6-c94561c575e8/content",
+      "description": "The preview describes separate youth and children’s coasters. The 2023 engineering study supplies the equipment dates."
     }
   ],
-  "rideModel": "unknown"
+  "rideModel": "unknown",
+  "heightRestrictionCm": {
+    "min": 120,
+    "max": 195
+  },
+  "manufacturerIds": [
+    "interpark-amusements",
+    "zamperla"
+  ],
+  "history": [
+    {
+      "date": "1998",
+      "title": "Coaster enters service at Mundo Aventura",
+      "sources": [
+        {
+          "name": "William Ojeda Sánchez, Corparques — CIMGA 2023, tables 2–4",
+          "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=5",
+          "description": "The Año Inicio Ope MA column places Quantum in operation at Mundo Aventura in 1998. The retirement column is a projection."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Work starts on Quantum",
+      "description": "Construction and theming began in the second half of the year.",
+      "sources": [
+        {
+          "name": "Corparques — 2017 report, civil works",
+          "url": "https://drive.google.com/uc?export=download&id=1vWavZOzXzqXc6r57_UoTG6KtXElmfLBA#page=42",
+          "description": "Construction of the Quantum infrastructure and theming began in the second half of 2017."
+        }
+      ]
+    },
+    {
+      "date": "2018-03",
+      "title": "Quantum launches with virtual reality",
+      "description": "The park introduced a space mission synchronized with the existing coaster.",
+      "sources": [
+        {
+          "name": "Corparques — 2018 report, March launch",
+          "url": "https://drive.google.com/uc?export=download&id=19rlbtnD2fz4s7nh4kGzRip34qxrPOF01#page=47",
+          "description": "The report identifies March as the launch of the virtual reality experience."
+        },
+        {
+          "name": "El Espectador — Quantum ride report, 15 April 2018",
+          "url": "https://www.elespectador.com/tecnologia/quantum-una-montana-rusa-a-medio-camino-de-la-realidad-virtual-article-750232/?outputType=amp",
+          "description": "The visit describes the enclosed track, headset experience and mission."
+        },
+        {
+          "name": "La República — Quantum launch",
+          "url": "https://www.larepublica.co/empresas/mundo-aventura-inauguro-la-primera-montana-rusa-de-la-region-con-realidad-virtual-2607925",
+          "description": "The park integrated One Fact’s technology and El Roble’s architectural design. The article reports 15 metres of height and 34 km/h."
+        },
+        {
+          "name": "Caracol Radio — Quantum opening preview",
+          "url": "https://caracol.com.co/radio/2018/03/08/tecnologia/1520465931_768779.html",
+          "description": "The preview announced 10 March. The operator’s report confirms March."
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Equipment upgraded",
+      "sources": [
+        {
+          "name": "William Ojeda Sánchez, Corparques — CIMGA 2023, tables 2–4",
+          "url": "https://cimga.com/2023/Trabajos/050-TRA_COL_W_OJEDA_CIMGA2023.pdf#page=5",
+          "description": "The Año Repot column identifies an upgrade to Quantum in 2019."
+        }
+      ]
+    }
+  ],
+  "environment": "indoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "heightM": 15,
+      "maxSpeedKmh": 34
+    }
+  }
 }
