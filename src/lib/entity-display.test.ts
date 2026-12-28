@@ -11,6 +11,7 @@ describe("getParkSubdivision", () => {
     ["BR", "Brazil", "Santa Catarina"],
     ["BG", "Bulgaria", "Sofia City"],
     ["BH", "Bahrain", "Northern Governorate"],
+    ["BY", "Belarus", "Minsk"],
     ["CA", "Canada", "Nova Scotia"],
     ["CH", "Switzerland", "Valais"],
     ["CL", "Chile", "Santiago Metropolitan Region"],
@@ -108,6 +109,19 @@ describe("getParkSubdivision", () => {
         ],
       }),
     ).toBe(name);
+  });
+
+  it("groups Jamaican parks by parish within the historical county", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "JM" },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: "Jamaica" },
+          { adminLevel: 5, name: "Middlesex County" },
+          { adminLevel: 6, name: "Saint Catherine" },
+        ],
+      }),
+    ).toBe("Saint Catherine");
   });
 
   it("groups German parks by federal state", () => {
