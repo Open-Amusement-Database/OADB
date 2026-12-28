@@ -6,11 +6,134 @@
   "name": "Break Dance",
   "sources": [
     {
+      "name": "としまえん — ブレイクダンス, archived ride page",
+      "url": "https://web.archive.org/web/20200831161029id_/http://www.toshimaen.co.jp/atraction/ride/breakdance.html",
+      "description": "The Tokyo installation carried 32 people on a 90-second cycle."
+    },
+    {
+      "name": "としまえん — のりもの一覧, 31 August 2020 archive",
+      "url": "https://web.archive.org/web/20200831064712id_/http://www.toshimaen.co.jp/atraction/ride/index.html",
+      "description": "The final directory names the attractions and gives rider height and accompaniment rules. It marks パイレーツ as already retired."
+    },
+    {
+      "name": "西武鉄道 — としまえんの閉園に際して",
+      "url": "https://www.seiburailway.jp/file.jsp?id=3449",
+      "description": "On 1 September Seibu confirmed the 31 August 2020 closure. It uses the broader term 所有・経営 for the parent company. The June announcement explicitly identifies the operating subsidiary."
+    },
+    {
+      "name": "Onride — Maxwell Sheeran’s Break Dance",
+      "url": "https://onride.de/forum/-62/break-dance-von-maxwell-sheeran-gb-86449",
+      "description": "The March 2023 report describes temporary storage in the Netherlands, the October 2022 sale and reassembly at Ocean Beach. The thread documents repainting and identifies the original park."
+    },
+    {
+      "name": "Coasterpedia — Break Dance at Ocean Beach Pleasure Park",
+      "url": "https://coasterpedia.net/wiki/Break_Dance_%28Ocean_Beach_Pleasure_Park%29",
+      "description": "Places the former Tokyo ride at South Shields in 2023."
+    },
+    {
       "name": "Ocean Beach — rides and attractions",
       "url": "https://oceanbeach.co.uk/rides-and-attractions/",
       "description": "Operator names the family, thrill and children’s rides, games and arcades."
+    },
+    {
+      "name": "Onride — HUSS Break Dance No. 1, October 2022",
+      "url": "https://onride.de/viewtopic.php?start=125&t=13429",
+      "description": "Mike Willis identifies Maxwell Sheeran’s purchase as 51042, formerly at Toshimaen, and distinguishes Houghton’s previous unit at South Shields."
     }
   ],
   "attractionType": "ride",
-  "status": "operating"
+  "status": "operating",
+  "rideModel": {
+    "rideModelId": "huss-break-dance-1"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "history": [
+    {
+      "date": "2020-08-31",
+      "title": "Toshimaen closes",
+      "description": "The park closed at the end of its final summer.",
+      "sources": [
+        {
+          "name": "としまえん — ブレイクダンス, archived ride page",
+          "url": "https://web.archive.org/web/20200831161029id_/http://www.toshimaen.co.jp/atraction/ride/breakdance.html",
+          "description": "The Tokyo installation carried 32 people on a 90-second cycle."
+        },
+        {
+          "name": "西武鉄道 — としまえんの閉園に際して",
+          "url": "https://www.seiburailway.jp/file.jsp?id=3449",
+          "description": "On 1 September Seibu confirmed the 31 August 2020 closure. It uses the broader term 所有・経営 for the parent company. The June announcement explicitly identifies the operating subsidiary."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2022-10",
+      "title": "Maxwell Sheeran buys Break Dance",
+      "description": "After temporary storage in the Netherlands, HUSS unit 51042 was sold for use at Ocean Beach.",
+      "sources": [
+        {
+          "name": "Onride — HUSS Break Dance No. 1, October 2022",
+          "url": "https://onride.de/viewtopic.php?start=125&t=13429",
+          "description": "Mike Willis identifies Maxwell Sheeran’s purchase as 51042, formerly at Toshimaen, and distinguishes Houghton’s previous unit at South Shields."
+        },
+        {
+          "name": "Onride — Maxwell Sheeran’s Break Dance",
+          "url": "https://onride.de/forum/-62/break-dance-von-maxwell-sheeran-gb-86449",
+          "description": "The March 2023 report describes temporary storage in the Netherlands, the October 2022 sale and reassembly at Ocean Beach. The thread documents repainting and identifies the original park."
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Break Dance arrives at Ocean Beach",
+      "description": "The former Toshimaen unit was being assembled in South Shields in March. Its arms and platform received new paint.",
+      "sources": [
+        {
+          "name": "Onride — Maxwell Sheeran’s Break Dance",
+          "url": "https://onride.de/forum/-62/break-dance-von-maxwell-sheeran-gb-86449",
+          "description": "The March 2023 report describes temporary storage in the Netherlands, the October 2022 sale and reassembly at Ocean Beach. The thread documents repainting and identifies the original park."
+        },
+        {
+          "name": "Coasterpedia — Break Dance at Ocean Beach Pleasure Park",
+          "url": "https://coasterpedia.net/wiki/Break_Dance_%28Ocean_Beach_Pleasure_Park%29",
+          "description": "Places the former Tokyo ride at South Shields in 2023."
+        },
+        {
+          "name": "Ocean Beach Pleasure Park — ride directory",
+          "url": "https://oceanbeach.co.uk/rides-and-attractions/",
+          "description": "The current park directory includes Break Dance."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q423559",
+          "newValue": "q102087279"
+        },
+        {
+          "path": "name",
+          "oldValue": "ブレイクダンス",
+          "newValue": "Break Dance"
+        },
+        {
+          "path": "slug",
+          "oldValue": "toshimaen-break-dance",
+          "newValue": "ocean-beach-south-shields-break-dance"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
