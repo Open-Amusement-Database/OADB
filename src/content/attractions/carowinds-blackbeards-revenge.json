@@ -7,7 +7,9 @@
   "status": "removed",
   "attractionType": "ride",
   "description": "A pirate-themed illusion ride with a rotating room. The later slide tower reused its name.",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "arrow-huss-magic-room"
+  },
   "sources": [
     {
       "name": "Carowinds — historical overview and timeline",
@@ -19,17 +21,148 @@
     },
     {
       "name": "Installation history — Blackbeard’s Revenge",
-      "url": "https://coasterpedia.net/wiki/Blackbeard%27s_Revenge_(Carowinds)"
+      "url": "https://coasterpedia.net/wiki/Blackbeard%27s_Revenge_(Carowinds)",
+      "description": "Traces the 1985 move and 1999 closure, citing Scott Rutherford for the relocation. The official map and the Arrow Huss catalog use Magic Room where this entry says Magic House."
+    },
+    {
+      "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 19",
+      "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/",
+      "description": "Identifies the fair attraction as The Magic Room and describes its Battle of New Orleans theme."
+    },
+    {
+      "name": "Arrow Huss, Inc. — Magic Room, 1985 catalog",
+      "url": "https://amusementparkives.com/wp-content/uploads/2016/09/2016-09-01-arrow-huss-magic-room1.jpg",
+      "description": "The manufacturer’s sheet, reproduced by The Amusement Parkives, shows the Magic Room entrance and describes the rotating room and stationary platform."
+    },
+    {
+      "name": "Dark Ride Database — Madhouses I, The Origin of the Haunted Swing",
+      "url": "https://darkridedatabase.com/madhouses-i-the-origin-of-the-haunted-swing/",
+      "description": "Identifies the sole Arrow-Huss Magic Room as the unit sent from New Orleans to Carowinds for 1985. The later Hersheypark installation was a separate machine."
+    },
+    {
+      "name": "Louisiana World Exposition — official 1984 map",
+      "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg",
+      "description": "The legend and site plan distinguish the six fair neighborhoods, the monorail circuit, the two aerial lines and individual rides."
     }
   ],
   "history": [
     {
-      "date": "1985",
-      "title": "Opened at Carowinds",
+      "date": "1984",
+      "title": "Magic Room in the Great Hall",
+      "description": "The walls rotated around seated visitors during a scene based on the Battle of New Orleans.",
+      "sources": [
+        {
+          "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 19",
+          "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/"
+        },
+        {
+          "name": "Dark Ride Database — Madhouses I, The Origin of the Haunted Swing",
+          "url": "https://darkridedatabase.com/madhouses-i-the-origin-of-the-haunted-swing/"
+        },
+        {
+          "name": "Arrow Huss, Inc. — Magic Room, 1985 catalog",
+          "url": "https://amusementparkives.com/wp-content/uploads/2016/09/2016-09-01-arrow-huss-magic-room1.jpg"
+        },
+        {
+          "name": "Louisiana World Exposition — official 1984 map",
+          "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg"
+        }
+      ],
       "changes": [
+        {
+          "path": "parkId",
+          "newValue": "louisiana-world-exposition"
+        },
+        {
+          "path": "name",
+          "newValue": "Magic Room"
+        },
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "louisiana-world-exposition-the-great-hall"
+        },
+        {
+          "path": "slug",
+          "newValue": "magic-room"
+        },
+        {
+          "path": "environment",
+          "newValue": "indoor"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "arrow-huss-inc"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "arrow-huss-magic-room"
+          }
+        }
+      ]
+    },
+    {
+      "date": "1984-11-11",
+      "title": "Exposition closes",
+      "description": "The fair closed to visitors.",
+      "sources": [
+        {
+          "name": "Bureau International des Expositions — Expo 1984 New Orleans",
+          "url": "https://bie-expo.bie-paris.org/site/en/1984-new-orleans"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "Opens as Blackbeard’s Revenge at Carowinds",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "louisiana-world-exposition",
+          "newValue": "q2940113"
+        },
+        {
+          "path": "name",
+          "oldValue": "Magic Room",
+          "newValue": "Blackbeard’s Revenge"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "louisiana-world-exposition-the-great-hall"
+        },
+        {
+          "path": "slug",
+          "oldValue": "magic-room",
+          "newValue": "carowinds-blackbeards-revenge"
+        }
+      ],
+      "description": "The rotating room moved from New Orleans to Carowinds, where it had a pirate theme.",
+      "sources": [
+        {
+          "name": "Dark Ride Database — Madhouses I, The Origin of the Haunted Swing",
+          "url": "https://darkridedatabase.com/madhouses-i-the-origin-of-the-haunted-swing/"
+        },
+        {
+          "name": "Installation history — Blackbeard’s Revenge",
+          "url": "https://coasterpedia.net/wiki/Blackbeard%27s_Revenge_(Carowinds)"
         }
       ]
     },
@@ -42,7 +175,21 @@
           "newValue": "removed",
           "oldValue": "operating"
         }
+      ],
+      "sources": [
+        {
+          "name": "Installation history — Blackbeard’s Revenge",
+          "url": "https://coasterpedia.net/wiki/Blackbeard%27s_Revenge_(Carowinds)"
+        },
+        {
+          "name": "Dark Ride Database — Blackbeard’s Revenge",
+          "url": "https://darkridedatabase.com/rides/blackbeards-revenge/"
+        }
       ]
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "arrow-huss-inc"
+  ],
+  "environment": "indoor"
 }
