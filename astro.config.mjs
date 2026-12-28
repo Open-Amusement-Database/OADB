@@ -30,6 +30,8 @@ export default defineConfig({
     "/parks/wheeler-riverfront-plaza": "/rides/wheeler-ferris-wheel",
     "/parks/wheeler-riverfront-plaza/rides": "/rides/wheeler-ferris-wheel",
     "/parks/wheeler-riverfront-plaza/wheeler-ferris-wheel": "/rides/wheeler-ferris-wheel",
+    "/parks/tokyo-disney-resort": "/resorts/tokyo-disney-resort",
+    "/parks/tokyo-disney-resort/rides": "/resorts/tokyo-disney-resort",
     "/parks/toverland/villa-phobia": "/parks/toverland/villa-fiasko",
     "/parks/six-flags-fiesta-texas/spinnaker": "/parks/six-flags-fiesta-texas/wagon-wheel",
     "/parks/indiana-beach/la-feria-cascabel": "/parks/la-feria-chapultepec-magico/la-feria-cascabel",

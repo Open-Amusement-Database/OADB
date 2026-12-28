@@ -4,8 +4,6 @@
   "wikidataId": "Q605492",
   "draft": false,
   "name": "Tokyo Disney Resort",
-  "localName": "東京ディズニーリゾート",
-  "status": "operating",
   "website": "https://www.tokyodisneyresort.jp/",
   "address": {
     "streetAddress": "舞浜1-1",
@@ -31,8 +29,7 @@
   ],
   "operation": [
     {
-      "organizationId": "oriental-land-company",
-      "effectiveFrom": "1983-04-15"
+      "organizationId": "oriental-land-company"
     }
   ],
   "socials": {
@@ -44,9 +41,14 @@
   },
   "sources": [
     {
+      "name": "Oriental Land — Development into Tokyo Disney Resort",
+      "url": "https://www.olc.co.jp/en/company/history/history06.html",
+      "description": "Describes the development of the Maihama resort around Tokyo Disneyland, the announcement of its name in 1998 and the addition of Tokyo DisneySea in 2001."
+    },
+    {
       "name": "日本語版ウィキペディア — 東京ディズニーリゾート",
       "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",
-      "description": "The site opened with Tokyo Disneyland on 1983-04-15. Tokyo DisneySea opened on 2001-09-04. Operated by 株式会社オリエンタルランド. The two parks, hotels, Ikspiari, and the monorail were not added here. The area figures were round and were not stored. Checked 2026-11-29."
+      "description": "Dates the opening of Tokyo Disneyland to 15 April 1983 and Tokyo DisneySea to 4 September 2001. Names Oriental Land as the operator."
     },
     {
       "name": "OpenStreetMap contributors",
@@ -64,9 +66,9 @@
       "description": "The location is a point inside the mapped boundary of 東京ディズニーリゾート. OpenStreetMap contributors, ODbL."
     },
     {
-      "name": "Tokyo Disney Resort — English",
+      "name": "Tokyo Disney Resort — Parks",
       "url": "https://www.tokyodisneyresort.jp/en/",
-      "description": "The resort uses Tokyo Disney Resort in English."
+      "description": "The resort lists Tokyo Disneyland and Tokyo DisneySea as its two theme parks."
     },
     {
       "name": "東京ディズニーリゾート",
@@ -77,14 +79,40 @@
   "history": [
     {
       "date": "1983-04-15",
-      "title": "Opened",
-      "description": "Tokyo Disneyland opened. Tokyo DisneySea opened on 2001-09-04.",
-      "changes": [
+      "title": "Tokyo Disneyland opened",
+      "description": "Tokyo Disneyland was the first theme park on the Maihama site.",
+      "sources": [
         {
-          "path": "status",
-          "newValue": "operating"
+          "name": "日本語版ウィキペディア — 東京ディズニーリゾート",
+          "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",
+          "description": "Dates the opening of Tokyo Disneyland to 15 April 1983 and Tokyo DisneySea to 4 September 2001. Names Oriental Land as the operator."
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Resort name announced",
+      "description": "Oriental Land announced the name Tokyo Disney Resort (東京ディズニーリゾート).",
+      "sources": [
+        {
+          "name": "Oriental Land — Development into Tokyo Disney Resort",
+          "url": "https://www.olc.co.jp/en/company/history/history06.html",
+          "description": "Describes the development of the Maihama resort around Tokyo Disneyland, the announcement of its name in 1998 and the addition of Tokyo DisneySea in 2001."
+        }
+      ]
+    },
+    {
+      "date": "2001-09-04",
+      "title": "Tokyo DisneySea opened",
+      "description": "Tokyo DisneySea became the second theme park at the resort.",
+      "sources": [
+        {
+          "name": "日本語版ウィキペディア — 東京ディズニーリゾート",
+          "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",
+          "description": "Dates the opening of Tokyo Disneyland to 15 April 1983 and Tokyo DisneySea to 4 September 2001. Names Oriental Land as the operator."
         }
       ]
     }
-  ]
+  ],
+  "kind": "resort"
 }

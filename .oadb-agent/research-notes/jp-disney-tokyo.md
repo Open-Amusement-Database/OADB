@@ -1,18 +1,5 @@
 # Tokyo Disney Resort research backlog
 
-## Dependency: Oriental Land Company (operator)
-
-- **Entity:** parks `q843997`, `q1202341`, `q605492` — `operation` / ownership lanes
-- **Gap:** Operator is Oriental Land Company under Disney license; no organization record linked yet.
-- **Evidence:** [Wikidata Q843997](https://www.wikidata.org/wiki/Q843997) operator statements; [Tokyo Disney Resort official site](https://www.tokyodisneyresort.jp/top.html).
-- **Next step:** Coordinator creates/links `oriental-land-company` org and park `operation` entries.
-
-## Dependency: resort destination wiring
-
-- **Entity:** parks `q843997`, `q1202341` — `destinationId`
-- **Gap:** Resort is modeled as park `q605492` but no `destinations/` child record for two-park membership.
-- **Next step:** Coordinator adds destination record and sets `destinationId` on both gates.
-
 ## Park regions (lands)
 
 - **Entity:** all attractions — `enclosingParkRegionId`

@@ -33,12 +33,6 @@ Scope: Ghibli Park, Yomiuriland, Yokohama Cosmo World, Parque España–Shima Sp
 - **Evidence:** https://www.parque-net.com/attraction/pyrenees.html
 - **Next:** RCDB/Commons discovery only until reuse cleared.
 
-### PokéPark Kanto on Yomiuriland parkId
-
-- **Gap:** Planned facility (Wikidata Q132181320) attached to operating park; may need relocation or `planned` status review.
-- **Evidence:** https://www.yomiuriland.com/ (no operating PokéPark listing)
-- **Next:** Confirm whether record should move or stay as announced future site.
-
 ### Manufacturer records (deps)
 
 - Bandit → Togo (Q806326 / Commons); no `togo` org in OADB.
