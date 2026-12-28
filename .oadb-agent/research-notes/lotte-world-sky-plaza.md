@@ -1,0 +1,3 @@
+# Lotte World Sky Plaza
+
+- **Permit holder and last service.** Trace the [16 May 1997 administrative appeal](https://www.hankyung.com/article/1997052100271) in 부산광역시 행정심판 records and the 부산진구 유기장업 register for 부전2동 503. Check for a stay, a replacement 기타유기장 licence or surrender after the 27 May deadline. The [1996 commercial](https://www.kobaco.co.kr/site/admuseum/archive/advertising/1?adtDefaultYear=false&arcCategory=1&arcUse=true&cp=973&metaCode1=video&sortDirection=DESC&sortOrder=ARC_YEAR) identifies Hotel Lotte as advertiser. A dated licence or admission contract would establish the operating entity.
