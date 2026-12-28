@@ -40,14 +40,35 @@
       "name": "IANA Time Zone Database — country and zone table",
       "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
       "description": "Lists Europe/Minsk for Belarus."
+    },
+    {
+      "name": "OpenStreetMap contributors — Dreamland",
+      "url": "https://www.openstreetmap.org/way/39314693/history/16",
+      "description": "The point is inside the theme park footprint at 80 Orlovskaya Street as mapped in August 2021, before demolition. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Minsk",
+      "url": "https://www.openstreetmap.org/relation/59195",
+      "description": "Minsk city is the level 4 boundary, separate from the surrounding region. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Tsentralny District",
+      "url": "https://www.openstreetmap.org/relation/59249",
+      "description": "The site lies in this level 9 district of Minsk. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "AFN — planned June opening",
+      "url": "https://afnfn.com/news/i/31085",
+      "description": "The developer announced 28 June 2003 for the first phase on Orlovskaya Street. This supports the June chronology without confirming an exact opening day."
     }
   ],
-  "draft": true,
+  "draft": false,
   "status": "defunct",
   "address": {
     "locality": "Minsk",
     "countryCode": "BY",
-    "full": "Orlovskaya Street at Pobediteley Avenue, Minsk, Belarus"
+    "full": "Orlovskaya Street at Pobediteley Avenue, Minsk, Belarus",
+    "streetAddress": "80 Orlovskaya Street"
   },
   "localName": "Дримлэнд",
   "areaHectares": 20,
@@ -177,5 +198,23 @@
       ]
     }
   ],
-  "timezone": "Europe/Minsk"
+  "timezone": "Europe/Minsk",
+  "geo": {
+    "lat": 53.932,
+    "lng": 27.518
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Belarus"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Minsk"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Tsentralny District"
+    }
+  ]
 }
