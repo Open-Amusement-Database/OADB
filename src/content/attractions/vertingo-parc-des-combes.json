@@ -8,9 +8,14 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Parc des Combes — official page",
+      "name": "Parc des Combes — Vertingo",
       "url": "https://parcdescombes.com/les-attractions/vertingo/",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "Official ride description and rider requirements."
+    },
+    {
+      "name": "Parc des Combes — 2026 visitor map",
+      "url": "https://parcdescombes.com/wp-content/uploads/2026/02/depl26web.pdf#page=3",
+      "description": "Map key 6 on page 3 identifies the ride and its access rules."
     },
     {
       "name": "French Wikipedia — Parc touristique des Combes",
@@ -18,11 +23,26 @@
       "description": "Attraction inventory names manufacturer; checked 2026-11-23."
     }
   ],
-  "description": "Sur le Vertingo , six enfants et adultes sont projetés à une hauteur d&rsquo;environ 6 mètres. La descente ne se fait pas d&rsquo;une traite mais par à-coups successifs provoquant surprise et excitation ! La séance se répète plusieurs fois avant que les passagers ne retrouvent la terre ferme.",
+  "description": "Six riders rise about six metres up the tower above the summer toboggan run. The seats bounce down in short drops before climbing again.",
   "heightRestrictionCm": {
-    "min": 90
+    "min": 90,
+    "minUnaccompanied": 100
   },
   "manufacturerIds": [
     "zamperla"
+  ],
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "2004",
+      "title": "Opens at Parc des Combes",
+      "sources": [
+        {
+          "name": "Parc des Combes — Histoire du Parc",
+          "url": "https://parcdescombes.com/histoire-du-parc/",
+          "description": "The operator dates the railway’s development and the introduction of the park’s rides."
+        }
+      ]
+    }
   ]
 }

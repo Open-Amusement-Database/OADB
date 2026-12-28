@@ -8,9 +8,14 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Parc des Combes — official page",
+      "name": "Parc des Combes — La Grande Roue",
       "url": "https://parcdescombes.com/les-attractions/la-grande-roue/",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "Official ride description and rider requirements."
+    },
+    {
+      "name": "Parc des Combes — 2026 visitor map",
+      "url": "https://parcdescombes.com/wp-content/uploads/2026/02/depl26web.pdf#page=3",
+      "description": "Map key 7 on page 3 identifies the ride and its access rules."
     },
     {
       "name": "2019 dans les parcs de loisirs",
@@ -22,8 +27,25 @@
       "description": "Attraction inventory names manufacturer; checked 2026-11-23."
     }
   ],
-  "description": "Une vue à 360 degrés, 25 mètres de hauteur au point culminant du Parc des Combes, la Grande Roue offre de superbes vues sur le Morvan, la ville du Creusot et même par temps clair le Mont Blanc !",
+  "description": "This 25-metre Ferris wheel stands at the highest point in the park, overlooking Le Creusot and the Morvan.",
   "manufacturerIds": [
     "technical-park"
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 140
+  },
+  "history": [
+    {
+      "date": "2019",
+      "title": "Opens at Parc des Combes",
+      "sources": [
+        {
+          "name": "Parc des Combes — Histoire du Parc",
+          "url": "https://parcdescombes.com/histoire-du-parc/",
+          "description": "The operator dates the railway’s development and the introduction of the park’s rides."
+        }
+      ]
+    }
   ]
 }

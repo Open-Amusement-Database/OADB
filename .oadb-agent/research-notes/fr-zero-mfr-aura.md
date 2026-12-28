@@ -24,10 +24,6 @@ Ledger: `.oadb-agent/research-runs/fr-2026-11-23/zero-mfr-aura.json`.
 
 ## Not linked (eligible evidence missing)
 
-### Parc des Combes
-
-Flats without row in Wikipedia annual tables or park article: Aeroplanes, Escadrille, Montgolfières, Nautic Jet, Petites chaises volantes, Ronde des écureuils, Tyrolienne, Vertingo, Luge d'été (Wiegand product — no eligible row beyond Alpine Coaster), Bis2fly (RES Rides 2027 announced), Carrousel (Concept 1900).
-
 ### Parc Fenestre
 
 Le T'es à Bord, Niouk Pearl, Fenes'Tower, tapsis volants, carrousel 1900, etc. — no manufacturer on official pages; Le T'es à Bord opening 2021 lacks French Wikipedia new-install row in tables checked.

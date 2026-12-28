@@ -8,9 +8,14 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Parc des Combes — official page",
+      "name": "Parc des Combes — Montgolfières",
       "url": "https://parcdescombes.com/les-attractions/montgolfieres/",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The ride page gives a minimum age of one in addition to the accompaniment rule on the map."
+    },
+    {
+      "name": "Parc des Combes — 2026 visitor map",
+      "url": "https://parcdescombes.com/wp-content/uploads/2026/02/depl26web.pdf#page=3",
+      "description": "Map key 2 on page 3 identifies the ride and its access rules."
     },
     {
       "name": "French Wikipedia — Parc touristique des Combes",
@@ -18,8 +23,25 @@
       "description": "Attraction inventory names manufacturer; checked 2026-11-23."
     }
   ],
-  "description": "Les Montgolfières vous élèvent à une dizaine de mètres dans le ciel !",
+  "description": "Eight balloon baskets rise around a central mast. Each basket spins as it travels and carries two adults and two children. Riders must be at least one year old.",
   "manufacturerIds": [
     "zamperla"
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120
+  },
+  "history": [
+    {
+      "date": "2013",
+      "title": "Opens at Parc des Combes",
+      "sources": [
+        {
+          "name": "Parc des Combes — Histoire du Parc",
+          "url": "https://parcdescombes.com/histoire-du-parc/",
+          "description": "The operator dates the railway’s development and the introduction of the park’s rides."
+        }
+      ]
+    }
   ]
 }
