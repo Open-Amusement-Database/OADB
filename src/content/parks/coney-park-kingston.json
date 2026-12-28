@@ -2,7 +2,7 @@
   "id": "coney-park-kingston",
   "slug": "coney-park-kingston",
   "name": "Coney Park",
-  "draft": true,
+  "draft": false,
   "status": "defunct",
   "address": {
     "locality": "Ferry",
@@ -45,6 +45,26 @@
       "name": "IANA time zone database",
       "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
       "description": "Lists America/Jamaica for Jamaica."
+    },
+    {
+      "name": "OpenStreetMap contributors — Hydel Group of Schools",
+      "url": "https://www.openstreetmap.org/node/3664730502",
+      "description": "The modern school is a proxy for the former amusement grounds identified in the Jamaica Observer interview. The precise historical boundary is unknown. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Ferry Inn",
+      "url": "https://www.openstreetmap.org/way/758440483",
+      "description": "The surviving inn building is immediately east of the school site. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Saint Catherine",
+      "url": "https://www.openstreetmap.org/relation/1637037",
+      "description": "The site is in Saint Catherine parish, level 6, within the historical county of Middlesex. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "UCLG and OECD — Jamaica territorial organisation",
+      "url": "https://www.uclg-localfinance.org/sites/default/files/JAMAICA-LATAM-V3.pdf#page=1",
+      "description": "The parish is the relevant level of local government. The three historical counties have no administrative role."
     }
   ],
   "history": [
@@ -63,6 +83,12 @@
         {
           "name": "Coasterpedia — Coney Park operating seasons and Pinfari coaster",
           "url": "https://coasterpedia.net/wiki/Coney_Park_(Jamaica)"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
         }
       ]
     },
@@ -84,6 +110,25 @@
         }
       ],
       "description": "Coaster histories report a final season in 1995. A history of the Ferry Inn mentions operation in December 1996. The closing date remains uncertain."
+    }
+  ],
+  "geo": {
+    "lat": 18.0249032,
+    "lng": -76.8750413,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Jamaica"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Middlesex County"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Saint Catherine"
     }
   ]
 }

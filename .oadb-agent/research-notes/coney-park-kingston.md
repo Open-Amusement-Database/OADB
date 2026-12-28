@@ -1,0 +1,3 @@
+# Coney Park at Ferry
+
+The [Hydel school pin](https://www.openstreetmap.org/node/3664730502) represents the area identified in the [Jamaica Observer interview](https://www.jamaicaobserver.com/2024/07/14/content-creator-matthew-buddan-preserving-jamaicas-hidden-history/). The [inn chronology](https://jamaicahotelhistory.com/ferryinn.htm) places the seven acres beside the [Ferry Inn](https://www.openstreetmap.org/way/758440483). A period site plan or registered lease could fix the extent of the rides. The inn chronology also mentions operation in December 1996, after the [reported final season](https://coasterpedia.net/wiki/Coney_Park_(Jamaica)). A dated ticket or local advertisement would help distinguish the last admissions from the end of the Pinfari coaster.
