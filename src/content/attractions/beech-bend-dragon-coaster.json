@@ -1,13 +1,13 @@
 {
   "id": "beech-bend-dragon-coaster",
-  "slug": "beech-bend-dragon-coaster",
+  "slug": "dragon-coaster",
   "draft": false,
-  "parkId": "q2893617",
+  "parkId": "in-the-game-funtrackers",
   "name": "Dragon Coaster",
   "status": "removed",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Wisdom Rides Orient Express steel kiddie roller coaster (14-passenger 7-car train) operated at Beech Bend until an August 15, 2015 derailment, after which it was removed, replaced by Spinning Out in 2016, and relocated to In The Game Funtrackers in Corpus Christi, Texas (operated August 26, 2016 to 2020).",
+  "description": "A Wisdom Orient Express children’s coaster with a seven-car train seating 14 riders. It ran at Beech Bend in Kentucky and later at Funtrackers in Corpus Christi, Texas.",
   "manufacturerIds": [
     "wisdom-rides"
   ],
@@ -45,12 +45,37 @@
     {
       "name": "Coasterpedia: Dragon Coaster (In The Game Funtrackers)",
       "url": "https://coasterpedia.net/wiki/Dragon_Coaster_(In_The_Game_Funtrackers)",
-      "description": "CC BY-SA ride documentation and specifications. Checked 2026-12-05."
+      "description": "Traces the Wisdom ride from Beech Bend to Funtrackers and reports August 26, 2016 and 2020 as the Texas opening and closing dates. Park management independently confirms a late-summer addition. The exact dates rely on this secondary account."
     },
     {
       "name": "Wikipedia: Beech Bend",
       "url": "https://en.wikipedia.org/wiki/Beech_Bend",
       "description": "Secondary park history and attraction roster reference. Checked 2026-12-05."
+    },
+    {
+      "name": "Theme Park Review — Dave Bowers at Rumblefest, May 28, 2006",
+      "url": "https://themeparkreview.com/forum/topic/9593-tr-rumblefest-beech-bend-park-may-28-dave-bowers/",
+      "description": "The author rode the former Amusements of America Looping Star with its new train and the Wisdom Dragon Coaster. He also recorded a Mangels kiddie whip near the Convoy ride."
+    },
+    {
+      "name": "Play Meter — Funtrackers, February 2017, p. 38",
+      "url": "https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-2017-02/PlayMeter-2017-02-024.pdf#page=1",
+      "description": "The manager and a Family Entertainment Group executive describe the acquisition about two years earlier, the nearly 11-acre site at 9605 S. Padre Island Drive and Dragon Coaster’s addition at the end of summer 2016."
+    },
+    {
+      "name": "Funtrackers — Dragon Coaster, April 4, 2018",
+      "url": "https://www.youtube.com/watch?v=IN2JRJDnqKs",
+      "description": "The park promoted Dragon Coaster in its own video description under the Funtrackers Family Fun Center name."
+    },
+    {
+      "name": "Richard Bannister — Corpus Christi visit, August 20, 2021",
+      "url": "https://www.bannister.org/coasters/trips/2021/0820.htm",
+      "description": "A first-person account describes riding the newly installed SBF figure-eight spinning coaster Storm Chaser at In The Game Funtrackers."
+    },
+    {
+      "name": "Texas Department of Insurance — amusement ride stickers, December 1, 2026",
+      "url": "https://tdi.texas.gov/COMMERCIAL/lcamcurrentsticker.html",
+      "description": "Record 492 identifies Family Entertainment Group LLC doing business as Funtrackers in Corpus Christi. Stickers 64843–64852 expire January 31, 2027. They cover ten attractions including Frog Hopper, Himalaya, Lightning Drop & Twist Tower, bumper cars and Storm Chaser."
     }
   ],
   "history": [
@@ -74,14 +99,7 @@
     },
     {
       "date": "2015-08-15",
-      "title": "Closes after derailment and removed",
-      "changes": [
-        {
-          "path": "status",
-          "oldValue": "operating",
-          "newValue": "removed"
-        }
-      ],
+      "title": "Dragon Coaster derails at Beech Bend",
       "sources": [
         {
           "name": "NewsChannel 5 Nashville (2015-08-16)",
@@ -91,9 +109,70 @@
           "name": "Coasterpedia: Dragon Coaster (In The Game Funtrackers)",
           "url": "https://coasterpedia.net/wiki/Dragon_Coaster_(In_The_Game_Funtrackers)",
           "description": "CC BY-SA ride documentation and specifications. Checked 2026-12-05."
+        },
+        {
+          "name": "Wikipedia: Beech Bend",
+          "url": "https://en.wikipedia.org/wiki/Beech_Bend"
         }
       ],
-      "description": "Removed after August 15, 2015 derailment; later relocated to In The Game Funtrackers in Corpus Christi, Texas (opened August 26, 2016, closed 2020)."
+      "description": "The ride derailed on August 15. Beech Bend later removed it and added Spinning Out in 2016. The exact removal date is unknown."
+    },
+    {
+      "date": "2016-08-26",
+      "title": "Dragon Coaster opens at Funtrackers",
+      "description": "Coasterpedia dates the opening to August 26. The management interview places the addition at the end of summer 2016.",
+      "sources": [
+        {
+          "name": "Coasterpedia: Dragon Coaster (In The Game Funtrackers)",
+          "url": "https://coasterpedia.net/wiki/Dragon_Coaster_(In_The_Game_Funtrackers)"
+        },
+        {
+          "name": "Play Meter — Funtrackers, February 2017, p. 38",
+          "url": "https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-2017-02/PlayMeter-2017-02-024.pdf#page=1"
+        },
+        {
+          "name": "Funtrackers — Dragon Coaster, April 4, 2018",
+          "url": "https://www.youtube.com/watch?v=IN2JRJDnqKs"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q2893617",
+          "newValue": "in-the-game-funtrackers"
+        },
+        {
+          "path": "slug",
+          "oldValue": "beech-bend-dragon-coaster",
+          "newValue": "dragon-coaster"
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Dragon Coaster ends its run at Funtrackers",
+      "description": "Coasterpedia gives 2020 as the last year. The SBF Storm Chaser documented in 2021 was a different coaster. The exact removal date is unknown.",
+      "sources": [
+        {
+          "name": "Coasterpedia: Dragon Coaster (In The Game Funtrackers)",
+          "url": "https://coasterpedia.net/wiki/Dragon_Coaster_(In_The_Game_Funtrackers)"
+        },
+        {
+          "name": "Richard Bannister — Corpus Christi visit, August 20, 2021",
+          "url": "https://www.bannister.org/coasters/trips/2021/0820.htm"
+        },
+        {
+          "name": "Texas Department of Insurance — amusement ride stickers, December 1, 2026",
+          "url": "https://tdi.texas.gov/COMMERCIAL/lcamcurrentsticker.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
     }
   ]
 }
