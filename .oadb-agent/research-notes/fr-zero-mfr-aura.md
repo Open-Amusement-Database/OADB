@@ -36,9 +36,9 @@ Le T'es à Bord, Niouk Pearl, Fenes'Tower, tapsis volants, carrousel 1900, etc. 
 
 Botanical and miniature exhibits are park-built or scenic; do not invent OEMs.
 
-### Kid Parc / Parc de la Vallée
+### Kid Parc
 
-Most family flats lack Wikipedia manufacturer column; 2023 « Grande roue des Pirates » (Technical Park) does not map clearly to `la-tour-de-chute-2-kid-parc` without park confirmation. Chenille Vallée (Pinfari 2020, Vallée) may not match `MAGIC POMME` naming — verify before linking.
+Most family flats lack Wikipedia manufacturer column; 2023 « Grande roue des Pirates » (Technical Park) does not map clearly to `la-tour-de-chute-2-kid-parc` without park confirmation.
 
 ### Touroparc
 

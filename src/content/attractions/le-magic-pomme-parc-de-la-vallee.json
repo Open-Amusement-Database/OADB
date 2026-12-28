@@ -9,14 +9,206 @@
   "environment": "outdoor",
   "sources": [
     {
-      "name": "Parc de la Vallée — attractions",
+      "name": "Parc de la Vallée — MAGIC POMME",
       "url": "https://parcdelavallee.fr/attraction/le-magic-pomme/",
-      "description": "Official attraction page; checked 2026-11-23."
+      "description": "The current page gives 90 cm with a companion and 120 cm alone. The 2026 chart and the park’s dedicated height graphic both give 95 cm with a companion."
+    },
+    {
+      "name": "Parc de la Vallée — 2026 visitor map and height chart",
+      "url": "https://parcdelavallee.fr/wp-content/uploads/2026/05/flyer-parc-de-la-vallee.pdf#page=2",
+      "description": "No. 16. The dated chart gives a 95 cm minimum and requires accompaniment below 120 cm. This agrees with the dedicated graphic and the earlier ride guide."
+    },
+    {
+      "name": "Parc de la Vallée — Magic Pomme height chart",
+      "url": "https://parcdelavallee.fr/wp-content/uploads/2023/02/taille-magic-pomme.jpg",
+      "description": "The interactive map specifies 0.95 m accompanied and 1.20 m alone."
+    },
+    {
+      "name": "Parc de la Vallée — Magic Pomme Vallée",
+      "url": "https://commande.parcdelavallee.fr/attractions/magic-pomme-vallee/",
+      "description": "The earlier guide explicitly distinguishes 95 cm with a companion from 120 cm alone."
+    },
+    {
+      "name": "Themeparkfreaks — Magic Pomme",
+      "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-magic-pomme-parc-de-la-vallee/",
+      "description": "Traces the Pinfari Big Apple MB28 from Nigloland, where it operated as Chenille from 1997 through 2019, to Massais in 2020. Reports 95 cm with a companion and 120 cm alone."
+    },
+    {
+      "name": "Coasterrider — Parc de la Vallée, 12 July 2020",
+      "url": "https://coasterrider.fr/parc/parc-de-la-vallee/12-juillet-2020",
+      "description": "The visitor identifies the repainted Pinfari coaster at Massais as the former Nigloland machine."
+    },
+    {
+      "name": "Richard Bannister — Parc de la Vallée, 20 April 2022",
+      "url": "https://www.bannister.org/coasters/trips/2022/0420.htm#parc_de_la_vallee",
+      "description": "Identifies Chenille Vallée as a Pinfari MB28 acquired from Nigloland. The two earlier apple coasters at Massais were separate machines."
+    },
+    {
+      "name": "Pretparken.be — La Chenille, Nigloland",
+      "url": "https://www.pretparken.be/NL/Attractie/1819/La-Chenille",
+      "description": "Identifies the Big Apple MB28, its 1997–2019 run at Nigloland and its move to Parc de la Vallée in 2020."
+    },
+    {
+      "name": "Nigloland — 2017 park brochure, pp. 4 and 8",
+      "url": "https://www.aube-champagne.com/assets/uploads/2017/01/Brochure-Nigloland-2017.pdf#page=4",
+      "description": "Nigloland lists the ride as La Chenille among its family attractions."
+    },
+    {
+      "name": "Interpark — Pinfari models",
+      "url": "https://www.roller-coaster.it/pinfari-models/",
+      "description": "The Pinfari catalogue identifies the Big Apple MB 28 and illustrates the layout."
     }
   ],
-  "description": "Menu Venir au parc MAGIC POMME Retour aux attractions parfait pour toute la famille Le grand huit pour toute la famille. Si vous aimez les montagnes russes vous aimerez le Magic Pomme.",
+  "description": "A family roller coaster with a caterpillar train that passes through a giant apple.",
   "heightRestrictionCm": {
-    "min": 900,
-    "minUnaccompanied": 300
-  }
+    "min": 95,
+    "minUnaccompanied": 120
+  },
+  "manufacturerIds": [
+    "pinfari"
+  ],
+  "history": [
+    {
+      "date": "1997",
+      "title": "La Chenille opens at Nigloland",
+      "sources": [
+        {
+          "name": "Themeparkfreaks — Magic Pomme",
+          "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-magic-pomme-parc-de-la-vallee/",
+          "description": "Traces the Pinfari Big Apple MB28 from Nigloland, where it operated as Chenille from 1997 through 2019, to Massais in 2020. Reports 95 cm with a companion and 120 cm alone."
+        },
+        {
+          "name": "Pretparken.be — La Chenille, Nigloland",
+          "url": "https://www.pretparken.be/NL/Attractie/1819/La-Chenille",
+          "description": "Identifies the Big Apple MB28, its 1997–2019 run at Nigloland and its move to Parc de la Vallée in 2020."
+        },
+        {
+          "name": "Nigloland — 2017 park brochure, pp. 4 and 8",
+          "url": "https://www.aube-champagne.com/assets/uploads/2017/01/Brochure-Nigloland-2017.pdf#page=4",
+          "description": "Nigloland lists the ride as La Chenille among its family attractions."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3341433"
+        },
+        {
+          "path": "name",
+          "newValue": "La Chenille"
+        },
+        {
+          "path": "slug",
+          "newValue": "la-chenille"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "pinfari-big-apple-mb28"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "pinfari"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
+      "date": "2009-08-16",
+      "title": "The caterpillar train at Nigloland",
+      "sources": [
+        {
+          "name": "Freddo — Chenille, 16 August 2009",
+          "url": "https://commons.wikimedia.org/wiki/File:Chenille_Nigloland.JPG",
+          "description": "The dated photograph shows the green caterpillar train on the wooded course at Nigloland."
+        }
+      ],
+      "imageIds": [
+        "161a506f-fe9b-4a90-a083-45e15ba37dc6"
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Last season at Nigloland",
+      "sources": [
+        {
+          "name": "Themeparkfreaks — Magic Pomme",
+          "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-magic-pomme-parc-de-la-vallee/",
+          "description": "Traces the Pinfari Big Apple MB28 from Nigloland, where it operated as Chenille from 1997 through 2019, to Massais in 2020. Reports 95 cm with a companion and 120 cm alone."
+        },
+        {
+          "name": "Pretparken.be — La Chenille, Nigloland",
+          "url": "https://www.pretparken.be/NL/Attractie/1819/La-Chenille",
+          "description": "Identifies the Big Apple MB28, its 1997–2019 run at Nigloland and its move to Parc de la Vallée in 2020."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "Magic Pomme opens at Parc de la Vallée",
+      "sources": [
+        {
+          "name": "Coasterrider — Parc de la Vallée, 12 July 2020",
+          "url": "https://coasterrider.fr/parc/parc-de-la-vallee/12-juillet-2020",
+          "description": "The visitor identifies the repainted Pinfari coaster at Massais as the former Nigloland machine."
+        },
+        {
+          "name": "Themeparkfreaks — Magic Pomme",
+          "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-magic-pomme-parc-de-la-vallee/",
+          "description": "Traces the Pinfari Big Apple MB28 from Nigloland, where it operated as Chenille from 1997 through 2019, to Massais in 2020. Reports 95 cm with a companion and 120 cm alone."
+        },
+        {
+          "name": "Richard Bannister — Parc de la Vallée, 20 April 2022",
+          "url": "https://www.bannister.org/coasters/trips/2022/0420.htm#parc_de_la_vallee",
+          "description": "Identifies Chenille Vallée as a Pinfari MB28 acquired from Nigloland. The two earlier apple coasters at Massais were separate machines."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q118541190",
+          "oldValue": "q3341433"
+        },
+        {
+          "path": "name",
+          "newValue": "MAGIC POMME",
+          "oldValue": "La Chenille"
+        },
+        {
+          "path": "slug",
+          "newValue": "le-magic-pomme-parc-de-la-vallee",
+          "oldValue": "la-chenille"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ],
+      "description": "The park bought La Chenille from Nigloland and repainted it for its new home."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "pinfari-big-apple-mb28"
+  },
+  "tags": [
+    "Chenille Vallée"
+  ]
 }
