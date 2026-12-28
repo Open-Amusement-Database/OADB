@@ -7,7 +7,8 @@
   "address": {
     "locality": "Salisbury",
     "region": "Massachusetts",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "Broadway, Salisbury Beach"
   },
   "sources": [
     {
@@ -19,7 +20,64 @@
       "name": "Coasterpedia — City Jet at Wonderland",
       "url": "https://coasterpedia.net/wiki/City_Jet_%28Gillian%27s_Wonderland_Pier%29",
       "description": "Cites Jim Futrell and two 1976 newspapers for the early itinerary. Dates the Ocean City run to 1978–2004. The 2004 trade item dates the move to 1976, the year of the Steel Pier debut."
+    },
+    {
+      "name": "Salisbury Beach — local chronology",
+      "url": "https://salisburybeachmass.com/salisbury-beach-history/",
+      "description": "Dates the opening on Broadway to 1979 and closure and demolition to 2004. The earlier City Jet report places the coaster at Salisbury Beach in 1977, before this reported opening."
+    },
+    {
+      "name": "History of Massachusetts — Salisbury Beach amusements",
+      "url": "https://historyofmassachusetts.org/salisbury-massachusetts-history/",
+      "description": "Describes Pirate’s Fun Park as a separate park from Shaheen’s, with a coaster, carousel and Witch Castle. Puts opening around 1979 and demolition in 2004."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1979",
+      "title": "Pirate’s Fun Park opens on Broadway",
+      "sources": [
+        {
+          "name": "Salisbury Beach — local chronology",
+          "url": "https://salisburybeachmass.com/salisbury-beach-history/",
+          "description": "Dates the opening on Broadway to 1979 and closure and demolition to 2004. The earlier City Jet report places the coaster at Salisbury Beach in 1977, before this reported opening."
+        },
+        {
+          "name": "History of Massachusetts — Salisbury Beach amusements",
+          "url": "https://historyofmassachusetts.org/salisbury-massachusetts-history/",
+          "description": "Describes Pirate’s Fun Park as a separate park from Shaheen’s, with a coaster, carousel and Witch Castle. Puts opening around 1979 and demolition in 2004."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "Pirate’s Fun Park closes and is demolished",
+      "sources": [
+        {
+          "name": "Salisbury Beach — local chronology",
+          "url": "https://salisburybeachmass.com/salisbury-beach-history/",
+          "description": "Dates the opening on Broadway to 1979 and closure and demolition to 2004. The earlier City Jet report places the coaster at Salisbury Beach in 1977, before this reported opening."
+        },
+        {
+          "name": "History of Massachusetts — Salisbury Beach amusements",
+          "url": "https://historyofmassachusetts.org/salisbury-massachusetts-history/",
+          "description": "Describes Pirate’s Fun Park as a separate park from Shaheen’s, with a coaster, carousel and Witch Castle. Puts opening around 1979 and demolition in 2004."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "timezone": "America/New_York"
 }
