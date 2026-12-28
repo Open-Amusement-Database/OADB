@@ -6,11 +6,13 @@
 
 ## Hannibal Park, El Kantaoui
 
-A [2011 Port El Kantaoui account](<https://www.fichier-pdf.fr/2011/12/29/port-el-kantaoui/port-el-kantaoui.pdf#page=2>) places the permanent fair on the former entrance car park in the late 1990s. [Kapitalis](<https://www.kapitalis.com/archive/34-kapital/1368-tunisie-nejib-hachicha-le-roi-des-parcs-de-loisirs.html>) dates Néjib Hachicha’s purchase to about 2001. The original concession and privatisation file could establish the first admission and buyer. Check the current concession against the [ride employer](<https://www.tanitjobs.com/company/873020/complexe-de-loisir-hannibal-park/>) before assigning present ownership. Caroussel is linked to Soukra in the same profile.
+A [2011 Port El Kantaoui account](<https://www.fichier-pdf.fr/2011/12/29/port-el-kantaoui/port-el-kantaoui.pdf#page=2>) places the permanent fair on the former entrance car park in the late 1990s. [Kapitalis](<https://www.kapitalis.com/archive/34-kapital/1368-tunisie-nejib-hachicha-le-roi-des-parcs-de-loisirs.html>) dates Néjib Hachicha’s purchase to about 2001. The original concession and privatisation file could establish the first admission and buyer. Check the current concession against the [ride employer](<https://www.tanitjobs.com/company/873020/complexe-de-loisir-hannibal-park/>) before assigning present ownership.
+
+The [2008 restaurant lease](<https://lake.jort.tn/annonces-legales/fr/2008/038.pdf#page=72>) identifies Najib Hachicha’s Complexe de Loisir Hannibal Parc SARL, B143972001, as lessor at El Kantaoui. Match title numbers in the [2018 mortgage resolution](<https://lake.jort.tn/annonces-legales/fr/2018/072.pdf#page=43>) for tax number 0769108E to the park site and the current employer’s registration. The restaurant lease alone does not establish a park concession.
 
 ## Soukra and Africa Mall
 
-The [2010 acquisition report](<https://www.kapitalis.com/archive/34-kapital/1368-tunisie-nejib-hachicha-le-roi-des-parcs-de-loisirs.html>) identifies Caroussel as the management company for Soukra Parc. A [shared hiring account](<https://www.tanitjobs.com/company/1176258/heaven-park/>) lists December 2026 posts at both Soukra and Africa Mall in Ariana. Check the names and registration numbers on each park’s ticket terms before linking their present operators or owners.
+The [2010 acquisition report](<https://www.kapitalis.com/archive/34-kapital/1368-tunisie-nejib-hachicha-le-roi-des-parcs-de-loisirs.html>) identifies Caroussel as the management company for Soukra Parc. A [shared hiring account](<https://www.tanitjobs.com/company/1176258/heaven-park/>) lists December 2026 posts at both Soukra and Africa Mall in Ariana. Compare current ticket terms with [Caroussel B0358132007](<https://lake.jort.tn/annonces-legales/fr/2010/092.pdf#page=21>). That filing gives no registration number for its 80% purchaser, Société Hannibal Park. Obtain the transfer deed before equating the buyer with the El Kantaoui operator.
 
 ## Tunisia Happy Land Park (Dah Dah)
 
@@ -25,3 +27,13 @@ The [2017 interview](<https://www.destinationtunisie.info/groupe-libanais-zinadi
 ## Lili Land La Marsa
 
 A [2018 filing](<https://lake.jort.tn/annonces-legales/fr/2018/026.pdf#page=35>) names Lili Land Loisirs, RC B 0133742006. Compare the tax number on a Parc Essaada receipt or the municipal concession with 0964470 M. The [March 2016 guide](<https://tunisie.co/article/5474/reserver/golf/bons-plans-511112>) establishes operation by then. The company registration alone cannot date the first public opening.
+
+## Spring Land, Monastir
+
+[BEIC](<https://beic-engineering.com/references/projets-touristiques/>) identifies the former Adam Park. Compare the municipality’s replacement lease with the [2013 confiscation of company shares](<https://lake.jort.tn/annonces-legales/fr/2015/052.pdf#page=61>) and [2017 resolution](<https://lake.jort.tn/annonces-legales/fr/2017/040.pdf#page=40>) of Société Bowling et d’Attraction Touristique, MF 0633647E. The lease or dated tickets should settle the reopening under the Spring Land name and the present operator.
+
+## Manège Venizia
+
+The [centre](https://www.facebook.com/Venizia25511512/) and [business listing](https://www.linkedin.com/company/centre-venizia-d-animation) use both Bekalta and Teboulba in the address. The pin represents the complex on Rue Zbed. [Glartent’s directions](https://www.glartent.com/XX/Unknown/366727253445544/Centre-Venizia-%26-Salle-Des-Fetes-L%27elegance) and [WorldPlaces](https://tunisia.worldplaces.me/stadiums-arenas/25829258-centre-venizia-and-salle-des-fetes-l-elegance.html) locate it within about 50 metres of each other. The [2017 photograph](https://commons.wikimedia.org/wiki/File:Sculpture_elephant,_Tunisie_4_juin_2017.jpg) shows a sculpture at an amusement park in Zebid without identifying signage.
+
+The mapped [Teboulba delegation](https://www.openstreetmap.org/relation/7154981) contains the centre. [El Fadhline](https://www.openstreetmap.org/relation/7111785) and [Teboulba](https://www.openstreetmap.org/relation/7111933) overlap at the finer administrative level, so the recorded hierarchy ends at delegation. A cadastral map or operator invoice could resolve the lower boundary. © OpenStreetMap contributors, ODbL.
