@@ -6,7 +6,7 @@
   "name": "Skylab",
   "status": "removed",
   "attractionType": "ride",
-  "description": "A former spinning ride in the Fest Area.",
+  "description": "A spinning wheel with enclosed cabins that tilted upright as it accelerated. It stood in the Fest Area at The Great Escape.",
   "sources": [
     {
       "name": "Storytown USA, A Retrospective — Skylab",
@@ -15,9 +15,105 @@
     {
       "name": "Wikipedia contributors — Great Escape ride history",
       "url": "https://en.wikipedia.org/wiki/Great_Escape_(amusement_park)"
+    },
+    {
+      "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 31",
+      "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/",
+      "description": "The reproduced Times-Picayune review describes the four-person cabins and the wheel tilting from horizontal to vertical. The accompanying illustration is a rendering."
+    },
+    {
+      "name": "Coasterpedia — Skylab at The Great Escape",
+      "url": "https://coasterpedia.net/wiki/Skylab_%28The_Great_Escape_%26_Splashwater_Kingdom%29",
+      "description": "The installation history identifies the New Orleans Sky Lab as the unit later installed in Queensbury. Lists 60 riders per cycle and the 1986–2000 run."
+    },
+    {
+      "name": "Louisiana World Exposition — official 1984 map",
+      "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg",
+      "description": "The legend and site plan distinguish the six fair neighborhoods, the monorail circuit, the two aerial lines and individual rides."
     }
   ],
   "history": [
+    {
+      "date": "1984",
+      "title": "Skylab in Festival Park",
+      "description": "Four people shared each cabin on the wheel near the Bridge Gate.",
+      "sources": [
+        {
+          "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 31",
+          "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/"
+        },
+        {
+          "name": "Coasterpedia — Skylab at The Great Escape",
+          "url": "https://coasterpedia.net/wiki/Skylab_%28The_Great_Escape_%26_Splashwater_Kingdom%29"
+        },
+        {
+          "name": "Louisiana World Exposition — official 1984 map",
+          "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "louisiana-world-exposition"
+        },
+        {
+          "path": "name",
+          "newValue": "Skylab"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "louisiana-world-exposition-festival-park"
+        },
+        {
+          "path": "slug",
+          "newValue": "skylab"
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-maschinenfabrik"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-skylab"
+          }
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "seatsPerVehicle": 4
+          }
+        }
+      ]
+    },
+    {
+      "date": "1984-11-11",
+      "title": "Exposition closes",
+      "description": "The fair closed to visitors.",
+      "sources": [
+        {
+          "name": "Bureau International des Expositions — Expo 1984 New Orleans",
+          "url": "https://bie-expo.bie-paris.org/site/en/1984-new-orleans"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
     {
       "date": "1986",
       "title": "Opens at Great Escape",
@@ -25,17 +121,64 @@
         {
           "name": "Storytown USA, A Retrospective — Skylab",
           "url": "https://stusa.wordpress.com/park/ride-pages/fest-area/skylab/"
+        },
+        {
+          "name": "Coasterpedia — Skylab at The Great Escape",
+          "url": "https://coasterpedia.net/wiki/Skylab_%28The_Great_Escape_%26_Splashwater_Kingdom%29"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "louisiana-world-exposition",
+          "newValue": "q2496825"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "louisiana-world-exposition-festival-park"
+        },
+        {
+          "path": "slug",
+          "oldValue": "skylab",
+          "newValue": "great-escape-skylab"
+        }
+      ]
+    },
+    {
+      "date": "2000",
+      "title": "Final season at Great Escape",
+      "sources": [
+        {
+          "name": "Wikipedia contributors — Great Escape ride history",
+          "url": "https://en.wikipedia.org/wiki/Great_Escape_(amusement_park)"
+        },
+        {
+          "name": "Coasterpedia — Skylab at The Great Escape",
+          "url": "https://coasterpedia.net/wiki/Skylab_%28The_Great_Escape_%26_Splashwater_Kingdom%29"
         }
       ],
       "changes": [
         {
           "path": "status",
-          "newValue": "operating"
+          "oldValue": "operating",
+          "newValue": "removed"
         }
       ]
     }
   ],
   "manufacturerIds": [
     "huss-maschinenfabrik"
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "huss-skylab"
+  },
+  "environment": "outdoor",
+  "capacity": {
+    "ridersPerCycle": 60
+  }
 }

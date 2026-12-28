@@ -1,0 +1,174 @@
+{
+  "id": "louisiana-world-exposition-rainbow",
+  "slug": "louisiana-world-exposition-rainbow",
+  "draft": false,
+  "name": "Rainbow",
+  "parkId": "louisiana-world-exposition",
+  "status": "removed",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A moving arm carried a row of riders through a series of swings before making full turns. Rainbow stood near the Italian Village.",
+  "rideModel": {
+    "rideModelId": "huss-rainbow"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "enclosingParkRegionId": "louisiana-world-exposition-festival-park",
+  "sources": [
+    {
+      "name": "Louisiana World Exposition — official 1984 map",
+      "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg",
+      "description": "The legend and site plan distinguish the six fair neighborhoods, the monorail circuit, the two aerial lines and individual rides."
+    },
+    {
+      "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 31",
+      "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/",
+      "description": "The newspaper review describes the passenger platform swinging back and forth and then completing full circles."
+    },
+    {
+      "name": "HUSS Rainbow — installation register and US touring history",
+      "url": "https://hussrainbow.weebly.com/",
+      "description": "Lists New Orleans serial 47 717. The ride history reports the trailer conversion, Link Shows by 1985 and Wade Shows from 1993, with fair photographs and a reference to the Montgomery Advertiser."
+    },
+    {
+      "name": "Coasterpedia — Rainbow, Wade Shows",
+      "url": "https://coasterpedia.net/wiki/Rainbow_%28Wade_Shows%29",
+      "description": "Traces the New Orleans installation through Link Shows to Wade Shows. Lists 2014 as the last operating year with Wade."
+    },
+    {
+      "name": "Wikipedia — Rainbow, serial 47717",
+      "url": "https://en.wikipedia.org/wiki/Rainbow_%28ride%29",
+      "description": "Lists the same serial and touring conversion. Accounts differ on which member of the Link family was responsible and on later storage."
+    }
+  ],
+  "history": [
+    {
+      "date": "1984",
+      "title": "Rainbow at the Italian Village",
+      "sources": [
+        {
+          "name": "Louisiana World Exposition — official 1984 map",
+          "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg"
+        },
+        {
+          "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 31",
+          "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/"
+        },
+        {
+          "name": "HUSS Rainbow — installation register and US touring history",
+          "url": "https://hussrainbow.weebly.com/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1984-11-11",
+      "title": "Exposition closes",
+      "sources": [
+        {
+          "name": "Bureau International des Expositions — Expo 1984 New Orleans",
+          "url": "https://bie-expo.bie-paris.org/site/en/1984-new-orleans"
+        },
+        {
+          "name": "HUSS Rainbow — installation register and US touring history",
+          "url": "https://hussrainbow.weebly.com/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "title": "On tour with Link Shows",
+      "outsidePark": true,
+      "description": "The former park model traveled on a trailer.",
+      "sources": [
+        {
+          "name": "HUSS Rainbow — installation register and US touring history",
+          "url": "https://hussrainbow.weebly.com/"
+        },
+        {
+          "name": "Wikipedia — Rainbow, serial 47717",
+          "url": "https://en.wikipedia.org/wiki/Rainbow_%28ride%29"
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Joins Wade Shows",
+      "outsidePark": true,
+      "sources": [
+        {
+          "name": "HUSS Rainbow — installation register and US touring history",
+          "url": "https://hussrainbow.weebly.com/"
+        },
+        {
+          "name": "Coasterpedia — Rainbow, Wade Shows",
+          "url": "https://coasterpedia.net/wiki/Rainbow_%28Wade_Shows%29"
+        }
+      ]
+    }
+  ],
+  "travelling": {
+    "name": "Rainbow",
+    "description": "After the New Orleans fair, HUSS Rainbow 47 717 was adapted for travel on a trailer. It toured US fairs with Link Shows and later with Wade Shows.",
+    "sources": [
+      {
+        "name": "HUSS Rainbow — installation register and US touring history",
+        "url": "https://hussrainbow.weebly.com/"
+      },
+      {
+        "name": "Coasterpedia — Rainbow, Wade Shows",
+        "url": "https://coasterpedia.net/wiki/Rainbow_%28Wade_Shows%29"
+      },
+      {
+        "name": "Wikipedia — Rainbow, serial 47717",
+        "url": "https://en.wikipedia.org/wiki/Rainbow_%28ride%29"
+      }
+    ]
+  },
+  "operation": [
+    {
+      "organizationId": "link-shows",
+      "effectiveFrom": "1985",
+      "notes": "US touring operation before Wade Shows.",
+      "sources": [
+        {
+          "name": "HUSS Rainbow — installation register and US touring history",
+          "url": "https://hussrainbow.weebly.com/"
+        },
+        {
+          "name": "Coasterpedia — Rainbow, Wade Shows",
+          "url": "https://coasterpedia.net/wiki/Rainbow_%28Wade_Shows%29"
+        }
+      ]
+    },
+    {
+      "organizationId": "wade-shows",
+      "effectiveFrom": "1993",
+      "effectiveTo": "2014",
+      "notes": "US carnival appearances after the Link Shows period.",
+      "sources": [
+        {
+          "name": "HUSS Rainbow — installation register and US touring history",
+          "url": "https://hussrainbow.weebly.com/"
+        },
+        {
+          "name": "Coasterpedia — Rainbow, Wade Shows",
+          "url": "https://coasterpedia.net/wiki/Rainbow_%28Wade_Shows%29"
+        }
+      ]
+    }
+  ]
+}
