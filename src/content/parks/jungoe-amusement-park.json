@@ -6,7 +6,9 @@
   "localName": "중외공원 놀이시설",
   "address": {
     "locality": "Gwangju",
-    "countryCode": "KR"
+    "countryCode": "KR",
+    "region": "Gwangju",
+    "full": "광주광역시 북구 중외공원 놀이시설"
   },
   "status": "defunct",
   "sources": [
@@ -19,7 +21,46 @@
       "name": "NamuWiki • 해피 피크닉",
       "url": "https://www.namu.moe/w/%ED%95%B4%ED%94%BC%20%ED%94%BC%ED%81%AC%EB%8B%89",
       "description": "The account identifies the two-place vehicles in Kiddy Zone, relocation to Jungoe Park in Gwangju after January 2013 and subsequent removal during the garden redevelopment."
+    },
+    {
+      "name": "IANA • Time zone database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "The KR entry specifies Asia/Seoul."
+    },
+    {
+      "name": "Yonhap • 27 March 2018",
+      "url": "https://www.yna.co.kr/amp/view/AKR20180327116000054",
+      "description": "Places the ten-ride amusement area inside Jungoe Park in Buk-gu, Gwangju. This earlier safety shutdown was temporary."
+    },
+    {
+      "name": "Seoul Shinmun • 22 March 2023",
+      "url": "https://www.seoul.co.kr/news/society/2023/03/22/20230322500049",
+      "description": "The city art museum reported that operation ended in July 2022 and two rides had already been removed for a children’s art garden. The text gives 1981 as the opening year, which conflicts with the 32-year span in the headline."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2022-07",
+      "title": "The amusement area closes",
+      "description": "Gwangju began clearing the rides to make way for a children’s garden within Jungoe Park.",
+      "sources": [
+        {
+          "name": "Yonhap • 21 March 2023",
+          "url": "https://www.yna.co.kr/view/AKR20230321161800054"
+        },
+        {
+          "name": "Seoul Shinmun • 22 March 2023",
+          "url": "https://www.seoul.co.kr/news/society/2023/03/22/20230322500049"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "timezone": "Asia/Seoul"
 }
