@@ -2,7 +2,6 @@
   "id": "flying-island-nagashima-spa-land",
   "slug": "island-fuji",
   "draft": false,
-  "parkId": "q17229517",
   "name": "Island Fuji",
   "status": "operating",
   "attractionType": "ride",
@@ -26,6 +25,11 @@
       "name": "Nagashima Resort — Island Fuji",
       "url": "https://www.nagashima-onsen.co.jp/nabana/fuji/index.html",
       "description": "The destination lists the ride and its operating schedule. Its platform rises 45 metres and rotates for panoramic views."
+    },
+    {
+      "name": "Nabana no Sato — visitor access",
+      "url": "https://www.nagashima-onsen.co.jp/nabana/access/index.html",
+      "description": "The gardens publish their visitor address in Kuwana."
     }
   ],
   "history": [
@@ -60,7 +64,7 @@
         {
           "path": "parkId",
           "oldValue": "q2496699",
-          "newValue": "q17229517"
+          "newValue": null
         },
         {
           "path": "name",
@@ -75,5 +79,29 @@
       ]
     }
   ],
-  "description": "A rotating observation platform that lifts passengers 45 metres above the gardens at Nabana no Sato."
+  "description": "A rotating observation platform that lifts passengers 45 metres above the gardens at Nabana no Sato.",
+  "standaloneAddress": {
+    "locality": "Kuwana",
+    "region": "Mie Prefecture",
+    "countryCode": "JP",
+    "postalCode": "511-1144",
+    "full": "〒511-1144 三重県桑名市長島町駒江漆畑270"
+  },
+  "operation": [
+    {
+      "organizationId": "nagashima-kanko-kaihatsu",
+      "sources": [
+        {
+          "name": "Nagashima Resort — 長島観光開発株式会社 会社案内 (company profile)",
+          "url": "https://www.nagashima-onsen.co.jp/resort/outline.html",
+          "description": "「社名 長島観光開発株式会社…設立 昭和38年（1963）12月7日 開業 昭和39年（1964）11月11日 本社 〒511-1192 三重県桑名市長島町浦安333」; operates the amusement park, seawater pool, hotels, Nabana no Sato and Yuami-no-Shima. Checked 2026-11-28."
+        },
+        {
+          "name": "Nagashima Resort — Island Fuji",
+          "url": "https://www.nagashima-onsen.co.jp/nabana/fuji/index.html",
+          "description": "The destination lists the ride and its operating schedule. Its platform rises 45 metres and rotates for panoramic views."
+        }
+      ]
+    }
+  ]
 }

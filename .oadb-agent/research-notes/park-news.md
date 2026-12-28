@@ -1,6 +1,6 @@
 # Park news follow-up
 
-- **Spoorwegmuseum and Nabana no Sato, draft park pages.** The [Utrecht museum](https://www.spoorwegmuseum.nl/ontdek/nu-in-het-museum/stalen-monsters/) documents its mechanical dark ride. The [Nagashima Resort ride guide](https://www.nagashima-onsen.co.jp/nabana/fuji/index.html) documents Island Fuji in the gardens. Reconcile both venues’ complete public inventories before deciding on publication. For Stalen Monsters, check the museum’s next announcement for reopening or a replacement commitment.
+- **Stalen Monsters, Utrecht.** Watch the [museum’s current notice](https://www.spoorwegmuseum.nl/ontdek/nu-in-het-museum/stalen-monsters/) for reopening or a firm replacement decision. The [reported plans for 2027](https://www.rtvutrecht.nl/nieuws/4136620/spoorwegmuseum-wil-nieuwe-attractie-vanwege-storingen-publiekslieveling) concern planning only.
 
 - **Kampung Coklat, Blitar.** Its [official ride list](https://kampungcoklat.id/wahana-permainan/) includes bumper cars, a locomotive and a monorail. [Suryamalang’s 27 December listing](https://suryamalang.tribunnews.com/jawa-timur/291471/petik-melon-jadi-wahana-baru-di-kampung-coklat-blitar-saat-libur-nataru-20262027) mentions a melon-picking activity. The article body was inaccessible. Confirm the activity with the operator and match the named rides before entering the park and seasonal offering.
 
