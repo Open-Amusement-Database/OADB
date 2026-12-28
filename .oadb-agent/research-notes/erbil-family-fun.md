@@ -1,0 +1,4 @@
+# Family Fun Erbil
+
+- The [park guide](https://www.familyfun-land.com/En_FF_mapAU.html#Bowling) pictures bowling lanes. The [July 2025 tour](https://www.youtube.com/watch?v=ZTUj167gCzA) shows the arcade and billiards, without confirming the lanes. The [2019 operator film](https://www.youtube.com/watch?v=AQjzURsxGts) shows Upside Down House. Seek a current ticket list or a dated closure for each before assigning a status.
+- [Darin Group](https://daringroup.com/success-stories/family-fun/) reports 40 rides, including children's attractions under shared labels in the [guide](https://www.familyfun-land.com/En_FF_mapAU.html). Obtain an itemised price board for any unnamed units and to verify the local names of the miniature rides and slide. A current register could also identify concession operators.

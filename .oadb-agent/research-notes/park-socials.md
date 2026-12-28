@@ -145,13 +145,6 @@ All 1,600 records were screened on 2026-11-18. The audit remains unresolved for 
 - Evidence/discovery: https://www.wikidata.org/wiki/Q4837568; https://suffieldct.myrec.com/info/facilities/details.aspx?FacilityID=14834
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### Baghdad Tourist Island — q12205434
-
-- Record: `src/content/parks/baghdad-tourist-island-q12205434.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q12205434; https://iq.linkedin.com/company/baghdad-tourism-island-%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Barcode - Melbourne Central — q122223955
 
 - Record: `src/content/parks/barcode-melbourne-central-q122223955.json`.
@@ -1310,13 +1303,6 @@ No park-specific site or account verified for কাজীরবাগ ইকো
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11281524; https://www.lunapark-maebashi.com/; https://www.visit-gunma.jp/en/spots/luna-park/; https://www.visit-gunma.jp/en/spots/luna-park/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Luna Park, Tel Aviv — q4519503
-
-- Record: `src/content/parks/luna-park-tel-aviv-q4519503.json`; outcome: `notFound`.
-- Gap: Website and independent discovery paths were checked without an adequately supported account. This does not establish account absence; some sites expose no links or refer to successors.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q4519503; https://iskate-lunapark.co.il/; https://www.sherut-kal.co.il/en/org/luna-park
-- Next: Revisit using a park-specific official social directory or an account linking back to the matching park and location.
-
 ### Lunapark, Łódź — q11764257
 
 - Record: `src/content/parks/lunapark-d-q11764257.json`; outcome: `notInvestigated`.
@@ -1415,12 +1401,6 @@ No park-specific site or account verified for কাজীরবাগ ইকো
 - Evidence/discovery: https://www.wikidata.org/wiki/Q110544507; https://majaland.pl/; https://majaland.pl/
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Manara cliff — q65249749
-
-- Record: `src/content/parks/manara-cliff-q65249749.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q65249749; http://www.cliff.co.il; https://org.nears.me/manara-cliff/
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
 ### MAPS Perak — q27963795
 
@@ -1470,13 +1450,6 @@ No park-specific site or account verified for কাজীরবাগ ইকো
 - Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q97057787; https://bandainamco-am.co.jp/others/mazaria/; https://www.bandainamco.co.jp/files/WEB15-C-005E3808CMAZARIAE3808D20190529E2809711E699.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
-### Mega Land, Tulkarm — q133800244
-
-- Record: `src/content/parks/mega-land-tulkarm-q133800244.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q133800244; https://palestinian-territory.worldplaces.me/view-place/21269723-mega-land-tulkarm.html
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Mega Web — q10854652
 
@@ -2790,13 +2763,6 @@ No park-specific site or account verified for কাজীরবাগ ইকো
 - Evidence/discovery: https://www.wikidata.org/wiki/Q6124403; http://www.selvamagica.com.mx/; https://thedolphinco.com/wp-content/uploads/OE_FICHAS-TECNICAS_ESP_Selva-Magica.pdf
 - Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
 
-### Shahre Gheseh Theme Park — q85976248
-
-- Record: `src/content/parks/shahre-gheseh-theme-park-q85976248.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q85976248; https://www.themeparx.com/
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
 ### Shanghai Disneyland Park — q865312
 
 - Record: `src/content/parks/shanghai-disneyland-park-q865312.json`; outcome: `blocked`.
@@ -2967,13 +2933,6 @@ The [official park page](https://www.newtownplaza.com.hk/snoopys-world/) confirm
 - Record: `src/content/parks/tenpzan-yen-q11442328.json`; outcome: `notInvestigated`.
 - Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
 - Evidence/discovery: https://www.wikidata.org/wiki/Q11442328; https://samo.evroport.ru/search_tour?ADULT=2&CHECKIN_BEG=20261012&CHECKIN_END=20261012&CHILD=0&CURRENCY=1&DOLOAD=1&FREIGHT=1&HOTELS_ANY=1&LANG=eng&MEALS_ANY=1&NIGHTS_FROM=7&NIGHTS_TILL=7&ROOMS_ANY=1&STARS_ANY=1&STATEINC=32&TOURTYPE=198&TOWNFROMINC=2&TOWNS_ANY=1
-- Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
-
-### Tepe Shadi Park — q131150320
-
-- Record: `src/content/parks/tepe-shadi-park-q131150320.json`; outcome: `notInvestigated`.
-- Gap: Screened through Wikidata and available discovery, but primary-account verification remains unresolved; no adequate official site/account established.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q131150320; https://newikis.com/en/Kazerun
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
 ### Terra Encantada — q3518520
@@ -3373,7 +3332,6 @@ Wikidata claims below were not automatically accepted; handles can be historical
 - `src/content/parks/marina-hop-q11341148.json` — https://www.wikidata.org/wiki/Q11341148: instagram = marinahop_official; facebook = kokodakemoruMarinahoppu; youtube = UClCAID8dbD1ii0HuE5F4dNQ. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/marineland-of-canada-q1043956.json` — https://www.wikidata.org/wiki/Q1043956: x = marinelandcan; youtube = UCQ2cj4KraLELx0rmA2CDdTQ; tiktok = marinelandcan; instagram = marinelandofcanada; facebook = MarinelandofCanada. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/mazaria-q97057787.json` — https://www.wikidata.org/wiki/Q97057787: x = mazariasns; instagram = mazariasns. Next: verify against the official website or the profile’s own matching park identity.
-- `src/content/parks/mega-land-tulkarm-q133800244.json` — https://www.wikidata.org/wiki/Q133800244: facebook = megalands. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/mega-web-q10854652.json` — https://www.wikidata.org/wiki/Q10854652: x = MEGAWEB_PR; instagram = megaweb_official; facebook = megawebJP; youtube = UCN-pX1M9uScmI5P_V_BWqRA. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/meruhenmura-q65243130.json` — https://www.wikidata.org/wiki/Q65243130: facebook = marchen.village. Next: verify against the official website or the profile’s own matching park identity.
 - `src/content/parks/mobility-resort-motegi-q1420895.json` — https://www.wikidata.org/wiki/Q1420895: x = motegi_official; instagram = motegi_official; facebook = motegiofficial. Next: verify against the official website or the profile’s own matching park identity.

@@ -2,7 +2,7 @@
   "id": "coney-beach-break-dance",
   "slug": "coney-beach-break-dance",
   "draft": false,
-  "parkId": "q5159577",
+  "parkId": "winter-wonderland-kuwait",
   "name": "Break Dance",
   "sources": [
     {
@@ -44,11 +44,26 @@
       "name": "Rides-4-U — Amusement Today, February 2010, p. 12",
       "url": "https://amusementtoday.com/backissues/at_february_2010_web.pdf#page=12",
       "description": "Ten Astroland rides pictured with maker labels. The year on a unit need not be its first season in Brooklyn."
+    },
+    {
+      "name": "Kirmesforum — WinterWonderLand Kuwait, photographs from 18 October 2023",
+      "url": "https://www.kirmesforum.de/threads/winterwonderland-kuwait-2023-2024.66273/",
+      "description": "Photographs show Break Dance at the 2023 event. A participant identifies the former South Shields ride, consistent with Houghton’s documented itinerary and return from Kuwait."
+    },
+    {
+      "name": "Winter Wonderland Kuwait — season four visitor terms",
+      "url": "https://www.winterland.kw/winterwonderlandseason4",
+      "description": "The fourth season lists Breakdance."
+    },
+    {
+      "name": "Winter Wonderland Kuwait — visitor map",
+      "url": "https://www.winterland.kw/map",
+      "description": "Shows Break Dance near Super Spin."
     }
   ],
   "attractionType": "ride",
   "status": "removed",
-  "description": "HUSS 52913 came to Porthcawl on loan from William Houghton after two years at South Shields.",
+  "description": "William Houghton’s HUSS Break Dance UK spent three seasons in Kuwait before returning to England.",
   "manufacturerIds": [
     "huss-maschinenfabrik"
   ],
@@ -243,7 +258,39 @@
       ]
     },
     {
-      "date": "2026",
+      "date": "2023-10",
+      "title": "At the second edition in Salmiya",
+      "sources": [
+        {
+          "name": "Kirmesforum — WinterWonderLand Kuwait, photographs from 18 October 2023",
+          "url": "https://www.kirmesforum.de/threads/winterwonderland-kuwait-2023-2024.66273/",
+          "description": "Photographs show Break Dance at the 2023 event. A participant identifies the former South Shields ride, consistent with Houghton’s documented itinerary and return from Kuwait."
+        },
+        {
+          "name": "Funfair Entertainment — Houghton returns from Kuwait",
+          "url": "https://funfair-entertainment.de/news/huss-break-dance-uk-houghton-rueckkehr-kuwait-2026",
+          "description": "Reports transport back to England in 2026 after three years in Kuwait."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5159577",
+          "newValue": "winter-wonderland-kuwait"
+        },
+        {
+          "path": "description",
+          "oldValue": "HUSS 52913 came to Porthcawl on loan from William Houghton after two years at South Shields.",
+          "newValue": "William Houghton’s HUSS Break Dance UK spent three seasons in Kuwait before returning to England."
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026-10",
       "title": "Returns to England from Kuwait",
       "sources": [
         {
@@ -251,7 +298,15 @@
           "url": "https://funfair-entertainment.de/news/huss-break-dance-uk-houghton-rueckkehr-kuwait-2026",
           "description": "Reports transport back to England in 2026 after three years in Kuwait."
         }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
       ]
     }
-  ]
+  ],
+  "seasonal": true
 }
