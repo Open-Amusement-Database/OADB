@@ -9,14 +9,300 @@
   "environment": "outdoor",
   "sources": [
     {
-      "name": "Parc de la Vallée — attractions",
+      "name": "Parc de la Vallée — Grand Canyon",
       "url": "https://parcdelavallee.fr/attraction/le-grand-canyon/",
-      "description": "Official attraction page; checked 2026-11-23."
+      "description": "The ride page gives a 120 cm minimum and requires a companion below 140 cm. The published minimum conflicts with the visitor maps."
+    },
+    {
+      "name": "Parc de la Vallée — 2026 visitor map and height chart",
+      "url": "https://parcdelavallee.fr/wp-content/uploads/2026/05/flyer-parc-de-la-vallee.pdf#page=2",
+      "description": "No. 24. The chart bars riders below 95 cm, marks accompaniment below 120 cm and allows solo riding from 140 cm. The minimum remains disputed."
+    },
+    {
+      "name": "Parc de la Vallée — 2024 visitor map",
+      "url": "https://parcdelavallee.fr/wp-content/uploads/2024/04/brochure-2024-parc-de-la-vallee.pdf#page=2",
+      "description": "No. 25 shows a 95 cm minimum and accompaniment below 140 cm."
+    },
+    {
+      "name": "Themeparkfreaks — Grand Canyon",
+      "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-grand-canyon-parc-de-la-vallee/",
+      "description": "Traces the TOGO coaster from Kiddy Shuttle at Mukōgaoka-Yūen in 1998 through Cobra at Fréjus to Grand Canyon at Massais in 2014. The 2022 article reports the older 95 and 120 cm limits."
+    },
+    {
+      "name": "Richard Bannister — Parc de la Vallée, 20 April 2022",
+      "url": "https://www.bannister.org/coasters/trips/2022/0420.htm#parc_de_la_vallee",
+      "description": "Connects the TOGO Kiddy Shuttle at Massais with the Fréjus installation seen in 2008. Describes the lift and backwards release and reports 16 seats at Massais."
+    },
+    {
+      "name": "Coasterrider — Grand Canyon, Parc de la Vallée",
+      "url": "https://coasterrider.fr/video/grand-canyon-parc-de-la-vallee",
+      "description": "Identifies the TOGO Kiddy Shuttle model and shows the layout and forward-facing seats."
+    },
+    {
+      "name": "向ヶ丘遊園メモリアル — キディシャトル",
+      "url": "https://mukogaoka-yuen.sakura.ne.jp/custom17.html",
+      "description": "The memorial site dates the installation of キディシャトル to 1998. The park closed on 31 March 2002."
+    },
+    {
+      "name": "Coasterpedia contributors — Grand Canyon, Parc de la Vallée",
+      "url": "https://coasterpedia.net/wiki/Grand_Canyon_%28Parc_de_la_Vall%C3%A9e%29",
+      "description": "Lists the same coaster as Kiddy Shuttle at Odakyu Mukogaoka Yuen from 1998 until the park closed, Cobra at Fréjus in 2004–08 and Grand Canyon at Massais from 2014."
+    },
+    {
+      "name": "Richard Bannister — Lunapark Fréjus, 23 August 2008",
+      "url": "https://www.bannister.org/coasters/trips/2008/0823.htm#lunapark_frejus",
+      "description": "The visitor describes Cobra as a large Butterfly-style shuttle at Fréjus. He counted twelve seats at Fréjus. His later account of Massais gives sixteen."
+    },
+    {
+      "name": "Richard Bannister — Parc de la Vallée, 6 August 2017",
+      "url": "https://www.bannister.org/coasters/trips/2017/0806.htm#parc_de_la_vallee",
+      "description": "Identifies the TOGO shuttle at Massais as the former Odakyu Mukogaoka Yuen coaster."
     }
   ],
-  "description": "Menu Venir au parc Grand Canyon Retour aux attractions ça balance pas mal ! Montez à bord de ces wagons du Far West. Lâchez en haut, vous dévalerez la pente à près de 60 km/h ainsi vous serez balancés en avant et en arrière pendant plusieurs minutes. Attractions avec de bonnes sensations.",
+  "description": "A tow mechanism pulls a 16-seat car up one end of a V-shaped track. The car rolls backwards on release and shuttles between the two slopes.",
   "heightRestrictionCm": {
-    "min": 300,
-    "minUnaccompanied": 500
-  }
+    "minUnaccompanied": 140
+  },
+  "manufacturerIds": [
+    "togo"
+  ],
+  "history": [
+    {
+      "date": "1998",
+      "title": "Kiddy Shuttle opens in Kawasaki",
+      "sources": [
+        {
+          "name": "向ヶ丘遊園メモリアル — キディシャトル",
+          "url": "https://mukogaoka-yuen.sakura.ne.jp/custom17.html",
+          "description": "The memorial site dates the installation of キディシャトル to 1998. The park closed on 31 March 2002."
+        },
+        {
+          "name": "Themeparkfreaks — Grand Canyon",
+          "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-grand-canyon-parc-de-la-vallee/",
+          "description": "Traces the TOGO coaster from Kiddy Shuttle at Mukōgaoka-Yūen in 1998 through Cobra at Fréjus to Grand Canyon at Massais in 2014. The 2022 article reports the older 95 and 120 cm limits."
+        },
+        {
+          "name": "Richard Bannister — Parc de la Vallée, 6 August 2017",
+          "url": "https://www.bannister.org/coasters/trips/2017/0806.htm#parc_de_la_vallee",
+          "description": "Identifies the TOGO shuttle at Massais as the former Odakyu Mukogaoka Yuen coaster."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q11415860"
+        },
+        {
+          "path": "name",
+          "newValue": "キディシャトル"
+        },
+        {
+          "path": "slug",
+          "newValue": "kiddy-shuttle"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "togo-kiddy-shuttle"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "togo"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "End of the Mukōgaoka-Yūen installation",
+      "sources": [
+        {
+          "name": "向ヶ丘遊園メモリアル — キディシャトル",
+          "url": "https://mukogaoka-yuen.sakura.ne.jp/custom17.html",
+          "description": "The memorial site dates the installation of キディシャトル to 1998. The park closed on 31 March 2002."
+        },
+        {
+          "name": "Themeparkfreaks — Grand Canyon",
+          "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-grand-canyon-parc-de-la-vallee/",
+          "description": "Traces the TOGO coaster from Kiddy Shuttle at Mukōgaoka-Yūen in 1998 through Cobra at Fréjus to Grand Canyon at Massais in 2014. The 2022 article reports the older 95 and 120 cm limits."
+        },
+        {
+          "name": "Coasterpedia contributors — Grand Canyon, Parc de la Vallée",
+          "url": "https://coasterpedia.net/wiki/Grand_Canyon_%28Parc_de_la_Vall%C3%A9e%29",
+          "description": "Lists the same coaster as Kiddy Shuttle at Odakyu Mukogaoka Yuen from 1998 until the park closed, Cobra at Fréjus in 2004–08 and Grand Canyon at Massais from 2014."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2004",
+      "title": "Cobra opens in Fréjus",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Grand Canyon, Parc de la Vallée",
+          "url": "https://coasterpedia.net/wiki/Grand_Canyon_%28Parc_de_la_Vall%C3%A9e%29",
+          "description": "Lists the same coaster as Kiddy Shuttle at Odakyu Mukogaoka Yuen from 1998 until the park closed, Cobra at Fréjus in 2004–08 and Grand Canyon at Massais from 2014."
+        },
+        {
+          "name": "Themeparkfreaks — Grand Canyon",
+          "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-grand-canyon-parc-de-la-vallee/",
+          "description": "Traces the TOGO coaster from Kiddy Shuttle at Mukōgaoka-Yūen in 1998 through Cobra at Fréjus to Grand Canyon at Massais in 2014. The 2022 article reports the older 95 and 120 cm limits."
+        },
+        {
+          "name": "Richard Bannister — Parc de la Vallée, 20 April 2022",
+          "url": "https://www.bannister.org/coasters/trips/2022/0420.htm#parc_de_la_vallee",
+          "description": "Connects the TOGO Kiddy Shuttle at Massais with the Fréjus installation seen in 2008. Describes the lift and backwards release and reports 16 seats at Massais."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q122973762",
+          "oldValue": "q11415860"
+        },
+        {
+          "path": "name",
+          "newValue": "Cobra",
+          "oldValue": "キディシャトル"
+        },
+        {
+          "path": "slug",
+          "newValue": "cobra",
+          "oldValue": "kiddy-shuttle"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "togo-kiddy-shuttle"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "togo"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Last reported season in Fréjus",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Grand Canyon, Parc de la Vallée",
+          "url": "https://coasterpedia.net/wiki/Grand_Canyon_%28Parc_de_la_Vall%C3%A9e%29",
+          "description": "Lists the same coaster as Kiddy Shuttle at Odakyu Mukogaoka Yuen from 1998 until the park closed, Cobra at Fréjus in 2004–08 and Grand Canyon at Massais from 2014."
+        },
+        {
+          "name": "Richard Bannister — Lunapark Fréjus, 23 August 2008",
+          "url": "https://www.bannister.org/coasters/trips/2008/0823.htm#lunapark_frejus",
+          "description": "The visitor describes Cobra as a large Butterfly-style shuttle at Fréjus. He counted twelve seats at Fréjus. His later account of Massais gives sixteen."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ],
+      "description": "Richard Bannister saw Cobra at the park on 23 August. Coasterpedia gives 2008 as its final season."
+    },
+    {
+      "date": "2014",
+      "title": "Grand Canyon opens at Parc de la Vallée",
+      "sources": [
+        {
+          "name": "Themeparkfreaks — Grand Canyon",
+          "url": "https://themeparkfreaks.eu/2022/09/uitgelicht-grand-canyon-parc-de-la-vallee/",
+          "description": "Traces the TOGO coaster from Kiddy Shuttle at Mukōgaoka-Yūen in 1998 through Cobra at Fréjus to Grand Canyon at Massais in 2014. The 2022 article reports the older 95 and 120 cm limits."
+        },
+        {
+          "name": "Richard Bannister — Parc de la Vallée, 20 April 2022",
+          "url": "https://www.bannister.org/coasters/trips/2022/0420.htm#parc_de_la_vallee",
+          "description": "Connects the TOGO Kiddy Shuttle at Massais with the Fréjus installation seen in 2008. Describes the lift and backwards release and reports 16 seats at Massais."
+        },
+        {
+          "name": "Richard Bannister — Parc de la Vallée, 6 August 2017",
+          "url": "https://www.bannister.org/coasters/trips/2017/0806.htm#parc_de_la_vallee",
+          "description": "Identifies the TOGO shuttle at Massais as the former Odakyu Mukogaoka Yuen coaster."
+        },
+        {
+          "name": "Coasterrider — Grand Canyon, Parc de la Vallée",
+          "url": "https://coasterrider.fr/video/grand-canyon-parc-de-la-vallee",
+          "description": "Identifies the TOGO Kiddy Shuttle model and shows the layout and forward-facing seats."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q118541190",
+          "oldValue": "q122973762"
+        },
+        {
+          "path": "name",
+          "newValue": "Grand Canyon",
+          "oldValue": "Cobra"
+        },
+        {
+          "path": "slug",
+          "newValue": "le-grand-canyon-parc-de-la-vallee",
+          "oldValue": "cobra"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ],
+      "description": "The former Cobra returned to service in Massais."
+    }
+  ],
+  "rideModel": {
+    "rideModelId": "togo-kiddy-shuttle"
+  },
+  "tags": [
+    "Kiddy Shuttle"
+  ],
+  "openQuestions": [
+    {
+      "question": "What is the current minimum height for Grand Canyon with a companion?",
+      "description": "The ride page gives 120 cm and the 2026 park map gives 95 cm. A dated photo of the entrance sign or an updated park guide would help settle the difference.",
+      "leads": [
+        {
+          "name": "Parc de la Vallée — Grand Canyon",
+          "url": "https://parcdelavallee.fr/attraction/le-grand-canyon/"
+        },
+        {
+          "name": "Parc de la Vallée — 2026 visitor map and height chart",
+          "url": "https://parcdelavallee.fr/wp-content/uploads/2026/05/flyer-parc-de-la-vallee.pdf#page=2"
+        }
+      ]
+    }
+  ]
 }
