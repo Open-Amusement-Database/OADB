@@ -9,6 +9,21 @@
     "region": "Louisiana",
     "countryCode": "US"
   },
+  "timezone": "America/Chicago",
+  "areaHectares": 34,
+  "annualAttendance": [
+    {
+      "year": 1984,
+      "visitors": 7335000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Bureau International des Expositions — Expo 1984 New Orleans",
+          "url": "https://bie-expo.bie-paris.org/site/en/1984-new-orleans"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "Coasterpedia — Tidal Wave",
@@ -19,6 +34,61 @@
       "name": "Wikipedia — Six Flags AstroWorld",
       "url": "https://en.wikipedia.org/wiki/Six_Flags_AstroWorld",
       "description": "Additional detail on opening attractions, expansions, name changes and transfers."
+    },
+    {
+      "name": "Bureau International des Expositions — Expo 1984 New Orleans",
+      "url": "https://bie-expo.bie-paris.org/site/en/1984-new-orleans",
+      "description": "Identifies Louisiana World Exposition, Inc. as organizer and gives the May 12 to November 11 operating period, 34 hectares and 7,335,000 visitors. The Louisiana Pavilion became the convention center."
+    },
+    {
+      "name": "Mike Scott — The 1984 World’s Fair in New Orleans, then and now",
+      "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/",
+      "description": "Locates the Skylab and Rainbow rides in Festival Park, with archival photographs of the monorail station and accounts of the children’s rides."
+    },
+    {
+      "name": "Very Local — relics of the New Orleans World’s Fair",
+      "url": "https://www.verylocal.com/1984-worlds-fair/20406/",
+      "description": "Locates the former Centennial Plaza and documents the gondola and monorail stations on the riverfront site."
+    }
+  ],
+  "history": [
+    {
+      "date": "1984-05-12",
+      "title": "Louisiana World Exposition opens",
+      "description": "Louisiana World Exposition, Inc. organized the fair on the Mississippi riverfront in New Orleans.",
+      "sources": [
+        {
+          "name": "Bureau International des Expositions — Expo 1984 New Orleans",
+          "url": "https://bie-expo.bie-paris.org/site/en/1984-new-orleans"
+        },
+        {
+          "name": "Very Local — relics of the New Orleans World’s Fair",
+          "url": "https://www.verylocal.com/1984-worlds-fair/20406/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1984-11-11",
+      "title": "World’s fair closes",
+      "sources": [
+        {
+          "name": "Bureau International des Expositions — Expo 1984 New Orleans",
+          "url": "https://bie-expo.bie-paris.org/site/en/1984-new-orleans"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }
