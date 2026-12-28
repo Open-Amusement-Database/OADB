@@ -10,15 +10,100 @@
     {
       "name": "Folly Farm — vintage fairground rides",
       "url": "https://www.folly-farm.co.uk/fairground/fairground-rides/",
-      "description": "Official ride directory; rides may operate on rotation."
+      "description": "Lists the rock and roll themed Waltzer separately from the Mini Waltzer."
     },
     {
       "name": "Coasterpedia — Folly Farm",
       "url": "https://coasterpedia.net/wiki/Folly_Farm",
       "description": "Installation dates, manufacturers and former rides; CC BY-SA contributors."
+    },
+    {
+      "name": "Coasterpedia contributors — Rock ’n’ Roll Waltzer",
+      "url": "https://coasterpedia.net/wiki/Rock_%27n%27_Roll_Waltzer",
+      "description": "Identifies the Maxwell Waltzer at Great Yarmouth in 1972–89, Fort Regent in 1990–96, Pleasurewood Hills in 1997–2005 and Folly Farm from 2010. CC BY-SA 4.0."
     }
   ],
   "history": [
+    {
+      "date": "1972",
+      "title": "Opened at Great Yarmouth Pleasure Beach",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Rock ’n’ Roll Waltzer",
+          "url": "https://coasterpedia.net/wiki/Rock_%27n%27_Roll_Waltzer",
+          "description": "Identifies the Maxwell Waltzer at Great Yarmouth in 1972–89, Fort Regent in 1990–96, Pleasurewood Hills in 1997–2005 and Folly Farm from 2010. CC BY-SA 4.0."
+        }
+      ]
+    },
+    {
+      "date": "1989",
+      "title": "Last season in Great Yarmouth",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Rock ’n’ Roll Waltzer",
+          "url": "https://coasterpedia.net/wiki/Rock_%27n%27_Roll_Waltzer",
+          "description": "Identifies the Maxwell Waltzer at Great Yarmouth in 1972–89, Fort Regent in 1990–96, Pleasurewood Hills in 1997–2005 and Folly Farm from 2010. CC BY-SA 4.0."
+        }
+      ]
+    },
+    {
+      "date": "1990",
+      "title": "Waltzer moved to Fort Regent",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Rock ’n’ Roll Waltzer",
+          "url": "https://coasterpedia.net/wiki/Rock_%27n%27_Roll_Waltzer",
+          "description": "Identifies the Maxwell Waltzer at Great Yarmouth in 1972–89, Fort Regent in 1990–96, Pleasurewood Hills in 1997–2005 and Folly Farm from 2010. CC BY-SA 4.0."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3115993",
+          "newValue": "fort-regent-jersey"
+        }
+      ]
+    },
+    {
+      "date": "1996",
+      "title": "Last season in Jersey",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Rock ’n’ Roll Waltzer",
+          "url": "https://coasterpedia.net/wiki/Rock_%27n%27_Roll_Waltzer",
+          "description": "Identifies the Maxwell Waltzer at Great Yarmouth in 1972–89, Fort Regent in 1990–96, Pleasurewood Hills in 1997–2005 and Folly Farm from 2010. CC BY-SA 4.0."
+        }
+      ]
+    },
+    {
+      "date": "1997",
+      "title": "Opened at Pleasurewood Hills",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Rock ’n’ Roll Waltzer",
+          "url": "https://coasterpedia.net/wiki/Rock_%27n%27_Roll_Waltzer",
+          "description": "Identifies the Maxwell Waltzer at Great Yarmouth in 1972–89, Fort Regent in 1990–96, Pleasurewood Hills in 1997–2005 and Folly Farm from 2010. CC BY-SA 4.0."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "fort-regent-jersey",
+          "newValue": "q3392192"
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "Last season at Pleasurewood Hills",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Rock ’n’ Roll Waltzer",
+          "url": "https://coasterpedia.net/wiki/Rock_%27n%27_Roll_Waltzer",
+          "description": "Identifies the Maxwell Waltzer at Great Yarmouth in 1972–89, Fort Regent in 1990–96, Pleasurewood Hills in 1997–2005 and Folly Farm from 2010. CC BY-SA 4.0."
+        }
+      ]
+    },
     {
       "date": "2010",
       "title": "Opened at Folly Farm",
@@ -27,9 +112,31 @@
           "name": "Coasterpedia — Folly Farm",
           "url": "https://coasterpedia.net/wiki/Folly_Farm",
           "description": "Installation dates, manufacturers and former rides; CC BY-SA contributors."
+        },
+        {
+          "name": "Coasterpedia contributors — Rock ’n’ Roll Waltzer",
+          "url": "https://coasterpedia.net/wiki/Rock_%27n%27_Roll_Waltzer",
+          "description": "Identifies the Maxwell Waltzer at Great Yarmouth in 1972–89, Fort Regent in 1990–96, Pleasurewood Hills in 1997–2005 and Folly Farm from 2010. CC BY-SA 4.0."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3392192",
+          "newValue": "q5464809"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "folly-farm-vintage-fairground"
         }
       ]
     }
   ],
-  "enclosingParkRegionId": "folly-farm-vintage-fairground"
+  "enclosingParkRegionId": "folly-farm-vintage-fairground",
+  "manufacturerIds": [
+    "maxwell-and-sons"
+  ],
+  "rideModel": {
+    "rideModelId": "maxwell-waltzer"
+  }
 }
