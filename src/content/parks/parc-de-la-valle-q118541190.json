@@ -25,9 +25,9 @@
       "description": "Administrative hierarchy from OpenStreetMap, using English boundary labels; OpenStreetMap data is licensed under ODbL."
     },
     {
-      "name": "Parc de la Vallée — official social accounts",
+      "name": "Parc de la Vallée — park information and social accounts",
       "url": "https://parcdelavallee.fr/",
-      "description": "Official website links the facebook, instagram, linkedin accounts recorded in socials. Checked 2026-11-18."
+      "description": "Official website links the facebook, instagram, linkedin accounts recorded in socials. Checked 2026-11-18. The park describes a 12-hectare site at Massais and announces reopening in April 2027 after the winter break."
     },
     {
       "name": "Wikidata — Q118541190",
@@ -71,5 +71,57 @@
     "lat": 46.99713,
     "lng": -0.34913
   },
-  "timezone": "Europe/Paris"
+  "timezone": "Europe/Paris",
+  "areaHectares": 12,
+  "operation": [
+    {
+      "organizationId": "sarl-de-la-vallee",
+      "sources": [
+        {
+          "name": "Parc de la Vallée — 2026 visitor guide",
+          "url": "https://parcdelavallee.fr/wp-content/uploads/2026/05/flyer-parc-de-la-vallee.pdf#page=1",
+          "description": "The park prints RCS 408 401 651 alongside its visitor information and gives the address at Le Pain Bénit."
+        },
+        {
+          "name": "Annuaire des Entreprises — SARL DE LA VALLEE",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/sarl-de-la-vallee-408401651",
+          "description": "SIREN 408 401 651 identifies the active amusement park company established on 25 July 1996. Its headquarters are at Le Pain Bénit, Val en Vignes."
+        }
+      ]
+    }
+  ],
+  "annualAttendance": [
+    {
+      "year": 2023,
+      "visitors": 85000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "Département des Deux-Sèvres — 2024 tourism press dossier, page 11",
+          "url": "https://www.deux-sevres.fr/sites/default/files/2024-04/DPtourisme.pdf#page=11",
+          "description": "The visitor attractions table reports 85,000 visits. The reporting period ends on 31 December 2023, although the table is headed Top 15 – 2024."
+        }
+      ]
+    }
+  ],
+  "waterparks": [
+    {
+      "id": "parc-de-la-vallee-espace-aquatique",
+      "name": "Espace aquatique",
+      "status": "operating",
+      "description": "The water play area opens in July and August for a separate fee. It has a paddling pool and two slides.",
+      "sources": [
+        {
+          "name": "Parc de la Vallée — attraction directory",
+          "url": "https://parcdelavallee.fr/attractions/",
+          "description": "Groups Pataugeoire, Glissade Aquatique and Kamikaze under Espace aquatique."
+        },
+        {
+          "name": "Parc de la Vallée — 2026 visitor guide",
+          "url": "https://parcdelavallee.fr/wp-content/uploads/2026/05/flyer-parc-de-la-vallee.pdf#page=1",
+          "description": "Gives the opening months and the supplement for access to the water area."
+        }
+      ]
+    }
+  ]
 }
