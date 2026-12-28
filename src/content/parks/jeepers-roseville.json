@@ -7,18 +7,63 @@
   "address": {
     "locality": "Roseville",
     "region": "Michigan",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "Macomb Mall, 32233 Gratiot Avenue",
+    "postalCode": "48066"
   },
   "sources": [
     {
       "name": "Coasterpedia contributors, Jeepers! (Roseville) (CC BY-SA 4.0)",
       "url": "https://coasterpedia.net/wiki/Jeepers%21_%28Roseville%29",
-      "description": "Identifies the former Michigan family entertainment center and its Python Pit installation."
+      "description": "Coasterpedia contributors (CC BY-SA 4.0) place the 1997–2006 center in Macomb Mall, citing the Detroit Free Press. Python Pit subsequently moved to Clinton Township."
     },
     {
       "name": "Coasterpedia contributors, Mine-Twister (CC BY-SA 4.0)",
       "url": "https://coasterpedia.net/wiki/Mine-Twister",
       "description": "Traces the Michigan coaster through both Jeepers! locations to Carnation. Reports a clockwise 11.5-foot center helix layout. The transfer from Michigan is also reported in the 2014 visit. The exact layout lacks factory confirmation."
+    },
+    {
+      "name": "Macomb Mall — official site",
+      "url": "https://shopmacombmall.com/",
+      "description": "The mall gives 32233 Gratiot Avenue, Roseville, MI 48066. This identifies the host mall, not an individual tenant unit."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1997",
+      "title": "Jeepers! opens at Macomb Mall",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors, Jeepers! (Roseville) (CC BY-SA 4.0)",
+          "url": "https://coasterpedia.net/wiki/Jeepers%21_%28Roseville%29",
+          "description": "Coasterpedia contributors (CC BY-SA 4.0) place the 1997–2006 center in Macomb Mall, citing the Detroit Free Press. Python Pit subsequently moved to Clinton Township."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2006",
+      "title": "The Roseville location closes",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors, Jeepers! (Roseville) (CC BY-SA 4.0)",
+          "url": "https://coasterpedia.net/wiki/Jeepers%21_%28Roseville%29",
+          "description": "Coasterpedia contributors (CC BY-SA 4.0) place the 1997–2006 center in Macomb Mall, citing the Detroit Free Press. Python Pit subsequently moved to Clinton Township."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "timezone": "America/Detroit"
 }
