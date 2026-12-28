@@ -60,7 +60,7 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
     <section class="content-section" aria-labelledby="details-heading">
       <h2 id="details-heading" class="text-xl font-semibold">Ride details</h2>
       {ride.travelling && <p class="mt-2">{ride.travelling.description}</p>}
-      {!count && ride.description && <p class="mt-2">{ride.description}</p>}
+      {(!count || ride.standaloneAddress) && ride.description && <p class="mt-2">{ride.description}</p>}
       <AttractionCredits {...details} />
     </section>
     {photos.length > 0 && <AttractionGallery photos={photos} subjectName={page.name} />}

@@ -80,10 +80,16 @@ describe("attraction locations", () => {
     expect(locationPoint(52, 181)).toBeUndefined();
   });
 
-  it("groups the map and coordinate inputs on the attraction Locations tab only", () => {
+  it("groups the standalone address, map and coordinate inputs on the attraction Locations tab only", () => {
     const state = { entries: [], files: [], revision: "test", backend: {} } as never;
     const fields = schemaFields(collections.attractions, state, attraction);
     expect(fields.filter((field) => field.tab === "Locations").map((field) => field.name)).toEqual([
+      "standaloneAddress.streetAddress",
+      "standaloneAddress.postalCode",
+      "standaloneAddress.locality",
+      "standaloneAddress.region",
+      "standaloneAddress.countryCode",
+      "standaloneAddress.full",
       "__locationsMap",
       "location.lat",
       "location.lng",

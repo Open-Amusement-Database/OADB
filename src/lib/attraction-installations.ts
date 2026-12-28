@@ -18,14 +18,22 @@ function eventDate(event: HistoryEvent) {
   return event.date ?? event.dateCandidates?.map((candidate) => candidate.date).sort()[0] ?? "";
 }
 
-function chronologicalEvents(ride: Attraction) {
-  return [...ride.history].sort((left, right) => eventDate(left).localeCompare(eventDate(right)));
+function chronologicalEvents<T extends HistoryEvent>(history: T[]) {
+  return [...history].sort((left, right) => eventDate(left).localeCompare(eventDate(right)));
+}
+
+/** A standalone ride can retain its former parks when the final move explicitly leaves them. */
+export function endsOutsideParks(history: HistoryEvent[]) {
+  const moves = chronologicalEvents(history).map(parkChange).filter((move) => move !== undefined);
+  const last = moves.at(-1);
+  return !!last && typeof last.oldValue === "string" && last.newValue === null &&
+    moves.slice(0, -1).every((move) => typeof move.newValue === "string");
 }
 
 /** Installations merge return visits, so use the actual moves to identify neighbouring parks. */
 export function relocationGroups(ride: Attraction, parkId: string) {
   const stops: string[] = [];
-  for (const event of chronologicalEvents(ride)) {
+  for (const event of chronologicalEvents(ride.history)) {
     const move = parkChange(event);
     if (!move || (typeof move.newValue === "string" && move.newValue === stops.at(-1))) continue;
     if (typeof move.oldValue === "string" && move.oldValue !== stops.at(-1)) stops.push(move.oldValue);
@@ -106,13 +114,15 @@ export function ridePage(ride: Attraction) {
 
 /** Project a single physical ride into the inventory of each park where it was installed. */
 export function attractionInstallations(ride: Attraction): Installation[] {
-  if (!ride.parkId) return [];
-  const latest = { ...ride, parkId: ride.parkId };
-  if (!hasOtherPark(ride)) return [{ ...latest, history: ride.history.filter((event) => !event.outsidePark) }];
+  if (!hasOtherPark(ride)) {
+    if (!ride.parkId) return [];
+    return [{ ...ride, parkId: ride.parkId, history: ride.history.filter((event) => !event.outsidePark) }];
+  }
 
-  const events = chronologicalEvents(ride);
+  const events = chronologicalEvents(ride.history);
   const firstMove = events.map(parkChange).find((move) => move !== undefined)!;
-  const initialPark = firstMove.oldValue ?? firstMove.newValue;
+  const initialPark = firstMove.oldValue ?? firstMove.newValue ?? ride.parkId;
+  if (typeof initialPark !== "string") return [];
   const installations = new Map<string, Installation>();
 
   function atPark(parkId: string, name: string) {
@@ -135,7 +145,7 @@ export function attractionInstallations(ride: Attraction): Installation[] {
     return installation;
   }
 
-  let installation = atPark(typeof initialPark === "string" ? initialPark : ride.parkId, ride.name);
+  let installation = atPark(initialPark, ride.name);
   for (const event of events) {
     if (event.outsidePark) continue;
     const move = parkChange(event);
@@ -143,6 +153,11 @@ export function attractionInstallations(ride: Attraction): Installation[] {
       installation = atPark(move.oldValue, ride.name);
     }
     const nextPark = move?.newValue;
+    if (nextPark === null && ride.standaloneAddress) {
+      // The move and subsequent events belong to the standalone ride.
+      applyRecordedFields(installation, event, "oldValue");
+      break;
+    }
     if (typeof nextPark === "string" && nextPark !== installation.parkId) {
       applyRecordedFields(installation, event, "oldValue");
       installation = atPark(nextPark, installation.name);
@@ -153,8 +168,10 @@ export function attractionInstallations(ride: Attraction): Installation[] {
       installation.imageIds = [...new Set([...(installation.imageIds ?? []), ...event.imageIds])];
     }
   }
-  const current = installations.get(ride.parkId);
-  installations.set(ride.parkId, { ...latest, history: current?.history ?? [] });
+  if (ride.parkId) {
+    const current = installations.get(ride.parkId);
+    installations.set(ride.parkId, { ...ride, parkId: ride.parkId, history: current?.history ?? [] });
+  }
   const result = [...installations.values()];
   if (ride.eventAppearances?.length) {
     for (const installation of result) {
@@ -166,7 +183,7 @@ export function attractionInstallations(ride: Attraction): Installation[] {
   // The conversion created the successor at its first park. Later moves keep its ID.
   if (ride.convertedFromAttractionId && result[0].parkId !== ride.parkId) {
     result[0].convertedFromAttractionId = ride.convertedFromAttractionId;
-    delete installations.get(ride.parkId)!.convertedFromAttractionId;
+    if (ride.parkId) delete installations.get(ride.parkId)!.convertedFromAttractionId;
   }
   return result;
 }

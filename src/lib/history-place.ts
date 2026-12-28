@@ -66,10 +66,9 @@ export function eventPlaces(
   ride: Attraction,
   parks: ReadonlyMap<string, PlacePark>,
 ): EventPlace[] {
-  if (!ride.parkId) return [];
   const installations = attractionInstallations(ride);
   const current = installations.find((installation) => installation.parkId === ride.parkId);
-  const currentHref = installationHref(current?.slug ?? ride.slug, parks.get(ride.parkId));
+  const currentHref = current && installationHref(current.slug, parks.get(current.parkId));
   return installations.flatMap((installation) => {
     const park = parks.get(installation.parkId);
     if (!park) return [];

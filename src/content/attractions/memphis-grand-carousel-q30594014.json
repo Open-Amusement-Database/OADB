@@ -4,7 +4,13 @@
   "name": "Memphis Grand Carousel",
   "wikidataId": "Q30594014",
   "draft": false,
-  "parkId": "q5098178",
+  "standaloneAddress": {
+    "locality": "Memphis",
+    "region": "Tennessee",
+    "countryCode": "US",
+    "streetAddress": "2525 Central Avenue",
+    "postalCode": "38104"
+  },
   "status": "operating",
   "attractionType": "ride",
   "environment": "indoor",
@@ -56,6 +62,11 @@
       "name": "Mid-South Fair — History",
       "url": "https://www.landerscenter.com/mid-south-fair/history",
       "description": "Distinguishes the early Joy Plaza rides from the July 4, 1976 opening of Libertyland."
+    },
+    {
+      "name": "Children’s Museum of Memphis — Philanthropic Successes",
+      "url": "https://cmom.com/give/philanthropic-successes/",
+      "description": "The museum leased the carousel from the City of Memphis in 2014 and opened its pavilion on December 2, 2017."
     }
   ],
   "history": [
@@ -242,7 +253,7 @@
       "changes": [
         {
           "path": "parkId",
-          "newValue": "q5098178",
+          "newValue": null,
           "oldValue": "q6542212"
         },
         {
@@ -261,6 +272,23 @@
           "oldValue": "sbno"
         }
       ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "childrens-museum-of-memphis-inc",
+      "sources": [
+        {
+          "name": "Children’s Museum of Memphis — Philanthropic Successes",
+          "url": "https://cmom.com/give/philanthropic-successes/",
+          "description": "The museum leased the carousel from the City of Memphis in 2014 and opened its pavilion on December 2, 2017."
+        },
+        {
+          "name": "Children’s Museum of Memphis, Grand Carousel",
+          "url": "https://cmom.com/exhibit/grand-carousel/"
+        }
+      ],
+      "effectiveFrom": "2017-12-02"
     }
   ]
 }
