@@ -9,6 +9,7 @@
     "region": "New Jersey",
     "countryCode": "US"
   },
+  "timezone": "America/New_York",
   "sources": [
     {
       "name": "Lake Hopatcong Historical Museum · Nolan’s Point",
@@ -18,6 +19,11 @@
     {
       "name": "Lake Hopatcong Historical Museum · The Lake’s Famous Coaster",
       "url": "https://lakehopatconghistory.com/the-lakes-famous-coaster/"
+    },
+    {
+      "name": "The Windlass — history of the Nolan’s Point site",
+      "url": "https://thewindlass.com/news-events/history-of-the-windlass",
+      "description": "Describes the amusement park at the former Allen’s Pavilion and gives 1935 as the end of the park and the year of reuse as a dance hall and tavern."
     }
   ],
   "history": [
@@ -29,11 +35,52 @@
           "path": "status",
           "newValue": "operating"
         }
+      ],
+      "sources": [
+        {
+          "name": "Lake Hopatcong Historical Museum · Nolan’s Point",
+          "url": "https://lakehopatconghistory.com/the-crowds-still-come-to-nolans-point/",
+          "description": "The 1928 park incorporated Allen’s Pavilion and included a carousel. The museum distinguishes it from Bertrand Island and dates permanent closure to 1933."
+        }
       ]
     },
     {
-      "date": "1933",
+      "date": "1931",
+      "title": "Bankruptcy and change of management",
+      "description": "The park briefly reopened under new management.",
+      "sources": [
+        {
+          "name": "Lake Hopatcong Historical Museum · Nolan’s Point",
+          "url": "https://lakehopatconghistory.com/the-crowds-still-come-to-nolans-point/",
+          "description": "The 1928 park incorporated Allen’s Pavilion and included a carousel. The museum distinguishes it from Bertrand Island and dates permanent closure to 1933."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1933",
+          "sources": [
+            {
+              "name": "Lake Hopatcong Historical Museum · Nolan’s Point",
+              "url": "https://lakehopatconghistory.com/the-crowds-still-come-to-nolans-point/",
+              "description": "The 1928 park incorporated Allen’s Pavilion and included a carousel. The museum distinguishes it from Bertrand Island and dates permanent closure to 1933."
+            }
+          ]
+        },
+        {
+          "date": "1935",
+          "sources": [
+            {
+              "name": "The Windlass — history of the Nolan’s Point site",
+              "url": "https://thewindlass.com/news-events/history-of-the-windlass",
+              "description": "Describes the amusement park at the former Allen’s Pavilion and gives 1935 as the end of the park and the year of reuse as a dance hall and tavern."
+            }
+          ]
+        }
+      ],
       "title": "Closed permanently",
+      "description": "The Lake Hopatcong Historical Museum dates the final closure to 1933. The Windlass history places it in 1935, the year the site reopened for other uses.",
       "changes": [
         {
           "path": "status",
