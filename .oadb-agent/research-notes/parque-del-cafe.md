@@ -1,0 +1,4 @@
+# Parque del Café
+
+- **Attendance after 2023.** [Proyecto Armenia](https://observatorioarmenia.org/site/observatorio-fiscal-perspectiva-economica-de-armenia-2025-y-2026/) uses 920,000 visitors in 2024 in an economic outlook. Check that rounded figure against the next foundation report with a visitor table like [2023, p. 4](https://parquedelcafe.co/wp-content/uploads/2024/04/3.-Informe-de-gestion-2023.pdf#page=4) before treating it as a gate count.
+- **Early name.** The [2013 case study](https://www.redalyc.org/pdf/818/81827443009.pdf#page=3) describes a change from Museo to Parque in 1998. [Local retrospective coverage](https://archivo.cronicadelquindio.com/noticias/region/asi-se-registro-en-1995-abrio-sus-puertas-el-parque-nacional-del-cafe) uses Parque Nacional del Café for the 1995 opening. A contemporary ticket or entrance sign would distinguish the museum’s name from the name of the full attraction.

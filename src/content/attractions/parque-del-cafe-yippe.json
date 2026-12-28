@@ -1,0 +1,117 @@
+{
+  "id": "parque-del-cafe-yippe",
+  "slug": "yippe",
+  "draft": false,
+  "name": "Yippe",
+  "parkId": "parque-del-cafe",
+  "status": "operating",
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "gerstlauer-amusement-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "gerstlauer-family-coaster",
+    "customConfiguration": true
+  },
+  "environment": "outdoor",
+  "description": "The trains resemble the jeeps used to transport coffee in the region. Water effects punctuate the route through the coffee plants.",
+  "heightRestrictionCm": {
+    "min": 100
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "ridersPerHour": 800,
+    "ridersPerHourMethod": "claimed"
+  },
+  "trajectory": {
+    "lengthM": 515,
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "metrics": {
+      "maxSpeedKmh": 55
+    },
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 20,
+          "sources": [
+            {
+              "name": "Parque del Café — Montaña Rusa Yippe",
+              "url": "https://parquedelcafe.co/atracciones/montana-rusa-yippe/",
+              "description": "The official specifications give 515 metres of track, 20 metres of height, 55 km/h and a rider minimum of 100 cm."
+            }
+          ]
+        },
+        {
+          "value": 30,
+          "sources": [
+            {
+              "name": "La Patria — 30 March 2018",
+              "url": "https://archivo.lapatria.com/entretenimiento/el-parque-nacional-del-cafe-se-monto-en-yippe-413424",
+              "description": "The report confirms public opening the previous Friday. It describes a rise of 30 metres above ground, higher than the operator’s 20-metre ride specification."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "Parque del Café — Montaña Rusa Yippe",
+      "url": "https://parquedelcafe.co/atracciones/montana-rusa-yippe/",
+      "description": "The official specifications give 515 metres of track, 20 metres of height, 55 km/h and a rider minimum of 100 cm."
+    },
+    {
+      "name": "EuroAmusement Professional — Avix at Parque del Café",
+      "url": "https://www.eap-magazin.de/Article/Parque-del-Caf%C3%A9-Delights-with-Worldwide-Second-Infinity-Inverted-Coaster.html",
+      "description": "Identifies Gerstlauer’s Infinity Inverted Coaster, two twelve-seat trains, 355 metres of track and 72 km/h. The report also identifies Krater as a Euro-Fighter and Yippe as a custom family coaster from the same maker."
+    },
+    {
+      "name": "El Quindiano — Yippe inauguration, 22 March 2018",
+      "url": "https://elquindiano.com/noticia/183684/20-000-millones-invirtio-el-parque-del-cafe-en-su-nueva-montana-rusa/",
+      "description": "Reports the formal launch, two jeep-themed trains, 515 metres of track and planned capacity of 800 riders per hour."
+    },
+    {
+      "name": "La Patria — 30 March 2018",
+      "url": "https://archivo.lapatria.com/entretenimiento/el-parque-nacional-del-cafe-se-monto-en-yippe-413424",
+      "description": "The report confirms public opening the previous Friday. It describes a rise of 30 metres above ground, higher than the operator’s 20-metre ride specification."
+    },
+    {
+      "name": "Parque del Café — visitor map, September 2025 PDF",
+      "url": "https://parquedelcafe.co/wp-content/uploads/2025/09/mapa_parque_del_cafe.pdf",
+      "description": "The plan linked by the park distinguishes the two cableways, Krater (43), Yippe (44) and Avix (45). A future attraction is marked in the area previously occupied by Montaña Rusa."
+    }
+  ],
+  "history": [
+    {
+      "date": "2018-03-22",
+      "title": "Park inaugurates Yippe",
+      "sources": [
+        {
+          "name": "El Quindiano — Yippe inauguration, 22 March 2018",
+          "url": "https://elquindiano.com/noticia/183684/20-000-millones-invirtio-el-parque-del-cafe-en-su-nueva-montana-rusa/",
+          "description": "Reports the formal launch, two jeep-themed trains, 515 metres of track and planned capacity of 800 riders per hour."
+        }
+      ]
+    },
+    {
+      "date": "2018-03-23",
+      "title": "Yippe opens to the public",
+      "sources": [
+        {
+          "name": "La Patria — 30 March 2018",
+          "url": "https://archivo.lapatria.com/entretenimiento/el-parque-nacional-del-cafe-se-monto-en-yippe-413424",
+          "description": "The report confirms public opening the previous Friday. It describes a rise of 30 metres above ground, higher than the operator’s 20-metre ride specification."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
