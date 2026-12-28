@@ -15,12 +15,37 @@
     {
       "name": "Kronen Zeitung — Super 8er Bahn operator interview",
       "url": "https://www.krone.at/3014636",
-      "description": "The family agreed a sale to an Indian dealer in late 2022. By the May 2023 report the ride had been dismantled and shipment was underway. The destination park was unknown."
+      "description": "The family agreed a sale to an Indian dealer in late 2022. By the May 2023 report the ride had been dismantled and shipment was underway. The destination park was unknown. The article describes a design for the Prater site. The published dimensions match the entire FC80 catalogue footprint, height and length."
     },
     {
       "name": "Themepark Freaks — Flying Lili predecessor",
       "url": "https://themeparkfreaks.eu/2026/11/wiener-prater-start-bouwwerkzaamheden-van-nieuwe-gelanceerde-familieachtbaan/",
       "description": "Identifies the former coaster as a Pinfari installation that closed in 2022."
+    },
+    {
+      "name": "Richard Bannister — Wiener Prater, 9 May 2016",
+      "url": "https://www.bannister.org/coasters/trips/2016/0509.htm",
+      "description": "The rider identifies Super 8er Bahn as a Pinfari FC80 and describes its lap bars."
+    },
+    {
+      "name": "Themepark Freaks — Super 8er Bahn leaves Vienna",
+      "url": "https://themeparkfreaks.eu/2023/03/super-8er-bahn-heeft-oostenrijks-park-wiener-prater-verlaten/",
+      "description": "The 19 March 2023 report names Liliputbahn as operator and gives the 28.8 × 80.5 m footprint, 21 m height and 780 m length. It reports dismantling after the 2022 season."
+    },
+    {
+      "name": "Pretparken.be — Super 8-er Bahn",
+      "url": "https://pretparken.be/NL/Attractie/1699/super-8-er-bahn",
+      "description": "Identifies the FC80, eight riders per train, zero inversions and dismantling in March 2023. It gives no receiving park in India."
+    },
+    {
+      "name": "Coasterpedia contributors — Super 8er Bahn",
+      "url": "https://coasterpedia.net/wiki/Super_8er_Bahn",
+      "description": "Describes the steel track and two cars per train with four riders in each. CC BY-SA."
+    },
+    {
+      "name": "Interpark — Pinfari FC80",
+      "url": "https://www.roller-coaster.it/pinfari-models/#fc80",
+      "description": "Lists a 28.8 × 80.5 m footprint, rail height of 21 m, about 780 m of track and eight seats per train."
     }
   ],
   "history": [
@@ -54,8 +79,24 @@
       ]
     },
     {
-      "date": "2023",
-      "title": "Dismantled for shipment",
+      "date": "2023-03",
+      "title": "Dismantled at the Wiener Prater",
+      "sources": [
+        {
+          "name": "Themepark Freaks — Super 8er Bahn leaves Vienna",
+          "url": "https://themeparkfreaks.eu/2023/03/super-8er-bahn-heeft-oostenrijks-park-wiener-prater-verlaten/",
+          "description": "The 19 March 2023 report names Liliputbahn as operator and gives the 28.8 × 80.5 m footprint, 21 m height and 780 m length. It reports dismantling after the 2022 season."
+        },
+        {
+          "name": "Pretparken.be — Super 8-er Bahn",
+          "url": "https://pretparken.be/NL/Attractie/1699/super-8-er-bahn",
+          "description": "Identifies the FC80, eight riders per train, zero inversions and dismantling in March 2023. It gives no receiving park in India."
+        }
+      ]
+    },
+    {
+      "date": "2023-05",
+      "title": "Shipment to India reported",
       "description": "By May, most of the dismantled ride was en route to India.",
       "sources": [
         {
@@ -68,5 +109,44 @@
   ],
   "manufacturerIds": [
     "pinfari"
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "pinfari-fc80"
+  },
+  "operation": [
+    {
+      "organizationId": "liliputbahn-im-prater",
+      "effectiveTo": "2022",
+      "notes": "Operated Super 8er Bahn at the Wiener Prater.",
+      "sources": [
+        {
+          "name": "Themepark Freaks — Super 8er Bahn leaves Vienna",
+          "url": "https://themeparkfreaks.eu/2023/03/super-8er-bahn-heeft-oostenrijks-park-wiener-prater-verlaten/",
+          "description": "The 19 March 2023 report names Liliputbahn as operator and gives the 28.8 × 80.5 m footprint, 21 m height and 780 m length. It reports dismantling after the 2022 season."
+        },
+        {
+          "name": "Lilis Welt — imprint",
+          "url": "https://www.liliswelt.at/impressum/",
+          "description": "Identifies the Vienna company as Liliputbahn im Prater GesmbH."
+        }
+      ]
+    }
+  ],
+  "environment": "outdoor",
+  "vehicles": {
+    "carsPerTrain": 2,
+    "restraintType": "lapBar",
+    "notes": "Each car seated four riders, for eight per train."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 780,
+    "metrics": {
+      "heightM": 21,
+      "inversionsCount": 0
+    }
+  }
 }
