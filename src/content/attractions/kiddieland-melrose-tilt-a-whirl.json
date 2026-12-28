@@ -1,12 +1,12 @@
 {
   "id": "kiddieland-melrose-tilt-a-whirl",
-  "slug": "tilt-a-whirl",
+  "slug": "fun-a-whirl",
   "draft": false,
-  "name": "Tilt-A-Whirl",
-  "parkId": "gillians-funland-sea-isle-city",
-  "status": "defunct",
+  "name": "Fun-A-Whirl",
+  "parkId": "funplex-mount-laurel",
+  "status": "operating",
   "attractionType": "ride",
-  "description": "Sellner Tilt-A-Whirl that operated at Kiddieland and then at Gillian’s Funland.",
+  "description": "This Sellner Tilt-A-Whirl came to New Jersey from Kiddieland in Melrose Park. It ran at Gillian’s Funland in Sea Isle City before moving indoors at The Funplex in Mount Laurel.",
   "sources": [
     {
       "name": "Village of Melrose Park — history of Kiddieland",
@@ -27,6 +27,41 @@
     {
       "name": "WHYY — Gillian confirms permanent closure in 2014",
       "url": "https://whyy.org/articles/shut-down/"
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 118",
+      "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=118",
+      "description": "The Falls, owner 57244685, held two Sellner rides. NJ 07701 has the Sea Isle City serial 1023-63. The other, NJ 04211, is 4289921."
+    },
+    {
+      "name": "New Jersey Superior Court — The Falls Group v. Township of Mount Laurel",
+      "url": "https://caselaw.findlaw.com/court/nj-superior-court-appellate-division/1551951.html",
+      "description": "Identifies The Falls Group as the owner and operator of The Funplex on Route 38 in Mount Laurel."
+    },
+    {
+      "name": "The Funplex — Mount Laurel Boardwalk opening, October 2015",
+      "url": "https://patch.com/new-jersey/cherryhill/funplex-boardwalk-grand-opening-event",
+      "description": "The announcement describes the recent addition of a seven-car indoor Tilt-A-Whirl at Mount Laurel."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2017-05-01, p. 90",
+      "url": "https://web.archive.org/web/20170505023958id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=90",
+      "description": "The Falls retained both NJ 07701 and 04211 at The Funplex."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2020-10-14, p. 79",
+      "url": "https://web.archive.org/web/20201016205332id_/https://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=79",
+      "description": "The Falls lists NJ 07701, serial 1023-63, as its only Tilt-a-Whirl."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2026-03-02, p. 53",
+      "url": "https://burlingtonnj.myrec.com/documents/permitted_rides_2026.pdf#page=53",
+      "description": "The Falls still holds NJ 07701, serial 1023-63. Its Marlton correspondence address differs from the park site."
+    },
+    {
+      "name": "The Funplex Mount Laurel — indoor attractions",
+      "url": "https://thefunplex.com/mount-laurel/indoor-rides-attractions/",
+      "description": "Fun-A-Whirl has a 42-inch minimum with a companion and 46 inches alone. The operator’s photo filename identifies the Tilt."
     }
   ],
   "history": [
@@ -132,6 +167,17 @@
           "path": "parkId",
           "newValue": "gillians-funland-sea-isle-city",
           "oldValue": "q6404698"
+        },
+        {
+          "path": "heightRestrictionCm",
+          "oldValue": {
+            "minUnaccompanied": 117
+          },
+          "newValue": null
+        },
+        {
+          "path": "slug",
+          "newValue": "tilt-a-whirl"
         }
       ]
     },
@@ -144,7 +190,21 @@
           "url": "https://cdn.lawlytics.com/law-media/uploads/2297/131254/original/permitted_rides_2012.pdf?1612553481=#page=20"
         }
       ],
-      "description": "New Jersey lists serial 1023-63."
+      "description": "Gillian’s Sea Isle City permit identifies Sellner 1023-63 as NJ 07701.",
+      "changes": [
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "sellner-manufacturing"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "sellner-tilt-a-whirl"
+          }
+        }
+      ]
     },
     {
       "date": "2014",
@@ -155,6 +215,102 @@
           "url": "https://whyy.org/articles/shut-down/"
         }
       ]
+    },
+    {
+      "date": "2015",
+      "title": "Indoor Tilt-A-Whirl at The Funplex in Mount Laurel",
+      "description": "The Falls registered the Sea Isle City machine alongside its earlier Tilt-A-Whirl. Only 1023-63 remains on the later lists.",
+      "sources": [
+        {
+          "name": "New Jersey — 2012 permitted rides, Ocean City and Sea Isle City, pp. 19–20",
+          "url": "https://cdn.lawlytics.com/law-media/uploads/2297/131254/original/permitted_rides_2012.pdf?1612553481=#page=20"
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 118",
+          "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=118",
+          "description": "The Falls, owner 57244685, held two Sellner rides. NJ 07701 has the Sea Isle City serial 1023-63. The other, NJ 04211, is 4289921."
+        },
+        {
+          "name": "New Jersey Superior Court — The Falls Group v. Township of Mount Laurel",
+          "url": "https://caselaw.findlaw.com/court/nj-superior-court-appellate-division/1551951.html",
+          "description": "Identifies The Falls Group as the owner and operator of The Funplex on Route 38 in Mount Laurel."
+        },
+        {
+          "name": "The Funplex — Mount Laurel Boardwalk opening, October 2015",
+          "url": "https://patch.com/new-jersey/cherryhill/funplex-boardwalk-grand-opening-event",
+          "description": "The announcement describes the recent addition of a seven-car indoor Tilt-A-Whirl at Mount Laurel."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2017-05-01, p. 90",
+          "url": "https://web.archive.org/web/20170505023958id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=90",
+          "description": "The Falls retained both NJ 07701 and 04211 at The Funplex."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2020-10-14, p. 79",
+          "url": "https://web.archive.org/web/20201016205332id_/https://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=79",
+          "description": "The Falls lists NJ 07701, serial 1023-63, as its only Tilt-a-Whirl."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2026-03-02, p. 53",
+          "url": "https://burlingtonnj.myrec.com/documents/permitted_rides_2026.pdf#page=53",
+          "description": "The Falls still holds NJ 07701, serial 1023-63. Its Marlton correspondence address differs from the park site."
+        },
+        {
+          "name": "The Funplex Mount Laurel — indoor attractions",
+          "url": "https://thefunplex.com/mount-laurel/indoor-rides-attractions/",
+          "description": "Fun-A-Whirl has a 42-inch minimum with a companion and 46 inches alone. The operator’s photo filename identifies the Tilt."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "gillians-funland-sea-isle-city",
+          "newValue": "funplex-mount-laurel"
+        },
+        {
+          "path": "environment",
+          "newValue": "indoor"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "title": "Listed as Fun-A-Whirl",
+      "sources": [
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2026-03-02, p. 53",
+          "url": "https://burlingtonnj.myrec.com/documents/permitted_rides_2026.pdf#page=53",
+          "description": "The Falls still holds NJ 07701, serial 1023-63. Its Marlton correspondence address differs from the park site."
+        },
+        {
+          "name": "The Funplex Mount Laurel — indoor attractions",
+          "url": "https://thefunplex.com/mount-laurel/indoor-rides-attractions/",
+          "description": "Fun-A-Whirl has a 42-inch minimum with a companion and 46 inches alone. The operator’s photo filename identifies the Tilt."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Tilt-A-Whirl",
+          "newValue": "Fun-A-Whirl"
+        },
+        {
+          "path": "slug",
+          "oldValue": "tilt-a-whirl",
+          "newValue": "fun-a-whirl"
+        },
+        {
+          "path": "heightRestrictionCm",
+          "newValue": {
+            "min": 107,
+            "minUnaccompanied": 117
+          }
+        }
+      ]
     }
   ],
   "manufacturerIds": [
@@ -162,5 +318,10 @@
   ],
   "rideModel": {
     "rideModelId": "sellner-tilt-a-whirl"
+  },
+  "environment": "indoor",
+  "heightRestrictionCm": {
+    "min": 107,
+    "minUnaccompanied": 117
   }
 }
