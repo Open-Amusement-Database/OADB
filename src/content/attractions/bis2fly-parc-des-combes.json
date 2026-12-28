@@ -3,18 +3,92 @@
   "slug": "bis2fly-parc-des-combes",
   "draft": false,
   "parkId": "q20669825",
-  "name": "Bis2fly",
-  "status": "operating",
+  "name": "Bis2Fly",
+  "status": "underConstruction",
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Parc des Combes — official page",
+      "name": "Parc des Combes — Bis2Fly",
       "url": "https://parcdescombes.com/les-attractions/bis2fly/",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The revised page lists 2027, explains the postponement and gives the planned rider requirements."
+    },
+    {
+      "name": "Parc des Combes — 2026 visitor map",
+      "url": "https://parcdescombes.com/wp-content/uploads/2026/02/depl26web.pdf#page=3",
+      "description": "Map key 22 on page 3 shows the planned installation before the postponement."
+    },
+    {
+      "name": "La Gazette Bourgogne — Bis2Fly, 26 January 2026",
+      "url": "https://www.lagazettefrance.fr/article/le-creusot-le-parc-des-combes-investit-2-millions-pour-une-attraction-unique-en-europe",
+      "description": "Identifies RES Rides and the Wave Twist L, with two five-seat gondolas and the first anchors on site."
+    },
+    {
+      "name": "Parcs Non-Stop — Bis2Fly, 5 July 2026",
+      "url": "https://parcsnonstop.fr/articles/le-parc-des-combes-contraint-de-reporter-sa-nouvelle-attraction-d-un-an",
+      "description": "Reports that construction started in February and describes the delay while the supplier remakes the rails."
+    },
+    {
+      "name": "Creusot Infos — Bis2Fly, 2 July 2026",
+      "url": "https://www.creusot-infos.com/news/vie-locale/le-creusot/le-creusot-l-ouverture-de-la-nouvelle-attraction-le-bis2fly-reportee-a-la-saison-prochaine-1782943200.html",
+      "description": "The operator postponed opening until the following season because the rails did not fit."
+    },
+    {
+      "name": "RES Rides — Wave Twist",
+      "url": "https://resrides.com/project/wave-twist/",
+      "description": "The standard product description shows two rotating gondolas. The capacity here follows the park and La Gazette’s account of the smaller Le Creusot cars."
     }
   ],
-  "description": "10 courageux passagers ressentent la puissance des vagues en tournoyant ! Un parcours de 85 mètres jusqu&rsquo;à 14 mètres de haut avec des rotations spectaculaires !",
+  "description": "Two spinning gondolas travel on a rotating arm along an 85-metre undulating track. The park expects to open the ride in 2027.",
   "heightRestrictionCm": {
-    "min": 90
-  }
+    "min": 90,
+    "minUnaccompanied": 120
+  },
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "res-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "res-wave-twist-l"
+  },
+  "capacity": {
+    "trainsOrVehicles": 2,
+    "seatsPerVehicle": 5,
+    "simultaneousRiders": 10,
+    "notes": "The park advertises ten riders in total. La Gazette reports five per gondola."
+  },
+  "history": [
+    {
+      "date": "2026-02",
+      "title": "Construction begins",
+      "sources": [
+        {
+          "name": "Parcs Non-Stop — Bis2Fly, 5 July 2026",
+          "url": "https://parcsnonstop.fr/articles/le-parc-des-combes-contraint-de-reporter-sa-nouvelle-attraction-d-un-an",
+          "description": "Reports that construction started in February and describes the delay while the supplier remakes the rails."
+        }
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Opening postponed to 2027",
+      "description": "The rails did not line up with the anchors, delaying the planned summer opening.",
+      "sources": [
+        {
+          "name": "Creusot Infos — Bis2Fly, 2 July 2026",
+          "url": "https://www.creusot-infos.com/news/vie-locale/le-creusot/le-creusot-l-ouverture-de-la-nouvelle-attraction-le-bis2fly-reportee-a-la-saison-prochaine-1782943200.html",
+          "description": "The operator postponed opening until the following season because the rails did not fit."
+        },
+        {
+          "name": "Parcs Non-Stop — Bis2Fly, 5 July 2026",
+          "url": "https://parcsnonstop.fr/articles/le-parc-des-combes-contraint-de-reporter-sa-nouvelle-attraction-d-un-an",
+          "description": "Reports that construction started in February and describes the delay while the supplier remakes the rails."
+        },
+        {
+          "name": "Parc des Combes — Bis2Fly",
+          "url": "https://parcdescombes.com/les-attractions/bis2fly/",
+          "description": "The revised page lists 2027, explains the postponement and gives the planned rider requirements."
+        }
+      ]
+    }
+  ]
 }
