@@ -7,13 +7,10 @@
   "status": "defunct",
   "address": {
     "locality": "Annan District",
-    "countryCode": "TW"
+    "countryCode": "TW",
+    "region": "Tainan"
   },
-  "administrativeRegionLevel1": {
-    "name": "Tainan",
-    "wikidataId": "Q140631"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "United Daily News archive",
@@ -24,6 +21,151 @@
       "name": "Tainan City Government",
       "url": "https://www.tainan.gov.tw/news_content.aspx?n=13370&s=8641265",
       "description": "Confirms the former 悟智樂園 site in Annan District was redeveloped as the temple-themed Temple-Emblem Family Park, inaugurated on 3 June 2024."
+    },
+    {
+      "name": "Wikidata — Q11073173",
+      "url": "https://www.wikidata.org/wiki/Q11073173",
+      "description": "The point is near the temple in Tucheng, Annan District, on the former Woozland grounds."
+    },
+    {
+      "name": "OpenStreetMap contributors — Tainan",
+      "url": "https://www.openstreetmap.org/way/163307398",
+      "description": "Reverse lookup of the estimated location identifies Tainan at administrative level 4 (ODbL). The current map feature does not establish historical boundaries."
+    },
+    {
+      "name": "Tucheng local history — Woozland",
+      "url": "https://tucheng.kenlab.org/p/6.9",
+      "description": "Records the temple lease, the dry rides, subsequent demolition and the later municipal playground."
+    },
+    {
+      "name": "Chinese Wikipedia — 悟智樂園",
+      "url": "https://zh.wikipedia.org/wiki/%E6%82%9F%E6%99%BA%E6%A8%82%E5%9C%92",
+      "description": "Lists the mechanical rides and describes a brief resumption of water attractions in April 2003."
     }
+  ],
+  "history": [
+    {
+      "date": "1986",
+      "title": "Temple leases land for the park",
+      "sources": [
+        {
+          "name": "Tucheng local history — Woozland",
+          "url": "https://tucheng.kenlab.org/p/6.9",
+          "description": "Records the temple lease, the dry rides, subsequent demolition and the later municipal playground."
+        }
+      ],
+      "description": "The project occupied three hectares of temple land."
+    },
+    {
+      "date": "1988",
+      "title": "Woozland opens in Tucheng",
+      "sources": [
+        {
+          "name": "United Daily News archive",
+          "url": "https://time.udn.com/udntime/story/122833/6504078",
+          "description": "Identifies 悟智樂園 beside the Luermen Shengmu Temple in Tucheng, Tainan. Reports a 2002 shutdown, a brief resumption and subsequent permanent closure."
+        },
+        {
+          "name": "Tucheng local history — Woozland",
+          "url": "https://tucheng.kenlab.org/p/6.9",
+          "description": "Records the temple lease, the dry rides, subsequent demolition and the later municipal playground."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "European ride 瘋狂飛車 added",
+      "sources": [
+        {
+          "name": "Tucheng local history — Woozland",
+          "url": "https://tucheng.kenlab.org/p/6.9",
+          "description": "Records the temple lease, the dry rides, subsequent demolition and the later municipal playground."
+        },
+        {
+          "name": "Chinese Wikipedia — 悟智樂園",
+          "url": "https://zh.wikipedia.org/wiki/%E6%82%9F%E6%99%BA%E6%A8%82%E5%9C%92",
+          "description": "Lists the mechanical rides and describes a brief resumption of water attractions in April 2003."
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Initial shutdown",
+      "sources": [
+        {
+          "name": "United Daily News archive",
+          "url": "https://time.udn.com/udntime/story/122833/6504078",
+          "description": "Identifies 悟智樂園 beside the Luermen Shengmu Temple in Tucheng, Tainan. Reports a 2002 shutdown, a brief resumption and subsequent permanent closure."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "2003-04",
+      "title": "Water attractions briefly reopen",
+      "sources": [
+        {
+          "name": "Chinese Wikipedia — 悟智樂園",
+          "url": "https://zh.wikipedia.org/wiki/%E6%82%9F%E6%99%BA%E6%A8%82%E5%9C%92",
+          "description": "Lists the mechanical rides and describes a brief resumption of water attractions in April 2003."
+        },
+        {
+          "name": "United Daily News archive",
+          "url": "https://time.udn.com/udntime/story/122833/6504078",
+          "description": "Identifies 悟智樂園 beside the Luermen Shengmu Temple in Tucheng, Tainan. Reports a 2002 shutdown, a brief resumption and subsequent permanent closure."
+        }
+      ],
+      "description": "The brief reopening did not lead to sustained operations. The exact final day is unknown."
+    },
+    {
+      "date": "2009",
+      "title": "Temple commissions demolition of the abandoned park",
+      "sources": [
+        {
+          "name": "Tucheng local history — Woozland",
+          "url": "https://tucheng.kenlab.org/p/6.9",
+          "description": "Records the temple lease, the dry rides, subsequent demolition and the later municipal playground."
+        }
+      ]
+    },
+    {
+      "date": "2024-06-03",
+      "title": "New temple-themed public playground inaugurated",
+      "sources": [
+        {
+          "name": "Tainan City Government",
+          "url": "https://www.tainan.gov.tw/news_content.aspx?n=13370&s=8641265",
+          "description": "Confirms the former 悟智樂園 site in Annan District was redeveloped as the temple-themed Temple-Emblem Family Park, inaugurated on 3 June 2024."
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": 23.06805,
+    "lng": 120.126051,
+    "approximate": true
+  },
+  "timezone": "Asia/Taipei",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Tainan"
+    }
+  ],
+  "wikipedia": "https://zh.wikipedia.org/wiki/%E6%82%9F%E6%99%BA%E6%A8%82%E5%9C%92",
+  "primaryImageId": "53567426-dad7-4421-88d3-51f758dd8b87",
+  "imageIds": [
+    "53567426-dad7-4421-88d3-51f758dd8b87"
   ]
 }
