@@ -16,12 +16,12 @@
     {
       "name": "RCDB — Kingdom Coaster individual installation",
       "url": "https://rcdb.com/251.htm",
-      "description": "Individual listing dates first operation to May 16, 1992 and gives 2,000 feet and 55 feet. Its 40 mph conflicts with a 45 mph retrospective. Speed is omitted."
+      "description": "Reports the 1992 opening, 2,000 feet of track, 55 feet in height and a maximum speed of 40 mph."
     },
     {
       "name": "National Amusement Park Historical Association — Kingdom Coaster profile",
       "url": "https://www.youtube.com/watch?v=3wyR6wf16N4",
-      "description": "CCI attribution and operating history cross-check. Different cited top speed is not converted to a settled metric."
+      "description": "The association’s ride profile gives 45 mph, 2,000 feet of track and a height of 55 feet."
     },
     {
       "name": "Coaster101 — photographed 2018 Dutch Wonderland visit",
@@ -48,18 +48,22 @@
         {
           "name": "RCDB — Kingdom Coaster individual installation",
           "url": "https://rcdb.com/251.htm",
-          "description": "Individual listing dates first operation to May 16, 1992 and gives 2,000 feet and 55 feet. Its 40 mph conflicts with a 45 mph retrospective. Speed is omitted."
+          "description": "Reports the 1992 opening, 2,000 feet of track, 55 feet in height and a maximum speed of 40 mph."
         },
         {
           "name": "National Amusement Park Historical Association — Kingdom Coaster profile",
           "url": "https://www.youtube.com/watch?v=3wyR6wf16N4",
-          "description": "CCI attribution and operating history cross-check. Different cited top speed is not converted to a settled metric."
+          "description": "The association’s ride profile gives 45 mph, 2,000 feet of track and a height of 55 feet."
         }
       ],
       "changes": [
         {
           "path": "name",
           "newValue": "Sky Princess"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
         }
       ]
     },
@@ -71,7 +75,7 @@
         {
           "name": "RCDB — Kingdom Coaster individual installation",
           "url": "https://rcdb.com/251.htm",
-          "description": "Individual listing dates first operation to May 16, 1992 and gives 2,000 feet and 55 feet. Its 40 mph conflicts with a 45 mph retrospective. Speed is omitted."
+          "description": "Reports the 1992 opening, 2,000 feet of track, 55 feet in height and a maximum speed of 40 mph."
         },
         {
           "name": "Coaster101 — photographed 2018 Dutch Wonderland visit",
@@ -102,6 +106,30 @@
     "metrics": {
       "heightM": 16.764,
       "inversionsCount": 0
+    },
+    "metricCandidates": {
+      "maxSpeedKmh": [
+        {
+          "value": 64.37376,
+          "sources": [
+            {
+              "name": "RCDB — Kingdom Coaster individual installation",
+              "url": "https://rcdb.com/251.htm",
+              "description": "Reports the 1992 opening, 2,000 feet of track, 55 feet in height and a maximum speed of 40 mph."
+            }
+          ]
+        },
+        {
+          "value": 72.42048,
+          "sources": [
+            {
+              "name": "National Amusement Park Historical Association — Kingdom Coaster profile",
+              "url": "https://www.youtube.com/watch?v=3wyR6wf16N4",
+              "description": "The association’s ride profile gives 45 mph, 2,000 feet of track and a height of 55 feet."
+            }
+          ]
+        }
+      ]
     }
   },
   "manufacturerIds": [
