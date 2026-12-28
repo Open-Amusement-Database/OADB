@@ -11,20 +11,143 @@
     {
       "name": "Parc de la Vallée — attractions",
       "url": "https://parcdelavallee.fr/attraction/le-bobsleigh/",
-      "description": "Official attraction page; checked 2026-11-23."
+      "description": "The park gives a minimum height of 1.20 m. Riders under 1.40 m need a companion."
     },
     {
       "name": "French Wikipedia — La Course de bobsleigh",
       "url": "https://fr.wikipedia.org/wiki/La_Course_de_bobsleigh",
       "description": "Schwarzkopf Jet 400 relocated to Parc de la Vallée as Bobsleigh (2018); checked 2026-11-23."
+    },
+    {
+      "name": "Niglofans — Histoire du Bobsleigh",
+      "url": "https://niglofans.fr/reportages/l-histoire-du-bobsleigh/",
+      "description": "Identifies the City Jet model, inline seating, spiral lift and sale from Nigloland to Parc de la Vallée after the 2017 season."
+    },
+    {
+      "name": "Coasterpedia contributors — City Jet",
+      "url": "https://coasterpedia.net/wiki/City_Jet",
+      "description": "Identifies the Schwarzkopf model and groups its installations by physical unit, including the former Drievliet coaster in Moscow."
+    },
+    {
+      "name": "Onride — Schwarzkopf City Jet register",
+      "url": "https://onride.de/viewtopic.php?t=86331",
+      "description": "Identifies City Jet installations including Viper, Brontojet, Bobsleigh, the two New Jersey piers in Wildwood and Ocean City, and Jet Star at Drievliet. Some early dates and touring locations remain uncertain."
     }
   ],
-  "description": "Menu Venir au parc Bobsleigh Retour aux attractions Accrochez-vous ! Montez à bord du Bobsleigh, attraction mythique du Parc de la Vallée. Elle vous procurera des sensations dont vous vous souviendrez. Vous monterez doucement jusqu en haut avant de dévaler à grande vitesse les multiples virage. Accrochez-vous bien ça va secouer !",
+  "description": "The train climbs a spiral lift before descending through a series of tight turns. Riders sit one behind another.",
   "manufacturerIds": [
     "schwarzkopf-gmbh"
   ],
   "heightRestrictionCm": {
-    "min": 300,
-    "minUnaccompanied": 500
-  }
+    "min": 120,
+    "minUnaccompanied": 140
+  },
+  "rideModel": {
+    "rideModelId": "schwarzkopf-city-jet"
+  },
+  "history": [
+    {
+      "date": "1995",
+      "title": "Bobsleigh opens in Nigloland’s Swiss village",
+      "sources": [
+        {
+          "name": "French Wikipedia — La Course de bobsleigh",
+          "url": "https://fr.wikipedia.org/wiki/La_Course_de_bobsleigh",
+          "description": "Schwarzkopf Jet 400 relocated to Parc de la Vallée as Bobsleigh (2018); checked 2026-11-23."
+        },
+        {
+          "name": "Niglofans — Histoire du Bobsleigh",
+          "url": "https://niglofans.fr/reportages/l-histoire-du-bobsleigh/",
+          "description": "Identifies the City Jet model, inline seating, spiral lift and sale from Nigloland to Parc de la Vallée after the 2017 season."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3341433"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "schwarzkopf-city-jet"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "schwarzkopf-gmbh"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
+      "date": "2017-11-05",
+      "title": "Last day at Nigloland",
+      "sources": [
+        {
+          "name": "French Wikipedia — La Course de bobsleigh",
+          "url": "https://fr.wikipedia.org/wiki/La_Course_de_bobsleigh",
+          "description": "Schwarzkopf Jet 400 relocated to Parc de la Vallée as Bobsleigh (2018); checked 2026-11-23."
+        },
+        {
+          "name": "Niglofans — Histoire du Bobsleigh",
+          "url": "https://niglofans.fr/reportages/l-histoire-du-bobsleigh/",
+          "description": "Identifies the City Jet model, inline seating, spiral lift and sale from Nigloland to Parc de la Vallée after the 2017 season."
+        },
+        {
+          "name": "Onride — Schwarzkopf City Jet register",
+          "url": "https://onride.de/viewtopic.php?t=86331",
+          "description": "Identifies City Jet installations including Viper, Brontojet, Bobsleigh, the two New Jersey piers in Wildwood and Ocean City, and Jet Star at Drievliet. Some early dates and touring locations remain uncertain."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2018-05",
+      "title": "Bobsleigh reopens at Parc de la Vallée",
+      "sources": [
+        {
+          "name": "French Wikipedia — La Course de bobsleigh",
+          "url": "https://fr.wikipedia.org/wiki/La_Course_de_bobsleigh",
+          "description": "Schwarzkopf Jet 400 relocated to Parc de la Vallée as Bobsleigh (2018); checked 2026-11-23."
+        },
+        {
+          "name": "Niglofans — Histoire du Bobsleigh",
+          "url": "https://niglofans.fr/reportages/l-histoire-du-bobsleigh/",
+          "description": "Identifies the City Jet model, inline seating, spiral lift and sale from Nigloland to Parc de la Vallée after the 2017 season."
+        },
+        {
+          "name": "Onride — Schwarzkopf City Jet register",
+          "url": "https://onride.de/viewtopic.php?t=86331",
+          "description": "Identifies City Jet installations including Viper, Brontojet, Bobsleigh, the two New Jersey piers in Wildwood and Ocean City, and Jet Star at Drievliet. Some early dates and touring locations remain uncertain."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3341433",
+          "newValue": "q118541190"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
