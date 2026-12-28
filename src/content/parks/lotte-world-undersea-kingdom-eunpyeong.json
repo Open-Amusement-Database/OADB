@@ -1,7 +1,7 @@
 {
   "id": "lotte-world-undersea-kingdom-eunpyeong",
   "slug": "lotte-world-undersea-kingdom-eunpyeong",
-  "draft": true,
+  "draft": false,
   "name": "Lotte World Undersea Kingdom",
   "localName": "롯데월드 언더씨킹덤",
   "address": {
@@ -9,7 +9,8 @@
     "countryCode": "KR",
     "streetAddress": "1050 Tongil-ro, Eunpyeong-gu",
     "region": "Seoul",
-    "full": "서울특별시 은평구 통일로 1050 롯데몰 3~4층"
+    "full": "서울특별시 은평구 통일로 1050 롯데몰 3~4층",
+    "postalCode": "03306"
   },
   "status": "defunct",
   "sources": [
@@ -46,7 +47,42 @@
     {
       "name": "ChosunBiz • 27 May 2020",
       "url": "https://biz.chosun.com/site/data/html_dir/2020/05/27/2020052700915.html",
-      "description": "Quotes the operator’s closure notice effective 31 May 2020 and confirms the former name, operating company brand, two floors and approximate area."
+      "description": "The park had reduced operations to weekends and suspended visits in May. Its closure notice took effect on 31 May 2020. The report gives no final day for individual rides."
+    },
+    {
+      "name": "Eunpyeong-gu • amusement park permits, OA-17078",
+      "url": "https://data.seoul.go.kr/dataList/OA-17078/S/1/datasetView.do",
+      "description": "Record CDFI5271002016000001 lists the indoor park at 1050 Tongil-ro, Lotte Mall Eunpyeong, 03306. Its registered facility area is 6,612 m². The permit dates from 21 December 2016 and the business closure from 31 May 2020."
+    },
+    {
+      "name": "Metro Seoul • 14 December 2016 preview",
+      "url": "https://www.metroseoul.co.kr/article/2016121400208",
+      "description": "The reporter found the main entrance on the third floor of Lotte Mall Eunpyeong. The two-floor park was preparing to open on 22 December. The report names Merking’s Carousel, Bumping Fish, Flying Whale and Dolphin Spin."
+    },
+    {
+      "name": "Newsis • 8 January 2017",
+      "url": "https://www.newsis.com/view/NISX20170108_0014626744",
+      "description": "The shopping mall opened on 1 December 2016 and held its grand opening with the mart on 8 December. Kids Park occupied floors three and four."
+    },
+    {
+      "name": "OpenStreetMap contributors — LOTTE MALL Eunpyeong",
+      "url": "https://www.openstreetmap.org/relation/6908169",
+      "description": "The point represents Lotte Mall Eunpyeong, the documented host building of the former indoor park. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Seoul",
+      "url": "https://www.openstreetmap.org/relation/2297418",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Eunpyeong-gu",
+      "url": "https://www.openstreetmap.org/relation/2419942",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Jingwan-dong",
+      "url": "https://www.openstreetmap.org/relation/3886370",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
@@ -61,6 +97,19 @@
         {
           "name": "ChosunBiz • 27 December 2016 visit report",
           "url": "https://biz.chosun.com/site/data/html_dir/2016/12/27/2016122701321.html?outputType=amp"
+        },
+        {
+          "name": "Eunpyeong-gu • amusement park permits, OA-17078",
+          "url": "https://data.seoul.go.kr/dataList/OA-17078/S/1/datasetView.do"
+        },
+        {
+          "name": "Metro Seoul • 14 December 2016 preview",
+          "url": "https://www.metroseoul.co.kr/article/2016121400208"
+        },
+        {
+          "name": "Kookmin Ilbo • 22 December 2016",
+          "url": "https://www.kmib.co.kr/article/20161222500046",
+          "description": "Opening-day coverage of Lotte World Kids Park names the four passenger rides, including 머킹의 회전목마 and 범핑피쉬."
         }
       ],
       "changes": [
@@ -92,9 +141,29 @@
       ]
     },
     {
-      "date": "2020-05-31",
-      "title": "Undersea Kingdom closes",
+      "date": "2020-05",
+      "title": "Undersea Kingdom suspends visits",
       "sources": [
+        {
+          "name": "NewDaily • 4 March 2020",
+          "url": "https://biz.newdaily.co.kr/site/data/html/2020/03/04/2020030400056.html",
+          "description": "Reported a reduced Saturday and Sunday schedule of 10:30 to 18:00."
+        },
+        {
+          "name": "ChosunBiz • 27 May 2020",
+          "url": "https://biz.chosun.com/site/data/html_dir/2020/05/27/2020052700915.html"
+        }
+      ],
+      "description": "After switching to weekend opening, the park suspended visits in May. The date of the last admission is uncertain."
+    },
+    {
+      "date": "2020-05-31",
+      "title": "Undersea Kingdom formally closes",
+      "sources": [
+        {
+          "name": "Eunpyeong-gu • amusement park permits, OA-17078",
+          "url": "https://data.seoul.go.kr/dataList/OA-17078/S/1/datasetView.do"
+        },
         {
           "name": "ChosunBiz • 27 May 2020",
           "url": "https://biz.chosun.com/site/data/html_dir/2020/05/27/2020052700915.html"
@@ -114,5 +183,24 @@
     }
   ],
   "timezone": "Asia/Seoul",
-  "areaHectares": 0.66
+  "areaHectares": 0.6612,
+  "geo": {
+    "lat": 37.6375304,
+    "lng": 126.9179954,
+    "approximate": true
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Seoul"
+    },
+    {
+      "adminLevel": 6,
+      "name": "Eunpyeong-gu"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Jingwan-dong"
+    }
+  ]
 }
