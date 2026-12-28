@@ -8,9 +8,14 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Parc des Combes — official page",
+      "name": "Parc des Combes — Woodside 66",
       "url": "https://parcdescombes.com/les-attractions/woodside-66/",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "Official ride description and rider requirements."
+    },
+    {
+      "name": "Parc des Combes — 2026 visitor map",
+      "url": "https://parcdescombes.com/wp-content/uploads/2026/02/depl26web.pdf#page=3",
+      "description": "Map key 12 on page 3 abbreviates the name to Woodside."
     },
     {
       "name": "2018 dans les parcs de loisirs",
@@ -22,11 +27,30 @@
       "description": "Regional press names Technical Park as manufacturer for Woodside 66; checked 2026-11-23."
     }
   ],
-  "description": "Prenez-place dans le side-car, et pilotez ! En actionnant la poignée des gaz le side-car monte jusqu’à 80°. Sensations pour toute la famille, dès 90cm.",
+  "description": "Riders turn a throttle to tilt their sidecar up to 80 degrees as it circles the ride.",
   "heightRestrictionCm": {
-    "min": 90
+    "min": 90,
+    "minUnaccompanied": 130
   },
   "manufacturerIds": [
     "technical-park"
-  ]
+  ],
+  "environment": "outdoor",
+  "history": [
+    {
+      "date": "2018",
+      "title": "Opens at Parc des Combes",
+      "sources": [
+        {
+          "name": "Parc des Combes — Histoire du Parc",
+          "url": "https://parcdescombes.com/histoire-du-parc/",
+          "description": "The operator dates the railway’s development and the introduction of the park’s rides."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "3fb2e361-e388-46a7-9d95-4ec7c4b3f5bc"
+  ],
+  "primaryImageId": "3fb2e361-e388-46a7-9d95-4ec7c4b3f5bc"
 }

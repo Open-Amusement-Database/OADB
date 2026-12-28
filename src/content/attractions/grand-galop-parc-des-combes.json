@@ -8,17 +8,43 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Parc des Combes — official page",
+      "name": "Parc des Combes — Grand Galop",
       "url": "https://parcdescombes.com/les-attractions/grand-galop/",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The current ride page and map give 1 m as the threshold to ride alone. The older history page gives a different rule."
+    },
+    {
+      "name": "Parc des Combes — 2026 visitor map",
+      "url": "https://parcdescombes.com/wp-content/uploads/2026/02/depl26web.pdf#page=3",
+      "description": "Map key 4 on page 3 identifies the ride and its access rules."
     },
     {
       "name": "French Wikipedia — Soquet",
       "url": "https://fr.wikipedia.org/wiki/Soquet"
     }
   ],
-  "description": "Bienvenue au Grand Galop des Combes !",
+  "description": "Mechanical horses follow a winding trail through a Wild West setting. Riders must be at least one year old.",
   "manufacturerIds": [
     "soquet"
-  ]
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "minUnaccompanied": 100
+  },
+  "history": [
+    {
+      "date": "2009",
+      "title": "Opens at Parc des Combes",
+      "sources": [
+        {
+          "name": "Parc des Combes — Histoire du Parc",
+          "url": "https://parcdescombes.com/histoire-du-parc/",
+          "description": "The operator dates the railway’s development and the introduction of the park’s rides."
+        }
+      ]
+    }
+  ],
+  "imageIds": [
+    "dc4ad49a-884c-4a8c-b3b9-5bdeb76d3901"
+  ],
+  "primaryImageId": "dc4ad49a-884c-4a8c-b3b9-5bdeb76d3901"
 }
