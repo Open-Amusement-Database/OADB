@@ -1324,13 +1324,6 @@ No park-specific site or account verified for কাজীরবাগ ইকো
 - Evidence/discovery: https://www.wikidata.org/wiki/Q3840616; https://www.turismoroma.it/en/node/5110
 - Next: Confirm local/former name and location from the linked identity source, then obtain a park-specific primary account page.
 
-### M78 Ultraman Park — q11230816
-
-- Record: `src/content/parks/m78-ultraman-park-q11230816.json`; outcome: `blocked`.
-- Gap: At least one relevant website request failed or was blocked; alternate discovery did not establish an eligible park account.
-- Evidence/discovery: https://www.wikidata.org/wiki/Q11230816; http://www.grinpa.com/m78/; https://en.tamatsulab.com/jsi/shizuoka/m78.html
-- Next: Verify the recorded official URL in an accessible browser or a primary social directory; confirm identity before applying a discovered account.
-
 ### Maboroshi Hakurankai — q60988574
 
 - Record: `src/content/parks/maboroshi-hakurankai-q60988574.json`; outcome: `notFound`.
