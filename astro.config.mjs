@@ -46,6 +46,7 @@ export default defineConfig({
     "/parks/six-flags-fiesta-texas/spinnaker": "/parks/six-flags-fiesta-texas/wagon-wheel",
     "/parks/indiana-beach/la-feria-cascabel": "/parks/la-feria-chapultepec-magico/la-feria-cascabel",
     "/ride-models/intamin-rapids-ride": "/organizations/intamin/ride-models/rapids-ride",
+    "/rides/cedar-point-midway-carousel": "/parks/cedar-point/cedar-point-midway-carousel",
     "/ride-models/powered-coaster": "/organizations/mack-rides/ride-models/mack-powered-coaster",
     "/parks/skara-sommarland/skara-sune-kaos-pa-campingen":
       "/parks/skara-sommarland/shows/skara-sune-kaos-pa-campingen",
