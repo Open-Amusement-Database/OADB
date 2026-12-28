@@ -1,13 +1,14 @@
 {
   "id": "ocean-playland-maryland",
   "slug": "ocean-playland-maryland",
-  "name": "Ocean Playland",
+  "name": "Playland",
   "draft": true,
   "status": "defunct",
   "address": {
     "locality": "Ocean City",
     "region": "Maryland",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "65th Street west of Seabay Drive"
   },
   "sources": [
     {
@@ -16,7 +17,89 @@
     },
     {
       "name": "Maryland State Archives — contemporaneous court record about Ocean Playland",
-      "url": "https://msa.maryland.gov/megafile/msa/speccol/sc5700/sc5796/000047/000000/000018/restricted/262_md_24.pdf"
+      "url": "https://msa.maryland.gov/megafile/msa/speccol/sc5700/sc5796/000047/000000/000018/restricted/262_md_24.pdf",
+      "description": "Board of Public Works v. Larmar Corp., 262 Md. 24, pp. 29–30. Larmar acquired the land west of Seabay Drive between the extensions of 65th and 66th Streets on October 22, 1964. The court places opening around June 1, 1965."
+    },
+    {
+      "name": "OceanCity.com — Playland Amusement Park on 65th Street",
+      "url": "https://www.oceancity.com/blog/ocean-city-oddities-playland-amusement-park",
+      "description": "The illustrated history identifies Jim Caine, Oscar Carey and George Chandler as developers and June 18, 1965 as the first day of business. The concession park had a wooden coaster, monorail and Ghost Ship. It later traded as Playland and closed in 1981."
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "1964-10-22",
+      "title": "Larmar acquires the bayside site",
+      "sources": [
+        {
+          "name": "Maryland State Archives — contemporaneous court record about Ocean Playland",
+          "url": "https://msa.maryland.gov/megafile/msa/speccol/sc5700/sc5796/000047/000000/000018/restricted/262_md_24.pdf",
+          "description": "Board of Public Works v. Larmar Corp., 262 Md. 24, pp. 29–30. Larmar acquired the land west of Seabay Drive between the extensions of 65th and 66th Streets on October 22, 1964. The court places opening around June 1, 1965."
+        }
+      ]
+    },
+    {
+      "title": "Ocean Playland opens",
+      "sources": [
+        {
+          "name": "OceanCity.com — Playland Amusement Park on 65th Street",
+          "url": "https://www.oceancity.com/blog/ocean-city-oddities-playland-amusement-park",
+          "description": "The illustrated history identifies Jim Caine, Oscar Carey and George Chandler as developers and June 18, 1965 as the first day of business. The concession park had a wooden coaster, monorail and Ghost Ship. It later traded as Playland and closed in 1981."
+        },
+        {
+          "name": "Maryland State Archives — contemporaneous court record about Ocean Playland",
+          "url": "https://msa.maryland.gov/megafile/msa/speccol/sc5700/sc5796/000047/000000/000018/restricted/262_md_24.pdf",
+          "description": "Board of Public Works v. Larmar Corp., 262 Md. 24, pp. 29–30. Larmar acquired the land west of Seabay Drive between the extensions of 65th and 66th Streets on October 22, 1964. The court places opening around June 1, 1965."
+        }
+      ],
+      "description": "The local history gives June 18 as the first public day. The court describes the opening as around June 1. The park later shortened its name to Playland.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "dateCandidates": [
+        {
+          "date": "1965-06-18",
+          "sources": [
+            {
+              "name": "OceanCity.com — Playland Amusement Park on 65th Street",
+              "url": "https://www.oceancity.com/blog/ocean-city-oddities-playland-amusement-park",
+              "description": "The illustrated history identifies Jim Caine, Oscar Carey and George Chandler as developers and June 18, 1965 as the first day of business. The concession park had a wooden coaster, monorail and Ghost Ship. It later traded as Playland and closed in 1981."
+            }
+          ]
+        },
+        {
+          "date": "1965-06-01",
+          "sources": [
+            {
+              "name": "Maryland State Archives — contemporaneous court record about Ocean Playland",
+              "url": "https://msa.maryland.gov/megafile/msa/speccol/sc5700/sc5796/000047/000000/000018/restricted/262_md_24.pdf",
+              "description": "Board of Public Works v. Larmar Corp., 262 Md. 24, pp. 29–30. Larmar acquired the land west of Seabay Drive between the extensions of 65th and 66th Streets on October 22, 1964. The court places opening around June 1, 1965."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "1981",
+      "title": "Playland closes",
+      "sources": [
+        {
+          "name": "OceanCity.com — Playland Amusement Park on 65th Street",
+          "url": "https://www.oceancity.com/blog/ocean-city-oddities-playland-amusement-park",
+          "description": "The illustrated history identifies Jim Caine, Oscar Carey and George Chandler as developers and June 18, 1965 as the first day of business. The concession park had a wooden coaster, monorail and Ghost Ship. It later traded as Playland and closed in 1981."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "timezone": "America/New_York"
 }
