@@ -26,6 +26,14 @@
           "name": "Wikipedia — Six Flags AstroWorld",
           "url": "https://en.wikipedia.org/wiki/Six_Flags_AstroWorld",
           "description": "Additional detail on opening attractions, expansions, name changes and transfers."
+        },
+        {
+          "name": "Louisiana World Exposition — official 1984 map",
+          "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg"
+        },
+        {
+          "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 35",
+          "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/"
         }
       ],
       "changes": [
@@ -40,8 +48,45 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "louisiana-world-exposition-bayou-plaza"
+        },
+        {
+          "path": "slug",
+          "newValue": "shoot-the-chute"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "count": 6,
+            "seatsPerVehicle": 16
+          }
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "metrics": {
+              "dropM": 18.29
+            },
+            "guidance": [
+              "trough"
+            ]
+          }
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "arrow-shoot-the-chute"
+          }
         }
-      ]
+      ],
+      "description": "Six boats carried up to 16 passengers each. The 60-foot drop ended in a splash beside the Mississippi River Bridge."
     },
     {
       "date": "1984-11-11",
@@ -96,6 +141,34 @@
           "path": "status",
           "oldValue": "removed",
           "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "louisiana-world-exposition-bayou-plaza",
+          "newValue": "astroworld-oriental-village"
+        },
+        {
+          "path": "slug",
+          "oldValue": "shoot-the-chute",
+          "newValue": "astroworld-tidal-wave"
+        },
+        {
+          "path": "vehicles",
+          "oldValue": {
+            "count": 6,
+            "seatsPerVehicle": 16
+          }
+        },
+        {
+          "path": "trajectory",
+          "oldValue": {
+            "metrics": {
+              "dropM": 18.29
+            },
+            "guidance": [
+              "trough"
+            ]
+          }
         }
       ]
     },
@@ -161,6 +234,16 @@
       "name": "Six Flags — Houston ride directory, October 2003",
       "url": "https://web.archive.org/web/20031010022535/http://www.sixflags.com/parks/astroworld/Rides/index.asp",
       "description": "Ride selector and opening announcements for SWAT and Diablo Falls."
+    },
+    {
+      "name": "Louisiana World Exposition — official 1984 map",
+      "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg",
+      "description": "The legend and site plan distinguish the six fair neighborhoods, the monorail circuit, the two aerial lines and individual rides."
+    },
+    {
+      "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 35",
+      "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/",
+      "description": "A period photograph and the account of the New Orleans ride document six boats with 16 places apiece and a 60-foot drop."
     }
   ]
 }
