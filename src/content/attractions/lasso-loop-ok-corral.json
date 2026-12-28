@@ -15,12 +15,12 @@
     {
       "name": "Turbo Kermis — Lasso Loop history",
       "url": "https://www.turbo-kermis.fr/base/caracteristiques-lasso-loop-schwarzkopf-2310.html",
-      "description": "Identifies same ride in Madrid in 1990–1993 and OK Corral afterward, and later Dutch ownership."
+      "description": "Identifies the Schwarzkopf Katapult built in 1980 for Goetzke and traces its Madrid and OK Corral periods. Notes that Snep stored the ride from 2005 without operating it."
     },
     {
       "name": "Coasterpedia — Lasso Loop",
       "url": "https://coasterpedia.net/wiki/Lasso_Loop_%28OK_Corral%29",
-      "description": "Confirms Madrid to OK Corral relocation and reports final season 2004."
+      "description": "Traces the ride from Goetzke’s German fairs to Wildwood, Madrid and OK Corral. Reports a final season in France in 2004."
     }
   ],
   "environment": "outdoor",
@@ -39,6 +39,18 @@
         {
           "path": "name",
           "newValue": "Katapult"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "schwarzkopf-katapult"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "schwarzkopf-gmbh"
+          ]
         }
       ],
       "sources": [
@@ -60,7 +72,8 @@
       "changes": [
         {
           "path": "parkId",
-          "newValue": "q3349991"
+          "newValue": "q3349991",
+          "oldValue": "q587612"
         },
         {
           "path": "name",
@@ -84,7 +97,7 @@
     {
       "date": "2004",
       "title": "Last reported season",
-      "description": "Coasterpedia reports 2004; Turbo Kermis gives 2005 as end of OK Corral period. Subsequent proposed touring was not established.",
+      "description": "Coasterpedia places the final season in 2004. Turbo Kermis dates the end of the ownership period to 2005.",
       "sources": [
         {
           "name": "Turbo Kermis — Lasso Loop history",
@@ -97,6 +110,38 @@
           "description": "Confirms Madrid to OK Corral relocation and reports final season 2004."
         }
       ]
+    },
+    {
+      "date": "2005",
+      "outsidePark": true,
+      "title": "Lasso Loop goes into storage",
+      "description": "Turbo Kermis reports that Snep stored the ride without putting it back into service.",
+      "sources": [
+        {
+          "name": "Turbo Kermis — Lasso Loop history",
+          "url": "https://www.turbo-kermis.fr/base/caracteristiques-lasso-loop-schwarzkopf-2310.html",
+          "description": "Identifies the Schwarzkopf Katapult built in 1980 for Goetzke and traces its Madrid and OK Corral periods. Notes that Snep stored the ride from 2005 without operating it."
+        }
+      ]
     }
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "schwarzkopf-katapult"
+  },
+  "travelling": {
+    "name": "Katapult",
+    "description": "Goetzke toured German fairs with Katapult in the early 1980s. The coaster later went to the United States before its seasons in Madrid and southern France.",
+    "sources": [
+      {
+        "name": "Turbo Kermis — Lasso Loop history",
+        "url": "https://www.turbo-kermis.fr/base/caracteristiques-lasso-loop-schwarzkopf-2310.html",
+        "description": "Identifies the Schwarzkopf Katapult built in 1980 for Goetzke and traces its Madrid and OK Corral periods. Notes that Snep stored the ride from 2005 without operating it."
+      },
+      {
+        "name": "Coasterpedia — Lasso Loop",
+        "url": "https://coasterpedia.net/wiki/Lasso_Loop_%28OK_Corral%29",
+        "description": "Traces the ride from Goetzke’s German fairs to Wildwood, Madrid and OK Corral. Reports a final season in France in 2004."
+      }
+    ]
+  }
 }
