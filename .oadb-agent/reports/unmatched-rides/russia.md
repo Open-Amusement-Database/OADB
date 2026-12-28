@@ -2,7 +2,8 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
-| [Flume Ride](https://coasterpedia.net/wiki/Flume_Ride_(Anapa_Park_Jungle)) | Attrapark, Moscow and [Jungle Park, Anapa](https://anapa-park.ru/attractions/) | Resolve the Moscow site around 2008–16 and the Anapa installation from 2018. Link the pre-2008 Tramore Reverchon unit and compare it with the current Водная гора listing. |
+| [Flume Ride](https://coasterpedia.net/wiki/Flume_Ride_(Anapa_Park_Jungle)) | [Attrapark VDNKh](https://ex-forum.ru/attraktsionyi-vdnh-shema/) (attrapark-vdnkh) and [Jungle Park, Anapa](https://anapa-park.ru/attractions/) | The March 2016 Attrapark plan shows Водные горки at 5. Verify the unit and the Anapa installation from 2018. Link the pre-2008 Tramore Reverchon unit and compare it with the current Водная гора listing. |
+| [Wilde Maus, Mini Coaster and Frozen](https://www.bannister.org/coasters/trips/2013/0713.htm) and [2016 plan](https://ex-forum.ru/attraktsionyi-vdnh-shema/) | Attrapark VDNKh, Moscow (attrapark-vdnkh) | Match the 2013 coasters to later photographs and transfer records. Check the names Дикая мышь and Дракон and the reported Sokolniki and Star Galaxy origins. Keep the wheel park across the main entrance separate. |
 | [Конёк-Горбунок 002, Вихрь 299 and Орбита 407](https://pax.ru/) | Gorky Park, Moscow (q126877) | Check the register’s ЦПКиО entries against the 1990s park maps. Орбита also lists Costa Rica. Verify identity before linking a destination. |
 | [Бешеный поезд-4, 092-4 and Родео-3, 122-1](https://pax.ru/) | Moscow ЦПКиО to Astana and Krasnoyarsk respectively | Check receiving parks and dates against installation permits. Keep separate from 092-3 in Yaroslavl. |
 | [UFO 001, Карнавал 227 and Северное сияние 92020131](https://pax.ru/) | Moscow ЦПКиО and VVC | The register lists both grounds. Trace each unit’s moves and distinguish the second Северное сияние, 91120120. |
