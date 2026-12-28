@@ -15,3 +15,13 @@ The [2010 acquisition report](<https://www.kapitalis.com/archive/34-kapital/1368
 ## Tunisia Happy Land Park (Dah Dah)
 
 The [union notice](<https://echaabnews.tn/2026/03/18/%D8%B9%D9%85%D8%A7%D9%84-%D8%AF%D8%AD-%D8%AF%D8%AD-%D9%8A%D8%B7%D8%A7%D9%84%D8%A8%D9%88%D9%86-%D8%A8%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D9%88%D8%A8%D8%AD%D9%84-%D9%85%D8%B4%D8%A7%D9%83%D9%84%D9%87/>) names شركة هابي لاند بارك دح دح. Check its RNE extract against the admission ticket for the legal operator. [Diwan FM](<https://www.youtube.com/watch?v=5gaLUfNNoqY>) reported very limited activity on 15 December 2026. A dated park notice or return visit could distinguish temporary maintenance from longer-term closure of the outdoor grounds.
+
+## Sfax
+
+[Kapitalis](<https://www.kapitalis.com/archive/34-kapital/1368-tunisie-nejib-hachicha-le-roi-des-parcs-de-loisirs.html>) describes Néjib Hachicha’s 1997 Parc Hannibal Sfax, two hectares with 18 pieces of play equipment and two function halls, 10 km from central Sfax. [Histoire de Sfax](<https://www.histoiredesfax.com/201712-%D8%B5%D9%81%D8%A7%D9%82%D8%B3-%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%AE%D8%B5%D8%A7%D8%A6%D8%B5-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D8%A7%D9%87%D9%8A-%D8%A7%D9%84%D9%85/>) places the 2017 project on the old Ali Baba grounds at km 10. Check Sakiet Ezzit’s earlier concession files for علي بابا and حنبعل, the parcel and evidence of passenger rides before linking Hannibal to Ali Baba or creating a predecessor.
+
+The [2017 interview](<https://www.destinationtunisie.info/groupe-libanais-zinadi-lance-premier-parc-dattractions-de-sfax/>) identifies Naoufel Kilani as a 51% partner in the project. Check the municipality’s latest operating agreement and the registered company behind the stake before assigning current management or ownership. The [park notice](<https://www.facebook.com/sfaxland/posts/pfbid022b5t9wZcxBDrXjNWhowGGew4gvjcCid9ST7cAqspqCXFgUysTYQcNNgripGwMwtql>) left restaurants open when rides stopped. Seek a subsequent permit or site inspection for reopening or dismantling.
+
+## Lili Land La Marsa
+
+A [2018 filing](<https://lake.jort.tn/annonces-legales/fr/2018/026.pdf#page=35>) names Lili Land Loisirs, RC B 0133742006. Compare the tax number on a Parc Essaada receipt or the municipal concession with 0964470 M. The [March 2016 guide](<https://tunisie.co/article/5474/reserver/golf/bons-plans-511112>) establishes operation by then. The company registration alone cannot date the first public opening.
