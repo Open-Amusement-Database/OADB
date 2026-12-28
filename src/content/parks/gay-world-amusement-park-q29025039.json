@@ -6,7 +6,8 @@
   "status": "defunct",
   "address": {
     "locality": "Geylang",
-    "countryCode": "SG"
+    "countryCode": "SG",
+    "region": "Central Region"
   },
   "draft": true,
   "sources": [
@@ -19,9 +20,92 @@
       "name": "National Library Singapore — Old-world Amusement Parks",
       "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
       "description": "Places the amusement park at the junction of Geylang Road and Mountbatten Road in Singapore and describes its stadium, theatres and cabaret hall."
+    },
+    {
+      "name": "Wikidata — Q29025039",
+      "url": "https://www.wikidata.org/wiki/Q29025039",
+      "description": "The estimated point represents the former site at Geylang Road and Mountbatten Road."
+    },
+    {
+      "name": "OpenStreetMap contributors — Central Region",
+      "url": "https://www.openstreetmap.org/way/1325615800",
+      "description": "Reverse lookup of the estimated location identifies Central Region at administrative level 5 (ODbL). The current map feature does not establish historical boundaries."
     }
   ],
   "history": [
+    {
+      "date": "1937-05-06",
+      "title": "Happy World opens",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        }
+      ],
+      "description": "George Lee Geok Eng established the park at the junction of Geylang and Grove roads.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1952",
+      "title": "Indoor stadium hosts Thomas Cup competition",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        }
+      ]
+    },
+    {
+      "date": "1964",
+      "title": "Eng Wah takes over management",
+      "sources": [
+        {
+          "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+          "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+          "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
+        }
+      ]
+    },
+    {
+      "title": "Happy World renamed Gay World",
+      "dateCandidates": [
+        {
+          "date": "1964",
+          "sources": [
+            {
+              "name": "National Library Singapore — Old-world Amusement Parks",
+              "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+              "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+            }
+          ]
+        },
+        {
+          "date": "1966",
+          "sources": [
+            {
+              "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+              "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+              "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
+            }
+          ]
+        }
+      ],
+      "description": "The Cultural Centre distinguishes the change of management in 1964 from the subsequent change of name.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Happy World Amusement Park",
+          "newValue": "Gay World Amusement Park"
+        }
+      ]
+    },
     {
       "dateCandidates": [
         {
@@ -67,6 +151,39 @@
         {
           "name": "National Library Singapore — Old-world Amusement Parks",
           "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/"
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": 1.3105833333333334,
+    "lng": 103.87374999999999,
+    "approximate": true
+  },
+  "timezone": "Asia/Singapore",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 5,
+      "name": "Central Region"
+    }
+  ],
+  "localName": "繁华世界",
+  "operation": [
+    {
+      "organizationId": "eng-wah-organisation",
+      "effectiveFrom": "1964",
+      "effectiveTo": "2000",
+      "notes": "Management of the complex and subsequent head tenancy.",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        },
+        {
+          "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+          "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+          "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
         }
       ]
     }
