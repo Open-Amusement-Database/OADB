@@ -21,6 +21,26 @@
       "name": "Coasterpedia — Lasso Loop",
       "url": "https://coasterpedia.net/wiki/Lasso_Loop_%28OK_Corral%29",
       "description": "Traces the ride from Goetzke’s German fairs to Wildwood, Madrid and OK Corral. Reports a final season in France in 2004."
+    },
+    {
+      "name": "Ride-Index — Katapult (Goetzke)",
+      "url": "https://ride-index.de/2005/02/28/katapult-goetzke/",
+      "description": "Names the Munich owners Goetzke & Merkl, dates the debut to Oktoberfest 1980 and gives the end of their touring period as about 1982."
+    },
+    {
+      "name": "Ralph Grassi, Funchase — Marine Pier West and Nickels Midway Pier",
+      "url": "https://funchase.com/Images/Playland/PlaylandPg4.htm",
+      "description": "Documents the 1976 division, the Jack Rabbit’s removal in 1984 and the new deck beside Castle Dracula. Names Katapult, Dragon and Python on the deck and describes its removal for Splash Zone."
+    },
+    {
+      "name": "Funchase — Katapult on the new deck",
+      "url": "https://funchase.com/Images/Playland/TheDeck.jpg",
+      "description": "The photograph shows the Katapult sign and loop on the landward deck alongside Castle Dracula."
+    },
+    {
+      "name": "Scott’s Coaster Closet — Wildwood boardwalk photographs and recollections",
+      "url": "https://themeparkreview.com/forum/topic/21209-scotts-coaster-closet/page/15/",
+      "description": "The Morey’s Pier photograph shows a loop next to Jumbo Jet. Visitors distinguish the second Katapult beside Castle Dracula at Nickels Midway Pier."
     }
   ],
   "environment": "outdoor",
@@ -29,12 +49,98 @@
   ],
   "history": [
     {
+      "date": "1980",
+      "title": "Katapult debuts at Oktoberfest",
+      "description": "Goetzke and Merkl presented the Schwarzkopf coaster in Munich.",
+      "sources": [
+        {
+          "name": "Ride-Index — Katapult (Goetzke)",
+          "url": "https://ride-index.de/2005/02/28/katapult-goetzke/",
+          "description": "Names the Munich owners Goetzke & Merkl, dates the debut to Oktoberfest 1980 and gives the end of their touring period as about 1982."
+        },
+        {
+          "name": "Turbo Kermis — Lasso Loop history",
+          "url": "https://www.turbo-kermis.fr/base/caracteristiques-lasso-loop-schwarzkopf-2310.html",
+          "description": "Identifies the Schwarzkopf Katapult built in 1980 for Goetzke and traces its Madrid and OK Corral periods. Notes that Snep stored the ride from 2005 without operating it."
+        }
+      ],
+      "outsidePark": true
+    },
+    {
+      "date": "1985",
+      "title": "Katapult opens at Nickels Midway Pier",
+      "description": "The loop stood on the new deck beside Castle Dracula. A second Katapult ran at Morey’s Surfside Pier farther north.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Lasso Loop",
+          "url": "https://coasterpedia.net/wiki/Lasso_Loop_%28OK_Corral%29",
+          "description": "Traces Goetzke’s Katapult to Nickel’s Midway Pier in 1985 and then to Madrid in 1990 and OK Corral around 1993. The last Wildwood season is unknown."
+        },
+        {
+          "name": "Turbo Kermis — Lasso Loop history",
+          "url": "https://www.turbo-kermis.fr/base/caracteristiques-lasso-loop-schwarzkopf-2310.html",
+          "description": "Lists the American period from 1985 to 1990 under the later Splash Zone name, followed by Madrid and OK Corral. The dates describe ownership periods."
+        },
+        {
+          "name": "Ralph Grassi, Funchase — Marine Pier West and Nickels Midway Pier",
+          "url": "https://funchase.com/Images/Playland/PlaylandPg4.htm",
+          "description": "Documents the 1976 division, the Jack Rabbit’s removal in 1984 and the new deck beside Castle Dracula. Names Katapult, Dragon and Python on the deck and describes its removal for Splash Zone."
+        },
+        {
+          "name": "Funchase — Katapult on the new deck",
+          "url": "https://funchase.com/Images/Playland/TheDeck.jpg",
+          "description": "The photograph shows the Katapult sign and loop on the landward deck alongside Castle Dracula."
+        },
+        {
+          "name": "Scott’s Coaster Closet — Wildwood boardwalk photographs and recollections",
+          "url": "https://themeparkreview.com/forum/topic/21209-scotts-coaster-closet/page/15/",
+          "description": "The Morey’s Pier photograph shows a loop next to Jumbo Jet. Visitors distinguish the second Katapult beside Castle Dracula at Nickels Midway Pier."
+        },
+        {
+          "name": "CoasterGallery — Morey’s Piers",
+          "url": "https://www.coastergallery.com/2000t/morey.html",
+          "description": "Places Katapult at Morey’s Surf Side Pier with the Jumbo Jet."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "nickels-midway-pier-wildwood"
+        },
+        {
+          "path": "name",
+          "newValue": "Katapult"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "schwarzkopf-katapult"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "schwarzkopf-gmbh"
+          ]
+        }
+      ]
+    },
+    {
       "date": "1990",
       "title": "Operated as Katapult in Madrid",
       "changes": [
         {
           "path": "parkId",
-          "newValue": "q587612"
+          "newValue": "q587612",
+          "oldValue": "nickels-midway-pier-wildwood"
         },
         {
           "path": "name",
@@ -62,7 +168,7 @@
         {
           "name": "Coasterpedia — Lasso Loop",
           "url": "https://coasterpedia.net/wiki/Lasso_Loop_%28OK_Corral%29",
-          "description": "Confirms Madrid to OK Corral relocation and reports final season 2004."
+          "description": "Traces Goetzke’s Katapult to Nickel’s Midway Pier in 1985 and then to Madrid in 1990 and OK Corral around 1993. The last Wildwood season is unknown."
         }
       ]
     },
@@ -130,7 +236,7 @@
   },
   "travelling": {
     "name": "Katapult",
-    "description": "Goetzke toured German fairs with Katapult in the early 1980s. The coaster later went to the United States before its seasons in Madrid and southern France.",
+    "description": "Goetzke and Merkl took Katapult to Munich’s Oktoberfest in 1980. After touring German fairs, the coaster ran at Nickels Midway Pier in Wildwood, then in Madrid and southern France.",
     "sources": [
       {
         "name": "Turbo Kermis — Lasso Loop history",
@@ -141,7 +247,24 @@
         "name": "Coasterpedia — Lasso Loop",
         "url": "https://coasterpedia.net/wiki/Lasso_Loop_%28OK_Corral%29",
         "description": "Traces the ride from Goetzke’s German fairs to Wildwood, Madrid and OK Corral. Reports a final season in France in 2004."
+      },
+      {
+        "name": "Ride-Index — Katapult (Goetzke)",
+        "url": "https://ride-index.de/2005/02/28/katapult-goetzke/",
+        "description": "Names the Munich owners Goetzke & Merkl, dates the debut to Oktoberfest 1980 and gives the end of their touring period as about 1982."
       }
     ]
-  }
+  },
+  "openQuestions": [
+    {
+      "question": "When was Katapult’s last season beside Castle Dracula in Wildwood?",
+      "description": "A dated ticket, park guide or photograph showing the loop on the Nickels Midway Pier deck could narrow the gap between its 1985 opening and the move to Madrid.",
+      "leads": [
+        {
+          "name": "Katapult beside Castle Dracula",
+          "url": "https://funchase.com/Images/Playland/TheDeck.jpg"
+        }
+      ]
+    }
+  ]
 }
