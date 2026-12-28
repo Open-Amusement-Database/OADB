@@ -1,9 +1,9 @@
 {
   "id": "fantasy-island-beast",
-  "slug": "fantasy-island-beast",
+  "slug": "top-buzz",
   "draft": false,
-  "parkId": "q5434306",
-  "name": "The Beast",
+  "parkId": "q136842116",
+  "name": "Top Buzz",
   "status": "removed",
   "attractionType": "ride",
   "sources": [
@@ -11,6 +11,21 @@
       "name": "Historical attraction evidence",
       "url": "https://www.fantasyislandresort.co.uk/blog/bid-farewell-to-the-beast/",
       "description": "Operator farewell dates the 2001–2019 installation; planned operation elsewhere does not prove actual location."
+    },
+    {
+      "name": "Riyadh Season · Beast Land visitor map and guide",
+      "url": "https://r2.riyadhseason.com/MrBeast_booklet_F04.pdf",
+      "description": "The numbered site plan, ride photographs, challenge instructions and concession directories document the 2025 installation."
+    },
+    {
+      "name": "CoasterForce · visit on 8 December 2025",
+      "url": "https://coasterforce.com/forums/threads/beast-land-riyadh-2025-12-08.47760/",
+      "description": "The rider describes the temporary midway beside Boulevard World, the three coasters, the former Fantasy Island Top Scan and the Heavy Rotation."
+    },
+    {
+      "name": "Themeparkfreaks · travelling rides in Saudi Arabia",
+      "url": "https://themeparkfreaks.eu/2022/11/ook-drifting-coaster-en-euro-coaster-verkocht-aan-saudi-arabie/",
+      "description": "The November 2022 report identifies former European units, their operators and the Saudi acquisitions."
     }
   ],
   "history": [
@@ -22,6 +37,12 @@
           "name": "Historical attraction evidence",
           "url": "https://www.fantasyislandresort.co.uk/blog/bid-farewell-to-the-beast/",
           "description": "Operator farewell dates the 2001–2019 installation; planned operation elsewhere does not prove actual location."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q5434306"
         }
       ]
     },
@@ -35,6 +56,73 @@
           "description": "Operator farewell dates the 2001–2019 installation; planned operation elsewhere does not prove actual location."
         }
       ]
+    },
+    {
+      "date": "2019",
+      "title": "Moved to Riyadh Winter Wonderland",
+      "sources": [
+        {
+          "name": "Themeparkfreaks · first Riyadh season",
+          "url": "https://themeparkfreaks.eu/2020/02/eerste-kermis-in-saudi-arabie-met-europese-topattracties-groot-succes/",
+          "description": "February 2020 retrospective on the first fair and rides brought to Riyadh."
+        },
+        {
+          "name": "Themeparkfreaks · travelling rides in Saudi Arabia",
+          "url": "https://themeparkfreaks.eu/2022/11/ook-drifting-coaster-en-euro-coaster-verkocht-aan-saudi-arabie/",
+          "description": "The November 2022 report identifies former European units, their operators and the Saudi acquisitions."
+        },
+        {
+          "name": "Thorsten Janke · 2022–23 Winter Wonderland inventory",
+          "url": "https://klassik.onride.de/viewtopic.php?t=88840",
+          "description": "January 2023 inventory with event footage and a link to the organizer’s ride booklet."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q5434306",
+          "newValue": "riyadh-winter-wonderland"
+        },
+        {
+          "path": "name",
+          "oldValue": "The Beast",
+          "newValue": "Top Buzz"
+        },
+        {
+          "path": "slug",
+          "oldValue": "fantasy-island-beast",
+          "newValue": "top-buzz"
+        }
+      ]
+    },
+    {
+      "date": "2025-11",
+      "title": "Top Buzz at Beast Land",
+      "sources": [
+        {
+          "name": "CoasterForce · visit on 8 December 2025",
+          "url": "https://coasterforce.com/forums/threads/beast-land-riyadh-2025-12-08.47760/",
+          "description": "The rider describes the temporary midway beside Boulevard World, the three coasters, the former Fantasy Island Top Scan and the Heavy Rotation."
+        },
+        {
+          "name": "Riyadh Season · Beast Land visitor map and guide",
+          "url": "https://r2.riyadhseason.com/MrBeast_booklet_F04.pdf",
+          "description": "The numbered site plan, ride photographs, challenge instructions and concession directories document the 2025 installation."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "riyadh-winter-wonderland",
+          "newValue": "q136842116"
+        }
+      ]
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "mondial-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "mondial-top-scan"
+  }
 }
