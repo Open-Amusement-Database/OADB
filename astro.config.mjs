@@ -17,6 +17,11 @@ export default defineConfig({
   integrations: [sitemap({ filter: (url) => !/^\/(?:admin|discoveries)(?:\/|$)/.test(new URL(url).pathname) })],
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
+    "/parks/bundoran-adventure-park/bundoran-adventure-park-peoples-mover": "/parks/bundoran-adventure-park/currys-funpark-salthill-peoples-mover",
+    "/parks/tramore-amusement-leisure-park/tramore-amusement-leisure-park-fun-mouse": "/parks/tramore-amusement-leisure-park/currys-funpark-salthill-fun-mouse",
+    "/rides/tramore-amusement-leisure-park-fun-mouse": "/rides/currys-funpark-salthill-fun-mouse",
+    "/organizations/rj-lakin": "/organizations/r-j-lakin",
+    "/organizations/rj-lakin/ride-models/rj-lakin-speedway": "/organizations/r-j-lakin/ride-models/r-j-lakin-speedway",
     "/rides": "/attractions",
     "/parks/alpincenter-bottrop": "/rides/alpincenter-bottrop-sommerrodelbahn",
     "/parks/alpincenter-bottrop/rides": "/rides/alpincenter-bottrop-sommerrodelbahn",
