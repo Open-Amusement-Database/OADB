@@ -42,6 +42,7 @@ export default defineConfig({
     "/parks/tokyo-disney-resort": "/resorts/tokyo-disney-resort",
     "/parks/tokyo-disney-resort/rides": "/resorts/tokyo-disney-resort",
     "/rides/express-train-adventure-city": "/parks/adventure-city/express-train-adventure-city",
+    "/parks/knightlys-fun-park/knightlys-fun-park-runaway-mine-train": "/parks/knightlys-fun-park/knightlys-fun-park-gold-mine-express",
     "/rides/currys-funpark-salthill-magic-mouse": "/rides/tramore-amusement-leisure-park-magic-mouse",
     "/parks/fantasy-island/currys-funpark-salthill-magic-mouse": "/parks/fantasy-island/tramore-amusement-leisure-park-magic-mouse",
     "/parks/tramore-amusement-leisure-park/currys-funpark-salthill-magic-mouse": "/parks/tramore-amusement-leisure-park/tramore-amusement-leisure-park-magic-mouse",
