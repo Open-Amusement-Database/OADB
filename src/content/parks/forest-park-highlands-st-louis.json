@@ -5,7 +5,8 @@
   "address": {
     "locality": "St. Louis",
     "region": "Missouri",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "Oakland Avenue"
   },
   "draft": true,
   "status": "defunct",
@@ -24,7 +25,55 @@
       "name": "Coasterpedia — Roto Jets at Knoebels",
       "url": "https://coasterpedia.net/wiki/Roto_Jets_%28Knoebels_Amusement_Park_%26_Resort%29",
       "description": "Gives 1956–63 at Forest Park Highlands, 1964 at Freedomland and 1965 at Knoebels."
+    },
+    {
+      "name": "Forest Park campus history — Home of the Forest Park Highlands",
+      "url": "https://media.journoportfolio.com/users/4727/uploads/test1_2939.pdf#page=1",
+      "description": "The campus history dates the Highlands to 1896–1963, describes five roller coasters and the July 19, 1963 fire, and links the old amusement grounds on Oakland Avenue to the Forest Park campus."
+    },
+    {
+      "name": "St. Louis Community College — Forest Park",
+      "url": "https://stlcc.edu/locations/forest-park/",
+      "description": "The successor campus is at 5600 Oakland Avenue, St. Louis, MO 63110. This is the present campus address."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1896",
+      "title": "Forest Park Highlands begins operating on Oakland Avenue",
+      "sources": [
+        {
+          "name": "Forest Park campus history — Home of the Forest Park Highlands",
+          "url": "https://media.journoportfolio.com/users/4727/uploads/test1_2939.pdf#page=1",
+          "description": "The campus history dates the Highlands to 1896–1963, describes five roller coasters and the July 19, 1963 fire, and links the old amusement grounds on Oakland Avenue to the Forest Park campus."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1963-07-19",
+      "title": "A fire ends operations at Forest Park Highlands",
+      "sources": [
+        {
+          "name": "Forest Park campus history — Home of the Forest Park Highlands",
+          "url": "https://media.journoportfolio.com/users/4727/uploads/test1_2939.pdf#page=1",
+          "description": "The campus history dates the Highlands to 1896–1963, describes five roller coasters and the July 19, 1963 fire, and links the old amusement grounds on Oakland Avenue to the Forest Park campus."
+        }
+      ],
+      "description": "The fire destroyed much of the park. The Junior College District later acquired the land for its Forest Park campus.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "timezone": "America/Chicago"
 }
