@@ -41,6 +41,7 @@ export default defineConfig({
     "/parks/gold-park-kushikino/mine-shuttle-gold-park-kushikino": "/rides/mine-shuttle-gold-park-kushikino",
     "/parks/tokyo-disney-resort": "/resorts/tokyo-disney-resort",
     "/parks/tokyo-disney-resort/rides": "/resorts/tokyo-disney-resort",
+    "/rides/express-train-adventure-city": "/parks/adventure-city/express-train-adventure-city",
     "/parks/toverland/villa-phobia": "/parks/toverland/villa-fiasko",
     "/parks/six-flags-fiesta-texas/spinnaker": "/parks/six-flags-fiesta-texas/wagon-wheel",
     "/parks/indiana-beach/la-feria-cascabel": "/parks/la-feria-chapultepec-magico/la-feria-cascabel",
