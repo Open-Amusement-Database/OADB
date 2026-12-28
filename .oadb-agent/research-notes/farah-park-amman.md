@@ -1,0 +1,5 @@
+# Farah Park, Sweileh
+
+The [retailer’s advertisement](https://www.hoffaz.org/uploads/PDF/publication/117.pdf#page=1) and [2011 report](https://www.rumonline.net/article/48441) identify Hayat Mall at Sweileh Circle. The [November 2012 visit](https://www.bannister.org/coasters/trips/2012/1117.htm#farah_park) puts the ride area on the second floor. The [Hayat Mall listing](https://dellooni.com/en/u/4780/hayat-mall) locates the mall by the junction with King Abdullah II Street.
+
+The estimate represents the southeast side of [Sweileh Circle](https://www.openstreetmap.org/way/416547108) near [Queen Rania Street](https://www.openstreetmap.org/way/416547101). No matching mall building was identified in OpenStreetMap or GeoNames. The [Sameh Mall footprint farther east](https://www.openstreetmap.org/way/237099170/history) has carried its own name since the first mapping in 2013. A period site plan or a dated frontage photo with neighbouring businesses could establish the Hayat Mall entrance. © OpenStreetMap contributors, ODbL.
