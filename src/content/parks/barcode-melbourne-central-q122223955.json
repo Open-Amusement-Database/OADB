@@ -5,10 +5,11 @@
   "name": "Barcode - Melbourne Central",
   "status": "defunct",
   "address": {
-    "streetAddress": "Level 3, Melbourne Central",
     "locality": "Melbourne",
+    "countryCode": "AU",
     "region": "Victoria",
-    "countryCode": "AU"
+    "streetAddress": "Level 3, 211 La Trobe Street",
+    "postalCode": "3000"
   },
   "sources": [
     {
@@ -32,30 +33,33 @@
       "description": "Reports the closure of the Melbourne Central Barcode branch separately from the Crown Casino and King Street branches. The later venue openings corroborate the end of the Barcode operation. The exact Barcode closing date is unverified."
     },
     {
-      "name": "Health Club Management — EDG to unveil new entertainment complex",
+      "name": "Leisure Media · EDG to unveil new entertainment complex",
       "url": "https://www.healthclubmanagement.co.uk/health-club-management-news/EDG-to-unveil-new-entertainment-complex/11856",
-      "description": "The August 2005 announcement distinguishes the interactive games bar from Kingpin Bowling and Van Gogh Bar in the proposed 3on3 complex."
+      "description": "The plans for 3on3 describe Barcode as the interactive games bar with pool tables and DJs. The bowling lanes and Van Gogh Bar were separate components."
     },
     {
-      "name": "OpenStreetMap contributors — Melbourne Central",
+      "name": "Melbourne Central · B. Lucky & Sons",
+      "url": "https://www.melbournecentral.com.au/stores-services/b-lucky-sons",
+      "description": "The centre lists its later arcade venue and the shopping centre address."
+    },
+    {
+      "name": "OpenStreetMap contributors · Melbourne Central",
       "url": "https://www.openstreetmap.org/way/46422800",
-      "description": "The point represents the Melbourne Central retail building. The exact games bar tenancy on level 3 is uncertain. Coordinates and administrative boundaries © OpenStreetMap contributors, ODbL."
+      "description": "ODbL. The point falls within the Melbourne Central retail building. It represents the host of the level 3 complex. The exact Barcode tenancy line is unverified."
+    },
+    {
+      "name": "OpenStreetMap contributors · Victoria",
+      "url": "https://www.openstreetmap.org/relation/2316741",
+      "description": "State boundary, admin_level 4. OpenStreetMap data under ODbL."
     }
   ],
   "draft": true,
-  "history": [
-    {
-      "date": "2005-08",
-      "title": "Entertainment Development Group announces Barcode as part of 3on3",
-      "sources": [
-        {
-          "name": "Health Club Management — EDG to unveil new entertainment complex",
-          "url": "https://www.healthclubmanagement.co.uk/health-club-management-news/EDG-to-unveil-new-entertainment-complex/11856"
-        }
-      ],
-      "description": "The Melbourne Central plans paired video games and pool tables with live DJs."
-    }
-  ],
+  "geo": {
+    "lat": -37.8101,
+    "lng": 144.96272,
+    "approximate": true
+  },
+  "timezone": "Australia/Melbourne",
   "administrativeHierarchy": [
     {
       "adminLevel": 4,
@@ -70,10 +74,18 @@
       "name": "Melbourne"
     }
   ],
-  "geo": {
-    "lat": -37.8104412,
-    "lng": 144.962778,
-    "approximate": true
-  },
-  "timezone": "Australia/Melbourne"
+  "history": [
+    {
+      "date": "2006-03",
+      "title": "Level 3 games bar documented",
+      "description": "A fit-out report identified Barcode as the games bar at 3on3 alongside Kingpin Bowling and Van Gogh Bar.",
+      "sources": [
+        {
+          "name": "Live Design, 3on3 fit-out report (3 March 2006)",
+          "url": "https://www.livedesignonline.com/installations/lightmoves-lighting-adds-flash-to-new-entertainment-complex",
+          "description": "Identifies Barcode as the games bar on level 3 of Melbourne Central in Melbourne, within EDG’s 3on3 complex alongside Kingpin Bowling and Van Gogh Bar."
+        }
+      ]
+    }
+  ]
 }
