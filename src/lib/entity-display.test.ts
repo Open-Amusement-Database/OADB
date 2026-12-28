@@ -77,6 +77,7 @@ describe("getParkSubdivision", () => {
     ["MN", 4, "Ulaanbaatar"],
     ["MY", 4, "Selangor"],
     ["NP", 4, "Koshi Province"],
+    ["NZ", 4, "Hawke's Bay"],
     ["PH", 3, "Metro Manila"],
     ["QA", 4, "Doha"],
     ["PK", 4, "Punjab"],
@@ -206,9 +207,9 @@ describe("getParkSubdivision", () => {
   it("falls back to legacy location fields for countries not yet mapped", () => {
     expect(
       getParkSubdivision({
-        address: { countryCode: "NZ", region: "Hawke's Bay" },
-        administrativeHierarchy: [{ adminLevel: 2, name: "New Zealand" }],
+        address: { countryCode: "ZM", region: "Lusaka" },
+        administrativeHierarchy: [{ adminLevel: 2, name: "Zambia" }],
       }),
-    ).toBe("Hawke's Bay");
+    ).toBe("Lusaka");
   });
 });
