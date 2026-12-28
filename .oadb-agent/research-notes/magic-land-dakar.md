@@ -1,0 +1,4 @@
+# Magic Land, Dakar
+
+- **Current operator and owner.** The [2011 CESAG study](https://fr.scribd.com/document/709283552/Strategie-Marketing-Magic-Land) identifies Groupe Saleh and distinguishes the hotel. A [VAT list, row 4894](https://www.scribd.com/document/504910911/Liste-Collecteurs-Tva) gives MAGIC-LAND SARL, NINEA 2299429, without an address or activity. Match a current ride-ticket receipt or concession naming the operator and number before linking the company. A recent company extract could then establish any continuing Saleh interest.
+- **Official channels.** [Magicland Officiel](https://www.facebook.com/magiclandofficiel/) and [Magicland Dakar Officiel](https://www.facebook.com/magiclanddakarofficiel/) both claim the site. Check a current entrance poster for the park’s active account and booking address. The historical .com and .net domains served unrelated gambling content in December 2026.
