@@ -6,7 +6,9 @@
   "standaloneAddress": {
     "locality": "Philadelphia",
     "region": "Pennsylvania",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "4231 Avenue of the Republic",
+    "postalCode": "19131"
   },
   "status": "operating",
   "attractionType": "ride",
@@ -26,6 +28,11 @@
       "name": "Please Touch Museum, current exhibits",
       "url": "https://www.pleasetouchmuseum.org/learn/exhibits/",
       "description": "The museum offers rides on the original Woodside carousel."
+    },
+    {
+      "name": "Please Touch Museum · Independence Blue Cross Carousel House",
+      "url": "https://www.pleasetouchmuseum.org/learn/exhibits/all/woodside-park-dentzel-carousel/",
+      "description": "The museum identifies its carousel and visitor address in Philadelphia."
     }
   ],
   "history": [
@@ -60,18 +67,23 @@
     },
     {
       "date": "1963",
-      "title": "Loaned to the Music Circus",
+      "title": "Carousel loaned to St. John Terrell’s Music Circus in Lambertville",
       "sources": [
         {
           "name": "National Carousel Association, machine 493",
           "url": "https://carousels.org/USACensus/census.pl?NCANo=493",
           "description": "Manufacturer history, successive locations, storage and restored public operation."
+        },
+        {
+          "name": "Lambertville Music Circus · The tent and grounds",
+          "url": "https://lambertville-music-circus.org/tent/tent.html",
+          "description": "The theatre archive shows the Dentzel carousel at the second tent site on the former US Route 202."
         }
       ],
       "changes": [
         {
           "path": "parkId",
-          "newValue": "st-john-terrell-music-circus",
+          "newValue": null,
           "oldValue": "q17039985"
         }
       ]
@@ -108,13 +120,7 @@
           "description": "Manufacturer history, successive locations, storage and restored public operation."
         }
       ],
-      "changes": [
-        {
-          "path": "parkId",
-          "newValue": null,
-          "oldValue": "st-john-terrell-music-circus"
-        }
-      ]
+      "outsidePark": true
     }
   ],
   "manufacturerIds": [
