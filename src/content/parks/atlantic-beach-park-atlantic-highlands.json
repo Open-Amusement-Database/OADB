@@ -5,10 +5,12 @@
   "name": "Atlantic Beach Park",
   "status": "defunct",
   "address": {
+    "streetAddress": "Bay Avenue between Avenue A and Avenue D",
     "locality": "Atlantic Highlands",
     "region": "New Jersey",
     "countryCode": "US"
   },
+  "timezone": "America/New_York",
   "sources": [
     {
       "name": "The Carousel Catalog — The “Mexican” Muller Carousel",
@@ -19,6 +21,70 @@
       "name": "National Carousel Association — Merry-Go-Roundup index",
       "url": "https://www.carousels.org/MGRIndex.html",
       "description": "The New Jersey entry for Atlantic Highlands identifies the three-row Muller from Palisades as the Mexican Muller."
+    },
+    {
+      "name": "Long Branch Daily Record — Atlantic Beach Park Will Open, May 24, 1935",
+      "url": "https://ecode360.com/LO1625/document/430553416.pdf#page=5",
+      "description": "The season preview names Venner Holding Company as the new manager and Pierre Venner as the person in charge."
+    },
+    {
+      "name": "Monmouth County — oral history of Helen Marchetti",
+      "url": "https://www.monmouthcountyparks.com/documents/106/HelenMarchetti.pdf#page=1",
+      "description": "Marchetti recalls the scenic railway and multiple rides at the Bay Avenue grounds between Avenue A and Avenue D."
+    },
+    {
+      "name": "Two River Times — Mandalay and Atlantic Highlands, August 2022",
+      "url": "https://tworivertimes.com/mandalay-the-end-of-atlantic-highlands-gilded-era/",
+      "description": "Traces Bayview Park, Joy Land Park and Atlantic Beach Amusement Park on 17 acres east of Bay Avenue. Visitors also called it Mandalay Park after the excursion ship. A coaster, carousel and Ferris wheel were among its rides."
+    }
+  ],
+  "history": [
+    {
+      "date": "1915",
+      "title": "Bayview Park opens",
+      "description": "The park later went by Joy Land Park and Atlantic Beach Amusement Park.",
+      "sources": [
+        {
+          "name": "Two River Times — Mandalay and Atlantic Highlands, August 2022",
+          "url": "https://tworivertimes.com/mandalay-the-end-of-atlantic-highlands-gilded-era/",
+          "description": "Traces Bayview Park, Joy Land Park and Atlantic Beach Amusement Park on 17 acres east of Bay Avenue. Visitors also called it Mandalay Park after the excursion ship. A coaster, carousel and Ferris wheel were among its rides."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1935",
+      "title": "Venner Holding Company takes over management",
+      "sources": [
+        {
+          "name": "Long Branch Daily Record — Atlantic Beach Park Will Open, May 24, 1935",
+          "url": "https://ecode360.com/LO1625/document/430553416.pdf#page=5",
+          "description": "The season preview names Venner Holding Company as the new manager and Pierre Venner as the person in charge."
+        }
+      ]
+    },
+    {
+      "date": "1941",
+      "title": "Park closes",
+      "sources": [
+        {
+          "name": "Two River Times — Mandalay and Atlantic Highlands, August 2022",
+          "url": "https://tworivertimes.com/mandalay-the-end-of-atlantic-highlands-gilded-era/",
+          "description": "Traces Bayview Park, Joy Land Park and Atlantic Beach Amusement Park on 17 acres east of Bay Avenue. Visitors also called it Mandalay Park after the excursion ship. A coaster, carousel and Ferris wheel were among its rides."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }
