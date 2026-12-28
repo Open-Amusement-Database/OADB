@@ -11,7 +11,9 @@
   "heightRestrictionCm": {
     "minUnaccompanied": 107
   },
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "chance-cp-huntington"
+  },
   "sources": [
     {
       "name": "Jenkinson's Boardwalk — amusement park rides",
@@ -22,7 +24,15 @@
       "name": "Jenkinson's Boardwalk — history",
       "url": "https://jenkinsons.com/history/",
       "description": "Operator summary of Jim Futrell's Amusement Parks of New Jersey. Covers the 1928 pavilion, the 1949–1996 beach train, the 1980 waterslides, the 1991 aquarium, and the 1998 fun house."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2026-03-02, p. 23",
+      "url": "https://burlingtonnj.myrec.com/documents/permitted_rides_2026.pdf#page=23",
+      "description": "Jenkinson’s South, NJ 00313, Huntington Train, Chance 2-Maj."
     }
   ],
-  "history": []
+  "history": [],
+  "manufacturerIds": [
+    "chance-rides"
+  ]
 }
