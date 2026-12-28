@@ -1,0 +1,5 @@
+# Sauble Beach Fun World
+
+- **Looping Star (`beech-bend-looping-star`).** Can the Ontario [inspection files](https://www.tssa.org/amusement-devices-inspections) for 2010–12 establish whether the installed Pinfari ZL42 passed an initial inspection at 701 Main Street? Match New Jersey serial Z1-3185A. A dated public ride report or dispatch log would be needed to overturn [owner Fred Robertson’s statement](https://www.bayshorebroadcasting.ca/2012/11/28/no-fun-at-sauble-fun-world/) that it never opened. A permit alone cannot establish dispatch.
+
+- **Site.** The [park directory](https://www.chebucto.ns.ca/Recreation/CEC/CanParks.html) and [redevelopment notice](https://ero.ontario.ca/notice/019-5748) give 701 Main Street. The approximate point marks the [relevant stretch of Main Street](https://www.openstreetmap.org/way/35251661) opposite [number 700](https://www.openstreetmap.org/way/523804150). Compare a pre-2012 aerial with the redevelopment plan to locate the ride area within the parcel.
