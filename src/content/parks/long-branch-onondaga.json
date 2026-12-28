@@ -5,10 +5,12 @@
   "status": "defunct",
   "name": "Long Branch Park",
   "address": {
+    "streetAddress": "Long Branch Road",
     "locality": "Liverpool",
     "region": "New York",
     "countryCode": "US"
   },
+  "timezone": "America/New_York",
   "sources": [
     {
       "name": "The Post-Standard — Onondaga Lake resorts",
@@ -24,6 +26,42 @@
       "name": "Onondaga County Parks — Long Branch map",
       "url": "https://onondagacountyparks.com/assets/Uploads/OLP-MAP2024.pdf#page=1",
       "description": "Places the former resort on the northern lakeshore across the bridge from the village."
+    },
+    {
+      "name": "Onondaga Historical Association — Onondaga Lake resorts, July 2015",
+      "url": "https://www.cnyhistory.org/wp-content/themes/oha/press/2015-07-19-SMG-OR.pdf#page=7",
+      "description": "Ben and George Maurer built Long Branch in 1882. The northern lakeshore resort had a roller coaster, Ferris wheel and carousels and closed in 1938."
+    }
+  ],
+  "history": [
+    {
+      "date": "1882",
+      "title": "Ben and George Maurer build Long Branch",
+      "sources": [
+        {
+          "name": "Onondaga Historical Association — Onondaga Lake resorts, July 2015",
+          "url": "https://www.cnyhistory.org/wp-content/themes/oha/press/2015-07-19-SMG-OR.pdf#page=7",
+          "description": "Ben and George Maurer built Long Branch in 1882. The northern lakeshore resort had a roller coaster, Ferris wheel and carousels and closed in 1938."
+        }
+      ]
+    },
+    {
+      "date": "1938",
+      "title": "Long Branch closes",
+      "sources": [
+        {
+          "name": "Onondaga Historical Association — Onondaga Lake resorts, July 2015",
+          "url": "https://www.cnyhistory.org/wp-content/themes/oha/press/2015-07-19-SMG-OR.pdf#page=7",
+          "description": "Ben and George Maurer built Long Branch in 1882. The northern lakeshore resort had a roller coaster, Ferris wheel and carousels and closed in 1938."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }
