@@ -10,13 +10,16 @@
   "address": {
     "countryCode": "JP",
     "locality": "Sagamihara",
-    "streetAddress": "1634 Wakayanagi, Midori-ku"
+    "streetAddress": "1634 Wakayanagi, Midori-ku",
+    "region": "Kanagawa Prefecture",
+    "postalCode": "252-0175",
+    "full": "〒252-0175 神奈川県相模原市緑区若柳1634番地"
   },
   "sources": [
     {
       "name": "Sagamiko Mori Mori — park guide",
       "url": "https://www.sagamiko-resort.jp/",
-      "description": "The park lists its operating attractions and visitor information."
+      "description": "The visitor guide uses the current name and lists a summit Ferris wheel, chairlift, F-1 karts and safari vehicles."
     },
     {
       "name": "Fujikyu — Illumillion countdown",
@@ -27,6 +30,70 @@
       "name": "Wikidata — Lake Sagami Pleasure Forest",
       "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6477602.json",
       "description": "Identifies the current and former names of the Sagamihara park."
+    },
+    {
+      "name": "IANA • Time zone database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "The JP entry specifies Asia/Tokyo."
+    },
+    {
+      "name": "Sagamiko Mori Mori — directions",
+      "url": "https://www.sagamiko-resort.jp/access/",
+      "description": "Lists 1634 Wakayanagi, Midori-ku, Sagamihara, Kanagawa 252-0175."
+    },
+    {
+      "name": "Fuji Kyuko — Sagamiko Mori Mori launch",
+      "url": "https://prtimes.jp/main/html/rd/p/000001614.000001110.html",
+      "description": "The group identifies 相模湖リゾート株式会社 as operator and dates the original opening to October 1972 and entry into the Fujikyu group to February 2007."
+    },
+    {
+      "name": "Fuji Kyuko — name change notice",
+      "url": "https://www.fujikyu.co.jp/data/news_pdf/pdf_file1_1719193884.pdf#page=3",
+      "description": "Page 3 gives the former and new names and the effective date of 13 July 2024."
+    }
+  ],
+  "timezone": "Asia/Tokyo",
+  "history": [
+    {
+      "date": "1972-10",
+      "title": "Sagamiko Picnic Land opens",
+      "sources": [
+        {
+          "name": "Fuji Kyuko — Sagamiko Mori Mori launch",
+          "url": "https://prtimes.jp/main/html/rd/p/000001614.000001110.html"
+        }
+      ]
+    },
+    {
+      "date": "2007-02",
+      "title": "The park joins the Fujikyu group",
+      "sources": [
+        {
+          "name": "Fuji Kyuko — Sagamiko Mori Mori launch",
+          "url": "https://prtimes.jp/main/html/rd/p/000001614.000001110.html"
+        }
+      ]
+    },
+    {
+      "date": "2024-07-13",
+      "title": "Sagamiko Resort Pleasure Forest becomes Sagamiko Mori Mori",
+      "sources": [
+        {
+          "name": "Fuji Kyuko — name change notice",
+          "url": "https://www.fujikyu.co.jp/data/news_pdf/pdf_file1_1719193884.pdf#page=3"
+        },
+        {
+          "name": "Sagamiko Mori Mori — park guide",
+          "url": "https://www.sagamiko-resort.jp/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "localName",
+          "oldValue": "さがみ湖リゾート プレジャーフォレスト",
+          "newValue": "さがみ湖MORI MORI"
+        }
+      ]
     }
   ]
 }
