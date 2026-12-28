@@ -1,19 +1,18 @@
 {
   "id": "lakemont-ferris-wheel",
-  "slug": "lakemont-ferris-wheel",
+  "slug": "ferris-wheel",
   "draft": false,
-  "name": "Big Eli Ferris Wheel",
-  "parkId": "q3216474",
-  "description": "Former Eli Bridge observation wheel on the midway.",
-  "status": "defunct",
+  "name": "Ferris Wheel",
+  "parkId": "midway-state-park",
+  "description": "Midway restored this 1948 Eli Bridge wheel after acquiring it from Lakemont Park in Altoona, Pennsylvania. It carries riders in twelve cars.",
+  "status": "operating",
   "attractionType": "ride",
   "manufacturerIds": [
     "eli-bridge-company"
   ],
   "rideModel": {
-    "rideModelId": "eli-bridge-big-eli-wheel"
+    "rideModelId": "eli-bridge-big-eli-no-5"
   },
-  "enclosingParkRegionId": "lakemont-midway",
   "sources": [
     {
       "name": "Joyland Books — Lakemont firsthand history and ride survey",
@@ -29,7 +28,98 @@
       "name": "Theme Park Review — June 2016 photograph and ride position inventory",
       "url": "https://themeparkreview.com/forum/topic/43010-lakemont-park-trip-report-june-25-2016/",
       "description": "A contemporary visit records the former midway rides, including the small Twister."
+    },
+    {
+      "name": "Natural Heritage Trust — 2019 annual report, p. 5",
+      "url": "https://parks.ny.gov/documents/natural-heritage-trust/2019NHTAnnualReport.pdf#page=5",
+      "description": "Reports that Midway had purchased a Ferris wheel and a Twister by the time of the report."
+    },
+    {
+      "name": "Friends of Midway State Park — restoration projects",
+      "url": "https://www.friendsofmidwaystatepark.org/restoration-projects",
+      "description": "Identifies the Lakemont rides, the wheel’s 2023 return to service and ongoing work on the Twister. Distinguishes Midway’s previous wheel of the early 1970s."
+    },
+    {
+      "name": "Amusement Today — Midway’s 125th anniversary, November 2023, p. 20",
+      "url": "https://amusementtoday.com/issues/2023/202311ii/assets/downloads/AT-NOV-ii-2023i.pdf#page=20",
+      "description": "Dates the public opening to July 12, 1898 and state ownership to 2006. Reports on the operating Herschell rides, the restored Eli Bridge No. 5 wheel and work on the Twister."
+    },
+    {
+      "name": "New York State Parks — Midway ride preservation campaign, p. 2",
+      "url": "https://parks.ny.gov/documents/parks/MidwayTransformingHistoryintoNewMemoriesRidesFundraisingCampaign.pdf#page=2",
+      "description": "The campaign describes the 12-car wheel and dates the Twister to 1959. The Friends give both 1959 and 1960 for the Twister."
+    },
+    {
+      "name": "New York State Parks — 2026 Midway planner",
+      "url": "https://parks.ny.gov/sites/default/files/2026-03/Midway%20Planner%202026.pdf"
+    },
+    {
+      "name": "New York State Parks — Midway ride requirements",
+      "url": "https://parks.ny.gov/sites/default/files/MidwayMidwayRideRequirements.pdf",
+      "description": "Ferris Wheel requires 36 inches with an adult aged 18 or over and 48 inches alone."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2019",
+      "title": "Midway reports acquiring the Lakemont wheel",
+      "description": "The Natural Heritage Trust listed the purchase by 2019. The last day of rides at Lakemont is unknown.",
+      "sources": [
+        {
+          "name": "Natural Heritage Trust — 2019 annual report, p. 5",
+          "url": "https://parks.ny.gov/documents/natural-heritage-trust/2019NHTAnnualReport.pdf#page=5"
+        },
+        {
+          "name": "Friends of Midway State Park — restoration projects",
+          "url": "https://www.friendsofmidwaystatepark.org/restoration-projects"
+        }
+      ]
+    },
+    {
+      "date": "2023",
+      "title": "Ferris Wheel opens at Midway State Park",
+      "description": "New York State rebuilt the Eli Bridge No. 5 wheel before opening it to riders.",
+      "sources": [
+        {
+          "name": "Amusement Today — Midway’s 125th anniversary, November 2023, p. 20",
+          "url": "https://amusementtoday.com/issues/2023/202311ii/assets/downloads/AT-NOV-ii-2023i.pdf#page=20"
+        },
+        {
+          "name": "Friends of Midway State Park — restoration projects",
+          "url": "https://www.friendsofmidwaystatepark.org/restoration-projects"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3216474",
+          "newValue": "midway-state-park"
+        },
+        {
+          "path": "name",
+          "oldValue": "Big Eli Ferris Wheel",
+          "newValue": "Ferris Wheel"
+        },
+        {
+          "path": "slug",
+          "oldValue": "lakemont-ferris-wheel",
+          "newValue": "ferris-wheel"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "lakemont-midway"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 91,
+    "minUnaccompanied": 122
+  }
 }
