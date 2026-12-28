@@ -7,7 +7,9 @@
   "standaloneAddress": {
     "locality": "San Francisco",
     "region": "California",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "Fourth Street & Howard Street",
+    "postalCode": "94103"
   },
   "attractionType": "ride",
   "description": "Charles Looff’s hand-carved 1906 carousel ran in Seattle, San Francisco and Long Beach before returning to San Francisco at Yerba Buena Gardens. Its former Wurlitzer organ went to Santa Cruz separately in 2007.",
@@ -51,6 +53,11 @@
       "name": "Charles Looff, The Billboard, March 16, 1907, p. 52",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/The_Billboard_1907-03-16-_Vol_19_Iss_11_%28IA_sim_billboard_1907-03-16_19_11%29.pdf#page=52",
       "description": "Manager’s preopening advertisement distinguishes rides under construction from concessions still sought."
+    },
+    {
+      "name": "Children’s Creativity Museum · Directions",
+      "url": "https://creativity.org/directions/",
+      "description": "The carousel sits beside the ramp at the southeast corner of Fourth and Howard streets in Yerba Buena Gardens."
     }
   ],
   "manufacturerIds": [
@@ -177,7 +184,7 @@
     },
     {
       "date": "1982",
-      "title": "Opens at Shoreline Village",
+      "title": "Marianne Stevens opens the carousel at Shoreline Village in Long Beach",
       "sources": [
         {
           "name": "San Francisco Heritage — Playland Carousel at Yerba Buena Gardens",
@@ -188,7 +195,7 @@
       "changes": [
         {
           "path": "parkId",
-          "newValue": "shoreline-village-long-beach",
+          "newValue": null,
           "oldValue": "q7203447"
         }
       ]
@@ -203,13 +210,7 @@
           "description": "Documents the same 1906 Looff unit at Seattle, Ocean Beach, Shoreline Village and Yerba Buena Gardens, its 1972 sale, 1982 Long Beach installation, 1998 acquisition and 2014 renaming."
         }
       ],
-      "changes": [
-        {
-          "path": "parkId",
-          "newValue": null,
-          "oldValue": "shoreline-village-long-beach"
-        }
-      ]
+      "outsidePark": true
     },
     {
       "date": "2014-05-17",
