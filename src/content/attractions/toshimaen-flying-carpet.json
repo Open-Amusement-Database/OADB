@@ -1,0 +1,111 @@
+{
+  "id": "toshimaen-flying-carpet",
+  "slug": "toshimaen-flying-carpet",
+  "draft": false,
+  "name": "フライングカーペット",
+  "parkId": "q423559",
+  "status": "defunct",
+  "attractionType": "ride",
+  "description": "Two pairs of arms kept the carpet level as it swept up to 12 metres above the ground. It stopped at the top and then changed direction.",
+  "tags": [
+    "Flying Carpet"
+  ],
+  "rideModel": {
+    "rideModelId": "zierer-flying-carpet"
+  },
+  "manufacturerIds": [
+    "zierer"
+  ],
+  "heightRestrictionCm": {
+    "min": 120,
+    "minUnaccompanied": 130
+  },
+  "capacity": {
+    "simultaneousRiders": 40
+  },
+  "environment": "outdoor",
+  "sources": [
+    {
+      "name": "Game Machine, 1 May 1983, p. 7",
+      "url": "https://onitama.tv/gamemachine/pdf/19830501p.pdf#page=4",
+      "description": "Reports the 19 March launch of the Zierer ride with 40 places, a 12 m rise and a maximum acceleration of 3.5 g."
+    },
+    {
+      "name": "としまえん — フライングカーペット, June 2017 archive",
+      "url": "https://web.archive.org/web/20170601122617id_/http://www.toshimaen.co.jp/atraction/ride/flyingcarpet.html",
+      "description": "Confirms capacity, height and rider restrictions. The duration field gives 70 seconds but the same page’s introduction says 90 seconds."
+    },
+    {
+      "name": "練馬・桜台情報局 — 94年の歴史展, former ride sites",
+      "url": "https://s-nerima.jp/wp/146375",
+      "description": "The former site near the miniature garden was labelled 1983–2017."
+    },
+    {
+      "name": "Coasterpedia — Flying Carpet at Toshimaen",
+      "url": "https://coasterpedia.net/wiki/Flying_Carpet_(Toshimaen)",
+      "description": "Identifies Zierer and gives February 2018 as the closing month."
+    },
+    {
+      "name": "としまえんの乗り物 — Japanese Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/としまえんの乗り物",
+      "description": "Dates the retirement to February 2018 and identifies the miniature garden as the replacement."
+    }
+  ],
+  "history": [
+    {
+      "date": "1983-03-19",
+      "title": "Opens at Toshimaen",
+      "description": "The ride entered service at the Tokyo park.",
+      "sources": [
+        {
+          "name": "Game Machine, 1 May 1983, p. 7",
+          "url": "https://onitama.tv/gamemachine/pdf/19830501p.pdf#page=4",
+          "description": "Reports the 19 March launch of the Zierer ride with 40 places, a 12 m rise and a maximum acceleration of 3.5 g."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "title": "End of operation",
+      "dateCandidates": [
+        {
+          "date": "2017",
+          "sources": [
+            {
+              "name": "練馬・桜台情報局 — 94年の歴史展, former ride sites",
+              "url": "https://s-nerima.jp/wp/146375",
+              "description": "The former site near the miniature garden was labelled 1983–2017."
+            }
+          ]
+        },
+        {
+          "date": "2018-02",
+          "sources": [
+            {
+              "name": "Coasterpedia — Flying Carpet at Toshimaen",
+              "url": "https://coasterpedia.net/wiki/Flying_Carpet_(Toshimaen)",
+              "description": "Identifies Zierer and gives February 2018 as the closing month."
+            },
+            {
+              "name": "としまえんの乗り物 — Japanese Wikipedia",
+              "url": "https://ja.wikipedia.org/wiki/としまえんの乗り物",
+              "description": "Dates the retirement to February 2018 and identifies the miniature garden as the replacement."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
+}
