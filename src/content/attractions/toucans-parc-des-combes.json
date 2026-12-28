@@ -3,14 +3,19 @@
   "slug": "toucans-parc-des-combes",
   "draft": false,
   "parkId": "q20669825",
-  "name": "Toucans",
+  "name": "Les Toucans",
   "status": "operating",
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Parc des Combes — official page",
+      "name": "Parc des Combes — Les Toucans",
       "url": "https://parcdescombes.com/les-attractions/toucans/",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "Official ride description and rider requirements."
+    },
+    {
+      "name": "Parc des Combes — 2026 visitor map",
+      "url": "https://parcdescombes.com/wp-content/uploads/2026/02/depl26web.pdf#page=3",
+      "description": "Map key 10 on page 3 identifies the ride and its access rules."
     },
     {
       "name": "2023 dans les parcs de loisirs",
@@ -20,13 +25,51 @@
       "name": "French Wikipedia — Parc touristique des Combes",
       "url": "https://fr.wikipedia.org/wiki/Parc_touristique_des_Combes",
       "description": "Attraction inventory names manufacturer; checked 2026-11-23."
+    },
+    {
+      "name": "EuroAmusement Professional — Les Toucans, 7 July 2023",
+      "url": "https://www.eap-magazin.de/Article/Parc-des-Combes-with-New-Tower-Ride-%E2%80%9CLes-Toucans%E2%80%9D.html",
+      "description": "Reports the opening of Technical Park’s Flying Dutchman at Le Creusot, with eight suspended two-seat gondolas."
+    },
+    {
+      "name": "Creusot Infos — Les Toucans, 22 July 2023",
+      "url": "https://www.creusot-infos.com/news/vie-locale/le-creusot/le-creusot-la-nouvelle-convention-entre-la-ville-et-le-parc-des-combes-sera-signee-en-2024-print.html",
+      "description": "Coverage of the formal inauguration names Technical Park as the supplier."
     }
   ],
-  "description": "Les Chemins de Fer du Creusot, Association loi 1901, numéro de Siret : 37903799700028 et dont le siège social se situe :",
+  "description": "Eight two-seat gondolas circle a tower beside the Ferris wheel. Riders steer a wing to catch the wind and swing their gondola back and forth.",
   "heightRestrictionCm": {
-    "min": 90
+    "min": 90,
+    "minUnaccompanied": 140
   },
   "manufacturerIds": [
     "technical-park"
+  ],
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "technical-park-flying-dutchman"
+  },
+  "capacity": {
+    "trainsOrVehicles": 8,
+    "seatsPerVehicle": 2,
+    "simultaneousRiders": 16
+  },
+  "history": [
+    {
+      "date": "2023",
+      "title": "Opens at Parc des Combes",
+      "sources": [
+        {
+          "name": "EuroAmusement Professional — Les Toucans, 7 July 2023",
+          "url": "https://www.eap-magazin.de/Article/Parc-des-Combes-with-New-Tower-Ride-%E2%80%9CLes-Toucans%E2%80%9D.html",
+          "description": "Reports the opening of Technical Park’s Flying Dutchman at Le Creusot, with eight suspended two-seat gondolas."
+        },
+        {
+          "name": "Creusot Infos — Les Toucans, 22 July 2023",
+          "url": "https://www.creusot-infos.com/news/vie-locale/le-creusot/le-creusot-la-nouvelle-convention-entre-la-ville-et-le-parc-des-combes-sera-signee-en-2024-print.html",
+          "description": "Coverage of the formal inauguration names Technical Park as the supplier."
+        }
+      ]
+    }
   ]
 }
