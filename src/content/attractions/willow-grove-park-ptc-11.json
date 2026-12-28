@@ -5,7 +5,6 @@
   "draft": false,
   "status": "defunct",
   "attractionType": "ride",
-  "parkId": "circus-circus-las-vegas-midway",
   "manufacturerIds": [
     "philadelphia-toboggan-company"
   ],
@@ -36,6 +35,13 @@
           "url": "https://carousels.org/MGRIndex.html",
           "description": "Identifies PTC no. 11 at Willow Grove, Cape May and Circus Circus."
         }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3569131",
+          "newValue": null
+        }
       ]
     },
     {
@@ -48,12 +54,7 @@
           "description": "The historical list dates the dispersal of PTC no. 11 at Circus Circus to 1977."
         }
       ],
-      "changes": [
-        {
-          "path": "parkId",
-          "newValue": "circus-circus-las-vegas-midway"
-        }
-      ]
+      "outsidePark": true
     }
   ],
   "sources": [
@@ -80,5 +81,12 @@
   ],
   "rideModel": {
     "rideModelId": "philadelphia-toboggan-three-row-carousel"
+  },
+  "description": "The last documented location is Circus Circus in Las Vegas, where the carousel was dispersed in 1977. Its exact placement and operating dates there are uncertain.",
+  "standaloneAddress": {
+    "locality": "Las Vegas",
+    "region": "Nevada",
+    "countryCode": "US",
+    "full": "Circus Circus, Las Vegas, Nevada, United States"
   }
 }
