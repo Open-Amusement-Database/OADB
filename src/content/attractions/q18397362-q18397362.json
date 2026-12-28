@@ -25,6 +25,16 @@
       "name": "Liseberg historical archive — Mechanica",
       "url": "https://lisepedia.liseberg.se/attraktioner/mechanica",
       "description": "Operator historical account for this attraction, format, and reported opening period."
+    },
+    {
+      "name": "Liseberg — Liseberg presenterar Mechanica",
+      "url": "https://www.mynewsdesk.com/se/liseberg/pressreleases/liseberg-presenterar-mechanica-1069094",
+      "description": "The operator identifies the Star Shape model and Zierer as its manufacturer."
+    },
+    {
+      "name": "National Resource Centre for Physics Education — Mechanica",
+      "url": "https://tivoli.fysik.org/english/liseberg/mechanica/",
+      "description": "Confirms the opening on 25 April 2015 and identifies the Zierer Star Shape ride."
     }
   ],
   "attractionType": "ride",
@@ -38,13 +48,24 @@
   ],
   "history": [
     {
-      "date": "2015",
+      "date": "2015-04-25",
       "title": "Opened current attraction",
       "sources": [
         {
           "name": "Liseberg historical archive — Mechanica",
           "url": "https://lisepedia.liseberg.se/attraktioner/mechanica",
           "description": "Operator historical account for this attraction, format, and reported opening period."
+        },
+        {
+          "name": "National Resource Centre for Physics Education — Mechanica",
+          "url": "https://tivoli.fysik.org/english/liseberg/mechanica/",
+          "description": "Confirms the opening on 25 April 2015 and identifies the Zierer Star Shape ride."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
         }
       ]
     }
@@ -52,5 +73,8 @@
   "capacity": {
     "ridersPerHour": 350,
     "ridersPerHourMethod": "claimed"
+  },
+  "rideModel": {
+    "rideModelId": "zierer-star-shape"
   }
 }
