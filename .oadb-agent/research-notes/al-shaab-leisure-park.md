@@ -1,0 +1,3 @@
+# Al-Sha’ab Leisure Park
+
+The [2022 project team](https://www.creatememoriestogether.com/our-projects/kuwait-winter-wonderland/) places Winter Wonderland on the former park site in Salmiya. The [mapped successor](https://www.openstreetmap.org/way/1106040266) gives an approximate point. Compare a pre-2017 concession plan with the Gulf Road frontage to locate the original gate and check the extent of the amusement grounds. The [2007 account](https://www.aljarida.com/articles/1461247642383943900) describes the business and the separate land agreement. Verify which boundary its area covers before using it.
