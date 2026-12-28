@@ -6,7 +6,7 @@
   "name": "BuzzSaw Falls",
   "id": "silver-dollar-city-buzzsaw-falls",
   "slug": "buzzsaw-falls",
-  "description": "A water coaster that opened in 1999, closed in 2003, and was rebuilt as PowderKeg. No operator page opened for this audit describes the conversion. Wikipedia and Coasterpedia agree on the dates and the conversion. Coasterpedia names Premier Rides; that manufacturer is not stored because it was not corroborated.",
+  "description": "A Premier Rides water coaster. Part of its helix and its chain lift became part of PowderKeg.",
   "sources": [
     {
       "name": "Wikipedia — Silver Dollar City",
@@ -17,17 +17,62 @@
       "name": "Coasterpedia — Silver Dollar City",
       "url": "https://coasterpedia.net/wiki/Silver_Dollar_City",
       "description": "Past coasters: Premier Rides water coaster, 1999 to 2003, converted to Powder Keg. Used as a second inventory, not as the manufacturer source."
+    },
+    {
+      "name": "Coasterpedia — BuzzSaw Falls",
+      "url": "https://coasterpedia.net/wiki/BuzzSaw_Falls",
+      "description": "The Premier Rides water coaster operated from 1999 to 2003. The 2005 S&S coaster incorporated its chain lift and sections of track."
+    },
+    {
+      "name": "ThrillRide! — PowderKeg",
+      "url": "https://www.thrillride.com/powderkeg/powkeg.html",
+      "description": "The ride report identifies Premier Rides and S&S Power and describes the retained helix, structure and lift. The 2004 decision to replace BuzzSaw Falls followed its last season."
     }
   ],
   "history": [
     {
       "date": "1999",
-      "title": "Opened at Silver Dollar City"
+      "title": "Opened at Silver Dollar City",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — BuzzSaw Falls",
+          "url": "https://coasterpedia.net/wiki/BuzzSaw_Falls",
+          "description": "The Premier Rides water coaster operated from 1999 to 2003. The 2005 S&S coaster incorporated its chain lift and sections of track."
+        },
+        {
+          "name": "ThrillRide! — PowderKeg",
+          "url": "https://www.thrillride.com/powderkeg/powkeg.html",
+          "description": "The ride report identifies Premier Rides and S&S Power and describes the retained helix, structure and lift. The 2004 decision to replace BuzzSaw Falls followed its last season."
+        }
+      ]
     },
     {
       "date": "2003",
-      "title": "Closed and rebuilt as PowderKeg",
-      "description": "The installation stayed at Silver Dollar City and was converted. It was not a transfer to another park."
+      "title": "BuzzSaw Falls closed",
+      "description": "Sections of the track and the chain lift were later incorporated into PowderKeg.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct",
+          "oldValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — BuzzSaw Falls",
+          "url": "https://coasterpedia.net/wiki/BuzzSaw_Falls",
+          "description": "The Premier Rides water coaster operated from 1999 to 2003. The 2005 S&S coaster incorporated its chain lift and sections of track."
+        }
+      ]
     }
+  ],
+  "manufacturerIds": [
+    "premier-rides"
   ]
 }

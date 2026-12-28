@@ -6,15 +6,58 @@
   "name": "PowderKeg",
   "id": "silver-dollar-city-powderkeg",
   "slug": "powderkeg",
-  "description": "A compressed-air launched coaster in Hugo's Hill Street. It reaches 53 miles per hour in 2.8 seconds, then runs at up to 64 miles per hour over about 3,500 feet of track. The manufacturer was not named on the pages opened.",
+  "description": "A compressed-air launched coaster in Hugo’s Hill Street. Its route incorporates the chain lift and part of the helix from BuzzSaw Falls.",
   "sources": [
     {
       "name": "Silver Dollar City — PowderKeg",
       "url": "https://www.silverdollarcity.com/theme-park/attractions/rides/powderkeg/",
       "description": "Operating in Hugo's Hill Street for the 2026 season. States a compressed-air launch from 0 to 53 miles per hour in 2.8 seconds, speeds up to 64 miles per hour, a 110-foot drop and 3,500 feet of track. Guests at least 42 inches may ride with a supervising companion; the unaccompanied minimum on the page is 48 inches. Conversions: 33.53-metre drop, 1,066.8-metre length, 103 kilometres per hour, 107 and 122 centimetres."
+    },
+    {
+      "name": "Silver Dollar City — Powder Keg press release, archived by RCDB",
+      "url": "https://rcdb.com/document.htm?id=134",
+      "description": "Names S&S Power as designer and manufacturer of the new compressed-air coaster for 2005."
+    },
+    {
+      "name": "Coasterpedia — BuzzSaw Falls",
+      "url": "https://coasterpedia.net/wiki/BuzzSaw_Falls",
+      "description": "The Premier Rides water coaster operated from 1999 to 2003. The 2005 S&S coaster incorporated its chain lift and sections of track."
+    },
+    {
+      "name": "ThrillRide! — PowderKeg",
+      "url": "https://www.thrillride.com/powderkeg/powkeg.html",
+      "description": "The ride report identifies Premier Rides and S&S Power and describes the retained helix, structure and lift. The 2004 decision to replace BuzzSaw Falls followed its last season."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2005",
+      "title": "PowderKeg opened",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Coasterpedia — BuzzSaw Falls",
+          "url": "https://coasterpedia.net/wiki/BuzzSaw_Falls",
+          "description": "The Premier Rides water coaster operated from 1999 to 2003. The 2005 S&S coaster incorporated its chain lift and sections of track."
+        },
+        {
+          "name": "ThrillRide! — PowderKeg",
+          "url": "https://www.thrillride.com/powderkeg/powkeg.html",
+          "description": "The ride report identifies Premier Rides and S&S Power and describes the retained helix, structure and lift. The 2004 decision to replace BuzzSaw Falls followed its last season."
+        },
+        {
+          "name": "Silver Dollar City — Powder Keg press release, archived by RCDB",
+          "url": "https://rcdb.com/document.htm?id=134",
+          "description": "Names S&S Power as designer and manufacturer of the new compressed-air coaster for 2005."
+        }
+      ]
+    }
+  ],
   "enclosingParkRegionId": "silver-dollar-city-hugos-hill-street",
   "environment": "outdoor",
   "heightRestrictionCm": {
@@ -27,6 +70,7 @@
     ],
     "propulsion": [
       "pneumaticLaunch",
+      "chainLift",
       "gravity"
     ],
     "lengthM": 1066.8,
@@ -34,5 +78,12 @@
       "dropM": 33.53,
       "maxSpeedKmh": 103.0
     }
-  }
+  },
+  "manufacturerIds": [
+    "s-s-worldwide"
+  ],
+  "rideModel": {
+    "rideModelId": "s-and-s-air-launch-coaster"
+  },
+  "convertedFromAttractionId": "silver-dollar-city-buzzsaw-falls"
 }
