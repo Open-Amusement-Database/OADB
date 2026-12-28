@@ -8,9 +8,14 @@
   "attractionType": "ride",
   "sources": [
     {
-      "name": "Parc des Combes — official page",
+      "name": "Parc des Combes — Nautic Jet",
       "url": "https://parcdescombes.com/les-attractions/nautic-jet/",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The ride page specifies the minimum age and height and the 90 kg weight limit."
+    },
+    {
+      "name": "Parc des Combes — 2026 visitor map",
+      "url": "https://parcdescombes.com/wp-content/uploads/2026/02/depl26web.pdf#page=3",
+      "description": "Map key 18 on page 3 identifies the ride and its access rules."
     },
     {
       "name": "French Wikipedia — Parc touristique des Combes",
@@ -18,8 +23,25 @@
       "description": "Attraction inventory names manufacturer; checked 2026-11-23."
     }
   ],
-  "description": "Un bateau, hissé à 8 mètres de hauteur, démarre une course folle pour terminer par un saut au milieu d’un bassin aquatique. Rires et éclaboussures garantis !",
+  "description": "A boat climbs a ramp, races back down and jumps into a pool. Riders must be at least seven years old and weigh no more than 90 kg.",
   "manufacturerIds": [
     "sunkid-heege"
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 125
+  },
+  "history": [
+    {
+      "date": "2005",
+      "title": "Opens at Parc des Combes",
+      "sources": [
+        {
+          "name": "Parc des Combes — Histoire du Parc",
+          "url": "https://parcdescombes.com/histoire-du-parc/",
+          "description": "The operator dates the railway’s development and the introduction of the park’s rides."
+        }
+      ]
+    }
   ]
 }
