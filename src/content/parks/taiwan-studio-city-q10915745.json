@@ -7,7 +7,8 @@
   "status": "defunct",
   "address": {
     "locality": "Wufeng District",
-    "countryCode": "TW"
+    "countryCode": "TW",
+    "region": "Taichung"
   },
   "draft": true,
   "sources": [
@@ -20,9 +21,74 @@
       "name": "National Palace Museum — Beigou exhibition history",
       "url": "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=4200#page=13",
       "description": "Describes the Taiwan Film Culture company's conversion of the Beigou studio into a film-themed amusement park and the end of company operations in October 1999 following the earthquake."
+    },
+    {
+      "name": "Wikidata — Q10915745",
+      "url": "https://www.wikidata.org/wiki/Q10915745",
+      "description": "The Wufeng point is on the Beigou studio estate in Jifeng, distinct from the Shilin film complex and the later regional film base."
+    },
+    {
+      "name": "OpenStreetMap contributors — Taichung",
+      "url": "https://www.openstreetmap.org/node/8550229839",
+      "description": "Reverse lookup of the estimated location identifies Taichung at administrative level 4 (ODbL). The current map feature does not establish historical boundaries."
+    },
+    {
+      "name": "United Daily News — Taiwan Studio City opening and attractions",
+      "url": "https://time.udn.com/udntime/story/122835/6664582",
+      "description": "Reports the opening on 28 December 1989, ten hectares, film and folk culture displays, a robot theatre and a 360-degree film."
+    },
+    {
+      "name": "National Palace Museum — Beigou exhibition book, p. 105",
+      "url": "https://theme.npm.edu.tw/ebook/book5/source.pdf#page=105",
+      "description": "Places the establishment of the film culture park in 1990."
     }
   ],
   "history": [
+    {
+      "date": "1974",
+      "title": "Film studio moves to Beigou",
+      "sources": [
+        {
+          "name": "United Daily News — Taiwan Studio City opening and attractions",
+          "url": "https://time.udn.com/udntime/story/122835/6664582",
+          "description": "Reports the opening on 28 December 1989, ten hectares, film and folk culture displays, a robot theatre and a 360-degree film."
+        }
+      ]
+    },
+    {
+      "date": "1989-12-28",
+      "title": "Taiwan Studio City opens to visitors",
+      "sources": [
+        {
+          "name": "United Daily News — Taiwan Studio City opening and attractions",
+          "url": "https://time.udn.com/udntime/story/122835/6664582",
+          "description": "Reports the opening on 28 December 1989, ten hectares, film and folk culture displays, a robot theatre and a 360-degree film."
+        },
+        {
+          "name": "National Palace Museum — Beigou exhibition book, p. 105",
+          "url": "https://theme.npm.edu.tw/ebook/book5/source.pdf#page=105",
+          "description": "Places the establishment of the film culture park in 1990."
+        }
+      ],
+      "description": "The press chronology gives a specific opening day. The museum’s history places establishment in 1990. The visitor park featured film technology and folk culture areas.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "title": "Space pavilion developed beside the tunnel",
+      "sources": [
+        {
+          "name": "United Daily News — Taiwan Studio City opening and attractions",
+          "url": "https://time.udn.com/udntime/story/122835/6664582",
+          "description": "Reports the opening on 28 December 1989, ten hectares, film and folk culture displays, a robot theatre and a 360-degree film."
+        }
+      ]
+    },
     {
       "date": "1999",
       "title": "Permanent closure after the Jiji earthquake",
@@ -33,7 +99,60 @@
           "url": "https://time.udn.com/udntime/story/122835/6664582",
           "description": "Reports that the park closed permanently after sustaining severe earthquake damage in 1999 and that the supervising agency decided to abolish it."
         }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "date": "1999-10",
+      "title": "Film company ends operations",
+      "sources": [
+        {
+          "name": "National Palace Museum — Beigou exhibition history",
+          "url": "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=4200#page=13",
+          "description": "Describes the Taiwan Film Culture company's conversion of the Beigou studio into a film-themed amusement park and the end of company operations in October 1999 following the earthquake."
+        }
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "Former studio land auctioned",
+      "sources": [
+        {
+          "name": "Taichung City Government — Beigou cave and former Taiwan Studio City site",
+          "url": "https://www.taichung.gov.tw/962418/post",
+          "description": "Identifies 台灣電影文化城 in Wufeng and reports the destruction of its facilities in the 1999 earthquake, the 2010 land auction and the Ministry of Culture's February 2015 revocation of the original project plan."
+        }
+      ]
+    },
+    {
+      "date": "2015-02",
+      "title": "Original development plan revoked",
+      "sources": [
+        {
+          "name": "Taichung City Government — Beigou cave and former Taiwan Studio City site",
+          "url": "https://www.taichung.gov.tw/962418/post",
+          "description": "Identifies 台灣電影文化城 in Wufeng and reports the destruction of its facilities in the 1999 earthquake, the 2010 land auction and the Ministry of Culture's February 2015 revocation of the original project plan."
+        }
       ]
     }
-  ]
+  ],
+  "geo": {
+    "lat": 24.076868,
+    "lng": 120.715338,
+    "approximate": true
+  },
+  "timezone": "Asia/Taipei",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Taichung"
+    }
+  ],
+  "areaHectares": 10
 }
