@@ -17,17 +17,27 @@
     "guidance": [
       "track"
     ],
+    "propulsion": [
+      "lsmLaunch"
+    ],
     "lengthM": 570,
     "metrics": {
-      "maxSpeedKmh": 70
+      "heightM": 27,
+      "maxSpeedKmh": 70,
+      "maxGForce": 3.7
     }
   },
-  "description": "Descriptive name for the family coaster being built in Asterix in Griechenland. Its swing launch starts backwards. Five magnetic accelerations across two launch sections take the train to about 70 km/h. The design includes six airtime moments and a non-inverting Immelmann. The manufacturer specifies a design minimum of 100 cm. TÜV age approval is pending.",
+  "description": "Descriptive name for the family coaster being built in Asterix in Griechenland. The swing launch starts backwards. Five magnetic accelerations across two launch sections take the train to about 70 km/h. The roughly one-minute ride includes a spike, six airtime moments and a non-inverting Immelmann. BELANTIS plans to admit children aged six and up who are at least 100 cm tall and accompanied by an adult. Final TÜV age approval is pending.",
   "sources": [
     {
       "name": "BELANTIS — first track delivery and ride specifications",
       "url": "https://www.belantis.de/de/presse/20261202-ErsteSchienenfuerneueFamilienachterbahn",
       "description": "The 2 December release names the area and Gerstlauer Airtime Coaster model, specifies the length, approximate top speed and five magnetic launches, and distinguishes the manufacturer’s 100 cm design height from the pending TÜV age approval."
+    },
+    {
+      "name": "BELANTIS — how the family coaster works",
+      "url": "https://www.belantis.de/de/blog/Weltweit-einzigartig--Die-neue-Familienachterbahn-bei-BELANTIS",
+      "description": "The park’s 2 December 2026 technical article specifies LSM launches, a 27 m high point, forces from −0.2 to +3.7 g, about 60 seconds per ride, two three-car trains, 12 riders per trip and about 575 per hour. It gives provisional accompanied boarding rules."
     }
   ],
   "history": [
@@ -43,5 +53,15 @@
         }
       ]
     }
-  ]
+  ],
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 3,
+    "seatsPerVehicle": 12
+  },
+  "capacity": {
+    "ridersPerHour": 575,
+    "ridersPerHourMethod": "claimed",
+    "notes": "BELANTIS estimates about 575 riders per hour with two trains."
+  }
 }
