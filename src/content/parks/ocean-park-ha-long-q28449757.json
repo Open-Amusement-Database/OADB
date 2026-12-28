@@ -7,13 +7,10 @@
   "status": "defunct",
   "address": {
     "locality": "Hạ Long",
-    "countryCode": "VN"
+    "countryCode": "VN",
+    "region": "Quang Ninh City"
   },
-  "administrativeRegionLevel1": {
-    "name": "Quảng Ninh",
-    "wikidataId": "Q33396"
-  },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Wikidata · Q28449757",
@@ -24,9 +21,47 @@
       "name": "Sun World Ha Long · Visitor guide and summer 2026 tickets",
       "url": "https://sunworld.vn/vi/ha-long/an-choi/sun-world-ha-long-co-gi-choi-nhung-trai-nghiem-hap-dan-khong-nen-bo-lo-20662",
       "description": "Sun World lists Công viên Rồng (Dragon Park) as the theme park and sells separate tickets for Typhoon Water Park and the Queen Cable Car."
+    },
+    {
+      "name": "OpenStreetMap contributors — Quang Ninh City",
+      "url": "https://www.openstreetmap.org/way/1355060843",
+      "description": "Reverse lookup of the estimated location identifies Quang Ninh City at administrative level 4 (ODbL). The current map feature does not establish historical boundaries."
+    },
+    {
+      "name": "Người Quan Sát — Dragon Park timeline",
+      "url": "https://nguoiquansat.vn/ngay-mai-chinh-thuc-dong-cua-cong-vien-chu-de-tung-lon-nhat-dong-nam-a-tai-viet-nam-315872.html",
+      "description": "Reports a 25 January 2017 opening, launch management by Parques Reunidos, nearly 40 hectares and the last day programme. Names the B&M coaster Phi Long Thần Tốc."
+    },
+    {
+      "name": "Quảng Ninh Tourism — Dragon Park guide",
+      "url": "https://travel.quangninh.gov.vn/en/article/dragon-park-ha-long-experience-from-a-to-z-e31",
+      "description": "Lists Dragon’s Run, Crazy Crane, Elephant Falls, the monorail and family rides at Dragon Park."
+    },
+    {
+      "name": "Richard Bannister — December 2018 visit",
+      "url": "https://www.bannister.org/coasters/trips/2018/1230.htm",
+      "description": "Identifies the flume, rapids, B&M coaster and Topple Tower at the park and distinguishes a ride closure on the day of the visit."
     }
   ],
   "history": [
+    {
+      "date": "2017-01-25",
+      "title": "Dragon Park opens in Bãi Cháy",
+      "sources": [
+        {
+          "name": "Người Quan Sát — Dragon Park timeline",
+          "url": "https://nguoiquansat.vn/ngay-mai-chinh-thuc-dong-cua-cong-vien-chu-de-tung-lon-nhat-dong-nam-a-tai-viet-nam-315872.html",
+          "description": "Reports a 25 January 2017 opening, launch management by Parques Reunidos, nearly 40 hectares and the last day programme. Names the B&M coaster Phi Long Thần Tốc."
+        }
+      ],
+      "description": "Parques Reunidos managed the nearly 40-hectare park at launch.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "2026-09-13",
       "title": "Dragon Park welcomes its last visitors",
@@ -56,5 +91,35 @@
         }
       ]
     }
+  ],
+  "geo": {
+    "lat": 20.955479,
+    "lng": 107.049652,
+    "approximate": true
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Quang Ninh City"
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "parques-reunidos",
+      "effectiveFrom": "2017-01-25",
+      "notes": "Opening management contract. Duration unconfirmed.",
+      "sources": [
+        {
+          "name": "Người Quan Sát — Dragon Park timeline",
+          "url": "https://nguoiquansat.vn/ngay-mai-chinh-thuc-dong-cua-cong-vien-chu-de-tung-lon-nhat-dong-nam-a-tai-viet-nam-315872.html",
+          "description": "Reports a 25 January 2017 opening, launch management by Parques Reunidos, nearly 40 hectares and the last day programme. Names the B&M coaster Phi Long Thần Tốc."
+        }
+      ]
+    }
+  ],
+  "primaryImageId": "1e713e3c-634a-4a9d-a870-08c268ef808e",
+  "imageIds": [
+    "1e713e3c-634a-4a9d-a870-08c268ef808e"
   ]
 }
