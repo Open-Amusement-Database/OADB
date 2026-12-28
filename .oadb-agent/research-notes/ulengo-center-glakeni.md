@@ -1,0 +1,5 @@
+# Ulengo Center, Luanda
+
+The [2015 interview](<https://expansao.co.ao/empresas/detalhe/glakeni-investe-37-mil-milhoes-kz-em-parque-aquatico-no-ulengo-center-49964.html>) identifies Glakeni as developer. The [27 June 2026 park notice](<https://www.facebook.com/permalink.php?story_fbid=pfbid0m2uAohhRgvZjoLRS9Y2L52bQpePS7BfC6uWNYLyUXmcqS1AvJ6ewGyAsBLdaWM7Bl&id=100063824744444>) establishes opening hours without naming the legal operator. Check the issuer on a current park ticket or concession before assigning either ownership or operation.
+
+The individual [Leba](<https://coasterpedia.net/wiki/Montanha_da_Leba>) and [Moco](<https://coasterpedia.net/wiki/Montanha_do_Moco>) entries report both coasters idle after 2019. The [September 2019 visitor](<https://coasterforce.com/forums/threads/parque-ulengo-luanda-angola.43905/>) rode Leba but found Moco unattended. Seek dated dispatch footage, maintenance notices or ride-specific tickets since then to establish each coaster’s last operating period.
