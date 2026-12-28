@@ -266,7 +266,13 @@ describe("rides outside parks", () => {
       standaloneAddress: { locality: "Niagara Falls", countryCode: "CA" },
     };
     expect(validateRepository([record("attractions", standalone)])).toEqual([]);
+    const departure = { date: "2020", changes: [{ path: "parkId", oldValue: "park", newValue: null }] };
+    const arrival = { date: "2010", changes: [{ path: "parkId", newValue: "park" }] };
+    expect(attractionsSchema.safeParse({ ...standalone, history: [departure, arrival] }).success).toBe(true);
+    expect(attractionsSchema.safeParse({ ...ride, parkId: undefined, history: [departure] }).success).toBe(false);
     for (const change of [
+      { history: [departure, { ...arrival, date: "2021" }] },
+      { history: [{ date: "2020", changes: [{ path: "parkId", newValue: null }] }] },
       { parkId: "park" }, { attractionType: "exhibit" }, { attractionType: undefined },
       { travelling: ride.travelling }, { standaloneAddress: { countryCode: "CA" } },
       { enclosingParkRegionId: "area" }, { eventIds: ["winter"] },

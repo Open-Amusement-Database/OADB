@@ -151,6 +151,28 @@ it("keeps off-site history out of inventories and groups repeat appearances by p
   expect(attractionInstallations({ ...ride, history: [away] })[0].history).toEqual([]);
 });
 
+it("keeps the original park page and stops its timeline when a ride moves outside parks", () => {
+  const opening = { date: "1991", title: "Opened" };
+  const standalone: Attraction = {
+    ...ride, parkId: undefined, enclosingParkRegionId: undefined, attractionType: "ride",
+    standaloneAddress: { locality: "Kuwana", countryCode: "JP" },
+    history: [opening, {
+      date: "2005", changes: [
+        { path: "parkId", oldValue: "west", newValue: null },
+        { path: "name", oldValue: "Island", newValue: ride.name },
+        { path: "slug", oldValue: "island", newValue: ride.slug },
+      ],
+    }, { date: "2010", title: "Renovated" }],
+  };
+  const installations = attractionInstallations(standalone);
+  expect(installations).toHaveLength(1);
+  expect(installations[0]).toMatchObject({
+    parkId: "west", status: "removed", name: "Island", slug: "island", history: [opening],
+  });
+  expect(installations[0].standaloneAddress).toBeUndefined();
+  expect(ridePage(standalone)?.href).toBe("/rides/coaster");
+});
+
 it("gives a standalone ride its own page without a park installation", () => {
   const standalone: Attraction = {
     ...ride, parkId: undefined, enclosingParkRegionId: undefined, attractionType: "ride",

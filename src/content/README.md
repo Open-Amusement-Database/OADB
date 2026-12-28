@@ -96,6 +96,9 @@ News appears in recent updates and on the subject’s news page. It leaves histo
 - For a fixed ride outside a qualifying park, set `attractionType: "ride"` and supply
   `standaloneAddress` using the park address format. Omit `parkId` and `travelling`.
   Use `location` for the ride's coordinates when known. A move alone does not establish touring.
+  When a ride moves from a park to a standalone address, keep its ID. On the relocation
+  event set `parkId` from the last park ID to an explicit `null`. Include name and slug
+  changes there so the former park keeps its own ride name and URL.
 - For a travelling ride with park visits, `parkId`, `name`, `slug` and `status` describe the latest
   park installation. A travelling ride with no park history has `attractionType: "ride"` and
   omits `parkId`. Mark off-site history events with `outsidePark: true` to keep them out of

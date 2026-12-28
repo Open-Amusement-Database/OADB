@@ -4,7 +4,13 @@
   "draft": false,
   "name": "Paragon Carousel",
   "attractionType": "ride",
-  "parkId": "carousel-station-hull",
+  "standaloneAddress": {
+    "locality": "Hull",
+    "region": "Massachusetts",
+    "postalCode": "02045",
+    "countryCode": "US",
+    "streetAddress": "205 Nantasket Avenue"
+  },
   "status": "operating",
   "imageIds": [
     "e6c9fe65-ccca-49c2-a8dc-aa5fc3810a79"
@@ -151,7 +157,7 @@
         {
           "path": "parkId",
           "oldValue": "q7134599",
-          "newValue": "carousel-station-hull"
+          "newValue": null
         },
         {
           "path": "slug",
@@ -203,6 +209,41 @@
           "description": "Official 501(c)(3) nonprofit steward page confirming the 1928 PTC #85 carousel is the last remaining attraction from Paragon Park in Hull, Massachusetts (built in 1905). Checked 2026-12-08."
         }
       ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "friends-of-the-paragon-carousel",
+      "sources": [
+        {
+          "name": "Friends of the Paragon Carousel: About the Paragon Carousel",
+          "url": "https://www.paragoncarousel.com/about-paragon-carousel",
+          "description": "Official 501(c)(3) nonprofit steward page confirming the 1928 PTC #85 carousel is the last remaining attraction from Paragon Park in Hull, Massachusetts (built in 1905). Checked 2026-12-08."
+        },
+        {
+          "name": "Friends of the Paragon Carousel — Visit",
+          "url": "https://www.paragoncarousel.com/visit-paragon-carousel",
+          "description": "Operating carousel, ride tickets and current 205 Nantasket Avenue address."
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "friends-of-the-paragon-carousel",
+      "sources": [
+        {
+          "name": "The Carousel News & Trader (September 2010, 25th Anniversary Issue)",
+          "url": "https://carouselhistory.com/wp-content/uploads/2017/07/Carousel-News-and-Trader-25th-Anniv-Issue-Sept-2010.pdf",
+          "description": "Trade retrospective confirming the 1984/1985 closure and condo redevelopment, Norton Auctioneers' record $598,800 intact sale of PTC #85 in fall/late 1985, the intact building move, and the 1996 $1.1 million acquisition by Friends of the Paragon Carousel. Checked 2026-12-08."
+        },
+        {
+          "name": "Friends of the Paragon Carousel: About the Paragon Carousel",
+          "url": "https://www.paragoncarousel.com/about-paragon-carousel",
+          "description": "Official 501(c)(3) nonprofit steward page confirming the 1928 PTC #85 carousel is the last remaining attraction from Paragon Park in Hull, Massachusetts (built in 1905). Checked 2026-12-08."
+        }
+      ],
+      "effectiveFrom": "1996"
     }
   ]
 }
