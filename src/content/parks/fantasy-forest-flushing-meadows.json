@@ -5,10 +5,12 @@
   "status": "operating",
   "name": "Fantasy Forest Amusement Park",
   "address": {
+    "streetAddress": "111th Street and 55th Avenue",
     "locality": "Queens",
     "region": "New York",
     "countryCode": "US"
   },
+  "timezone": "America/New_York",
   "sources": [
     {
       "name": "Fantasy Forest Amusement Park",
@@ -23,7 +25,42 @@
     {
       "name": "NYC — FY2027 concession plan",
       "url": "https://www.nyc.gov/assets/mocs/downloads/Opportunities/FCRC/plans/AgencyAnnualConcessionPlanCitywide_FY2027.pdf#page=18",
-      "description": "Lists NY Carousel Entertainment’s Flushing Meadows concession through December 2026."
+      "description": "Lists the Forest Park and Flushing Meadows Corona Park concession held by NY Carousel Entertainment LLC from March 23, 2013 through December 31, 2026."
+    },
+    {
+      "name": "QNS — New Queens amusement park Fantasy Forest opens",
+      "url": "https://qns.com/2013/06/new-queens-amusement-park-fantasy-forest-opens/",
+      "description": "Reports the May 29, 2013 opening at 111th Street and 55th Avenue, with five rides including the carousel and a roller coaster."
+    },
+    {
+      "name": "Time Out New York Kids — Fantasy Forest Amusement Park",
+      "url": "https://www.timeout.com/new-york-kids/attractions/fantasy-forest-amusement-park",
+      "description": "Identifies the Flushing Meadows carousel, coaster, Fantasy Frog Hopper, Queens Himalaya and Corona Choo Choo."
+    },
+    {
+      "name": "New York City — FY2026 Franchise and Concession Review Committee annual report",
+      "url": "https://www.nyc.gov/assets/mocs/downloads/Opportunities/FCRC/annual-reports/FCRCAnnualReport_2026.pdf#page=88",
+      "description": "Identifies NY Carousel Entertainment’s concession for the carousel and children’s rides at Flushing Meadows Corona Park. Forest Park is a separate venue under the same concession."
+    }
+  ],
+  "history": [
+    {
+      "date": "2013-05-29",
+      "title": "Fantasy Forest opens at Flushing Meadows Corona Park",
+      "description": "The park opened with five rides, including the existing carousel.",
+      "sources": [
+        {
+          "name": "QNS — New Queens amusement park Fantasy Forest opens",
+          "url": "https://qns.com/2013/06/new-queens-amusement-park-fantasy-forest-opens/",
+          "description": "Reports the May 29, 2013 opening at 111th Street and 55th Avenue, with five rides including the carousel and a roller coaster."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
     }
   ]
 }
