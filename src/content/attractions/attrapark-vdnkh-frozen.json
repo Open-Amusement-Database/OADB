@@ -26,8 +26,10 @@
     }
   ],
   "vehicles": {
-    "carsPerTrain": 2,
-    "notes": "A July 2013 rider describes two cars per train. The 2017 report describes a six-passenger train in use."
+    "count": 4,
+    "carsPerTrain": 1,
+    "seatsPerVehicle": 6,
+    "notes": "At Izmaylovo the four cars ran separately. The visitor saw just one in service in June 2017."
   },
   "trajectory": {
     "guidance": [
@@ -76,7 +78,7 @@
     {
       "name": "Coaster Kings · Moscow visit, 23 June 2017",
       "url": "https://thecoasterkings.com/%D0%B0%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B5-%D0%B3%D0%BE%D1%80%D0%BA%D0%B8-%D0%B2-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B8-roller-coaster-russia/",
-      "description": "Describes riding Frozen in Izmailovsky Park with one six-passenger vehicle in service and identifies three Moscow park placements."
+      "description": "The visitor describes one six-passenger car in service at Izmaylovo and identifies three Moscow park placements. A follow-up comment explains that the four cars once ran as two pairs."
     },
     {
       "name": "Coasterpedia contributors · Attrapark (Izmaylovski Park), CC BY-SA",
@@ -327,6 +329,15 @@
           "name": "Максим Улитин · Frozen at Attrapark VVC, 10 May 2013",
           "url": "https://coasterpedia.net/wiki/File:Frozen_(Attrapark_(VVC))_2013_01.jpg"
         }
+      ],
+      "changes": [
+        {
+          "path": "vehicles",
+          "newValue": {
+            "carsPerTrain": 2,
+            "notes": "A rider described a two-car train at VDNKh in July 2013."
+          }
+        }
       ]
     },
     {
@@ -352,6 +363,19 @@
           "path": "parkId",
           "oldValue": "attrapark-vdnkh",
           "newValue": "attrapark-izmaylovo"
+        },
+        {
+          "path": "vehicles",
+          "oldValue": {
+            "carsPerTrain": 2,
+            "notes": "A rider described a two-car train at VDNKh in July 2013."
+          },
+          "newValue": {
+            "count": 4,
+            "carsPerTrain": 1,
+            "seatsPerVehicle": 6,
+            "notes": "At Izmaylovo the four cars ran separately. The visitor saw just one in service in June 2017."
+          }
         }
       ]
     },
