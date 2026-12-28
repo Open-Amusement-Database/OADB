@@ -4,10 +4,11 @@
   "name": "Sea Breeze Luna Park",
   "status": "operating",
   "address": {
+    "locality": "Baku",
     "countryCode": "AZ",
-    "locality": "Baku"
+    "full": "Luna Park, Sea Breeze Resort, Nardaran, Baku, Azerbaijan"
   },
-  "draft": true,
+  "draft": false,
   "website": "https://seabreeze.az/en/infrastructure/luna-park-1",
   "sources": [
     {
@@ -19,7 +20,107 @@
       "name": "Sea Breeze — Resort location",
       "url": "https://seabreeze.az/en/",
       "description": "The resort places Sea Breeze on the Caspian coast in Baku, Azerbaijan."
+    },
+    {
+      "name": "Sea Breeze — entertainment directory",
+      "url": "https://seabreeze.az/en/infrastructure/entertainment",
+      "description": "The current Luna Park listing names Orbit, Pirate Ship, Crazy Dance, Autodrome and a Ferris wheel overlooking the Caspian Sea."
+    },
+    {
+      "name": "Sea Breeze — Nardaran contacts",
+      "url": "https://seabreeze.az/en/contacts",
+      "description": "The resort is in Nardaran, Baku. Its sales offices have their own addresses within the resort."
+    },
+    {
+      "name": "Sea Breeze — master plan",
+      "url": "https://seabreeze.az/en/map",
+      "description": "The resort identifies Luna Park, Circus Sea Breeze and Aqua / Water Park separately on its master plan."
+    },
+    {
+      "name": "Sea Breeze — Luna Park preview, 26 May 2024",
+      "url": "https://seabreeze.az/en/news/opening-of-an-amusement-park-in-sea-breeze",
+      "description": "Places the park by the road to Landau School. Advertises free entry with tokens for rides. The Ferris wheel was scheduled separately for August."
+    },
+    {
+      "name": "Sea Breeze — circus and Luna Park opening",
+      "url": "https://seabreeze.az/en/news/a-circus-has-opened-on-the-territory-of-sea-breeze",
+      "description": "The 1 June 2024 report confirms that both the circus and Luna Park began operating that day."
+    },
+    {
+      "name": "iTicket — Circus Sea Breeze",
+      "url": "https://iticket.az/venues/circus-sea-breeze",
+      "description": "The ticketing venue description places the circus in the Luna Park and Water Park area at Nardaran."
+    },
+    {
+      "name": "Sea Breeze — Russian visitor schedule",
+      "url": "https://seabreeze.az/ru/infrastructure/luna-park-2",
+      "description": "The resort lists 14:00–22:00 year-round, weather permitting. These hours supersede the summer 2024 launch schedule."
+    },
+    {
+      "name": "IANA time zone database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "The zone for Azerbaijan is Asia/Baku."
+    },
+    {
+      "name": "OpenStreetMap contributors — Luna Park",
+      "url": "https://www.openstreetmap.org/way/1316123670",
+      "description": "The amusement park is in the Sea Breeze development near Park Residences 2, southeast of the separate water park. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Park Residences 2",
+      "url": "https://www.openstreetmap.org/way/1155324037",
+      "description": "Park Residences 2 lies just northwest of Luna Park. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Water Park",
+      "url": "https://www.openstreetmap.org/way/1316120903",
+      "description": "This is the separate water park at the resort. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "Baku City Executive Authority — Administrative territory",
+      "url": "https://baku-ih.gov.az/az/erazi.html",
+      "description": "The city lists Sabunçu among its twelve administrative districts. The resort lies in this district outside the central Baku polygon."
+    },
+    {
+      "name": "OpenStreetMap contributors — Sabunchu Raion",
+      "url": "https://www.openstreetmap.org/relation/11827203",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2024-06-01",
+      "title": "Luna Park opens",
+      "description": "Luna Park and Circus Sea Breeze opened on the same day. The resort advertised free park entry and tokens for individual rides.",
+      "sources": [
+        {
+          "name": "Sea Breeze — circus and Luna Park opening",
+          "url": "https://seabreeze.az/en/news/a-circus-has-opened-on-the-territory-of-sea-breeze",
+          "description": "The 1 June 2024 report confirms that both the circus and Luna Park began operating that day."
+        },
+        {
+          "name": "Sea Breeze — Luna Park preview, 26 May 2024",
+          "url": "https://seabreeze.az/en/news/opening-of-an-amusement-park-in-sea-breeze",
+          "description": "Places the park by the road to Landau School. Advertises free entry with tokens for rides. The Ferris wheel was scheduled separately for August."
+        }
+      ]
+    }
+  ],
+  "destinationId": "sea-breeze-resort",
+  "timezone": "Asia/Baku",
+  "seasonal": false,
+  "geo": {
+    "lat": 40.5771094,
+    "lng": 49.9369016
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 6,
+      "name": "Baku"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Sabunchu Raion"
+    }
+  ]
 }
