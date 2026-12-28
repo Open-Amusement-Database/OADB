@@ -2,6 +2,7 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [Ferris wheel at Leipzig Christmas Market](https://www.medienservice.sachsen.de/medien/news/1101862) | Augustusplatz, Leipzig, 12 December 2026 | Saxony police document an evacuation and the suspension of service for the evening. Find the fair concession or operator to identify the wheel. |
 | [Africa Queen](https://www.intamin.com/project/africa-queen/) | ZOOM Erlebniswelt, Gelsenkirchen | [Intamin Slow Boat Ride / Tow Boat Ride](../../../src/content/rideModels/intamin-tow-boat-ride.json) |
 | [Gondwanaland](https://www.intamin.com/project/gondwanaland/) | Zoo Leipzig, Gondwanaland | [Intamin Slow Boat Ride / Tow Boat Ride](../../../src/content/rideModels/intamin-tow-boat-ride.json) |
 | [Sambesi Bootsfahrt](https://www.intamin.com/project/sambesi-bootsfahrt/) | Erlebnis-Zoo Hannover | [Intamin Slow Boat Ride / Tow Boat Ride](../../../src/content/rideModels/intamin-tow-boat-ride.json) |

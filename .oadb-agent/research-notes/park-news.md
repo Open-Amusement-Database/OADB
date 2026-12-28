@@ -1,5 +1,11 @@
 # Park news follow-up
 
+- **Spoorwegmuseum and Nabana no Sato, draft park pages.** The [Utrecht museum](https://www.spoorwegmuseum.nl/ontdek/nu-in-het-museum/stalen-monsters/) documents its mechanical dark ride. The [Nagashima Resort ride guide](https://www.nagashima-onsen.co.jp/nabana/fuji/index.html) documents Island Fuji in the gardens. Reconcile both venues’ complete public inventories before deciding on publication. For Stalen Monsters, check the museum’s next announcement for reopening or a replacement commitment.
+
+- **Kampung Coklat, Blitar.** Its [official ride list](https://kampungcoklat.id/wahana-permainan/) includes bumper cars, a locomotive and a monorail. [Suryamalang’s 27 December listing](https://suryamalang.tribunnews.com/jawa-timur/291471/petik-melon-jadi-wahana-baru-di-kampung-coklat-blitar-saat-libur-nataru-20262027) mentions a melon-picking activity. The article body was inaccessible. Confirm the activity with the operator and match the named rides before entering the park and seasonal offering.
+
+- **Mikutopia, Batu.** [Suryamalang’s 28 December listing](https://suryamalang.tribunnews.com/malang-raya/291493/diserbu-5000-wisatawan-per-hari-mikutopia-batu-hadirkan-4-wahana-baru-dan-paket-tiket-nataru) reports four rides for the holidays, but the article body was inaccessible. Compare a dated operator list with the existing December ride records before interpreting the count as additional installations.
+
 - **Kobe Nunobiki Herb Gardens & Ropeway, catalogue scope.** The [operator’s visitor guide](https://www.kobeherb.com/en/) presents the ropeway as access to a mountaintop garden. Its [Winter Garden Fair programme](https://prtimes.jp/main/html/rd/p/000000281.000031184.html) runs 4–21 January 2027. Revisit the venue and event if a qualifying amusement ride is identified beyond the access ropeway.
 
 - **Pola Park, proposed roller coasters.** The [anniversary report](https://www.looopings.nl/weblog/35385/Pretpark-gaat-een-heel-jaar-dicht-voor-complete-metamorfose.html) describes two coasters in the magical forest. [Spanish reporting on the earlier tender concept](https://www.perdidosenlaodisea.com/2026/11/pola-park-se-prepara-para-transformarse.html) gives the provisional names Valhala and El Jardín de las Setas. Check the operator’s final plans for names and ride models before identifying individual installations.
