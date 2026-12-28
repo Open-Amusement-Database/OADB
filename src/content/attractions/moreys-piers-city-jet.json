@@ -10,8 +10,10 @@
   "manufacturerIds": [
     "schwarzkopf-gmbh"
   ],
-  "rideModel": "unknown",
-  "description": "Schwarzkopf coaster destroyed by fire in 1984. Wikipedia calls it City Jet. Coasterpedia calls the same installation Jet 400. It is not the later Jet Star that moved to La Palmyre.",
+  "rideModel": {
+    "rideModelId": "schwarzkopf-city-jet"
+  },
+  "description": "The City Jet stood on Fun Pier in Wildwood until a fire in 1984. The Morey family later acquired the pier, now known as Adventure Pier.",
   "sources": [
     {
       "name": "English Wikipedia — Morey's Piers",
@@ -20,6 +22,16 @@
     {
       "name": "Coasterpedia — Morey's Piers",
       "url": "https://coasterpedia.net/wiki/Morey%27s_Piers"
+    },
+    {
+      "name": "CoasterGallery — Wildwood coaster history",
+      "url": "https://www.coastergallery.com/2000t/morey.html",
+      "description": "Places the Schwarzkopf City Jet 400 on Fun Pier from 1975 to 1984, before the Moreys purchased the pier. Separately identifies the Jet Star on the original Morey’s Pier in the 1990s."
+    },
+    {
+      "name": "Coasterpedia contributors — City Jet",
+      "url": "https://coasterpedia.net/wiki/City_Jet",
+      "description": "Identifies the Schwarzkopf model and groups its installations by physical unit, including the former Drievliet coaster in Moscow."
     }
   ],
   "history": [
@@ -64,5 +76,9 @@
         }
       ]
     }
+  ],
+  "enclosingParkRegionId": "moreys-adventure-pier",
+  "tags": [
+    "Jet 400"
   ]
 }
