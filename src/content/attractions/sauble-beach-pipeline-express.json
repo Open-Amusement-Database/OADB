@@ -1,0 +1,75 @@
+{
+  "id": "sauble-beach-pipeline-express",
+  "slug": "sauble-beach-pipeline-express",
+  "draft": false,
+  "name": "Pipeline Express",
+  "parkId": "sauble-beach-fun-world",
+  "status": "defunct",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A single rider descended from a high platform on a 700-foot track. From the roadside, visitors could see the first dip and the rise into the turn.",
+  "manufacturerIds": [
+    "bailey-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "bailey-auto-sled"
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 213.36
+  },
+  "vehicles": {
+    "seatsPerVehicle": 1
+  },
+  "sources": [
+    {
+      "name": "CoasterGallery — Ken Bailey coaster history",
+      "url": "https://www.coastergallery.com/Canada/Wild_Water_And_Wheels_11.html",
+      "description": "The Sauble Beach Amusements entry identifies the 1988 Bailey Auto Sled, its 700-foot track and closure in 2008. The gallery photograph depicts another installation."
+    },
+    {
+      "name": "Steve Sobczuk — Pipeline Express at Sauble Beach Amusements, August 3, 2007",
+      "url": "https://www.flickr.com/photos/stevesobczuk/1033843294",
+      "description": "The photograph shows the raised starting platform and descending track beside the Sauble Beach Amusements sign. The caption identifies the single-rider coaster. The photographer uploaded it on August 7, 2007."
+    }
+  ],
+  "history": [
+    {
+      "date": "1988",
+      "title": "Pipeline Express opens",
+      "description": "Sauble Beach Amusements added a Bailey Auto Sled.",
+      "sources": [
+        {
+          "name": "CoasterGallery — Ken Bailey coaster history",
+          "url": "https://www.coastergallery.com/Canada/Wild_Water_And_Wheels_11.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Pipeline Express closes",
+      "description": "The coaster closed the year before the park became Sauble Beach Fun World.",
+      "sources": [
+        {
+          "name": "CoasterGallery — Ken Bailey coaster history",
+          "url": "https://www.coastergallery.com/Canada/Wild_Water_And_Wheels_11.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
+}
