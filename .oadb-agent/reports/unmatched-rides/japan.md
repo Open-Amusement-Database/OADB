@@ -2,6 +2,7 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [Distillery’s 2018 trolley account](https://www.hamadasyuzou.co.jp/kinzan/column/post_75.html) and [mine tour in 2000](https://www.enaa.or.jp/GEC/nec/html/nyokai/g135zan.pdf) | Gold Park Kushikino (`mine-shuttle-gold-park-kushikino`) and Satsuma Kinzangura | The distillery describes a Gold Park undercarriage reused on the trolley that ran from 2005 and was due for replacement in 2018. Establish which vehicles and infrastructure continued before treating this as the same visitor train or a separate installation. |
 | [Blue Fall](https://www.intamin.com/project/blue-fall/) | Yokohama Hakkeijima Sea Paradise | [Intamin Multi & Giant Drop 4](../../../src/content/rideModels/intamin-multi-giant-drop-4.json) |
 | [Do-Si-Do before Carowinds](https://www.coaster101.com/2017/02/10/construction-update-carowinds-county-fair/) | Japan, park unknown | Trace this Huss Troika via the Cedar Fair purchase or a serial plate to name the Japanese park and date the move to `carowinds-do-si-do`. |
 | [Super Dragon](https://ricebag.net/travelreport/navelland-defunct/) | Navel Land (ネイブルランド), Ōmuta | [Park World](https://parkworld-online.com/gold-reef-city/) reports a Japanese origin for `gold-reef-city-jozi-express`. The Japanese author proposes this Zierer from layout and scale. Confirm a serial number or disposal trail before linking the installations. |
