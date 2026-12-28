@@ -1,0 +1,4 @@
+# White City, Onchan Head
+
+- Check the 1962 Manx press or conveyance for the brothers in [Maurice Powell’s account](https://manxmusic.com/media/History%20photos/Summer%20Entertainment%201961%20-%201965%20I%20by%20M%20Powell.pdf#page=18). His history gives no names. The [1897 construction claim](https://www.iomtoday.co.im/news/white-city-fascinating-history-of-the-isle-of-man-attraction-that-thrilled-families-for-decades-711782) still needs a contemporary public opening notice.
+- The pin marks [Onchan Head](https://www.openstreetmap.org/node/1974486109) within the [Sea Cliff Road loop](https://www.openstreetmap.org/way/186708042). The [King Edward Bay development](https://mikecaine.im/index.php/howstrake-king-edwards-road/) replaced the amusement site. Compare a pre-1987 aerial or the redevelopment plan with the road and shoreline to narrow the original footprint.
