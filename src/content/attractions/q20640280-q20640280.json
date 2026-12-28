@@ -2,34 +2,245 @@
   "id": "q20640280",
   "slug": "condor",
   "wikidataId": "Q20640280",
-  "parkId": "q888402",
+  "parkId": "q3392187",
   "name": "Condor",
   "status": "removed",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "huss-condor"
+  },
   "sources": [
     {
       "name": "Bobbejaanland Nostalgie — Condor",
       "url": "https://bjlnostalgie.be/attractie/condor/",
-      "description": "Historical specialist record dating Condor to 1986–1997."
+      "description": "Bobbejaanland’s historical association dates the Huss ride to 1986–1997, next to Hall 2000. It reports a height of 32 m, 28 gondolas and a capacity of 1,700 riders an hour."
     },
     {
-      "name": "Bobbejaanland — attraction classification evidence",
-      "url": "https://nl.letsgodigital.org/pretparken-attractieparken/bobbejaanland-attracties/",
-      "description": "Historical account describes a mechanical passenger ride; Mount Mara is the coaster VR experience."
+      "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 34",
+      "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/",
+      "description": "The contemporary review describes four arms with seven cars apiece on Cyclo-Tower. A still from a May 1984 television special shows it in motion."
+    },
+    {
+      "name": "Great Adventure History — introduction of the Huss Condor",
+      "url": "https://www.greatadventurehistory.com/Condor.htm",
+      "description": "Distinguishes the 1984 Cyclo Tower in New Orleans from the later American production models."
+    },
+    {
+      "name": "Mike Willis — Condors operated in the UK, onride.de",
+      "url": "https://onride.de/forum/-62/condor-ikarus-von-huss-d-stand-17-12-2025-13790/beitrag-1072074",
+      "description": "Traces the New Orleans unit to Bobbejaanland in 1986, via Nauta Bussink to Cleethorpes in 1998, then to France and Cap d’Agde. Lists the Great Yarmouth unit separately."
+    },
+    {
+      "name": "Coaster Crazy — Pleasure Island Cleethorpes trip report, 1 April 2005",
+      "url": "https://coastercrazy.com/forums/pleasure-island-cleethorpes-t7803.html",
+      "description": "A visitor identifies the Huss Condor by its park name and describes riding it at Pleasure Island."
+    },
+    {
+      "name": "Turbo Kermis — Star Wars, former Huss Condor",
+      "url": "https://www.turbo-kermis.fr/base/caracteristiques-star-wars-huss-2010.html",
+      "description": "Identifies Star Wars as a tower swing rebuilt from the 1984 prototype. The account follows the unit from Louisiana through Belgium and England to France. Its 1987 Belgian end date conflicts with the park history and transfer account."
+    },
+    {
+      "name": "Coasterpedia — Star Wars at Lunapark Cap d’Agde",
+      "url": "https://coasterpedia.net/wiki/Star_Wars_%28Lunapark_Cap_d%27Agde%29",
+      "description": "Traces the prototype through Bobbejaanland and Pleasure Island, and describes its conversion into a tower swing in France. Accounts differ on the French showman and the date of the sale."
     }
   ],
   "history": [
     {
+      "date": "1984",
+      "title": "Cyclo-Tower at the Louisiana World Exposition",
+      "description": "Four arms carried seven gondolas each around the tower.",
+      "sources": [
+        {
+          "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 34",
+          "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/",
+          "description": "The contemporary review describes four arms with seven cars apiece on Cyclo-Tower. A still from a May 1984 television special shows it in motion."
+        },
+        {
+          "name": "Great Adventure History — introduction of the Huss Condor",
+          "url": "https://www.greatadventurehistory.com/Condor.htm",
+          "description": "Distinguishes the 1984 Cyclo Tower in New Orleans from the later American production models."
+        },
+        {
+          "name": "Mike Willis — Condors operated in the UK, onride.de",
+          "url": "https://onride.de/forum/-62/condor-ikarus-von-huss-d-stand-17-12-2025-13790/beitrag-1072074",
+          "description": "Traces the New Orleans unit to Bobbejaanland in 1986, via Nauta Bussink to Cleethorpes in 1998, then to France and Cap d’Agde. Lists the Great Yarmouth unit separately."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "louisiana-world-exposition"
+        },
+        {
+          "path": "name",
+          "newValue": "Cyclo-Tower"
+        },
+        {
+          "path": "slug",
+          "newValue": "cyclo-tower"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "count": 28
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-maschinenfabrik"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-condor"
+          }
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "Opens beside Hall 2000 at Bobbejaanland",
+      "description": "Riders sat in bird-shaped gondolas on the 32-metre tower.",
+      "sources": [
+        {
+          "name": "Bobbejaanland Nostalgie — Condor",
+          "url": "https://bjlnostalgie.be/attractie/condor/",
+          "description": "Bobbejaanland’s historical association dates the Huss ride to 1986–1997, next to Hall 2000. It reports a height of 32 m, 28 gondolas and a capacity of 1,700 riders an hour."
+        },
+        {
+          "name": "Mike Willis — Condors operated in the UK, onride.de",
+          "url": "https://onride.de/forum/-62/condor-ikarus-von-huss-d-stand-17-12-2025-13790/beitrag-1072074",
+          "description": "Traces the New Orleans unit to Bobbejaanland in 1986, via Nauta Bussink to Cleethorpes in 1998, then to France and Cap d’Agde. Lists the Great Yarmouth unit separately."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q888402",
+          "oldValue": "louisiana-world-exposition"
+        },
+        {
+          "path": "name",
+          "newValue": "Condor",
+          "oldValue": "Cyclo-Tower"
+        },
+        {
+          "path": "slug",
+          "newValue": "condor",
+          "oldValue": "cyclo-tower"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "count": 28,
+            "notes": "Each gondola accommodated one or two riders."
+          }
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "ridersPerHour": 1700,
+            "ridersPerHourMethod": "claimed"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-maschinenfabrik"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-condor"
+          }
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        }
+      ]
+    },
+    {
       "date": "1997",
-      "title": "Closed",
+      "title": "Leaves Bobbejaanland",
+      "sources": [
+        {
+          "name": "Bobbejaanland Nostalgie — Condor",
+          "url": "https://bjlnostalgie.be/attractie/condor/",
+          "description": "Bobbejaanland’s historical association dates the Huss ride to 1986–1997, next to Hall 2000. It reports a height of 32 m, 28 gondolas and a capacity of 1,700 riders an hour."
+        },
+        {
+          "name": "Mike Willis — Condors operated in the UK, onride.de",
+          "url": "https://onride.de/forum/-62/condor-ikarus-von-huss-d-stand-17-12-2025-13790/beitrag-1072074",
+          "description": "Traces the New Orleans unit to Bobbejaanland in 1986, via Nauta Bussink to Cleethorpes in 1998, then to France and Cap d’Agde. Lists the Great Yarmouth unit separately."
+        }
+      ],
       "changes": [
         {
           "path": "status",
-          "newValue": "defunct"
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "Moves to Pleasure Island in Cleethorpes",
+      "sources": [
+        {
+          "name": "Mike Willis — Condors operated in the UK, onride.de",
+          "url": "https://onride.de/forum/-62/condor-ikarus-von-huss-d-stand-17-12-2025-13790/beitrag-1072074",
+          "description": "Traces the New Orleans unit to Bobbejaanland in 1986, via Nauta Bussink to Cleethorpes in 1998, then to France and Cap d’Agde. Lists the Great Yarmouth unit separately."
+        },
+        {
+          "name": "Turbo Kermis — Star Wars, former Huss Condor",
+          "url": "https://www.turbo-kermis.fr/base/caracteristiques-star-wars-huss-2010.html",
+          "description": "Identifies Star Wars as a tower swing rebuilt from the 1984 prototype. The account follows the unit from Louisiana through Belgium and England to France. Its 1987 Belgian end date conflicts with the park history and transfer account."
+        },
+        {
+          "name": "Coasterpedia — Star Wars at Lunapark Cap d’Agde",
+          "url": "https://coasterpedia.net/wiki/Star_Wars_%28Lunapark_Cap_d%27Agde%29",
+          "description": "Traces the prototype through Bobbejaanland and Pleasure Island, and describes its conversion into a tower swing in France. Accounts differ on the French showman and the date of the sale."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q3392187",
+          "oldValue": "q888402"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2005",
+      "title": "In operation at Pleasure Island",
+      "sources": [
+        {
+          "name": "Coaster Crazy — Pleasure Island Cleethorpes trip report, 1 April 2005",
+          "url": "https://coastercrazy.com/forums/pleasure-island-cleethorpes-t7803.html",
+          "description": "A visitor identifies the Huss Condor by its park name and describes riding it at Pleasure Island."
         }
       ]
     }
   ],
   "draft": false,
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "environment": "outdoor",
+  "description": "The prototype Huss Condor debuted in New Orleans as Cyclo-Tower. From Bobbejaanland it moved to Pleasure Island in Cleethorpes. Its tower later became part of the Star Wars swing ride in France."
 }
