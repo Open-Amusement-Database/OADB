@@ -6,7 +6,10 @@
   "localName": "롯데월드 어드벤처 부산",
   "address": {
     "locality": "Busan",
-    "countryCode": "KR"
+    "countryCode": "KR",
+    "streetAddress": "42 Dongbusangwangwang-ro, Gijang-gun",
+    "region": "Busan",
+    "full": "부산광역시 기장군 동부산관광로 42"
   },
   "status": "operating",
   "sources": [
@@ -24,7 +27,56 @@
       "name": "BusinessPost • December 2026",
       "url": "https://admin.businesspost.co.kr/BP?command=article_view&num=453584&section=11",
       "description": "Contrasts current operations in Seoul and Busan."
+    },
+    {
+      "name": "IANA • Time zone database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "The KR entry specifies Asia/Seoul."
+    },
+    {
+      "name": "Korea Tourism Organization • Lotte World Adventure Busan",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=32000",
+      "description": "Gives the visitor address in Gijang-gun, links to the park website and describes the six themed zones."
+    },
+    {
+      "name": "Money Today Broadcasting • 31 March 2022",
+      "url": "https://news.mtn.co.kr/news-detail/2022033113434174938",
+      "description": "Reports a 158,000 m² outdoor theme park in the Osiria complex with Giant Digger and Giant Splash. The ceremony took place on 30 March, a day before public opening."
+    },
+    {
+      "name": "Busan Metropolitan City • Osiria tourism complex",
+      "url": "https://www.busan.go.kr/news/hotissue/view?dataNo=72641&gugun=Next",
+      "description": "Confirms the March 2022 opening and reports 18 operating attractions at the time of the article."
+    },
+    {
+      "name": "Lotte World Adventure Busan • 2025 insurance schedule",
+      "url": "https://adventurebusan.lotteworld.com/common/file/Adventure_busan_insurance_2025.pdf#page=2",
+      "description": "Lists Lotte World Adventure Busan (233-85-03166) and Hotel Lotte (219-85-00014) as insured parties. The policy covers multiple Osiria parcels."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2022-03-31",
+      "title": "Lotte World Adventure Busan opens at Osiria",
+      "sources": [
+        {
+          "name": "Money Today Broadcasting • 31 March 2022",
+          "url": "https://news.mtn.co.kr/news-detail/2022033113434174938"
+        },
+        {
+          "name": "Busan Metropolitan City • Osiria tourism complex",
+          "url": "https://www.busan.go.kr/news/hotissue/view?dataNo=72641&gugun=Next"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "timezone": "Asia/Seoul",
+  "website": "https://adventurebusan.lotteworld.com/",
+  "areaHectares": 15.8
 }
