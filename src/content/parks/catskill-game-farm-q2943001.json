@@ -6,14 +6,18 @@
   "wikidataId": "Q2943001",
   "status": "defunct",
   "address": {
+    "streetAddress": "400 Game Farm Road",
     "locality": "Catskill",
     "region": "New York",
-    "countryCode": "US"
+    "countryCode": "US",
+    "postalCode": "12414"
   },
+  "timezone": "America/New_York",
   "sources": [
     {
       "name": "The Old Game Farm — history of Catskill Game Farm",
-      "url": "https://www.theoldgamefarm.com/history"
+      "url": "https://www.theoldgamefarm.com/history",
+      "description": "The successor property’s history dates the zoo’s opening to 1933 and closure to 2006."
     },
     {
       "name": "Norton Auctioneers — Catskill Game Farm liquidation catalog",
@@ -22,14 +26,37 @@
     },
     {
       "name": "The Old Game Farm — location",
-      "url": "https://www.theoldgamefarm.com/contact"
+      "url": "https://www.theoldgamefarm.com/contact",
+      "description": "Confirms the address of the former Catskill Game Farm property."
     },
     {
       "name": "Wikidata — Catskill Game Farm",
       "url": "https://www.wikidata.org/wiki/Q2943001"
+    },
+    {
+      "name": "Carousel News & Trader — Catskill Game Farm auction, December 2006",
+      "url": "https://carouselhistory.com/wp-content/uploads/2017/01/Carousel-News-and-Trader-December-2006-PDF.pdf#page=15",
+      "description": "The liquidation report lists a 1951 Allan Herschell carousel, Venture Lady Bug, children’s helicopter and car rides and a Venture Himalaya."
     }
   ],
   "history": [
+    {
+      "date": "1933",
+      "title": "Catskill Game Farm opens",
+      "sources": [
+        {
+          "name": "The Old Game Farm — history of Catskill Game Farm",
+          "url": "https://www.theoldgamefarm.com/history",
+          "description": "The successor property’s history dates the zoo’s opening to 1933 and closure to 2006."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "2006",
       "title": "Catskill Game Farm closes",
