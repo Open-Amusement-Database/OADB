@@ -8,8 +8,10 @@
   "status": "removed",
   "attractionType": "ride",
   "environment": "outdoor",
-  "rideModel": "unknown",
-  "description": "Skycoaster on Adventure Pier. It is absent from the official ride directory checked on 2026-12-09. Wikipedia says a November 2025 social-media post announced its removal during a reimagining of Adventure Pier. Coasterpedia dates the installation 1994–2025. A separate Surfside Pier SkyCoaster in Wikipedia is not given its own record.",
+  "rideModel": {
+    "rideModelId": "sky-fun-1-skycoaster"
+  },
+  "description": "Sky Fun 94-24 was registered on Surfside Pier and later on Adventure Pier. The two piers each had a SkyCoaster in 2012 and 2015.",
   "sources": [
     {
       "name": "English Wikipedia — Morey's Piers",
@@ -25,23 +27,79 @@
       "name": "Morey's Piers — rides sitemap",
       "url": "https://www.moreyspiers.com/sitemap.xml",
       "description": "Official sitemap of current ride pages. Checked 2026-12-09. SkyCoaster is not listed."
+    },
+    {
+      "name": "Press of Atlantic City — 2010 Shore ride guide, p. 4",
+      "url": "https://bloximages.chicago2.vip.townnews.com/pressofatlanticcity.com/content/tncms/assets/v3/editorial/b/43/b435f93e-836a-11df-af88-001cc4c03286/4c29cd9154733.pdf.pdf#page=4",
+      "description": "Surfside Pier lists Shark Bite, SkyCoaster, SkyScraper and Tilt-A-Whirl."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2012-03-29, p. 37",
+      "url": "https://cdn.lawlytics.com/law-media/uploads/2297/131254/original/permitted_rides_2012.pdf?1612553481=#page=37",
+      "description": "Two Sky Fun rides on different piers. NJ 06147, serial 94-24, is on the Surfside list continued from p. 36. NJ 02111, serial 94-23, is on Adventure Pier."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 79",
+      "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=79",
+      "description": "Surfside still lists NJ 06147, Sky Fun 94-24, alongside Shark Bite 1."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 80",
+      "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=80",
+      "description": "Adventure Pier lists Sky Fun 94-23, NJ 02111, separate from Surfside’s 94-24 on p. 79."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2017-05-01, p. 61",
+      "url": "https://web.archive.org/web/20170505023958id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=61",
+      "description": "Adventure Pier, continued from p. 60, now lists NJ 06147, Sky Fun 94-24. NJ 02111 is absent."
+    },
+    {
+      "name": "Morey’s Piers — 2017 official guide, p. 5",
+      "url": "https://s3.amazonaws.com/moreyspiers.com/brochures/OfficialGuideWebVersion.pdf#page=5",
+      "description": "Adventure Pier has Boat Tag, SkyCoaster and SkyScraper. The Surfside map on p. 3 has no SkyCoaster."
+    },
+    {
+      "name": "PhillyVoice — Adventure Pier SkyCoaster retired, November 25, 2025",
+      "url": "https://www.phillyvoice.com/wildwood-boardwalk-moreys-piers-skycoaster-ride-closing/",
+      "description": "Reports the park’s retirement announcement and dates the attraction on Adventure Pier to the mid-1990s. The report does not name a serial number."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2023-10-23, p. 61",
+      "url": "https://web.archive.org/web/20241004234212id_/https://nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=61",
+      "description": "Adventure Pier retains NJ 10679, Sky Fun 94-24."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2020-10-14, p. 51",
+      "url": "https://web.archive.org/web/20201016205332id_/https://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=51",
+      "description": "The Adventure Pier Skycoaster retains serial 94-24 under NJ 10679."
     }
   ],
   "history": [
     {
-      "date": "1994",
-      "title": "Opened",
+      "date": "2012",
+      "title": "Sky Fun 94-24 on Surfside Pier",
       "sources": [
         {
-          "name": "English Wikipedia — Morey's Piers",
-          "url": "https://en.wikipedia.org/wiki/Morey's_Piers"
+          "name": "Press of Atlantic City — 2010 Shore ride guide, p. 4",
+          "url": "https://bloximages.chicago2.vip.townnews.com/pressofatlanticcity.com/content/tncms/assets/v3/editorial/b/43/b435f93e-836a-11df-af88-001cc4c03286/4c29cd9154733.pdf.pdf#page=4",
+          "description": "Surfside Pier lists Shark Bite, SkyCoaster, SkyScraper and Tilt-A-Whirl."
         },
         {
-          "name": "Coasterpedia — Morey's Piers",
-          "url": "https://coasterpedia.net/wiki/Morey%27s_Piers"
+          "name": "New Jersey DCA — permitted rides by owner, 2012-03-29, p. 37",
+          "url": "https://cdn.lawlytics.com/law-media/uploads/2297/131254/original/permitted_rides_2012.pdf?1612553481=#page=37",
+          "description": "Two Sky Fun rides on different piers. NJ 06147, serial 94-24, is on the Surfside list continued from p. 36. NJ 02111, serial 94-23, is on Adventure Pier."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 79",
+          "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=79",
+          "description": "Surfside still lists NJ 06147, Sky Fun 94-24, alongside Shark Bite 1."
         }
       ],
       "changes": [
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "moreys-surfside-pier"
+        },
         {
           "path": "status",
           "newValue": "operating"
@@ -49,8 +107,42 @@
       ]
     },
     {
+      "date": "2017",
+      "title": "Surfside unit registered on Adventure Pier by May",
+      "description": "New Jersey transferred the listing for NJ 06147 to Adventure Pier. The permits do not identify which structural components were reused.",
+      "sources": [
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 79",
+          "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=79",
+          "description": "Surfside still lists NJ 06147, Sky Fun 94-24, alongside Shark Bite 1."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 80",
+          "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=80",
+          "description": "Adventure Pier lists Sky Fun 94-23, NJ 02111, separate from Surfside’s 94-24 on p. 79."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2017-05-01, p. 61",
+          "url": "https://web.archive.org/web/20170505023958id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=61",
+          "description": "Adventure Pier, continued from p. 60, now lists NJ 06147, Sky Fun 94-24. NJ 02111 is absent."
+        },
+        {
+          "name": "Morey’s Piers — 2017 official guide, p. 5",
+          "url": "https://s3.amazonaws.com/moreyspiers.com/brochures/OfficialGuideWebVersion.pdf#page=5",
+          "description": "Adventure Pier has Boat Tag, SkyCoaster and SkyScraper. The Surfside map on p. 3 has no SkyCoaster."
+        }
+      ],
+      "changes": [
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "moreys-surfside-pier",
+          "newValue": "moreys-adventure-pier"
+        }
+      ]
+    },
+    {
       "date": "2025",
-      "title": "Removed",
+      "title": "Morey’s announces the retirement of SkyCoaster",
       "sources": [
         {
           "name": "English Wikipedia — Morey's Piers",
@@ -59,6 +151,16 @@
         {
           "name": "Coasterpedia — Morey's Piers",
           "url": "https://coasterpedia.net/wiki/Morey%27s_Piers"
+        },
+        {
+          "name": "PhillyVoice — Adventure Pier SkyCoaster retired, November 25, 2025",
+          "url": "https://www.phillyvoice.com/wildwood-boardwalk-moreys-piers-skycoaster-ride-closing/",
+          "description": "Reports the park’s retirement announcement and dates the attraction on Adventure Pier to the mid-1990s. The report does not name a serial number."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2023-10-23, p. 61",
+          "url": "https://web.archive.org/web/20241004234212id_/https://nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=61",
+          "description": "Adventure Pier retains NJ 10679, Sky Fun 94-24."
         }
       ],
       "changes": [
@@ -69,5 +171,8 @@
         }
       ]
     }
+  ],
+  "manufacturerIds": [
+    "sky-fun-1"
   ]
 }

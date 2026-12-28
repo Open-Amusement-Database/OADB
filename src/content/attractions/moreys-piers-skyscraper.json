@@ -23,6 +23,26 @@
       "name": "Coasterpedia — Morey's Piers",
       "url": "https://coasterpedia.net/wiki/Morey%27s_Piers",
       "description": "Opened 2026-12-09. Compared with Wikipedia for manufacturer, model, and dates. Checked 2026-12-09."
+    },
+    {
+      "name": "Press of Atlantic City — 2010 Shore ride guide, p. 4",
+      "url": "https://bloximages.chicago2.vip.townnews.com/pressofatlanticcity.com/content/tncms/assets/v3/editorial/b/43/b435f93e-836a-11df-af88-001cc4c03286/4c29cd9154733.pdf.pdf#page=4",
+      "description": "Surfside Pier lists Shark Bite, SkyCoaster, SkyScraper and Tilt-A-Whirl."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 81",
+      "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=81",
+      "description": "The Adventure Pier list continues from p. 80 with NJ 06163, Gravity Works SS160012."
+    },
+    {
+      "name": "Morey’s Piers — 2017 official guide, p. 5",
+      "url": "https://s3.amazonaws.com/moreyspiers.com/brochures/OfficialGuideWebVersion.pdf#page=5",
+      "description": "Adventure Pier has Boat Tag, SkyCoaster and SkyScraper. The Surfside map on p. 3 has no SkyCoaster."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2026-03-02, p. 31",
+      "url": "https://burlingtonnj.myrec.com/documents/permitted_rides_2026.pdf#page=31",
+      "description": "Adventure Pier retains Gravity Works SS160012, NJ 06163."
     }
   ],
   "history": [
@@ -45,13 +65,36 @@
           "newValue": "operating"
         }
       ]
+    },
+    {
+      "date": "2015",
+      "title": "Registered on Adventure Pier by August",
+      "sources": [
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 81",
+          "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=81",
+          "description": "The Adventure Pier list continues from p. 80 with NJ 06163, Gravity Works SS160012."
+        },
+        {
+          "name": "Morey’s Piers — 2017 official guide, p. 5",
+          "url": "https://s3.amazonaws.com/moreyspiers.com/brochures/OfficialGuideWebVersion.pdf#page=5",
+          "description": "Adventure Pier has Boat Tag, SkyCoaster and SkyScraper. The Surfside map on p. 3 has no SkyCoaster."
+        },
+        {
+          "name": "New Jersey DCA — permitted rides by owner, 2026-03-02, p. 31",
+          "url": "https://burlingtonnj.myrec.com/documents/permitted_rides_2026.pdf#page=31",
+          "description": "Adventure Pier retains Gravity Works SS160012, NJ 06163."
+        }
+      ]
     }
   ],
-  "description": "Gravity Works booster on Adventure Pier. The official page describes a 160-foot arm and a ride cycle of about 120 seconds. Wikipedia says it opened in 2000 on the former Hunt's Pier and moved to Adventure Pier in 2012; Coasterpedia lists it on Adventure Pier from 2000. The transfer is not stored.",
+  "description": "The Gravity Works ride on Adventure Pier has a 160-foot rotating arm. An earlier Shore guide places SkyScraper on Surfside Pier, but the guide gives no serial number.",
   "manufacturerIds": [
     "gravity-works"
   ],
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "gravity-works-skyscraper"
+  },
   "heightRestrictionCm": {
     "min": 132
   },
