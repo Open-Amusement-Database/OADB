@@ -2,11 +2,11 @@
   "id": "tramore-amusement-leisure-park-flume-ride",
   "slug": "tramore-amusement-leisure-park-flume-ride",
   "draft": false,
-  "parkId": "tramore-amusement-leisure-park",
-  "name": "Flume Ride",
-  "status": "removed",
+  "parkId": "jungle-park-anapa",
+  "name": "Водная гора",
+  "status": "operating",
   "attractionType": "ride",
-  "description": "A Reverchon log flume that went from Tramore to Moscow and later to Anapa.",
+  "description": "The Reverchon log flume ran at Tramore and Moscow’s Attrapark before moving to Anapa. Its boats climb first to six metres and then to eleven metres. Riders must be at least ten years old.",
   "sources": [
     {
       "name": "Coasterpedia contributors — Flume Ride (Anapa Park Jungle)",
@@ -17,16 +17,247 @@
       "name": "Richard Bannister — Tramore photo gallery",
       "url": "https://www.themeparks.ie/europe/tramore/index.htm",
       "description": "Photographs document the flume at the park."
+    },
+    {
+      "name": "Richard Bannister · Tramore flume, 8 April 2006",
+      "url": "https://www.themeparks.ie/pictures/full/europe/tramore/flume.jpg",
+      "description": "The dated photograph shows two lifts, unequal drops, and a blue face and waterfall on the pink and blue base panels."
+    },
+    {
+      "name": "Richard Bannister · Tramore visit, 8 April 2006",
+      "url": "https://www.bannister.org/coasters/trips/2006/0408.htm",
+      "description": "The photographer describes his April 2006 visit outside operating hours."
+    },
+    {
+      "name": "Vtorio · VVC guide, 30 June 2011, attributed to Комсомольская правда",
+      "url": "https://vtorio.ru/news/topic/183",
+      "description": "By June 2011 Attrapark was charging 250 rubles for Водная горка."
+    },
+    {
+      "name": "ЗАО «Аттракцион» · VVC gallery, archived 7 June 2015",
+      "url": "https://web.archive.org/web/20150607180033/http://www.euroattra.ru/galeri/vvc/examples/4.html",
+      "description": "The operator identifies Водная горка in its VVC gallery."
+    },
+    {
+      "name": "Ex-forum · VDNKh site plan, annotated for March 2016",
+      "url": "https://ex-forum.ru/attraktsionyi-vdnh-shema/",
+      "description": "The March 2016 annotations put Водные горки at number 5."
+    },
+    {
+      "name": "Ex-forum · Водная горка, 10 March 2016",
+      "url": "https://ex-forum.ru/vodnaya-gorka/",
+      "description": "Describes the smaller descent followed by the larger one. The writer gives an August 2015 price and confirms the installation was still present in March 2016."
+    },
+    {
+      "name": "Аттракционы РУ · Attrapark VDNKh inventory and removal, 22 March 2017",
+      "url": "https://attractiony.ru/parki-attraktsionov/attrapark-na-vdnh-zakryit-i-demontirovan/",
+      "description": "The removal list describes Водная горка separately from the bumper boats and the children’s canoe attraction."
+    },
+    {
+      "name": "Аттракционы РУ · Водная горка at VDNKh",
+      "url": "https://attractiony.ru/wp-content/uploads/2025/01/8.jpg",
+      "description": "The Moscow photograph shows the same blue face, waterfall and rocks on the base as at Tramore. The two chutes, palm lights and Flume Ride sign also appear in Anapa."
+    },
+    {
+      "name": "Джунгли Парк · Водная гора",
+      "url": "https://anapa-park.ru/attractions/vodnaya-gora/",
+      "description": "The operator lists 6 m and 11 m lifts, three boats, 12 places, a minimum height of 130 cm and a minimum age of ten."
+    },
+    {
+      "name": "Джунгли Парк · flume, station and sign in Anapa",
+      "url": "https://anapa-park.ru/upload/resize_cache/iblock/284/1280_720_240cd750bba9870f18aada2478b24840a/je8s5nbanyw89un5b9v6dnofzlj0zt1r.jpg",
+      "description": "The Anapa photograph shows the two blue chutes, undulating smaller descent, lamp arms, illuminated palm tree and Flume Ride sign. The base panels and canopy differ from Moscow."
+    },
+    {
+      "name": "ЗАО «Аттракцион» — Аттрапарк ВДНХ, February 2016",
+      "url": "http://euroattra.ru/attra.swf",
+      "description": "The operator’s map shows the park stretching from the main arch to Pavilion 1. Its illustrations include the looping coaster, log flume, Condor and Wild Mouse. The file metadata gives February 2016 as the revision date."
     }
   ],
   "history": [
     {
       "date": "2003",
-      "title": "In operation by this year"
+      "title": "In operation by this year",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Flume Ride (Anapa Park Jungle)",
+          "url": "https://coasterpedia.net/wiki/Flume_Ride_(Anapa_Park_Jungle)",
+          "description": "Identifies the Reverchon installation at Tramore by 2003 until 2007, then at Attrapark around 2008–16 and in Anapa from 2018. CC BY-SA."
+        }
+      ],
+      "changes": [
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "reverchon-log-flume"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "reverchon-industries"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "trough"
+            ],
+            "propulsion": [
+              "gravity",
+              "waterCurrent"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2006-04-08",
+      "title": "Flume photographed on the seafront",
+      "sources": [
+        {
+          "name": "Richard Bannister · Tramore flume, 8 April 2006",
+          "url": "https://www.themeparks.ie/pictures/full/europe/tramore/flume.jpg"
+        },
+        {
+          "name": "Richard Bannister · Tramore visit, 8 April 2006",
+          "url": "https://www.bannister.org/coasters/trips/2006/0408.htm"
+        }
+      ]
     },
     {
       "date": "2007",
-      "title": "Last season before the move to Russia"
+      "title": "Last reported season in Tramore",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Flume Ride (Anapa Park Jungle)",
+          "url": "https://coasterpedia.net/wiki/Flume_Ride_(Anapa_Park_Jungle)",
+          "description": "Identifies the Reverchon installation at Tramore by 2003 until 2007, then at Attrapark around 2008–16 and in Anapa from 2018. CC BY-SA."
+        }
+      ]
+    },
+    {
+      "date": "2011-06-30",
+      "title": "Flume documented in Moscow by June 2011",
+      "description": "Coasterpedia places the move around 2008. A June 2011 visitor guide identifies the ride in Attrapark to the left of the main entrance.",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Flume Ride (Anapa Park Jungle)",
+          "url": "https://coasterpedia.net/wiki/Flume_Ride_(Anapa_Park_Jungle)",
+          "description": "Identifies the Reverchon installation at Tramore by 2003 until 2007, then at Attrapark around 2008–16 and in Anapa from 2018. CC BY-SA."
+        },
+        {
+          "name": "Vtorio · VVC guide, 30 June 2011, attributed to Комсомольская правда",
+          "url": "https://vtorio.ru/news/topic/183"
+        },
+        {
+          "name": "Richard Bannister · Tramore flume, 8 April 2006",
+          "url": "https://www.themeparks.ie/pictures/full/europe/tramore/flume.jpg"
+        },
+        {
+          "name": "Аттракционы РУ · Водная горка at VDNKh",
+          "url": "https://attractiony.ru/wp-content/uploads/2025/01/8.jpg"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "tramore-amusement-leisure-park",
+          "newValue": "attrapark-vdnkh"
+        },
+        {
+          "path": "name",
+          "oldValue": "Flume Ride",
+          "newValue": "Водная горка"
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "reverchon-log-flume"
+          }
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "reverchon-industries"
+          ]
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "trough"
+            ],
+            "propulsion": [
+              "gravity",
+              "waterCurrent"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2016-11",
+      "title": "Moscow installation closes",
+      "sources": [
+        {
+          "name": "Ex-forum · Водная горка, 10 March 2016",
+          "url": "https://ex-forum.ru/vodnaya-gorka/"
+        },
+        {
+          "name": "Ex-forum · VDNKh site plan, annotated for March 2016",
+          "url": "https://ex-forum.ru/attraktsionyi-vdnh-shema/"
+        },
+        {
+          "name": "Аттракционы РУ · Attrapark VDNKh inventory and removal, 22 March 2017",
+          "url": "https://attractiony.ru/parki-attraktsionov/attrapark-na-vdnh-zakryit-i-demontirovan/"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "title": "Flume installed in Anapa",
+      "description": "Coasterpedia dates the Anapa installation to 2018. The operator’s photographs show the ride in use.",
+      "sources": [
+        {
+          "name": "Coasterpedia contributors — Flume Ride (Anapa Park Jungle)",
+          "url": "https://coasterpedia.net/wiki/Flume_Ride_(Anapa_Park_Jungle)",
+          "description": "Identifies the Reverchon installation at Tramore by 2003 until 2007, then at Attrapark around 2008–16 and in Anapa from 2018. CC BY-SA."
+        },
+        {
+          "name": "Джунгли Парк · Водная гора",
+          "url": "https://anapa-park.ru/attractions/vodnaya-gora/"
+        },
+        {
+          "name": "Аттракционы РУ · Водная горка at VDNKh",
+          "url": "https://attractiony.ru/wp-content/uploads/2025/01/8.jpg"
+        },
+        {
+          "name": "Джунгли Парк · flume, station and sign in Anapa",
+          "url": "https://anapa-park.ru/upload/resize_cache/iblock/284/1280_720_240cd750bba9870f18aada2478b24840a/je8s5nbanyw89un5b9v6dnofzlj0zt1r.jpg"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "attrapark-vdnkh",
+          "newValue": "jungle-park-anapa"
+        },
+        {
+          "path": "name",
+          "oldValue": "Водная горка",
+          "newValue": "Водная гора"
+        }
+      ]
     }
   ],
   "manufacturerIds": [
@@ -34,5 +265,27 @@
   ],
   "rideModel": {
     "rideModelId": "reverchon-log-flume"
+  },
+  "tags": [
+    "Flume Ride",
+    "Водная горка",
+    "Водные горки"
+  ],
+  "environment": "outdoor",
+  "heightRestrictionCm": {
+    "min": 130
+  },
+  "vehicles": {
+    "count": 3,
+    "notes": "The Anapa operator lists twelve places across three boats."
+  },
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "gravity",
+      "waterCurrent"
+    ]
   }
 }
