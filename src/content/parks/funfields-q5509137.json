@@ -12,12 +12,8 @@
     "countryCode": "AU"
   },
   "timezone": "Australia/Melbourne",
-  "administrativeRegionLevel1": {
-    "name": "Victoria",
-    "wikidataId": "Q36687"
-  },
   "website": "https://www.funfields.com.au/",
-  "draft": true,
+  "draft": false,
   "areaHectares": 15,
   "sources": [
     {
@@ -44,6 +40,35 @@
       "name": "IANA time zone database",
       "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
       "description": "Victoria uses Australia/Melbourne."
+    },
+    {
+      "name": "Australian Business Register — Funfields Themepark Pty Ltd",
+      "url": "https://abr.business.gov.au/ABN/View/88661840642",
+      "description": "Confirms the legal entity, active ABN and registered business name Funfields."
+    },
+    {
+      "name": "Funfields — 2026/27 park map",
+      "url": "https://www.funfields.com.au/wp-content/uploads/2026/11/Funfields-Printed-Map-26-27.pdf#page=1"
+    },
+    {
+      "name": "OpenStreetMap contributors — Funfields",
+      "url": "https://www.openstreetmap.org/way/93830867",
+      "description": "The point lies within the named theme park on Plenty Road in Whittlesea. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Victoria",
+      "url": "https://www.openstreetmap.org/relation/2316741",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — City of Whittlesea",
+      "url": "https://www.openstreetmap.org/relation/3327768",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Whittlesea",
+      "url": "https://www.openstreetmap.org/relation/2423146",
+      "description": "Present-day administrative boundary at the mapped point. © OpenStreetMap contributors, ODbL."
     }
   ],
   "history": [
@@ -73,6 +98,41 @@
           "url": "https://www.explore.whittlesea.vic.gov.au/News-Articles/Funfields-Theme-Park-Celebrates-40-Years-of-Family-Fun-and-Adventure"
         }
       ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "funfields-themepark-pty-ltd",
+      "sources": [
+        {
+          "name": "Funfields — conditions of entry",
+          "url": "https://www.funfields.com.au/terms-conditions/?faq=funfields-themepark-conditions-of-entry",
+          "description": "Names Funfields Themepark Pty Ltd, ABN 88 661 840 642, as the provider of the theme park under the registered business name Funfields."
+        },
+        {
+          "name": "Australian Business Register — Funfields Themepark Pty Ltd",
+          "url": "https://abr.business.gov.au/ABN/View/88661840642",
+          "description": "Confirms the legal entity, active ABN and registered business name Funfields."
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": -37.5199284,
+    "lng": 145.1095776
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Victoria"
+    },
+    {
+      "adminLevel": 6,
+      "name": "City of Whittlesea"
+    },
+    {
+      "adminLevel": 9,
+      "name": "Whittlesea"
     }
   ]
 }
