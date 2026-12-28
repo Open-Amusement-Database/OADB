@@ -7,12 +7,16 @@
   "address": {
     "locality": "New Castle",
     "region": "Delaware",
-    "countryCode": "US"
+    "countryCode": "US",
+    "streetAddress": "Lighthouse Road"
   },
+  "timezone": "America/New_York",
+  "areaHectares": 40.47,
   "sources": [
     {
       "name": "National Park Service — Deemer’s Beach Amusement Park",
-      "url": "https://www.nps.gov/articles/000/deemer-s-beach-amusement-park.htm"
+      "url": "https://www.nps.gov/articles/000/deemer-s-beach-amusement-park.htm",
+      "description": "Describes the 100-acre riverfront amusement park, carousel and damage to the jetty pool in 1933. The claim that the park closed permanently that year conflicts with contemporary trade coverage in 1940."
     },
     {
       "name": "Delaware Public Archives — New Castle waterfront amusement park, 1925",
@@ -25,7 +29,77 @@
     {
       "name": "Sonny’s Place — carousel and operating history",
       "url": "https://www.sonnysplace.com/attractions/carousel"
+    },
+    {
+      "name": "New Castle Community History and Archaeology Program — Greetings from Deemer Beach",
+      "url": "https://nc-chap.org/postcards/deemer2.php",
+      "description": "Uses 1925 aerial views to locate the park off Route 9 on Lighthouse Road, now Grantham Lane. Identifies a merry-go-round and a sky swing."
+    },
+    {
+      "name": "Billboard — amusement park directory, April 13, 1940",
+      "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/40s/1940/Billboard-1940-04-13.pdf#page=99",
+      "description": "Lists six rides, a pool, rink and arcade at Deemer Beach Park, New Castle. Identifies Deemer Beach Corp. as owner and E. A. Lamon as manager."
+    },
+    {
+      "name": "Billboard — Deemer Beach Celebrates, August 17, 1940",
+      "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/40s/1940/Billboard-1940-08-17.pdf#page=51",
+      "description": "Reports the New Castle park’s fifteenth anniversary and names its general manager, Edward A. Lamon. Together with the April directory, this establishes operation after the 1933 storm."
+    },
+    {
+      "name": "Delaware Public Archives — Deemer Beach Park midway",
+      "url": "https://archivesfiles.delaware.gov/ebooks/Delaware-Beach-Rewind.pdf#page=7",
+      "description": "Dates the founding to 1925 south of Army Creek and reproduces the midway postcard. The state history’s account of closure shortly after the hurricane leaves the subsequent operating history unclear."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1925",
+      "title": "Deemer Beach Park founded",
+      "description": "The resort occupied the Delaware River shore south of Army Creek.",
+      "sources": [
+        {
+          "name": "Delaware Public Archives — Deemer Beach Park midway",
+          "url": "https://archivesfiles.delaware.gov/ebooks/Delaware-Beach-Rewind.pdf#page=7"
+        },
+        {
+          "name": "Billboard — Deemer Beach Celebrates, August 17, 1940",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/40s/1940/Billboard-1940-08-17.pdf#page=51"
+        }
+      ]
+    },
+    {
+      "date": "1933",
+      "title": "Hurricane destroys the tidal pool",
+      "description": "The storm damaged the resort. Contemporary accounts document amusement operations again in 1940.",
+      "sources": [
+        {
+          "name": "National Park Service — Deemer’s Beach Amusement Park",
+          "url": "https://www.nps.gov/articles/000/deemer-s-beach-amusement-park.htm"
+        },
+        {
+          "name": "Delaware Public Archives — Deemer Beach Park midway",
+          "url": "https://archivesfiles.delaware.gov/ebooks/Delaware-Beach-Rewind.pdf#page=7"
+        },
+        {
+          "name": "Billboard — amusement park directory, April 13, 1940",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/40s/1940/Billboard-1940-04-13.pdf#page=99"
+        }
+      ]
+    },
+    {
+      "date": "1940-08",
+      "title": "Deemer Beach celebrates its fifteenth anniversary",
+      "description": "Edward A. Lamon managed the amusement park. A trade directory listed six rides that year.",
+      "sources": [
+        {
+          "name": "Billboard — amusement park directory, April 13, 1940",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/40s/1940/Billboard-1940-04-13.pdf#page=99"
+        },
+        {
+          "name": "Billboard — Deemer Beach Celebrates, August 17, 1940",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/40s/1940/Billboard-1940-08-17.pdf#page=51"
+        }
+      ]
+    }
+  ]
 }
