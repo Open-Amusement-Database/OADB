@@ -2,11 +2,12 @@
   "id": "da-nang-downtown",
   "slug": "da-nang-downtown",
   "name": "Da Nang Downtown",
-  "draft": true,
-  "status": "closed",
+  "draft": false,
+  "status": "defunct",
   "address": {
     "locality": "Da Nang",
-    "countryCode": "VN"
+    "countryCode": "VN",
+    "region": "Đà Nẵng"
   },
   "sources": [
     {
@@ -18,6 +19,118 @@
       "name": "Sun World — Da Nang ride guide",
       "url": "https://sunworld.vn/vi/an-choi/20-cac-tro-choi-o-sun-world-tai-da-nang-sieu-hap-dan-6073",
       "description": "Identifies Garuda Valley, Festival Carousel and Port of Sky Treasure in the receiving park."
+    },
+    {
+      "name": "Wikipedia — Sun Wheel, Da Nang",
+      "url": "https://en.wikipedia.org/wiki/Sun_Wheel_(Da_Nang)",
+      "description": "Gives the wheel’s position within Asia Park and dates its opening to 18 July 2014."
+    },
+    {
+      "name": "OpenStreetMap contributors — Đà Nẵng",
+      "url": "https://www.openstreetmap.org/way/1392384130",
+      "description": "Reverse lookup of the estimated location identifies Đà Nẵng at administrative level 4 (ODbL). The current map feature does not establish historical boundaries."
+    },
+    {
+      "name": "Tuổi Trẻ News — end of operations",
+      "url": "https://news.tuoitre.vn/da-nang-downtown-theme-park-to-cease-operations-next-month-103250806105921039.htm",
+      "description": "Dates the opening to 2014 and the cessation of operations to 3 September 2025, after the final holiday programme."
+    },
+    {
+      "name": "Sun Group — summer programme",
+      "url": "https://sungroup.com.vn/en/tin-tuc/unique-shows-to-light-up-da-nang-this-summer-5622",
+      "description": "Confirms the change from Asia Park to Da Nang Downtown on 1 June 2024."
+    },
+    {
+      "name": "Sun Property — Da Nang Downtown",
+      "url": "https://sunpropertygroup.vn/en/projects/da-nang-downtown-9529",
+      "description": "Places the successor development on the former Asia Park site."
+    },
+    {
+      "name": "Báo Thanh Hóa — construction progress",
+      "url": "https://baothanhhoa.vn/da-nang-downtown-va-sun-galaxy-complex-mang-den-dien-mao-moi-cho-khu-vuc-trung-tam-thanh-pho-ben-bo-song-han-312292.htm",
+      "description": "Reports construction on the former amusement park grounds in December 2026."
+    }
+  ],
+  "history": [
+    {
+      "date": "2014",
+      "title": "Asia Park opens in Da Nang",
+      "sources": [
+        {
+          "name": "Tuổi Trẻ News — end of operations",
+          "url": "https://news.tuoitre.vn/da-nang-downtown-theme-park-to-cease-operations-next-month-103250806105921039.htm",
+          "description": "Dates the opening to 2014 and the cessation of operations to 3 September 2025, after the final holiday programme."
+        },
+        {
+          "name": "Wikipedia — Sun Wheel, Da Nang",
+          "url": "https://en.wikipedia.org/wiki/Sun_Wheel_(Da_Nang)",
+          "description": "Gives the wheel’s position within Asia Park and dates its opening to 18 July 2014."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2024-06-01",
+      "title": "Asia Park becomes Da Nang Downtown",
+      "sources": [
+        {
+          "name": "Sun Group — summer programme",
+          "url": "https://sungroup.com.vn/en/tin-tuc/unique-shows-to-light-up-da-nang-this-summer-5622",
+          "description": "Confirms the change from Asia Park to Da Nang Downtown on 1 June 2024."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Asia Park",
+          "newValue": "Da Nang Downtown"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-03",
+      "title": "Amusement park ceases operations",
+      "sources": [
+        {
+          "name": "Tuổi Trẻ News — end of operations",
+          "url": "https://news.tuoitre.vn/da-nang-downtown-theme-park-to-cease-operations-next-month-103250806105921039.htm",
+          "description": "Dates the opening to 2014 and the cessation of operations to 3 September 2025, after the final holiday programme."
+        },
+        {
+          "name": "Sun Property — Da Nang Downtown",
+          "url": "https://sunpropertygroup.vn/en/projects/da-nang-downtown-9529",
+          "description": "Places the successor development on the former Asia Park site."
+        },
+        {
+          "name": "Báo Thanh Hóa — construction progress",
+          "url": "https://baothanhhoa.vn/da-nang-downtown-va-sun-galaxy-complex-mang-den-dien-mao-moi-cho-khu-vuc-trung-tam-thanh-pho-ben-bo-song-han-312292.htm",
+          "description": "Reports construction on the former amusement park grounds in December 2026."
+        }
+      ],
+      "description": "The last day for visitors was 2 September. The subsequent redevelopment retained the Da Nang Downtown name.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": 16.04007,
+    "lng": 108.226492,
+    "approximate": true
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Đà Nẵng"
     }
   ]
 }
