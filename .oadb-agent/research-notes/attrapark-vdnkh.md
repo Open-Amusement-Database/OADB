@@ -1,0 +1,3 @@
+# Attrapark VDNKh
+
+[The exhibition plan](https://ex-forum.ru/wp-content/uploads/2014/09/Attraktsionyi-VDNH-shema-2014.jpg) locates the former grounds left of the main arch. [The annotated site plan](https://ex-forum.ru/wp-content/uploads/2015/08/Attrapark-shema-1_.jpg) runs toward Pavilion 1 with Condor at 3. Check an operating-period lease for the boundary and opening date. [Building 551](https://web.archive.org/web/20150507223217/http://euroattra.ru/9.html) was the park office. The [2005 arcade photograph](https://coasterpedia.net/wiki/File:Attrapark_(VVC)_2.jpg) predates the confirmed Condor footage. Verify the [earlier opening and four hectares](https://coasterpedia.net/wiki/Attrapark_%28VVC%29) against a dated concession document.
