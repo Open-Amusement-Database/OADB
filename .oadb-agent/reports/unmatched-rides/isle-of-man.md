@@ -1,0 +1,7 @@
+# Isle of Man
+
+| Installation and source | Park or location to check | Model or follow-up |
+| --- | --- | --- |
+| [Early coaster](https://www.iomtoday.co.im/news/white-city-fascinating-history-of-the-isle-of-man-attraction-that-thrilled-families-for-decades-711782) and [1946 season opening](https://www.manxmusic.com/media/History%20photos/Douglas%20Entertainment%201946-50%20%282%29.pdf#page=24) | White City, Onchan Head | Compare pre-war photographs and post-war permits for `white-city-onchan-rolo-coaster`. Was the coaster advertised as new in 1946 a rebuild or a replacement for the one reported by 1909? |
+| [Dodge’em Ride and Ghost Train](https://www.manxmusic.com/media/History%20photos/Douglas%20Entertainment%201946-50%20%282%29.pdf#page=24) and [Auto Speedway and speed boats](https://www.manxmusic.com/media/History%20photos/Douglas%20Entertainment%201946-50%20%282%29.pdf#page=111) | White City, Onchan Head | Check whether the 1946 and 1950 units match the later White City rides. The [commissioners’ lake](https://onchan.s3.eu-west-1.amazonaws.com/the-future-of-onchan-park-consultation-report-august-2017.pdf#page=2) was at a separate park. |
+| [Earlier petrol boats](https://onchan.s3.eu-west-1.amazonaws.com/the-future-of-onchan-park-consultation-report-august-2017.pdf#page=13) | Onchan Pleasure Park | Find the replacement tender and first electric season for `onchan-pleasure-park-electric-boats`. The 2017 consultation describes a change of boats without dating it. |
