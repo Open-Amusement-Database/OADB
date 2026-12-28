@@ -1,0 +1,4 @@
+# Courtown Funpark
+
+- Seek a dated pitch agreement, ride inspection notice or visitor terms for the outdoor [Seamount fairground](https://www.openstreetmap.org/way/1355193389) marked near the Garda station on the [visitor map](https://townmaps.ie/wp-content/uploads/2023/06/23-Gorey-Courtown-Map-copy.pdf#page=2). [Wexford County Council](https://www.wexfordcoco.ie/sites/default/files/content/Regeneration%20Unit/Courtown%20and%20Riverchapel%20TCFP%20proof%203.pdf#page=21) distinguishes the Funpark from the amusement centre. [The fair’s summer announcement](https://www.facebook.com/CourtownFunpark/videos/1403473897554059/) gives no legal name.
+- Confirm the 2026 season with a dated local report or operator post. [The roster](https://coasterpedia.net/wiki/Courtown_Harbour_Amusement_Park) reports 2026 arrivals. [Curry’s web terms](https://www.currysfunpark.com/terms-of-use) identify Salthill only.
