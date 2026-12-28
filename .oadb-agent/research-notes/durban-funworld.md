@@ -1,0 +1,3 @@
+# Durban Funworld (`durban-funworld`)
+
+- **Central beachfront opening and tenant.** [Highway Mail](https://www.citizen.co.za/highway-mail/news-headlines/2022/09/06/tourism-month-durban-funworld-the-land-of-adventure/) places the train’s move in 1950 and the Peter Pan acquisition in the late 1950s. [Nic Steyn’s 2008 interview](https://mg.co.za/friday/2008-12-19-the-funnest-world-by-fair/) places the move in the 1970s. Check the first central beachfront concession and subsequent lease renewals for the start of the multi-ride park and whether Durban Miniature Railways (Pty) Ltd remained the tenant at closure.
