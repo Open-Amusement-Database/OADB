@@ -1,0 +1,86 @@
+{
+  "id": "toshimaen-trabant",
+  "slug": "toshimaen-trabant",
+  "draft": false,
+  "name": "トラバント",
+  "parkId": "q423559",
+  "status": "defunct",
+  "attractionType": "ride",
+  "description": "Passengers rode around the edge of a rotating platform that tilted as it spun.",
+  "tags": [
+    "Trabant"
+  ],
+  "rideModel": {
+    "rideModelId": "chance-trabant"
+  },
+  "manufacturerIds": [
+    "chance-rides"
+  ],
+  "capacity": {
+    "simultaneousRiders": 40
+  },
+  "sources": [
+    {
+      "name": "としまえん — としまえんの歴史, 2007 archive",
+      "url": "https://web.archive.org/web/20070816181413id_/http://www.toshimaen.co.jp/history/history.html",
+      "description": "Lists Trabant among the rides imported in 1965."
+    },
+    {
+      "name": "Coasterpedia — Trabant at Toshimaen",
+      "url": "https://coasterpedia.net/wiki/Trabant_(Toshimaen)",
+      "description": "Lists a 40-seat Chance Trabant from 1969 to 1998. The operator’s chronology gives an earlier date."
+    }
+  ],
+  "history": [
+    {
+      "title": "Trabant opens at Toshimaen",
+      "dateCandidates": [
+        {
+          "date": "1965",
+          "sources": [
+            {
+              "name": "としまえん — としまえんの歴史, 2007 archive",
+              "url": "https://web.archive.org/web/20070816181413id_/http://www.toshimaen.co.jp/history/history.html",
+              "description": "Lists Trabant among the rides imported in 1965."
+            }
+          ]
+        },
+        {
+          "date": "1969",
+          "sources": [
+            {
+              "name": "Coasterpedia — Trabant at Toshimaen",
+              "url": "https://coasterpedia.net/wiki/Trabant_(Toshimaen)",
+              "description": "Lists a 40-seat Chance Trabant from 1969 to 1998. The operator’s chronology gives an earlier date."
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1998",
+      "title": "End of operation",
+      "description": "Toshimaen retired the ride.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Trabant at Toshimaen",
+          "url": "https://coasterpedia.net/wiki/Trabant_(Toshimaen)",
+          "description": "Lists a 40-seat Chance Trabant from 1969 to 1998. The operator’s chronology gives an earlier date."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
+}
