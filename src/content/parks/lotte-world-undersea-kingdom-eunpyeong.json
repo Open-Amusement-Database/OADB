@@ -6,7 +6,10 @@
   "localName": "롯데월드 언더씨킹덤",
   "address": {
     "locality": "Seoul",
-    "countryCode": "KR"
+    "countryCode": "KR",
+    "streetAddress": "1050 Tongil-ro, Eunpyeong-gu",
+    "region": "Seoul",
+    "full": "서울특별시 은평구 통일로 1050 롯데몰 3~4층"
   },
   "status": "defunct",
   "sources": [
@@ -18,8 +21,98 @@
     {
       "name": "Korea Tourism Organization • Eunpyeong",
       "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=fc4f390a-c740-4fa7-b71a-f3e8884f513a",
-      "description": "Describes the separate indoor children’s park at Lotte Mall in Eunpyeong."
+      "description": "The visitor account places the 6,600 m² indoor park on floors three and four of Lotte Mall at 1050 Tongil-ro, Eunpyeong-gu. It describes the fish bumper cars and carousel."
+    },
+    {
+      "name": "IANA • Time zone database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "The KR entry specifies Asia/Seoul."
+    },
+    {
+      "name": "Yonhap • Lotte Mall Eunpyeong opening schedule",
+      "url": "https://www.yna.co.kr/view/AKR20161129021800030",
+      "description": "Distinguishes the 1 December 2016 mall opening from the 22 December Kids Park opening."
+    },
+    {
+      "name": "ChosunBiz • 27 December 2016 visit report",
+      "url": "https://biz.chosun.com/site/data/html_dir/2016/12/27/2016122701321.html?outputType=amp",
+      "description": "Following a visit to Lotte World Kids Park, the reporter identifies 22 December as its opening day."
+    },
+    {
+      "name": "Yonhap • 2 January 2018",
+      "url": "https://www.yna.co.kr/view/AKR20180102145100030",
+      "description": "Lotte World announced the change from Kids Park to Undersea Kingdom and plans to add Bubble Bubble Swing that month."
+    },
+    {
+      "name": "ChosunBiz • 27 May 2020",
+      "url": "https://biz.chosun.com/site/data/html_dir/2020/05/27/2020052700915.html",
+      "description": "Quotes the operator’s closure notice effective 31 May 2020 and confirms the former name, operating company brand, two floors and approximate area."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2016-12-22",
+      "title": "Lotte World Kids Park opens at Lotte Mall Eunpyeong",
+      "sources": [
+        {
+          "name": "Yonhap • Lotte Mall Eunpyeong opening schedule",
+          "url": "https://www.yna.co.kr/view/AKR20161129021800030"
+        },
+        {
+          "name": "ChosunBiz • 27 December 2016 visit report",
+          "url": "https://biz.chosun.com/site/data/html_dir/2016/12/27/2016122701321.html?outputType=amp"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2018-01",
+      "title": "The park becomes Lotte World Undersea Kingdom",
+      "sources": [
+        {
+          "name": "Yonhap • 2 January 2018",
+          "url": "https://www.yna.co.kr/view/AKR20180102145100030"
+        },
+        {
+          "name": "ChosunBiz • 27 May 2020",
+          "url": "https://biz.chosun.com/site/data/html_dir/2020/05/27/2020052700915.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Lotte World Kids Park",
+          "newValue": "Lotte World Undersea Kingdom"
+        }
+      ]
+    },
+    {
+      "date": "2020-05-31",
+      "title": "Undersea Kingdom closes",
+      "sources": [
+        {
+          "name": "ChosunBiz • 27 May 2020",
+          "url": "https://biz.chosun.com/site/data/html_dir/2020/05/27/2020052700915.html"
+        },
+        {
+          "name": "NamuWiki • 롯데월드 언더씨킹덤",
+          "url": "https://www.namu.moe/w/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%20%EC%96%B8%EB%8D%94%EC%94%A8%ED%82%B9%EB%8D%A4"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "timezone": "Asia/Seoul",
+  "areaHectares": 0.66
 }
