@@ -9,6 +9,7 @@
     "region": "Georgia",
     "countryCode": "US"
   },
+  "timezone": "America/New_York",
   "sources": [
     {
       "name": "Carousel News & Trader — July 2011, Harry Illions profile",
@@ -19,7 +20,66 @@
       "name": "New York Railroad Archive — Celoron",
       "url": "https://nyrails.org/places/celoron-ny/",
       "description": "Streetcar photographs and a local history of the zoological garden, movie screenings, band shell, fountain, wheel and two successive ballrooms."
+    },
+    {
+      "name": "Georgia Historical Society — Cotton States Exposition of 1895",
+      "url": "https://www.georgiahistory.com/ghmi_marker_updated/cotton-states-exposition-of-1895/",
+      "description": "The marker dates the exposition to September 18 through December 31 at Piedmont Park, reports more than 800,000 visitors and identifies a Ferris wheel and water rides."
+    },
+    {
+      "name": "New Georgia Encyclopedia — Cotton Expositions in Atlanta",
+      "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/cotton-expositions-in-atlanta/",
+      "description": "Distinguishes Atlanta’s three cotton expositions and places the Phoenix Wheel on the 1895 midway."
+    },
+    {
+      "name": "Atlanta History Center — the 1895 Cotton States and International Exposition",
+      "url": "https://www.atlantahistorycenter.com/exhibitions/atlanta-in-50-objects/the-1895-cotton-states-and-international-exposition/",
+      "description": "Places the temporary buildings in today’s Piedmont Park. The center estimates nearly a million visits over fifteen weeks."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1895-09-18",
+      "title": "Exposition opens in Piedmont Park",
+      "description": "The midway included the Phoenix Wheel and water rides.",
+      "sources": [
+        {
+          "name": "Georgia Historical Society — Cotton States Exposition of 1895",
+          "url": "https://www.georgiahistory.com/ghmi_marker_updated/cotton-states-exposition-of-1895/"
+        },
+        {
+          "name": "New Georgia Encyclopedia — Cotton Expositions in Atlanta",
+          "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/cotton-expositions-in-atlanta/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1895-12-31",
+      "title": "Exposition closes",
+      "description": "The temporary exhibition buildings were removed after the fair.",
+      "sources": [
+        {
+          "name": "Georgia Historical Society — Cotton States Exposition of 1895",
+          "url": "https://www.georgiahistory.com/ghmi_marker_updated/cotton-states-exposition-of-1895/"
+        },
+        {
+          "name": "Atlanta History Center — the 1895 Cotton States and International Exposition",
+          "url": "https://www.atlantahistorycenter.com/exhibitions/atlanta-in-50-objects/the-1895-cotton-states-and-international-exposition/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
