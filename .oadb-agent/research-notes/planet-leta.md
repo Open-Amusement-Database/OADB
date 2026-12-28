@@ -1,0 +1,4 @@
+# Planet Leta · Saint Petersburg
+
+- The [district museum](https://xn--80akahegcbcjognzqcc4b7l.xn--p1ai/attractions/yuzhno-primorskij-park/) dates construction on the central avenue to 2005. Check the Krasnoselsky district’s 2005 commissioning records or first-season notices for a public opening. [Earlier proposals](https://www.dp.ru/a/2003/05/08/Severnaja_Venecija_zapust) by Artlev AG and МИР do not identify a completed operator.
+- The [2012 joint rides and skating promotion](https://spb.boombate.com/park-attraktsionov-planeta-leta-4300) names ООО «Стар-Трейд» (ОГРН 1037800011699) as provider. Compare a lease for the [plot 22](https://web.archive.org/web/20150826072338id_/http://parkplanetaleta.ru:80/contakt) site with a current ride registration or receipt to establish legal roles and dates. The [2016 article](https://www.kommersant.ru/doc/2994176) attributes ООО «Техпромкомплект» to Gagarin Park.
