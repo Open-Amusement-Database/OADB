@@ -6,7 +6,9 @@
   "parkId": "q489313",
   "name": "Jumbo Jet",
   "status": "removed",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "schwarzkopf-jumbo-jet"
+  },
   "environment": "outdoor",
   "trajectory": {
     "guidance": [
@@ -19,9 +21,31 @@
       "name": "InterPark — Walibi Belgium park report",
       "url": "https://interpark.co.uk/park-reports/walibi-belgium/",
       "description": "Historical park report documenting Jumbo Jet as a steel roller coaster operating from 1978 to 1991."
+    },
+    {
+      "name": "Themeparkfreaks · History of Walibi Belgium’s Jumbo Jet",
+      "url": "https://themeparkfreaks.eu/2021/03/oude-jumbo-jet-van-walibi-belgium-duikt-opnieuw-op/",
+      "description": "Identifies the Schwarzkopf Jet Star 3, Kinzler’s earlier German tour and Xavier Lapère’s purchase in 1992 for French fairs. The Amigoland coaster was already operating in France during Walibi’s final seasons."
     }
   ],
   "history": [
+    {
+      "date": "1975",
+      "title": "Jumbo Jet tours German fairs with Kinzler",
+      "outsidePark": true,
+      "sources": [
+        {
+          "name": "Themeparkfreaks · History of Walibi Belgium’s Jumbo Jet",
+          "url": "https://themeparkfreaks.eu/2021/03/oude-jumbo-jet-van-walibi-belgium-duikt-opnieuw-op/",
+          "description": "Identifies the Schwarzkopf Jet Star 3, Kinzler’s earlier German tour and Xavier Lapère’s purchase in 1992 for French fairs. The Amigoland coaster was already operating in France during Walibi’s final seasons."
+        },
+        {
+          "name": "Ride-Index · Jumbo Jet (Kinzler)",
+          "url": "https://ride-index.de/2005/02/28/jumbo-jet-kinzler/",
+          "description": "Traces Kinzler’s Jumbo Jet through Belgium to the French fair circuit."
+        }
+      ]
+    },
     {
       "date": "1978",
       "description": "Opened at Walibi Belgium.",
@@ -40,10 +64,46 @@
       "changes": [
         {
           "path": "status",
-          "newValue": "defunct"
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1992",
+      "title": "Xavier Lapère buys Jumbo Jet for the French fair circuit",
+      "outsidePark": true,
+      "sources": [
+        {
+          "name": "Themeparkfreaks · History of Walibi Belgium’s Jumbo Jet",
+          "url": "https://themeparkfreaks.eu/2021/03/oude-jumbo-jet-van-walibi-belgium-duikt-opnieuw-op/",
+          "description": "Identifies the Schwarzkopf Jet Star 3, Kinzler’s earlier German tour and Xavier Lapère’s purchase in 1992 for French fairs. The Amigoland coaster was already operating in France during Walibi’s final seasons."
+        },
+        {
+          "name": "Ride-Index · Jumbo Jet (Kinzler)",
+          "url": "https://ride-index.de/2005/02/28/jumbo-jet-kinzler/",
+          "description": "Traces Kinzler’s Jumbo Jet through Belgium to the French fair circuit."
         }
       ]
     }
   ],
-  "attractionType": "ride"
+  "attractionType": "ride",
+  "travelling": {
+    "name": "Jumbo Jet",
+    "description": "Kinzler toured German fairs with Jumbo Jet in 1975 and 1976. After its Walibi Belgium seasons, Xavier Lapère took the coaster on the French fair circuit.",
+    "sources": [
+      {
+        "name": "Themeparkfreaks · History of Walibi Belgium’s Jumbo Jet",
+        "url": "https://themeparkfreaks.eu/2021/03/oude-jumbo-jet-van-walibi-belgium-duikt-opnieuw-op/",
+        "description": "Identifies the Schwarzkopf Jet Star 3, Kinzler’s earlier German tour and Xavier Lapère’s purchase in 1992 for French fairs. The Amigoland coaster was already operating in France during Walibi’s final seasons."
+      },
+      {
+        "name": "Ride-Index · Jumbo Jet (Kinzler)",
+        "url": "https://ride-index.de/2005/02/28/jumbo-jet-kinzler/",
+        "description": "Traces Kinzler’s Jumbo Jet through Belgium to the French fair circuit."
+      }
+    ]
+  },
+  "manufacturerIds": [
+    "schwarzkopf-gmbh"
+  ]
 }
