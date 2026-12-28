@@ -1,0 +1,3 @@
+# Gabaland
+
+Find an inauguration notice or period admission record under Qəbələnd, Qəbəland or Qebelend. [Final Rentals](https://www.finalrentalsaz.com/blog/single/plan-the-perfect-gabaland-amusement-park-visit-with-car-hire) gives 2009, [Fontan](https://restoranfontan.az/qebelend/) gives 2012 and [Kupi](https://www.kupi.com/en/explore/azerbaijan/gabala/gabaland-amusement-park) gives 2016. None identifies its basis. A period site plan would also help distinguish the [16-hectare park](https://qebele-ih.gov.az/az/quotqebelendquot-eylence-merkezi.html) from the [20-hectare total on slide 55](https://qrco.de/ghgpresentation).
