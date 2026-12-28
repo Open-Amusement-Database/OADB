@@ -1,0 +1,4 @@
+# Wonder World Amusement Park
+
+- [The Observer](https://observer.ug/lifestyle-entertainment/nope-kampala-is-not-only-about-alcohol-and-shisha/) confirms rides in April 2023. [Zzina Awards 2024](https://store.galaxyfm.co.ug/tickets/all/7) used the IUEA auditorium. Check final park ticket notices or school outing records before the [July 2025 demolition statement](https://iuea.ac.ug/blog/why-iuea-demolished-wonder-world-amusement-park/) to date the last trading day.
+- Check land and company records distinguishing [Aliwi Hassan’s 2010 purchase](https://www.newvision.co.ug/news/1280621/university-set-didi-eur-world) from the [later account naming the university](https://www.monitor.co.ug/uganda/lifestyle/reviews-profiles/education-over-amusement-fall-of-wonder-world-finally-nears-completion-5148546). The university’s use of the site leaves the final park operator unresolved.
