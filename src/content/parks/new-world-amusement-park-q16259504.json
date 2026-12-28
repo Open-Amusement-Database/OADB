@@ -7,17 +7,83 @@
   "status": "defunct",
   "address": {
     "locality": "Jalan Besar",
-    "countryCode": "SG"
+    "countryCode": "SG",
+    "region": "Central Region"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Singaporean Mandarin Database — 新世界",
       "url": "https://www.languagecouncils.sg/mandarin/en/learning-resources/singaporean-mandarin-database/terms/new-world-amusement-park",
       "description": "Identifies New World Amusement Park as 新世界游艺场 at the junction of Serangoon and Kitchener roads in Singapore. The park was demolished after it closed in 1987."
+    },
+    {
+      "name": "Wikidata — Q16259504",
+      "url": "https://www.wikidata.org/wiki/Q16259504",
+      "description": "The estimated point is in the Jalan Besar site bounded by Kitchener and Serangoon roads, now occupied in part by City Square Mall."
+    },
+    {
+      "name": "OpenStreetMap contributors — Central Region",
+      "url": "https://www.openstreetmap.org/way/341366694",
+      "description": "Reverse lookup of the estimated location identifies Central Region at administrative level 5 (ODbL). The current map feature does not establish historical boundaries."
+    },
+    {
+      "name": "National Library Singapore — Old-world Amusement Parks",
+      "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+      "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+    },
+    {
+      "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+      "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+      "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
+    },
+    {
+      "name": "Shaw — Great World and New World",
+      "url": "https://shaw.sg/amusementparks",
+      "description": "Shaw describes the grounds and the entertainments at its two amusement parks."
     }
   ],
   "history": [
+    {
+      "date": "1923-08-01",
+      "title": "New World opens on Jalan Besar",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        }
+      ],
+      "description": "Ong Boon Tat and Ong Peng Hock established the park on six acres.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1933",
+      "title": "Dodg’em and Ghost Train imported from England",
+      "sources": [
+        {
+          "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+          "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+          "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
+        }
+      ]
+    },
+    {
+      "date": "1938",
+      "title": "Shaw Brothers acquires New World",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        }
+      ]
+    },
     {
       "date": "1987",
       "title": "New World Amusement Park closes",
@@ -34,6 +100,53 @@
           "name": "Urban Redevelopment Authority — Jalan Besar Conservation Area",
           "url": "https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/jlnbsr/",
           "description": "Places New World in Jalan Besar north of Kitchener Road, dates its closure to 1987 and describes the redevelopment and reconstructed gateway."
+        }
+      ]
+    },
+    {
+      "date": "1987",
+      "title": "City Developments buys the site",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        },
+        {
+          "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+          "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+          "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": 1.3102777777777779,
+    "lng": 103.85791666666667,
+    "approximate": true
+  },
+  "timezone": "Asia/Singapore",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 5,
+      "name": "Central Region"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "shaw-organisation",
+      "effectiveFrom": "1938",
+      "effectiveTo": "1987",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        },
+        {
+          "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+          "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+          "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
         }
       ]
     }
