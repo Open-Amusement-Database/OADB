@@ -1,0 +1,4 @@
+# Avonturenpark de Tovertuin
+
+- **Corporate history.** Check the historical extract for KvK 20027500 before dating the change from [Familyland B.V.](https://www.familieresortdetovertuin.nl/media_file/algemene-voorwaarden-frdtt-2025.pdf) to the [name used by Woensdrecht](https://zoek.officielebekendmakingen.nl/gmb-2026-137030.html). Check the December restructuring flag on [Company.info](https://companyinfo.nl/organisatieprofiel/exploitatie-van-pret-en-themaparken/familie-resort-avonturenpark-de-tovertuin-b-v-hoogerheide-20027500-000017245729) against the actual filing before recording a transition.
+- **Ride operators.** [The park controls ride closures](https://www.avonturenparkdetovertuin.nl/parkreglement) and [its staff assist with boarding](https://www.avonturenparkdetovertuin.nl/bezoekers-met-een-beperking). Check a ride inspection log or concession agreement naming the responsible company before assigning individual ride roles.
