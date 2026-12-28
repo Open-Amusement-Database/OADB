@@ -9,11 +9,12 @@
     "region": "Indiana",
     "countryCode": "US"
   },
+  "timezone": "America/Chicago",
   "sources": [
     {
       "name": "Holiday World — Eagles Flight",
       "url": "https://holidayworld.com/rides/eagles-flight/",
-      "description": "Holiday World purchased the Bisch-Rocco flyers from Mesker Park after the Evansville operation closed in 1975. The earlier Michigan barn was storage."
+      "description": "Holiday World purchased the Bisch-Rocco flying scooters from Mesker Park after the Evansville amusement park closed in 1975."
     },
     {
       "name": "Historic Evansville — Mesker Park",
@@ -24,6 +25,31 @@
       "name": "Billboard park directory, April 1957",
       "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1957/Billboard%201957-04-13b.pdf#page=21",
       "description": "Lists Mesker Park as an Evansville amusement park."
+    },
+    {
+      "name": "City of Evansville — The Industrial Heritage of Lamasco, Cook’s Park",
+      "url": "https://www.evansvillegov.org/egov/documents/1602878422_8577.pdf#page=35",
+      "description": "Records the transfer of rides from the former Cook’s Park to Mesker Park, reproduces a 1948 carousel photograph and dates the carousel sale to 1973."
+    }
+  ],
+  "history": [
+    {
+      "date": "1975",
+      "title": "Amusement park closes",
+      "description": "Holiday World subsequently bought the flying scooters from Mesker Park.",
+      "sources": [
+        {
+          "name": "Holiday World — Eagles Flight",
+          "url": "https://holidayworld.com/rides/eagles-flight/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }
