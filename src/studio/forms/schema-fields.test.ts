@@ -7,6 +7,30 @@ import { normalizeRecord, schemaFields, stringArrayValue } from "./schema-fields
 const emptyState = { entries: [], files: [], revision: "test", backend: {} } as never;
 
 describe("schema form coverage", () => {
+  it("omits an unused travelling section but still requires sources for a travelling history", () => {
+    const schema = collections.attractions.schema;
+    const ride = {
+      id: "test-ride",
+      slug: "test-ride",
+      name: "Test Ride",
+      draft: true,
+      parkId: "test-park",
+      status: "operating",
+      attractionType: "ride",
+    };
+    const fixed = normalizeRecord(schema, { ...ride, "travelling.sources": [] });
+    expect(fixed).toEqual(ride);
+    expect(schema.safeParse(fixed).success).toBe(true);
+
+    const history = { ...ride, "travelling.description": "Previously toured." };
+    const unsourced = normalizeRecord(schema, { ...history, "travelling.sources": [] });
+    expect(schema.safeParse(unsourced).success).toBe(false);
+    const sources = [{ name: "Operator", url: "https://example.org/tour" }];
+    const touring = normalizeRecord(schema, { ...history, "travelling.sources": sources });
+    expect(touring.travelling).toEqual({ description: "Previously toured.", sources });
+    expect(schema.safeParse(touring).success).toBe(true);
+  });
+
   it("supports ride-model hierarchies and custom configurations", () => {
     const model = {
       id: "test-model",

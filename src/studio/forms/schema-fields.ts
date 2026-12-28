@@ -696,8 +696,11 @@ export function normalizeRecord(schema: AnySchema, values: FormValues): Record<s
     ) continue;
     // An unchecked estimate must not create an empty optional geo object.
     if (path === "geo.approximate" && value === false) continue;
-    // The empty multi-select alone must not create a vehicles object on rides without one.
-    if (path === "vehicles.manufacturerIds" && Array.isArray(value) && !value.length) continue;
+    // Empty list controls alone must not create optional ride details.
+    if (
+      (path === "vehicles.manufacturerIds" || path === "travelling.sources") &&
+      Array.isArray(value) && !value.length
+    ) continue;
     if (path.includes(".")) setPath(output, path, value);
     else output[path] = normalizeValue(childSchema, value);
   }

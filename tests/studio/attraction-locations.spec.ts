@@ -1,4 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function openLocations(page: Page) {
+  await page.getByText("Locations", { exact: true }).click();
+  // The map loads on intersection, below the standalone address fields.
+  await page.locator(".location-map-canvas").scrollIntoViewIfNeeded();
+}
 
 test.beforeEach(async ({ page }) => {
   // Exercise the real map and markers without depending on remote tile delivery.
@@ -54,7 +60,7 @@ test.beforeEach(async ({ page }) => {
     await window.openLocationEditor();
   `,
   });
-  await page.getByText("Locations", { exact: true }).click();
+  await openLocations(page);
 });
 
 test("places, drags, clears and saves independent points, then reopens them", async ({ page }) => {
@@ -95,7 +101,7 @@ test("places, drags, clears and saves independent points, then reopens them", as
     0,
   );
   await page.getByText("Main details", { exact: true }).click();
-  await page.getByText("Locations", { exact: true }).click();
+  await openLocations(page);
   await expect(marker).toHaveCount(1);
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "Review & save" }).click();
@@ -111,7 +117,7 @@ test("places, drags, clears and saves independent points, then reopens them", as
   expect(saved.exitLocation).toBeUndefined();
   expect(saved.__locationsMap).toBeUndefined();
   await page.evaluate((data) => (window as any).openLocationEditor(data), saved);
-  await page.getByText("Locations", { exact: true }).click();
+  await openLocations(page);
   await expect(page.locator(".maplibregl-marker")).toHaveCount(2);
 });
 
@@ -155,7 +161,7 @@ test("keeps manual coordinates usable when the map provider fails", async ({ pag
   // Open a fresh editor so its map request uses the failing route.
   await page.getByRole("button", { name: "Cancel", exact: true }).click();
   await page.evaluate(() => (window as any).openLocationEditor());
-  await page.getByText("Locations", { exact: true }).click();
+  await openLocations(page);
   await expect(page.locator(".location-map-status")).toContainText("could not load");
   await page.getByRole("spinbutton", { name: "Exit latitude" }).fill("0");
   await page.getByRole("spinbutton", { name: "Exit longitude" }).fill("0");
