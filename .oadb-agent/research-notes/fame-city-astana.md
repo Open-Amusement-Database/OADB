@@ -1,0 +1,4 @@
+# Fame City, Khan Shatyr
+
+- **Legal operator and ownership.** [OpenPatent’s entry for mark 51836](https://openpatent.kz/trademark/51836-fc-fame-city-game-center) associates FC Fame City Game Center with ТОО «Хан Шатыры» and shows expiry in April 2025. Trademark rights and the separate [mall listing](https://www.khanshatyr.com/ru/entertainment/fame-city) leave the amusement concession unresolved. Check the operator and business ID on a current Fame City card agreement or till receipt against a ride inspection or concession record.
+- **Gold Mine opening.** [Bannister’s photograph index](https://www.bannister.org/coasters/parks/famecity.htm#gmc) lists 2016 without identifying its source. His [July 2018 visit](https://www.bannister.org/coasters/trips/2018/0719.htm#famecity) establishes operation by then. Seek the dated debut announcement for «Золотая шахта» or «Алтын шахта» in Khan Shatyr’s 2016 Life Time issues.
