@@ -7,7 +7,10 @@
   "address": {
     "locality": "Yokosuka",
     "streetAddress": "Nagai 4-chome",
-    "countryCode": "JP"
+    "countryCode": "JP",
+    "region": "Kanagawa Prefecture",
+    "postalCode": "238-0316",
+    "full": "〒238-0316 神奈川県横須賀市長井4丁目地内"
   },
   "website": "https://soleil-park.jp/",
   "sources": [
@@ -20,7 +23,105 @@
       "name": "Soleil no Oka — Ferris wheel",
       "url": "https://soleil-park.jp/en/facility/349",
       "description": "The operator lists the wheel at approximately 31 metres tall, with a circuit of about seven and a half minutes."
+    },
+    {
+      "name": "IANA • Time zone database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "The JP entry specifies Asia/Tokyo."
+    },
+    {
+      "name": "Soleil no Oka — access",
+      "url": "https://soleil-park.jp/access",
+      "description": "Confirms the Nagai address, postcode and current designated manager."
+    },
+    {
+      "name": "City of Yokosuka — development plan",
+      "url": "https://www.city.yokosuka.kanagawa.jp/5560/documents/kihonkeikaku.pdf#page=6",
+      "description": "The city dates the park opening to April 2005 and the introduction of the designated manager system to April 2015."
+    },
+    {
+      "name": "City of Yokosuka — reopening",
+      "url": "https://www.city.yokosuka.kanagawa.jp/5560/kouen/soleil_renewalopen.html",
+      "description": "The park closed in October 2022 and reopened on 14 April 2023. The Ferris wheel, go-karts, boats and novelty cycles were retained through the work."
+    },
+    {
+      "name": "City of Yokosuka — designated managers",
+      "url": "https://www.city.yokosuka.kanagawa.jp/1210/shiteikanri/shisetu_itiran.html",
+      "description": "The city lists エリアマネジメント横須賀共同事業体 for Nagai Uminote Park and Arasaki Park from 1 April 2023 through 31 March 2042."
     }
   ],
-  "localName": "長井海の手公園 ソレイユの丘"
+  "localName": "長井海の手公園 ソレイユの丘",
+  "timezone": "Asia/Tokyo",
+  "history": [
+    {
+      "date": "2005-04",
+      "title": "Soleil no Oka opens",
+      "sources": [
+        {
+          "name": "City of Yokosuka — development plan",
+          "url": "https://www.city.yokosuka.kanagawa.jp/5560/documents/kihonkeikaku.pdf#page=6"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2015-04",
+      "title": "Yokosuka introduces designated management at the park",
+      "sources": [
+        {
+          "name": "City of Yokosuka — development plan",
+          "url": "https://www.city.yokosuka.kanagawa.jp/5560/documents/kihonkeikaku.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "date": "2022-10",
+      "title": "The park closes for renovation",
+      "sources": [
+        {
+          "name": "City of Yokosuka — reopening",
+          "url": "https://www.city.yokosuka.kanagawa.jp/5560/kouen/soleil_renewalopen.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "2023-04-01",
+      "title": "The Area Management Yokosuka consortium begins its term",
+      "sources": [
+        {
+          "name": "City of Yokosuka — designated managers",
+          "url": "https://www.city.yokosuka.kanagawa.jp/1210/shiteikanri/shisetu_itiran.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-04-14",
+      "title": "Soleil no Oka reopens after renovation",
+      "sources": [
+        {
+          "name": "City of Yokosuka — reopening",
+          "url": "https://www.city.yokosuka.kanagawa.jp/5560/kouen/soleil_renewalopen.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
