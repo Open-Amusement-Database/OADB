@@ -12,9 +12,90 @@
       "name": "八木山ベニーランド — アトラクション",
       "url": "https://www.benyland.com/attraction/",
       "description": "Current ride list, height rules, and the statement that the park opened in 1968. The page does not give the day."
+    },
+    {
+      "name": "文春オンライン — visit to 八木山ベニーランド",
+      "url": "https://bunshun.jp/articles/-/65815?page=2",
+      "description": "Reports the reuse of Toshimaen vehicles on Mini Cyclone and Corkscrew and the transfer of Mega Dance in 2002."
+    },
+    {
+      "name": "Coasterpedia — Megadance at Benyland",
+      "url": "https://coasterpedia.net/wiki/Megadance_%28Benyland%29",
+      "description": "Identifies the HUSS Flic Flac and the 1993–2001 installation in Tokyo before its 2002 move."
+    },
+    {
+      "name": "としまえんの乗り物 — メガダンス",
+      "url": "https://ja.wikipedia.org/wiki/としまえんの乗り物",
+      "description": "Gives the original Japanese spelling and reports the move to Benyland around the turn of the century."
     }
   ],
   "heightRestrictionCm": {
     "min": 130
-  }
+  },
+  "rideModel": {
+    "rideModelId": "huss-flic-flac"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "history": [
+    {
+      "date": "1993",
+      "title": "Mega Dance opens at Toshimaen",
+      "description": "The Tokyo park introduced a HUSS Flic Flac.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Megadance at Benyland",
+          "url": "https://coasterpedia.net/wiki/Megadance_%28Benyland%29",
+          "description": "Identifies the HUSS Flic Flac and the 1993–2001 installation in Tokyo before its 2002 move."
+        }
+      ]
+    },
+    {
+      "date": "2001",
+      "title": "End of the Tokyo installation",
+      "description": "Mega Dance left the Toshimaen lineup.",
+      "sources": [
+        {
+          "name": "Coasterpedia — Megadance at Benyland",
+          "url": "https://coasterpedia.net/wiki/Megadance_%28Benyland%29",
+          "description": "Identifies the HUSS Flic Flac and the 1993–2001 installation in Tokyo before its 2002 move."
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Mega Dance moves to Sendai",
+      "description": "Benyland installed the former Toshimaen ride beside its Ferris wheel.",
+      "sources": [
+        {
+          "name": "文春オンライン — visit to 八木山ベニーランド",
+          "url": "https://bunshun.jp/articles/-/65815?page=2",
+          "description": "Reports the reuse of Toshimaen vehicles on Mini Cyclone and Corkscrew and the transfer of Mega Dance in 2002."
+        },
+        {
+          "name": "Coasterpedia — Megadance at Benyland",
+          "url": "https://coasterpedia.net/wiki/Megadance_%28Benyland%29",
+          "description": "Identifies the HUSS Flic Flac and the 1993–2001 installation in Tokyo before its 2002 move."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q423559",
+          "newValue": "q11391333"
+        },
+        {
+          "path": "name",
+          "oldValue": "メガダンス",
+          "newValue": "Mega Dance"
+        },
+        {
+          "path": "slug",
+          "oldValue": "toshimaen-mega-dance",
+          "newValue": "mega-dance-benyland"
+        }
+      ]
+    }
+  ]
 }
