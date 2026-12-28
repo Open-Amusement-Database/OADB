@@ -62,6 +62,36 @@
       "name": "The Funplex Mount Laurel — indoor attractions",
       "url": "https://thefunplex.com/mount-laurel/indoor-rides-attractions/",
       "description": "Fun-A-Whirl has a 42-inch minimum with a companion and 46 inches alone. The operator’s photo filename identifies the Tilt."
+    },
+    {
+      "name": "Gillian’s Funland of Sea Isle City — July 2012 rides",
+      "url": "https://web.archive.org/web/20120716005141id_/http://www.gilliansfunland.com/rides.aspx",
+      "description": "The park lists its rides and describes the cars, motion and play features."
+    },
+    {
+      "name": "Gillian’s Funland — final season ride guide",
+      "url": "https://web.archive.org/web/20131001230647id_/http://gilliansfunland.com/rides.aspx",
+      "description": "The park thanks visitors at the end of the 2013 season and lists thirteen attractions."
+    },
+    {
+      "name": "The Funplex Mount Laurel — 2015 indoor attractions",
+      "url": "https://web.archive.org/web/20151218202008id_/http://funplexmountlaurel.com/home/attractions/attractionsindoor-attractions",
+      "description": "The Route 38 park’s indoor directory lists the attractions in this part of the park."
+    },
+    {
+      "name": "The Funplex Mount Laurel — 2015 outdoor attractions",
+      "url": "https://web.archive.org/web/20151222185911id_/http://funplexmountlaurel.com/home/attractions/attractionsoutdoor-attractions",
+      "description": "The Route 38 park’s outdoor directory lists the attractions in this part of the park."
+    },
+    {
+      "name": "The Funplex — 2019 Mount Laurel map in RePlay",
+      "url": "https://www.replaymag.com/wp-content/uploads/2019/11/Funplex-Mt-Laurel-Map-2019-1024x795.jpg",
+      "description": "The illustrated plan labels the attractions on both floors, in the outdoor park and at Splashplex."
+    },
+    {
+      "name": "The Funplex — CBS feature, July 2, 2025",
+      "url": "https://thefunplex.com/blog/fun-knows-no-limits-at-the-funplex-in-mount-laurel-nj-featured-on-cbs/",
+      "description": "The Mount Laurel feature places the Tilt-A-Whirl and bumper cars along the Boardwalk promenade."
     }
   ],
   "history": [
@@ -160,6 +190,16 @@
         {
           "name": "Park World — five Kiddieland rides operating at Gillian’s Funland in 2010",
           "url": "https://parkworld-online.com/gillians-funland-returns/"
+        },
+        {
+          "name": "Gillian’s Funland of Sea Isle City — July 2012 rides",
+          "url": "https://web.archive.org/web/20120716005141id_/http://www.gilliansfunland.com/rides.aspx",
+          "description": "The park lists its rides and describes the cars, motion and play features."
+        },
+        {
+          "name": "Gillian’s Funland — final season ride guide",
+          "url": "https://web.archive.org/web/20131001230647id_/http://gilliansfunland.com/rides.aspx",
+          "description": "The park thanks visitors at the end of the 2013 season and lists thirteen attractions."
         }
       ],
       "changes": [
@@ -218,8 +258,8 @@
     },
     {
       "date": "2015",
-      "title": "Indoor Tilt-A-Whirl at The Funplex in Mount Laurel",
-      "description": "The Falls registered the Sea Isle City machine alongside its earlier Tilt-A-Whirl. Only 1023-63 remains on the later lists.",
+      "title": "Indoor Fun-A-Whirl at The Funplex in Mount Laurel",
+      "description": "The park listed its new Fun-A-Whirl indoors and the older Tilt-A-Whirl outside. The Falls held separate permits for both machines.",
       "sources": [
         {
           "name": "New Jersey — 2012 permitted rides, Ocean City and Sea Isle City, pp. 19–20",
@@ -259,6 +299,16 @@
           "name": "The Funplex Mount Laurel — indoor attractions",
           "url": "https://thefunplex.com/mount-laurel/indoor-rides-attractions/",
           "description": "Fun-A-Whirl has a 42-inch minimum with a companion and 46 inches alone. The operator’s photo filename identifies the Tilt."
+        },
+        {
+          "name": "The Funplex Mount Laurel — 2015 indoor attractions",
+          "url": "https://web.archive.org/web/20151218202008id_/http://funplexmountlaurel.com/home/attractions/attractionsindoor-attractions",
+          "description": "The Route 38 park’s indoor directory lists the attractions in this part of the park."
+        },
+        {
+          "name": "The Funplex Mount Laurel — 2015 outdoor attractions",
+          "url": "https://web.archive.org/web/20151222185911id_/http://funplexmountlaurel.com/home/attractions/attractionsoutdoor-attractions",
+          "description": "The Route 38 park’s outdoor directory lists the attractions in this part of the park."
         }
       ],
       "changes": [
@@ -274,12 +324,22 @@
         {
           "path": "status",
           "newValue": "operating"
+        },
+        {
+          "path": "name",
+          "oldValue": "Tilt-A-Whirl",
+          "newValue": "Fun-A-Whirl"
+        },
+        {
+          "path": "slug",
+          "oldValue": "tilt-a-whirl",
+          "newValue": "fun-a-whirl"
         }
       ]
     },
     {
       "date": "2026",
-      "title": "Listed as Fun-A-Whirl",
+      "title": "Current rider height rules",
       "sources": [
         {
           "name": "New Jersey DCA — permitted rides by owner, 2026-03-02, p. 53",
@@ -293,16 +353,6 @@
         }
       ],
       "changes": [
-        {
-          "path": "name",
-          "oldValue": "Tilt-A-Whirl",
-          "newValue": "Fun-A-Whirl"
-        },
-        {
-          "path": "slug",
-          "oldValue": "tilt-a-whirl",
-          "newValue": "fun-a-whirl"
-        },
         {
           "path": "heightRestrictionCm",
           "newValue": {
@@ -323,5 +373,6 @@
   "heightRestrictionCm": {
     "min": 107,
     "minUnaccompanied": 117
-  }
+  },
+  "enclosingParkRegionId": "funplex-mount-laurel-boardwalk"
 }
