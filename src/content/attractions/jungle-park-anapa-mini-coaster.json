@@ -1,0 +1,182 @@
+{
+  "id": "jungle-park-anapa-mini-coaster",
+  "slug": "mini-coaster",
+  "draft": false,
+  "parkId": "jungle-park-anapa",
+  "name": "Mini Coaster",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "A small roller coaster for families. The park requires a companion for children aged four to eight.",
+  "rideModel": {
+    "rideModelId": "l-and-t-systems-mini-coaster-17x10"
+  },
+  "manufacturerIds": [
+    "l-and-t-systems"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "trackMaterial": "steel"
+  },
+  "sources": [
+    {
+      "name": "Джунгли Парк · Mini Coaster",
+      "url": "https://anapa-park.ru/attractions/mini-coaster/",
+      "description": "The park uses the English name, shows a train on steel rails and gives a minimum age of four. The two places listed do not describe a whole train."
+    },
+    {
+      "name": "Джунгли Парк · Аттракционы",
+      "url": "https://anapa-park.ru/attractions/",
+      "description": "The official directory lists this attraction at the Anapa park and shows its equipment. Individual availability may vary."
+    },
+    {
+      "name": "Richard Bannister · Attrapark VDNKh, July 13, 2013",
+      "url": "https://www.bannister.org/coasters/trips/2013/0713.htm",
+      "description": "Identifies rides 1932 and 1933 as the two-seat Kinzler mouse and an L&T Mini Coaster from Star Galaxy Adventure. Compares the latter with Hot Tamales and Sideshow Spin."
+    },
+    {
+      "name": "Richard Bannister · Attrapark VDNKh index",
+      "url": "https://www.bannister.org/coasters/parks/attrapark_vdnkh.htm",
+      "description": "Lists the two rides in Moscow as 1932 and 1933. The index gives 2007 for Wilde Maus and 2012 for Mini Coaster."
+    },
+    {
+      "name": "CoasterGallery · Sideshow Spin and the L&T Mini Coaster 17x10",
+      "url": "https://coastergallery.com/2002T/Dolly.html",
+      "description": "The illustrated model notes identify the two rides Bannister compares with the Moscow coaster as copies of the 17 by 10 metre layout."
+    },
+    {
+      "name": "Ex-forum · Attrapark VDNKh, March 2016 plan",
+      "url": "https://ex-forum.ru/attraktsionyi-vdnh-shema/",
+      "description": "The numbered plan separates the western Attrapark from the wheel concession on the other side of the main entrance."
+    },
+    {
+      "name": "Аттракционы РУ · closure and inventory of Attrapark VDNKh",
+      "url": "https://attractiony.ru/parki-attraktsionov/attrapark-na-vdnh-zakryit-i-demontirovan/",
+      "description": "The March 2017 retrospective reports closure and dismantling in 2016. Sources differ on the month."
+    },
+    {
+      "name": "Richard Bannister · August 20, 2019",
+      "url": "https://www.bannister.org/coasters/trips/2019/0820.htm#anapa_park_jungle",
+      "description": "The visitor rode both former Attrapark VDNKh coasters and found Euro-Star undergoing lift repairs twelve days after its opening in Anapa."
+    },
+    {
+      "name": "Richard Bannister · Anapa Park Jungle index",
+      "url": "https://www.bannister.org/coasters/parks/anapa_park_jungle.htm",
+      "description": "Pairs relocated units 1932 and 1933 with Anapa in 2018 and 2019 respectively."
+    }
+  ],
+  "history": [
+    {
+      "date": "2013-07-13",
+      "title": "At Attrapark VDNKh",
+      "description": "A visitor rode the L&T coaster and traced it to an earlier indoor installation at Star Galaxy Adventure in Moscow.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "attrapark-vdnkh"
+        },
+        {
+          "path": "name",
+          "newValue": "Mini Coaster"
+        },
+        {
+          "path": "slug",
+          "newValue": "mini-coaster"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "l-and-t-systems"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "l-and-t-systems-mini-coaster-17x10"
+          }
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ],
+            "trackMaterial": "steel"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Richard Bannister · Attrapark VDNKh, July 13, 2013",
+          "url": "https://www.bannister.org/coasters/trips/2013/0713.htm"
+        },
+        {
+          "name": "Richard Bannister · Attrapark VDNKh index",
+          "url": "https://www.bannister.org/coasters/parks/attrapark_vdnkh.htm"
+        }
+      ]
+    },
+    {
+      "date": "2016",
+      "title": "Attrapark closes",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "removed",
+          "oldValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Ex-forum · Attrapark VDNKh, March 2016 plan",
+          "url": "https://ex-forum.ru/attraktsionyi-vdnh-shema/"
+        },
+        {
+          "name": "Аттракционы РУ · closure and inventory of Attrapark VDNKh",
+          "url": "https://attractiony.ru/parki-attraktsionov/attrapark-na-vdnh-zakryit-i-demontirovan/"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Opens in Anapa",
+      "description": "The same visitor rode the coaster in Anapa on August 20.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "jungle-park-anapa",
+          "oldValue": "attrapark-vdnkh"
+        },
+        {
+          "path": "status",
+          "newValue": "operating",
+          "oldValue": "removed"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Richard Bannister · Anapa Park Jungle index",
+          "url": "https://www.bannister.org/coasters/parks/anapa_park_jungle.htm"
+        },
+        {
+          "name": "Richard Bannister · August 20, 2019",
+          "url": "https://www.bannister.org/coasters/trips/2019/0820.htm#anapa_park_jungle"
+        },
+        {
+          "name": "Джунгли Парк · Mini Coaster",
+          "url": "https://anapa-park.ru/attractions/mini-coaster/"
+        }
+      ]
+    }
+  ]
+}
