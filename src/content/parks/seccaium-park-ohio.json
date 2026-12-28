@@ -5,9 +5,9 @@
   "draft": true,
   "status": "defunct",
   "address": {
-    "locality": "Between Bucyrus and Galion",
     "region": "Ohio",
-    "countryCode": "US"
+    "countryCode": "US",
+    "full": "Route 19 between Bucyrus and Galion, Crawford County, Ohio, USA"
   },
   "administrativeHierarchy": [
     {
@@ -19,12 +19,57 @@
     {
       "name": "Crawford County Chapter, Ohio Genealogical Society",
       "url": "https://crawfordcountyohiogenealogy.org/2021/11/25/the-life-and-times-of-seccaium-park/",
-      "description": "The Pippin at Seccaium ceased operating in 1940."
+      "description": "Identifies the Route 19 site, the traction company’s 1899 opening, the 1925 sale to Ralph Jolly, Pippin’s 1940 shutdown and the 1948 fire that ended park operations."
     },
     {
       "name": "Cleveland Luna Park ride inventory",
       "url": "https://coasterpedia.net/wiki/Luna_Park_(USA-Ohio-Cleveland)",
       "description": "Names of coasters, subsequent Pippin transfer and ride roster."
+    }
+  ],
+  "timezone": "America/New_York",
+  "history": [
+    {
+      "date": "1899",
+      "title": "Ohio Central Traction Company establishes Seccaium Park",
+      "sources": [
+        {
+          "name": "Crawford County Chapter, Ohio Genealogical Society",
+          "url": "https://crawfordcountyohiogenealogy.org/2021/11/25/the-life-and-times-of-seccaium-park/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1925",
+      "title": "Ralph Jolly buys the park",
+      "sources": [
+        {
+          "name": "Crawford County Chapter, Ohio Genealogical Society",
+          "url": "https://crawfordcountyohiogenealogy.org/2021/11/25/the-life-and-times-of-seccaium-park/"
+        }
+      ]
+    },
+    {
+      "date": "1948",
+      "title": "Fire closes Seccaium Park",
+      "sources": [
+        {
+          "name": "Crawford County Chapter, Ohio Genealogical Society",
+          "url": "https://crawfordcountyohiogenealogy.org/2021/11/25/the-life-and-times-of-seccaium-park/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
     }
   ]
 }
