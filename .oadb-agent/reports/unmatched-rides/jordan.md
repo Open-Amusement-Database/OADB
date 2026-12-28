@@ -1,0 +1,11 @@
+# Jordan
+
+| Installation and source | Park or location to check | Model or follow-up |
+| --- | --- | --- |
+| [Bug Coaster, 2012](https://www.bannister.org/coasters/trips/2012/1117.htm#jingos_jungle) | jingos-jungle-amman-roller-coaster | A rider credits Zamperla. Check a dated vehicle or layout photo against the [park listing](https://jingosjungle.com/Big-Rides) before assigning the current unit a model or treating it as a replacement. |
+| [Panorama, 2016](https://nesan.net/?id=49026) and [the replacement wheel in storage, 2012](https://albaladnews.net/amp/article/34745) | jubeiha-entertainment-city | Compare a late park plan or inspection roll with the 2010 wheel. Establish whether Panorama was its local name and whether the stored Italian wheel ever ran. |
+| [المقص, 28 August 2026](https://www.findglocal.com/JO/Amman/887777508000070/Magic-Land--%D9%85%D8%A7%D8%AC%D9%8A%D9%83-%D9%84%D8%A7%D9%86%D8%AF) | magic-land-amman | Compare dated ride footage with Booster before adding a separate ride. Check the [park directory](https://magiclandjo.com/explore-rides) for the four recorded rides’ manufacturers when accessible. |
+| [Looney Tooter, wheel, ship, carousel, wave swinger and Traffic Jam, 2012](https://www.bannister.org/coasters/trips/2012/1117.htm#dream_park_amman) | dream-park-amman | The [mall’s December 2026 offers](https://www.globuya.com/JO/Amman/1205496146237395/Amman-Mall-%D8%B9%D9%85%D8%A7%D9%86-%D9%85%D9%88%D9%84) confirm the venue only. Identify survivors or replacements from a recent ride list. Looney Tooter was a figure-eight coaster, distinct from the Six Flags train. |
+| [Fast Worm and dodgems, 2012](https://www.bannister.org/coasters/trips/2012/1117.htm#farah_park) | Farah Park, Hayat Mall, Amman | Verify the second-floor park’s later identity and the fate of the small figure-eight coaster. |
+| [Panoramio and Roller Coaster, 2012](https://www.bannister.org/coasters/trips/2012/1117.htm#arda_al_farah_entrainment_city) | Arda Al Farah, Jordan | Verify the hilltop site, operating dates and subsequent locations of its wheel and Big Apple. |
+| [Take Off, 2012](https://www.bannister.org/coasters/trips/2012/1117.htm#luna_park_wasfi_al_tal) | Luna Park, Wasfi Al Tal, Amman | Establish whether the small roadside site was permanent or a fair stop for the powered ride. |
