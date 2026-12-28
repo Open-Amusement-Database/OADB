@@ -1,0 +1,5 @@
+# Exposition Park
+
+The [FAA feature point](https://www.faa.gov/sites/faa.gov/files/air_traffic/environmental_issues/ared_documentation/ea_Midway_Procedures_May2013_Appendices.pdf) falls in modern North Aurora. Aurora is the historical locality in the [park account](https://drloihjournal.blogspot.com/2018/08/exposition-amusement-park-aurora-illinois-1922-1931.html). A period plat could identify the midway within the grounds. The last annual fair in 1931 does not establish a closing date for the rides. A dated local advertisement for post-fair operation or auction notice could narrow the [1931–1941 range](https://coasterpedia.net/wiki/Exposition_Park_%28USA-Illinois%29). No matching Commons photograph was established.
+
+Current boundaries at the mapped point are [Illinois](https://www.openstreetmap.org/relation/122586), [Kane County](https://www.openstreetmap.org/relation/1383784), [Aurora Township](https://www.openstreetmap.org/relation/13248411), [North Aurora](https://www.openstreetmap.org/relation/125803).
