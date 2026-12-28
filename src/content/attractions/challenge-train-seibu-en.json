@@ -5,19 +5,151 @@
   "environment": "outdoor",
   "sources": [
     {
+      "name": "西武園ゆうえんち — 利用制限",
+      "url": "https://www.seibuen-amusement-park.jp/restrictions/index.html",
+      "description": "Height and companion rules. Prices were not stored. Checked 2026-11-29."
+    },
+    {
+      "name": "としまえん — チャレンジトレイン, archived ride page",
+      "url": "https://web.archive.org/web/20200831161029id_/http://www.toshimaen.co.jp/atraction/ride/challengetrain.html",
+      "description": "Four four-seat trains with working controllers and brake handles."
+    },
+    {
+      "name": "としまえん — のりもの一覧, 31 August 2020 archive",
+      "url": "https://web.archive.org/web/20200831064712id_/http://www.toshimaen.co.jp/atraction/ride/index.html",
+      "description": "The final directory names the attractions and gives rider height and accompaniment rules. It marks パイレーツ as already retired."
+    },
+    {
+      "name": "西武鉄道 — としまえんの閉園に際して",
+      "url": "https://www.seiburailway.jp/file.jsp?id=3449",
+      "description": "On 1 September Seibu confirmed the 31 August 2020 closure. It uses the broader term 所有・経営 for the parent company. The June announcement explicitly identifies the operating subsidiary."
+    },
+    {
+      "name": "散歩の達人 — visit to Seibuen, 30 July 2021",
+      "url": "https://san-tatsu.jp/articles/116024/",
+      "description": "Identifies the transferred Challenge Train and the separate Western Silver locomotive 265 and coaches. The locomotive received a new engine."
+    },
+    {
+      "name": "アミュサー — Challenge Train, 20 May 2021",
+      "url": "https://www.asobi-amuse.com/entry/2021/05/20/014053",
+      "description": "The author compares the old and new courses, controls and stopping points after riding at Seibuen."
+    },
+    {
+      "name": "レジャー総合サイト — NEW OPEN, 2021–22",
+      "url": "https://steel-dragon.jimdofree.com/new-open/",
+      "description": "The dated register identifies the rides transferred from Toshimaen and lists their opening dates at the receiving parks."
+    },
+    {
       "name": "西武園ゆうえんち — アトラクション",
       "url": "https://www.seibuen-amusement-park.jp/attraction/index.html",
       "description": "Current attraction list. The Viking is marked suspended. Wanpaku Republic opened on 17 July 2026. Checked 2026-11-29."
     },
     {
-      "name": "西武園ゆうえんち — 利用制限",
-      "url": "https://www.seibuen-amusement-park.jp/restrictions/index.html",
-      "description": "Height and companion rules. Prices were not stored. Checked 2026-11-29."
+      "name": "鉄道ファン — 26 July 2017",
+      "url": "https://railf.jp/news/2017/07/26/154500.html",
+      "description": "Announces the four Seibu train designs and the planned 30 September 2017 start."
+    },
+    {
+      "name": "アミューズメントレビュー２ — としまえん, 2020 and subsequent updates",
+      "url": "https://ameblo.jp/yoshiki19870903/entry-12614157935.html",
+      "description": "The relocation summary distinguishes the two coaster trains sent to Sendai from complete rides moved to other parks."
     }
   ],
   "id": "challenge-train-seibu-en",
   "name": "Challenge Train",
   "attractionType": "ride",
   "description": "チャレンジトレイン 出発進行！小さな運転士さん. Children drive the train. Guests through age 5 need an accompanying adult aged 18 or older.",
-  "slug": "challenge-train-seibu-en"
+  "slug": "challenge-train-seibu-en",
+  "history": [
+    {
+      "date": "2017-09",
+      "title": "Challenge Train opens at Toshimaen",
+      "description": "Riders drove miniature trains styled after four Seibu Railway series.",
+      "sources": [
+        {
+          "name": "鉄道ファン — 26 July 2017",
+          "url": "https://railf.jp/news/2017/07/26/154500.html",
+          "description": "Announces the four Seibu train designs and the planned 30 September 2017 start."
+        },
+        {
+          "name": "アミューズメントレビュー２ — としまえん, 2020 and subsequent updates",
+          "url": "https://ameblo.jp/yoshiki19870903/entry-12614157935.html",
+          "description": "The relocation summary distinguishes the two coaster trains sent to Sendai from complete rides moved to other parks."
+        }
+      ]
+    },
+    {
+      "date": "2020-08-31",
+      "title": "Toshimaen closes",
+      "description": "The park closed at the end of its final summer.",
+      "sources": [
+        {
+          "name": "としまえん — チャレンジトレイン, archived ride page",
+          "url": "https://web.archive.org/web/20200831161029id_/http://www.toshimaen.co.jp/atraction/ride/challengetrain.html",
+          "description": "Four four-seat trains with working controllers and brake handles."
+        },
+        {
+          "name": "西武鉄道 — としまえんの閉園に際して",
+          "url": "https://www.seiburailway.jp/file.jsp?id=3449",
+          "description": "On 1 September Seibu confirmed the 31 August 2020 closure. It uses the broader term 所有・経営 for the parent company. The June announcement explicitly identifies the operating subsidiary."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2021-05-19",
+      "title": "Challenge Train reopens at Seibuen",
+      "description": "The four miniature Seibu trains moved to a new course with different driving challenges.",
+      "sources": [
+        {
+          "name": "散歩の達人 — visit to Seibuen, 30 July 2021",
+          "url": "https://san-tatsu.jp/articles/116024/",
+          "description": "Identifies the transferred Challenge Train and the separate Western Silver locomotive 265 and coaches. The locomotive received a new engine."
+        },
+        {
+          "name": "アミュサー — Challenge Train, 20 May 2021",
+          "url": "https://www.asobi-amuse.com/entry/2021/05/20/014053",
+          "description": "The author compares the old and new courses, controls and stopping points after riding at Seibuen."
+        },
+        {
+          "name": "レジャー総合サイト — NEW OPEN, 2021–22",
+          "url": "https://steel-dragon.jimdofree.com/new-open/",
+          "description": "The dated register identifies the rides transferred from Toshimaen and lists their opening dates at the receiving parks."
+        },
+        {
+          "name": "Seibuen Amusement Park — アトラクション",
+          "url": "https://www.seibuen-amusement-park.jp/attraction/index.html",
+          "description": "The current roster lists Challenge Train and Leo and Laiya’s Sunset Train separately."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q423559",
+          "newValue": "q11628910"
+        },
+        {
+          "path": "name",
+          "oldValue": "チャレンジトレイン",
+          "newValue": "Challenge Train"
+        },
+        {
+          "path": "slug",
+          "oldValue": "toshimaen-challenge-train",
+          "newValue": "challenge-train-seibu-en"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
