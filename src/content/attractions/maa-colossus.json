@@ -7,12 +7,12 @@
   "id": "maa-colossus",
   "slug": "maa-colossus",
   "name": "Colossus",
-  "description": "Ferris wheel in the 1904 World's Fair area. The operator says Huss and 1984 and lists 184 feet. Wikipedia says Carousel Holland and 1986, about 180 feet. Coasterpedia says C.A.H. and 1986. Manufacturer and opening year are unresolved.",
+  "description": "The Giant Wheel from the 1984 New Orleans fair reopened as Colossus in the 1904 World’s Fair section of Six Flags Over Mid-America in 1986.",
   "sources": [
     {
       "name": "Mid America Adventure — Colossus",
       "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/colossus/",
-      "description": "Operator page. Checked 2026-12-09. Says Huss, introduced in 1984, and 184 feet high. Manufacturer and year stay unresolved."
+      "description": "The operator credits Huss and lists 1984 as the introduction year and 184 feet as the height. The operator’s technical manual dates the Missouri installation separately."
     },
     {
       "name": "Wikipedia — Mid America Adventure",
@@ -23,66 +23,238 @@
       "name": "Coasterpedia — Mid America Adventure",
       "url": "https://coasterpedia.net/wiki/Mid_America_Adventure",
       "description": "Opened 2026-12-09. Current and past attraction tables."
+    },
+    {
+      "name": "Six Flags St. Louis — Physics Day Teacher Manual, p. 52",
+      "url": "https://midamericaadventure.enchantedparks.com/wp-content/uploads/sites/8/2026/04/physics-day-teacher-manual-st-louis-pdf-11.4.25.pdf#page=54",
+      "description": "The technical sheet dates the Missouri installation to April 18, 1986, credits Huss and gives 55 m as the greatest height. Its 32-cabin count is difficult to reconcile with the accompanying photograph."
+    },
+    {
+      "name": "Wikipedia — Colossus (Ferris wheel)",
+      "url": "https://en.wikipedia.org/wiki/Colossus_%28Ferris_wheel%29",
+      "description": "Traces the Giant Wheel from Bayou Plaza to Eureka and credits Carousel Holland. Cites contemporary local reporting for a delayed May 19 debut and the move to Missouri."
+    },
+    {
+      "name": "Coasterpedia — Colossus at Mid America Adventure",
+      "url": "https://coasterpedia.net/wiki/Colossus_%28Mid_America_Adventure%29",
+      "description": "Traces the Six Flags acquisition and reassembly to the March 6, 1986 St. Louis Post-Dispatch. Gives May 12 for the New Orleans opening, April 18, 1986 for Missouri and C.A.H. as builder."
+    },
+    {
+      "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 41",
+      "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/",
+      "description": "A newspaper photograph documents the June 1984 wedding on the Giant Wheel."
+    },
+    {
+      "name": "Bill Cotter — Giant Wheel in Bayou Plaza",
+      "url": "https://www.worldsfairphotos.com/neworleans84/tour-bayou-plaza.htm",
+      "description": "A fair photograph and caption identify the 178-foot Giant Wheel and its 40 gondolas with a combined seating capacity of 320."
+    },
+    {
+      "name": "Louisiana World Exposition — official 1984 map",
+      "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg",
+      "description": "The legend and site plan distinguish the six fair neighborhoods, the monorail circuit, the two aerial lines and individual rides."
     }
   ],
   "history": [
     {
-      "title": "Opened",
+      "title": "Giant Wheel opens in Bayou Plaza",
+      "description": "The 178-foot wheel had 40 gondolas with room for 320 passengers in all.",
+      "sources": [
+        {
+          "name": "Mike Scott — The 1984 World’s Fair in New Orleans, item 41",
+          "url": "https://mikescottwrites.com/2019/06/13/the-1984-worlds-fair-in-new-orleans-then-and-now/"
+        },
+        {
+          "name": "Bill Cotter — Giant Wheel in Bayou Plaza",
+          "url": "https://www.worldsfairphotos.com/neworleans84/tour-bayou-plaza.htm"
+        },
+        {
+          "name": "Wikipedia — Colossus (Ferris wheel)",
+          "url": "https://en.wikipedia.org/wiki/Colossus_%28Ferris_wheel%29"
+        },
+        {
+          "name": "Coasterpedia — Colossus at Mid America Adventure",
+          "url": "https://coasterpedia.net/wiki/Colossus_%28Mid_America_Adventure%29"
+        },
+        {
+          "name": "Mid America Adventure — Colossus",
+          "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/colossus/"
+        },
+        {
+          "name": "Louisiana World Exposition — official 1984 map",
+          "url": "https://www.worldsfairphotos.com/neworleans84/documents/map.jpg"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "louisiana-world-exposition"
+        },
+        {
+          "path": "name",
+          "newValue": "Giant Wheel"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "louisiana-world-exposition-bayou-plaza"
+        },
+        {
+          "path": "slug",
+          "newValue": "giant-wheel"
+        },
+        {
+          "path": "environment",
+          "newValue": "outdoor"
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "count": 40
+          }
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "simultaneousRiders": 320
+          }
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "metrics": {
+              "heightM": 54.25
+            }
+          }
+        }
+      ],
       "dateCandidates": [
         {
-          "date": "1984",
+          "date": "1984-05-19",
           "sources": [
             {
-              "name": "Mid America Adventure — Colossus",
-              "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/colossus/",
-              "description": "Operator page says introduced in 1984."
+              "name": "Wikipedia — Colossus (Ferris wheel)",
+              "url": "https://en.wikipedia.org/wiki/Colossus_%28Ferris_wheel%29",
+              "description": "Traces the Giant Wheel from Bayou Plaza to Eureka and credits Carousel Holland. Cites contemporary local reporting for a delayed May 19 debut and the move to Missouri."
             }
           ]
         },
         {
-          "date": "1986",
+          "date": "1984-05-12",
           "sources": [
             {
-              "name": "Wikipedia — Mid America Adventure",
-              "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure",
-              "description": "Opened 2026-12-09. Used with the operator or Coasterpedia. Former-attraction rows used alone are draft records."
-            },
-            {
-              "name": "Coasterpedia — Mid America Adventure",
-              "url": "https://coasterpedia.net/wiki/Mid_America_Adventure",
-              "description": "Opened 2026-12-09. Current and past attraction tables."
+              "name": "Coasterpedia — Colossus at Mid America Adventure",
+              "url": "https://coasterpedia.net/wiki/Colossus_%28Mid_America_Adventure%29",
+              "description": "Traces the Six Flags acquisition and reassembly to the March 6, 1986 St. Louis Post-Dispatch. Gives May 12 for the New Orleans opening, April 18, 1986 for Missouri and C.A.H. as builder."
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "date": "1984-11-11",
+      "title": "Exposition closes",
+      "description": "The fair closed to visitors.",
       "sources": [
         {
-          "name": "Mid America Adventure — Colossus",
-          "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/colossus/",
-          "description": "Operator page. Checked 2026-12-09. Says Huss, introduced in 1984, and 184 feet high. Manufacturer and year stay unresolved."
-        },
-        {
-          "name": "Wikipedia — Mid America Adventure",
-          "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure",
-          "description": "Opened 2026-12-09. Used with the operator or Coasterpedia. Former-attraction rows used alone are draft records."
-        },
-        {
-          "name": "Coasterpedia — Mid America Adventure",
-          "url": "https://coasterpedia.net/wiki/Mid_America_Adventure",
-          "description": "Opened 2026-12-09. Current and past attraction tables."
+          "name": "Bureau International des Expositions — Expo 1984 New Orleans",
+          "url": "https://bie-expo.bie-paris.org/site/en/1984-new-orleans"
         }
       ],
       "changes": [
         {
           "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "1986-04-18",
+      "title": "Opens as Colossus in Missouri",
+      "description": "Six Flags bought the wheel after the exposition and had it reassembled at Six Flags Over Mid-America.",
+      "sources": [
+        {
+          "name": "Six Flags St. Louis — Physics Day Teacher Manual, p. 52",
+          "url": "https://midamericaadventure.enchantedparks.com/wp-content/uploads/sites/8/2026/04/physics-day-teacher-manual-st-louis-pdf-11.4.25.pdf#page=54"
+        },
+        {
+          "name": "Coasterpedia — Colossus at Mid America Adventure",
+          "url": "https://coasterpedia.net/wiki/Colossus_%28Mid_America_Adventure%29"
+        },
+        {
+          "name": "Wikipedia — Colossus (Ferris wheel)",
+          "url": "https://en.wikipedia.org/wiki/Colossus_%28Ferris_wheel%29"
+        },
+        {
+          "name": "Wikipedia — Mid America Adventure",
+          "url": "https://en.wikipedia.org/wiki/Mid_America_Adventure"
+        },
+        {
+          "name": "Coasterpedia — Mid America Adventure",
+          "url": "https://coasterpedia.net/wiki/Mid_America_Adventure"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "louisiana-world-exposition",
+          "newValue": "q261618"
+        },
+        {
+          "path": "name",
+          "oldValue": "Giant Wheel",
+          "newValue": "Colossus"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
           "newValue": "operating"
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "oldValue": "louisiana-world-exposition-bayou-plaza"
+        },
+        {
+          "path": "slug",
+          "oldValue": "giant-wheel",
+          "newValue": "maa-colossus"
         }
       ]
     }
   ],
   "trajectory": {
-    "metrics": {
-      "heightM": 56.08
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 55,
+          "sources": [
+            {
+              "name": "Six Flags St. Louis — Physics Day Teacher Manual, p. 52",
+              "url": "https://midamericaadventure.enchantedparks.com/wp-content/uploads/sites/8/2026/04/physics-day-teacher-manual-st-louis-pdf-11.4.25.pdf#page=54",
+              "description": "The technical sheet for Colossus gives a greatest height of 55 m. The installation-specific measurement takes precedence over promotional copy."
+            }
+          ]
+        },
+        {
+          "value": 56.08,
+          "sources": [
+            {
+              "name": "Mid America Adventure — Colossus",
+              "url": "https://midamericaadventure.enchantedparks.com/rides-and-experiences/attractions/colossus/",
+              "description": "The operator advertises 184 feet in Missouri."
+            }
+          ]
+        }
+      ]
     }
+  },
+  "rideModel": "unknown",
+  "capacity": {
+    "ridersPerHour": 1280,
+    "ridersPerHourMethod": "claimed"
   }
 }
