@@ -1,3 +1,3 @@
 # Legend Siam
 
-Publication depends on a current operating status. [Pattaya Mail](https://www.pattayamail.com/latestnews/news/spectacular-loy-krathong-celebration-with-free-entry-and-thrilling-attractions-at-legend-siam-480307) confirms rides in November 2024. The [May 2026 filing](https://market.sec.or.th/public/idisc/Download?FILEID=dat%2Fnews%2F202605%2F0305NWS150520260935003350E.pdf#page=7) concerns a proposed property sale. Check later transaction disclosures and dated visitor notices for continued public access or closure before publishing.
+[Stella X](https://market.sec.or.th/public/idisc/Download?FILEID=dat%2Fnews%2F202611%2F0305NWS131120262137157390E.pdf#page=4) confirms final payment. Look for a registered transfer or current visitor terms identifying the property owner and the company operating the park after the sale. [Public admission](https://web.hungryhub.com/en/restaurants/legend-siam-pattaya/package/27462) does not identify those companies.

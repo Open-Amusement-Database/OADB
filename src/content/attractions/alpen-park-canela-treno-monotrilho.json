@@ -1,0 +1,92 @@
+{
+  "id": "alpen-park-canela-treno-monotrilho",
+  "slug": "alpen-park-canela-treno-monotrilho",
+  "draft": false,
+  "name": "Trenó Monotrilho",
+  "parkId": "alpen-park-canela",
+  "status": "underConstruction",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "Sunkid’s single-rail mountain coaster will cross the original Trenó track four times. The design includes a panoramic helix.",
+  "rideModel": {
+    "rideModelId": "sunkid-mountain-coaster"
+  },
+  "manufacturerIds": [
+    "sunkid"
+  ],
+  "capacity": {
+    "ridersPerHour": 300,
+    "ridersPerHourMethod": "claimed",
+    "notes": "Design capacity announced by Alpen Park."
+  },
+  "vehicles": {
+    "seatsPerVehicle": 2
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "lengthM": 530
+  },
+  "sources": [
+    {
+      "name": "Alpen Park — visitor information",
+      "url": "https://www.alpenpark.com.br/",
+      "description": "The park promotes the forthcoming ride as a trenó monotrilho."
+    },
+    {
+      "name": "Alpen Park — single-rail mountain coaster announcement",
+      "url": "https://www.alpenpark.com.br/alpen-park-tera-em-2026-o-primeiro-treno-de-trilho-unico-da-america-latina/",
+      "description": "Alpen Park describes the proposed 530 m course, single or double occupancy and projected throughput."
+    },
+    {
+      "name": "Expansão — site visit by Sunkid engineer Wolfgang Lindorfer",
+      "url": "https://expansao.co/alpen-park-recebe-visita-tecnica-de-engenheiro-austriaco-da-fabricante-de-novo-treno/",
+      "description": "Sunkid’s engineer describes a gravity-powered Mountain Coaster and construction progress."
+    },
+    {
+      "name": "Turismo & Eventos — interview with Renato Fensterseifer Junior at Festuris 2026",
+      "url": "https://jornalturismoeeventos.com.br/alpen-park-novo-treno-cruzamento-pistas-canela-festuris-2026/",
+      "description": "The CEO confirmed separate tracks and revised the anticipated opening to the first half of 2027."
+    }
+  ],
+  "history": [
+    {
+      "date": "2025-12-02",
+      "title": "Alpen Park announces a second mountain coaster",
+      "sources": [
+        {
+          "name": "Alpen Park — single-rail mountain coaster announcement",
+          "url": "https://www.alpenpark.com.br/alpen-park-tera-em-2026-o-primeiro-treno-de-trilho-unico-da-america-latina/"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "planned"
+        }
+      ]
+    },
+    {
+      "date": "2026-08",
+      "title": "Track supports in place",
+      "description": "The park reported that the supports were already installed by its 23rd anniversary.",
+      "sources": [
+        {
+          "name": "SINDEPAT — Alpen Park at 23",
+          "url": "https://sindepat.com.br/blogpost2/alpen-park-completa-23-anos-e-anuncia-novos-carrinhos-bate-bate"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "planned",
+          "newValue": "underConstruction"
+        }
+      ]
+    }
+  ]
+}

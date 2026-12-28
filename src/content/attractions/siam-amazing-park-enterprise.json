@@ -1,0 +1,84 @@
+{
+  "id": "siam-amazing-park-enterprise",
+  "slug": "enterprise",
+  "name": "Enterprise",
+  "parkId": "q1016030",
+  "status": "operating",
+  "draft": false,
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "huss-enterprise"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "sources": [
+    {
+      "name": "JPCC — Archived ride sale list",
+      "url": "https://web.archive.org/web/20070715021800/http://www.jerudong-park.com:80/news/rides4sale.htm",
+      "description": "Identifies the installation and gives 1995-07 as the installation month. The archived offer does not identify a buyer."
+    },
+    {
+      "name": "Onride — Enterprise installation and sightings",
+      "url": "https://onride.de/viewtopic.php?t=78129",
+      "description": "Identifies Jerudong as the former operator of the Bangkok HUSS unit and embeds dated footage from 2014 and 2015."
+    },
+    {
+      "name": "Onride — HUSS Enterprise registry",
+      "url": "https://klassik.onride.de/viewtopic.php?filter=important&t=27288",
+      "description": "The specialist registry records the move and references a Jerudong sale photograph."
+    },
+    {
+      "name": "Siam Amazing Park — Official map",
+      "url": "https://www.siamamazingpark.com/en/plan-map",
+      "description": "Identifies the Bangkok installation in Xtreme World."
+    }
+  ],
+  "history": [
+    {
+      "date": "1995-07",
+      "title": "Installation recorded by JPCC",
+      "sources": [
+        {
+          "name": "JPCC — Archived ride sale list",
+          "url": "https://web.archive.org/web/20070715021800/http://www.jerudong-park.com:80/news/rides4sale.htm",
+          "description": "Identifies the installation and gives 1995-07 as the installation month. The archived offer does not identify a buyer."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q6185044"
+        }
+      ]
+    },
+    {
+      "date": "2014",
+      "title": "Documented at Siam Park City",
+      "sources": [
+        {
+          "name": "Onride — Enterprise installation and sightings",
+          "url": "https://onride.de/viewtopic.php?t=78129",
+          "description": "Identifies Jerudong as the former operator of the Bangkok HUSS unit and embeds dated footage from 2014 and 2015."
+        },
+        {
+          "name": "Onride — HUSS Enterprise registry",
+          "url": "https://klassik.onride.de/viewtopic.php?filter=important&t=27288",
+          "description": "The specialist registry records the move and references a Jerudong sale photograph."
+        },
+        {
+          "name": "Siam Amazing Park — Official map",
+          "url": "https://www.siamamazingpark.com/en/plan-map",
+          "description": "Identifies the Bangkok installation in Xtreme World."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q6185044",
+          "newValue": "q1016030"
+        }
+      ]
+    }
+  ]
+}

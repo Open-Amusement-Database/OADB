@@ -56,14 +56,14 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
       : ride.standaloneAddress ? <a href="/attractions/standalone">Browse permanent rides outside amusement parks</a>
       : <a href="/attractions">Browse all attractions</a>}
   </p>
-  <div class:list={[photos.length > 1 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
+  <div class:list={[photos.length > 0 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
     <section class="content-section" aria-labelledby="details-heading">
       <h2 id="details-heading" class="text-xl font-semibold">Ride details</h2>
       {ride.travelling && <p class="mt-2">{ride.travelling.description}</p>}
       {!count && ride.description && <p class="mt-2">{ride.description}</p>}
       <AttractionCredits {...details} />
     </section>
-    {photos.length > 1 && <AttractionGallery photos={photos} subjectName={page.name} />}
+    {photos.length > 0 && <AttractionGallery photos={photos} subjectName={page.name} />}
   </div>
 
   {count > 0 && <section class="content-section" aria-labelledby="installations-heading">

@@ -3,10 +3,39 @@
   "slug": "new-world-amusement-park",
   "wikidataId": "Q16259504",
   "name": "New World Amusement Park",
-  "status": "operating",
+  "localName": "新世界游艺场",
+  "status": "defunct",
   "address": {
-    "locality": "Unknown",
+    "locality": "Jalan Besar",
     "countryCode": "SG"
   },
-  "draft": true
+  "draft": true,
+  "sources": [
+    {
+      "name": "Singaporean Mandarin Database — 新世界",
+      "url": "https://www.languagecouncils.sg/mandarin/en/learning-resources/singaporean-mandarin-database/terms/new-world-amusement-park",
+      "description": "Identifies New World Amusement Park as 新世界游艺场 at the junction of Serangoon and Kitchener roads in Singapore. The park was demolished after it closed in 1987."
+    }
+  ],
+  "history": [
+    {
+      "date": "1987",
+      "title": "New World Amusement Park closes",
+      "description": "A shopping mall, housing and a public park later replaced the amusement park.",
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Urban Redevelopment Authority — Jalan Besar Conservation Area",
+          "url": "https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/jlnbsr/",
+          "description": "Places New World in Jalan Besar north of Kitchener Road, dates its closure to 1987 and describes the redevelopment and reconstructed gateway."
+        }
+      ]
+    }
+  ]
 }

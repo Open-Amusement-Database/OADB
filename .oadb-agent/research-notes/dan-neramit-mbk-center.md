@@ -1,3 +1,3 @@
 # Dan Neramit at MBK Center
 
-[The Standard](https://thestandard.co/onthisday-28052543/) places the indoor branch on the eighth floor of MBK and reports a fire in 1995–1997. The name is descriptive. Check period mall directories and fire coverage for its signage, mechanical ride lineup and closure date before publishing. Avoid transferring rides from the outdoor park.
+[Marketeer](https://marketeeronline.co/archives/337701) confirms the branch and the fire. Look for an eighth-floor Mahboonkrong directory, tickets or a contemporary fire report from 1995–1997 to establish signage, individual rides, the precise space and the last day of admission. [The Standard](https://thestandard.co/onthisday-28052543/) lists rides for the outdoor park only.

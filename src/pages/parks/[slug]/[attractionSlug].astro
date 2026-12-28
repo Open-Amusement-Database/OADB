@@ -154,7 +154,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     attribution={primaryImage?.attribution}
   />
 
-  <div class:list={[photos.length > 1 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
+  <div class:list={[photos.length > 0 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
     <section class="content-section" aria-labelledby="attraction-core-heading">
       <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>
       <p class="mt-2">
@@ -194,7 +194,7 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
       </p>)}
     </section>
 
-    {photos.length > 1 && <AttractionGallery photos={photos} subjectName={attraction.data.name} />}
+    {photos.length > 0 && <AttractionGallery photos={photos} subjectName={attraction.data.name} />}
   </div>
 
   {!!attraction.data.eventAppearances?.length && <section class="content-section" aria-labelledby="appearances-heading">

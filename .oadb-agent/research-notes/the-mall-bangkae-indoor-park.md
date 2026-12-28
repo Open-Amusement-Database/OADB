@@ -1,3 +1,3 @@
-# The Mall Bangkae indoor amusement park
+# Fantasia Village at The Mall Bangkae
 
-The name is descriptive and operating reflects the last [indoor park account](https://www.thai2siam.com/business/bangkok/attractions/amusement-parks/fantasia-lagoon). Compare dated floor plans and ride photographs before publication to establish the original brand, ride offering, closure or continuity with [Joyliday](https://sg.trip.com/moments/detail/bangkok-191-122018318/). Exclude the rooftop water park.
+Compare the [fourth-floor layout](https://www.bangkok-life-blog.com/entry/the-mall-bangkae) with a pre-renovation floor plan or closure notice to locate the original space and date the final season. The [July 2024 account](https://www.youtube.com/watch?v=Mol0jiSrVNI) describes the carousel after the move.

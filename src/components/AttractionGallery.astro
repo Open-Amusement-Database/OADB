@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
+import FontAwesomeIcon from "./FontAwesomeIcon.astro";
 
 import type { PhotoDisplay } from "../lib/data";
 
@@ -13,6 +15,8 @@ type Props = {
 };
 
 const { subjectName, photos, embedded } = Astro.props;
+const multiple = photos.length > 1;
+const arrowClass = "grid size-12 cursor-pointer place-items-center rounded-full bg-slate-800 text-xl hover:bg-slate-700 focus-visible:outline-sky-400";
 ---
 
 <section class:list={["min-w-0", embedded ? "mt-3" : "content-section"]} aria-label={`Images of ${subjectName}`}>
@@ -22,7 +26,7 @@ const { subjectName, photos, embedded } = Astro.props;
       const label = `${subjectName}, image ${index + 1} of ${photos.length}`;
       const Author = attribution.url ? "a" : "span";
       const License = attribution.licenseUrl ? "a" : "span";
-      return <li>
+      return <li class="only:col-span-2 only:max-w-sm">
         <a href={url} data-photo aria-label={`Enlarge ${label}`} aria-haspopup="dialog"
           class="block cursor-zoom-in overflow-hidden rounded-lg bg-slate-900 outline-offset-2 hover:ring-2 hover:ring-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400">
           <Image
@@ -31,7 +35,7 @@ const { subjectName, photos, embedded } = Astro.props;
             width={640}
             height={480}
             widths={[320, 640]}
-            sizes="(min-width: 1152px) 360px, (min-width: 640px) 33vw, 50vw"
+            sizes={multiple ? "(min-width: 1152px) 360px, (min-width: 640px) 33vw, 50vw" : "(min-width: 384px) 384px, 100vw"}
             fit={fit}
             class:list={["aspect-[4/3] w-full", fit === "contain" ? "object-contain" : "object-cover"]}
           />
@@ -46,7 +50,7 @@ const { subjectName, photos, embedded } = Astro.props;
               widths={[800, 1400, 2000]}
               sizes="(min-width: 1152px) 1080px, 94vw"
               fit="contain"
-              class="mx-auto max-h-[72dvh] max-w-full object-contain"
+              class="mx-auto max-h-[clamp(45dvh,94dvh-10rem,72dvh)] max-w-full object-contain"
             />
             <figcaption class="px-4 py-3 break-words">
               {caption && <p class="mb-1 text-slate-100">{caption}</p>}
@@ -66,27 +70,70 @@ const { subjectName, photos, embedded } = Astro.props;
     <form method="dialog" class="flex justify-end p-1">
       <button autofocus class="min-h-11 cursor-pointer rounded-lg px-4 text-sm hover:bg-slate-800 focus-visible:outline-sky-400">Close</button>
     </form>
-    <div data-selected-photo></div>
+    <div class:list={[multiple && "grid grid-cols-2 items-center gap-2 pb-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-2"]}>
+      <div data-selected-photo aria-live="polite" aria-atomic="true"
+        class:list={[multiple && "col-span-2 min-w-0 touch-pan-y touch-pinch-zoom sm:col-span-1 sm:col-start-2 sm:row-start-1"]}></div>
+      {multiple && <>
+        <button type="button" data-previous aria-label="Previous image" class:list={[arrowClass, "justify-self-end"]}>
+          <FontAwesomeIcon icon={faChevronLeft} />
+        </button>
+        <button type="button" data-next aria-label="Next image" class={arrowClass}>
+          <FontAwesomeIcon icon={faChevronRight} />
+        </button>
+      </>}
+    </div>
   </dialog>
 </section>
 
 <script>
   for (const dialog of document.querySelectorAll<HTMLDialogElement>("[data-attraction-lightbox]")) {
-    const selected = dialog.querySelector("[data-selected-photo]")!;
-    for (const link of dialog.parentElement!.querySelectorAll<HTMLAnchorElement>("[data-photo]")) {
+    const selected = dialog.querySelector<HTMLElement>("[data-selected-photo]")!;
+    const links = dialog.parentElement!.querySelectorAll<HTMLAnchorElement>("[data-photo]");
+    let current = 0;
+
+    function show(index: number) {
+      current = (index + links.length) % links.length;
+      const template = links[current].nextElementSibling as HTMLTemplateElement;
+      if (selected.contains(document.activeElement)) dialog.querySelector<HTMLButtonElement>("form button")?.focus();
+      selected.replaceChildren(template.content.cloneNode(true));
+      dialog.scrollTop = 0;
+    }
+
+    links.forEach((link, index) => {
       link.addEventListener("click", (event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const template = link.nextElementSibling;
-        if (!(template instanceof HTMLTemplateElement)) return;
         event.preventDefault();
-        selected.replaceChildren(template.content.cloneNode(true));
+        show(index);
         dialog.showModal();
       });
-    }
+    });
     dialog.addEventListener("click", (event) => {
       if (event.target !== dialog) return;
       const { left, right, top, bottom } = dialog.getBoundingClientRect();
       if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+    });
+
+    if (links.length < 2) continue;
+    dialog.querySelector("[data-previous]")!.addEventListener("click", () => show(current - 1));
+    dialog.querySelector("[data-next]")!.addEventListener("click", () => show(current + 1));
+    dialog.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+
+    let start: Touch | undefined;
+    selected.addEventListener("touchstart", (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    selected.addEventListener("touchend", (event) => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = undefined;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
     });
   }
 </script>

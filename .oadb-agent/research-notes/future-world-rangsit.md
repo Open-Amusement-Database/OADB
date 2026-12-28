@@ -1,3 +1,3 @@
 # Future World
 
-The [photo caption](https://www.soccersuck.com/boards/topic/1904025/1) suggests a park that ceased operating. [CoasterForce](https://coasterforce.com/forums/threads/unsolved-coaster-mysteries.42942/page-2) describes a halted development. Defunct refers to the end of the project. Find dated tickets, advertising or developer reports establishing the footprint and whether the park opened before publishing.
+The [2008 recollection](https://themeparkreview.com/forum/topic/21913-siampark-thailand-my-first-post/#comment-535458) and [2018 account](https://coasterforce.com/forums/threads/unsolved-coaster-mysteries.42942/page-2) support an unfinished project. Look for a 1995–97 Future Park site plan locating the area behind the mall and period admission material to test whether any part opened independently.

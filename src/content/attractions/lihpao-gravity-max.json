@@ -1,0 +1,121 @@
+{
+  "id": "lihpao-gravity-max",
+  "slug": "lihpao-gravity-max",
+  "draft": false,
+  "name": "Gravity Max",
+  "parkId": "lihpao-discovery-world",
+  "status": "operating",
+  "attractionType": "ride",
+  "enclosingParkRegionId": "lihpao-exciting-paradise",
+  "description": "搶救地心. The train stops on a horizontal section of track that tilts through 90 degrees. After the vertical drop the train passes through a loop and a helix.",
+  "sources": [
+    {
+      "name": "Discovery World — 搶救地心",
+      "url": "https://www.lihpaoresort.com/LihpaolandApp/facility/discover",
+      "description": "The current entry describes the ride and its boarding conditions. Gives 94 km/h, 4.5 g and 35 m above grade. Its nearly 50 m headline is ambiguous. The height filter says 145 cm while the warning and map say 140 cm."
+    },
+    {
+      "name": "Discovery World — 1 December 2026 visitor map",
+      "url": "https://www.lihpaoresort.com/LihpaolandApp/parkmap/DownloadMapByDiscover",
+      "description": "Marker 46 identifies 搶救地心 on the Discovery World plan."
+    },
+    {
+      "name": "Discovery World — July to December 2026 certificates",
+      "url": "https://www.lihpaoresort.com/LihpaolandApp/Api/HomeApi/GetFeCertificateListByZoneId?zoneId=1",
+      "description": "The operator publishes current certificates for 20 land-park machines. The bumper cars appear separately on the visitor roster. The register uses 銀河旋風 for 銀河炫風."
+    },
+    {
+      "name": "ParkVault — Vekoma Tilt Coaster",
+      "url": "https://parkvault.net/2019/11/06/tilt-coasters-motorcyles-and-other-innovations-part-6a-of-the-vekoma-retrospective/",
+      "description": "Identifies the original Gravity Max installation, completed in 2001, its MK-1211 train, 114-foot lift, vertical tilt, loop and helix. The later Cliffhanger layout differs."
+    },
+    {
+      "name": "Roller Coaster Philosophy — Discovery World visit",
+      "url": "https://www.rollercoasterphilosophy.com/2011/discovery-world/",
+      "description": "Reports a 2002 opening and a six-car, 24-passenger train on the earlier visit. The current park specifies a 20-person operating load."
+    },
+    {
+      "name": "Lihpao Resort — English visitor guide",
+      "url": "https://www.lihpaoresort.com/LihpaolandApp/Content/EN/",
+      "description": "Names the resort, Discovery World with Gravity Max, and Mala Bay. Lists the hotel, outlet mall, race track, escape rooms and Sky Dream separately. Gives the shared visitor address."
+    },
+    {
+      "name": "Taichung — Gravity Max certificate",
+      "url": "https://www.lihpaoresort.com/LihpaolandApp/Api/FileHelperApi/Image?tableName=FeCertificate&systemId=&fileName=8c085a1e-c027-49eb-bd28-18dc43e1a947.jpg",
+      "description": "Identifies 搶救地心 at No. 3, Furong Road for 1 July to 31 December 2026."
+    },
+    {
+      "name": "Vekoma — Tilt Coasters",
+      "url": "https://www.vekoma.com/tilt-coasters",
+      "description": "Describes subsequent changes to the tilt system."
+    }
+  ],
+  "history": [
+    {
+      "date": "2001",
+      "title": "Construction completed",
+      "sources": [
+        {
+          "name": "ParkVault — Vekoma Tilt Coaster",
+          "url": "https://parkvault.net/2019/11/06/tilt-coasters-motorcyles-and-other-innovations-part-6a-of-the-vekoma-retrospective/",
+          "description": "Identifies the original Gravity Max installation, completed in 2001, its MK-1211 train, 114-foot lift, vertical tilt, loop and helix. The later Cliffhanger layout differs."
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "Opens to riders",
+      "sources": [
+        {
+          "name": "Roller Coaster Philosophy — Discovery World visit",
+          "url": "https://www.rollercoasterphilosophy.com/2011/discovery-world/",
+          "description": "Reports a 2002 opening and a six-car, 24-passenger train on the earlier visit. The current park specifies a 20-person operating load."
+        }
+      ]
+    },
+    {
+      "date": "2002-09-17",
+      "title": "Individual ride permit approved",
+      "sources": [
+        {
+          "name": "Taichung — individual ride approvals and operating list, 2014",
+          "url": "https://www.nlma.gov.tw/uploads/files/0f60b168d7e72b29208b79889e31250b.pdf#page=57",
+          "description": "Lists 23 operating rides and their individual approvals on the following pages. Permit dates document installation, not first public rides."
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "model": "MK-1211",
+    "restraintType": "overTheShoulder"
+  },
+  "capacity": {
+    "simultaneousRiders": 20,
+    "notes": "Current published load per train. Earlier reports describe 24 seats."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "metrics": {
+      "maxSpeedKmh": 94,
+      "maxGForce": 4.5,
+      "heightM": 35,
+      "steepestDropDeg": 90,
+      "inversionsCount": 1
+    }
+  },
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "vekoma-tilt-coaster"
+  },
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "imageIds": [
+    "e9d28a55-f65c-4db7-8eda-66fabb0dbfd4",
+    "8e3f4282-29d6-40e1-afc5-9c5b331025f8",
+    "381365a7-ae9d-4cf7-b570-90c7d3c4ef58"
+  ],
+  "primaryImageId": "e9d28a55-f65c-4db7-8eda-66fabb0dbfd4"
+}
