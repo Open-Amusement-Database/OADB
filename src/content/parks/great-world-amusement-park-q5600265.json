@@ -7,17 +7,91 @@
   "status": "defunct",
   "address": {
     "locality": "Singapore",
-    "countryCode": "SG"
+    "countryCode": "SG",
+    "region": "Central Region"
   },
-  "draft": true,
+  "draft": false,
   "sources": [
     {
       "name": "Singapore Chinese Cultural Centre — 新加坡早年的游艺场",
       "url": "https://culturepaedia.singaporeccc.org.sg/zh/popular-culture/amusement-parks-in-early-singapore/",
       "description": "Identifies 大世界游艺场 in a 1950s photograph and places the park on Kim Seng Road in Singapore. The shopping mall on the site takes its name from the park."
+    },
+    {
+      "name": "Wikidata — Q5600265",
+      "url": "https://www.wikidata.org/wiki/Q5600265",
+      "description": "The estimated point is in the Kim Seng Road, River Valley Road and Zion Road area, subsequently redeveloped as Great World City."
+    },
+    {
+      "name": "OpenStreetMap contributors — Central Region",
+      "url": "https://www.openstreetmap.org/node/1932320732",
+      "description": "Reverse lookup of the estimated location identifies Central Region at administrative level 5 (ODbL). The current map feature does not establish historical boundaries."
+    },
+    {
+      "name": "National Library Singapore — Old-world Amusement Parks",
+      "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+      "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+    },
+    {
+      "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+      "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+      "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
+    },
+    {
+      "name": "Shaw — Great World and New World",
+      "url": "https://shaw.sg/amusementparks",
+      "description": "Confirms the 1964 closure and gives 1978 for the sale of the 4.6-hectare property."
+    },
+    {
+      "name": "Wikipedia — Great World Amusement Park",
+      "url": "https://en.wikipedia.org/wiki/Great_World_Amusement_Park",
+      "description": "Identifies rides at Great World specifically and describes the indoor Ghost Train."
     }
   ],
   "history": [
+    {
+      "date": "1931-06-01",
+      "title": "Great World opens on Kim Seng Road",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        }
+      ],
+      "description": "The initial site covered 6.8 acres.",
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "title": "Shaw Brothers acquires Great World",
+      "dateCandidates": [
+        {
+          "date": "1940",
+          "sources": [
+            {
+              "name": "National Library Singapore — Old-world Amusement Parks",
+              "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+              "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+            }
+          ]
+        },
+        {
+          "date": "1941",
+          "sources": [
+            {
+              "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+              "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+              "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "1964",
       "title": "Great World Amusement Park closes",
@@ -41,6 +115,68 @@
           "description": "The timeline confirms the 1964 closure, identifies the businesses that stayed open and records the site's redevelopment as Great World City in 1997."
         }
       ]
+    },
+    {
+      "title": "Former park property sold for redevelopment",
+      "dateCandidates": [
+        {
+          "date": "1978",
+          "sources": [
+            {
+              "name": "Shaw — Great World and New World",
+              "url": "https://shaw.sg/amusementparks",
+              "description": "Confirms the 1964 closure and gives 1978 for the sale of the 4.6-hectare property."
+            }
+          ]
+        },
+        {
+          "date": "1979",
+          "sources": [
+            {
+              "name": "National Library Singapore — Old-world Amusement Parks",
+              "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+              "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+            }
+          ]
+        }
+      ],
+      "description": "The National Library dates the purchase by Robert Kuok to 1979. Shaw dates its sale to the previous year."
     }
-  ]
+  ],
+  "geo": {
+    "lat": 1.29375,
+    "lng": 103.83194444444445,
+    "approximate": true
+  },
+  "timezone": "Asia/Singapore",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 5,
+      "name": "Central Region"
+    }
+  ],
+  "ownership": [
+    {
+      "organizationId": "shaw-organisation",
+      "notes": "Shaw owned the amusement park at closure. Sources differ on the acquisition and later land sale dates.",
+      "sources": [
+        {
+          "name": "National Library Singapore — Old-world Amusement Parks",
+          "url": "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-1-apr-jun-2016-old-world-amusement/",
+          "description": "Documents the three parks’ opening dates, sites, entertainments and changes of ownership."
+        },
+        {
+          "name": "Shaw — Great World and New World",
+          "url": "https://shaw.sg/amusementparks",
+          "description": "Confirms the 1964 closure and gives 1978 for the sale of the 4.6-hectare property."
+        },
+        {
+          "name": "Singapore Chinese Cultural Centre — Amusement parks in early Singapore",
+          "url": "https://culturepaedia.singaporeccc.org.sg/popular-culture/amusement-parks-in-early-singapore/",
+          "description": "Traces the parks’ attractions, changes of management and eventual redevelopment."
+        }
+      ]
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Great_World_Amusement_Park"
 }
