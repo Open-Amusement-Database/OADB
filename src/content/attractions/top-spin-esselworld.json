@@ -7,13 +7,361 @@
   "status": "defunct",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Inverting gondola thrill ride.",
+  "description": "Two arms lifted a 40-seat gondola that could turn independently. At EsselWorld the two-minute ride included bursts of water.",
   "sources": [
     {
-      "name": "English Wikipedia — EsselWorld",
+      "name": "EsselWorld — English Wikipedia",
       "url": "https://en.wikipedia.org/wiki/EsselWorld",
-      "description": "Historical ride roster and closure status for EsselWorld. Checked 2026-12-01."
+      "description": "Dates permanent closure of the dry park to April 2022."
+    },
+    {
+      "name": "Game Machine, 1 December 1991, p. 3",
+      "url": "https://onitama.tv/gamemachine/pdf/19911201p.pdf#page=2",
+      "description": "Reports Japan’s first HUSS Top Spin entering service on 14 September at Toshimaen. ミゼッティ工業 supplied it. Two rows of 20 riders reached 17 m."
+    },
+    {
+      "name": "としまえん — 全機種のりもの一覧, 2002-04-05",
+      "url": "https://web.archive.org/web/20020405062910id_/http://www.toshimaen.co.jp/park/ride_all.html",
+      "description": "Lists Top Spin Hard and Top Spin Super Hard separately."
+    },
+    {
+      "name": "としまえん — 全機種のりもの一覧, 2002-06-06",
+      "url": "https://web.archive.org/web/20020606053238id_/http://www.toshimaen.co.jp/park/ride_all.html",
+      "description": "The June list retains Hard alone, before the 2003 opening of Niwa no Yu."
+    },
+    {
+      "name": "としまえんの乗り物 — Japanese Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/としまえんの乗り物",
+      "description": "Describes the original machine as Hard, the second HUSS ride as Super Hard and the latter’s five successive rolls. Dates the addition to 1993."
+    },
+    {
+      "name": "としまえん — 全機種のりもの一覧, 2007-10-14",
+      "url": "https://web.archive.org/web/20071014025941id_/http://toshimaen.co.jp/park/ride_all.html",
+      "description": "Still lists Top Spin Hard at the 140 cm threshold on 14 October."
+    },
+    {
+      "name": "としまえん — 全機種のりもの一覧, 2007-11-01",
+      "url": "https://web.archive.org/web/20071101080625id_/http://www.toshimaen.co.jp/park/ride_all.html",
+      "description": "The 1 November directory omits the remaining Top Spin."
+    },
+    {
+      "name": "練馬・桜台情報局 — 94年の歴史展, former ride sites",
+      "url": "https://s-nerima.jp/wp/146375",
+      "description": "The 2020 sign dates Top Spin to 1991–2004. Dated accounts of riding it in 2005 and 2006 and the operator’s 2007 directory show that it lasted longer."
+    },
+    {
+      "name": "むろやんの日記 — 6 June 2005",
+      "url": "https://muroyan.hatenablog.jp/entry/20050606",
+      "description": "The author describes riding Top Spin at Toshimaen."
+    },
+    {
+      "name": "Heartail — 26 November 2006 visit",
+      "url": "https://heartail.blog.fc2.com/blog-entry-617.html",
+      "description": "The rider recalls being held upside down on Top Spin with their mother."
+    },
+    {
+      "name": "Freizeitparkweb — Prater 2008",
+      "url": "https://freizeitparkweb.de/?forum=DCForumID39&thread=3122",
+      "description": "In post 24, mb81 identifies the site for the Toshimaen Top Spin on 2 February. Posts 7 and 9 document the Japanese origin and the Vienna refurbishment. The December rumour of a Chinese origin preceded the identification."
+    },
+    {
+      "name": "Reinhard Engel — Der Prater, 9 June 2008, Prater archive",
+      "url": "https://www.prater-archiv.at/DownloadFile.php?PressId=1077375#page=2",
+      "description": "Reports that Top Spin had opened in Vienna that spring."
+    },
+    {
+      "name": "Onride — Thorsten Janke, Top Spin at EsselWorld",
+      "url": "https://onride.de/viewtopic.php?t=46413",
+      "description": "Traces the Toshimaen machine through Stefan Sittler in Vienna to Mumbai. The 1 September 2008 post cites Martin Bauer’s photograph for serial 58 786. Posts in October 2012 and April 2013 cover removal and reopening."
+    },
+    {
+      "name": "Freizeitparkweb — Prater 2013",
+      "url": "https://freizeitparkweb.de/?forum=DCForumID39&thread=4231",
+      "description": "On 31 December 2012 mb81 reports the dismantling. A later update shows children’s rides on the former pitch."
+    },
+    {
+      "name": "Onride — HUSS Top Spin register",
+      "url": "https://onride.de/viewtopic.php?t=11921",
+      "description": "Lists HUSS 58 786 at Toshimaen, the Prater and EsselWorld. The editor questions which intensity name belonged to this unit."
+    },
+    {
+      "name": "Coasterpedia — Top Spin at EsselWorld",
+      "url": "https://coasterpedia.net/wiki/Top_Spin_%28EsselWorld%29",
+      "description": "Traces 58 786 to the first Toshimaen installation in 1991, then Vienna and Mumbai. The listed 2004 Tokyo end predates first-hand ride reports."
+    },
+    {
+      "name": "The Indian Express — Let’s Take a Spin, 20 April 2013",
+      "url": "https://indianexpress.com/article/cities/pune/let-s-take-a-spin/",
+      "description": "Reports the recent launch of the European import at EsselWorld. Describes a 40-person gondola, water jets and a two-minute ride."
+    },
+    {
+      "name": "Kirmesforum — Top Spin im Prater",
+      "url": "https://www.kirmesforum.de/threads/top-spin-im-prater.3222/",
+      "description": "Reports in February and May 2008 identify the Sittler family and the construction of foundations for the second-hand park ride."
+    },
+    {
+      "name": "Onride — HUSS Top Spin discussion, 26 July 2005",
+      "url": "https://onride.de/viewtopic.php?t=11928",
+      "description": "Janke discusses the Super Hard wording on a photo of a different unit already in Russia in 2005. Hard was still at Toshimaen."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1991-09-14",
+      "title": "Japan’s first Top Spin opens",
+      "description": "Toshimaen introduced the HUSS ride in Tokyo. Two rows of 20 riders rose 17 metres above the ground.",
+      "sources": [
+        {
+          "name": "Game Machine, 1 December 1991, p. 3",
+          "url": "https://onitama.tv/gamemachine/pdf/19911201p.pdf#page=2",
+          "description": "Reports Japan’s first HUSS Top Spin entering service on 14 September at Toshimaen. ミゼッティ工業 supplied it. Two rows of 20 riders reached 17 m."
+        },
+        {
+          "name": "Coasterpedia — Top Spin at EsselWorld",
+          "url": "https://coasterpedia.net/wiki/Top_Spin_%28EsselWorld%29",
+          "description": "Traces 58 786 to the first Toshimaen installation in 1991, then Vienna and Mumbai. The listed 2004 Tokyo end predates first-hand ride reports."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-maschinenfabrik"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-top-spin"
+          }
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "simultaneousRiders": 40
+          }
+        }
+      ]
+    },
+    {
+      "date": "1993",
+      "title": "Top Spin becomes Hard",
+      "description": "A second unit called Super Hard joined the original. The park billed the pair as Top Spin W.",
+      "sources": [
+        {
+          "name": "としまえんの乗り物 — Japanese Wikipedia",
+          "url": "https://ja.wikipedia.org/wiki/としまえんの乗り物",
+          "description": "Describes the original machine as Hard, the second HUSS ride as Super Hard and the latter’s five successive rolls. Dates the addition to 1993."
+        },
+        {
+          "name": "るるぶKids — トップスピンW",
+          "url": "https://kids.rurubu.jp/article/31784/",
+          "description": "Photographs and names the two adjacent machines. Recollection ties the first withdrawal to the spa’s 2003 opening. The park had dropped Super Hard from the list by June 2002."
+        },
+        {
+          "name": "としまえん — 全機種のりもの一覧, 2002-04-05",
+          "url": "https://web.archive.org/web/20020405062910id_/http://www.toshimaen.co.jp/park/ride_all.html",
+          "description": "Lists Top Spin Hard and Top Spin Super Hard separately."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "トップスピン",
+          "newValue": "トップスピンハード"
+        }
+      ]
+    },
+    {
+      "date": "2007",
+      "title": "Hard leaves the Tokyo ride list",
+      "description": "The last of the two Top Spins disappeared from the park’s directory between 14 October and 1 November.",
+      "sources": [
+        {
+          "name": "としまえん — 全機種のりもの一覧, 2007-10-14",
+          "url": "https://web.archive.org/web/20071014025941id_/http://toshimaen.co.jp/park/ride_all.html",
+          "description": "Still lists Top Spin Hard at the 140 cm threshold on 14 October."
+        },
+        {
+          "name": "としまえん — 全機種のりもの一覧, 2007-11-01",
+          "url": "https://web.archive.org/web/20071101080625id_/http://www.toshimaen.co.jp/park/ride_all.html",
+          "description": "The 1 November directory omits the remaining Top Spin."
+        },
+        {
+          "name": "Heartail — 26 November 2006 visit",
+          "url": "https://heartail.blog.fc2.com/blog-entry-617.html",
+          "description": "The rider recalls being held upside down on Top Spin with their mother."
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "Top Spin opens at the Prater",
+      "description": "Stefan Sittler operated the former Toshimaen ride in Vienna. The refurbished machine, HUSS 58 786, opened in the spring.",
+      "sources": [
+        {
+          "name": "Onride — Thorsten Janke, Top Spin at EsselWorld",
+          "url": "https://onride.de/viewtopic.php?t=46413",
+          "description": "Traces the Toshimaen machine through Stefan Sittler in Vienna to Mumbai. The 1 September 2008 post cites Martin Bauer’s photograph for serial 58 786. Posts in October 2012 and April 2013 cover removal and reopening."
+        },
+        {
+          "name": "Freizeitparkweb — Prater 2008",
+          "url": "https://freizeitparkweb.de/?forum=DCForumID39&thread=3122",
+          "description": "In post 24, mb81 identifies the site for the Toshimaen Top Spin on 2 February. Posts 7 and 9 document the Japanese origin and the Vienna refurbishment. The December rumour of a Chinese origin preceded the identification."
+        },
+        {
+          "name": "Reinhard Engel — Der Prater, 9 June 2008, Prater archive",
+          "url": "https://www.prater-archiv.at/DownloadFile.php?PressId=1077375#page=2",
+          "description": "Reports that Top Spin had opened in Vienna that spring."
+        },
+        {
+          "name": "Coasterpedia — Top Spin at EsselWorld",
+          "url": "https://coasterpedia.net/wiki/Top_Spin_%28EsselWorld%29",
+          "description": "Traces 58 786 to the first Toshimaen installation in 1991, then Vienna and Mumbai. The listed 2004 Tokyo end predates first-hand ride reports."
+        },
+        {
+          "name": "Kirmesforum — Top Spin im Prater",
+          "url": "https://www.kirmesforum.de/threads/top-spin-im-prater.3222/",
+          "description": "Reports in February and May 2008 identify the Sittler family and the construction of foundations for the second-hand park ride."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q423559",
+          "newValue": "q3487269"
+        },
+        {
+          "path": "name",
+          "oldValue": "トップスピンハード",
+          "newValue": "Top Spin"
+        },
+        {
+          "path": "slug",
+          "oldValue": "toshimaen-top-spin-hard",
+          "newValue": "wurstelprater-top-spin"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "huss-maschinenfabrik"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "huss-top-spin"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2012-10",
+      "title": "Dismantled in Vienna",
+      "description": "The ride came down in October. Children’s rides later occupied the site.",
+      "sources": [
+        {
+          "name": "Onride — Thorsten Janke, Top Spin at EsselWorld",
+          "url": "https://onride.de/viewtopic.php?t=46413",
+          "description": "Traces the Toshimaen machine through Stefan Sittler in Vienna to Mumbai. The 1 September 2008 post cites Martin Bauer’s photograph for serial 58 786. Posts in October 2012 and April 2013 cover removal and reopening."
+        },
+        {
+          "name": "Freizeitparkweb — Prater 2013",
+          "url": "https://freizeitparkweb.de/?forum=DCForumID39&thread=4231",
+          "description": "On 31 December 2012 mb81 reports the dismantling. A later update shows children’s rides on the former pitch."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "removed"
+        }
+      ]
+    },
+    {
+      "date": "2013-04",
+      "title": "Top Spin opens in Mumbai",
+      "description": "EsselWorld installed the former Prater ride with water jets beneath the gondola.",
+      "sources": [
+        {
+          "name": "Onride — Thorsten Janke, Top Spin at EsselWorld",
+          "url": "https://onride.de/viewtopic.php?t=46413",
+          "description": "Traces the Toshimaen machine through Stefan Sittler in Vienna to Mumbai. The 1 September 2008 post cites Martin Bauer’s photograph for serial 58 786. Posts in October 2012 and April 2013 cover removal and reopening."
+        },
+        {
+          "name": "The Indian Express — Let’s Take a Spin, 20 April 2013",
+          "url": "https://indianexpress.com/article/cities/pune/let-s-take-a-spin/",
+          "description": "Reports the recent launch of the European import at EsselWorld. Describes a 40-person gondola, water jets and a two-minute ride."
+        },
+        {
+          "name": "Coasterpedia — Top Spin at EsselWorld",
+          "url": "https://coasterpedia.net/wiki/Top_Spin_%28EsselWorld%29",
+          "description": "Traces 58 786 to the first Toshimaen installation in 1991, then Vienna and Mumbai. The listed 2004 Tokyo end predates first-hand ride reports."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q3487269",
+          "newValue": "q1650914"
+        },
+        {
+          "path": "slug",
+          "oldValue": "wurstelprater-top-spin",
+          "newValue": "top-spin-esselworld"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": "End of operation in Mumbai",
+      "description": "The ride ended its run in 2020. EsselWorld later closed permanently.",
+      "sources": [
+        {
+          "name": "Onride — HUSS Top Spin register",
+          "url": "https://onride.de/viewtopic.php?t=11921",
+          "description": "Lists HUSS 58 786 at Toshimaen, the Prater and EsselWorld. The editor questions which intensity name belonged to this unit."
+        },
+        {
+          "name": "EsselWorld — English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/EsselWorld",
+          "description": "Dates permanent closure of the dry park to April 2022."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "トップスピン",
+    "トップスピンハード",
+    "Top Spin Hard",
+    "トップスピンW",
+    "Top Spin W"
+  ],
+  "rideModel": {
+    "rideModelId": "huss-top-spin"
+  },
+  "manufacturerIds": [
+    "huss-maschinenfabrik"
+  ],
+  "capacity": {
+    "simultaneousRiders": 40,
+    "cycleTimeSeconds": 120
+  }
 }
