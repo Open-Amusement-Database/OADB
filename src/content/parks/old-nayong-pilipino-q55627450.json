@@ -6,11 +6,8 @@
   "status": "defunct",
   "address": {
     "locality": "Pasay",
-    "countryCode": "PH"
-  },
-  "administrativeRegionLevel1": {
-    "name": "Metro Manila",
-    "wikidataId": "Q13580"
+    "countryCode": "PH",
+    "region": "Metro Manila"
   },
   "draft": true,
   "sources": [
@@ -28,9 +25,41 @@
       "name": "PAL Holdings — 2025 annual report, Ground Property Leases, p. 166",
       "url": "https://phi.com.ph/wp-content/uploads/bsk-pdf-manager/2026/06/PAL-Annual-Report-JUNE.pdf#page=85",
       "description": "Philippine Airlines reports continued use of a parcel of the former Nayong Pilipino site under an aircraft parking lease that began in 2013."
+    },
+    {
+      "name": "Wikidata — Q55627450",
+      "url": "https://www.wikidata.org/wiki/Q55627450",
+      "description": "The point is near the airport on the original Pasay property, distinct from Clark and the proposed Parañaque site."
+    },
+    {
+      "name": "OpenStreetMap contributors — Metro Manila",
+      "url": "https://www.openstreetmap.org/way/1330809541",
+      "description": "Reverse lookup of the estimated location identifies Metro Manila at administrative level 3 (ODbL). The current map feature does not establish historical boundaries."
     }
   ],
   "history": [
+    {
+      "date": "1969",
+      "title": "Nayong Pilipino established in Pasay",
+      "sources": [
+        {
+          "name": "Philippine Daily Inquirer — Nayong Pilipino property eyed as Naia cargo area",
+          "url": "https://newsinfo.inquirer.net/224217/nayong-pilipino-property-eyed-as-naia-cargo-area"
+        }
+      ]
+    },
+    {
+      "date": "1972-11-06",
+      "title": "Nayong Pilipino Foundation created",
+      "sources": [
+        {
+          "name": "Governance Commission for GOCCs — Nayong Pilipino Foundation profile",
+          "url": "https://icrs.gcg.gov.ph/profiles/npf/",
+          "description": "The foundation identifies the original Nayong Pilipino Cultural Park in Pasay and separately describes its later park at Clark in Pampanga."
+        }
+      ],
+      "description": "The park occupied part of the 45.9-hectare property assigned to the foundation."
+    },
     {
       "date": "2002",
       "title": "The Pasay park closes for airport expansion",
@@ -50,7 +79,7 @@
         {
           "name": "The Philippine Star — Nayong Pilipino re-opens today",
           "url": "https://www.philstar.com/metro/2004/12/12/267150/nayong-pilipino-re-opens-today",
-          "description": "The director described plans for partial access that day. The report leaves the final day of public admission uncertain."
+          "description": "The director described plans for partial access that day. The report leaves the final day of public admission uncertain. Identifies 22 hectares as the actual park and distinguishes removed exhibits from those left in place."
         }
       ]
     },
@@ -63,6 +92,37 @@
           "name": "Philippine Daily Inquirer — Nayong Pilipino property eyed as Naia cargo area",
           "url": "https://newsinfo.inquirer.net/224217/nayong-pilipino-property-eyed-as-naia-cargo-area",
           "description": "The 6 July 2012 report confirms the handover earlier that week and already describes the park as a former attraction."
+        }
+      ]
+    }
+  ],
+  "geo": {
+    "lat": 14.514444444444445,
+    "lng": 121.00833333333334,
+    "approximate": true
+  },
+  "timezone": "Asia/Manila",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 3,
+      "name": "Metro Manila"
+    }
+  ],
+  "areaHectares": 22,
+  "operation": [
+    {
+      "organizationId": "nayong-pilipino-foundation",
+      "notes": "The foundation managed the park and announced partial admission in 2004.",
+      "sources": [
+        {
+          "name": "The Philippine Star — Nayong Pilipino re-opens today",
+          "url": "https://www.philstar.com/metro/2004/12/12/267150/nayong-pilipino-re-opens-today",
+          "description": "The director described plans for partial access that day. The report leaves the final day of public admission uncertain. Identifies 22 hectares as the actual park and distinguishes removed exhibits from those left in place."
+        },
+        {
+          "name": "Governance Commission for GOCCs — Nayong Pilipino Foundation profile",
+          "url": "https://icrs.gcg.gov.ph/profiles/npf/",
+          "description": "The foundation identifies the original Nayong Pilipino Cultural Park in Pasay and separately describes its later park at Clark in Pampanga."
         }
       ]
     }
