@@ -14,4 +14,3 @@
 - **Shuzenji Niji no Sato — Commons:** Category photos (e.g. entrance, British Village) reject import for incomplete license metadata (`pnpm image:commons`).
 - **Tedori Fish Land — coin rides:** Official “各種バッテリーカー” (¥200 coin-op) excluded from inventory as pay-per-play midway, not ticketed ゆうえんち rides.
 - **Torokko Okoku Bifuka — seasonality:** Self-drive torokko marked `seasonal` (winter closure); park remains `operating`.
-- **Ultraman Stadium:** Separate Wikidata park at same site (`q11289253`); out of wave20-b ownership.
