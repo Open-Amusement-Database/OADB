@@ -1,0 +1,5 @@
+# Happylon Gothic Park, Shymkent
+
+The [2018 mall bundle](https://chocolife.me/kz/42409-trts-mega-planet/) named Happylon. The [July 2022 version](https://sxodim.com/shymkent/article/kak-provesti-poslednyuyu-nedelyu-iyulya-25-31-iyulya/amp) named Play Park. Its [1,200 m² offer](https://shy.chocolife.me/55143-park-play-park-v-trts-mega-planet/) and [third-floor address](https://sxodim.com/shymkent/place/play-park) fit the former centre, but the [English tourism page](https://visit-shymkent.com/en/entertainment-centers/mega-planet/) still mentions Happylon where the [Kazakh](https://visit-shymkent.com/kk/ojyn-sauyk-ortalyktary/mega-planet/) and [Russian](https://visit-shymkent.com/centry-razvlecheniya/mega-planet/) versions leave the tenant unnamed. Seek a 2020–22 lease or dated mall directory for the final day and exact unit before connecting the businesses.
+
+Publication depends on confirming whether Happylon closed or continued trading under a new name. The draft treats closure as provisional.
