@@ -7,7 +7,8 @@
   "address": {
     "locality": "Cincinnati",
     "region": "Ohio",
-    "countryCode": "US"
+    "countryCode": "US",
+    "full": "Forest Fair Mall, later Cincinnati Mills, Cincinnati metropolitan area, Ohio, USA"
   },
   "timezone": "America/New_York",
   "sources": [
@@ -15,7 +16,53 @@
       "name": "Roller Coaster DataBase — Wonderpark",
       "url": "https://rcdb.com/5083.htm",
       "description": "Identifies the Cincinnati park and the earliest Boa Squeeze installation."
+    },
+    {
+      "name": "Cincinnati CityBeat, May 30, 2002 — 100 Days of Hot",
+      "url": "https://www.citybeat.com/news/cover-story-100-days-of-hot-12175608/",
+      "description": "Advertises WonderPark at Forest Fair Mall in Forest Park with a two-story indoor coaster and other children’s rides."
+    },
+    {
+      "name": "WCPO 9News report preserved by Theme Park Review, March 4, 2008",
+      "url": "https://themeparkreview.com/forum/topic/21454-wonderpark-cincinnati-closes/",
+      "description": "Reports the center had closed at Cincinnati Mills by early March. The original article is quoted in the discussion."
+    },
+    {
+      "name": "Forest Fair Mall history — Cincinnati Mills",
+      "url": "https://en.wikipedia.org/wiki/Forest_Fair_Mall",
+      "description": "Identifies the renamed mall and places Wonderpark’s closure before June 2008."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2002",
+      "title": "WonderPark advertises its opening at Forest Fair Mall",
+      "sources": [
+        {
+          "name": "Cincinnati CityBeat, May 30, 2002 — 100 Days of Hot",
+          "url": "https://www.citybeat.com/news/cover-story-100-days-of-hot-12175608/"
+        }
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "WonderPark closes at Cincinnati Mills",
+      "sources": [
+        {
+          "name": "WCPO 9News report preserved by Theme Park Review, March 4, 2008",
+          "url": "https://themeparkreview.com/forum/topic/21454-wonderpark-cincinnati-closes/"
+        },
+        {
+          "name": "Forest Fair Mall history — Cincinnati Mills",
+          "url": "https://en.wikipedia.org/wiki/Forest_Fair_Mall"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
