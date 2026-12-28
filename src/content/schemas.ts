@@ -1,3 +1,4 @@
+import { endsOutsideParks } from "../lib/attraction-installations";
 import { z } from "astro/zod";
 import { historyValueSchema, withHistoryValidation } from "./history";
 
@@ -1044,8 +1045,12 @@ const zAttraction = zBaseAttraction
     path: ["travelling"], message: "Only rides can have a travelling history",
   })
   .refine((ride) => ride.parkId || !(ride.enclosingParkRegionId || ride.eventIds?.length ||
-    ride.eventAppearances?.length || ride.history.some((event) => event.changes?.some((c) => c.path === "parkId"))), {
-    path: ["parkId"], message: "Keep the latest park for rides with park installations",
+    ride.eventAppearances?.length), {
+    path: ["parkId"], message: "Park areas and events require a park installation",
+  })
+  .refine((ride) => ride.parkId || !ride.history.some((event) => event.changes?.some((c) => c.path === "parkId")) ||
+    (ride.standaloneAddress && endsOutsideParks(ride.history)), {
+    path: ["parkId"], message: "Keep the latest park unless the ride moved to a standalone address with parkId set to null in history",
   })
   .refine((ride) => !ride.history.some((event) =>
     event.outsidePark && event.changes?.some((change) => change.path === "parkId")), {
