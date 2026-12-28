@@ -5,26 +5,57 @@
   "draft": true,
   "status": "defunct",
   "address": {
-    "locality": "Kingston",
-    "region": "Saint Andrew",
+    "locality": "Ferry",
+    "region": "Saint Catherine",
     "countryCode": "JM"
   },
+  "timezone": "America/Jamaica",
   "sources": [
     {
       "name": "Roller Coaster DataBase — Coney Park Kingston venue and owner",
       "url": "https://rcdb.com/17623.htm",
-      "description": "Former amusement park in Kingston founded by Delroy Cowan."
+      "description": "Lists the park under Kingston and identifies Delroy Cowan as founder. Jamaican accounts locate the fairground itself at Ferry in Saint Catherine."
     },
     {
       "name": "Coasterpedia — Coney Park operating seasons and Pinfari coaster",
-      "url": "https://coasterpedia.net/wiki/Coney_Park_(Jamaica)"
+      "url": "https://coasterpedia.net/wiki/Coney_Park_(Jamaica)",
+      "description": "Gives 1995 as the final operating year. The Ferry Inn history reports a reference to operation in December 1996, leaving the last admission date uncertain."
+    },
+    {
+      "name": "Jamaica Hotel History — The Ferry Inn",
+      "url": "https://jamaicahotelhistory.com/ferryinn.htm",
+      "description": "Describes a seven-acre park under construction beside the inn in June 1989, opening in October. It reports a last reference to the park operating in December 1996."
+    },
+    {
+      "name": "Jamaica Observer — Matthew Buddan on local history",
+      "url": "https://www.jamaicaobserver.com/2024/07/14/content-creator-matthew-buddan-preserving-jamaicas-hidden-history/",
+      "description": "Buddan recounts identifying the site of the former Coney Park at the Hydel Group of Schools through family recollections and historical images."
+    },
+    {
+      "name": "National Works Agency — Mandela Highway traffic changes",
+      "url": "https://www.nwa.gov.jm/news/traffic-change-now-effect-along-mandela-highway",
+      "description": "Locates the Hydel school on the old eastbound carriageway serving Ferry near the police station."
+    },
+    {
+      "name": "The Gleaner — Call for Jamaica-type Disneyland",
+      "url": "https://old.jamaica-gleaner.com/gleaner/20080702/letters/letters6.html",
+      "description": "A former visitor distinguishes Coney Park in Saint Catherine from Coney Island in Kingston."
+    },
+    {
+      "name": "IANA time zone database",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "Lists America/Jamaica for Jamaica."
     }
   ],
   "history": [
     {
-      "date": "1989",
-      "title": "Amusement operation documented",
+      "date": "1989-10",
+      "title": "Coney Park opens beside the Ferry Inn",
       "sources": [
+        {
+          "name": "Jamaica Hotel History — The Ferry Inn",
+          "url": "https://jamaicahotelhistory.com/ferryinn.htm"
+        },
         {
           "name": "Roller Coaster DataBase — Coney Park Kingston venue and owner",
           "url": "https://rcdb.com/17623.htm"
@@ -32,18 +63,12 @@
         {
           "name": "Coasterpedia — Coney Park operating seasons and Pinfari coaster",
           "url": "https://coasterpedia.net/wiki/Coney_Park_(Jamaica)"
-        }
-      ],
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "operating"
         }
       ]
     },
     {
       "date": "1995",
-      "title": "Amusement operation ends",
+      "title": "Reported end of operations",
       "sources": [
         {
           "name": "Roller Coaster DataBase — Coney Park Kingston venue and owner",
@@ -52,14 +77,13 @@
         {
           "name": "Coasterpedia — Coney Park operating seasons and Pinfari coaster",
           "url": "https://coasterpedia.net/wiki/Coney_Park_(Jamaica)"
+        },
+        {
+          "name": "Jamaica Hotel History — The Ferry Inn",
+          "url": "https://jamaicahotelhistory.com/ferryinn.htm"
         }
       ],
-      "changes": [
-        {
-          "path": "status",
-          "newValue": "defunct"
-        }
-      ]
+      "description": "Coaster histories report a final season in 1995. A history of the Ferry Inn mentions operation in December 1996. The closing date remains uncertain."
     }
   ]
 }
