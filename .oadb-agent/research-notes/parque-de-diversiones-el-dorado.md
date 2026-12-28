@@ -1,0 +1,5 @@
+# Parque de Diversiones El Dorado · Betania
+
+[TVN](https://www.tvn-2.com/entretenimiento/parques-diversiones-panama-ayer-febrero_1_1417795.html) dates the park only to the mid-1980s through the mid-1990s. Check period municipal amusement licences at [Miguel Brostella and Avenida 17-B Norte](https://www.panamaemprende.gob.pa/pdf-certificado/180654/2) for the concessionaire, first and last seasons and lot boundary. [Carlos Justiniani](https://www.prensa.com/politica/experiencia-marco_0_1906309378.html) recalled a Club Activo 20-30 booking after joining in 1994. Its committee records could date a late season.
+
+The [El Dorado branch of Sunly](https://restaurantesunly.com/contacto.html) identifies the [mapped site](https://www.openstreetmap.org/node/9340933217) within Los Tucanes, diagonally across from [Do It Center](https://www.openstreetmap.org/way/711859164) as [Panamá Vieja Escuela](https://www.panamaviejaescuela.com/parque-de-diversiones-el-dorado/) describes. The pin is approximate. Compare a pre-1995 aerial or amusement licence plan with the shopping centre footprint to locate the rides within the lot.
