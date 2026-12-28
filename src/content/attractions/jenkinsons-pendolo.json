@@ -7,17 +7,58 @@
   "status": "operating",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "Pendulum ride that also rotates.",
+  "description": "Sixteen riders sit facing out on a rotating ring that swings back and forth above the boardwalk.",
   "heightRestrictionCm": {
     "min": 122
   },
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "zamperla-midi-discovery-16"
+  },
   "sources": [
     {
       "name": "Jenkinson's Boardwalk — amusement park rides",
       "url": "https://jenkinsons.com/amusement-park/",
       "description": "Official directory of 29 amusement-park rides and their height rules. Checked 9 December 2026, when the separate pricing page listed the amusement park as closed for the season."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2026-03-02, p. 24",
+      "url": "https://burlingtonnj.myrec.com/documents/permitted_rides_2026.pdf#page=24",
+      "description": "Jenkinson’s South, NJ 08336, Midi Discovery, Soriani 392GDS16F11282US."
+    },
+    {
+      "name": "NewsPlusNotes — A Surprise Visit to Jenkinson’s Boardwalk, June 29, 2012",
+      "url": "https://newsplusnotes.blogspot.com/2012/06/surprise-visit-to-jenkinsons-boardwalk.html",
+      "description": "The visit shows Pendolo as the park’s latest thrill ride and suggests a Midi Discovery. The state inventory confirms the model."
+    },
+    {
+      "name": "New Jersey DCA — permitted rides by owner, 2015-08-31, p. 52",
+      "url": "https://web.archive.org/web/20150908025233id_/http://www.nj.gov/dca/divisions/codes/publications/pdf_rides/permitted_rides.pdf#page=52",
+      "description": "The earlier inventory lists NJ 08336 with the same Soriani serial, 392GDS16F11282US."
+    },
+    {
+      "name": "Jenkinson’s Boardwalk — Pendolo photograph",
+      "url": "https://jenks-uploads.nyc3.digitaloceanspaces.com/wp-content/uploads/2026/02/18101956/Pendolo-1280x1080-1-1024x864.jpg",
+      "description": "The operator’s photograph shows a single ring of sixteen outward-facing seats with shoulder restraints."
+    },
+    {
+      "name": "Soriani — Rides",
+      "url": "https://www.sorianisrl.it/en/rides.html",
+      "description": "Soriani lists its Discovery rides and identifies Zamperla as its commercial partner since 1998."
+    },
+    {
+      "name": "Zamperla — Discovery 16",
+      "url": "https://www.zamperla.com/product/discovery16",
+      "description": "The matching model seats sixteen riders on a rotating pendulum with over-the-shoulder restraints."
     }
   ],
-  "history": []
+  "history": [],
+  "manufacturerIds": [
+    "soriani"
+  ],
+  "vehicles": {
+    "restraintType": "overTheShoulder"
+  },
+  "capacity": {
+    "simultaneousRiders": 16
+  }
 }
