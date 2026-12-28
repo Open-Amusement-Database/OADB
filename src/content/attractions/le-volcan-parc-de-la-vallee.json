@@ -5,17 +5,41 @@
   "parkId": "q118541190",
   "name": "Volcan",
   "status": "operating",
-  "attractionType": "ride",
+  "attractionType": "activity",
   "environment": "outdoor",
   "sources": [
     {
-      "name": "Parc de la Vallée — attractions",
+      "name": "Parc de la Vallée — Volcan",
       "url": "https://parcdelavallee.fr/attraction/le-volcan/",
-      "description": "Official attraction page; checked 2026-11-23."
+      "description": "The park gives a 1 m minimum and a separate maximum weight of 90 kg."
+    },
+    {
+      "name": "Parc de la Vallée — 2026 visitor map and height chart",
+      "url": "https://parcdelavallee.fr/wp-content/uploads/2026/05/flyer-parc-de-la-vallee.pdf#page=2",
+      "description": "No. 32. The chart confirms 100 cm and 90 kg."
     }
   ],
-  "description": "Menu Venir au parc Volcan Retour aux attractions Grimpez jusqu'en haut ! Escaladez la pente du volcan et redescendez par le toboggan. Une attraction qui vous demandera de l effort pour arriver à son sommet.",
+  "description": "Children climb the slopes of a model volcano and come back down a slide.",
   "heightRestrictionCm": {
     "min": 100
-  }
+  },
+  "history": [
+    {
+      "date": "2023",
+      "title": "Volcan opens at Parc de la Vallée",
+      "sources": [
+        {
+          "name": "Parc de la Vallée — attraction directory",
+          "url": "https://parcdelavallee.fr/attractions/",
+          "description": "The park lists Volcan under Nouveautés 2023."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
