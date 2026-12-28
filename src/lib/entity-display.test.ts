@@ -88,6 +88,7 @@ describe("getParkSubdivision", () => {
     ["SG", 5, "Central Region"],
     ["TG", 4, "Maritime Region"],
     ["TM", 4, "Ashgabat"],
+    ["TN", 4, "Nabeul"],
     ["TW", 4, "Taipei"],
     ["UZ", 4, "Tashkent"],
     ["VN", 4, "Quang Ninh City"],
