@@ -1,0 +1,4 @@
+# The Funplex East Hanover
+
+- **Opening.** Check 1996–97 East Hanover occupancy records or dated Route 10 advertisements for a first public day. Compare the [chain’s 1996 date](https://thefunplex.com/blog/the-funplex-celebrates-30-years-by-bringing-the-worlds-first-compact-flying-sphere-theater-to-new-jersey/) with the [local 1997 timeline](https://thefunplex.com/east-hanover/30th-anniversary/). [Brian Williams](https://www.replaymag.com/the-funplex/) dates his own pre-opening appointment to 1996.
+- **Stafford FEC Partners.** Compare the state business numbers and named partners on the [arcade license](https://www.easthanovertownship.com/_Content/pdf/resolutions/2026-11-02-Resolutions.pdf#page=3) application and the [DCA owner 68104582](https://burlingtonnj.myrec.com/documents/permitted_rides_2026.pdf#page=51) application. Resolve LP versus Inc. and look for a documented direct equity interest before assigning a corporate parent.
