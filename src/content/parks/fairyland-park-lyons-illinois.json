@@ -10,6 +10,7 @@
     "region": "Illinois",
     "countryCode": "US"
   },
+  "timezone": "America/Chicago",
   "sources": [
     {
       "name": "Craig’s Lost Chicago — Fairyland, 40th Street and Harlem Avenue",
@@ -18,7 +19,46 @@
     {
       "name": "The Billboard — Chicago-area directory, Fairyland Park, 1953-04-11",
       "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/50s/1953/Billboard%201953-04-11.pdf#page=73"
+    },
+    {
+      "name": "Digital Research Library of Illinois History Journal — Fairyland Park in Lyons",
+      "url": "https://drloihjournal.blogspot.com/2017/03/fairyland-amusement-park-at-harlem.html",
+      "description": "The local history gives a 1938–1977 run and names proprietors Richard and Helen Miller Sr. It distinguishes the fixed park with its Ferris wheel, train, coaster and carousel from the family’s traveling carnival."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1938",
+      "title": "Fairyland Park opens in Lyons",
+      "sources": [
+        {
+          "name": "Digital Research Library of Illinois History Journal — Fairyland Park in Lyons",
+          "url": "https://drloihjournal.blogspot.com/2017/03/fairyland-amusement-park-at-harlem.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1977",
+      "title": "Fairyland Park closes",
+      "sources": [
+        {
+          "name": "Digital Research Library of Illinois History Journal — Fairyland Park in Lyons",
+          "url": "https://drloihjournal.blogspot.com/2017/03/fairyland-amusement-park-at-harlem.html"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    }
+  ]
 }
