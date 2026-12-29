@@ -10,13 +10,69 @@
     {
       "name": "France Miniature — Même pas peur !",
       "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/monuments-attractions/attractions/meme-pas-peur",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The park gives a minimum solo height of 125 cm, a maximum of 180 cm and a speed of 40 km/h."
+    },
+    {
+      "name": "Sunkid — Family Rides 2025–26",
+      "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+      "description": "The Nautic Jet installation list dates France Miniature in Élancourt to 2004."
+    },
+    {
+      "name": "Le Petit Quentin — May 2004, issue 187",
+      "url": "https://manualzilla.com/doc/6433287/votre-suppl%C3%A9ment-culturel---saint-quentin-en",
+      "description": "The local magazine describes a preview ride on Même pas peur and the planned public opening in May."
+    },
+    {
+      "name": "France Miniature — Histoire et valeurs",
+      "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/histoire-et-valeurs-",
+      "description": "The park dates the addition of rides to 2004."
     }
   ],
   "environment": "outdoor",
-  "description": "Menu Rechercher Fermer Retour Découvrir le parc Préparer ma visite Venir en groupe Questions fréquentes Recrutement Contactez-nous Presse Heures d’ouverture FR Rechercher Découvrir le parc Monuments & Attractions Trains miniatures Histoire et valeurs Edit Calendar",
+  "description": "A boat races down the ramp at 40 km/h and splashes into the miniature English Channel near Mont-Saint-Michel.",
   "heightRestrictionCm": {
     "min": 125,
-    "minUnaccompanied": 180
-  }
+    "minUnaccompanied": 125,
+    "max": 180
+  },
+  "manufacturerIds": [
+    "sunkid-heege"
+  ],
+  "rideModel": {
+    "rideModelId": "sunkid-nautic-jet"
+  },
+  "trajectory": {
+    "metrics": {
+      "maxSpeedKmh": 40
+    }
+  },
+  "history": [
+    {
+      "date": "2004",
+      "title": "Même pas peur ! joins France Miniature",
+      "sources": [
+        {
+          "name": "Sunkid — Family Rides 2025–26",
+          "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+          "description": "The Nautic Jet installation list dates France Miniature in Élancourt to 2004."
+        },
+        {
+          "name": "Le Petit Quentin — May 2004, issue 187",
+          "url": "https://manualzilla.com/doc/6433287/votre-suppl%C3%A9ment-culturel---saint-quentin-en",
+          "description": "The local magazine describes a preview ride on Même pas peur and the planned public opening in May."
+        },
+        {
+          "name": "France Miniature — Histoire et valeurs",
+          "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/histoire-et-valeurs-",
+          "description": "The park dates the addition of rides to 2004."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
