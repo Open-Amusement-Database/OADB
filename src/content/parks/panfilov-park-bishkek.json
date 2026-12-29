@@ -1,14 +1,104 @@
 {
   "id": "panfilov-park-bishkek",
   "slug": "panfilov-park-bishkek",
+  "draft": false,
+  "wikidataId": "Q48805246",
   "name": "Panfilov Park",
-  "localName": "Парк Панфилова",
+  "localName": "Панфилов атындагы сейилбак",
   "status": "operating",
   "address": {
     "countryCode": "KG",
-    "locality": "Bishkek"
+    "locality": "Bishkek",
+    "streetAddress": "370 Frunze Street"
   },
-  "draft": true,
+  "geo": {
+    "lat": 42.8794,
+    "lng": 74.6001
+  },
+  "timezone": "Asia/Bishkek",
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 2,
+      "name": "Kyrgyzstan"
+    },
+    {
+      "adminLevel": 4,
+      "name": "Bishkek City"
+    },
+    {
+      "adminLevel": 6,
+      "name": "First of May District"
+    }
+  ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Panfilov_Park_(Bishkek)",
+  "ownership": [
+    {
+      "organizationId": "city-of-bishkek",
+      "notes": "Municipal ownership covers the park complex. Individual ride owners leased sites in the park.",
+      "sources": [
+        {
+          "name": "Bishkek City Hall — Inspection of municipal park assets",
+          "url": "https://www.bishkek.gov.kg/ru/post/18890",
+          "description": "Identifies the leased municipal property at Panfilov Park, the tenant ОсОО «Детские развлечения» and its director Dmitry Petrov."
+        },
+        {
+          "name": "Bishkek City Council — Municipal property register, 25 April 2023, entries 993–995",
+          "url": "https://dalil.kg/document/137833",
+          "description": "Entry 993 lists the 4.65-hectare municipal property complex. Two further plots at the park appear separately, so the lease area may differ from the full park area."
+        },
+        {
+          "name": "24.kg — Park safety inspection, 31 May 2019",
+          "url": "https://24.kg/obschestvo/119385_attraktsionyi_vparkah_kak_proveryayut_ihbezopasnost_vbishkeke/",
+          "description": "Director Dmitry Petrov says the management company leased most of Panfilov Park from 2009 and sublet the ride sites. The company did not own the rides."
+        }
+      ]
+    }
+  ],
+  "operation": [
+    {
+      "organizationId": "detskie-razvlecheniya",
+      "effectiveFrom": "2009",
+      "effectiveTo": "2025-04",
+      "notes": "This period covers the original municipal lease. The company was involved again at the May 2025 reopening. The duration of that arrangement is unclear.",
+      "sources": [
+        {
+          "name": "Bishkek City Hall — Panfilov Park lease",
+          "url": "https://www.bishkek.gov.kg/ru/post/24831",
+          "description": "The city leased the park complex, including a 4.65-hectare plot, to ОсОО «Детские развлечения» on 10 May 2009. The agreement was extended in 2017."
+        },
+        {
+          "name": "24.kg — Park safety inspection, 31 May 2019",
+          "url": "https://24.kg/obschestvo/119385_attraktsionyi_vparkah_kak_proveryayut_ihbezopasnost_vbishkeke/",
+          "description": "Director Dmitry Petrov says the management company leased most of Panfilov Park from 2009 and sublet the ride sites. The company did not own the rides."
+        },
+        {
+          "name": "Bishkek City Hall — Conditional reopening, 29 April 2025",
+          "url": "https://www.bishkek.gov.kg/ru/post/31267",
+          "description": "City Hall says it ended the lease of ОсОО «Детские развлечения» after a second incident. The mayor subsequently authorized the park administration to reopen for three months subject to safety, maintenance and sanitation conditions."
+        },
+        {
+          "name": "Kaktus Media — Panfilov Park reopens, 1 May 2025",
+          "url": "https://kaktus.media/doc/522966_park_panfilova_v_bishkeke_vnov_otkrylsia._chto_izmenilos_posle_chp_v_marte_video.html",
+          "description": "The reopening report identifies Detskie Razvlecheniya as the management company and describes 68 tenants on its part of the site. Other businesses rented from the city directly. The ride involved in the incident remained closed pending dismantling."
+        }
+      ]
+    }
+  ],
+  "primaryImageId": "31472eb8-d162-45a3-b968-60a21807a872",
+  "imageIds": [
+    "31472eb8-d162-45a3-b968-60a21807a872"
+  ],
+  "tags": [
+    "Парк Панфилова",
+    "Парк имени Панфилова",
+    "Парк Красной звезды"
+  ],
+  "openQuestions": [
+    {
+      "question": "Which children’s rides can you find at Panfilov Park?",
+      "description": "A dated photograph of the full visitor map or a ticket booth price list would help identify the rides and show what changed when the amphitheater was built."
+    }
+  ],
   "sources": [
     {
       "name": "Bishkek City Hall — Visit by a delegation from Mongolia",
@@ -16,15 +106,266 @@
       "description": "The municipality records children riding the attractions at Panfilov Park in Bishkek on 29 May 2026."
     },
     {
+      "name": "Kyrgyz Ministry of Natural Resources, Ecology and Technical Supervision — Park inspections, 26 May 2026",
+      "url": "https://mnr.gov.kg/ru/posts/news/v-celyax-nedopushheniya-nescastnyx-slucaev-po-vsemu-kyrgyzstanu-provodyatsya-razyasnitelnye-meropriyatiya-i-proverki-bezopasnosti-na-attrakcionax",
+      "description": "The ministry reported 41 attractions in operation at Panfilov Park when inspectors met their owners and operators. It gave no individual list."
+    },
+    {
       "name": "Caravan Info Kyrgyzstan — Panfilov Park ride prices",
       "url": "https://caravan-info.kg/ru/obschestvo/852316-v-parke-panfilova-s-fevralya-2026-goda-povyshayutsya-tseny-na-attraktsiony-detskiy-bilet120-somov.html",
-      "description": "The 2026 tariff identifies the Talisman Bishkeka Ferris wheel, Boomerang, Tagada, Kamikaze, Tornado and Shaker. The park operates for six months each year."
+      "description": "The February 2026 tariff names six adult rides, the Талисман Бишкека Ferris wheel and the Зверополис zoo. The park reports a six-month operating season."
     },
     {
       "name": "Advantour — Bishkek visitor guide",
       "url": "https://www.advantour.com/kyrgyzstan/bishkek/things-to-do.htm",
       "description": "The English guide identifies Panfilov Park and its Ferris wheel near Ala-Too Square in Bishkek, Kyrgyzstan."
+    },
+    {
+      "name": "Economist.kg — Bishkek family attractions, 16 May 2024",
+      "url": "https://economist.kg/exclusive/2024/05/16/gdie-viesielo-proviesti-vriemia-s-dietmi-v-bishkiekie-obzor-tsien-v-parkakh-razvliechienii/",
+      "description": "The Panfilov Park entry gives 370 Frunze Street and lists separate prices for the wheel, zoo and rotating tower."
+    },
+    {
+      "name": "Sputnik Kyrgyzstan — Interview with Dmitry Petrov, 26 June 2026",
+      "url": "https://ru.sputnik.kg/20260626/1102096899.html",
+      "description": "Identifies Petrov as park director in 2026. It does not specify which company held the lease after the 2025 closure."
+    },
+    {
+      "name": "Bishkek City Hall — Panfilov Park lease",
+      "url": "https://www.bishkek.gov.kg/ru/post/24831",
+      "description": "The city leased the park complex, including a 4.65-hectare plot, to ОсОО «Детские развлечения» on 10 May 2009. The agreement was extended in 2017."
+    },
+    {
+      "name": "Wikidata — Panfilov Park, Bishkek",
+      "url": "https://www.wikidata.org/wiki/Q48805246",
+      "description": "The Bishkek city park in Kyrgyzstan and its English Wikipedia article."
+    },
+    {
+      "name": "OpenStreetMap contributors — Панфилов атындагы сейилбак",
+      "url": "https://www.openstreetmap.org/way/25487201",
+      "description": "The point is inside the mapped park and amusement grounds. The feature supplies the Kyrgyz and English names and the Russian spelling Парк имени Панфилова. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Kyrgyzstan",
+      "url": "https://www.openstreetmap.org/relation/178009",
+      "description": "The country boundary gives level 2 and the Asia/Bishkek time zone. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Bishkek City",
+      "url": "https://www.openstreetmap.org/relation/8493930",
+      "description": "The city is a first-level division at admin level 4, code KG-GB. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — First of May District",
+      "url": "https://www.openstreetmap.org/relation/15600026",
+      "description": "The park is in this level 6 district of Bishkek City. © OpenStreetMap contributors, ODbL."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "1879",
+      "title": "Planting begins in the state garden",
+      "description": "Horticulturist Alexey Fetisov began planting the state garden that preceded the park.",
+      "sources": [
+        {
+          "name": "Kaktus Media — History of Panfilov Park, 6 June 2017",
+          "url": "https://kaktus.media/doc/358326_bishkek_frynze_pishpek._istoriia_goroda._park_panfilova.html",
+          "description": "Traces the state garden from 1879, the star-shaped paths and the 1926 council decision. It places the first rides shortly before the Soviet Union entered the war in 1941 and the renaming in December of that year."
+        }
+      ]
+    },
+    {
+      "date": "1924",
+      "title": "Restoration begins",
+      "description": "Work began on restoring the garden. The new paths formed a star.",
+      "sources": [
+        {
+          "name": "Kaktus Media — History of Panfilov Park, 6 June 2017",
+          "url": "https://kaktus.media/doc/358326_bishkek_frynze_pishpek._istoriia_goroda._park_panfilova.html",
+          "description": "Traces the state garden from 1879, the star-shaped paths and the 1926 council decision. It places the first rides shortly before the Soviet Union entered the war in 1941 and the renaming in December of that year."
+        },
+        {
+          "name": "Vecherniy Bishkek — History of Panfilov Park",
+          "url": "https://www.vb.kg/doc/336964_istoriia_doma_n._park_imeni_panfilova.html",
+          "description": "Describes restoration from 1924, the Red Star name in 1926, land ceded for Spartak Stadium in 1938 and the Panfilov name in 1942."
+        }
+      ]
+    },
+    {
+      "date": "1926-08-25",
+      "title": "Red Star Park",
+      "description": "The city council named the former state garden Red Star Park.",
+      "sources": [
+        {
+          "name": "Kaktus Media — History of Panfilov Park, 6 June 2017",
+          "url": "https://kaktus.media/doc/358326_bishkek_frynze_pishpek._istoriia_goroda._park_panfilova.html",
+          "description": "Traces the state garden from 1879, the star-shaped paths and the 1926 council decision. It places the first rides shortly before the Soviet Union entered the war in 1941 and the renaming in December of that year."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "newValue": "Red Star Park"
+        }
+      ]
+    },
+    {
+      "date": "1938",
+      "title": "Land set aside for a stadium",
+      "description": "Part of the grounds went to the Spartak Stadium project.",
+      "sources": [
+        {
+          "name": "Vecherniy Bishkek — History of Panfilov Park",
+          "url": "https://www.vb.kg/doc/336964_istoriia_doma_n._park_imeni_panfilova.html",
+          "description": "Describes restoration from 1924, the Red Star name in 1926, land ceded for Spartak Stadium in 1938 and the Panfilov name in 1942."
+        }
+      ]
+    },
+    {
+      "date": "1940",
+      "title": "Summer theater built",
+      "description": "The park gained an 800-seat summer theater. Its first rides and dance floor also appeared shortly before June 1941.",
+      "sources": [
+        {
+          "name": "Kaktus Media — History of Panfilov Park, 6 June 2017",
+          "url": "https://kaktus.media/doc/358326_bishkek_frynze_pishpek._istoriia_goroda._park_panfilova.html",
+          "description": "Dates construction of the theater to 1940 and places the first rides and dance floor shortly before the war."
+        }
+      ]
+    },
+    {
+      "dateCandidates": [
+        {
+          "date": "1941-12",
+          "sources": [
+            {
+              "name": "Kaktus Media — History of Panfilov Park, 6 June 2017",
+              "url": "https://kaktus.media/doc/358326_bishkek_frynze_pishpek._istoriia_goroda._park_panfilova.html",
+              "description": "Traces the state garden from 1879, the star-shaped paths and the 1926 council decision. It places the first rides shortly before the Soviet Union entered the war in 1941 and the renaming in December of that year."
+            }
+          ]
+        },
+        {
+          "date": "1942",
+          "sources": [
+            {
+              "name": "Vecherniy Bishkek — History of Panfilov Park",
+              "url": "https://www.vb.kg/doc/336964_istoriia_doma_n._park_imeni_panfilova.html",
+              "description": "Describes restoration from 1924, the Red Star name in 1926, land ceded for Spartak Stadium in 1938 and the Panfilov name in 1942."
+            }
+          ]
+        }
+      ],
+      "title": "Park renamed for Ivan Panfilov",
+      "description": "Kaktus Media dates the change to December 1941 and the unveiling of the monument to November 1942. Vecherniy Bishkek places the name change in 1942.",
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Red Star Park",
+          "newValue": "Panfilov Park"
+        }
+      ]
+    },
+    {
+      "date": "2009-05-10",
+      "title": "City leases the park to Detskie Razvlecheniya",
+      "description": "The city signed a lease for the park complex. The company managed the grounds and sublet sites to ride owners.",
+      "sources": [
+        {
+          "name": "Bishkek City Hall — Panfilov Park lease",
+          "url": "https://www.bishkek.gov.kg/ru/post/24831",
+          "description": "The city leased the park complex, including a 4.65-hectare plot, to ОсОО «Детские развлечения» on 10 May 2009. The agreement was extended in 2017."
+        },
+        {
+          "name": "24.kg — Park safety inspection, 31 May 2019",
+          "url": "https://24.kg/obschestvo/119385_attraktsionyi_vparkah_kak_proveryayut_ihbezopasnost_vbishkeke/",
+          "description": "Director Dmitry Petrov says the management company leased most of Panfilov Park from 2009 and sublet the ride sites. The company did not own the rides."
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": "Park lease extended",
+      "description": "The city extended the agreement with Detskie Razvlecheniya.",
+      "sources": [
+        {
+          "name": "Bishkek City Hall — Panfilov Park lease",
+          "url": "https://www.bishkek.gov.kg/ru/post/24831",
+          "description": "The city leased the park complex, including a 4.65-hectare plot, to ОсОО «Детские развлечения» on 10 May 2009. The agreement was extended in 2017."
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "Five-year renewal",
+      "description": "Director Dmitry Petrov later told a city council committee that the lease was extended for five years.",
+      "sources": [
+        {
+          "name": "24.kg — City council committee hearing, 16 April 2025",
+          "url": "https://24.kg/obschestvo/326258_arendu_oplatili_zagod_vpered_park_imeni_panfilova_vbishkeke_prosyat_otkryit/",
+          "description": "Petrov reported 16 years of management, a five-year extension in 2022 and around 70 subleases. He described the agreement as suspended. City Hall subsequently described it as terminated."
+        }
+      ]
+    },
+    {
+      "date": "2025-04-01",
+      "title": "Ministry announces suspension of rides",
+      "description": "Inspectors suspended operation of the mechanical rides following a fall from Скамейка on 31 March. City Hall reported terminating the lease with Detskie Razvlecheniya.",
+      "sources": [
+        {
+          "name": "Kyrgyz Ministry of Natural Resources, Ecology and Technical Supervision — Suspension of rides, 1 April 2025",
+          "url": "https://mnr.gov.kg/ru/posts/news/v-parke-im-panfilova-vremenno-priostanovlena-rabota-attrakcionov",
+          "description": "The ministry announced that inspectors had suspended the park’s mechanical rides. Its reference to March 2024 appears to be a date error. The contemporaneous park statement and the reopening report place the incident in March 2025."
+        },
+        {
+          "name": "Kaktus Media — Statement from park management",
+          "url": "https://kaktus.media/doc/520971_park_panfilova_polnostu_priznaet_svou_viny_za_proizoshedshee_chp.html",
+          "description": "The park confirmed the suspension of operations after a rider fell from Скамейка on 31 March 2025."
+        },
+        {
+          "name": "Bishkek City Hall — Conditional reopening, 29 April 2025",
+          "url": "https://www.bishkek.gov.kg/ru/post/31267",
+          "description": "City Hall says it ended the lease of ОсОО «Детские развлечения» after a second incident. The mayor subsequently authorized the park administration to reopen for three months subject to safety, maintenance and sanitation conditions."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "closed"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-29",
+      "title": "Mayor authorizes a conditional reopening",
+      "description": "The park administration received permission to reopen for the May holidays and operate for three months subject to safety, maintenance and sanitation requirements.",
+      "sources": [
+        {
+          "name": "Bishkek City Hall — Conditional reopening, 29 April 2025",
+          "url": "https://www.bishkek.gov.kg/ru/post/31267",
+          "description": "City Hall says it ended the lease of ОсОО «Детские развлечения» after a second incident. The mayor subsequently authorized the park administration to reopen for three months subject to safety, maintenance and sanitation conditions."
+        }
+      ]
+    },
+    {
+      "date": "2025-05-01",
+      "title": "Park reopens for the May holidays",
+      "description": "The park reopened after a month of inspections and repairs. Detskie Razvlecheniya director Dmitry Petrov reported that the ride involved in the incident remained closed.",
+      "sources": [
+        {
+          "name": "Kaktus Media — Panfilov Park reopens, 1 May 2025",
+          "url": "https://kaktus.media/doc/522966_park_panfilova_v_bishkeke_vnov_otkrylsia._chto_izmenilos_posle_chp_v_marte_video.html",
+          "description": "The reopening report identifies Detskie Razvlecheniya as the management company and describes 68 tenants on its part of the site. Other businesses rented from the city directly. The ride involved in the incident remained closed pending dismantling."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "closed",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
