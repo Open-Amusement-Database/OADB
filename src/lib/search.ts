@@ -15,29 +15,53 @@ function normalize(value: string) {
     .trim();
 }
 
-export function searchEntries(entries: SearchEntry[], query: string) {
-  const normalized = normalize(query);
-  if (!normalized) return [];
-  const terms = normalized.split(/\s+/);
-
+export function buildSearchIndex(entries: SearchEntry[]) {
+  // Alphabetical order breaks ties within each rank, even for one-letter queries.
   return entries
-    .flatMap((entry) => {
-      const name = normalize(entry.name);
-      const aliases = (entry.aliases ?? []).map(normalize);
-      const text = [name, ...aliases, normalize(entry.context), normalize(entry.type)].join(" ");
-      if (!terms.every((term) => text.includes(term))) return [];
-      const score =
-        name === normalized
-          ? 0
-          : aliases.includes(normalized)
-            ? 1
-            : name.startsWith(normalized)
-              ? 2
-              : terms.every((term) => name.includes(term))
-                ? 3
-                : 4;
-      return [{ entry, score }];
-    })
-    .sort((a, b) => a.score - b.score || a.entry.name.localeCompare(b.entry.name, "en"))
-    .map(({ entry }) => entry);
+    .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
+    .map((entry) => {
+      const normalizedName = normalize(entry.name);
+      const normalizedAliases = entry.aliases?.map(normalize);
+      const text = [
+        normalizedName,
+        ...(normalizedAliases ?? []),
+        normalize(entry.context),
+        normalize(entry.type),
+      ].join(" ");
+      return { ...entry, normalizedName, normalizedAliases, text };
+    });
+}
+
+export type SearchIndex = ReturnType<typeof buildSearchIndex>;
+
+export function searchEntries(
+  index: SearchIndex,
+  query: string,
+  { limit, offset = 0, type }: { limit: number; offset?: number; type?: string },
+) {
+  const normalized = normalize(query);
+  if (!normalized) return { matches: [], total: 0 };
+  const terms = [...new Set(normalized.split(" "))];
+  const ranks: SearchEntry[][] = [[], [], [], [], []];
+  let total = 0;
+
+  for (const entry of index) {
+    if (type && entry.type.toLowerCase() !== type) continue;
+    if (!terms.every((term) => entry.text.includes(term))) continue;
+    total++;
+    const name = entry.normalizedName;
+    const rank =
+      name === normalized
+        ? 0
+        : entry.normalizedAliases?.includes(normalized)
+          ? 1
+          : name.startsWith(normalized)
+            ? 2
+            : terms.every((term) => name.includes(term))
+              ? 3
+              : 4;
+    // Keep counting for the UI, but never collect more than the requested page needs.
+    if (ranks[rank].length < offset + limit) ranks[rank].push(entry);
+  }
+  return { matches: ranks.flat().slice(offset, offset + limit), total };
 }

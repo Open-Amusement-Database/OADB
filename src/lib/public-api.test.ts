@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
+import { buildSearchIndex } from "./search";
 import { handleApi, type ApiDatabase } from "./public-api";
 
 const db = new DatabaseSync(":memory:");
@@ -18,7 +19,7 @@ db.exec(`
 `);
 const ctx = {
   db: db as unknown as ApiDatabase,
-  searchIndex: () => [
+  searchIndex: async () => buildSearchIndex([
     { name: "Efteling", url: "/parks/efteling", type: "Park", context: "Kaatsheuvel, Netherlands" },
     {
       name: "Baron 1898",
@@ -26,10 +27,10 @@ const ctx = {
       type: "Attraction",
       context: "Efteling",
     },
-  ],
+  ]),
 };
 const get = async (path: string) => {
-  const response = handleApi(new Request("https://oadb.fyi" + path), ctx);
+  const response = await handleApi(new Request("https://oadb.fyi" + path), ctx);
   return { status: response.status, body: await response.json() };
 };
 
@@ -100,7 +101,7 @@ describe("public API", () => {
     expect((await get("/api/v1/nearby?lat=91&lng=0")).status).toBe(400);
     expect((await get("/api/v1/nearby?lat=1")).status).toBe(400);
     expect((await get("/api/v1/parks?limit=1000")).status).toBe(400);
-    const post = handleApi(new Request("https://oadb.fyi/api/v1/parks", { method: "POST" }), ctx);
+    const post = await handleApi(new Request("https://oadb.fyi/api/v1/parks", { method: "POST" }), ctx);
     expect(post.status).toBe(405);
   });
 });

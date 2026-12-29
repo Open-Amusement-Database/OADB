@@ -1,19 +1,16 @@
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { handleApi, type ApiDatabase } from "../../src/lib/public-api";
-import type { SearchEntry } from "../../src/lib/search";
+import { loadSearchIndex } from "../../src/lib/load-search-index";
 
 let db: DatabaseSync | undefined;
-let searchIndex: SearchEntry[] | undefined;
 
 export default function api(request: Request) {
   return handleApi(request, {
     db: (db ??= new DatabaseSync(resolve("generated/query.sqlite"), {
       readOnly: true,
     })) as ApiDatabase,
-    searchIndex: () =>
-      (searchIndex ??= JSON.parse(readFileSync(resolve("dist/search-index.json"), "utf8"))),
+    searchIndex: () => loadSearchIndex(new URL(request.url)),
   });
 }
 

@@ -1,5 +1,5 @@
 import { distanceKm } from "./distance";
-import { searchEntries, type SearchEntry } from "./search";
+import { searchEntries, type SearchIndex } from "./search";
 
 export const apiOrigin = "https://oadb.fyi";
 export const maxLimit = 100;
@@ -14,7 +14,7 @@ type Statement = {
 };
 /** The subset of `node:sqlite` `DatabaseSync` that the API needs. */
 export type ApiDatabase = { prepare(sql: string): Statement };
-export type ApiContext = { db: ApiDatabase; searchIndex: () => SearchEntry[] };
+export type ApiContext = { db: ApiDatabase; searchIndex: () => Promise<SearchIndex> };
 
 const nearbyTypes = ["park", "ride", "attraction"] as const;
 const searchTypes = ["park", "attraction", "show", "event", "organization", "ride model"];
@@ -206,7 +206,7 @@ function withImages(rows: Row[], table: Table, ctx: ApiContext) {
   return rows.map((row) => ({ ...row, image: statement.get(kind, String(row.id))?.image }));
 }
 
-function search(params: URLSearchParams, ctx: ApiContext) {
+async function search(params: URLSearchParams, ctx: ApiContext) {
   const q = params.get("q")?.trim() ?? "";
   if (!q) throw new ApiError("q is required.");
   if (q.length > 100) throw new ApiError("q must be at most 100 characters.");
@@ -215,14 +215,12 @@ function search(params: URLSearchParams, ctx: ApiContext) {
     throw new ApiError(`type must be one of: ${searchTypes.join(", ")}.`);
   }
   const { limit, offset } = page(params);
-  const matches = searchEntries(ctx.searchIndex(), q).filter(
-    (entry) => !type || entry.type.toLowerCase() === type,
-  );
+  const { matches, total } = searchEntries(await ctx.searchIndex(), q, { limit, offset, type });
   const idByUrl = {
     park: ctx.db.prepare("SELECT id FROM parks WHERE url = ?"),
     attraction: ctx.db.prepare("SELECT id FROM attractions WHERE url = ?"),
   };
-  const data = matches.slice(offset, offset + limit).map((entry) => {
+  const data = matches.map((entry) => {
     const type = entry.type.toLowerCase();
     // Parks and attractions can be followed to their complete record.
     const id =
@@ -241,7 +239,7 @@ function search(params: URLSearchParams, ctx: ApiContext) {
       url: apiOrigin + entry.url,
     };
   });
-  return respond({ data, meta: { total: matches.length, limit, offset } });
+  return respond({ data, meta: { total, limit, offset } });
 }
 
 function nearby(params: URLSearchParams, ctx: ApiContext) {
@@ -321,7 +319,7 @@ const index = {
   ],
 };
 
-export function handleApi(request: Request, ctx: ApiContext): Response {
+export async function handleApi(request: Request, ctx: ApiContext): Promise<Response> {
   if (request.method === "OPTIONS") {
     return new Response(null, {
       status: 204,
@@ -374,7 +372,7 @@ export function handleApi(request: Request, ctx: ApiContext): Response {
         ctx,
       );
     }
-    if (resource === "search") return search(params, ctx);
+    if (resource === "search") return await search(params, ctx);
     if (resource === "nearby") return nearby(params, ctx);
     throw new ApiError("Not found.", 404);
   } catch (error) {
