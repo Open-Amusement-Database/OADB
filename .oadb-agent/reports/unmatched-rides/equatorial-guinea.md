@@ -1,0 +1,6 @@
+# Equatorial Guinea
+
+| Installation and source | Park or location to check | Model or follow-up |
+| --- | --- | --- |
+| [African Initiative, 1 June 2026 outing](https://afrinz.ru/2026/06/kulturnyy-tsentr-rossii-v-malabo-provel-prazdnik-dlya-sirot-ko-dnyu-zaschity-detey/) · [pink octopus and adjacent ride](https://afrinz.ru/site/storage/2026/06/img_5582.webp) | Parque Noria de San Juan, Afri Mall, Malabo | A fenced pink octopus stands to the right of a separate white and blue installation near Sillas Voladoras. A side view or ticket board could identify the passenger equipment and distinguish it from the documented [purple planes](https://afrinz.ru/site/storage/2026/06/img_5881.webp). |
+| [AhoraEG, 1 June 2026](https://ahoraeg.com/sociedad/2026/06/01/dia-internacional-de-la-infancia-los-ninos-del-orfanato-de-malabo-conquistan-el-parque-de-atracciones-de-afrimall/) and [passenger coaches](https://afrinz.ru/site/storage/2026/06/img_5594.webp) | Parque Noria de San Juan, Afri Mall, Malabo | One Tren Turístico installation recorded. The wording “trenes turísticos” and a view of several coaches leave the number of independent rides unclear. Look for route signs or distinct loading areas before adding another train. |
