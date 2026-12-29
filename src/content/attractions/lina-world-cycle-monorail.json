@@ -1,0 +1,40 @@
+{
+  "id": "lina-world-cycle-monorail",
+  "slug": "lina-world-cycle-monorail",
+  "draft": false,
+  "name": "サイクルモノレール",
+  "parkId": "q11348254",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Riders pedal their cars along 220 metres of elevated rail.",
+  "sources": [
+    {
+      "name": "Lina World — サイクルモノレール",
+      "url": "https://www.linaworld.co.jp/map/map_14.html",
+      "description": "Gives the track length and describes the pedal drive."
+    },
+    {
+      "name": "Lina World — 2026 visitor guide, p. 2",
+      "url": "https://www.linaworld.co.jp/map/images/linaworld_2026.pdf?20260311#page=2",
+      "description": "The guide marks this attraction as number 14. The orange area on the 2026 guide contains attractions 10–16, 18–20, 23 and 26."
+    },
+    {
+      "name": "Lina World — 2026 height and age guide",
+      "url": "https://www.linaworld.co.jp/map/images/linaworld_tall_2026.pdf?20260311#page=1",
+      "description": "The chart distinguishes minimum height from the threshold for riding unaccompanied."
+    }
+  ],
+  "trajectory": {
+    "lengthM": 220,
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "humanPowered"
+    ]
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 130
+  },
+  "enclosingParkRegionId": "lina-world-excite-zone"
+}
