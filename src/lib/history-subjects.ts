@@ -5,8 +5,8 @@ import { unitText } from "./units";
 import { formatHistoryChange, historyEventTitle } from "./history-display";
 import { eventPlaces, placeForEvent } from "./history-place";
 import { newsPath, recentUpdates, visibleNews, type HistorySubject, type NewsPage } from "./recent-updates";
-import { collectionNames, collections, entryTitle } from "../studio/core/collections";
-import type { Attraction, NewsItem, HistoryEvent, Image as ImageRecord, License, Organization, Park } from "../content/schemas";
+import { collectionNames, collections, entryTitle, type CollectionName } from "../studio/core/collections";
+import type { Attraction, Destination, NewsItem, HistoryEvent, Image as ImageRecord, License, Organization, Park } from "../content/schemas";
 
 export async function getCurrentNews() {
   const entries = await getCollection("newsItems");
@@ -29,7 +29,9 @@ export async function getHistorySubjects(news: NewsItem[] = []) {
   const parks = new Map(records.filter(({ collection }) => collection === "parks")
     .map(({ data }) => [data.id, data as Park]));
   const allParks = new Map(parkEntries.map(({ data }) => [data.id, data]));
-  const eventLinks = new Map((await getEventPages()).map(({ event, href }) => [event.data.id, href]));
+  const eventPages = new Map((await getEventPages()).map((page) => [page.event.data.id, page]));
+  const destinations = new Map(records.filter(({ collection }) => collection === "destinations")
+    .map(({ data }) => [data.id, data as Destination]));
   const organizationSlugs = new Map(records.filter(({ collection }) => collection === "organizations")
     .map(({ data }) => [data.id, (data as Organization).slug]));
   const names = new Map(records.map(({ collection, data }) => [data.id, entryTitle(collections[collection], data)]));
@@ -43,6 +45,27 @@ export async function getHistorySubjects(news: NewsItem[] = []) {
   function subjectImageId(data: Record<string, unknown>) {
     const candidates = [data.primaryImageId, ...(Array.isArray(data.imageIds) ? data.imageIds : [])];
     return candidates.find((id): id is string => typeof id === "string" && images.has(id));
+  }
+
+  function venuePhoto(collection: CollectionName, id: string, park?: Park) {
+    const event = collection === "events" ? eventPages.get(id) : undefined;
+    const hostPark = collection === "parks" ? parks.get(id) : park;
+    const hosts = event?.parks.map(({ data }) => data) ?? (hostPark ? [hostPark] : []);
+    // A multi-park event can belong to a resort. Otherwise prefer the actual host.
+    const venues = [event?.resort?.data, ...hosts];
+    if (collection === "destinations") {
+      for (const member of parks.values()) {
+        if (member.destinationId === id) venues.push(member);
+      }
+    }
+    for (const host of hosts) {
+      if (host.destinationId) venues.push(destinations.get(host.destinationId));
+    }
+    for (const venue of venues) {
+      if (!venue) continue;
+      const id = subjectImageId(venue);
+      if (id) return { image: images.get(id), imageSubject: venue.name };
+    }
   }
 
   function addSubject(data: Record<string, unknown>, name: string, href?: string, fallbackImageId?: string) {
@@ -74,7 +97,7 @@ export async function getHistorySubjects(news: NewsItem[] = []) {
       else if (collection === "parkRegions" && park) href = `/parks/${park.slug}/regions/${data.slug}`;
       else if (collection === "destinations" && "kind" in data && data.kind === "resort") href = `/resorts/${data.slug}`;
       else if (collection === "organizations") href = `/organizations/${data.slug}`;
-      else if (collection === "events") href = eventLinks.get(data.id);
+      else if (collection === "events") href = eventPages.get(data.id)?.href;
       else if (collection === "rideModels" && "manufacturerId" in data) {
         const manufacturerSlug = organizationSlugs.get(data.manufacturerId);
         if (manufacturerSlug) href = rideModelPath(manufacturerSlug, data.slug);
@@ -88,7 +111,23 @@ export async function getHistorySubjects(news: NewsItem[] = []) {
     if (subject?.href && bySubject.size) {
       const path = `/news/${collection}/${data.id}`;
       const items = bySubject.get(path);
-      if (items) newsPages.push({ path, subject, items });
+      if (items) {
+        // A ride with its own page may have moved between parks.
+        const own = subjectImageId(data);
+        const archive = own
+          ? { image: images.get(own), imageSubject: subject.name }
+          : venuePhoto(collection, data.id, page ? undefined : park);
+        const fallbackSrc = collection === "attractions" || collection === "rideModels"
+          ? fallbackImages.attractions : fallbackImages.parks;
+        newsPages.push({
+          path,
+          subject: { ...subject, fallbackSrc },
+          items: items.map((item) => {
+            const image = images.get(item.imageId ?? "");
+            return image ? { ...item, image } : { ...item, ...archive };
+          }),
+        });
+      }
     }
     if (subject && (collection === "parks" || collection === "attractions")) {
       subject.fallbackSrc = fallbackImages[collection];
@@ -109,11 +148,10 @@ export async function getRecentUpdates(limit?: number) {
     const { subject } = row;
     if ("item" in row) {
       const { item } = row;
-      const image = images.get(item.imageId ?? "") ?? images.get(subject.imageId ?? "");
       return {
         name: subject.name,
         href: subject.href,
-        photo: image ? photoDisplay(image) : undefined,
+        photo: item.image ? photoDisplay(item.image) : undefined,
         fallbackSrc: subject.fallbackSrc,
         date: item.date,
         title: item.title,

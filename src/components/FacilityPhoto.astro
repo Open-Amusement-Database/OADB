@@ -6,12 +6,13 @@ import { imageAttribution } from "../lib/image-attribution";
 
 type Props = {
   image: ImageRecord;
+  subject?: string;
   href?: string;
   contributors: ReadonlyMap<string, Contributor>;
   license?: License;
 };
 
-const { image, href, contributors, license } = Astro.props;
+const { image, subject, href, contributors, license } = Astro.props;
 const photo = photoDisplay(image);
 const credit = imageAttribution(image, contributors);
 ---
@@ -30,6 +31,7 @@ const credit = imageAttribution(image, contributors);
     />
   </a>
   <figcaption class="mt-2 text-xs text-slate-400">
+    {subject && <p class="mb-1 text-slate-300">Archive photo · {subject}</p>}
     {image.description && <p class="mb-1 text-slate-300">{image.description}</p>}
     Image: {credit.url ? <a href={credit.url}>{credit.name}</a> : credit.name}
     {license && <> · <a href={license.canonicalUrl}>{license.name}</a></>}
