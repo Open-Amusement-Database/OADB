@@ -1,0 +1,74 @@
+{
+  "id": "kukuye-ferris-wheel",
+  "slug": "ferris-wheel",
+  "draft": false,
+  "parkId": "kukuye-amusement-park",
+  "name": "Ferris Wheel",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "description": "The 30-metre wheel has 18 enclosed cabins in red, yellow, blue and green.",
+  "capacity": {
+    "simultaneousRiders": 72
+  },
+  "vehicles": {
+    "count": 18
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 30
+    }
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "zhengzhou-yueton-amusement-equipment",
+      "role": "supplier"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Kukuye Amusement Park — visitor booking",
+      "url": "https://kukuye.org/book.html",
+      "description": "Lists 72 seats and sells tickets for one revolution."
+    },
+    {
+      "name": "Kukuye Limited — park attractions",
+      "url": "https://kukuye.org/",
+      "description": "Kukuye gives the wheel’s height as 30 metres and its capacity as 72 people."
+    },
+    {
+      "name": "Yueton — Kukuye Amusement Park, Malawi",
+      "url": "https://www.yuetonrides.com/malawi-park-project/",
+      "description": "Yueton identifies the Ferris wheel as part of its equipment supply and installation at Kukuye."
+    },
+    {
+      "name": "なべみ — Kukuye visit published 23 November 2025",
+      "url": "https://note.com/nabemi_mia/n/nda1eaedc41b8",
+      "description": "The photograph in the first ride section shows all 18 enclosed cabins around the rim."
+    }
+  ],
+  "history": [
+    {
+      "date": "2025-09",
+      "title": "Ferris Wheel opens",
+      "sources": [
+        {
+          "name": "Malawi Broadcasting Corporation — Kukuye Amusement Park to open on Sunday, 3 September 2025",
+          "url": "https://mbc.mw/kukuye-amusement-park-to-open-on-sunday/",
+          "description": "The wheel had been installed and tested ahead of the September opening."
+        },
+        {
+          "name": "Deutsche Welle — Kukuye opening report, 11 September 2025",
+          "url": "https://www.dailymotion.com/video/x9qdpwc",
+          "description": "At 00:51 the opening report describes the wheel in service and confirms a capacity of 72."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
+}
