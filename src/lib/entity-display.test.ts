@@ -100,6 +100,7 @@ describe("getParkSubdivision", () => {
     ["RS", 4, "Central Serbia"],
     ["SG", 5, "Central Region"],
     ["SN", 4, "Dakar Region"],
+    ["SY", 4, "Rif Dimashq Governorate"],
     ["TG", 4, "Maritime Region"],
     ["TM", 4, "Ashgabat"],
     ["TN", 4, "Nabeul"],
