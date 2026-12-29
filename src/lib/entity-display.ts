@@ -233,7 +233,7 @@ export function getParkLocationLabel(park: ParkLocation): string {
 export function getParkSubdivision(park: ParkLocation): string | undefined {
   const countryCode = park.address.countryCode.toUpperCase();
   const firstLevel = firstLevelAdminLevelByCountry[countryCode];
-  return (
+  const subdivision =
     (firstLevel === undefined
       ? undefined
       : park.administrativeHierarchy
@@ -245,6 +245,6 @@ export function getParkSubdivision(park: ParkLocation): string | undefined {
     park.administrativeRegionLevel1?.name.trim() ||
     park.address.region?.trim() ||
     park.administrativeHierarchy?.[0]?.name.trim() ||
-    undefined
-  );
+    undefined;
+  return countryCode === "MW" ? subdivision?.replace(/, Malawi$/, "") : subdivision;
 }

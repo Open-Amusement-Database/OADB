@@ -91,7 +91,6 @@ describe("getParkSubdivision", () => {
     ["MD", 4, "Orhei District"],
     ["MM", 4, "Naypyitaw Union Territory"],
     ["MN", 4, "Ulaanbaatar"],
-    ["MW", 3, "Central Region, Malawi"],
     ["MY", 4, "Selangor"],
     ["NI", 4, "Managua"],
     ["NP", 4, "Koshi Province"],
@@ -140,6 +139,19 @@ describe("getParkSubdivision", () => {
         ],
       }),
     ).toBe(name);
+  });
+
+  it("groups Malawian parks by region without repeating the country in its name", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "MW" },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: "Malawi" },
+          { adminLevel: 3, name: "Central Region, Malawi" },
+          { adminLevel: 4, name: "Lilongwe" },
+        ],
+      }),
+    ).toBe("Central Region");
   });
 
   it("groups Jamaican parks by parish within the historical county", () => {
