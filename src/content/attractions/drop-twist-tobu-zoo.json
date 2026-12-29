@@ -6,8 +6,38 @@
   "name": "Drop Twist",
   "status": "operating",
   "attractionType": "ride",
-  "description": "ドロップツイスト.",
+  "description": "The gondola turns as it rises and drops beside Rainbow Town in Liberty Land.",
   "sources": [
+    {
+      "name": "東武動物公園 — ドロップツイスト",
+      "url": "https://www.tobuzoo.com/park/attraction/6304.html",
+      "description": "The Liberty Land ride carries eight passengers, reaches 9.72 km/h and stands 10 m tall. The park quotes 6.6 m of travel, a duration of about a minute and a minimum height of 110 cm."
+    },
+    {
+      "name": "KCA — 東武動物公園「ドロップツイスト」納入！",
+      "url": "https://kca-co.com/20230324.html",
+      "description": "KCA supplied the rotating tower for the 24 March 2023 opening."
+    },
+    {
+      "name": "KCA Operations — 東武動物公園「ドロップツイスト」設置！",
+      "url": "https://kca-co.com/operations/news/20230324/",
+      "description": "The installation notice confirms the opening on 24 March 2023."
+    },
+    {
+      "name": "東武動物公園 — spring openings, 6 March 2023",
+      "url": "https://www.tobuzoo.com/newsrelease/pdf/2023/press_20230306.pdf#page=1",
+      "description": "Tobu Leisure Planning announced a rotating drop tower next to Rainbow Town for 24 March. The 10 March date applies to the haunted cottage."
+    },
+    {
+      "name": "SBF-VISA — Drop’n Twist 8 Seats",
+      "url": "https://www.sbfvisagroup.com/rides/family-rides/dropn-twist/dropn-twist-8-seats/",
+      "description": "The eight-seat range includes a 10 m rotating drop tower."
+    },
+    {
+      "name": "Sorachi Resort City — SBF-VISA Drop Twist specifications",
+      "url": "https://prtimes.com/main/html/rd/p/000000006.000165877.html",
+      "description": "The model identification at Tobu follows the same supplier, product name, rotating action, eight seats, 10 m tower and 9.72 km/h speed as the SBF-VISA tower specified by the Hokkaido operator."
+    },
     {
       "name": "東武動物公園 — アトラクションのご案内",
       "url": "https://www.tobuzoo.com/_pdf/ticket/charge/attraction.pdf",
@@ -16,5 +46,67 @@
   ],
   "heightRestrictionCm": {
     "min": 110
-  }
+  },
+  "environment": "outdoor",
+  "companiesInvolved": [
+    {
+      "orgId": "kca",
+      "role": "supplier"
+    },
+    {
+      "orgId": "kca-operations",
+      "role": "other",
+      "notes": "Installed the tower."
+    }
+  ],
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-drop-n-twist-8"
+  },
+  "capacity": {
+    "simultaneousRiders": 8,
+    "cycleTimeSeconds": 60,
+    "notes": "The park gives an approximate duration of one minute."
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 10,
+      "maxSpeedKmh": 9.72
+    }
+  },
+  "tags": [
+    "ドロップツイスト"
+  ],
+  "history": [
+    {
+      "date": "2023-03-24",
+      "title": "Opened",
+      "description": "Drop Twist opened beside Rainbow Town.",
+      "sources": [
+        {
+          "name": "KCA — 東武動物公園「ドロップツイスト」納入！",
+          "url": "https://kca-co.com/20230324.html",
+          "description": "KCA supplied the rotating tower for the 24 March 2023 opening."
+        },
+        {
+          "name": "KCA Operations — 東武動物公園「ドロップツイスト」設置！",
+          "url": "https://kca-co.com/operations/news/20230324/",
+          "description": "The installation notice confirms the opening on 24 March 2023."
+        },
+        {
+          "name": "東武動物公園 — spring openings, 6 March 2023",
+          "url": "https://www.tobuzoo.com/newsrelease/pdf/2023/press_20230306.pdf#page=1",
+          "description": "Tobu Leisure Planning announced a rotating drop tower next to Rainbow Town for 24 March. The 10 March date applies to the haunted cottage."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
