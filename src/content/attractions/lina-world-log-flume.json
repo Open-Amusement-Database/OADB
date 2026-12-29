@@ -1,0 +1,95 @@
+{
+  "id": "lina-world-log-flume",
+  "slug": "lina-world-log-flume",
+  "draft": false,
+  "name": "急流すべり",
+  "parkId": "q11348254",
+  "status": "operating",
+  "attractionType": "ride",
+  "description": "Two conveyors lift log-shaped boats to about seven and eleven metres. The final drop sends the boats back into the water at a 30° angle.",
+  "sources": [
+    {
+      "name": "Lina World — 急流すべり",
+      "url": "https://www.linaworld.co.jp/map/map_10.html",
+      "description": "Gives the 346 m length and describes the final plunge."
+    },
+    {
+      "name": "Lina World — 2026 visitor guide, p. 2",
+      "url": "https://www.linaworld.co.jp/map/images/linaworld_2026.pdf?20260311#page=2",
+      "description": "The guide marks this attraction as number 10. The orange area on the 2026 guide contains attractions 10–16, 18–20, 23 and 26."
+    },
+    {
+      "name": "MLIT — 山形県内ウォーターシュート事故, December 2014, p. 7",
+      "url": "https://www.mlit.go.jp/common/001062381.pdf#page=7",
+      "description": "Identifies 株式会社リナワールド as park owner in 2012. The report credits Sanoyas Rides as manufacturer and manager. The flume has eight boats, a 346 m run, a 30° maximum slope and a top speed of 36.14 km/h."
+    },
+    {
+      "name": "MLIT — 山形県内ウォーターシュート事故, p. 8",
+      "url": "https://www.mlit.go.jp/common/001062381.pdf#page=8",
+      "description": "Dates the inspection certificate and describes both conveyor lifts and the passage of the boats through the course."
+    },
+    {
+      "name": "Sanoyas Rides — company history",
+      "url": "https://sanoyasrides.com/en_company/",
+      "description": "Sanoyas separated its amusement business from Sanoyas Hishino Meisho in January 2012."
+    },
+    {
+      "name": "Sanoyas — corporate history",
+      "url": "https://www.sanoyas.co.jp/en/corporate/history.html",
+      "description": "Dates the merger that formed Sanoyas Hishino Meisho to April 1991."
+    },
+    {
+      "name": "Lina World — 2026 height and age guide",
+      "url": "https://www.linaworld.co.jp/map/images/linaworld_tall_2026.pdf?20260311#page=1",
+      "description": "The chart distinguishes minimum height from the threshold for riding unaccompanied."
+    }
+  ],
+  "trajectory": {
+    "lengthM": 346,
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "conveyor",
+      "gravity",
+      "waterCurrent"
+    ],
+    "metrics": {
+      "heightM": 11,
+      "maxSpeedKmh": 36.14,
+      "steepestDropDeg": 30
+    }
+  },
+  "vehicles": {
+    "count": 8,
+    "seatsPerVehicle": 4
+  },
+  "companiesInvolved": [
+    {
+      "orgId": "sanoyas-rides",
+      "role": "other",
+      "notes": "MLIT identified Sanoyas Rides as the flume manager in 2012."
+    }
+  ],
+  "history": [
+    {
+      "date": "1992-04-23",
+      "title": "Inspection certificate issued",
+      "description": "The flume received its inspection certificate.",
+      "sources": [
+        {
+          "name": "MLIT — 山形県内ウォーターシュート事故, p. 8",
+          "url": "https://www.mlit.go.jp/common/001062381.pdf#page=8",
+          "description": "Dates the inspection certificate and describes both conveyor lifts and the passage of the boats through the course."
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "minUnaccompanied": 110
+  },
+  "manufacturerIds": [
+    "sanoyas-hishino-meisho"
+  ],
+  "enclosingParkRegionId": "lina-world-excite-zone"
+}
