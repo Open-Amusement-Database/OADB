@@ -16,13 +16,108 @@
       "name": "好行网 · Forest World visitor guide",
       "url": "https://m.hxtrip.com/qd/spotTicket?productId=18705",
       "description": "The ticket guide lists six themed areas and their attractions, including 绝处重生 in 黑暗森林. Some earlier names and placements differ from the 2026 guide."
+    },
+    {
+      "name": "Trips’n’Pics · Forest World rafting account, May 2025",
+      "url": "https://www.trips-n-pics.com/2025---made-in-china-tour.html",
+      "description": "The riders credit Nanfang and describe the whirlpool and final drop. The photographs show the 幻境漂流 entrance and flume."
+    },
+    {
+      "name": "Trips’n’Pics · Raft ride entrance, May 2025",
+      "url": "https://www.trips-n-pics.com/uploads/3/7/0/2/37020851/2025-tr2-l2-540_orig.jpg",
+      "description": "The entrance sign reads 幻境漂流."
+    },
+    {
+      "name": "Trips’n’Pics · Raft in the channel, May 2025",
+      "url": "https://www.trips-n-pics.com/uploads/3/7/0/2/37020851/2025-tr2-l2-541.jpg",
+      "description": "The photograph shows six seat backs around the raft."
+    },
+    {
+      "name": "Trips’n’Pics · Raft ride drop, May 2025",
+      "url": "https://www.trips-n-pics.com/uploads/3/7/0/2/37020851/2025-tr2-l2-544.jpg",
+      "description": "The short, straight drop carries a raft back to the channel."
+    },
+    {
+      "name": "Zhejiang Nanfang · Diving Rapids Ride",
+      "url": "https://www.nanfangrides.com/proshow/52.html",
+      "description": "The manufacturer illustrates a version with a flume drop and six-person rafts. Waterway layouts vary by site."
+    },
+    {
+      "name": "Zhejiang Nanfang · Rapids Ride",
+      "url": "https://nanfangrides.com/en/proshow/51.html",
+      "description": "The manufacturer’s PL range includes circular rafts for six passengers."
+    },
+    {
+      "name": "金蛋的旅程 · Visit to Forest World, 23 June 2020",
+      "url": "https://www.sohu.com/a/403678167_104149",
+      "description": "The family rode the rapids three times in June 2020 and photographed the blue channel."
+    },
+    {
+      "name": "Suzhou Daily via China Jiangsu · Forest World opens, 20 May 2020",
+      "url": "https://jsnews.jschina.com.cn/sz/a/202005/t20200520_2555341.shtml",
+      "description": "The new park at Dayang Mountain began admitting visitors on a trial basis on 20 May."
+    },
+    {
+      "name": "头条苏州 · Day at Forest World, 28 May 2020",
+      "url": "https://www.a-site.cn/article/1841708.html",
+      "description": "Visitors rode 幻境漂流 in the park’s first month."
+    },
+    {
+      "name": "寰宇旅行家 · Visiting Forest World, 7 July 2020",
+      "url": "https://touch.travel.qunar.com/comment/6177095",
+      "description": "The visitor describes the moving cabin and ring screen at 珠峰之巅, the rotating frames of 龙卷风暴, the twin towers, the raft drop and the curved course of 凯旋骑士. The 涂鸦森林 section describes the view from 勇气塔 and names the carousel and swings."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "date": "2020",
+      "title": "Visitors take to the rapids",
+      "sources": [
+        {
+          "name": "Suzhou Daily via China Jiangsu · Forest World opens, 20 May 2020",
+          "url": "https://jsnews.jschina.com.cn/sz/a/202005/t20200520_2555341.shtml",
+          "description": "The new park at Dayang Mountain began admitting visitors on a trial basis on 20 May."
+        },
+        {
+          "name": "头条苏州 · Day at Forest World, 28 May 2020",
+          "url": "https://www.a-site.cn/article/1841708.html",
+          "description": "Visitors rode 幻境漂流 in the park’s first month."
+        },
+        {
+          "name": "寰宇旅行家 · Visiting Forest World, 7 July 2020",
+          "url": "https://touch.travel.qunar.com/comment/6177095",
+          "description": "The visitor describes the moving cabin and ring screen at 珠峰之巅, the rotating frames of 龙卷风暴, the twin towers, the raft drop and the curved course of 凯旋骑士. The 涂鸦森林 section describes the view from 勇气塔 and names the carousel and swings."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
   "attractionType": "ride",
-  "rideModel": "unknown",
+  "rideModel": {
+    "rideModelId": "nanfang-rapids-ride"
+  },
   "heightRestrictionCm": {
     "min": 110
   },
-  "environment": "outdoor"
+  "environment": "outdoor",
+  "description": "Round rafts follow the rapids through a whirlpool and down a short chute.",
+  "trajectory": {
+    "guidance": [
+      "trough"
+    ],
+    "propulsion": [
+      "waterCurrent"
+    ]
+  },
+  "vehicles": {
+    "seatsPerVehicle": 6
+  },
+  "manufacturerIds": [
+    "zhejiang-nanfang"
+  ]
 }
