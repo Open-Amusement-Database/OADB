@@ -5,7 +5,7 @@ import { historicalNames } from "../lib/history-display";
 import { getEventPages, getPublishedCollection, rideModelPath } from "../lib/data";
 import { getParkLocationLabel } from "../lib/entity-display";
 import { getCountryName } from "../lib/countries";
-import type { SearchEntry } from "../lib/search";
+import { buildSearchIndex, type SearchEntry } from "../lib/search";
 
 export const prerender = true;
 
@@ -82,5 +82,5 @@ export const GET: APIRoute = async () => {
     if (manufacturer) add(data, rideModelPath(manufacturer.slug, data.slug), "Ride model", manufacturer.name);
   }
 
-  return new Response(JSON.stringify(entries), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify(buildSearchIndex(entries)), { headers: { "Content-Type": "application/json" } });
 };

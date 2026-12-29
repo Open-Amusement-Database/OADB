@@ -13,7 +13,7 @@ const { large = false, inlineResults = false } = Astro.props;
       <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
       </span>
-      <input type="search" class:list={["input-field pl-12", large ? "py-5 text-lg sm:text-xl" : "py-2.5 text-sm"]} placeholder={large ? "Search parks, rides, and more…" : "Search OADB…"} autocomplete="off" />
+      <input type="search" maxlength="100" class:list={["input-field pl-12", large ? "py-5 text-lg sm:text-xl" : "py-2.5 text-sm"]} placeholder={large ? "Search parks, rides, and more…" : "Search OADB…"} autocomplete="off" />
     </label>
   </form>
   <div data-search-panel hidden={!inlineResults} class:list={[
@@ -28,21 +28,7 @@ const { large = false, inlineResults = false } = Astro.props;
 </div>
 
 <script>
-  import { searchEntries, type SearchEntry } from "../lib/search";
-  let indexPromise: Promise<SearchEntry[]> | undefined;
-
-  function loadIndex() {
-    // Only called for a non-empty query; share both pending and completed loads.
-    return indexPromise ??= fetch("/search-index.json")
-      .then((response) => {
-        if (!response.ok) throw new Error("Search index unavailable");
-        return response.json() as Promise<SearchEntry[]>;
-      })
-      .catch((error) => {
-        indexPromise = undefined;
-        throw error;
-      });
-  }
+  import type { SearchEntry } from "../lib/search";
 
   for (const root of document.querySelectorAll<HTMLElement>(".entity-search")) {
     const input = root.querySelector<HTMLInputElement>("input")!;
@@ -53,9 +39,12 @@ const { large = false, inlineResults = false } = Astro.props;
     const inlineResults = root.dataset.inlineResults === "true";
     const more = root.querySelector<HTMLAnchorElement>("[data-search-more]");
     const limit = inlineResults ? 30 : 8;
-    let revision = 0;
-    async function search() {
-      const currentRevision = ++revision;
+    let pending: number | undefined;
+    let request: AbortController | undefined;
+
+    function search(delay = 0) {
+      window.clearTimeout(pending);
+      request?.abort();
       const query = input.value.trim();
       results.replaceChildren();
       retry.hidden = true;
@@ -65,19 +54,38 @@ const { large = false, inlineResults = false } = Astro.props;
         status.textContent = "Start typing to search.";
         return;
       }
+      if (query.length > input.maxLength) {
+        status.textContent = "Use up to 100 characters.";
+        return;
+      }
       status.textContent = "Searching…";
+      pending = window.setTimeout(() => {
+        request = new AbortController();
+        void fetchResults(query, request.signal);
+      }, delay);
+    }
+
+    async function fetchResults(query: string, signal: AbortSignal) {
       try {
-        const entries = await loadIndex();
-        if (currentRevision !== revision) return;
-        const matches = searchEntries(entries, query);
-        if (more && matches.length > limit) {
+        const params = new URLSearchParams({ q: query, limit: String(limit) });
+        const response = await fetch(`/api/autocomplete?${params}`, { signal });
+        if (signal.aborted) return;
+        if (response.status === 429) {
+          status.textContent = "Too many searches. Please try again in a minute.";
+          retry.hidden = false;
+          return;
+        }
+        if (!response.ok) throw new Error("Search unavailable");
+        const { results: matches, total }: { results: SearchEntry[]; total: number } = await response.json();
+        if (signal.aborted) return;
+        if (more && total > limit) {
           more.href = `/search?q=${encodeURIComponent(query)}`;
           more.hidden = false;
         }
-        status.textContent = matches.length === 0 ? "No results. Try another name or location."
-          : matches.length > limit ? `${matches.length} results. Showing the first ${limit}; refine your search to see more.`
-          : `${matches.length} ${matches.length === 1 ? "result" : "results"}.`;
-        for (const entry of matches.slice(0, limit)) {
+        status.textContent = total === 0 ? "No results. Try another name or location."
+          : total > limit ? `${total} results. Showing the first ${limit}; refine your search to see more.`
+          : `${total} ${total === 1 ? "result" : "results"}.`;
+        for (const entry of matches) {
           const item = document.createElement("li");
           item.className = "border-t border-slate-800 first:border-0";
           const link = document.createElement("a");
@@ -92,20 +100,20 @@ const { large = false, inlineResults = false } = Astro.props;
           results.append(item);
         }
       } catch {
-        if (currentRevision !== revision) return;
+        if (signal.aborted) return;
         status.textContent = "Search could not load. Please try again.";
         retry.hidden = false;
       }
     }
 
-    input.addEventListener("input", () => { void search(); });
+    input.addEventListener("input", () => search(180));
     retry.addEventListener("click", () => {
       input.focus();
-      void search();
+      search();
     });
     root.querySelector("form")!.addEventListener("submit", (event) => {
       event.preventDefault();
-      void search();
+      search();
     });
 
     root.addEventListener("keydown", (event) => {
@@ -135,7 +143,7 @@ const { large = false, inlineResults = false } = Astro.props;
       const query = new URLSearchParams(location.search).get("q");
       if (query?.trim()) {
         input.value = query;
-        void search();
+        search();
       }
     }
   }
