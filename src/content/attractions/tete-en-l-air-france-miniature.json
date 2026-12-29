@@ -10,12 +10,91 @@
     {
       "name": "France Miniature — Tête en l'air",
       "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/monuments-attractions/attractions/tete-en-l-air",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The park describes the solo flight over the English Channel and specifies 125 cm."
+    },
+    {
+      "name": "France Miniature — Pile ou Face, related attractions",
+      "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/monuments-attractions/attractions/pile-ou-face",
+      "description": "The Tête en l’air panel lists the minimum height for a solo rider as 125 cm."
+    },
+    {
+      "name": "France Miniature — Tête en l’air photograph",
+      "url": "https://www.franceminiature.fr/adobe/dynamicmedia/deliver/dm-aid--6b3d3ebd-40c4-4770-82d9-5b57501b3bed/t-te-en-l-air---jlbellurget.jpg?quality=85&preferwebp=true",
+      "description": "The photograph shows the yellow trolley on a cable and a single seat beneath a red canopy."
+    },
+    {
+      "name": "Petites Marionnettes — France Miniature, April 2017",
+      "url": "https://petitesmarionnettes.blogspot.com/2017/04/france-miniature-le-parc-taille.html",
+      "description": "The visitor identifies Tête en l’air as the park’s zip line."
+    },
+    {
+      "name": "Sunkid — Skydive",
+      "url": "https://www.sunkidworld.com/en/products/application-detail/skydive/",
+      "description": "The seat travels out and back to the same platform. The catalogue minimum height is 125 cm."
+    },
+    {
+      "name": "Sunkid — Family Rides 2025–26, Skydive",
+      "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+      "description": "The Skydive references date France Miniature in Élancourt to 2004."
+    },
+    {
+      "name": "Le Petit Quentin — May 2004, issue 187, page 34",
+      "url": "https://manualzilla.com/doc/6433287/votre-suppl%C3%A9ment-culturel---saint-quentin-en",
+      "description": "The local magazine describes the new zip line crossing the miniature sea towards Brittany separately from the boat jump at Mont-Saint-Michel."
+    },
+    {
+      "name": "France Miniature — Histoire et valeurs",
+      "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/histoire-et-valeurs-",
+      "description": "The park dates the introduction of rides to 2004."
     }
   ],
   "environment": "outdoor",
-  "description": "Menu Rechercher Fermer Retour Découvrir le parc Préparer ma visite Venir en groupe Questions fréquentes Recrutement Contactez-nous Presse Heures d’ouverture FR Rechercher Découvrir le parc Monuments & Attractions Trains miniatures Histoire et valeurs Edit Calendar",
+  "description": "A single rider crosses the miniature English Channel in a seat suspended from a cable.",
   "heightRestrictionCm": {
-    "min": 125
-  }
+    "min": 125,
+    "minUnaccompanied": 125
+  },
+  "manufacturerIds": [
+    "sunkid-heege"
+  ],
+  "rideModel": {
+    "rideModelId": "sunkid-skydive"
+  },
+  "vehicles": {
+    "seatsPerVehicle": 1
+  },
+  "trajectory": {
+    "guidance": [
+      "cable"
+    ]
+  },
+  "history": [
+    {
+      "date": "2004",
+      "title": "Tête en l’air opens at France Miniature",
+      "sources": [
+        {
+          "name": "Sunkid — Family Rides 2025–26, Skydive",
+          "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+          "description": "The Skydive references date France Miniature in Élancourt to 2004."
+        },
+        {
+          "name": "Le Petit Quentin — May 2004, issue 187, page 34",
+          "url": "https://manualzilla.com/doc/6433287/votre-suppl%C3%A9ment-culturel---saint-quentin-en",
+          "description": "The local magazine describes the new zip line crossing the miniature sea towards Brittany separately from the boat jump at Mont-Saint-Michel."
+        },
+        {
+          "name": "France Miniature — Histoire et valeurs",
+          "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/histoire-et-valeurs-",
+          "description": "The park dates the introduction of rides to 2004."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
