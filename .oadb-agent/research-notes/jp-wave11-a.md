@@ -11,7 +11,6 @@ Scope: Kurashiki Tivoli Park (`q10855498`), Rakurakuen Amusement Park (`q1154154
 | 株式会社ラクテンチ (Nishi Sekiyu group) | `operation` for Rakutenchi | Official site + ja.wikipedia; corporate number 7320001016403 on wiki |
 | Odin Express coaster | `manufacturerIds` / `rideModel` | No eligible manufacturer source reviewed |
 | Rakurakuen jet coaster / ferris wheel | `manufacturerIds` | Historical rides; manufacturer not traced |
-| Flower Ferris Wheel | `manufacturerIds`; prior Takarazuka installation | ja.wikipedia relocation note only |
 
 ## Nonblocking limitations
 
