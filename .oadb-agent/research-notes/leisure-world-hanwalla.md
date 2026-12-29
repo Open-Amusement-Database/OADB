@@ -1,0 +1,4 @@
+# Leisure World, Kaluaggala
+
+- **First public admission.** The [2009 account](https://sunchare.blogspot.com/2009/08/) gives 27 March 2006 for the start of operations. The [28 March Daily News edition](https://archives.dailynews.lk/2006/03/28/main_News.asp) is a lead for the inauguration, but the archive blocked access. Look for its print edition or a dated opening advertisement to check whether public admission started on the day of the ceremony.
+- **Direct and ultimate owners.** The [visitor terms](https://leisureworld.lk/Contact_Us) identify the company running the park. The [2006 interview](https://www.sundaytimes.lk/061015/FunDay/fd2.html) identifies Sunil Muthumala as chairman. A title or lease for the Kaluaggala property and current shareholder filings for Leisure World Water Parks (Private) Limited would distinguish ownership of the site from control of the operator.
