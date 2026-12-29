@@ -1,0 +1,3 @@
+# Chōfu Rakuenchi
+
+The [1935 tramway map, page 10](https://archives.pref.yamaguchi.lg.jp/user_data/upload/File/smallexhibition/r02-08.pdf#page=10) places the amusement park on the seaward side of the road near [Torii-mae](https://www.openstreetmap.org/node/1353713422), northeast of the sports grounds. The [industrial history](https://www.suzukishoten-museum.com/footstep/area/hikoshima/post-137.php) identifies the land bought for the [Chōfu works](https://www.openstreetmap.org/way/485368922). The marker estimates the park's position inside that site. The illustrated map has no reliable scale. A plan from the 1938 sale could separate the park's footprint from the baseball ground and running track.
