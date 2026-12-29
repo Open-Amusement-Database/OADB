@@ -6,8 +6,43 @@
   "name": "Le Safari Enchanté",
   "status": "operating",
   "attractionType": "ride",
-  "description": "A carousel with horses beside the Jumpcity trampolines.",
+  "environment": "outdoor",
+  "description": "Riders sit on horses and other animals, including a lion, on this carousel beside the Jumpcity trampolines. Children under 12 ride with an adult.",
+  "operation": [
+    {
+      "organizationId": "king-kongo",
+      "notes": "King Kongo’s park team oversees the carousel controls, maintenance and operating checks.",
+      "sources": [
+        {
+          "name": "King Kongo — À propos",
+          "url": "https://kingkongo.com/about",
+          "description": "Identifies King Kongo’s attraction operations team at La Grande Roue de Kinshasa."
+        },
+        {
+          "name": "King Kongo Éducation — Backstage technique, 7 September 2026",
+          "url": "https://education.kingkongo.com/ressources/BACKSTAGE_TECHNIQUE/fiche-preparation",
+          "description": "Describes the park maintenance team’s work on the carousel drive and the operator’s responsibility for suspending rides outside the specified supply voltage."
+        },
+        {
+          "name": "King Kongo Éducation — Physique du parc, level 3, 7 September 2026",
+          "url": "https://education.kingkongo.com/ressources/PHYSIQUE_DU_PARC_N3/fiche-preparation",
+          "description": "The carousel control cabinet and automation are part of the equipment supervised by a park technician."
+        }
+      ]
+    }
+  ],
+  "vehicles": {
+    "restraintType": "seatbelt"
+  },
+  "capacity": {
+    "simultaneousRiders": 24
+  },
   "sources": [
+    {
+      "name": "La Grande Roue de Kinshasa — homepage, archived 26 January 2025",
+      "url": "https://web.archive.org/web/20250126025425/https://lagranderouedekinshasa.com/",
+      "description": "The park already advertised a carousel under the generic name Carousel. The listing gives no opening date."
+    },
     {
       "name": "La Grande Roue de Kinshasa — Manèges et attractions",
       "url": "https://lagranderouedekinshasa.com/experience",
@@ -16,12 +51,22 @@
     {
       "name": "La Grande Roue de Kinshasa — Le Safari Enchanté on the visitor map",
       "url": "https://lagranderouedekinshasa.com/plan-du-parc?lieu=safari-enchante",
-      "description": "Places the carousel near Jumpcity and Sweet Tooth. The closure notice was last updated on 14 November 2026."
+      "description": "Places the carousel near Jumpcity and Sweet Tooth and instructs riders to fasten their belts. Children under 12 must ride with an adult. The park-wide closure notice dates from 14 November 2026."
+    },
+    {
+      "name": "La Grande Roue de Kinshasa — carousel photograph",
+      "url": "https://lagranderouedekinshasa.com/park/photos/carousel.webp",
+      "description": "The park’s gallery shows passengers riding a horse and a lion on the open-sided carousel."
+    },
+    {
+      "name": "King Kongo Éducation — Sciences en mouvement, 7 September 2026",
+      "url": "https://education.kingkongo.com/ressources/SCIENCES_EN_MOUVEMENT/fiche-preparation",
+      "description": "The school visit guide identifies the park’s 24-seat carousel alongside its 34-cabin wheel."
     },
     {
       "name": "La Grande Roue de Kinshasa — Tarifs et horaires",
       "url": "https://lagranderouedekinshasa.com/tarifs",
-      "description": "The later holiday schedule checked on 28 December 2026 includes unlimited carousel rides in the day pass."
+      "description": "The holiday schedule checked on 29 December 2026 includes unlimited carousel rides in the day pass."
     }
   ]
 }

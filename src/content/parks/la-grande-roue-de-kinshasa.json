@@ -1,7 +1,7 @@
 {
   "id": "la-grande-roue-de-kinshasa",
   "slug": "la-grande-roue-de-kinshasa",
-  "draft": true,
+  "draft": false,
   "name": "La Grande Roue de Kinshasa",
   "status": "operating",
   "address": {
@@ -9,7 +9,32 @@
     "locality": "Kinshasa",
     "countryCode": "CD"
   },
+  "geo": {
+    "lat": -4.3014,
+    "lng": 15.31698
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Kinshasa"
+    },
+    {
+      "adminLevel": 7,
+      "name": "Gombe"
+    },
+    {
+      "adminLevel": 8,
+      "name": "Gare"
+    }
+  ],
+  "timezone": "Africa/Kinshasa",
   "website": "https://lagranderouedekinshasa.com/",
+  "socials": {
+    "instagram": "https://www.instagram.com/lagranderouekin/",
+    "x": "https://x.com/lagranderouekin",
+    "facebook": "https://www.facebook.com/lagranderouekin/",
+    "youtube": "https://www.youtube.com/@granderouekin"
+  },
   "operation": [
     {
       "organizationId": "king-kongo",
@@ -28,11 +53,27 @@
       ]
     }
   ],
+  "openQuestions": [
+    {
+      "question": "Has Capitaine Rigolo or Le Café Tourbillon carried passengers?",
+      "description": "The park map shows a swinging boat near the monument and spinning cups by the playground. Neither appears on the December 2026 day pass. A dated ticket, operating schedule or photo of passengers would help confirm whether either ride opened.",
+      "leads": [
+        {
+          "name": "Park map",
+          "url": "https://lagranderouedekinshasa.com/plan-du-parc"
+        },
+        {
+          "name": "Day pass",
+          "url": "https://lagranderouedekinshasa.com/acheter"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "La Grande Roue de Kinshasa — Venir au parc",
       "url": "https://lagranderouedekinshasa.com/visite",
-      "description": "Gives the park’s address on Place de la Gare Centrale in Gombe, Kinshasa, Democratic Republic of the Congo."
+      "description": "Gives the park’s address on Place de la Gare Centrale in Gombe, Kinshasa. The directions link points west along avenue Isiro, outside the square."
     },
     {
       "name": "La Grande Roue de Kinshasa — Plan du parc",
@@ -40,14 +81,75 @@
       "description": "The visitor map places the entrance, ticket office, wheel, carousel, cinema and food stands within one park on the station square."
     },
     {
+      "name": "LMQ Rides — Congo 49M Ferris Wheel Project",
+      "url": "https://www.lmqgrouprides.com/project/congo-49m-ferris-wheel-project/",
+      "description": "The aerial view shows the enclosed park filling the triangular station square, with the wheel above the fountain and the entrance on the broad end facing the station."
+    },
+    {
+      "name": "Infos.cd — Place de la Gare, Gombe",
+      "url": "https://infos.cd/dossier/kinshasa-a-la-gombe-trois-carrefours-trois-realites/43068/",
+      "description": "Locates the wheel and fountain at the end of boulevard du 30 Juin and gives both names for the square, Place de la Gare and Place du 30 Juin."
+    },
+    {
+      "name": "OpenStreetMap contributors — Place du 30 Juin",
+      "url": "https://www.openstreetmap.org/relation/15096179",
+      "description": "The point is inside the mapped square between the monument and the fountain, within the park shown on the visitor map and aerial photograph. The site is in Gare, Gombe, Kinshasa. Coordinates and administrative hierarchy © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Kinshasa",
+      "url": "https://www.openstreetmap.org/relation/5646651",
+      "description": "Kinshasa (CD-KN) is the level 4 city-province containing Gombe. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "IANA — time zone table",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "Lists Africa/Kinshasa for the western Democratic Republic of the Congo."
+    },
+    {
       "name": "La Grande Roue de Kinshasa — Tarifs et horaires",
       "url": "https://lagranderouedekinshasa.com/tarifs",
-      "description": "On 28 December 2026 the park advertised daily opening through 4 January. Gate admission alone cost 5,000 Congolese francs. The 25,000-franc day pass included admission and unlimited use of the wheel, carousel, 5D cinema and other activities."
+      "description": "On 29 December 2026 the park advertised daily opening through 4 January 2027. Gate admission alone cost 5,000 Congolese francs. The day pass cost 25,000 francs at the gate or 20,000 online and included admission and unlimited use of the wheel, carousel, 5D cinema and other activities."
+    },
+    {
+      "name": "La Grande Roue de Kinshasa — Actualités",
+      "url": "https://lagranderouedekinshasa.com/actualites",
+      "description": "Lists the park’s official Facebook, Instagram, X and YouTube accounts."
     },
     {
       "name": "King Kongo — La Grande Roue de Kinshasa in English",
       "url": "https://kingkongo.com/en/lagranderouedekinshasa",
       "description": "The operator retains the French name for the park in English."
+    }
+  ],
+  "history": [
+    {
+      "date": "2024-11-26",
+      "title": "The park announces a 5D cinema alongside the wheel",
+      "description": "The park introduced its 5D cinema in a preview of the attractions to come.",
+      "sources": [
+        {
+          "name": "La Grande Roue de Kinshasa — cinema announcement",
+          "url": "https://www.youtube.com/watch?v=Abo2K77uR5A",
+          "description": "The park’s announcement describes the cinema as one of its attractions and says the park will open soon."
+        }
+      ]
+    },
+    {
+      "date": "2024-12-29",
+      "title": "Scheduled soft opening",
+      "description": "The park advertised an evening of live performances and Ferris wheel rides for 29 December, followed by a separate New Year’s Eve celebration. The programme does not establish whether the preview went ahead or when the other attractions opened.",
+      "sources": [
+        {
+          "name": "La Grande Roue de Kinshasa — opening programme, archived 26 January 2025",
+          "url": "https://web.archive.org/web/20250126025425/https://lagranderouedekinshasa.com/",
+          "description": "Lists the soft opening and New Year’s Eve as separate events. The attraction listings include the wheel, carousel, 5D cinema and arcade."
+        },
+        {
+          "name": "Le Potentiel — public access to the wheel, 3 January 2025",
+          "url": "https://lepotentiel.cd/2025/01/03/rdc-la-grande-roue-de-kinshasa-ouverte-au-public-une-renaissance-eblouissante-pour-la-capitale/",
+          "description": "Dates the wheel’s opening and describes the surrounding shops and food outlets. It gives no opening date for the other attractions."
+        }
+      ]
     }
   ]
 }
