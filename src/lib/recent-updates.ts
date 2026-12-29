@@ -1,5 +1,5 @@
 import { newsSubjects } from "../studio/core/collections";
-import type { HistoryEvent, NewsItem } from "../content/schemas";
+import type { HistoryEvent, Image, NewsItem } from "../content/schemas";
 import type { EventPlace } from "./history-place";
 
 export type HistorySubject = {
@@ -14,7 +14,11 @@ export type HistorySubject = {
 
 export type NewsCollection = (typeof newsSubjects)[number][0];
 
-export type NewsPage = { subject: HistorySubject; path: string; items: NewsItem[] };
+export type NewsPage = {
+  subject: HistorySubject;
+  path: string;
+  items: (NewsItem & { image?: Image; imageSubject?: string })[];
+};
 
 export function newsPath(item: NewsItem) {
   // The schema guarantees exactly one subject. IDs are unique within a collection.
