@@ -1,0 +1,3 @@
+# Chōfu Amusement Park
+
+The [local history group](https://yuinokai083.blog.fc2.com/blog-entry-404.html) places the park on the [current art museum grounds](https://www.openstreetmap.org/way/1227100334). The point estimates the ride area at the inland end of the footbridge in the [1961–69 aerial layer](https://maps.gsi.go.jp/#17/33.98956/130.99089/&base=ort_old10&ls=ort_old10&disp=1). The [1974–78 layer](https://maps.gsi.go.jp/#17/33.98956/130.99089/&base=gazo1&ls=gazo1&disp=1) shows the site cleared. An operating-period plan from 山陽電気軌道 or a municipal survey could establish the gate position and separate the main park from the short-lived exhibition grounds.
