@@ -90,6 +90,7 @@ describe("getParkSubdivision", () => {
     ["LT", 4, "Klaipėda County"],
     ["MA", 4, "Fez-Meknes"],
     ["MD", 4, "Orhei District"],
+    ["ML", 4, "Bamako"],
     ["MM", 4, "Naypyitaw Union Territory"],
     ["MN", 4, "Ulaanbaatar"],
     ["MY", 4, "Selangor"],
@@ -118,6 +119,7 @@ describe("getParkSubdivision", () => {
     ["UG", 4, "Kampala"],
     ["UZ", 4, "Tashkent"],
     ["VN", 4, "Quang Ninh City"],
+    ["ZM", 4, "Lusaka Province"],
     ["CY", 5, "Famagusta District"],
     ["EE", 6, "Harju County"],
     ["LU", 6, "Canton Esch-sur-Alzette"],
@@ -234,19 +236,22 @@ describe("getParkSubdivision", () => {
     ).toBe("Flanders");
   });
 
-  it("skips country-like level 3 areas where level 4 is the first-level boundary", () => {
+  it.each([
+    ["FR", "Metropolitan France", "Ile-de-France"],
+    ["MZ", "Zona Sul", "Cidade de Maputo"],
+  ])("skips the level 3 area above the first-level boundary in %s", (countryCode, area, name) => {
     expect(
       getParkSubdivision({
-        address: { countryCode: "FR" },
+        address: { countryCode },
         administrativeHierarchy: [
-          { adminLevel: 3, name: "Metropolitan France" },
-          { adminLevel: 4, name: "Ile-de-France" },
+          { adminLevel: 3, name: area },
+          { adminLevel: 4, name },
         ],
       }),
-    ).toBe("Ile-de-France");
+    ).toBe(name);
   });
 
-  it("falls back to legacy location fields for countries not yet mapped", () => {
+  it("falls back to the address region when the first-level boundary is missing", () => {
     expect(
       getParkSubdivision({
         address: { countryCode: "ZM", region: "Lusaka" },
