@@ -10,7 +10,7 @@
     {
       "name": "Parc des Combes — Tyrolienne",
       "url": "https://parcdescombes.com/les-attractions/tyrolienne/",
-      "description": "The ride page specifies the minimum age and height and the 100 kg weight limit."
+      "description": "The park gives a height of ten metres and describes the backward return, minimum age of seven, 125 cm minimum height and 100 kg weight limit."
     },
     {
       "name": "Parc des Combes — 2026 visitor map",
@@ -21,6 +21,21 @@
       "name": "French Wikipedia — Parc touristique des Combes",
       "url": "https://fr.wikipedia.org/wiki/Parc_touristique_des_Combes",
       "description": "Attraction inventory names manufacturer; checked 2026-11-23."
+    },
+    {
+      "name": "Sunkid — Family Rides 2025–26, Skydive",
+      "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+      "description": "The French Skydive references list Parc touristique des Combes at Le Creusot in 2006."
+    },
+    {
+      "name": "Parc des Combes — Tyrolienne photograph",
+      "url": "https://parcdescombes.com/wp-content/uploads/2017/05/slider-tyrolienne.jpg",
+      "description": "A single passenger rides beneath the red canopy on the overhead cable."
+    },
+    {
+      "name": "Sunkid — Skydive",
+      "url": "https://www.sunkidworld.com/en/products/application-detail/skydive/",
+      "description": "The seat travels out and back to the same platform. The catalogue minimum height is 125 cm."
     }
   ],
   "description": "A suspended seat carries riders about 50 metres across the park, ten metres above the ground, then returns backwards. Riders must be at least seven years old and weigh no more than 100 kg.",
@@ -40,8 +55,27 @@
           "name": "Parc des Combes — Histoire du Parc",
           "url": "https://parcdescombes.com/histoire-du-parc/",
           "description": "The operator dates the railway’s development and the introduction of the park’s rides."
+        },
+        {
+          "name": "Sunkid — Family Rides 2025–26, Skydive",
+          "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+          "description": "The French Skydive references list Parc touristique des Combes at Le Creusot in 2006."
         }
       ]
     }
-  ]
+  ],
+  "rideModel": {
+    "rideModelId": "sunkid-skydive"
+  },
+  "vehicles": {
+    "seatsPerVehicle": 1
+  },
+  "trajectory": {
+    "guidance": [
+      "cable"
+    ],
+    "metrics": {
+      "heightM": 10
+    }
+  }
 }
