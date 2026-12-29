@@ -17,6 +17,7 @@ export default defineConfig({
   integrations: [sitemap({ filter: (url) => !/^\/(?:admin|discoveries)(?:\/|$)/.test(new URL(url).pathname) })],
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
+    "/organizations/zamperla/ride-models/zamperla-rio-grande-train": "/organizations/zamperla/ride-models/rio-grande-train",
     "/organizations/asahi-tec/ride-models/asahi-tec-benkei": "/organizations/asahi-engineering/ride-models/asahi-tec-benkei",
     "/organizations/asahi-tec/ride-models/asahi-tec-benkei-600": "/organizations/asahi-engineering/ride-models/asahi-tec-benkei-600",
     "/parks/bobbejaanland/tornado": "/parks/bobbejaanland/rallus",
