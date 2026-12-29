@@ -1,0 +1,154 @@
+{
+  "id": "poddubny-park-yeysk-rodeo",
+  "slug": "rodeo",
+  "draft": false,
+  "name": "Родео",
+  "parkId": "poddubny-park-yeysk",
+  "status": "operating",
+  "attractionType": "ride",
+  "rideModel": {
+    "rideModelId": "pax-rodeo-2"
+  },
+  "description": "A Pax roller coaster with a bull above the station, red track and yellow supports.",
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "pax-company"
+  ],
+  "tags": [
+    "Родео-2",
+    "Rodeo-2",
+    "115-1"
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ]
+  },
+  "capacity": {
+    "simultaneousRiders": 10,
+    "notes": "The 2024 site agreement described in the appeal specifies ten seats."
+  },
+  "sources": [
+    {
+      "name": "Mir Group · Russian production register",
+      "url": "https://pax.ru/",
+      "description": "Row 41 lists Родео-2, designation 115.А.22.1.000, factory number 115-1, made in April 2000. It names Lianozovo, Moscow VVC from 19 May 2000 and Yeysk’s park of culture and recreation from 9 June 2001. Rows 33 and 46 give other designations and serials for Родео and Родео-3."
+    },
+    {
+      "name": "Pax Group · 2020 company profile, p. 29",
+      "url": "https://www.pax.ru/images/PAX%20Group%20profile%20-%20Eng2020.pdf#page=29",
+      "description": "The English version of the same register calls 115-1 a Rodeo-2 roller coaster and repeats the three locations. It does not specify a concession at VVC."
+    },
+    {
+      "name": "У Азовского моря · Poddubny Park photo report, 1 July 2015",
+      "url": "https://yeisk-otdih.ru/2015/07/vzroslyie-attraktsionyi-v-parke-poddubnogo/",
+      "description": "The local photo report shows the bull-themed coaster station and a separate Веселые горки."
+    },
+    {
+      "name": "У Азовского моря · Родео station photograph",
+      "url": "https://yeisk-otdih.ru/wp-content/uploads/2015/07/DSCN3200.jpg",
+      "description": "The ride sign reads Родео. The red track climbs over yellow supports beside the station."
+    },
+    {
+      "name": "Fifteenth Arbitration Court of Appeal · А32-47525/2024",
+      "url": "https://sudact.ru/arbitral/doc/F5xgmUkd9NN1/",
+      "description": "The full ruling of 24 September 2025 identifies a ten-seat Родео at pitch 101 and describes its use agreement with the municipal park dated 18 April 2025. The court removed the order to clear the equipment from the site."
+    },
+    {
+      "name": "Yeysk district administration · 1 September 2026",
+      "url": "https://yeiskraion.ru/mnews/munitsipalnye-novosti/94419/",
+      "description": "The municipal ride discount list for Poddubny Park includes Родео and Веселые горки as separate attractions."
+    }
+  ],
+  "history": [
+    {
+      "date": "2000",
+      "title": "Moscow placements recorded by Pax",
+      "description": "Pax made unit 115-1 in April. Its register lists Lianozovo and then the All-Russia Exhibition Centre (VVC) from 19 May. The entry gives no separate date for Lianozovo or specific concession at VVC.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "lianozovsky-park"
+        },
+        {
+          "path": "manufacturerIds",
+          "newValue": [
+            "pax-company"
+          ]
+        },
+        {
+          "path": "rideModel",
+          "newValue": {
+            "rideModelId": "pax-rodeo-2"
+          }
+        },
+        {
+          "path": "trajectory",
+          "newValue": {
+            "guidance": [
+              "track"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "name": "Mir Group · Russian production register",
+          "url": "https://pax.ru/"
+        },
+        {
+          "name": "Pax Group · 2020 company profile, p. 29",
+          "url": "https://www.pax.ru/images/PAX%20Group%20profile%20-%20Eng2020.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "date": "2001-06-09",
+      "title": "Pax lists the coaster in Yeysk",
+      "description": "The manufacturer records the move from Moscow to Yeysk’s park of culture and recreation. The date comes from its location register.",
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "poddubny-park-yeysk",
+          "oldValue": "lianozovsky-park"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Mir Group · Russian production register",
+          "url": "https://pax.ru/"
+        },
+        {
+          "name": "Pax Group · 2020 company profile, p. 29",
+          "url": "https://www.pax.ru/images/PAX%20Group%20profile%20-%20Eng2020.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "date": "2015-07-01",
+      "title": "Родео photographed in Poddubny Park",
+      "description": "A local photo report shows the bull above the station and the track beside it.",
+      "sources": [
+        {
+          "name": "У Азовского моря · Poddubny Park photo report, 1 July 2015",
+          "url": "https://yeisk-otdih.ru/2015/07/vzroslyie-attraktsionyi-v-parke-poddubnogo/"
+        },
+        {
+          "name": "У Азовского моря · Родео station photograph",
+          "url": "https://yeisk-otdih.ru/wp-content/uploads/2015/07/DSCN3200.jpg"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-18",
+      "title": "Municipal park takes the ride on loan",
+      "description": "The appellate court records a loan from the owner, ООО «Мир развлечений», to the municipal park institution.",
+      "sources": [
+        {
+          "name": "Fifteenth Arbitration Court of Appeal · А32-47525/2024",
+          "url": "https://sudact.ru/arbitral/doc/F5xgmUkd9NN1/"
+        }
+      ]
+    }
+  ]
+}
