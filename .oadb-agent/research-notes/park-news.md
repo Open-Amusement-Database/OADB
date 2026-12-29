@@ -1,5 +1,7 @@
 # Park news follow-up
 
+- **Blitar Park, roller coaster and games area.** The [park manager’s 27 December interview](https://beritajatim.com/ada-aqua-playzone-hingga-bowling-simak-harga-tiket-blitar-park) describes preparations for a coaster and a pinball or bowling area. The [local ride guide](https://jelajahblitar.com/blitar-park/) already lists Dragon Coaster. Identify the proposed coaster and games area, and confirm their public opening dates.
+
 - **Stalen Monsters, Utrecht.** Watch the [museum’s current notice](https://www.spoorwegmuseum.nl/ontdek/nu-in-het-museum/stalen-monsters/) for reopening or a firm replacement decision. The [reported plans for 2027](https://www.rtvutrecht.nl/nieuws/4136620/spoorwegmuseum-wil-nieuwe-attractie-vanwege-storingen-publiekslieveling) concern planning only.
 
 - **Kobe Nunobiki Herb Gardens & Ropeway, catalogue scope.** The [operator’s visitor guide](https://www.kobeherb.com/en/) presents the ropeway as access to a mountaintop garden. Its [Winter Garden Fair programme](https://prtimes.jp/main/html/rd/p/000000281.000031184.html) runs 4–21 January 2027. Revisit the venue and event if a qualifying amusement ride is identified beyond the access ropeway.

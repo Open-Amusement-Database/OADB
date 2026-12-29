@@ -1,22 +1,69 @@
 {
   "id": "q21008851",
-  "slug": "tornado",
+  "slug": "rallus",
   "wikidataId": "Q21008851",
-  "parkId": "q888402",
-  "name": "Wervelwind",
-  "status": "removed",
-  "rideModel": "unknown",
+  "parkId": "q6117317",
+  "name": "Rallus",
+  "status": "operating",
+  "rideModel": {
+    "rideModelId": "vekoma-mk-1200-whirlwind"
+  },
   "draft": false,
-  "description": "Former Bobbejaanland corkscrew coaster, operating from 1982 until 1999. It later operated in Mexico under the name Tornado.",
+  "description": "This Vekoma Whirlwind ran as Wervelwind at Bobbejaanland and Tornado at Bosque Mágico before moving to Bogotá. Salitre Mágico named it after the Bogotá rail, a native wetland bird.",
   "attractionType": "ride",
   "sources": [
     {
       "name": "Bobbejaanland Nostalgie — Wervelwind",
       "url": "https://bjlnostalgie.be/attractie/wervelwind/",
       "description": "The park-history association identifies the Bobbejaanland coaster as Wervelwind, operated in 1982–1999 and sold to Mexico in 1999. Tornado is its later Bosque Mágico name, not an operating Bobbejaanland ride. Checked 17 November 2026."
+    },
+    {
+      "name": "Salitre Mágico",
+      "url": "https://salitremagico.com.co/atraccion/rallus/"
+    },
+    {
+      "name": "RCDB",
+      "url": "https://rcdb.com/24450.htm"
+    },
+    {
+      "name": "Coasterpedia",
+      "url": "https://coasterpedia.net/wiki/Rallus"
+    },
+    {
+      "name": "Bogotá District Tourism Institute",
+      "url": "https://www.idt.gov.co/index.php/noticias/bogota-estrena-una-gran-experiencia-de-entretenimiento-con-el-lanzamiento-de-la-montana"
+    },
+    {
+      "name": "Caracol Radio",
+      "url": "https://caracol.com.co/2026/10/21/ya-conoce-la-nueva-montana-rusa-de-salitre-magico-con-un-recorrido-de-350-metros-llega-rallus/"
     }
   ],
   "history": [
+    {
+      "date": "1982",
+      "title": "Opened at Bobbejaanland as Wervelwind",
+      "sources": [
+        {
+          "name": "Bobbejaanland Nostalgie — Wervelwind",
+          "url": "https://bjlnostalgie.be/attractie/wervelwind/",
+          "description": "The park-history association identifies the Bobbejaanland coaster as Wervelwind, operated in 1982–1999 and sold to Mexico in 1999. Tornado is its later Bosque Mágico name, not an operating Bobbejaanland ride. Checked 17 November 2026."
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "newValue": "q888402"
+        },
+        {
+          "path": "name",
+          "newValue": "Wervelwind"
+        },
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
     {
       "date": "1999",
       "description": "Wervelwind sold and removed from Bobbejaanland for relocation to Mexico.",
@@ -26,7 +73,135 @@
           "path": "status",
           "newValue": "removed"
         }
+      ],
+      "sources": [
+        {
+          "name": "Bobbejaanland Nostalgie — Wervelwind",
+          "url": "https://bjlnostalgie.be/attractie/wervelwind/",
+          "description": "The park-history association identifies the Bobbejaanland coaster as Wervelwind, operated in 1982–1999 and sold to Mexico in 1999. Tornado is its later Bosque Mágico name, not an operating Bobbejaanland ride. Checked 17 November 2026."
+        }
+      ]
+    },
+    {
+      "date": "2001-04-07",
+      "title": "Opened at Bosque Mágico as Tornado",
+      "sources": [
+        {
+          "name": "Coasterpedia",
+          "url": "https://coasterpedia.net/wiki/Rallus"
+        },
+        {
+          "name": "RCDB",
+          "url": "https://rcdb.com/24450.htm"
+        }
+      ],
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q888402",
+          "newValue": "q112334574"
+        },
+        {
+          "path": "name",
+          "oldValue": "Wervelwind",
+          "newValue": "Tornado"
+        },
+        {
+          "path": "status",
+          "oldValue": "removed",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2022-08-28",
+      "title": "Closed at Bosque Mágico",
+      "sources": [
+        {
+          "name": "Coasterpedia",
+          "url": "https://coasterpedia.net/wiki/Rallus"
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "operating",
+          "newValue": "defunct"
+        }
+      ]
+    },
+    {
+      "title": "Opened at Salitre Mágico as Rallus",
+      "dateCandidates": [
+        {
+          "date": "2026-10-16",
+          "sources": [
+            {
+              "name": "Caracol Radio",
+              "url": "https://caracol.com.co/2026/10/21/ya-conoce-la-nueva-montana-rusa-de-salitre-magico-con-un-recorrido-de-350-metros-llega-rallus/"
+            },
+            {
+              "name": "Coasterpedia",
+              "url": "https://coasterpedia.net/wiki/Rallus"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-17",
+          "sources": [
+            {
+              "name": "RCDB",
+              "url": "https://rcdb.com/24450.htm"
+            }
+          ]
+        }
+      ],
+      "description": "Caracol Radio identifies 16 October as the public opening. RCDB lists 17 October.",
+      "changes": [
+        {
+          "path": "parkId",
+          "oldValue": "q112334574",
+          "newValue": "q6117317"
+        },
+        {
+          "path": "name",
+          "oldValue": "Tornado",
+          "newValue": "Rallus"
+        },
+        {
+          "path": "status",
+          "oldValue": "defunct",
+          "newValue": "operating"
+        }
+      ],
+      "sources": [
+        {
+          "name": "RCDB",
+          "url": "https://rcdb.com/24450.htm"
+        },
+        {
+          "name": "Caracol Radio",
+          "url": "https://caracol.com.co/2026/10/21/ya-conoce-la-nueva-montana-rusa-de-salitre-magico-con-un-recorrido-de-350-metros-llega-rallus/"
+        },
+        {
+          "name": "Coasterpedia",
+          "url": "https://coasterpedia.net/wiki/Rallus"
+        }
       ]
     }
-  ]
+  ],
+  "manufacturerIds": [
+    "vekoma"
+  ],
+  "heightRestrictionCm": {
+    "min": 125
+  },
+  "trajectory": {
+    "lengthM": 350,
+    "trackMaterial": "steel",
+    "metrics": {
+      "maxSpeedKmh": 60,
+      "inversionsCount": 2
+    }
+  }
 }
