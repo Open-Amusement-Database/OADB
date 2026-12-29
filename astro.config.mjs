@@ -17,6 +17,7 @@ export default defineConfig({
   integrations: [sitemap({ filter: (url) => !/^\/(?:admin|discoveries)(?:\/|$)/.test(new URL(url).pathname) })],
   experimental: { incrementalBuild: true, parallelPrerender: { workers: 3 } },
   redirects: {
+    "/parks/bobbejaanland/tornado": "/parks/bobbejaanland/rallus",
     "/rides/neptune-alameda-scenic-railway": "/parks/neptune-beach/neptune-alameda-scenic-railway",
     "/parks/bundoran-adventure-park/bundoran-adventure-park-peoples-mover": "/parks/bundoran-adventure-park/currys-funpark-salthill-peoples-mover",
     "/parks/tramore-amusement-leisure-park/tramore-amusement-leisure-park-fun-mouse": "/parks/tramore-amusement-leisure-park/currys-funpark-salthill-fun-mouse",
