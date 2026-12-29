@@ -1,0 +1,115 @@
+{
+  "id": "rindo-lake-swiss-railway",
+  "slug": "rindo-lake-swiss-railway",
+  "draft": false,
+  "name": "スイス鉄道",
+  "parkId": "q11281512",
+  "status": "defunct",
+  "attractionType": "ride",
+  "description": "Electric railcars ran from 湖畔駅 beside the lake to 牧場駅 at the farm. A rack between the rails helped the cars climb the steep section. A turntable at the upper station turned each car for the return trip.",
+  "sources": [
+    {
+      "name": "つなわたり — スイス鉄道, visit of 1 December 2002",
+      "url": "https://tunawatari.michikusa.jp/others/021201nasu1.html",
+      "description": "Gives 762 mm gauge and 700 m length. The author describes third-rail power, the intermediate station, the road crossings and a turntable at the farm."
+    },
+    {
+      "name": "Travel Watch — 28 January 2016",
+      "url": "https://travel.watch.impress.co.jp/docs/news/tabirepo/741046.html",
+      "description": "The report shows both terminals, the rack section and a shuttle service using two cars during the visit."
+    },
+    {
+      "name": "マイナビニュース — 鉄道ニュース週報, 14 December 2019",
+      "url": "https://news.mynavi.jp/article/railwaynews-203/",
+      "description": "Identifies the rack railway among Senyo Kogyo projects and says the service was suspended."
+    },
+    {
+      "name": "ものぐさ太郎α — 2002 photographs, published 3 February 2024",
+      "url": "https://note.com/monogusa_t/n/n185ffbe0e56b",
+      "description": "The former rider describes the rack, single driving cab and one-sided doors and reports that the railway has gone."
+    },
+    {
+      "name": "Senyo Kogyo — スイス鉄道（アプト式車両）, ft-rfb",
+      "url": "https://www.senyo.co.jp/product/ft-rfb/",
+      "description": "The product sheet shows cars 1 and 2. It specifies three stations, approximately 680 m of 762 mm track, two 7.5 m single cars and speeds of 10 km/h on the level and 5 km/h on the rack. Capacity is 31 per car including the driver. The manufacturer’s track specification is more precise than the 700 m figure in the 2002 visitor account."
+    },
+    {
+      "name": "Senyo Kogyo — スイス鉄道, car 2",
+      "url": "https://www.senyo.co.jp/_publish/wp-content/uploads/2026/04/ft-rfb-1.jpg",
+      "description": "The red railcar bears the number 2 and the lettering SCHWEIZERBAHN and スイス鉄道."
+    },
+    {
+      "name": "atsuのB級ニュース批評 — 非正規鉄道乗車記録, 2025",
+      "url": "https://atsupeugeot.seesaa.net/article/518147217.html",
+      "description": "Lists the Lake View Swiss Railway among lines that closed before the author could ride."
+    }
+  ],
+  "history": [
+    {
+      "date": "2002-12-01",
+      "title": "A trip to the farm",
+      "description": "The uphill car passed アルン駅 and climbed to the turntable at 牧場駅.",
+      "sources": [
+        {
+          "name": "つなわたり — スイス鉄道, visit of 1 December 2002",
+          "url": "https://tunawatari.michikusa.jp/others/021201nasu1.html",
+          "description": "Gives 762 mm gauge and 700 m length. The author describes third-rail power, the intermediate station, the road crossings and a turntable at the farm."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2016-01",
+      "title": "Two-car service",
+      "description": "Two cars shuttled between the lakeside and farm stations during a railway tour.",
+      "sources": [
+        {
+          "name": "Travel Watch — 28 January 2016",
+          "url": "https://travel.watch.impress.co.jp/docs/news/tabirepo/741046.html",
+          "description": "The report shows both terminals, the rack section and a shuttle service using two cars during the visit."
+        }
+      ]
+    },
+    {
+      "date": "2019-12",
+      "title": "Service reported suspended",
+      "description": "The Swiss Railway was out of service by December 2019.",
+      "sources": [
+        {
+          "name": "マイナビニュース — 鉄道ニュース週報, 14 December 2019",
+          "url": "https://news.mynavi.jp/article/railwaynews-203/",
+          "description": "Identifies the rack railway among Senyo Kogyo projects and says the service was suspended."
+        }
+      ]
+    }
+  ],
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "onboardMotor"
+    ],
+    "lengthM": 680,
+    "trackGaugeMm": 762,
+    "metrics": {
+      "maxSpeedKmh": 10
+    }
+  },
+  "manufacturerIds": [
+    "senyo-kogyo"
+  ],
+  "rideModel": {
+    "rideModelId": "senyo-swiss-railway"
+  },
+  "vehicles": {
+    "count": 2,
+    "carsPerTrain": 1,
+    "notes": "Each 7.5 m car accommodated 30 passengers and one driver. The cars ran at 5 km/h on the rack section."
+  }
+}
