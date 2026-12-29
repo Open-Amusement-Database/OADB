@@ -21,7 +21,7 @@ Coverage after pass: Futuroscope **4/40**, Les Poussins **1/8**; Fréjus and def
 | Gyrotour | `intamin` cited in secondary guides only | [Park chronology PDF](https://scolaires.futuroscope.com/sites/default/files/2023-01/L%27histoire%20du%20Futuroscope%20-%20chronologie%20comment%C3%A9e.pdf); no Intamin project page | Intamin historical tower reference or park primary |
 | L'Extraordinaire Voyage | Dynamic Attractions flying theater | Amusement Today May 2017 industry preview | Create `dynamic-attractions` org when coordinator ready |
 | La Rivière des Bûcherons | Zamperla kiddie flume | Official page + trade blogs; no zamperla.com Futuroscope cite | Zamperla openings/news primary |
-| Futuropolis Heege flats (Gravity, Balancier, Turbo Splash, Centrifugeuse, As du Ciel) | Heege product families | Wikipedia Futuropolis table | Create `heege-freizeittechnik` org |
+| Futuropolis Heege flats (Gravity, Balancier, Centrifugeuse, As du Ciel) | Heege product families | Wikipedia Futuropolis table | Create `heege-freizeittechnik` org |
 | Dynamic simulators (Arthur 4D, Vienne Dynamique, Chasseurs de Tornades, …) | Custom / multi-vendor | Official pages | OEM press or Gestev/Dynamic Attractions primary |
 | Danse avec les Robots | RoboCoaster | Official page | KUKA/Baracuda primary if org exists |
 
