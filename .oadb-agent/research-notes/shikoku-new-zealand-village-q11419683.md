@@ -1,0 +1,3 @@
+# Shikoku New Zealand Village
+
+The [2017 location account](https://poweruse.seesaa.net/article/201702article_31.html) links the park to a solar site in [Kishinoue](https://www.openstreetmap.org/relation/18536443). The marker follows a red roof beside the formal garden in the [earlier orthophoto](https://maps.gsi.go.jp/#17/34.171974/133.833582/&base=ort&ls=ort&disp=1). The [newer imagery](https://maps.gsi.go.jp/#17/34.171974/133.833582/&base=seamlessphoto&ls=seamlessphoto&disp=1) shows solar arrays on the cleared land. A visitor plan or the original site drawings for 岸上字大谷1787番地 could confirm the entrance and the extent of the grounds.
