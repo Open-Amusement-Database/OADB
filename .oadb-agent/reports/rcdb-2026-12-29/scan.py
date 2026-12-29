@@ -1,4 +1,5 @@
 """Offline RCDB dependency inventory. Run from the repository root with Python 3."""
+import argparse
 import csv
 import json
 import re
@@ -119,7 +120,7 @@ def scan(revision, details):
                 # This comparison assumes citation-only edits. A new reference may
                 # support just one assertion or contradict part of the record.
                 counts["changed scopes", flag] += bool(new)
-                row.append(" | ".join(s.get("url", "") + " " + (s.get("description") or s["name"])
+                row.append(" | ".join(s.get("url", s["name"]) + " " + (s.get("description") or s["name"])
                                       for s in new) or "-")
             if details:
                 claims = {k: v for k, v in node.items() if k not in SKIP}
@@ -130,9 +131,15 @@ def scan(revision, details):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--working", action="store_true", help="inventory current files without a comparison")
+    mode.add_argument("--base", default=BASE, help="compare source lists against this Git revision")
+    parser.add_argument("--details", action="store_true", help="include original claims and sources")
+    args = parser.parse_args()
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
-    revision = None if "--working" in sys.argv else BASE
-    details = "--details" in sys.argv
+    revision = None if args.working else args.base
+    details = args.details
     header = ["file", "id", "publication", "record", "scope", "references",
               "RCDB indices", "text references", "subject", "other fields to inspect",
               "local attribution", "same-year leads elsewhere in file (unverified)"]
