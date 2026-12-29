@@ -1,0 +1,72 @@
+{
+  "id": "takarazuka-family-land-space-coaster",
+  "slug": "takarazuka-family-land-space-coaster",
+  "draft": false,
+  "name": "スペースコースター",
+  "parkId": "q11452373",
+  "status": "defunct",
+  "attractionType": "ride",
+  "description": "The indoor coaster followed an approximately 600-metre course above the doll attraction. Light and sound effects took riders past a nebula, a black hole and a planet.",
+  "sources": [
+    {
+      "name": "Game Machine — 15 March 1980, front page",
+      "url": "https://onitama.tv/gamemachine/pdf/19800315p.pdf#page=1",
+      "description": "Reports the 1 March opening of the rebuilt doll boat ride and the new indoor coaster above it. Gives ride specifications, credits Sansei for the coaster and describes the 1967 original."
+    },
+    {
+      "name": "レジャー見聞録 — 宝塚ファミリーランド, 24 November 2001",
+      "url": "https://lkb6.com/report/20011124takaradukafamilyland",
+      "description": "The visitor describes the six garden areas, their bridges and the rides encountered in each, including Log Star and Fantasy Train beside the seasonal pool."
+    },
+    {
+      "name": "絶叫番長 — COASTERS",
+      "url": "https://zekkyo-bancho.amebaownd.com/pages/1481105/page_201712072255",
+      "description": "The Takarazuka section records the names ローラーコースター ビッグワン, こわこわカー and スペースコースター."
+    }
+  ],
+  "manufacturerIds": [
+    "sansei-technologies"
+  ],
+  "environment": "indoor",
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "lengthM": 600,
+    "metrics": {
+      "maxSpeedKmh": 45,
+      "steepestDropDeg": 40
+    }
+  },
+  "vehicles": {
+    "count": 5,
+    "carsPerTrain": 2,
+    "notes": "Each train had two six-seat cars."
+  },
+  "capacity": {
+    "cycleTimeSeconds": 150,
+    "ridersPerHour": 1000,
+    "ridersPerHourMethod": "claimed"
+  },
+  "history": [
+    {
+      "date": "1980-03-01",
+      "title": "Space Coaster opened",
+      "description": "Sansei built the coaster on an approximately 600-metre course above the rebuilt doll attraction.",
+      "sources": [
+        {
+          "name": "Game Machine — 15 March 1980, front page",
+          "url": "https://onitama.tv/gamemachine/pdf/19800315p.pdf#page=1",
+          "description": "Reports the 1 March opening of the rebuilt doll boat ride and the new indoor coaster above it. Gives ride specifications, credits Sansei for the coaster and describes the 1967 original."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "rideModel": "unknown"
+}
