@@ -10,7 +10,7 @@
     "zierer"
   ],
   "rideModel": {
-    "rideModelId": "zierer-wave-swinger"
+    "rideModelId": "zierer-wave-swinger-48"
   },
   "sources": [
     {
@@ -31,14 +31,34 @@
     },
     {
       "name": "Japan Location Institute — Odakyu site and Thrill Valley operating chronology",
-      "url": "https://www.richi.co.jp/wp-content/uploads/2016/11/leisure-1.pdf#page=2"
+      "url": "https://richi.co.jp/wp/wp-content/uploads/2016/11/leisure-1.pdf#page=2"
+    },
+    {
+      "name": "ゲームマシン, 15 June 1995, pp. 10–11",
+      "url": "https://onitama.tv/gamemachine/pdf/19950615p.pdf#page=6",
+      "description": "The opening report dates Thrill Valley to 23 April, names Kawasho as importer and KC Amusement as contracted operator, and describes and photographs the five rides."
+    },
+    {
+      "name": "御殿場スリルバレー — visitor guide",
+      "url": "https://ryouichi.client.jp/land/gotenba/0.jpg",
+      "description": "Illustrated guide to the five thrill rides, Sky Wheel, Super Road and the other facilities beside the outlet centre."
+    },
+    {
+      "name": "ParkVault — The Japanese Gambit, 19 April 2016",
+      "url": "https://parkvault.net/2016/04/19/the-japanese-gambit-part-6-of-our-look-at-inverted-coasters/",
+      "description": "Traces Gambit, Shake and the custom Polyp to New Orleans and Wave Swinger to Georgia."
+    },
+    {
+      "name": "Six Flags Over Georgia — Gotham City Crime Wave, archived 4 August 2004",
+      "url": "https://web.archive.org/web/20040804123340/http://www.sixflags.com/parks/overgeorgia/Rides/crimewave.html",
+      "description": "The operator credits Zierer and gives the opening date as 8 May 2004, with a two-minute ride and capacity of 1,000 per hour."
     }
   ],
   "description": "Wave Swinger from Odakyu Gotemba Family Land in Japan, where the thrill rides continued as Thrill Valley. It opened in Georgia as Gotham City Crime Wave.",
   "history": [
     {
-      "date": "1995",
-      "title": "Operating as Wave Swinger",
+      "date": "1995-04-23",
+      "title": "Opened as Wave Swinger",
       "sources": [
         {
           "name": "Coasterpedia — Japanese and Georgia Wave Swinger installations",
@@ -46,7 +66,17 @@
         },
         {
           "name": "Japan Location Institute — Odakyu site and Thrill Valley operating chronology",
-          "url": "https://www.richi.co.jp/wp-content/uploads/2016/11/leisure-1.pdf#page=2"
+          "url": "https://richi.co.jp/wp/wp-content/uploads/2016/11/leisure-1.pdf#page=2"
+        },
+        {
+          "name": "ゲームマシン, 15 June 1995, pp. 10–11",
+          "url": "https://onitama.tv/gamemachine/pdf/19950615p.pdf#page=6",
+          "description": "The opening report dates Thrill Valley to 23 April, names Kawasho as importer and KC Amusement as contracted operator, and describes and photographs the five rides."
+        },
+        {
+          "name": "御殿場スリルバレー — visitor guide",
+          "url": "https://ryouichi.client.jp/land/gotenba/0.jpg",
+          "description": "Illustrated guide to the five thrill rides, Sky Wheel, Super Road and the other facilities beside the outlet centre."
         }
       ],
       "changes": [
@@ -75,13 +105,40 @@
         {
           "path": "rideModel",
           "newValue": {
-            "rideModelId": "zierer-wave-swinger"
+            "rideModelId": "zierer-wave-swinger-48"
+          }
+        },
+        {
+          "path": "enclosingParkRegionId",
+          "newValue": "gotemba-thrill-valley"
+        },
+        {
+          "path": "companiesInvolved",
+          "newValue": [
+            {
+              "orgId": "jfe-shoji",
+              "role": "supplier",
+              "notes": "Kawasho Corporation imported the ride for Gotemba."
+            },
+            {
+              "orgId": "kc-amusement",
+              "role": "operator",
+              "notes": "Operated the original Japanese installation under contract at opening."
+            }
+          ]
+        },
+        {
+          "path": "capacity",
+          "newValue": {
+            "simultaneousRiders": 48,
+            "cycleTimeSeconds": 90
           }
         }
-      ]
+      ],
+      "description": "The Zierer chair swing had 48 places in Japan."
     },
     {
-      "date": "2002",
+      "date": "2002-05-06",
       "title": "Operation ended",
       "sources": [
         {
@@ -90,7 +147,17 @@
         },
         {
           "name": "Japan Location Institute — Odakyu site and Thrill Valley operating chronology",
-          "url": "https://www.richi.co.jp/wp-content/uploads/2016/11/leisure-1.pdf#page=2"
+          "url": "https://richi.co.jp/wp/wp-content/uploads/2016/11/leisure-1.pdf#page=2"
+        },
+        {
+          "name": "threecode — 懐かしの遊園地・御殿場ファミリーランド, 31 May 2026",
+          "url": "https://note.com/3code_asao/n/nbc07828adf76",
+          "description": "Photographs and recollections of the grounds, rides and pool. The five thrill rides continued until May 2002."
+        },
+        {
+          "name": "Coasterpedia — Thrill Valley",
+          "url": "https://coasterpedia.net/wiki/Thrill_Valley",
+          "description": "Chronology of the Gotemba installations and closure of the surviving ride area on 6 May 2002."
         }
       ],
       "changes": [
@@ -102,7 +169,7 @@
       ]
     },
     {
-      "date": "2004",
+      "date": "2004-05-08",
       "title": "Opened at the new site as Gotham City Crime Wave",
       "sources": [
         {
@@ -111,7 +178,17 @@
         },
         {
           "name": "Japan Location Institute — Odakyu site and Thrill Valley operating chronology",
-          "url": "https://www.richi.co.jp/wp-content/uploads/2016/11/leisure-1.pdf#page=2"
+          "url": "https://richi.co.jp/wp/wp-content/uploads/2016/11/leisure-1.pdf#page=2"
+        },
+        {
+          "name": "Six Flags Over Georgia — Gotham City Crime Wave, archived 4 August 2004",
+          "url": "https://web.archive.org/web/20040804123340/http://www.sixflags.com/parks/overgeorgia/Rides/crimewave.html",
+          "description": "The operator credits Zierer and gives the opening date as 8 May 2004, with a two-minute ride and capacity of 1,000 per hour."
+        },
+        {
+          "name": "ParkVault — The Japanese Gambit, 19 April 2016",
+          "url": "https://parkvault.net/2016/04/19/the-japanese-gambit-part-6-of-our-look-at-inverted-coasters/",
+          "description": "Traces Gambit, Shake and the custom Polyp to New Orleans and Wave Swinger to Georgia."
         }
       ],
       "changes": [
@@ -134,7 +211,8 @@
           "path": "status",
           "newValue": "operating"
         }
-      ]
+      ],
+      "description": "Six Flags reopened the refurbished swing in Georgia. The park listed a two-minute ride and a capacity of 1,000 passengers per hour."
     },
     {
       "date": "2020",
