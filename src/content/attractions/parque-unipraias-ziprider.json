@@ -1,0 +1,150 @@
+{
+  "id": "parque-unipraias-ziprider",
+  "slug": "parque-unipraias-ziprider",
+  "draft": false,
+  "name": "ZipRider",
+  "parkId": "parque-unipraias",
+  "status": "operating",
+  "attractionType": "ride",
+  "environment": "outdoor",
+  "rideModel": {
+    "rideModelId": "terra-nova-ziprider"
+  },
+  "sources": [
+    {
+      "name": "Parque Unipraias — ZipRider",
+      "url": "https://www.unipraias.com.br/atracao/ziprider",
+      "description": "The park gives a distance of 750 m, a launch height of 240 m and a speed of up to 60 km/h. Up to four people descend together and can take the cable car back to the summit."
+    },
+    {
+      "name": "Terra-Nova — Parque Unipraias",
+      "url": "https://ziprider.com/locations/balneario/",
+      "description": "The installation specifications give 2,499 ft (762 m), a 700 ft (213 m) drop and four parallel cables. The supplier’s figures in feet and metres provide the more precise span measurement. The account explicitly dates opening to 2012."
+    },
+    {
+      "name": "Terra-Nova — ZipRider",
+      "url": "https://ziprider.com/ziprider/",
+      "description": "The seated harness hangs from a trolley that automatically regulates descent speed over a single span."
+    },
+    {
+      "name": "Terra-Nova — installation",
+      "url": "https://ziprider.com/installation/",
+      "description": "Credits Terra-Nova LLC with the design, engineering and fabrication of ZipRider and ZipTour systems."
+    },
+    {
+      "name": "Parque Unipraias — admissions and ride restrictions",
+      "url": "https://www.unipraias.com.br/precos",
+      "description": "The combined weight limit on each Youhooo! sled is 150 kg. ZipRider accepts riders from 34 to 125 kg and 1.35 to 2 m tall."
+    },
+    {
+      "name": "Bontur — 2025 financial statements, note 4.8",
+      "url": "https://centraldebalancos.estaleiro.serpro.gov.br/centralbalancos/servicesapi/api/Demonstracao/pdf/292376#page=15",
+      "description": "The fixed asset schedule lists the cableway equipment, Montanha Russa and Zip Rider. It accounts separately for the Aparecida ropeway and Trem do Devoto."
+    },
+    {
+      "name": "Parque Unipraias — Estação Laranjeiras",
+      "url": "https://www.unipraias.com.br/estacao/estacao-laranjeiras",
+      "description": "Identifies the beach station and the ZipRider landing."
+    },
+    {
+      "name": "Promoview — 30 October 2012",
+      "url": "https://www.promoview.com.br/ziprider-e-a-nova-atracao-do-parque-unipraias/",
+      "description": "Reports the previous day’s inauguration on 29 October, with one seated rider per cable."
+    },
+    {
+      "name": "Parque Unipraias — 2019 anniversary timeline",
+      "url": "https://unipraias.com.br/assets/balanco-socio-ambiental.pdf#page=25",
+      "description": "The park dates Youhooo! to 2009, ZipRider to 2012, Fantástica Floresta to 2016 and the first cabin replacement to 2018."
+    }
+  ],
+  "history": [
+    {
+      "date": "2012-10-29",
+      "title": "ZipRider inaugurated",
+      "sources": [
+        {
+          "name": "Promoview — 30 October 2012",
+          "url": "https://www.promoview.com.br/ziprider-e-a-nova-atracao-do-parque-unipraias/",
+          "description": "Reports the previous day’s inauguration on 29 October, with one seated rider per cable."
+        },
+        {
+          "name": "Parque Unipraias — 2019 anniversary timeline",
+          "url": "https://unipraias.com.br/assets/balanco-socio-ambiental.pdf#page=25",
+          "description": "The park dates Youhooo! to 2009, ZipRider to 2012, Fantástica Floresta to 2016 and the first cabin replacement to 2018."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "description": "Four parallel cables run from Estação Mata Atlântica down to Estação Laranjeiras. Each rider sits in a harness as the trolley controls the descent.",
+  "enclosingParkRegionId": "parque-unipraias-mata-atlantica",
+  "manufacturerIds": [
+    "terra-nova-utah"
+  ],
+  "ownership": [
+    {
+      "organizationId": "bontur",
+      "notes": "Bontur lists Zip Rider and its equipment in separate entries in the fixed asset schedule.",
+      "sources": [
+        {
+          "name": "Bontur — 2025 financial statements, note 4.8",
+          "url": "https://centraldebalancos.estaleiro.serpro.gov.br/centralbalancos/servicesapi/api/Demonstracao/pdf/292376#page=15",
+          "description": "The fixed asset schedule lists the cableway equipment, Montanha Russa and Zip Rider. It accounts separately for the Aparecida ropeway and Trem do Devoto."
+        }
+      ]
+    }
+  ],
+  "heightRestrictionCm": {
+    "min": 135,
+    "max": 200
+  },
+  "capacity": {
+    "simultaneousRiders": 4,
+    "notes": "One rider per line, weighing between 34 and 125 kg."
+  },
+  "trajectory": {
+    "guidance": [
+      "cable"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "metrics": {
+      "dropM": 213,
+      "maxSpeedKmh": 60
+    },
+    "metricCandidates": {
+      "lengthM": [
+        {
+          "value": 762,
+          "sources": [
+            {
+              "name": "Terra-Nova — Parque Unipraias",
+              "url": "https://ziprider.com/locations/balneario/",
+              "description": "The installation specifications give 2,499 ft (762 m), a 700 ft (213 m) drop and four parallel cables. The supplier’s figures in feet and metres provide the more precise span measurement. The account explicitly dates opening to 2012."
+            }
+          ]
+        },
+        {
+          "value": 750,
+          "sources": [
+            {
+              "name": "Parque Unipraias — ZipRider",
+              "url": "https://www.unipraias.com.br/atracao/ziprider",
+              "description": "The park gives a distance of 750 m, a launch height of 240 m and a speed of up to 60 km/h. Up to four people descend together and can take the cable car back to the summit."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "imageIds": [
+    "81a3c579-900b-4fed-a9de-961261525ad4"
+  ],
+  "primaryImageId": "81a3c579-900b-4fed-a9de-961261525ad4"
+}
