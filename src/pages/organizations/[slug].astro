@@ -6,7 +6,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import NewsLink from "../../components/NewsLink.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import SourceList from "../../components/SourceList.astro";
-import { rideModelLineage } from "../../lib/attractions";
+import { rideModelLabel, rideModelLineage } from "../../lib/attractions";
 import { byId, getPublishedCollection, rideModelPath } from "../../lib/data";
 import { getRidesByManufacturer, manufacturerRidePreviewLimit } from "../../lib/manufacturer-rides";
 
@@ -48,7 +48,7 @@ export async function getStaticPaths() {
         const href = rideModelPath(maker.slug, model.slug);
         let branch = siblings.find((item) => item.href === href);
         if (!branch) {
-          branch = { name: model.name, href, children: [],
+          branch = { name: rideModelLabel(model), href, children: [],
             manufacturerName: maker.id === organization.id ? undefined : maker.name };
           siblings.push(branch);
         }

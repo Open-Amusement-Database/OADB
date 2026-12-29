@@ -1,5 +1,6 @@
 ---
 import { rideModelPath } from "../lib/data";
+import { rideModelLabel } from "../lib/attractions";
 import SourceList from "./SourceList.astro";
 import { formatHistoryDate } from "../lib/history-display";
 import type { Attraction, Organization, RideModel } from "../content/schemas";
@@ -10,6 +11,7 @@ type Props = {
 };
 const { ride, organizations: organizationById, models: rideModelById } = Astro.props;
 const knownRideModel = typeof ride.rideModel === "object" ? rideModelById.get(ride.rideModel.rideModelId) : undefined;
+const modelLabel = knownRideModel ? rideModelLabel(knownRideModel.data) : "not recorded";
 const modelManufacturer = knownRideModel && organizationById.get(knownRideModel.data.manufacturerId);
 const manufacturers = [...new Set(ride.manufacturerIds)]
   .filter((id) => id !== modelManufacturer?.data.id)
@@ -45,9 +47,9 @@ const roles = [
 {(!ride.attractionType || ride.attractionType === "ride" || knownRideModel) && <p class="mt-2">
   Ride model:{" "}
   {knownRideModel && modelManufacturer ? (
-    <a href={rideModelPath(modelManufacturer.data.slug, knownRideModel.data.slug)}>{knownRideModel.data.name}</a>
+    <a href={rideModelPath(modelManufacturer.data.slug, knownRideModel.data.slug)}>{modelLabel}</a>
   ) : (
-    <span class="text-slate-300">{knownRideModel?.data.name ?? "not recorded"}</span>
+    <span class="text-slate-300">{modelLabel}</span>
   )}
 </p>}
 {modelManufacturer && <p class="mt-2">

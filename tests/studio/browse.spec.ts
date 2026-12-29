@@ -1,5 +1,22 @@
 import { expect, test } from "@playwright/test";
 
+test("ride model codes appear on attractions, model pages and in search", async ({ page }) => {
+  const models = "/organizations/sbf-visa-group/ride-models";
+  const speedy = `${models}/sbf-visa-speedy-family-coaster`;
+  const label = "Speedy Family Coaster (MX600)";
+  await page.goto("/parks/feeryland-tournehem-sur-la-hem/la-balade-du-dragon-feeryland");
+  await expect(page.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", speedy);
+  await page.goto(speedy);
+  await expect(page.getByRole("heading", { name: label, level: 1 })).toBeVisible();
+  const entries = await (await page.request.get("/search-index.json")).json();
+  expect(entries.find((entry: { url: string }) => entry.url === speedy).aliases).toContain("MX600");
+
+  await page.goto(`${models}/sbf-visa-mini-break-dance`);
+  await expect(page.getByRole("heading", { name: "Mini Break Dance", level: 1, exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Mini Break Dance Park Model (MX891)" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Mini Break Dance Trailer Model (MX892)" })).toBeVisible();
+});
+
 test("the home hero keeps the country and query shortcuts", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("[data-home-hero]");

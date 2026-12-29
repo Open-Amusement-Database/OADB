@@ -73,6 +73,11 @@ export function splitRidesByStatus<T extends { data: Attraction }>(rides: T[]) {
   return { current, sections };
 }
 
+export function rideModelLabel({ name, modelCode }: Pick<RideModel, "name" | "modelCode">) {
+  if (!modelCode || name.toLowerCase().includes(modelCode.toLowerCase())) return name;
+  return `${name} (${modelCode})`;
+}
+
 /** Walk from the current model to its oldest recorded ancestor. */
 export function* rideModelLineage(
   model: RideModel | undefined,

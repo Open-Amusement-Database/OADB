@@ -23,7 +23,7 @@ export const GET: APIRoute = async () => {
   const entries: SearchEntry[] = [];
 
   function add(
-    data: { name: string; localName?: string; history: HistoryEvent[]; overlays?: { name: string }[] },
+    data: { name: string; localName?: string; modelCode?: string; history: HistoryEvent[]; overlays?: { name: string }[] },
     url: string,
     type: string,
     context: string,
@@ -32,8 +32,8 @@ export const GET: APIRoute = async () => {
     for (const overlay of data.overlays ?? []) {
       if (!aliases.includes(overlay.name) && overlay.name !== data.name) aliases.push(overlay.name);
     }
-    if (data.localName && data.localName !== data.name && !aliases.includes(data.localName)) {
-      aliases.push(data.localName);
+    for (const alias of [data.localName, data.modelCode]) {
+      if (alias && alias !== data.name && !aliases.includes(alias)) aliases.push(alias);
     }
     entries.push({ name: data.name, url, type, context, ...(aliases.length ? { aliases } : {}) });
   }

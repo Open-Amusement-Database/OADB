@@ -3,7 +3,7 @@ import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import RideCard from "../../../../components/RideCard.astro";
 import NewsLink from "../../../../components/NewsLink.astro";
 import HistoryTimeline from "../../../../components/HistoryTimeline.astro";
-import { rideMaterials, rideModelLineage, sortAttractionsByName, splitRidesByStatus } from "../../../../lib/attractions";
+import { rideMaterials, rideModelLabel, rideModelLineage, sortAttractionsByName, splitRidesByStatus } from "../../../../lib/attractions";
 import { byId, getPublishedCollection, photoDisplay, rideModelPath } from "../../../../lib/data";
 
 export async function getStaticPaths() {
@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 }
 
 const { rideModel, manufacturer } = Astro.props;
+const label = rideModelLabel(rideModel.data);
 const [rideModels, organizations, attractions, parks, images] = await Promise.all([
   getPublishedCollection("rideModels"),
   getPublishedCollection("organizations"),
@@ -74,10 +75,10 @@ function installationImageProps(attraction: (typeof installations)[number]) {
 }
 ---
 
-<BaseLayout title={rideModel.data.name}>
+<BaseLayout title={label}>
   <p class="text-sm"><a href={`/organizations/${manufacturer.data.slug}`}>{manufacturer.data.name}</a> · Ride model</p>
   <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
-    <h1 class="text-3xl font-bold sm:text-4xl">{rideModel.data.name}</h1>
+    <h1 class="text-3xl font-bold sm:text-4xl">{label}</h1>
     <p class="meta-text">{installations.length} known {installations.length === 1 ? "installation" : "installations"}</p>
   </div>
 
@@ -97,8 +98,8 @@ function installationImageProps(attraction: (typeof installations)[number]) {
         <li class="relative leading-7" style={`margin-inline-start: ${depth * 1.5}rem`}>
           {depth > 0 && <span aria-hidden="true" class="absolute -start-5 -top-1 h-[1.125rem] w-3.5 rounded-es border-s border-b border-slate-500"></span>}
           {model.id === rideModel.data.id
-            ? <strong aria-current="page">{model.name}</strong>
-            : <a href={modelHref(model)}>{model.name}</a>}
+            ? <strong aria-current="page">{label}</strong>
+            : <a href={modelHref(model)}>{rideModelLabel(model)}</a>}
         </li>
       ))}
     </ol>
@@ -107,7 +108,7 @@ function installationImageProps(attraction: (typeof installations)[number]) {
         <h3 class="mt-4 text-lg font-semibold">Child models</h3>
         <ul class="mt-2 space-y-1">
           {childModels.map((child) => (
-            <li><a href={modelHref(child.data)}>{child.data.name}</a></li>
+            <li><a href={modelHref(child.data)}>{rideModelLabel(child.data)}</a></li>
           ))}
         </ul>
       </>

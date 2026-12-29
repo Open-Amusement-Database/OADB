@@ -1,4 +1,5 @@
 import type { z } from "astro/zod";
+import { rideModelLabel } from "../../lib/attractions";
 import {
   attractionsSchema,
   contributorsSchema,
@@ -419,6 +420,10 @@ function waterparkRelationships(): RelationshipDefinition[] {
 }
 
 export function entryTitle(definition: CollectionDefinition, value: Record<string, unknown>) {
+  const { name, modelCode } = value;
+  if (definition.name === "rideModels" && typeof name === "string" && name && typeof modelCode === "string") {
+    return rideModelLabel({ name, modelCode });
+  }
   return (
     (definition.titleFields
       .map((field) => value[field])

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { collectionNames, collections } from "../core/collections";
+import { collectionNames, collections, entryTitle } from "../core/collections";
 import { serializeRecord } from "../core/repository";
 import { normalizeRecord, schemaFields, stringArrayValue } from "./schema-fields";
 
@@ -44,6 +44,9 @@ describe("schema form coverage", () => {
     expect(collections.rideModels.schema.parse(variant)).toMatchObject({ modelCode: "MX607/TM" });
     expect(collections.rideModels.schema.safeParse({ ...model, modelCode: "  " }).success).toBe(false);
     expect(collections.rideModels.searchFields).toContain("modelCode");
+    expect(entryTitle(collections.rideModels, { ...model, modelCode: "MX607/TM" })).toBe("Test Model (MX607/TM)");
+    expect(entryTitle(collections.rideModels, { name: "Cyclon MX49", modelCode: "MX49" })).toBe("Cyclon MX49");
+    expect(entryTitle(collections.rideModels, model)).toBe("Test Model");
     expect(
       collections.rideModels.schema.safeParse({ ...model, parentRideModelId: model.id }).success,
     ).toBe(false);
