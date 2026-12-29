@@ -16,10 +16,6 @@
 - **Excluded:** inflatables (`*-gonflable`), mini-ferme, maison-des-boules, espace-aquatique (facility), food/kiosk pages.
 - **Manufacturers / heights:** Official pages list rides but rarely cite builders; use height chart / plan-du-parc complement.
 
-## Mini Châteaux (`mini-chateaux`)
-
-- **Roster:** Only `Le Carrousel` has a per-ride official detail page; remainder is miniature displays (out of scope).
-
 ## Winnoland (`q48750896`)
 
 - **Per-ride URLs:** Public site is SPA-only listing at `https://winnoland.fr/attractions` (no stable deep links captured 2026-11-23). Wild West Coaster (2025) needs manufacturer once brochure/RCDB corroborated.
