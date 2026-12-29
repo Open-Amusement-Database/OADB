@@ -87,6 +87,7 @@ describe("getParkSubdivision", () => {
     ["KZ", 4, "Astana"],
     ["LA", 4, "Vientiane Prefecture"],
     ["LB", 4, "Beirut Governorate"],
+    ["LK", 4, "Western Province"],
     ["LT", 4, "Klaipėda County"],
     ["MA", 4, "Fez-Meknes"],
     ["MD", 4, "Orhei District"],
