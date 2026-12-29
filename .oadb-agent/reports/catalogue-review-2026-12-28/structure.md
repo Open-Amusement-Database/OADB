@@ -136,3 +136,12 @@ Draft park pages are excluded from static routes. `camelback-mountain-adventures
 The opening screen found 246 narrow candidates before review, including records that have now been updated. A date for a preview or reopening could be mistaken for an opening. Another 194 installation/model text matches need individual identity checks. An exact match on a material value may reflect independently sourced information. Differences in train and car capacities also warrant individual review.
 
 Of 578 event appearances without an explicit edition, the existing matcher linked 509 by date. Sixteen lacked an available edition ID and 53 had no date match despite the event having editions. A shared URL would have falsely put a 2009–10 Phantasialand appearance in 2019–20.
+
+## Conversions between parks
+
+On 29 December 2026 three of the 27 successor records used an original from a different park. The evidence supports keeping the records separate and retaining their `convertedFromAttractionId` references.
+
+* [Lina World’s manager](https://yamagata-kaigi.org/s-con/210730-life.html) described the division of `toshimaen-trick-maze` between `rindo-lake-toride` and `lina-world-dosaida`. Kiitos documents the [Lake Rindo](https://kiitos1976.com/news/2021-10-03/) and [Lina World](https://kiitos1976.com/news/2021-10-04/) builds separately. Both successors reused timber from the original in 2021.
+* [Turbo Kermis](https://www.turbo-kermis.fr/base/caracteristiques-star-wars-huss-2010.html) documents the conversion of the Huss Condor prototype into `cap-dagde-star-wars`. The last park recorded for the original `q20640280` was Pleasure Island in Cleethorpes.
+
+The catalogue stores all three references. In a local browser check the Toshimaen page described the split but linked to neither successor. The attraction page filters both directions by park ID. The same restriction in `src/lib/query-database.ts` drops the original ID from the Query and API data. These cases distinguish a conversion at another park from a successor that moves later. In the latter case the first installation of the successor still carries the conversion.
