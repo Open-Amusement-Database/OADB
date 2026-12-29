@@ -6,8 +6,38 @@
   "name": "Dream Spiral",
   "status": "operating",
   "attractionType": "ride",
-  "description": "ドリームスパイラル. Alone from 110 cm. Under 110 cm cannot ride.",
+  "description": "The eight-seat gondola spins as it climbs and drops on a 10 m tower. The park introduced Dream Spiral for its 40th anniversary.",
   "sources": [
+    {
+      "name": "北海道グリーンランド — ドリームスパイラル",
+      "url": "https://h-greenland.com/park/attraction/ドリームスパイラル/",
+      "description": "Names the rotating 40th anniversary attraction and gives the 110 cm minimum height."
+    },
+    {
+      "name": "北海道グリーンランド — naming announcement, 20 July 2026",
+      "url": "https://h-greenland.com/park/news/shinnatorakushon-2026/",
+      "description": "The operator announced the public choice of ドリームスパイラル and a 25 July start."
+    },
+    {
+      "name": "KCA — 北海道グリーンランド「ドロップツイストタワー」納入！",
+      "url": "https://kca-co.com/20260803.html",
+      "description": "KCA confirms delivery of the 10 m Drop Twist Tower and the 25 July 2026 opening."
+    },
+    {
+      "name": "Greenland Resort — third quarter results, 12 November 2026",
+      "url": "https://www2.jpx.co.jp/disc/96560/140120261111573048.pdf#page=4",
+      "description": "The group reports that its Hokkaido park introduced ドリームスパイラル in July."
+    },
+    {
+      "name": "Sorachi Resort City — 40th anniversary attraction, 13 February 2026",
+      "url": "https://prtimes.com/main/html/rd/p/000000006.000165877.html",
+      "description": "Under the working name ドロップツイストタワー, the operator specifies an SBF-VISA eight-seat tower, 10 m high, with a top speed of 9.72 km/h and capacity of about 160 people an hour."
+    },
+    {
+      "name": "SBF-VISA — Drop’n Twist 8 Seats",
+      "url": "https://www.sbfvisagroup.com/rides/family-rides/dropn-twist/dropn-twist-8-seats/",
+      "description": "The eight-seat range includes a 10 m rotating drop tower."
+    },
     {
       "name": "北海道グリーンランド — アトラクション",
       "url": "https://h-greenland.com/park/attractions/",
@@ -16,5 +46,68 @@
   ],
   "heightRestrictionCm": {
     "min": 110
-  }
+  },
+  "environment": "outdoor",
+  "companiesInvolved": [
+    {
+      "orgId": "kca",
+      "role": "supplier"
+    }
+  ],
+  "manufacturerIds": [
+    "sbf-visa-group"
+  ],
+  "rideModel": {
+    "rideModelId": "sbf-visa-drop-n-twist-8"
+  },
+  "capacity": {
+    "simultaneousRiders": 8,
+    "ridersPerHour": 160,
+    "ridersPerHourMethod": "claimed",
+    "notes": "The operator gives an approximate hourly capacity."
+  },
+  "trajectory": {
+    "metrics": {
+      "heightM": 10,
+      "maxSpeedKmh": 9.72
+    }
+  },
+  "tags": [
+    "ドリームスパイラル"
+  ],
+  "history": [
+    {
+      "date": "2026-07-25",
+      "title": "Opened",
+      "description": "The tower announced as ドロップツイストタワー opened as Dream Spiral.",
+      "sources": [
+        {
+          "name": "KCA — 北海道グリーンランド「ドロップツイストタワー」納入！",
+          "url": "https://kca-co.com/20260803.html",
+          "description": "KCA confirms delivery of the 10 m Drop Twist Tower and the 25 July 2026 opening."
+        },
+        {
+          "name": "Greenland Resort — third quarter results, 12 November 2026",
+          "url": "https://www2.jpx.co.jp/disc/96560/140120261111573048.pdf#page=4",
+          "description": "The group reports that its Hokkaido park introduced ドリームスパイラル in July."
+        },
+        {
+          "name": "Sorachi Resort City — 40th anniversary attraction, 13 February 2026",
+          "url": "https://prtimes.com/main/html/rd/p/000000006.000165877.html",
+          "description": "Under the working name ドロップツイストタワー, the operator specifies an SBF-VISA eight-seat tower, 10 m high, with a top speed of 9.72 km/h and capacity of about 160 people an hour."
+        },
+        {
+          "name": "北海道グリーンランド — naming announcement, 20 July 2026",
+          "url": "https://h-greenland.com/park/news/shinnatorakushon-2026/",
+          "description": "The operator announced the public choice of ドリームスパイラル and a 25 July start."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }

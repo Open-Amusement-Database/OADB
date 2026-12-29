@@ -8,7 +8,6 @@
 | Entity | Gap | Evidence | Next step |
 |--------|-----|----------|-----------|
 | Harmonyland | `operatingOrganizationId` | [ja.wikipedia — ハーモニーランド](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%BC%E3%83%A2%E3%83%8B%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89) — 株式会社サンリオエンターテイメント | Create Sanrio Entertainment org; link park |
-| Hokkaido Green Land | `operatingOrganizationId` | [ja.wikipedia — 北海道グリーンランド](https://ja.wikipedia.org/wiki/%E5%8C%97%E6%B5%B7%E9%81%93%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%A9%E3%83%B3%E3%83%89) — 空知リゾートシティ | Create org (Mitsui Greenland group) |
 | Amanohashidate View Land | `operatingOrganizationId` | [ja.wikipedia — 天橋立ビューランド](https://ja.wikipedia.org/wiki/%E5%A4%A9%E6%A9%8B%E7%AB%8B%E3%83%93%E3%83%A5%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89) — 天橋立総合事業株式会社 | Create org |
 | Hokkaido Green Land rides | `manufacturerIds` / `rideModel` | Wikipedia lists Senyo/Sanoyas/Kumaki installs | Classify after org + ride-model lane |
 | Harmony Land | Official roster cross-check | [harmonyland.jp](https://www.harmonyland.jp/) `/attraction/` returned no parseable body in automated fetch | Manual spot-check Water Shot / game plaza exclusions |

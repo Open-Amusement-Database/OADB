@@ -22,20 +22,45 @@
   "timezone": "Asia/Tokyo",
   "socials": {
     "x": "https://twitter.com/Hgreenland1015",
-    "facebook": "https://www.facebook.com/hokkaidogreenland"
+    "facebook": "https://www.facebook.com/hokkaidogreenland",
+    "instagram": "https://www.instagram.com/hgreenland1025/"
   },
   "operation": [
     {
+      "organizationId": "greenland-resort",
+      "effectiveFrom": "1986-06-22",
+      "effectiveTo": "1988-03",
+      "notes": "The company traded as 株式会社グリーンランド.",
+      "sources": [
+        {
+          "name": "Sorachi Resort City — 40th anniversary announcement, 13 February 2026",
+          "url": "https://prtimes.com/main/html/rd/p/000000006.000165877.html",
+          "description": "The operator dates the opening to 22 June 1986 during the Hokkaido 21st Century Exposition and describes 30 original attractions. It also links its Instagram account."
+        },
+        {
+          "name": "Greenland Resort — 沿革",
+          "url": "https://greenland-resort.com/ir/history/",
+          "description": "The company began amusement operations at Iwamizawa in June 1986. It transferred the park to 北海道グリーンランド株式会社 in March 1988. That company became Greenland Development in October 1995 and transferred operations to Sorachi Resort City in April 2002."
+        }
+      ]
+    },
+    {
       "organizationId": "greenland-development",
       "effectiveTo": "2002-04",
-      "notes": "The start of this company's operation was not given. It transferred the amusement park and White Park in April 2002.",
+      "notes": "Hokkaido Greenland took over in March 1988 and changed its corporate name to Greenland Development in October 1995.",
       "sources": [
         {
           "name": "北海道グリーンランド — 会社案内",
           "url": "https://h-greenland.com/park/outline/",
           "description": "空知リゾートシティ株式会社 was founded on 28 July 1998. From 1 October 2026 its registered office is 北海道岩見沢市志文町1015番地1. In April 2002 it took over the amusement park and White Park from グリーンランド開発株式会社. In July 2007 the facility name changed from 三井グリーンランド. About 50 employees, capital, and revenue were not stored."
+        },
+        {
+          "name": "Greenland Resort — 沿革",
+          "url": "https://greenland-resort.com/ir/history/",
+          "description": "The company began amusement operations at Iwamizawa in June 1986. It transferred the park to 北海道グリーンランド株式会社 in March 1988. That company became Greenland Development in October 1995 and transferred operations to Sorachi Resort City in April 2002."
         }
-      ]
+      ],
+      "effectiveFrom": "1988-03"
     },
     {
       "organizationId": "sorachi-resort-city",
@@ -80,6 +105,26 @@
       "name": "北海道グリーンランド",
       "url": "https://www.h-greenland.com/",
       "description": "The Japanese name is 北海道グリーンランド."
+    },
+    {
+      "name": "Sorachi Resort City — 40th anniversary announcement, 13 February 2026",
+      "url": "https://prtimes.com/main/html/rd/p/000000006.000165877.html",
+      "description": "The operator dates the opening to 22 June 1986 during the Hokkaido 21st Century Exposition and describes 30 original attractions. It also links its Instagram account."
+    },
+    {
+      "name": "Greenland Resort — 沿革",
+      "url": "https://greenland-resort.com/ir/history/",
+      "description": "The company began amusement operations at Iwamizawa in June 1986. It transferred the park to 北海道グリーンランド株式会社 in March 1988. That company became Greenland Development in October 1995 and transferred operations to Sorachi Resort City in April 2002."
+    },
+    {
+      "name": "HTB北海道ニュース — 北海道グリーンランド, 7 May 2026",
+      "url": "https://www.htb.co.jp/news/archives_37464.html",
+      "description": "Archive footage distinguishes the 1986 exposition from the 1987 opening celebrations for regular operation. HTB reports 256,000 visitors in 2015."
+    },
+    {
+      "name": "Greenland Resort — third quarter results, 12 November 2026",
+      "url": "https://www2.jpx.co.jp/disc/96560/140120261111573048.pdf#page=11",
+      "description": "Identifies Sorachi Resort City as its consolidated subsidiary operating the amusement park in Iwamizawa. The 2026 disposal concerned a hotel."
     }
   ],
   "administrativeHierarchy": [
@@ -94,6 +139,75 @@
   ],
   "history": [
     {
+      "date": "1986-06-22",
+      "title": "Opened",
+      "description": "The amusement park opened with 30 attractions during the Hokkaido 21st Century Exposition.",
+      "sources": [
+        {
+          "name": "Sorachi Resort City — 40th anniversary announcement, 13 February 2026",
+          "url": "https://prtimes.com/main/html/rd/p/000000006.000165877.html",
+          "description": "The operator dates the opening to 22 June 1986 during the Hokkaido 21st Century Exposition and describes 30 original attractions. It also links its Instagram account."
+        },
+        {
+          "name": "Greenland Resort — 沿革",
+          "url": "https://greenland-resort.com/ir/history/",
+          "description": "The company began amusement operations at Iwamizawa in June 1986. It transferred the park to 北海道グリーンランド株式会社 in March 1988. That company became Greenland Development in October 1995 and transferred operations to Sorachi Resort City in April 2002."
+        },
+        {
+          "name": "HTB北海道ニュース — 北海道グリーンランド, 7 May 2026",
+          "url": "https://www.htb.co.jp/news/archives_37464.html",
+          "description": "Archive footage distinguishes the 1986 exposition from the 1987 opening celebrations for regular operation. HTB reports 256,000 visitors in 2015."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "1987",
+      "title": "First regular season",
+      "description": "Mitsui Greenland began its first full season after the exposition.",
+      "sources": [
+        {
+          "name": "HTB北海道ニュース — 北海道グリーンランド, 7 May 2026",
+          "url": "https://www.htb.co.jp/news/archives_37464.html",
+          "description": "Archive footage distinguishes the 1986 exposition from the 1987 opening celebrations for regular operation. HTB reports 256,000 visitors in 2015."
+        }
+      ]
+    },
+    {
+      "date": "1988-03",
+      "title": "Operation transferred",
+      "description": "北海道グリーンランド株式会社 took over the amusement park.",
+      "sources": [
+        {
+          "name": "Greenland Resort — 沿革",
+          "url": "https://greenland-resort.com/ir/history/",
+          "description": "The company began amusement operations at Iwamizawa in June 1986. It transferred the park to 北海道グリーンランド株式会社 in March 1988. That company became Greenland Development in October 1995 and transferred operations to Sorachi Resort City in April 2002."
+        }
+      ]
+    },
+    {
+      "date": "2002-04",
+      "title": "Sorachi Resort City took over",
+      "description": "Greenland Development transferred the amusement park and the separate ski operation to Sorachi Resort City.",
+      "sources": [
+        {
+          "name": "Greenland Resort — 沿革",
+          "url": "https://greenland-resort.com/ir/history/",
+          "description": "The company began amusement operations at Iwamizawa in June 1986. It transferred the park to 北海道グリーンランド株式会社 in March 1988. That company became Greenland Development in October 1995 and transferred operations to Sorachi Resort City in April 2002."
+        },
+        {
+          "name": "北海道グリーンランド — 会社案内",
+          "url": "https://h-greenland.com/park/outline/",
+          "description": "空知リゾートシティ株式会社 was founded on 28 July 1998. From 1 October 2026 its registered office is 北海道岩見沢市志文町1015番地1. In April 2002 it took over the amusement park and White Park from グリーンランド開発株式会社. In July 2007 the facility name changed from 三井グリーンランド. About 50 employees, capital, and revenue were not stored."
+        }
+      ]
+    },
+    {
       "date": "2007-07",
       "title": "Renamed",
       "description": "The facility name changed from Mitsui Greenland to Hokkaido Greenland.",
@@ -102,6 +216,20 @@
           "name": "北海道グリーンランド — 会社案内",
           "url": "https://h-greenland.com/park/outline/",
           "description": "空知リゾートシティ株式会社 was founded on 28 July 1998. From 1 October 2026 its registered office is 北海道岩見沢市志文町1015番地1. In April 2002 it took over the amusement park and White Park from グリーンランド開発株式会社. In July 2007 the facility name changed from 三井グリーンランド. About 50 employees, capital, and revenue were not stored."
+        }
+      ]
+    }
+  ],
+  "annualAttendance": [
+    {
+      "year": 2015,
+      "visitors": 256000,
+      "method": "reported",
+      "sources": [
+        {
+          "name": "HTB北海道ニュース — 北海道グリーンランド, 7 May 2026",
+          "url": "https://www.htb.co.jp/news/archives_37464.html",
+          "description": "Archive footage distinguishes the 1986 exposition from the 1987 opening celebrations for regular operation. HTB reports 256,000 visitors in 2015."
         }
       ]
     }
