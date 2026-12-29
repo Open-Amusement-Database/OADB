@@ -1,0 +1,4 @@
+# Yesenin Park Amusements
+
+- Seek the execution report for [А56-59003/2025](https://reputation.su/arbitr/%D0%9056-59003_2025/46295212-13c1-460b-a61c-9a07026f2dae) or a dated post-May site inventory. The [corrected order](https://reputation.su/arbitr/%D0%9056-59003_2025/a1a49a90-302d-41f3-bd15-5d695d0e7ca1) covers twelve named attractions. [Wheel 263 was coming down](https://t.me/dtp_chp_kudrovo1/22525?embed=1&mode=tme). Check actual departures and any continuing or replacement equipment by serial. Космос 159 is absent from the corrected order.
+- A [separate contract](https://www.zakonrf.info/arbsud/doc-5fe5797d-eaad-5cfe-89e2-7faeb94dbc1a/) covers the same parcel. Its signed 8 July 2022 appendix should identify those machines. [The case index](https://sudact.ru/arbitral/doc/V5z0QBLAPqWd/) names ИП Костылев as defendant. Check a current ticket or district register for the operation after the former park domain [was parked](http://parkesenina.ru/).
