@@ -1,0 +1,7 @@
+# Mozambique
+
+| Installation and source | Park or location to check | Model or follow-up |
+| --- | --- | --- |
+| [Foguetes](<https://pt.scribd.com/document/248644532/Feira-Popular>) · [MozLife’s 2017 preview image](<https://i.ytimg.com/vi/UC495S7Y4ik/maxresdefault.jpg>) | Feira Popular, Maputo | The introduction mentions rockets alongside planes. Only Aviões has its own equipment description and fare. The [video](<https://www.youtube.com/watch?v=UC495S7Y4ik>) shows a radial ride with sunshades in its preview. Check a labelled image to identify it and establish whether rockets and planes were distinct. |
+| [Unnamed node](<https://www.openstreetmap.org/node/6885108365>) and [unnamed way](<https://www.openstreetmap.org/way/735142671>) · © OpenStreetMap contributors, ODbL | Feira Popular, Maputo | Neither feature identifies the ride. Compare a dated overhead view with the [shell cars](<https://wandering-life.com/wp-content/uploads/2023/05/9-IMG_20230330_133636-768x1024.jpg>) and [miniature planes](<https://lokumsandcoconuts.wordpress.com/2015/09/09/feira-popular/>) before matching either to Chicote or Aviões or counting an additional installation. |
+| [Equipment and acquisition notes](<https://pt.scribd.com/document/248644532/Feira-Popular>) | Feira Popular, Maputo · Carrinhos de Choque, Aviões and Carrossel Infantil | The undated study reports Italian bumper cars, a South African purchase of the planes and local assembly of the carousel. Check municipal invoices or builder plates for manufacturers, models and any earlier installations. |

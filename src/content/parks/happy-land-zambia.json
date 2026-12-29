@@ -1,7 +1,7 @@
 {
   "id": "happy-land-zambia",
   "slug": "happy-land-zambia",
-  "draft": true,
+  "draft": false,
   "name": "Happy Land Zambia",
   "status": "operating",
   "address": {
@@ -11,7 +11,43 @@
     "countryCode": "ZM",
     "full": "87a Great East Road, Silverest Gardens, Lusaka, Zambia"
   },
+  "geo": {
+    "lat": -15.34564,
+    "lng": 28.50102
+  },
+  "administrativeHierarchy": [
+    {
+      "adminLevel": 4,
+      "name": "Lusaka Province"
+    },
+    {
+      "adminLevel": 5,
+      "name": "Chongwe District"
+    }
+  ],
+  "timezone": "Africa/Lusaka",
+  "openQuestions": [
+    {
+      "question": "What are the names of the smaller rides near the roller coaster?",
+      "description": "Visitors have filmed a small wheel with yellow seats and two round rides, one with animal baskets. A recent photograph of the ride signs or ticket board would help identify them.",
+      "leads": [
+        {
+          "name": "Traveltainment’s 2022 tour",
+          "url": "https://www.youtube.com/watch?v=pO0PsmtS4oc&t=920s"
+        },
+        {
+          "name": "Samson-The RoadMan’s 2023 tour",
+          "url": "https://www.youtube.com/watch?v=EHmkaOMXQOk&t=900s"
+        }
+      ]
+    }
+  ],
   "sources": [
+    {
+      "name": "Happy Land Zambia — visitor information and FAQ",
+      "url": "https://web.archive.org/web/20251013114245/https://zambia.happyland.africa/",
+      "description": "The park gives its visitor address as 87a Great East Road, Silverest Gardens, Lusaka. Its FAQ identifies Sub A of Farm 87a. The archived site links the park’s social accounts."
+    },
     {
       "name": "Zambia Tourism — Destination Zambia Activities, p. 1",
       "url": "https://www.zambia.travel/OtherDocuments/DESTINATIONZAMBIAACTIVITIES.pdf#page=1",
@@ -25,8 +61,101 @@
     {
       "name": "Nugget Junction — Happy Land tour with Chisha Nakazwe",
       "url": "https://www.youtube.com/watch?v=1BUJBUAI7h8",
-      "description": "The presenters describe a guided visit to Happy Land in Lusaka with amusement rides and animal encounters. The tour was published on 28 April 2026. The filming date and availability of individual rides are unspecified."
+      "description": "The presenters visit Happy Land in Lusaka with a guide. The tour shows the site map at 1:50 and several of the outdoor rides from 4:40. It was published on 28 April 2026. The filming date and availability of individual rides are unspecified."
+    },
+    {
+      "name": "Happy Land Zambia — Find Us, archived 20 April 2024",
+      "url": "https://web.archive.org/web/20240420064821/https://zambia.happyland.africa/find-us/",
+      "description": "Happy Land marks its approach on Great East Road. The visitor entrance leads north into the grounds, as shown in the 2022 and 2026 tours."
+    },
+    {
+      "name": "Copernicus Sentinel-2 — Silverest, 2 July 2026",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_35LPD_20260702_0_L2A",
+      "description": "The point is in the central visitor area west of the long green roof, between two ponds. The road frontage, grounds and buildings match the entrance and site plan in the tours. Contains modified Copernicus Sentinel data 2026."
+    },
+    {
+      "name": "OpenStreetMap contributors — Great East Road",
+      "url": "https://www.openstreetmap.org/way/28612807",
+      "description": "Great East Road (T4) borders the grounds to the south. The approach is east of the University of Lusaka’s Silverest campus. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Silverest ponds and buildings",
+      "url": "https://www.openstreetmap.org/way/1222347267",
+      "description": "The long building in the satellite image is mapped between two ponds, east of a larger pond with an island and a footbridge. These landmarks locate the interior point. © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "OpenStreetMap contributors — Lusaka Province",
+      "url": "https://www.openstreetmap.org/relation/318864",
+      "description": "The site is in Chongwe District (level 5) within Lusaka Province (ZM-09, level 4). Administrative hierarchy © OpenStreetMap contributors, ODbL."
+    },
+    {
+      "name": "IANA — time zone table",
+      "url": "https://data.iana.org/time-zones/tzdb/zone.tab",
+      "description": "Lists Africa/Lusaka for Zambia."
+    },
+    {
+      "name": "Happy Land Zambia — About",
+      "url": "https://web.archive.org/web/20250915084628/https://zambia.happyland.africa/about/",
+      "description": "Happy Land Zambia describes itself as an associate of Happy Land Africa. It does not specify the terms of that association or identify a legal owner."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2022-10-08",
+      "title": "Happy Land opens to the public",
+      "description": "Visitors could ride the attractions and use the restaurants and games while work continued on other sections of the park.",
+      "sources": [
+        {
+          "name": "Happy Land Zambia — Happy Land theme Park Opens",
+          "url": "https://web.archive.org/web/20251013114917/https://zambia.happyland.africa/happy-land-theme-park-opens/",
+          "description": "The park dates public access and the opening ceremony to Saturday 8 October 2022 and locates the entrance beyond the airport roundabout on Great East Road."
+        },
+        {
+          "name": "Happy Land Zambia — Amusement Park Experience",
+          "url": "https://web.archive.org/web/20240420065829/https://zambia.happyland.africa/amusement-park-experience/",
+          "description": "The earlier post of 16 September 2022 promotes ticket sales without saying when visits began."
+        },
+        {
+          "name": "Traveltainment — Happy Land, 30 November 2022",
+          "url": "https://www.youtube.com/watch?v=pO0PsmtS4oc&t=250s",
+          "description": "The November tour shows the ticket office, entrance and drive into the park."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2024-10-01",
+      "title": "Happy Land Resort holds its opening ceremony",
+      "description": "The ceremony marked the opening of the accommodation at Happy Land. The theme park had been admitting visitors since 2022.",
+      "sources": [
+        {
+          "name": "Chongwe Municipal Council — More Job Opportunities for Chongwe Youths",
+          "url": "https://www.chongwecouncil.gov.zm/?p=4068",
+          "description": "The council reports the official opening of Happy Land Resort in Chongwe that day and identifies Dr Joseph Mulenga as resort CEO."
+        },
+        {
+          "name": "Happy Land Zambia — Hotels",
+          "url": "https://web.archive.org/web/20240420061220/https://zambia.happyland.africa/services/hotels/",
+          "description": "On 20 April 2024, the hotel page still advertised the accommodation as forthcoming."
+        },
+        {
+          "name": "Happy Land Zambia — Happy Land Resort",
+          "url": "https://web.archive.org/web/20250915084429/https://zambia.happyland.africa/services/hotels/",
+          "description": "By 15 September 2025 the same page offered 64 rooms at Happy Land Resort within the Silverest park."
+        }
+      ]
+    }
+  ],
+  "socials": {
+    "facebook": "https://www.facebook.com/HappyLandZambia",
+    "instagram": "https://www.instagram.com/happylandzm/",
+    "youtube": "https://www.youtube.com/@HappyLandZambia",
+    "tiktok": "https://www.tiktok.com/@happylandzm",
+    "x": "https://x.com/happylandzm"
+  }
 }
