@@ -10,16 +10,135 @@
     {
       "name": "Futuroscope — La Tour Gravity",
       "url": "https://www.futuroscope.com/fr/xperiences/futuroscope/la-tour-gravity",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The park describes the climb and admits riders from 105 cm with an adult or 120 cm alone."
     },
     {
       "name": "Futuroscope — attractions directory",
       "url": "https://www.futuroscope.com/fr/attractions-et-spectacles",
-      "description": "Official park attraction listing; checked 2026-11-23."
+      "description": "The current park directory includes La Tour Gravity at 105 cm."
+    },
+    {
+      "name": "Sunkid — Tower",
+      "url": "https://www.sunkidworld.com/en/products/application-detail/tower/",
+      "description": "Riders pull a rope to raise one of four double seats while the tower turns."
+    },
+    {
+      "name": "Futuroscope — La Tour Gravity photograph",
+      "url": "https://api.futuroscope.com/assets/01798da6-3518-4991-936a-9b3c5e900422.jpg?width=850",
+      "description": "Two children share a rope between paired red seats on the tower."
+    },
+    {
+      "name": "Futuroscope — Futuropolis visitor map, page 2",
+      "url": "https://api.futuroscope.com/assets/0c3428c6-d04b-4674-bf74-d3b8db639319.pdf#page=2",
+      "description": "The Futuropolis inset marks La Centrifugeuse, Le Balancier and La Tour Gravity separately, near Les As du Ciel and Le Turbo Splash."
+    },
+    {
+      "name": "Forum du Futuroscope — Les Machines de Quo",
+      "url": "https://www.forum-futuroscope.net/t960-les-machines-de-quo-le-balancier-la-centrifugeuse-la-tour-gravity-le-turbo-splash?tt=1",
+      "description": "The ride profiles updated in June 2021 identify Heege’s Tower and Luna Loop from 2004 and Butterfly from 2006, with the original names."
+    },
+    {
+      "name": "Blogfuturoscope — Le monde des enfants en Juin 2008",
+      "url": "https://www.paperblog.fr/760215/le-monde-des-enfants-en-juin-2008/",
+      "description": "The 1 June 2008 guide describes the existing pull-up tower, shuttle coaster and rotating capsule under their original names."
+    },
+    {
+      "name": "Europarcs — Futuroscope",
+      "url": "https://europarcs.net/parcs/france/futuroscope/",
+      "description": "This directory also identifies the Heege Tower but gives 2005 without a source. The manufacturer and the 2006 chronology agree on 2004."
+    },
+    {
+      "name": "Sunkid — Family Rides 2025–26, Tower",
+      "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+      "description": "The Tower installation list gives Futuroscope at Jaunay-Clan in 2004."
+    },
+    {
+      "name": "Parcs à thèmes — Futuroscope history",
+      "url": "https://parcsathemes.fr/france/futuroscope/histoire-il-etait-une-fois-le-futuroscope/",
+      "description": "The retrospective places both La Tour des Costauds and Le Tourbillon in the 2004 additions to Le Monde des Enfants."
+    },
+    {
+      "name": "French Wikipedia — Futuroscope, December 2006 snapshot",
+      "url": "https://wikipedia2006.classicistranieri.com/fr/f/u/t/Futuroscope.html",
+      "description": "The contemporary chronology lists Le Tourbillon and La Tour des Costauds in 2004 and Le Balancier des Fortiches in 2005."
+    },
+    {
+      "name": "Forum du Futuroscope — Futuropolis preview, 27 March 2019",
+      "url": "https://www.forum-futuroscope.net/t903p20-futuropolis-ex-le-monde-des-enfants-2019",
+      "description": "The report pairs each new Machines de Quo name with the earlier name of the same ride in Un Monde de Sensations."
+    },
+    {
+      "name": "Le 7 — Futuropolis, 14 April 2019",
+      "url": "https://www.le7.info/article/1718-futuropolis-la-cite-des-enfants",
+      "description": "The local opening report names Le Balancier, La Tour Gravity and La Centrifugeuse among the returning rides."
     }
   ],
-  "description": "Découvrez la machine de Quo pour tester la gravité ! Serez-vous assez fort pour défier les lois et atteindre le sommet de la Tour Gravity ?",
+  "description": "Riders pull on a rope to raise their two-seat carriage up the rotating tower. Releasing the rope lets the seat descend.",
   "heightRestrictionCm": {
-    "min": 105
-  }
+    "min": 105,
+    "minUnaccompanied": 120
+  },
+  "manufacturerIds": [
+    "sunkid-heege"
+  ],
+  "rideModel": {
+    "rideModelId": "sunkid-heege-tower"
+  },
+  "environment": "outdoor",
+  "vehicles": {
+    "count": 4,
+    "seatsPerVehicle": 2
+  },
+  "history": [
+    {
+      "date": "2004",
+      "title": "La Tour des Costauds opens in Le Monde des Enfants",
+      "sources": [
+        {
+          "name": "Sunkid — Family Rides 2025–26, Tower",
+          "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+          "description": "The Tower installation list gives Futuroscope at Jaunay-Clan in 2004."
+        },
+        {
+          "name": "Parcs à thèmes — Futuroscope history",
+          "url": "https://parcsathemes.fr/france/futuroscope/histoire-il-etait-une-fois-le-futuroscope/",
+          "description": "The retrospective places both La Tour des Costauds and Le Tourbillon in the 2004 additions to Le Monde des Enfants."
+        },
+        {
+          "name": "French Wikipedia — Futuroscope, December 2006 snapshot",
+          "url": "https://wikipedia2006.classicistranieri.com/fr/f/u/t/Futuroscope.html",
+          "description": "The contemporary chronology lists Le Tourbillon and La Tour des Costauds in 2004 and Le Balancier des Fortiches in 2005."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "La Tour des Costauds becomes La Tour Gravity",
+      "sources": [
+        {
+          "name": "Forum du Futuroscope — Futuropolis preview, 27 March 2019",
+          "url": "https://www.forum-futuroscope.net/t903p20-futuropolis-ex-le-monde-des-enfants-2019",
+          "description": "The report pairs each new Machines de Quo name with the earlier name of the same ride in Un Monde de Sensations."
+        },
+        {
+          "name": "Le 7 — Futuropolis, 14 April 2019",
+          "url": "https://www.le7.info/article/1718-futuropolis-la-cite-des-enfants",
+          "description": "The local opening report names Le Balancier, La Tour Gravity and La Centrifugeuse among the returning rides."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "La Tour des Costauds",
+          "newValue": "La Tour Gravity"
+        }
+      ]
+    }
+  ]
 }
