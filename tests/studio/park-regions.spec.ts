@@ -9,6 +9,13 @@ test("park regions link to their attractions, venues, shows and parent region", 
   await tab.click();
   const panel = page.getByRole("tabpanel", { name: "Regions" });
   await expect(panel.getByRole("region", { name: "Former regions" })).toContainText("Dwarrelplein");
+  const anderrijk = panel.getByRole("link", { name: "Anderrijk" }).locator("+ ul");
+  await expect(anderrijk.getByRole("link", { name: /Spookslotplein/ })).toContainText("Former");
+  const reizenrijk = panel.getByRole("link", { name: "Reizenrijk" }).locator("+ ul");
+  const speelweide = reizenrijk.getByRole("link", { name: "Speelweide" }).locator("+ ul");
+  await expect(speelweide.getByRole("link", { name: /Warme Winter Weide/ })).toContainText(
+    "Seasonal",
+  );
   await panel.getByRole("link", { name: /Raveleijn/ }).click();
   const region = "/parks/efteling/regions/efteling-raveleijn-area";
   await expect(page).toHaveURL(region);

@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
 import { imageAttribution } from "../../lib/image-attribution";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FacilityPhoto from "../../components/FacilityPhoto.astro";
@@ -10,6 +9,7 @@ import NewsLink from "../../components/NewsLink.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import CanYouHelp from "../../components/CanYouHelp.astro";
 import ParkMap from "../../components/ParkMap.astro";
+import ParkRegionTree from "../../components/ParkRegionTree.astro";
 import RideCard from "../../components/RideCard.astro";
 import ShowList from "../../components/ShowList.astro";
 import EventList from "../../components/EventList.astro";
@@ -68,10 +68,16 @@ const sharedSiteVenues = destination?.data.kind === "shared-site"
 
 const showsForPark = shows.filter((show) => show.data.parkId === park.data.id);
 const parkRegions = regions.filter(({ data }) => data.parkId === park.data.id)
-  .sort((a, b) => a.data.name.localeCompare(b.data.name, "en"));
+  .map(({ data }) => data)
+  .sort((a, b) => a.name.localeCompare(b.name, "en"));
+const regionIds = new Set(parkRegions.map(({ id }) => id));
+const regionsByParent = Map.groupBy(parkRegions, ({ enclosingParkRegionId: parent }) =>
+  parent && regionIds.has(parent) ? parent : undefined
+);
+const topRegions = regionsByParent.get(undefined) ?? [];
 const regionGroups = [
-  { title: "Regions", entries: parkRegions.filter(({ data }) => data.status !== "former") },
-  { title: "Former regions", entries: parkRegions.filter(({ data }) => data.status === "former") },
+  { title: "Regions", entries: topRegions.filter((region) => region.status !== "former") },
+  { title: "Former regions", entries: topRegions.filter((region) => region.status === "former") },
 ];
 
 const orgById = new Map(organizations.map((org) => [org.data.id, org]));
@@ -350,24 +356,7 @@ const historyItems = [
       {regionGroups.filter(({ entries }) => entries.length).map(({ title, entries }) => (
         <section class="content-section" aria-label={title}>
           <h2 class="mb-4 text-xl font-semibold">{title}</h2>
-          <ul class="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-            {entries.map(({ data }) => {
-              const parent = parkRegions.find((region) => region.data.id === data.enclosingParkRegionId);
-              const image = imageById.get(data.primaryImageId ?? data.imageIds?.[0] ?? "");
-              const photo = image && photoDisplay(image.data);
-              return <li class="border-t border-slate-700/60">
-                <a class="flex min-h-16 items-center justify-between gap-3 py-2" href={`/parks/${park.data.slug}/regions/${data.slug}`}>
-                  <span>
-                    <span class="font-semibold">{data.name}</span>
-                    {parent && <span class="meta-text block">In {parent.data.name}</span>}
-                    {data.seasonal && <span class="meta-text block">Seasonal</span>}
-                  </span>
-                  {photo && <Image src={photo.url} width={128} height={96} fit={photo.fit} alt=""
-                    class:list={["h-12 w-16 shrink-0 rounded", photo.fit === "contain" ? "object-contain" : "object-cover"]} />}
-                </a>
-              </li>;
-            })}
-          </ul>
+          <ParkRegionTree regions={entries} regionsByParent={regionsByParent} parkSlug={park.data.slug} imageById={imageById} />
         </section>
       ))}
     </div>

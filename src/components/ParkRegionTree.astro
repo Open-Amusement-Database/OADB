@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import type { ParkRegion } from "../content/schemas";
+import { photoDisplay, type ImageEntry } from "../lib/data";
+
+type Props = {
+  regions: ParkRegion[];
+  regionsByParent: Map<string | undefined, ParkRegion[]>;
+  parkSlug: string;
+  imageById: Map<string, ImageEntry>;
+  nested?: boolean;
+};
+const { regions, regionsByParent, parkSlug, imageById, nested } = Astro.props;
+---
+
+<ul role="list" class={nested ? "subregions ms-2 ps-5" : "gap-x-6 sm:columns-2 lg:columns-3"}>
+  {regions.map((region) => {
+    const children = regionsByParent.get(region.id);
+    const image = imageById.get(region.primaryImageId ?? region.imageIds?.[0] ?? "");
+    const photo = image && photoDisplay(image.data);
+    return (
+      <li class:list={["break-inside-avoid", !nested && "border-t border-slate-700/60 py-1"]}>
+        <a class="relative flex min-h-11 items-center justify-between gap-3 py-2" href={`/parks/${parkSlug}/regions/${region.slug}`}>
+          <span class="wrap-anywhere">
+            <span class:list={[!nested && "font-semibold"]}>{region.name}</span>
+            {nested && region.status === "former" && <span class="meta-text"> · Former</span>}
+            {region.seasonal && <span class="meta-text"> · Seasonal</span>}
+          </span>
+          {photo && <Image src={photo.url} width={128} height={96} fit={photo.fit} alt=""
+            class:list={["h-12 w-16 shrink-0 rounded", photo.fit === "contain" ? "object-contain" : "object-cover"]} />}
+        </a>
+        {children && <Astro.self {...Astro.props} regions={children} nested />}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .subregions > li:not(:last-child) {
+    position: relative;
+  }
+
+  .subregions > li:not(:last-child)::before,
+  .subregions > li > a::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -1.25rem;
+    top: 0;
+    bottom: 0;
+    border-inline-start: 1px solid var(--color-slate-500);
+  }
+
+  .subregions > li > a::before {
+    bottom: 50%;
+    width: 0.875rem;
+    border-bottom: 1px solid var(--color-slate-500);
+  }
+</style>
