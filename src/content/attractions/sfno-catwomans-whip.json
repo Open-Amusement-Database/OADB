@@ -23,7 +23,7 @@
     {
       "name": "ゲームマシン, 15 June 1995, pp. 10–11",
       "url": "https://onitama.tv/gamemachine/pdf/19950615p.pdf#page=6",
-      "description": "The opening report dates Thrill Valley to 23 April, names Kawasho as importer and KC Amusement as contracted operator, and describes and photographs the five rides."
+      "description": "Read across the photograph on p. 11, the report describes five groups of four arms, each arm ending in a two-seat cabin. It gives 40 riders, a 90-second cycle and an 18 metre platform. It credits the German firm Schwarzkopf and identifies Kawasho as importer and KC Amusement as operator."
     },
     {
       "name": "御殿場スリルバレー — visitor guide",
@@ -43,12 +43,27 @@
     {
       "name": "Screamscape — Six Flags New Orleans, 12 March 2003",
       "url": "https://web.archive.org/web/20030404045729id_/http://www.screamscape.com/html/six_flags_parks_m-n.html",
-      "description": "Reports the park’s advance announcement of Cat Woman’s Whip as a Mondial Shake and Joker’s Jukebox as a Schwarzkopf ride."
+      "description": "The advance report identifies the attraction as a Mondial Shake. The five-cross configuration matches Mondial’s product, the Japanese description and the New Orleans photograph. The Japanese article’s Schwarzkopf credit remains unresolved."
     },
     {
-      "name": "Mondial — Shake",
+      "name": "Mondial Rides — Shake",
       "url": "https://www.mondialrides.com/shake/",
-      "description": "Mondial specifies 16 to 20 gondolas. The 1995 Japanese report describes ten four-seat cabins and credits Schwarzkopf, in conflict with the later Mondial identification."
+      "description": "The platform carries four or five crosses with four gondolas each. The 20-gondola configuration matches the aerial photograph and Six Flags’ 40-rider specification."
+    },
+    {
+      "name": "Six Flags New Orleans — official ride list, 23 May 2005 archive",
+      "url": "https://web.archive.org/web/20050523004104id_/http://www.sixflags.com/parks/neworleans/Rides/list.html",
+      "description": "The park lists 40 riders on Catwoman’s Whip and a minimum height of 55 inches (139.7 cm)."
+    },
+    {
+      "name": "John Von Curd — IMG_0518, 29 January 2011",
+      "url": "https://www.flickr.com/photos/johnvoncurd/5399404921/",
+      "description": "The overhead view shows five crosses, each with four two-seat gondolas. This matches the 40-seat Mondial Shake. The 1995 report describes the same arrangement in Japan."
+    },
+    {
+      "name": "Unofficial Six Flags New Orleans Information — 21 March 2003 update",
+      "url": "https://web.archive.org/web/20030604084512id_/http://sfno.com/newsrumors.html",
+      "description": "The site attributes the names and model list to a Six Flags source. It identifies a Zamperla Windshear, a Mondial Shake and a Schwarzkopf Polyp in DC Comics Super Heroes Adventures. It gives no previous locations."
     }
   ],
   "history": [
@@ -60,7 +75,7 @@
         {
           "name": "ゲームマシン, 15 June 1995, pp. 10–11",
           "url": "https://onitama.tv/gamemachine/pdf/19950615p.pdf#page=6",
-          "description": "The opening report dates Thrill Valley to 23 April, names Kawasho as importer and KC Amusement as contracted operator, and describes and photographs the five rides."
+          "description": "Read across the photograph on p. 11, the report describes five groups of four arms, each arm ending in a two-seat cabin. It gives 40 riders, a 90-second cycle and an 18 metre platform. It credits the German firm Schwarzkopf and identifies Kawasho as importer and KC Amusement as operator."
         },
         {
           "name": "御殿場スリルバレー — visitor guide",
@@ -90,6 +105,13 @@
           "newValue": {
             "simultaneousRiders": 40,
             "cycleTimeSeconds": 90
+          }
+        },
+        {
+          "path": "vehicles",
+          "newValue": {
+            "count": 20,
+            "seatsPerVehicle": 2
           }
         },
         {
@@ -156,6 +178,16 @@
           "name": "Six Flags New Orleans — 2005 map",
           "url": "https://www.themeparkbrochures.net/wp-content/uploads/2016/03/Six-Flags-New-Orleans-Map-2005.jpg",
           "description": "Illustrated final-season layout with the added superhero area west of Zydeco Scream."
+        },
+        {
+          "name": "Six Flags New Orleans — official ride list, 23 May 2005 archive",
+          "url": "https://web.archive.org/web/20050523004104id_/http://www.sixflags.com/parks/neworleans/Rides/list.html",
+          "description": "The park lists 40 riders on Catwoman’s Whip and a minimum height of 55 inches (139.7 cm)."
+        },
+        {
+          "name": "John Von Curd — IMG_0518, 29 January 2011",
+          "url": "https://www.flickr.com/photos/johnvoncurd/5399404921/",
+          "description": "The overhead view shows five crosses, each with four two-seat gondolas. This matches the 40-seat Mondial Shake. The 1995 report describes the same arrangement in Japan."
         }
       ],
       "changes": [
@@ -224,5 +256,20 @@
         }
       ]
     }
-  ]
+  ],
+  "environment": "outdoor",
+  "manufacturerIds": [
+    "mondial-rides"
+  ],
+  "heightRestrictionCm": {
+    "min": 140
+  },
+  "capacity": {
+    "simultaneousRiders": 40
+  },
+  "vehicles": {
+    "count": 20,
+    "seatsPerVehicle": 2
+  },
+  "description": "Five rotating crosses carried pairs of riders around a circular platform. The gondolas could roll upside down independently of one another."
 }
