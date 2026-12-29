@@ -1,0 +1,3 @@
+# Okinawa Zoo Amusements
+
+The [1982 map](https://www.okzm.jp/cms/wp-content/uploads/2025/01/%E9%96%8B%E5%9C%9210%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%E8%AA%8C.pdf#page=18) and [FY1988 map](https://www.okzm.jp/cms/wp-content/uploads/2023/02/S63%E5%B9%B4%E5%A0%B1-%E4%BF%AE%E6%AD%A3%E7%89%88.pdf#page=5) place the ride plaza between the lawn and the animal exhibits on the main gate side of the pond. The marker represents that part of the [zoo](https://www.openstreetmap.org/way/1005801989), matched to the [1974–78 aerial view](https://maps.gsi.go.jp/#17/26.326432/127.803505/&base=gazo1&ls=gazo1&disp=1). The 1976 reconstruction drawings could pinpoint the 1,364 m² plaza and its station. The kart course lay across the pond.
