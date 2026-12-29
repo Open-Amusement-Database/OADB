@@ -2,7 +2,8 @@
 import { pageCacheKey } from "../../../lib/prerender-cache";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AttractionTypeSelect from "../../../components/AttractionTypeSelect.astro";
-import { getOperationLabel } from "../../../lib/entity-display";
+import { getOperationDetail } from "../../../lib/entity-display";
+import StatusBadge from "../../../components/StatusBadge.astro";
 import RideCard from "../../../components/RideCard.astro";
 import {
   attractionListType,
@@ -148,8 +149,10 @@ const rideSections = [
                     href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                     photo={attractionImage ? photoDisplay(attractionImage.data) : undefined}
                     name={attraction.data.name}
-                    subtitle={id === "removed-rides" ? getOperationLabel(attraction.data.history, attraction.data.status, attraction.data.seasonal) : undefined}
-                  />
+                    subtitle={id === "removed-rides" ? getOperationDetail(attraction.data) : undefined}
+                  >
+                    <StatusBadge status={attraction.data.status} />
+                  </RideCard>
                 </div>
               );
             })}

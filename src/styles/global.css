@@ -43,6 +43,17 @@
     @apply text-sm text-slate-300;
   }
 
+  .status-badge {
+    @apply inline-block w-fit max-w-full rounded-full border border-current/30 bg-slate-800 px-2.5 py-1 text-xs font-semibold leading-4 text-slate-200;
+  }
+
+  .status-badge[data-status="operating"] { @apply bg-green-950 text-green-300; }
+  .status-badge[data-status="planned"] { @apply bg-blue-950 text-blue-300; }
+  .status-badge[data-status="closed"] { @apply bg-red-950 text-red-300; }
+  .status-badge[data-status="cancelled"] { @apply bg-rose-950 text-rose-300; }
+  .status-badge[data-status="underConstruction"] { @apply bg-cyan-950 text-cyan-300; }
+  .status-badge[data-status="sbno"] { @apply bg-amber-950 text-amber-300; }
+
   .entity-hero-overlay {
     background:
       linear-gradient(180deg, rgba(3, 7, 18, 0.16) 0%, transparent 30%),

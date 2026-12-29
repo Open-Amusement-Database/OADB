@@ -1,0 +1,15 @@
+---
+import type { Attraction, Park } from "../content/schemas";
+import { statusLabels } from "../lib/entity-display";
+
+type Props = {
+  status: Park["status"] | Attraction["status"];
+};
+
+const { status } = Astro.props;
+const label = statusLabels[status];
+---
+
+<span class="status-badge" data-status={status}>
+  {status === "sbno" ? <abbr title={label} aria-label={label}>SBNO</abbr> : label}
+</span>

@@ -7,7 +7,8 @@ import HistoryTimeline from "../../../../components/HistoryTimeline.astro";
 import SourceList from "../../../../components/SourceList.astro";
 import { getParkAttractionPaths, getPublishedCollection, getSubjectPhotos } from "../../../../lib/data";
 import { attractionTypeLabels } from "../../../../lib/attractions";
-import { getOperationLabel } from "../../../../lib/entity-display";
+import type { Attraction } from "../../../../content/schemas";
+import StatusBadge from "../../../../components/StatusBadge.astro";
 
 export async function getStaticPaths() {
   const [paths, regions] = await Promise.all([
@@ -41,7 +42,13 @@ const label = region.status === "former" ? "Former region" : region.seasonal ? "
 const venues = new Set(attractions.map(({ data }) => data.id));
 const inRegion = (place: { enclosingParkRegionId?: string; venueId?: string }) =>
   place.enclosingParkRegionId === region.id || (!!place.venueId && venues.has(place.venueId));
-const groups = [
+type RegionItem = {
+  name: string;
+  href?: string;
+  detail?: string;
+  status?: Attraction["status"];
+};
+const groups: { title: string; items: RegionItem[] }[] = [
   {
     title: "Subregions",
     items: children.map(({ data }) => ({
@@ -53,10 +60,8 @@ const groups = [
     title: "Attractions",
     items: attractions.map(({ data }) => ({
       name: data.name, href: `${parkUrl}/${data.slug}`,
-      detail: [
-        data.attractionType && attractionTypeLabels[data.attractionType],
-        data.status !== "operating" && getOperationLabel(data.history, data.status),
-      ].filter(Boolean).join(" · "),
+      detail: data.attractionType && attractionTypeLabels[data.attractionType],
+      status: data.status,
     })),
   },
   {
@@ -107,10 +112,11 @@ const groups = [
         <section aria-label={title}>
           <h2 class="mb-3 text-xl font-semibold">{title}</h2>
           <ul class="space-y-2">
-            {items.sort((a, b) => a.name.localeCompare(b.name, "en")).map(({ name, href, detail }) => (
+            {items.sort((a, b) => a.name.localeCompare(b.name, "en")).map(({ name, href, detail, status }) => (
               <li>
                 {href ? <a href={href}>{name}</a> : name}
                 {detail && <span class="meta-text"> · {detail}</span>}
+                {status && status !== "operating" && <StatusBadge status={status} />}
               </li>
             ))}
           </ul>

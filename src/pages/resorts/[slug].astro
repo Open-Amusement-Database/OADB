@@ -1,11 +1,13 @@
 ---
 import FacilityPhoto from "../../components/FacilityPhoto.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import type { Park } from "../../content/schemas";
 import NewsLink from "../../components/NewsLink.astro";
 import HistoryTimeline from "../../components/HistoryTimeline.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { fallbackImages, getEventPages, getPublishedCollection } from "../../lib/data";
-import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
+import { getOperationDetail, getParkLocationLabel } from "../../lib/entity-display";
 
 export async function getStaticPaths() {
   const destinations = await getPublishedCollection("destinations");
@@ -36,6 +38,7 @@ const districtById = new Map(resortDistricts.map(({ data }) => [data.id, data]))
 type Facility = {
   name: string;
   href?: string;
+  status?: Park["status"];
   detail?: string;
   description?: string;
   imageId?: string;
@@ -59,7 +62,8 @@ const groups: { id: string; title: string; facilities: Facility[] }[] = [
     id: "parks", title: "Parks",
     facilities: resortParks.map(({ data }) => ({
       name: data.name, href: `/parks/${data.slug}`,
-      detail: getOperationLabel(data.history, data.status, data.seasonal),
+      status: data.status,
+      detail: getOperationDetail(data),
       imageId: data.primaryImageId ?? data.imageIds?.[0],
     })),
   },
@@ -72,16 +76,16 @@ const groups: { id: string; title: string; facilities: Facility[] }[] = [
     id: "water-parks", title: "Water parks",
     facilities: [
       ...(resort.data.waterparks ?? []).filter((waterpark) => !waterpark.draft).map((waterpark) => ({
-        name: waterpark.name, href: waterpark.website, description: waterpark.description,
+        name: waterpark.name, href: waterpark.website, description: waterpark.description, status: waterpark.status,
         imageId: waterpark.primaryImageId ?? waterpark.imageIds?.[0],
-        detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal) : undefined,
+        detail: getOperationDetail(waterpark),
       })),
       ...resortParks.flatMap(({ data }) => (data.waterparks ?? [])
         .filter((waterpark) => !waterpark.draft)
         .map((waterpark) => ({
-          name: waterpark.name, href: waterpark.website, description: waterpark.description,
+          name: waterpark.name, href: waterpark.website, description: waterpark.description, status: waterpark.status,
           imageId: waterpark.primaryImageId ?? waterpark.imageIds?.[0],
-          detail: waterpark.status ? getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal) : undefined,
+          detail: getOperationDetail(waterpark),
           parent: { name: data.name, href: `/parks/${data.slug}` },
         }))),
     ],
@@ -145,7 +149,10 @@ const location = resort.data.address
                   <img src={fallbackImages.parks} alt="" loading="lazy" class="mb-3 aspect-[4/3] w-full rounded-lg object-cover" />
                 )}
                 <h3 class="text-lg font-semibold">{facility.href ? <a href={facility.href}>{facility.name}</a> : facility.name}</h3>
-                {facility.detail && <p class="meta-text mt-1">{facility.detail}</p>}
+                {(facility.status || facility.detail) && <p class="meta-text mt-1 flex flex-wrap items-center gap-2">
+                  {facility.status && <StatusBadge status={facility.status} />}
+                  {facility.detail}
+                </p>}
                 {facility.parent && <p class="meta-text mt-1">At {facility.parent.href ? <a href={facility.parent.href}>{facility.parent.name}</a> : facility.parent.name}</p>}
                 {facility.description && <p class="mt-2 text-sm text-slate-300">{facility.description}</p>}
               </li>

@@ -133,7 +133,7 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   VN: 4,
 };
 
-const statusLabels: Record<string, string> = {
+export const statusLabels: Record<string, string> = {
   operating: "Operating",
   closed: "Closed",
   defunct: "Defunct",
@@ -190,6 +190,17 @@ export function getOperationLabel(
   if (openingYear) return `Opened ${openingYear} · ${statusLabels[status] ?? status}`;
   if (closureYear) return `Closed ${closureYear}`;
   return statusLabels[status] ?? status;
+}
+
+/** Omit a bare status when the badge already supplies it. */
+export function getOperationDetail({ history = [], status, seasonal }: {
+  history?: HistoryEvent[];
+  status?: string;
+  seasonal?: boolean;
+}) {
+  if (!status) return;
+  const label = getOperationLabel(history, status, seasonal);
+  return label === statusLabels[status] ? undefined : label;
 }
 
 export function getParkLocationLabel(park: ParkLocation): string {

@@ -11,7 +11,8 @@ import SourceList from "../../components/SourceList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { attractionInstallations, ridePage } from "../../lib/attraction-installations";
 import { byId, fallbackImages, getPublishedCollection, getSubjectPhotos } from "../../lib/data";
-import { getOperationLabel, getParkLocationLabel } from "../../lib/entity-display";
+import { getOperationDetail, getParkLocationLabel } from "../../lib/entity-display";
+import StatusBadge from "../../components/StatusBadge.astro";
 
 export async function getStaticPaths() {
   const attractions = await getPublishedCollection("attractions");
@@ -36,6 +37,7 @@ const organizationNames = new Map(organizations.map(({ data }) => [data.id, data
 const details = { ride, organizations: byId(organizations), models: byId(models) };
 const installations = attractionInstallations(ride);
 const count = installations.length;
+const operationDetail = getOperationDetail(ride);
 const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
   .filter((source, i, all) => all.findIndex((other) => (other.url ?? other.name) === (source.url ?? source.name)) === i);
 ---
@@ -45,11 +47,13 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
     fallbackSrc={fallbackImages.attractions}
     title={page.name}
     location={ride.standaloneAddress ? getParkLocationLabel({ address: ride.standaloneAddress }) : page.kind}
-    operationLabel={ride.standaloneAddress ? getOperationLabel(ride.history, ride.status, ride.seasonal)
+    operationLabel={ride.standaloneAddress ? undefined
       : count ? `${count} park installation${count === 1 ? "" : "s"}` : "No park installations recorded"}
     photo={photos[0]}
     attribution={photos[0]?.attribution}
-  />
+  >
+    <StatusBadge slot="status" status={ride.status} />
+  </EntityHero>
   <NewsLink collection="attractions" id={ride.id} />
   <p class="mt-4 text-sm">
     {ride.travelling ? <a href="/attractions/travelling">Browse travelling rides</a>
@@ -59,6 +63,7 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
   <div class:list={[photos.length > 0 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
     <section class="content-section" aria-labelledby="details-heading">
       <h2 id="details-heading" class="text-xl font-semibold">Ride details</h2>
+      {operationDetail && <p class="mt-2">{operationDetail}</p>}
       {ride.travelling && <p class="mt-2">{ride.travelling.description}</p>}
       {(!count || ride.standaloneAddress) && ride.description && <p class="mt-2">{ride.description}</p>}
       <AttractionCredits {...details} />
@@ -78,7 +83,10 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
             <a href={`/parks/${park.slug}/${installation.slug}`}>{label}</a>}</h3>
           {installation.eventAppearances?.length
             ? <RideAppearances runs={installation.eventAppearances} />
-            : <p class="meta-text">{getOperationLabel(installation.history, installation.status, installation.seasonal)}</p>}
+            : <p class="meta-text mt-1 flex flex-wrap items-center gap-2">
+                <StatusBadge status={installation.status} />
+                {getOperationDetail(installation)}
+              </p>}
         </li>;
       })}
     </ul>

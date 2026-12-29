@@ -6,7 +6,8 @@ test("renders renamed rides and retains their searchable former names", async ({
     ["/parks/bobbejaanland/terra-magma", "Indiana River", "1991"],
   ]) {
     await page.goto(path);
-    await expect(page.getByText(`Operating since ${since}`, { exact: false })).toBeVisible();
+    await expect(page.locator('.entity-hero .status-badge[data-status="operating"]')).toHaveText("Operating");
+    await expect(page.getByRole("region", { name: "Core details" })).toContainText(`Operating since ${since}`);
     await expect(page.getByText(`Renamed from “${former}”`, { exact: false })).toBeVisible();
     if (former === "Monsieur Cannibale") {
       await page.locator("#history-heading").scrollIntoViewIfNeeded();
@@ -19,10 +20,22 @@ test("renders renamed rides and retains their searchable former names", async ({
   );
 });
 
+test("keeps park dates outside the badge and expands SBNO on attractions", async ({ page }) => {
+  await page.goto("/parks/luna-park-demidov-garden");
+  const badge = page.locator(".entity-hero .status-badge");
+  await expect(badge).toHaveText("Defunct");
+  await expect(page.getByRole("region", { name: "Ownership and operation" })).toContainText(
+    "Operated 1912–1917",
+  );
+  await page.goto("/parks/castle-park/whip");
+  await expect(badge).toHaveText("SBNO");
+  await expect(badge.locator("abbr")).toHaveAttribute("title", "Standing but not operating");
+});
+
 test("shows a future closure plan while the ride remains operating", async ({ page }) => {
   await page.goto("/parks/walibi-belgium/loup-garou");
   await expect(page.getByText("Planned closure: January 3, 2027", { exact: true })).toBeVisible();
-  await expect(page.getByText("Operating", { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".entity-hero .status-badge")).toHaveText("Operating");
   await expect(page.getByText("Closure planned for January 2027.", { exact: true })).toBeVisible();
 });
 
@@ -104,12 +117,14 @@ test("links a relocated track from the former park and keeps its sibling on the 
   await expect(
     page.getByRole("heading", { name: "Speedy Bob (left track)", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".entity-hero")).toContainText("Operated 1998–2008");
+  await expect(page.getByRole("region", { name: "Core details" })).toContainText("Operated 1998–2008");
+  await expect(page.locator('.entity-hero .status-badge[data-status="removed"]')).toHaveText("Removed");
+  await page.locator(`a[href="${current}"]`).click();
+  await expect(page.getByRole("heading", { name: "Vértigo", exact: true })).toBeVisible();
+  await expect(page.locator(".entity-hero .status-badge")).toHaveText("Operating");
   await expect(page.locator("[data-history-timeline]")).toContainText(
     "Park changed from Bobbejaanland to Parque de Atracciones de Madrid",
   );
-  await page.locator(`a[href="${current}"]`).click();
-  await expect(page.getByRole("heading", { name: "Vértigo", exact: true })).toBeVisible();
   await expect(page.locator(`a[href="${former}"]`)).toBeVisible();
 });
 

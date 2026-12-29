@@ -17,7 +17,8 @@ import ShowList from "../../../components/ShowList.astro";
 import { attractionInstallations, relocationGroups, ridePage } from "../../../lib/attraction-installations";
 import { attractionTypeLabels } from "../../../lib/attractions";
 import { showsAtVenue } from "../../../lib/shows";
-import { getOperationLabel, getParkLocationLabel } from "../../../lib/entity-display";
+import { getOperationDetail, getParkLocationLabel } from "../../../lib/entity-display";
+import StatusBadge from "../../../components/StatusBadge.astro";
 import { formatHistoryDate } from "../../../lib/history-display";
 import {
   byId,
@@ -137,9 +138,10 @@ const overlays = attraction.data.overlays ?? [];
 const overlayEvents = overlays.length ? await getEventPages() : [];
 const locationLabel = `${park.data.name} · ${getParkLocationLabel(park.data)}`;
 const visits = attraction.data.eventAppearances?.length ?? 0;
-const operationLabel = page?.kind === "Travelling ride" && visits
+const operationDetail = getOperationDetail(attraction.data);
+const visitLabel = page?.kind === "Travelling ride" && visits
   ? `${visits} recorded event appearance${visits === 1 ? "" : "s"}`
-  : getOperationLabel(attraction.data.history, attraction.data.status, attraction.data.seasonal);
+  : undefined;
 const isTheater = attraction.data.attractionType === "theater" || attraction.data.attractionType === "movieTheater";
 const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter(({ data }) => data.parkId === park.data.id), attraction.data.id);
 ---
@@ -149,14 +151,17 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
     fallbackSrc={fallbackImages.attractions}
     title={attraction.data.name}
     location={locationLabel}
-    operationLabel={isTheater ? `Venue · ${operationLabel}` : operationLabel}
+    operationLabel={visitLabel ?? (isTheater ? "Venue" : undefined)}
     photo={primaryImage}
     attribution={primaryImage?.attribution}
-  />
+  >
+    <StatusBadge slot="status" status={attraction.data.status} />
+  </EntityHero>
 
   <div class:list={[photos.length > 0 && "lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-10"]}>
     <section class="content-section" aria-labelledby="attraction-core-heading">
       <h2 id="attraction-core-heading" class="text-xl font-semibold">Core details</h2>
+      {operationDetail && <p class="mt-2">{operationDetail}</p>}
       <p class="mt-2">
         Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
       </p>

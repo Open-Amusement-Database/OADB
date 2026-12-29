@@ -39,8 +39,8 @@ const hasCancelledParks = parks.some((park) => park.status === "cancelled" && pa
       </label>
       {hasPlannedParks && (
         <label class="flex cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" class="size-4 accent-amber-400" data-include-planned disabled />
-          <span aria-hidden="true" class="inline-block size-3 rounded-full border border-white bg-amber-500"></span>
+          <input type="checkbox" class="size-4 accent-blue-400" data-include-planned disabled />
+          <span aria-hidden="true" class="inline-block size-3 rounded-full border border-white bg-blue-500"></span>
           Include planned parks
         </label>
       )}
@@ -206,10 +206,12 @@ const hasCancelledParks = parks.some((park) => park.status === "cancelled" && pa
               "defunct",
               "#64748b",
               "planned",
-              "#f59e0b",
+              "#3b82f6",
+              "closed",
+              "#dc2626",
               "cancelled",
               "#f43f5e",
-              "#0d9488",
+              "#16a34a",
             ],
             "circle-radius": 7.5,
             "circle-stroke-width": 2.5,
@@ -304,12 +306,13 @@ const hasCancelledParks = parks.some((park) => park.status === "cancelled" && pa
             link.href = `/parks/${park.slug}`;
             link.textContent = park.name;
             const detail = document.createElement("p");
-            detail.textContent = park.seasonal
-              ? park.status === "operating"
-                ? "seasonal"
-                : `${park.status} · seasonal`
-              : park.status;
-            if (park.approximate) detail.textContent += " · approximate location";
+            const badge = document.createElement("span");
+            badge.className = "status-badge";
+            badge.dataset.status = park.status;
+            badge.textContent = park.status;
+            detail.append(badge);
+            if (park.seasonal) detail.append(" · seasonal");
+            if (park.approximate) detail.append(" · approximate location");
             item.append(link, detail);
             content.append(item);
           }

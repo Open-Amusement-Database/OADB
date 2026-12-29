@@ -28,7 +28,8 @@ import {
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 import { faGlobe, faLink } from "@fortawesome/free-solid-svg-icons";
-import { getOperationLabel, getParkDisplayName, getParkLocationLabel } from "../../lib/entity-display";
+import { getOperationDetail, getParkDisplayName, getParkLocationLabel } from "../../lib/entity-display";
+import StatusBadge from "../../components/StatusBadge.astro";
 import { getCountryName } from "../../lib/countries";
 import { featuredAttractionsForPark, sortAttractionsByName } from "../../lib/attractions";
 import { waterparksForPark } from "../../lib/waterparks";
@@ -93,7 +94,7 @@ const primaryImageId = park.data.primaryImageId ?? park.data.imageIds?.[0];
 const primaryImage = primaryImageId ? imageById.get(primaryImageId) : undefined;
 const primaryImageLicense = primaryImage ? licenseById.get(primaryImage.data.licenseId) : undefined;
 const locationLabel = getParkLocationLabel(park.data);
-const operationLabel = getOperationLabel(park.data.history, park.data.status, park.data.seasonal);
+const operationDetail = getOperationDetail(park.data);
 
 type ParkLink = {
   href: string;
@@ -203,7 +204,6 @@ const historyItems = [
     fallbackSrc={fallbackImages.parks}
     title={getParkDisplayName(park.data)}
     location={locationLabel}
-    operationLabel={operationLabel}
     photo={primaryImage ? photoDisplay(primaryImage.data) : undefined}
     attribution={primaryImage
       ? {
@@ -212,7 +212,9 @@ const historyItems = [
           licenseUrl: primaryImageLicense?.data.canonicalUrl,
         }
       : undefined}
-  />
+  >
+    <StatusBadge slot="status" status={park.data.status} />
+  </EntityHero>
 
   {destination?.data.kind === "resort" ? (
     <p class="mt-4 text-sm text-slate-300 sm:text-base">
@@ -276,8 +278,9 @@ const historyItems = [
                   href={`/parks/${park.data.slug}/${attraction.data.slug}`}
                   photo={photo}
                   name={attraction.data.name}
-                  subtitle={attraction.data.status === "removed" ? "Removed" : attraction.data.status === "defunct" ? "Defunct" : undefined}
-                />
+                >
+                  {attraction.data.status !== "operating" && <StatusBadge status={attraction.data.status} />}
+                </RideCard>
               ))}
             </div>
           ) : (
@@ -331,7 +334,10 @@ const historyItems = [
             <h3 class="text-lg font-semibold">
               {waterpark.website ? <a href={waterpark.website}>{waterpark.name}</a> : waterpark.name}
             </h3>
-            {waterpark.status && <p class="meta-text">{getOperationLabel(waterpark.history ?? [], waterpark.status, waterpark.seasonal)}</p>}
+            {waterpark.status && <p class="meta-text mt-1 flex flex-wrap items-center gap-2">
+              <StatusBadge status={waterpark.status} />
+              {getOperationDetail(waterpark)}
+            </p>}
             {waterpark.description && <p class="mt-1">{waterpark.description}</p>}
           </li>;
         })}
@@ -393,6 +399,7 @@ const historyItems = [
 
   <section aria-labelledby="operators-heading" class="content-section">
     <h2 id="operators-heading" class="text-xl font-semibold">Ownership and operation</h2>
+    {operationDetail && <p class="mt-2">{operationDetail}</p>}
     <h3 class="mt-4 text-lg font-semibold">Owners</h3>
     {owners.length > 0 ? (
       <ul class="mt-2 space-y-1">
