@@ -79,6 +79,11 @@ News appears in recent updates and on the subject’s news page. It leaves histo
 
 ### Attractions and ride models
 
+- Use `modelCode` for the manufacturer’s catalogue code, preserving suffixes such as
+  `MX607/TM`. Cite the manufacturer in `sources`. When a family has variants, put each
+  code on the corresponding child model. Leave the family uncoded and keep installations
+  linked to the family until the variant is known. A ride’s serial number identifies
+  an individual unit and belongs outside this field.
 - Give a major reconstruction its own ID when it reuses substantial physical infrastructure
   for a newly designed layout or ride system. Set the successor’s `convertedFromAttractionId`
   to the immediate original and cite the reuse. A replacement on the same site alone has no link.

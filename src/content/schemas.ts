@@ -756,6 +756,7 @@ const zRideModel = z
     slug: zEntitySlug,
     draft: zDraftFlag,
     name: z.string().min(1).max(240),
+    modelCode: z.string().trim().min(1).max(100).optional(),
     manufacturerId: zEntityId,
     trackMaterial: zMaterial.optional(),
     supportMaterial: zMaterial.optional(),

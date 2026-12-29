@@ -177,6 +177,8 @@ function fieldTooltip(path: string) {
       return "Optionally choose the area within the same park that contains this region or place.";
     case "parentRideModelId":
       return "Set the broader manufacturer model family as the parent. Standard layouts, configurations, generations, and named variants are separate child ride models.";
+    case "modelCode":
+      return "Enter the manufacturer’s catalogue code for this model, including any suffix. When variants have separate codes, enter each code on its child model. Keep individual ride serial numbers out of this field.";
     case "rideModel.rideModelId":
       return "Choose the most specific known model. Use the family when the variant is unknown; use a child when established. Only proven bespoke installations use the custom flag.";
     case "rideModel.customConfiguration":

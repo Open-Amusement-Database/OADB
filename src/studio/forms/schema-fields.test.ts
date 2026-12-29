@@ -40,6 +40,10 @@ describe("schema form coverage", () => {
       manufacturerId: "test-manufacturer",
     };
     expect(collections.rideModels.schema.safeParse(model).success).toBe(true);
+    const variant = { ...model, parentRideModelId: "family", modelCode: " MX607/TM " };
+    expect(collections.rideModels.schema.parse(variant)).toMatchObject({ modelCode: "MX607/TM" });
+    expect(collections.rideModels.schema.safeParse({ ...model, modelCode: "  " }).success).toBe(false);
+    expect(collections.rideModels.searchFields).toContain("modelCode");
     expect(
       collections.rideModels.schema.safeParse({ ...model, parentRideModelId: model.id }).success,
     ).toBe(false);

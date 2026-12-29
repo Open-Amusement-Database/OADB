@@ -246,7 +246,7 @@ export const collections: Record<CollectionName, CollectionDefinition> = {
   rideModels: define("rideModels", "Ride models", "Ride model", rideModelsSchema, {
     filenameField: "slug",
     titleFields: ["name", "id"],
-    searchFields: ["name", "slug", "id"],
+    searchFields: ["name", "modelCode", "slug", "id"],
     relationships: [
       { path: "manufacturerId", collection: "organizations" },
       { path: "parentRideModelId", collection: "rideModels" },
