@@ -1,0 +1,5 @@
+# Tokimeki Swing, Toki Premium Outlets
+
+The [operator](https://kca-co.com/operations/directly-managed/) groups six paid attractions at this site. The [visitor guide](https://www.premiumoutlets.co.jp/toki/sp/tokimekiswing/) shows a staff-assisted swing, a three-horse coin carousel, two coin rides and two games. The [2023 opening announcement](https://prtimes.com/main/html/rd/p/000000376.000009047.html) describes a rebuilt playground of about 160 m². Review whether the cluster qualifies as a substantial mechanical ride area under the [catalogue scope](../../CONTRIBUTING.md#scope-what-belongs-in-oadb).
+
+The [floor plan](https://www.premiumoutlets.co.jp/toki/brands/pdf/toki.pdf#page=1) places it on the outer edge of Maple Court next to kiosks K1 and K3. [OpenStreetMap](https://www.openstreetmap.org/way/488277690) identifies the outlet grounds and [adjacent shop row](https://www.openstreetmap.org/way/487088701). A plan showing the play area relative to the end of that row or a mapped entrance would establish a precise point for the concession.
