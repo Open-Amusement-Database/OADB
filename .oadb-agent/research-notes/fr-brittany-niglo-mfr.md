@@ -31,7 +31,6 @@ Ledger: `.oadb-agent/research-runs/fr-2026-11-23/brittany-niglo-mfr.json`.
 | **Safeco** | `le-valador-papea-parc` | FR Wikipedia — Papéa |
 | **Royo** | `le-circuit-24-papea-parc` | FR Wikipedia — Papéa |
 | **J&J Amusements** | `a-l-abordage-papea-parc` | FR Wikipedia — Papéa |
-| **Edsun** | `luge-parc-des-naudieres` | Coasterpedia + `2011 dans les parcs de loisirs` relocation table (discovery); confirm before org |
 
 ## Open without org (eligible org missing or no primary attribution)
 
