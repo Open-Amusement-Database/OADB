@@ -1,0 +1,5 @@
+# Adventure Park PNG
+
+Check a current ride receipt or management agreement against [business name 6-276643](https://coconutscribe.blogspot.com/2022/11/14-mile-land-grabbing-saga.html). The reproduced IPA extract names Kitoro No.33 Limited (1-34776) from 13 August 2020. Confirm who operates the rides. [PNG Gardener’s earlier management agreement](https://www.thenational.com.pg/new-wildlife-sanctuary-opens-gates-to-public/) covered the wildlife sanctuary on land leased by Pacific Adventist University to NCDC.
+
+For land tenure, compare the [2015 audit heading](https://www.ncdc.gov.pg/admin/uploads/file/regulatory-services/strategic-planning/policies/open-space-policy.pdf#page=52) and [row 92](https://www.ncdc.gov.pg/admin/uploads/file/regulatory-services/strategic-planning/policies/open-space-policy.pdf#page=55) with the lease plan. The row lists PNG Gardener under lease ownership and says 17 Mile. [NCDC’s location account](https://www.ncdc.gov.pg/admin/uploads/file/regulatory-services/strategic-planning/policies/open-space-policy.pdf#page=60) says 14 Mile. Verify the parcel before assigning a current park owner.
