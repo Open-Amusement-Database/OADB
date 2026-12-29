@@ -41,7 +41,7 @@ Wikipedia manufacturer table + prior Soquet/Vekoma links: 29 flats/coasters link
 
 **Blocked:** `cactus-fraispertuis-city` — Wikipedia cites Bear Rides / `swiss-rides`; official page names height only, no OEM (per coordinator rule: no link without primary).
 
-**Still without mfr:** `geyser-city`, `hissez-haut`, `joly-jumper`, `le-rio-grande`, `baby-boules`, `rodeo`, custom play areas — no row in Wikipedia table.
+**Still without mfr:** `geyser-city`, `joly-jumper`, `le-rio-grande`, `baby-boules`, `rodeo`, custom play areas — no row in Wikipedia table.
 
 ### Fabrikus World
 
