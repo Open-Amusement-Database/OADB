@@ -106,6 +106,7 @@ describe("getParkSubdivision", () => {
     ["PK", 4, "Sindh"],
     ["PS", 5, "Tulkarm Governorate"],
     ["RS", 4, "Central Serbia"],
+    ["SC", 6, "Saint Louis"],
     ["SD", 4, "Al Khartum State"],
     ["SG", 5, "Central Region"],
     ["SN", 4, "Dakar Region"],
