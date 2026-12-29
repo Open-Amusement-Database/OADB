@@ -9,16 +9,44 @@
   "status": "operating",
   "sources": [
     {
-      "name": "Youhooo! ride guide",
-      "url": "https://www.unipraias.com.br/atracao/youhooo"
+      "name": "Parque Unipraias — Youhooo!",
+      "url": "https://www.unipraias.com.br/atracao/youhooo",
+      "description": "The park advertises 60 km/h, rider-controlled brakes and minimum heights of 1.10 m for passengers and 1.40 m for drivers."
     },
     {
-      "name": "RCDB",
-      "url": "https://rcdb.com/13084.htm"
+      "name": "Wiegand — Parque Unipraias Camboriú-SC",
+      "url": "https://www.wiegandslide.com/en/products/alpine-coaster/references.html?wgrls=356",
+      "description": "The Alpine Coaster reference gives 2008 as the construction year, a length of 710 m and a Wiegand lift with a towing line."
     },
     {
-      "name": "Municipal tourism office",
-      "url": "https://secturbc.com.br/turismo/pt-br/noticia/youhooo-chega-a-balneario-camboriu"
+      "name": "Balneário Camboriú tourism office — 12 January 2009",
+      "url": "https://secturbc.com.br/turismo/pt-br/noticia/youhooo-chega-a-balneario-camboriu",
+      "description": "Announces the launch at Estação Mata Atlântica and identifies 30 Wiegand sleds running by gravity on a 710 m track."
+    },
+    {
+      "name": "Jornal Metas — 16 January 2009",
+      "url": "https://www.jornalmetas.com.br/plural/adrenalina_no_parque_unipraias.211804/",
+      "description": "Reports that the inauguration took place on Thursday 15 January and identifies 30 two-seat Wiegand sleds."
+    },
+    {
+      "name": "Parque Unipraias — Youhooo!",
+      "url": "https://unipraias.com.br/assets/balanco-socio-ambiental.pdf#page=6",
+      "description": "The park identifies 30 two-seat German sleds, 710 m of track and a speed of 60 km/h."
+    },
+    {
+      "name": "Bontur — 2025 financial statements, note 4.8",
+      "url": "https://centraldebalancos.estaleiro.serpro.gov.br/centralbalancos/servicesapi/api/Demonstracao/pdf/292376#page=15",
+      "description": "The fixed asset schedule lists the cableway equipment, Montanha Russa and Zip Rider. It accounts separately for the Aparecida ropeway and Trem do Devoto."
+    },
+    {
+      "name": "Parque Unipraias — admissions and ride restrictions",
+      "url": "https://www.unipraias.com.br/precos",
+      "description": "The combined weight limit on each Youhooo! sled is 150 kg. ZipRider accepts riders from 34 to 125 kg and 1.35 to 2 m tall."
+    },
+    {
+      "name": "Wiegand — Alpine Coaster",
+      "url": "https://www.wiegandslide.com/en/products/alpine-coaster.html",
+      "description": "The current product page gives 40 km/h. The manufacturer’s reference for the 2008 installation gives no speed, so the sleds’ governor setting remains unconfirmed."
     }
   ],
   "manufacturerIds": [
@@ -29,12 +57,80 @@
   },
   "history": [
     {
+      "date": "2008",
+      "title": "Alpine Coaster built",
+      "sources": [
+        {
+          "name": "Wiegand — Parque Unipraias Camboriú-SC",
+          "url": "https://www.wiegandslide.com/en/products/alpine-coaster/references.html?wgrls=356",
+          "description": "The Alpine Coaster reference gives 2008 as the construction year, a length of 710 m and a Wiegand lift with a towing line."
+        }
+      ]
+    },
+    {
       "date": "2009-01-15",
       "title": "Opened",
       "sources": [
         {
-          "name": "RCDB",
-          "url": "https://rcdb.com/13084.htm"
+          "name": "Jornal Metas — 16 January 2009",
+          "url": "https://www.jornalmetas.com.br/plural/adrenalina_no_parque_unipraias.211804/",
+          "description": "Reports that the inauguration took place on Thursday 15 January and identifies 30 two-seat Wiegand sleds."
+        },
+        {
+          "name": "Balneário Camboriú tourism office — 12 January 2009",
+          "url": "https://secturbc.com.br/turismo/pt-br/noticia/youhooo-chega-a-balneario-camboriu",
+          "description": "Announces the launch at Estação Mata Atlântica and identifies 30 Wiegand sleds running by gravity on a 710 m track."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ],
+  "environment": "outdoor",
+  "enclosingParkRegionId": "parque-unipraias-mata-atlantica",
+  "heightRestrictionCm": {
+    "min": 110,
+    "minUnaccompanied": 140
+  },
+  "vehicles": {
+    "count": 30,
+    "seatsPerVehicle": 2,
+    "notes": "The two riders may weigh up to 150 kg together."
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity",
+      "cableTow"
+    ],
+    "trackMaterial": "steel",
+    "lengthM": 710
+  },
+  "ownership": [
+    {
+      "organizationId": "bontur",
+      "notes": "Bontur lists the coaster as Montanha Russa. Its park report identifies Youhooo! as the mountain sled ride.",
+      "sources": [
+        {
+          "name": "Bontur — 2025 financial statements, note 4.8",
+          "url": "https://centraldebalancos.estaleiro.serpro.gov.br/centralbalancos/servicesapi/api/Demonstracao/pdf/292376#page=15",
+          "description": "The fixed asset schedule lists the cableway equipment, Montanha Russa and Zip Rider. It accounts separately for the Aparecida ropeway and Trem do Devoto."
+        },
+        {
+          "name": "Parque Unipraias — Youhooo!",
+          "url": "https://unipraias.com.br/assets/balanco-socio-ambiental.pdf#page=6",
+          "description": "The park identifies 30 two-seat German sleds, 710 m of track and a speed of 60 km/h."
+        },
+        {
+          "name": "Parque Unipraias — 2019 anniversary timeline",
+          "url": "https://unipraias.com.br/assets/balanco-socio-ambiental.pdf#page=25",
+          "description": "The park dates Youhooo! to 2009, ZipRider to 2012, Fantástica Floresta to 2016 and the first cabin replacement to 2018."
         }
       ]
     }

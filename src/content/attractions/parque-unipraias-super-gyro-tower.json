@@ -9,12 +9,59 @@
   "status": "operating",
   "sources": [
     {
-      "name": "Intamin",
-      "url": "https://www.intamin.com/project/super-gyro-tower/"
+      "name": "Intamin — Parque Unipraias",
+      "url": "https://www.intamin.com/project/super-gyro-tower/",
+      "description": "The manufacturer specifies 53 m from the ground, preferred for the explicit measurement reference, and one rotating air-conditioned cabin for 50. Its 30 October report dates the unveiling to 18 October."
     },
     {
-      "name": "Parque Unipraias",
-      "url": "https://www.unipraias.com.br/"
+      "name": "Parque Unipraias Camboriú",
+      "url": "https://www.unipraias.com.br/",
+      "description": "The December 2026 visitor page lists the four summit attractions, both waterfront entrances and 43 six-passenger cabins. The footer names Bontur S.A. and links the official social accounts."
+    },
+    {
+      "name": "Parque Unipraias — Super Gyro Tower",
+      "url": "https://www.unipraias.com.br/atracao/super-gyro-tower-torre-panoramica",
+      "description": "The operator describes the tower as 59 m high and gives the shared cabin a capacity of 50."
+    },
+    {
+      "name": "Parque Unipraias — 29 October 2025",
+      "url": "https://www.unipraias.com.br/blog/descubra-a-super-gyro-tower",
+      "description": "Identifies Intamin, 360° rotation and a 59 m tower. The park quotes sea-level elevation separately."
+    },
+    {
+      "name": "Parque Unipraias — 21 July 2026",
+      "url": "https://www.unipraias.com.br/blog/promocao-aniversario2026",
+      "description": "The anniversary offer lists Youhooo!, ZipRider, Fantástica Floresta and Super Gyro Tower as separate admissions."
+    },
+    {
+      "name": "CNN Brasil — 29 January 2025",
+      "url": "https://www.cnnbrasil.com.br/viagemegastronomia/viagem/balneario-camboriu-ganhara-torre-de-observacao-de-53-metros-de-altura/",
+      "description": "Reports that construction of the observation tower began that week at the summit of Morro da Aguada."
+    },
+    {
+      "name": "Parque Unipraias — 13 June 2025",
+      "url": "https://www.unipraias.com.br/blog/descubra-as-novidades-do-parque-unipraias",
+      "description": "The park confirmed work was underway and expected the tower to open in the last quarter of 2025."
+    },
+    {
+      "name": "NSC Total — 14 October 2025",
+      "url": "https://www.nsctotal.com.br/colunista/pedro-machado/torre-giratoria-com-vista-panoramica-de-bc-ganha-data-oficial-de-inauguracao",
+      "description": "Reports operation since 4 October, before the Friday inauguration, and gives the October ticket price."
+    },
+    {
+      "name": "SINDEPAT — 16 October 2025",
+      "url": "https://sindepat.com.br/blogpost2/unipraias-sc-inaugura-amanha-super-gyro-tower",
+      "description": "Repeats the distinction between first operation on 4 October and the official launch planned for 17 October."
+    },
+    {
+      "name": "Página 3 — 20 October 2025",
+      "url": "https://pagina3.com.br/cidade/balneario-camboriu-tem-mais-um-atrativo-turistico-diferenciado-a-super-gyro-tower/",
+      "description": "The newspaper interviewed participants at the Friday 17 October ceremony. This eyewitness report is preferred for the date of the inauguration."
+    },
+    {
+      "name": "NSC Total — 18 October 2025",
+      "url": "https://www.nsctotal.com.br/colunista/pedro-machado/video-revela-bastidores-da-construcao-de-torre-nas-nuvens-que-reforca-turismo-de-sc",
+      "description": "Reports on the launch held on Friday 17 October, with photographs from the event. Also gives the tower height as 53 m."
     }
   ],
   "manufacturerIds": [
@@ -25,14 +72,141 @@
   },
   "history": [
     {
-      "date": "2025-10-18",
-      "title": "Unveiled",
+      "date": "2025-01",
+      "title": "Construction begins",
       "sources": [
         {
-          "name": "Intamin",
-          "url": "https://www.intamin.com/project/super-gyro-tower/"
+          "name": "CNN Brasil — 29 January 2025",
+          "url": "https://www.cnnbrasil.com.br/viagemegastronomia/viagem/balneario-camboriu-ganhara-torre-de-observacao-de-53-metros-de-altura/",
+          "description": "Reports that construction of the observation tower began that week at the summit of Morro da Aguada."
+        },
+        {
+          "name": "Parque Unipraias — 13 June 2025",
+          "url": "https://www.unipraias.com.br/blog/descubra-as-novidades-do-parque-unipraias",
+          "description": "The park confirmed work was underway and expected the tower to open in the last quarter of 2025."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "underConstruction"
+        }
+      ]
+    },
+    {
+      "date": "2025-10-04",
+      "title": "Tower opens to visitors",
+      "sources": [
+        {
+          "name": "NSC Total — 14 October 2025",
+          "url": "https://www.nsctotal.com.br/colunista/pedro-machado/torre-giratoria-com-vista-panoramica-de-bc-ganha-data-oficial-de-inauguracao",
+          "description": "Reports operation since 4 October, before the Friday inauguration, and gives the October ticket price."
+        },
+        {
+          "name": "SINDEPAT — 16 October 2025",
+          "url": "https://sindepat.com.br/blogpost2/unipraias-sc-inaugura-amanha-super-gyro-tower",
+          "description": "Repeats the distinction between first operation on 4 October and the official launch planned for 17 October."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "oldValue": "underConstruction",
+          "newValue": "operating"
+        }
+      ]
+    },
+    {
+      "title": "Official inauguration",
+      "dateCandidates": [
+        {
+          "date": "2025-10-17",
+          "sources": [
+            {
+              "name": "Página 3 — 20 October 2025",
+              "url": "https://pagina3.com.br/cidade/balneario-camboriu-tem-mais-um-atrativo-turistico-diferenciado-a-super-gyro-tower/",
+              "description": "The newspaper interviewed participants at the Friday 17 October ceremony. This eyewitness report is preferred for the date of the inauguration."
+            },
+            {
+              "name": "NSC Total — 18 October 2025",
+              "url": "https://www.nsctotal.com.br/colunista/pedro-machado/video-revela-bastidores-da-construcao-de-torre-nas-nuvens-que-reforca-turismo-de-sc",
+              "description": "Reports on the launch held on Friday 17 October, with photographs from the event. Also gives the tower height as 53 m."
+            }
+          ]
+        },
+        {
+          "date": "2025-10-18",
+          "sources": [
+            {
+              "name": "Intamin — Parque Unipraias",
+              "url": "https://www.intamin.com/project/super-gyro-tower/",
+              "description": "The manufacturer specifies 53 m from the ground, preferred for the explicit measurement reference, and one rotating air-conditioned cabin for 50. Its 30 October report dates the unveiling to 18 October."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Página 3 — 20 October 2025",
+          "url": "https://pagina3.com.br/cidade/balneario-camboriu-tem-mais-um-atrativo-turistico-diferenciado-a-super-gyro-tower/",
+          "description": "The newspaper interviewed participants at the Friday 17 October ceremony. This eyewitness report is preferred for the date of the inauguration."
+        },
+        {
+          "name": "NSC Total — 18 October 2025",
+          "url": "https://www.nsctotal.com.br/colunista/pedro-machado/video-revela-bastidores-da-construcao-de-torre-nas-nuvens-que-reforca-turismo-de-sc",
+          "description": "Reports on the launch held on Friday 17 October, with photographs from the event. Also gives the tower height as 53 m."
+        },
+        {
+          "name": "Intamin — Parque Unipraias",
+          "url": "https://www.intamin.com/project/super-gyro-tower/",
+          "description": "The manufacturer specifies 53 m from the ground, preferred for the explicit measurement reference, and one rotating air-conditioned cabin for 50. Its 30 October report dates the unveiling to 18 October."
         }
       ]
     }
-  ]
+  ],
+  "environment": "outdoor",
+  "enclosingParkRegionId": "parque-unipraias-mata-atlantica",
+  "vehicles": {
+    "count": 1,
+    "notes": "The air-conditioned cabin rotates through 360°."
+  },
+  "capacity": {
+    "ridersPerCycle": 50
+  },
+  "trajectory": {
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 53,
+          "sources": [
+            {
+              "name": "Intamin — Parque Unipraias",
+              "url": "https://www.intamin.com/project/super-gyro-tower/",
+              "description": "The manufacturer specifies 53 m from the ground, preferred for the explicit measurement reference, and one rotating air-conditioned cabin for 50. Its 30 October report dates the unveiling to 18 October."
+            },
+            {
+              "name": "NSC Total — 18 October 2025",
+              "url": "https://www.nsctotal.com.br/colunista/pedro-machado/video-revela-bastidores-da-construcao-de-torre-nas-nuvens-que-reforca-turismo-de-sc",
+              "description": "Reports on the launch held on Friday 17 October, with photographs from the event. Also gives the tower height as 53 m."
+            }
+          ]
+        },
+        {
+          "value": 59,
+          "sources": [
+            {
+              "name": "Parque Unipraias — Super Gyro Tower",
+              "url": "https://www.unipraias.com.br/atracao/super-gyro-tower-torre-panoramica",
+              "description": "The operator describes the tower as 59 m high and gives the shared cabin a capacity of 50."
+            },
+            {
+              "name": "Parque Unipraias — 29 October 2025",
+              "url": "https://www.unipraias.com.br/blog/descubra-a-super-gyro-tower",
+              "description": "Identifies Intamin, 360° rotation and a 59 m tower. The park quotes sea-level elevation separately."
+            }
+          ]
+        }
+      ]
+    }
+  }
 }
