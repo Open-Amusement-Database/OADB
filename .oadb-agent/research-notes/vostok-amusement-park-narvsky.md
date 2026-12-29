@@ -1,0 +1,5 @@
+# Vostok at Narvsky Cinema
+
+Check the concession agreement and handback record for parcel 78:15:8401:1005. The park appeared in [June 2008](https://web.archive.org/web/20080623072342id_/http://www.vostokrides.ru:80/parks/) and [June 2009](https://web.archive.org/web/20090615221355id_/http://www.vostokrides.ru:80/parks/). The [June 9, 2010 directory](https://web.archive.org/web/20100609121353id_/http://www.vostokrides.ru:80/parks/) omitted it just before the [June 10 technical reports](https://base.garant.ru/35348743/53f89421bbdaf741eb2d1ecc4ddb4c33/). Establish any further public operation independently of the [July 27, 2011 administrative deletion](https://base.garant.ru/35349439/#block_11).
+
+The [2010 cinema footprint](https://www.openstreetmap.org/way/30677936/history/3) and [2011 former name](https://www.openstreetmap.org/way/30677936/history/5) locate the landmark in the [square](https://kanoner.com/2009/11/05/12344/). The marker is by the west wall. Look for an enclosure plan for parcel 78:15:8401:1005 or dated photographs showing the rides relative to the cinema.
