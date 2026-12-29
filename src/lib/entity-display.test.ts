@@ -68,7 +68,9 @@ describe("getParkSubdivision", () => {
     ["AZ", 6, "Qabala District"],
     ["BD", 4, "Chattogram Division"],
     ["BO", 4, "Santa Cruz"],
+    ["CD", 4, "Kinshasa"],
     ["CU", 4, "Havana"],
+    ["CV", 6, "Praia"],
     ["GQ", 4, "Bioko Norte"],
     ["IL", 4, "South District"],
     ["IM", 6, "Middle"],
@@ -137,6 +139,19 @@ describe("getParkSubdivision", () => {
         ],
       }),
     ).toBe(name);
+  });
+
+  it("groups Malawian parks by region without repeating the country in its name", () => {
+    expect(
+      getParkSubdivision({
+        address: { countryCode: "MW" },
+        administrativeHierarchy: [
+          { adminLevel: 2, name: "Malawi" },
+          { adminLevel: 3, name: "Central Region, Malawi" },
+          { adminLevel: 4, name: "Lilongwe" },
+        ],
+      }),
+    ).toBe("Central Region");
   });
 
   it("groups Jamaican parks by parish within the historical county", () => {

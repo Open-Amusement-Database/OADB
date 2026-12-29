@@ -40,12 +40,14 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   BR: 4,
   BY: 4,
   CA: 4,
+  CD: 4,
   CH: 4,
   CL: 4,
   CN: 4,
   CO: 4,
   CR: 4,
   CU: 4,
+  CV: 6,
   CY: 5,
   CZ: 4,
   DE: 4,
@@ -96,6 +98,7 @@ const firstLevelAdminLevelByCountry: Record<string, number> = {
   MM: 4,
   MN: 4,
   MU: 4,
+  MW: 3,
   MX: 4,
   MY: 4,
   NG: 4,
@@ -230,7 +233,7 @@ export function getParkLocationLabel(park: ParkLocation): string {
 export function getParkSubdivision(park: ParkLocation): string | undefined {
   const countryCode = park.address.countryCode.toUpperCase();
   const firstLevel = firstLevelAdminLevelByCountry[countryCode];
-  return (
+  const subdivision =
     (firstLevel === undefined
       ? undefined
       : park.administrativeHierarchy
@@ -242,6 +245,6 @@ export function getParkSubdivision(park: ParkLocation): string | undefined {
     park.administrativeRegionLevel1?.name.trim() ||
     park.address.region?.trim() ||
     park.administrativeHierarchy?.[0]?.name.trim() ||
-    undefined
-  );
+    undefined;
+  return countryCode === "MW" ? subdivision?.replace(/, Malawi$/, "") : subdivision;
 }

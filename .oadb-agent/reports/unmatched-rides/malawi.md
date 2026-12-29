@@ -1,0 +1,6 @@
+# Malawi
+
+## Kukuye Amusement Park, Lumbadzi (`kukuye-amusement-park`)
+
+- [Yueton’s 2025 supply account](https://www.yuetoncn.com/malawi-theme-park-project-case.html) includes a Flying Chair and a Self-control Airplane. Neither appears under those names on [Kukuye’s ticket list](https://kukuye.org/book.html). [The Nation’s 27 August photographs](https://pbs.twimg.com/media/GzVq1Q0XgAA1HzJ.jpg) identify Double Flying Machine and Interstellar Fighter. Check an as-built equipment schedule or ride plates before treating the supplier names as aliases or additional installations. The supplier’s totals also vary between [14 and about 15](https://www.yuetoncn.com/solution/tenders/malawi-project) and include inflatable games.
+- [Yueton’s catalogue](https://www.yuetonrides.com/thrill-ride-for-sale/) lists a 20-rider Space Travel / Top Spin (YTW-TR003), 24-rider Flying UFO (YTW-TR004) and Double Flying in two sizes (YTW-TR021). [Kukuye’s project profile](https://www.yuetonrides.com/malawi-park-project/) documents supply and installation. A delivery list or plate could confirm the individual builders and model codes. The [wheel](https://www.yuetonrides.com/ferris-wheel-for-sale/) and [carousel](https://www.yuetonrides.com/carousel-horse-for-sale/) each have multiple catalogue variants matching Kukuye’s capacity.

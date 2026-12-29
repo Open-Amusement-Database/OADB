@@ -7,43 +7,168 @@
   "status": "operating",
   "attractionType": "ride",
   "environment": "outdoor",
-  "description": "This Ferris wheel rises about 60 metres above Place de la Gare Centrale. Its cabins give riders a view over Kinshasa and the Congo River.",
+  "description": "The Ferris wheel overlooks Place de la Gare Centrale. Riders can see Kinshasa and the Congo River from its enclosed cabins.",
+  "operation": [
+    {
+      "organizationId": "king-kongo",
+      "sources": [
+        {
+          "name": "King Kongo — À propos",
+          "url": "https://kingkongo.com/about",
+          "description": "King Kongo operates attractions and identifies the directors responsible for operations at La Grande Roue de Kinshasa."
+        },
+        {
+          "name": "King Kongo Éducation — Camp Média Junior, 7 September 2026",
+          "url": "https://education.kingkongo.com/ressources/CAMP_MEDIA_JUNIOR/programme-semaine",
+          "description": "The Tuesday filming assignment names the Ferris wheel operator as a member of the park team."
+        }
+      ]
+    }
+  ],
+  "manufacturerIds": [
+    "lmq-rides"
+  ],
+  "rideModel": {
+    "rideModelId": "lmq-ferris-wheel"
+  },
+  "heightRestrictionCm": {
+    "minUnaccompanied": 120
+  },
+  "vehicles": {
+    "count": 34,
+    "seatsPerVehicle": 4,
+    "notes": "Each cabin carries up to four people with a combined weight limit of 280 kg."
+  },
+  "capacity": {
+    "simultaneousRiders": 136,
+    "cycleTimeSeconds": 660,
+    "notes": "One rotation takes about 11 minutes, excluding boarding and unloading."
+  },
+  "trajectory": {
+    "propulsion": [
+      "frictionWheelDrive"
+    ],
+    "supportMaterial": "steel",
+    "metricCandidates": {
+      "heightM": [
+        {
+          "value": 49,
+          "sources": [
+            {
+              "name": "LMQ Rides — Congo 49M Ferris Wheel Project, 8 April 2026",
+              "url": "https://www.lmqgrouprides.com/project/congo-49m-ferris-wheel-project/",
+              "description": "LMQ specifies 49 m (160 ft) as the total height. Its installation report gives a more precise description of the structure than the park’s advertising, although its cabin count differs from the park’s operating figures."
+            }
+          ]
+        },
+        {
+          "value": 60,
+          "sources": [
+            {
+              "name": "La Grande Roue de Kinshasa — La Grande Roue",
+              "url": "https://lagranderouedekinshasa.com/services/grande-roue",
+              "description": "The park advertises a height of 60 metres and views of the city and the Congo River."
+            },
+            {
+              "name": "King Kongo — La Grande Roue de Kinshasa",
+              "url": "https://kingkongo.com/lagranderouedekinshasa",
+              "description": "The operator describes the wheel as nearly 60 metres tall."
+            }
+          ]
+        },
+        {
+          "value": 65,
+          "sources": [
+            {
+              "name": "La Grande Roue de Kinshasa — homepage, archived 20 February 2025",
+              "url": "https://web.archive.org/web/20250220005103/https://lagranderouedekinshasa.com/",
+              "description": "The introductory ride listing gives 65 m. This figure has less support because the same page also says 60 m in its panorama section and the current park site gives 60 m."
+            }
+          ]
+        }
+      ]
+    }
+  },
   "sources": [
     {
-      "name": "La Grande Roue de Kinshasa — La Grande Roue",
-      "url": "https://lagranderouedekinshasa.com/services/grande-roue",
-      "description": "The park advertises a height of 60 metres and views of the city and the Congo River."
+      "name": "LMQ Rides — Congo 49M Ferris Wheel Project, 8 April 2026",
+      "url": "https://www.lmqgrouprides.com/project/congo-49m-ferris-wheel-project/",
+      "description": "LMQ describes fabricating the steel structure, supervising installation in Kinshasa and using a friction drive. Its photographs show the wheel over the square fountain, with the carousel and trampoline on one side and the playground on the other, matching the park map. The article gives 36 enclosed gondolas."
     },
     {
-      "name": "King Kongo — La Grande Roue de Kinshasa",
-      "url": "https://kingkongo.com/lagranderouedekinshasa",
-      "description": "The operator describes the wheel as nearly 60 metres tall."
+      "name": "King Kongo Éducation — Camp STEM des vacances, 7 September 2026",
+      "url": "https://education.kingkongo.com/ressources/CAMP_STEM_VACANCES/programme-semaine",
+      "description": "The programme identifies the wheel as MTL50. It specifies 34 cabins, a maximum of four people and 280 kg per cabin and 136 riders in total. The park’s boarding limits and on-site counting exercise support 34 cabins over the 36 in LMQ’s project summary."
+    },
+    {
+      "name": "LMQ Rides — 49M Ferris Wheels",
+      "url": "https://www.lmqgrouprides.com/amusement-equipments/49m-ferris-wheels/",
+      "description": "LMQ lists 28 cabins for each of its current 49 m variants. None matches the Kinshasa configuration closely enough to identify a specific variant."
     },
     {
       "name": "La Grande Roue de Kinshasa — wheel on the visitor map",
       "url": "https://lagranderouedekinshasa.com/plan-du-parc?lieu=grande-roue",
-      "description": "Places the wheel over the station square and describes its cabins and evening lighting. The closure notice was last updated on 14 November 2026."
+      "description": "Places the wheel on the station square, describes the evening lighting and gives about 11 minutes per rotation, excluding boarding and unloading. Children under 1.20 m need a parent. The park-wide closure notice dates from 14 November 2026."
     },
     {
       "name": "La Grande Roue de Kinshasa — Tarifs et horaires",
       "url": "https://lagranderouedekinshasa.com/tarifs",
-      "description": "The later holiday schedule checked on 28 December 2026 lists the wheel for unlimited rides with the day pass."
+      "description": "The holiday schedule checked on 29 December 2026 lists unlimited wheel rides with the day pass."
     }
   ],
   "history": [
     {
+      "date": "2024-02-02",
+      "title": "The wheel is being assembled in Gombe",
+      "description": "Governor Gentiny Ngobila inspected the wheel during assembly at Place de la Gare.",
+      "sources": [
+        {
+          "name": "Le Quotidien RDC — inspection of the construction site, 3 February 2024",
+          "url": "https://lequotidienrdc.com/kinshasa-gentiny-ngobila-inspecte-les-travaux-de-montage-de-la-grande-roue-de-kinshasa-a-la-place-de-la-gare/",
+          "description": "Places the governor’s visit on 2 February. The planned inauguration later that month was a forecast."
+        },
+        {
+          "name": "Infos.cd — Place de la Gare in Gombe",
+          "url": "https://infos.cd/dossier/kinshasa-a-la-gombe-trois-carrefours-trois-realites/43068/",
+          "description": "Reports Turkish workers assembling the wheel beside the fountain. The report identifies no manufacturer."
+        }
+      ]
+    },
+    {
+      "date": "2024-06-04",
+      "title": "A test ride precedes the proposed July inauguration",
+      "description": "During a test visit, the governor called the wheel l’Œil de Kinshasa and announced plans for a 15 July inauguration.",
+      "sources": [
+        {
+          "name": "BETO — governor’s visit and proposed inauguration, 6 June 2024",
+          "url": "https://beto.cd/kinshasa-linauguration-de-la-grande-roue-de-la-gare-centrale-fixee-au-15-juillet-prochain/",
+          "description": "Names the city’s project partner as King Congo. It does not specify who owned the equipment."
+        },
+        {
+          "name": "La Grande Roue de Kinshasa — pre-opening announcement, 14 November 2024",
+          "url": "https://www.youtube.com/watch?v=WlPpYeNUFY0",
+          "description": "In November the park was still promoting the wheel’s forthcoming opening."
+        }
+      ]
+    },
+    {
       "date": "2024-12-31",
-      "title": "The wheel opens to the public",
-      "description": "Le Potentiel reported public access from 31 December and described passengers riding on New Year’s Day. The newspaper also described the event as a reopening. The first day of service for the rest of the park remains uncertain.",
+      "title": "Reported public opening of the wheel",
+      "description": "Le Potentiel reported public access from 31 December and described passengers riding on New Year’s Day. The newspaper also called it a reopening. The park had advertised a soft opening two days earlier.",
       "sources": [
         {
           "name": "Le Potentiel — public opening of the Kinshasa wheel, 3 January 2025",
           "url": "https://lepotentiel.cd/2025/01/03/rdc-la-grande-roue-de-kinshasa-ouverte-au-public-une-renaissance-eblouissante-pour-la-capitale/"
         },
         {
+          "name": "La Grande Roue de Kinshasa — opening programme, archived 26 January 2025",
+          "url": "https://web.archive.org/web/20250126025425/https://lagranderouedekinshasa.com/",
+          "description": "Advertises a 29 December soft opening with wheel rides. The listing alone does not confirm that the preview took place."
+        },
+        {
           "name": "Open Info — access to the wheel, 24 December 2024",
           "url": "https://openinfo.cd/2024/12/24/la-grande-roue-de-kinshasa-un-projet-bloque-malgre-une-inauguration-en-grande-pompe/",
-          "description": "Reports that the public still could not ride after an earlier demonstration by officials."
+          "description": "Reports that the public still could not ride after a demonstration by officials. Its June 2023 date for that demonstration conflicts with contemporary reports of assembly in February 2024."
         }
       ],
       "changes": [
