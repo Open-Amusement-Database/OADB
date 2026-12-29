@@ -10,16 +10,81 @@
     {
       "name": "Futuroscope — Les As du Ciel",
       "url": "https://www.futuroscope.com/fr/xperiences/futuroscope/les-as-du-ciel",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The operator describes the suspended seat, shows the flight over water and allows solo riders from 120 cm."
     },
     {
       "name": "Futuroscope — attractions directory",
       "url": "https://www.futuroscope.com/fr/attractions-et-spectacles",
       "description": "Official park attraction listing; checked 2026-11-23."
+    },
+    {
+      "name": "Sunkid — Skydive",
+      "url": "https://www.sunkidworld.com/en/products/application-detail/skydive/",
+      "description": "The seat travels out and back to the same platform. The catalogue minimum height is 125 cm."
+    },
+    {
+      "name": "Sunkid — Family Rides 2025–26, Skydive",
+      "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+      "description": "The Skydive references list Futuroscope in Jaunay-Clan in 2009."
+    },
+    {
+      "name": "ParkOtheK — Le Futuroscope cultive la Kids’Attitude, 18 March 2009",
+      "url": "https://nv.parkothek.info/article/00000451-le_futuroscope_cultive_la_kids_attitude.html",
+      "description": "The report credits Heege with Les As du Ciel and the separate boat ride Le Splash des Loustics."
+    },
+    {
+      "name": "TravelPics — Les nouveautés 2009 du Futuroscope",
+      "url": "https://www.travelpics.fr/2009/08/les-nouveautes-2009-du-futuroscope-%E2%80%93-8-innovations.html",
+      "description": "The report describes the new zip line with a gondola beneath a parachute canopy."
     }
   ],
-  "description": "Planez en solitaire avec Les As du Ciel du Futuroscope. Traversez les airs dans la nacelle et admirez Futuropolis d'un autre angle, les pieds dans le vide.",
+  "description": "A suspended seat carries one rider over the water in Futuropolis and back to the launch platform.",
   "heightRestrictionCm": {
-    "min": 120
-  }
+    "min": 120,
+    "minUnaccompanied": 120
+  },
+  "manufacturerIds": [
+    "sunkid-heege"
+  ],
+  "rideModel": {
+    "rideModelId": "sunkid-skydive"
+  },
+  "environment": "outdoor",
+  "vehicles": {
+    "seatsPerVehicle": 1
+  },
+  "trajectory": {
+    "guidance": [
+      "cable"
+    ]
+  },
+  "history": [
+    {
+      "date": "2009",
+      "title": "Les As du Ciel opens in Le Monde des Enfants",
+      "sources": [
+        {
+          "name": "Sunkid — Family Rides 2025–26, Skydive",
+          "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+          "description": "The Skydive references list Futuroscope in Jaunay-Clan in 2009."
+        },
+        {
+          "name": "ParkOtheK — Le Futuroscope cultive la Kids’Attitude, 18 March 2009",
+          "url": "https://nv.parkothek.info/article/00000451-le_futuroscope_cultive_la_kids_attitude.html",
+          "description": "The report credits Heege with Les As du Ciel and the separate boat ride Le Splash des Loustics."
+        },
+        {
+          "name": "TravelPics — Les nouveautés 2009 du Futuroscope",
+          "url": "https://www.travelpics.fr/2009/08/les-nouveautes-2009-du-futuroscope-%E2%80%93-8-innovations.html",
+          "description": "The report describes the new zip line with a gondola beneath a parachute canopy."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
