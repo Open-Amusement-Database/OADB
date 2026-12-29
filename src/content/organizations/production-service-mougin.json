@@ -18,7 +18,7 @@
     {
       "name": "BODACC — Production Service Mougin, 12 December 2024",
       "url": "https://www.bodacc.fr/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id%3D%22B202402403232%22",
-      "description": "The company changed its name, registered office and business activity to electricity production."
+      "description": "The company became Production Service Mougin and moved its registered office. The new activity list includes hydroelectric generation and leisure equipment rental."
     },
     {
       "name": "BODACC — Mougin Loisirs, 8 February 2013",
@@ -29,7 +29,41 @@
       "name": "Annuaire des Entreprises — Eco Parc Junior",
       "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79079521500017",
       "description": "The register dates the closure of establishment 790 795 215 00017 to 1 November 2024. The last visitor season is uncertain."
+    },
+    {
+      "name": "RandoMotoBike — Conditions générales de vente",
+      "url": "https://randomotobike.fr/cgv/",
+      "description": "Article 1 identifies Mougin Loisirs, RCS Épinal 790 795 215, at 2 route des 2 Ponts. The terms cover the company’s leisure services."
+    },
+    {
+      "name": "RandoMotoBike — Randos motos Julienrupt",
+      "url": "https://randomotobike.fr/ecoparc-julienrupt/",
+      "description": "The same operator identifies EcoParc as a meeting point for motorbike trips and advertises quad and scooter rides on private land."
     }
   ],
-  "history": []
+  "history": [
+    {
+      "date": "2024",
+      "title": "Mougin Loisirs becomes Production Service Mougin",
+      "sources": [
+        {
+          "name": "BODACC — Production Service Mougin, 12 December 2024",
+          "url": "https://www.bodacc.fr/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?where=id%3D%22B202402403232%22",
+          "description": "The company became Production Service Mougin and moved its registered office. The new activity list includes hydroelectric generation and leisure equipment rental."
+        },
+        {
+          "name": "RandoMotoBike — Conditions générales de vente",
+          "url": "https://randomotobike.fr/cgv/",
+          "description": "Article 1 identifies Mougin Loisirs, RCS Épinal 790 795 215, at 2 route des 2 Ponts. The terms cover the company’s leisure services."
+        }
+      ],
+      "changes": [
+        {
+          "path": "name",
+          "oldValue": "Mougin Loisirs",
+          "newValue": "Production Service Mougin"
+        }
+      ]
+    }
+  ]
 }
