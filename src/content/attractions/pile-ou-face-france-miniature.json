@@ -10,13 +10,104 @@
     {
       "name": "France Miniature — Pile ou Face",
       "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/monuments-attractions/attractions/pile-ou-face",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The shuttle takes riders from 105 cm with an adult and 125 cm alone. The maximum is 180 cm."
+    },
+    {
+      "name": "Sunkid — Butterfly",
+      "url": "https://www.sunkidworld.com/en/products/application-detail/butterfly/",
+      "description": "The two-seat car is pulled up one ramp and released to roll back and forth under gravity."
+    },
+    {
+      "name": "France Miniature — 2020 visitor map",
+      "url": "https://newsletter.parcs-attractions.com/Newsletter/2020/FMI/plan-du-parc/plan-france-miniature-2020.pdf#page=1",
+      "description": "The map separates R Galipettes, S Pile ou face and U Chat perché. The current ride pages give the individual height limits."
+    },
+    {
+      "name": "France Miniature — 2024 press kit, page 5",
+      "url": "https://www.franceminiature.fr/content/dam/fma/fr/pdf/cp/FMI-2024-DOSSIER-PRESSE.pdf#page=5",
+      "description": "The park groups Galipettes, Chat perché and Pile ou face in its ride area."
+    },
+    {
+      "name": "Coasters World — France Miniature visit, 21 March 2009",
+      "url": "https://forum.coastersworld.fr/threads/tr-21-03-09-france-miniature.3248/",
+      "description": "The visitor identifies the Galipettes looper, the Chat perché tower and the Pile ou Face Butterfly in separate photographs."
+    },
+    {
+      "name": "France Miniature — Pile ou Face photograph",
+      "url": "https://www.franceminiature.fr/adobe/dynamicmedia/deliver/dm-aid--d9d374db-e841-4662-8ff3-3278ffe33354/dsc03732.jpg?quality=85&preferwebp=true",
+      "description": "The yellow car runs on a straight track with a steep incline at the far end."
+    },
+    {
+      "name": "Sunkid — Family Rides 2025–26, Butterfly",
+      "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+      "description": "The Butterfly references date France Miniature at Élancourt to 2004."
+    },
+    {
+      "name": "France Miniature — Histoire et valeurs",
+      "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/histoire-et-valeurs-",
+      "description": "The park dates the addition of rides to 2004."
+    },
+    {
+      "name": "Le Parisien — Le nouveau pari de France miniature, 15 May 2004",
+      "url": "https://www.leparisien.fr/yvelines-78/le-nouveau-pari-de-france-miniature-15-05-2004-2004982943.php",
+      "description": "The newspaper reports that ten attractions open that day at Élancourt and identifies the tower among them."
     }
   ],
   "environment": "outdoor",
-  "description": "Menu Rechercher Fermer Retour Découvrir le parc Préparer ma visite Venir en groupe Questions fréquentes Recrutement Contactez-nous Presse Heures d’ouverture FR Rechercher Découvrir le parc Monuments & Attractions Trains miniatures Histoire et valeurs Edit Calendar",
+  "description": "A two-seat car rolls back and forth between the raised ends of a short track.",
   "heightRestrictionCm": {
     "min": 105,
-    "minUnaccompanied": 180
-  }
+    "minUnaccompanied": 125,
+    "max": 180
+  },
+  "manufacturerIds": [
+    "sunkid-heege"
+  ],
+  "rideModel": {
+    "rideModelId": "sunkid-butterfly"
+  },
+  "vehicles": {
+    "count": 1,
+    "seatsPerVehicle": 2
+  },
+  "trajectory": {
+    "guidance": [
+      "track"
+    ],
+    "propulsion": [
+      "gravity"
+    ],
+    "metrics": {
+      "inversionsCount": 0
+    }
+  },
+  "history": [
+    {
+      "date": "2004",
+      "title": "Pile ou Face opens at France Miniature",
+      "sources": [
+        {
+          "name": "Sunkid — Family Rides 2025–26, Butterfly",
+          "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+          "description": "The Butterfly references date France Miniature at Élancourt to 2004."
+        },
+        {
+          "name": "France Miniature — Histoire et valeurs",
+          "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/histoire-et-valeurs-",
+          "description": "The park dates the addition of rides to 2004."
+        },
+        {
+          "name": "Le Parisien — Le nouveau pari de France miniature, 15 May 2004",
+          "url": "https://www.leparisien.fr/yvelines-78/le-nouveau-pari-de-france-miniature-15-05-2004-2004982943.php",
+          "description": "The newspaper reports that ten attractions open that day at Élancourt and identifies the tower among them."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }

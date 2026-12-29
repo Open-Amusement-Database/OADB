@@ -3,20 +3,107 @@
   "slug": "chat-perche",
   "draft": false,
   "parkId": "france-miniature",
-  "name": "Le Chat Perche",
+  "name": "Chat perché",
   "status": "operating",
   "attractionType": "ride",
   "sources": [
     {
-      "name": "France Miniature — Le Chat Perche",
+      "name": "France Miniature — Chat perché",
       "url": "https://www.franceminiature.fr/fr/decouvrir-le-parc/monuments-attractions/attractions/chat-perche",
-      "description": "Official attraction page checked 2026-11-23."
+      "description": "The ride page calls the tower Chat perché, gives seven metres and allows riders from 105 cm with an adult and 125 cm alone."
+    },
+    {
+      "name": "Sunkid — Tower",
+      "url": "https://www.sunkidworld.com/en/products/application-detail/tower/",
+      "description": "Riders pull a rope to raise one of four double seats while the tower turns."
+    },
+    {
+      "name": "France Miniature — 2020 visitor map",
+      "url": "https://newsletter.parcs-attractions.com/Newsletter/2020/FMI/plan-du-parc/plan-france-miniature-2020.pdf#page=1",
+      "description": "The map separates R Galipettes, S Pile ou face and U Chat perché. The current ride pages give the individual height limits."
+    },
+    {
+      "name": "France Miniature — 2024 press kit, page 5",
+      "url": "https://www.franceminiature.fr/content/dam/fma/fr/pdf/cp/FMI-2024-DOSSIER-PRESSE.pdf#page=5",
+      "description": "The park groups Galipettes, Chat perché and Pile ou face in its ride area."
+    },
+    {
+      "name": "Coasters World — France Miniature visit, 21 March 2009",
+      "url": "https://forum.coastersworld.fr/threads/tr-21-03-09-france-miniature.3248/",
+      "description": "The visitor identifies the Galipettes looper, the Chat perché tower and the Pile ou Face Butterfly in separate photographs."
+    },
+    {
+      "name": "France Miniature — Chat perché photograph",
+      "url": "https://www.franceminiature.fr/adobe/dynamicmedia/deliver/dm-aid--fcb0403c-737c-4d3a-9bb4-aac623ab3ccd/-dsc1642.jpg?preferwebp=true&quality=85",
+      "description": "The central rope runs between the two seats on a carriage against the multicoloured tower."
+    },
+    {
+      "name": "Sunkid — Family Rides 2025–26, Tower",
+      "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+      "description": "The Tower references date France Miniature at Élancourt to 2004."
+    },
+    {
+      "name": "Le Parisien — Le nouveau pari de France miniature, 15 May 2004",
+      "url": "https://www.leparisien.fr/yvelines-78/le-nouveau-pari-de-france-miniature-15-05-2004-2004982943.php",
+      "description": "The newspaper reports that ten attractions open that day at Élancourt and identifies the tower among them."
+    },
+    {
+      "name": "Le Petit Quentin — May 2004, issue 187, page 34",
+      "url": "https://manualzilla.com/doc/6433287/votre-suppl%C3%A9ment-culturel---saint-quentin-en",
+      "description": "The preview describes the new seven-metre tower that riders pull themselves up."
     }
   ],
   "environment": "outdoor",
-  "description": "Menu Rechercher Fermer Retour Découvrir le parc Préparer ma visite Venir en groupe Questions fréquentes Recrutement Contactez-nous Presse Heures d’ouverture FR Rechercher Découvrir le parc Monuments & Attractions Trains miniatures Histoire et valeurs Edit Calendar",
+  "description": "Pairs of riders pull themselves up the seven-metre tower for a view over the miniature landscape, then let go for a gentle descent.",
   "heightRestrictionCm": {
     "min": 105,
     "minUnaccompanied": 125
-  }
+  },
+  "manufacturerIds": [
+    "sunkid-heege"
+  ],
+  "rideModel": {
+    "rideModelId": "sunkid-heege-tower"
+  },
+  "vehicles": {
+    "count": 4,
+    "seatsPerVehicle": 2
+  },
+  "tags": [
+    "Le Chat Perche"
+  ],
+  "trajectory": {
+    "metrics": {
+      "heightM": 7
+    }
+  },
+  "history": [
+    {
+      "date": "2004-05-15",
+      "title": "Chat perché opens at France Miniature",
+      "sources": [
+        {
+          "name": "Sunkid — Family Rides 2025–26, Tower",
+          "url": "https://fr.scribd.com/document/986633205/Presentation-Family-Rides-2025-26",
+          "description": "The Tower references date France Miniature at Élancourt to 2004."
+        },
+        {
+          "name": "Le Parisien — Le nouveau pari de France miniature, 15 May 2004",
+          "url": "https://www.leparisien.fr/yvelines-78/le-nouveau-pari-de-france-miniature-15-05-2004-2004982943.php",
+          "description": "The newspaper reports that ten attractions open that day at Élancourt and identifies the tower among them."
+        },
+        {
+          "name": "Le Petit Quentin — May 2004, issue 187, page 34",
+          "url": "https://manualzilla.com/doc/6433287/votre-suppl%C3%A9ment-culturel---saint-quentin-en",
+          "description": "The preview describes the new seven-metre tower that riders pull themselves up."
+        }
+      ],
+      "changes": [
+        {
+          "path": "status",
+          "newValue": "operating"
+        }
+      ]
+    }
+  ]
 }
