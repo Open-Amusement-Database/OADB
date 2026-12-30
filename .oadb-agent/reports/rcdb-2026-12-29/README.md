@@ -1,5 +1,7 @@
 # RCDB citation audit · 29 December 2026
 
+**[Round 8](round-8.md)** left 12 RCDB-only records and 88 individual source lists. A 1968 map names the Cascade coaster, a 1906 report supports Dorney’s 1905 season and two estimates concern the same disputed Dreamworld rebuild. The [eighth-round ledger](round-8.tsv) identifies each addition and the outstanding gaps.
+
 **[Round 7](round-7.md)** left 13 RCDB-only records and 92 individual source lists. Six lists gained evidence with limits, and 22 history events gained their first direct citations. The [seventh-round ledger](round-7.tsv) links the evidence to each claim.
 
 **[Round 6](round-6.md)** left 14 RCDB-only records and 98 individual source lists. Two records gained limited historical accounts. Another 29 events on flagged records gained their first direct citations. The [sixth-round ledger](round-6.tsv) identifies the remaining gaps and the limits of each addition.
