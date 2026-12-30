@@ -1,5 +1,7 @@
 # RCDB citation audit · 29 December 2026
 
+**[Round 4](round-4.md)** on 30 December left 19 RCDB-only records and 126 individual source lists. The [fourth-round ledger](round-4.tsv) covers the evidence added and the outstanding lists.
+
 **[Round 3](round-3.md)** reduced the remaining RCDB-only records to 20 and individual lists to 141. See the [third-round ledger](round-3.tsv) for current gaps in that snapshot. The figures below and [original ledger](audit.tsv) cover rounds 1 and 2.
 
 **Independent sourcing remains incomplete.** The offline census covers every content JSON file at `c99512aef84dbd1d09c815c00f23c082bcccc503`. Research covered a subset of the flagged claims. The [ledger](audit.tsv) records precisely what each added citation supports. No requests went to RCDB. Its existing citations, including links to copies of third-party material, remain as provenance.
