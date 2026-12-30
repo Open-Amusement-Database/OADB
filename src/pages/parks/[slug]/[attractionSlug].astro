@@ -166,9 +166,6 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
         Park: <a href={`/parks/${park.data.slug}`}>{park.data.name}</a>
       </p>
       {Astro.props.hasNews && <NewsLink collection="attractions" id={attraction.data.id} />}
-      {page && <p class="mt-2">
-        {page.kind === "Travelling ride" ? "Installation of travelling ride" : "Installation of ride"}: <a href={page.href}>{page.name}</a>
-      </p>}
       {relocations.map(({ label, locations }) => <p class="mt-2">
         {label}: {locations.map((other, index) => <span>
           {index > 0 && " · "}{other.href
@@ -176,6 +173,11 @@ const venueShows = showsAtVenue((await getPublishedCollection("shows")).filter((
             : <>{other.park} ({other.name})</>}
         </span>)}
       </p>)}
+      {page && <p class="mt-2">
+        {page.kind === "Relocated ride"
+          ? <a href={page.href}>View full ride history</a>
+          : <>{page.kind}: <a href={page.href}>{page.name}</a></>}
+      </p>}
       {parkRegion && (
         <p class="mt-2">
           Park area:{" "}

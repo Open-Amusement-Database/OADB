@@ -37,6 +37,7 @@ const organizationNames = new Map(organizations.map(({ data }) => [data.id, data
 const details = { ride, organizations: byId(organizations), models: byId(models) };
 const installations = attractionInstallations(ride);
 const count = installations.length;
+const relocated = page.kind === "Relocated ride";
 const operationDetail = getOperationDetail(ride);
 const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
   .filter((source, i, all) => all.findIndex((other) => (other.url ?? other.name) === (source.url ?? source.name)) === i);
@@ -48,6 +49,7 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
     title={page.name}
     location={ride.standaloneAddress ? getParkLocationLabel({ address: ride.standaloneAddress }) : page.kind}
     operationLabel={ride.standaloneAddress ? undefined
+      : relocated ? `${count} park${count === 1 ? "" : "s"}`
       : count ? `${count} park installation${count === 1 ? "" : "s"}` : "No park installations recorded"}
     photo={photos[0]}
     attribution={photos[0]?.attribution}
@@ -72,7 +74,7 @@ const sources = [...(ride.travelling?.sources ?? []), ...ride.sources]
   </div>
 
   {count > 0 && <section class="content-section" aria-labelledby="installations-heading">
-    <h2 id="installations-heading" class="text-xl font-semibold">Park installations</h2>
+    <h2 id="installations-heading" class="text-xl font-semibold">{relocated ? "Park locations" : "Park installations"}</h2>
     <ul class="mt-3 divide-y divide-slate-700">
       {installations.map((installation) => {
         const park = parkById.get(installation.parkId)?.data;
