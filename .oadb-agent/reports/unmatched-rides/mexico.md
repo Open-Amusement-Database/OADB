@@ -2,6 +2,7 @@
 
 | Installation and source | Park or location to check | Model or follow-up |
 | --- | --- | --- |
+| [Rainbow report from December 2005](https://magiclanding.blogspot.com/2005/12/infamous-rides-where-did-they-go.html) | Feria, Ciudad Juárez, Chihuahua | The El Paso writer reports photos of a similar Rainbow at the fair. Seek a dated concession list to identify the unit and test the proposed Magic Landing connection. The published illustration shows a different ride in Pennsylvania. |
 | [Vidanta World Coaster Wheel](https://www.intamin.com/project/vidantawheel/) | VidantaWorld | [Intamin Coaster Wheel](../../../src/content/rideModels/intamin-coaster-wheel.json) |
 | [Coasterpedia — Policías y Ratones](https://coasterpedia.net/wiki/Bosque_M%C3%A1gico), Zamperla spinning coaster, opened 24 March 2016, closed 28 August 2022, said to be scrapped | Bosque Mágico (`q112334574`) | No OADB record. Confirm the model and that it was scrapped. |
 | [Coasterpedia — Tornado](https://coasterpedia.net/wiki/Bosque_M%C3%A1gico), Vekoma sit-down, 7 April 2001 to 28 August 2022, said to have moved to Salitre Mágico | Bosque Mágico (`q112334574`) | [The 2015 visit](https://www.bannister.org/coasters/trips/2015/0429.htm) identifies the Vekoma Whirlwind from Belgium. The Mexican stop is on `q21008851`. Verify the reported 2001 opening day and onward shipment to Bogotá with operator records. Keep it separate from Salitre Mágico’s Schwarzkopf Tornado. |
